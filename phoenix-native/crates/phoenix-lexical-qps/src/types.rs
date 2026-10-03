@@ -206,6 +206,35 @@ pub struct SearchReceipt {
     pub selection: CandidateSelection,
     pub allocations_grew: bool,
     pub stages: SearchStageNanos,
+    /// REDLINE Phase 3: rows the classic accumulator would read (sum of
+    /// involved posting-list lengths). Equals `posting_rows_visited` unless
+    /// block-max skipping ran.
+    pub posting_rows_available: u32,
+    /// Posting blocks jumped without reading (block-max path only).
+    pub blocks_skipped: u32,
+    /// Pivot documents dead on arrival by coverage impossibility.
+    pub coverage_impossible_deaths: u32,
+    /// Pivot documents dead on arrival by score impossibility.
+    pub score_bound_deaths: u32,
+    /// REDLINE Phase 3B: literal documents finalized by the fused merge.
+    /// Zero for the classic and block-max differential paths.
+    pub literal_documents_finalized: u32,
+    /// REDLINE Phase 3B: matched-group choices materialized for bounded
+    /// survivors. Choices are never retained for rejected documents.
+    pub literal_choice_records_materialized: u32,
+    /// Documents which never entered corpus-indexed accumulation scratch on
+    /// the fused path.
+    pub literal_scratch_documents_avoided: u32,
+    /// REDLINE Phase 4 transport-collapse metrics. These remain zero for
+    /// literal-only queries.
+    pub transport_raw_expansion_rows: u32,
+    pub transport_unique_group_documents: u32,
+    pub transport_nonliteral_winner_documents: u32,
+    pub transport_literal_winner_documents: u32,
+    pub transport_winning_expansion_rows: u32,
+    pub transport_rows_never_winner: u32,
+    pub transport_winner_rows_outside_pool: u32,
+    pub transport_touched_uncovered: u32,
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -215,6 +244,23 @@ pub struct SearchStageNanos {
     pub coherence: u64,
     pub ordering: u64,
     pub total: u64,
+}
+
+/// Read-only REDLINE Phase 3C attribution receipt. This diagnostic never
+/// participates in serving; it separates literal merge, selection, and null
+/// traversal costs before any Phase 4 transport work is attempted.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub struct Phase3cDiagnostics {
+    pub posting_rows: u32,
+    pub documents_finalized: u32,
+    pub covered_candidates: u32,
+    pub candidate_limit: u32,
+    pub merge_flat_nanos: u64,
+    pub flat_select_nanos: u64,
+    pub classic_accum_nanos: u64,
+    pub classic_heap_nanos: u64,
+    pub merge_null_nanos: u64,
+    pub classic_null_nanos: u64,
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
