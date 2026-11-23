@@ -225,17 +225,20 @@ pub struct ContextPacket {
 use crate::{QpsShadowReceipt, SemanticShadowSubmissionReceipt};
 
 pub const LEXICAL_RECALL_PATH: &str = "phoenix.lexical.positional/v1";
+pub const QPS_REVC_STAGING_RECALL_PATH: &str = "phoenix.lexical.qps_revc_staging/v1";
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub enum LexicalRecallPathId {
     #[default]
     PositionalV1,
+    OptInRevCStagingV1,
 }
 
 impl LexicalRecallPathId {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::PositionalV1 => LEXICAL_RECALL_PATH,
+            Self::OptInRevCStagingV1 => QPS_REVC_STAGING_RECALL_PATH,
         }
     }
 }

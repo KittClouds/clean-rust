@@ -12,6 +12,7 @@ mod fingerprint;
 mod product;
 mod publication;
 mod retrieval;
+mod revc_staging;
 mod semantic_shadow;
 mod shadow;
 mod state;
@@ -21,6 +22,7 @@ pub use command::{
     ContextTemporalEnvelopeV1, ConversationKey, IngestDocumentRevision, IngestTurn,
     IngestionOrigin, LexicalRecallPathId, LexicalRecallReceipt, LexicalRecallStatus, MemoryScope,
     MemorySourceLocator, PendingTurn, RecallTurn, LEXICAL_RECALL_PATH,
+    QPS_REVC_STAGING_RECALL_PATH,
 };
 pub use coordinator::{
     CoordinatorConfig, CoordinatorMetrics, CoordinatorTicket, DualFaceIngestionCoordinator,
@@ -39,6 +41,11 @@ pub use product::{
     MAX_TEMPORAL_ENVELOPES_PER_SOURCE, MAX_VOCABULARY_PACKS, NO_MODEL_IDENTITY,
 };
 pub use publication::GenerationPublication;
+pub use revc_staging::{
+    verify_context_item_provenance, QpsRevCStagingConfig, QpsRevCStagingControl,
+    QpsRevCStagingMode, QpsRevCStagingRuntimeSnapshot, ShadowOrganicTelemetryEvent,
+    QPS_REVC_SHADOW_PATH,
+};
 pub use semantic_shadow::{
     ResidentSemanticIndex, SemanticEmbeddingError, SemanticQueryEmbedder, SemanticShadowConfig,
     SemanticShadowEvaluationReceipt, SemanticShadowEvaluationStatus, SemanticShadowInstallError,
@@ -52,6 +59,8 @@ pub use shadow::{
 pub(crate) use publication::publish_or_reuse;
 pub(crate) use state::{CoordinatorState, StoredConversation, StoredDocument, StoredTurn};
 
+#[cfg(test)]
+mod revc_staging_tests;
 #[cfg(test)]
 mod semantic_shadow_tests;
 #[cfg(test)]

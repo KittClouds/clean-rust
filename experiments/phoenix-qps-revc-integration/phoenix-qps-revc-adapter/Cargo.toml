@@ -1,0 +1,15 @@
+[workspace]
+
+[package]
+name = "phoenix-qps-revc-adapter"
+version = "0.1.0"
+edition = "2021"
+description = "Opt-in Phoenix integration adapter wrapping unchanged QPS V2.01 with confirmed It3_RevC alternate-query retrieval (disabled by default)."
+
+[dependencies]
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+phoenix-lexical-qps = { path = "../../../phoenix-native/crates/phoenix-lexical-qps" }
+qps_alt_eval = { path = "../../phoenix-contextual-retrieval-02/qps_alt_eval" }
+qps_it3_revc = { path = "../../phoenix-contextual-retrieval-03/rev_c" }

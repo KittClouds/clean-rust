@@ -1010,7 +1010,7 @@ fn registrations() -> Arc<[ProducerRegistrationV3]> {
         .into()
 }
 
-fn document_request(id: u64, content: &str) -> IngestDocumentRevision {
+pub(crate) fn document_request(id: u64, content: &str) -> IngestDocumentRevision {
     let content: Arc<str> = Arc::from(content);
     let hash = ContentHash::of(content.as_bytes());
     let revision = DocumentRevision(3);

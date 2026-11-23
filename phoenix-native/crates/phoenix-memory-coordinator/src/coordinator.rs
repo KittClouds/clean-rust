@@ -52,6 +52,8 @@ pub struct CoordinatorConfig {
     /// changes authoritative recall items or ordering.
     pub semantic_shadow: crate::SemanticShadowConfig,
     pub semantic_query_embedder: Option<Arc<dyn crate::SemanticQueryEmbedder>>,
+    /// Default-OFF staging and shadow integration for `It3_RevC` alternate-query lexical retrieval.
+    pub revc_staging: crate::QpsRevCStagingConfig,
 }
 
 impl CoordinatorConfig {
@@ -74,6 +76,7 @@ impl CoordinatorConfig {
             qps_shadow: crate::QpsShadowConfig::default(),
             semantic_shadow: crate::SemanticShadowConfig::default(),
             semantic_query_embedder: None,
+            revc_staging: crate::QpsRevCStagingConfig::default(),
         }
     }
 }
@@ -148,6 +151,7 @@ pub struct DualFaceIngestionCoordinator<P> {
     queue_capacity: usize,
     worker: Option<JoinHandle<()>>,
     semantic_shadow: crate::semantic_shadow::SemanticShadowController,
+    revc_staging: crate::revc_staging::QpsRevCStagingController,
     _producer: std::marker::PhantomData<P>,
 }
 
@@ -158,7 +162,14 @@ impl<P: DualFaceProducer> DualFaceIngestionCoordinator<P> {
             config.semantic_shadow,
             config.semantic_query_embedder.clone(),
         );
-        let state = CoordinatorState::new(config, producer, semantic_shadow.handle())?;
+        let revc_staging =
+            crate::revc_staging::QpsRevCStagingController::start(config.revc_staging);
+        let state = CoordinatorState::new(
+            config,
+            producer,
+            semantic_shadow.handle(),
+            revc_staging.handle(),
+        )?;
         let (sender, receiver) = mpsc::sync_channel(queue_capacity);
         let metrics = Arc::new(RuntimeMetrics {
             queue_depth: AtomicU64::new(0),
@@ -179,6 +190,7 @@ impl<P: DualFaceProducer> DualFaceIngestionCoordinator<P> {
             queue_capacity,
             worker: Some(worker),
             semantic_shadow,
+            revc_staging,
             _producer: std::marker::PhantomData,
         })
     }
@@ -279,6 +291,22 @@ impl<P: DualFaceProducer> DualFaceIngestionCoordinator<P> {
         self.semantic_shadow.snapshot()
     }
 
+    pub fn revc_staging_control(&self) -> &Arc<crate::QpsRevCStagingControl> {
+        self.revc_staging.control()
+    }
+
+    pub fn revc_staging_snapshot(&self) -> crate::QpsRevCStagingRuntimeSnapshot {
+        self.revc_staging.control().snapshot()
+    }
+
+    pub fn set_revc_staging_mode(&self, mode: crate::QpsRevCStagingMode) -> u64 {
+        self.revc_staging.control().set_mode(mode)
+    }
+
+    pub fn rollback_revc_to_incumbent_l0(&self) -> u64 {
+        self.revc_staging.control().rollback_to_incumbent_l0()
+    }
+
     pub fn shutdown(mut self) -> Result<(), CoordinatorError> {
         self.stop()
     }
@@ -327,6 +355,7 @@ impl<P: DualFaceProducer> DualFaceIngestionCoordinator<P> {
         };
         worker.join().map_err(|_| CoordinatorError::Shutdown)?;
         self.semantic_shadow.stop();
+        self.revc_staging.stop();
         Ok(())
     }
 }
@@ -377,7 +406,8 @@ fn run_worker<P: DualFaceProducer>(
                         Ok(packet) => {
                             let generation_hash = packet.resident_generation_hash;
                             let _ = reply.send(Ok(packet));
-                            state.submit_semantic_shadow(query, generation_hash);
+                            state.submit_semantic_shadow(query.clone(), generation_hash);
+                            state.submit_revc_shadow(query);
                         }
                         Err(error) => {
                             let _ = reply.send(Err(error));
@@ -418,6 +448,7 @@ pub(crate) fn validate_registrations(config: &CoordinatorConfig) -> Result<(), C
         || config.lexical_recall.maximum_items == 0
         || config.lexical_recall.maximum_candidate_pool < config.lexical_recall.top_k
         || !config.semantic_shadow.is_valid()
+        || !config.revc_staging.is_valid()
         || config.registrations.len() != ProducerProductV3::ALL.len()
     {
         return Err(CoordinatorError::InvalidCapabilityMatrix);

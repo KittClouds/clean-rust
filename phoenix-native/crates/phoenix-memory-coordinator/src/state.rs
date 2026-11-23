@@ -38,6 +38,7 @@ pub(crate) struct CoordinatorState<P> {
     lexical_recall: LexicalRecallIndex,
     qps_shadow: crate::shadow::QpsShadowState,
     semantic_shadow: crate::semantic_shadow::SemanticShadowHandle,
+    revc_shadow: crate::revc_staging::QpsRevCShadowHandle,
 }
 
 impl<P: DualFaceProducer> CoordinatorState<P> {
@@ -45,6 +46,7 @@ impl<P: DualFaceProducer> CoordinatorState<P> {
         config: CoordinatorConfig,
         producer: Arc<P>,
         semantic_shadow: crate::semantic_shadow::SemanticShadowHandle,
+        revc_shadow: crate::revc_staging::QpsRevCShadowHandle,
     ) -> Result<Self, CoordinatorError> {
         validate_registrations(&config)?;
         let namespace_hash = *blake3::hash(&config.namespace_external_identity).as_bytes();
@@ -61,6 +63,7 @@ impl<P: DualFaceProducer> CoordinatorState<P> {
             lexical_recall,
             qps_shadow,
             semantic_shadow,
+            revc_shadow,
         })
     }
 
@@ -99,6 +102,7 @@ impl<P: DualFaceProducer> CoordinatorState<P> {
             self.namespace_hash,
             &self.documents,
             &self.conversations,
+            self.config.revc_staging.staging_installed,
         ) {
             Ok(index) => index,
             Err(error) => {
@@ -113,6 +117,8 @@ impl<P: DualFaceProducer> CoordinatorState<P> {
         };
         match self.publish(cancellation) {
             Ok(receipt) => {
+                self.revc_shadow
+                    .install_adapter(prepared_recall.revc_adapter());
                 self.lexical_recall = prepared_recall;
                 Ok(receipt)
             }
@@ -147,6 +153,7 @@ impl<P: DualFaceProducer> CoordinatorState<P> {
             self.current.as_ref().map(|receipt| receipt.generation_hash),
             self.config.max_context_items,
             self.config.max_context_bytes,
+            Some(self.revc_shadow.control()),
         )?;
         let mut authority_ordinals = packet
             .items
@@ -246,6 +253,7 @@ impl<P: DualFaceProducer> CoordinatorState<P> {
             self.namespace_hash,
             &self.documents,
             &self.conversations,
+            self.config.revc_staging.staging_installed,
         ) {
             Ok(index) => index,
             Err(error) => {
@@ -255,6 +263,8 @@ impl<P: DualFaceProducer> CoordinatorState<P> {
         };
         match self.publish(cancellation) {
             Ok(receipt) => {
+                self.revc_shadow
+                    .install_adapter(prepared_recall.revc_adapter());
                 self.lexical_recall = prepared_recall;
                 if let Some(conversation) = self.conversations.get(&key) {
                     self.qps_shadow.rebuild(&key, conversation);
@@ -302,6 +312,11 @@ impl<P: DualFaceProducer> CoordinatorState<P> {
 
     pub fn submit_semantic_shadow(&self, query: Arc<str>, generation_hash: Option<[u8; 32]>) {
         let _ = self.semantic_shadow.submit(query, generation_hash);
+    }
+
+    pub fn submit_revc_shadow(&self, query: Arc<str>) {
+        self.revc_shadow
+            .submit_if_shadow_active(query, self.config.lexical_recall.top_k);
     }
 }
 
