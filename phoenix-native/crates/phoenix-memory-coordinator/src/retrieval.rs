@@ -1,14 +1,17 @@
 use crate::{
     CommonProducts, ContextCandidateItem, ContextEvidenceExcerpt, ContextItem, ContextPacket,
-    ContextTemporalEnvelopeV1, CoordinatorError, LexicalRecallConfig, LexicalRecallReceipt,
-    LexicalRecallStatus, MemoryScope, MemorySourceLocator, RecallTurn, StoredConversation,
-    StoredDocument,
+    ContextTemporalEnvelopeV1, CoordinatorError, LexicalRecallConfig, LexicalRecallPathId,
+    LexicalRecallReceipt, LexicalRecallStatus, MemoryScope, MemorySourceLocator,
+    QpsRevCStagingControl, QpsRevCStagingMode, RecallTurn, StoredConversation, StoredDocument,
 };
 use hashbrown::{HashMap, HashSet};
 use phoenix_lexical_qps::{
     DocumentInput, FieldConfig, QpsBuilder, QpsConfig, QpsIndex, SearchHit, SearchScratch,
 };
 use phoenix_memory_contract::{deterministic_id, SourceId, SourceKind};
+use phoenix_qps_revc_adapter::{
+    AdapterSearchScratch, PhoenixQpsRevCAdapter, PhoenixRetrievalConfig, RetrievalMode,
+};
 use std::sync::Arc;
 
 const CONTENT_FIELD: FieldConfig = FieldConfig::new("content", 1.0, 0.75, 0.0);
@@ -39,6 +42,8 @@ pub(crate) struct LexicalRecallIndex {
     corpus_hash: [u8; 32],
     scratch: SearchScratch,
     hits: Vec<SearchHit>,
+    revc_adapter: Option<Arc<PhoenixQpsRevCAdapter>>,
+    revc_scratch: Option<AdapterSearchScratch>,
 }
 
 impl LexicalRecallIndex {
@@ -50,7 +55,13 @@ impl LexicalRecallIndex {
             corpus_hash: [0; 32],
             scratch: SearchScratch::with_document_capacity(0, 32),
             hits: Vec::with_capacity(config.top_k),
+            revc_adapter: None,
+            revc_scratch: None,
         }
+    }
+
+    pub fn revc_adapter(&self) -> Option<Arc<PhoenixQpsRevCAdapter>> {
+        self.revc_adapter.clone()
     }
 
     pub fn build(
@@ -58,6 +69,7 @@ impl LexicalRecallIndex {
         namespace_hash: [u8; 32],
         documents: &HashMap<u64, StoredDocument>,
         conversations: &HashMap<Vec<u8>, StoredConversation>,
+        build_revc_staging: bool,
     ) -> Result<Self, CoordinatorError> {
         let item_count = documents
             .values()
@@ -84,6 +96,11 @@ impl LexicalRecallIndex {
             QpsBuilder::new(Vec::from([CONTENT_FIELD]).into_boxed_slice(), qps_config)
                 .map_err(lexical_error)?;
         let mut rows = Vec::with_capacity(item_count);
+        let mut revc_row_sources = if build_revc_staging {
+            Vec::with_capacity(item_count)
+        } else {
+            Vec::new()
+        };
         let mut corpus_hasher = blake3::Hasher::new();
 
         let mut document_keys = documents.keys().copied().collect::<Vec<_>>();
@@ -110,6 +127,13 @@ impl LexicalRecallIndex {
                     ))?;
                 let content_id =
                     structural_id(b"chunk", source_id.0, chunk_index, chunk.content_hash);
+                if build_revc_staging {
+                    revc_row_sources.push((
+                        format!("doc-{}", source_id.0),
+                        format!("doc/{entry_id}/chunk/{chunk_index}"),
+                        text.to_string(),
+                    ));
+                }
                 insert_row(
                     &mut builder,
                     &mut rows,
@@ -150,6 +174,13 @@ impl LexicalRecallIndex {
                         &stored.turn.external_id,
                     ],
                 );
+                if build_revc_staging {
+                    revc_row_sources.push((
+                        format!("conv-{}", source_id.0),
+                        format!("conv/{}/turn/{turn_index}", source_id.0),
+                        stored.turn.content.to_string(),
+                    ));
+                }
                 insert_row(
                     &mut builder,
                     &mut rows,
@@ -167,6 +198,14 @@ impl LexicalRecallIndex {
         }
 
         let index = builder.build().map_err(lexical_error)?;
+        let revc_adapter = if build_revc_staging {
+            crate::revc_staging::build_staging_adapter_for_rows(&revc_row_sources)
+        } else {
+            None
+        };
+        let revc_scratch = revc_adapter
+            .as_ref()
+            .map(|ad| AdapterSearchScratch::for_adapter(ad));
         Ok(Self {
             config,
             scratch: SearchScratch::with_document_capacity(index.stats().documents, 32),
@@ -174,6 +213,8 @@ impl LexicalRecallIndex {
             index: Some(index),
             rows: rows.into_boxed_slice(),
             corpus_hash: *corpus_hasher.finalize().as_bytes(),
+            revc_adapter,
+            revc_scratch,
         })
     }
 
@@ -185,6 +226,7 @@ impl LexicalRecallIndex {
         generation_hash: Option<[u8; 32]>,
         max_items: usize,
         max_bytes: usize,
+        revc_control: Option<&QpsRevCStagingControl>,
     ) -> Result<ContextPacket, CoordinatorError> {
         let query_hash = *blake3::hash(request.pending_turn.content.as_bytes()).as_bytes();
         let scope_hash = request.scope.fingerprint();
@@ -228,19 +270,66 @@ impl LexicalRecallIndex {
                 &mut self.hits,
             )
             .map_err(lexical_error)?;
+
+        let use_opt_in_revc = revc_control
+            .is_some_and(|c| c.active_mode() == QpsRevCStagingMode::OptInStagingRevC)
+            && self.revc_adapter.is_some()
+            && self.revc_scratch.is_some();
+
+        let effective_hits: Vec<(u64, f32)> = if use_opt_in_revc {
+            let ad = self.revc_adapter.as_ref().unwrap();
+            let sc = self.revc_scratch.as_mut().unwrap();
+            let revc_cfg = PhoenixRetrievalConfig {
+                mode: RetrievalMode::OptInRevC,
+                output_k: search_limit.clamp(10, 100),
+                ..Default::default()
+            };
+            let revc_resp = ad
+                .search(&request.pending_turn.content, &revc_cfg, sc)
+                .map_err(lexical_error)?;
+            if let Some(ctrl) = revc_control {
+                ctrl.record_opt_in_revc_recall(revc_resp.trigger.triggered);
+            }
+            let mut l0_scores = HashMap::with_capacity(self.hits.len());
+            for h in &self.hits {
+                l0_scores.insert(h.external_id, h.score);
+            }
+            revc_resp
+                .candidates
+                .iter()
+                .take(search_limit)
+                .map(|c| {
+                    let score = l0_scores
+                        .get(&c.candidate_chunk_id)
+                        .copied()
+                        .or(c.l0_score)
+                        .unwrap_or(0.50);
+                    (c.candidate_chunk_id, score)
+                })
+                .collect()
+        } else {
+            if let Some(ctrl) = revc_control {
+                ctrl.record_incumbent_l0_recall();
+            }
+            self.hits
+                .iter()
+                .map(|h| (h.external_id, h.score))
+                .collect()
+        };
+
         let mut returned_bytes = 0_usize;
-        let mut items = Vec::with_capacity(self.hits.len());
-        let mut selected_rows = Vec::with_capacity(self.hits.len());
-        for hit in &self.hits {
+        let mut items = Vec::with_capacity(effective_hits.len());
+        let mut selected_rows = Vec::with_capacity(effective_hits.len());
+        for &(external_id, hit_score) in &effective_hits {
             let row_index =
-                usize::try_from(hit.external_id).map_err(|_| CoordinatorError::Oversized)?;
+                usize::try_from(external_id).map_err(|_| CoordinatorError::Oversized)?;
             let row = self.rows.get(row_index).ok_or_else(|| {
                 CoordinatorError::LexicalRecall("search result is outside the corpus".into())
             })?;
             if !row_in_scope(row, &request.scope) {
                 continue;
             }
-            let item = materialize_item(row, hit, documents, conversations)?;
+            let item = materialize_item(row, hit_score, documents, conversations)?;
             let next_bytes = returned_bytes.saturating_add(item.content.len());
             if next_bytes > max_bytes {
                 continue;
@@ -275,7 +364,11 @@ impl LexicalRecallIndex {
                 .then_with(|| left.ordinal.cmp(&right.ordinal))
         });
         let receipt = LexicalRecallReceipt {
-            path_id: Default::default(),
+            path_id: if use_opt_in_revc {
+                LexicalRecallPathId::OptInRevCStagingV1
+            } else {
+                LexicalRecallPathId::PositionalV1
+            },
             status: LexicalRecallStatus::Ready,
             query_hash,
             corpus_hash: self.corpus_hash,
@@ -363,7 +456,7 @@ fn insert_row(
 
 fn materialize_item(
     row: &CorpusRow,
-    hit: &SearchHit,
+    hit_score: f32,
     documents: &HashMap<u64, StoredDocument>,
     conversations: &HashMap<Vec<u8>, StoredConversation>,
 ) -> Result<ContextItem, CoordinatorError> {
@@ -408,7 +501,7 @@ fn materialize_item(
                 source_end: chunk.end,
                 content_hash: *blake3::hash(text.as_bytes()).as_bytes(),
                 content: Arc::from(text),
-                score_micros: score_micros(hit.score),
+                score_micros: score_micros(hit_score),
             })
         }
         CorpusLocation::Turn {
@@ -438,7 +531,7 @@ fn materialize_item(
                 source_end,
                 content_hash: *blake3::hash(stored.turn.content.as_bytes()).as_bytes(),
                 content: stored.turn.content.clone(),
-                score_micros: score_micros(hit.score),
+                score_micros: score_micros(hit_score),
             })
         }
     }

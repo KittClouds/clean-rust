@@ -1,0 +1,90 @@
+{
+  "schema": "phoenix_native_revc_staging_integration_qual_v1",
+  "git_branch": "neon/qps-revc-staging-gate-ab",
+  "crate": "phoenix-memory-coordinator",
+  "default_mode_remains_disabled_incumbent_l0": true,
+  "corpus_indexed_items": 160,
+  "corpus_workspace_documents": 120,
+  "corpus_conversation_turns": 40,
+  "unit_and_integration_tests_passed": 20,
+  "authoritative_item_mismatches_under_shadow": 0,
+  "interleaved_2000_recalls_single_client": {
+    "incumbent_default_off": {
+      "recalls": 2000,
+      "p50_us": 42.80,
+      "p95_us": 80.20,
+      "p99_us": 107.30,
+      "max_us": 236.10,
+      "mean_us": 47.27
+    },
+    "shadow_out_of_band_100pct": {
+      "recalls": 2000,
+      "p50_us": 44.80,
+      "p95_us": 85.10,
+      "p99_us": 108.90,
+      "max_us": 229.20,
+      "mean_us": 49.07,
+      "p50_ratio_vs_incumbent": 1.0467,
+      "p99_ratio_vs_incumbent": 1.0149
+    },
+    "shadow_out_of_band_10pct_sampled": {
+      "recalls": 2000,
+      "p50_us": 44.70,
+      "p95_us": 88.50,
+      "p99_us": 110.80,
+      "max_us": 229.20,
+      "mean_us": 49.49,
+      "p50_ratio_vs_incumbent": 1.0444,
+      "p99_ratio_vs_incumbent": 1.0326
+    }
+  },
+  "concurrent_4thread_1600_recalls_burst": {
+    "incumbent_default_off": {
+      "recalls": 1600,
+      "throughput_recalls_per_sec": 35884.7,
+      "p50_us": 101.30,
+      "p95_us": 162.10,
+      "p99_us": 307.50,
+      "max_us": 460.30,
+      "mean_us": 109.18
+    },
+    "shadow_out_of_band_100pct": {
+      "recalls": 1600,
+      "throughput_recalls_per_sec": 35222.0,
+      "throughput_pct_of_incumbent": 98.15,
+      "p50_us": 102.30,
+      "p95_us": 160.90,
+      "p99_us": 190.60,
+      "max_us": 1217.10,
+      "mean_us": 111.66
+    },
+    "shadow_out_of_band_10pct_sampled": {
+      "recalls": 1600,
+      "throughput_recalls_per_sec": 37963.3,
+      "throughput_pct_of_incumbent": 105.79,
+      "p50_us": 97.90,
+      "p95_us": 162.60,
+      "p99_us": 189.00,
+      "max_us": 357.10,
+      "mean_us": 103.49
+    }
+  },
+  "shadow_100pct_telemetry_snapshot": {
+    "shadow_submitted": 3700,
+    "shadow_completed": 893,
+    "shadow_triggered": 840,
+    "shadow_top8_identical": 893,
+    "shadow_top10_diffs": 0,
+    "shadow_shed_queue_full": 2807,
+    "shadow_errors_isolated": 0
+  },
+  "shadow_10pct_telemetry_snapshot": {
+    "shadow_submitted": 370,
+    "shadow_completed": 370,
+    "shadow_triggered": 363,
+    "shadow_top8_identical": 370,
+    "shadow_top10_diffs": 0,
+    "shadow_shed_queue_full": 0,
+    "shadow_errors_isolated": 0
+  }
+}

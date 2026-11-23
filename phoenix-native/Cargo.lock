@@ -5909,6 +5909,7 @@ dependencies = [
  "phoenix-lexical-qps",
  "phoenix-memory-contract",
  "phoenix-memory-embeddings",
+ "phoenix-qps-revc-adapter",
  "phoenix-turboquant",
  "phoenix-workspace",
  "tempfile",
@@ -5990,6 +5991,18 @@ dependencies = [
  "phoenix-memory-coordinator",
  "smallvec",
  "thiserror 2.0.19",
+]
+
+[[package]]
+name = "phoenix-qps-revc-adapter"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "phoenix-lexical-qps",
+ "qps_alt_eval",
+ "qps_it3_revc",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -6618,6 +6631,39 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7f6d64c71eb498fe9eae14ce4ec935c555749aef511cca85b5568910d6e48001"
 dependencies = [
  "bytemuck",
+]
+
+[[package]]
+name = "qps_alt_eval"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "phoenix-lexical-qps",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "qps_it3_eval"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "phoenix-lexical-qps",
+ "qps_alt_eval",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "qps_it3_revc"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "phoenix-lexical-qps",
+ "qps_alt_eval",
+ "qps_it3_eval",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
