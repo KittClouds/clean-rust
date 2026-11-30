@@ -1,0 +1,15 @@
+# OSG-E0 v03 checker. Standalone workspace. The engine is used read-only by path and is not modified.
+[package]
+name = "osg_e0_v03r1_checker"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "OSG-E0 v03r1 (observed_at excluded from identity): identity, rendering equivalence (RE-v03) and explicit transitions over the unchanged osg_engine."
+
+[workspace]
+
+[dependencies]
+osg_engine = { path = "../../../bonsai-05-osg/crates/osg_engine" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+blake3 = "1.8"
