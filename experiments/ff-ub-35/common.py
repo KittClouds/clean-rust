@@ -1,0 +1,103 @@
+"""Pinned identities and exclusive artifact writes for FF-UB-35."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = Path('C:/phoenix-target-overgraph/ff-ub-35-20261017-v01')
+UB34 = Path('C:/phoenix-target-overgraph/ff-ub-34-20261016-v01')
+UB34_MANIFEST = '6f6ac902d71b733afccafbba469bce0dbe07eeb6d5f3d81d57c1d996ad2049cb'
+UB33 = Path('C:/phoenix-target-overgraph/ff-ub-33-20261016-v01')
+UB33_MANIFEST = '312fb52ded8ee9c994e0df87bcbf714586d58495fcb53eb0f2e97ca9da80b627'
+UB32 = Path('C:/phoenix-target-overgraph/ff-ub-32-20261016-v01')
+UB32_MANIFEST = 'cff816d3d9c951cac28883a6274c8e871370d00e30fd0a0740f6ac85a048ab3e'
+UB31 = Path('C:/phoenix-target-overgraph/ff-ub-31-20261016-v01')
+UB31_MANIFEST = '8afdcd35802efaab7c6cd9e4371732fd0a883da908fbb209abc6b5a134df8420'
+UB30 = Path('C:/phoenix-target-overgraph/ff-ub-30-20261016-v01')
+UB30_MANIFEST = 'ad37458a43f8d3dfee0dfe2c0a53b24c1a394d72ace72b019c5a4ca7f94f63f1'
+UB29 = Path('C:/phoenix-target-overgraph/ff-ub-29-20261016-v01')
+UB29_MANIFEST = '4b9a3aa99f77888d35e4c2fd1585cc7e43db0414476651b6ee41d9b7884c047e'
+UB28 = Path('C:/phoenix-target-overgraph/ff-ub-28-20261016-v01')
+UB28_MANIFEST = '7e9565ef56b6d3cbe029c48ba5cf2a7e539c6e0fee34fe109c6575ad63d5a037'
+UB27 = Path('C:/phoenix-target-overgraph/ff-ub-27-20261016-v01')
+UB27_MANIFEST = 'be10923e15e7d4a0218cd425e2126bf2292339e6701fe2bcd7f1ee4e133bcab9'
+UB26 = Path('C:/phoenix-target-overgraph/ff-ub-26-20261016-v01')
+UB26_MANIFEST = '355ae326dad4cec732d95094f675f21c04741eb931ecb801dedd2e843dcf1395'
+UB25 = Path('C:/phoenix-target-overgraph/ff-ub-25-20261016-v01')
+UB25_MANIFEST = '1268e6ff4a0c49f44098abcd367d9148ab6dede03c6e0730a8933e21bfc5d2c5'
+BASE = Path('C:/phoenix-target-overgraph/ff-ub-01-20261014-v02')
+MODEL = Path('C:/phoenix-target-overgraph/ff-ub-01-20261014-v01/model')
+REVISION = 'f821af159246ab4ac84669d42533281366bc55ab'
+NAMESPACE = 'FF-UB-35-TWO-NEGATIVE-CURRICULUM-20261017-v01'
+TRAIN_NAMESPACE = 'FF-UB-34-INCIDENT-DIRECTION-TEACHING-20261016-v01'
+SEED = 20261016
+FORMS = ('original', 'contains', 'passive')
+CONDITIONS = ('REFERENCE','INCIDENT')
+VIEWS = tuple(a+'__'+b for a in FORMS for b in FORMS)+('mixed',)
+ARMS = ('CONTROL','TEACHING','TWO_NEGATIVE')
+ARM_CONDITION = dict(CONTROL='REFERENCE',TEACHING='INCIDENT')
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+def rows(path):
+    with Path(path).open(encoding='utf-8') as f:
+        for line in f:
+            if line.strip(): yield json.loads(line)
+
+def sha(path):
+    with Path(path).open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+
+def canonical_sha(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def stable(value):
+    return int(hashlib.sha256(str(value).encode()).hexdigest()[:16],16)
+
+def write(path,value):
+    with Path(path).open('x',encoding='utf-8') as f:
+        json.dump(value,f,sort_keys=True,indent=2,allow_nan=False)
+
+def jsonl(path,values):
+    with Path(path).open('x',encoding='utf-8') as f:
+        for value in values: f.write(json.dumps(value,sort_keys=True,allow_nan=False)+'\n')
+
+def save_npy(path,value):
+    import numpy as np
+    with Path(path).open('xb') as f: np.save(f,value)
+
+def frozen(name,root):
+    path=root/'source'/(name+'.py')
+    assert sha(path)==read(root/'RUN-MANIFEST.json')['files']['source/'+name+'.py']
+    spec=importlib.util.spec_from_file_location('ub35_parent_'+root.name.replace('-','_')+'_'+name,path)
+    m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+
+def verify_parent():
+    assert sha(UB25/'RUN-MANIFEST.json')==UB25_MANIFEST
+    for root,expected in ((UB25,UB25_MANIFEST),(UB26,UB26_MANIFEST),(UB27,UB27_MANIFEST),(UB28,UB28_MANIFEST),(UB29,UB29_MANIFEST),(UB30,UB30_MANIFEST),(UB31,UB31_MANIFEST),(UB32,UB32_MANIFEST),(UB33,UB33_MANIFEST),(UB34,UB34_MANIFEST)):
+        assert sha(root/'RUN-MANIFEST.json')==expected
+        manifest=read(root/'RUN-MANIFEST.json')
+        assert manifest['status']=='COMPLETE_AND_REPLAYED'
+        for name,h in manifest['files'].items(): assert sha(root/name)==h,(root,name)
+    for name,h in read(BASE/'EXTRACTION.json')['model_files'].items():
+        assert sha(MODEL/name)==h,('model',name)
+    return manifest
+
+def check_freeze():
+    p=read(OUT/'DESIGN-FREEZE.json')
+    for n,h in p['source_sha256'].items():
+        assert sha(HERE/n)==sha(OUT/'source'/n)==h,n
+    for n,h in p['input_sha256'].items(): assert sha(OUT/n)==h,n
+    for n,h in p.get('engineering_sha256',{}).items(): assert sha(OUT/n)==h,n
+    assert sha(UB25/'RUN-MANIFEST.json')==UB25_MANIFEST
+    assert sha(UB26/'RUN-MANIFEST.json')==UB26_MANIFEST
+    assert sha(UB27/'RUN-MANIFEST.json')==UB27_MANIFEST
+    assert sha(UB28/'RUN-MANIFEST.json')==UB28_MANIFEST
+    assert sha(UB29/'RUN-MANIFEST.json')==UB29_MANIFEST
+    assert sha(UB30/'RUN-MANIFEST.json')==UB30_MANIFEST
+    assert sha(UB31/'RUN-MANIFEST.json')==UB31_MANIFEST
+    assert sha(UB32/'RUN-MANIFEST.json')==UB32_MANIFEST
+    assert sha(UB33/'RUN-MANIFEST.json')==UB33_MANIFEST
+    assert sha(UB34/'RUN-MANIFEST.json')==UB34_MANIFEST
+    return p

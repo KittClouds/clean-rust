@@ -1,0 +1,4203 @@
+//! Isolated GEN-03 Execution Runtime supporting BaselineMaterialized, DeadExtractionElim,
+//! and DirectDenseScratch packing over resident `DenseScratch` without mutating any math or GEN-02 sources.
+
+use std::cmp::Ordering;
+
+use hashbrown::HashMap;
+use serde::Serialize;
+
+use crate::acq_v01::{
+    compound_identity_key, compound_surface_key, for_each_compound_segment, idf, idf_oov_max,
+    scan_compound_spans, scan_token_spans, stem_ascii_inflection, AcqV01Config, CompoundSpan,
+    OovPolicy, StemWinnerPolicy, TokSpan, COMPOUND_KEY_BUF, STEM_BUF,
+};
+use crate::engine::{
+    extract_compound_canonical_aliases, morph_canonical_stem, OrderScope, TemporalMode,
+    VariantConfig,
+};
+use crate::entropy_math::{
+    beta, finalize_pci, historical_entropy_term, EntropyArm, EntropyDiagnosticSummary,
+    PostingAccumulator,
+};
+use crate::pack_eval::{
+    pack_cost_normalized_density, pack_greedy, tokenize_qps_exact, ArmPackOutcome, AtlasPacket,
+    PassageRecord, SemanticFoil, SpanWitness,
+};
+use crate::telemetry::{
+    AcqCounters, MechanismActivity, MechanismId, TelemetryEvent, TelemetryOff, TelemetrySink,
+    MECHANISM_COUNT,
+};
+use crate::v3_math::{
+    adjustment_multiplier_bound, classify_unselected, coherence_multiplier_bound,
+    continuous_factor, marginal_coverage, marginal_utility, normalized_cost, weighted_coverage,
+    weighted_jaccard, MissReason, RelevanceMode, SelectionStep, StopReason, UtilityBreakdown,
+    V3Admission, V3Config, V3Delivery, V3DiagnosticSummary, BOUND_TOLERANCE, MAX_SELECTED,
+};
+
+const MAX_GROUPS: usize = 32;
+/// Expansion slots per query group: literal, historical alias/morph, and (GEN-ACQ only) the
+/// inflection key or up to six compound fragments plus the surface and identity keys.
+const MAX_EXPANSIONS: usize = 10;
+
+#[derive(Clone, Copy)]
+struct GroupItems {
+    kinds: [WinnerKind; MAX_EXPANSIONS],
+    quals: [f32; MAX_EXPANSIONS],
+    /// Bit `k` set: expansion `k` accumulates additively (M04.1b fragment evidence).
+    additive: u16,
+    cnt: usize,
+}
+
+impl GroupItems {
+    const EMPTY: Self = Self {
+        kinds: [WinnerKind::None; MAX_EXPANSIONS],
+        quals: [0.0; MAX_EXPANSIONS],
+        additive: 0,
+        cnt: 0,
+    };
+
+    #[inline]
+    fn push(&mut self, kind: WinnerKind, q: f32, additive: bool) -> bool {
+        if self.cnt >= MAX_EXPANSIONS {
+            return false;
+        }
+        self.kinds[self.cnt] = kind;
+        self.quals[self.cnt] = q;
+        if additive {
+            self.additive |= 1 << self.cnt;
+        }
+        self.cnt += 1;
+        true
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
+pub enum ExecMode {
+    BaselineMaterialized,
+    DeadExtractionElim,
+    DirectDenseScratch,
+}
+
+impl ExecMode {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            ExecMode::BaselineMaterialized => "baseline_materialized",
+            ExecMode::DeadExtractionElim => "dead_extraction_elim",
+            ExecMode::DirectDenseScratch => "direct_dense_scratch",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct DirectPackSummary {
+    pub used_bytes: usize,
+    pub used_tokens: usize,
+    pub complete: bool,
+    pub n_foils_packed: usize,
+    pub n_stale_packed: usize,
+    pub stale_evidence_excluded: bool,
+}
+
+#[derive(Clone, Copy)]
+struct DensePosting {
+    doc: u32,
+    impact: f32,
+}
+
+#[derive(Clone, Copy)]
+struct DensePos {
+    field: u16,
+    pos: u32,
+    seg: u16,
+}
+
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum HelperKind {
+    AuxCopula,
+    ByPrep,
+}
+
+#[derive(Clone, Copy)]
+struct DenseHelper {
+    field: u16,
+    pos: u32,
+    seg: u16,
+    kind: HelperKind,
+}
+
+struct DenseTemporal {
+    valid_from: Option<i64>,
+    valid_to: Option<i64>,
+    rev_group_id: Option<u32>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct DenseFootprint {
+    pub base_index_bytes: usize,
+    pub alias_index_bytes: usize,
+    pub morph_index_bytes: usize,
+    pub helper_index_bytes: usize,
+    pub temporal_meta_bytes: usize,
+    /// GEN-ACQ v01 `M04.2b` inflection channel (zero for frozen profiles).
+    pub stem_index_bytes: usize,
+    /// GEN-ACQ v01 `M04.1b` compound surface/identity channel (zero for frozen profiles).
+    pub compound_index_bytes: usize,
+    /// GEN-V3-ENTROPY-00 query-time statistics (`h`, `H_R`); zero unless an entropy arm.
+    pub entropy_index_bytes: usize,
+    pub total_index_bytes: usize,
+}
+
+/// GEN-V3-ENTROPY-00: per-channel distributional statistics, indexed by term id.
+#[derive(Clone, Debug, Default)]
+pub struct ChannelEntropy {
+    /// Scoring multiplier `h = 1 + J~` from occurrence-rate PCI.
+    pub h: Vec<f32>,
+    /// Historical ResoRank entropy `H_R` (raw physical tf, sigmoid, upstream guards).
+    pub hr: Vec<f32>,
+    /// Normalized PCI `J~` from occurrence rates (primary), raw counts, parent-normalized TF.
+    pub j_rate: Vec<f32>,
+    pub j_raw: Vec<f32>,
+    pub j_ntf: Vec<f32>,
+    pub df: Vec<u32>,
+    pub total_occ: Vec<u32>,
+    /// Terms whose raw rate-PCI fell outside its mathematical range before clamping.
+    pub out_of_range: u32,
+}
+
+/// GEN-V3-ENTROPY-00 index-time statistics for all posting channels (never pooled).
+#[derive(Clone, Debug, Default)]
+pub struct EntropyIndex {
+    pub n_docs: usize,
+    pub lit: ChannelEntropy,
+    pub alias: ChannelEntropy,
+    pub morph: ChannelEntropy,
+    pub stem: ChannelEntropy,
+    pub compound: ChannelEntropy,
+    /// Repeated `(field, position)` representations removed within a term (mass not added).
+    pub duplicate_occurrences_removed: u64,
+    pub build_ns: u64,
+    /// Bytes needed at query time (`h` and `H_R`, f32 each, per term).
+    pub scoring_bytes: usize,
+    /// Bytes of the descriptive arrays (three PCI variants, df, total occurrences).
+    pub diagnostic_bytes: usize,
+}
+
+/// One visible query group's entropy view (diagnostic).
+#[derive(Clone, Debug)]
+pub struct EntropyGroupRow {
+    pub group: usize,
+    pub channel: &'static str,
+    pub term: String,
+    pub df: usize,
+    pub idf: f64,
+    pub pci_j_norm: f64,
+    pub pci_h: f64,
+    pub historical_entropy: f64,
+    pub e_g: f64,
+    pub visible_share: f64,
+    pub pci_share: f64,
+}
+
+/// One indexed term's distributional statistics (diagnostic).
+#[derive(Clone, Debug)]
+pub struct EntropyTermRow {
+    pub channel: &'static str,
+    pub term: String,
+    pub df: u32,
+    pub total_occ: u32,
+    pub idf: f64,
+    pub pci_rate: f64,
+    pub pci_raw: f64,
+    pub pci_ntf: f64,
+    pub h: f64,
+    pub historical_entropy: f64,
+}
+
+#[derive(Clone, Copy)]
+enum WinnerKind {
+    None,
+    Lit(u32),
+    Alias(u32),
+    Morph(u32),
+    /// GEN-ACQ `M04.2b` inflection key.
+    Stem(u32),
+    /// GEN-ACQ `M04.1b` compound surface or identity key.
+    Compound(u32),
+    /// GEN-ACQ `M04.1b` scattered fragment literal (additive, subordinate credit).
+    Frag(u32),
+}
+
+/// GEN-V4-SCALE-S0-C measurement-only work counters. Incremented only when `DenseScratch::s0_on` is set;
+/// never read by retrieval logic. Reset per query by the caller.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct S0Counters {
+    /// P: posting entries visited (all expansions of all groups).
+    pub posting_visits: u64,
+    /// T: unique touched documents (first-touch events).
+    pub touched_first: u64,
+    /// H: unique occupied document-group slots (None -> set transitions).
+    pub occupied_slots: u64,
+    /// W: successful winner-state writes (additive accumulations plus max-winner assignments).
+    pub winner_updates: u64,
+    pub additive_accumulations: u64,
+    pub initial_max_assignments: u64,
+    pub max_replacements: u64,
+    pub equal_impact_ties: u64,
+    pub quality_changing_replacements: u64,
+    pub posting_length_changing_replacements: u64,
+    pub groups: u64,
+    pub singleton_groups: u64,
+    pub singleton_posting_visits: u64,
+    pub multi_groups: u64,
+    pub multi_posting_visits: u64,
+    pub additive_groups: u64,
+    pub maxpool_groups: u64,
+    /// Histogram of configured expansion count per group, index m = 0..=10 (10 means >= 10).
+    pub expansion_hist: [u64; 11],
+}
+
+pub struct DenseScratch {
+    doc_stamp: Vec<u32>,
+    epoch: u32,
+    touched: Vec<u32>,
+    lexical: Vec<f32>,
+    cov_weight: Vec<f32>,
+    winners_score: Vec<f32>,
+    winners_qual: Vec<f32>,
+    winners_kind: Vec<WinnerKind>,
+    pool_cands: Vec<(f32, u32, f32)>,
+    pre_cap_candidates: usize,
+    mechanism_activity: [MechanismActivity; MECHANISM_COUNT],
+    pool_scored: Vec<(f64, u32)>,
+    by_field: [Vec<(u32, u16, u64)>; 2],
+    fpg: Vec<(u32, u16, u64)>,
+    menu_cur_g: Vec<f32>,
+    menu_pool_max_g: Vec<f32>,
+    menu_remaining: Vec<(f64, u32)>,
+    rev_max: Vec<i64>,
+    // GEN-03 resident direct-packing buffers (preallocated, zero warm growth)
+    pub out_internal_docs: Vec<u32>,
+    doc_final_scores: Vec<f64>,
+    pack_menu_max_g: Vec<f32>,
+    pack_cur_g: Vec<f32>,
+    pack_rem_docs: Vec<u32>,
+    pack_sel_docs: Vec<u32>,
+    pack_att_docs: Vec<u32>,
+    // GEN-ACQ v01 resident buffers (allocated once; unused by frozen profiles)
+    doc_tier: Vec<u8>,
+    cov_uniform: Vec<f32>,
+    cov_visible: Vec<f32>,
+    acq_counters: AcqCounters,
+    // GEN-V3-MATH resident buffers (allocated once; unused by frozen and GEN-ACQ profiles)
+    v3_diag: V3DiagnosticSummary,
+    v3_inventory: Vec<u32>,
+    doc_prerank: Vec<u16>,
+    v3_wg: [f32; MAX_GROUPS],
+    v3_group_count: usize,
+    v3_smax: f64,
+    v3_sel: Vec<u32>,
+    // GEN-V3-MATH-01 (Flight 03) recorded witness-utility state
+    v3_steps: [SelectionStep; MAX_SELECTED],
+    v3_nsteps: usize,
+    v3_final_cur: [f32; MAX_GROUPS],
+    v3_final_masks: [u64; MAX_SELECTED],
+    v3_rem_bytes: usize,
+    v3_rem_tokens: usize,
+    v3_item_limit_hit: bool,
+    v3_rel_denom: f64,
+    v3_byte_budget: usize,
+    v3_token_budget: Option<usize>,
+    // GEN-V3-ENTROPY-00 per-query state (caller-owned, allocation-free on the query path)
+    ent_rpci: [f32; MAX_GROUPS],
+    ent_e: [f32; MAX_GROUPS],
+    ent_rep: [WinnerKind; MAX_GROUPS],
+    ent_diag: EntropyDiagnosticSummary,
+    ent_lex: Vec<f32>,
+    ent_ratio_sum: f64,
+    ent_ratio_n: u32,
+    /// GEN-V4-SCALE-S0-C measurement switch (default off) and counters.
+    pub s0_on: bool,
+    pub s0: S0Counters,
+}
+
+impl DenseScratch {
+    pub fn with_capacity(n_docs: usize, n_rev_groups: usize) -> Self {
+        Self {
+            doc_stamp: vec![0; n_docs],
+            epoch: 0,
+            touched: Vec::with_capacity(n_docs.min(512)),
+            lexical: vec![0.0; n_docs],
+            cov_weight: vec![0.0; n_docs],
+            winners_score: vec![0.0; n_docs * MAX_GROUPS],
+            winners_qual: vec![0.0; n_docs * MAX_GROUPS],
+            winners_kind: vec![WinnerKind::None; n_docs * MAX_GROUPS],
+            pool_cands: Vec::with_capacity(256),
+            pre_cap_candidates: 0,
+            mechanism_activity: [MechanismActivity::default(); MECHANISM_COUNT],
+            pool_scored: Vec::with_capacity(256),
+            by_field: [Vec::with_capacity(128), Vec::with_capacity(128)],
+            fpg: Vec::with_capacity(128),
+            menu_cur_g: vec![0.0; MAX_GROUPS],
+            menu_pool_max_g: vec![0.0; MAX_GROUPS],
+            menu_remaining: Vec::with_capacity(256),
+            rev_max: vec![i64::MIN; n_rev_groups.max(1)],
+            out_internal_docs: Vec::with_capacity(64),
+            doc_final_scores: vec![0.0; n_docs],
+            pack_menu_max_g: vec![0.0; MAX_GROUPS],
+            pack_cur_g: vec![0.0; MAX_GROUPS],
+            pack_rem_docs: Vec::with_capacity(64),
+            pack_sel_docs: Vec::with_capacity(64),
+            pack_att_docs: Vec::with_capacity(64),
+            doc_tier: vec![0; n_docs],
+            cov_uniform: vec![0.0; n_docs],
+            cov_visible: vec![0.0; n_docs],
+            acq_counters: AcqCounters::default(),
+            v3_diag: V3DiagnosticSummary::default(),
+            v3_inventory: Vec::with_capacity(n_docs),
+            doc_prerank: vec![0; n_docs],
+            v3_wg: [0.0; MAX_GROUPS],
+            v3_group_count: 0,
+            v3_smax: 0.0,
+            v3_sel: Vec::with_capacity(MAX_SELECTED),
+            v3_steps: [SelectionStep::default(); MAX_SELECTED],
+            v3_nsteps: 0,
+            v3_final_cur: [0.0; MAX_GROUPS],
+            v3_final_masks: [0; MAX_SELECTED],
+            v3_rem_bytes: 0,
+            v3_rem_tokens: 0,
+            v3_item_limit_hit: false,
+            v3_rel_denom: 0.0,
+            v3_byte_budget: 0,
+            v3_token_budget: None,
+            ent_rpci: [0.0; MAX_GROUPS],
+            ent_e: [0.0; MAX_GROUPS],
+            ent_rep: [WinnerKind::None; MAX_GROUPS],
+            ent_diag: EntropyDiagnosticSummary::default(),
+            ent_lex: Vec::new(),
+            ent_ratio_sum: 0.0,
+            ent_ratio_n: 0,
+            s0_on: false,
+            s0: S0Counters::default(),
+        }
+    }
+
+    pub fn alloc_snapshot(&self) -> (usize, usize, usize, usize, usize, usize) {
+        (
+            self.touched.capacity(),
+            self.pool_cands.capacity(),
+            self.pool_scored.capacity(),
+            self.by_field[0].capacity() + self.by_field[1].capacity(),
+            self.menu_remaining.capacity(),
+            self.out_internal_docs.capacity()
+                + self.pack_rem_docs.capacity()
+                + self.pack_sel_docs.capacity(),
+        )
+    }
+
+    /// GEN-V4-SCALE-S0 measurement-only accessor (no retrieval state is read or written).
+    /// Every resident Vec of the scratch: (name, logical length, capacity, element size in bytes).
+    pub fn s0_allocation_report(&self) -> Vec<(&'static str, usize, usize, usize)> {
+        use std::mem::size_of;
+        vec![
+            ("doc_stamp", self.doc_stamp.len(), self.doc_stamp.capacity(), size_of::<u32>()),
+            ("touched", self.touched.len(), self.touched.capacity(), size_of::<u32>()),
+            ("lexical", self.lexical.len(), self.lexical.capacity(), size_of::<f32>()),
+            ("cov_weight", self.cov_weight.len(), self.cov_weight.capacity(), size_of::<f32>()),
+            ("winners_score", self.winners_score.len(), self.winners_score.capacity(), size_of::<f32>()),
+            ("winners_qual", self.winners_qual.len(), self.winners_qual.capacity(), size_of::<f32>()),
+            ("winners_kind", self.winners_kind.len(), self.winners_kind.capacity(), size_of::<WinnerKind>()),
+            ("pool_cands", self.pool_cands.len(), self.pool_cands.capacity(), size_of::<(f32, u32, f32)>()),
+            ("pool_scored", self.pool_scored.len(), self.pool_scored.capacity(), size_of::<(f64, u32)>()),
+            ("by_field_0", self.by_field[0].len(), self.by_field[0].capacity(), size_of::<(u32, u16, u64)>()),
+            ("by_field_1", self.by_field[1].len(), self.by_field[1].capacity(), size_of::<(u32, u16, u64)>()),
+            ("fpg", self.fpg.len(), self.fpg.capacity(), size_of::<(u32, u16, u64)>()),
+            ("menu_cur_g", self.menu_cur_g.len(), self.menu_cur_g.capacity(), size_of::<f32>()),
+            ("menu_pool_max_g", self.menu_pool_max_g.len(), self.menu_pool_max_g.capacity(), size_of::<f32>()),
+            ("menu_remaining", self.menu_remaining.len(), self.menu_remaining.capacity(), size_of::<(f64, u32)>()),
+            ("rev_max", self.rev_max.len(), self.rev_max.capacity(), size_of::<i64>()),
+            ("out_internal_docs", self.out_internal_docs.len(), self.out_internal_docs.capacity(), size_of::<u32>()),
+            ("doc_final_scores", self.doc_final_scores.len(), self.doc_final_scores.capacity(), size_of::<f64>()),
+            ("pack_menu_max_g", self.pack_menu_max_g.len(), self.pack_menu_max_g.capacity(), size_of::<f32>()),
+            ("pack_cur_g", self.pack_cur_g.len(), self.pack_cur_g.capacity(), size_of::<f32>()),
+            ("pack_rem_docs", self.pack_rem_docs.len(), self.pack_rem_docs.capacity(), size_of::<u32>()),
+            ("pack_sel_docs", self.pack_sel_docs.len(), self.pack_sel_docs.capacity(), size_of::<u32>()),
+            ("pack_att_docs", self.pack_att_docs.len(), self.pack_att_docs.capacity(), size_of::<u32>()),
+            ("doc_tier", self.doc_tier.len(), self.doc_tier.capacity(), size_of::<u8>()),
+            ("cov_uniform", self.cov_uniform.len(), self.cov_uniform.capacity(), size_of::<f32>()),
+            ("cov_visible", self.cov_visible.len(), self.cov_visible.capacity(), size_of::<f32>()),
+            ("v3_inventory", self.v3_inventory.len(), self.v3_inventory.capacity(), size_of::<u32>()),
+            ("doc_prerank", self.doc_prerank.len(), self.doc_prerank.capacity(), size_of::<u16>()),
+            ("v3_sel", self.v3_sel.len(), self.v3_sel.capacity(), size_of::<u32>()),
+            ("ent_lex", self.ent_lex.len(), self.ent_lex.capacity(), size_of::<f32>()),
+        ]
+    }
+}
+
+/// GEN-V4-SCALE-S0 measurement-only: size and alignment of the layout-relevant types.
+pub fn s0_type_layouts() -> Vec<(&'static str, usize, usize)> {
+    use crate::pipeline::QueryWorkspace;
+    use crate::telemetry::{AcqCounters, MechanismActivity, StageTelemetry, TelemetryEvent};
+    use crate::v3_math::{SelectionStep, V3DiagnosticSummary};
+    use std::mem::{align_of, size_of};
+    macro_rules! lay {
+        ($t:ty) => {
+            (stringify!($t), size_of::<$t>(), align_of::<$t>())
+        };
+    }
+    vec![
+        lay!(WinnerKind),
+        lay!(GroupItems),
+        lay!(DensePosting),
+        lay!(DensePos),
+        lay!(DenseHelper),
+        lay!(DenseTemporal),
+        lay!(DenseScratch),
+        lay!(DenseIndex),
+        lay!(QueryWorkspace),
+        lay!(MechanismActivity),
+        lay!(AcqCounters),
+        lay!(StageTelemetry),
+        lay!(TelemetryEvent),
+        lay!(V3DiagnosticSummary),
+        lay!(SelectionStep),
+        lay!(Vec<u8>),
+        lay!((f32, u32, f32)),
+        lay!((f64, u32)),
+        lay!((u32, u16, u64)),
+        lay!(DenseFootprint),
+    ]
+}
+
+#[inline(always)]
+fn activity_evaluated<S: TelemetrySink>(scratch: &mut DenseScratch, id: MechanismId) {
+    if S::ENABLED {
+        scratch.mechanism_activity[id as usize].evaluated = 1;
+    }
+}
+
+#[inline(always)]
+fn activity_triggered<S: TelemetrySink>(scratch: &mut DenseScratch, id: MechanismId, count: u32) {
+    if S::ENABLED {
+        let slot = &mut scratch.mechanism_activity[id as usize];
+        slot.triggered = slot.triggered.saturating_add(count);
+    }
+}
+
+#[inline(always)]
+fn activity_output_changed<S: TelemetrySink>(
+    scratch: &mut DenseScratch,
+    id: MechanismId,
+    before: f64,
+    after: f64,
+) {
+    if S::ENABLED {
+        let slot = &mut scratch.mechanism_activity[id as usize];
+        slot.output_changes = slot.output_changes.saturating_add(1);
+        slot.score_delta_sum += after - before;
+    }
+}
+
+#[inline(always)]
+fn activity_excluded<S: TelemetrySink>(scratch: &mut DenseScratch, id: MechanismId, count: u32) {
+    if S::ENABLED {
+        let slot = &mut scratch.mechanism_activity[id as usize];
+        slot.candidates_excluded = slot.candidates_excluded.saturating_add(count);
+    }
+}
+
+fn flush_activity<S: TelemetrySink>(scratch: &DenseScratch, telemetry: &mut S) {
+    if !S::ENABLED {
+        return;
+    }
+    const IDS: [MechanismId; MECHANISM_COUNT] = [
+        MechanismId::M01_1Menu,
+        MechanismId::M01_2Pack,
+        MechanismId::M01_3Menu,
+        MechanismId::M01_3Pack,
+        MechanismId::M02_1Idf,
+        MechanismId::M02_2Coverage,
+        MechanismId::M03_1Fields,
+        MechanismId::M04_1Alias,
+        MechanismId::M04_2Morph,
+        MechanismId::M05_1Order,
+        MechanismId::M05_2Passive,
+        MechanismId::M06_1Validity,
+        MechanismId::M06_2StaleText,
+    ];
+    for (id, activity) in IDS.into_iter().zip(scratch.mechanism_activity) {
+        if activity.evaluated > 0
+            || activity.triggered > 0
+            || activity.output_changes > 0
+            || activity.candidates_excluded > 0
+        {
+            telemetry.record(TelemetryEvent::MechanismBatch { id, activity });
+        }
+    }
+}
+
+pub struct DenseIndex {
+    pub cfg: VariantConfig,
+    external_ids: Vec<u64>,
+    doc_text_bytes: Vec<usize>,
+    doc_tok_counts: Vec<usize>,
+    doc_att_bytes: Vec<usize>,
+    doc_is_stale: Vec<bool>,
+
+    lit_dict: HashMap<String, u32>,
+    lit_df: Vec<u32>,
+    lit_postings: Vec<Vec<DensePosting>>,
+    lit_doc_pos_terms: Vec<Vec<(u32, u32, u32)>>,
+    lit_pos_pool: Vec<DensePos>,
+
+    alias_dict: HashMap<String, u32>,
+    alias_postings: Vec<Vec<DensePosting>>,
+    alias_doc_pos_terms: Vec<Vec<(u32, u32, u32)>>,
+    alias_pos_pool: Vec<DensePos>,
+
+    morph_dict: HashMap<String, u32>,
+    morph_postings: Vec<Vec<DensePosting>>,
+    morph_doc_pos_terms: Vec<Vec<(u32, u32, u32)>>,
+    morph_pos_pool: Vec<DensePos>,
+
+    helper_docs: Vec<Vec<DenseHelper>>,
+    temporal_docs: Vec<DenseTemporal>,
+    n_rev_groups: usize,
+    text_stale_marker: Vec<bool>,
+    pub footprint: DenseFootprint,
+
+    /// `Some` only for GEN-ACQ descendant arms. Frozen profiles keep `None`.
+    acq: Option<AcqV01Config>,
+    /// `Some` only for GEN-V3-MATH research arms (implies `acq == Some(v3.acq)`).
+    v3: Option<V3Config>,
+    /// GEN-V3-ENTROPY-00 index-time statistics (only for entropy arms).
+    entropy: Option<EntropyIndex>,
+    stem_dict: HashMap<String, u32>,
+    stem_postings: Vec<Vec<DensePosting>>,
+    stem_doc_pos_terms: Vec<Vec<(u32, u32, u32)>>,
+    stem_pos_pool: Vec<DensePos>,
+    compound_dict: HashMap<String, u32>,
+    compound_postings: Vec<Vec<DensePosting>>,
+    compound_doc_pos_terms: Vec<Vec<(u32, u32, u32)>>,
+    compound_pos_pool: Vec<DensePos>,
+}
+
+fn find_pos_slice<'a>(spans: &[(u32, u32, u32)], pool: &'a [DensePos], tid: u32) -> &'a [DensePos] {
+    if let Ok(idx) = spans.binary_search_by_key(&tid, |x| x.0) {
+        let (_, st, ln) = spans[idx];
+        &pool[st as usize..(st + ln) as usize]
+    } else {
+        &[]
+    }
+}
+
+impl DenseIndex {
+    pub fn build(passages: &[PassageRecord], multi_field: bool, cfg: VariantConfig) -> Self {
+        Self::build_with_acq(passages, multi_field, cfg, None)
+    }
+
+    /// Builds the frozen index and, for a GEN-ACQ arm, its auxiliary inflection and compound
+    /// channels. With `acq == None` this is exactly the historical build.
+    pub fn build_with_acq(
+        passages: &[PassageRecord],
+        multi_field: bool,
+        cfg: VariantConfig,
+        acq: Option<AcqV01Config>,
+    ) -> Self {
+        let use_stem = acq.is_some_and(|a| a.stem.is_some());
+        let use_compound = acq.is_some_and(|a| a.compound.is_some());
+        let mut docs: Vec<&PassageRecord> = passages.iter().collect();
+        docs.sort_unstable_by_key(|p| p.id);
+        let n = docs.len();
+
+        let mut external_ids = Vec::with_capacity(n);
+        let mut doc_text_bytes = Vec::with_capacity(n);
+        let mut doc_tok_counts = Vec::with_capacity(n);
+        let mut doc_att_bytes = Vec::with_capacity(n);
+        let mut doc_is_stale = Vec::with_capacity(n);
+        let mut field_lens = Vec::with_capacity(n);
+        let mut tot0 = 0_u64;
+        let mut tot1 = 0_u64;
+
+        let use_alias = cfg.m04_compound_alias_quality.is_some();
+        let use_morph = cfg.m04_morph_quality.is_some();
+        let use_helpers = cfg.m05_passive_max_window.is_some();
+
+        let mut lit_dict: HashMap<String, u32> = HashMap::new();
+        let mut lit_df: Vec<u32> = Vec::new();
+        let mut lit_pos_pool: Vec<DensePos> = Vec::new();
+        let mut lit_doc_pos_terms: Vec<Vec<(u32, u32, u32)>> = vec![Vec::new(); n];
+        let mut doc_lit_tfs: Vec<(HashMap<u32, u32>, HashMap<u32, u32>)> = Vec::with_capacity(n);
+
+        let mut alias_dict: HashMap<String, u32> = HashMap::new();
+        let mut alias_df: Vec<u32> = Vec::new();
+        let mut alias_pos_pool: Vec<DensePos> = Vec::new();
+        let mut alias_doc_pos_terms: Vec<Vec<(u32, u32, u32)>> = if use_alias {
+            vec![Vec::new(); n]
+        } else {
+            Vec::new()
+        };
+        let mut doc_alias_tfs: Vec<(HashMap<u32, u32>, HashMap<u32, u32>)> = Vec::new();
+
+        let mut morph_dict: HashMap<String, u32> = HashMap::new();
+        let mut morph_df: Vec<u32> = Vec::new();
+        let mut morph_pos_pool: Vec<DensePos> = Vec::new();
+        let mut morph_doc_pos_terms: Vec<Vec<(u32, u32, u32)>> = if use_morph {
+            vec![Vec::new(); n]
+        } else {
+            Vec::new()
+        };
+        let mut doc_morph_tfs: Vec<(HashMap<u32, u32>, HashMap<u32, u32>)> = Vec::new();
+
+        let mut stem_dict: HashMap<String, u32> = HashMap::new();
+        let mut stem_df: Vec<u32> = Vec::new();
+        let mut stem_pos_pool: Vec<DensePos> = Vec::new();
+        let mut stem_doc_pos_terms: Vec<Vec<(u32, u32, u32)>> = if use_stem {
+            vec![Vec::new(); n]
+        } else {
+            Vec::new()
+        };
+        let mut doc_stem_tfs: Vec<(HashMap<u32, u32>, HashMap<u32, u32>)> = Vec::new();
+
+        let mut compound_dict: HashMap<String, u32> = HashMap::new();
+        let mut compound_df: Vec<u32> = Vec::new();
+        let mut compound_pos_pool: Vec<DensePos> = Vec::new();
+        let mut compound_doc_pos_terms: Vec<Vec<(u32, u32, u32)>> = if use_compound {
+            vec![Vec::new(); n]
+        } else {
+            Vec::new()
+        };
+        let mut doc_compound_tfs: Vec<(HashMap<u32, u32>, HashMap<u32, u32>)> = Vec::new();
+        let mut field_spans: Vec<TokSpan> = Vec::new();
+
+        let mut helper_docs: Vec<Vec<DenseHelper>> = Vec::with_capacity(n);
+        let mut rev_map: HashMap<String, u32> = HashMap::new();
+        let mut temporal_docs: Vec<DenseTemporal> = Vec::with_capacity(n);
+        let mut text_stale_marker: Vec<bool> = Vec::with_capacity(n);
+
+        let intern = |dict: &mut HashMap<String, u32>, df: &mut Vec<u32>, term: &str| -> u32 {
+            if let Some(&id) = dict.get(term) {
+                id
+            } else {
+                let id = df.len() as u32;
+                dict.insert(term.to_string(), id);
+                df.push(0);
+                id
+            }
+        };
+
+        for (di, p) in docs.iter().enumerate() {
+            external_ids.push(p.id);
+            doc_text_bytes.push(p.text.len());
+            doc_att_bytes.push(p.attachment_bytes);
+            doc_is_stale.push(p.is_stale_revision);
+
+            let ftexts: [&str; 2] = if multi_field {
+                [&p.title, &p.text]
+            } else {
+                ["", &p.text]
+            };
+            let mut tf0 = HashMap::new();
+            let mut tf1 = HashMap::new();
+            let mut lpos: HashMap<u32, Vec<DensePos>> = HashMap::new();
+
+            let mut atf0 = HashMap::new();
+            let mut atf1 = HashMap::new();
+            let mut apos: HashMap<u32, Vec<DensePos>> = HashMap::new();
+
+            let mut mtf0 = HashMap::new();
+            let mut mtf1 = HashMap::new();
+            let mut mpos: HashMap<u32, Vec<DensePos>> = HashMap::new();
+
+            let mut stf0: HashMap<u32, u32> = HashMap::new();
+            let mut stf1: HashMap<u32, u32> = HashMap::new();
+            let mut spos: HashMap<u32, Vec<DensePos>> = HashMap::new();
+
+            let mut ctf0: HashMap<u32, u32> = HashMap::new();
+            let mut ctf1: HashMap<u32, u32> = HashMap::new();
+            let mut cpos: HashMap<u32, Vec<DensePos>> = HashMap::new();
+
+            let mut h_occs = Vec::new();
+            let mut lens = [0_u32; 2];
+
+            for (fi, &ft) in ftexts.iter().enumerate() {
+                if fi == 0 && !multi_field {
+                    continue;
+                }
+                let toks = tokenize_qps_exact(ft);
+                lens[fi] = toks.len() as u32;
+                if fi == 0 {
+                    tot0 += toks.len() as u64;
+                } else {
+                    tot1 += toks.len() as u64;
+                }
+                if use_stem || use_compound {
+                    field_spans.clear();
+                    scan_token_spans(ft, |s| field_spans.push(s));
+                    debug_assert_eq!(field_spans.len(), toks.len());
+                }
+                for (ti, o) in toks.into_iter().enumerate() {
+                    if use_stem && field_spans.get(ti).is_some_and(|s| !s.protected) {
+                        let mut buf = [0_u8; STEM_BUF];
+                        if let Some(key) = stem_ascii_inflection(&o.token, &mut buf) {
+                            let sid = intern(&mut stem_dict, &mut stem_df, key);
+                            let smap = if fi == 0 { &mut stf0 } else { &mut stf1 };
+                            *smap.entry(sid).or_insert(0) += 1;
+                            spos.entry(sid).or_default().push(DensePos {
+                                field: fi as u16,
+                                pos: o.position,
+                                seg: o.segment as u16,
+                            });
+                        }
+                    }
+                    let tid = intern(&mut lit_dict, &mut lit_df, &o.token);
+                    let tmap = if fi == 0 { &mut tf0 } else { &mut tf1 };
+                    *tmap.entry(tid).or_insert(0) += 1;
+                    lpos.entry(tid).or_default().push(DensePos {
+                        field: fi as u16,
+                        pos: o.position,
+                        seg: o.segment as u16,
+                    });
+                    if use_helpers {
+                        let hk = match o.token.as_str() {
+                            "is" | "was" | "are" | "were" | "be" | "been" => {
+                                Some(HelperKind::AuxCopula)
+                            }
+                            "by" => Some(HelperKind::ByPrep),
+                            _ => None,
+                        };
+                        if let Some(kind) = hk {
+                            h_occs.push(DenseHelper {
+                                field: fi as u16,
+                                pos: o.position,
+                                seg: o.segment as u16,
+                                kind,
+                            });
+                        }
+                    }
+                    if use_morph {
+                        if let Some(st) = morph_canonical_stem(&o.token) {
+                            let mid = intern(&mut morph_dict, &mut morph_df, &st);
+                            let mmap = if fi == 0 { &mut mtf0 } else { &mut mtf1 };
+                            *mmap.entry(mid).or_insert(0) += 1;
+                            mpos.entry(mid).or_default().push(DensePos {
+                                field: fi as u16,
+                                pos: o.position,
+                                seg: o.segment as u16,
+                            });
+                        }
+                    }
+                }
+                if use_compound {
+                    let spans_ref = &field_spans;
+                    let mut emitted: Vec<(String, u32, u16)> = Vec::new();
+                    scan_compound_spans(ft, |c: CompoundSpan| {
+                        let first = spans_ref.partition_point(|s| s.start < c.start);
+                        let Some(tok) = spans_ref.get(first) else {
+                            return;
+                        };
+                        let span = &ft[c.start..c.end];
+                        let mut kb = [0_u8; COMPOUND_KEY_BUF];
+                        if let Some(k) = compound_surface_key(span, &mut kb) {
+                            emitted.push((k.to_owned(), first as u32, tok.segment as u16));
+                        }
+                        if let Some(k) = compound_identity_key(span, &mut kb) {
+                            emitted.push((k.to_owned(), first as u32, tok.segment as u16));
+                        }
+                    });
+                    for (key, pos, seg) in emitted {
+                        let cid = intern(&mut compound_dict, &mut compound_df, &key);
+                        let cmap = if fi == 0 { &mut ctf0 } else { &mut ctf1 };
+                        *cmap.entry(cid).or_insert(0) += 1;
+                        cpos.entry(cid).or_default().push(DensePos {
+                            field: fi as u16,
+                            pos,
+                            seg,
+                        });
+                    }
+                }
+                if use_alias {
+                    for (sig, _parts, approx_pos) in extract_compound_canonical_aliases(ft) {
+                        let aid = intern(&mut alias_dict, &mut alias_df, &sig);
+                        let amap = if fi == 0 { &mut atf0 } else { &mut atf1 };
+                        *amap.entry(aid).or_insert(0) += 1;
+                        apos.entry(aid).or_default().push(DensePos {
+                            field: fi as u16,
+                            pos: approx_pos as u32,
+                            seg: 0,
+                        });
+                    }
+                }
+            }
+
+            // Preserve exact passage_tokens_count semantics even if !multi_field
+            let title_tok_len = if multi_field {
+                lens[0] as usize
+            } else {
+                tokenize_qps_exact(&p.title).len()
+            };
+            doc_tok_counts.push(title_tok_len + lens[1] as usize);
+
+            for &tid in lpos.keys() {
+                lit_df[tid as usize] += 1;
+            }
+            let mut lentries: Vec<(u32, Vec<DensePos>)> = lpos.into_iter().collect();
+            lentries.sort_unstable_by_key(|x| x.0);
+            for (tid, vecp) in lentries {
+                let st = lit_pos_pool.len() as u32;
+                let ln = vecp.len() as u32;
+                lit_pos_pool.extend(vecp);
+                lit_doc_pos_terms[di].push((tid, st, ln));
+            }
+
+            if use_alias {
+                for &aid in apos.keys() {
+                    alias_df[aid as usize] += 1;
+                }
+                let mut aentries: Vec<(u32, Vec<DensePos>)> = apos.into_iter().collect();
+                aentries.sort_unstable_by_key(|x| x.0);
+                for (aid, vecp) in aentries {
+                    let st = alias_pos_pool.len() as u32;
+                    let ln = vecp.len() as u32;
+                    alias_pos_pool.extend(vecp);
+                    alias_doc_pos_terms[di].push((aid, st, ln));
+                }
+                doc_alias_tfs.push((atf0, atf1));
+            }
+            if use_morph {
+                for &mid in mpos.keys() {
+                    morph_df[mid as usize] += 1;
+                }
+                let mut mentries: Vec<(u32, Vec<DensePos>)> = mpos.into_iter().collect();
+                mentries.sort_unstable_by_key(|x| x.0);
+                for (mid, vecp) in mentries {
+                    let st = morph_pos_pool.len() as u32;
+                    let ln = vecp.len() as u32;
+                    morph_pos_pool.extend(vecp);
+                    morph_doc_pos_terms[di].push((mid, st, ln));
+                }
+                doc_morph_tfs.push((mtf0, mtf1));
+            }
+            if use_stem {
+                for &sid in spos.keys() {
+                    stem_df[sid as usize] += 1;
+                }
+                let mut sentries: Vec<(u32, Vec<DensePos>)> = spos.into_iter().collect();
+                sentries.sort_unstable_by_key(|x| x.0);
+                for (sid, vecp) in sentries {
+                    let st = stem_pos_pool.len() as u32;
+                    let ln = vecp.len() as u32;
+                    stem_pos_pool.extend(vecp);
+                    stem_doc_pos_terms[di].push((sid, st, ln));
+                }
+                doc_stem_tfs.push((stf0, stf1));
+            }
+            if use_compound {
+                for &cid in cpos.keys() {
+                    compound_df[cid as usize] += 1;
+                }
+                let mut centries: Vec<(u32, Vec<DensePos>)> = cpos.into_iter().collect();
+                centries.sort_unstable_by_key(|x| x.0);
+                for (cid, mut vecp) in centries {
+                    vecp.sort_unstable_by_key(|p| (p.field, p.pos));
+                    let st = compound_pos_pool.len() as u32;
+                    let ln = vecp.len() as u32;
+                    compound_pos_pool.extend(vecp);
+                    compound_doc_pos_terms[di].push((cid, st, ln));
+                }
+                doc_compound_tfs.push((ctf0, ctf1));
+            }
+
+            field_lens.push(lens);
+            doc_lit_tfs.push((tf0, tf1));
+            helper_docs.push(h_occs);
+
+            let low_title = p.title.to_lowercase();
+            let seg0_prefix: String = p
+                .text
+                .split(['.', '\n'])
+                .next()
+                .unwrap_or("")
+                .to_lowercase();
+            let is_txt_stale = ["superseded", "deprecated", "obsolete", "retired"]
+                .iter()
+                .any(|cue| low_title.starts_with(cue) || seg0_prefix.contains(&format!("{cue} ")));
+            text_stale_marker.push(is_txt_stale);
+
+            let rg_id = p.revision_group.as_ref().map(|rg| {
+                let next_id = rev_map.len() as u32;
+                *rev_map.entry(rg.clone()).or_insert(next_id)
+            });
+            temporal_docs.push(DenseTemporal {
+                valid_from: p.validity_from_ms,
+                valid_to: p.validity_to_ms,
+                rev_group_id: rg_id,
+            });
+        }
+
+        let denom = n.max(1) as f32;
+        let avg0 = (tot0 as f32 / denom).max(1.0);
+        let avg1 = (tot1 as f32 / denom).max(1.0);
+        let mean_doc_tokens = (doc_tok_counts.iter().sum::<usize>() as f32 / denom).max(1.0);
+
+        let build_postings = |n_terms: usize,
+                              doc_tfs: &[(HashMap<u32, u32>, HashMap<u32, u32>)],
+                              dfs: &[u32]|
+         -> Vec<Vec<DensePosting>> {
+            let mut out = vec![Vec::new(); n_terms];
+            for (di, (t0, t1)) in doc_tfs.iter().enumerate() {
+                let n0 = (1.0 - cfg.length_b + cfg.length_b * (field_lens[di][0] as f32) / avg0)
+                    .max(0.01);
+                let n1 = (1.0 - cfg.length_b + cfg.length_b * (field_lens[di][1] as f32) / avg1)
+                    .max(0.01);
+                let damp = if cfg.doc_total_len_damp_alpha > 0.0 {
+                    (mean_doc_tokens / (doc_tok_counts[di].max(1) as f32))
+                        .min(1.0)
+                        .powf(cfg.doc_total_len_damp_alpha)
+                } else {
+                    1.0
+                };
+                let mut combined: HashMap<u32, f32> = HashMap::new();
+                if multi_field {
+                    for (&t, &c) in t0 {
+                        *combined.entry(t).or_insert(0.0) += cfg.title_weight * (c as f32) / n0;
+                    }
+                }
+                for (&t, &c) in t1 {
+                    *combined.entry(t).or_insert(0.0) += cfg.body_weight * (c as f32) / n1;
+                }
+                for (tid, wtf) in combined {
+                    let df = dfs[tid as usize] as f32;
+                    let nf = n as f32;
+                    let idf = (1.0 + (nf - df + 0.5) / (df + 0.5)).ln();
+                    let imp = idf * (cfg.k1 + 1.0) * wtf / (cfg.k1 + wtf) * damp;
+                    out[tid as usize].push(DensePosting {
+                        doc: di as u32,
+                        impact: imp,
+                    });
+                }
+            }
+            out
+        };
+
+        let lit_postings = build_postings(lit_df.len(), &doc_lit_tfs, &lit_df);
+        let alias_postings = if use_alias {
+            build_postings(alias_df.len(), &doc_alias_tfs, &alias_df)
+        } else {
+            Vec::new()
+        };
+        let morph_postings = if use_morph {
+            build_postings(morph_df.len(), &doc_morph_tfs, &morph_df)
+        } else {
+            Vec::new()
+        };
+        let stem_postings = if use_stem {
+            build_postings(stem_df.len(), &doc_stem_tfs, &stem_df)
+        } else {
+            Vec::new()
+        };
+        let compound_postings = if use_compound {
+            build_postings(compound_df.len(), &doc_compound_tfs, &compound_df)
+        } else {
+            Vec::new()
+        };
+        let channel_bytes = |dict: &HashMap<String, u32>,
+                             postings: &[Vec<DensePosting>],
+                             pool: &[DensePos],
+                             terms: &[Vec<(u32, u32, u32)>]|
+         -> usize {
+            dict.keys().map(|k| k.len() + 24).sum::<usize>()
+                + postings.iter().map(Vec::len).sum::<usize>() * std::mem::size_of::<DensePosting>()
+                + pool.len() * std::mem::size_of::<DensePos>()
+                + terms.iter().map(|v| v.len() * 12).sum::<usize>()
+        };
+        let stem_index_bytes = if use_stem {
+            channel_bytes(
+                &stem_dict,
+                &stem_postings,
+                &stem_pos_pool,
+                &stem_doc_pos_terms,
+            )
+        } else {
+            0
+        };
+        let compound_index_bytes = if use_compound {
+            channel_bytes(
+                &compound_dict,
+                &compound_postings,
+                &compound_pos_pool,
+                &compound_doc_pos_terms,
+            )
+        } else {
+            0
+        };
+
+        let lit_terms_b: usize = lit_dict.keys().map(|k| k.len() + 24).sum();
+        let lit_rows: usize = lit_postings.iter().map(Vec::len).sum();
+        let base_index_bytes = lit_terms_b
+            + n * 32
+            + lit_rows * std::mem::size_of::<DensePosting>()
+            + lit_pos_pool.len() * std::mem::size_of::<DensePos>()
+            + lit_doc_pos_terms
+                .iter()
+                .map(|v| v.len() * 12)
+                .sum::<usize>();
+
+        let alias_index_bytes = if use_alias {
+            let terms_b: usize = alias_dict.keys().map(|k| k.len() + 24).sum();
+            let rows: usize = alias_postings.iter().map(Vec::len).sum();
+            terms_b
+                + rows * std::mem::size_of::<DensePosting>()
+                + alias_pos_pool.len() * std::mem::size_of::<DensePos>()
+                + alias_doc_pos_terms
+                    .iter()
+                    .map(|v| v.len() * 12)
+                    .sum::<usize>()
+        } else {
+            0
+        };
+        let morph_index_bytes = if use_morph {
+            let terms_b: usize = morph_dict.keys().map(|k| k.len() + 24).sum();
+            let rows: usize = morph_postings.iter().map(Vec::len).sum();
+            terms_b
+                + rows * std::mem::size_of::<DensePosting>()
+                + morph_pos_pool.len() * std::mem::size_of::<DensePos>()
+                + morph_doc_pos_terms
+                    .iter()
+                    .map(|v| v.len() * 12)
+                    .sum::<usize>()
+        } else {
+            0
+        };
+        let helper_index_bytes = if use_helpers {
+            helper_docs
+                .iter()
+                .map(|v| v.len() * std::mem::size_of::<DenseHelper>() + 24)
+                .sum()
+        } else {
+            0
+        };
+        let temporal_meta_bytes = if cfg.m06_meta_mode != TemporalMode::Disabled {
+            n * std::mem::size_of::<DenseTemporal>()
+                + rev_map.keys().map(|k| k.len() + 16).sum::<usize>()
+        } else {
+            0
+        };
+        let total_index_bytes = base_index_bytes
+            + alias_index_bytes
+            + morph_index_bytes
+            + helper_index_bytes
+            + temporal_meta_bytes
+            + stem_index_bytes
+            + compound_index_bytes;
+
+        Self {
+            cfg,
+            external_ids,
+            doc_text_bytes,
+            doc_tok_counts,
+            doc_att_bytes,
+            doc_is_stale,
+            lit_dict,
+            lit_df,
+            lit_postings,
+            lit_doc_pos_terms,
+            lit_pos_pool,
+            alias_dict,
+            alias_postings,
+            alias_doc_pos_terms,
+            alias_pos_pool,
+            morph_dict,
+            morph_postings,
+            morph_doc_pos_terms,
+            morph_pos_pool,
+            helper_docs,
+            temporal_docs,
+            n_rev_groups: rev_map.len(),
+            text_stale_marker,
+            footprint: DenseFootprint {
+                base_index_bytes,
+                alias_index_bytes,
+                morph_index_bytes,
+                helper_index_bytes,
+                temporal_meta_bytes,
+                stem_index_bytes,
+                compound_index_bytes,
+                entropy_index_bytes: 0,
+                total_index_bytes,
+            },
+            acq,
+            v3: None,
+            entropy: None,
+            stem_dict,
+            stem_postings,
+            stem_doc_pos_terms,
+            stem_pos_pool,
+            compound_dict,
+            compound_postings,
+            compound_doc_pos_terms,
+            compound_pos_pool,
+        }
+    }
+
+    pub fn acq_config(&self) -> Option<&AcqV01Config> {
+        self.acq.as_ref()
+    }
+
+    /// Builds a GEN-V3-MATH research arm over the GEN-ACQ v02 index channels.
+    pub fn build_with_v3(
+        passages: &[PassageRecord],
+        multi_field: bool,
+        cfg: VariantConfig,
+        v3: V3Config,
+    ) -> Self {
+        let mut index = Self::build_with_acq(passages, multi_field, cfg, Some(v3.acq));
+        index.v3 = Some(v3);
+        if v3.entropy.is_some() {
+            let e = index.compute_entropy_index();
+            index.footprint.entropy_index_bytes = e.scoring_bytes;
+            index.footprint.total_index_bytes += e.scoring_bytes;
+            index.entropy = Some(e);
+        }
+        index
+    }
+
+    pub fn v3_config(&self) -> Option<&V3Config> {
+        self.v3.as_ref()
+    }
+
+    /// Smallest `df(e*_g)/N` over the matched groups of `di` (the v02 existential rarity term).
+    fn min_df_ratio(&self, scratch: &DenseScratch, di: usize, group_count: usize) -> f32 {
+        let n = self.external_ids.len().max(1) as f32;
+        let base = di * MAX_GROUPS;
+        let mut min_df = usize::MAX;
+        for g in 0..group_count {
+            let kind = scratch.winners_kind[base + g];
+            if !matches!(kind, WinnerKind::None) {
+                min_df = min_df.min(self.winner_df(kind));
+            }
+        }
+        if min_df == usize::MAX {
+            f32::INFINITY
+        } else {
+            min_df as f32 / n
+        }
+    }
+
+    /// Query-dependent bound `B(q) = (k1 + 1) * sum_{g in V} max_{e in E_g} q_e IDF(e)` for the
+    /// max-pooled BM25F accumulation. Each posting impact is
+    /// `IDF(e) * (k1+1) * wtf/(k1+wtf) * damp` with `wtf/(k1+wtf) < 1` and `damp <= 1`
+    /// (`build_postings`), so a group's winner `max_e q_e impact(e,d) < q_e IDF(e) (k1+1)`.
+    /// Additive (fragment) expansions are bounded by their sum.
+    fn lexical_bound(&self, g_items: &[GroupItems; MAX_GROUPS], group_count: usize) -> f64 {
+        let nf = self.external_ids.len() as f32;
+        let mut total = 0.0_f64;
+        for it in &g_items[..group_count] {
+            let mut best = 0.0_f64;
+            let mut additive = 0.0_f64;
+            for k in 0..it.cnt {
+                let df = self.winner_df(it.kinds[k]) as f32;
+                if df <= 0.0 {
+                    continue;
+                }
+                let idf = (1.0 + (nf - df + 0.5) / (df + 0.5)).ln();
+                let v = f64::from(it.quals[k]) * f64::from(idf);
+                if it.additive & (1 << k) != 0 {
+                    additive += v;
+                } else {
+                    best = best.max(v);
+                }
+            }
+            // A slot holds either the fragment sum or a max-pooled key, never both.
+            total += best.max(additive);
+        }
+        total * f64::from(self.cfg.k1 + 1.0)
+    }
+
+    #[inline]
+    fn winner_df(&self, kind: WinnerKind) -> usize {
+        match kind {
+            WinnerKind::Lit(id) | WinnerKind::Frag(id) => self.lit_postings[id as usize].len(),
+            WinnerKind::Alias(id) => self.alias_postings[id as usize].len(),
+            WinnerKind::Morph(id) => self.morph_postings[id as usize].len(),
+            WinnerKind::Stem(id) => self.stem_postings[id as usize].len(),
+            WinnerKind::Compound(id) => self.compound_postings[id as usize].len(),
+            WinnerKind::None => 0,
+        }
+    }
+
+    #[inline]
+    fn postings_for(&self, kind: WinnerKind) -> &[DensePosting] {
+        match kind {
+            WinnerKind::Lit(id) | WinnerKind::Frag(id) => &self.lit_postings[id as usize],
+            WinnerKind::Alias(id) => &self.alias_postings[id as usize],
+            WinnerKind::Morph(id) => &self.morph_postings[id as usize],
+            WinnerKind::Stem(id) => &self.stem_postings[id as usize],
+            WinnerKind::Compound(id) => &self.compound_postings[id as usize],
+            WinnerKind::None => &[],
+        }
+    }
+
+    /// GEN-ACQ query-group construction. Regular tokens form one group each (literal, the
+    /// frozen M04.1 alias, and the M04.2b inflection key when the raw source span is not a
+    /// protected identifier). With M04.1b, each contiguous compound span forms ONE concept
+    /// group replacing its fragment groups: additive fragment evidence capped at
+    /// `fragment_quality`, then the surface and identity keys by max pooling.
+    #[allow(clippy::too_many_arguments)]
+    fn build_acq_groups<S: TelemetrySink>(
+        &self,
+        acq: &AcqV01Config,
+        query_text: &str,
+        raw_toks: &[crate::pack_eval::TokenOcc],
+        aliases: &[(String, Vec<String>, usize)],
+        g_items: &mut [GroupItems; MAX_GROUPS],
+        g_rarities: &mut [f32; MAX_GROUPS],
+        scratch: &mut DenseScratch,
+    ) -> usize {
+        let n_docs = self.external_ids.len() as f32;
+        let mut spans = [TokSpan::default(); MAX_GROUPS];
+        let mut n_spans = 0_usize;
+        scan_token_spans(query_text, |s| {
+            if n_spans < MAX_GROUPS {
+                spans[n_spans] = s;
+            }
+            n_spans += 1;
+        });
+        debug_assert_eq!(n_spans, raw_toks.len());
+        let n_tok = raw_toks.len().min(n_spans);
+
+        // Compound spans mapped to token ranges [t0, t1).
+        let mut comp: [(usize, usize, usize, usize, usize); MAX_GROUPS] =
+            [(0, 0, 0, 0, 0); MAX_GROUPS];
+        let mut n_comp = 0_usize;
+        if acq.compound.is_some() {
+            scan_compound_spans(query_text, |c| {
+                if n_comp >= MAX_GROUPS {
+                    return;
+                }
+                let t0 = spans[..n_tok].partition_point(|s| s.start < c.start);
+                let t1 = spans[..n_tok].partition_point(|s| s.start < c.end);
+                if t0 < t1 && spans[t0].start == c.start && spans[t1 - 1].end == c.end {
+                    comp[n_comp] = (t0, t1, c.start, c.end, c.segments);
+                    n_comp += 1;
+                }
+            });
+        }
+
+        let mut gi = 0_usize;
+        let mut t = 0_usize;
+        let mut ci = 0_usize;
+        while t < n_tok {
+            let items = &mut g_items[gi];
+            *items = GroupItems::EMPTY;
+            if ci < n_comp && comp[ci].0 == t {
+                let (_, t1, cs, ce, segments) = comp[ci];
+                let cc = acq.compound.expect("compound spans imply M04.1b");
+                let span = &query_text[cs..ce];
+                let frag_q = cc.fragment_quality / segments.max(1) as f32;
+                let mut seen = [u32::MAX; MAX_EXPANSIONS];
+                let mut n_seen = 0_usize;
+                for_each_compound_segment(span, |seg| {
+                    if !cc.fragment_credit {
+                        return;
+                    }
+                    if let Some(&tid) = self.lit_dict.get(seg) {
+                        if cc.dedupe_fragments {
+                            if seen[..n_seen].contains(&tid) {
+                                return;
+                            }
+                            if n_seen < MAX_EXPANSIONS {
+                                seen[n_seen] = tid;
+                                n_seen += 1;
+                            }
+                        }
+                        items.push(WinnerKind::Frag(tid), frag_q, true);
+                    }
+                });
+                if cc.retain_m041_alias {
+                    if let Some(aq) = self.cfg.m04_compound_alias_quality {
+                        if let Some((sig, _, _)) = aliases.iter().find(|x| x.2 == t) {
+                            if let Some(&aid) = self.alias_dict.get(sig) {
+                                activity_triggered::<S>(scratch, MechanismId::M04_1Alias, 1);
+                                items.push(WinnerKind::Alias(aid), aq, false);
+                            }
+                        }
+                    }
+                }
+                let mut kb = [0_u8; COMPOUND_KEY_BUF];
+                if let Some(k) = compound_surface_key(span, &mut kb) {
+                    if let Some(&cid) = self.compound_dict.get(k) {
+                        items.push(WinnerKind::Compound(cid), cc.surface_quality, false);
+                    }
+                }
+                if let Some(k) = compound_identity_key(span, &mut kb) {
+                    if let Some(&cid) = self.compound_dict.get(k) {
+                        items.push(WinnerKind::Compound(cid), cc.identity_quality, false);
+                    }
+                }
+                let df = self
+                    .lit_dict
+                    .get(&raw_toks[t].token)
+                    .map_or(0.0, |&tid| self.lit_df[tid as usize] as f32);
+                g_rarities[gi] = idf(n_docs, df);
+                scratch.acq_counters.compound_groups += 1;
+                t = t1;
+                ci += 1;
+            } else {
+                let tok = &raw_toks[t];
+                let df = if let Some(&tid) = self.lit_dict.get(&tok.token) {
+                    items.push(WinnerKind::Lit(tid), 1.0, false);
+                    self.lit_df[tid as usize] as f32
+                } else {
+                    0.0_f32
+                };
+                g_rarities[gi] = idf(n_docs, df);
+                if let Some(aq) = self.cfg.m04_compound_alias_quality {
+                    if let Some((sig, _, _)) = aliases.iter().find(|x| x.2 == t) {
+                        if let Some(&aid) = self.alias_dict.get(sig) {
+                            activity_triggered::<S>(scratch, MechanismId::M04_1Alias, 1);
+                            items.push(WinnerKind::Alias(aid), aq, false);
+                        }
+                    }
+                }
+                if let Some(mq) = self.cfg.m04_morph_quality {
+                    if let Some(st) = morph_canonical_stem(&tok.token) {
+                        if let Some(&mid) = self.morph_dict.get(&st) {
+                            activity_triggered::<S>(scratch, MechanismId::M04_2Morph, 1);
+                            items.push(WinnerKind::Morph(mid), mq, false);
+                        }
+                    }
+                }
+                if let Some(sc) = acq.stem {
+                    if !spans[t].protected {
+                        let mut buf = [0_u8; STEM_BUF];
+                        if let Some(key) = stem_ascii_inflection(&tok.token, &mut buf) {
+                            if let Some(&sid) = self.stem_dict.get(key) {
+                                items.push(WinnerKind::Stem(sid), sc.quality, false);
+                            }
+                        }
+                    }
+                }
+                t += 1;
+            }
+            gi += 1;
+        }
+        gi
+    }
+
+    /// `M07.1a` coverage weights (`r_norm` per group) for the selected OOV policy, and the
+    /// unmet-demand fraction `U_OOV` measured at the `ln(1+2N)` OOV weight.
+    fn acq_group_weights(
+        &self,
+        acq: &AcqV01Config,
+        policy: Option<OovPolicy>,
+        g_items: &[GroupItems; MAX_GROUPS],
+        group_count: usize,
+        out: &mut [f32; MAX_GROUPS],
+    ) -> (u32, f32) {
+        let n_docs = self.external_ids.len() as f32;
+        let w_oov_max = idf_oov_max(n_docs);
+        let frag_full = acq.compound.map_or(1.0, |c| c.fragment_quality);
+        let mut vis_sum = 0.0_f32;
+        let mut vis_n = 0_u32;
+        let mut oov_n = 0_u32;
+        let mut raw = [0.0_f32; MAX_GROUPS];
+        let mut is_oov = [false; MAX_GROUPS];
+        for gi in 0..group_count {
+            let it = &g_items[gi];
+            let mut w = 0.0_f32;
+            for k in 0..it.cnt {
+                let q = if it.additive & (1 << k) != 0 {
+                    frag_full
+                } else {
+                    it.quals[k]
+                };
+                let df = self.winner_df(it.kinds[k]) as f32;
+                if df > 0.0 {
+                    w = w.max(q * idf(n_docs, df));
+                }
+            }
+            if it.cnt == 0 {
+                is_oov[gi] = true;
+                oov_n += 1;
+            } else {
+                raw[gi] = w;
+                vis_sum += w;
+                vis_n += 1;
+            }
+        }
+        let unmet = {
+            let oov_mass = oov_n as f32 * w_oov_max;
+            let denom = vis_sum + oov_mass;
+            if denom > 0.0 {
+                oov_mass / denom
+            } else {
+                0.0
+            }
+        };
+        if let Some(policy) = policy {
+            let w_oov = match policy {
+                OovPolicy::MaxOov => w_oov_max,
+                OovPolicy::CappedOov => {
+                    if vis_n > 0 {
+                        w_oov_max.min(vis_sum / vis_n as f32)
+                    } else {
+                        w_oov_max
+                    }
+                }
+                OovPolicy::VisibleOnly => 0.0,
+            };
+            for gi in 0..group_count {
+                if is_oov[gi] {
+                    raw[gi] = w_oov;
+                }
+            }
+            let total: f32 = raw[..group_count].iter().sum::<f32>().max(1e-6);
+            for gi in 0..group_count {
+                out[gi] = raw[gi] / total;
+            }
+        }
+        (oov_n, unmet)
+    }
+
+    /// `M07.1b`: admit up to `slots` below-floor touched documents whose matched evidence
+    /// contains at least one rare group (existential condition:
+    /// `min_{g: hit(g,d)} df(e*_g)/N <= theta_df`). Candidates keep their natural pre-coherence
+    /// acquisition score `L * C^p`; tier separation is carried by the explicit rank key, not by
+    /// score rescaling. Appends Tier-2 entries after the (already sorted) Tier-1 entries.
+    fn tier2_backfill(
+        &self,
+        scratch: &mut DenseScratch,
+        group_count: usize,
+        theta_df: f32,
+        min_visible_coverage: Option<f32>,
+        slots: usize,
+    ) {
+        let n = self.external_ids.len().max(1) as f32;
+        let floor = self.cfg.coverage_floor;
+        let start = scratch.pool_cands.len();
+        let mut suppressed = 0_u32;
+        let mut quality_suppressed = 0_u32;
+        for ti in 0..scratch.touched.len() {
+            let doc = scratch.touched[ti];
+            let di = doc as usize;
+            let cov = scratch.cov_weight[di].min(1.0);
+            if !(cov > 0.0 && cov < floor) {
+                continue;
+            }
+            let base = di * MAX_GROUPS;
+            let mut min_df = usize::MAX;
+            for g in 0..group_count {
+                let kind = scratch.winners_kind[base + g];
+                if !matches!(kind, WinnerKind::None) {
+                    min_df = min_df.min(self.winner_df(kind));
+                }
+            }
+            if min_df == usize::MAX || (min_df as f32) / n > theta_df {
+                suppressed += 1;
+                continue;
+            }
+            if min_visible_coverage.is_some_and(|m| scratch.cov_visible[di].min(1.0) < m) {
+                quality_suppressed += 1;
+                continue;
+            }
+            let cf = if (self.cfg.coverage_exponent - 2.0).abs() < 1e-6 {
+                cov * cov
+            } else {
+                cov.powf(self.cfg.coverage_exponent)
+            };
+            scratch.doc_tier[di] = 1;
+            scratch
+                .pool_cands
+                .push((scratch.lexical[di] * cf, doc, cov));
+        }
+        scratch.pool_cands[start..]
+            .sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+        scratch.pool_cands.truncate(start + slots);
+        scratch.acq_counters.backfill_df_suppressed = suppressed;
+        scratch.acq_counters.backfill_quality_suppressed = quality_suppressed;
+        scratch.acq_counters.tier2_backfilled = (scratch.pool_cands.len() - start) as u32;
+    }
+
+    /// GEN-V4-SCALE-S0 measurement-only posting integrity audit (reads only).
+    /// Per family: (family, lists, entries, lists with out-of-order doc ids, adjacent duplicate doc ids,
+    /// entries with doc id >= N, longest list).
+    pub fn s0_posting_integrity(&self) -> Vec<(&'static str, u64, u64, u64, u64, u64, u64)> {
+        let n = self.external_ids.len();
+        fn family(
+            name: &'static str,
+            lists: &[Vec<DensePosting>],
+            n: usize,
+        ) -> (&'static str, u64, u64, u64, u64, u64, u64) {
+            let (mut n_lists, mut entries, mut unsorted, mut dup, mut oor, mut maxlen) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
+            for l in lists {
+                n_lists += 1;
+                entries += l.len() as u64;
+                maxlen = maxlen.max(l.len() as u64);
+                let mut prev: Option<u32> = None;
+                let mut bad_order = false;
+                for p in l {
+                    if p.doc as usize >= n {
+                        oor += 1;
+                    }
+                    if let Some(pd) = prev {
+                        if p.doc < pd {
+                            bad_order = true;
+                        } else if p.doc == pd {
+                            dup += 1;
+                        }
+                    }
+                    prev = Some(p.doc);
+                }
+                unsorted += u64::from(bad_order);
+            }
+            (name, n_lists, entries, unsorted, dup, oor, maxlen)
+        }
+        vec![
+            family("lit", &self.lit_postings, n),
+            family("alias", &self.alias_postings, n),
+            family("morph", &self.morph_postings, n),
+            family("stem", &self.stem_postings, n),
+            family("compound", &self.compound_postings, n),
+        ]
+    }
+
+    pub fn new_scratch(&self) -> DenseScratch {
+        let mut s = DenseScratch::with_capacity(self.external_ids.len(), self.n_rev_groups);
+        if self.entropy.is_some() {
+            s.ent_lex = vec![0.0; self.external_ids.len()];
+        }
+        s
+    }
+
+    pub fn document_count(&self) -> usize {
+        self.external_ids.len()
+    }
+
+    pub fn config(&self) -> &VariantConfig {
+        &self.cfg
+    }
+
+    pub fn doc_meta_for_external(&self, external_id: u64) -> Option<(usize, usize, usize, bool)> {
+        let internal = self.external_ids.binary_search(&external_id).ok()?;
+        Some(self.doc_meta_tuple(internal as u32))
+    }
+
+    pub fn n_rev_groups(&self) -> usize {
+        self.n_rev_groups
+    }
+
+    fn parse_query_intent(&self, query: &str) -> (Option<i64>, bool, bool) {
+        let low = query.to_lowercase();
+        let mut explicit_as_of = None;
+        for w in low.split(|c: char| !c.is_alphanumeric() && c != '_') {
+            if let Some(num) = w.strip_prefix("as_of_") {
+                if let Ok(ts) = num.parse::<i64>() {
+                    explicit_as_of = Some(ts);
+                }
+            }
+        }
+        let m061_sd = [
+            "compare",
+            "diff",
+            "between",
+            "historical_diff",
+            "comparative_versions",
+        ]
+        .iter()
+        .any(|k| low.contains(k));
+        let m062_sd = m061_sd
+            || explicit_as_of.is_some()
+            || [
+                "revision_",
+                "version_",
+                "as_of",
+                "superseded",
+                "deprecated",
+                "obsolete",
+                "legacy",
+                "history",
+            ]
+            .iter()
+            .any(|k| low.contains(k));
+        (explicit_as_of, m061_sd, m062_sd)
+    }
+
+    /// Runs Dense retrieval/menu selection, populating `out_ids` (external IDs) and
+    /// `scratch.out_internal_docs` (internal doc indices) plus `scratch.doc_final_scores[d]`.
+    pub fn search_into(
+        &self,
+        query_text: &str,
+        top_k: usize,
+        scratch: &mut DenseScratch,
+        out_ids: &mut Vec<u64>,
+    ) -> Result<usize, &'static str> {
+        self.search_into_impl(
+            query_text,
+            top_k,
+            None,
+            true,
+            top_k,
+            scratch,
+            out_ids,
+            &mut TelemetryOff,
+        )
+    }
+
+    /// Acquisition/scoring stage. The candidate-pool policy is explicit and menu
+    /// selection is deferred until `select_menu_into` is called.
+    pub fn acquire_score_into<S: TelemetrySink>(
+        &self,
+        query_text: &str,
+        pool_policy: CandidatePoolPolicy,
+        scratch: &mut DenseScratch,
+        telemetry: &mut S,
+    ) -> Result<usize, &'static str> {
+        self.acquire_score_into_planned(query_text, pool_policy, 0, scratch, telemetry)
+    }
+
+    /// As `acquire_score_into`, also passing the planned menu depth. Frozen profiles ignore
+    /// the depth; GEN-ACQ `M07.1b` uses it for `K_target = min(pool_cap, max(depth, k_min))`.
+    pub fn acquire_score_into_planned<S: TelemetrySink>(
+        &self,
+        query_text: &str,
+        pool_policy: CandidatePoolPolicy,
+        menu_depth: usize,
+        scratch: &mut DenseScratch,
+        telemetry: &mut S,
+    ) -> Result<usize, &'static str> {
+        let (legacy_depth, explicit_limit) = match pool_policy {
+            CandidatePoolPolicy::LegacyForMenuDepth(depth) => (depth, None),
+            CandidatePoolPolicy::ExactLimit(limit) => (0, Some(limit)),
+            CandidatePoolPolicy::Exhaustive => (0, Some(self.external_ids.len())),
+        };
+        let mut no_menu = Vec::new();
+        self.search_into_impl(
+            query_text,
+            legacy_depth,
+            explicit_limit,
+            false,
+            menu_depth.max(legacy_depth),
+            scratch,
+            &mut no_menu,
+            telemetry,
+        )
+    }
+
+    /// Menu-selection stage over the scored candidate pool already in `scratch`.
+    pub fn select_menu_into<S: TelemetrySink>(
+        &self,
+        group_count: usize,
+        top_k: usize,
+        scratch: &mut DenseScratch,
+        out_ids: &mut Vec<u64>,
+        telemetry: &mut S,
+    ) {
+        out_ids.clear();
+        scratch.out_internal_docs.clear();
+        self.select_menu_from_scored(group_count, top_k, scratch, out_ids, telemetry);
+    }
+
+    fn search_into_impl<S: TelemetrySink>(
+        &self,
+        query_text: &str,
+        top_k: usize,
+        explicit_pool_limit: Option<usize>,
+        run_menu: bool,
+        menu_depth_hint: usize,
+        scratch: &mut DenseScratch,
+        out_ids: &mut Vec<u64>,
+        telemetry: &mut S,
+    ) -> Result<usize, &'static str> {
+        out_ids.clear();
+        scratch.out_internal_docs.clear();
+        let raw_toks = tokenize_qps_exact(query_text);
+        if raw_toks.is_empty() {
+            return Err("EmptyQuery");
+        }
+        if raw_toks.len() > MAX_GROUPS {
+            return Err("QueryTooLarge");
+        }
+        scratch
+            .mechanism_activity
+            .fill(MechanismActivity::default());
+        if self.cfg.m04_compound_alias_quality.is_some() {
+            activity_evaluated::<S>(scratch, MechanismId::M04_1Alias);
+        }
+        if self.cfg.m04_morph_quality.is_some() {
+            activity_evaluated::<S>(scratch, MechanismId::M04_2Morph);
+        }
+        if self.cfg.m05_passive_max_window.is_some() {
+            activity_evaluated::<S>(scratch, MechanismId::M05_2Passive);
+        }
+        if self.cfg.m06_meta_mode != TemporalMode::Disabled {
+            activity_evaluated::<S>(scratch, MechanismId::M06_1Validity);
+        }
+        if self.cfg.m06_text_stale_factor.is_some() {
+            activity_evaluated::<S>(scratch, MechanismId::M06_2StaleText);
+        }
+        let n_docs = self.external_ids.len() as f32;
+
+        let aliases = if self.cfg.m04_compound_alias_quality.is_some() {
+            extract_compound_canonical_aliases(query_text)
+        } else {
+            Vec::new()
+        };
+
+        let mut g_rarities = [0.0_f32; MAX_GROUPS];
+        let mut g_items: [GroupItems; MAX_GROUPS] = [GroupItems::EMPTY; MAX_GROUPS];
+        let acq = self.acq.as_ref();
+
+        let group_count = if let Some(acq) = acq {
+            scratch.acq_counters = AcqCounters::default();
+            self.build_acq_groups::<S>(
+                acq,
+                query_text,
+                &raw_toks,
+                &aliases,
+                &mut g_items,
+                &mut g_rarities,
+                scratch,
+            )
+        } else {
+            for (gi, tok) in raw_toks.iter().enumerate() {
+                let mut cnt = 0_usize;
+                let df = if let Some(&tid) = self.lit_dict.get(&tok.token) {
+                    g_items[gi].kinds[cnt] = WinnerKind::Lit(tid);
+                    g_items[gi].quals[cnt] = 1.0;
+                    cnt += 1;
+                    self.lit_df[tid as usize] as f32
+                } else {
+                    0.0_f32
+                };
+                g_rarities[gi] = (1.0 + (n_docs - df + 0.5) / (df + 0.5)).ln();
+                if let Some(aq) = self.cfg.m04_compound_alias_quality {
+                    if let Some((sig, _, _)) = aliases.iter().find(|x| x.2 == gi) {
+                        if let Some(&aid) = self.alias_dict.get(sig) {
+                            activity_triggered::<S>(scratch, MechanismId::M04_1Alias, 1);
+                            g_items[gi].kinds[cnt] = WinnerKind::Alias(aid);
+                            g_items[gi].quals[cnt] = aq;
+                            cnt += 1;
+                        }
+                    }
+                }
+                if let Some(mq) = self.cfg.m04_morph_quality {
+                    if let Some(st) = morph_canonical_stem(&tok.token) {
+                        if let Some(&mid) = self.morph_dict.get(&st) {
+                            activity_triggered::<S>(scratch, MechanismId::M04_2Morph, 1);
+                            g_items[gi].kinds[cnt] = WinnerKind::Morph(mid);
+                            g_items[gi].quals[cnt] = mq;
+                            cnt += 1;
+                        }
+                    }
+                }
+                g_items[gi].cnt = cnt;
+            }
+            raw_toks.len()
+        };
+
+        scratch.epoch = scratch.epoch.wrapping_add(1);
+        if scratch.epoch == 0 {
+            scratch.doc_stamp.fill(0);
+            scratch.epoch = 1;
+        }
+        let ep = scratch.epoch;
+        scratch.touched.clear();
+        let total_rarity: f32 = g_rarities[..group_count].iter().sum::<f32>().max(1e-6);
+
+        // Frozen per-group coverage weight (`OP-04`, optional historical M02.1 IDF blend).
+        let mut g_rnorm = [0.0_f32; MAX_GROUPS];
+        for gi in 0..group_count {
+            g_rnorm[gi] = if self.cfg.idf_blend > 0.0 {
+                (1.0 - self.cfg.idf_blend) / (group_count as f32)
+                    + self.cfg.idf_blend * (g_rarities[gi] / total_rarity)
+            } else {
+                1.0 / (group_count as f32)
+            };
+        }
+        // GEN-ACQ: `M07.1a` replaces the admission weight; the frozen weight is kept in
+        // `g_runi` only to count floor rescues.
+        let g_runi = g_rnorm;
+        let idf_cov = acq.and_then(|a| a.idf_coverage);
+        let literal_first = acq
+            .and_then(|a| a.stem)
+            .is_some_and(|s| s.policy == StemWinnerPolicy::LiteralFirst);
+        // Visible-IDF weights for the v02 backfill quality gate, independent of admission policy.
+        let mut g_rvis = [0.0_f32; MAX_GROUPS];
+        if let Some(acq) = acq {
+            let (oov, unmet) =
+                self.acq_group_weights(acq, idf_cov, &g_items, group_count, &mut g_rnorm);
+            scratch.acq_counters.oov_groups = oov;
+            scratch.acq_counters.unmet_oov_demand = unmet;
+            if acq.tier2.is_some_and(|t| t.min_visible_coverage.is_some()) {
+                self.acq_group_weights(
+                    acq,
+                    Some(OovPolicy::VisibleOnly),
+                    &g_items,
+                    group_count,
+                    &mut g_rvis,
+                );
+            }
+            if oov as usize == group_count {
+                // Zero visible groups: nothing is observable, so no coverage or evidence is
+                // manufactured; the pool stays empty.
+                scratch.acq_counters.zero_visible_query = 1;
+            }
+            if self.v3.is_some() {
+                let b = self.lexical_bound(&g_items, group_count);
+                scratch.v3_diag = V3DiagnosticSummary {
+                    visible_groups: group_count as u32 - oov,
+                    zero_visible: oov as usize == group_count,
+                    lexical_bound: b,
+                    score_bound: b
+                        * coherence_multiplier_bound(&self.cfg)
+                        * adjustment_multiplier_bound(&self.cfg),
+                    score_hat_min: f64::INFINITY,
+                    ..V3DiagnosticSummary::default()
+                };
+                scratch.v3_smax = scratch.v3_diag.score_bound;
+                scratch.v3_group_count = group_count;
+                scratch.v3_wg = [0.0; MAX_GROUPS];
+                scratch.v3_wg[..group_count].copy_from_slice(&g_rnorm[..group_count]);
+                if let Some(arm) = self.v3.and_then(|v| v.entropy) {
+                    scratch.ent_ratio_sum = 0.0;
+                    self.entropy_prepare_query(arm, &g_items, group_count, scratch);
+                }
+            }
+        }
+
+        for gi in 0..group_count {
+            let r_norm = g_rnorm[gi];
+            let r_uni = g_runi[gi];
+            let r_vis = g_rvis[gi];
+            let GroupItems {
+                kinds,
+                quals,
+                additive,
+                cnt,
+            } = g_items[gi];
+            if scratch.s0_on {
+                let mut work = 0u64;
+                for k in 0..cnt {
+                    work += self.postings_for(kinds[k]).len() as u64;
+                }
+                scratch.s0.groups += 1;
+                scratch.s0.expansion_hist[cnt.min(10)] += 1;
+                if cnt == 1 {
+                    scratch.s0.singleton_groups += 1;
+                    scratch.s0.singleton_posting_visits += work;
+                } else {
+                    scratch.s0.multi_groups += 1;
+                    scratch.s0.multi_posting_visits += work;
+                }
+                if additive != 0 {
+                    scratch.s0.additive_groups += 1;
+                }
+                let nonadditive = (0..cnt).filter(|&k| additive & (1 << k) == 0).count();
+                if cnt >= 2 && nonadditive >= 1 {
+                    scratch.s0.maxpool_groups += 1;
+                }
+            }
+            for k in 0..cnt {
+                let q = quals[k];
+                let is_additive = additive & (1 << k) != 0;
+                let plist: &[DensePosting] = self.postings_for(kinds[k]);
+                for p in plist {
+                    let di = p.doc as usize;
+                    if scratch.s0_on {
+                        scratch.s0.posting_visits += 1;
+                    }
+                    if scratch.doc_stamp[di] != ep {
+                        if scratch.s0_on {
+                            scratch.s0.touched_first += 1;
+                        }
+                        scratch.doc_stamp[di] = ep;
+                        scratch.touched.push(p.doc);
+                        scratch.lexical[di] = 0.0;
+                        scratch.cov_weight[di] = 0.0;
+                        scratch.doc_final_scores[di] = 0.0;
+                        let base = di * MAX_GROUPS;
+                        scratch.winners_score[base..base + group_count].fill(0.0);
+                        scratch.winners_qual[base..base + group_count].fill(0.0);
+                        scratch.winners_kind[base..base + group_count].fill(WinnerKind::None);
+                        if acq.is_some() {
+                            scratch.cov_uniform[di] = 0.0;
+                            scratch.cov_visible[di] = 0.0;
+                        }
+                    }
+                    let cand_sc = p.impact * q;
+                    let slot = di * MAX_GROUPS + gi;
+                    let prev_sc = scratch.winners_score[slot];
+                    if is_additive {
+                        // M04.1b scattered fragments: subordinate additive credit within ONE
+                        // concept group (fragments precede the compound keys in the group).
+                        scratch.lexical[di] += cand_sc;
+                        scratch.cov_weight[di] += q * r_norm;
+                        scratch.cov_uniform[di] += q * r_uni;
+                        scratch.cov_visible[di] += q * r_vis;
+                        scratch.winners_score[slot] = prev_sc + cand_sc;
+                        scratch.winners_qual[slot] += q;
+                        if scratch.s0_on {
+                            scratch.s0.additive_accumulations += 1;
+                            scratch.s0.winner_updates += 1;
+                            if matches!(scratch.winners_kind[slot], WinnerKind::None) {
+                                scratch.s0.occupied_slots += 1;
+                            }
+                        }
+                        if matches!(scratch.winners_kind[slot], WinnerKind::None) {
+                            scratch.winners_kind[slot] = kinds[k];
+                        }
+                        continue;
+                    }
+                    if cand_sc > prev_sc {
+                        if acq.is_some() {
+                            match (kinds[k], scratch.winners_kind[slot]) {
+                                (WinnerKind::Stem(_), WinnerKind::Lit(_)) if literal_first => {
+                                    continue;
+                                }
+                                (WinnerKind::Stem(_), prev) => {
+                                    scratch.acq_counters.stem_hits += 1;
+                                    if matches!(prev, WinnerKind::Lit(_)) {
+                                        scratch.acq_counters.stem_over_literal += 1;
+                                    }
+                                }
+                                (WinnerKind::Compound(_), _) => {
+                                    scratch.acq_counters.compound_key_hits += 1;
+                                }
+                                _ => {}
+                            }
+                            let prev_q = scratch.winners_qual[slot];
+                            scratch.cov_uniform[di] += (q - prev_q) * r_uni;
+                            scratch.cov_visible[di] += (q - prev_q) * r_vis;
+                        }
+                        let mechanism = match kinds[k] {
+                            WinnerKind::Alias(_) => Some(MechanismId::M04_1Alias),
+                            WinnerKind::Morph(_) => Some(MechanismId::M04_2Morph),
+                            _ => None,
+                        };
+                        if let Some(id) = mechanism {
+                            activity_output_changed::<S>(
+                                scratch,
+                                id,
+                                f64::from(prev_sc),
+                                f64::from(cand_sc),
+                            );
+                        }
+                        let prev_q = scratch.winners_qual[slot];
+                        if scratch.s0_on {
+                            let prev_kind = scratch.winners_kind[slot];
+                            scratch.s0.winner_updates += 1;
+                            if matches!(prev_kind, WinnerKind::None) {
+                                scratch.s0.initial_max_assignments += 1;
+                                scratch.s0.occupied_slots += 1;
+                            } else {
+                                scratch.s0.max_replacements += 1;
+                                if prev_q != q {
+                                    scratch.s0.quality_changing_replacements += 1;
+                                }
+                                if self.postings_for(prev_kind).len() != plist.len() {
+                                    scratch.s0.posting_length_changing_replacements += 1;
+                                }
+                            }
+                        }
+                        scratch.lexical[di] += cand_sc - prev_sc;
+                        scratch.cov_weight[di] += (q - prev_q) * r_norm;
+                        scratch.winners_score[slot] = cand_sc;
+                        scratch.winners_qual[slot] = q;
+                        scratch.winners_kind[slot] = kinds[k];
+                    } else if scratch.s0_on
+                        && cand_sc == prev_sc
+                        && !matches!(scratch.winners_kind[slot], WinnerKind::None)
+                    {
+                        scratch.s0.equal_impact_ties += 1;
+                    }
+                }
+            }
+        }
+
+        if let Some(v3) = self.v3.as_ref() {
+            self.v3_build_pool(
+                v3,
+                scratch,
+                group_count,
+                top_k,
+                explicit_pool_limit,
+                raw_toks.len(),
+            );
+        } else {
+            scratch.pool_cands.clear();
+            for &doc in &scratch.touched {
+                let di = doc as usize;
+                let cov = scratch.cov_weight[di].min(1.0);
+                if cov >= self.cfg.coverage_floor {
+                    let cf = if (self.cfg.coverage_exponent - 2.0).abs() < 1e-6 {
+                        cov * cov
+                    } else {
+                        cov.powf(self.cfg.coverage_exponent)
+                    };
+                    scratch
+                        .pool_cands
+                        .push((scratch.lexical[di] * cf, doc, cov));
+                    if acq.is_some() {
+                        scratch.doc_tier[di] = 0;
+                        if idf_cov.is_some()
+                            && scratch.cov_uniform[di].min(1.0) < self.cfg.coverage_floor
+                        {
+                            scratch.acq_counters.idf_floor_rescues += 1;
+                        }
+                    }
+                }
+            }
+
+            // The historical legacy cap is keyed on the raw query token count; GEN-ACQ keeps that
+            // key so M04.1b group collapsing does not silently change the pool policy.
+            let legacy_groups = if acq.is_some() {
+                raw_toks.len()
+            } else {
+                group_count
+            };
+            let legacy_limit = if self.cfg.exhaustive_pool {
+                self.external_ids.len()
+            } else if legacy_groups == 1 {
+                top_k.saturating_mul(4).max(top_k).min(256).max(top_k)
+            } else {
+                top_k.saturating_mul(16).max(64).min(256).max(top_k)
+            };
+            scratch.pre_cap_candidates = scratch.pool_cands.len();
+            let limit = explicit_pool_limit.unwrap_or(legacy_limit);
+            scratch
+                .pool_cands
+                .sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+            if let Some(acq) = acq {
+                let k1 = scratch.pool_cands.len();
+                scratch.acq_counters.tier1_admitted = k1.min(limit) as u32;
+                if let Some(t2) = acq.tier2 {
+                    let k_target = limit.min(menu_depth_hint.max(t2.k_target_min));
+                    let bound = t2.slot_cap.map_or(k_target, |cap| cap.min(k_target));
+                    if k1 < bound {
+                        self.tier2_backfill(
+                            scratch,
+                            group_count,
+                            t2.theta_df,
+                            t2.min_visible_coverage,
+                            bound - k1,
+                        );
+                    }
+                }
+                scratch.pre_cap_candidates = scratch.pool_cands.len();
+            }
+            scratch.pool_cands.truncate(limit);
+        }
+
+        let (explicit_as_of, m061_sd, m062_sd) = self.parse_query_intent(query_text);
+        let t_ref = explicit_as_of.unwrap_or(10_000_000);
+        if self.cfg.m06_meta_mode != TemporalMode::Disabled {
+            scratch.rev_max.fill(i64::MIN);
+            for &(_, doc, _) in &scratch.pool_cands {
+                let tm = &self.temporal_docs[doc as usize];
+                let ok_iv = tm.valid_from.is_none_or(|vf| vf <= t_ref)
+                    && tm.valid_to.is_none_or(|vt| t_ref < vt);
+                if ok_iv {
+                    if let (Some(rg), Some(vf)) = (tm.rev_group_id, tm.valid_from) {
+                        if vf > scratch.rev_max[rg as usize] {
+                            scratch.rev_max[rg as usize] = vf;
+                        }
+                    }
+                }
+            }
+        }
+
+        scratch.pool_scored.clear();
+
+        for ci in 0..scratch.pool_cands.len() {
+            let (cs, doc, _) = scratch.pool_cands[ci];
+            let di = doc as usize;
+            let base = di * MAX_GROUPS;
+            let mut matched_total = 0_usize;
+            for g in 0..group_count {
+                if !matches!(scratch.winners_kind[base + g], WinnerKind::None) {
+                    matched_total += 1;
+                }
+            }
+            let matched_raw = matched_total;
+            matched_total = matched_total.max(1);
+
+            scratch.by_field[0].clear();
+            scratch.by_field[1].clear();
+            for g in 0..group_count {
+                let occs: &[DensePos] = match scratch.winners_kind[base + g] {
+                    WinnerKind::Lit(tid) => {
+                        find_pos_slice(&self.lit_doc_pos_terms[di], &self.lit_pos_pool, tid)
+                    }
+                    WinnerKind::Alias(aid) => {
+                        find_pos_slice(&self.alias_doc_pos_terms[di], &self.alias_pos_pool, aid)
+                    }
+                    WinnerKind::Morph(mid) => {
+                        find_pos_slice(&self.morph_doc_pos_terms[di], &self.morph_pos_pool, mid)
+                    }
+                    WinnerKind::Stem(sid) => {
+                        find_pos_slice(&self.stem_doc_pos_terms[di], &self.stem_pos_pool, sid)
+                    }
+                    WinnerKind::Compound(cid) => find_pos_slice(
+                        &self.compound_doc_pos_terms[di],
+                        &self.compound_pos_pool,
+                        cid,
+                    ),
+                    WinnerKind::Frag(tid) => {
+                        find_pos_slice(&self.lit_doc_pos_terms[di], &self.lit_pos_pool, tid)
+                    }
+                    WinnerKind::None => &[],
+                };
+                let gmask = 1_u64 << g;
+                for &po in occs {
+                    scratch.by_field[po.field as usize].push((po.pos, po.seg, gmask));
+                }
+            }
+
+            let mut best_coh = 0.0_f32;
+            for fi in 0..2 {
+                let raw = &mut scratch.by_field[fi];
+                if raw.is_empty() {
+                    continue;
+                }
+                raw.sort_unstable_by_key(|x| x.0);
+                scratch.fpg.clear();
+                for &(p, s, m) in raw.iter() {
+                    if let Some(last) = scratch.fpg.last_mut() {
+                        if last.0 == p {
+                            last.2 |= m;
+                            continue;
+                        }
+                    }
+                    scratch.fpg.push((p, s, m));
+                }
+                let mut fmask = 0_u64;
+                for &x in &scratch.fpg {
+                    fmask |= x.2;
+                }
+                let f_groups = fmask.count_ones() as usize;
+                let f_cov = f_groups as f32 / matched_total as f32;
+
+                let prox = if self.cfg.proximity_weight != 0.0 {
+                    let bs = if f_groups <= 1 {
+                        1_u32
+                    } else {
+                        let mut cnt = [0_u16; MAX_GROUPS];
+                        let mut pres = 0_usize;
+                        let mut left = 0_usize;
+                        let mut best_s = u32::MAX;
+                        for right in 0..scratch.fpg.len() {
+                            for g in 0..group_count {
+                                if scratch.fpg[right].2 & (1_u64 << g) != 0 {
+                                    if cnt[g] == 0 {
+                                        pres += 1;
+                                    }
+                                    cnt[g] += 1;
+                                }
+                            }
+                            while pres == f_groups {
+                                best_s = best_s.min(
+                                    scratch.fpg[right].0.saturating_sub(scratch.fpg[left].0) + 1,
+                                );
+                                for g in 0..group_count {
+                                    if scratch.fpg[left].2 & (1_u64 << g) != 0 {
+                                        cnt[g] -= 1;
+                                        if cnt[g] == 0 {
+                                            pres -= 1;
+                                        }
+                                    }
+                                }
+                                left += 1;
+                            }
+                        }
+                        if best_s == u32::MAX {
+                            1
+                        } else {
+                            best_s
+                        }
+                    };
+                    let excess = bs.saturating_sub(f_groups as u32) as f32;
+                    1.0 / (1.0 + excess / self.cfg.proximity_decay)
+                } else {
+                    0.0
+                };
+
+                let mut ord = if self.cfg.order_weight != 0.0 {
+                    match self.cfg.order_scope {
+                        OrderScope::GlobalField => ordered_frac_slice(
+                            &scratch.fpg,
+                            &scratch.winners_kind[base..base + group_count],
+                        ),
+                        OrderScope::WithinFrozenSegment => {
+                            let mut b = 0.0_f32;
+                            let mut cur = 0;
+                            while cur < scratch.fpg.len() {
+                                let s = scratch.fpg[cur].1;
+                                let st = cur;
+                                while cur < scratch.fpg.len() && scratch.fpg[cur].1 == s {
+                                    cur += 1;
+                                }
+                                b = b.max(ordered_frac_slice(
+                                    &scratch.fpg[st..cur],
+                                    &scratch.winners_kind[base..base + group_count],
+                                ));
+                            }
+                            b
+                        }
+                        OrderScope::MaxSegmentAndWindow6 => {
+                            let mut b = 0.0_f32;
+                            let mut cur = 0;
+                            while cur < scratch.fpg.len() {
+                                let s = scratch.fpg[cur].1;
+                                let st = cur;
+                                while cur < scratch.fpg.len() && scratch.fpg[cur].1 == s {
+                                    cur += 1;
+                                }
+                                b = b.max(ordered_frac_slice(
+                                    &scratch.fpg[st..cur],
+                                    &scratch.winners_kind[base..base + group_count],
+                                ));
+                            }
+                            for i in 0..scratch.fpg.len() {
+                                let p0 = scratch.fpg[i].0;
+                                let end =
+                                    scratch.fpg[i..].iter().take_while(|x| x.0 - p0 < 6).count()
+                                        + i;
+                                b = b.max(ordered_frac_slice(
+                                    &scratch.fpg[i..end],
+                                    &scratch.winners_kind[base..base + group_count],
+                                ));
+                            }
+                            b
+                        }
+                    }
+                } else {
+                    0.0
+                };
+
+                if let Some(max_win) = self.cfg.m05_passive_max_window {
+                    let hdoc = &self.helper_docs[di];
+                    if let Some(po) = check_passive(
+                        &scratch.fpg,
+                        hdoc,
+                        fi as u16,
+                        group_count,
+                        max_win,
+                        self.cfg.m05_voice_order_bonus,
+                    ) {
+                        activity_triggered::<S>(scratch, MechanismId::M05_2Passive, 1);
+                        if po != ord {
+                            activity_output_changed::<S>(
+                                scratch,
+                                MechanismId::M05_2Passive,
+                                f64::from(ord),
+                                f64::from(po),
+                            );
+                        }
+                        ord = po;
+                    }
+                }
+
+                let phr = if self.cfg.phrase_weight != 0.0
+                    && exact_phrase_slice(&scratch.fpg, group_count)
+                {
+                    1.0
+                } else {
+                    0.0
+                };
+                let seg_c = if self.cfg.segment_weight != 0.0 {
+                    let mut sc = 0.0_f32;
+                    let mut cur = 0;
+                    while cur < scratch.fpg.len() {
+                        let s = scratch.fpg[cur].1;
+                        let mut m = 0_u64;
+                        while cur < scratch.fpg.len() && scratch.fpg[cur].1 == s {
+                            m |= scratch.fpg[cur].2;
+                            cur += 1;
+                        }
+                        sc = sc.max(m.count_ones() as f32 / matched_total as f32);
+                    }
+                    sc
+                } else {
+                    0.0
+                };
+
+                let coh = f_cov
+                    * (self.cfg.proximity_weight * prox
+                        + self.cfg.order_weight * ord
+                        + self.cfg.phrase_weight * phr
+                        + self.cfg.segment_weight * seg_c);
+                if coh > best_coh {
+                    best_coh = coh;
+                }
+            }
+
+            let mut final_sc = (cs * (1.0 + best_coh)) as f64;
+            // GEN-V3-ENTROPY-00 E3/E4: additive coverage after positional coherence and before
+            // any metadata discount or exclusion (an excluded candidate is never revived).
+            if let Some(arm) = self.v3.and_then(|v| v.entropy) {
+                let m = scratch.ent_diag.visible_groups;
+                if arm.is_additive() && m > 0 {
+                    let c_b = (matched_raw as f64 / f64::from(m)).min(1.0);
+                    let add = scratch.ent_diag.additive_coefficient * c_b;
+                    if final_sc > 0.0 {
+                        let r = add / final_sc;
+                        scratch.ent_ratio_sum += r;
+                        scratch.ent_ratio_n += 1;
+                        if r > scratch.ent_diag.additive_ratio_max {
+                            scratch.ent_diag.additive_ratio_max = r;
+                        }
+                    }
+                    final_sc += add;
+                }
+            }
+            if self.cfg.m06_meta_mode != TemporalMode::Disabled && !m061_sd {
+                let tm = &self.temporal_docs[di];
+                let ok_iv = tm.valid_from.is_none_or(|vf| vf <= t_ref)
+                    && tm.valid_to.is_none_or(|vt| t_ref < vt);
+                let is_sup = tm
+                    .rev_group_id
+                    .zip(tm.valid_from)
+                    .is_some_and(|(rg, vf)| vf < scratch.rev_max[rg as usize]);
+                if !ok_iv || is_sup {
+                    activity_triggered::<S>(scratch, MechanismId::M06_1Validity, 1);
+                    match self.cfg.m06_meta_mode {
+                        TemporalMode::HardFilter => {
+                            activity_excluded::<S>(scratch, MechanismId::M06_1Validity, 1);
+                            continue;
+                        }
+                        TemporalMode::SoftFloor0p05 => {
+                            let before = final_sc;
+                            final_sc *= 0.05;
+                            activity_output_changed::<S>(
+                                scratch,
+                                MechanismId::M06_1Validity,
+                                before,
+                                final_sc,
+                            );
+                        }
+                        TemporalMode::Disabled => {}
+                    }
+                }
+            } else if let Some(sf) = self.cfg.m06_text_stale_factor {
+                if !m062_sd && self.text_stale_marker[di] {
+                    activity_triggered::<S>(scratch, MechanismId::M06_2StaleText, 1);
+                    let before = final_sc;
+                    final_sc *= f64::from(sf);
+                    if final_sc != before {
+                        activity_output_changed::<S>(
+                            scratch,
+                            MechanismId::M06_2StaleText,
+                            before,
+                            final_sc,
+                        );
+                    }
+                }
+            }
+            scratch.doc_final_scores[di] = final_sc;
+            scratch.pool_scored.push((final_sc, doc));
+        }
+
+        let tier_rank_key = acq.is_some()
+            && !self
+                .v3
+                .is_some_and(|v| matches!(v.admission, V3Admission::Continuous { .. }));
+        if !tier_rank_key && acq.is_some() {
+            // GEN-V3 continuous arms: a single smooth ranking, tier kept as provenance only.
+            scratch
+                .pool_scored
+                .sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+            if S::ENABLED {
+                telemetry.record(TelemetryEvent::Acquisition(scratch.acq_counters));
+            }
+        } else if acq.is_some() {
+            // Explicit RankKey = (TierPriority, S, TieBreak): Tier-1 strictly precedes Tier-2.
+            let tiers = &scratch.doc_tier;
+            scratch.pool_scored.sort_unstable_by(|a, b| {
+                tiers[a.1 as usize]
+                    .cmp(&tiers[b.1 as usize])
+                    .then_with(|| b.0.total_cmp(&a.0))
+                    .then_with(|| a.1.cmp(&b.1))
+            });
+            if S::ENABLED {
+                telemetry.record(TelemetryEvent::Acquisition(scratch.acq_counters));
+            }
+        } else {
+            scratch
+                .pool_scored
+                .sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+        }
+
+        if self.v3.is_some() {
+            self.v3_finish_scoring(scratch);
+        }
+
+        flush_activity::<S>(scratch, telemetry);
+
+        if run_menu {
+            self.select_menu_from_scored(group_count, top_k, scratch, out_ids, telemetry);
+        }
+
+        Ok(group_count)
+    }
+
+    fn select_menu_from_scored<S: TelemetrySink>(
+        &self,
+        group_count: usize,
+        top_k: usize,
+        scratch: &mut DenseScratch,
+        out_ids: &mut Vec<u64>,
+        telemetry: &mut S,
+    ) {
+        if let Some(lambda) = self.cfg.m01_menu_lambda {
+            telemetry.record(TelemetryEvent::MechanismEvaluated(MechanismId::M01_3Menu));
+            let eps = 1e-9_f64;
+            let max_v2 = scratch
+                .pool_scored
+                .iter()
+                .map(|x| x.0)
+                .fold(0.0_f64, f64::max);
+            scratch.menu_pool_max_g[..group_count].fill(0.0);
+            for &(_, d) in &scratch.pool_scored {
+                let base = d as usize * MAX_GROUPS;
+                for g in 0..group_count {
+                    let v = scratch.winners_score[base + g];
+                    if v > scratch.menu_pool_max_g[g] {
+                        scratch.menu_pool_max_g[g] = v;
+                    }
+                }
+            }
+            let m_pool: f64 = scratch.menu_pool_max_g[..group_count]
+                .iter()
+                .map(|&x| f64::from(x))
+                .sum();
+            scratch.menu_cur_g[..group_count].fill(0.0);
+            scratch.menu_remaining.clear();
+            scratch
+                .menu_remaining
+                .extend_from_slice(&scratch.pool_scored);
+
+            while out_ids.len() < top_k && !scratch.menu_remaining.is_empty() {
+                let mut score_best_doc = u32::MAX;
+                let mut score_best = f64::NEG_INFINITY;
+                let mut best_i = 0;
+                let mut best_obj = f64::NEG_INFINITY;
+                let mut best_v2 = f64::NEG_INFINITY;
+                let mut best_doc = u32::MAX;
+                for (i, &(sc, doc)) in scratch.menu_remaining.iter().enumerate() {
+                    if sc > score_best || (sc == score_best && doc < score_best_doc) {
+                        score_best = sc;
+                        score_best_doc = doc;
+                    }
+                    let base = doc as usize * MAX_GROUPS;
+                    let v2_norm = if max_v2 <= eps {
+                        0.0
+                    } else {
+                        sc / (max_v2 + eps)
+                    };
+                    let marg = if m_pool <= eps {
+                        0.0
+                    } else {
+                        let mut sum = 0.0_f64;
+                        for g in 0..group_count {
+                            sum += f64::from(
+                                (scratch.winners_score[base + g] - scratch.menu_cur_g[g]).max(0.0),
+                            );
+                        }
+                        sum / m_pool
+                    };
+                    let obj = (1.0 - lambda) * v2_norm + lambda * marg;
+                    let cmp = obj
+                        .total_cmp(&best_obj)
+                        .then_with(|| sc.total_cmp(&best_v2))
+                        .then_with(|| best_doc.cmp(&doc));
+                    if cmp == Ordering::Greater {
+                        best_i = i;
+                        best_obj = obj;
+                        best_v2 = sc;
+                        best_doc = doc;
+                    }
+                }
+                let (_, chosen) = scratch.menu_remaining.swap_remove(best_i);
+                if score_best_doc != chosen {
+                    telemetry.record(TelemetryEvent::MechanismTriggered(MechanismId::M01_3Menu));
+                }
+                let base = chosen as usize * MAX_GROUPS;
+                for g in 0..group_count {
+                    let v = scratch.winners_score[base + g];
+                    if v > scratch.menu_cur_g[g] {
+                        scratch.menu_cur_g[g] = v;
+                    }
+                }
+                out_ids.push(self.external_ids[chosen as usize]);
+                scratch.out_internal_docs.push(chosen);
+            }
+            let changed = out_ids
+                .iter()
+                .zip(scratch.pool_scored.iter().take(top_k))
+                .any(|(actual, (_, internal))| self.external_ids[*internal as usize] != *actual)
+                || out_ids.len() != scratch.pool_scored.len().min(top_k);
+            if changed {
+                telemetry.record(TelemetryEvent::MechanismOrderChanged(
+                    MechanismId::M01_3Menu,
+                ));
+            }
+        } else {
+            for &(_, d) in scratch.pool_scored.iter().take(top_k) {
+                out_ids.push(self.external_ids[d as usize]);
+                scratch.out_internal_docs.push(d);
+            }
+        }
+    }
+
+    pub fn extract_pool_evidence(
+        &self,
+        scratch: &DenseScratch,
+        group_count: usize,
+        scores_by_id: &mut HashMap<u64, f64>,
+        group_strengths: &mut HashMap<u64, Vec<f32>>,
+        pool_ids: &mut Vec<u64>,
+    ) {
+        scores_by_id.clear();
+        group_strengths.clear();
+        pool_ids.clear();
+        let gcount = group_count.min(MAX_GROUPS);
+        pool_ids.reserve(scratch.pool_scored.len());
+        for &(sc, doc) in &scratch.pool_scored {
+            let ext = self.external_ids[doc as usize];
+            pool_ids.push(ext);
+            scores_by_id.insert(ext, sc);
+            let base = doc as usize * MAX_GROUPS;
+            group_strengths.insert(ext, scratch.winners_score[base..base + gcount].to_vec());
+        }
+    }
+
+    /// `DeadExtractionElim`: extracts ONLY `scratch.out_internal_docs` (`<= 24` items), not full pool.
+    pub fn extract_menu_evidence(
+        &self,
+        scratch: &DenseScratch,
+        group_count: usize,
+        scores_by_id: &mut HashMap<u64, f64>,
+        group_strengths: &mut HashMap<u64, Vec<f32>>,
+    ) {
+        scores_by_id.clear();
+        group_strengths.clear();
+        let gcount = group_count.min(MAX_GROUPS);
+        for &doc in &scratch.out_internal_docs {
+            let di = doc as usize;
+            let ext = self.external_ids[di];
+            scores_by_id.insert(ext, scratch.doc_final_scores[di]);
+            let base = di * MAX_GROUPS;
+            group_strengths.insert(ext, scratch.winners_score[base..base + gcount].to_vec());
+        }
+    }
+
+    /// Zero-allocation Direct Packing over resident `DenseScratch` arrays (`EXP-3A` target intervention).
+    /// Bit-for-bit equivalent to `pack_cost_normalized_density` / `pack_greedy`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn pack_direct_into(
+        &self,
+        scratch: &mut DenseScratch,
+        group_count: usize,
+        alts: &[Vec<SpanWitness>],
+        foils: &[SemanticFoil],
+        item_budget: usize,
+        byte_budget: usize,
+        token_budget: Option<usize>,
+        out_packed: &mut Vec<u64>,
+    ) -> DirectPackSummary {
+        out_packed.clear();
+        scratch.pack_sel_docs.clear();
+        scratch.pack_att_docs.clear();
+        let mut rem_bytes = byte_budget;
+        let mut rem_tokens = token_budget.unwrap_or(usize::MAX);
+        let mut used_tokens = 0_usize;
+
+        if let (Some(alpha), Some(beta)) = (self.cfg.m01_pack_alpha, self.cfg.m01_pack_beta) {
+            let eps = 1e-9_f64;
+            let mut max_score = 0.0_f64;
+            for &doc in &scratch.out_internal_docs {
+                let sc = scratch.doc_final_scores[doc as usize];
+                if sc > max_score {
+                    max_score = sc;
+                }
+            }
+            let n_groups = if scratch.out_internal_docs.is_empty() {
+                0
+            } else {
+                group_count.min(MAX_GROUPS)
+            };
+            scratch.pack_menu_max_g[..n_groups].fill(0.0);
+            for &doc in &scratch.out_internal_docs {
+                let base = doc as usize * MAX_GROUPS;
+                for g in 0..n_groups {
+                    let v = scratch.winners_score[base + g];
+                    if v > scratch.pack_menu_max_g[g] {
+                        scratch.pack_menu_max_g[g] = v;
+                    }
+                }
+            }
+            let m_menu: f64 = scratch.pack_menu_max_g[..n_groups]
+                .iter()
+                .map(|&x| f64::from(x))
+                .sum();
+            scratch.pack_cur_g[..n_groups].fill(0.0);
+            scratch.pack_rem_docs.clear();
+            scratch
+                .pack_rem_docs
+                .extend_from_slice(&scratch.out_internal_docs);
+
+            let tok_denom = token_budget.unwrap_or(1500).max(1) as f64;
+            let byte_denom = byte_budget.max(1) as f64;
+
+            while scratch.pack_sel_docs.len() < item_budget && !scratch.pack_rem_docs.is_empty() {
+                let mut best_pos = None;
+                let mut best_obj = f64::NEG_INFINITY;
+                let mut best_v2 = f64::NEG_INFINITY;
+                let mut best_ext = u64::MAX;
+
+                for (idx, &doc) in scratch.pack_rem_docs.iter().enumerate() {
+                    let di = doc as usize;
+                    let tb = self.doc_text_bytes[di];
+                    let pt = self.doc_tok_counts[di];
+                    if tb > rem_bytes || pt > rem_tokens {
+                        continue;
+                    }
+                    let marg = if m_menu <= eps {
+                        0.0
+                    } else {
+                        let base = di * MAX_GROUPS;
+                        let mut gain = 0.0_f64;
+                        for g in 0..n_groups {
+                            gain += f64::from(
+                                (scratch.winners_score[base + g] - scratch.pack_cur_g[g]).max(0.0),
+                            );
+                        }
+                        gain / m_menu
+                    };
+                    let sc = scratch.doc_final_scores[di];
+                    let rel_norm = if max_score <= eps {
+                        0.0
+                    } else {
+                        sc / (max_score + eps)
+                    };
+                    let cost_norm =
+                        ((pt as f64 / tok_denom) + beta * (tb as f64 / byte_denom)).max(1e-4);
+                    let obj = (marg + alpha * rel_norm) / cost_norm;
+                    let ext_id = self.external_ids[di];
+                    let cmp = obj
+                        .total_cmp(&best_obj)
+                        .then_with(|| sc.total_cmp(&best_v2))
+                        .then_with(|| best_ext.cmp(&ext_id));
+                    if best_pos.is_none() || cmp == Ordering::Greater {
+                        best_pos = Some(idx);
+                        best_obj = obj;
+                        best_v2 = sc;
+                        best_ext = ext_id;
+                    }
+                }
+                let Some(pos) = best_pos else {
+                    break;
+                };
+                let chosen = scratch.pack_rem_docs.remove(pos);
+                let ci = chosen as usize;
+                rem_bytes -= self.doc_text_bytes[ci];
+                if token_budget.is_some() {
+                    rem_tokens -= self.doc_tok_counts[ci];
+                }
+                used_tokens += self.doc_tok_counts[ci];
+                scratch.pack_sel_docs.push(chosen);
+                let base = ci * MAX_GROUPS;
+                for g in 0..n_groups {
+                    let v = scratch.winners_score[base + g];
+                    if v > scratch.pack_cur_g[g] {
+                        scratch.pack_cur_g[g] = v;
+                    }
+                }
+            }
+        } else {
+            for &doc in &scratch.out_internal_docs {
+                let di = doc as usize;
+                let tb = self.doc_text_bytes[di];
+                let pt = self.doc_tok_counts[di];
+                if tb <= rem_bytes && pt <= rem_tokens {
+                    rem_bytes -= tb;
+                    if token_budget.is_some() {
+                        rem_tokens -= pt;
+                    }
+                    used_tokens += pt;
+                    scratch.pack_sel_docs.push(doc);
+                    if scratch.pack_sel_docs.len() == item_budget {
+                        break;
+                    }
+                }
+            }
+        }
+
+        for i in 0..scratch.pack_sel_docs.len() {
+            let doc = scratch.pack_sel_docs[i];
+            let di = doc as usize;
+            out_packed.push(self.external_ids[di]);
+            let cost = self.doc_att_bytes[di];
+            if cost > 0 && cost <= rem_bytes {
+                rem_bytes -= cost;
+                scratch.pack_att_docs.push(doc);
+            }
+        }
+
+        let complete = alts.iter().any(|alt| {
+            !alt.is_empty()
+                && alt.iter().all(|w| {
+                    out_packed.contains(&w.passage_id)
+                        && (!w.requires_attachment
+                            || scratch
+                                .pack_att_docs
+                                .iter()
+                                .any(|&d| self.external_ids[d as usize] == w.passage_id))
+                })
+        });
+        let n_foils_packed = out_packed
+            .iter()
+            .filter(|&&id| foils.iter().any(|f| f.passage_id == id))
+            .count();
+        let n_stale_packed = scratch
+            .pack_sel_docs
+            .iter()
+            .filter(|&&d| {
+                let ext = self.external_ids[d as usize];
+                self.doc_is_stale[d as usize]
+                    || foils
+                        .iter()
+                        .any(|f| f.passage_id == ext && f.stale_revision)
+            })
+            .count();
+
+        DirectPackSummary {
+            used_bytes: byte_budget - rem_bytes,
+            used_tokens,
+            complete,
+            n_foils_packed,
+            n_stale_packed,
+            stale_evidence_excluded: n_stale_packed == 0,
+        }
+    }
+
+    /// GEN-V3 Law I/II: build the common eligible inventory (v02 Tier-1 eligibility OR v02 Tier-2
+    /// eligibility, with Tier-2 rarity applied only to below-floor candidates), rank it by the
+    /// arm's admission law, then apply acquisition capacity `K_A` and structural depth `K_R`
+    /// before positional coherence runs.
+    #[allow(clippy::too_many_arguments)]
+    fn v3_build_pool(
+        &self,
+        v3: &V3Config,
+        scratch: &mut DenseScratch,
+        group_count: usize,
+        top_k: usize,
+        explicit_pool_limit: Option<usize>,
+        raw_token_count: usize,
+    ) {
+        let t2 = v3.acq.tier2.expect("validated");
+        let floor = self.cfg.coverage_floor;
+        let cf = |cov: f32| {
+            if (self.cfg.coverage_exponent - 2.0).abs() < 1e-6 {
+                cov * cov
+            } else {
+                cov.powf(self.cfg.coverage_exponent)
+            }
+        };
+        scratch.pool_cands.clear();
+        let (mut e1, mut e2) = (0_u32, 0_u32);
+        for ti in 0..scratch.touched.len() {
+            let doc = scratch.touched[ti];
+            let di = doc as usize;
+            let cov = scratch.cov_weight[di].min(1.0);
+            let tier = if cov >= floor {
+                0_u8
+            } else if cov > 0.0
+                && self.min_df_ratio(scratch, di, group_count) <= t2.theta_df
+                && t2
+                    .min_visible_coverage
+                    .is_none_or(|m| scratch.cov_visible[di].min(1.0) >= m)
+            {
+                1_u8
+            } else {
+                continue;
+            };
+            let mut lex = scratch.lexical[di];
+            let mut cov_s = cov;
+            match v3.entropy {
+                Some(EntropyArm::PciCoverage) => {
+                    cov_s = self.entropy_pci_coverage(scratch, di, group_count);
+                }
+                Some(EntropyArm::PciLexical) => {
+                    lex = self.entropy_pci_lexical(scratch, di, group_count);
+                    scratch.ent_lex[di] = lex;
+                }
+                _ => {}
+            }
+            let score = match v3.admission {
+                V3Admission::Tiered => lex * cf(cov_s),
+                V3Admission::Continuous { gamma } => lex * continuous_factor(gamma, cov_s),
+            };
+            scratch.doc_tier[di] = tier;
+            if tier == 0 {
+                e1 += 1;
+            } else {
+                e2 += 1;
+            }
+            scratch.pool_cands.push((score, doc, cov));
+        }
+        match v3.admission {
+            V3Admission::Tiered => {
+                let tiers = &scratch.doc_tier;
+                scratch.pool_cands.sort_unstable_by(|a, b| {
+                    tiers[a.1 as usize]
+                        .cmp(&tiers[b.1 as usize])
+                        .then_with(|| b.0.total_cmp(&a.0))
+                        .then_with(|| a.1.cmp(&b.1))
+                });
+            }
+            V3Admission::Continuous { .. } => scratch
+                .pool_cands
+                .sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1))),
+        }
+        scratch.v3_inventory.clear();
+        for (i, &(_, doc, _)) in scratch.pool_cands.iter().enumerate() {
+            scratch.v3_inventory.push(doc);
+            scratch.doc_prerank[doc as usize] = i.min(u16::MAX as usize) as u16;
+        }
+        let legacy_limit = if self.cfg.exhaustive_pool {
+            self.external_ids.len()
+        } else if raw_token_count == 1 {
+            top_k.saturating_mul(4).max(top_k).min(256).max(top_k)
+        } else {
+            top_k.saturating_mul(16).max(64).min(256).max(top_k)
+        };
+        let k_a = explicit_pool_limit.unwrap_or(legacy_limit);
+        let eligible = scratch.pool_cands.len();
+        scratch.pre_cap_candidates = eligible;
+        scratch.pool_cands.truncate(k_a);
+        let admitted = scratch.pool_cands.len();
+        scratch.pool_cands.truncate(v3.structural_depth);
+        let scored = scratch.pool_cands.len();
+        scratch.acq_counters.tier1_admitted = e1;
+        scratch.acq_counters.tier2_backfilled = e2;
+        let d = &mut scratch.v3_diag;
+        d.touched = scratch.touched.len() as u32;
+        d.eligible = eligible as u32;
+        d.eligible_tier1 = e1;
+        d.eligible_tier2 = e2;
+        d.admitted = admitted as u32;
+        d.structurally_scored = scored as u32;
+        d.truncated_by_ka = (eligible - admitted) as u32;
+        d.truncated_by_kr = (admitted - scored) as u32;
+    }
+
+    /// GEN-V3: ordering changes introduced by structural scoring and bounded-score checks. The
+    /// raw ratio is inspected before any clamping; a violation is counted, never saturated.
+    fn v3_finish_scoring(&self, scratch: &mut DenseScratch) {
+        let n = scratch.pool_scored.len();
+        let mut changes = 0_u32;
+        let mut inversions = 0_u32;
+        for j in 0..n {
+            let pj = scratch.doc_prerank[scratch.pool_scored[j].1 as usize];
+            if pj as usize != j {
+                changes += 1;
+            }
+            for k in (j + 1)..n {
+                if scratch.doc_prerank[scratch.pool_scored[k].1 as usize] < pj {
+                    inversions += 1;
+                }
+            }
+        }
+        let (b_lex, b_full) = (scratch.v3_diag.lexical_bound, scratch.v3_diag.score_bound);
+        let mut lex_max = 0.0_f64;
+        let mut lo = f64::INFINITY;
+        let mut hi = 0.0_f64;
+        let mut violations = 0_u32;
+        let e2 = matches!(
+            self.v3.and_then(|v| v.entropy),
+            Some(EntropyArm::PciLexical)
+        );
+        for &(final_sc, doc) in &scratch.pool_scored {
+            let lex = f64::from(if e2 {
+                scratch.ent_lex[doc as usize]
+            } else {
+                scratch.lexical[doc as usize]
+            });
+            let lr = if b_lex > 0.0 { lex / b_lex } else { f64::NAN };
+            let sr = if b_full > 0.0 {
+                final_sc / b_full
+            } else {
+                f64::NAN
+            };
+            if !lr.is_finite()
+                || !sr.is_finite()
+                || lr < 0.0
+                || sr < 0.0
+                || lr > 1.0 + BOUND_TOLERANCE
+                || sr > 1.0 + BOUND_TOLERANCE
+            {
+                violations += 1;
+            }
+            if lr.is_finite() {
+                lex_max = lex_max.max(lr);
+            }
+            if sr.is_finite() {
+                lo = lo.min(sr);
+                hi = hi.max(sr);
+            }
+        }
+        let d = &mut scratch.v3_diag;
+        d.pool = n as u32;
+        d.rank_changes = changes;
+        d.inversion_pairs = inversions;
+        d.lexical_ratio_max = lex_max;
+        d.score_hat_min = if n == 0 { 0.0 } else { lo };
+        d.score_hat_max = hi;
+        d.bound_violations = violations;
+    }
+
+    /// Bounded score `S_hat = S_final / S_max(q)`; zero for an empty or zero-bound query.
+    #[inline]
+    fn v3_score_hat(&self, scratch: &DenseScratch, di: usize) -> f64 {
+        let b = scratch.v3_smax;
+        if b > 0.0 && b.is_finite() {
+            scratch.doc_final_scores[di] / b
+        } else {
+            0.0
+        }
+    }
+
+    fn v3_set_coverage(&self, scratch: &DenseScratch, docs: &[u32]) -> f64 {
+        let gc = scratch.v3_group_count;
+        let mut cur = [0.0_f32; MAX_GROUPS];
+        for &d in docs {
+            let base = d as usize * MAX_GROUPS;
+            for g in 0..gc {
+                let kind = scratch.winners_kind[base + g];
+                if !matches!(kind, WinnerKind::None) {
+                    cur[g] = cur[g].max(scratch.winners_qual[base + g]);
+                }
+            }
+        }
+        weighted_coverage(&scratch.v3_wg[..gc], &cur[..gc])
+    }
+
+    fn v3_group_mask(&self, scratch: &DenseScratch, di: usize) -> (u64, [f32; MAX_GROUPS]) {
+        let gc = scratch.v3_group_count;
+        let base = di * MAX_GROUPS;
+        let mut mask = 0_u64;
+        let mut q = [0.0_f32; MAX_GROUPS];
+        for g in 0..gc {
+            if !matches!(scratch.winners_kind[base + g], WinnerKind::None) {
+                mask |= 1 << g;
+                q[g] = scratch.winners_qual[base + g];
+            }
+        }
+        (mask, q)
+    }
+
+    /// GEN-V3 Law III delivery over the M01.3 menu already in `scratch.out_internal_docs`,
+    /// followed by the unchanged physical packer. `Original` is exactly `pack_direct_into`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn v3_deliver_into(
+        &self,
+        scratch: &mut DenseScratch,
+        group_count: usize,
+        alts: &[Vec<SpanWitness>],
+        foils: &[SemanticFoil],
+        item_budget: usize,
+        byte_budget: usize,
+        token_budget: Option<usize>,
+        out_packed: &mut Vec<u64>,
+    ) -> DirectPackSummary {
+        let v3 = self.v3.expect("V3 delivery requires a V3 index");
+        let menu_len = scratch.out_internal_docs.len();
+        scratch.v3_diag.menu = menu_len as u32;
+        scratch.v3_diag.coverage_menu = {
+            let menu = std::mem::take(&mut scratch.out_internal_docs);
+            let c = self.v3_set_coverage(scratch, &menu);
+            scratch.out_internal_docs = menu;
+            c
+        };
+        scratch.v3_sel.clear();
+        scratch.v3_nsteps = 0;
+        scratch.v3_byte_budget = byte_budget;
+        scratch.v3_token_budget = token_budget;
+        let gc = scratch.v3_group_count;
+        match v3.delivery {
+            V3Delivery::Original => {
+                scratch.v3_diag.stop_reason = StopReason::NotAdaptive;
+                scratch.v3_sel.extend_from_slice(&scratch.out_internal_docs);
+            }
+            V3Delivery::Ratio {
+                first_min,
+                ratio_min,
+            } => {
+                let reason = if menu_len == 0 {
+                    StopReason::EmptyMenu
+                } else {
+                    let s1 = self.v3_score_hat(scratch, scratch.out_internal_docs[0] as usize);
+                    if !(s1.is_finite() && s1 > 0.0) {
+                        StopReason::InvalidDenominator
+                    } else if s1 < first_min {
+                        StopReason::FirstBelowFloor
+                    } else {
+                        let mut reason = StopReason::MenuExhausted;
+                        for i in 0..menu_len {
+                            let d = scratch.out_internal_docs[i];
+                            let si = self.v3_score_hat(scratch, d as usize);
+                            if i > 0 && si / s1 < ratio_min {
+                                reason = StopReason::RatioCut;
+                                break;
+                            }
+                            if scratch.v3_sel.len() >= item_budget.min(MAX_SELECTED) {
+                                reason = StopReason::ItemLimit;
+                                break;
+                            }
+                            scratch.v3_sel.push(d);
+                        }
+                        reason
+                    }
+                };
+                scratch.v3_diag.stop_reason = reason;
+            }
+            V3Delivery::MarginalUtility(p) => {
+                let mut cur = [0.0_f32; MAX_GROUPS];
+                let mut sel_masks = [0_u64; MAX_SELECTED];
+                let mut taken = [false; MAX_SELECTED];
+                let mut rem_bytes = byte_budget;
+                let mut rem_tokens = token_budget.unwrap_or(usize::MAX);
+                let mut evals = 0_u32;
+                let mut infeasible = 0_u32;
+                let (mut red_sum, mut cost_sum, mut last) = (0.0_f64, 0.0_f64, 0.0_f64);
+                let limit = item_budget.min(MAX_SELECTED).min(menu_len);
+                let reason = loop {
+                    if menu_len == 0 {
+                        break StopReason::EmptyMenu;
+                    }
+                    if scratch.v3_sel.len() >= item_budget.min(MAX_SELECTED) {
+                        break StopReason::ItemLimit;
+                    }
+                    let mut best: Option<(usize, f64, f64, f64, f64)> = None;
+                    let mut any_feasible = false;
+                    for (i, &d) in scratch
+                        .out_internal_docs
+                        .iter()
+                        .enumerate()
+                        .take(MAX_SELECTED)
+                    {
+                        if taken[i] {
+                            continue;
+                        }
+                        let di = d as usize;
+                        let need = self.doc_text_bytes[di] + self.doc_att_bytes[di];
+                        let toks = self.doc_tok_counts[di];
+                        if need > rem_bytes || toks > rem_tokens {
+                            infeasible += 1;
+                            continue;
+                        }
+                        any_feasible = true;
+                        evals += 1;
+                        let (mask, q) = self.v3_group_mask(scratch, di);
+                        let s_hat = self.v3_score_hat(scratch, di);
+                        let d_f = marginal_coverage(&scratch.v3_wg[..gc], &cur[..gc], &q[..gc]);
+                        let mut r = 0.0_f64;
+                        for &m in &sel_masks[..scratch.v3_sel.len()] {
+                            r = r.max(weighted_jaccard(&scratch.v3_wg[..gc], mask, m));
+                        }
+                        let cost = normalized_cost(need, byte_budget, toks, token_budget);
+                        let u = marginal_utility(&p, s_hat, d_f, r, cost);
+                        let better = match best {
+                            None => true,
+                            Some((bi, bu, bs, _, _)) => {
+                                u.total_cmp(&bu)
+                                    .then_with(|| s_hat.total_cmp(&bs))
+                                    .then_with(|| {
+                                        self.external_ids[scratch.out_internal_docs[bi] as usize]
+                                            .cmp(&self.external_ids[di])
+                                    })
+                                    == Ordering::Greater
+                            }
+                        };
+                        if better {
+                            best = Some((i, u, s_hat, r, cost));
+                        }
+                    }
+                    let Some((i, u, _, r, cost)) = best else {
+                        break if any_feasible || scratch.v3_sel.len() < limit {
+                            StopReason::BudgetInfeasible
+                        } else {
+                            StopReason::MenuExhausted
+                        };
+                    };
+                    last = u;
+                    if u < p.tau_stop {
+                        break StopReason::Threshold;
+                    }
+                    let d = scratch.out_internal_docs[i];
+                    let di = d as usize;
+                    taken[i] = true;
+                    let (mask, q) = self.v3_group_mask(scratch, di);
+                    for g in 0..gc {
+                        cur[g] = cur[g].max(q[g]);
+                    }
+                    sel_masks[scratch.v3_sel.len()] = mask;
+                    scratch.v3_sel.push(d);
+                    rem_bytes -= self.doc_text_bytes[di] + self.doc_att_bytes[di];
+                    if token_budget.is_some() {
+                        rem_tokens -= self.doc_tok_counts[di];
+                    }
+                    red_sum += r;
+                    cost_sum += cost;
+                    if scratch.v3_sel.len() == menu_len {
+                        break StopReason::MenuExhausted;
+                    }
+                };
+                let dg = &mut scratch.v3_diag;
+                dg.stop_reason = reason;
+                dg.utility_evaluations = evals;
+                dg.infeasible_skips = infeasible;
+                dg.redundancy_sum = red_sum;
+                dg.cost_sum = cost_sum;
+                dg.last_utility = last;
+            }
+            V3Delivery::WitnessUtility {
+                params: p,
+                relevance,
+                redundancy,
+            } => {
+                // Flight 03: identical greedy loop to `MarginalUtility`, with a selectable
+                // relevance term and a switchable redundancy penalty, plus recorded state.
+                let denom = match relevance {
+                    RelevanceMode::Bounded => 1.0,
+                    RelevanceMode::Relative => {
+                        let mut m = 0.0_f64;
+                        for &d in &scratch.out_internal_docs {
+                            let s = scratch.doc_final_scores[d as usize];
+                            if s.is_finite() && s > m {
+                                m = s;
+                            }
+                        }
+                        m
+                    }
+                };
+                scratch.v3_rel_denom = denom;
+                let rel_of = |scratch: &DenseScratch, di: usize| -> f64 {
+                    match relevance {
+                        RelevanceMode::Bounded => self.v3_score_hat(scratch, di),
+                        RelevanceMode::Relative => {
+                            let s = scratch.doc_final_scores[di];
+                            if denom > 0.0 && s.is_finite() {
+                                s / denom
+                            } else {
+                                0.0
+                            }
+                        }
+                    }
+                };
+                let mut cur = [0.0_f32; MAX_GROUPS];
+                let mut sel_masks = [0_u64; MAX_SELECTED];
+                let mut taken = [false; MAX_SELECTED];
+                let mut rem_bytes = byte_budget;
+                let mut rem_tokens = token_budget.unwrap_or(usize::MAX);
+                let mut evals = 0_u32;
+                let mut infeasible = 0_u32;
+                let (mut red_sum, mut cost_sum, mut last) = (0.0_f64, 0.0_f64, 0.0_f64);
+                let limit = item_budget.min(MAX_SELECTED).min(menu_len);
+                scratch.v3_nsteps = 0;
+                let mut item_limit_hit = false;
+                let reason = loop {
+                    if menu_len == 0 {
+                        break StopReason::EmptyMenu;
+                    }
+                    if matches!(relevance, RelevanceMode::Relative)
+                        && !(denom > 0.0 && denom.is_finite())
+                    {
+                        break StopReason::InvalidDenominator;
+                    }
+                    if scratch.v3_sel.len() >= item_budget.min(MAX_SELECTED) {
+                        item_limit_hit = true;
+                        break StopReason::ItemLimit;
+                    }
+                    let mut best: Option<(usize, f64, f64, f64, f64, f64)> = None;
+                    let mut any_feasible = false;
+                    for (i, &d) in scratch
+                        .out_internal_docs
+                        .iter()
+                        .enumerate()
+                        .take(MAX_SELECTED)
+                    {
+                        if taken[i] {
+                            continue;
+                        }
+                        let di = d as usize;
+                        let need = self.doc_text_bytes[di] + self.doc_att_bytes[di];
+                        let toks = self.doc_tok_counts[di];
+                        if need > rem_bytes || toks > rem_tokens {
+                            infeasible += 1;
+                            continue;
+                        }
+                        any_feasible = true;
+                        evals += 1;
+                        let (mask, q) = self.v3_group_mask(scratch, di);
+                        let rel = rel_of(scratch, di);
+                        let d_f = marginal_coverage(&scratch.v3_wg[..gc], &cur[..gc], &q[..gc]);
+                        let mut r = 0.0_f64;
+                        if redundancy {
+                            for &m in &sel_masks[..scratch.v3_sel.len()] {
+                                r = r.max(weighted_jaccard(&scratch.v3_wg[..gc], mask, m));
+                            }
+                        }
+                        let cost = normalized_cost(need, byte_budget, toks, token_budget);
+                        let u = marginal_utility(&p, rel, d_f, r, cost);
+                        let better = match best {
+                            None => true,
+                            Some((bi, bu, bs, _, _, _)) => {
+                                u.total_cmp(&bu)
+                                    .then_with(|| rel.total_cmp(&bs))
+                                    .then_with(|| {
+                                        self.external_ids[scratch.out_internal_docs[bi] as usize]
+                                            .cmp(&self.external_ids[di])
+                                    })
+                                    == Ordering::Greater
+                            }
+                        };
+                        if better {
+                            best = Some((i, u, rel, r, cost, d_f));
+                        }
+                    }
+                    let Some((i, u, rel, r, cost, d_f)) = best else {
+                        break if any_feasible || scratch.v3_sel.len() < limit {
+                            StopReason::BudgetInfeasible
+                        } else {
+                            StopReason::MenuExhausted
+                        };
+                    };
+                    last = u;
+                    if u < p.tau_stop {
+                        break StopReason::Threshold;
+                    }
+                    let d = scratch.out_internal_docs[i];
+                    let di = d as usize;
+                    taken[i] = true;
+                    let (mask, q) = self.v3_group_mask(scratch, di);
+                    for g in 0..gc {
+                        cur[g] = cur[g].max(q[g]);
+                    }
+                    sel_masks[scratch.v3_sel.len()] = mask;
+                    if scratch.v3_nsteps < MAX_SELECTED {
+                        scratch.v3_steps[scratch.v3_nsteps] = SelectionStep {
+                            ext_id: self.external_ids[di],
+                            relevance: rel,
+                            bounded_score: self.v3_score_hat(scratch, di),
+                            delta_f: d_f,
+                            redundancy: r,
+                            cost,
+                            utility: u,
+                        };
+                        scratch.v3_nsteps += 1;
+                    }
+                    scratch.v3_sel.push(d);
+                    rem_bytes -= self.doc_text_bytes[di] + self.doc_att_bytes[di];
+                    if token_budget.is_some() {
+                        rem_tokens -= self.doc_tok_counts[di];
+                    }
+                    red_sum += r;
+                    cost_sum += cost;
+                    if scratch.v3_sel.len() == menu_len {
+                        break StopReason::MenuExhausted;
+                    }
+                };
+                scratch.v3_final_cur = cur;
+                scratch.v3_final_masks = sel_masks;
+                scratch.v3_rem_bytes = rem_bytes;
+                scratch.v3_rem_tokens = rem_tokens;
+                scratch.v3_item_limit_hit = item_limit_hit;
+                let dg = &mut scratch.v3_diag;
+                dg.stop_reason = reason;
+                dg.utility_evaluations = evals;
+                dg.infeasible_skips = infeasible;
+                dg.redundancy_sum = red_sum;
+                dg.cost_sum = cost_sum;
+                dg.last_utility = last;
+            }
+        }
+        let selected = scratch.v3_sel.len();
+        scratch.v3_diag.selected = selected as u32;
+        scratch.v3_diag.coverage_selected = {
+            let sel = std::mem::take(&mut scratch.v3_sel);
+            let c = self.v3_set_coverage(scratch, &sel);
+            scratch.v3_sel = sel;
+            c
+        };
+        // Physical delivery: the unchanged packer over the selected set (menu restored after).
+        std::mem::swap(&mut scratch.out_internal_docs, &mut scratch.v3_sel);
+        let summary = self.pack_direct_into(
+            scratch,
+            group_count,
+            alts,
+            foils,
+            item_budget,
+            byte_budget,
+            token_budget,
+            out_packed,
+        );
+        std::mem::swap(&mut scratch.out_internal_docs, &mut scratch.v3_sel);
+        let delivered = out_packed.len();
+        scratch.v3_diag.delivered = delivered as u32;
+        scratch.v3_diag.selected_undelivered = selected.saturating_sub(delivered) as u32;
+        scratch.v3_diag.coverage_delivered = {
+            let mut cur = [0.0_f32; MAX_GROUPS];
+            for &ext in out_packed.iter() {
+                if let Ok(di) = self.external_ids.binary_search(&ext) {
+                    let base = di * MAX_GROUPS;
+                    for g in 0..gc {
+                        if !matches!(scratch.winners_kind[base + g], WinnerKind::None) {
+                            cur[g] = cur[g].max(scratch.winners_qual[base + g]);
+                        }
+                    }
+                }
+            }
+            weighted_coverage(&scratch.v3_wg[..gc], &cur[..gc])
+        };
+        summary
+    }
+
+    /// Flight 03: recorded selection steps of the last witness-utility delivery.
+    pub fn v3_steps<'a>(&self, scratch: &'a DenseScratch) -> &'a [SelectionStep] {
+        &scratch.v3_steps[..scratch.v3_nsteps]
+    }
+
+    /// Flight 03: utility components of `ext` against the FINAL selected set of the last
+    /// witness-utility delivery, with a deterministic miss classification. `delivered` is the
+    /// packer's output. Returns `None` for other delivery policies.
+    pub fn v3_explain(
+        &self,
+        scratch: &DenseScratch,
+        ext: u64,
+        delivered: &[u64],
+    ) -> Option<UtilityBreakdown> {
+        let (p, relevance, redundancy) = match self.v3?.delivery {
+            V3Delivery::WitnessUtility {
+                params,
+                relevance,
+                redundancy,
+            } => (params, relevance, redundancy),
+            _ => return None,
+        };
+        let mut b = UtilityBreakdown {
+            ext_id: ext,
+            delivered: delivered.contains(&ext),
+            ..UtilityBreakdown::default()
+        };
+        let Ok(di) = self.external_ids.binary_search(&ext) else {
+            b.reason = MissReason::AbsentFromMenu;
+            return Some(b);
+        };
+        b.in_menu = scratch.out_internal_docs.iter().any(|&d| d as usize == di);
+        b.selected = scratch.v3_sel.iter().any(|&d| d as usize == di);
+        if b.delivered {
+            b.reason = MissReason::Delivered;
+            return Some(b);
+        }
+        if !b.in_menu {
+            b.reason = MissReason::AbsentFromMenu;
+            return Some(b);
+        }
+        if b.selected {
+            b.reason = MissReason::PhysicalPackingLoss;
+            return Some(b);
+        }
+        let gc = scratch.v3_group_count;
+        let denom = scratch.v3_rel_denom;
+        if matches!(relevance, RelevanceMode::Relative) && !(denom > 0.0 && denom.is_finite()) {
+            b.reason = MissReason::NoValidRelevanceDenominator;
+            return Some(b);
+        }
+        let need = self.doc_text_bytes[di] + self.doc_att_bytes[di];
+        let toks = self.doc_tok_counts[di];
+        b.feasible = need <= scratch.v3_rem_bytes && toks <= scratch.v3_rem_tokens;
+        let (mask, q) = self.v3_group_mask(scratch, di);
+        b.bounded_score = self.v3_score_hat(scratch, di);
+        b.relevance = match relevance {
+            RelevanceMode::Bounded => b.bounded_score,
+            RelevanceMode::Relative => scratch.doc_final_scores[di] / denom,
+        };
+        b.delta_f = marginal_coverage(&scratch.v3_wg[..gc], &scratch.v3_final_cur[..gc], &q[..gc]);
+        if redundancy {
+            for &m in &scratch.v3_final_masks[..scratch.v3_sel.len()] {
+                b.redundancy = b
+                    .redundancy
+                    .max(weighted_jaccard(&scratch.v3_wg[..gc], mask, m));
+            }
+        }
+        b.cost = normalized_cost(need, scratch.v3_byte_budget, toks, scratch.v3_token_budget);
+        b.utility = marginal_utility(&p, b.relevance, b.delta_f, b.redundancy, b.cost);
+        b.reason = classify_unselected(
+            &p,
+            b.feasible,
+            scratch.v3_item_limit_hit,
+            b.relevance,
+            b.delta_f,
+            b.redundancy,
+            b.utility,
+        );
+        Some(b)
+    }
+
+    // =========================================================================
+    // GEN-V3-ENTROPY-00 (Flight 04): index-time distributional statistics
+    // =========================================================================
+
+    /// Computes PCI (rate, raw-count, parent-normalized-TF) and the historical ResoRank entropy
+    /// for every term of every posting channel. Occurrences are counted as DISTINCT physical
+    /// `(field, position)` pairs per term and document, so repeated representations of one
+    /// occurrence inside a channel never add mass; channels are never pooled together.
+    fn compute_entropy_index(&self) -> EntropyIndex {
+        let started = std::time::Instant::now();
+        let n = self.external_ids.len();
+        // Physical document length = number of indexed literal token occurrences.
+        let mut doc_len = vec![0_u32; n];
+        let mut field_len = vec![[0_u32; 2]; n];
+        for di in 0..n {
+            for &(_, st, ln) in &self.lit_doc_pos_terms[di] {
+                for p in &self.lit_pos_pool[st as usize..(st + ln) as usize] {
+                    field_len[di][usize::from(p.field.min(1))] += 1;
+                }
+                doc_len[di] += ln;
+            }
+        }
+        let avg = |f: usize| {
+            (field_len.iter().map(|x| f64::from(x[f])).sum::<f64>() / n.max(1) as f64).max(1.0)
+        };
+        let (avg0, avg1) = (avg(0), avg(1));
+        let b = f64::from(self.cfg.length_b);
+        let norm = |di: usize, f: usize, avg_f: f64| {
+            (1.0 - b + b * f64::from(field_len[di][f]) / avg_f).max(0.01)
+        };
+        let (w0, w1) = (
+            f64::from(self.cfg.title_weight),
+            f64::from(self.cfg.body_weight),
+        );
+        let mut dedup_removed = 0_u64;
+        let mut buf: Vec<(u16, u32)> = Vec::with_capacity(64);
+        let mut channel = |terms: &[Vec<(u32, u32, u32)>], pool: &[DensePos], n_terms: usize| {
+            let mut rate = vec![PostingAccumulator::default(); n_terms];
+            let mut raw = vec![PostingAccumulator::default(); n_terms];
+            let mut ntf = vec![PostingAccumulator::default(); n_terms];
+            let mut hr = vec![0.0_f32; n_terms];
+            let mut total = vec![0_u32; n_terms];
+            for di in 0..terms.len() {
+                for &(tid, st, ln) in &terms[di] {
+                    buf.clear();
+                    buf.extend(
+                        pool[st as usize..(st + ln) as usize]
+                            .iter()
+                            .map(|p| (p.field, p.pos)),
+                    );
+                    buf.sort_unstable();
+                    buf.dedup();
+                    dedup_removed += u64::from(ln) - buf.len() as u64;
+                    let f = buf.len() as u32;
+                    let c0 = buf.iter().filter(|x| x.0 == 0).count() as f64;
+                    let c1 = f64::from(f) - c0;
+                    let t = tid as usize;
+                    total[t] += f;
+                    raw[t].add(f64::from(f));
+                    if doc_len[di] > 0 {
+                        rate[t].add(f64::from(f) / f64::from(doc_len[di]));
+                    }
+                    ntf[t].add(w0 * c0 / norm(di, 0, avg0) + w1 * c1 / norm(di, 1, avg1));
+                    hr[t] += historical_entropy_term(f);
+                }
+            }
+            let mut out = ChannelEntropy::default();
+            for t in 0..n_terms {
+                let pr = finalize_pci(&rate[t], n);
+                out.out_of_range += u32::from(pr.out_of_range);
+                out.h.push(pr.h as f32);
+                out.j_rate.push(pr.j_norm as f32);
+                out.j_raw.push(finalize_pci(&raw[t], n).j_norm as f32);
+                out.j_ntf.push(finalize_pci(&ntf[t], n).j_norm as f32);
+                out.df.push(rate[t].support.max(raw[t].support));
+                out.total_occ.push(total[t]);
+            }
+            out.hr = hr;
+            out
+        };
+        let lit = channel(
+            &self.lit_doc_pos_terms,
+            &self.lit_pos_pool,
+            self.lit_postings.len(),
+        );
+        let alias = channel(
+            &self.alias_doc_pos_terms,
+            &self.alias_pos_pool,
+            self.alias_postings.len(),
+        );
+        let morph = channel(
+            &self.morph_doc_pos_terms,
+            &self.morph_pos_pool,
+            self.morph_postings.len(),
+        );
+        let stem = channel(
+            &self.stem_doc_pos_terms,
+            &self.stem_pos_pool,
+            self.stem_postings.len(),
+        );
+        let compound = channel(
+            &self.compound_doc_pos_terms,
+            &self.compound_pos_pool,
+            self.compound_postings.len(),
+        );
+        let scoring_bytes = [&lit, &alias, &morph, &stem, &compound]
+            .iter()
+            .map(|c| c.h.len() * 8)
+            .sum();
+        let diagnostic_bytes = [&lit, &alias, &morph, &stem, &compound]
+            .iter()
+            .map(|c| c.h.len() * 20)
+            .sum();
+        EntropyIndex {
+            n_docs: n,
+            lit,
+            alias,
+            morph,
+            stem,
+            compound,
+            duplicate_occurrences_removed: dedup_removed,
+            build_ns: started.elapsed().as_nanos().min(u64::MAX as u128) as u64,
+            scoring_bytes,
+            diagnostic_bytes,
+        }
+    }
+
+    #[inline]
+    fn entropy_channel(&self, kind: WinnerKind) -> Option<(&ChannelEntropy, usize)> {
+        let e = self.entropy.as_ref()?;
+        match kind {
+            WinnerKind::Lit(id) | WinnerKind::Frag(id) => Some((&e.lit, id as usize)),
+            WinnerKind::Alias(id) => Some((&e.alias, id as usize)),
+            WinnerKind::Morph(id) => Some((&e.morph, id as usize)),
+            WinnerKind::Stem(id) => Some((&e.stem, id as usize)),
+            WinnerKind::Compound(id) => Some((&e.compound, id as usize)),
+            WinnerKind::None => None,
+        }
+    }
+
+    /// PCI multiplier `h(e)`; neutral (1.0) when the channel statistic is unavailable.
+    #[inline]
+    fn pci_h(&self, kind: WinnerKind) -> f32 {
+        self.entropy_channel(kind)
+            .and_then(|(c, i)| c.h.get(i).copied())
+            .unwrap_or(1.0)
+    }
+
+    /// Per-query entropy preparation (once per query): PCI coverage weights, PCI lexical bound,
+    /// historical representative entropies `E_g`, and the additive coefficient.
+    fn entropy_prepare_query(
+        &self,
+        arm: EntropyArm,
+        g_items: &[GroupItems; MAX_GROUPS],
+        group_count: usize,
+        scratch: &mut DenseScratch,
+    ) {
+        let n = self.external_ids.len();
+        let nf = n as f32;
+        let frag_full = self
+            .acq
+            .and_then(|a| a.compound)
+            .map_or(1.0, |c| c.fragment_quality);
+        let mut d = EntropyDiagnosticSummary {
+            beta: beta(n),
+            h_min: f64::INFINITY,
+            ..EntropyDiagnosticSummary::default()
+        };
+        let mut w_pci = [0.0_f64; MAX_GROUPS];
+        let mut hr_rep = [0.0_f32; MAX_GROUPS];
+        let mut visible = [false; MAX_GROUPS];
+        let mut b_pci = 0.0_f64;
+        scratch.ent_rep = [WinnerKind::None; MAX_GROUPS];
+        for gi in 0..group_count {
+            let it = &g_items[gi];
+            let (mut best_w, mut best_rep, mut best_pci) = (0.0_f64, None, 0.0_f64);
+            let (mut add_sum, mut best_nonadd) = (0.0_f64, 0.0_f64);
+            if it.additive != 0 {
+                d.unsupported_groups += 1;
+            }
+            for k in 0..it.cnt {
+                let df = self.winner_df(it.kinds[k]) as f32;
+                if df <= 0.0 {
+                    continue;
+                }
+                visible[gi] = true;
+                let additive = it.additive & (1 << k) != 0;
+                let q = if additive { frag_full } else { it.quals[k] };
+                let idf_e = f64::from(idf(nf, df));
+                let h = f64::from(if additive {
+                    1.0
+                } else {
+                    self.pci_h(it.kinds[k])
+                });
+                let w = f64::from(q) * idf_e;
+                if best_rep.is_none() || w > best_w {
+                    best_w = w;
+                    best_rep = Some(it.kinds[k]);
+                }
+                best_pci = best_pci.max(w * h);
+                if additive {
+                    add_sum += f64::from(it.quals[k]) * idf_e;
+                } else {
+                    best_nonadd = best_nonadd.max(f64::from(it.quals[k]) * idf_e * h);
+                }
+                d.h_min = d.h_min.min(h);
+                d.h_max = d.h_max.max(h);
+            }
+            if visible[gi] {
+                d.visible_groups += 1;
+                w_pci[gi] = best_pci;
+                b_pci += best_nonadd.max(add_sum);
+                if let Some(rep) = best_rep {
+                    scratch.ent_rep[gi] = rep;
+                    hr_rep[gi] = self
+                        .entropy_channel(rep)
+                        .and_then(|(c, i)| c.hr.get(i).copied())
+                        .unwrap_or(0.0);
+                }
+            }
+        }
+        if d.visible_groups == 0 {
+            d.h_min = 1.0;
+            d.h_max = 1.0;
+        }
+        let total_pci: f64 = w_pci[..group_count].iter().sum();
+        let max_hr = hr_rep[..group_count]
+            .iter()
+            .copied()
+            .fold(0.0_f32, f32::max)
+            .max(1e-9);
+        let mut sum_e = 0.0_f64;
+        for gi in 0..group_count {
+            scratch.ent_rpci[gi] = if total_pci > 0.0 {
+                (w_pci[gi] / total_pci) as f32
+            } else {
+                0.0
+            };
+            scratch.ent_e[gi] = if visible[gi] {
+                hr_rep[gi] / max_hr
+            } else {
+                0.0
+            };
+            sum_e += f64::from(scratch.ent_e[gi]);
+        }
+        d.sum_e = sum_e;
+        let m = f64::from(d.visible_groups);
+        d.additive_coefficient = match arm {
+            EntropyArm::AddUnit => d.beta * m,
+            EntropyArm::AddMean { mu } => d.beta * m * f64::from(mu),
+            EntropyArm::ResoEntropy => d.beta * sum_e,
+            _ => 0.0,
+        };
+        b_pci *= f64::from(self.cfg.k1 + 1.0);
+        let lexical_bound = if matches!(arm, EntropyArm::PciLexical) {
+            b_pci
+        } else {
+            scratch.v3_diag.lexical_bound
+        };
+        d.lexical_bound = lexical_bound;
+        scratch.v3_diag.lexical_bound = lexical_bound;
+        scratch.v3_diag.score_bound = (lexical_bound * coherence_multiplier_bound(&self.cfg)
+            + d.additive_coefficient)
+            * adjustment_multiplier_bound(&self.cfg);
+        scratch.v3_smax = scratch.v3_diag.score_bound;
+        scratch.ent_diag = d;
+        scratch.ent_ratio_n = 0;
+    }
+
+    /// E1 scoring coverage `C_PCI(d)` from the recorded winners (eligibility is untouched).
+    #[inline]
+    fn entropy_pci_coverage(&self, scratch: &DenseScratch, di: usize, group_count: usize) -> f32 {
+        let base = di * MAX_GROUPS;
+        let mut c = 0.0_f32;
+        for g in 0..group_count {
+            if !matches!(scratch.winners_kind[base + g], WinnerKind::None) {
+                c += scratch.ent_rpci[g] * scratch.winners_qual[base + g];
+            }
+        }
+        c.min(1.0)
+    }
+
+    /// E2 lexical accumulation over the ORIGINAL winners: `sum_g I0(e*_g, d) * h(e*_g)`.
+    /// Groups recorded as additive use the neutral multiplier (none exist under COMPOUND_V02).
+    #[inline]
+    fn entropy_pci_lexical(&self, scratch: &DenseScratch, di: usize, group_count: usize) -> f32 {
+        let base = di * MAX_GROUPS;
+        let mut l = 0.0_f32;
+        for g in 0..group_count {
+            let kind = scratch.winners_kind[base + g];
+            if !matches!(kind, WinnerKind::None) {
+                l += scratch.winners_score[base + g] * self.pci_h(kind);
+            }
+        }
+        l
+    }
+
+    pub fn entropy_index(&self) -> Option<&EntropyIndex> {
+        self.entropy.as_ref()
+    }
+
+    pub fn entropy_diagnostics(&self, scratch: &DenseScratch) -> EntropyDiagnosticSummary {
+        if self.entropy.is_some() {
+            let mut d = scratch.ent_diag;
+            if scratch.ent_ratio_n > 0 {
+                d.additive_ratio_mean = scratch.ent_ratio_sum / f64::from(scratch.ent_ratio_n);
+            }
+            d
+        } else {
+            EntropyDiagnosticSummary::default()
+        }
+    }
+
+    /// Diagnostic: per visible query group of the last query — representative expansion term,
+    /// channel, df, IDF, PCI multiplier, historical entropy, `E_g`, VisibleOnly and PCI shares.
+    pub fn entropy_group_rows(&self, scratch: &DenseScratch) -> Vec<EntropyGroupRow> {
+        let mut out = Vec::new();
+        if self.entropy.is_none() {
+            return out;
+        }
+        let nf = self.external_ids.len() as f32;
+        for g in 0..scratch.v3_group_count {
+            let rep = scratch.ent_rep[g];
+            if matches!(rep, WinnerKind::None) {
+                continue;
+            }
+            let (chan, id) = match rep {
+                WinnerKind::Lit(i) | WinnerKind::Frag(i) => ("lit", i),
+                WinnerKind::Alias(i) => ("alias", i),
+                WinnerKind::Morph(i) => ("morph", i),
+                WinnerKind::Stem(i) => ("stem", i),
+                WinnerKind::Compound(i) => ("compound", i),
+                WinnerKind::None => continue,
+            };
+            let dict = match chan {
+                "lit" => &self.lit_dict,
+                "alias" => &self.alias_dict,
+                "morph" => &self.morph_dict,
+                "stem" => &self.stem_dict,
+                _ => &self.compound_dict,
+            };
+            let term = dict
+                .iter()
+                .find(|(_, &v)| v == id)
+                .map(|(k, _)| k.clone())
+                .unwrap_or_default();
+            let (c, i) = self.entropy_channel(rep).expect("entropy present");
+            let df = self.winner_df(rep);
+            out.push(EntropyGroupRow {
+                group: g,
+                channel: chan,
+                term,
+                df,
+                idf: f64::from(idf(nf, df as f32)),
+                pci_j_norm: f64::from(c.j_rate[i]),
+                pci_h: f64::from(c.h[i]),
+                historical_entropy: f64::from(c.hr[i]),
+                e_g: f64::from(scratch.ent_e[g]),
+                visible_share: f64::from(scratch.v3_wg[g]),
+                pci_share: f64::from(scratch.ent_rpci[g]),
+            });
+        }
+        out
+    }
+
+    /// Diagnostic: every term of every channel with its distributional statistics.
+    pub fn entropy_term_rows(&self) -> Vec<EntropyTermRow> {
+        let mut out = Vec::new();
+        let Some(e) = self.entropy.as_ref() else {
+            return out;
+        };
+        let nf = self.external_ids.len() as f32;
+        for (chan, dict, c) in [
+            ("lit", &self.lit_dict, &e.lit),
+            ("alias", &self.alias_dict, &e.alias),
+            ("stem", &self.stem_dict, &e.stem),
+            ("compound", &self.compound_dict, &e.compound),
+        ] {
+            let mut terms: Vec<(&String, &u32)> = dict.iter().collect();
+            terms.sort_unstable_by_key(|x| *x.1);
+            for (term, &id) in terms {
+                let i = id as usize;
+                out.push(EntropyTermRow {
+                    channel: chan,
+                    term: term.clone(),
+                    df: c.df[i],
+                    total_occ: c.total_occ[i],
+                    idf: f64::from(idf(nf, c.df[i] as f32)),
+                    pci_rate: f64::from(c.j_rate[i]),
+                    pci_raw: f64::from(c.j_raw[i]),
+                    pci_ntf: f64::from(c.j_ntf[i]),
+                    h: f64::from(c.h[i]),
+                    historical_entropy: f64::from(c.hr[i]),
+                });
+            }
+        }
+        out
+    }
+
+    pub fn v3_diagnostics(&self, scratch: &DenseScratch) -> V3DiagnosticSummary {
+        if self.v3.is_some() {
+            scratch.v3_diag
+        } else {
+            V3DiagnosticSummary::default()
+        }
+    }
+
+    /// Ranked common eligible inventory of the last V3 query (external IDs, pre-truncation).
+    pub fn v3_inventory_into(&self, scratch: &DenseScratch, out: &mut Vec<u64>) {
+        out.clear();
+        if self.v3.is_some() {
+            out.extend(
+                scratch
+                    .v3_inventory
+                    .iter()
+                    .map(|&d| self.external_ids[d as usize]),
+            );
+        }
+    }
+
+    /// Ids selected by V3 adaptive delivery in the last query (before physical packing).
+    pub fn v3_selected_into(&self, scratch: &DenseScratch, out: &mut Vec<u64>) {
+        out.clear();
+        if self.v3.is_some() {
+            out.extend(
+                scratch
+                    .v3_sel
+                    .iter()
+                    .map(|&d| self.external_ids[d as usize]),
+            );
+        }
+    }
+
+    /// Bounded score of an external id in the last V3 query (0 when not scored).
+    pub fn v3_score_hat_for_external(&self, scratch: &DenseScratch, ext: u64) -> f64 {
+        match (self.v3.is_some(), self.external_ids.binary_search(&ext)) {
+            (true, Ok(di)) if scratch.pool_scored.iter().any(|x| x.1 as usize == di) => {
+                self.v3_score_hat(scratch, di)
+            }
+            _ => 0.0,
+        }
+    }
+
+    pub fn v3_capacity_snapshot(&self, scratch: &DenseScratch) -> [usize; 3] {
+        [
+            scratch.v3_inventory.capacity(),
+            scratch.v3_sel.capacity(),
+            scratch.doc_prerank.capacity(),
+        ]
+    }
+
+    pub fn pool_scored_ids_into(&self, scratch: &DenseScratch, out_pool: &mut Vec<u64>) {
+        out_pool.clear();
+        for &(_, d) in &scratch.pool_scored {
+            out_pool.push(self.external_ids[d as usize]);
+        }
+    }
+
+    pub fn pool_scored_slice<'a>(&self, scratch: &'a DenseScratch) -> &'a [(f64, u32)] {
+        &scratch.pool_scored
+    }
+
+    pub fn pre_cap_candidate_count(&self, scratch: &DenseScratch) -> usize {
+        scratch.pre_cap_candidates
+    }
+
+    pub fn ext_id(&self, internal_doc: u32) -> u64 {
+        self.external_ids[internal_doc as usize]
+    }
+
+    pub fn doc_meta_tuple(&self, internal_doc: u32) -> (usize, usize, usize, bool) {
+        let di = internal_doc as usize;
+        (
+            self.doc_text_bytes[di],
+            self.doc_tok_counts[di],
+            self.doc_att_bytes[di],
+            self.doc_is_stale[di],
+        )
+    }
+
+    /// GEN-ACQ counters of the last acquisition in `scratch` (zero for frozen profiles).
+    pub fn acq_counters(&self, scratch: &DenseScratch) -> AcqCounters {
+        if self.acq.is_some() {
+            scratch.acq_counters
+        } else {
+            AcqCounters::default()
+        }
+    }
+
+    /// Tier of an internal document in the last scored pool (0 = Tier 1, 1 = Tier-2 backfill).
+    /// Frozen profiles have only Tier 1.
+    pub fn doc_tier(&self, scratch: &DenseScratch, internal_doc: u32) -> u8 {
+        if self.acq.is_some() {
+            scratch.doc_tier[internal_doc as usize]
+        } else {
+            0
+        }
+    }
+
+    /// Diagnostic read-out of every document touched by the last acquisition, with its
+    /// admission coverage. Read-only; used for oracle-ceiling analysis.
+    pub fn touched_coverage_into(&self, scratch: &DenseScratch, out: &mut Vec<(u64, f32)>) {
+        out.clear();
+        for &doc in &scratch.touched {
+            out.push((
+                self.external_ids[doc as usize],
+                scratch.cov_weight[doc as usize].min(1.0),
+            ));
+        }
+    }
+
+    pub fn doc_winners_scores<'a>(
+        &self,
+        scratch: &'a DenseScratch,
+        internal_doc: u32,
+        group_count: usize,
+    ) -> &'a [f32] {
+        let base = internal_doc as usize * MAX_GROUPS;
+        &scratch.winners_score[base..base + group_count.min(MAX_GROUPS)]
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum CandidatePoolPolicy {
+    /// Reproduce the historical pool cap derived from the requested menu depth.
+    LegacyForMenuDepth(usize),
+    /// Use an explicitly frozen candidate cap, independent of menu depth.
+    ExactLimit(usize),
+    /// Score every candidate admitted by the retrieval layer.
+    Exhaustive,
+}
+
+/// Runs ONE complete E2E query under the specified `ExecMode` cleanly using reused buffers.
+#[allow(clippy::too_many_arguments)]
+pub fn run_mode_e2e_one(
+    mode: ExecMode,
+    didx: &DenseIndex,
+    scratch: &mut DenseScratch,
+    query_text: &str,
+    alts: &[Vec<SpanWitness>],
+    foils: &[SemanticFoil],
+    corpus: &HashMap<u64, &PassageRecord>,
+    tok_counts: &HashMap<u64, usize>,
+    pkt: &AtlasPacket,
+    out_ids: &mut Vec<u64>,
+    scores_by_id: &mut HashMap<u64, f64>,
+    group_strengths: &mut HashMap<u64, Vec<f32>>,
+    pool_ids: &mut Vec<u64>,
+    out_packed: &mut Vec<u64>,
+) -> Option<DirectPackSummary> {
+    let gcount = didx
+        .search_into(query_text, pkt.primary_depth, scratch, out_ids)
+        .ok()?;
+    let uses_m01_pack = didx.cfg.m01_pack_alpha.is_some() && didx.cfg.m01_pack_beta.is_some();
+    match mode {
+        ExecMode::BaselineMaterialized => {
+            didx.extract_pool_evidence(scratch, gcount, scores_by_id, group_strengths, pool_ids);
+            let p: ArmPackOutcome =
+                if let (Some(a), Some(b)) = (didx.cfg.m01_pack_alpha, didx.cfg.m01_pack_beta) {
+                    pack_cost_normalized_density(
+                        out_ids,
+                        scores_by_id,
+                        group_strengths,
+                        alts,
+                        foils,
+                        corpus,
+                        tok_counts,
+                        pkt.item_budget,
+                        pkt.byte_budget,
+                        pkt.token_budget,
+                        a,
+                        b,
+                    )
+                } else {
+                    pack_greedy(
+                        out_ids,
+                        alts,
+                        foils,
+                        corpus,
+                        tok_counts,
+                        pkt.item_budget,
+                        pkt.byte_budget,
+                        pkt.token_budget,
+                    )
+                };
+            out_packed.clear();
+            out_packed.extend_from_slice(&p.packed_text);
+            Some(DirectPackSummary {
+                used_bytes: p.used_bytes,
+                used_tokens: p.used_tokens,
+                complete: p.complete,
+                n_foils_packed: p.n_foils_packed,
+                n_stale_packed: p.n_stale_packed,
+                stale_evidence_excluded: p.stale_evidence_excluded,
+            })
+        }
+        ExecMode::DeadExtractionElim => {
+            let p: ArmPackOutcome = if uses_m01_pack {
+                didx.extract_menu_evidence(scratch, gcount, scores_by_id, group_strengths);
+                let a = didx.cfg.m01_pack_alpha.unwrap();
+                let b = didx.cfg.m01_pack_beta.unwrap();
+                pack_cost_normalized_density(
+                    out_ids,
+                    scores_by_id,
+                    group_strengths,
+                    alts,
+                    foils,
+                    corpus,
+                    tok_counts,
+                    pkt.item_budget,
+                    pkt.byte_budget,
+                    pkt.token_budget,
+                    a,
+                    b,
+                )
+            } else {
+                pack_greedy(
+                    out_ids,
+                    alts,
+                    foils,
+                    corpus,
+                    tok_counts,
+                    pkt.item_budget,
+                    pkt.byte_budget,
+                    pkt.token_budget,
+                )
+            };
+            out_packed.clear();
+            out_packed.extend_from_slice(&p.packed_text);
+            Some(DirectPackSummary {
+                used_bytes: p.used_bytes,
+                used_tokens: p.used_tokens,
+                complete: p.complete,
+                n_foils_packed: p.n_foils_packed,
+                n_stale_packed: p.n_stale_packed,
+                stale_evidence_excluded: p.stale_evidence_excluded,
+            })
+        }
+        ExecMode::DirectDenseScratch => Some(didx.pack_direct_into(
+            scratch,
+            gcount,
+            alts,
+            foils,
+            pkt.item_budget,
+            pkt.byte_budget,
+            pkt.token_budget,
+            out_packed,
+        )),
+    }
+}
+
+fn ordered_frac_slice(fpg: &[(u32, u16, u64)], kinds: &[WinnerKind]) -> f32 {
+    let mut seq = [0_usize; MAX_GROUPS];
+    let mut n = 0_usize;
+    for (g, &k) in kinds.iter().enumerate() {
+        if !matches!(k, WinnerKind::None) {
+            seq[n] = g;
+            n += 1;
+        }
+    }
+    if n <= 1 {
+        return 1.0;
+    }
+    let mut ord = 0_usize;
+    let mut cursor = 0_usize;
+    for wi in 0..n {
+        let mask = 1_u64 << seq[wi];
+        if let Some(off) = fpg[cursor..].iter().position(|it| it.2 & mask != 0) {
+            cursor += off + 1;
+            ord += 1;
+        }
+    }
+    ord as f32 / n as f32
+}
+
+fn exact_phrase_slice(fpg: &[(u32, u16, u64)], total_groups: usize) -> bool {
+    let mut prev_pos: Option<u32> = None;
+    let mut matched = 0_usize;
+    for &(pos, _, mask) in fpg {
+        if matched > 0 && prev_pos.is_none_or(|p| p + 1 != pos) {
+            matched = 0;
+        }
+        if mask & (1_u64 << matched) != 0 {
+            matched += 1;
+            if matched == total_groups {
+                return true;
+            }
+        } else if mask & 1_u64 != 0 {
+            matched = 1;
+        } else {
+            matched = 0;
+        }
+        prev_pos = Some(pos);
+    }
+    false
+}
+
+fn check_passive(
+    fpg: &[(u32, u16, u64)],
+    helpers: &[DenseHelper],
+    field: u16,
+    group_count: usize,
+    max_win: u32,
+    bonus: f32,
+) -> Option<f32> {
+    if group_count < 3 {
+        return None;
+    }
+    for h_aux in helpers
+        .iter()
+        .filter(|h| h.field == field && h.kind == HelperKind::AuxCopula)
+    {
+        let Some(v_occ) = fpg
+            .iter()
+            .find(|x| x.1 == h_aux.seg && x.0 > h_aux.pos && x.0 <= h_aux.pos + 2)
+        else {
+            continue;
+        };
+        let Some(h_by) = helpers.iter().find(|h| {
+            h.field == field
+                && h.seg == h_aux.seg
+                && h.kind == HelperKind::ByPrep
+                && h.pos > v_occ.0
+                && h.pos <= v_occ.0 + 2
+        }) else {
+            continue;
+        };
+        let Some(pat_occ) = fpg
+            .iter()
+            .rev()
+            .find(|x| x.1 == h_aux.seg && x.0 < h_aux.pos && h_aux.pos - x.0 <= 3)
+        else {
+            continue;
+        };
+        let Some(ag_occ) = fpg
+            .iter()
+            .find(|x| x.1 == h_aux.seg && x.0 > h_by.pos && x.0 - h_by.pos <= 3)
+        else {
+            continue;
+        };
+        if ag_occ.0 - pat_occ.0 > max_win {
+            continue;
+        }
+        let pat_g = pat_occ.2.trailing_zeros() as usize;
+        let v_g = v_occ.2.trailing_zeros() as usize;
+        let ag_g = ag_occ.2.trailing_zeros() as usize;
+        if ag_g < v_g && v_g < pat_g {
+            return Some(bonus);
+        }
+        if pat_g < v_g && v_g < ag_g {
+            return Some(0.5);
+        }
+    }
+    None
+}

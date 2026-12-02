@@ -1,0 +1,96 @@
+{
+  "campaign": "sbp-02r-robust-selective-change-v01",
+  "mechanisms": [
+    {
+      "id": "R00_noop",
+      "stage": "B",
+      "info_class": "ordinary",
+      "update_form": "u = 0 (abstain)",
+      "bytes_est": 0
+    },
+    {
+      "id": "R01_naive_delta",
+      "stage": "B",
+      "info_class": "ordinary",
+      "update_form": "u = q_obs",
+      "bytes_est": 1024
+    },
+    {
+      "id": "R02_ordinary_ridge",
+      "stage": "B",
+      "info_class": "ordinary",
+      "update_form": "u = (Khat Khat^T + beta I)^-1 khat_j",
+      "bytes_est": 1664
+    },
+    {
+      "id": "R03_normalized_ridge",
+      "stage": "B",
+      "info_class": "ordinary_calibration_baseline",
+      "update_form": "u_c = u_beta / (khat_j^T u_beta) [collinear w/ R02]",
+      "bytes_est": 1664
+    },
+    {
+      "id": "R04_exact_dual",
+      "stage": "B",
+      "info_class": "ordinary",
+      "update_form": "u = r_hat / ||r_hat||^2",
+      "bytes_est": 1664
+    },
+    {
+      "id": "R05_scalar_shrunk_dual",
+      "stage": "B",
+      "info_class": "ordinary",
+      "update_form": "u = gain_beta * r_hat / ||r_hat||^2",
+      "bytes_est": 1664
+    },
+    {
+      "id": "R06_directional_cov_penalty",
+      "stage": "B",
+      "info_class": "ordinary",
+      "update_form": "u = (K_- K_-^T + reg I + khat khat^T)^-1 khat_j",
+      "bytes_est": 1664
+    },
+    {
+      "id": "R07_robust_socp_strict",
+      "stage": "B",
+      "info_class": "ordinary_or_calibrated",
+      "update_form": "Lorentz-cone SOCP min norm/leak s.t. |u^T k_i - b_i| + eta_i ||u|| <= tol_i",
+      "bytes_est": 1664
+    },
+    {
+      "id": "R08_robust_socp_soft_fallback",
+      "stage": "B",
+      "info_class": "ordinary_or_calibrated",
+      "update_form": "SOCP -> relaxed SOCP -> damped ridge fallback",
+      "bytes_est": 1664
+    },
+    {
+      "id": "R09_norm_capped_dual",
+      "stage": "B",
+      "info_class": "ordinary",
+      "update_form": "clip(regularized_dual, U_max=2.2)",
+      "bytes_est": 1664
+    },
+    {
+      "id": "R10_diagnostic_clean_oracle",
+      "stage": "B",
+      "info_class": "DIAGNOSTIC_ORACLE_ONLY",
+      "update_form": "SOCP on clean K_clean & true j*",
+      "bytes_est": 1664
+    },
+    {
+      "id": "Iter2_repaired_flush_and_uncert_gate",
+      "stage": "C",
+      "info_class": "ordinary_hybrid",
+      "update_form": "zscore deadband + 2-slot residual cache + flush-on-evict",
+      "bytes_est": 1984
+    },
+    {
+      "id": "A4_selective_anchor_retraction",
+      "stage": "C",
+      "info_class": "ordinary_anchored",
+      "update_form": "public history replay + unvisited initial-anchor regularizer",
+      "bytes_est": 2944
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "schema": "phoenix-forge-lane-a-receipt-v3",
+  "run_id": "forge-lane-a-1795842156107586200",
+  "status": "PASS",
+  "started_unix_ns": 1795842156107586200,
+  "completed_unix_ns": 1795842158860803100,
+  "corpus_root": "\\\\?\\D:\\1-story\\1-Notes Central\\1- Core story\\Newest Data\\1-clean data\\Lore\\part 2\\World\\1-rewrite\\!1-notes\\! V5 rewite\\E notes\\H notes",
+  "corpus_files": 45,
+  "corpus_bytes": 1949232,
+  "max_file_bytes": 227455,
+  "duplicate_content_groups": 0,
+  "manifest_sha256": "4614169f8f5f51a81e0bdc8affa19e73f78f7d7ba984a8ba38f3a5699d49dd5a",
+  "cache_state": "warm_after_full_preflight; cold-cache not measured",
+  "corpus_retained": false,
+  "parsed_documents_retained": false,
+  "analyzer_repeatability_probe": {
+    "analyses_per_document": 2,
+    "documents": 45,
+    "documents_with_output_variation": 45,
+    "documents_with_scalar_variation": 0,
+    "raw_variation_by_lens": {
+      "Phrases": 45
+    },
+    "selected_values_changed_by_lens": {
+      "Phrases": 38
+    },
+    "interpretation": "unscored repeatability diagnostic; output arrays are compared as returned, while selected values are compared after deterministic item ordering; no analysis result is persisted"
+  },
+  "suites": [
+    {
+      "suite": "FORGE-B00",
+      "measured_operation": "open and read every fixed corpus file, BLAKE3-hash its bytes, validate against the preflight content identity, and reduce to a digest",
+      "correctness_comparison_policy": "exact file count, byte count, per-file content fingerprints, and aggregate signature",
+      "unscored_warmup_pairs": 2,
+      "paired_trials": 15,
+      "order": "alternating by pair; owned first on even pairs, mmap first on odd pairs",
+      "output_signatures_equal": true,
+      "output_signature_blake3": "fb3bebcb3ca729471522f4bda147b3fc38cbc3f8d7c9d0d3a01f115795e92105",
+      "owned_read": {
+        "access_method": "owned_read_to_end",
+        "p50_elapsed_ns": 4219700,
+        "p95_elapsed_ns": 4845100,
+        "min_elapsed_ns": 3701100,
+        "max_elapsed_ns": 4845100,
+        "median_decimal_mb_per_second": 461.9361565988103,
+        "median_documents_per_second": 10664.265232125506,
+        "median_source_whitespace_tokens_per_second": 0.0
+      },
+      "read_only_mmap": {
+        "access_method": "read_only_mmap",
+        "p50_elapsed_ns": 4700100,
+        "p95_elapsed_ns": 6203100,
+        "min_elapsed_ns": 4263400,
+        "max_elapsed_ns": 6203100,
+        "median_decimal_mb_per_second": 414.72138890661904,
+        "median_documents_per_second": 9574.264377353673,
+        "median_source_whitespace_tokens_per_second": 0.0
+      },
+      "median_mmap_speedup_percent": -13.244546299699477,
+      "paired_bootstrap_95_percent_interval": [
+        -19.838211857739406,
+        -2.1431270981080885
+      ],
+      "bootstrap_resamples": 10000,
+      "winner": "owned_read_to_end",
+      "winner_rule": ">=5% median paired speed advantage and paired 95% bootstrap interval excludes zero",
+      "raw_pairs": [
+        {
+          "pair": 0,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 3865700,
+          "mmap_elapsed_ns": 5125700,
+          "mmap_speedup_percent": -24.582008311059955
+        },
+        {
+          "pair": 1,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 4717200,
+          "mmap_elapsed_ns": 4682600,
+          "mmap_speedup_percent": 0.7389057361294915
+        },
+        {
+          "pair": 2,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 3701100,
+          "mmap_elapsed_ns": 5040700,
+          "mmap_speedup_percent": -26.57567401352987
+        },
+        {
+          "pair": 3,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 4219700,
+          "mmap_elapsed_ns": 4267400,
+          "mmap_speedup_percent": -1.117776632141354
+        },
+        {
+          "pair": 4,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 4485500,
+          "mmap_elapsed_ns": 5086200,
+          "mmap_speedup_percent": -11.81038889544257
+        },
+        {
+          "pair": 5,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 3973700,
+          "mmap_elapsed_ns": 4957100,
+          "mmap_speedup_percent": -19.838211857739406
+        },
+        {
+          "pair": 6,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 4597300,
+          "mmap_elapsed_ns": 5638900,
+          "mmap_speedup_percent": -18.471687740516764
+        },
+        {
+          "pair": 7,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 4401700,
+          "mmap_elapsed_ns": 4498100,
+          "mmap_speedup_percent": -2.1431270981080885
+        },
+        {
+          "pair": 8,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 4734600,
+          "mmap_elapsed_ns": 4949700,
+          "mmap_speedup_percent": -4.34571792229832
+        },
+        {
+          "pair": 9,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 3858900,
+          "mmap_elapsed_ns": 4483300,
+          "mmap_speedup_percent": -13.927241094729325
+        },
+        {
+          "pair": 10,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 4009300,
+          "mmap_elapsed_ns": 4700100,
+          "mmap_speedup_percent": -14.697559626390932
+        },
+        {
+          "pair": 11,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 3781800,
+          "mmap_elapsed_ns": 4263400,
+          "mmap_speedup_percent": -11.296148613782432
+        },
+        {
+          "pair": 12,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 4720200,
+          "mmap_elapsed_ns": 4700000,
+          "mmap_speedup_percent": 0.4297872340425446
+        },
+        {
+          "pair": 13,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 4012700,
+          "mmap_elapsed_ns": 4625300,
+          "mmap_speedup_percent": -13.244546299699477
+        },
+        {
+          "pair": 14,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 4845100,
+          "mmap_elapsed_ns": 6203100,
+          "mmap_speedup_percent": -21.892279666618307
+        }
+      ]
+    },
+    {
+      "suite": "FORGE-B01",
+      "measured_operation": "read, BLAKE3 content identity, UTF-8 validation, newline census, existing plain paragraph plan, and output digest; one document resident at a time",
+      "correctness_comparison_policy": "exact plan output, complete source identity, and aggregate counters; text analytics are excluded from the timed plain-planning lane and reported separately in the repeatability probe",
+      "unscored_warmup_pairs": 2,
+      "paired_trials": 15,
+      "order": "alternating by pair; owned first on even pairs, mmap first on odd pairs",
+      "output_signatures_equal": true,
+      "output_signature_blake3": "2bf4bb4a9a7a5ee0aa0af67e75e299a4c40f7f1dd409cbd1e06723c589a02ce0",
+      "owned_read": {
+        "access_method": "owned_read_to_end",
+        "p50_elapsed_ns": 29078600,
+        "p95_elapsed_ns": 45576900,
+        "min_elapsed_ns": 26558900,
+        "max_elapsed_ns": 45576900,
+        "median_decimal_mb_per_second": 67.0332134284319,
+        "median_documents_per_second": 1547.5297985460097,
+        "median_source_whitespace_tokens_per_second": 8414882.42212486
+      },
+      "read_only_mmap": {
+        "access_method": "read_only_mmap",
+        "p50_elapsed_ns": 29328400,
+        "p95_elapsed_ns": 56794000,
+        "min_elapsed_ns": 26948700,
+        "max_elapsed_ns": 56794000,
+        "median_decimal_mb_per_second": 66.46226865427367,
+        "median_documents_per_second": 1534.3489586885066,
+        "median_source_whitespace_tokens_per_second": 8343209.99440815
+      },
+      "median_mmap_speedup_percent": -3.5929100102727207,
+      "paired_bootstrap_95_percent_interval": [
+        -5.717110466649089,
+        1.1691329837730136
+      ],
+      "bootstrap_resamples": 10000,
+      "winner": "no_supported_winner",
+      "winner_rule": ">=5% median paired speed advantage and paired 95% bootstrap interval excludes zero",
+      "raw_pairs": [
+        {
+          "pair": 0,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 28609200,
+          "mmap_elapsed_ns": 30344000,
+          "mmap_speedup_percent": -5.717110466649089
+        },
+        {
+          "pair": 1,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 32251300,
+          "mmap_elapsed_ns": 27579400,
+          "mmap_speedup_percent": 16.939817399943436
+        },
+        {
+          "pair": 2,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 26558900,
+          "mmap_elapsed_ns": 27548700,
+          "mmap_speedup_percent": -3.5929100102727207
+        },
+        {
+          "pair": 3,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 27480300,
+          "mmap_elapsed_ns": 30626600,
+          "mmap_speedup_percent": -10.273095936212318
+        },
+        {
+          "pair": 4,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 27795900,
+          "mmap_elapsed_ns": 26948700,
+          "mmap_speedup_percent": 3.143750904496323
+        },
+        {
+          "pair": 5,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 29078600,
+          "mmap_elapsed_ns": 29328400,
+          "mmap_speedup_percent": -0.8517341552897517
+        },
+        {
+          "pair": 6,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 34253900,
+          "mmap_elapsed_ns": 31365400,
+          "mmap_speedup_percent": 9.209192294694146
+        },
+        {
+          "pair": 7,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 30959900,
+          "mmap_elapsed_ns": 29288100,
+          "mmap_speedup_percent": 5.7081203628777555
+        },
+        {
+          "pair": 8,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 45576900,
+          "mmap_elapsed_ns": 56794000,
+          "mmap_speedup_percent": -19.75050181357185
+        },
+        {
+          "pair": 9,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 33128000,
+          "mmap_elapsed_ns": 37423000,
+          "mmap_speedup_percent": -11.476899233091952
+        },
+        {
+          "pair": 10,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 33228900,
+          "mmap_elapsed_ns": 34971100,
+          "mmap_speedup_percent": -4.981827852140763
+        },
+        {
+          "pair": 11,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 27718900,
+          "mmap_elapsed_ns": 28828300,
+          "mmap_speedup_percent": -3.8483018422869164
+        },
+        {
+          "pair": 12,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 29732900,
+          "mmap_elapsed_ns": 29389300,
+          "mmap_speedup_percent": 1.1691329837730136
+        },
+        {
+          "pair": 13,
+          "first": "read_only_mmap",
+          "owned_elapsed_ns": 27081700,
+          "mmap_elapsed_ns": 28321400,
+          "mmap_speedup_percent": -4.377255361669974
+        },
+        {
+          "pair": 14,
+          "first": "owned_read_to_end",
+          "owned_elapsed_ns": 28587600,
+          "mmap_elapsed_ns": 29083800,
+          "mmap_speedup_percent": -1.7061044292699057
+        }
+      ]
+    }
+  ],
+  "explicitly_unmeasured": [
+    "durable write throughput (excluded to avoid retaining corpus data)",
+    "cold-cache performance",
+    "CPU occupancy, physical disk traffic, allocation counts, and peak RSS",
+    "dynamic NER, dynamic chunking, concurrency, indexing, graph build, and publication",
+    "semantic quality and downstream retrieval quality"
+  ]
+}

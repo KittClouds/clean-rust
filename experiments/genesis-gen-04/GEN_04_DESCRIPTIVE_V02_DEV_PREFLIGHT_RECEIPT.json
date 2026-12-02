@@ -1,0 +1,103 @@
+{
+  "schema": "genesis_gen.gen04_development_preflight_receipt/v1",
+  "status": "DEVELOPMENT_PREFLIGHT_PASSED__RELEASE_READINESS_OPEN",
+  "recorded_date": "2026-11-28",
+  "authority": "Owner-authorized synthetic-only development; no prospective authorization",
+  "protocol": {
+    "path": "experiments/genesis-gen-04/GEN_04_DESCRIPTIVE_V02_PROTOCOL.md",
+    "sha256": "5544d2f691006b54255258cfb09f72125bd5b3d39d52fff02baa588f5d8e8575"
+  },
+  "source_manifest": {
+    "path": "experiments/genesis-gen-04/GEN_04_DESCRIPTIVE_V02_SOURCE_MANIFEST.json",
+    "sha256": "d11533a72e8bf9c5bc171e053d4d2df98463e3086bff6eb254f6373c85801ad1",
+    "source_file_count": 52,
+    "all_listed_sha256_values_verified": true
+  },
+  "executable": {
+    "path": "D:/codex-targets/genesis-gen04-descriptive-v02/release/genesis-gen04-descriptive-v02.exe",
+    "sha256": "e4e8c28f70304e23ada54f8ad5d8b8fd4e7f420b7fd7b53101288694d8efc631",
+    "bytes": 1782784,
+    "build": "cargo build --release --locked",
+    "target_note": "Requested G: build target was not mounted; release build completed on D: and source/test workspace remained on C:."
+  },
+  "checks": [
+    {
+      "name": "cargo_test_locked",
+      "result": "PASS",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "scope": "isolated descriptive-v02 crate and imported frozen runtime"
+    },
+    {
+      "name": "cargo_clippy_all_targets",
+      "result": "PASS_WITH_INHERITED_WARNINGS",
+      "exit_code": 0,
+      "warnings": "Warnings are in imported frozen GEN-02/GEN-03 modules; no V02-owned source warnings remained."
+    },
+    {
+      "name": "rustfmt_check_owned_sources",
+      "result": "PASS",
+      "scope": "V02-owned Rust source files; historical imported modules were not rewritten"
+    },
+    {
+      "name": "release_binary_version",
+      "result": "PASS",
+      "stdout": "genesis-gen04-descriptive-v02"
+    },
+    {
+      "name": "frozen_arm_identity_check",
+      "result": "PASS",
+      "arm_count": 6,
+      "historical_lock_sha256": "7740049de61a0cd9e7ed905009e835b1ee993a281fe64247b140bdfe581ae851",
+      "historical_v02_1_executable_sha256": "5db90b5be671face27145552655057bb74a9fffdcae634f4fc6f72d1d1e263f9"
+    },
+    {
+      "name": "synthetic_full_runner",
+      "result": "PASS__FIXTURE_ONLY",
+      "report_path": "experiments/genesis-gen-04/results/gen04_descriptive_v02_full_synthetic_report.json",
+      "report_sha256": "f263b4a7463ecd287f9f2b9a1b4838fca6808642225e9abc81e7a5a794ef1d52",
+      "report_bytes": 13590459,
+      "world_records": 120,
+      "crossed_cells": 18,
+      "family_records": 120,
+      "track1_cases": 4320,
+      "track2_synthetic_slots": 60,
+      "track2_fixture_cases": 2160,
+      "arm_count": 6,
+      "information_brackets": 2,
+      "resource_regimes": 6,
+      "resource_gate_summary_rows": 72,
+      "semantic_guard_summary_rows": 72,
+      "prospective_inputs_opened": false,
+      "confirmatory_classifications_emitted": false,
+      "interpretation": "Synthetic plumbing only. Fixture outcomes and simulated human-review fields are not independent-world results, real human adjudication, or scientific evidence."
+    }
+  ],
+  "historical_integrity": {
+    "v02_1_lock_sha256": "7740049de61a0cd9e7ed905009e835b1ee993a281fe64247b140bdfe581ae851",
+    "v02_1_executable_sha256": "5db90b5be671face27145552655057bb74a9fffdcae634f4fc6f72d1d1e263f9",
+    "v01_estimator_source_sha256": "1aee353ad17b8a326ec94397793cc5ef6af422f8c423b3629e1749e18f9bbba8",
+    "forecast_custody_manifest_sha256": "cee12b49d961844f3ee1c93e283d7cd0e8db67e528706bf48a7d69ce2a92a891",
+    "notes": "Historical hashes were verified unchanged. Forecast bodies remain author-private and were not opened."
+  },
+  "release_gate": {
+    "final_execution_lock_created": false,
+    "owner_release_grant_present": false,
+    "scientist_2_concurrence_bound": false,
+    "scientist_1_concurrence_bound": false,
+    "track1_prospective_input_bound": false,
+    "track2_prospective_input_bound": false,
+    "forecast_custody_receipt_complete": false,
+    "private_output_destination_bound": false,
+    "prospective_input_bytes_read": false,
+    "execution_authorized": false,
+    "status": "HARD_STOP_MAINTAINED"
+  },
+  "limitations": [
+    "This is development-only verification, not GEN-04 execution or release qualification.",
+    "The synthetic Track II fixture carries simulated reviewer fields; it does not satisfy human-evidence requirements.",
+    "The synthetic report is 13,590,459 bytes and exceeds the local Library text-index limit; this compact receipt is the Library-facing summary, while the full report remains at its bound local path.",
+    "The release grant is a separate authority document and is not represented by this receipt."
+  ]
+}

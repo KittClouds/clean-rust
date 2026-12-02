@@ -1,0 +1,28 @@
+# NEON-STANDALONE — Phoenix Constraints vs. Fundamental Retrieval Limits
+
+**Purpose:** Before investigating unrestricted standalone architectures in `NEON-S01`, separate limitations caused by Phoenix QPS integration contracts from intrinsic limits of Neon's retrieval mechanisms themselves.
+
+---
+
+## 1. Constraints Originating Specifically from Phoenix Integration (`REMOVABLE` in `NEON-STANDALONE`)
+
+| Constraint | Concrete Origin in Phoenix Integration | Effect on Measured Neon Behavior | Status in `NEON-STANDALONE` |
+| :--- | :--- | :--- | :--- |
+| **C1. Protected Top-8 Locking (`M1_LockTopP`, `k_lock=8, scale=0.50`)** | Contract preserving incumbent `L0[..8]` verbatim whenever `|L0| >= 8`, plus multiplying alternate scores by `0.50` | Barred `It3_RevC` from fixing any `L0` top-8 ranking error (`0%` ArguAna gain `@10`; restricted Phoenix `@10` interventions exclusively to slots `9..10`; caused `unique_sources_in_top8` equality with `L0`) | **REMOVED** as a research requirement (isolated cleanly by `NEON-S01` Arm C & Arm E) |
+| **C2. Incumbent-Dominated `T4` Trigger (`l0_len < 10 \|\| top1_idf_cov < 0.85`)** | Budget guard meant to invoke alternates only when incumbent `L0` looked sparse or lexically incomplete | Prevented alternate candidate discovery whenever `|L0| >= 10` happened to contain high-IDF lexical noise matching >85% IDF weight; conversely fired on `80.67%` of organic queries despite `10%` `@100` rank diffs | **REMOVED** as a mandatory gate (isolated cleanly by `NEON-S01` Arm D & Arm E) |
+| **C3. Sub-Millisecond Hot-Path CPU Throughput Budget** | Requirement to preserve ~90%+ of QPS V2.01 throughput (`< 4.2 ms` 8-thread p99 / `< 1 ms` single-query), forbidding neural reranking/encoding at query time | Forced abandonment of `UltraBERT-150M` (`3.28–102 ms`) and `LFM3-1.7B` (`9.52–4,980 ms`) for query-time relational selection and constrained `A123` to static token expansion | **REMOVED** as a hard cap -> replaced by explicit `(Quality, Latency, Memory, Compute)` Pareto trade-off measurement |
+| **C4. Single-Token Inline `QueryGroup` Geometry (`coverage_exponent = 2.0`)** | Incumbent `QpsIndex::search_into` architecture inside `phoenix-lexical-qps` | Forced Iteration 1 synonym expansion to share document coverage denominators with literal terms, producing the `+3` net `@10` dilution ceiling | Already bypassed via decoupled queries; in `NEON-STANDALONE`, **scoring functions themselves can be replaced cleanly** |
+| **C5. Zero Model State / No Query-Conditioned Cross-Encoder** | Coordinator immutable index / zero ML runtime dependencies inside `phoenix-memory-coordinator` | Restricted semantic evaluation (`A5_UB`) to offline diagnostics (`AUC 0.634–0.875`) rather than trainable or query-conditioned selection | **OPENED** for `S02-B` / `S02-D` if `S01` ranking/discrimination headroom warrants it |
+| **C6. Default-OFF & Fail-Closed Wrapper Contract** | Product safety wrapper (`DisabledIncumbentL0`, chunker provenance, no user-visible impact) | Required double execution (`L0` + `RevC` in `ShadowOutOfBand`) and strict pre-canary holds | **PRESERVED ONLY inside Phoenix** (inactive in standalone experiments) |
+
+---
+
+## 2. Fundamental Mechanistic / Retrieval Limits (`NOT` Solved Merely by Removing Phoenix Constraints)
+
+| Intrinsic Limit | Empirical Proof | Why Removing `k_lock=8` / `T4` Alone Will NOT Fix It |
+| :--- | :--- | :--- |
+| **F1. Zero/Low Lexical Overlap Discovery Gap (`A123` Ceiling)** | `A123_Combined_CPU` generates only deterministic decompounding (`_`/`-`), morphological inflections (`corpus_lexicon`), stopword distillation, and a static biomedical/hyphen phrase table (`alt_eval.rs`). Conceptual/operational paraphrases (`detach the gradient` <-> `stop backpropagation`) never enter `C(q)` | If `C(q) \cap R(q) = \emptyset`, removing `k_lock=8` or `T4` cannot conjure missing candidates (**discovery headroom** measured by Arm G vs. Arm F in `S01`) |
+| **F2. Bag-of-Tokens Blindness to Polarity, Modality, and Swapped Roles** | **`12/12` matched-token reversals** in Iteration 3 (`ITERATION_3_CLAIM_BOUNDARY_AUDIT.md`) passed both `L0` and `It3_RevC` identically; BM25F and `FastDocGuardIndex` check unordered token presence, not semantic predicate direction (`A allows B` vs. `B allows A`, `must` vs. `may`, negation scope) | Requires typed relational compatibility / direction-aware selectors (`S02-D`), not merely more lexical candidates |
+| **F3. Surface Alias Confusion (`FF-UB-26` vs. `FF-UB-27/28`) & Decision-Surface Missing Information (`FF-UB-30`)** | Even dense neural encoders fail on reversed syntax unless trained with balanced protocol exposure (`FF-UB-26 -> 28`), and fail fundamentally at `50.0%` (`0/60` pairs) when critical cross-document dependencies are omitted from candidate inputs (`FF-UB-30`) | Independent retrieval + multi-evidence selection must control both **readout alignment** and **information visibility at the decision surface** |
+| **F4. Ranker Calibration Drift & Non-Monotonic Fusion Scales** | Combining `L0` BM25F scores (`scale = 1.0`) with alternate-query BM25F scores (`scale = 0.50`) or multi-channel scores induces distractor amplification unless score normalization and complementary selection are decoupled | Channel fusion (`S03`) must evaluate $\Delta_i(S) = U(S \cup \{i\}) - U(S)$ separately from standalone channel strength |
+| **F5. Automated Lexical Proxy Confound** | `gate_ab_shadow_eval.rs` substring proxy disagreed **`72.3%` (`34/47`)** with independent semantic judgments because overlap metrics confuse topical tokens with answering the query | Evaluation in `NEON-STANDALONE` must enforce **blinded semantic judgments**, unjudged-candidate accounting (`not auto-irrelevant`), and separated failure diagnostics |

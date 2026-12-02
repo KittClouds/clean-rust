@@ -1,0 +1,192 @@
+{
+ "schema": "fob_v4.m1_resource/v1",
+ "host": "single host, descriptive only (SINGLE_HOST_DESCRIPTIVE)",
+ "protocol": {
+  "repeats": 5,
+  "timed_sweeps_per_repeat": 31,
+  "arm_order": "rotated",
+  "population": "R23 60 queries for latency; R23 and S01 for stage allocation"
+ },
+ "configurations": {
+  "reference_clone": "unmodified canonical cap-32 build",
+  "instrumented_sink_disabled": "M1 hooks compiled, sink None",
+  "instrumented_sink_enabled": "M1 hooks compiled, sink enabled (touched cap 4096)"
+ },
+ "warm_latency_R23": {
+  "T1": {
+   "reference": {
+    "p50_us_repeats": [
+     50.3,
+     51.2,
+     50.4,
+     50.6,
+     50.2
+    ],
+    "p50_median_us": 50.4,
+    "p95_median_us": 74.9,
+    "p99_median_us": 90.1
+   },
+   "sink_disabled": {
+    "p50_us_repeats": [
+     52.9,
+     56.5,
+     53.1,
+     53.6,
+     54.7
+    ],
+    "p50_median_us": 53.6,
+    "p95_median_us": 74.7,
+    "p99_median_us": 90.4
+   },
+   "sink_enabled": {
+    "p50_us_repeats": [
+     61.0,
+     62.6,
+     62.0,
+     76.8,
+     73.8
+    ],
+    "p50_median_us": 62.6,
+    "p95_median_us": 104.4,
+    "p99_median_us": 153.4
+   }
+  },
+  "V3-AB": {
+   "reference": {
+    "p50_us_repeats": [
+     84.1,
+     85.2,
+     85.1,
+     85.7,
+     85.6
+    ],
+    "p50_median_us": 85.2,
+    "p95_median_us": 136.6,
+    "p99_median_us": 209.5
+   },
+   "sink_disabled": {
+    "p50_us_repeats": [
+     89.6,
+     91.1,
+     89.4,
+     89.6,
+     89.6
+    ],
+    "p50_median_us": 89.6,
+    "p95_median_us": 135.5,
+    "p99_median_us": 173.4
+   },
+   "sink_enabled": {
+    "p50_us_repeats": [
+     98.6,
+     100.4,
+     100.9,
+     108.3,
+     121.9
+    ],
+    "p50_median_us": 100.9,
+    "p95_median_us": 166.1,
+    "p99_median_us": 236.3
+   }
+  }
+ },
+ "overhead_p50_median": {
+  "T1_sink_disabled_vs_reference_pct": 6.35,
+  "T1_sink_enabled_vs_reference_pct": 24.21
+ },
+ "stage_allocation": {
+  "R23_T1_steady": {
+   "reference": {
+    "acquire_bytes": 266160,
+    "acquire_calls": 5903,
+    "menu_bytes": 0,
+    "menu_calls": 0,
+    "pack_bytes": 0,
+    "pack_calls": 0
+   },
+   "sink_disabled": {
+    "acquire_bytes": 266160,
+    "acquire_calls": 5903,
+    "menu_bytes": 0,
+    "menu_calls": 0,
+    "pack_bytes": 0,
+    "pack_calls": 0
+   },
+   "sink_enabled": {
+    "acquire_bytes": 266160,
+    "acquire_calls": 5903,
+    "menu_bytes": 5304,
+    "menu_calls": 59,
+    "pack_bytes": 5272,
+    "pack_calls": 59
+   }
+  },
+  "R23_T1_cold": {
+   "reference": {
+    "acquire_bytes": 266160,
+    "acquire_calls": 5903,
+    "menu_bytes": 0,
+    "menu_calls": 0,
+    "pack_bytes": 0,
+    "pack_calls": 0
+   },
+   "sink_disabled": {
+    "acquire_bytes": 266160,
+    "acquire_calls": 5903,
+    "menu_bytes": 0,
+    "menu_calls": 0,
+    "pack_bytes": 0,
+    "pack_calls": 0
+   },
+   "sink_enabled": {
+    "acquire_bytes": 267120,
+    "acquire_calls": 5907,
+    "menu_bytes": 5304,
+    "menu_calls": 59,
+    "pack_bytes": 5272,
+    "pack_calls": 59
+   }
+  },
+  "S01_T1_steady": {
+   "reference": {
+    "acquire_bytes": 117691,
+    "acquire_calls": 2811,
+    "menu_bytes": 0,
+    "menu_calls": 0,
+    "pack_bytes": 0,
+    "pack_calls": 0
+   },
+   "sink_disabled": {
+    "acquire_bytes": 117691,
+    "acquire_calls": 2811,
+    "menu_bytes": 0,
+    "menu_calls": 0,
+    "pack_bytes": 0,
+    "pack_calls": 0
+   },
+   "sink_enabled": {
+    "acquire_bytes": 117691,
+    "acquire_calls": 2811,
+    "menu_bytes": 3232,
+    "menu_calls": 40,
+    "pack_bytes": 3232,
+    "pack_calls": 40
+   }
+  }
+ },
+ "interpretation": {
+  "acquire_stage": "steady-state acquire allocation is identical in all three configurations: the sink reuses its buffers after warm-up",
+  "menu_and_pack_stage": "sink-enabled adds allocations: the menu and delivered records are copied (one clone each per query)",
+  "cold_growth": "sink-enabled cold acquisition adds a few calls for first-use buffer growth (see cold values)",
+  "latency": "sink-disabled adds a measured p50 overhead on this host (take/put of the sink option in the hot path); sink-enabled adds more",
+  "not_separated": [
+   "acquire-internal split (tokenize, groups, pool, structural)",
+   "diagnostic serialization (not performed in the engine path)"
+  ]
+ },
+ "uncomputed": [
+  "internal acquire stage split",
+  "diagnostic serialization",
+  "ratio of observation work to scoring work"
+ ]
+}

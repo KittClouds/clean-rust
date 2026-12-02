@@ -1,0 +1,1050 @@
+{
+  "slice": "full",
+  "case_id": "q01",
+  "family": "kammi-ledger-rs Phase 4 cutover status and operational caveats",
+  "question": "Has Phase 4 (stress/soak, live shadow-follow, cutover, and rollback rehearsal) been completed for kammi-ledger-rs in the later README, or does the same revision contain an incompatible account? Also identify the daemon memory scaling caveat and the 768-d vs 384-d rollback compatibility boundary.",
+  "scope": "Successive git revisions of program-infrastructure/kammi-ledger-rs/README.md (Phase 3 complete vs Vault Phase 1 / post-cutover).",
+  "claim_ids": [
+    "q01-c1",
+    "q01-c2",
+    "q01-c3"
+  ],
+  "bundles": {
+    "bnd_0db6e79c6c": [
+      {
+        "proposal_idx": 0,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "statement_polarity": "conflicted",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: kammi-ledger-rs / Phase 2 (core, `/v1`, embedders, Ladybug projector) / `/v1` differential cleanroom (`tools/http_differential.py`)] **Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly. With a 384-d embedder, the memory journal rolls back too.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2841,
+            "byte_end": 2896,
+            "text": "## Phase 2 (core, `/v1`, embedders, Ladybug projector)"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4869,
+            "byte_end": 4933,
+            "text": "### `/v1` differential cleanroom (`tools/http_differential.py`)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6508,
+            "byte_end": 6787,
+            "text": "**Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 6787,
+            "byte_end": 6845,
+            "text": "With a 384-d embedder, the memory journal rolls back too."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "statement_polarity": "conflicted",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: kammi-ledger-rs / Next] - Memory events are applied one per transaction to match Python's FTS scores bit for bit. Large memory journals will want a bulk path for them too, once parity is re-proven on it. - The deep verification at every projector start is cheap now (0.8 s on E4). Measure it at scale and decide on periodic versus per-start. - The declared checkpoint trust boundary (metadata-identified files) should be revisited if the object store ever becomes writable by anything but the daemon.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 12017,
+            "byte_end": 12025,
+            "text": "## Next"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 12176,
+            "byte_end": 12358,
+            "text": "- Memory events are applied one per transaction to match Python's FTS scores bit for bit. Large memory journals will want a bulk path for them too, once parity is re-proven on it."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 12358,
+            "byte_end": 12498,
+            "text": "- The deep verification at every projector start is cheap now (0.8 s on E4). Measure it at scale and decide on periodic versus per-start."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 12498,
+            "byte_end": 12659,
+            "text": "- The declared checkpoint trust boundary (metadata-identified files) should be revisited if the object store ever becomes writable by anything but the daemon."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed_as_reported",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: kammi-ledger-rs / Phase 4 (4A-4D, then the 4E cutover)] Phase 4 asked whether Rust can live in production, take authority cleanly and give it back. See [docs/PHASE-4-GATES.md](docs/PHASE-4-GATES.md) for each gate, the evidence and the findings. | Part | Result | | --- | --- | | 4A stress (Rust only) | A1-A7 PASS: 32 writers exactly once; 0 lease violations; 10 hard kills with 0 lost or duplicated writes; projector kill loop; read-your-writes; 1M-event scale; 30-minute soak. A7 was amended from an RSS ratio to a leak test, and the original run is kept as FAIL_BY_SPEC | | 4B live shadow | 6 cycles: head, derived-state, projection and search parity with Python, live store read only | | 4C cutover rehearsal | On a copy: fence, full verification, import, Rust `LibraryAcceptanceV2` over 32 gates with registered evidence, same-port switch; CLI, SDK, MCP and `/v1/authorize` work | | 4D rollback rehearsal | Rust writes custody, lease, bge memory and vault, then is fenced. `export-v1` is accepted by Python's unmodified verifier and replay. Python is re-accepted by its own `accept_library`, serves on the same port, reads the Rust-written state and writes |",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1638,
+            "byte_end": 1678,
+            "text": "## Phase 4 (4A-4D, then the 4E cutover)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1679,
+            "byte_end": 2788,
+            "text": "Phase 4 asked whether Rust can live in production, take authority cleanly and give it back. See [docs/PHASE-4-GATES.md](docs/PHASE-4-GATES.md) for each gate, the evidence and the findings. | Part | Result | | --- | --- | | 4A stress (Rust only) | A1-A7 PASS: 32 writers exactly once; 0 lease violations; 10 hard kills with 0 lost or duplicated writes; projector kill loop; read-your-writes; 1M-event scale; 30-minute soak. A7 was amended from an RSS ratio to a leak test, and the original run is kept as FAIL_BY_SPEC | | 4B live shadow | 6 cycles: head, derived-state, projection and search parity with Python, live store read only | | 4C cutover rehearsal | On a copy: fence, full verification, import, Rust `LibraryAcceptanceV2` over 32 gates with registered evidence, same-port switch; CLI, SDK, MCP and `/v1/authorize` work | | 4D rollback rehearsal | Rust writes custody, lease, bge memory and vault, then is fenced. `export-v1` is accepted by Python's unmodified verifier and replay. Python is re-accepted by its own `accept_library`, serves on the same port, reads the Rust-written state and writes |"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed_as_reported",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: kammi-ledger-rs / Next] Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 12017,
+            "byte_end": 12025,
+            "text": "## Next"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 12026,
+            "byte_end": 12176,
+            "text": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: kammi-ledger-rs / Earlier status: Vault Phase 0 (contracts)] The Rust Library has served the live store since the Phase 4E cutover (2026-09-29). Releases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release source snapshot, not to this tree. Vault Phase 0 froze the next contract, without activating it ([docs/VAULT-PHASE-0.md](docs/VAULT-PHASE-0.md), [amendment v4](ARCHITECTURE-AMENDMENT-v4-VAULT-WORKSPACE.md)): - the six-clock memory record; - the workspace events; - the `kammi` verb list; - the receipt stream; - the conditions for closing the rollback window; - the Rust shell (`kammi`, `kammi-mcp`).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 991,
+            "byte_end": 1036,
+            "text": "## Earlier status: Vault Phase 0 (contracts)"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1037,
+            "byte_end": 1121,
+            "text": "The Rust Library has served the live store since the Phase 4E cutover (2026-09-29)."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1121,
+            "byte_end": 1270,
+            "text": "Releases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release source snapshot, not to this tree."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1270,
+            "byte_end": 1443,
+            "text": "Vault Phase 0 froze the next contract, without activating it ([docs/VAULT-PHASE-0.md](docs/VAULT-PHASE-0.md), [amendment v4](ARCHITECTURE-AMENDMENT-v4-VAULT-WORKSPACE.md)):"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1444,
+            "byte_end": 1637,
+            "text": "- the six-clock memory record; - the workspace events; - the `kammi` verb list; - the receipt stream; - the conditions for closing the rollback window; - the Rust shell (`kammi`, `kammi-mcp`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed_as_reported",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: kammi-ledger-rs / Next] Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 14701,
+            "byte_end": 14709,
+            "text": "## Next"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 14710,
+            "byte_end": 14860,
+            "text": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: kammi-ledger-rs / Phase 2 (core, `/v1`, embedders, Ladybug projector) / `/v1` differential cleanroom (`tools/http_differential.py`)] **Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly. With a 384-d embedder, the memory journal rolls back too.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5506,
+            "byte_end": 5561,
+            "text": "## Phase 2 (core, `/v1`, embedders, Ladybug projector)"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7534,
+            "byte_end": 7598,
+            "text": "### `/v1` differential cleanroom (`tools/http_differential.py`)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 9173,
+            "byte_end": 9452,
+            "text": "**Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9452,
+            "byte_end": 9510,
+            "text": "With a 384-d embedder, the memory journal rolls back too."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "statement_polarity": "conflicted",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: kammi-ledger-rs / Status: Phase 3 complete (integrated serving system)] Phase 3 turned the Phase 2 components into the live topology without new semantics. The daemon owns authority (journal and CAS) and supervises a disposable `kammi-projector` child. That child serves memory retrieval from Ladybug and never blocks a custody write. All 18 gates are `PASS`; see [docs/PHASE-3-GATES.md](docs/PHASE-3-GATES.md) for the proof of each.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 380,
+            "byte_end": 436,
+            "text": "## Status: Phase 3 complete (integrated serving system)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 437,
+            "byte_end": 521,
+            "text": "Phase 3 turned the Phase 2 components into the live topology without new semantics."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 521,
+            "byte_end": 618,
+            "text": "The daemon owns authority (journal and CAS) and supervises a disposable `kammi-projector` child."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 618,
+            "byte_end": 700,
+            "text": "That child serves memory retrieval from Ladybug and never blocks a custody write."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 700,
+            "byte_end": 799,
+            "text": "All 18 gates are `PASS`; see [docs/PHASE-3-GATES.md](docs/PHASE-3-GATES.md) for the proof of each."
+          }
+        ]
+      }
+    ],
+    "bnd_f5cd0a2f40": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "Phase 4 asked whether Rust can live in production, take authority cleanly and give it back. See [docs/PHASE-4-GATES.md](docs/PHASE-4-GATES.md) for each gate, the evidence and the findings. | Part | Result | | --- | --- | | 4A stress (Rust only) | A1-A7 PASS: 32 writers exactly once; 0 lease violations; 10 hard kills with 0 lost or duplicated writes; projector kill loop; read-your-writes; 1M-event scale; 30-minute soak. A7 was amended from an RSS ratio to a leak test, and the original run is kept as FAIL_BY_SPEC | | 4B live shadow | 6 cycles: head, derived-state, projection and search parity with Python, live store read only | | 4C cutover rehearsal | On a copy: fence, full verification, import, Rust `LibraryAcceptanceV2` over 32 gates with registered evidence, same-port switch; CLI, SDK, MCP and `/v1/authorize` work | | 4D rollback rehearsal | Rust writes custody, lease, bge memory and vault, then is fenced. `export-v1` is accepted by Python's unmodified verifier and replay. Python is re-accepted by its own `accept_library`, serves on the same port, reads the Rust-written state and writes |",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1679,
+            "byte_end": 2788,
+            "text": "Phase 4 asked whether Rust can live in production, take authority cleanly and give it back. See [docs/PHASE-4-GATES.md](docs/PHASE-4-GATES.md) for each gate, the evidence and the findings. | Part | Result | | --- | --- | | 4A stress (Rust only) | A1-A7 PASS: 32 writers exactly once; 0 lease violations; 10 hard kills with 0 lost or duplicated writes; projector kill loop; read-your-writes; 1M-event scale; 30-minute soak. A7 was amended from an RSS ratio to a leak test, and the original run is kept as FAIL_BY_SPEC | | 4B live shadow | 6 cycles: head, derived-state, projection and search parity with Python, live store read only | | 4C cutover rehearsal | On a copy: fence, full verification, import, Rust `LibraryAcceptanceV2` over 32 gates with registered evidence, same-port switch; CLI, SDK, MCP and `/v1/authorize` work | | 4D rollback rehearsal | Rust writes custody, lease, bge memory and vault, then is fenced. `export-v1` is accepted by Python's unmodified verifier and replay. Python is re-accepted by its own `accept_library`, serves on the same port, reads the Rust-written state and writes |"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "The Rust Library has served the live store since the Phase 4E cutover (2026-09-29). Releases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release source snapshot, not to this tree. Vault Phase 0 froze the next contract, without activating it ([docs/VAULT-PHASE-0.md](docs/VAULT-PHASE-0.md), [amendment v4](ARCHITECTURE-AMENDMENT-v4-VAULT-WORKSPACE.md)): - the six-clock memory record; - the workspace events; - the `kammi` verb list; - the receipt stream; - the conditions for closing the rollback window; - the Rust shell (`kammi`, `kammi-mcp`).",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1037,
+            "byte_end": 1637,
+            "text": "The Rust Library has served the live store since the Phase 4E cutover (2026-09-29). Releases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release source snapshot, not to this tree. Vault Phase 0 froze the next contract, without activating it ([docs/VAULT-PHASE-0.md](docs/VAULT-PHASE-0.md), [amendment v4](ARCHITECTURE-AMENDMENT-v4-VAULT-WORKSPACE.md)): - the six-clock memory record; - the workspace events; - the `kammi` verb list; - the receipt stream; - the conditions for closing the rollback window; - the Rust shell (`kammi`, `kammi-mcp`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "**Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly. With a 384-d embedder, the memory journal rolls back too.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 6508,
+            "byte_end": 6845,
+            "text": "**Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly. With a 384-d embedder, the memory journal rolls back too."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "**Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly. With a 384-d embedder, the memory journal rolls back too.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 9173,
+            "byte_end": 9510,
+            "text": "**Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly. With a 384-d embedder, the memory journal rolls back too."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 12026,
+            "byte_end": 12176,
+            "text": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 14710,
+            "byte_end": 14860,
+            "text": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "Phase 3 turned the Phase 2 components into the live topology without new semantics. The daemon owns authority (journal and CAS) and supervises a disposable `kammi-projector` child. That child serves memory retrieval from Ladybug and never blocks a custody write. All 18 gates are `PASS`; see [docs/PHASE-3-GATES.md](docs/PHASE-3-GATES.md) for the proof of each.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 437,
+            "byte_end": 799,
+            "text": "Phase 3 turned the Phase 2 components into the live topology without new semantics. The daemon owns authority (journal and CAS) and supervises a disposable `kammi-projector` child. That child serves memory retrieval from Ladybug and never blocks a custody write. All 18 gates are `PASS`; see [docs/PHASE-3-GATES.md](docs/PHASE-3-GATES.md) for the proof of each."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "- Memory events are applied one per transaction to match Python's FTS scores bit for bit. Large memory journals will want a bulk path for them too, once parity is re-proven on it. - The deep verification at every projector start is cheap now (0.8 s on E4). Measure it at scale and decide on periodic versus per-start. - The declared checkpoint trust boundary (metadata-identified files) should be revisited if the object store ever becomes writable by anything but the daemon.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 12176,
+            "byte_end": 12659,
+            "text": "- Memory events are applied one per transaction to match Python's FTS scores bit for bit. Large memory journals will want a bulk path for them too, once parity is re-proven on it. - The deep verification at every projector start is cheap now (0.8 s on E4). Measure it at scale and decide on periodic versus per-start. - The declared checkpoint trust boundary (metadata-identified files) should be revisited if the object store ever becomes writable by anything but the daemon."
+          }
+        ]
+      }
+    ],
+    "bnd_fdc76d1c8f": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: kammi-ledger-rs / Earlier status: Vault Phase 0 (contracts)] The Rust Library has served the live store since the Phase 4E cutover (2026-09-29). Releases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release source snapshot, not to this tree. Vault Phase 0 froze the next contract, without activating it ([docs/VAULT-PHASE-0.md](docs/VAULT-PHASE-0.md), [amendment v4](ARCHITECTURE-AMENDMENT-v4-VAULT-WORKSPACE.md)): - the six-clock memory record; - the workspace events; - the `kammi` verb list; - the receipt stream; - the conditions for closing the rollback window; - the Rust shell (`kammi`, `kammi-mcp`). Phase 4 asked whether Rust can live in production, take authority cleanly and give it back. See [docs/PHASE-4-GATES.md](docs/PHASE-4-GATES.md) for each gate, the evidence and the findings. | Part | Result | | --- | --- | | 4A stress (Rust only) | A1-A7 PASS: 32 writers exactly once; 0 lease violations; 10 hard kills with 0 lost or duplicated writes; projector kill loop; read-your-writes; 1M-event scale; 30-minute soak. A7 was amended from an RSS ratio to a leak test, and the original run is kept as FAIL_BY_SPEC | | 4B live shadow | 6 cycles: head, derived-state, projection and search parity with Python, live store read only | | 4C cutover rehearsal | On a copy: fence, full verification, import, Rust `LibraryAcceptanceV2` over 32 gates with registered evidence, same-port switch; CLI, SDK, MCP and `/v1/authorize` work | | 4D rollback rehearsal | Rust writes custody, lease, bge memory and vault, then is fenced. `export-v1` is accepted by Python's unmodified verifier and replay. Python is re-accepted by its own `accept_library`, serves on the same port, reads the Rust-written state and writes | Open finding: daemon memory is O(events), about 1-1.7 KB per event (1.7 GB at 1M events) because derived state kee ...",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 991,
+            "byte_end": 1036,
+            "text": "## Earlier status: Vault Phase 0 (contracts)"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1037,
+            "byte_end": 1121,
+            "text": "The Rust Library has served the live store since the Phase 4E cutover (2026-09-29)."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1121,
+            "byte_end": 1270,
+            "text": "Releases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release source snapshot, not to this tree."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1270,
+            "byte_end": 1443,
+            "text": "Vault Phase 0 froze the next contract, without activating it ([docs/VAULT-PHASE-0.md](docs/VAULT-PHASE-0.md), [amendment v4](ARCHITECTURE-AMENDMENT-v4-VAULT-WORKSPACE.md)):"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1444,
+            "byte_end": 1637,
+            "text": "- the six-clock memory record; - the workspace events; - the `kammi` verb list; - the receipt stream; - the conditions for closing the rollback window; - the Rust shell (`kammi`, `kammi-mcp`)."
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1638,
+            "byte_end": 1678,
+            "text": "## Phase 4 (4A-4D, then the 4E cutover)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1679,
+            "byte_end": 1868,
+            "text": "Phase 4 asked whether Rust can live in production, take authority cleanly and give it back. See [docs/PHASE-4-GATES.md](docs/PHASE-4-GATES.md) for each gate, the evidence and the findings."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1869,
+            "byte_end": 2788,
+            "text": "| Part | Result | | --- | --- | | 4A stress (Rust only) | A1-A7 PASS: 32 writers exactly once; 0 lease violations; 10 hard kills with 0 lost or duplicated writes; projector kill loop; read-your-writes; 1M-event scale; 30-minute soak. A7 was amended from an RSS ratio to a leak test, and the original run is kept as FAIL_BY_SPEC | | 4B live shadow | 6 cycles: head, derived-state, projection and search parity with Python, live store read only | | 4C cutover rehearsal | On a copy: fence, full verification, import, Rust `LibraryAcceptanceV2` over 32 gates with registered evidence, same-port switch; CLI, SDK, MCP and `/v1/authorize` work | | 4D rollback rehearsal | Rust writes custody, lease, bge memory and vault, then is fenced. `export-v1` is accepted by Python's unmodified verifier and replay. Python is re-accepted by its own `accept_library`, serves on the same port, reads the Rust-written state and writes |"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2789,
+            "byte_end": 3061,
+            "text": "Open finding: daemon memory is O(events), about 1-1.7 KB per event (1.7 GB at 1M events) because derived state keeps full payloads. It is negligible at live scale (2,940 events). It will be fixed after cutover as its own qualified change (compact state plus checkpoints)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: kammi-ledger-rs / Next] Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it: - Memory events are applied one per transaction to match Python's FTS scores bit for bit. Large memory journals will want a bulk path for them too, once parity is re-proven on it. - The deep verification at every projector start is cheap now (0.8 s on E4). Measure it at scale and decide on periodic versus per-start. - The declared checkpoint trust boundary (metadata-identified files) should be revisited if the object store ever becomes writable by anything but the daemon.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 12017,
+            "byte_end": 12025,
+            "text": "## Next"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 12026,
+            "byte_end": 12176,
+            "text": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 12176,
+            "byte_end": 12498,
+            "text": "- Memory events are applied one per transaction to match Python's FTS scores bit for bit. Large memory journals will want a bulk path for them too, once parity is re-proven on it. - The deep verification at every projector start is cheap now (0.8 s on E4). Measure it at scale and decide on periodic versus per-start."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 12498,
+            "byte_end": 12659,
+            "text": "- The declared checkpoint trust boundary (metadata-identified files) should be revisited if the object store ever becomes writable by anything but the daemon."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: kammi-ledger-rs / Next] Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it: - Memory events are applied one per transaction to match Python's FTS scores bit for bit. Large memory journals will want a bulk path for them too, once parity is re-proven on it. - The deep verification at every projector start is cheap now (0.8 s on E4). Measure it at scale and decide on periodic versus per-start. - The declared checkpoint trust boundary (metadata-identified files) should be revisited if the object store ever becomes writable by anything but the daemon.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 14701,
+            "byte_end": 14709,
+            "text": "## Next"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 14710,
+            "byte_end": 14860,
+            "text": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 14860,
+            "byte_end": 15182,
+            "text": "- Memory events are applied one per transaction to match Python's FTS scores bit for bit. Large memory journals will want a bulk path for them too, once parity is re-proven on it. - The deep verification at every projector start is cheap now (0.8 s on E4). Measure it at scale and decide on periodic versus per-start."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 15182,
+            "byte_end": 15343,
+            "text": "- The declared checkpoint trust boundary (metadata-identified files) should be revisited if the object store ever becomes writable by anything but the daemon."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: Phase 2 (core, `/v1`, embedders, Ladybug projector) / `/v1` differential cleanroom (`tools/http_differential.py`)] The comparison works as follows: - Status codes and error details must be equal. - JSON shapes must be equal. - IDs are compared through a one-to-one mapping, because event IDs embed `utc`. - Base64 JSON payloads and zip packages are compared by content. Then both daemons crash at `journal.after_fsync`. Both exit 91, restart at the committed head, and repair the retried request without a duplicate event. Finally the Rust store is exported to v1 and is accepted by Python's `independent_verify` and by a full Python `Ledger` replay. Result: **PASS**. There are 3 labelled divergences: | Step | Python | Rust | Why | | --- | --- | --- | --- | | `GET /v1/memory/<unknown>` | 500 | 404 | Deliberate fix of an unhandled `ValueError` | | Malformed JSON body | 400, `json` module wording | 400, `kammi-jcs` wording | Parser diagnostic text only | | Invalid zip package | 400, `zipfile` wording | 400, `zip` crate wording | Parser diagnostic text only | Startup on E4 (1,723 events): Python 41–54 s, Rust 0.5–2.6 s. Workflow: Python about 8 s, Rust about 0.5 s. **Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly. With a 384-d embedder, the memory journal rolls back too.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2841,
+            "byte_end": 2896,
+            "text": "## Phase 2 (core, `/v1`, embedders, Ladybug projector)"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4869,
+            "byte_end": 4933,
+            "text": "### `/v1` differential cleanroom (`tools/http_differential.py`)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5440,
+            "byte_end": 5473,
+            "text": "The comparison works as follows:"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 5474,
+            "byte_end": 5551,
+            "text": "- Status codes and error details must be equal. - JSON shapes must be equal."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5551,
+            "byte_end": 5696,
+            "text": "- IDs are compared through a one-to-one mapping, because event IDs embed `utc`. - Base64 JSON payloads and zip packages are compared by content."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5697,
+            "byte_end": 5747,
+            "text": "Then both daemons crash at `journal.after_fsync`."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 5747,
+            "byte_end": 5850,
+            "text": "Both exit 91, restart at the committed head, and repair the retried request without a duplicate event."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5850,
+            "byte_end": 6031,
+            "text": "Finally the Rust store is exported to v1 and is accepted by Python's `independent_verify` and by a full Python `Ledger` replay. Result: **PASS**. There are 3 labelled divergences:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6032,
+            "byte_end": 6394,
+            "text": "| Step | Python | Rust | Why | | --- | --- | --- | --- | | `GET /v1/memory/<unknown>` | 500 | 404 | Deliberate fix of an unhandled `ValueError` | | Malformed JSON body | 400, `json` module wording | 400, `kammi-jcs` wording | Parser diagnostic text only | | Invalid zip package | 400, `zipfile` wording | 400, `zip` crate wording | Parser diagnostic text only |"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6395,
+            "byte_end": 6507,
+            "text": "Startup on E4 (1,723 events): Python 41–54 s, Rust 0.5–2.6 s. Workflow: Python about 8 s, Rust about 0.5 s."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6508,
+            "byte_end": 6787,
+            "text": "**Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6787,
+            "byte_end": 6845,
+            "text": "With a 384-d embedder, the memory journal rolls back too."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: Phase 2 (core, `/v1`, embedders, Ladybug projector) / `/v1` differential cleanroom (`tools/http_differential.py`)] Then both daemons crash at `journal.after_fsync`. Both exit 91, restart at the committed head, and repair the retried request without a duplicate event. Finally the Rust store is exported to v1 and is accepted by Python's `independent_verify` and by a full Python `Ledger` replay. Result: **PASS**. There are 3 labelled divergences: | Step | Python | Rust | Why | | --- | --- | --- | --- | | `GET /v1/memory/<unknown>` | 500 | 404 | Deliberate fix of an unhandled `ValueError` | | Malformed JSON body | 400, `json` module wording | 400, `kammi-jcs` wording | Parser diagnostic text only | | Invalid zip package | 400, `zipfile` wording | 400, `zip` crate wording | Parser diagnostic text only | Startup on E4 (1,723 events): Python 41–54 s, Rust 0.5–2.6 s. Workflow: Python about 8 s, Rust about 0.5 s. **Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly. With a 384-d embedder, the memory journal rolls back too.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5506,
+            "byte_end": 5561,
+            "text": "## Phase 2 (core, `/v1`, embedders, Ladybug projector)"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7534,
+            "byte_end": 7598,
+            "text": "### `/v1` differential cleanroom (`tools/http_differential.py`)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8362,
+            "byte_end": 8412,
+            "text": "Then both daemons crash at `journal.after_fsync`."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 8412,
+            "byte_end": 8515,
+            "text": "Both exit 91, restart at the committed head, and repair the retried request without a duplicate event."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8515,
+            "byte_end": 8696,
+            "text": "Finally the Rust store is exported to v1 and is accepted by Python's `independent_verify` and by a full Python `Ledger` replay. Result: **PASS**. There are 3 labelled divergences:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8697,
+            "byte_end": 9059,
+            "text": "| Step | Python | Rust | Why | | --- | --- | --- | --- | | `GET /v1/memory/<unknown>` | 500 | 404 | Deliberate fix of an unhandled `ValueError` | | Malformed JSON body | 400, `json` module wording | 400, `kammi-jcs` wording | Parser diagnostic text only | | Invalid zip package | 400, `zipfile` wording | 400, `zip` crate wording | Parser diagnostic text only |"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9060,
+            "byte_end": 9172,
+            "text": "Startup on E4 (1,723 events): Python 41–54 s, Rust 0.5–2.6 s. Workflow: Python about 8 s, Rust about 0.5 s."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 9173,
+            "byte_end": 9452,
+            "text": "**Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier requires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner therefore rolls back to Python for **custody only**; the harness verifies that path explicitly."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9452,
+            "byte_end": 9510,
+            "text": "With a 384-d embedder, the memory journal rolls back too."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: kammi-ledger-rs / Status: Phase 3 complete (integrated serving system)] Phase 3 turned the Phase 2 components into the live topology without new semantics. The daemon owns authority (journal and CAS) and supervises a disposable `kammi-projector` child. That child serves memory retrieval from Ladybug and never blocks a custody write. All 18 gates are `PASS`; see [docs/PHASE-3-GATES.md](docs/PHASE-3-GATES.md) for the proof of each.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 380,
+            "byte_end": 436,
+            "text": "## Status: Phase 3 complete (integrated serving system)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 437,
+            "byte_end": 521,
+            "text": "Phase 3 turned the Phase 2 components into the live topology without new semantics."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 521,
+            "byte_end": 618,
+            "text": "The daemon owns authority (journal and CAS) and supervises a disposable `kammi-projector` child."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 618,
+            "byte_end": 700,
+            "text": "That child serves memory retrieval from Ladybug and never blocks a custody write."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 700,
+            "byte_end": 799,
+            "text": "All 18 gates are `PASS`; see [docs/PHASE-3-GATES.md](docs/PHASE-3-GATES.md) for the proof of each."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: Phase 2 (core, `/v1`, embedders, Ladybug projector) / Run it] ```powershell # daemon (v2 store); memory via a Phoenix runner $env:KAMMI_ROOT = \"<v2 store>\"; $env:KAMMI_TOKEN_FILE = \"<token file>\" $env:KAMMI_EMBEDDER = \"gemma300\" # or jina-v5[:<model dir>], mdbr[:<dir>], hashing:384 kammi-ledgerd # projector (needs kammi-ledger/vendor/runtime-v1/native on PATH) kammi-projector project --store <v2 store> --db <custody.lbdb> --follow --verify kammi-projector verify --store <v2 store> --db <custody.lbdb> --deep # qualification harnesses (kammi-ledger venv) python tools/http_differential.py <work dir> --embedder gemma300 kammi-embed-dump gemma300 crates/kammi-embed/fixtures/qualification-corpus-v1.json <dump.json> python tools/embed_qualify.py <dump.json> python tools/projection_parity.py <python custody.lbdb> <rust custody.lbdb> ```",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2841,
+            "byte_end": 2896,
+            "text": "## Phase 2 (core, `/v1`, embedders, Ladybug projector)"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9544,
+            "byte_end": 9555,
+            "text": "### Run it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9556,
+            "byte_end": 10347,
+            "text": "```powershell # daemon (v2 store); memory via a Phoenix runner $env:KAMMI_ROOT = \"<v2 store>\"; $env:KAMMI_TOKEN_FILE = \"<token file>\" $env:KAMMI_EMBEDDER = \"gemma300\" # or jina-v5[:<model dir>], mdbr[:<dir>], hashing:384 kammi-ledgerd # projector (needs kammi-ledger/vendor/runtime-v1/native on PATH) kammi-projector project --store <v2 store> --db <custody.lbdb> --follow --verify kammi-projector verify --store <v2 store> --db <custody.lbdb> --deep # qualification harnesses (kammi-ledger venv) python tools/http_differential.py <work dir> --embedder gemma300 kammi-embed-dump gemma300 crates/kammi-embed/fixtures/qualification-corpus-v1.json <dump.json> python tools/embed_qualify.py <dump.json> python tools/projection_parity.py <python custody.lbdb> <rust custody.lbdb> ```"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: kammi-ledger-rs / Phase 2 (core, `/v1`, embedders, Ladybug projector) / `/v1` differential cleanroom (`tools/http_differential.py`)] The comparison works as follows:",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 18,
+            "text": "# kammi-ledger-rs"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5506,
+            "byte_end": 5561,
+            "text": "## Phase 2 (core, `/v1`, embedders, Ladybug projector)"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7534,
+            "byte_end": 7598,
+            "text": "### `/v1` differential cleanroom (`tools/http_differential.py`)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8105,
+            "byte_end": 8138,
+            "text": "The comparison works as follows:"
+          }
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "reg_172a340ef188ac": {
+      "side": "before",
+      "heading": "kammi-ledger-rs",
+      "text": "Rust port of the Kammi Library (`../kammi-ledger`, Python). The Python tree is never modified,\nand this workspace must stay outside it: `kammi-ledger/ledgerd/release.py` hashes every\n`.py/.rs/.toml/.lock/.md/.json/.txt` file under `kammi-ledger/`, so Rust code there would close\nthe live daemon's flight gate. Build output goes to `G:/kammi-ledger-rs-target`.\n"
+    },
+    "reg_26d04a61b154e1": {
+      "side": "before",
+      "heading": "kammi-ledger-rs / Status: Phase 3 complete (integrated serving system)",
+      "text": "Things found and fixed on the way:\n"
+    },
+    "reg_375641587ced92": {
+      "side": "before",
+      "heading": "kammi-ledger-rs / Next",
+      "text": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and\nrehearsed `export-v1` rollback. Items carried into it:\n- Memory events are applied one per transaction to match Python's FTS scores bit for bit.\n  Large memory journals will want a bulk path for them too, once parity is re-proven on it.\n- The deep verification at every projector start is cheap now (0.8 s on E4). Measure it at\n  scale and decide on periodic versus per-start.\n- The declared checkpoint trust boundary (metadata-identified files) should be revisited if\n  the object store ever becomes writable by anything but the daemon.\n"
+    },
+    "reg_49344108be29af": {
+      "side": "after",
+      "heading": "kammi-ledger-rs / Phase 4 (4A-4D, then the 4E cutover)",
+      "text": "Phase 4 asked whether Rust can live in production, take authority cleanly and give it back.\nSee [docs/PHASE-4-GATES.md](docs/PHASE-4-GATES.md) for each gate, the evidence and the\nfindings.\n\n| Part | Result |\n| --- | --- |\n| 4A stress (Rust only) | A1-A7 PASS: 32 writers exactly once; 0 lease violations; 10 hard kills with 0 lost or duplicated writes; projector kill loop; read-your-writes; 1M-event scale; 30-minute soak. A7 was amended from an RSS ratio to a leak test, and the original run is kept as FAIL_BY_SPEC |\n| 4B live shadow | 6 cycles: head, derived-state, projection and search parity with Python, live store read only |\n| 4C cutover rehearsal | On a copy: fence, full verification, import, Rust `LibraryAcceptanceV2` over 32 gates with registered evidence, same-port switch; CLI, SDK, MCP and `/v1/authorize` work |\n| 4D rollback rehearsal | Rust writes custody, lease, bge memory and vault, then is fenced. `export-v1` is accepted by Python's unmodified verifier and replay. Python is re-accepted by its own `accept_library`, serves on the same port, reads the Rust-written state and writes |\n"
+    },
+    "reg_799f5c7c349520": {
+      "side": "before",
+      "heading": "kammi-ledger-rs / Phase 2 (core, `/v1`, embedders, Ladybug projector) / `/v1` differential cleanroom (`tools/http_differential.py`)",
+      "text": "**Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier\nrequires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner\ntherefore rolls back to Python for **custody only**; the harness verifies that path explicitly.\nWith a 384-d embedder, the memory journal rolls back too.\n"
+    },
+    "reg_8fb674d43561cb": {
+      "side": "after",
+      "heading": "kammi-ledger-rs / Status: live since 2026-09-29; Vault Phase 0 delivered; Vault Phase 1 built (v4 off)",
+      "text": "Vault Phase 1 is built and proven on sandboxes:\n"
+    },
+    "reg_a83b672623975b": {
+      "side": "before",
+      "heading": "kammi-ledger-rs / Phase 2 (core, `/v1`, embedders, Ladybug projector) / Run it",
+      "text": "```powershell\n# daemon (v2 store); memory via a Phoenix runner\n$env:KAMMI_ROOT = \"<v2 store>\"; $env:KAMMI_TOKEN_FILE = \"<token file>\"\n$env:KAMMI_EMBEDDER = \"gemma300\"          # or jina-v5[:<model dir>], mdbr[:<dir>], hashing:384\nkammi-ledgerd\n\n# projector (needs kammi-ledger/vendor/runtime-v1/native on PATH)\nkammi-projector project --store <v2 store> --db <custody.lbdb> --follow --verify\nkammi-projector verify  --store <v2 store> --db <custody.lbdb> --deep\n\n# qualification harnesses (kammi-ledger venv)\npython tools/http_differential.py <work dir> --embedder gemma300\nkammi-embed-dump gemma300 crates/kammi-embed/fixtures/qualification-corpus-v1.json <dump.json>\npython tools/embed_qualify.py <dump.json>\npython tools/projection_parity.py <python custody.lbdb> <rust custody.lbdb>\n```\n"
+    },
+    "reg_cb254de1302646": {
+      "side": "after",
+      "heading": "kammi-ledger-rs / Phase 2 (core, `/v1`, embedders, Ladybug projector) / `/v1` differential cleanroom (`tools/http_differential.py`)",
+      "text": "Then both daemons crash at `journal.after_fsync`. Both exit 91, restart at the committed head,\nand repair the retried request without a duplicate event. Finally the Rust store is exported to\nv1 and is accepted by Python's `independent_verify` and by a full Python `Ledger` replay.\n\nResult: **PASS**. There are 3 labelled divergences:\n\n| Step | Python | Rust | Why |\n| --- | --- | --- | --- |\n| `GET /v1/memory/<unknown>` | 500 | 404 | Deliberate fix of an unhandled `ValueError` |\n| Malformed JSON body | 400, `json` module wording | 400, `kammi-jcs` wording | Parser diagnostic text only |\n| Invalid zip package | 400, `zipfile` wording | 400, `zip` crate wording | Parser diagnostic text only |\n\nStartup on E4 (1,723 events): Python 41–54 s, Rust 0.5–2.6 s. Workflow: Python about 8 s,\nRust about 0.5 s.\n\n**Rollback boundary.** Python fixes memory vectors at 384 dimensions (bge-small; its verifier\nrequires 1,536-byte embeddings). A store whose memories come from a 768-d Phoenix runner\ntherefore rolls back to Python for **custody only**; the harness verifies that path explicitly.\nWith a 384-d embedder, the memory journal rolls back too.\n"
+    }
+  }
+}

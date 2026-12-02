@@ -1,0 +1,58 @@
+{
+ "schema": "fob_v4_01b.exhaustive_bound_checks/v1",
+ "contract": "V4-01B-BC-02",
+ "rule": "every structurally scored candidate satisfies final_score <= K * cs (zero violations permitted)",
+ "arms": {
+  "A2": {
+   "evaluated": 4438,
+   "violations": 0,
+   "unsupported": 0,
+   "zero_key": 0,
+   "max_final_over_key": 1.7000001410718923,
+   "max_final_over_bound": 0.8499998362144228,
+   "min_slack": 0.0652720240841439
+  },
+  "A3": {
+   "evaluated": 2119,
+   "violations": 0,
+   "unsupported": 0,
+   "zero_key": 0,
+   "max_final_over_key": 1.7000001404359413,
+   "max_final_over_bound": 0.8499998358964472,
+   "min_slack": 0.0652720240841439
+  },
+  "A4": {
+   "evaluated": 3567,
+   "violations": 0,
+   "unsupported": 0,
+   "zero_key": 0,
+   "max_final_over_key": 1.7000001404359413,
+   "max_final_over_bound": 0.8499998358964472,
+   "min_slack": 0.0652720240841439
+  }
+ },
+ "min_slack_definition": "min over audited candidates of K*cs - final_score (f64)",
+ "developmental": {
+  "SCALE_DEV_V01": {
+   "configurations": 15,
+   "all_corpus_hashes_match_registered_records": true,
+   "audited_candidates": 871654,
+   "envelope_violations": 0,
+   "max_final_over_key": 1.7000001425843994,
+   "min_slack": 0.12475304881087779
+  },
+  "LONGPROSE_DEV_V01": {
+   "audited_candidates": 3330,
+   "envelope_violations": 0,
+   "max_final_over_key": 1.7000001375986558,
+   "min_slack": 0.03807729029964313
+  }
+ },
+ "note": "Audit counts exclude candidates evaluated in the timing build (audit off there).",
+ "inputs": {
+  "raw_verify": "gen-engine/gen-v4-01b/raw/v4_01b_verify_final.json",
+  "raw_verify_sha256": "8f48f402ee69ac6a510a61e77240d23414120dc86dcb872fdb7aa62c9317c203",
+  "reference_verify": "gen-engine/fob-v4/verify_reference.json",
+  "reference_verify_sha256": "287bb33e71b7b2d640d97ca6863ef4874ae9292ca2b36f562bb777b604d24413"
+ }
+}

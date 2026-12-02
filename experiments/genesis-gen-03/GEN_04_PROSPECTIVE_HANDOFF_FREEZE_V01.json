@@ -1,0 +1,188 @@
+{
+  "schema": "genesis_gen.gen04_prospective_handoff_freeze/v1",
+  "status": "DESIGN_ONLY_AWAITING_DUAL_SCIENTIST_CONCURRENCE_AND_OWNER_GO",
+  "source_disposition": "SCIENTIST_1_GEN_03_MECHANISTIC_RESULTS_ACCEPTED__PROSPECTIVE_HANDOFF_RECONCILIATION_REQUIRED",
+  "governance_gates": {
+    "gen04_execution_authorized": false,
+    "dual_scientist_concurrence_required": true,
+    "explicit_owner_go_required": true,
+    "prospective_consumed": false,
+    "tuning_from_prospective_prohibited": true,
+    "canonical_qps_v201_commit_immutable": "4daf48d04c9930255f2df05139f97343cc0c0f04",
+    "operational_phoenix_modification_prohibited": true,
+    "operational_kammi_library_modification_prohibited": true,
+    "production_promotion_authorized": false
+  },
+  "matched_execution_and_resource_contract": {
+    "execution_strategy": "DirectDenseScratch (DenseIndex + resident DenseScratch + zero-alloc pack_direct_into) applied symmetrically to ALL arms including OPT-DEV-ORD",
+    "warmup_and_growth_invariant": "Full-split Sweep 0 warmup prior to timing or warm allocation snapshots; 0 warm DenseScratch capacity growth events permitted in Sweeps 1..=S across all arms",
+    "allocation_telemetry": "Complete-operation GlobalAlloc counting (alloc_calls, realloc_calls, dealloc_calls, allocated_bytes per 488/prospective query pass) plus pack_direct_into zero-alloc assertion",
+    "latency_metrology": "Symmetric S=11 cyclic-rotated paired E2E sweeps (both per-query interleaved AND sweep-level interleaved) over identical query streams; hard ceiling p95 <= 88.8 us (3.0x frozen GEN-00 baseline 29.6 us)",
+    "memory_contract": "Cumulative dense index footprint <= 2.0x frozen GEN-00 baseline per environment; auxiliary helper indices included in index bytes",
+    "digest_standard": "NIST SHA-256 (file locks & artifacts) and BLAKE3-256 (config_blake3 & deterministic menu signatures det_blake3) tracked under strictly distinct field names"
+  },
+  "primary_comparison_arms": {
+    "bracket": "NAKED_LEXICAL_POS",
+    "no_metadata_observability": true,
+    "arms": [
+      {
+        "arm_id": "ARM_ANCESTOR_OPT_DEV_ORD",
+        "lineage": "GEN-02 OPT-DEV-ORD R1 frozen stop (canonical QPS V2.01 baseline semantics)",
+        "descriptor": "M00_IDENTITY_INCUMBENT",
+        "active_dof": 0,
+        "config_blake3": "21259249298dbe6b7cad054569d06243f1ea0e7727c58383e5de8f7da5272e20",
+        "det_blake3_ord": "eecb9af3db1af0d930f6a37d41bb29e242716bb97ad65ab85db3ff8fbcbff15f",
+        "candidate_state": {
+          "m01": null,
+          "m02_1_idf": null,
+          "m02_2_cov": null,
+          "m03_1_field": null,
+          "m04_1_alias": null,
+          "m04_2_morph": null,
+          "m05_1_scope": null,
+          "m05_2_passive": null,
+          "m06": null
+        },
+        "gen03_dev_reference": {
+          "exp3a_direct_perq_p95_us": 42.0,
+          "exp3a_direct_sweep_p95_us": 38.1,
+          "index_bytes_ord": 264380,
+          "index_bytes_tx": 654160,
+          "index_bytes_ge": 1118175
+        }
+      },
+      {
+        "arm_id": "ARM_GEN03_OPT_DEV_POOLED",
+        "lineage": "GEN-03 EXP-3B OPT-DEV-POOLED R4 retained descendant",
+        "descriptor": "M01.3(l=0.25,a=0.25,b=0.25)+M04.1(q=0.85)+M06.2(f=0.10)",
+        "active_dof": 6,
+        "config_blake3": "cd850caf13fe53fb3d43d825e496f9b0c4fe0090d4159d231714c0b375152d45",
+        "det_blake3_ord": "f07f4cd8c02f8a8836248e5158faf2da6e6dcf6d0fefb7097fd88b145cde0a24",
+        "candidate_state": {
+          "m01": { "Combined": [0.25, 0.25, 0.25] },
+          "m02_1_idf": null,
+          "m02_2_cov": null,
+          "m03_1_field": null,
+          "m04_1_alias": 0.85,
+          "m04_2_morph": null,
+          "m05_1_scope": null,
+          "m05_2_passive": null,
+          "m06": { "TextStale": 0.1 }
+        },
+        "gen03_dev_reference": {
+          "exp3b_r4_parent_direct_perq_p95_us": 55.8,
+          "exp3a_direct_perq_p95_us": 84.6,
+          "exp3a_direct_sweep_p95_us": 80.3,
+          "ge_comp": 0.9375,
+          "ge_cvar_0p20": 0.656592,
+          "ge_passive_both_top1": 0.0
+        }
+      },
+      {
+        "arm_id": "ARM_GEN03_OPT_GEN",
+        "lineage": "GEN-03 EXP-3B OPT-GEN R4 accepted M05.2(w=6,b=0.85) + R5 retained descendant",
+        "descriptor": "M01.3(l=0.25,a=0.10,b=0.25)+M04.1(q=0.85)+M05.2(w=6,b=0.85)+M06.2(f=0.10)",
+        "active_dof": 8,
+        "config_blake3": "4e93ce8c128982cb0a29fe3d9b4e1d4a82ff06c13ec8cf3046ca8e5da2411311",
+        "det_blake3_ord": "f07f4cd8c02f8a8836248e5158faf2da6e6dcf6d0fefb7097fd88b145cde0a24",
+        "candidate_state": {
+          "m01": { "Combined": [0.25, 0.1, 0.25] },
+          "m02_1_idf": null,
+          "m02_2_cov": null,
+          "m03_1_field": null,
+          "m04_1_alias": 0.85,
+          "m04_2_morph": null,
+          "m05_1_scope": null,
+          "m05_2_passive": [6, 0.85],
+          "m06": { "TextStale": 0.1 }
+        },
+        "gen03_dev_reference": {
+          "exp3b_r4_winner_direct_perq_p95_us": 74.2,
+          "exp3a_direct_perq_p95_us": 81.9,
+          "exp3a_direct_sweep_p95_us": 83.2,
+          "index_bytes_ord": 321621,
+          "index_bytes_tx": 1090356,
+          "index_bytes_ge": 2120694,
+          "ge_comp": 0.9375,
+          "ge_ndcg10": 0.9225,
+          "ge_cvar_0p20": 0.700828,
+          "ge_passive_both_top1": 1.0
+        }
+      }
+    ]
+  },
+  "secondary_metadata_bracket_arms": {
+    "bracket": "OBSERVABILITY_BOUNDARY_EXTENSION_TEMPORAL_META",
+    "isolation_rule": "Never compared against NAKED_LEXICAL_POS arms as equivalent-information peers.",
+    "arms": [
+      {
+        "arm_id": "ARM_META_DEV_POOLED",
+        "lineage": "GEN-03 EXP-3B OPT-DEV-POOLED+META R4 retained descendant",
+        "descriptor": "M01.3(l=0.25,a=0.25,b=0.50)+M04.1(q=0.85)+M06.1(HardFilter)",
+        "active_dof": 6,
+        "config_blake3": "e6cf2eea0d717d4874c5a31edf45f1bbafe09e845be6cb0e1c72af1aaedd2fdf",
+        "det_blake3_ord": "436ea6af2b3b213df667fde752f20986a9b32ad38b0ab80328df96571f2bed7f",
+        "gen03_dev_reference": {
+          "exp3b_r4_parent_direct_perq_p95_us": 52.4,
+          "exp3a_direct_perq_p95_us": 81.6,
+          "ge_comp": 0.9375,
+          "ge_cvar_0p20": 0.673504
+        }
+      },
+      {
+        "arm_id": "ARM_META_GEN",
+        "lineage": "GEN-03 EXP-3B OPT-GEN+META R4 accepted M05.2(w=6,b=0.85) + R5 retained descendant",
+        "descriptor": "M01.3(l=0.25,a=0.25,b=0.25)+M04.1(q=0.85)+M05.2(w=6,b=0.85)+M06.1(HardFilter)",
+        "active_dof": 8,
+        "config_blake3": "5084db045e32bdd970d4b97344e94f5992a604179eed7463e555814072afd414",
+        "det_blake3_ord": "436ea6af2b3b213df667fde752f20986a9b32ad38b0ab80328df96571f2bed7f",
+        "gen03_dev_reference": {
+          "exp3b_r4_winner_direct_perq_p95_us": 65.7,
+          "exp3a_direct_perq_p95_us": 80.0,
+          "index_bytes_ord": 340581,
+          "index_bytes_tx": 1130084,
+          "index_bytes_ge": 2140038,
+          "ge_comp": 0.9375,
+          "ge_cvar_0p20": 0.745926
+        }
+      }
+    ]
+  },
+  "explicitly_segregated_developmental_probe": {
+    "probe_id": "PROBE_M03_1_PLUS_M01_2",
+    "classification": "EXPLICIT_DEVELOPMENTAL_MECHANISM_PROBE_NOT_PRIMARY_OR_REPLACEMENT_ARM",
+    "bracket": "NAKED_LEXICAL_POS",
+    "descriptor": "M03.1(tw=1.25,da=0.50)+M01.2(a=0.10,b=0.25)",
+    "active_dof": 4,
+    "config_blake3": "22746544cf7a95c201dd5fa5710afb93ce7b3e33b383da59d3bb30aa89a5cf84",
+    "gen03_exp3c_reference": {
+      "ord_tx_comp": 0.794118,
+      "g5_len_slot_foil_rate": 0.3333,
+      "ge_comp": 0.722222,
+      "direct_p95_us": 44.9
+    },
+    "prohibition": "Must never replace any frozen OPT-DEV-ORD, OPT-DEV-POOLED, or OPT-GEN trajectory without a separate optimization and discovery authorization."
+  },
+  "pre_registered_prospective_evaluation_and_statistics": {
+    "target_evaluation_scope": "Independent held-out Prospective Qualification / Tier-2 G-F suite (single-shot; currently SEALED and untouched).",
+    "co_primary_hypotheses": [
+      {
+        "id": "H1_POOLED_VS_ORD_GENERALIZATION",
+        "contrast": "ARM_GEN03_OPT_DEV_POOLED - ARM_ANCESTOR_OPT_DEV_ORD",
+        "endpoints": ["macro_utility_E", "fractional_cvar_0p20", "complete_delivery_rate", "ndcg10"]
+      },
+      {
+        "id": "H2_OPT_GEN_VS_POOLED_TERMINAL_SEPARATION",
+        "contrast": "ARM_GEN03_OPT_GEN - ARM_GEN03_OPT_DEV_POOLED",
+        "endpoints": ["passive_sensitivity_both_top1", "structural_sensitivity_overall", "fractional_cvar_0p20", "macro_utility_E"],
+        "key_mechanistic_test": "Whether M05.2 auxiliary passive correspondence generalizes to unseen passive constructions (was/were/been/non-canonical passives) without false-positive active/locative regressions under zero tuning."
+      }
+    ],
+    "statistical_analysis_plan": {
+      "query_level_paired_tests": "Two-sided exact McNemar test on paired binary completeness/foil events; paired Wilcoxon signed-rank test on continuous per-query nDCG@10.",
+      "family_clustered_tests": "Paired permutation test (10,000 family-level sign-flips) over independent G-F evaluation families for macro_utility_E and completeness; paired stratified BCa/block bootstrap across families for fractional CVaR_0.20 (95% CIs).",
+      "multiplicity_control": "Holm-Bonferroni family-wise error control across co-primary endpoint comparisons at two-sided alpha = 0.05; descriptive secondary diagnostics labeled exploratory.",
+      "hard_gating_prior_to_claims": "Every arm must independently pass strict PF1 semantic, structural, integrity, memory (<= 2.0x GEN-00 G-F baseline), 0 warm alloc growth, and p95 <= 88.8 us floors under DirectDenseScratch on G-F."
+    }
+  }
+}

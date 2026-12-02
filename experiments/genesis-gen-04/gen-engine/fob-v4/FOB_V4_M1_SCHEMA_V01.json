@@ -1,0 +1,82 @@
+{
+ "schema": "fob_v4.m1_schema/v1",
+ "sink": {
+  "type": "caller-owned Option<Box<FobObs>> in QueryWorkspace.scratch (default None)",
+  "enable": "QueryWorkspace::enable_fob_observation(touched_cap)",
+  "disable": "disable_fob_observation()",
+  "read": "QueryWorkspace::fob_observation() -> Option<&FobObs>",
+  "feedback": "none: sink fields are written by hooks and never read by engine logic (static check: direct_runtime.rs and pipeline.rs only take, write and clone)",
+  "touched_cap": "rows beyond the cap are counted (touched_total) and flagged (touched_truncated); no silent drop"
+ },
+ "classes": {
+  "M1-G_groups": {
+   "fields": {
+    "index": "MEASURED",
+    "is_oov": "MEASURED (no lexical, alias or morph item)",
+    "item_count": "MEASURED",
+    "rarity": "MEASURED (ln(1+(N-df+0.5)/(df+0.5)) as computed)",
+    "r_norm": "MEASURED (active coverage weight)",
+    "r_uniform": "MEASURED (frozen uniform weight; equals r_norm for frozen Gen)",
+    "r_visible": "MEASURED for GEN-ACQ; None (UNCOMPUTED) for frozen Gen"
+   },
+   "per_document_winners": "MEASURED per touched row: cov_weight, cov_uniform (ACQ only), cov_visible (ACQ only), lexical, matched_groups, min_winner_df",
+   "not_recorded": "per-winner identity and quality are not exported per group (BLOCKED_BY_TELEMETRY for winner-level detail)"
+  },
+  "M1-O_oov": {
+   "fields": {
+    "group_count": "MEASURED",
+    "oov_groups": "MEASURED (groups with item_count = 0)",
+    "visible_groups": "MEASURED",
+    "policy": "frozen Gen: no visibility policy (denominator counts all groups); GEN-ACQ: VisibleOnly"
+   },
+   "definition": "group-level corpus availability under the active profile; absent in one document is not OOV"
+  },
+  "M1-C_coherence": {
+   "fields": {
+    "doc": "MEASURED (internal index; map with fob_external_id)",
+    "field": "MEASURED",
+    "f_cov": "MEASURED",
+    "prox": "MEASURED",
+    "ord": "MEASURED",
+    "passive_applied": "MEASURED (M05.2 override)",
+    "phr": "MEASURED",
+    "seg": "MEASURED",
+    "coh": "MEASURED (f_cov times weighted sum)"
+   },
+   "uncomputed": "candidates not in the structurally scored pool have no coherence rows (UNCOMPUTED, not zero)",
+   "not_computed_for_sink": "no additional positional computation was added for the sink (FOB-0B boundary)"
+  },
+  "M1-S_stages": {
+   "fields": {
+    "touched": "MEASURED",
+    "pool_order": "MEASURED (final pre-menu order; tier from doc_tier for ACQ and V3; None for frozen)",
+    "pool_order.final_score": "MEASURED (structural final score for pool members)",
+    "v3_inventory": "MEASURED for V3 arms (eligible inventory after K_A and before K_R)",
+    "menu": "MEASURED (external ids)",
+    "delivered": "MEASURED (external ids)"
+   },
+   "eligibility_rejection_reason": "DERIVED offline from MEASURED cov_weight, min_winner_df, cov_visible and the engine thresholds; not recorded by the engine",
+   "K_A_K_R_separation": "K_A boundary: v3_inventory length versus structurally scored count; K_R boundary: pool_order membership versus v3_inventory; menu depth and physical delivery are separate fields",
+   "ambiguous_label": "ELIGIBLE_NOT_ADMITTED is not recorded; structural-depth exclusion is represented as v3_inventory minus pool_order"
+  }
+ },
+ "allocation_stages": {
+  "acquire": "tokenization, group construction, pool, structural evaluation and observation",
+  "select_menu": "menu selection",
+  "pack": "packing and delivery",
+  "not_separated": "tokenization vs group construction vs structural evaluation inside acquire (UNCOMPUTED)",
+  "observation_share": "the sink's own cost appears in acquire (touched, coherence, pool), menu (menu copy) and pack (delivered copy)"
+ },
+ "evidence_classes_used": [
+  "VERIFIED",
+  "MEASURED",
+  "DERIVED",
+  "RECONSTRUCTED",
+  "DESIGN_ONLY",
+  "DEVELOPMENTAL_ONLY",
+  "SINGLE_HOST_DESCRIPTIVE",
+  "UNCOMPUTED",
+  "BLOCKED_BY_TELEMETRY",
+  "NOT_QUALIFIED"
+ ]
+}

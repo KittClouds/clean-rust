@@ -1,0 +1,462 @@
+{
+  "campaign": "sbp-02-atlas-selective-change-v01",
+  "generated_utc": "2026-12-01T23:00:40Z",
+  "isolation": {
+    "cpu_only": true,
+    "cuda_available": false,
+    "priority_class_hex": "0x4000",
+    "rss_mib": 28.312,
+    "pycache_count": 0,
+    "parents_intact": true
+  },
+  "exp00_reconciliation": {
+    "reconciliation_A_dict_preservation": {
+      "reported_art_61b55ff60165e386": 0.0798,
+      "denominator_queries": 840,
+      "numerator_hits_67_of_840": 0.0798,
+      "numerator_hits_66_of_840_prenotes": 0.0786,
+      "bug_detected": "In SBP-01 exp_c_addressing.py L330 slots.pop(lru_idx), integer list indices stored in exact_dict were NOT re-indexed after pop, shifting subsequent writes into wrong slots (wrong_address_write_rate=0.3889).",
+      "repaired_stable_id_dict_fixed6_preservation": 0.4286,
+      "repaired_stable_id_dict_fixed6_hits": "360/840",
+      "repaired_stable_id_dict_wrong_writes": 0
+    },
+    "reconciliation_B_role_perm": {
+      "DEV_STANDARD_7_8": {
+        "retrieval": 0.9917,
+        "preservation": 1.0
+      },
+      "DEV_ROLE_PERM_7_8": {
+        "retrieval": 0.9883,
+        "preservation": 0.9933
+      },
+      "disposition": "SBP-01 CAPABILITY-REPORT overgeneralized DEV_STANDARD (0.9917/1.0000) across DEV_ROLE_PERM (0.9883/0.9933)."
+    },
+    "reconciliation_C_dense_info_access": {
+      "reported_dense_retrieval": 1.0,
+      "reported_dense_preservation": 0.8,
+      "fixed6_dense_preservation": 0.7536,
+      "code_audit_finding": "At write time (exp_c_addressing.py L242-255), 4_dense_tensor_binding blindly executed M += outer(joint_key, val) and incremented ok_ret/ok_alloc without performing address selection. At query time (L385-390), it received public query (q_id, q_ro) directly and decoded M^T qk against the 32-item codebook (measuring value reconstruction from supplied query keys, NOT address discovery).",
+      "omitted_codebook_bytes_per_episode": 2048
+    },
+    "reproduction_sbp01_exp_e_3seed": {
+      "seeds": [
+        42,
+        1042,
+        2042
+      ],
+      "p4_stored": 0.84,
+      "p4_fresh_replay": 0.84,
+      "p4_abs_diff": 0.0,
+      "p5_stored": 0.8317,
+      "p5_fresh_replay": 0.8317,
+      "p5_abs_diff": 0.0
+    }
+  },
+  "world_a_rho096": {
+    "rho": 0.96,
+    "theoretical_u_norm": 3.5714285714,
+    "measured_g04_u_norm": 3.5714285714,
+    "g04_E_target": 2.663125423296092e-16,
+    "g04_L_max": 2.665835984225005e-16,
+    "g01_L_max": 0.9599999999999993,
+    "g05_lam01_E_target": 0.38141470180305087,
+    "g05_lam01_L_max": 0.3328710124826627,
+    "g05_lam01_u_norm": 1.1186349543095264,
+    "g07_L_max": 0.0
+  },
+  "world_b_in_span_case": {
+    "max_pairwise_cos": 0.3536,
+    "geometry": {
+      "feasible": false,
+      "r_norm": 3.8180077518431915e-16,
+      "u_norm": null,
+      "solver_residual": 1.0,
+      "prot_rank": 8,
+      "full_eff_rank": 8,
+      "cond_full": 1.4142,
+      "min_singular": 1.7526717494435844e-16
+    },
+    "G00_no_update": {
+      "E_target": 0.999999999999999,
+      "L_mean": 0.0,
+      "L_max": 0.0,
+      "L_p90": 0.0,
+      "violated_1e3": 0,
+      "norm_leakage": 0.0,
+      "u_norm": 0.0,
+      "delta_M_fro": 0.0,
+      "solver_residual": null
+    },
+    "G01_naive_additive": {
+      "E_target": 5.73078706432749e-16,
+      "L_mean": 0.3535533905932737,
+      "L_max": 0.35355339059327373,
+      "L_p90": 0.35355339059327373,
+      "violated_1e3": 8,
+      "norm_leakage": 0.35355339059327334,
+      "u_norm": 0.9999999999999997,
+      "delta_M_fro": 0.9999999999999996,
+      "solver_residual": null
+    },
+    "G02_ordinary_delta": {
+      "E_target": 5.73078706432749e-16,
+      "L_mean": 0.3535533905932737,
+      "L_max": 0.35355339059327373,
+      "L_p90": 0.35355339059327373,
+      "violated_1e3": 8,
+      "norm_leakage": 0.35355339059327334,
+      "u_norm": 0.9999999999999997,
+      "delta_M_fro": 0.9999999999999996,
+      "solver_residual": null
+    },
+    "G04_clean_exact_dual": {
+      "feasible": false,
+      "E_target": 1.0,
+      "L_mean": 0.0,
+      "L_max": 0.0,
+      "L_p90": 0.0,
+      "violated_1e3": 0,
+      "u_norm": null,
+      "delta_M_fro": 0.0,
+      "note": "IN_SPAN_IMPOSSIBLE_NO_UPDATE"
+    },
+    "G05_reg_lam0.0001": {
+      "E_target": 0.5000249987500621,
+      "L_mean": 0.17676785690379168,
+      "L_max": 0.1767678569037918,
+      "L_p90": 0.17676785690379176,
+      "violated_1e3": 8,
+      "norm_leakage": 0.17676785690379151,
+      "u_norm": 0.4999750012499375,
+      "delta_M_fro": 0.49997500124993743,
+      "solver_residual": 0.7071067820703426
+    },
+    "G05_reg_lam0.01": {
+      "E_target": 0.5024875621890544,
+      "L_mean": 0.17589720925038493,
+      "L_max": 0.17589720925038502,
+      "L_p90": 0.175897209250385,
+      "violated_1e3": 8,
+      "norm_leakage": 0.17589720925038477,
+      "u_norm": 0.4975124378109453,
+      "delta_M_fro": 0.4975124378109453,
+      "solver_residual": 0.7071155322373346
+    },
+    "G05_reg_lam0.1": {
+      "E_target": 0.5238095238095234,
+      "L_mean": 0.1683587574253685,
+      "L_max": 0.16835875742536857,
+      "L_p90": 0.16835875742536854,
+      "violated_1e3": 8,
+      "norm_leakage": 0.16835875742536835,
+      "u_norm": 0.4761904761904762,
+      "delta_M_fro": 0.4761904761904762,
+      "solver_residual": 0.7079080355865954
+    },
+    "G05_reg_lam0.5": {
+      "E_target": 0.5999999999999995,
+      "L_mean": 0.1414213562373095,
+      "L_max": 0.1414213562373096,
+      "L_p90": 0.14142135623730956,
+      "violated_1e3": 8,
+      "norm_leakage": 0.14142135623730936,
+      "u_norm": 0.4,
+      "delta_M_fro": 0.3999999999999999,
+      "solver_residual": 0.721110255092798
+    },
+    "G06_bounded_local_delta": {
+      "E_target": 0.5049504950495045,
+      "L_mean": 0.17502643098676918,
+      "L_max": 0.17502643098676923,
+      "L_p90": 0.1750264309867692,
+      "violated_1e3": 8,
+      "norm_leakage": 0.175026430986769,
+      "u_norm": 0.49504950495049505,
+      "delta_M_fro": 0.49504950495049505,
+      "solver_residual": null
+    },
+    "G07_sparse_collision_residual": {
+      "E_target": 0.0,
+      "L_mean": 0.0,
+      "L_max": 0.0,
+      "L_p90": 0.0,
+      "violated_1e3": 0,
+      "u_norm": 1.0,
+      "delta_M_fro": 0.9999999999999999,
+      "solver_residual": 0.0
+    }
+  },
+  "world_c_sigma020": {
+    "G00_no_update": {
+      "E_target_mean": 1.0,
+      "L_mean": 0.0,
+      "L_max_mean": 0.0,
+      "val_err_mean": 1.806
+    },
+    "G01_naive_additive": {
+      "E_target_mean": 0.85,
+      "L_mean": 0.3598,
+      "L_max_mean": 0.8633,
+      "val_err_mean": 1.5243
+    },
+    "G02_ordinary_delta": {
+      "E_target_mean": 0.0814,
+      "L_mean": 0.6434,
+      "L_max_mean": 1.5452,
+      "val_err_mean": 0.1431
+    },
+    "G03_exact_structured_sparse": {
+      "E_target_mean": 0.0,
+      "L_mean": 0.0,
+      "L_max_mean": 0.0,
+      "val_err_mean": 0.0
+    },
+    "G04_clean_exact_dual_DIAGNOSTIC": {
+      "E_target_mean": 0.0,
+      "L_mean": 0.0,
+      "L_max_mean": 0.0,
+      "val_err_mean": 0.0
+    },
+    "G04_noisy_exact_dual": {
+      "E_target_mean": 0.1257,
+      "L_mean": 0.1717,
+      "L_max_mean": 0.3875,
+      "val_err_mean": 0.2241
+    },
+    "G05_reg_lam0.02": {
+      "E_target_mean": 0.16,
+      "L_mean": 0.1505,
+      "L_max_mean": 0.3355,
+      "val_err_mean": 0.286
+    },
+    "G05_reg_lam0.1": {
+      "E_target_mean": 0.3299,
+      "L_mean": 0.1278,
+      "L_max_mean": 0.3853,
+      "val_err_mean": 0.5947
+    },
+    "G05_reg_lam0.5": {
+      "E_target_mean": 0.5798,
+      "L_mean": 0.1337,
+      "L_max_mean": 0.4814,
+      "val_err_mean": 1.0473
+    },
+    "G06_bounded_local_delta": {
+      "E_target_mean": 0.2362,
+      "L_mean": 0.1366,
+      "L_max_mean": 0.3196,
+      "val_err_mean": 0.4247
+    },
+    "G07_sparse_collision_residual": {
+      "E_target_mean": 0.0,
+      "L_mean": 0.0,
+      "L_max_mean": 0.0,
+      "val_err_mean": 0.0
+    },
+    "G08_noisy_sparse_storage": {
+      "E_target_mean": 0.0,
+      "L_mean": 0.0,
+      "L_max_mean": 0.0,
+      "val_err_mean": 0.0
+    },
+    "G09_lightweight_hybrid": {
+      "E_target_mean": 0.0,
+      "L_mean": 0.0,
+      "L_max_mean": 0.0,
+      "val_err_mean": 0.0
+    }
+  },
+  "world_d_d5_unrelated100": {
+    "G01_naive_additive": {
+      "final_target_err": 0.0544,
+      "protected_drift": 1.1601,
+      "noop_err": 0.0
+    },
+    "G02_ordinary_delta": {
+      "final_target_err": 0.0542,
+      "protected_drift": 1.1682,
+      "noop_err": 0.0
+    },
+    "G04_noisy_exact_dual": {
+      "final_target_err": 0.0725,
+      "protected_drift": 0.8758,
+      "noop_err": 0.0
+    },
+    "G05_reg_lam0.1": {
+      "final_target_err": 0.1525,
+      "protected_drift": 0.6567,
+      "noop_err": 0.0
+    },
+    "G06_bounded_local_delta": {
+      "final_target_err": 0.1,
+      "protected_drift": 0.742,
+      "noop_err": 0.0
+    },
+    "G08_noisy_sparse_storage": {
+      "final_target_err": 0.0,
+      "protected_drift": 0.0,
+      "noop_err": 0.0
+    }
+  },
+  "world_d_matched_byte_crossover": [
+    {
+      "budget_bytes": 1024,
+      "sparse_max_slots": 6,
+      "hybrid_cache_slots": 3,
+      "k_items": 20,
+      "no_memory_acc": 0.05,
+      "dense_G02_fixed_acc": 0.645,
+      "sparse_LRU_repaired_acc": 0.35,
+      "hybrid_cache_plus_dense_acc": 0.7633
+    },
+    {
+      "budget_bytes": 2048,
+      "sparse_max_slots": 12,
+      "hybrid_cache_slots": 4,
+      "k_items": 20,
+      "no_memory_acc": 0.05,
+      "dense_G02_fixed_acc": 0.6542,
+      "sparse_LRU_repaired_acc": 0.65,
+      "hybrid_cache_plus_dense_acc": 0.7958
+    },
+    {
+      "budget_bytes": 4096,
+      "sparse_max_slots": 25,
+      "hybrid_cache_slots": 4,
+      "k_items": 20,
+      "no_memory_acc": 0.05,
+      "dense_G02_fixed_acc": 0.6475,
+      "sparse_LRU_repaired_acc": 1.0,
+      "hybrid_cache_plus_dense_acc": 0.7908
+    }
+  ],
+  "counterexamples_summary": [
+    {
+      "id": "CE-01",
+      "title": "Identical Addresses Requiring Distinct Updates",
+      "fixture": "d=4, k0=k1=[1,0,0,0], M*k0 == M*k1",
+      "metrics": {
+        "r_norm": 0.0,
+        "feasible": false,
+        "min_possible_protected_leak_for_full_update": 1.0
+      },
+      "root_cause": "Mathematical impossibility under fixed linear readout"
+    },
+    {
+      "id": "CE-02",
+      "title": "Target Inside Protected Span Despite Low Pairwise Cosine",
+      "fixture": "d=16, 8 orthonormal protected keys, k0 = mean(protected)",
+      "metrics": {
+        "max_pairwise_cos": 0.3536,
+        "r_norm": 4.2640335811565493e-16,
+        "feasible": false
+      },
+      "root_cause": "Mathematical impossibility under linear span dependence"
+    },
+    {
+      "id": "CE-03",
+      "title": "Moderate Pairwise Similarity With Severe Collective Ill-Conditioning",
+      "fixture": "d=16, 8 orthonormal protected keys + 0.015 orthogonal residual",
+      "metrics": {
+        "max_pairwise_cos": 0.3535,
+        "r_norm": 0.015,
+        "u_norm": 66.67,
+        "cond_full": 133.3408
+      },
+      "root_cause": "Mechanism design / geometric collective ill-conditioning"
+    },
+    {
+      "id": "CE-04",
+      "title": "Noise Amplification in Exact Inversion Under Near-Collinearity",
+      "fixture": "d=8, rho=0.96, rel_noise sigma=0.10 across 40 trials",
+      "metrics": {
+        "G04_noisy_E_target": 0.1093,
+        "G04_noisy_L_protected": 0.0974,
+        "G05_reg025_E_target": 0.4914,
+        "G05_reg025_L_protected": 0.3785
+      },
+      "root_cause": "Noise amplification by 1/sqrt(1-rho^2) under exact inversion"
+    },
+    {
+      "id": "CE-05",
+      "title": "False Preservation via Over-Regularization Target Starvation",
+      "fixture": "d=8, rho=0.96, regularized dual lambda=3.0",
+      "metrics": {
+        "E_target_failure": 0.7958,
+        "L_protected": 0.191,
+        "u_norm": 0.2049
+      },
+      "root_cause": "Poor calibration / stability by update suppression"
+    },
+    {
+      "id": "CE-06",
+      "title": "Cumulative Protected Drift Across 100 Unrelated Noisy Dual Writes",
+      "fixture": "d=8, K=4, sigma=0.05, 100 writes on keys 1..3 probing protected key 0",
+      "metrics": {
+        "protected_key0_cumulative_drift": 0.1489
+      },
+      "root_cause": "Accumulated estimation-error random walk without local isolation"
+    },
+    {
+      "id": "CE-07",
+      "title": "Overcomplete Address Retrieval vs Content Reconstruction Divergence",
+      "fixture": "d=16, K=48 (occupancy 3.0), dense Hebbian M vs unit key index",
+      "metrics": {
+        "nearest_key_address_acc": 1.0,
+        "dense_readout_cosine": 0.5446
+      },
+      "root_cause": "Insufficient representational capacity (rank 16 < 48)"
+    },
+    {
+      "id": "CE-08",
+      "title": "Sparse LRU Perfect Active-Slot Fidelity Masking 70% Eviction Loss",
+      "fixture": "max_slots=6, 20 sequential distinct insertions",
+      "metrics": {
+        "active_slot_acc": 1.0,
+        "overall_population_retention": 0.3,
+        "silently_lost_fraction": 0.7
+      },
+      "root_cause": "Insufficient capacity under strict slot ceiling"
+    },
+    {
+      "id": "CE-09",
+      "title": "Observationally Equivalent Twin Worlds Requiring Forced Error Without Defer",
+      "fixture": "public query midpoint (e0+e1)/||e0+e1|| with identical public posterior 0.5/0.5",
+      "metrics": {
+        "cos_to_e0": 0.9899,
+        "cos_to_e1": 0.9899,
+        "bayes_forced_error_without_defer": 0.5
+      },
+      "root_cause": "Missing observability / non-identifiable public input"
+    },
+    {
+      "id": "CE-10",
+      "title": "Spurious Algorithmic Superiority From Comparator Stale-Index Defect",
+      "fixture": "SBP-01 fixed_capacity_max6 exact_public_key_dict LRU eviction replay",
+      "metrics": {
+        "bugged_sbp01_dict_acc": 0.0798,
+        "repaired_stable_id_dict_acc": 0.4286,
+        "dense_acc": 0.7536,
+        "artifact_gap": 0.3488
+      },
+      "root_cause": "Instrument error (unreindexed integer dict after list.pop)"
+    }
+  ],
+  "hillclimb_summary": {
+    "Iter0_G04_noisy": {
+      "E_target": 0.0906,
+      "L_collinear_key1": 0.0921,
+      "noop_drift_key2": 0.1041
+    },
+    "Iter1_AdaptiveReg_Deadband": {
+      "E_target": 0.7175,
+      "L_collinear_key1": 0.6013,
+      "noop_drift_key2": 0.0228
+    },
+    "Iter2_HybridResCache_Deadband": {
+      "E_target": 0.0,
+      "L_collinear_key1": 0.0,
+      "noop_drift_key2": 0.0
+    }
+  }
+}

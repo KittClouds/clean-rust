@@ -1,0 +1,68 @@
+{
+  "bounded_phrase_routing_alternate_query": {
+    "description": "Separate bounded alternate-query discovery route for multi-token phrases (not passed into single-token QueryGroup slots).",
+    "input_schema": {
+      "alternate_query_score_scale": 0.5,
+      "matched_src_tokens": [
+        "string"
+      ],
+      "max_alternate_queries_per_query": 2,
+      "proposed_dst_tokens": [
+        "string"
+      ],
+      "query_id": "string",
+      "query_text": "string"
+    },
+    "output_schema": {
+      "alternate_query_text": "string | null",
+      "decision": [
+        "ALLOW",
+        "REJECT",
+        "ABSTAIN"
+      ],
+      "latency_us": "float"
+    }
+  },
+  "schema": "phoenix.contextual_retrieval.contracts/v1",
+  "single_token_transport_gate": {
+    "description": "Pre-retrieval contextual gating contract for QPS QueryGroup single-token expansion.",
+    "fixed_expansion_weights": {
+      "allowed_proposed_token": 0.5,
+      "original_token": 1.0
+    },
+    "forbidden_inputs": [
+      "gold_relevant_document_ids",
+      "gold_relevant_document_text",
+      "qrels_labels",
+      "post_retrieval_ranks_or_scores"
+    ],
+    "input_schema": {
+      "domain_or_field": "string (query-time available field/corpus hint)",
+      "focal_span": {
+        "char_end": "int",
+        "char_start": "int",
+        "surface": "string"
+      },
+      "focal_token": "string (1 QPS token)",
+      "proposed_token": "string (1 QPS token)",
+      "protected_id_flag": "bool",
+      "query_id": "string",
+      "query_text": "string"
+    },
+    "output_schema": {
+      "abstention_semantics": "ABSTAIN and REJECT both leave the literal QPS group unexpanded for this candidate.",
+      "decision": [
+        "ALLOW",
+        "REJECT",
+        "ABSTAIN"
+      ],
+      "latency_us": "float",
+      "score": "float (calibrated margin or P(ALLOW))"
+    },
+    "protected_identifier_bypass": {
+      "regex": "^(?=.*\\d)[a-z0-9_]+$|^[a-z]*_[a-z0-9_]*\\d[a-z0-9_]*$|^v\\d+(?:\\.\\d+)*$",
+      "rule": "Tokens containing digits, mixed-case alphanumeric code markers, underscores with digits, or hyphen-joined code segments bypass expansion."
+    },
+    "qps_api_constraint": "phoenix-lexical-qps/src/index.rs:1525 requires every Expansion.term to tokenize to exactly 1 QPS token."
+  }
+}

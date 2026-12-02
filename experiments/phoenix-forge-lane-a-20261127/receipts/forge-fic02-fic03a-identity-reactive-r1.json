@@ -1,0 +1,1021 @@
+{
+  "authority_boundary": {
+    "graph_written": false,
+    "production_bridge_modified": false,
+    "published_ids_changed": false,
+    "semantic_facts_emitted": false
+  },
+  "benchmark_id": "PHOENIX_FORGE_FIC02_FIC03A",
+  "build": {
+    "downstream_source_sha256": "e6a15c38dcdb929095ab9279936ea70486d183a2c36038173fbaa76d1a15fec9",
+    "executable_sha256": "6472add1bfa70d043280ef716f48fc9e544d1c0a2c63c5cee9d43abf77f598ce",
+    "identity_source_sha256": "c946b3f6862b1ec23b4fcbc40e0625f7356441a55d85df96f19cd18ed7d18ff3",
+    "runner_source_sha256": "01dffd4883b1fb4f4774ffe56f7952c9bfef21ee018e42ff829f9d598f1e3a7c"
+  },
+  "cache": {
+    "entries": 32,
+    "payload_bytes": 138836
+  },
+  "claim_scope": "Complete Enoch only; CPU reference; persistent region/mention identity reconciled across a 10-revision synthetic edit history; integrated baseline = content-addressed NER + full downstream reconstruction; exact stage-wise parity with history-free clean rebuilds; no semantic-quality claim",
+  "dependency_digest_blake3": "dbd48e21ebcb8f5afb159f676515f04d020418ffa2e65bc4bf96605bb3958646",
+  "downstream_schema": "forge.fic.downstream-f04-wiring/v1",
+  "end_to_end_micros": 1176657805,
+  "genesis": {
+    "b08_exact": true,
+    "downstream_counts": {
+      "alex_entity_hits": 21497,
+      "alex_surface_hits": 22010,
+      "atoms": 5656,
+      "base_chunks": 821,
+      "bound_mentions": 4427,
+      "bundles": 7948,
+      "cross_sentence_mentions": 10,
+      "dense_hints": 1135,
+      "evidence_anchors": 37947,
+      "facts": 0,
+      "invariant_failures": 0,
+      "meaning_frames": 4822,
+      "projected_edges": 3126,
+      "roles": 0,
+      "same_surface_edges": 3126,
+      "sentences": 2566
+    },
+    "downstream_deterministic": true,
+    "downstream_fingerprints": {
+      "alex_hits": "1f7ece9ae92848d0b927636233579ff4754af7dc69dfe96e1960e2cce8b18bda",
+      "graph": "58313349e695c3f9000de90563897b5d5c9bcafd9d1178bf61dd682588aaa6ec",
+      "lens_frames": "41692b0fe85654fb2862ea0c65406e826d6cc871da7e2b76ec50c229d5f5d201",
+      "mentions_bound": "a0f0d815e37cc6b0380ab3a8736cccb4d76a0f9d90bdf61655a05fc647fe1f36",
+      "substrate": "6533328d7121b2a3817521c356d34b3dd4eddb2e2626329069dbea639daae4f1"
+    },
+    "downstream_times_median_of_3": {
+      "alex_scan_micros": 33024,
+      "graph_compile_micros": 104485,
+      "graph_input_micros": 2644,
+      "lens_micros": 171556,
+      "mention_binding_micros": 12129,
+      "substrate_micros": 181722,
+      "total_micros": 651957
+    },
+    "ner_cold_micros": 101373590,
+    "regions": 26
+  },
+  "history_free_rebuild_of_final_revision": {
+    "interpretation": "semantic parity is history-free; persistent identity is history-dependent by design and is tested separately",
+    "mention_ids_shared_with_history": 2465,
+    "region_ids_differing_from_history": 15,
+    "same_region_content": true
+  },
+  "identity_policy": {
+    "candidate_entity_key": "H(document, label, normalised surface); grouping only, not resolution",
+    "coordinates": "recomputed per revision from region bases; never part of an id",
+    "document_id": "assigned outside Forge; never a content hash",
+    "mention": "carried when label, surface and corresponding line position survive in a corresponding region; duplicates and ambiguous regions start new lineages",
+    "region": "exact content (unique, or disambiguated by neighbour agreement) > line-set similarity (edit) > split (largest-share child inherits) > merge (largest-share parent inherits); equal shares broken by position and counted; unresolvable multiplicity reported as ambiguous_new"
+  },
+  "peak_working_set_bytes": 2547884032,
+  "retention": {
+    "graph_persisted": false,
+    "identity_ledger_persisted": false,
+    "mentions_persisted": false,
+    "receipt_contains_only_metadata_counts_hashes_timings": true,
+    "source_text_persisted": false,
+    "synthetic_revisions_persisted": false
+  },
+  "revisions": [
+    {
+      "description": "one letter changed inside chapter 12",
+      "dictionary_sha256": "5bb05905ca2a68417b26b973321a5a0842738d1df2f91a2fe107f237da0d4eb2",
+      "downstream": {
+        "counts": {
+          "alex_entity_hits": 21498,
+          "alex_surface_hits": 22011,
+          "atoms": 5656,
+          "base_chunks": 821,
+          "bound_mentions": 4427,
+          "bundles": 7948,
+          "cross_sentence_mentions": 10,
+          "dense_hints": 1135,
+          "evidence_anchors": 37948,
+          "facts": 0,
+          "invariant_failures": 0,
+          "meaning_frames": 4822,
+          "projected_edges": 3126,
+          "roles": 0,
+          "same_surface_edges": 3126,
+          "sentences": 2566
+        },
+        "exact_to_clean": true,
+        "fingerprints": {
+          "alex_hits": "54837a2250ffbbb295ffb014df8aab3dc9b36988a66187333307640f725c2c37",
+          "graph": "ed6b9b695e258c3345071c78cd207603bf456515c3d556cb176af48c68e33563",
+          "lens_frames": "19d159245fbfa8644d8507bb5194c63deafd19496bfb27e92d0cd0c224a3903b",
+          "mentions_bound": "a0f0d815e37cc6b0380ab3a8736cccb4d76a0f9d90bdf61655a05fc647fe1f36",
+          "substrate": "6533328d7121b2a3817521c356d34b3dd4eddb2e2626329069dbea639daae4f1"
+        },
+        "times_median_of_3": {
+          "alex_scan_micros": 29950,
+          "graph_compile_micros": 112537,
+          "graph_input_micros": 3117,
+          "lens_micros": 172353,
+          "mention_binding_micros": 12485,
+          "substrate_micros": 187211,
+          "total_micros": 640584
+        }
+      },
+      "identity": {
+        "absolute_coordinates_rebound_exactly": true,
+        "expectation": {
+          "exact_region_mentions_all_carried": false,
+          "mention_ids_unique": true,
+          "rule": "n-1 exact + 1 edited; no region born"
+        },
+        "pass": false,
+        "report": {
+          "ambiguity_candidates": 0,
+          "ambiguous_regions": 0,
+          "duplicate_ids": 0,
+          "links": {
+            "edited": 1,
+            "exact": 25
+          },
+          "mention_ids_born": 98,
+          "mention_ids_carried": 4329,
+          "mention_ids_retired": 98,
+          "mentions_after": 4427,
+          "mentions_before": 4427,
+          "mentions_carried_in_exact_regions": 4288,
+          "mentions_in_exact_regions": 4385,
+          "region_ids_absorbed_by_merge": 0,
+          "region_ids_born": 0,
+          "region_ids_carried": 26,
+          "region_ids_retired": 0,
+          "regions_after": 26,
+          "regions_before": 26,
+          "ties_broken_by_position": 0
+        }
+      },
+      "identity_reconcile_micros": 19316,
+      "measured_edit_latency_micros": {
+        "downstream_full_reconstruction_median": 640584,
+        "identity_reconcile": 19316,
+        "ner_incremental": 859442,
+        "total": 1519342
+      },
+      "ner": {
+        "clean_micros": 100858196,
+        "exact_to_clean": true,
+        "incremental_micros": 859442,
+        "unique_computed": 1,
+        "windows_avoided": 234,
+        "windows_executed": 2
+      },
+      "pass": false,
+      "regions": 26,
+      "revision": "R1_character_substitution",
+      "revision_sha256": "8a2a0951136131a3e13957b7a21f1fe18acbba0a0fdd2ad082a9c4709d6f0b5d"
+    },
+    {
+      "description": "one line inserted inside chapter 6; downstream offsets shift",
+      "dictionary_sha256": "5bb05905ca2a68417b26b973321a5a0842738d1df2f91a2fe107f237da0d4eb2",
+      "downstream": {
+        "counts": {
+          "alex_entity_hits": 21499,
+          "alex_surface_hits": 22012,
+          "atoms": 5660,
+          "base_chunks": 821,
+          "bound_mentions": 4439,
+          "bundles": 7963,
+          "cross_sentence_mentions": 10,
+          "dense_hints": 1136,
+          "evidence_anchors": 37988,
+          "facts": 0,
+          "invariant_failures": 0,
+          "meaning_frames": 4826,
+          "projected_edges": 3137,
+          "roles": 0,
+          "same_surface_edges": 3137,
+          "sentences": 2566
+        },
+        "exact_to_clean": true,
+        "fingerprints": {
+          "alex_hits": "1715ed4e24737028281b00656408402b8f2337a309afae7e2d9f26121d42ebbc",
+          "graph": "1d5a12859f612e33c8de2bdd7a98c2edcd6114cce009e4a256bec0c35b9af075",
+          "lens_frames": "6a0965b40c3ed8b304fdf3a9f7f3e2d882ecec88d2a3214424f1fbc49936f273",
+          "mentions_bound": "8bdebac15b7adffde144e6e86716c8b0aa34b09172655400ae1f2a01d3db99e0",
+          "substrate": "0b926209a95d4e4706c93408402c9a369db0d6298c49ed4d8ced85cc847326b2"
+        },
+        "times_median_of_3": {
+          "alex_scan_micros": 34857,
+          "graph_compile_micros": 118728,
+          "graph_input_micros": 3082,
+          "lens_micros": 194523,
+          "mention_binding_micros": 14481,
+          "substrate_micros": 209315,
+          "total_micros": 723413
+        }
+      },
+      "identity": {
+        "absolute_coordinates_rebound_exactly": true,
+        "expectation": {
+          "exact_region_mentions_all_carried": false,
+          "mention_ids_unique": true,
+          "rule": "n-1 exact + 1 edited; no region born"
+        },
+        "pass": false,
+        "report": {
+          "ambiguity_candidates": 0,
+          "ambiguous_regions": 0,
+          "duplicate_ids": 0,
+          "links": {
+            "edited": 1,
+            "exact": 25
+          },
+          "mention_ids_born": 112,
+          "mention_ids_carried": 4327,
+          "mention_ids_retired": 100,
+          "mentions_after": 4439,
+          "mentions_before": 4427,
+          "mentions_carried_in_exact_regions": 4176,
+          "mentions_in_exact_regions": 4270,
+          "region_ids_absorbed_by_merge": 0,
+          "region_ids_born": 0,
+          "region_ids_carried": 26,
+          "region_ids_retired": 0,
+          "regions_after": 26,
+          "regions_before": 26,
+          "ties_broken_by_position": 0
+        }
+      },
+      "identity_reconcile_micros": 19195,
+      "measured_edit_latency_micros": {
+        "downstream_full_reconstruction_median": 723413,
+        "identity_reconcile": 19195,
+        "ner_incremental": 5067806,
+        "total": 5810414
+      },
+      "ner": {
+        "clean_micros": 97707189,
+        "exact_to_clean": true,
+        "incremental_micros": 5067806,
+        "unique_computed": 1,
+        "windows_avoided": 226,
+        "windows_executed": 10
+      },
+      "pass": false,
+      "regions": 26,
+      "revision": "R2_line_insertion",
+      "revision_sha256": "033d2ab2d0d7b2643afd43aa0539eccfb1964380b8eeae42579fc24fb5eed272"
+    },
+    {
+      "description": "chapter 4 moved after chapter 18",
+      "dictionary_sha256": "5bb05905ca2a68417b26b973321a5a0842738d1df2f91a2fe107f237da0d4eb2",
+      "downstream": {
+        "counts": {
+          "alex_entity_hits": 21499,
+          "alex_surface_hits": 22012,
+          "atoms": 5660,
+          "base_chunks": 821,
+          "bound_mentions": 4439,
+          "bundles": 7963,
+          "cross_sentence_mentions": 10,
+          "dense_hints": 1136,
+          "evidence_anchors": 37988,
+          "facts": 0,
+          "invariant_failures": 0,
+          "meaning_frames": 4826,
+          "projected_edges": 3137,
+          "roles": 0,
+          "same_surface_edges": 3137,
+          "sentences": 2566
+        },
+        "exact_to_clean": true,
+        "fingerprints": {
+          "alex_hits": "967ae0c1656f345d80d6aa537d1190039b42c6373118409e1cc4bdaaf277d1ad",
+          "graph": "0bb8e1bf00cb3e53d0c1853b0cc09849c80edc2c5cc73009bdbc53bb438746ef",
+          "lens_frames": "21c32ad53f8155a7fb3deaf03d4c8203ce742f737d3679d993a1884dd01ce2f9",
+          "mentions_bound": "38ad08b3004bb1c3365ccbbecaa2b5189a42b50995fa241538dc8d921d0368e2",
+          "substrate": "6492bcc8aff04efea512aeaf4a240ce2ebe027eed6ce38d9a2121188f09828c5"
+        },
+        "times_median_of_3": {
+          "alex_scan_micros": 27320,
+          "graph_compile_micros": 90578,
+          "graph_input_micros": 3005,
+          "lens_micros": 173427,
+          "mention_binding_micros": 11630,
+          "substrate_micros": 170827,
+          "total_micros": 640253
+        }
+      },
+      "identity": {
+        "absolute_coordinates_rebound_exactly": true,
+        "expectation": {
+          "exact_region_mentions_all_carried": false,
+          "mention_ids_unique": true,
+          "rule": "all exact; no ids born"
+        },
+        "pass": false,
+        "report": {
+          "ambiguity_candidates": 0,
+          "ambiguous_regions": 0,
+          "duplicate_ids": 0,
+          "links": {
+            "exact": 26
+          },
+          "mention_ids_born": 96,
+          "mention_ids_carried": 4343,
+          "mention_ids_retired": 96,
+          "mentions_after": 4439,
+          "mentions_before": 4439,
+          "mentions_carried_in_exact_regions": 4343,
+          "mentions_in_exact_regions": 4439,
+          "region_ids_absorbed_by_merge": 0,
+          "region_ids_born": 0,
+          "region_ids_carried": 26,
+          "region_ids_retired": 0,
+          "regions_after": 26,
+          "regions_before": 26,
+          "ties_broken_by_position": 0
+        }
+      },
+      "identity_reconcile_micros": 15185,
+      "measured_edit_latency_micros": {
+        "downstream_full_reconstruction_median": 640253,
+        "identity_reconcile": 15185,
+        "ner_incremental": 893,
+        "total": 656331
+      },
+      "ner": {
+        "clean_micros": 97276218,
+        "exact_to_clean": true,
+        "incremental_micros": 893,
+        "unique_computed": 0,
+        "windows_avoided": 236,
+        "windows_executed": 0
+      },
+      "pass": false,
+      "regions": 26,
+      "revision": "R3_chapter_move",
+      "revision_sha256": "f65af78f30b70482540bc5fe06a11f4371ab9eadfe57316b51806d680b37f25a"
+    },
+    {
+      "description": "chapter 5 content repeated before chapter 20",
+      "dictionary_sha256": "5bb05905ca2a68417b26b973321a5a0842738d1df2f91a2fe107f237da0d4eb2",
+      "downstream": {
+        "counts": {
+          "alex_entity_hits": 22405,
+          "alex_surface_hits": 22924,
+          "atoms": 5854,
+          "base_chunks": 855,
+          "bound_mentions": 4608,
+          "bundles": 8292,
+          "cross_sentence_mentions": 10,
+          "dense_hints": 1188,
+          "evidence_anchors": 39594,
+          "facts": 0,
+          "invariant_failures": 0,
+          "meaning_frames": 4986,
+          "projected_edges": 3306,
+          "roles": 0,
+          "same_surface_edges": 3306,
+          "sentences": 2666
+        },
+        "exact_to_clean": true,
+        "fingerprints": {
+          "alex_hits": "52fcb4cf6c12fa5e34e9d1cb564cc0d21a146d6bd695fec256a5e63eac42d423",
+          "graph": "263d88116fe080e1e1e73692724deb74a5c2ad7417ce8e258c61306c25ac17dd",
+          "lens_frames": "2110a7733cc3dae225ff47d8a75c9f8e2c6929c540680924de9b36b74626ab5e",
+          "mentions_bound": "7cb4f2120ad55e7a2a4f356c6862104bbe95a2145cc25e2a3eba9fe704ac13a1",
+          "substrate": "aee75fc20985153a475d30ad14337b25465af01353fcb3e9be5f1eb06839599f"
+        },
+        "times_median_of_3": {
+          "alex_scan_micros": 28384,
+          "graph_compile_micros": 119166,
+          "graph_input_micros": 4028,
+          "lens_micros": 190104,
+          "mention_binding_micros": 11929,
+          "substrate_micros": 200324,
+          "total_micros": 688802
+        }
+      },
+      "identity": {
+        "absolute_coordinates_rebound_exactly": true,
+        "expectation": {
+          "exact_region_mentions_all_carried": false,
+          "mention_ids_unique": true,
+          "rule": "n-1 exact + 1 duplicate_new"
+        },
+        "pass": false,
+        "report": {
+          "ambiguity_candidates": 0,
+          "ambiguous_regions": 0,
+          "duplicate_ids": 0,
+          "links": {
+            "duplicate_new": 1,
+            "exact": 26
+          },
+          "mention_ids_born": 265,
+          "mention_ids_carried": 4343,
+          "mention_ids_retired": 96,
+          "mentions_after": 4608,
+          "mentions_before": 4439,
+          "mentions_carried_in_exact_regions": 4343,
+          "mentions_in_exact_regions": 4439,
+          "region_ids_absorbed_by_merge": 0,
+          "region_ids_born": 1,
+          "region_ids_carried": 26,
+          "region_ids_retired": 0,
+          "regions_after": 27,
+          "regions_before": 26,
+          "ties_broken_by_position": 0
+        }
+      },
+      "identity_reconcile_micros": 15340,
+      "measured_edit_latency_micros": {
+        "downstream_full_reconstruction_median": 688802,
+        "identity_reconcile": 15340,
+        "ner_incremental": 644,
+        "total": 704786
+      },
+      "ner": {
+        "clean_micros": 106198325,
+        "exact_to_clean": true,
+        "incremental_micros": 644,
+        "unique_computed": 0,
+        "windows_avoided": 246,
+        "windows_executed": 0
+      },
+      "pass": false,
+      "regions": 27,
+      "revision": "R4_duplicate_insertion",
+      "revision_sha256": "b26bda410819b4a7d316eb2eded736601d0ac7d1ef632c7eb24a46882d9ea4a1"
+    },
+    {
+      "description": "chapter 9 deleted",
+      "dictionary_sha256": "5bb05905ca2a68417b26b973321a5a0842738d1df2f91a2fe107f237da0d4eb2",
+      "downstream": {
+        "counts": {
+          "alex_entity_hits": 22062,
+          "alex_surface_hits": 22567,
+          "atoms": 5770,
+          "base_chunks": 844,
+          "bound_mentions": 4547,
+          "bundles": 8160,
+          "cross_sentence_mentions": 10,
+          "dense_hints": 1171,
+          "evidence_anchors": 38980,
+          "facts": 0,
+          "invariant_failures": 0,
+          "meaning_frames": 4913,
+          "projected_edges": 3247,
+          "roles": 0,
+          "same_surface_edges": 3247,
+          "sentences": 2642
+        },
+        "exact_to_clean": true,
+        "fingerprints": {
+          "alex_hits": "3f2fee99295ef08870895070f4c0228050d5739e5f3f9d22d1594de7f0edae1e",
+          "graph": "9f1283295651703086a570f34d53f48b3d0387df7f730bf35fc0ab426b40a1c2",
+          "lens_frames": "9a3b37ff5b65278ba2f0535ddf7c3f4166e50f6714eaaa10b19c16e0ade1c127",
+          "mentions_bound": "b51b311a67099f43911f719b5edfc805cb6a9869afee36ab952438af4b6c77b7",
+          "substrate": "94b0dd7ec01c6c43524e8aa198a01976d5b0ecf3cd02f79ccaf81f66736beaad"
+        },
+        "times_median_of_3": {
+          "alex_scan_micros": 32870,
+          "graph_compile_micros": 123212,
+          "graph_input_micros": 3506,
+          "lens_micros": 189948,
+          "mention_binding_micros": 12984,
+          "substrate_micros": 190520,
+          "total_micros": 688282
+        }
+      },
+      "identity": {
+        "absolute_coordinates_rebound_exactly": true,
+        "expectation": {
+          "exact_region_mentions_all_carried": false,
+          "mention_ids_unique": true,
+          "rule": "all exact; no ids born"
+        },
+        "pass": false,
+        "report": {
+          "ambiguity_candidates": 0,
+          "ambiguous_regions": 0,
+          "duplicate_ids": 0,
+          "links": {
+            "exact": 26
+          },
+          "mention_ids_born": 97,
+          "mention_ids_carried": 4450,
+          "mention_ids_retired": 158,
+          "mentions_after": 4547,
+          "mentions_before": 4608,
+          "mentions_carried_in_exact_regions": 4450,
+          "mentions_in_exact_regions": 4547,
+          "region_ids_absorbed_by_merge": 0,
+          "region_ids_born": 0,
+          "region_ids_carried": 26,
+          "region_ids_retired": 1,
+          "regions_after": 26,
+          "regions_before": 27,
+          "ties_broken_by_position": 0
+        }
+      },
+      "identity_reconcile_micros": 18524,
+      "measured_edit_latency_micros": {
+        "downstream_full_reconstruction_median": 688282,
+        "identity_reconcile": 18524,
+        "ner_incremental": 827,
+        "total": 707633
+      },
+      "ner": {
+        "clean_micros": 103465145,
+        "exact_to_clean": true,
+        "incremental_micros": 827,
+        "unique_computed": 0,
+        "windows_avoided": 243,
+        "windows_executed": 0
+      },
+      "pass": false,
+      "regions": 26,
+      "revision": "R5_chapter_deletion",
+      "revision_sha256": "351878776103dd81ed076eed629b6018f836c1691dc599389a952a3909f7dd7d"
+    },
+    {
+      "description": "heading inserted mid chapter 14",
+      "dictionary_sha256": "5bb05905ca2a68417b26b973321a5a0842738d1df2f91a2fe107f237da0d4eb2",
+      "downstream": {
+        "counts": {
+          "alex_entity_hits": 22063,
+          "alex_surface_hits": 22569,
+          "atoms": 5772,
+          "base_chunks": 844,
+          "bound_mentions": 4551,
+          "bundles": 8165,
+          "cross_sentence_mentions": 10,
+          "dense_hints": 1172,
+          "evidence_anchors": 38995,
+          "facts": 0,
+          "invariant_failures": 0,
+          "meaning_frames": 4915,
+          "projected_edges": 3250,
+          "roles": 0,
+          "same_surface_edges": 3250,
+          "sentences": 2642
+        },
+        "exact_to_clean": true,
+        "fingerprints": {
+          "alex_hits": "75d9abdcb6bc36dcccfeb06fc844a818f968db91214bf92dc81d646b1ca14b2e",
+          "graph": "00ae1813ba3a4a3763078518123da482f69a196ba5948924674509b17d675da7",
+          "lens_frames": "b7c2cbc8024cbc10ff5ce2e841cc7ffb65cd4ff2a778e2313281bae70b290f21",
+          "mentions_bound": "37e9b811ba7f5264b0747dacfdc08e11f9b8be69e669eed1a6b6bd62dae5ed7a",
+          "substrate": "4625dc92ffe790256b0c89bc08f8991c404d57315c37b54ec69afb879594a6a0"
+        },
+        "times_median_of_3": {
+          "alex_scan_micros": 37487,
+          "graph_compile_micros": 141439,
+          "graph_input_micros": 3847,
+          "lens_micros": 237507,
+          "mention_binding_micros": 14854,
+          "substrate_micros": 252145,
+          "total_micros": 858505
+        }
+      },
+      "identity": {
+        "absolute_coordinates_rebound_exactly": true,
+        "expectation": {
+          "exact_region_mentions_all_carried": false,
+          "mention_ids_unique": true,
+          "rule": "n-2 exact + split_inherit + split_child"
+        },
+        "pass": false,
+        "report": {
+          "ambiguity_candidates": 0,
+          "ambiguous_regions": 0,
+          "duplicate_ids": 0,
+          "links": {
+            "exact": 25,
+            "split_child": 1,
+            "split_inherit": 1
+          },
+          "mention_ids_born": 102,
+          "mention_ids_carried": 4449,
+          "mention_ids_retired": 98,
+          "mentions_after": 4551,
+          "mentions_before": 4547,
+          "mentions_carried_in_exact_regions": 4406,
+          "mentions_in_exact_regions": 4503,
+          "region_ids_absorbed_by_merge": 0,
+          "region_ids_born": 1,
+          "region_ids_carried": 26,
+          "region_ids_retired": 0,
+          "regions_after": 27,
+          "regions_before": 26,
+          "ties_broken_by_position": 1
+        }
+      },
+      "identity_reconcile_micros": 20930,
+      "measured_edit_latency_micros": {
+        "downstream_full_reconstruction_median": 858505,
+        "identity_reconcile": 20930,
+        "ner_incremental": 597173,
+        "total": 1476608
+      },
+      "ner": {
+        "clean_micros": 102663097,
+        "exact_to_clean": true,
+        "incremental_micros": 597173,
+        "unique_computed": 2,
+        "windows_avoided": 241,
+        "windows_executed": 2
+      },
+      "pass": false,
+      "regions": 27,
+      "revision": "R6_chapter_split",
+      "revision_sha256": "dfbcbb2f9b9ba8d6d68eba263d5afacb58564ab271a800dc1b9e4f3ca13416d8"
+    },
+    {
+      "description": "first mergeable chapter from 16 joins its predecessor",
+      "dictionary_sha256": "5bb05905ca2a68417b26b973321a5a0842738d1df2f91a2fe107f237da0d4eb2",
+      "downstream": {
+        "counts": {
+          "alex_entity_hits": 22062,
+          "alex_surface_hits": 22567,
+          "atoms": 5772,
+          "base_chunks": 844,
+          "bound_mentions": 4551,
+          "bundles": 8167,
+          "cross_sentence_mentions": 10,
+          "dense_hints": 1171,
+          "evidence_anchors": 38998,
+          "facts": 0,
+          "invariant_failures": 0,
+          "meaning_frames": 4915,
+          "projected_edges": 3252,
+          "roles": 0,
+          "same_surface_edges": 3252,
+          "sentences": 2642
+        },
+        "exact_to_clean": true,
+        "fingerprints": {
+          "alex_hits": "cb60c9c759191f95edb9339e62ba84244caa7372c43dce3d2b47246da8033ac8",
+          "graph": "66869f6ffb6f49a5230f27372694e208f9d398d5307ec05faf7ff37a8273effd",
+          "lens_frames": "9e2758e308cbb2843201fd66d81ef9871fe6a0237a8c68ed6eff07484a05f5b0",
+          "mentions_bound": "4e31e45085dddc71eba301da856a4ff054f5498c77c3b4e24fb81fd92711fc78",
+          "substrate": "c53635745e6ac4a386ac70eded5a8920cef3fbc9a9d63704bad6dc3567297f92"
+        },
+        "times_median_of_3": {
+          "alex_scan_micros": 28270,
+          "graph_compile_micros": 109123,
+          "graph_input_micros": 3148,
+          "lens_micros": 166874,
+          "mention_binding_micros": 12274,
+          "substrate_micros": 188153,
+          "total_micros": 640666
+        }
+      },
+      "identity": {
+        "absolute_coordinates_rebound_exactly": true,
+        "expectation": {
+          "exact_region_mentions_all_carried": false,
+          "mention_ids_unique": true,
+          "rule": "n-1 exact + merge_inherit (1 absorbed)"
+        },
+        "pass": false,
+        "report": {
+          "ambiguity_candidates": 0,
+          "ambiguous_regions": 0,
+          "duplicate_ids": 0,
+          "links": {
+            "exact": 25,
+            "merge_inherit": 1
+          },
+          "mention_ids_born": 106,
+          "mention_ids_carried": 4445,
+          "mention_ids_retired": 106,
+          "mentions_after": 4551,
+          "mentions_before": 4551,
+          "mentions_carried_in_exact_regions": 4363,
+          "mentions_in_exact_regions": 4460,
+          "region_ids_absorbed_by_merge": 1,
+          "region_ids_born": 0,
+          "region_ids_carried": 26,
+          "region_ids_retired": 1,
+          "regions_after": 26,
+          "regions_before": 27,
+          "ties_broken_by_position": 0
+        }
+      },
+      "identity_reconcile_micros": 17522,
+      "measured_edit_latency_micros": {
+        "downstream_full_reconstruction_median": 640666,
+        "identity_reconcile": 17522,
+        "ner_incremental": 2226068,
+        "total": 2884256
+      },
+      "ner": {
+        "clean_micros": 99011085,
+        "exact_to_clean": true,
+        "incremental_micros": 2226068,
+        "unique_computed": 1,
+        "windows_avoided": 239,
+        "windows_executed": 4
+      },
+      "pass": false,
+      "regions": 26,
+      "revision": "R7_chapter_merge",
+      "revision_sha256": "c8a8c2713ebb1ba94a77037e5a3b95be0afc933a9a0cc36aed802f6befbbb2a6"
+    },
+    {
+      "description": "new chapter from halves of chapters 3 and 7 inserted before chapter 10",
+      "dictionary_sha256": "5bb05905ca2a68417b26b973321a5a0842738d1df2f91a2fe107f237da0d4eb2",
+      "downstream": {
+        "counts": {
+          "alex_entity_hits": 22922,
+          "alex_surface_hits": 23460,
+          "atoms": 5975,
+          "base_chunks": 874,
+          "bound_mentions": 4705,
+          "bundles": 8487,
+          "cross_sentence_mentions": 10,
+          "dense_hints": 1221,
+          "evidence_anchors": 40539,
+          "facts": 0,
+          "invariant_failures": 0,
+          "meaning_frames": 5088,
+          "projected_edges": 3399,
+          "roles": 0,
+          "same_surface_edges": 3399,
+          "sentences": 2717
+        },
+        "exact_to_clean": true,
+        "fingerprints": {
+          "alex_hits": "9ad2473ca96b3de598c5c5796f4b6bcb1ce7cb187016e71cde254bc0ea0d703f",
+          "graph": "63814c35ac3970715f94c098192c8e624abcdd2876974fab58b113c66c83b15d",
+          "lens_frames": "5c806124d77583b19e83a85b4878c0847ecc2fe5a6ca9cd2aa3ffadca40e6720",
+          "mentions_bound": "7ec7a64a114c69cf79dd044368eea492ff20afd406c732dcb38e196139dbe9c9",
+          "substrate": "8a4befeef3bc68aa2334ef049f972718222d1df3e86066090332c5e5478c429c"
+        },
+        "times_median_of_3": {
+          "alex_scan_micros": 35310,
+          "graph_compile_micros": 99961,
+          "graph_input_micros": 2933,
+          "lens_micros": 182583,
+          "mention_binding_micros": 13984,
+          "substrate_micros": 201752,
+          "total_micros": 662305
+        }
+      },
+      "identity": {
+        "absolute_coordinates_rebound_exactly": true,
+        "expectation": {
+          "exact_region_mentions_all_carried": false,
+          "mention_ids_unique": true,
+          "rule": "n-1 exact + 1 new"
+        },
+        "pass": false,
+        "report": {
+          "ambiguity_candidates": 0,
+          "ambiguous_regions": 0,
+          "duplicate_ids": 0,
+          "links": {
+            "exact": 26,
+            "new": 1
+          },
+          "mention_ids_born": 251,
+          "mention_ids_carried": 4454,
+          "mention_ids_retired": 97,
+          "mentions_after": 4705,
+          "mentions_before": 4551,
+          "mentions_carried_in_exact_regions": 4454,
+          "mentions_in_exact_regions": 4551,
+          "region_ids_absorbed_by_merge": 0,
+          "region_ids_born": 1,
+          "region_ids_carried": 26,
+          "region_ids_retired": 0,
+          "regions_after": 27,
+          "regions_before": 26,
+          "ties_broken_by_position": 0
+        }
+      },
+      "identity_reconcile_micros": 17099,
+      "measured_edit_latency_micros": {
+        "downstream_full_reconstruction_median": 662305,
+        "identity_reconcile": 17099,
+        "ner_incremental": 4046911,
+        "total": 4726315
+      },
+      "ner": {
+        "clean_micros": 102426878,
+        "exact_to_clean": true,
+        "incremental_micros": 4046911,
+        "unique_computed": 1,
+        "windows_avoided": 243,
+        "windows_executed": 8
+      },
+      "pass": false,
+      "regions": 27,
+      "revision": "R8_new_chapter",
+      "revision_sha256": "0201890330745a69b9eff7ab5f43748439d9f33709185d23df1735b50773aeb6"
+    },
+    {
+      "description": "both copies of the duplicated chapter removed; one copy reinserted before chapter 12 without neighbour evidence",
+      "dictionary_sha256": "5bb05905ca2a68417b26b973321a5a0842738d1df2f91a2fe107f237da0d4eb2",
+      "downstream": {
+        "counts": {
+          "alex_entity_hits": 22016,
+          "alex_surface_hits": 22548,
+          "atoms": 5782,
+          "base_chunks": 841,
+          "bound_mentions": 4536,
+          "bundles": 8158,
+          "cross_sentence_mentions": 10,
+          "dense_hints": 1169,
+          "evidence_anchors": 38933,
+          "facts": 0,
+          "invariant_failures": 0,
+          "meaning_frames": 4928,
+          "projected_edges": 3230,
+          "roles": 0,
+          "same_surface_edges": 3230,
+          "sentences": 2617
+        },
+        "exact_to_clean": true,
+        "fingerprints": {
+          "alex_hits": "85e0e7679c98b31eb7e0c90c37fcb0fe96afc78e392b1afe36886b98ceb724fa",
+          "graph": "d2bf2b66e4150dcb3ec6b50bb018a4a0014baad7d68208c7c80d1c855bd097b0",
+          "lens_frames": "dd5f147f685b452f8d4031be73b3c153391d73f27eac0a2efbdea08653369dc6",
+          "mentions_bound": "af939664391636646a8691d312b1bc70eabf3ed55f4ab7540e00f8ab31d5c663",
+          "substrate": "871f599f3ea33eac9fdb6452a661f70b4bcf7418849b811df8e15c4029c116a2"
+        },
+        "times_median_of_3": {
+          "alex_scan_micros": 31933,
+          "graph_compile_micros": 112277,
+          "graph_input_micros": 3351,
+          "lens_micros": 186806,
+          "mention_binding_micros": 15199,
+          "substrate_micros": 199218,
+          "total_micros": 684283
+        }
+      },
+      "identity": {
+        "absolute_coordinates_rebound_exactly": true,
+        "expectation": {
+          "exact_region_mentions_all_carried": false,
+          "mention_ids_unique": true,
+          "rule": "1 ambiguous_new with 2 candidates reported; continuity not forced"
+        },
+        "pass": false,
+        "report": {
+          "ambiguity_candidates": 2,
+          "ambiguous_regions": 1,
+          "duplicate_ids": 0,
+          "links": {
+            "ambiguous_new": 1,
+            "exact": 25
+          },
+          "mention_ids_born": 272,
+          "mention_ids_carried": 4264,
+          "mention_ids_retired": 441,
+          "mentions_after": 4536,
+          "mentions_before": 4705,
+          "mentions_carried_in_exact_regions": 4264,
+          "mentions_in_exact_regions": 4367,
+          "region_ids_absorbed_by_merge": 0,
+          "region_ids_born": 1,
+          "region_ids_carried": 25,
+          "region_ids_retired": 2,
+          "regions_after": 26,
+          "regions_before": 27,
+          "ties_broken_by_position": 0
+        }
+      },
+      "identity_reconcile_micros": 15340,
+      "measured_edit_latency_micros": {
+        "downstream_full_reconstruction_median": 684283,
+        "identity_reconcile": 15340,
+        "ner_incremental": 756,
+        "total": 700379
+      },
+      "ner": {
+        "clean_micros": 102006139,
+        "exact_to_clean": true,
+        "incremental_micros": 756,
+        "unique_computed": 0,
+        "windows_avoided": 241,
+        "windows_executed": 0
+      },
+      "pass": false,
+      "regions": 26,
+      "revision": "R9_ambiguous_relocation",
+      "revision_sha256": "1e9238409ed8eee947c7b5cc2b80aa3ae79d19f26abaf0b0d2df278b08f46500"
+    },
+    {
+      "description": "text unchanged; ALEX dictionary drops all event entries",
+      "dictionary_sha256": "01ffbe3bb965e413b65e7e7d886e25057b336fcdd49c3af852358d64905d2398",
+      "downstream": {
+        "counts": {
+          "alex_entity_hits": 21598,
+          "alex_surface_hits": 22130,
+          "atoms": 5782,
+          "base_chunks": 841,
+          "bound_mentions": 4536,
+          "bundles": 8158,
+          "cross_sentence_mentions": 10,
+          "dense_hints": 1169,
+          "evidence_anchors": 38515,
+          "facts": 0,
+          "invariant_failures": 0,
+          "meaning_frames": 4928,
+          "projected_edges": 3230,
+          "roles": 0,
+          "same_surface_edges": 3230,
+          "sentences": 2617
+        },
+        "exact_to_clean": true,
+        "fingerprints": {
+          "alex_hits": "9efbd477b16efb470ae9e3af45d58a66a2d433696d67c4f618fff626729bd9f7",
+          "graph": "e663e46dd6e214b95e9f104dddf11268c9f88babba163da7b3c801905d75a6ce",
+          "lens_frames": "dd5f147f685b452f8d4031be73b3c153391d73f27eac0a2efbdea08653369dc6",
+          "mentions_bound": "af939664391636646a8691d312b1bc70eabf3ed55f4ab7540e00f8ab31d5c663",
+          "substrate": "871f599f3ea33eac9fdb6452a661f70b4bcf7418849b811df8e15c4029c116a2"
+        },
+        "times_median_of_3": {
+          "alex_scan_micros": 35588,
+          "graph_compile_micros": 132205,
+          "graph_input_micros": 3838,
+          "lens_micros": 222835,
+          "mention_binding_micros": 13120,
+          "substrate_micros": 208817,
+          "total_micros": 767720
+        }
+      },
+      "identity": {
+        "absolute_coordinates_rebound_exactly": true,
+        "expectation": {
+          "exact_region_mentions_all_carried": false,
+          "mention_ids_unique": true,
+          "rule": "text unchanged: identity unchanged"
+        },
+        "pass": false,
+        "report": {
+          "ambiguity_candidates": 0,
+          "ambiguous_regions": 0,
+          "duplicate_ids": 0,
+          "links": {
+            "exact": 26
+          },
+          "mention_ids_born": 105,
+          "mention_ids_carried": 4431,
+          "mention_ids_retired": 105,
+          "mentions_after": 4536,
+          "mentions_before": 4536,
+          "mentions_carried_in_exact_regions": 4431,
+          "mentions_in_exact_regions": 4536,
+          "region_ids_absorbed_by_merge": 0,
+          "region_ids_born": 0,
+          "region_ids_carried": 26,
+          "region_ids_retired": 0,
+          "regions_after": 26,
+          "regions_before": 26,
+          "ties_broken_by_position": 0
+        }
+      },
+      "identity_reconcile_micros": 17245,
+      "measured_edit_latency_micros": {
+        "downstream_full_reconstruction_median": 767720,
+        "identity_reconcile": 17245,
+        "ner_incremental": 908,
+        "total": 785873
+      },
+      "ner": {
+        "clean_micros": 99504002,
+        "exact_to_clean": true,
+        "incremental_micros": 908,
+        "unique_computed": 0,
+        "windows_avoided": 241,
+        "windows_executed": 0
+      },
+      "pass": false,
+      "regions": 26,
+      "revision": "R10_dictionary_revision",
+      "revision_sha256": "1e9238409ed8eee947c7b5cc2b80aa3ae79d19f26abaf0b0d2df278b08f46500"
+    }
+  ],
+  "runtime": {
+    "b08_receipt_sha256": "7d0b5aa33290cb84db7753ed176af6172dbd64685eea65e6984f4d33126ee645",
+    "extractor_source_sha256": "e9f3d584b89f5f22976ea2c11cdd8b394a8119278d9e788edd21ae6486398621",
+    "model_asset_bytes": 1124912579,
+    "model_asset_count": 75,
+    "model_manifest_sha256": "dc7cc1e05603f8a5066f000c14245ec0759abf640c3887e54ed4473098b3cb4c",
+    "onnxruntime_sha256": "5e58353170677b13f05d867f93648c8783b11ac9146f330651d281701180c186",
+    "onnxruntime_version": "1.30.0"
+  },
+  "schema": "phoenix_forge_fic02_fic03a_identity_reactive_v01",
+  "source": {
+    "basename": "THE COMPLETE Enoch.txt",
+    "sha256": "1fc90eda440053332599a1c88b4f89fae3174a4ded2129b2a3524e59019e40df",
+    "text_persisted": false
+  },
+  "status": "FAIL"
+}

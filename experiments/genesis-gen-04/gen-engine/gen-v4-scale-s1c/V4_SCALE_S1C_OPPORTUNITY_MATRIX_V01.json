@@ -1,0 +1,197 @@
+{
+  "schema": "genesis_v4_scale_s1c.opportunity_matrix/v1",
+  "status": "proposed ranking for dual-scientist review; nothing authorized or executed",
+  "measurement_basis": "S1c C1 (stage and sub-boundary clocks, per-repeat paired shares) and C2 (exact counts, logical bytes); A2 exhaustive arm unless stated",
+  "fields": [
+    "measured_target_cost",
+    "source_supported_feasibility",
+    "mathematical_proof_status",
+    "projected_benefit",
+    "expected_overhead",
+    "experimental_uncertainty",
+    "smallest_isolated_authoritative_implementation"
+  ],
+  "measured_reference": {
+    "pre_scoring_sort_share_A2": {
+      "moderate": 0.164,
+      "mixed": 0.045,
+      "ubiquitous": 0.176,
+      "rare": 0.033,
+      "scale_100k_mixed": 0.034
+    },
+    "eligibility_scan_incl_mindf_and_construction_share_A2": {
+      "moderate": 0.164,
+      "mixed": 0.237,
+      "ubiquitous": 0.108,
+      "rare": 0.03,
+      "scale_100k_mixed": 0.243
+    },
+    "traversal_singleton_group_share_A2": {
+      "moderate": 0.251,
+      "mixed": 0.447,
+      "ubiquitous": 0.487,
+      "rare": 0.068,
+      "scale_100k_mixed": 0.677
+    },
+    "traversal_multi_group_share_A2": {
+      "moderate": 0.0,
+      "mixed": 0.0,
+      "ubiquitous": 0.0,
+      "rare": 0.055,
+      "scale_100k_mixed": 0.0
+    },
+    "eligible_before_cap_per_query_C2": {
+      "moderate": 1868.5,
+      "mixed": 1210.6,
+      "ubiquitous": 6593.0,
+      "rare": 108.0,
+      "scale_100k_mixed": 11683
+    },
+    "minimum_df_calls_per_query_C2": {
+      "moderate": 2384.3,
+      "mixed": 8210.0,
+      "ubiquitous": 3427.3,
+      "rare": 100.6,
+      "scale_100k_mixed": 82969
+    },
+    "winner_slots_examined_by_mindf_per_query_C2": {
+      "moderate": 19074.6,
+      "mixed": 65679.8,
+      "ubiquitous": 27418.7,
+      "rare": 804.9
+    },
+    "singleton_initial_assignment_equals_postings": true,
+    "singleton_replacements": 0,
+    "winner_slot_reset_fraction_assigned": {
+      "moderate": 0.15,
+      "mixed": 0.258,
+      "ubiquitous": 0.672,
+      "rare": 0.141
+    },
+    "logical_winner_reset_bytes_per_query_C2": {
+      "moderate": 334449,
+      "mixed": 1078958,
+      "ubiquitous": 1279735,
+      "rare": 13824,
+      "scale_100k_mixed": 10913848
+    }
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "candidate": "Exact top-K acquisition selection with lazily materialized full inventory",
+      "branch": "computational (Q1 bounded acquisition selection, reframed as exact selection)",
+      "measured_target_cost": "pre-scoring sort_unstable_by: 16.4% (moderate), 17.6% (ubiquitous), 4.5% (mixed), 3.3% (rare), 3.4% (100K mixed) of acquisition; separately timed, not inferred",
+      "source_supported_feasibility": "single call site in v3_build_pool tiered branch; the sort key is a total order (tier, descending total_cmp score, ascending document id), so selection is well defined; only the top admitted prefix (K_A = 150 here) and structural depth feed scoring; v3_finish_scoring reads doc_prerank only for scored documents, which lie in the prefix",
+      "mathematical_proof_status": "exactness argument required and not yet written: select_nth_unstable_by on the same total order yields the identical prefix; v3_inventory and doc_prerank for non-prefix documents must be produced by a separate lazy path. Not proved in S1c",
+      "projected_benefit": "upper bound equals the sort share, 3% to 18% of dense acquisition, minus selection cost; not measured",
+      "expected_overhead": "one linear selection pass over eligible candidates plus a sort of at most K_A + depth elements; lazy inventory cost paid only on diagnostic request",
+      "experimental_uncertainty": "high relative to the bound: the sort is a few microseconds at 1.2k to 6.6k elements and the run-to-run spread on this host is 2% to 11% (A2 CV), so a 3% share is not resolvable without many repeats",
+      "smallest_isolated_authoritative_implementation": "replace the Tiered branch sort in v3_build_pool with selection of the K_A + depth prefix and a sort of that prefix; route full inventory construction through a separate function invoked only by the comprehensive observation path; parity required on every population and every digest class"
+    },
+    {
+      "rank": 2,
+      "candidate": "Minimum-df folding",
+      "branch": "computational",
+      "measured_target_cost": "eligibility scan including min-df: 16.4% (moderate), 23.7% (mixed), 10.8% (ubiquitous), 3.0% (rare); min-df calls 2.4k to 83k per query; 19k to 66k winner-slot reads per query at 10K. Min-df time itself is not separable from the scan",
+      "source_supported_feasibility": "min_df_ratio scans all group slots of a document and takes the minimum winner document frequency; the minimum can be maintained at winner write time for the non-None slots",
+      "mathematical_proof_status": "exact incremental maintenance requires recomputation on winner replacement because replacing a kind can raise the minimum; replacements are rare on singleton-dominated populations (0 on singleton groups) and 0.02 per query on multi-expansion groups in mixed, so recomputation cost is low; not proved in S1c",
+      "projected_benefit": "bounded by the scan share minus the non-min-df scan work, which S1c could not separate; not measured",
+      "expected_overhead": "one extra integer per document and a recomputation on replacement",
+      "experimental_uncertainty": "high: the scan share mixes touched iteration, candidate construction and min-df; the directive forbids a per-call timer",
+      "smallest_isolated_authoritative_implementation": "maintain minimum winner document frequency per document inside the accumulation write path, with recomputation on replacement; shadow-check against min_df_ratio before any authoritative use"
+    },
+    {
+      "rank": 3,
+      "candidate": "Singleton specialization",
+      "branch": "computational",
+      "measured_target_cost": "singleton non-additive traversal 25% (moderate), 45% (mixed), 49% (ubiquitous), 67% (100K mixed) of acquisition, as a group-level interval that includes posting reads and writes",
+      "source_supported_feasibility": "singleton groups have one expansion; every posting is an initial assignment and no competitor is rejected (counts show initial equals postings and rejections are zero)",
+      "mathematical_proof_status": "the comparison branch is provably unnecessary for singletons, but the winner writes and first-touch resets remain required because later readers use winner kind and quality",
+      "projected_benefit": "removes the comparison and branch only; the write and reset costs stay, so the saving is likely small relative to the group-level share; not measured",
+      "expected_overhead": "a per-group branch on class, which is coarse",
+      "experimental_uncertainty": "high: S1c cannot split posting reads, resets and arithmetic inside the group interval",
+      "smallest_isolated_authoritative_implementation": "a singleton fast path in the group loop that performs the same winner writes without the comparison; parity on all populations, singleton counts matching S1c C2"
+    },
+    {
+      "rank": 4,
+      "candidate": "Exact acquisition pruning (bound-based early termination)",
+      "branch": "architectural",
+      "measured_target_cost": "not measured as a pruning opportunity; the competitive certificate of V4-01B covers the competitive arms only",
+      "source_supported_feasibility": "bound terms exist in the engine (lexical bound and score bound); a pruning rule would need a per-document upper bound from the postings",
+      "mathematical_proof_status": "no proof; requires a bound that holds per candidate under the total order",
+      "projected_benefit": "unknown",
+      "expected_overhead": "bound evaluation per candidate",
+      "experimental_uncertainty": "unmeasured",
+      "smallest_isolated_authoritative_implementation": "none until a bound-tightness measurement exists"
+    },
+    {
+      "rank": 5,
+      "candidate": "O1 authoritative ordinal representation",
+      "branch": "representation",
+      "measured_target_cost": "memory only: 54.7 MB to 19.5 MB projected at 100K (S1a allocation); no time measured",
+      "source_supported_feasibility": "S1a shadow equivalence established on declared populations; additive groups fail closed",
+      "mathematical_proof_status": "reconstruction lemma established for non-additive groups in S1a; additive path not exercised historically",
+      "projected_benefit": "memory; time unknown, and the structural path must decode kind and quality",
+      "expected_overhead": "decode on structural scoring, which reads winner kind per candidate",
+      "experimental_uncertainty": "time effect unmeasured",
+      "smallest_isolated_authoritative_implementation": "compact winner payload behind the existing accessors; memory is the only claimed effect"
+    },
+    {
+      "rank": 6,
+      "candidate": "W1 active-width allocation",
+      "branch": "representation",
+      "measured_target_cost": "reset is already bounded by the active width: the reset fills use group_count, and active width is 8 on SCALE and 18.5 on R23",
+      "source_supported_feasibility": "present in the reset code path",
+      "mathematical_proof_status": "equivalence holds by construction for the fill range",
+      "projected_benefit": "storage stride only; no measured time saving from reset width",
+      "expected_overhead": "index arithmetic",
+      "experimental_uncertainty": "low for time; storage effect not measured as allocation",
+      "smallest_isolated_authoritative_implementation": "not recommended as a time optimization"
+    },
+    {
+      "rank": 7,
+      "candidate": "O2 late materialization",
+      "branch": "representation",
+      "measured_target_cost": "inventory recording 0.3% to 1.1% of acquisition",
+      "source_supported_feasibility": "inventory records are needed for the comprehensive observation contract",
+      "mathematical_proof_status": "not applicable",
+      "projected_benefit": "at most the inventory share",
+      "expected_overhead": "deferred construction",
+      "experimental_uncertainty": "low, but the bound is small",
+      "smallest_isolated_authoritative_implementation": "none recommended"
+    },
+    {
+      "rank": 8,
+      "candidate": "Windowed traversal",
+      "branch": "architectural",
+      "measured_target_cost": "traversal 67% of 100K mixed acquisition; locality not measured",
+      "source_supported_feasibility": "requires posting windows and merged reset",
+      "mathematical_proof_status": "not established",
+      "projected_benefit": "not inferred",
+      "expected_overhead": "window bookkeeping",
+      "experimental_uncertainty": "high; locality unmeasured",
+      "smallest_isolated_authoritative_implementation": "deferred until a locality measurement exists"
+    },
+    {
+      "rank": 9,
+      "candidate": "Lossless index representation",
+      "branch": "architectural",
+      "measured_target_cost": "no index build or decode time measured; index is 82% of retained allocation at 100K (S1 allocation)",
+      "source_supported_feasibility": "posting lists are sorted and strictly ordered (S0)",
+      "mathematical_proof_status": "not applicable without a compression design",
+      "projected_benefit": "memory; time unknown",
+      "expected_overhead": "decode on the posting path, which is the dominant traversal cost",
+      "experimental_uncertainty": "high",
+      "smallest_isolated_authoritative_implementation": "index-only measurement first"
+    }
+  ],
+  "recommended_first_authoritative_optimization": "rank 1: exact top-K acquisition selection with lazily materialized full inventory",
+  "rationale": "It is the only candidate whose target cost is timed directly (not inferred from a group interval), whose order is a total order so exactness can be stated, and whose authoritative change is a single function. Its diagnostic obligations are preserved by the lazy path, so it does not change any observation contract",
+  "not_recommended_now": [
+    "W1 as a time optimization",
+    "O2",
+    "windowed traversal",
+    "lossless index compression"
+  ]
+}

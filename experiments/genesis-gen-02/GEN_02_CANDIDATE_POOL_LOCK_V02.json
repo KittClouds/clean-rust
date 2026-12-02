@@ -1,0 +1,264 @@
+{
+  "schema": "genesis_gen.execution_lock_candidate_pool/v2",
+  "lock_id": "GEN-02-POOL-LOCK-V02",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "bound_ancestor": {
+    "key": "research:genesis-gen-00-tier1-calibration-v02",
+    "report_artifact_id": "art_fc344156029acc49",
+    "report_sha256": "f93a1e75dc2850fd398cc4b2158d1951527fb234fe2d88658f6242473eadd543",
+    "canonical_qps_head": "4daf48d04c9930255f2df05139f97343cc0c0f04"
+  },
+  "global_rules": {
+    "identity_option": "M00_IDENTITY_INCUMBENT",
+    "cum_index_bytes_max_ratio_vs_ancestor": 2.0,
+    "p95_latency_max_ratio_vs_ancestor": 3.0,
+    "p95_latency_max_us": 88.8,
+    "warm_allocations_grew_allowed": false,
+    "no_bare_subtoken_or_expansion": true,
+    "pure_composition_no_extra_damping": true
+  },
+  "candidates": [
+    {
+      "transformation_id": "M00_IDENTITY_INCUMBENT",
+      "family_id": "M00",
+      "intervention_class": "NONE",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 0,
+      "parameter_grid": [],
+      "compatible_with": ["*"],
+      "mutually_exclusive_with": [],
+      "supersedes": [],
+      "algorithm": "Retain current parent unchanged (identity move / early-stop escape)."
+    },
+    {
+      "transformation_id": "M01.1_GREEDY_SET_COVERAGE_MENU",
+      "family_id": "M01",
+      "intervention_class": "L0",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 2,
+      "parameter_grid": {
+        "lambda": [0.25, 0.50, 0.75],
+        "eps": 1e-9
+      },
+      "normalization_contract": {
+        "relevance_norm": "V2ScoreNorm(d) = V2Score(d) / (max_{x in P} V2Score(x) + eps); equals 0 if max <= eps",
+        "pool_obtainable_group_mass": "M_pool = sum_{g=0}^{G-1} max_{x in P} G_g(x)",
+        "marginal_group_utility": "if M_pool <= eps then 0.0 else sum_{g} (max_{x in M U {d}} G_g(x) - max_{x in M} G_g(x)) / M_pool",
+        "step_objective": "(1 - lambda) * V2ScoreNorm(d) + lambda * marginal_group_utility(d | M)",
+        "tie_breaker": "(step_objective DESC, V2Score(d) DESC, DocumentId ASC)"
+      },
+      "falsification_controls": [
+        "High-coverage stale/wrong witness saturation ahead of valid complementary pair (R2/P3)"
+      ],
+      "compatible_with": ["M01.2_COVERAGE_DENSITY_PACKING", "M02.*", "M03.*", "M04.*", "M05.*", "M06.*"],
+      "mutually_exclusive_with": ["M01.3_COMBINED_SET_MENU_AND_PACK"],
+      "supersedes": []
+    },
+    {
+      "transformation_id": "M01.2_COVERAGE_DENSITY_PACKING",
+      "family_id": "M01",
+      "intervention_class": "L0",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 2,
+      "parameter_grid": {
+        "alpha": [0.10, 0.25],
+        "beta": [0.25, 0.50],
+        "eps": 1e-9
+      },
+      "normalization_contract": {
+        "menu_restricted_only": true,
+        "physical_budgets_invariant": {"item_budget": 24, "byte_budget": 32768, "token_budget": 1500},
+        "menu_obtainable_group_mass": "M_menu = sum_{g=0}^{G-1} max_{x in Menu} G_g(x)",
+        "marginal_group_utility": "if M_menu <= eps then 0.0 else sum_g (max_{x in Packed U {d}} G_g(x) - max_{x in Packed} G_g(x)) / M_menu",
+        "relevance_norm": "MenuScoreNorm(d) = V2Score(d) / (max_{x in Menu} V2Score(x) + eps)",
+        "normalized_cost": "CostNorm(d) = max(1e-4, (tokens(d) / token_budget) + beta * (bytes(d) / byte_budget))",
+        "step_objective": "(marginal_group_utility(d | Packed) + alpha * MenuScoreNorm(d)) / CostNorm(d)",
+        "tie_breaker": "(step_objective DESC, V2Score(d) DESC, DocumentId ASC)"
+      },
+      "compatible_with": ["M01.1_GREEDY_SET_COVERAGE_MENU", "M02.*", "M03.*", "M04.*", "M05.*", "M06.*"],
+      "mutually_exclusive_with": ["M01.3_COMBINED_SET_MENU_AND_PACK"],
+      "supersedes": []
+    },
+    {
+      "transformation_id": "M01.3_COMBINED_SET_MENU_AND_PACK",
+      "family_id": "M01",
+      "intervention_class": "L0",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 3,
+      "parameter_grid": {
+        "lambda": [0.25, 0.50],
+        "alpha": [0.10, 0.25],
+        "beta": [0.25, 0.50]
+      },
+      "normalization_contract": {
+        "pure_composition_only": true,
+        "extra_cosine_or_jaccard_damping_prohibited": true,
+        "definition": "Exact sequential execution of M01.1 (pool->menu) followed by M01.2 (menu->packed) on the resulting menu, inheriting exact M01.1 & M01.2 normalizations without additional damping."
+      },
+      "compatible_with": ["M02.*", "M03.*", "M04.*", "M05.*", "M06.*"],
+      "mutually_exclusive_with": ["M01.1_GREEDY_SET_COVERAGE_MENU", "M01.2_COVERAGE_DENSITY_PACKING"],
+      "supersedes": ["M01.1_GREEDY_SET_COVERAGE_MENU + M01.2_COVERAGE_DENSITY_PACKING"]
+    },
+    {
+      "transformation_id": "M02.1_RARITY_WEIGHTED_GROUP_COVERAGE",
+      "family_id": "M02",
+      "intervention_class": "L0",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 1,
+      "parameter_grid": {
+        "idf_blend": [0.50, 1.00]
+      },
+      "normalization_contract": {
+        "definition": "C_rw(d,q) = sum_{g matched} w_g(idf_blend) * q*_g(d) / sum_{all g} w_g(idf_blend), where w_g = (1 - idf_blend) + idf_blend * term_rarity_g"
+      },
+      "compatible_with": ["M01.*", "M02.2_SOFT_EXPONENT_OR_FLOOR_RELAX", "M03.*", "M04.*", "M05.*", "M06.*"],
+      "mutually_exclusive_with": [],
+      "supersedes": []
+    },
+    {
+      "transformation_id": "M02.2_SOFT_EXPONENT_OR_FLOOR_RELAX",
+      "family_id": "M02",
+      "intervention_class": "L0",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 2,
+      "parameter_grid": {
+        "coverage_exponent": [0.5, 1.0, 1.5],
+        "coverage_floor": [0.10, 0.20]
+      },
+      "compatible_with": ["M01.*", "M02.1_RARITY_WEIGHTED_GROUP_COVERAGE", "M03.*", "M04.*", "M05.*", "M06.*"],
+      "mutually_exclusive_with": [],
+      "supersedes": []
+    },
+    {
+      "transformation_id": "M03.1_FIELD_NORM_SATURATION_CAP",
+      "family_id": "M03",
+      "intervention_class": "L0",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 2,
+      "parameter_grid": {
+        "title_weight": [1.25, 1.50, 2.00],
+        "doc_total_len_damp_alpha": [0.00, 0.25, 0.50]
+      },
+      "normalization_contract": {
+        "definition": "Apply FieldConfig.weight=title_weight and multiply doc lexical score by min(1.0, mean_doc_tokens / max(1.0, doc.token_count))^doc_total_len_damp_alpha."
+      },
+      "compatible_with": ["*"],
+      "mutually_exclusive_with": [],
+      "supersedes": []
+    },
+    {
+      "transformation_id": "M04.1_WHOLE_IDENTIFIER_CANONICAL_ALIAS",
+      "family_id": "M04",
+      "intervention_class": "L1",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 2,
+      "parameter_grid": {
+        "canonical_alias_quality": [0.75, 0.85],
+        "require_complete_ordered_subtoken_identity": true
+      },
+      "normalization_contract": {
+        "bare_subtoken_or_expansion_prohibited": true,
+        "literal_preservation": "Exact literal surface token emitted at q=1.0",
+        "whole_identifier_canonical_form": "Split candidate identifier deterministically on '_', '-', and camelCase boundaries ONLY if parts >= 2 AND preserves all digits/alphanumeric subtokens in exact sequential order -> canonical form e_canon = join('_', parts_lower) emitted ONLY for the FULL identifier (never bare unjoined parts!).",
+        "ordered_verification": "Requires identical complete ordered subtoken tuple (`tuple(parts_lower)`), separating `mesh_relay_z0` from `mesh_relay_z90` and prohibiting partial single-part collisions."
+      },
+      "falsification_tests_required": [
+        "Differing numeric suffixes (`v1` vs `v2`, `z0` vs `z90`)",
+        "Ambiguous boundary collisions (`a_bc` vs `ab_c` must NOT strip without separator/boundary verification -> store boundary-delimited whole-compound signature e.g. `id:<p0>|<p1>|...` rather than bare concatenated alnum!)",
+        "Exact-literal preference check (`q=1.0 > q=0.85`)"
+      ],
+      "compatible_with": ["*"],
+      "mutually_exclusive_with": [],
+      "supersedes": []
+    },
+    {
+      "transformation_id": "M04.2_DETERMINISTIC_RULE_MORPH_SUFFIX",
+      "family_id": "M04",
+      "intervention_class": "L1",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 1,
+      "parameter_grid": {
+        "stem_quality": [0.65, 0.75]
+      },
+      "normalization_contract": {
+        "exact_literal_quality": 1.0,
+        "domain_agnostic_suffix_only": "Purely algorithmic inflection normalization (-ing/-ed/-ies/-es/-s on non-compound words >= 5 chars) preserving literal token at q=1.0 and guarding closed-class polarity/negation words untouched."
+      },
+      "compatible_with": ["*"],
+      "mutually_exclusive_with": [],
+      "supersedes": []
+    },
+    {
+      "transformation_id": "M05.1_SEGMENT_LOCAL_ORDER",
+      "family_id": "M05",
+      "intervention_class": "L0",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 1,
+      "parameter_grid": {
+        "order_scope": ["within_frozen_segment", "max_within_segment_and_window6"]
+      },
+      "normalization_contract": {
+        "uses_frozen_segment_ids_only": true,
+        "l1_punctuation_split_prohibited_here": true
+      },
+      "compatible_with": ["*"],
+      "mutually_exclusive_with": [],
+      "supersedes": []
+    },
+    {
+      "transformation_id": "M05.2_PASSIVE_AUXILIARY_VOICE_CORRESPONDENCE",
+      "family_id": "M05",
+      "intervention_class": "L2",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 2,
+      "parameter_grid": {
+        "passive_window_max_tokens": [6, 8],
+        "voice_order_bonus": [0.85, 1.00]
+      },
+      "normalization_contract": {
+        "closed_class_trigger": "<Pat_g> (is|was|are|were|be|been) <V_g> by <Ag_g> within frozen segment & window <= passive_window_max_tokens, resolving role alignment when active query asks `(Ag_g, V_g, Pat_g)`."
+      },
+      "compatible_with": ["*"],
+      "mutually_exclusive_with": [],
+      "supersedes": []
+    },
+    {
+      "transformation_id": "M06.1_EXPLICIT_METADATA_VALIDITY_PRECEDENCE",
+      "family_id": "M06",
+      "intervention_class": "L2",
+      "observability_bracket": "OBSERVABILITY_BOUNDARY_EXTENSION_TEMPORAL_META",
+      "dof": 2,
+      "parameter_grid": {
+        "stale_demotion_mode": ["hard_filter", "soft_floor_0p05"],
+        "t_now_implicit_ms": 10000000
+      },
+      "normalization_contract": {
+        "separate_bracket_required": true,
+        "deterministic_t_ref_binding": "Explicit `as_of_<T>` binds `t_ref = T`; otherwise `t_ref = t_now_implicit_ms` unless query intent is `historical_diff` or `comparative_versions` where filtering stands down.",
+        "supersession_precedence": "Exclude/demote intervals not containing t_ref OR older revisions in same revision_group superseded before t_ref."
+      },
+      "compatible_with": ["M00..M05"],
+      "mutually_exclusive_with": ["M06.2_TEXTUAL_PROVENANCE_STALE_DEMOTION"],
+      "supersedes": []
+    },
+    {
+      "transformation_id": "M06.2_TEXTUAL_PROVENANCE_STALE_DEMOTION",
+      "family_id": "M06",
+      "intervention_class": "L2",
+      "observability_bracket": "NAKED_LEXICAL_POS",
+      "dof": 1,
+      "parameter_grid": {
+        "stale_text_factor": [0.10, 0.25]
+      },
+      "normalization_contract": {
+        "intent_stand_down_mandatory": true,
+        "stand_down_intents": ["explicit_version_request", "historical_as_of", "comparative_versions", "supersession_audit_inquiry"],
+        "rule": "Stands down completely (factor=1.0) on explicit historical, version-specific, comparative, or supersession-inquiry intents; otherwise attenuates documents whose title or segment 0 opens with structural deprecated/superseded/draft status markers."
+      },
+      "compatible_with": ["M00..M05"],
+      "mutually_exclusive_with": ["M06.1_EXPLICIT_METADATA_VALIDITY_PRECEDENCE"],
+      "supersedes": []
+    }
+  ]
+}

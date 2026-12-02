@@ -1,0 +1,70 @@
+{
+  "record_id": "KAMMI_V3_READER_HOST_IDENTITY_RESUME_V06",
+  "status": "SUCCESSOR_PREPARED_NOT_EXECUTED",
+  "scope": "synthetic Stage A only",
+  "diagnosis": {
+    "observed_hresult": "0xD000005A",
+    "decoded_ntstatus": "0xC000005A",
+    "decoded_name": "STATUS_INVALID_OWNER",
+    "source": "Microsoft MS-ERREF NTSTATUS values",
+    "likely_trigger": "v04 RegisterTaskDefinition passed SDDL with owner O:SY (Local System); v06 removes SYSTEM as the requested owner and sets owner O:BA (Builtin Administrators), which is the elevated registration principal group. This is a targeted correction; host execution must confirm it.",
+    "not_claimed": "The HRESULT does not independently prove which SDDL subfield caused the rejection."
+  },
+  "v04": {
+    "receipt": "C:\\ProgramData\\KammiV3ReaderGateway-v01\\review\\host-identity-install-receipt-v04.json",
+    "sha256": "fa8f014e2ada1c8e17a5857296e7ed365fb8a4b4a56fc58556a9d73ee3a91405",
+    "status": "HOST_IDENTITY_V04_FAILED_PRESERVE_PARTIAL_STATE",
+    "password_rotated": true,
+    "batch_logon_right_granted": true,
+    "task_created": false,
+    "live_daemon_contacted": false,
+    "v1_reader_configured": false,
+    "external_tunnel_enabled": false
+  },
+  "post_v04_observation": {
+    "scheduled_task": "absent",
+    "task_file": "absent",
+    "gateway_port_4194_listener_count": 0,
+    "synthetic_downstream_port_4197_listener_count": 0
+  },
+  "v05": {
+    "sha256": "1fefe4ffe94550c1fbb2d96daa79c8ece2de027600ea5a3f582ab3ac77d3adc7",
+    "state": "prepared_but_not_executed",
+    "preserved": true
+  },
+  "v06": {
+    "script": "Resume-ReaderGatewayHostIdentity-v06.ps1",
+    "sha256": "e6bd802c1f7e1a2e420bc9835ada7c2c6d0cbd67faaae5fc8872786294937089",
+    "task_owner_sid": "S-1-5-32-544",
+    "task_dacl": "O:BAG:SYD:P(A;;FA;;;SY)(A;;FA;;;BA)",
+    "creation": "TASK_CREATE | TASK_DONT_ADD_PRINCIPAL_ACE with disabled task definition and final protected DACL in one registration call",
+    "enable_condition": "Exact DACL and owner verified before enabling; ordinary-user denial probe remains mandatory",
+    "state": "not executed"
+  },
+  "denial_probe": {
+    "script": "Test-ReaderGatewayOwnerDenial-v06.ps1",
+    "sha256": "36627c879414eccb7574b33f41b14ac6aeaa7c4320c88c4cc3869817b7c89d80",
+    "state": "not executed",
+    "requires": "Run from ordinary, non-elevated shuga PowerShell after v06 returns its pending-probe status"
+  },
+  "static_verification": {
+    "powershell_5_1_parse": "PASS",
+    "embedded_csharp_compile": "PASS",
+    "protected_sddl_parse": "PASS",
+    "static_task_owner_and_atomic_acl_checks": "PASS",
+    "task_scheduler_registration": "NOT_RUN",
+    "effective_permission_probes": "NOT_RUN",
+    "live_reader_integration": "NOT_RUN"
+  },
+  "boundary": {
+    "live_v1_or_v3_credentials": "not used",
+    "research_vault": "not opened",
+    "protected_panels": "not opened",
+    "remote_tunnel": "not enabled",
+    "frozen_v1_v3": "unchanged"
+  },
+  "next_commands": [
+    "& 'C:\\code land\\clean-rust\\program-infrastructure\\kammi-v3-reader-gateway\\host-identity\\Resume-ReaderGatewayHostIdentity-v06.ps1'",
+    "& 'C:\\code land\\clean-rust\\program-infrastructure\\kammi-v3-reader-gateway\\host-identity\\Test-ReaderGatewayOwnerDenial-v06.ps1'"
+  ]
+}

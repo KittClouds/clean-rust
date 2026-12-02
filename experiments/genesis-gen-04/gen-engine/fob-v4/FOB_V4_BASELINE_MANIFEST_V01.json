@@ -1,0 +1,765 @@
+{
+ "schema": "fob_v4.baseline_manifest/v1",
+ "expedition": "FOB-0A baseline consolidation (read-only)",
+ "canonical_identity": {
+  "pre_manifest": "fob-v4/FOB_V4_CANONICAL_IDENTITY_PRE.json",
+  "pre_manifest_sha256": "d84f8b0187e7d4ceb6b771a33c6010977594c05ecf7ce30cb68702aba1bc15b6",
+  "head": "bf00cfb006c47d7e8bf15ca46ebd4cbb4e55f089",
+  "gen_engine_tracked_in_git": false,
+  "gen_engine_status": "?? experiments/genesis-gen-04/gen-engine/",
+  "toolchain": {
+   "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+   "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)"
+  },
+  "cargo_profiles": [
+   "[profile.release]\nopt-level = 3\nlto = \"thin\"\ncodegen-units = 1\n\n\n"
+  ],
+  "cargo_features": "none declared",
+  "anchor_check": {
+   "src/direct_runtime.rs": {
+    "anchor": "51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597",
+    "current": "51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597",
+    "matches": true
+   },
+   "src/pipeline.rs": {
+    "anchor": "0e5ffdebdbefd77a2c34da63a605798e1bd09635226585ba5616c3f75193030a",
+    "current": "0e5ffdebdbefd77a2c34da63a605798e1bd09635226585ba5616c3f75193030a",
+    "matches": true
+   },
+   "src/acq_v01.rs": {
+    "anchor": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+    "current": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+    "matches": true
+   },
+   "src/v3_math.rs": {
+    "anchor": "1fbf4e002c125eaf8807e4a70ffb0c68c903642c6a33ec67f8ff62cc9051fd6f",
+    "current": "1fbf4e002c125eaf8807e4a70ffb0c68c903642c6a33ec67f8ff62cc9051fd6f",
+    "matches": true
+   },
+   "src/engine.rs": {
+    "anchor": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+    "current": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+    "matches": true
+   },
+   "src/pack_eval.rs": {
+    "anchor": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+    "current": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+    "matches": true
+   }
+  },
+  "lock_reconciliation_ACQ_v02": {
+   "src/direct_runtime.rs": {
+    "lock_sha256": "98585d671e9be703110f6c5c515dfb344849e53db7722f2c5ba5eb2708e4c552",
+    "current_sha256": "51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597",
+    "matches_current": false
+   },
+   "src/pipeline.rs": {
+    "lock_sha256": "3a67e79f9734833ea3ff94a9a44a9b2a1d64300ecd06b86ee3d84b9547eb46de",
+    "current_sha256": "0e5ffdebdbefd77a2c34da63a605798e1bd09635226585ba5616c3f75193030a",
+    "matches_current": false
+   },
+   "src/lib.rs": {
+    "lock_sha256": "8de3ee32779fdaf3960428f21a76de315019a42e356cc9ec9eec4e47593b1179",
+    "current_sha256": "5ba3dc0cf233c1aac51bc72fcd5832e58152af8eec43cd02c731257472017868",
+    "matches_current": false
+   },
+   "src/bin/gen_acq_v01_bench.rs": {
+    "lock_sha256": "65e4d3d39e74f43a5cb8f61b5cba02f99afde01535f8597f43c53976ea2fe6c7",
+    "current_sha256": "2dc6d7853ed36e2d21627ee8968faac49b561f056d8ca145826d454ca9efad9b",
+    "matches_current": false
+   }
+  },
+  "lock_reconciliation_V3_math_01": {
+   "src/v3_math.rs": {
+    "lock_sha256": "d45bb1822b1e0a2ec765ee1467e1ebb5ea06c1493cef2e1508c48cc98d2b128a",
+    "current_sha256": "1fbf4e002c125eaf8807e4a70ffb0c68c903642c6a33ec67f8ff62cc9051fd6f",
+    "matches_current": false
+   },
+   "src/direct_runtime.rs": {
+    "lock_sha256": "e18bb73cfec2c5d3b6d5ee3a0730ffc3f398fcced284043a14f386d8136dc890",
+    "current_sha256": "51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597",
+    "matches_current": false
+   },
+   "src/pipeline.rs": {
+    "lock_sha256": "8e79b83911b12042edef6fed86058502a5c0a5ef679931e0474f6d81ae3976de",
+    "current_sha256": "0e5ffdebdbefd77a2c34da63a605798e1bd09635226585ba5616c3f75193030a",
+    "matches_current": false
+   },
+   "src/lib.rs": {
+    "lock_sha256": "9da43808ffbb25422dc2aea759e21afee91693ca1660a76e65c1f1d4abc3be89",
+    "current_sha256": "5ba3dc0cf233c1aac51bc72fcd5832e58152af8eec43cd02c731257472017868",
+    "matches_current": false
+   },
+   "results/GEN_ACQ_GOLDEN_OUTPUTS_PRE_V3_V01.json": {
+    "lock_sha256": "cc9613ee9ab3143bb39fc6c17d3c0d40bd2ad8170cd0fcb7ef779562719c4e8f",
+    "current_sha256": null,
+    "matches_current": false
+   },
+   "results/GEN_V3_MATH_RESULTS_V01.json": {
+    "lock_sha256": "5f45c09ab6343ced0c2bc92ba758c911279e6ba45d51a9f40a64cc98bf3b923e",
+    "current_sha256": null,
+    "matches_current": false
+   }
+  },
+  "historical_bytes": {
+   "direct_runtime_rs_locked_98585d67": "NOT FOUND among local copies (searched all direct_runtime.rs files under experiments)",
+   "git_history": "gen-engine is untracked (git status '??'); no blob history available"
+  },
+  "preserved_pre_change_copy": {
+   "direct_runtime.rs": {
+    "path": "experiments/genesis-gen-04/gen-engine/gate4-v02/results/g0_pre_change_src/direct_runtime.rs",
+    "sha256": "51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597",
+    "equals_current_src": true
+   },
+   "pipeline.rs": {
+    "path": "experiments/genesis-gen-04/gen-engine/gate4-v02/results/g0_pre_change_src/pipeline.rs",
+    "sha256": "0e5ffdebdbefd77a2c34da63a605798e1bd09635226585ba5616c3f75193030a",
+    "equals_current_src": true
+   }
+  },
+  "classification": {
+   "current_source_vs_anchors": "VERIFIED (six of six anchors match)",
+   "current_source_vs_ACQ_v02_lock": "NOT_RECONCILED: four lock entries diverge (direct_runtime.rs, pipeline.rs, lib.rs, bin/gen_acq_v01_bench.rs); no local copy reproduces the locked bytes; gen-engine is untracked",
+   "behavioural_parity": "MEASURED in V4-02G and T2a: R23 GEN 60/60, GEN-ACQ v02 60/60 identical to registered raw run; golden 7,120/0",
+   "source_identity_claim": "behavioural parity alone does not establish source identity; the locked bytes remain unrecovered"
+  }
+ },
+ "branch_registry": {
+  "gen-engine-g0-instr": {
+   "run_context": "G0 admission diagnostic (R23); identity reproduction and T2 arm config diff",
+   "run_key": "NOT_VERIFIED",
+   "parent": "canonical pre-G0 snapshot (direct_runtime sha e5a3a979... differs from canonical 51138eb...)",
+   "capabilities": [
+    "read-only touched-candidate ledger",
+    "G0 Tier-2 arm configuration diff",
+    "R23 identity reproduction"
+   ],
+   "verification": "G0 identity check recorded (0 mismatches with and without ledger)",
+   "disposition": "diagnostic only; not promoted",
+   "exists": true,
+   "diff_vs_canonical_src": {
+    "src_files": 22,
+    "added_files": [
+     "bin/g0_r23_identity_repro.rs",
+     "bin/g0_t2_arm_config_diff.rs",
+     "bin/gate4_v02_admission_diag.rs",
+     "g0_t2_arms.rs"
+    ],
+    "removed_files": [],
+    "changed_files": [
+     "direct_runtime.rs",
+     "lib.rs",
+     "pipeline.rs"
+    ],
+    "lines_added": 91,
+    "lines_removed": 1,
+    "direct_runtime_sha256": "e5a3a979733a6585ffa62ff6caa75c26a7831bfa459929246ca8db784353f926"
+   }
+  },
+  "gen-engine-p1b-instr": {
+   "run_context": "GEN-P1-DIAG-00B locality observation replay",
+   "run_key": "NOT_VERIFIED",
+   "parent": "canonical + G0 accessors",
+   "capabilities": [
+    "positional accessor (touched_positional_into)",
+    "p1b_replay bin"
+   ],
+   "verification": "replay parity 0 mismatches (R23, S01, golden 7,120)",
+   "disposition": "observation only; locality mixed; not promoted",
+   "exists": true,
+   "diff_vs_canonical_src": {
+    "src_files": 23,
+    "added_files": [
+     "bin/g0_r23_identity_repro.rs",
+     "bin/g0_t2_arm_config_diff.rs",
+     "bin/gate4_v02_admission_diag.rs",
+     "bin/p1b_replay.rs",
+     "g0_t2_arms.rs"
+    ],
+    "removed_files": [],
+    "changed_files": [
+     "direct_runtime.rs",
+     "lib.rs",
+     "pipeline.rs"
+    ],
+    "lines_added": 176,
+    "lines_removed": 1,
+    "direct_runtime_sha256": "33af85883c9fff69a218b03f0c99ea40e268b04c368c49538c00dc3cf79e7895"
+   }
+  },
+  "gen-engine-v4-instr": {
+   "run_context": "V4-01A capacity ascent (128 groups); V4-02D depth track B; V4-04A/C step 0 tooling",
+   "run_key": "research:run:gen-v4-02d:track-b:20261201T020707Z (as cited by V4-01A findings)",
+   "parent": "canonical cap-32",
+   "capabilities": [
+    "query_group_capacity field (default 32, V4 128)",
+    "QueryCapacityExceeded diagnostic",
+    "u128 group masks",
+    "v4_capacity, v4_trackb, v4_step0_tokdump bins"
+   ],
+   "verification": "golden 7,120/0 and historical parity 7,200/7,200 recorded in V4-01A; historical_parity.rs present in tests",
+   "disposition": "capacity extension VERIFIED in isolation; not merged to canonical",
+   "exists": true,
+   "diff_vs_canonical_src": {
+    "src_files": 21,
+    "added_files": [
+     "bin/v4_capacity.rs",
+     "bin/v4_step0_tokdump.rs",
+     "bin/v4_trackb.rs"
+    ],
+    "removed_files": [],
+    "changed_files": [
+     "direct_runtime.rs",
+     "pipeline.rs",
+     "v3_math.rs"
+    ],
+    "lines_added": 187,
+    "lines_removed": 26,
+    "direct_runtime_sha256": "8db554aa795daad00d0196f6b9c488ceec3f532f0a355b7840877b839a21b566"
+   }
+  },
+  "gen-engine-c-instr": {
+   "run_context": "V4-04C-01 atomic closure isolation and beta probe",
+   "run_key": "research:run:genesis-v4-04c01:atomic-isolation:20261201T031004Z",
+   "parent": "canonical",
+   "capabilities": [
+    "atomic_objects density admission switch",
+    "pack attachment id accessors",
+    "beta score probe"
+   ],
+   "verification": "C0 reproduces 9 GEN-03 failures; mutation tests all equal",
+   "disposition": "atomic integrity established; witness recovery not established; not merged",
+   "exists": true,
+   "diff_vs_canonical_src": {
+    "src_files": 20,
+    "added_files": [
+     "bin/c_arms.rs",
+     "bin/c_beta_probe.rs"
+    ],
+    "removed_files": [],
+    "changed_files": [
+     "direct_runtime.rs",
+     "pipeline.rs"
+    ],
+    "lines_added": 45,
+    "lines_removed": 3,
+    "direct_runtime_sha256": "29d258cf9bbf25d4018a7c2ea286cc3bd41603d6ae44351dabea0a6e87fb6e44"
+   }
+  },
+  "gen-engine-t2a": {
+   "run_context": "V4-07R-T2a fragment observation",
+   "run_key": "research:run:genesis-v4-07r:t2a-accessibility:20261201T050320Z",
+   "parent": "canonical",
+   "capabilities": [
+    "observation-only fragment route",
+    "observation pairs accessor",
+    "T2a battery runner"
+   ],
+   "verification": "T2a menus/deliveries identical to T1 on 102 queries; golden 7,120/0",
+   "disposition": "accessibility recovered; retrieval not improved; not merged",
+   "exists": true,
+   "diff_vs_canonical_src": {
+    "src_files": 19,
+    "added_files": [
+     "bin/t2a_battery.rs"
+    ],
+    "removed_files": [],
+    "changed_files": [
+     "direct_runtime.rs",
+     "pipeline.rs"
+    ],
+    "lines_added": 100,
+    "lines_removed": 0,
+    "direct_runtime_sha256": "b513d877a18fe4bd656b087874caa45057869a3ce4603c298763de94bc4bdb19"
+   }
+  },
+  "gen-engine-v4-07r": {
+   "run_context": "V4-07R design audit only (no engine tree)",
+   "run_key": "research:run:genesis-v4-07r:identity-transport:20261201T044828Z",
+   "parent": "n/a",
+   "capabilities": [],
+   "verification": "no tree exists (verified from filesystem)",
+   "disposition": "design only",
+   "exists": false,
+   "diff_vs_canonical_src": {
+    "src_files": null,
+    "added_files": null,
+    "removed_files": null,
+    "changed_files": null,
+    "lines_added": null,
+    "lines_removed": null,
+    "direct_runtime_sha256": null
+   }
+  }
+ },
+ "reference_profile_ledger": {
+  "R23_exposed_descriptive": {
+   "source": "gen-engine/gate4-v02/results/GATE4_V02_SCORES_R23.json",
+   "source_sha256": "ae4a91f4e8d26bde09f9a99c36ab6b189dad57d86a23fdd2323d027b13800cd6",
+   "population": "R23 exposed, 60 questions; Q43 refused under historical capacity",
+   "denominator": "per stratum n_defined_recall (pair-level strong recall; per stratum, not pooled)",
+   "metric_family": "deliv_recall_strong (pair-level), ndcg10 (query-level), hit10_strong (query-level)",
+   "budgets": {
+    "items": 24,
+    "bytes": 32768,
+    "tokens": 1500,
+    "candidate_limit": 150
+   },
+   "values": {
+    "GEN": {
+     "answerable": {
+      "deliv_recall_strong": 0.9166666666666666,
+      "ndcg10": 0.7822363427346801,
+      "hit10_strong": 0.8888888888888888,
+      "n_defined_recall": 18
+     },
+     "directional": {
+      "deliv_recall_strong": 0.96,
+      "ndcg10": 0.87409614004465,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 10
+     },
+     "identifier_cross_notation": {
+      "deliv_recall_strong": 1.0,
+      "ndcg10": 0.8932359527921472,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     },
+     "complementary": {
+      "deliv_recall_strong": 0.8611111111111112,
+      "ndcg10": 0.7358691479597174,
+      "hit10_strong": 0.9166666666666666,
+      "n_defined_recall": 12
+     },
+     "ambiguous": {
+      "deliv_recall_strong": 0.96875,
+      "ndcg10": 0.704274777027922,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     }
+    },
+    "GEN-ACQ v02": {
+     "answerable": {
+      "deliv_recall_strong": 0.7962962962962963,
+      "ndcg10": 0.759712059833007,
+      "hit10_strong": 0.8333333333333334,
+      "n_defined_recall": 18
+     },
+     "directional": {
+      "deliv_recall_strong": 0.9800000000000001,
+      "ndcg10": 0.892185674329118,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 10
+     },
+     "identifier_cross_notation": {
+      "deliv_recall_strong": 1.0,
+      "ndcg10": 0.9088404000747443,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     },
+     "complementary": {
+      "deliv_recall_strong": 0.8888888888888888,
+      "ndcg10": 0.7867562884368228,
+      "hit10_strong": 0.9166666666666666,
+      "n_defined_recall": 12
+     },
+     "ambiguous": {
+      "deliv_recall_strong": 0.96875,
+      "ndcg10": 0.7342232670105042,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     }
+    },
+    "V3-0": {
+     "answerable": {
+      "deliv_recall_strong": 0.7962962962962963,
+      "ndcg10": 0.759712059833007,
+      "hit10_strong": 0.8333333333333334,
+      "n_defined_recall": 18
+     },
+     "directional": {
+      "deliv_recall_strong": 0.9800000000000001,
+      "ndcg10": 0.892185674329118,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 10
+     },
+     "identifier_cross_notation": {
+      "deliv_recall_strong": 1.0,
+      "ndcg10": 0.9088404000747443,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     },
+     "complementary": {
+      "deliv_recall_strong": 0.8472222222222222,
+      "ndcg10": 0.7867562884368228,
+      "hit10_strong": 0.9166666666666666,
+      "n_defined_recall": 12
+     },
+     "ambiguous": {
+      "deliv_recall_strong": 0.96875,
+      "ndcg10": 0.7379722921860523,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     }
+    },
+    "V3-A": {
+     "answerable": {
+      "deliv_recall_strong": 0.8888888888888888,
+      "ndcg10": 0.7959800290862258,
+      "hit10_strong": 0.8888888888888888,
+      "n_defined_recall": 18
+     },
+     "directional": {
+      "deliv_recall_strong": 0.9800000000000001,
+      "ndcg10": 0.9011432040640741,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 10
+     },
+     "identifier_cross_notation": {
+      "deliv_recall_strong": 1.0,
+      "ndcg10": 0.9141299322636698,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     },
+     "complementary": {
+      "deliv_recall_strong": 0.8472222222222222,
+      "ndcg10": 0.7903169581786128,
+      "hit10_strong": 0.9166666666666666,
+      "n_defined_recall": 12
+     },
+     "ambiguous": {
+      "deliv_recall_strong": 0.96875,
+      "ndcg10": 0.7567737971051685,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     }
+    },
+    "V3-AB": {
+     "answerable": {
+      "deliv_recall_strong": 0.8888888888888888,
+      "ndcg10": 0.7732546925397306,
+      "hit10_strong": 0.8333333333333334,
+      "n_defined_recall": 18
+     },
+     "directional": {
+      "deliv_recall_strong": 1.0,
+      "ndcg10": 0.8930417249570489,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 10
+     },
+     "identifier_cross_notation": {
+      "deliv_recall_strong": 1.0,
+      "ndcg10": 0.9337160447797757,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     },
+     "complementary": {
+      "deliv_recall_strong": 0.8472222222222222,
+      "ndcg10": 0.7894366838867661,
+      "hit10_strong": 0.9166666666666666,
+      "n_defined_recall": 12
+     },
+     "ambiguous": {
+      "deliv_recall_strong": 0.96875,
+      "ndcg10": 0.7583086429096244,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     }
+    },
+    "E3b ADD-MEAN": {
+     "answerable": {
+      "deliv_recall_strong": 0.8888888888888888,
+      "ndcg10": 0.7724315476200895,
+      "hit10_strong": 0.8333333333333334,
+      "n_defined_recall": 18
+     },
+     "directional": {
+      "deliv_recall_strong": 1.0,
+      "ndcg10": 0.8959832154150564,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 10
+     },
+     "identifier_cross_notation": {
+      "deliv_recall_strong": 1.0,
+      "ndcg10": 0.9235509449501014,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     },
+     "complementary": {
+      "deliv_recall_strong": 0.8472222222222222,
+      "ndcg10": 0.7891113842959929,
+      "hit10_strong": 0.9166666666666666,
+      "n_defined_recall": 12
+     },
+     "ambiguous": {
+      "deliv_recall_strong": 0.96875,
+      "ndcg10": 0.7583086429096244,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     }
+    },
+    "Canonical Phoenix QPS V2.01": {
+     "answerable": {
+      "deliv_recall_strong": 0.9351851851851851,
+      "ndcg10": 0.7994441894068837,
+      "hit10_strong": 0.9444444444444444,
+      "n_defined_recall": 18
+     },
+     "directional": {
+      "deliv_recall_strong": 0.96,
+      "ndcg10": 0.8649793725814175,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 10
+     },
+     "identifier_cross_notation": {
+      "deliv_recall_strong": 1.0,
+      "ndcg10": 0.8951592527438457,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     },
+     "complementary": {
+      "deliv_recall_strong": 0.9444444444444445,
+      "ndcg10": 0.8354592811743222,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 12
+     },
+     "ambiguous": {
+      "deliv_recall_strong": 0.96875,
+      "ndcg10": 0.708230836131683,
+      "hit10_strong": 1.0,
+      "n_defined_recall": 8
+     }
+    }
+   },
+   "caveats": "exposed developmental population; not a qualification; pair-level and query-level families are not combined"
+  },
+  "S01_exposed_top10": {
+   "source": "gen-engine/ARMORFORGE_GEN_V3_MATH_REPORT_V01.md section 3 (top-10 table)",
+   "population": "S01 exposed, 150 documents, 40 queries",
+   "metric_family": "R@10 (query-macro), nDCG@10 (query-macro), slots, relevant precision (pair-level), unrelated share",
+   "budgets": "top-10 menu; S01 has no token budget",
+   "values": {
+    "GEN (frozen)": {
+     "R@10": 0.594,
+     "nDCG@10": 0.694,
+     "slots": 273,
+     "relevant_precision": 0.326,
+     "unrelated": 161
+    },
+    "GEN-ACQ v02 native": {
+     "R@10": 0.705,
+     "nDCG@10": 0.808,
+     "slots": 399,
+     "relevant_precision": 0.248,
+     "unrelated": 272
+    },
+    "V3-0 (tiered, K_R 10)": {
+     "R@10": 0.705,
+     "nDCG@10": 0.808,
+     "slots": 399,
+     "relevant_precision": 0.248,
+     "unrelated": 272
+    },
+    "V3-A (continuous, K_R 10)": {
+     "R@10": 0.715,
+     "nDCG@10": 0.815,
+     "slots": 399,
+     "relevant_precision": 0.253,
+     "unrelated": 268
+    },
+    "V3-B (tiered, K_R 24)": {
+     "R@10": 0.71,
+     "nDCG@10": 0.803,
+     "slots": 399,
+     "relevant_precision": 0.246,
+     "unrelated": 273
+    },
+    "V3-AB (continuous, K_R 24)": {
+     "R@10": 0.713,
+     "nDCG@10": 0.81,
+     "slots": 399,
+     "relevant_precision": 0.246,
+     "unrelated": 272
+    }
+   },
+   "caveats": "values transcribed from the report table; run keys not bound; V3 rows share the ACQ v02 inventory"
+  },
+  "V02_and_G-E_complete_sets": {
+   "source": "gen-engine/ARMORFORGE_GEN_ACQ_V02_REPORT.md section 3; ARMORFORGE_GEN_V3_MATH_01_REPORT_V01.md historical instruments",
+   "metric_family": "complete-query delivery counts (query-level; not combined with pair-level metrics)",
+   "values": {
+    "V02 (1,200): GEN / V3-AB complete": "904 / 936",
+    "V02: GEN-ACQ v02 complete / regressions": "904 / 0",
+    "G-E (144): GEN / V3-AB complete": "135 / 135",
+    "G-E: V3-ABC-RN complete": "135 (0 regressions)"
+   },
+   "caveats": "complete-set counts are query-level; the V02 population is the frozen 1,200-item instrument"
+  },
+  "V4-01A_capacity_extension": {
+   "source": "gen-engine/gen-v4-01a/GEN_V4_01A_FINDINGS_V01.md; gen-v4-01a/raw/V4_01A_CAPACITY_RAW.json",
+   "population": "boundary battery plus R23 and S01 identity",
+   "values": {
+    "capacity": "cap 128 executes 33 to 128 groups; 129 raises QueryCapacityExceeded; historical cap 32 unchanged",
+    "historical_checks_reported": "7,120/7,120 golden; 7,200/7,200 historical parity (recorded in V4-01A, to be reproduced in FOB-0B)"
+   },
+   "caveats": "isolated tree; not merged; Q43 component definitions contain a duplicate (C1 and C2 both DOC-034)"
+  },
+  "Q43_separate_record": {
+   "source": "gen-engine/gen-v4-01a/GEN_V4_01A_FINDINGS_V01.md section 5",
+   "result": "executes at 33 groups under V4 capacity; V3-A and V3-AB deliver 4 of 4 strong witnesses",
+   "unresolved": "component-completeness claim unresolved because of the duplicate component definition",
+   "excluded_from": "historical R23 accepted-query strong-pair denominator (59 accepted queries, 101 strong pairs)"
+  },
+  "latency_and_allocation": {
+   "source": "R23 descriptive latency block (single host, 3 timed sweeps) and V4-07R-T2a timing",
+   "classification": "SINGLE_HOST_DESCRIPTIVE"
+  }
+ },
+ "negative_result_ledger": [
+  {
+   "experiment": "Flight 04 PCI / ResoRank (entropy)",
+   "scope": "S01 exposed; E1 to E4",
+   "disposition": "no benefit beyond scale-matched control",
+   "unresolved": "historical entropy statistic did not beat its additive control on S01",
+   "guard": "not a universal impossibility of entropy channels"
+  },
+  {
+   "experiment": "GEN-P1-DIAG-00B locality",
+   "scope": "S01 and R23 replay of recorded candidates",
+   "disposition": "LOCALITY_SIGNAL_MIXED; no operator nominated",
+   "unresolved": "coherence components not exported (BLOCKED_BY_TELEMETRY)",
+   "guard": "mixed sign across populations, not proof of absence"
+  },
+  {
+   "experiment": "V4-02D structural depth",
+   "scope": "R23 and S01 track B",
+   "disposition": "D2 does not earn development; D3 identical to D1",
+   "unresolved": "allocation split not separated",
+   "guard": "depth-16 truncation results are instrument-specific"
+  },
+  {
+   "experiment": "V4-04A obligation signatures",
+   "scope": "Step 0 audit",
+   "disposition": "foil-level signal, no witness-necessity signal",
+   "unresolved": "contradiction, revision and provenance representations not audited",
+   "guard": "foil signal is not a witness detector"
+  },
+  {
+   "experiment": "V4-04C-01 atomic closure",
+   "scope": "GEN-00 packet, 144 queries",
+   "disposition": "atomic integrity established; witness recovery not established",
+   "unresolved": "identity binding beta to alpha unresolved",
+   "guard": "atomic integrity is not witness recovery"
+  },
+  {
+   "experiment": "V4-04C-01 beta reconciliation",
+   "scope": "24 identical beta records",
+   "disposition": "identity binding unresolved; ordering by ID tie",
+   "unresolved": "tie-break order vs ID order not separated",
+   "guard": "exact observation collisions are not ordinary ranking failures"
+  },
+  {
+   "experiment": "V4-07 character discovery",
+   "scope": "S01 and R23 residual ledger",
+   "disposition": "no strong frontier on historical denominator; channel recommended against",
+   "unresolved": "character channel not evaluated",
+   "guard": "zero lexical overlap does not prove absent information"
+  },
+  {
+   "experiment": "V4-07R and T2a identity transport",
+   "scope": "Q29 six pairs; R23, S01, controls",
+   "disposition": "accessibility recovered; retrieval improvement not established",
+   "unresolved": "notation distinction post hoc on one family",
+   "guard": "posting accessibility is not identity equivalence"
+  },
+  {
+   "experiment": "V4-02G admission geometry",
+   "scope": "R23 recorded features",
+   "disposition": "NO_INCREMENTAL_GEOMETRY_OPPORTUNITY; zero mechanisms proposed",
+   "unresolved": "coherence components, group weights, frozen OOV counts not exported",
+   "guard": "parked scalar ranking does not establish mathematical saturation"
+  }
+ ],
+ "six_axis_capability_ledger": {
+  "Generalization": {
+   "supported": false,
+   "reason": "only two exposed populations (S01, R23) and synthetic controls; no cross-domain or cross-scale transfer measured",
+   "status": "UNCOMPUTED"
+  },
+  "Discrimination": {
+   "supported": true,
+   "measurements": [
+    "R23 per-stratum deliv_recall_strong and ndcg10 (recorded)",
+    "S01 R@10 and nDCG@10 (recorded)",
+    "V3-0 vs V3-A strong capture at K=10 (+3, offline)"
+   ],
+   "class": "MEASURED, DEVELOPMENTAL_ONLY"
+  },
+  "Completeness": {
+   "supported": true,
+   "measurements": [
+    "V02 complete sets 904 (GEN) vs 904 (GEN-ACQ v02)",
+    "G-E complete 135 (GEN, V3-AB)",
+    "Q43 four of four strong (V3 arms, V4 capacity)"
+   ],
+   "class": "MEASURED, DEVELOPMENTAL_ONLY, Q43 component caveat"
+  },
+  "Efficiency": {
+   "supported": true,
+   "measurements": [
+    "single-host p50/p95 on R23 and S01 (recorded)",
+    "steady-state allocation counts (T2a)",
+    "V4-04C-01 allocation counts"
+   ],
+   "class": "SINGLE_HOST_DESCRIPTIVE"
+  },
+  "Robustness": {
+   "supported": true,
+   "measurements": [
+    "golden 7,120 digests 0 mismatches",
+    "historical parity claimed 7,200/7,200 (to reproduce in FOB-0B)",
+    "mutation tests equal (V4-04C-01)"
+   ],
+   "class": "VERIFIED on the verified paths"
+  },
+  "Uncertainty": {
+   "supported": true,
+   "measurements": [
+    "telemetry-blocked list (V4-02G)",
+    "oracle ceilings (98 strong at K=10)",
+    "ELIGIBLE_NOT_ADMITTED label correction"
+   ],
+   "class": "DERIVED and BLOCKED_BY_TELEMETRY"
+  }
+ },
+ "artifact_handles": {
+  "art_29c799a25a1045f9": {
+   "resolution": "GEN_ACQ_V02_ARM_LOCK_V01.json",
+   "basis": "owner-directed mapping (OWNER:GO FOB-0A instruction)",
+   "verified": false,
+   "file": "gen-engine/results/GEN_ACQ_V02_ARM_LOCK_V01.json",
+   "file_sha256": "055396dd2076c27859fcc84be325ad791ab0a3c66a4fc4ca1df5d8a9031068d3"
+  },
+  "art_388140f20bd48176": {
+   "resolution": "UNRESOLVED",
+   "basis": "no Library or local match (V4-02G)"
+  },
+  "art_8fc69ef34ce3811e": {
+   "resolution": "UNRESOLVED",
+   "basis": "no Library or local match (V4-02G)"
+  },
+  "art_d2cc36f83ca982c0": {
+   "resolution": "UNRESOLVED",
+   "basis": "no Library or local match (V4-02G)"
+  },
+  "art_c71c331d3f511c80": {
+   "resolution": "UNRESOLVED",
+   "basis": "no Library or local match (V4-02G)"
+  }
+ },
+ "limits": [
+  "no retrieval executed in FOB-0A",
+  "run keys marked NOT_VERIFIED were not found in the Library",
+  "historical lock bytes unrecovered"
+ ]
+}

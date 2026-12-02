@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/kammi-v3-core",
+    "crates/kammi-v3-graph",
+    "crates/kammi-v3-phoenix-bridge",
+    "crates/kammi-v3-mcp",
+    "crates/kammid",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "UNLICENSED"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1.0"
+axum = "0.8"
+mentedb-core = "0.48.1"
+mentedb-graph = "0.48.1"
+mentedb-storage = "0.48.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tempfile = "3.15"
+thiserror = "2.0"
+tokio = { version = "1.44", features = ["full"] }
+uuid = { version = "1.12", features = ["v4"] }

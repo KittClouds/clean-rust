@@ -1,0 +1,361 @@
+{
+  "authority_boundary": {
+    "library_written": false,
+    "operational_graph_written": false,
+    "production_producer_modified": false,
+    "running_apps_touched": false
+  },
+  "benchmark_id": "PHOENIX_FORGE_FIC05_SHADOW",
+  "claim_scope": "diagnostic comparison only; different extraction policies (current: dynamic NER with a 20-window model budget + NLI; forge: full-coverage region-window GLiNER 2.5, NLI not run); output equality is not a correctness criterion; nothing published to an operational graph",
+  "end_to_end_micros": 161917541,
+  "producers": {
+    "current": {
+      "executable_sha256": "fceb6d60528403e05cd3a0f9ec7e3ef65cd6138ac0a7772ce803f011a091c154",
+      "ner_model_root": "C:\\phoenix-models\\gliner25-bundle-nvme-20260930",
+      "nli_model_root": "C:\\phoenix-models\\modernbert-base-nli-onnx"
+    },
+    "forge": {
+      "executable_sha256": "5e461404d5018262b823715cbe30e2aa7f440bca6abda42ea1bd38cd6c82cdb4",
+      "model_manifest_sha256": "dc7cc1e05603f8a5066f000c14245ec0759abf640c3887e54ed4473098b3cb4c",
+      "producer_id": "forge-producer/fic05-v1"
+    }
+  },
+  "protocol": {
+    "current_ready_fields": 7,
+    "current_warm_micros": 6002706,
+    "forge_ready_fields": 7,
+    "forge_warm_micros": 4578990,
+    "ready_field_count_compatible": true
+  },
+  "resources": {
+    "current_peak_working_set_bytes": 865173504,
+    "forge_peak_working_set_bytes": 2515415040
+  },
+  "retention": {
+    "receipt_contains_only_metadata_counts_hashes_timings": true,
+    "request_and_output_artifacts_deleted_after_each_comparison": true,
+    "source_text_persisted": false,
+    "transient_work_directory_removed_at_end": true
+  },
+  "revisions": [
+    {
+      "capabilities_forge": [
+        "DocumentStructure:Produced:Some(2592)",
+        "DynamicChunksAndSpans:Produced:Some(821)",
+        "MentionsAndEvidence:Produced:Some(4427)",
+        "CanonicalEntityBindings:NotRun:None",
+        "IdentityAliasCoreference:Produced:Some(0)",
+        "GenericRelatedEvidence:Produced:Some(0)",
+        "TypedRelationships:Unsupported:None",
+        "EventsTimeline:Unsupported:None",
+        "Causality:Unsupported:None",
+        "MemoryState:Unsupported:None",
+        "ContextualCoOccurrence:NotRun:None"
+      ],
+      "current": {
+        "chunks": 821,
+        "contract_valid": true,
+        "done": true,
+        "entities": 183,
+        "error": "",
+        "latency_micros": 10249353,
+        "mentions": 976,
+        "sentences": 2566
+      },
+      "forge": {
+        "chunks": 821,
+        "contract_valid": true,
+        "done": true,
+        "entities": 1375,
+        "error": "",
+        "latency_micros": 95152069,
+        "mentions": 4427,
+        "sentences": 2566
+      },
+      "identity_continuity_outside_edit": null,
+      "mention_spans": {
+        "current": 976,
+        "current_only": 333,
+        "forge": 4281,
+        "forge_only": 3638,
+        "jaccard_permille": 139,
+        "shared": 643,
+        "shared_with_same_entity_kind": 294
+      },
+      "revision": "R0_pristine",
+      "revision_sha256": "3e5b1c2bf97aaf1934f3568240f561cd5c9ce97dc586af0e515be47106b56a5a",
+      "structural_identical": true
+    },
+    {
+      "capabilities_forge": [
+        "DocumentStructure:Produced:Some(2592)",
+        "DynamicChunksAndSpans:Produced:Some(821)",
+        "MentionsAndEvidence:Produced:Some(4427)",
+        "CanonicalEntityBindings:NotRun:None",
+        "IdentityAliasCoreference:Produced:Some(0)",
+        "GenericRelatedEvidence:Produced:Some(0)",
+        "TypedRelationships:Unsupported:None",
+        "EventsTimeline:Unsupported:None",
+        "Causality:Unsupported:None",
+        "MemoryState:Unsupported:None",
+        "ContextualCoOccurrence:NotRun:None"
+      ],
+      "current": {
+        "chunks": 821,
+        "contract_valid": true,
+        "done": true,
+        "entities": 183,
+        "error": "",
+        "latency_micros": 9216623,
+        "mentions": 976,
+        "sentences": 2566
+      },
+      "forge": {
+        "chunks": 821,
+        "contract_valid": true,
+        "done": true,
+        "entities": 1375,
+        "error": "",
+        "latency_micros": 1155967,
+        "mentions": 4427,
+        "sentences": 2566
+      },
+      "identity_continuity_outside_edit": {
+        "current": {
+          "entity_ids_kept": 0,
+          "entity_ids_previous": 183,
+          "mention_id_continuity_permille": 1000,
+          "previous_mentions_outside_edit": 976,
+          "same_mention_id": 976,
+          "still_present": 976
+        },
+        "forge": {
+          "entity_ids_kept": 1375,
+          "entity_ids_previous": 1375,
+          "mention_id_continuity_permille": 999,
+          "previous_mentions_outside_edit": 4427,
+          "same_mention_id": 4426,
+          "still_present": 4427
+        }
+      },
+      "mention_spans": {
+        "current": 976,
+        "current_only": 333,
+        "forge": 4281,
+        "forge_only": 3638,
+        "jaccard_permille": 139,
+        "shared": 643,
+        "shared_with_same_entity_kind": 294
+      },
+      "revision": "R1_character_edit",
+      "revision_sha256": "7921509cc56a095b2d9af223f79d58b916cb6c29edc9437eb404b16bee4190b3",
+      "structural_identical": true
+    },
+    {
+      "capabilities_forge": [
+        "DocumentStructure:Produced:Some(2592)",
+        "DynamicChunksAndSpans:Produced:Some(821)",
+        "MentionsAndEvidence:Produced:Some(4439)",
+        "CanonicalEntityBindings:NotRun:None",
+        "IdentityAliasCoreference:Produced:Some(0)",
+        "GenericRelatedEvidence:Produced:Some(0)",
+        "TypedRelationships:Unsupported:None",
+        "EventsTimeline:Unsupported:None",
+        "Causality:Unsupported:None",
+        "MemoryState:Unsupported:None",
+        "ContextualCoOccurrence:NotRun:None"
+      ],
+      "current": {
+        "chunks": 821,
+        "contract_valid": true,
+        "done": true,
+        "entities": 182,
+        "error": "",
+        "latency_micros": 9170681,
+        "mentions": 971,
+        "sentences": 2566
+      },
+      "forge": {
+        "chunks": 821,
+        "contract_valid": true,
+        "done": true,
+        "entities": 1376,
+        "error": "",
+        "latency_micros": 5432515,
+        "mentions": 4439,
+        "sentences": 2566
+      },
+      "identity_continuity_outside_edit": {
+        "current": {
+          "entity_ids_kept": 0,
+          "entity_ids_previous": 183,
+          "mention_id_continuity_permille": 1000,
+          "previous_mentions_outside_edit": 796,
+          "same_mention_id": 791,
+          "still_present": 791
+        },
+        "forge": {
+          "entity_ids_kept": 1374,
+          "entity_ids_previous": 1375,
+          "mention_id_continuity_permille": 999,
+          "previous_mentions_outside_edit": 3729,
+          "same_mention_id": 3727,
+          "still_present": 3728
+        }
+      },
+      "mention_spans": {
+        "current": 971,
+        "current_only": 332,
+        "forge": 4292,
+        "forge_only": 3653,
+        "jaccard_permille": 138,
+        "shared": 639,
+        "shared_with_same_entity_kind": 293
+      },
+      "revision": "R2_line_insertion",
+      "revision_sha256": "5e692bd3e0918faef15c0df897a4c0901152c43a825afc306b594437332515d1",
+      "structural_identical": true
+    },
+    {
+      "capabilities_forge": [
+        "DocumentStructure:Produced:Some(2592)",
+        "DynamicChunksAndSpans:Produced:Some(821)",
+        "MentionsAndEvidence:Produced:Some(4427)",
+        "CanonicalEntityBindings:NotRun:None",
+        "IdentityAliasCoreference:Produced:Some(0)",
+        "GenericRelatedEvidence:Produced:Some(0)",
+        "TypedRelationships:Unsupported:None",
+        "EventsTimeline:Unsupported:None",
+        "Causality:Unsupported:None",
+        "MemoryState:Unsupported:None",
+        "ContextualCoOccurrence:NotRun:None"
+      ],
+      "current": {
+        "chunks": 821,
+        "contract_valid": true,
+        "done": true,
+        "entities": 183,
+        "error": "",
+        "latency_micros": 9289772,
+        "mentions": 976,
+        "sentences": 2566
+      },
+      "forge": {
+        "chunks": 821,
+        "contract_valid": true,
+        "done": true,
+        "entities": 1375,
+        "error": "",
+        "latency_micros": 306693,
+        "mentions": 4427,
+        "sentences": 2566
+      },
+      "identity_continuity_outside_edit": {
+        "current": {
+          "entity_ids_kept": 0,
+          "entity_ids_previous": 182,
+          "mention_id_continuity_permille": 1000,
+          "previous_mentions_outside_edit": 640,
+          "same_mention_id": 640,
+          "still_present": 640
+        },
+        "forge": {
+          "entity_ids_kept": 1374,
+          "entity_ids_previous": 1376,
+          "mention_id_continuity_permille": 1000,
+          "previous_mentions_outside_edit": 2509,
+          "same_mention_id": 2509,
+          "still_present": 2509
+        }
+      },
+      "mention_spans": {
+        "current": 976,
+        "current_only": 333,
+        "forge": 4281,
+        "forge_only": 3638,
+        "jaccard_permille": 139,
+        "shared": 643,
+        "shared_with_same_entity_kind": 294
+      },
+      "revision": "R3_chapter_move",
+      "revision_sha256": "319f96e21a2080027b13a3d8e9da7e10d13418c9312c4f93781cc38523394848",
+      "structural_identical": true
+    },
+    {
+      "capabilities_forge": [
+        "DocumentStructure:Produced:Some(2592)",
+        "DynamicChunksAndSpans:Produced:Some(821)",
+        "MentionsAndEvidence:Produced:Some(4427)",
+        "CanonicalEntityBindings:NotRun:None",
+        "IdentityAliasCoreference:Produced:Some(0)",
+        "GenericRelatedEvidence:Produced:Some(0)",
+        "TypedRelationships:Unsupported:None",
+        "EventsTimeline:Unsupported:None",
+        "Causality:Unsupported:None",
+        "MemoryState:Unsupported:None",
+        "ContextualCoOccurrence:NotRun:None"
+      ],
+      "current": {
+        "chunks": 821,
+        "contract_valid": true,
+        "done": true,
+        "entities": 183,
+        "error": "",
+        "latency_micros": 9191669,
+        "mentions": 976,
+        "sentences": 2566
+      },
+      "forge": {
+        "chunks": 821,
+        "contract_valid": true,
+        "done": true,
+        "entities": 1375,
+        "error": "",
+        "latency_micros": 266437,
+        "mentions": 4427,
+        "sentences": 2566
+      },
+      "identity_continuity_outside_edit": {
+        "current": {
+          "entity_ids_kept": 183,
+          "entity_ids_previous": 183,
+          "mention_id_continuity_permille": 1000,
+          "previous_mentions_outside_edit": 976,
+          "same_mention_id": 976,
+          "still_present": 976
+        },
+        "forge": {
+          "entity_ids_kept": 1375,
+          "entity_ids_previous": 1375,
+          "mention_id_continuity_permille": 1000,
+          "previous_mentions_outside_edit": 4427,
+          "same_mention_id": 4427,
+          "still_present": 4427
+        }
+      },
+      "mention_spans": {
+        "current": 976,
+        "current_only": 333,
+        "forge": 4281,
+        "forge_only": 3638,
+        "jaccard_permille": 139,
+        "shared": 643,
+        "shared_with_same_entity_kind": 294
+      },
+      "revision": "R4_unchanged_repeat",
+      "revision_sha256": "319f96e21a2080027b13a3d8e9da7e10d13418c9312c4f93781cc38523394848",
+      "structural_identical": true
+    }
+  ],
+  "schema": "phoenix_forge_fic05_shadow_v01",
+  "shutdown_bye": {
+    "current": true,
+    "forge": true
+  },
+  "source": {
+    "basename": "THE COMPLETE Enoch.txt",
+    "sha256": "1fc90eda440053332599a1c88b4f89fae3174a4ded2129b2a3524e59019e40df",
+    "text_persisted": false
+  },
+  "status": "SHADOW_DIAGNOSTIC_COMPLETE_PROTOCOL_COMPATIBLE"
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "kammi.fas.s13-constructive-design-contract/v1",
+  "protocol_id": "FAS-S13-CONSTRUCTIVE-RESIDUAL-V01",
+  "lane": "LANE-2B-2",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "requires_independent_qualification_before_run": true,
+  "zero_sealed_contact": true,
+  "baseline_anchor": {
+    "source_disposition_id": "FAS_S12_FINAL_DISPOSITION_V02",
+    "source_disposition_path": "D:\\codex-runs\\fas-s12-observer-plane-causal-dependence-v01\\run-v02\\s12-final-disposition-v02.json",
+    "source_analysis_path": "D:\\codex-runs\\fas-s12-observer-plane-causal-dependence-v01\\run-v02\\analysis-v02\\s12-analysis-result-v02.json",
+    "substrate_model_id": "LiquidAI/LFM2.5-1.2B-Base",
+    "substrate_revision": "7453bca97ca1e67754c4035a4b4c584e1c9dd225",
+    "parameter_identity_sha256": "14b8ccb6c347eb5a91ccb718de39d70865f15410f5b6e62ca747aaf77f6bb9e5",
+    "hidden_dim": 2048,
+    "baseline_s11_panel": {
+      "quartets": 5318,
+      "rendered_events": 21272,
+      "exact_target_counts": {
+        "0": 1733,
+        "1": 1815,
+        "2": 1770
+      },
+      "surface_F": {
+        "accuracy": 0.978469349379466,
+        "balanced_accuracy": 0.9784932619144247,
+        "mean_target_margin": 10.880729634426856
+      },
+      "surface_M": {
+        "accuracy": 0.6029522376833396,
+        "balanced_accuracy": 0.604337864053308,
+        "mean_target_margin": 2.7579227209710435,
+        "per_class_recall": [
+          0.7023946912867859,
+          0.5212121212121212,
+          0.589406779661017
+        ]
+      }
+    },
+    "s12_simultaneous_95ci_lesion_results": {
+      "bootstrap_replicates": 10000,
+      "critical_value": 2.6189523150520455,
+      "sites": [
+        {
+          "site_index": 0,
+          "layer": 4,
+          "surface": "M",
+          "estimate_random_minus_target_margin": 0.004717176453756458,
+          "simultaneous_95_ci": [0.0029077069931789604, 0.006526645914333955],
+          "selective_causal_dependence_supported": true
+        },
+        {
+          "site_index": 1,
+          "layer": 4,
+          "surface": "F",
+          "estimate_random_minus_target_margin": 0.07229797558668716,
+          "simultaneous_95_ci": [0.06338842903000019, 0.08120752214337412],
+          "selective_causal_dependence_supported": true
+        },
+        {
+          "site_index": 2,
+          "layer": 8,
+          "surface": "M",
+          "estimate_random_minus_target_margin": 0.16024609438466603,
+          "simultaneous_95_ci": [0.15717113158227017, 0.16332105718706189],
+          "selective_causal_dependence_supported": true
+        },
+        {
+          "site_index": 3,
+          "layer": 8,
+          "surface": "F",
+          "estimate_random_minus_target_margin": 0.8949265823041146,
+          "simultaneous_95_ci": [0.8673655439984197, 0.9224876206098095],
+          "selective_causal_dependence_supported": true
+        },
+        {
+          "site_index": 4,
+          "layer": 12,
+          "surface": "M",
+          "estimate_random_minus_target_margin": 0.9955051971751645,
+          "simultaneous_95_ci": [0.9787324838583386, 1.0122779104919906],
+          "selective_causal_dependence_supported": true
+        },
+        {
+          "site_index": 5,
+          "layer": 12,
+          "surface": "F",
+          "estimate_random_minus_target_margin": 3.0821214627797477,
+          "simultaneous_95_ci": [3.050342124729078, 3.1139008008304176],
+          "selective_causal_dependence_supported": true
+        }
+      ]
+    }
+  },
+  "epistemological_separation": {
+    "causal_localization_s12": "Negative lesion on fixed frozen LFM + S09 probe on S11; proves selective causal dependence only.",
+    "constructive_transfer_s13": "Positive capability gain on missing Surface M and unseen length/world-shift F+M using disjoint donor/recipient hosts, behavioral readout, and S13-DEV/CAL/SEALED-EVAL partitions."
+  },
+  "constructive_intervention": {
+    "primary_target_layers": [8, 12],
+    "specificity_comparator_layer": 4,
+    "primary_capability_gap": "Surface M (60.30% S11 baseline) plus distribution-shifted F+M",
+    "tiers": {
+      "tier_1_activation_steering": {
+        "weight_change_delta_theta": 0,
+        "ranks": [2, 4, 8],
+        "dose_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+        "norm_clip_max_rel": 0.05
+      },
+      "tier_2_weight_compiled_write_head": {
+        "gated_on_tier_1_dev_pass": true,
+        "target_projection": "residual_write_head_low_rank"
+      }
+    },
+    "mandatory_controls": [
+      "C0_ZeroSham",
+      "C1_RandomOrthogonal_5Seed_EnergyMatched",
+      "C2_NegativeSign",
+      "C3_CrossSurfaceSpecificity",
+      "C4_RecipientOnlyLinear"
+    ],
+    "structure_preservation_guardrails": {
+      "residual_norm_ratio_bounds": [0.95, 1.05],
+      "untargeted_token_kl_max": 0.02,
+      "e_diff_rel_max": 0.15,
+      "e_prod_rel_max": 0.15,
+      "logit_rms_ratio_bounds": [0.9, 1.15],
+      "catastrophe_definition": "target_delta_norm_margin <= -0.05 OR target_delta_nll >= 0.02 OR behavioral_acc_delta_pp <= -2.0"
+    }
+  },
+  "partitions": {
+    "S11_historical_5318": "RETIRED_FROM_EVAL_DEV_BASELINE_ONLY",
+    "S13_DEV": "Donor training, subspace compilation, independent probe fit (>= 64 host/family clusters)",
+    "S13_CAL": "Disjoint conformal interval (CQR), competence threshold, and bagged LCB policy calibration (>= 24 host/family clusters)",
+    "S13_SEALED_EVAL": "Fresh unseen vocabularies/lengths/rule compositions; hashed and sealed until pre-gate pass (>= 64 host/family clusters)"
+  },
+  "ctg_schema_ref": "ctg-v03-unified-stage-ab-schema.json",
+  "qualification_pre_gates": {
+    "min_power_at_35pct_shrinkage": 0.8,
+    "simultaneous_bootstrap_replicates": 10000,
+    "min_behavioral_acc_gain_pp_lcb": 2.0,
+    "min_norm_margin_gain_lcb": 0.03,
+    "max_policy_action_flip_rate_under_10pct_host_drop": 0.05
+  }
+}

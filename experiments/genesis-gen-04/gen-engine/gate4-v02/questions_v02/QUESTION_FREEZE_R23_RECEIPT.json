@@ -1,0 +1,33 @@
+{
+  "schema": "genesis.gate4_v02.question_freeze_receipt/v1",
+  "protocol": "R2.3 section 11 step 2",
+  "checks_passed": true,
+  "problems": [],
+  "source_author_file_sha256": {
+    "QUESTIONS_A1.json": "995f30616f66874232d6a703263ddb8292b0d92da38aafbcd1111608fb470022",
+    "QUESTIONS_A2.json": "ceb6d90859f7766a812721a2a1f76e023b8b95565bd16093d3ca3e9e54f2886d",
+    "QUESTIONS_A3.json": "ee1081928e078be88320b2e4099eff3f8e88572f49194faee556c137de27eb71"
+  },
+  "frozen_question_set_sha256": "5afc86c1c3307befe7c7aac46ee1fd62bcad502b140ac9b40a2239d0a759a797",
+  "annotator_question_view_sha256": "f61e6ef0c6997a614c13afa3fdda79e0ea2d834b911e43e5230aa4fbff7d9d73",
+  "author_view_sha256": "221a17b36df5109c544ac461dc0a403054a14e8f4d13ba984be533937587a814",
+  "actual_distribution": {
+    "answerable": 14,
+    "directional": 10,
+    "identifier_cross_notation": 8,
+    "complementary": 12,
+    "ambiguous": 8,
+    "corpus_absent": 8
+  },
+  "low_overlap_answerable": 6,
+  "deviations": [
+    "A1 and A2 authored against the full corpus file including origin_path (R2.2 brief).",
+    "Authors added notes and session fields beyond the R2.1 schema; session is unknown.",
+    "A1 and A2 component records are bare alternative lists with no type; types are recorded as unrecorded and are finalised in adjudication (R2.3 section 6).",
+    "Revision-sensitive category removed; no question carries version_identity.",
+    "C3 metadata block dropped (R2.3 section 2).",
+    "Q30 query_text reworded by its author after a six-word run was found in an excerpt.",
+    "Freeze v02 supersedes v01 (ff62c81f..., preserved in questions_v02/superseded_v01/). Defect in v01: the annotator view showed requested_operation, which for the eight corpus-absent questions was 'absence_check' (revealing the category and redefining the task) and for Q55-Q60 contained answer guidance. Authors relabelled requested_operation for Q24-Q27, Q51-Q54 and Q55-Q60 with a neutral operation label; Q55-Q60 answer guidance moved to notes. No query_text changed. Affected 14 questions re-annotated by fresh sessions."
+  ],
+  "freeze_version": "v02"
+}

@@ -1,0 +1,256 @@
+Only in gen-engine-scale-s1b-bound/src/bin: s1b_timing.rs
+diff -ru gen-engine-v4-01b/src/direct_runtime.rs gen-engine-scale-s1b-bound/src/direct_runtime.rs
+--- gen-engine-v4-01b/src/direct_runtime.rs	2026-12-01 02:21:57.406427200 -0500
++++ gen-engine-scale-s1b-bound/src/direct_runtime.rs	2026-12-01 11:50:27.268622600 -0500
+@@ -227,7 +227,34 @@
+     Frag(u32),
+ }
+ 
++/// S1b physical work counters (compile-time feature `s1_counters` only). Exactly the S0 coordinates
++/// plus structural attempts and exclusions. Read by no retrieval logic.
++#[cfg(feature = "s1_counters")]
++#[derive(Clone, Copy, Debug, Default)]
++pub struct S1WorkCounters {
++    pub posting_visits: u64,
++    pub touched_first: u64,
++    pub occupied_slots: u64,
++    pub winner_updates: u64,
++    pub additive_accumulations: u64,
++    pub max_replacements: u64,
++    pub initial_max_assignments: u64,
++    pub equal_impact_ties: u64,
++    pub groups: u64,
++    pub singleton_groups: u64,
++    pub singleton_posting_visits: u64,
++    pub structural_attempts: u64,
++    pub structural_excluded: u64,
++}
++
+ pub struct DenseScratch {
++    /// S1b stage timers (compile-time feature `s1_timers` only; absent from the C0 build).
++    #[cfg(feature = "s1_timers")]
++    pub s1m: [u64; 8],
++    #[cfg(feature = "s1_timers")]
++    pub s1m_t0: Option<std::time::Instant>,
++    #[cfg(feature = "s1_counters")]
++    pub s1w: S1WorkCounters,
+     doc_stamp: Vec<u32>,
+     epoch: u32,
+     touched: Vec<u32>,
+@@ -296,8 +323,29 @@
+ }
+ 
+ impl DenseScratch {
++    /// S1b mark start (feature-gated).
++    #[cfg(feature = "s1_timers")]
++    pub fn s1_mark_start(&mut self) {
++        self.s1m_t0 = Some(std::time::Instant::now());
++        self.s1m = [0; 8];
++    }
++
++    /// S1b mark at a source boundary (feature-gated). Stores nanoseconds since the query start.
++    #[cfg(feature = "s1_timers")]
++    #[inline]
++    pub fn s1_mark(&mut self, idx: usize) {
++        let t0 = self.s1m_t0.expect("mark start");
++        self.s1m[idx] = t0.elapsed().as_nanos() as u64;
++    }
++
+     pub fn with_capacity(n_docs: usize, n_rev_groups: usize) -> Self {
+         Self {
++            #[cfg(feature = "s1_counters")]
++            s1w: S1WorkCounters::default(),
++            #[cfg(feature = "s1_timers")]
++            s1m: [0; 8],
++            #[cfg(feature = "s1_timers")]
++            s1m_t0: None,
+             doc_stamp: vec![0; n_docs],
+             epoch: 0,
+             touched: Vec::with_capacity(n_docs.min(512)),
+@@ -2056,6 +2104,8 @@
+     ) -> Result<usize, &'static str> {
+         out_ids.clear();
+         scratch.out_internal_docs.clear();
++        #[cfg(feature = "s1_timers")]
++        scratch.s1_mark_start();
+         let raw_toks = tokenize_qps_exact(query_text);
+         if raw_toks.is_empty() {
+             return Err("EmptyQuery");
+@@ -2211,6 +2261,8 @@
+             }
+         }
+ 
++        #[cfg(feature = "s1_timers")]
++        scratch.s1_mark(1);
+         for gi in 0..group_count {
+             let r_norm = g_rnorm[gi];
+             let r_uni = g_runi[gi];
+@@ -2221,13 +2273,33 @@
+                 additive,
+                 cnt,
+             } = g_items[gi];
++            #[cfg(feature = "s1_counters")]
++            {
++                let mut work = 0u64;
++                for k in 0..cnt {
++                    work += self.postings_for(kinds[k]).len() as u64;
++                }
++                scratch.s1w.groups += 1;
++                if cnt == 1 {
++                    scratch.s1w.singleton_groups += 1;
++                    scratch.s1w.singleton_posting_visits += work;
++                }
++            }
+             for k in 0..cnt {
+                 let q = quals[k];
+                 let is_additive = additive & (1 << k) != 0;
+                 let plist: &[DensePosting] = self.postings_for(kinds[k]);
+                 for p in plist {
+                     let di = p.doc as usize;
++                    #[cfg(feature = "s1_counters")]
++                    {
++                        scratch.s1w.posting_visits += 1;
++                    }
+                     if scratch.doc_stamp[di] != ep {
++                        #[cfg(feature = "s1_counters")]
++                        {
++                            scratch.s1w.touched_first += 1;
++                        }
+                         scratch.doc_stamp[di] = ep;
+                         scratch.touched.push(p.doc);
+                         scratch.lexical[di] = 0.0;
+@@ -2254,6 +2326,14 @@
+                         scratch.cov_visible[di] += q * r_vis;
+                         scratch.winners_score[slot] = prev_sc + cand_sc;
+                         scratch.winners_qual[slot] += q;
++                        #[cfg(feature = "s1_counters")]
++                        {
++                            scratch.s1w.additive_accumulations += 1;
++                            scratch.s1w.winner_updates += 1;
++                            if matches!(scratch.winners_kind[slot], WinnerKind::None) {
++                                scratch.s1w.occupied_slots += 1;
++                            }
++                        }
+                         if matches!(scratch.winners_kind[slot], WinnerKind::None) {
+                             scratch.winners_kind[slot] = kinds[k];
+                         }
+@@ -2294,6 +2374,16 @@
+                             );
+                         }
+                         let prev_q = scratch.winners_qual[slot];
++                        #[cfg(feature = "s1_counters")]
++                        {
++                            scratch.s1w.winner_updates += 1;
++                            if matches!(scratch.winners_kind[slot], WinnerKind::None) {
++                                scratch.s1w.initial_max_assignments += 1;
++                                scratch.s1w.occupied_slots += 1;
++                            } else {
++                                scratch.s1w.max_replacements += 1;
++                            }
++                        }
+                         scratch.lexical[di] += cand_sc - prev_sc;
+                         scratch.cov_weight[di] += (q - prev_q) * r_norm;
+                         scratch.winners_score[slot] = cand_sc;
+@@ -2304,6 +2394,8 @@
+             }
+         }
+ 
++        #[cfg(feature = "s1_timers")]
++        scratch.s1_mark(2);
+         if let Some(v3) = self.v3.as_ref() {
+             self.v3_build_pool(
+                 v3,
+@@ -2397,6 +2489,8 @@
+         }
+ 
+         scratch.pool_scored.clear();
++        #[cfg(feature = "s1_timers")]
++        scratch.s1_mark(3);
+         scratch.bound_audit = crate::competitive::BoundAudit::default();
+         scratch.competitive_cert = crate::competitive::CompetitiveCertificate::default();
+         let mult = match scratch.k_override {
+@@ -2409,6 +2503,10 @@
+             }
+             None => {
+                 for ci in 0..scratch.pool_cands.len() {
++                    #[cfg(feature = "s1_counters")]
++                    {
++                        scratch.s1w.structural_attempts += 1;
++                    }
+                     if let Some(final_sc) =
+                         self.structural_score_one::<S>(scratch, ci, group_count, t_ref, m061_sd, m062_sd)
+                     {
+@@ -2421,11 +2519,18 @@
+                         }
+                         scratch.doc_final_scores[doc as usize] = final_sc;
+                         scratch.pool_scored.push((final_sc, doc));
++                    } else {
++                        #[cfg(feature = "s1_counters")]
++                        {
++                            scratch.s1w.structural_excluded += 1;
++                        }
+                     }
+                 }
+             }
+         }
+ 
++        #[cfg(feature = "s1_timers")]
++        scratch.s1_mark(4);
+         let tier_rank_key = acq.is_some()
+             && !self
+                 .v3
+@@ -2456,11 +2561,17 @@
+                 .sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+         }
+ 
++        #[cfg(feature = "s1_timers")]
++        scratch.s1_mark(5);
+         if self.v3.is_some() {
+             self.v3_finish_scoring(scratch);
+         }
+ 
++        #[cfg(feature = "s1_timers")]
++        scratch.s1_mark(6);
+         flush_activity::<S>(scratch, telemetry);
++        #[cfg(feature = "s1_timers")]
++        scratch.s1_mark(7);
+ 
+         if run_menu {
+             self.select_menu_from_scored(group_count, top_k, scratch, out_ids, telemetry);
+diff -ru gen-engine-v4-01b/src/pipeline.rs gen-engine-scale-s1b-bound/src/pipeline.rs
+--- gen-engine-v4-01b/src/pipeline.rs	2026-12-01 02:15:31.003847800 -0500
++++ gen-engine-scale-s1b-bound/src/pipeline.rs	2026-12-01 11:50:14.794538900 -0500
+@@ -89,6 +89,23 @@
+         self.capacity_snapshot()
+     }
+ 
++    /// S1b: physical work counters of the last acquisition (feature-gated).
++    #[cfg(feature = "s1_counters")]
++    pub fn s1w_reset(&mut self) {
++        self.scratch.s1w = Default::default();
++    }
++
++    #[cfg(feature = "s1_counters")]
++    pub fn s1w_counters(&self) -> crate::direct_runtime::S1WorkCounters {
++        self.scratch.s1w
++    }
++
++    /// S1b: stage marks of the last acquisition (feature-gated).
++    #[cfg(feature = "s1_timers")]
++    pub fn s1_marks(&self) -> [u64; 8] {
++        self.scratch.s1m
++    }
++
+     pub fn selected_menu(&self) -> &[u64] {
+         &self.menu_ids
+     }
+--- gen-engine-v4-01b/Cargo.toml	2026-12-01 00:59:21.000000000 -0500
++++ gen-engine-scale-s1b-bound/Cargo.toml	2026-12-01 11:50:14.796044400 -0500
+@@ -56,3 +56,7 @@
+ [[bin]]
+ name = "gen-flight03"
+ path = "src/bin/gen_flight03.rs"
++
++[features]
++s1_timers = []
++s1_counters = []

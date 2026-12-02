@@ -1,0 +1,362 @@
+{
+  "schema": "kammi.v3.phase1_5.qualification/v01",
+  "generated_ms": 1795426417510,
+  "disposition": "PHASE_1_5_QUALIFIED_AND_FROZEN",
+  "total_cases": 28,
+  "passed_cases": 28,
+  "cases": [
+    {
+      "id": "QA-01",
+      "priority": "A",
+      "title": "MCP protocol version negotiation (2025-03-26, 2024-11-05, reject 1999-01-01)",
+      "passed": true,
+      "measured_ms": 27,
+      "evidence": {
+        "negotiated_2024_11_05": true,
+        "negotiated_2025_03_26": true,
+        "rejected_1999_01_01_code": -32602
+      }
+    },
+    {
+      "id": "QA-02",
+      "priority": "A",
+      "title": "initialize / notifications/initialized (HTTP 202 & stdio silent) / ping lifecycle",
+      "passed": true,
+      "measured_ms": 27,
+      "evidence": {
+        "http_notification_status": 202,
+        "stdio_notification_silent": true
+      }
+    },
+    {
+      "id": "QA-03",
+      "priority": "A",
+      "title": "Role-filtered tool discovery (11/14/17/18) and resource discovery/read",
+      "passed": true,
+      "measured_ms": 6,
+      "evidence": {
+        "custody_tools": 18,
+        "reader_tools": 11,
+        "reviewer_tools": 14,
+        "unknown_resource_error_code": -32002,
+        "worker_tools": 17
+      }
+    },
+    {
+      "id": "QA-04",
+      "priority": "A",
+      "title": "GET /mcp (HTTP 405 Method Not Allowed) vs POST /mcp & GET /health (HTTP 200)",
+      "passed": true,
+      "measured_ms": 1,
+      "evidence": {
+        "get_health_status": 200,
+        "get_mcp_rpc_code": -32600,
+        "get_mcp_status": 405
+      }
+    },
+    {
+      "id": "QA-05",
+      "priority": "A",
+      "title": "Malformed JSON-RPC handling (-32700 Parse error, -32600 Invalid Request, -32601 Method not found)",
+      "passed": true,
+      "measured_ms": 3,
+      "evidence": {
+        "invalid_jsonrpc_version_code": -32600,
+        "missing_method_code": -32600,
+        "syntax_error_code": -32700,
+        "unknown_method_code": -32601
+      }
+    },
+    {
+      "id": "QA-06",
+      "priority": "A",
+      "title": "Localhost-only binding enforcement (rejects 0.0.0.0 and LAN bind addresses)",
+      "passed": true,
+      "measured_ms": 25,
+      "evidence": {
+        "bind_0_0_0_0_rejected": true,
+        "bind_192_168_1_50_rejected": true,
+        "stderr_excerpt": "Error: non-loopback bind address '0.0.0.0:4193' is forbidden; kammid must bind to 127.0.0.1 or [::1]"
+      }
+    },
+    {
+      "id": "QA-07",
+      "priority": "A",
+      "title": "Host & Origin header validation (blocks DNS rebinding & cross-origin HTTP 403 / -32004)",
+      "passed": true,
+      "measured_ms": 1,
+      "evidence": {
+        "external_host_status": 403,
+        "external_origin_status": 403,
+        "null_origin_status": 403,
+        "rpc_error_code": -32004
+      }
+    },
+    {
+      "id": "QA-08",
+      "priority": "A",
+      "title": "Unauthenticated (401), invalid token (401), role escalation (-32003), and hidden-tool invocation denial (-32003)",
+      "passed": true,
+      "measured_ms": 4,
+      "evidence": {
+        "forged_token_http_status": 401,
+        "hidden_custody_tool_rpc_code": -32003,
+        "reader_mutation_rpc_code": -32003,
+        "unauthenticated_http_status": 401
+      }
+    },
+    {
+      "id": "QB-01",
+      "priority": "B",
+      "title": "8 simultaneous MCP clients (4 stdio + 4 HTTP) executing 160 concurrent mutations + 19 links",
+      "passed": true,
+      "measured_ms": 355,
+      "evidence": {
+        "concurrent_clients": 8,
+        "persisted_edges": 19,
+        "persisted_nodes": 160
+      }
+    },
+    {
+      "id": "QB-02",
+      "priority": "B",
+      "title": "Exclusive storage LOCK blocks second writer process while kammid is active",
+      "passed": true,
+      "measured_ms": 2,
+      "evidence": {
+        "second_writer_blocked": true
+      }
+    },
+    {
+      "id": "QB-03",
+      "priority": "B",
+      "title": "Abrupt process kill during uncheckpointed state + full WAL/edge-log recovery",
+      "passed": true,
+      "measured_ms": 546,
+      "evidence": {
+        "post_kill_identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+        "pre_kill_identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+        "recovered_edges": 19,
+        "recovered_nodes": 160
+      }
+    },
+    {
+      "id": "QB-04",
+      "priority": "B",
+      "title": "Torn edges.jsonl tail & orphan node crash reconciliation",
+      "passed": true,
+      "measured_ms": 40,
+      "evidence": {
+        "consistent": true,
+        "dangling_edges": 0,
+        "edge_count": 19,
+        "graph_node_count": 160,
+        "identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+        "index_node_count": 160,
+        "orphan_graph_nodes": 0,
+        "storage_record_count": 160,
+        "supersession_cycles": 0
+      }
+    },
+    {
+      "id": "QB-05",
+      "priority": "B",
+      "title": "Interrupted checkpoint recovery via extent-chain scan fallback",
+      "passed": true,
+      "measured_ms": 32,
+      "evidence": {
+        "consistent": true,
+        "dangling_edges": 0,
+        "edge_count": 19,
+        "graph_node_count": 160,
+        "identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+        "index_node_count": 160,
+        "orphan_graph_nodes": 0,
+        "storage_record_count": 160,
+        "supersession_cycles": 0
+      }
+    },
+    {
+      "id": "QB-06",
+      "priority": "B",
+      "title": "Persisted graph identity_sha256 invariant before and after all crash/recovery stages",
+      "passed": true,
+      "measured_ms": 32,
+      "evidence": {
+        "baseline_identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817",
+        "bit_exact_match": true,
+        "post_recovery_identity_sha256": "9f64c94150c31a981fd902dba0afdaed6205998684afbac1b13ee7ffacbc2817"
+      }
+    },
+    {
+      "id": "QC-01",
+      "priority": "C",
+      "title": "Namespace isolation (custody, phoenix, research, agent) by PrincipalRole",
+      "passed": true,
+      "measured_ms": 3,
+      "evidence": {
+        "reviewer_experiment_write_denied": true,
+        "reviewer_receipt_write_allowed": true,
+        "worker_custody_write_denied": true,
+        "worker_direct_phoenix_write_denied": true
+      }
+    },
+    {
+      "id": "QC-02",
+      "priority": "C",
+      "title": "Cross-namespace edge permission enforcement (blocks cross-ns supersession & custody edge forgery)",
+      "passed": true,
+      "measured_ms": 7,
+      "evidence": {
+        "cross_namespace_supersedes_denied": true,
+        "worker_contradicts_into_custody_denied": true,
+        "worker_origin_from_custody_denied": true
+      }
+    },
+    {
+      "id": "QC-03",
+      "priority": "C",
+      "title": "Evidence-hash validation, immutability binding, and VerifiedBy target enforcement",
+      "passed": true,
+      "measured_ms": 0,
+      "evidence": {
+        "in_place_hash_tamper_rejected": true,
+        "malformed_sha256_rejected": true,
+        "unhashed_verified_by_target_rejected": true
+      }
+    },
+    {
+      "id": "QC-04",
+      "priority": "C",
+      "title": "Supersession cycle prevention (1-cycle, 2-cycle, 3-cycle via supersede & link)",
+      "passed": true,
+      "measured_ms": 10,
+      "evidence": {
+        "self_cycle_rejected": true,
+        "supersession_cycles_in_graph": 0,
+        "three_node_transitive_cycle_rejected": true,
+        "two_node_cycle_rejected": true
+      }
+    },
+    {
+      "id": "QC-05",
+      "priority": "C",
+      "title": "Contradiction & supersession edges treated as graph records, not automatic proofs of authority",
+      "passed": true,
+      "measured_ms": 5,
+      "evidence": {
+        "challenger_remains_proposed": true,
+        "contradiction_recorded": true,
+        "governing_target_unchanged": true,
+        "superseding_node_remains_proposed_until_custody_promotion": true
+      }
+    },
+    {
+      "id": "QC-06",
+      "priority": "C",
+      "title": "Unauthorized claim promotion & Governing claim mutation/dethroning blocked",
+      "passed": true,
+      "measured_ms": 5,
+      "evidence": {
+        "direct_worker_promotion_blocked": true,
+        "metadata_smuggled_promotion_blocked": true,
+        "worker_supersede_of_governing_blocked": true
+      }
+    },
+    {
+      "id": "QC-07",
+      "priority": "C",
+      "title": "Authorized Custody promotion with bound 64-hex evidence_sha256 & supporting Receipt",
+      "passed": true,
+      "measured_ms": 5,
+      "evidence": {
+        "authority_status": "governing",
+        "promoted_key": "research:claim-v3"
+      }
+    },
+    {
+      "id": "QD-01",
+      "priority": "D",
+      "title": "Clean offline standalone operation when Phoenix is unconfigured or not running",
+      "passed": true,
+      "measured_ms": 3,
+      "evidence": {
+        "missing_descriptor_online": false,
+        "read_only_mode": true,
+        "unconfigured_online": false
+      }
+    },
+    {
+      "id": "QD-02",
+      "priority": "D",
+      "title": "Descriptor validation (schema, local named-pipe prefix, instance_id, and live PID check)",
+      "passed": true,
+      "measured_ms": 1,
+      "evidence": {
+        "descriptor_file_untouched": true,
+        "incompatible_schema_rejected": true,
+        "remote_pipe_rejected": true,
+        "stale_dead_pid_rejected": true
+      }
+    },
+    {
+      "id": "QD-03",
+      "priority": "D",
+      "title": "Malformed Phoenix workspace path rejection (empty, '..', UNC share, illegal chars)",
+      "passed": true,
+      "measured_ms": 13,
+      "evidence": {
+        "illegal_chars_rejected": true,
+        "kammid_cli_startup_rejected": true,
+        "parent_traversal_rejected": true,
+        "remote_unc_rejected": true
+      }
+    },
+    {
+      "id": "QD-04",
+      "priority": "D",
+      "title": "100% rejection of Phoenix mutation commands (block insert, note/workspace mutations) & shell operators",
+      "passed": true,
+      "measured_ms": 0,
+      "evidence": {
+        "rejected_mutation_and_shell_payloads": 11
+      }
+    },
+    {
+      "id": "QD-05",
+      "priority": "D",
+      "title": "Strict adherence to Phoenix PhxCommandV1 grammar (flags, bounds, note URIs, quoting)",
+      "passed": true,
+      "measured_ms": 0,
+      "evidence": {
+        "rejected_malformed_grammar_vectors": 13
+      }
+    },
+    {
+      "id": "QD-06",
+      "priority": "D",
+      "title": "Live Windows named-pipe round-trip + monotonic & minimum revision enforcement",
+      "passed": true,
+      "measured_ms": 10,
+      "evidence": {
+        "turn_1_revision_10_accepted": true,
+        "turn_2_regressed_revision_8_rejected": true,
+        "turn_3_below_min_floor_20_rejected": true
+      }
+    },
+    {
+      "id": "QD-07",
+      "priority": "D",
+      "title": "Zero modifications to Phoenix Native or frozen Kammi V2.5",
+      "passed": true,
+      "measured_ms": 59,
+      "evidence": {
+        "kammi_v2_tracked_diffs": 0,
+        "phoenix_native_tracked_diffs": 0
+      }
+    }
+  ],
+  "mcp_interop_receipt_sha256": "b2fd0125786ab4d04786b707c04ac6c22d83028e5b95b5567d9c115eefbfcb56",
+  "failure_injection_receipt_sha256": "1c21b109f9c30b6ffdd2cca5d7eecda9ee1f6237e610d0d6925931cefa9ef7da",
+  "frozen_manifest_sha256": "e2f88c02164dc1a67f8421c489d00ff6d6be8ba852efa8414f04e6b1ad97b943"
+}

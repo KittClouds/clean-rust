@@ -1,0 +1,50 @@
+{
+  "schema": "bonsai05.osg01.computational_lineage_schema.v1",
+  "experiment_id": "OSG-01",
+  "scope_rule": "computational_dependence_groups MUST track epistemically fallible observation/extraction mechanisms (model weights, readout head, parser rule family, verifier heuristic), NOT shared OS, runtime, UTF-8, or JSON transport libraries.",
+  "record_extensions": {
+    "ComputationalLineage": {
+      "mechanism_id": "string (unique fallible extractor/verifier mechanism ID)",
+      "model_or_algo_id": "string (backbone model or deterministic rule-family ID)",
+      "readout_or_rule_id": "string (readout head, prompt template, or parser rule ID)",
+      "provider_revision": "u64",
+      "upstream_comp_deps": "Vec<String> (recursive upstream fallible mechanism IDs)",
+      "computational_dependence_groups": "Vec<String> (explicit fallible correlation group IDs)",
+      "comp_lineage_known": "bool (false => cannot contribute to independent corroboration; triggers escalation)"
+    },
+    "EvidenceTrustTier": {
+      "enum": [
+        "State3Proposal",
+        "State4DocumentaryProof",
+        "SoundFixtureProof"
+      ],
+      "ordering": "State3Proposal < State4DocumentaryProof < SoundFixtureProof"
+    },
+    "RequestSnapshot": {
+      "snapshot_state_version": "u64",
+      "snapshot_authority_epoch": "u64",
+      "snapshot_scope": "String",
+      "source_revision_floor": "BTreeMap<SourceId, u64>"
+    },
+    "CommitGuard": {
+      "expected_state_version": "u64",
+      "expected_authority_epoch": "u64",
+      "enforcement": "MUST match (current_state_version, current_authority_epoch) at G_T Commit; any mismatch fails deterministically with StaleStateVersionRejected."
+    },
+    "SemanticBlastRadius": {
+      "reachable_descendants": "usize (structural downstream nodes)",
+      "incorrect_props": "usize (propositions whose Belnap/support state diverges from clean-room truth)",
+      "incorrect_derivations": "usize (justifications whose active bit diverges from clean-room truth)",
+      "incorrect_obligations": "usize (obligations whose status diverges from clean-room truth)",
+      "incorrect_transitions": "usize (transition eligibility or terminal outcome divergence)",
+      "duration_logical_steps": "u64 (t_repaired - t_fault_injected, or t_terminal - t_fault_injected if unrepaired)",
+      "repaired_before_terminal": "bool",
+      "persisted_to_terminal_closure": "bool"
+    }
+  },
+  "independence_collapse_rules": {
+    "documentary_only_C": "Two active witnesses collide if they share any documentary root origin, source_identity, or documentary dependence_group; ancestry_known=false => 0 independent contribution.",
+    "documentary_and_computational_D_F": "Two active witnesses are independent ONLY IF their documentary root sets are disjoint AND their computational dependence group sets (mechanism_id + computational_dependence_groups + upstream_comp_deps) are disjoint AND both ancestry_known=true AND comp_lineage_known=true. Maximum independent witness count equals maximum vertex-disjoint matching / maximum independent set over witness signatures.",
+    "forged_independence_F07_boundary": "Passive G_E metadata cannot detect forged labels when distinct fake documentary AND computational IDs are supplied. Containment of F07 is formally guaranteed ONLY when the obligation/goal contract specifies required_trust_tier = SoundFixtureProof (enforced by G_T, Gate G3)."
+  }
+}

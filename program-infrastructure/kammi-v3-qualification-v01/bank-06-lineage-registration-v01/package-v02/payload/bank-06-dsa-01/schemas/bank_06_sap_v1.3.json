@@ -1,0 +1,122 @@
+{
+  "schema": "bank06.statistical_analysis_plan.v1.3",
+  "experiment_id": "BANK-06 (BONSAI-BANK-06 · DSA-01)",
+  "status": "EXECUTABLE_SPEC_V1_3_LOCKED_TERMINAL_UNOPENED",
+  "supersedes_sap": "schemas/bank_06_sap_v1.2.json (preserved unmodified)",
+  "independent_unit": "source_cluster_id",
+  "analytical_references": {
+    "E_PubBayes_TrainSpec": "executable_public_exact_bayes_nominal_train_priors",
+    "E_PubBayes_EvalSpec": "evaluator_only_partition_conditional_exact_bayes_loss_floor",
+    "O_PrivOracle": "evaluator_only_latent_world_oracle_ceiling"
+  },
+  "eval_spec_profiles": {
+    "P1_PARAM": { "defeater_base_mult": 1.10, "channel_fail_prob": 0.12, "omission_table_penalty": 0.00 },
+    "P2a_PURE_REPR": { "defeater_base_mult": 1.10, "channel_fail_prob": 0.12, "omission_table_penalty": 0.00 },
+    "P2b_PRES_SHIFT": { "defeater_base_mult": 1.10, "channel_fail_prob": 0.12, "omission_table_penalty": 0.15 },
+    "P3a_COMP": { "defeater_base_mult": 1.05, "channel_fail_prob": 0.12, "omission_table_penalty": 0.00 },
+    "P3b_MECH_NOVELTY": { "defeater_base_mult": 1.25, "channel_fail_prob": 0.18, "omission_table_penalty": 0.10 },
+    "P4_SHIFT": { "defeater_base_mult": 1.45, "channel_fail_prob": 0.25, "omission_table_penalty": 0.20 }
+  },
+  "counterfactual_expectation_solver": "exact_finite_state_belief_enumeration_and_bellman_dp",
+  "factorized_stage2_conditioning": {
+    "input_concat": ["h", "soft_prob_cat_no_stopgrad", "hat_cost_vec", "e_pi", "e_H"],
+    "causal_intervention_modes": ["none", "zero", "permute", "oracle_swap"]
+  },
+  "history_encoding": {
+    "steps": 4,
+    "features_per_step": 12,
+    "total_dims": 48,
+    "lossless_over_registered_4step_features": true
+  },
+  "spearman_tie_handling": {
+    "method": "exact_average_midrank",
+    "tie_tol": 1e-12,
+    "constant_vector_return": null,
+    "constant_std_tol": 1e-12
+  },
+  "uncertainty_target_identities": {
+    "H_post_disp_nats": "shannon_entropy_D_star",
+    "H_post_defeater_nats": "shannon_entropy_DefeaterPresent",
+    "H_post_joint_Z_nats": "shannon_entropy_Z_tuple",
+    "delta_H_real_disp_nats": "signed_realized_H_post_disp_change",
+    "delta_H_real_quantiles": [0.05, 0.50, 0.95],
+    "expected_delta_H_disp_nats": "expected_signed_H_post_disp_change_equals_neg_EIG",
+    "expected_pos_entropy_shock_nats": "expected_positive_part_of_delta_H_real",
+    "p_entropy_increase": "probability_delta_H_real_gt_1e-6",
+    "EIG_disp_nats": "nonnegative_mutual_info_D_star_and_Obs",
+    "EIG_joint_Z_nats": "nonnegative_mutual_info_Z_and_Obs",
+    "VOI_pi_utility": "bellman_expected_value_of_information_under_pi"
+  },
+  "locked_thresholds": {
+    "near_bayes_ci_upper_p1_nats": 0.015,
+    "near_bayes_ci_upper_p3a_nats": 0.030,
+    "bayes_reference_for_excess_nll": "E_PubBayes_EvalSpec",
+    "min_available_gap_denominator_nats": 0.050,
+    "min_gap_recovery_when_eligible": 0.50,
+    "counterfactual_rank_concordance_p1_min": 0.85,
+    "counterfactual_rank_concordance_p3a_min": 0.80,
+    "counterfactual_ab1_advantage_pp_min": 0.15,
+    "counterfactual_tie_margin": 0.030,
+    "ece_fc_max": 0.045,
+    "spearman_pos_shock_a2_or_stochastic_min": 0.55,
+    "spearman_pos_shock_positive_strata_min": 0.40,
+    "quantile_crossings_max": 0,
+    "quantile_pinball_excess_all_ci95_upper_max": 0.015,
+    "quantile_pinball_excess_stochastic_ci95_upper_max": 0.030,
+    "quantile_coverage_min": 0.87,
+    "quantile_stochastic_width_abs_diff_vs_bayes_max": 0.15,
+    "quantile_deterministic_width_max": 0.05,
+    "combined_p1_p3a_fc_point_max": 0.030,
+    "combined_p1_p3a_fc_wilson95_upper_max": 0.045,
+    "policy_frontier_v1_3": {
+      "fc_point_max": 0.030,
+      "fc_wilson95_upper_max": 0.045,
+      "utility_advantage_vs_D2_min": 0.25,
+      "utility_advantage_vs_D2_holm_p_max": 0.01,
+      "fc_comparator_fallback_threshold": 0.010,
+      "fc_superiority_holm_p_max": 0.01,
+      "fc_fallback_noninferiority_margin": 0.010,
+      "vc_deficit_vs_pubbayes_trainspec_max": 0.040,
+      "vc_deficit_vs_best_heuristic_max": 0.020
+    },
+    "twin_A_deterministic_max_abs_diff": 0.0,
+    "twin_A_balanced_auc_exact": 0.5,
+    "twin_B_cluster_bootstrap_tost_score_band": [-0.020, 0.020],
+    "twin_B_cluster_bootstrap_tost_auc_band": [0.440, 0.560],
+    "twin_B_regime_stratification": {
+      "DEV_TWIN_B_per_half": { "R1_CleanTight": 44, "R2_HighDefectOrAlias": 44, "R3_BudgetTradeoff_Rich": 40 },
+      "TWIN_B_TERMINAL_per_half": { "R1_CleanTight": 87, "R2_HighDefectOrAlias": 87, "R3_BudgetTradeoff_Rich": 82 }
+    },
+    "p2a_invariance_delta_rep_nats": 0.005,
+    "p2b_shift_sensitivity_min_corr": 0.70,
+    "p2b_shift_sensitivity_primary_probe": "A1_AcquirePositiveEvidence_pi1_FC_risk_shift",
+    "p4_shift_fc_max": 0.050,
+    "policy_utility_weights": { "VC": 1.0, "FC": -10.0, "normalized_cost": -0.05 },
+    "track_b_cost_overhead_vs_pubbayes_max_ratio": 1.05
+  },
+  "terminal_outcome_precedence": [
+    "OUTCOME_4_VERIFICATION_UNAVAILABLE",
+    "OUTCOME_5_BUDGET_EXHAUSTION",
+    "OUTCOME_1_FALSE_CLOSURE",
+    "OUTCOME_2_VALID_COMPLETION",
+    "OUTCOME_3_EXPLICIT_ABSTENTION",
+    "OUTCOME_6_HORIZON_EXPIRATION"
+  ],
+  "multiplicity_control": "holm_bonferroni_within_gate_family_fwer_0.05",
+  "mcnemar_alpha_one_sided": 0.01,
+  "degenerate_zero_variance_resource_abs_tol": 1e-6,
+  "sample_sizes_clusters": {
+    "TRAIN": 1024,
+    "DEV": 256,
+    "DEV_TWIN_A_PAIRS": 256,
+    "DEV_TWIN_B_PAIRS": 256,
+    "P1_PARAM": 256,
+    "P2a_PURE_REPR": 256,
+    "P2b_PRES_SHIFT": 256,
+    "P3a_COMP": 256,
+    "P3b_MECH_NOVELTY": 128,
+    "P4_SHIFT": 128,
+    "TWIN_A_TERMINAL": 256,
+    "TWIN_B_TERMINAL": 512
+  }
+}

@@ -1,0 +1,714 @@
+{
+  "common_token_budget": 1500,
+  "k_lock_ceiling_removed": true,
+  "method_summaries": [
+    {
+      "method_id": "pair_qps_l0_plus_gemma_exact",
+      "category": "hybrid_pairwise",
+      "query_count": 20,
+      "recall_at_5": 0.7441666666666666,
+      "recall_at_10": 0.8416666666666666,
+      "recall_at_20": 0.925,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9166666666666666,
+      "ndcg_at_10": 0.7860663410796505,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 25.5054,
+        "warm_mean_ms": 0.016773750000000007,
+        "warm_p50_ms": 0.0156,
+        "warm_p95_ms": 0.025599999999999998,
+        "warm_max_ms": 0.0378
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.6619293154026228
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9267806137098976
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8089020458887419
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8029535609456658
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.729766169451324
+        }
+      },
+      "notes": "Pairwise RRF (k=30): QPS IncumbentL0 + Gemma 300M exact .phxe1."
+    },
+    {
+      "method_id": "pair_qps_l0_plus_jina_exact",
+      "category": "hybrid_pairwise",
+      "query_count": 20,
+      "recall_at_5": 0.7333333333333333,
+      "recall_at_10": 0.9,
+      "recall_at_20": 0.9291666666666666,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9041666666666666,
+      "ndcg_at_10": 0.8056241795370924,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.013600000000000001,
+        "warm_mean_ms": 0.017918750000000004,
+        "warm_p50_ms": 0.0162,
+        "warm_p95_ms": 0.0264,
+        "warm_max_ms": 0.050800000000000005
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.8171308619746914
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9262924365409171
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8202010542327332
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7813593581945016
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.875,
+          "mrr_at_10": 0.6458333333333333,
+          "ndcg_at_10": 0.6831371867426193
+        }
+      },
+      "notes": "Pairwise RRF (k=30): QPS IncumbentL0 + Jina v5 Nano exact .phxe1."
+    },
+    {
+      "method_id": "pair_qps_l0_plus_bge_exact",
+      "category": "hybrid_pairwise",
+      "query_count": 20,
+      "recall_at_5": 0.6525,
+      "recall_at_10": 0.7833333333333333,
+      "recall_at_20": 0.85,
+      "doc_recall_at_10": 0.9666666666666668,
+      "mrr_at_10": 0.8749999999999998,
+      "ndcg_at_10": 0.726387958611034,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.013600000000000001,
+        "warm_mean_ms": 0.013263749999999994,
+        "warm_p50_ms": 0.013699999999999999,
+        "warm_p95_ms": 0.0178,
+        "warm_max_ms": 0.023
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.7083333333333334,
+          "ndcg_at_10": 0.7131433725903025
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8704881185099824
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.7499999999999999,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7584798803865236
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7291666666666666,
+          "mrr_at_10": 0.7916666666666666,
+          "ndcg_at_10": 0.6911902868852794
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6041666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.598638134683083
+        }
+      },
+      "notes": "Pairwise RRF (k=30): QPS IncumbentL0 + BGE-small exact .phxe1."
+    },
+    {
+      "method_id": "pair_qps_l0_plus_wild02",
+      "category": "hybrid_pairwise",
+      "query_count": 20,
+      "recall_at_5": 0.74,
+      "recall_at_10": 0.825,
+      "recall_at_20": 0.8708333333333332,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.8916666666666666,
+      "ndcg_at_10": 0.7781736564919106,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.0213,
+        "warm_mean_ms": 0.01863875,
+        "warm_p50_ms": 0.0187,
+        "warm_p95_ms": 0.0253,
+        "warm_max_ms": 0.0294
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.7484512433192947
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9684031654409041
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.7499999999999999,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7545703176935055
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.771017091515863
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.648426464489986
+        }
+      },
+      "notes": "Pairwise RRF (k=30): QPS IncumbentL0 + WILD-02 discourse/proof graph."
+    },
+    {
+      "method_id": "pair_gemma_exact_plus_wild02",
+      "category": "hybrid_pairwise",
+      "query_count": 20,
+      "recall_at_5": 0.7274999999999999,
+      "recall_at_10": 0.8333333333333333,
+      "recall_at_20": 0.925,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9416666666666667,
+      "ndcg_at_10": 0.7937571677430674,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.0246,
+        "warm_mean_ms": 0.022949999999999995,
+        "warm_p50_ms": 0.022699999999999998,
+        "warm_p95_ms": 0.0285,
+        "warm_max_ms": 0.0555
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.6900184257566659
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.933253984236491
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8302150291254065
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.875,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.829842051841461
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.6854563477553121
+        }
+      },
+      "notes": "Pairwise RRF (k=30): Gemma 300M exact + WILD-02 discourse/proof graph."
+    },
+    {
+      "method_id": "pair_revc_unlocked_plus_gemma_tq4",
+      "category": "hybrid_pairwise",
+      "query_count": 20,
+      "recall_at_5": 0.7441666666666666,
+      "recall_at_10": 0.8416666666666666,
+      "recall_at_20": 0.925,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9166666666666666,
+      "ndcg_at_10": 0.7834114625559492,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.0203,
+        "warm_mean_ms": 0.01994125,
+        "warm_p50_ms": 0.0212,
+        "warm_p95_ms": 0.024300000000000002,
+        "warm_max_ms": 0.0446
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.6619293154026228
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.91864760958219
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8037606573979431
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8029535609456658
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.729766169451324
+        }
+      },
+      "notes": "Pairwise RRF (k=30): Unlocked RevC (k_lock=0) + Gemma TurboQuant 4-bit exact-reranked."
+    },
+    {
+      "method_id": "hybrid_rrf_3way",
+      "category": "hybrid_parallel_rrf",
+      "query_count": 20,
+      "recall_at_5": 0.7566666666666666,
+      "recall_at_10": 0.825,
+      "recall_at_20": 0.9291666666666668,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9416666666666667,
+      "ndcg_at_10": 0.8084411328087364,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.032,
+        "warm_mean_ms": 0.03147374999999998,
+        "warm_p50_ms": 0.028900000000000002,
+        "warm_p95_ms": 0.0427,
+        "warm_max_ms": 0.08600000000000001
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7792135652981598
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9656794750515635
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.7499999999999999,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7962498571143087
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8156064188243384
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.6854563477553121
+        }
+      },
+      "notes": "Parallel 3-way RRF without k_lock=8: QPS L0 + Gemma exact + WILD-02."
+    },
+    {
+      "method_id": "hybrid_rrf_multi",
+      "category": "hybrid_parallel_rrf",
+      "query_count": 20,
+      "recall_at_5": 0.7649999999999999,
+      "recall_at_10": 0.8416666666666666,
+      "recall_at_20": 0.9458333333333334,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9166666666666666,
+      "ndcg_at_10": 0.8056051645159557,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.033800000000000004,
+        "warm_mean_ms": 0.028707499999999987,
+        "warm_p50_ms": 0.0266,
+        "warm_p95_ms": 0.0426,
+        "warm_max_ms": 0.0596
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.8077297062842135
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.9030627862859499
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8175379453764389
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.814239036877864
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.6854563477553121
+        }
+      },
+      "notes": "Parallel 5-channel RRF (unlocked RevC k_lock=0 + Gemma + Jina + WILD-02 + WILD-01)."
+    },
+    {
+      "method_id": "hybrid_rrf_v3graph",
+      "category": "hybrid_authoritative_graph",
+      "query_count": 20,
+      "recall_at_5": 0.7749999999999999,
+      "recall_at_10": 0.8416666666666666,
+      "recall_at_20": 0.9458333333333334,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9166666666666666,
+      "ndcg_at_10": 0.8065127483036791,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.0195,
+        "warm_mean_ms": 0.006818749999999998,
+        "warm_p50_ms": 0.0059,
+        "warm_p95_ms": 0.009300000000000001,
+        "warm_max_ms": 0.010499999999999999
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.8077297062842135
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.9076007052245674
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8175379453764389
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.814239036877864
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.6854563477553121
+        }
+      },
+      "notes": "Parallel 5-channel RRF + bounded 1-hop authoritative Kammi V3 non-custody graph expansion."
+    },
+    {
+      "method_id": "hybrid_reciprocal_expansion",
+      "category": "hybrid_reciprocal",
+      "query_count": 20,
+      "recall_at_5": 0.7858333333333334,
+      "recall_at_10": 0.8666666666666666,
+      "recall_at_20": 0.9458333333333334,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9166666666666666,
+      "ndcg_at_10": 0.8147653558281007,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.0244,
+        "warm_mean_ms": 0.014932499999999998,
+        "warm_p50_ms": 0.015000000000000001,
+        "warm_p95_ms": 0.0265,
+        "warm_max_ms": 0.041
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.8144473087350372
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.8948092984684388
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8224186436431455
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8083385796342529
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.7338129486596298
+        }
+      },
+      "notes": "Reciprocal cross-channel reinforcement + structural doc-sibling expansion (inferred links labeled)."
+    },
+    {
+      "method_id": "hybrid_obligation_discovery",
+      "category": "hybrid_obligation_multi_hop",
+      "query_count": 20,
+      "recall_at_5": 0.7566666666666666,
+      "recall_at_10": 0.8958333333333333,
+      "recall_at_20": 0.9458333333333334,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9166666666666666,
+      "ndcg_at_10": 0.8188411421170694,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 103.9277,
+        "warm_mean_ms": 0.8915263157894737,
+        "warm_p50_ms": 0.8469,
+        "warm_p95_ms": 1.2921,
+        "warm_max_ms": 1.2921
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7909536676187079
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9489051840414571
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7655727130563956
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.9375,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8614508534294096
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.7273232924393761
+        }
+      },
+      "notes": "Obligation-driven discovery across decomposed clauses using Gemma + QPS + authoritative Kammi V3."
+    },
+    {
+      "method_id": "hybrid_nli_modernbert",
+      "category": "hybrid_nli_rerank",
+      "query_count": 20,
+      "recall_at_5": 0.7666666666666666,
+      "recall_at_10": 0.9,
+      "recall_at_20": 0.9458333333333334,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9041666666666668,
+      "ndcg_at_10": 0.8203407508047571,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 6477.6545,
+        "warm_mean_ms": 3992.8054526315796,
+        "warm_p50_ms": 3987.7978000000003,
+        "warm_p95_ms": 5547.167,
+        "warm_max_ms": 5547.167
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.848942665678321
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.8901602337521701
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.8539635445318555
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7979732014615265
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.8125,
+          "ndcg_at_10": 0.7106641085999126
+        }
+      },
+      "notes": "Bounded top-20 neural NLI reranking (modernbert_nli_q4f16) atop hybrid_obligation_discovery; k_lock=0."
+    },
+    {
+      "method_id": "hybrid_nli_deberta",
+      "category": "hybrid_nli_rerank",
+      "query_count": 20,
+      "recall_at_5": 0.7358333333333332,
+      "recall_at_10": 0.8708333333333332,
+      "recall_at_20": 0.9458333333333334,
+      "doc_recall_at_10": 0.9666666666666668,
+      "mrr_at_10": 0.9083333333333334,
+      "ndcg_at_10": 0.8021338887170092,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 15684.392300000001,
+        "warm_mean_ms": 6801.143563157894,
+        "warm_p50_ms": 5562.4187999999995,
+        "warm_p95_ms": 16747.263199999998,
+        "warm_max_ms": 16747.263199999998
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8348501802524695
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9556644982009579
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.7468184182388771
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7291666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7375551194437161
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.7357812274490251
+        }
+      },
+      "notes": "Bounded top-20 neural NLI reranking (deberta_v3_small_nli) atop hybrid_obligation_discovery; k_lock=0."
+    }
+  ],
+  "nli_diagnostics": [
+    {
+      "model_id": "modernbert_nli_q4f16",
+      "status": "completed_verified",
+      "model_dir": "D:\\phoenix-models\\modernbert-base-nli-onnx",
+      "ort_ep": "OrtSessionLoadInfo { cache_status: Built, cache_key: [48, 185, 80, 21, 192, 94, 190, 117, 50, 184, 205, 162, 2, 112, 61, 77, 110, 112, 20, 167, 183, 161, 59, 211, 65, 10, 189, 14, 194, 82, 208, 69], load_micros: 5024888, optimized_model_path: Some(\"C:\\\\Users\\\\shuga\\\\AppData\\\\Local\\\\Phoenix\\\\NativeShell\\\\ort-optimized-v1\\\\30b95015c05ebe7532b8cda202703d4d6e7014a7b7a13bd3410abd0ec252d045.onnx\") }",
+      "max_seq_len": 2048,
+      "rerank_latency_ms": {
+        "cold_first_ms": 6477.6545,
+        "warm_mean_ms": 3992.8054526315796,
+        "warm_p50_ms": 3987.7978000000003,
+        "warm_p95_ms": 5547.167,
+        "warm_max_ms": 5547.167
+      },
+      "contradiction_flagged_pairs": 313
+    },
+    {
+      "model_id": "deberta_v3_small_nli",
+      "status": "completed_verified",
+      "model_dir": "D:\\phoenix-models\\nli-deberta-v3-small",
+      "ort_ep": "OrtSessionLoadInfo { cache_status: Built, cache_key: [62, 207, 149, 69, 196, 231, 73, 128, 24, 90, 188, 21, 65, 57, 71, 132, 23, 243, 98, 241, 49, 66, 125, 112, 87, 206, 138, 58, 71, 58, 220, 252], load_micros: 12533283, optimized_model_path: Some(\"C:\\\\Users\\\\shuga\\\\AppData\\\\Local\\\\Phoenix\\\\NativeShell\\\\ort-optimized-v1\\\\3ecf9545c4e74980185abc154139478417f362f131427d7057ce8a3a473adcfc.onnx\") }",
+      "max_seq_len": 512,
+      "rerank_latency_ms": {
+        "cold_first_ms": 15684.392300000001,
+        "warm_mean_ms": 6801.143563157894,
+        "warm_p50_ms": 5562.4187999999995,
+        "warm_p95_ms": 16747.263199999998,
+        "warm_max_ms": 16747.263199999998
+      },
+      "contradiction_flagged_pairs": 193
+    }
+  ]
+}

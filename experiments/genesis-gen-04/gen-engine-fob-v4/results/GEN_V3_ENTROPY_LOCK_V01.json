@@ -1,0 +1,99 @@
+{
+  "schema": "genesis.gen_v3_entropy.lock/v1",
+  "campaign": "GEN Engineering Flight 04 / GEN-V3-ENTROPY-00 / ENTROPIC ASCENT",
+  "authorization": "OWNER:GO (supplied in session); Scientist 1 final specification incorporating Scientist 2 review and the ResoRank recovery evidence",
+  "recorded_utc_date": "2026-11-30",
+  "status": "LOCKED_BEFORE_COMPARATIVE_MEASUREMENT",
+  "exposure": "NEON S01, GEN-04 Dev V02, GEN-00 G-E and unobservable: previously exposed developmental material; Gate 4 untouched; no annotation",
+  "historical_reference": {
+    "repository": "KittClouds/crepe-notes",
+    "commit": "c0b59139e543b99d8a2653d000a74a256a5a05f8",
+    "source": "src/rust/kittcore/src/resorank/entropy.rs (EntropyCache::compute_entropy) and scorer.rs similarity boost",
+    "library_package": "research:resorank-s01-recovery-20261130-9be48ca6",
+    "bundled_bmx_negative_result_preserved": true
+  },
+  "parent": {
+    "profile": "V3-AB (continuous gamma 0.25, K_R 24, VisibleOnly, COMPOUND_V02, M04.2b, M05.2, M01.3, fixed delivery)",
+    "reference": {
+      "recall_at_10": 0.713,
+      "ndcg_at_10": 0.81,
+      "evidence_recall": 0.839,
+      "relevant_delivered": "130/880",
+      "v02_complete": "936/1200",
+      "ge_complete": "135/144",
+      "v02_multi_witness": "144/144",
+      "role_swap_delivery": "48/48"
+    },
+    "reproduction_check": "E0 S01 deliveries and Gate-3 completeness must equal the recorded Flight-02 V3-AB per-query values"
+  },
+  "frozen_constants": {
+    "gamma": 0.25,
+    "K_R": 24,
+    "pci_multiplier": "h = 1 + J/ln N, N>1; neutral for singleton, uniform, empty, N<=1",
+    "beta": "1/ln(1+N) per index (upstream calculate_beta)",
+    "mu": 0.25945169846921545,
+    "mu_f32": 0.259451687335968,
+    "mu_source": "results/GEN_V3_ENTROPY_MU_V01.json (S01 query strings + corpus statistics only, no qrels)",
+    "pci_tolerance": 1e-09,
+    "historical_entropy_guard": "1e-6 < sigmoid(min(f,10)) < 0.999999, f32 accumulation, deterministic document order (upstream: HashMap order)"
+  },
+  "pci_definition": {
+    "rate": "x_{t,d} = f_{t,d}/l_d, f = distinct physical (field, position) occurrences of the term in the channel, l_d = number of indexed literal token occurrences of the document",
+    "entropy": "H = ln X - sum x ln x / X; J = ln m - H = KL(p || U_{D_t}); raw J checked before clamping to [0, ln m]",
+    "descriptive_only": [
+      "raw-count PCI",
+      "parent-normalized-TF PCI (BM25F field-weighted length-normalized tf)"
+    ],
+    "channels": "lit, alias (M04.1), stem (M04.2b), compound (surface and identity keys as separate terms), morph (unused); never pooled"
+  },
+  "arms": {
+    "E0": "V3-AB unchanged",
+    "E1 PCI-C": "accessibility score L*(0.25+0.75*C_PCI^2), C_PCI = sum_g w_g^PCI q*_g / sum_V w^PCI, w_g^PCI = max_e q_e IDF(e) h(e); eligibility uses original C_vis; coherence and M01.3 features unchanged",
+    "E2 PCI-L": "L_PCI = sum_g I0(e*_g,d) h(e*_g) over the ORIGINAL winners (winner selection unchanged); score L_PCI*(0.25+0.75*C_vis^2); additive groups (none under COMPOUND_V02) neutral and counted; bound B_PCI = (k1+1) sum_g max(max_e q IDF h, sum_additive q IDF)",
+    "E3a ADD-UNIT": "S0 + beta*m*C_B, C_B = matched visible groups/|V|, after positional coherence, before metadata discount/exclusion",
+    "E3b ADD-MEAN": "S0 + beta*m*mu*C_B (mu frozen)",
+    "E4 RESO-ENT": "S0 + beta*C_B*sum_{g in V} E_g, E_g = H_R(e_g)/max(max_j H_R(e_j),1e-9), e_g = argmax_e q_e IDF(e) (first in expansion order on ties)"
+  },
+  "bounds": "S_max = (B_lex * coherence_bound + kappa) * adjustment_bound, kappa = per-query additive coefficient (C_B <= 1); B_lex = B or B_PCI (E2)",
+  "eligibility": "original V3-AB inventory for all arms; E3/E4 use the identical E0 structural pool",
+  "references": [
+    "SQLite FTS5",
+    "Canonical QPS V2.01",
+    "GEN (frozen)"
+  ],
+  "instruments": [
+    "NEON S01 (150 docs, 40 queries)",
+    "GEN-04 Dev V02 (1,200)",
+    "GEN-00 G-E v02 (144)",
+    "GEN-00 unobservable v02 (40)"
+  ],
+  "no_tuning": "no coefficient sweep, no arm composition, no post-measurement change",
+  "source_sha256_at_lock": {
+    "src/entropy_math.rs": "f93d693f5a612be15cbb427a814b8822e4d880eeb2b8376eb4ea8e40b90ea951",
+    "src/v3_math.rs": "1fbf4e002c125eaf8807e4a70ffb0c68c903642c6a33ec67f8ff62cc9051fd6f",
+    "src/direct_runtime.rs": "51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597",
+    "src/pipeline.rs": "0e5ffdebdbefd77a2c34da63a605798e1bd09635226585ba5616c3f75193030a",
+    "src/lib.rs": "5ba3dc0cf233c1aac51bc72fcd5832e58152af8eec43cd02c731257472017868",
+    "src/engine.rs": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+    "src/pack_eval.rs": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+    "src/acq_v01.rs": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+    "src/telemetry.rs": "80f71d588d0191bdb75a9cdcacfdbf33a647bece502542cb0e1b3cafe33f80f1",
+    "src/bin/gen_acq_v01_bench.rs": "2dc6d7853ed36e2d21627ee8968faac49b561f056d8ca145826d454ca9efad9b",
+    "src/bin/gen_golden.rs": "51a87cd5ea8ed9388b4fb1e8c45a3be577fd9aee8b21843cd05fa18664707290",
+    "tests/entropy_gates.rs": "df708508437aaefa3b9a35ab9ba2e4833458076556e3f6d05b4e2c1caba18aab",
+    "tests/v3_math_gates.rs": "af412b7efd4280e11bb827f427092ddde6b8d39bb93915413db5b7c96f7a57a8",
+    "tests/historical_parity.rs": "bf113befb7a33aa26cb6955b575982714c1b055213635914ed7b35ea8461cdfe",
+    "results/GEN_ACQ_GOLDEN_OUTPUTS_PRE_V3_V01.json": "cc9613ee9ab3143bb39fc6c17d3c0d40bd2ad8170cd0fcb7ef779562719c4e8f",
+    "results/GEN_V3_MATH_RESULTS_V01.json": "5f45c09ab6343ced0c2bc92ba758c911279e6ba45d51a9f40a64cc98bf3b923e",
+    "results/GEN_V3_ENTROPY_MU_V01.json": "b7729388b13faf9c13a33e0f0acf49bc08f18f9b767e6a6c2f601cfdc686b1b7",
+    "Cargo.toml": "cbe77184ed71a6264685267d23453add674ca114c850a4fb22ff6984c02635db"
+  },
+  "amendments": [
+    {
+      "order": 1,
+      "what": "Harness defect: the Gate-3 identity check looked up the E0 row by the display name 'E0 V3-AB' while gate rows carry the engine label 'V3-AB'; the first run aborted before writing any result file. Fixed the lookup only.",
+      "seen_before_amendment": "S01 aggregate console lines for all arms were printed before the abort (recall, nDCG, unrelated, delivered relevant).",
+      "unchanged": "arms, constants (mu), metrics, eligibility, instruments, engine source"
+    }
+  ]
+}

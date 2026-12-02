@@ -1,0 +1,94 @@
+{
+  "schema": "genesis.gen_acq_v01.arm_lock/v1",
+  "campaign": "GEN Engineering Flight 01 / NAKED ASCENT / GEN-ACQ v01",
+  "recorded_utc_date": "2026-11-29",
+  "status": "LOCKED_BEFORE_GATE2_MEASUREMENT",
+  "purpose": "Freeze the composite, the alternates and the metric definitions before any NEON S01, G-E or V02 measurement of a GEN-ACQ operator, so no arm is re-selected after observing results.",
+  "authority": "proposed engineering evidence only; no production, QPS, frozen-profile or custody change",
+  "specification_inputs": [
+    "Scientist 2 GEN-ACQ v01 minimal engineering specification (supplied in session)",
+    "Scientist 1 technical amendment (supplied in session); the amendment takes precedence where they conflict"
+  ],
+  "precedence_resolutions": {
+    "M07.1a_oov": "Scientist 2 MaxOov is the registered composite policy; CappedOov (cap = mean visible group weight of the query) and VisibleOnly are isolated alternates. U_OOV is always reported at ln(1+2N).",
+    "M07.1b_eligibility": "Existential: min over hit groups of df(e*_g)/N <= 0.25 (Scientist 1 correction 2; Scientist 2's max form rejected).",
+    "M07.1b_ordering": "Explicit RankKey (tier, score, doc). No score rescaling. Tier-2 candidates are ranked for admission and carry their natural pre-coherence score L*C^p; coherence is applied afterwards exactly as for Tier 1 (correction 6). Menu (M01.3) and packing are unchanged; tier interaction with them is measured, not enforced.",
+    "M07.1b_trigger": "K_target = min(pool_cap, max(menu_depth, 24)); fills at most K_target - K1 slots.",
+    "M04.2b": "New operator id; historical M04.2 untouched. Symmetric keys for changed and unchanged eligible tokens. q_stem = 0.80. MaxImpact is the composite policy; LiteralFirst is an isolated alternate. Protection uses raw source spans (underscore, digit, non-ASCII, internal uppercase, hyphen-joined, length < 4). No derivational '-ly' rules (deviation from Scientist 2 rule 3, to avoid over-stemming).",
+    "M04.1b": "Raw-span detection before tokenization; each compound span forms one concept group replacing its fragment groups (no duplicate concept credit). Expansions: surface key q=1.00, separator-normalized identity key q=0.95, scattered fragment literals additive at 0.85/segments (total <= 0.85). Separate cs:/cx: namespaces; historical M04.1 alias kept for non-compound tokens (e.g. CamelCase).",
+    "legacy_pool_cap": "GEN-ACQ keys the historical LegacyForMenuDepth cap on the raw query token count, not the collapsed group count."
+  },
+  "composite": {
+    "id": "GEN-ACQ-v01",
+    "base": "GEN",
+    "operators": {
+      "M07.1a": "MaxOov",
+      "M07.1b": {"theta_df": 0.25, "k_target_min": 24},
+      "M04.2b": {"quality": 0.80, "policy": "MaxImpact"},
+      "M04.1b": {"surface": 1.00, "identity": 0.95, "fragment_total": 0.85}
+    },
+    "meta_variant": "GEN-ACQ-v01+META (base GEN+META, same operators)"
+  },
+  "gate2_arms": {
+    "references": ["SQLite FTS5 (OR-prefix, bm25 2.0/1.0)", "Canonical Phoenix QPS V2.01", "GEN (frozen)", "GEN parent via descendant surface (operator-free; must equal GEN)"],
+    "controls": ["C1 coverage_floor = 0", "C2 coverage_floor = 0 and coverage_exponent = 0"],
+    "isolated": ["M07.1a MaxOov", "M07.1a CappedOov", "M07.1a VisibleOnly", "M07.1b", "M04.2b MaxImpact", "M04.2b LiteralFirst", "M04.1b"],
+    "cumulative_ladder": ["GEN", "+M07.1a", "+M07.1b", "+M04.2b", "+M04.1b = GEN-ACQ-v01"],
+    "factorial": "full 2^4 over {M07.1a MaxOov, M07.1b, M04.2b MaxImpact, M04.1b}; interaction contrasts reported on Recall@10 and nDCG@10",
+    "meta": ["GEN-ACQ-v01+META"]
+  },
+  "gate2_instrument": {
+    "corpus": "experiments/neon-standalone/instrument/s01_exhaustive_corpus.json (150 docs)",
+    "queries": "experiments/neon-standalone/instrument/s01_exhaustive_queries.json (40 queries, 7 strata)",
+    "qrels": "experiments/neon-standalone/instrument/s01_exhaustive_qrels_frozen.json (6,000 judgments)",
+    "exposure": "EXPOSED developmental material; not an independent evaluation. No corpus-absent (A2) partition exists in S01.",
+    "retrieval": "ExactLimit(150) pool, menu depth 24, item budget 24, byte budget 32,768 (matches ARMORFORGE V01 bench)"
+  },
+  "metrics": {
+    "recall_at_10": "relevant (grade > 0) in top-10 / all relevant for the query; macro over 40",
+    "ndcg_at_10": "graded gain 2^g - 1, log2 discount; macro over 40",
+    "returned_top10_slots": "sum over queries of returned top-10 entries (actual denominator)",
+    "unrelated_tag_in_top10": "top-10 entries with qrels relation_tag == 'unrelated' (Scientist 1 metric); proportion uses returned_top10_slots",
+    "grade0_in_top10": "top-10 entries with grade 0 (broader: includes scope/modality-difference tags)",
+    "relevant_precision_at_10": "relevant top-10 entries / returned top-10 slots",
+    "underfilled_menus": "queries with fewer than 10 menu entries; also empty and full-24 counts",
+    "complete_component_sets": "complementary_requirements satisfied by delivered items (4 queries)",
+    "tier2_top10_entries": "Tier-2 backfill entries in top-10, and how many are relevant (provenance)",
+    "false_tier2_admissions": "Tier-2 top-10 entries with grade 0",
+    "identifier_collisions": "identifier_cross_notation + high_overlap_distractor queries whose rank-1 result is grade 0",
+    "per_stratum": "recall@10 and nDCG@10 per primary_stratum",
+    "latency": "warm per-query microseconds; p50/p95 per sweep over 40 queries, 11 sweeps, report median-of-sweeps p95 and the single-sweep p95 protocol of ARMORFORGE V01",
+    "resources": "index build ms and estimated index bytes (DenseFootprint)",
+    "oracle_ceilings": "per query: relevant docs touched (acquisition), admitted to pool (admission), in top-10 (ranking), delivered (delivery); recall@10 ceiling = min(10, n_stage)/R; reported for GEN and GEN-ACQ-v01"
+  },
+  "engineering_targets_exploratory_not_predicted": {
+    "recall_at_10": ">= 0.70",
+    "ndcg_at_10": ">= 0.77",
+    "warm_p95_us": "<= 75",
+    "unrelated_tag_in_top10": "< 259 (FTS5)",
+    "empty_menus": "1 -> 0 (only where evidence exists; no artificial filling)"
+  },
+  "gate3": {
+    "inputs": [
+      "GEN-04 Dev V02 track1 bundle (1,200 queries / 120 worlds)",
+      "GEN-00 T1 diagnostic G-E v02 (144 queries)",
+      "GEN-00 T1 diag-unobservable v02 (40 queries; 16 outcome_insufficient) for backfill-vs-abstention"
+    ],
+    "pool_policy": "LegacyForMenuDepth(primary_depth), as in historical parity",
+    "criteria": "0 delivery regressions vs frozen GEN on V02 and G-E; M05.2_adversarial (role-swap) subset: delivery and target-minus-foil margin preserved vs frozen GEN. Historical record: GEN delivered 44/48 on that subset; the specification's '48/48 positive margins' is not the historical number and is not used as the criterion.",
+    "abstention": "report nonempty menus and Tier-2 entries on outcome_insufficient and zero-overlap queries; backfill is not treated as answerability"
+  },
+  "verdict_rule": "Report targets met/not met as measured. No arm, parameter or policy is changed after measurement within this flight; any change becomes a new versioned arm in a later flight.",
+  "source_sha256_at_lock": {
+    "src/acq_v01.rs": "5a87a8a1bbacbba1cc0c7b76f75a2e554275c88d1892e74e17e4c80579d8b48f",
+    "src/direct_runtime.rs": "71ad397941a747b4f7943338118e847b77335446ea297779bc34dc256e60bb45",
+    "src/engine.rs": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+    "src/pack_eval.rs": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+    "src/pipeline.rs": "8b86de18a2bc9cefa1c771061a0692b37c04125b9429c6fe3c0abe671358da45",
+    "src/telemetry.rs": "27804173fc83f7416907b48c6151737dc94419c9c64faec59bf37dde72c1552e",
+    "src/lib.rs": "5c17df53a0ac4b240659bbfe2479aa178a6ac9616616f62b48ffb6382887068a",
+    "tests/acq_v01_gates.rs": "0250ea061558f0f02a61ca70a300429d897dadf3c0dec747a4ca198daf0caa46",
+    "tests/historical_parity.rs": "bf113befb7a33aa26cb6955b575982714c1b055213635914ed7b35ea8461cdfe"
+  },
+  "sequencing_note": "Operator code was written before this lock but no operator had been measured on S01, G-E or V02 quality metrics; only Gate-1 invariant tests (parity, tier order, eligibility, boundaries) had run. The oracle-ceiling and control measurements run in the same Gate-2 pass as the operators."
+}

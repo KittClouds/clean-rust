@@ -1,0 +1,156 @@
+{
+  "schema": "genesis.gen_acq_v02.artifact_index/v1",
+  "campaign": "GEN Engineering Flight 01 / NAKED ASCENT / OWNER:GO bounded corrective flight v02",
+  "recorded_utc_date": "2026-11-30",
+  "authority_status": "proposed",
+  "review_status": "AI-only, single operator; not human-adjudicated or independently verified",
+  "retention_class": "metadata_only; gate4_corpus_v01.json contains workspace excerpt text and is listed for hashing only -- register it by metadata, do not upload its text",
+  "library_registration": {
+    "status": "PENDING_NOT_PERFORMED",
+    "reason": "no Worker write route in this session",
+    "script": "scripts/Register-GenAcqV01Evidence.ps1 (dry run by default)",
+    "suggested_run_key": "research:run:gen-acq-v02:naked-ascent-corrective:<UTC timestamp> (fresh key; v01 and v01.1 remain separate attempts)"
+  },
+  "attempt": {
+    "id": "GEN-ACQ-v02",
+    "status": "FAILED",
+    "failed_criteria": [
+      "unrelated-tag top-10 272 >= 259 (FTS5)"
+    ],
+    "met": [
+      "Recall@10 0.705",
+      "nDCG@10 0.808",
+      "warm p95 26.7 us",
+      "0 V02 and 0 G-E delivery regressions",
+      "48/48 M05.2 positive margins (delivery 44/48)",
+      "0 direct-pack allocations",
+      "parity 7200/7200"
+    ],
+    "stop_condition": "final corrective use of NEON S01; no further tuning cycle"
+  },
+  "prior_attempts_preserved": [
+    "results/GEN_ACQ_V01_ARTIFACT_INDEX_V01.json (v01 FAILED; v01.1 post-hoc)"
+  ],
+  "gate4": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "prepared_utc": "2026-11-30T05:47:06Z",
+    "before_any_v02_measurement": true
+  },
+  "files": {
+    "report": [
+      {
+        "path": "ARMORFORGE_GEN_ACQ_V02_REPORT.md",
+        "bytes": 11387,
+        "sha256": "dbb78f344d90ff52baa5639188e7270f171f200a0af79cd4082fadfc0bcffab6"
+      }
+    ],
+    "results": [
+      {
+        "path": "results/GEN_ACQ_V02_ARM_LOCK_V01.json",
+        "bytes": 5042,
+        "sha256": "055396dd2076c27859fcc84be325ad791ab0a3c66a4fc4ca1df5d8a9031068d3"
+      },
+      {
+        "path": "results/GEN_ACQ_V02_GATE_RESULTS_V01.json",
+        "bytes": 401708,
+        "sha256": "307c4a04c75a9cb4881d14edd57657fcc2d4a33399003011d85214bbf7417e80"
+      }
+    ],
+    "source": [
+      {
+        "path": "src/acq_v01.rs",
+        "bytes": 27718,
+        "sha256": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad"
+      },
+      {
+        "path": "src/direct_runtime.rs",
+        "bytes": 104071,
+        "sha256": "98585d671e9be703110f6c5c515dfb344849e53db7722f2c5ba5eb2708e4c552"
+      },
+      {
+        "path": "src/pipeline.rs",
+        "bytes": 22677,
+        "sha256": "3a67e79f9734833ea3ff94a9a44a9b2a1d64300ecd06b86ee3d84b9547eb46de"
+      },
+      {
+        "path": "src/telemetry.rs",
+        "bytes": 21120,
+        "sha256": "80f71d588d0191bdb75a9cdcacfdbf33a647bece502542cb0e1b3cafe33f80f1"
+      },
+      {
+        "path": "src/lib.rs",
+        "bytes": 898,
+        "sha256": "8de3ee32779fdaf3960428f21a76de315019a42e356cc9ec9eec4e47593b1179"
+      },
+      {
+        "path": "src/bin/gen_acq_v01_bench.rs",
+        "bytes": 56635,
+        "sha256": "65e4d3d39e74f43a5cb8f61b5cba02f99afde01535f8597f43c53976ea2fe6c7"
+      },
+      {
+        "path": "tests/acq_v01_gates.rs",
+        "bytes": 15872,
+        "sha256": "f4acf28385df831d16d02875a3a7843ac04653d10a2f98deb359f7fd532692e2"
+      },
+      {
+        "path": "scripts/Register-GenAcqV01Evidence.ps1",
+        "bytes": 4534,
+        "sha256": "9be8542cbc1272bc5c54f61786d54a6c991ec3dccb9b7d45f5996d96b453582b"
+      }
+    ],
+    "frozen_unchanged": [
+      {
+        "path": "src/engine.rs",
+        "bytes": 48218,
+        "sha256": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a"
+      },
+      {
+        "path": "src/pack_eval.rs",
+        "bytes": 15103,
+        "sha256": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6"
+      },
+      {
+        "path": "tests/historical_parity.rs",
+        "bytes": 9105,
+        "sha256": "bf113befb7a33aa26cb6955b575982714c1b055213635914ed7b35ea8461cdfe"
+      },
+      {
+        "path": "src/profile.rs",
+        "bytes": 6556,
+        "sha256": "79b980ff165396d0c3beef02617f588b917ba200135fcb8b74bae7b78d39892a"
+      }
+    ],
+    "gate4_preparation": [
+      {
+        "path": "gate4/GATE4_FRESH_EVALUATION_PROTOCOL_V01.md",
+        "bytes": 7556,
+        "sha256": "64ffcf5e29ade16f51cae629148ea6275c219a4f229adc5d62945b9c81bd05c6"
+      },
+      {
+        "path": "gate4/GATE4_CORPUS_MANIFEST_V01.json",
+        "bytes": 5513,
+        "sha256": "28aba6aa86d39d53d654871b85fceb91d86693d57ca049079c47e34a5ea8e713"
+      },
+      {
+        "path": "gate4/GATE4_PREPARATION_RECEIPT_V01.json",
+        "bytes": 1217,
+        "sha256": "651b35519d2391b402ee318ba91d528a389f07dc611566acc5c32405d2ea7f1f"
+      },
+      {
+        "path": "gate4/build_gate4_corpus.py",
+        "bytes": 9770,
+        "sha256": "57cc3d42886d0c477655b7a75c91c4cd95b573fc6fc6de01b0621f9318f9ead5"
+      },
+      {
+        "path": "gate4/freeze_gate4.py",
+        "bytes": 5439,
+        "sha256": "11b157d34d863799db16fdb5eabbb47c1088a9da90689627305dfb26d46d9034"
+      },
+      {
+        "path": "gate4/gate4_corpus_v01.json",
+        "bytes": 132701,
+        "sha256": "4d4699c44fd4b44808a69e97d03ccbbe1fda20f53b9eb2e4556ad9d52ab75f5f"
+      }
+    ]
+  }
+}

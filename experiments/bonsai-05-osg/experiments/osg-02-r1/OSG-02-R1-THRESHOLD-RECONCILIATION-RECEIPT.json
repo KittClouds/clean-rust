@@ -1,0 +1,19 @@
+{
+  "schema": "bonsai05.osg02r1.threshold_reconciliation_receipt.v1",
+  "experiment_id": "OSG-02-R1",
+  "reconciled_parent_experiment": "OSG-02",
+  "parent_closeout_manifest_sha256": "59cc5e8a2c5b717ef60c3916f12397f7da60dfd27f86b00d4e617e76c6aa96f9",
+  "historical_files_modified": false,
+  "discrepancy_documented": {
+    "osg02_protocol_stated_threshold": "< 10% stationary stream false-alarm rate (OSG-02-PROTOCOL.md Section 5, Gate G5)",
+    "osg02_executable_gate_check": "<= 0.15 (15%) in crates/osg02_benchmark/src/main.rs line 183",
+    "osg02_measured_sealed_outcome": "100.0% (30/30 stationary eval streams alarmed)",
+    "verdict_impact": "ZERO impact on historical verdict: BOTH < 10% and <= 15% were decisively violated by the 100.0% false-alarm rate; OSG-02 G5 = FAIL remains permanently frozen.",
+    "osg02_r1_binding_rule": "OSG-02-R1 enforces strictly < 10.0% stream-level FWER across ALL K=3 contexts over the full monitoring horizon T in BOTH OSG-02-R1-PROTOCOL.md and executable gate code (verified on n=120 held-out stationary dev streams in G0 and n=100 fresh sealed eval streams per stationary stratum in G1)."
+  },
+  "scope_qualifications_preserved_from_osg02": [
+    "The 178.1 MiB peak working set in OSG-02 belongs to the standalone authenticated Merkle tree scaling benchmark, not a full operational engine.",
+    "The OSG-02 cryptographic falsehood control used fixture-only keyed BLAKE3 MACs, not public-key digital signatures or external signing authority.",
+    "The 816x localized speedup at N=262,144 compares batched Merkle commitment updates against complete bottom-up Merkle tree reconstruction, not total operational execution latency."
+  ]
+}

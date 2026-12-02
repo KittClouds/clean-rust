@@ -1,0 +1,72 @@
+{
+  "schema": "genesis_gen.gen02b_metrology_protocol_lock/v1",
+  "protocol_id": "GEN-02B-METROLOGY-PROTOCOL-LOCK-V01",
+  "status": "BOUND_BEFORE_TIMING_OWNER_GO_AUTHORIZED",
+  "execution_authorized": true,
+  "parent_phase2_disposition": "DUAL_SCIENTIST_CONCURRENCE_GEN_02_PHASE_2_ACCEPTED__BOUNDED_GEN_02B_METROLOGY_RECOMMENDED",
+  "target_disposition": "GEN_02B_MATCHED_E2E_METROLOGY_COMPLETE_READY_FOR_REVIEW",
+  "prohibited_actions": [
+    "No tuning of M05.2 or candidate parameters",
+    "No new operators introduced",
+    "No selective acceleration of OPT-GEN vs OPT-DEV-POOLED",
+    "No optimization or mutation of DenseIndex, pack_cost_normalized_density, pack_greedy, or gen_02_phase2 sources",
+    "No replacement of original frozen Phase 2 terminal descendants or 837 ledger records",
+    "No G-E feedback into Round 4 replay decisions and no prospective G-F consumption or promotion"
+  ],
+  "workload_scope": {
+    "selection_splits": [
+      "ordinary_dev_v02",
+      "transfer_dev_v02"
+    ],
+    "n_queries": 272,
+    "n_families": 34,
+    "tx_sensitivity_pairs_enforced": 20,
+    "diagnostic_ge_excluded_from_replay": true
+  },
+  "measurement_definition": {
+    "primary_metric": "paired_e2e_search_plus_pack_p95_us = Q_0.95({ median_{s=1..11} L_e2e(q, s) })",
+    "atomic_timed_unit": "Single Instant::now() bracket wrapping DenseIndex::search_into -> DenseIndex::extract_pool_evidence -> pack_for_cfg (reusing pre-allocated DenseScratch and cleared HashMap buffers identically across all candidates).",
+    "warmup_sweeps": 1,
+    "measured_interleaved_sweeps": 11,
+    "interleaving_schedule": "Within each sweep s in 0..11 and query index q_idx in 0..272, cycle through all N=21 configurations in rotated order (s + q_idx + k) % 21.",
+    "variability_endpoints": [
+      "per_query_median_p50_us",
+      "per_query_median_p95_us",
+      "per_query_median_p99_us",
+      "sweep_p95_mean_us",
+      "sweep_p95_std_us",
+      "sweep_p95_median_us",
+      "sweep_p95_iqr_us",
+      "sweep_p95_min_us",
+      "sweep_p95_max_us",
+      "pooled_all_sweeps_p95_us",
+      "marginal_sum_comparison_p95_us = Q_0.95(L_search) + Q_0.95(L_pack)"
+    ],
+    "absolute_p95_ceiling_us": 88.8
+  },
+  "candidates_locked_count": 21,
+  "candidate_groups": {
+    "anchor": [
+      "M00_IDENTITY_INCUMBENT"
+    ],
+    "primary_naked_lexical_pos": [
+      "OPT-DEV-POOLED parent: M01.3(l=0.25,a=0.25,b=0.25)+M04.1(q=0.85)+M06.2(f=0.10) + 4 M05.2(w in {6,8}, b in {0.85,1.00}) proposals",
+      "OPT-GEN parent: M01.3(l=0.25,a=0.10,b=0.25)+M04.1(q=0.85)+M06.2(f=0.10) + 4 M05.2(w in {6,8}, b in {0.85,1.00}) proposals"
+    ],
+    "secondary_temporal_meta": [
+      "OPT-DEV-POOLED+META parent: M01.3(l=0.25,a=0.25,b=0.50)+M04.1(q=0.85)+M06.1(HardFilter) + 4 M05.2(w in {6,8}, b in {0.85,1.00}) proposals",
+      "OPT-GEN+META parent: M01.3(l=0.25,a=0.25,b=0.25)+M04.1(q=0.85)+M06.1(HardFilter) + 4 M05.2(w in {6,8}, b in {0.85,1.00}) proposals"
+    ]
+  },
+  "round4_replay_rules": {
+    "frozen_objectives_used": "GEN-02-DISCOVERY-POLICY-LOCK-V02",
+    "early_stop_min_delta_j": 0.005,
+    "tie_break_order": [
+      "comp_rate DESC",
+      "dof ASC",
+      "composed_index_bytes ASC",
+      "paired_e2e_p95_us ASC",
+      "candidate_id ASC"
+    ]
+  }
+}

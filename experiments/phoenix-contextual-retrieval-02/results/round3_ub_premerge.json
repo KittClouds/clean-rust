@@ -1,0 +1,4415 @@
+{
+  "schema": "phoenix.contextual_retrieval_02.round3_ub_premerge/v1",
+  "cohort_queries": 2479,
+  "cohort_l0_baseline": {
+    "rel_hits_at_10": 1827,
+    "rel_hits_at_100": 3892,
+    "hit_at_10": 0.574022
+  },
+  "ub_receipt": {
+    "schema": "phoenix.contextual_retrieval_02.ub_premerge_receipt/v1",
+    "model": "C:\\phoenix-target-overgraph\\ff-ub-01-20261014-v01\\model",
+    "dtype": "bf16",
+    "pooling": "masked_mean_l2",
+    "max_length": 128,
+    "batch_size": 128,
+    "unique_texts_encoded": 25000,
+    "load_seconds": 2.336,
+    "encode_seconds": 18.936,
+    "total_gpu_window_seconds": 21.343,
+    "ms_per_unique_text": 0.757,
+    "peak_cuda_allocated_mib": 702.39,
+    "peak_cuda_reserved_mib": 990.0,
+    "nvidia_smi_before": {
+      "gpu_name": "NVIDIA GeForce RTX 3080",
+      "memory_total_mib": 12288,
+      "memory_used_mib": 3820,
+      "memory_free_mib": 8272
+    },
+    "nvidia_smi_after_cleanup": {
+      "gpu_name": "NVIDIA GeForce RTX 3080",
+      "memory_total_mib": 12288,
+      "memory_used_mib": 4055,
+      "memory_free_mib": 8037
+    },
+    "cohort_queries": 2479,
+    "unique_queries_encoded": 2479,
+    "unique_docs_encoded": 22521,
+    "candidate_pairs_scored": 28990,
+    "missing_snippets": 0
+  },
+  "standalone_discrimination_auc": {
+    "A123_Combined_CPU": {
+      "all": {
+        "pairs": 18681,
+        "pos_rel": 742,
+        "auc_ub_cos": 0.7251067145938865,
+        "auc_alt_raw_qps": 0.7180332149877791,
+        "auc_alt_rel_qps": 0.7155606623764963
+      },
+      "arguana": {
+        "pairs": 6640,
+        "pos_rel": 127,
+        "auc_ub_cos": 0.815367448023396,
+        "auc_alt_raw_qps": 0.6030005404091877,
+        "auc_alt_rel_qps": 0.5919596301038141
+      },
+      "quora": {
+        "pairs": 6883,
+        "pos_rel": 310,
+        "auc_ub_cos": 0.8461865009839863,
+        "auc_alt_raw_qps": 0.7082981208560927,
+        "auc_alt_rel_qps": 0.7633211132541237
+      },
+      "trec-covid": {
+        "pairs": 240,
+        "pos_rel": 142,
+        "auc_ub_cos": 0.7607789594711124,
+        "auc_alt_raw_qps": 0.6413840183960908,
+        "auc_alt_rel_qps": 0.5411396953147456
+      },
+      "scidocs": {
+        "pairs": 4918,
+        "pos_rel": 163,
+        "auc_ub_cos": 0.6521330469057434,
+        "auc_alt_raw_qps": 0.5369936714985195,
+        "auc_alt_rel_qps": 0.48834742892531596
+      }
+    },
+    "A4_LFM3_Paraphrase": {
+      "all": {
+        "pairs": 13527,
+        "pos_rel": 549,
+        "auc_ub_cos": 0.7348341497633237,
+        "auc_alt_raw_qps": 0.7338532267440963,
+        "auc_alt_rel_qps": 0.6910966884970811
+      },
+      "arguana": {
+        "pairs": 2336,
+        "pos_rel": 28,
+        "auc_ub_cos": 0.8379317281505323,
+        "auc_alt_raw_qps": 0.593610732854667,
+        "auc_alt_rel_qps": 0.5503605471651399
+      },
+      "quora": {
+        "pairs": 6343,
+        "pos_rel": 203,
+        "auc_ub_cos": 0.8746786797387719,
+        "auc_alt_raw_qps": 0.7149664639527608,
+        "auc_alt_rel_qps": 0.7006298037579628
+      },
+      "trec-covid": {
+        "pairs": 240,
+        "pos_rel": 167,
+        "auc_ub_cos": 0.714789598884423,
+        "auc_alt_raw_qps": 0.6230415880567632,
+        "auc_alt_rel_qps": 0.5325650069723566
+      },
+      "scidocs": {
+        "pairs": 4608,
+        "pos_rel": 151,
+        "auc_ub_cos": 0.6407503933837241,
+        "auc_alt_raw_qps": 0.558385722585352,
+        "auc_alt_rel_qps": 0.5128260181543431
+      }
+    },
+    "A123_plus_A4": {
+      "all": {
+        "pairs": 18776,
+        "pos_rel": 717,
+        "auc_ub_cos": 0.720552608322496,
+        "auc_alt_raw_qps": 0.7220970964303198,
+        "auc_alt_rel_qps": 0.7142975801539398
+      },
+      "arguana": {
+        "pairs": 6648,
+        "pos_rel": 112,
+        "auc_ub_cos": 0.8347947903916769,
+        "auc_alt_raw_qps": 0.5909488929445708,
+        "auc_alt_rel_qps": 0.5688064182986536
+      },
+      "quora": {
+        "pairs": 6949,
+        "pos_rel": 273,
+        "auc_ub_cos": 0.8564416410431989,
+        "auc_alt_raw_qps": 0.7052524816904685,
+        "auc_alt_rel_qps": 0.7308913126019178
+      },
+      "trec-covid": {
+        "pairs": 240,
+        "pos_rel": 155,
+        "auc_ub_cos": 0.7162428842504743,
+        "auc_alt_raw_qps": 0.6651992409867172,
+        "auc_alt_rel_qps": 0.5792789373814041
+      },
+      "scidocs": {
+        "pairs": 4939,
+        "pos_rel": 177,
+        "auc_ub_cos": 0.634088250438381,
+        "auc_alt_raw_qps": 0.5553249951950113,
+        "auc_alt_rel_qps": 0.4915283897711876
+      }
+    }
+  },
+  "arms": {
+    "A123_Combined_CPU": {
+      "pure_qps_summary": {
+        "zero_disp_best": null,
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 8,
+            "alpha": 0.9,
+            "tau_cos": -2.0,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1840,
+            "recovered_rel_at_10": 16,
+            "displaced_l0_at_10": 3,
+            "net_gain_at_10": 13,
+            "qnp_pulls_at_10": 57,
+            "rel_hits_at_100": 3970,
+            "net_gain_at_100": 78,
+            "qnp_pulls_at_100": 410,
+            "hit_at_10": 0.578862,
+            "recall_at_100": 0.70448,
+            "mrr_at_10": 0.303297,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 789,
+                "new10": 13,
+                "disp10": 0,
+                "qnp10": 33,
+                "net100": 67,
+                "net10": 13
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 182,
+                "new10": 1,
+                "disp10": 0,
+                "qnp10": 1,
+                "net100": 6,
+                "net10": 1
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 417,
+                "new10": 2,
+                "disp10": 3,
+                "qnp10": 23,
+                "net100": 5,
+                "net10": -1
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 6,
+            "alpha": 0.9,
+            "tau_cos": -2.0,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1876,
+            "recovered_rel_at_10": 55,
+            "displaced_l0_at_10": 6,
+            "net_gain_at_10": 49,
+            "qnp_pulls_at_10": 226,
+            "rel_hits_at_100": 3972,
+            "net_gain_at_100": 80,
+            "qnp_pulls_at_100": 422,
+            "hit_at_10": 0.590964,
+            "recall_at_100": 0.705018,
+            "mrr_at_10": 0.304751,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 820,
+                "new10": 46,
+                "disp10": 2,
+                "qnp10": 149,
+                "net100": 69,
+                "net10": 44
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 184,
+                "new10": 4,
+                "disp10": 1,
+                "qnp10": 1,
+                "net100": 6,
+                "net10": 3
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 420,
+                "new10": 5,
+                "disp10": 3,
+                "qnp10": 76,
+                "net100": 5,
+                "net10": 2
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 8,
+            "alpha": 1.0,
+            "tau_cos": -2.0,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1947,
+            "recovered_rel_at_10": 140,
+            "displaced_l0_at_10": 20,
+            "net_gain_at_10": 120,
+            "qnp_pulls_at_10": 480,
+            "rel_hits_at_100": 3975,
+            "net_gain_at_100": 83,
+            "qnp_pulls_at_100": 437,
+            "hit_at_10": 0.616378,
+            "recall_at_100": 0.706228,
+            "mrr_at_10": 0.307511,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 893,
+                "new10": 126,
+                "disp10": 9,
+                "qnp10": 348,
+                "net100": 72,
+                "net10": 117
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 184,
+                "new10": 10,
+                "disp10": 7,
+                "qnp10": 6,
+                "net100": 6,
+                "net10": 3
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 418,
+                "new10": 4,
+                "disp10": 4,
+                "qnp10": 126,
+                "net100": 5,
+                "net10": 0
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 5,
+            "alpha": 1.35,
+            "tau_cos": -2.0,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1987,
+            "recovered_rel_at_10": 199,
+            "displaced_l0_at_10": 39,
+            "net_gain_at_10": 160,
+            "qnp_pulls_at_10": 885,
+            "rel_hits_at_100": 3980,
+            "net_gain_at_100": 88,
+            "qnp_pulls_at_100": 522,
+            "hit_at_10": 0.628479,
+            "recall_at_100": 0.707708,
+            "mrr_at_10": 0.311904,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 922,
+                "new10": 165,
+                "disp10": 19,
+                "qnp10": 550,
+                "net100": 77,
+                "net10": 146
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 185,
+                "new10": 18,
+                "disp10": 14,
+                "qnp10": 10,
+                "net100": 6,
+                "net10": 4
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 428,
+                "new10": 16,
+                "disp10": 6,
+                "qnp10": 325,
+                "net100": 5,
+                "net10": 10
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_rrf_lock",
+            "k_lock": 5,
+            "alpha": 1.0,
+            "tau_cos": -2.0,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 2027,
+            "recovered_rel_at_10": 260,
+            "displaced_l0_at_10": 60,
+            "net_gain_at_10": 200,
+            "qnp_pulls_at_10": 2118,
+            "rel_hits_at_100": 3981,
+            "net_gain_at_100": 89,
+            "qnp_pulls_at_100": 764,
+            "hit_at_10": 0.640581,
+            "recall_at_100": 0.708111,
+            "mrr_at_10": 0.313376,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 476,
+                "new10": 36,
+                "disp10": 12,
+                "qnp10": 756,
+                "net100": 1,
+                "net10": 24
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 930,
+                "new10": 175,
+                "disp10": 21,
+                "qnp10": 805,
+                "net100": 77,
+                "net10": 154
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 186,
+                "new10": 19,
+                "disp10": 14,
+                "qnp10": 10,
+                "net100": 6,
+                "net10": 5
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 435,
+                "new10": 30,
+                "disp10": 13,
+                "qnp10": 547,
+                "net100": 5,
+                "net10": 17
+              }
+            }
+          }
+        }
+      },
+      "a5a_ub_filter_summary": {
+        "zero_disp_best": null,
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "ub_filter_rel",
+            "k_lock": 8,
+            "alpha": 0.9,
+            "tau_cos": 0.65,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1841,
+            "recovered_rel_at_10": 17,
+            "displaced_l0_at_10": 3,
+            "net_gain_at_10": 14,
+            "qnp_pulls_at_10": 41,
+            "rel_hits_at_100": 3958,
+            "net_gain_at_100": 66,
+            "qnp_pulls_at_100": 304,
+            "hit_at_10": 0.579266,
+            "recall_at_100": 0.701094,
+            "mrr_at_10": 0.303338,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 790,
+                "new10": 14,
+                "disp10": 0,
+                "qnp10": 23,
+                "net100": 56,
+                "net10": 14
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 182,
+                "new10": 1,
+                "disp10": 0,
+                "qnp10": 1,
+                "net100": 6,
+                "net10": 1
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 417,
+                "new10": 2,
+                "disp10": 3,
+                "qnp10": 17,
+                "net100": 4,
+                "net10": -1
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "ub_filter_rel",
+            "k_lock": 6,
+            "alpha": 0.9,
+            "tau_cos": 0.55,
+            "max_novel": 8,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1875,
+            "recovered_rel_at_10": 55,
+            "displaced_l0_at_10": 7,
+            "net_gain_at_10": 48,
+            "qnp_pulls_at_10": 238,
+            "rel_hits_at_100": 4010,
+            "net_gain_at_100": 118,
+            "qnp_pulls_at_100": 1663,
+            "hit_at_10": 0.589351,
+            "recall_at_100": 0.706833,
+            "mrr_at_10": 0.304538,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 820,
+                "new10": 46,
+                "disp10": 2,
+                "qnp10": 159,
+                "net100": 80,
+                "net10": 44
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 184,
+                "new10": 5,
+                "disp10": 2,
+                "qnp10": 1,
+                "net100": 29,
+                "net10": 3
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 419,
+                "new10": 4,
+                "disp10": 3,
+                "qnp10": 78,
+                "net100": 9,
+                "net10": 1
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "ub_filter_rel",
+            "k_lock": 5,
+            "alpha": 1.0,
+            "tau_cos": 0.65,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1953,
+            "recovered_rel_at_10": 148,
+            "displaced_l0_at_10": 22,
+            "net_gain_at_10": 126,
+            "qnp_pulls_at_10": 484,
+            "rel_hits_at_100": 3966,
+            "net_gain_at_100": 74,
+            "qnp_pulls_at_100": 347,
+            "hit_at_10": 0.616378,
+            "recall_at_100": 0.703783,
+            "mrr_at_10": 0.309675,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 896,
+                "new10": 130,
+                "disp10": 10,
+                "qnp10": 344,
+                "net100": 64,
+                "net10": 120
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 185,
+                "new10": 13,
+                "disp10": 9,
+                "qnp10": 6,
+                "net100": 6,
+                "net10": 4
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 420,
+                "new10": 5,
+                "disp10": 3,
+                "qnp10": 134,
+                "net100": 4,
+                "net10": 2
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "ub_filter_rel",
+            "k_lock": 7,
+            "alpha": 1.15,
+            "tau_cos": 0.35,
+            "max_novel": 2,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1989,
+            "recovered_rel_at_10": 207,
+            "displaced_l0_at_10": 45,
+            "net_gain_at_10": 162,
+            "qnp_pulls_at_10": 987,
+            "rel_hits_at_100": 3983,
+            "net_gain_at_100": 91,
+            "qnp_pulls_at_100": 845,
+            "hit_at_10": 0.625656,
+            "recall_at_100": 0.706777,
+            "mrr_at_10": 0.309163,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 928,
+                "new10": 169,
+                "disp10": 17,
+                "qnp10": 679,
+                "net100": 76,
+                "net10": 152
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 186,
+                "new10": 28,
+                "disp10": 23,
+                "qnp10": 17,
+                "net100": 8,
+                "net10": 5
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 423,
+                "new10": 10,
+                "disp10": 5,
+                "qnp10": 291,
+                "net100": 7,
+                "net10": 5
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_filter_rel",
+            "k_lock": 6,
+            "alpha": 1.35,
+            "tau_cos": 0.65,
+            "max_novel": 8,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 2006,
+            "recovered_rel_at_10": 273,
+            "displaced_l0_at_10": 94,
+            "net_gain_at_10": 179,
+            "qnp_pulls_at_10": 1628,
+            "rel_hits_at_100": 4039,
+            "net_gain_at_100": 147,
+            "qnp_pulls_at_100": 1909,
+            "hit_at_10": 0.626462,
+            "recall_at_100": 0.712954,
+            "mrr_at_10": 0.310228,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 937,
+                "new10": 194,
+                "disp10": 33,
+                "qnp10": 1172,
+                "net100": 105,
+                "net10": 161
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 191,
+                "new10": 61,
+                "disp10": 51,
+                "qnp10": 35,
+                "net100": 29,
+                "net10": 10
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 426,
+                "new10": 18,
+                "disp10": 10,
+                "qnp10": 421,
+                "net100": 13,
+                "net10": 8
+              }
+            }
+          }
+        }
+      },
+      "a5b_ub_rescore_summary": {
+        "zero_disp_best": null,
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 0.85,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.25,
+            "rel_hits_at_10": 1844,
+            "recovered_rel_at_10": 20,
+            "displaced_l0_at_10": 3,
+            "net_gain_at_10": 17,
+            "qnp_pulls_at_10": 80,
+            "rel_hits_at_100": 3957,
+            "net_gain_at_100": 65,
+            "qnp_pulls_at_100": 377,
+            "hit_at_10": 0.580073,
+            "recall_at_100": 0.700434,
+            "mrr_at_10": 0.303446,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 793,
+                "new10": 18,
+                "disp10": 1,
+                "qnp10": 49,
+                "net100": 56,
+                "net10": 17
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 181,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 1,
+                "net100": 5,
+                "net10": 0
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 418,
+                "new10": 2,
+                "disp10": 2,
+                "qnp10": 30,
+                "net100": 4,
+                "net10": 0
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 8,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.25,
+            "rel_hits_at_10": 1906,
+            "recovered_rel_at_10": 90,
+            "displaced_l0_at_10": 11,
+            "net_gain_at_10": 79,
+            "qnp_pulls_at_10": 247,
+            "rel_hits_at_100": 3968,
+            "net_gain_at_100": 76,
+            "qnp_pulls_at_100": 400,
+            "hit_at_10": 0.601452,
+            "recall_at_100": 0.704401,
+            "mrr_at_10": 0.305736,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 855,
+                "new10": 84,
+                "disp10": 5,
+                "qnp10": 180,
+                "net100": 67,
+                "net10": 79
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 182,
+                "new10": 4,
+                "disp10": 3,
+                "qnp10": 4,
+                "net100": 5,
+                "net10": 1
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 417,
+                "new10": 2,
+                "disp10": 3,
+                "qnp10": 63,
+                "net100": 4,
+                "net10": -1
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 1.0,
+            "tau_cos": 0.4,
+            "max_novel": 1,
+            "beta_ub": 0.25,
+            "rel_hits_at_10": 1952,
+            "recovered_rel_at_10": 146,
+            "displaced_l0_at_10": 21,
+            "net_gain_at_10": 125,
+            "qnp_pulls_at_10": 490,
+            "rel_hits_at_100": 3969,
+            "net_gain_at_100": 77,
+            "qnp_pulls_at_100": 443,
+            "hit_at_10": 0.616378,
+            "recall_at_100": 0.704482,
+            "mrr_at_10": 0.30837,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 892,
+                "new10": 126,
+                "disp10": 10,
+                "qnp10": 328,
+                "net100": 67,
+                "net10": 116
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 186,
+                "new10": 12,
+                "disp10": 7,
+                "qnp10": 6,
+                "net100": 5,
+                "net10": 5
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 422,
+                "new10": 8,
+                "disp10": 4,
+                "qnp10": 156,
+                "net100": 5,
+                "net10": 4
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 8,
+            "alpha": 1.2,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 1999,
+            "recovered_rel_at_10": 210,
+            "displaced_l0_at_10": 38,
+            "net_gain_at_10": 172,
+            "qnp_pulls_at_10": 888,
+            "rel_hits_at_100": 3979,
+            "net_gain_at_100": 87,
+            "qnp_pulls_at_100": 622,
+            "hit_at_10": 0.629286,
+            "recall_at_100": 0.706985,
+            "mrr_at_10": 0.308918,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 454,
+                "new10": 2,
+                "disp10": 0,
+                "qnp10": 50,
+                "net100": 2,
+                "net10": 2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 926,
+                "new10": 169,
+                "disp10": 19,
+                "qnp10": 522,
+                "net100": 72,
+                "net10": 150
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 190,
+                "new10": 23,
+                "disp10": 14,
+                "qnp10": 6,
+                "net100": 8,
+                "net10": 9
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 429,
+                "new10": 16,
+                "disp10": 5,
+                "qnp10": 310,
+                "net100": 5,
+                "net10": 11
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 1.2,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 2061,
+            "recovered_rel_at_10": 321,
+            "displaced_l0_at_10": 87,
+            "net_gain_at_10": 234,
+            "qnp_pulls_at_10": 2284,
+            "rel_hits_at_100": 4011,
+            "net_gain_at_100": 119,
+            "qnp_pulls_at_100": 1410,
+            "hit_at_10": 0.640581,
+            "recall_at_100": 0.713271,
+            "mrr_at_10": 0.311897,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 464,
+                "new10": 18,
+                "disp10": 6,
+                "qnp10": 382,
+                "net100": 6,
+                "net10": 12
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 958,
+                "new10": 213,
+                "disp10": 31,
+                "qnp10": 1155,
+                "net100": 90,
+                "net10": 182
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 195,
+                "new10": 42,
+                "disp10": 28,
+                "qnp10": 15,
+                "net100": 14,
+                "net10": 14
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 444,
+                "new10": 48,
+                "disp10": 22,
+                "qnp10": 732,
+                "net100": 9,
+                "net10": 26
+              }
+            }
+          }
+        }
+      },
+      "a5c_ub_rrf_summary": {
+        "zero_disp_best": null,
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": null,
+          "qnp_le_250": null,
+          "qnp_le_500": null,
+          "qnp_le_1000": null,
+          "qnp_le_2500": {
+            "mode": "ub_rrf_lock",
+            "k_lock": 5,
+            "alpha": 0.65,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 1.0,
+            "rel_hits_at_10": 2037,
+            "recovered_rel_at_10": 262,
+            "displaced_l0_at_10": 52,
+            "net_gain_at_10": 210,
+            "qnp_pulls_at_10": 1681,
+            "rel_hits_at_100": 3975,
+            "net_gain_at_100": 83,
+            "qnp_pulls_at_100": 648,
+            "hit_at_10": 0.641791,
+            "recall_at_100": 0.70642,
+            "mrr_at_10": 0.313301,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 483,
+                "new10": 42,
+                "disp10": 11,
+                "qnp10": 685,
+                "net100": 3,
+                "net10": 31
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 930,
+                "new10": 171,
+                "disp10": 17,
+                "qnp10": 557,
+                "net100": 69,
+                "net10": 154
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 188,
+                "new10": 21,
+                "disp10": 14,
+                "qnp10": 7,
+                "net100": 7,
+                "net10": 7
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 436,
+                "new10": 28,
+                "disp10": 10,
+                "qnp10": 432,
+                "net100": 4,
+                "net10": 18
+              }
+            }
+          }
+        }
+      },
+      "ub_all_summary": {
+        "zero_disp_best": null,
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 0.85,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.25,
+            "rel_hits_at_10": 1844,
+            "recovered_rel_at_10": 20,
+            "displaced_l0_at_10": 3,
+            "net_gain_at_10": 17,
+            "qnp_pulls_at_10": 80,
+            "rel_hits_at_100": 3957,
+            "net_gain_at_100": 65,
+            "qnp_pulls_at_100": 377,
+            "hit_at_10": 0.580073,
+            "recall_at_100": 0.700434,
+            "mrr_at_10": 0.303446,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 793,
+                "new10": 18,
+                "disp10": 1,
+                "qnp10": 49,
+                "net100": 56,
+                "net10": 17
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 181,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 1,
+                "net100": 5,
+                "net10": 0
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 418,
+                "new10": 2,
+                "disp10": 2,
+                "qnp10": 30,
+                "net100": 4,
+                "net10": 0
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 8,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.25,
+            "rel_hits_at_10": 1906,
+            "recovered_rel_at_10": 90,
+            "displaced_l0_at_10": 11,
+            "net_gain_at_10": 79,
+            "qnp_pulls_at_10": 247,
+            "rel_hits_at_100": 3968,
+            "net_gain_at_100": 76,
+            "qnp_pulls_at_100": 400,
+            "hit_at_10": 0.601452,
+            "recall_at_100": 0.704401,
+            "mrr_at_10": 0.305736,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 855,
+                "new10": 84,
+                "disp10": 5,
+                "qnp10": 180,
+                "net100": 67,
+                "net10": 79
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 182,
+                "new10": 4,
+                "disp10": 3,
+                "qnp10": 4,
+                "net100": 5,
+                "net10": 1
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 417,
+                "new10": 2,
+                "disp10": 3,
+                "qnp10": 63,
+                "net100": 4,
+                "net10": -1
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "ub_filter_rel",
+            "k_lock": 5,
+            "alpha": 1.0,
+            "tau_cos": 0.65,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1953,
+            "recovered_rel_at_10": 148,
+            "displaced_l0_at_10": 22,
+            "net_gain_at_10": 126,
+            "qnp_pulls_at_10": 484,
+            "rel_hits_at_100": 3966,
+            "net_gain_at_100": 74,
+            "qnp_pulls_at_100": 347,
+            "hit_at_10": 0.616378,
+            "recall_at_100": 0.703783,
+            "mrr_at_10": 0.309675,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 896,
+                "new10": 130,
+                "disp10": 10,
+                "qnp10": 344,
+                "net100": 64,
+                "net10": 120
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 185,
+                "new10": 13,
+                "disp10": 9,
+                "qnp10": 6,
+                "net100": 6,
+                "net10": 4
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 420,
+                "new10": 5,
+                "disp10": 3,
+                "qnp10": 134,
+                "net100": 4,
+                "net10": 2
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 8,
+            "alpha": 1.2,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 1999,
+            "recovered_rel_at_10": 210,
+            "displaced_l0_at_10": 38,
+            "net_gain_at_10": 172,
+            "qnp_pulls_at_10": 888,
+            "rel_hits_at_100": 3979,
+            "net_gain_at_100": 87,
+            "qnp_pulls_at_100": 622,
+            "hit_at_10": 0.629286,
+            "recall_at_100": 0.706985,
+            "mrr_at_10": 0.308918,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 454,
+                "new10": 2,
+                "disp10": 0,
+                "qnp10": 50,
+                "net100": 2,
+                "net10": 2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 926,
+                "new10": 169,
+                "disp10": 19,
+                "qnp10": 522,
+                "net100": 72,
+                "net10": 150
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 190,
+                "new10": 23,
+                "disp10": 14,
+                "qnp10": 6,
+                "net100": 8,
+                "net10": 9
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 429,
+                "new10": 16,
+                "disp10": 5,
+                "qnp10": 310,
+                "net100": 5,
+                "net10": 11
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 1.2,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 2061,
+            "recovered_rel_at_10": 321,
+            "displaced_l0_at_10": 87,
+            "net_gain_at_10": 234,
+            "qnp_pulls_at_10": 2284,
+            "rel_hits_at_100": 4011,
+            "net_gain_at_100": 119,
+            "qnp_pulls_at_100": 1410,
+            "hit_at_10": 0.640581,
+            "recall_at_100": 0.713271,
+            "mrr_at_10": 0.311897,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 464,
+                "new10": 18,
+                "disp10": 6,
+                "qnp10": 382,
+                "net100": 6,
+                "net10": 12
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 958,
+                "new10": 213,
+                "disp10": 31,
+                "qnp10": 1155,
+                "net100": 90,
+                "net10": 182
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 195,
+                "new10": 42,
+                "disp10": 28,
+                "qnp10": 15,
+                "net100": 14,
+                "net10": 14
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 444,
+                "new10": 48,
+                "disp10": 22,
+                "qnp10": 732,
+                "net100": 9,
+                "net10": 26
+              }
+            }
+          }
+        }
+      }
+    },
+    "A123_plus_A4": {
+      "pure_qps_summary": {
+        "zero_disp_best": {
+          "mode": "qps_rel_anchor",
+          "k_lock": 8,
+          "alpha": 0.75,
+          "tau_cos": -2.0,
+          "max_novel": 8,
+          "beta_ub": 0.0,
+          "rel_hits_at_10": 1827,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "qnp_pulls_at_10": 6,
+          "rel_hits_at_100": 4000,
+          "net_gain_at_100": 108,
+          "qnp_pulls_at_100": 1903,
+          "hit_at_10": 0.574022,
+          "recall_at_100": 0.697052,
+          "mrr_at_10": 0.302795,
+          "per_dataset": {
+            "arguana": {
+              "queries": 831,
+              "rel10": 452,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 0,
+              "net10": 0
+            },
+            "quora": {
+              "queries": 1000,
+              "rel10": 776,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 5,
+              "net100": 55,
+              "net10": 0
+            },
+            "trec-covid": {
+              "queries": 30,
+              "rel10": 181,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 44,
+              "net10": 0
+            },
+            "scidocs": {
+              "queries": 618,
+              "rel10": 418,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 1,
+              "net100": 9,
+              "net10": 0
+            }
+          }
+        },
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 8,
+            "alpha": 0.9,
+            "tau_cos": -2.0,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1838,
+            "recovered_rel_at_10": 13,
+            "displaced_l0_at_10": 2,
+            "net_gain_at_10": 11,
+            "qnp_pulls_at_10": 67,
+            "rel_hits_at_100": 3944,
+            "net_gain_at_100": 52,
+            "qnp_pulls_at_100": 511,
+            "hit_at_10": 0.578056,
+            "recall_at_100": 0.69426,
+            "mrr_at_10": 0.303212,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 786,
+                "new10": 11,
+                "disp10": 1,
+                "qnp10": 47,
+                "net100": 40,
+                "net10": 10
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 182,
+                "new10": 1,
+                "disp10": 0,
+                "qnp10": 1,
+                "net100": 11,
+                "net10": 1
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 418,
+                "new10": 1,
+                "disp10": 1,
+                "qnp10": 19,
+                "net100": 1,
+                "net10": 0
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 7,
+            "alpha": 0.9,
+            "tau_cos": -2.0,
+            "max_novel": 2,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1847,
+            "recovered_rel_at_10": 26,
+            "displaced_l0_at_10": 6,
+            "net_gain_at_10": 20,
+            "qnp_pulls_at_10": 164,
+            "rel_hits_at_100": 3965,
+            "net_gain_at_100": 73,
+            "qnp_pulls_at_100": 991,
+            "hit_at_10": 0.579266,
+            "recall_at_100": 0.697733,
+            "mrr_at_10": 0.303342,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 0,
+                "disp10": 1,
+                "qnp10": 1,
+                "net100": 0,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 794,
+                "new10": 19,
+                "disp10": 1,
+                "qnp10": 118,
+                "net100": 55,
+                "net10": 18
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 182,
+                "new10": 4,
+                "disp10": 3,
+                "qnp10": 1,
+                "net100": 16,
+                "net10": 1
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 420,
+                "new10": 3,
+                "disp10": 1,
+                "qnp10": 44,
+                "net100": 2,
+                "net10": 2
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 5,
+            "alpha": 0.9,
+            "tau_cos": -2.0,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1886,
+            "recovered_rel_at_10": 72,
+            "displaced_l0_at_10": 13,
+            "net_gain_at_10": 59,
+            "qnp_pulls_at_10": 428,
+            "rel_hits_at_100": 3945,
+            "net_gain_at_100": 53,
+            "qnp_pulls_at_100": 530,
+            "hit_at_10": 0.589754,
+            "recall_at_100": 0.694664,
+            "mrr_at_10": 0.304772,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 0,
+                "disp10": 1,
+                "qnp10": 4,
+                "net100": 0,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 825,
+                "new10": 55,
+                "disp10": 6,
+                "qnp10": 305,
+                "net100": 41,
+                "net10": 49
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 188,
+                "new10": 10,
+                "disp10": 3,
+                "qnp10": 1,
+                "net100": 11,
+                "net10": 7
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 422,
+                "new10": 7,
+                "disp10": 3,
+                "qnp10": 118,
+                "net100": 1,
+                "net10": 4
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 5,
+            "alpha": 1.35,
+            "tau_cos": -2.0,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1952,
+            "recovered_rel_at_10": 166,
+            "displaced_l0_at_10": 41,
+            "net_gain_at_10": 125,
+            "qnp_pulls_at_10": 984,
+            "rel_hits_at_100": 3951,
+            "net_gain_at_100": 59,
+            "qnp_pulls_at_100": 590,
+            "hit_at_10": 0.61073,
+            "recall_at_100": 0.696492,
+            "mrr_at_10": 0.308864,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 450,
+                "new10": 0,
+                "disp10": 2,
+                "qnp10": 7,
+                "net100": 0,
+                "net10": -2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 879,
+                "new10": 121,
+                "disp10": 18,
+                "qnp10": 646,
+                "net100": 46,
+                "net10": 103
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 189,
+                "new10": 23,
+                "disp10": 15,
+                "qnp10": 7,
+                "net100": 11,
+                "net10": 8
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 434,
+                "new10": 22,
+                "disp10": 6,
+                "qnp10": 324,
+                "net100": 2,
+                "net10": 16
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 5,
+            "alpha": 1.35,
+            "tau_cos": -2.0,
+            "max_novel": 3,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1997,
+            "recovered_rel_at_10": 267,
+            "displaced_l0_at_10": 97,
+            "net_gain_at_10": 170,
+            "qnp_pulls_at_10": 2273,
+            "rel_hits_at_100": 4005,
+            "net_gain_at_100": 113,
+            "qnp_pulls_at_100": 1797,
+            "hit_at_10": 0.619605,
+            "recall_at_100": 0.705526,
+            "mrr_at_10": 0.30994,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 450,
+                "new10": 0,
+                "disp10": 2,
+                "qnp10": 19,
+                "net100": 0,
+                "net10": -2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 914,
+                "new10": 176,
+                "disp10": 38,
+                "qnp10": 1574,
+                "net100": 82,
+                "net10": 138
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 197,
+                "new10": 62,
+                "disp10": 46,
+                "qnp10": 27,
+                "net100": 21,
+                "net10": 16
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 436,
+                "new10": 29,
+                "disp10": 11,
+                "qnp10": 653,
+                "net100": 10,
+                "net10": 18
+              }
+            }
+          }
+        }
+      },
+      "a5a_ub_filter_summary": {
+        "zero_disp_best": {
+          "mode": "ub_filter_rel",
+          "k_lock": 8,
+          "alpha": 0.75,
+          "tau_cos": 0.65,
+          "max_novel": 8,
+          "beta_ub": 0.0,
+          "rel_hits_at_10": 1827,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "qnp_pulls_at_10": 4,
+          "rel_hits_at_100": 3987,
+          "net_gain_at_100": 95,
+          "qnp_pulls_at_100": 1237,
+          "hit_at_10": 0.574022,
+          "recall_at_100": 0.694698,
+          "mrr_at_10": 0.302795,
+          "per_dataset": {
+            "arguana": {
+              "queries": 831,
+              "rel10": 452,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 0,
+              "net10": 0
+            },
+            "quora": {
+              "queries": 1000,
+              "rel10": 776,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 4,
+              "net100": 48,
+              "net10": 0
+            },
+            "trec-covid": {
+              "queries": 30,
+              "rel10": 181,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 43,
+              "net10": 0
+            },
+            "scidocs": {
+              "queries": 618,
+              "rel10": 418,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 4,
+              "net10": 0
+            }
+          }
+        },
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "ub_filter_rel",
+            "k_lock": 8,
+            "alpha": 0.9,
+            "tau_cos": 0.65,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1838,
+            "recovered_rel_at_10": 13,
+            "displaced_l0_at_10": 2,
+            "net_gain_at_10": 11,
+            "qnp_pulls_at_10": 48,
+            "rel_hits_at_100": 3943,
+            "net_gain_at_100": 51,
+            "qnp_pulls_at_100": 402,
+            "hit_at_10": 0.578056,
+            "recall_at_100": 0.693413,
+            "mrr_at_10": 0.303212,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 786,
+                "new10": 11,
+                "disp10": 1,
+                "qnp10": 34,
+                "net100": 37,
+                "net10": 10
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 182,
+                "new10": 1,
+                "disp10": 0,
+                "qnp10": 1,
+                "net100": 11,
+                "net10": 1
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 418,
+                "new10": 1,
+                "disp10": 1,
+                "qnp10": 13,
+                "net100": 3,
+                "net10": 0
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "ub_filter_rel",
+            "k_lock": 6,
+            "alpha": 0.9,
+            "tau_cos": 0.65,
+            "max_novel": 2,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1868,
+            "recovered_rel_at_10": 50,
+            "displaced_l0_at_10": 9,
+            "net_gain_at_10": 41,
+            "qnp_pulls_at_10": 240,
+            "rel_hits_at_100": 3965,
+            "net_gain_at_100": 73,
+            "qnp_pulls_at_100": 769,
+            "hit_at_10": 0.586527,
+            "recall_at_100": 0.697511,
+            "mrr_at_10": 0.304228,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 0,
+                "disp10": 1,
+                "qnp10": 3,
+                "net100": 0,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 814,
+                "new10": 40,
+                "disp10": 2,
+                "qnp10": 176,
+                "net100": 54,
+                "net10": 38
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 183,
+                "new10": 6,
+                "disp10": 4,
+                "qnp10": 2,
+                "net100": 16,
+                "net10": 2
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 420,
+                "new10": 4,
+                "disp10": 2,
+                "qnp10": 59,
+                "net100": 3,
+                "net10": 2
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "ub_filter_rel",
+            "k_lock": 7,
+            "alpha": 1.0,
+            "tau_cos": 0.65,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1921,
+            "recovered_rel_at_10": 120,
+            "displaced_l0_at_10": 26,
+            "net_gain_at_10": 94,
+            "qnp_pulls_at_10": 499,
+            "rel_hits_at_100": 3948,
+            "net_gain_at_100": 56,
+            "qnp_pulls_at_100": 427,
+            "hit_at_10": 0.602662,
+            "recall_at_100": 0.69543,
+            "mrr_at_10": 0.306352,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 0,
+                "disp10": 1,
+                "qnp10": 4,
+                "net100": 0,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 861,
+                "new10": 94,
+                "disp10": 9,
+                "qnp10": 375,
+                "net100": 42,
+                "net10": 85
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 189,
+                "new10": 20,
+                "disp10": 12,
+                "qnp10": 5,
+                "net100": 11,
+                "net10": 8
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 420,
+                "new10": 6,
+                "disp10": 4,
+                "qnp10": 115,
+                "net100": 3,
+                "net10": 2
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "ub_filter_rel",
+            "k_lock": 7,
+            "alpha": 1.15,
+            "tau_cos": 0.65,
+            "max_novel": 2,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1958,
+            "recovered_rel_at_10": 189,
+            "displaced_l0_at_10": 58,
+            "net_gain_at_10": 131,
+            "qnp_pulls_at_10": 969,
+            "rel_hits_at_100": 3973,
+            "net_gain_at_100": 81,
+            "qnp_pulls_at_100": 862,
+            "hit_at_10": 0.613554,
+            "recall_at_100": 0.700335,
+            "mrr_at_10": 0.307672,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 450,
+                "new10": 0,
+                "disp10": 2,
+                "qnp10": 9,
+                "net100": 0,
+                "net10": -2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 894,
+                "new10": 137,
+                "disp10": 19,
+                "qnp10": 733,
+                "net100": 62,
+                "net10": 118
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 191,
+                "new10": 40,
+                "disp10": 30,
+                "qnp10": 15,
+                "net100": 16,
+                "net10": 10
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 423,
+                "new10": 12,
+                "disp10": 7,
+                "qnp10": 212,
+                "net100": 3,
+                "net10": 5
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_filter_rel",
+            "k_lock": 5,
+            "alpha": 1.35,
+            "tau_cos": 0.65,
+            "max_novel": 8,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1996,
+            "recovered_rel_at_10": 299,
+            "displaced_l0_at_10": 130,
+            "net_gain_at_10": 169,
+            "qnp_pulls_at_10": 2230,
+            "rel_hits_at_100": 4038,
+            "net_gain_at_100": 146,
+            "qnp_pulls_at_100": 2471,
+            "hit_at_10": 0.618395,
+            "recall_at_100": 0.706347,
+            "mrr_at_10": 0.309893,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 450,
+                "new10": 0,
+                "disp10": 2,
+                "qnp10": 23,
+                "net100": 0,
+                "net10": -2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 910,
+                "new10": 179,
+                "disp10": 45,
+                "qnp10": 1625,
+                "net100": 90,
+                "net10": 134
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 200,
+                "new10": 90,
+                "disp10": 71,
+                "qnp10": 41,
+                "net100": 46,
+                "net10": 19
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 436,
+                "new10": 30,
+                "disp10": 12,
+                "qnp10": 541,
+                "net100": 10,
+                "net10": 18
+              }
+            }
+          }
+        }
+      },
+      "a5b_ub_rescore_summary": {
+        "zero_disp_best": {
+          "mode": "ub_rescore_anchor",
+          "k_lock": 8,
+          "alpha": 0.85,
+          "tau_cos": 0.25,
+          "max_novel": 8,
+          "beta_ub": 0.75,
+          "rel_hits_at_10": 1829,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 2,
+          "qnp_pulls_at_10": 6,
+          "rel_hits_at_100": 4040,
+          "net_gain_at_100": 148,
+          "qnp_pulls_at_100": 4301,
+          "hit_at_10": 0.574829,
+          "recall_at_100": 0.704098,
+          "mrr_at_10": 0.302876,
+          "per_dataset": {
+            "arguana": {
+              "queries": 831,
+              "rel10": 452,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 6,
+              "net10": 0
+            },
+            "quora": {
+              "queries": 1000,
+              "rel10": 778,
+              "new10": 2,
+              "disp10": 0,
+              "qnp10": 5,
+              "net100": 80,
+              "net10": 2
+            },
+            "trec-covid": {
+              "queries": 30,
+              "rel10": 181,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 48,
+              "net10": 0
+            },
+            "scidocs": {
+              "queries": 618,
+              "rel10": 418,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 1,
+              "net100": 14,
+              "net10": 0
+            }
+          }
+        },
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 0.85,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.25,
+            "rel_hits_at_10": 1843,
+            "recovered_rel_at_10": 18,
+            "displaced_l0_at_10": 2,
+            "net_gain_at_10": 16,
+            "qnp_pulls_at_10": 81,
+            "rel_hits_at_100": 3968,
+            "net_gain_at_100": 76,
+            "qnp_pulls_at_100": 911,
+            "hit_at_10": 0.578459,
+            "recall_at_100": 0.697056,
+            "mrr_at_10": 0.303276,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 792,
+                "new10": 17,
+                "disp10": 1,
+                "qnp10": 57,
+                "net100": 53,
+                "net10": 16
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 181,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 1,
+                "net100": 19,
+                "net10": 0
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 418,
+                "new10": 1,
+                "disp10": 1,
+                "qnp10": 23,
+                "net100": 4,
+                "net10": 0
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 8,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 8,
+            "beta_ub": 0.5,
+            "rel_hits_at_10": 1881,
+            "recovered_rel_at_10": 65,
+            "displaced_l0_at_10": 11,
+            "net_gain_at_10": 54,
+            "qnp_pulls_at_10": 183,
+            "rel_hits_at_100": 4042,
+            "net_gain_at_100": 150,
+            "qnp_pulls_at_100": 3594,
+            "hit_at_10": 0.590157,
+            "recall_at_100": 0.70631,
+            "mrr_at_10": 0.304503,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 0,
+                "disp10": 1,
+                "qnp10": 4,
+                "net100": 0,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 827,
+                "new10": 55,
+                "disp10": 4,
+                "qnp10": 141,
+                "net100": 91,
+                "net10": 51
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 186,
+                "new10": 8,
+                "disp10": 3,
+                "qnp10": 1,
+                "net100": 48,
+                "net10": 5
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 417,
+                "new10": 2,
+                "disp10": 3,
+                "qnp10": 37,
+                "net100": 11,
+                "net10": -1
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.5,
+            "rel_hits_at_10": 1925,
+            "recovered_rel_at_10": 121,
+            "displaced_l0_at_10": 23,
+            "net_gain_at_10": 98,
+            "qnp_pulls_at_10": 464,
+            "rel_hits_at_100": 3954,
+            "net_gain_at_100": 62,
+            "qnp_pulls_at_100": 615,
+            "hit_at_10": 0.601856,
+            "recall_at_100": 0.696829,
+            "mrr_at_10": 0.306282,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 450,
+                "new10": 0,
+                "disp10": 2,
+                "qnp10": 6,
+                "net100": 0,
+                "net10": -2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 860,
+                "new10": 94,
+                "disp10": 10,
+                "qnp10": 323,
+                "net100": 48,
+                "net10": 84
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 190,
+                "new10": 16,
+                "disp10": 7,
+                "qnp10": 3,
+                "net100": 12,
+                "net10": 9
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 425,
+                "new10": 11,
+                "disp10": 4,
+                "qnp10": 132,
+                "net100": 2,
+                "net10": 7
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 8,
+            "alpha": 1.2,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 1967,
+            "recovered_rel_at_10": 185,
+            "displaced_l0_at_10": 45,
+            "net_gain_at_10": 140,
+            "qnp_pulls_at_10": 993,
+            "rel_hits_at_100": 3963,
+            "net_gain_at_100": 71,
+            "qnp_pulls_at_100": 743,
+            "hit_at_10": 0.617588,
+            "recall_at_100": 0.699667,
+            "mrr_at_10": 0.307658,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 450,
+                "new10": 1,
+                "disp10": 3,
+                "qnp10": 76,
+                "net100": 4,
+                "net10": -2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 893,
+                "new10": 134,
+                "disp10": 17,
+                "qnp10": 593,
+                "net100": 51,
+                "net10": 117
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 192,
+                "new10": 26,
+                "disp10": 15,
+                "qnp10": 4,
+                "net100": 13,
+                "net10": 11
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 432,
+                "new10": 24,
+                "disp10": 10,
+                "qnp10": 320,
+                "net100": 3,
+                "net10": 14
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 1.2,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 2028,
+            "recovered_rel_at_10": 288,
+            "displaced_l0_at_10": 87,
+            "net_gain_at_10": 201,
+            "qnp_pulls_at_10": 2433,
+            "rel_hits_at_100": 3996,
+            "net_gain_at_100": 104,
+            "qnp_pulls_at_100": 1637,
+            "hit_at_10": 0.628479,
+            "recall_at_100": 0.706805,
+            "mrr_at_10": 0.310236,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 461,
+                "new10": 17,
+                "disp10": 8,
+                "qnp10": 447,
+                "net100": 9,
+                "net10": 9
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 929,
+                "new10": 183,
+                "disp10": 30,
+                "qnp10": 1249,
+                "net100": 71,
+                "net10": 153
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 195,
+                "new10": 45,
+                "disp10": 31,
+                "qnp10": 15,
+                "net100": 20,
+                "net10": 14
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 443,
+                "new10": 43,
+                "disp10": 18,
+                "qnp10": 722,
+                "net100": 4,
+                "net10": 25
+              }
+            }
+          }
+        }
+      },
+      "a5c_ub_rrf_summary": {
+        "zero_disp_best": null,
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": null,
+          "qnp_le_250": null,
+          "qnp_le_500": null,
+          "qnp_le_1000": {
+            "mode": "ub_rrf_lock",
+            "k_lock": 5,
+            "alpha": 0.35,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1924,
+            "recovered_rel_at_10": 124,
+            "displaced_l0_at_10": 27,
+            "net_gain_at_10": 97,
+            "qnp_pulls_at_10": 995,
+            "rel_hits_at_100": 3892,
+            "net_gain_at_100": 0,
+            "qnp_pulls_at_100": 1,
+            "hit_at_10": 0.603066,
+            "recall_at_100": 0.682109,
+            "mrr_at_10": 0.307127,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 472,
+                "new10": 26,
+                "disp10": 6,
+                "qnp10": 431,
+                "net100": 0,
+                "net10": 20
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 837,
+                "new10": 66,
+                "disp10": 5,
+                "qnp10": 186,
+                "net100": 0,
+                "net10": 61
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 183,
+                "new10": 6,
+                "disp10": 4,
+                "qnp10": 2,
+                "net100": 0,
+                "net10": 2
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 432,
+                "new10": 26,
+                "disp10": 12,
+                "qnp10": 376,
+                "net100": 0,
+                "net10": 14
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_rrf_lock",
+            "k_lock": 5,
+            "alpha": 1.0,
+            "tau_cos": 0.3,
+            "max_novel": 1,
+            "beta_ub": 1.0,
+            "rel_hits_at_10": 2000,
+            "recovered_rel_at_10": 234,
+            "displaced_l0_at_10": 61,
+            "net_gain_at_10": 173,
+            "qnp_pulls_at_10": 2024,
+            "rel_hits_at_100": 3958,
+            "net_gain_at_100": 66,
+            "qnp_pulls_at_100": 781,
+            "hit_at_10": 0.628076,
+            "recall_at_100": 0.698523,
+            "mrr_at_10": 0.311312,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 478,
+                "new10": 38,
+                "disp10": 12,
+                "qnp10": 758,
+                "net100": 4,
+                "net10": 26
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 897,
+                "new10": 141,
+                "disp10": 20,
+                "qnp10": 746,
+                "net100": 48,
+                "net10": 121
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 188,
+                "new10": 22,
+                "disp10": 15,
+                "qnp10": 8,
+                "net100": 11,
+                "net10": 7
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 437,
+                "new10": 33,
+                "disp10": 14,
+                "qnp10": 512,
+                "net100": 3,
+                "net10": 19
+              }
+            }
+          }
+        }
+      },
+      "ub_all_summary": {
+        "zero_disp_best": {
+          "mode": "ub_rescore_anchor",
+          "k_lock": 8,
+          "alpha": 0.85,
+          "tau_cos": 0.25,
+          "max_novel": 8,
+          "beta_ub": 0.75,
+          "rel_hits_at_10": 1829,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 2,
+          "qnp_pulls_at_10": 6,
+          "rel_hits_at_100": 4040,
+          "net_gain_at_100": 148,
+          "qnp_pulls_at_100": 4301,
+          "hit_at_10": 0.574829,
+          "recall_at_100": 0.704098,
+          "mrr_at_10": 0.302876,
+          "per_dataset": {
+            "arguana": {
+              "queries": 831,
+              "rel10": 452,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 6,
+              "net10": 0
+            },
+            "quora": {
+              "queries": 1000,
+              "rel10": 778,
+              "new10": 2,
+              "disp10": 0,
+              "qnp10": 5,
+              "net100": 80,
+              "net10": 2
+            },
+            "trec-covid": {
+              "queries": 30,
+              "rel10": 181,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 48,
+              "net10": 0
+            },
+            "scidocs": {
+              "queries": 618,
+              "rel10": 418,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 1,
+              "net100": 14,
+              "net10": 0
+            }
+          }
+        },
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 0.85,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.25,
+            "rel_hits_at_10": 1843,
+            "recovered_rel_at_10": 18,
+            "displaced_l0_at_10": 2,
+            "net_gain_at_10": 16,
+            "qnp_pulls_at_10": 81,
+            "rel_hits_at_100": 3968,
+            "net_gain_at_100": 76,
+            "qnp_pulls_at_100": 911,
+            "hit_at_10": 0.578459,
+            "recall_at_100": 0.697056,
+            "mrr_at_10": 0.303276,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 792,
+                "new10": 17,
+                "disp10": 1,
+                "qnp10": 57,
+                "net100": 53,
+                "net10": 16
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 181,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 1,
+                "net100": 19,
+                "net10": 0
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 418,
+                "new10": 1,
+                "disp10": 1,
+                "qnp10": 23,
+                "net100": 4,
+                "net10": 0
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 8,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 8,
+            "beta_ub": 0.5,
+            "rel_hits_at_10": 1881,
+            "recovered_rel_at_10": 65,
+            "displaced_l0_at_10": 11,
+            "net_gain_at_10": 54,
+            "qnp_pulls_at_10": 183,
+            "rel_hits_at_100": 4042,
+            "net_gain_at_100": 150,
+            "qnp_pulls_at_100": 3594,
+            "hit_at_10": 0.590157,
+            "recall_at_100": 0.70631,
+            "mrr_at_10": 0.304503,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 0,
+                "disp10": 1,
+                "qnp10": 4,
+                "net100": 0,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 827,
+                "new10": 55,
+                "disp10": 4,
+                "qnp10": 141,
+                "net100": 91,
+                "net10": 51
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 186,
+                "new10": 8,
+                "disp10": 3,
+                "qnp10": 1,
+                "net100": 48,
+                "net10": 5
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 417,
+                "new10": 2,
+                "disp10": 3,
+                "qnp10": 37,
+                "net100": 11,
+                "net10": -1
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.5,
+            "rel_hits_at_10": 1925,
+            "recovered_rel_at_10": 121,
+            "displaced_l0_at_10": 23,
+            "net_gain_at_10": 98,
+            "qnp_pulls_at_10": 464,
+            "rel_hits_at_100": 3954,
+            "net_gain_at_100": 62,
+            "qnp_pulls_at_100": 615,
+            "hit_at_10": 0.601856,
+            "recall_at_100": 0.696829,
+            "mrr_at_10": 0.306282,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 450,
+                "new10": 0,
+                "disp10": 2,
+                "qnp10": 6,
+                "net100": 0,
+                "net10": -2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 860,
+                "new10": 94,
+                "disp10": 10,
+                "qnp10": 323,
+                "net100": 48,
+                "net10": 84
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 190,
+                "new10": 16,
+                "disp10": 7,
+                "qnp10": 3,
+                "net100": 12,
+                "net10": 9
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 425,
+                "new10": 11,
+                "disp10": 4,
+                "qnp10": 132,
+                "net100": 2,
+                "net10": 7
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 8,
+            "alpha": 1.2,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 1967,
+            "recovered_rel_at_10": 185,
+            "displaced_l0_at_10": 45,
+            "net_gain_at_10": 140,
+            "qnp_pulls_at_10": 993,
+            "rel_hits_at_100": 3963,
+            "net_gain_at_100": 71,
+            "qnp_pulls_at_100": 743,
+            "hit_at_10": 0.617588,
+            "recall_at_100": 0.699667,
+            "mrr_at_10": 0.307658,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 450,
+                "new10": 1,
+                "disp10": 3,
+                "qnp10": 76,
+                "net100": 4,
+                "net10": -2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 893,
+                "new10": 134,
+                "disp10": 17,
+                "qnp10": 593,
+                "net100": 51,
+                "net10": 117
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 192,
+                "new10": 26,
+                "disp10": 15,
+                "qnp10": 4,
+                "net100": 13,
+                "net10": 11
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 432,
+                "new10": 24,
+                "disp10": 10,
+                "qnp10": 320,
+                "net100": 3,
+                "net10": 14
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 1.2,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 2028,
+            "recovered_rel_at_10": 288,
+            "displaced_l0_at_10": 87,
+            "net_gain_at_10": 201,
+            "qnp_pulls_at_10": 2433,
+            "rel_hits_at_100": 3996,
+            "net_gain_at_100": 104,
+            "qnp_pulls_at_100": 1637,
+            "hit_at_10": 0.628479,
+            "recall_at_100": 0.706805,
+            "mrr_at_10": 0.310236,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 461,
+                "new10": 17,
+                "disp10": 8,
+                "qnp10": 447,
+                "net100": 9,
+                "net10": 9
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 929,
+                "new10": 183,
+                "disp10": 30,
+                "qnp10": 1249,
+                "net100": 71,
+                "net10": 153
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 195,
+                "new10": 45,
+                "disp10": 31,
+                "qnp10": 15,
+                "net100": 20,
+                "net10": 14
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 443,
+                "new10": 43,
+                "disp10": 18,
+                "qnp10": 722,
+                "net100": 4,
+                "net10": 25
+              }
+            }
+          }
+        }
+      }
+    },
+    "A4_LFM3_Paraphrase": {
+      "pure_qps_summary": {
+        "zero_disp_best": {
+          "mode": "qps_rel_anchor",
+          "k_lock": 8,
+          "alpha": 0.75,
+          "tau_cos": -2.0,
+          "max_novel": 8,
+          "beta_ub": 0.0,
+          "rel_hits_at_10": 1827,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "qnp_pulls_at_10": 8,
+          "rel_hits_at_100": 3994,
+          "net_gain_at_100": 102,
+          "qnp_pulls_at_100": 2691,
+          "hit_at_10": 0.574022,
+          "recall_at_100": 0.693722,
+          "mrr_at_10": 0.302795,
+          "per_dataset": {
+            "arguana": {
+              "queries": 831,
+              "rel10": 452,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 0,
+              "net10": 0
+            },
+            "quora": {
+              "queries": 1000,
+              "rel10": 776,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 6,
+              "net100": 45,
+              "net10": 0
+            },
+            "trec-covid": {
+              "queries": 30,
+              "rel10": 181,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 48,
+              "net10": 0
+            },
+            "scidocs": {
+              "queries": 618,
+              "rel10": 418,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 2,
+              "net100": 9,
+              "net10": 0
+            }
+          }
+        },
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 8,
+            "alpha": 0.75,
+            "tau_cos": -2.0,
+            "max_novel": 8,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1827,
+            "recovered_rel_at_10": 0,
+            "displaced_l0_at_10": 0,
+            "net_gain_at_10": 0,
+            "qnp_pulls_at_10": 8,
+            "rel_hits_at_100": 3994,
+            "net_gain_at_100": 102,
+            "qnp_pulls_at_100": 2691,
+            "hit_at_10": 0.574022,
+            "recall_at_100": 0.693722,
+            "mrr_at_10": 0.302795,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 776,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 6,
+                "net100": 45,
+                "net10": 0
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 181,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 48,
+                "net10": 0
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 418,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 2,
+                "net100": 9,
+                "net10": 0
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 7,
+            "alpha": 0.9,
+            "tau_cos": -2.0,
+            "max_novel": 2,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1845,
+            "recovered_rel_at_10": 25,
+            "displaced_l0_at_10": 7,
+            "net_gain_at_10": 18,
+            "qnp_pulls_at_10": 250,
+            "rel_hits_at_100": 3955,
+            "net_gain_at_100": 63,
+            "qnp_pulls_at_100": 1285,
+            "hit_at_10": 0.578862,
+            "recall_at_100": 0.69531,
+            "mrr_at_10": 0.303297,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 0,
+                "disp10": 1,
+                "qnp10": 42,
+                "net100": 0,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 790,
+                "new10": 16,
+                "disp10": 2,
+                "qnp10": 157,
+                "net100": 46,
+                "net10": 14
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 183,
+                "new10": 5,
+                "disp10": 3,
+                "qnp10": 1,
+                "net100": 15,
+                "net10": 2
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 421,
+                "new10": 4,
+                "disp10": 1,
+                "qnp10": 50,
+                "net100": 2,
+                "net10": 3
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 6,
+            "alpha": 0.9,
+            "tau_cos": -2.0,
+            "max_novel": 2,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1861,
+            "recovered_rel_at_10": 50,
+            "displaced_l0_at_10": 16,
+            "net_gain_at_10": 34,
+            "qnp_pulls_at_10": 493,
+            "rel_hits_at_100": 3955,
+            "net_gain_at_100": 63,
+            "qnp_pulls_at_100": 1298,
+            "hit_at_10": 0.582896,
+            "recall_at_100": 0.69531,
+            "mrr_at_10": 0.303834,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 450,
+                "new10": 1,
+                "disp10": 3,
+                "qnp10": 86,
+                "net100": 0,
+                "net10": -2
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 803,
+                "new10": 34,
+                "disp10": 7,
+                "qnp10": 304,
+                "net100": 46,
+                "net10": 27
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 185,
+                "new10": 8,
+                "disp10": 4,
+                "qnp10": 2,
+                "net100": 15,
+                "net10": 4
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 423,
+                "new10": 7,
+                "disp10": 2,
+                "qnp10": 101,
+                "net100": 2,
+                "net10": 5
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 7,
+            "alpha": 1.15,
+            "tau_cos": -2.0,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1913,
+            "recovered_rel_at_10": 124,
+            "displaced_l0_at_10": 38,
+            "net_gain_at_10": 86,
+            "qnp_pulls_at_10": 987,
+            "rel_hits_at_100": 3935,
+            "net_gain_at_100": 43,
+            "qnp_pulls_at_100": 726,
+            "hit_at_10": 0.599435,
+            "recall_at_100": 0.691837,
+            "mrr_at_10": 0.305958,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 4,
+                "disp10": 4,
+                "qnp10": 140,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 844,
+                "new10": 82,
+                "disp10": 14,
+                "qnp10": 633,
+                "net100": 32,
+                "net10": 68
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 190,
+                "new10": 24,
+                "disp10": 15,
+                "qnp10": 5,
+                "net100": 10,
+                "net10": 9
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 427,
+                "new10": 14,
+                "disp10": 5,
+                "qnp10": 209,
+                "net100": 1,
+                "net10": 9
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "qps_rel_anchor",
+            "k_lock": 5,
+            "alpha": 1.15,
+            "tau_cos": -2.0,
+            "max_novel": 3,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1948,
+            "recovered_rel_at_10": 210,
+            "displaced_l0_at_10": 89,
+            "net_gain_at_10": 121,
+            "qnp_pulls_at_10": 2294,
+            "rel_hits_at_100": 3974,
+            "net_gain_at_100": 82,
+            "qnp_pulls_at_100": 2114,
+            "hit_at_10": 0.605083,
+            "recall_at_100": 0.698129,
+            "mrr_at_10": 0.307609,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 449,
+                "new10": 5,
+                "disp10": 8,
+                "qnp10": 281,
+                "net100": 0,
+                "net10": -3
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 869,
+                "new10": 124,
+                "disp10": 31,
+                "qnp10": 1507,
+                "net100": 56,
+                "net10": 93
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 194,
+                "new10": 56,
+                "disp10": 43,
+                "qnp10": 25,
+                "net100": 20,
+                "net10": 13
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 436,
+                "new10": 25,
+                "disp10": 7,
+                "qnp10": 481,
+                "net100": 6,
+                "net10": 18
+              }
+            }
+          }
+        }
+      },
+      "a5a_ub_filter_summary": {
+        "zero_disp_best": {
+          "mode": "ub_filter_rel",
+          "k_lock": 8,
+          "alpha": 0.75,
+          "tau_cos": 0.65,
+          "max_novel": 8,
+          "beta_ub": 0.0,
+          "rel_hits_at_10": 1827,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "qnp_pulls_at_10": 5,
+          "rel_hits_at_100": 3985,
+          "net_gain_at_100": 93,
+          "qnp_pulls_at_100": 1769,
+          "hit_at_10": 0.574022,
+          "recall_at_100": 0.692014,
+          "mrr_at_10": 0.302795,
+          "per_dataset": {
+            "arguana": {
+              "queries": 831,
+              "rel10": 452,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 0,
+              "net10": 0
+            },
+            "quora": {
+              "queries": 1000,
+              "rel10": 776,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 5,
+              "net100": 41,
+              "net10": 0
+            },
+            "trec-covid": {
+              "queries": 30,
+              "rel10": 181,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 48,
+              "net10": 0
+            },
+            "scidocs": {
+              "queries": 618,
+              "rel10": 418,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 4,
+              "net10": 0
+            }
+          }
+        },
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "ub_filter_rel",
+            "k_lock": 8,
+            "alpha": 0.9,
+            "tau_cos": 0.65,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1839,
+            "recovered_rel_at_10": 14,
+            "displaced_l0_at_10": 2,
+            "net_gain_at_10": 12,
+            "qnp_pulls_at_10": 73,
+            "rel_hits_at_100": 3934,
+            "net_gain_at_100": 42,
+            "qnp_pulls_at_100": 544,
+            "hit_at_10": 0.578056,
+            "recall_at_100": 0.690709,
+            "mrr_at_10": 0.303212,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 16,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 784,
+                "new10": 9,
+                "disp10": 1,
+                "qnp10": 43,
+                "net100": 29,
+                "net10": 8
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 184,
+                "new10": 3,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 11,
+                "net10": 3
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 419,
+                "new10": 2,
+                "disp10": 1,
+                "qnp10": 14,
+                "net100": 2,
+                "net10": 1
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "ub_filter_rel",
+            "k_lock": 7,
+            "alpha": 0.9,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1846,
+            "recovered_rel_at_10": 25,
+            "displaced_l0_at_10": 6,
+            "net_gain_at_10": 19,
+            "qnp_pulls_at_10": 215,
+            "rel_hits_at_100": 3952,
+            "net_gain_at_100": 60,
+            "qnp_pulls_at_100": 1140,
+            "hit_at_10": 0.578862,
+            "recall_at_100": 0.694079,
+            "mrr_at_10": 0.303297,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 0,
+                "disp10": 1,
+                "qnp10": 42,
+                "net100": 0,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 791,
+                "new10": 16,
+                "disp10": 1,
+                "qnp10": 133,
+                "net100": 42,
+                "net10": 15
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 183,
+                "new10": 5,
+                "disp10": 3,
+                "qnp10": 1,
+                "net100": 15,
+                "net10": 2
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 421,
+                "new10": 4,
+                "disp10": 1,
+                "qnp10": 39,
+                "net100": 3,
+                "net10": 3
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "ub_filter_rel",
+            "k_lock": 5,
+            "alpha": 0.9,
+            "tau_cos": 0.65,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1876,
+            "recovered_rel_at_10": 63,
+            "displaced_l0_at_10": 14,
+            "net_gain_at_10": 49,
+            "qnp_pulls_at_10": 451,
+            "rel_hits_at_100": 3934,
+            "net_gain_at_100": 42,
+            "qnp_pulls_at_100": 561,
+            "hit_at_10": 0.587737,
+            "recall_at_100": 0.690709,
+            "mrr_at_10": 0.304489,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 453,
+                "new10": 3,
+                "disp10": 2,
+                "qnp10": 89,
+                "net100": 0,
+                "net10": 1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 811,
+                "new10": 42,
+                "disp10": 7,
+                "qnp10": 269,
+                "net100": 29,
+                "net10": 35
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 190,
+                "new10": 12,
+                "disp10": 3,
+                "qnp10": 0,
+                "net100": 11,
+                "net10": 9
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 422,
+                "new10": 6,
+                "disp10": 2,
+                "qnp10": 93,
+                "net100": 2,
+                "net10": 4
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "ub_filter_rel",
+            "k_lock": 5,
+            "alpha": 1.35,
+            "tau_cos": 0.65,
+            "max_novel": 1,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1919,
+            "recovered_rel_at_10": 127,
+            "displaced_l0_at_10": 35,
+            "net_gain_at_10": 92,
+            "qnp_pulls_at_10": 956,
+            "rel_hits_at_100": 3936,
+            "net_gain_at_100": 44,
+            "qnp_pulls_at_100": 623,
+            "hit_at_10": 0.600242,
+            "recall_at_100": 0.691516,
+            "mrr_at_10": 0.30706,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 4,
+                "disp10": 4,
+                "qnp10": 150,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 844,
+                "new10": 80,
+                "disp10": 12,
+                "qnp10": 546,
+                "net100": 31,
+                "net10": 68
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 191,
+                "new10": 25,
+                "disp10": 15,
+                "qnp10": 5,
+                "net100": 11,
+                "net10": 10
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 432,
+                "new10": 18,
+                "disp10": 4,
+                "qnp10": 255,
+                "net100": 2,
+                "net10": 14
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_filter_rel",
+            "k_lock": 5,
+            "alpha": 1.15,
+            "tau_cos": 0.65,
+            "max_novel": 8,
+            "beta_ub": 0.0,
+            "rel_hits_at_10": 1958,
+            "recovered_rel_at_10": 246,
+            "displaced_l0_at_10": 115,
+            "net_gain_at_10": 131,
+            "qnp_pulls_at_10": 2157,
+            "rel_hits_at_100": 4025,
+            "net_gain_at_100": 133,
+            "qnp_pulls_at_100": 3030,
+            "hit_at_10": 0.603066,
+            "recall_at_100": 0.700889,
+            "mrr_at_10": 0.307401,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 448,
+                "new10": 6,
+                "disp10": 10,
+                "qnp10": 318,
+                "net100": 1,
+                "net10": -4
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 869,
+                "new10": 125,
+                "disp10": 32,
+                "qnp10": 1434,
+                "net100": 67,
+                "net10": 93
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 206,
+                "new10": 90,
+                "disp10": 65,
+                "qnp10": 28,
+                "net100": 55,
+                "net10": 25
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 435,
+                "new10": 25,
+                "disp10": 8,
+                "qnp10": 377,
+                "net100": 10,
+                "net10": 17
+              }
+            }
+          }
+        }
+      },
+      "a5b_ub_rescore_summary": {
+        "zero_disp_best": {
+          "mode": "ub_rescore_anchor",
+          "k_lock": 8,
+          "alpha": 0.85,
+          "tau_cos": 0.25,
+          "max_novel": 8,
+          "beta_ub": 0.75,
+          "rel_hits_at_10": 1829,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 2,
+          "qnp_pulls_at_10": 9,
+          "rel_hits_at_100": 4025,
+          "net_gain_at_100": 133,
+          "qnp_pulls_at_100": 4824,
+          "hit_at_10": 0.574829,
+          "recall_at_100": 0.699532,
+          "mrr_at_10": 0.302876,
+          "per_dataset": {
+            "arguana": {
+              "queries": 831,
+              "rel10": 452,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 5,
+              "net10": 0
+            },
+            "quora": {
+              "queries": 1000,
+              "rel10": 778,
+              "new10": 2,
+              "disp10": 0,
+              "qnp10": 7,
+              "net100": 61,
+              "net10": 2
+            },
+            "trec-covid": {
+              "queries": 30,
+              "rel10": 181,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 54,
+              "net10": 0
+            },
+            "scidocs": {
+              "queries": 618,
+              "rel10": 418,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 2,
+              "net100": 13,
+              "net10": 0
+            }
+          }
+        },
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 0.85,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.5,
+            "rel_hits_at_10": 1840,
+            "recovered_rel_at_10": 15,
+            "displaced_l0_at_10": 2,
+            "net_gain_at_10": 13,
+            "qnp_pulls_at_10": 99,
+            "rel_hits_at_100": 3937,
+            "net_gain_at_100": 45,
+            "qnp_pulls_at_100": 653,
+            "hit_at_10": 0.577652,
+            "recall_at_100": 0.691636,
+            "mrr_at_10": 0.303172,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 20,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 788,
+                "new10": 13,
+                "disp10": 1,
+                "qnp10": 50,
+                "net100": 33,
+                "net10": 12
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 182,
+                "new10": 1,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 11,
+                "net10": 1
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 418,
+                "new10": 1,
+                "disp10": 1,
+                "qnp10": 29,
+                "net100": 1,
+                "net10": 0
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 8,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.5,
+            "rel_hits_at_10": 1868,
+            "recovered_rel_at_10": 50,
+            "displaced_l0_at_10": 9,
+            "net_gain_at_10": 41,
+            "qnp_pulls_at_10": 234,
+            "rel_hits_at_100": 3942,
+            "net_gain_at_100": 50,
+            "qnp_pulls_at_100": 676,
+            "hit_at_10": 0.58572,
+            "recall_at_100": 0.693653,
+            "mrr_at_10": 0.304028,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 1,
+                "disp10": 2,
+                "qnp10": 49,
+                "net100": 0,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 809,
+                "new10": 36,
+                "disp10": 3,
+                "qnp10": 144,
+                "net100": 38,
+                "net10": 33
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 187,
+                "new10": 8,
+                "disp10": 2,
+                "qnp10": 0,
+                "net100": 11,
+                "net10": 6
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 421,
+                "new10": 5,
+                "disp10": 2,
+                "qnp10": 41,
+                "net100": 1,
+                "net10": 3
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 7,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 1892,
+            "recovered_rel_at_10": 80,
+            "displaced_l0_at_10": 15,
+            "net_gain_at_10": 65,
+            "qnp_pulls_at_10": 430,
+            "rel_hits_at_100": 3975,
+            "net_gain_at_100": 83,
+            "qnp_pulls_at_100": 1483,
+            "hit_at_10": 0.590561,
+            "recall_at_100": 0.700738,
+            "mrr_at_10": 0.304568,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 2,
+                "disp10": 3,
+                "qnp10": 94,
+                "net100": 4,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 826,
+                "new10": 54,
+                "disp10": 4,
+                "qnp10": 240,
+                "net100": 58,
+                "net10": 50
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 189,
+                "new10": 12,
+                "disp10": 4,
+                "qnp10": 1,
+                "net100": 18,
+                "net10": 8
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 426,
+                "new10": 12,
+                "disp10": 4,
+                "qnp10": 95,
+                "net100": 3,
+                "net10": 8
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 5,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 1.0,
+            "rel_hits_at_10": 1927,
+            "recovered_rel_at_10": 129,
+            "displaced_l0_at_10": 29,
+            "net_gain_at_10": 100,
+            "qnp_pulls_at_10": 979,
+            "rel_hits_at_100": 3949,
+            "net_gain_at_100": 57,
+            "qnp_pulls_at_100": 693,
+            "hit_at_10": 0.600645,
+            "recall_at_100": 0.696384,
+            "mrr_at_10": 0.306292,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 461,
+                "new10": 13,
+                "disp10": 4,
+                "qnp10": 233,
+                "net100": 3,
+                "net10": 9
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 843,
+                "new10": 78,
+                "disp10": 11,
+                "qnp10": 440,
+                "net100": 39,
+                "net10": 67
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 190,
+                "new10": 13,
+                "disp10": 4,
+                "qnp10": 1,
+                "net100": 11,
+                "net10": 9
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 433,
+                "new10": 25,
+                "disp10": 10,
+                "qnp10": 305,
+                "net100": 4,
+                "net10": 15
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 1.2,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 1979,
+            "recovered_rel_at_10": 236,
+            "displaced_l0_at_10": 84,
+            "net_gain_at_10": 152,
+            "qnp_pulls_at_10": 2336,
+            "rel_hits_at_100": 3975,
+            "net_gain_at_100": 83,
+            "qnp_pulls_at_100": 1525,
+            "hit_at_10": 0.61315,
+            "recall_at_100": 0.700738,
+            "mrr_at_10": 0.3082,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 456,
+                "new10": 13,
+                "disp10": 9,
+                "qnp10": 394,
+                "net100": 4,
+                "net10": 4
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 888,
+                "new10": 138,
+                "disp10": 26,
+                "qnp10": 1223,
+                "net100": 58,
+                "net10": 112
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 196,
+                "new10": 46,
+                "disp10": 31,
+                "qnp10": 14,
+                "net100": 18,
+                "net10": 15
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 439,
+                "new10": 39,
+                "disp10": 18,
+                "qnp10": 705,
+                "net100": 3,
+                "net10": 21
+              }
+            }
+          }
+        }
+      },
+      "a5c_ub_rrf_summary": {
+        "zero_disp_best": null,
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": null,
+          "qnp_le_250": null,
+          "qnp_le_500": null,
+          "qnp_le_1000": {
+            "mode": "ub_rrf_lock",
+            "k_lock": 5,
+            "alpha": 0.35,
+            "tau_cos": 0.45,
+            "max_novel": 1,
+            "beta_ub": 1.0,
+            "rel_hits_at_10": 1908,
+            "recovered_rel_at_10": 109,
+            "displaced_l0_at_10": 28,
+            "net_gain_at_10": 81,
+            "qnp_pulls_at_10": 722,
+            "rel_hits_at_100": 3939,
+            "net_gain_at_100": 47,
+            "qnp_pulls_at_100": 739,
+            "hit_at_10": 0.594595,
+            "recall_at_100": 0.693128,
+            "mrr_at_10": 0.305983,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 456,
+                "new10": 7,
+                "disp10": 3,
+                "qnp10": 119,
+                "net100": 1,
+                "net10": 4
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 832,
+                "new10": 62,
+                "disp10": 6,
+                "qnp10": 197,
+                "net100": 35,
+                "net10": 56
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 187,
+                "new10": 12,
+                "disp10": 6,
+                "qnp10": 2,
+                "net100": 9,
+                "net10": 6
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 433,
+                "new10": 28,
+                "disp10": 13,
+                "qnp10": 404,
+                "net100": 2,
+                "net10": 15
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_rrf_lock",
+            "k_lock": 5,
+            "alpha": 0.65,
+            "tau_cos": 0.55,
+            "max_novel": 3,
+            "beta_ub": 1.0,
+            "rel_hits_at_10": 1971,
+            "recovered_rel_at_10": 242,
+            "displaced_l0_at_10": 98,
+            "net_gain_at_10": 144,
+            "qnp_pulls_at_10": 2472,
+            "rel_hits_at_100": 3993,
+            "net_gain_at_100": 101,
+            "qnp_pulls_at_100": 2396,
+            "hit_at_10": 0.611537,
+            "recall_at_100": 0.702268,
+            "mrr_at_10": 0.308295,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 458,
+                "new10": 14,
+                "disp10": 8,
+                "qnp10": 496,
+                "net100": 4,
+                "net10": 6
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 887,
+                "new10": 136,
+                "disp10": 25,
+                "qnp10": 994,
+                "net100": 66,
+                "net10": 111
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 194,
+                "new10": 46,
+                "disp10": 33,
+                "qnp10": 14,
+                "net100": 24,
+                "net10": 13
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 432,
+                "new10": 46,
+                "disp10": 32,
+                "qnp10": 968,
+                "net100": 7,
+                "net10": 14
+              }
+            }
+          }
+        }
+      },
+      "ub_all_summary": {
+        "zero_disp_best": {
+          "mode": "ub_rescore_anchor",
+          "k_lock": 8,
+          "alpha": 0.85,
+          "tau_cos": 0.25,
+          "max_novel": 8,
+          "beta_ub": 0.75,
+          "rel_hits_at_10": 1829,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 2,
+          "qnp_pulls_at_10": 9,
+          "rel_hits_at_100": 4025,
+          "net_gain_at_100": 133,
+          "qnp_pulls_at_100": 4824,
+          "hit_at_10": 0.574829,
+          "recall_at_100": 0.699532,
+          "mrr_at_10": 0.302876,
+          "per_dataset": {
+            "arguana": {
+              "queries": 831,
+              "rel10": 452,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 5,
+              "net10": 0
+            },
+            "quora": {
+              "queries": 1000,
+              "rel10": 778,
+              "new10": 2,
+              "disp10": 0,
+              "qnp10": 7,
+              "net100": 61,
+              "net10": 2
+            },
+            "trec-covid": {
+              "queries": 30,
+              "rel10": 181,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 0,
+              "net100": 54,
+              "net10": 0
+            },
+            "scidocs": {
+              "queries": 618,
+              "rel10": 418,
+              "new10": 0,
+              "disp10": 0,
+              "qnp10": 2,
+              "net100": 13,
+              "net10": 0
+            }
+          }
+        },
+        "matched_budgets": {
+          "qnp_le_0": null,
+          "qnp_le_100": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 0.85,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.5,
+            "rel_hits_at_10": 1840,
+            "recovered_rel_at_10": 15,
+            "displaced_l0_at_10": 2,
+            "net_gain_at_10": 13,
+            "qnp_pulls_at_10": 99,
+            "rel_hits_at_100": 3937,
+            "net_gain_at_100": 45,
+            "qnp_pulls_at_100": 653,
+            "hit_at_10": 0.577652,
+            "recall_at_100": 0.691636,
+            "mrr_at_10": 0.303172,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 452,
+                "new10": 0,
+                "disp10": 0,
+                "qnp10": 20,
+                "net100": 0,
+                "net10": 0
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 788,
+                "new10": 13,
+                "disp10": 1,
+                "qnp10": 50,
+                "net100": 33,
+                "net10": 12
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 182,
+                "new10": 1,
+                "disp10": 0,
+                "qnp10": 0,
+                "net100": 11,
+                "net10": 1
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 418,
+                "new10": 1,
+                "disp10": 1,
+                "qnp10": 29,
+                "net100": 1,
+                "net10": 0
+              }
+            }
+          },
+          "qnp_le_250": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 8,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 0.5,
+            "rel_hits_at_10": 1868,
+            "recovered_rel_at_10": 50,
+            "displaced_l0_at_10": 9,
+            "net_gain_at_10": 41,
+            "qnp_pulls_at_10": 234,
+            "rel_hits_at_100": 3942,
+            "net_gain_at_100": 50,
+            "qnp_pulls_at_100": 676,
+            "hit_at_10": 0.58572,
+            "recall_at_100": 0.693653,
+            "mrr_at_10": 0.304028,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 1,
+                "disp10": 2,
+                "qnp10": 49,
+                "net100": 0,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 809,
+                "new10": 36,
+                "disp10": 3,
+                "qnp10": 144,
+                "net100": 38,
+                "net10": 33
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 187,
+                "new10": 8,
+                "disp10": 2,
+                "qnp10": 0,
+                "net100": 11,
+                "net10": 6
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 421,
+                "new10": 5,
+                "disp10": 2,
+                "qnp10": 41,
+                "net100": 1,
+                "net10": 3
+              }
+            }
+          },
+          "qnp_le_500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 7,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 1892,
+            "recovered_rel_at_10": 80,
+            "displaced_l0_at_10": 15,
+            "net_gain_at_10": 65,
+            "qnp_pulls_at_10": 430,
+            "rel_hits_at_100": 3975,
+            "net_gain_at_100": 83,
+            "qnp_pulls_at_100": 1483,
+            "hit_at_10": 0.590561,
+            "recall_at_100": 0.700738,
+            "mrr_at_10": 0.304568,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 451,
+                "new10": 2,
+                "disp10": 3,
+                "qnp10": 94,
+                "net100": 4,
+                "net10": -1
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 826,
+                "new10": 54,
+                "disp10": 4,
+                "qnp10": 240,
+                "net100": 58,
+                "net10": 50
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 189,
+                "new10": 12,
+                "disp10": 4,
+                "qnp10": 1,
+                "net100": 18,
+                "net10": 8
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 426,
+                "new10": 12,
+                "disp10": 4,
+                "qnp10": 95,
+                "net100": 3,
+                "net10": 8
+              }
+            }
+          },
+          "qnp_le_1000": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 5,
+            "alpha": 1.0,
+            "tau_cos": 0.55,
+            "max_novel": 1,
+            "beta_ub": 1.0,
+            "rel_hits_at_10": 1927,
+            "recovered_rel_at_10": 129,
+            "displaced_l0_at_10": 29,
+            "net_gain_at_10": 100,
+            "qnp_pulls_at_10": 979,
+            "rel_hits_at_100": 3949,
+            "net_gain_at_100": 57,
+            "qnp_pulls_at_100": 693,
+            "hit_at_10": 0.600645,
+            "recall_at_100": 0.696384,
+            "mrr_at_10": 0.306292,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 461,
+                "new10": 13,
+                "disp10": 4,
+                "qnp10": 233,
+                "net100": 3,
+                "net10": 9
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 843,
+                "new10": 78,
+                "disp10": 11,
+                "qnp10": 440,
+                "net100": 39,
+                "net10": 67
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 190,
+                "new10": 13,
+                "disp10": 4,
+                "qnp10": 1,
+                "net100": 11,
+                "net10": 9
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 433,
+                "new10": 25,
+                "disp10": 10,
+                "qnp10": 305,
+                "net100": 4,
+                "net10": 15
+              }
+            }
+          },
+          "qnp_le_2500": {
+            "mode": "ub_rescore_anchor",
+            "k_lock": 6,
+            "alpha": 1.2,
+            "tau_cos": 0.55,
+            "max_novel": 2,
+            "beta_ub": 0.75,
+            "rel_hits_at_10": 1979,
+            "recovered_rel_at_10": 236,
+            "displaced_l0_at_10": 84,
+            "net_gain_at_10": 152,
+            "qnp_pulls_at_10": 2336,
+            "rel_hits_at_100": 3975,
+            "net_gain_at_100": 83,
+            "qnp_pulls_at_100": 1525,
+            "hit_at_10": 0.61315,
+            "recall_at_100": 0.700738,
+            "mrr_at_10": 0.3082,
+            "per_dataset": {
+              "arguana": {
+                "queries": 831,
+                "rel10": 456,
+                "new10": 13,
+                "disp10": 9,
+                "qnp10": 394,
+                "net100": 4,
+                "net10": 4
+              },
+              "quora": {
+                "queries": 1000,
+                "rel10": 888,
+                "new10": 138,
+                "disp10": 26,
+                "qnp10": 1223,
+                "net100": 58,
+                "net10": 112
+              },
+              "trec-covid": {
+                "queries": 30,
+                "rel10": 196,
+                "new10": 46,
+                "disp10": 31,
+                "qnp10": 14,
+                "net100": 18,
+                "net10": 15
+              },
+              "scidocs": {
+                "queries": 618,
+                "rel10": 439,
+                "new10": 39,
+                "disp10": 18,
+                "qnp10": 705,
+                "net100": 3,
+                "net10": 21
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

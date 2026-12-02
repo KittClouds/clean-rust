@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/kammi-link-core",
+    "crates/kammi-board-store",
+    "crates/kammi-link-library",
+    "crates/kammi-live-library",
+    "crates/kammi-notebook-store",
+    "crates/kammi-pager",
+    "crates/kammi-link-mcp",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "UNLICENSED"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1.0"
+axum = "0.8"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+subtle = "2.6"
+tempfile = "3.15"
+thiserror = "2.0"
+tokio = { version = "1.44", features = ["full"] }
+url = "2.5"
+urlencoding = "2.1"
+uuid = { version = "1.12", features = ["v4"] }
+
+[patch.crates-io]
+esaxx-rs = { path = "../../rust-native/phoenix-gliner-smoke/vendor/esaxx-rs" }
+scirs2-text = { path = "../../rust-native/phoenix/vendor/scirs2-text" }

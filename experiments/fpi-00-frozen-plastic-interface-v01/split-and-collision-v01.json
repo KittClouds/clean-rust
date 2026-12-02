@@ -1,0 +1,40 @@
+{
+  "contract_id": "FPI00_SPLIT_AND_COLLISION_V01",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "corpus_isolation_rule": "FPI-00 generates a fresh FPI-owned corpus with distinct split seeds, lexicon slots, and cache paths. Inherited FAS-00 phase1-v03 tensors (qualification_only=true, phase5_reuse_authorized=false) must NOT be reused as FPI-00 training or evaluation splits.",
+  "proposed_partitions": {
+    "DEV": {
+      "purpose": "Generator verification, sensor surface qualification (M/F/MF), baseline characterization, and DEV architecture checks.",
+      "template_ids": [0, 1, 2],
+      "schedule_offset": 0,
+      "min_world_seeds": 32
+    },
+    "QUAL": {
+      "purpose": "Held-out template, lexicon, and schedule-shifted developmental validation (post-Stage 0A.2).",
+      "template_ids": [3, 4, 5],
+      "schedule_offset": 1,
+      "min_world_seeds": 32
+    },
+    "EVAL": {
+      "purpose": "Prospective locked evaluation partition (unopened until Stage 0B protocol lock and separate Owner authorization).",
+      "template_ids": [6, 7, 8],
+      "schedule_offset": 2,
+      "min_world_seeds": 64
+    }
+  },
+  "dependency_clustering": {
+    "cluster_unit": "world_seed x family x track x feedback (label rotations 0, 1, 2 and events within a world are paired dependencies, never independent samples)",
+    "inference_unit": "paired world cluster",
+    "bootstrap_rule": "Whole-cluster / whole-world resampling only; per-event IID confidence intervals prohibited."
+  },
+  "binding_regime_separation": {
+    "structural_binding_test": "Known lexicon across DEV -> QUAL/EVAL schedule & template shift (tests state tracking without lexical OOD).",
+    "lexical_binding_transfer_test": "G3/G4 held-out context and entity terms with >=4 disjoint context terms and >=8 disjoint entity terms per split (fixes FAS-00's 2-context bottleneck)."
+  },
+  "collision_and_leakage_audits": [
+    "Zero exact rendered-text overlap across DEV / QUAL / EVAL splits.",
+    "Zero cross-split template_id overlap and zero cross-split invented context/entity term overlap in G3/G4.",
+    "Counterfactual label-rotation balance check (rotations 0, 1, 2) ensuring query-only surface baseline remains at chance (<=0.40, upper CI <=0.45)."
+  ]
+}

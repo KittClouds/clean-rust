@@ -1,0 +1,1521 @@
+{
+  "schema": "neon.standalone.s02d3a_acquisition_results.v1",
+  "stage": "NEON-S02-D3a",
+  "completed_utc": "2026-11-24T11:28:54.633776+00:00",
+  "zero_neon_contact_verified": true,
+  "runtime_seconds": 365.926,
+  "process_memory_mib": {
+    "start": {
+      "rss_mib": 480.82,
+      "peak_rss_mib": 480.82
+    },
+    "end": {
+      "rss_mib": 2251.738,
+      "peak_rss_mib": 5232.844
+    }
+  },
+  "gpu_telemetry_start": {
+    "gpu_name": "NVIDIA GeForce RTX 3080",
+    "memory_used_mib": 2327,
+    "memory_free_mib": 9765,
+    "memory_total_mib": 12288
+  },
+  "backbone_weights_unchanged_after_extraction": {
+    "ultrabert_sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44",
+    "lfm3_sha256": "61a3f541d65b03a2180d08964bf0d55e349463a2706032814d455ae046bc8b59",
+    "exact_match": true
+  },
+  "extraction_telemetry": {
+    "cpu_feature_extraction_seconds": 1.433,
+    "UB_Frozen": {
+      "loaded_from_cache": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_cache\\d3a_UB_Frozen.npz"
+    },
+    "UB_Random": {
+      "loaded_from_cache": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_cache\\d3a_UB_Random.npz"
+    },
+    "LFM3_Frozen": {
+      "train": {
+        "n_items": 1188,
+        "batch_size": 16,
+        "total_elapsed_ms": 19554.795,
+        "per_item_mean_ms": 16.4603,
+        "gpu_peak_alloc_mib": 3723.77,
+        "gpu_peak_reserved_mib": 3872.0
+      },
+      "dev_select": {
+        "n_items": 396,
+        "batch_size": 16,
+        "total_elapsed_ms": 5428.935,
+        "per_item_mean_ms": 13.7094,
+        "gpu_peak_alloc_mib": 3701.4,
+        "gpu_peak_reserved_mib": 3872.0
+      },
+      "internal_transfer_test": {
+        "n_items": 396,
+        "batch_size": 16,
+        "total_elapsed_ms": 5659.766,
+        "per_item_mean_ms": 14.2923,
+        "gpu_peak_alloc_mib": 3706.95,
+        "gpu_peak_reserved_mib": 3950.0
+      }
+    },
+    "LFM3_Random": {
+      "train": {
+        "n_items": 1188,
+        "batch_size": 16,
+        "total_elapsed_ms": 16850.141,
+        "per_item_mean_ms": 14.1836,
+        "gpu_peak_alloc_mib": 3723.89,
+        "gpu_peak_reserved_mib": 6664.0
+      },
+      "dev_select": {
+        "n_items": 396,
+        "batch_size": 16,
+        "total_elapsed_ms": 5806.91,
+        "per_item_mean_ms": 14.6639,
+        "gpu_peak_alloc_mib": 3699.71,
+        "gpu_peak_reserved_mib": 6664.0
+      },
+      "internal_transfer_test": {
+        "n_items": 396,
+        "batch_size": 16,
+        "total_elapsed_ms": 5562.453,
+        "per_item_mean_ms": 14.0466,
+        "gpu_peak_alloc_mib": 3708.39,
+        "gpu_peak_reserved_mib": 6664.0
+      }
+    }
+  },
+  "arms": {
+    "D3-CPU-LexPos": {
+      "arm_id": "D3-CPU-LexPos",
+      "feature_dim": 20,
+      "selected_arch": "small_mlp",
+      "escalated_to_small_mlp": true,
+      "linear_dev_mean_seed_f1_pct": 60.12,
+      "small_mlp_dev_mean_seed_f1_pct": 68.5,
+      "dev_escalation_delta_pp": 8.38,
+      "param_count_per_seed": 5524,
+      "param_count_3seed_ensemble": 16572,
+      "checkpoint_path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_models\\D3-CPU-LexPos.pt",
+      "checkpoint_bytes": 73021,
+      "checkpoint_sha256": "223b8cebece43ece9cbfe9cfb8faca22d886430624ffdeced3d06a6b6e0a6565",
+      "train_seconds_selected_arch_3seeds": 9.103,
+      "train_seconds_both_arches_total": 16.678,
+      "dev_select_ensemble": {
+        "mean_6head_macro_f1_pct": 69.02,
+        "z_compatibility_acc_pct": 72.47,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 92.42,
+            "macro_f1_pct": 78.91
+          },
+          "z_polarity": {
+            "acc_pct": 78.79,
+            "macro_f1_pct": 73.42
+          },
+          "z_modality": {
+            "acc_pct": 80.81,
+            "macro_f1_pct": 50.81
+          },
+          "z_scope": {
+            "acc_pct": 75.76,
+            "macro_f1_pct": 53.62
+          },
+          "z_compatibility": {
+            "acc_pct": 72.47,
+            "macro_f1_pct": 83.78
+          },
+          "z_sufficiency": {
+            "acc_pct": 75.51,
+            "macro_f1_pct": 73.62
+          }
+        },
+        "counterfactual_consistency_pct": 33.33,
+        "counterfactual_groups_passed": "12/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "0/18 (0.0%)",
+          "F02_SubjectObjectExchange": "12/12 (100.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "0/6 (0.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 61.11,
+          "F02_SubjectObjectExchange": 100.0,
+          "F03_AffirmationNegation": 70.83,
+          "F04_ModalityMustMayMustNot": 66.67,
+          "F05_EpistemicTestedUntestedFailed": 83.33,
+          "F06_TemporalLifecycleScope": 63.89,
+          "F07_CorrectSubjectWrongOperation": 33.33,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 50.0,
+          "F10_UnderdeterminedOpenDirection": 100.0
+        }
+      },
+      "internal_transfer_test_ensemble": {
+        "mean_6head_macro_f1_pct": 67.53,
+        "z_compatibility_acc_pct": 68.43,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 92.17,
+            "macro_f1_pct": 78.41
+          },
+          "z_polarity": {
+            "acc_pct": 77.53,
+            "macro_f1_pct": 71.78
+          },
+          "z_modality": {
+            "acc_pct": 79.8,
+            "macro_f1_pct": 48.95
+          },
+          "z_scope": {
+            "acc_pct": 81.57,
+            "macro_f1_pct": 47.23
+          },
+          "z_compatibility": {
+            "acc_pct": 68.43,
+            "macro_f1_pct": 81.28
+          },
+          "z_sufficiency": {
+            "acc_pct": 68.94,
+            "macro_f1_pct": 77.55
+          }
+        },
+        "counterfactual_consistency_pct": 5.56,
+        "counterfactual_groups_passed": "2/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "0/18 (0.0%)",
+          "F02_SubjectObjectExchange": "0/12 (0.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "2/6 (33.3%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 73.61,
+          "F02_SubjectObjectExchange": 50.0,
+          "F03_AffirmationNegation": 75.0,
+          "F04_ModalityMustMayMustNot": 63.89,
+          "F05_EpistemicTestedUntestedFailed": 50.0,
+          "F06_TemporalLifecycleScope": 61.11,
+          "F07_CorrectSubjectWrongOperation": 13.89,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 75.0,
+          "F10_UnderdeterminedOpenDirection": 100.0
+        }
+      },
+      "internal_transfer_test_seed_stats": {
+        "compat_acc_seeds_pct": [
+          71.72,
+          68.18,
+          70.96
+        ],
+        "compat_acc_mean_std_pct": [
+          70.29,
+          1.52
+        ],
+        "macro_6head_f1_seeds_pct": [
+          67.82,
+          68.49,
+          69.25
+        ],
+        "macro_6head_f1_mean_std_pct": [
+          68.52,
+          0.58
+        ]
+      }
+    },
+    "D3-CPU-DetRel": {
+      "arm_id": "D3-CPU-DetRel",
+      "feature_dim": 28,
+      "selected_arch": "linear",
+      "escalated_to_small_mlp": false,
+      "linear_dev_mean_seed_f1_pct": 81.17,
+      "small_mlp_dev_mean_seed_f1_pct": 82.92,
+      "dev_escalation_delta_pp": 1.75,
+      "param_count_per_seed": 580,
+      "param_count_3seed_ensemble": 1740,
+      "checkpoint_path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_models\\D3-CPU-DetRel.pt",
+      "checkpoint_bytes": 10589,
+      "checkpoint_sha256": "f3ce3d13737b5b5ec46e287edda38723271b4b7ad75a0410f6e64d218d09cfb7",
+      "train_seconds_selected_arch_3seeds": 7.466,
+      "train_seconds_both_arches_total": 16.317,
+      "dev_select_ensemble": {
+        "mean_6head_macro_f1_pct": 82.76,
+        "z_compatibility_acc_pct": 80.81,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 92.68,
+            "macro_f1_pct": 89.56
+          },
+          "z_polarity": {
+            "acc_pct": 86.36,
+            "macro_f1_pct": 85.47
+          },
+          "z_modality": {
+            "acc_pct": 93.18,
+            "macro_f1_pct": 89.25
+          },
+          "z_scope": {
+            "acc_pct": 76.52,
+            "macro_f1_pct": 62.66
+          },
+          "z_compatibility": {
+            "acc_pct": 80.81,
+            "macro_f1_pct": 84.09
+          },
+          "z_sufficiency": {
+            "acc_pct": 81.82,
+            "macro_f1_pct": 85.53
+          }
+        },
+        "counterfactual_consistency_pct": 66.67,
+        "counterfactual_groups_passed": "24/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "12/18 (66.7%)",
+          "F02_SubjectObjectExchange": "12/12 (100.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "0/6 (0.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 80.0,
+          "recall_pct": 100.0,
+          "f1_pct": 88.89,
+          "tp": 24,
+          "fp": 6,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 83.33,
+          "F02_SubjectObjectExchange": 100.0,
+          "F03_AffirmationNegation": 91.67,
+          "F04_ModalityMustMayMustNot": 83.33,
+          "F05_EpistemicTestedUntestedFailed": 83.33,
+          "F06_TemporalLifecycleScope": 50.0,
+          "F07_CorrectSubjectWrongOperation": 50.0,
+          "F08_PartialVsCompleteSufficiency": 87.5,
+          "F09_IdenticalEvidenceDifferentOperation": 75.0,
+          "F10_UnderdeterminedOpenDirection": 100.0
+        }
+      },
+      "internal_transfer_test_ensemble": {
+        "mean_6head_macro_f1_pct": 76.09,
+        "z_compatibility_acc_pct": 84.34,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 84.85,
+            "macro_f1_pct": 76.96
+          },
+          "z_polarity": {
+            "acc_pct": 83.33,
+            "macro_f1_pct": 80.74
+          },
+          "z_modality": {
+            "acc_pct": 82.83,
+            "macro_f1_pct": 68.97
+          },
+          "z_scope": {
+            "acc_pct": 77.27,
+            "macro_f1_pct": 65.41
+          },
+          "z_compatibility": {
+            "acc_pct": 84.34,
+            "macro_f1_pct": 89.65
+          },
+          "z_sufficiency": {
+            "acc_pct": 78.03,
+            "macro_f1_pct": 74.8
+          }
+        },
+        "counterfactual_consistency_pct": 50.0,
+        "counterfactual_groups_passed": "18/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "18/18 (100.0%)",
+          "F02_SubjectObjectExchange": "0/12 (0.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "0/6 (0.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 66.67,
+          "recall_pct": 100.0,
+          "f1_pct": 80.0,
+          "tp": 24,
+          "fp": 12,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 100.0,
+          "F02_SubjectObjectExchange": 50.0,
+          "F03_AffirmationNegation": 91.67,
+          "F04_ModalityMustMayMustNot": 83.33,
+          "F05_EpistemicTestedUntestedFailed": 83.33,
+          "F06_TemporalLifecycleScope": 91.67,
+          "F07_CorrectSubjectWrongOperation": 50.0,
+          "F08_PartialVsCompleteSufficiency": 91.67,
+          "F09_IdenticalEvidenceDifferentOperation": 62.5,
+          "F10_UnderdeterminedOpenDirection": 100.0
+        }
+      },
+      "internal_transfer_test_seed_stats": {
+        "compat_acc_seeds_pct": [
+          84.6,
+          85.61,
+          82.58
+        ],
+        "compat_acc_mean_std_pct": [
+          84.26,
+          1.26
+        ],
+        "macro_6head_f1_seeds_pct": [
+          76.11,
+          75.67,
+          76.57
+        ],
+        "macro_6head_f1_mean_std_pct": [
+          76.12,
+          0.37
+        ]
+      }
+    },
+    "D3-CPU-Combined": {
+      "arm_id": "D3-CPU-Combined",
+      "feature_dim": 48,
+      "selected_arch": "small_mlp",
+      "escalated_to_small_mlp": true,
+      "linear_dev_mean_seed_f1_pct": 83.86,
+      "small_mlp_dev_mean_seed_f1_pct": 89.69,
+      "dev_escalation_delta_pp": 5.83,
+      "param_count_per_seed": 9108,
+      "param_count_3seed_ensemble": 27324,
+      "checkpoint_path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_models\\D3-CPU-Combined.pt",
+      "checkpoint_bytes": 116333,
+      "checkpoint_sha256": "66e53c1680d43da198925ac90fccf8284afeeba3200ce10b928f3eee10c3e11d",
+      "train_seconds_selected_arch_3seeds": 9.259,
+      "train_seconds_both_arches_total": 16.391,
+      "dev_select_ensemble": {
+        "mean_6head_macro_f1_pct": 89.69,
+        "z_compatibility_acc_pct": 89.39,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 100.0,
+            "macro_f1_pct": 100.0
+          },
+          "z_polarity": {
+            "acc_pct": 93.94,
+            "macro_f1_pct": 92.88
+          },
+          "z_modality": {
+            "acc_pct": 95.45,
+            "macro_f1_pct": 90.42
+          },
+          "z_scope": {
+            "acc_pct": 86.36,
+            "macro_f1_pct": 67.97
+          },
+          "z_compatibility": {
+            "acc_pct": 89.39,
+            "macro_f1_pct": 92.81
+          },
+          "z_sufficiency": {
+            "acc_pct": 89.39,
+            "macro_f1_pct": 94.06
+          }
+        },
+        "counterfactual_consistency_pct": 83.33,
+        "counterfactual_groups_passed": "30/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "12/18 (66.7%)",
+          "F02_SubjectObjectExchange": "12/12 (100.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "6/6 (100.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 91.67,
+          "F02_SubjectObjectExchange": 100.0,
+          "F03_AffirmationNegation": 100.0,
+          "F04_ModalityMustMayMustNot": 100.0,
+          "F05_EpistemicTestedUntestedFailed": 83.33,
+          "F06_TemporalLifecycleScope": 58.33,
+          "F07_CorrectSubjectWrongOperation": 66.67,
+          "F08_PartialVsCompleteSufficiency": 93.75,
+          "F09_IdenticalEvidenceDifferentOperation": 100.0,
+          "F10_UnderdeterminedOpenDirection": 100.0
+        }
+      },
+      "internal_transfer_test_ensemble": {
+        "mean_6head_macro_f1_pct": 85.22,
+        "z_compatibility_acc_pct": 87.63,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 96.97,
+            "macro_f1_pct": 91.53
+          },
+          "z_polarity": {
+            "acc_pct": 88.38,
+            "macro_f1_pct": 86.85
+          },
+          "z_modality": {
+            "acc_pct": 90.4,
+            "macro_f1_pct": 75.83
+          },
+          "z_scope": {
+            "acc_pct": 90.15,
+            "macro_f1_pct": 77.74
+          },
+          "z_compatibility": {
+            "acc_pct": 87.63,
+            "macro_f1_pct": 92.69
+          },
+          "z_sufficiency": {
+            "acc_pct": 89.65,
+            "macro_f1_pct": 86.7
+          }
+        },
+        "counterfactual_consistency_pct": 55.56,
+        "counterfactual_groups_passed": "20/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "18/18 (100.0%)",
+          "F02_SubjectObjectExchange": "0/12 (0.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "2/6 (33.3%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 100.0,
+          "F02_SubjectObjectExchange": 50.0,
+          "F03_AffirmationNegation": 100.0,
+          "F04_ModalityMustMayMustNot": 66.67,
+          "F05_EpistemicTestedUntestedFailed": 91.67,
+          "F06_TemporalLifecycleScope": 91.67,
+          "F07_CorrectSubjectWrongOperation": 58.33,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 83.33,
+          "F10_UnderdeterminedOpenDirection": 100.0
+        }
+      },
+      "internal_transfer_test_seed_stats": {
+        "compat_acc_seeds_pct": [
+          84.09,
+          90.66,
+          86.11
+        ],
+        "compat_acc_mean_std_pct": [
+          86.95,
+          2.75
+        ],
+        "macro_6head_f1_seeds_pct": [
+          86.0,
+          86.51,
+          84.24
+        ],
+        "macro_6head_f1_mean_std_pct": [
+          85.58,
+          0.97
+        ]
+      }
+    },
+    "D3-UB-Random": {
+      "arm_id": "D3-UB-Random",
+      "feature_dim": 3072,
+      "selected_arch": "linear",
+      "escalated_to_small_mlp": false,
+      "linear_dev_mean_seed_f1_pct": 39.04,
+      "small_mlp_dev_mean_seed_f1_pct": 39.25,
+      "dev_escalation_delta_pp": 0.21,
+      "param_count_per_seed": 61460,
+      "param_count_3seed_ensemble": 184380,
+      "checkpoint_path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_models\\D3-UB-Random.pt",
+      "checkpoint_bytes": 774481,
+      "checkpoint_sha256": "ba9f153051a0f34e134d1769678988179cfa39dfe7c04f54d8c99132b9f6d85b",
+      "train_seconds_selected_arch_3seeds": 7.08,
+      "train_seconds_both_arches_total": 16.343,
+      "dev_select_ensemble": {
+        "mean_6head_macro_f1_pct": 38.92,
+        "z_compatibility_acc_pct": 43.69,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 41.16,
+            "macro_f1_pct": 35.8
+          },
+          "z_polarity": {
+            "acc_pct": 56.31,
+            "macro_f1_pct": 52.67
+          },
+          "z_modality": {
+            "acc_pct": 54.55,
+            "macro_f1_pct": 41.89
+          },
+          "z_scope": {
+            "acc_pct": 35.1,
+            "macro_f1_pct": 31.3
+          },
+          "z_compatibility": {
+            "acc_pct": 43.69,
+            "macro_f1_pct": 35.78
+          },
+          "z_sufficiency": {
+            "acc_pct": 42.17,
+            "macro_f1_pct": 36.1
+          }
+        },
+        "counterfactual_consistency_pct": 0.0,
+        "counterfactual_groups_passed": "0/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "0/18 (0.0%)",
+          "F02_SubjectObjectExchange": "0/12 (0.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "0/6 (0.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 22.22,
+          "recall_pct": 50.0,
+          "f1_pct": 30.77,
+          "tp": 12,
+          "fp": 42,
+          "fn": 12
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 47.22,
+          "F02_SubjectObjectExchange": 29.17,
+          "F03_AffirmationNegation": 54.17,
+          "F04_ModalityMustMayMustNot": 36.11,
+          "F05_EpistemicTestedUntestedFailed": 47.22,
+          "F06_TemporalLifecycleScope": 47.22,
+          "F07_CorrectSubjectWrongOperation": 47.22,
+          "F08_PartialVsCompleteSufficiency": 31.25,
+          "F09_IdenticalEvidenceDifferentOperation": 50.0,
+          "F10_UnderdeterminedOpenDirection": 41.67
+        }
+      },
+      "internal_transfer_test_ensemble": {
+        "mean_6head_macro_f1_pct": 46.59,
+        "z_compatibility_acc_pct": 51.77,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 65.15,
+            "macro_f1_pct": 50.81
+          },
+          "z_polarity": {
+            "acc_pct": 69.7,
+            "macro_f1_pct": 62.51
+          },
+          "z_modality": {
+            "acc_pct": 57.32,
+            "macro_f1_pct": 41.61
+          },
+          "z_scope": {
+            "acc_pct": 33.08,
+            "macro_f1_pct": 29.91
+          },
+          "z_compatibility": {
+            "acc_pct": 51.77,
+            "macro_f1_pct": 50.75
+          },
+          "z_sufficiency": {
+            "acc_pct": 51.01,
+            "macro_f1_pct": 43.94
+          }
+        },
+        "counterfactual_consistency_pct": 0.0,
+        "counterfactual_groups_passed": "0/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "0/18 (0.0%)",
+          "F02_SubjectObjectExchange": "0/12 (0.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "0/6 (0.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 31.88,
+          "recall_pct": 91.67,
+          "f1_pct": 47.31,
+          "tp": 22,
+          "fp": 47,
+          "fn": 2
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 40.28,
+          "F02_SubjectObjectExchange": 33.33,
+          "F03_AffirmationNegation": 31.25,
+          "F04_ModalityMustMayMustNot": 44.44,
+          "F05_EpistemicTestedUntestedFailed": 75.0,
+          "F06_TemporalLifecycleScope": 72.22,
+          "F07_CorrectSubjectWrongOperation": 58.33,
+          "F08_PartialVsCompleteSufficiency": 45.83,
+          "F09_IdenticalEvidenceDifferentOperation": 45.83,
+          "F10_UnderdeterminedOpenDirection": 83.33
+        }
+      },
+      "internal_transfer_test_seed_stats": {
+        "compat_acc_seeds_pct": [
+          50.76,
+          50.0,
+          46.21
+        ],
+        "compat_acc_mean_std_pct": [
+          48.99,
+          1.99
+        ],
+        "macro_6head_f1_seeds_pct": [
+          46.82,
+          44.9,
+          45.43
+        ],
+        "macro_6head_f1_mean_std_pct": [
+          45.72,
+          0.81
+        ]
+      }
+    },
+    "D3-UB-Frozen": {
+      "arm_id": "D3-UB-Frozen",
+      "feature_dim": 3072,
+      "selected_arch": "small_mlp",
+      "escalated_to_small_mlp": true,
+      "linear_dev_mean_seed_f1_pct": 61.26,
+      "small_mlp_dev_mean_seed_f1_pct": 69.56,
+      "dev_escalation_delta_pp": 8.3,
+      "param_count_per_seed": 396180,
+      "param_count_3seed_ensemble": 1188540,
+      "checkpoint_path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_models\\D3-UB-Frozen.pt",
+      "checkpoint_bytes": 4795621,
+      "checkpoint_sha256": "be87360ab9f16760e0013420202e8678dca01624e3a28fa4a0d4787fcd078cca",
+      "train_seconds_selected_arch_3seeds": 10.004,
+      "train_seconds_both_arches_total": 17.561,
+      "dev_select_ensemble": {
+        "mean_6head_macro_f1_pct": 70.87,
+        "z_compatibility_acc_pct": 74.24,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 87.88,
+            "macro_f1_pct": 69.06
+          },
+          "z_polarity": {
+            "acc_pct": 78.28,
+            "macro_f1_pct": 73.41
+          },
+          "z_modality": {
+            "acc_pct": 91.16,
+            "macro_f1_pct": 75.06
+          },
+          "z_scope": {
+            "acc_pct": 78.54,
+            "macro_f1_pct": 55.76
+          },
+          "z_compatibility": {
+            "acc_pct": 74.24,
+            "macro_f1_pct": 79.05
+          },
+          "z_sufficiency": {
+            "acc_pct": 74.49,
+            "macro_f1_pct": 72.87
+          }
+        },
+        "counterfactual_consistency_pct": 25.0,
+        "counterfactual_groups_passed": "9/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "1/18 (5.6%)",
+          "F02_SubjectObjectExchange": "8/12 (66.7%)",
+          "F09_IdenticalEvidenceDifferentOperation": "0/6 (0.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 82.76,
+          "recall_pct": 100.0,
+          "f1_pct": 90.57,
+          "tp": 24,
+          "fp": 5,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 50.0,
+          "F02_SubjectObjectExchange": 83.33,
+          "F03_AffirmationNegation": 77.08,
+          "F04_ModalityMustMayMustNot": 61.11,
+          "F05_EpistemicTestedUntestedFailed": 72.22,
+          "F06_TemporalLifecycleScope": 66.67,
+          "F07_CorrectSubjectWrongOperation": 91.67,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 54.17,
+          "F10_UnderdeterminedOpenDirection": 97.22
+        }
+      },
+      "internal_transfer_test_ensemble": {
+        "mean_6head_macro_f1_pct": 79.64,
+        "z_compatibility_acc_pct": 77.27,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 92.17,
+            "macro_f1_pct": 81.37
+          },
+          "z_polarity": {
+            "acc_pct": 85.61,
+            "macro_f1_pct": 85.03
+          },
+          "z_modality": {
+            "acc_pct": 91.41,
+            "macro_f1_pct": 75.81
+          },
+          "z_scope": {
+            "acc_pct": 94.19,
+            "macro_f1_pct": 88.65
+          },
+          "z_compatibility": {
+            "acc_pct": 77.27,
+            "macro_f1_pct": 80.06
+          },
+          "z_sufficiency": {
+            "acc_pct": 75.76,
+            "macro_f1_pct": 66.91
+          }
+        },
+        "counterfactual_consistency_pct": 16.67,
+        "counterfactual_groups_passed": "6/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "5/18 (27.8%)",
+          "F02_SubjectObjectExchange": "0/12 (0.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "1/6 (16.7%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 100.0,
+          "recall_pct": 54.17,
+          "f1_pct": 70.27,
+          "tp": 13,
+          "fp": 0,
+          "fn": 11
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 73.61,
+          "F02_SubjectObjectExchange": 50.0,
+          "F03_AffirmationNegation": 75.0,
+          "F04_ModalityMustMayMustNot": 63.89,
+          "F05_EpistemicTestedUntestedFailed": 72.22,
+          "F06_TemporalLifecycleScope": 88.89,
+          "F07_CorrectSubjectWrongOperation": 100.0,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 62.5,
+          "F10_UnderdeterminedOpenDirection": 69.44
+        }
+      },
+      "internal_transfer_test_seed_stats": {
+        "compat_acc_seeds_pct": [
+          78.28,
+          76.01,
+          77.02
+        ],
+        "compat_acc_mean_std_pct": [
+          77.1,
+          0.93
+        ],
+        "macro_6head_f1_seeds_pct": [
+          80.76,
+          76.24,
+          78.53
+        ],
+        "macro_6head_f1_mean_std_pct": [
+          78.51,
+          1.85
+        ]
+      }
+    },
+    "D3-UB-TokenInteraction": {
+      "arm_id": "D3-UB-TokenInteraction",
+      "feature_dim": 3096,
+      "selected_arch": "small_mlp",
+      "escalated_to_small_mlp": true,
+      "linear_dev_mean_seed_f1_pct": 61.35,
+      "small_mlp_dev_mean_seed_f1_pct": 71.44,
+      "dev_escalation_delta_pp": 10.09,
+      "param_count_per_seed": 399252,
+      "param_count_3seed_ensemble": 1197756,
+      "checkpoint_path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_models\\D3-UB-TokenInteraction.pt",
+      "checkpoint_bytes": 4833109,
+      "checkpoint_sha256": "288d7bbb850b0666083ad1ac767bc7c59f13bc517d11988933dd6c71695dfe14",
+      "train_seconds_selected_arch_3seeds": 9.411,
+      "train_seconds_both_arches_total": 17.462,
+      "dev_select_ensemble": {
+        "mean_6head_macro_f1_pct": 72.52,
+        "z_compatibility_acc_pct": 75.25,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 90.4,
+            "macro_f1_pct": 72.1
+          },
+          "z_polarity": {
+            "acc_pct": 78.54,
+            "macro_f1_pct": 73.76
+          },
+          "z_modality": {
+            "acc_pct": 91.92,
+            "macro_f1_pct": 75.76
+          },
+          "z_scope": {
+            "acc_pct": 80.3,
+            "macro_f1_pct": 60.33
+          },
+          "z_compatibility": {
+            "acc_pct": 75.25,
+            "macro_f1_pct": 81.51
+          },
+          "z_sufficiency": {
+            "acc_pct": 74.75,
+            "macro_f1_pct": 71.65
+          }
+        },
+        "counterfactual_consistency_pct": 25.0,
+        "counterfactual_groups_passed": "9/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "0/18 (0.0%)",
+          "F02_SubjectObjectExchange": "9/12 (75.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "0/6 (0.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 95.83,
+          "recall_pct": 95.83,
+          "f1_pct": 95.83,
+          "tp": 23,
+          "fp": 1,
+          "fn": 1
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 50.0,
+          "F02_SubjectObjectExchange": 87.5,
+          "F03_AffirmationNegation": 79.17,
+          "F04_ModalityMustMayMustNot": 63.89,
+          "F05_EpistemicTestedUntestedFailed": 69.44,
+          "F06_TemporalLifecycleScope": 72.22,
+          "F07_CorrectSubjectWrongOperation": 91.67,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 54.17,
+          "F10_UnderdeterminedOpenDirection": 97.22
+        }
+      },
+      "internal_transfer_test_ensemble": {
+        "mean_6head_macro_f1_pct": 80.21,
+        "z_compatibility_acc_pct": 77.27,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 93.18,
+            "macro_f1_pct": 82.65
+          },
+          "z_polarity": {
+            "acc_pct": 87.12,
+            "macro_f1_pct": 86.54
+          },
+          "z_modality": {
+            "acc_pct": 90.91,
+            "macro_f1_pct": 70.9
+          },
+          "z_scope": {
+            "acc_pct": 94.7,
+            "macro_f1_pct": 89.83
+          },
+          "z_compatibility": {
+            "acc_pct": 77.27,
+            "macro_f1_pct": 80.84
+          },
+          "z_sufficiency": {
+            "acc_pct": 76.77,
+            "macro_f1_pct": 70.52
+          }
+        },
+        "counterfactual_consistency_pct": 25.0,
+        "counterfactual_groups_passed": "9/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "6/18 (33.3%)",
+          "F02_SubjectObjectExchange": "3/12 (25.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "0/6 (0.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 100.0,
+          "recall_pct": 62.5,
+          "f1_pct": 76.92,
+          "tp": 15,
+          "fp": 0,
+          "fn": 9
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 72.22,
+          "F02_SubjectObjectExchange": 62.5,
+          "F03_AffirmationNegation": 79.17,
+          "F04_ModalityMustMayMustNot": 61.11,
+          "F05_EpistemicTestedUntestedFailed": 69.44,
+          "F06_TemporalLifecycleScope": 86.11,
+          "F07_CorrectSubjectWrongOperation": 97.22,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 58.33,
+          "F10_UnderdeterminedOpenDirection": 72.22
+        }
+      },
+      "internal_transfer_test_seed_stats": {
+        "compat_acc_seeds_pct": [
+          78.28,
+          76.26,
+          78.54
+        ],
+        "compat_acc_mean_std_pct": [
+          77.69,
+          1.02
+        ],
+        "macro_6head_f1_seeds_pct": [
+          77.57,
+          77.92,
+          80.67
+        ],
+        "macro_6head_f1_mean_std_pct": [
+          78.72,
+          1.39
+        ]
+      }
+    },
+    "D3-LFM3-Random": {
+      "arm_id": "D3-LFM3-Random",
+      "feature_dim": 8192,
+      "selected_arch": "linear",
+      "escalated_to_small_mlp": false,
+      "linear_dev_mean_seed_f1_pct": 34.8,
+      "small_mlp_dev_mean_seed_f1_pct": 35.75,
+      "dev_escalation_delta_pp": 0.95,
+      "param_count_per_seed": 163860,
+      "param_count_3seed_ensemble": 491580,
+      "checkpoint_path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_models\\D3-LFM3-Random.pt",
+      "checkpoint_bytes": 2065577,
+      "checkpoint_sha256": "6a4b68804e3f781259d1ee2abe3161dc8ebcda6c980a7556124f64b3a02d339e",
+      "train_seconds_selected_arch_3seeds": 8.078,
+      "train_seconds_both_arches_total": 17.598,
+      "dev_select_ensemble": {
+        "mean_6head_macro_f1_pct": 35.72,
+        "z_compatibility_acc_pct": 29.8,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 43.94,
+            "macro_f1_pct": 35.1
+          },
+          "z_polarity": {
+            "acc_pct": 47.73,
+            "macro_f1_pct": 40.13
+          },
+          "z_modality": {
+            "acc_pct": 54.55,
+            "macro_f1_pct": 35.22
+          },
+          "z_scope": {
+            "acc_pct": 59.6,
+            "macro_f1_pct": 49.53
+          },
+          "z_compatibility": {
+            "acc_pct": 29.8,
+            "macro_f1_pct": 27.04
+          },
+          "z_sufficiency": {
+            "acc_pct": 30.3,
+            "macro_f1_pct": 27.34
+          }
+        },
+        "counterfactual_consistency_pct": 0.0,
+        "counterfactual_groups_passed": "0/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "0/18 (0.0%)",
+          "F02_SubjectObjectExchange": "0/12 (0.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "0/6 (0.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 13.04,
+          "recall_pct": 75.0,
+          "f1_pct": 22.22,
+          "tp": 18,
+          "fp": 120,
+          "fn": 6
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 30.56,
+          "F02_SubjectObjectExchange": 41.67,
+          "F03_AffirmationNegation": 4.17,
+          "F04_ModalityMustMayMustNot": 0.0,
+          "F05_EpistemicTestedUntestedFailed": 52.78,
+          "F06_TemporalLifecycleScope": 44.44,
+          "F07_CorrectSubjectWrongOperation": 27.78,
+          "F08_PartialVsCompleteSufficiency": 43.75,
+          "F09_IdenticalEvidenceDifferentOperation": 0.0,
+          "F10_UnderdeterminedOpenDirection": 50.0
+        }
+      },
+      "internal_transfer_test_ensemble": {
+        "mean_6head_macro_f1_pct": 34.65,
+        "z_compatibility_acc_pct": 38.38,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 36.87,
+            "macro_f1_pct": 31.56
+          },
+          "z_polarity": {
+            "acc_pct": 53.79,
+            "macro_f1_pct": 43.3
+          },
+          "z_modality": {
+            "acc_pct": 55.3,
+            "macro_f1_pct": 38.65
+          },
+          "z_scope": {
+            "acc_pct": 53.79,
+            "macro_f1_pct": 34.87
+          },
+          "z_compatibility": {
+            "acc_pct": 38.38,
+            "macro_f1_pct": 32.05
+          },
+          "z_sufficiency": {
+            "acc_pct": 34.34,
+            "macro_f1_pct": 27.45
+          }
+        },
+        "counterfactual_consistency_pct": 0.0,
+        "counterfactual_groups_passed": "0/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "0/18 (0.0%)",
+          "F02_SubjectObjectExchange": "0/12 (0.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "0/6 (0.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 19.83,
+          "recall_pct": 100.0,
+          "f1_pct": 33.1,
+          "tp": 24,
+          "fp": 97,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 26.39,
+          "F02_SubjectObjectExchange": 33.33,
+          "F03_AffirmationNegation": 25.0,
+          "F04_ModalityMustMayMustNot": 47.22,
+          "F05_EpistemicTestedUntestedFailed": 72.22,
+          "F06_TemporalLifecycleScope": 41.67,
+          "F07_CorrectSubjectWrongOperation": 30.56,
+          "F08_PartialVsCompleteSufficiency": 25.0,
+          "F09_IdenticalEvidenceDifferentOperation": 29.17,
+          "F10_UnderdeterminedOpenDirection": 69.44
+        }
+      },
+      "internal_transfer_test_seed_stats": {
+        "compat_acc_seeds_pct": [
+          36.62,
+          39.14,
+          37.63
+        ],
+        "compat_acc_mean_std_pct": [
+          37.8,
+          1.04
+        ],
+        "macro_6head_f1_seeds_pct": [
+          34.23,
+          33.24,
+          34.05
+        ],
+        "macro_6head_f1_mean_std_pct": [
+          33.84,
+          0.43
+        ]
+      }
+    },
+    "D3-LFM3-Frozen": {
+      "arm_id": "D3-LFM3-Frozen",
+      "feature_dim": 8192,
+      "selected_arch": "small_mlp",
+      "escalated_to_small_mlp": true,
+      "linear_dev_mean_seed_f1_pct": 76.29,
+      "small_mlp_dev_mean_seed_f1_pct": 89.48,
+      "dev_escalation_delta_pp": 13.19,
+      "param_count_per_seed": 1051540,
+      "param_count_3seed_ensemble": 3154620,
+      "checkpoint_path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_models\\D3-LFM3-Frozen.pt",
+      "checkpoint_bytes": 12719701,
+      "checkpoint_sha256": "8216281f18dd640d56ed27fe33f89ea36f26238a922771b707d3253f06a4f0f7",
+      "train_seconds_selected_arch_3seeds": 9.456,
+      "train_seconds_both_arches_total": 17.051,
+      "dev_select_ensemble": {
+        "mean_6head_macro_f1_pct": 89.27,
+        "z_compatibility_acc_pct": 85.1,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 92.68,
+            "macro_f1_pct": 84.19
+          },
+          "z_polarity": {
+            "acc_pct": 90.91,
+            "macro_f1_pct": 90.06
+          },
+          "z_modality": {
+            "acc_pct": 94.44,
+            "macro_f1_pct": 84.94
+          },
+          "z_scope": {
+            "acc_pct": 99.75,
+            "macro_f1_pct": 99.64
+          },
+          "z_compatibility": {
+            "acc_pct": 85.1,
+            "macro_f1_pct": 91.01
+          },
+          "z_sufficiency": {
+            "acc_pct": 82.58,
+            "macro_f1_pct": 85.76
+          }
+        },
+        "counterfactual_consistency_pct": 52.78,
+        "counterfactual_groups_passed": "19/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "4/18 (22.2%)",
+          "F02_SubjectObjectExchange": "12/12 (100.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "3/6 (50.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 66.67,
+          "F02_SubjectObjectExchange": 100.0,
+          "F03_AffirmationNegation": 77.08,
+          "F04_ModalityMustMayMustNot": 61.11,
+          "F05_EpistemicTestedUntestedFailed": 86.11,
+          "F06_TemporalLifecycleScope": 100.0,
+          "F07_CorrectSubjectWrongOperation": 97.22,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 83.33,
+          "F10_UnderdeterminedOpenDirection": 100.0
+        }
+      },
+      "internal_transfer_test_ensemble": {
+        "mean_6head_macro_f1_pct": 87.82,
+        "z_compatibility_acc_pct": 89.14,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 97.47,
+            "macro_f1_pct": 93.05
+          },
+          "z_polarity": {
+            "acc_pct": 88.64,
+            "macro_f1_pct": 87.99
+          },
+          "z_modality": {
+            "acc_pct": 94.7,
+            "macro_f1_pct": 85.38
+          },
+          "z_scope": {
+            "acc_pct": 100.0,
+            "macro_f1_pct": 100.0
+          },
+          "z_compatibility": {
+            "acc_pct": 89.14,
+            "macro_f1_pct": 93.55
+          },
+          "z_sufficiency": {
+            "acc_pct": 83.08,
+            "macro_f1_pct": 66.96
+          }
+        },
+        "counterfactual_consistency_pct": 50.0,
+        "counterfactual_groups_passed": "18/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "6/18 (33.3%)",
+          "F02_SubjectObjectExchange": "8/12 (66.7%)",
+          "F09_IdenticalEvidenceDifferentOperation": "4/6 (66.7%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 73.61,
+          "F02_SubjectObjectExchange": 83.33,
+          "F03_AffirmationNegation": 100.0,
+          "F04_ModalityMustMayMustNot": 63.89,
+          "F05_EpistemicTestedUntestedFailed": 86.11,
+          "F06_TemporalLifecycleScope": 100.0,
+          "F07_CorrectSubjectWrongOperation": 100.0,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 91.67,
+          "F10_UnderdeterminedOpenDirection": 100.0
+        }
+      },
+      "internal_transfer_test_seed_stats": {
+        "compat_acc_seeds_pct": [
+          91.92,
+          87.37,
+          88.38
+        ],
+        "compat_acc_mean_std_pct": [
+          89.22,
+          1.95
+        ],
+        "macro_6head_f1_seeds_pct": [
+          88.85,
+          86.89,
+          88.59
+        ],
+        "macro_6head_f1_mean_std_pct": [
+          88.11,
+          0.87
+        ]
+      }
+    },
+    "D3-LFM3-TokenInteraction": {
+      "arm_id": "D3-LFM3-TokenInteraction",
+      "feature_dim": 8216,
+      "selected_arch": "small_mlp",
+      "escalated_to_small_mlp": true,
+      "linear_dev_mean_seed_f1_pct": 75.54,
+      "small_mlp_dev_mean_seed_f1_pct": 88.68,
+      "dev_escalation_delta_pp": 13.14,
+      "param_count_per_seed": 1054612,
+      "param_count_3seed_ensemble": 3163836,
+      "checkpoint_path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\d3_models\\D3-LFM3-TokenInteraction.pt",
+      "checkpoint_bytes": 12757189,
+      "checkpoint_sha256": "e71b2044c839846e5a8fec4ee9b6fb6c312d47886bc80a68bb4c52d72d130755",
+      "train_seconds_selected_arch_3seeds": 9.73,
+      "train_seconds_both_arches_total": 17.42,
+      "dev_select_ensemble": {
+        "mean_6head_macro_f1_pct": 88.48,
+        "z_compatibility_acc_pct": 84.85,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 91.67,
+            "macro_f1_pct": 82.22
+          },
+          "z_polarity": {
+            "acc_pct": 90.66,
+            "macro_f1_pct": 89.66
+          },
+          "z_modality": {
+            "acc_pct": 93.94,
+            "macro_f1_pct": 83.46
+          },
+          "z_scope": {
+            "acc_pct": 99.75,
+            "macro_f1_pct": 99.64
+          },
+          "z_compatibility": {
+            "acc_pct": 84.85,
+            "macro_f1_pct": 90.89
+          },
+          "z_sufficiency": {
+            "acc_pct": 82.32,
+            "macro_f1_pct": 85.01
+          }
+        },
+        "counterfactual_consistency_pct": 52.78,
+        "counterfactual_groups_passed": "19/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "5/18 (27.8%)",
+          "F02_SubjectObjectExchange": "12/12 (100.0%)",
+          "F09_IdenticalEvidenceDifferentOperation": "2/6 (33.3%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 70.83,
+          "F02_SubjectObjectExchange": 100.0,
+          "F03_AffirmationNegation": 75.0,
+          "F04_ModalityMustMayMustNot": 58.33,
+          "F05_EpistemicTestedUntestedFailed": 86.11,
+          "F06_TemporalLifecycleScope": 100.0,
+          "F07_CorrectSubjectWrongOperation": 97.22,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 75.0,
+          "F10_UnderdeterminedOpenDirection": 100.0
+        }
+      },
+      "internal_transfer_test_ensemble": {
+        "mean_6head_macro_f1_pct": 86.98,
+        "z_compatibility_acc_pct": 87.63,
+        "per_head": {
+          "z_role": {
+            "acc_pct": 96.72,
+            "macro_f1_pct": 90.97
+          },
+          "z_polarity": {
+            "acc_pct": 89.39,
+            "macro_f1_pct": 88.94
+          },
+          "z_modality": {
+            "acc_pct": 93.43,
+            "macro_f1_pct": 82.26
+          },
+          "z_scope": {
+            "acc_pct": 100.0,
+            "macro_f1_pct": 100.0
+          },
+          "z_compatibility": {
+            "acc_pct": 87.63,
+            "macro_f1_pct": 92.66
+          },
+          "z_sufficiency": {
+            "acc_pct": 83.33,
+            "macro_f1_pct": 67.06
+          }
+        },
+        "counterfactual_consistency_pct": 44.44,
+        "counterfactual_groups_passed": "16/36",
+        "counterfactual_by_family": {
+          "F01_ActivePassiveEquivalence": "6/18 (33.3%)",
+          "F02_SubjectObjectExchange": "7/12 (58.3%)",
+          "F09_IdenticalEvidenceDifferentOperation": "3/6 (50.0%)"
+        },
+        "f10_unresolved_abstention": {
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "f1_pct": 100.0,
+          "tp": 24,
+          "fp": 0,
+          "fn": 0
+        },
+        "compat_acc_by_family_pct": {
+          "F01_ActivePassiveEquivalence": 73.61,
+          "F02_SubjectObjectExchange": 79.17,
+          "F03_AffirmationNegation": 100.0,
+          "F04_ModalityMustMayMustNot": 61.11,
+          "F05_EpistemicTestedUntestedFailed": 77.78,
+          "F06_TemporalLifecycleScope": 100.0,
+          "F07_CorrectSubjectWrongOperation": 100.0,
+          "F08_PartialVsCompleteSufficiency": 100.0,
+          "F09_IdenticalEvidenceDifferentOperation": 87.5,
+          "F10_UnderdeterminedOpenDirection": 100.0
+        }
+      },
+      "internal_transfer_test_seed_stats": {
+        "compat_acc_seeds_pct": [
+          87.88,
+          88.13,
+          86.11
+        ],
+        "compat_acc_mean_std_pct": [
+          87.37,
+          0.9
+        ],
+        "macro_6head_f1_seeds_pct": [
+          87.16,
+          86.84,
+          86.21
+        ],
+        "macro_6head_f1_mean_std_pct": [
+          86.74,
+          0.39
+        ]
+      }
+    }
+  },
+  "d3a_internal_transfer_gates": {
+    "D3-CPU-LexPos": {
+      "G1_compat_ge75_and_6headF1_ge70": false,
+      "G2_counterfactual_ge70": false,
+      "G3_f10_abstention_F1_ge75": true,
+      "G4_beats_random_by_15pp": true,
+      "delta_vs_matched_random_pp": null,
+      "passes_d3a_gate": false
+    },
+    "D3-CPU-DetRel": {
+      "G1_compat_ge75_and_6headF1_ge70": true,
+      "G2_counterfactual_ge70": false,
+      "G3_f10_abstention_F1_ge75": true,
+      "G4_beats_random_by_15pp": true,
+      "delta_vs_matched_random_pp": null,
+      "passes_d3a_gate": false
+    },
+    "D3-CPU-Combined": {
+      "G1_compat_ge75_and_6headF1_ge70": true,
+      "G2_counterfactual_ge70": false,
+      "G3_f10_abstention_F1_ge75": true,
+      "G4_beats_random_by_15pp": true,
+      "delta_vs_matched_random_pp": null,
+      "passes_d3a_gate": false
+    },
+    "D3-UB-Random": {
+      "G1_compat_ge75_and_6headF1_ge70": false,
+      "G2_counterfactual_ge70": false,
+      "G3_f10_abstention_F1_ge75": false,
+      "G4_beats_random_by_15pp": true,
+      "delta_vs_matched_random_pp": null,
+      "passes_d3a_gate": false
+    },
+    "D3-UB-Frozen": {
+      "G1_compat_ge75_and_6headF1_ge70": true,
+      "G2_counterfactual_ge70": false,
+      "G3_f10_abstention_F1_ge75": false,
+      "G4_beats_random_by_15pp": true,
+      "delta_vs_matched_random_pp": 25.5,
+      "passes_d3a_gate": false
+    },
+    "D3-UB-TokenInteraction": {
+      "G1_compat_ge75_and_6headF1_ge70": true,
+      "G2_counterfactual_ge70": false,
+      "G3_f10_abstention_F1_ge75": true,
+      "G4_beats_random_by_15pp": true,
+      "delta_vs_matched_random_pp": 25.5,
+      "passes_d3a_gate": false
+    },
+    "D3-LFM3-Random": {
+      "G1_compat_ge75_and_6headF1_ge70": false,
+      "G2_counterfactual_ge70": false,
+      "G3_f10_abstention_F1_ge75": false,
+      "G4_beats_random_by_15pp": true,
+      "delta_vs_matched_random_pp": null,
+      "passes_d3a_gate": false
+    },
+    "D3-LFM3-Frozen": {
+      "G1_compat_ge75_and_6headF1_ge70": true,
+      "G2_counterfactual_ge70": false,
+      "G3_f10_abstention_F1_ge75": true,
+      "G4_beats_random_by_15pp": true,
+      "delta_vs_matched_random_pp": 50.76,
+      "passes_d3a_gate": false
+    },
+    "D3-LFM3-TokenInteraction": {
+      "G1_compat_ge75_and_6headF1_ge70": true,
+      "G2_counterfactual_ge70": false,
+      "G3_f10_abstention_F1_ge75": true,
+      "G4_beats_random_by_15pp": true,
+      "delta_vs_matched_random_pp": 49.25,
+      "passes_d3a_gate": false
+    }
+  },
+  "selected_on_dev_only": {
+    "best_cpu_arm": "D3-CPU-Combined",
+    "best_neural_arm": "D3-LFM3-Frozen",
+    "any_arm_passed_d3a_gate": false,
+    "unlock_d3b_frozen_neon_transfer": false
+  }
+}

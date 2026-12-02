@@ -1,0 +1,25 @@
+[package]
+name = "kammi-v3-research-writer-gateway"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+async-trait = "0.1"
+axum = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tokio = { version = "1.44", features = ["full"] }
+uuid = { version = "1.12", features = ["v4"] }
+zeroize = "1.8"
+
+[dev-dependencies]
+kammi-v3-core = { path = "../kammi-v3-custody-v03/crates/kammi-v3-core" }
+kammi-v3-graph = { path = "../kammi-v3-custody-v03/crates/kammi-v3-graph" }
+kammi-v3-mcp = { path = "../kammi-v3-custody-v03/crates/kammi-v3-mcp" }
+kammi-v3-phoenix-bridge = { path = "../kammi-v3-custody-v03/crates/kammi-v3-phoenix-bridge" }
+tempfile = "3.15"
+tower = { version = "0.5", features = ["util"] }
+

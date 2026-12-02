@@ -1,0 +1,1723 @@
+{
+  "family": "Native reward observation maturity",
+  "question": "A correctly joined commit is still active at its 24-hour cutoff, is retracted one hour later, and the observer wakes two hours after cutoff. What score and observation time does v1 specify, what authority is required, and is the entire reward complete?",
+  "scope": "Phoenix Native Reward Observation and Canonical Reward Producer Integration v1, complementary contracts frozen at the same revision.",
+  "claim_ids": [
+    "r03-c1",
+    "r03-c2"
+  ],
+  "bundles": {
+    "51b506aae4": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "withdrawn",
+        "proposition": "[after: Canonical Reward Producer Integration v1 / Future-stability observer] The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1723,
+            "byte_end": 1752,
+            "text": "## Future-stability observer"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1753,
+            "byte_end": 1833,
+            "text": "The v1 policy horizon is exactly 24 hours and is part of the evidence identity."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1833,
+            "byte_end": 2278,
+            "text": "At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2279,
+            "byte_end": 2459,
+            "text": "```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ```"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 2460,
+            "byte_end": 2551,
+            "text": "The evidence and observation are timestamped at the exact cutoff, not the later wake time."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2551,
+            "byte_end": 2730,
+            "text": "Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Censorship and materialization] Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1999,
+            "byte_end": 2033,
+            "text": "## Censorship and materialization"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2034,
+            "byte_end": 2095,
+            "text": "Observation responses always return `rewardComplete: false`."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2095,
+            "byte_end": 2231,
+            "text": "The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2231,
+            "byte_end": 2280,
+            "text": "It does not modify the original outcome receipt."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2281,
+            "byte_end": 2542,
+            "text": "A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Immutable observation] - the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension; - observe, revise, or retract semantics; - an optional score in the frozen `[-1_000_000, 1_000_000]` range; - observation time, authority class, authority identity, and evidence anchors; - the predecessor receipt for revisions and retractions. The append-only record shares the mmap-backed native decision log. Every payload has a BLAKE3 checksum, restart decoding revalidates its content identity, and retries of identical content are idempotent. A revision must extend the latest receipt for the same decision, chosen action, and dimension.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope",
+          "preserve domain / workload scope boundary"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 435,
+            "byte_end": 460,
+            "text": "## Immutable observation"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 486,
+            "byte_end": 647,
+            "text": "- the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 647,
+            "byte_end": 688,
+            "text": "- observe, revise, or retract semantics;"
+          },
+          {
+            "typed_role": "scope_limit",
+            "byte_start": 688,
+            "byte_end": 755,
+            "text": "- an optional score in the frozen `[-1_000_000, 1_000_000]` range;"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 755,
+            "byte_end": 834,
+            "text": "- observation time, authority class, authority identity, and evidence anchors;"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 834,
+            "byte_end": 891,
+            "text": "- the predecessor receipt for revisions and retractions."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 892,
+            "byte_end": 959,
+            "text": "The append-only record shares the mmap-backed native decision log."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 959,
+            "byte_end": 1096,
+            "text": "Every payload has a BLAKE3 checksum, restart decoding revalidates its content identity, and retries of identical content are idempotent."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1096,
+            "byte_end": 1191,
+            "text": "A revision must extend the latest receipt for the same decision, chosen action, and dimension."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Future stability] The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1634,
+            "byte_end": 1655,
+            "text": "### Future stability"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1656,
+            "byte_end": 1850,
+            "text": "The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1850,
+            "byte_end": 1911,
+            "text": "Durable presence alone is not treated as semantic stability."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1912,
+            "byte_end": 1998,
+            "text": "All other reward dimensions fail closed until their producer contracts are installed."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Canonical Reward Producer Integration v1 / Verification gates] - canonical append immediately emits one human evidence receipt and one observation; - mmap restart retains and revalidates both; - an unreversed commit scores stable at the frozen horizon; - a pre-horizon retract scores unstable and names the resolving commit; - observer retry and cold restart append no duplicates; - commits without the two-receipt authority join do not enter the producer path.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3384,
+            "byte_end": 3406,
+            "text": "## Verification gates"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3437,
+            "byte_end": 3567,
+            "text": "- canonical append immediately emits one human evidence receipt and one observation; - mmap restart retains and revalidates both;"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 3567,
+            "byte_end": 3627,
+            "text": "- an unreversed commit scores stable at the frozen horizon;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3627,
+            "byte_end": 3699,
+            "text": "- a pre-horizon retract scores unstable and names the resolving commit;"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3699,
+            "byte_end": 3755,
+            "text": "- observer retry and cold restart append no duplicates;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3755,
+            "byte_end": 3836,
+            "text": "- commits without the two-receipt authority join do not enter the producer path."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "[after: Failure shields] - A recognized decision receipt without the operator receipt fails after the canonical commit and is repaired or rejected visibly on retry; it never manufactures reward. - Evidence is durable before its observation. The observer repairs either half of an interrupted append without duplication. - Only `operator_preference` can produce human acceptance. - Only `authoritative_graph_outcome` can produce future stability. - Unsupported reward dimensions remain censored. - No historical operator journals or graph commits are backfilled unless they already contain the exact native decision and operator-mutation receipt join.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2731,
+            "byte_end": 2750,
+            "text": "## Failure shields"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2751,
+            "byte_end": 3383,
+            "text": "- A recognized decision receipt without the operator receipt fails after the canonical commit and is repaired or rejected visibly on retry; it never manufactures reward. - Evidence is durable before its observation. The observer repairs either half of an interrupted append without duplication. - Only `operator_preference` can produce human acceptance. - Only `authoritative_graph_outcome` can produce future stability. - Unsupported reward dimensions remain censored. - No historical operator journals or graph commits are backfilled unless they already contain the exact native decision and operator-mutation receipt join."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Contract] The Overgraph `GraphTruthCommit` append is the authority boundary. A commit becomes eligible for reward production only when its immutable header carries both: ```text native decision receipt ID operator-mutation receipt ID bound to the chosen outcome ``` Commits without that exact two-receipt join remain ordinary graph truth and pay only a constant receipt-count check. The producer does not infer labels from target IDs, timestamps, review state, operator journals, or current graph contents.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 66,
+            "byte_end": 78,
+            "text": "## Contract"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 79,
+            "byte_end": 239,
+            "text": "The Overgraph `GraphTruthCommit` append is the authority boundary. A commit becomes eligible for reward production only when its immutable header carries both:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 240,
+            "byte_end": 336,
+            "text": "```text native decision receipt ID operator-mutation receipt ID bound to the chosen outcome ```"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 337,
+            "byte_end": 454,
+            "text": "Commits without that exact two-receipt join remain ordinary graph truth and pay only a constant receipt-count check."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 454,
+            "byte_end": 578,
+            "text": "The producer does not infer labels from target IDs, timestamps, review state, operator journals, or current graph contents."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Human acceptance] The observation requires `operator_preference` authority. Observation and evidence must occur no earlier than the certified decision-to-truth link. Selection or mutation timestamps are not silently converted into reward. A real canonical commit carrying both authority receipts emits a distinct immutable human-evaluation evidence receipt, and the observation references that receipt.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1226,
+            "byte_end": 1247,
+            "text": "### Human acceptance"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1248,
+            "byte_end": 1396,
+            "text": "The observation requires `operator_preference` authority. Observation and evidence must occur no earlier than the certified decision-to-truth link."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1396,
+            "byte_end": 1633,
+            "text": "Selection or mutation timestamps are not silently converted into reward. A real canonical commit carrying both authority receipts emits a distinct immutable human-evaluation evidence receipt, and the observation references that receipt."
+          }
+        ]
+      }
+    ],
+    "866490c01d": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1723,
+            "byte_end": 1752,
+            "text": "## Future-stability observer"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1753,
+            "byte_end": 2730,
+            "text": "The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Native Reward Observation v1"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1999,
+            "byte_end": 2033,
+            "text": "## Censorship and materialization"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2034,
+            "byte_end": 2542,
+            "text": "Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension; - observe, revise, or retract semantics; - an optional score in the frozen `[-1_000_000, 1_000_000]` range; - observation time, authority class, authority identity, and evidence anchors; - the predecessor receipt for revisions and retractions. The append-only record shares the mmap-backed native decision log. Every payload has a BLAKE3 checksum, restart decoding revalidates its content identity, and retries of identical content are idempotent. A revision must extend the latest receipt for the same decision, chosen action, and dimension.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Native Reward Observation v1"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 435,
+            "byte_end": 460,
+            "text": "## Immutable observation"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 486,
+            "byte_end": 1191,
+            "text": "- the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension; - observe, revise, or retract semantics; - an optional score in the frozen `[-1_000_000, 1_000_000]` range; - observation time, authority class, authority identity, and evidence anchors; - the predecessor receipt for revisions and retractions. The append-only record shares the mmap-backed native decision log. Every payload has a BLAKE3 checksum, restart decoding revalidates its content identity, and retries of identical content are idempotent. A revision must extend the latest receipt for the same decision, chosen action, and dimension."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Native Reward Observation v1"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1192,
+            "byte_end": 1225,
+            "text": "## Installed dimension producers"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1634,
+            "byte_end": 1655,
+            "text": "### Future stability"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1656,
+            "byte_end": 1998,
+            "text": "The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- canonical append immediately emits one human evidence receipt and one observation; - mmap restart retains and revalidates both; - an unreversed commit scores stable at the frozen horizon; - a pre-horizon retract scores unstable and names the resolving commit; - observer retry and cold restart append no duplicates; - commits without the two-receipt authority join do not enter the producer path.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3384,
+            "byte_end": 3406,
+            "text": "## Verification gates"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3437,
+            "byte_end": 3836,
+            "text": "- canonical append immediately emits one human evidence receipt and one observation; - mmap restart retains and revalidates both; - an unreversed commit scores stable at the frozen horizon; - a pre-horizon retract scores unstable and names the resolving commit; - observer retry and cold restart append no duplicates; - commits without the two-receipt authority join do not enter the producer path."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- A recognized decision receipt without the operator receipt fails after the canonical commit and is repaired or rejected visibly on retry; it never manufactures reward. - Evidence is durable before its observation. The observer repairs either half of an interrupted append without duplication. - Only `operator_preference` can produce human acceptance. - Only `authoritative_graph_outcome` can produce future stability. - Unsupported reward dimensions remain censored. - No historical operator journals or graph commits are backfilled unless they already contain the exact native decision and operator-mutation receipt join.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2731,
+            "byte_end": 2750,
+            "text": "## Failure shields"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2751,
+            "byte_end": 3383,
+            "text": "- A recognized decision receipt without the operator receipt fails after the canonical commit and is repaired or rejected visibly on retry; it never manufactures reward. - Evidence is durable before its observation. The observer repairs either half of an interrupted append without duplication. - Only `operator_preference` can produce human acceptance. - Only `authoritative_graph_outcome` can produce future stability. - Unsupported reward dimensions remain censored. - No historical operator journals or graph commits are backfilled unless they already contain the exact native decision and operator-mutation receipt join."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The Overgraph `GraphTruthCommit` append is the authority boundary. A commit becomes eligible for reward production only when its immutable header carries both: ```text native decision receipt ID operator-mutation receipt ID bound to the chosen outcome ``` Commits without that exact two-receipt join remain ordinary graph truth and pay only a constant receipt-count check. The producer does not infer labels from target IDs, timestamps, review state, operator journals, or current graph contents.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 66,
+            "byte_end": 78,
+            "text": "## Contract"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 79,
+            "byte_end": 578,
+            "text": "The Overgraph `GraphTruthCommit` append is the authority boundary. A commit becomes eligible for reward production only when its immutable header carries both: ```text native decision receipt ID operator-mutation receipt ID bound to the chosen outcome ``` Commits without that exact two-receipt join remain ordinary graph truth and pay only a constant receipt-count check. The producer does not infer labels from target IDs, timestamps, review state, operator journals, or current graph contents."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The observation requires `operator_preference` authority. Observation and evidence must occur no earlier than the certified decision-to-truth link. Selection or mutation timestamps are not silently converted into reward. A real canonical commit carrying both authority receipts emits a distinct immutable human-evaluation evidence receipt, and the observation references that receipt.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Native Reward Observation v1"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1192,
+            "byte_end": 1225,
+            "text": "## Installed dimension producers"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1226,
+            "byte_end": 1247,
+            "text": "### Human acceptance"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1248,
+            "byte_end": 1633,
+            "text": "The observation requires `operator_preference` authority. Observation and evidence must occur no earlier than the certified decision-to-truth link. Selection or mutation timestamps are not silently converted into reward. A real canonical commit carrying both authority receipts emits a distinct immutable human-evaluation evidence receipt, and the observation references that receipt."
+          }
+        ]
+      }
+    ],
+    "be423932d0": [
+      {
+        "proposal_idx": 0,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Censorship and materialization] Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1999,
+            "byte_end": 2033,
+            "text": "## Censorship and materialization"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2034,
+            "byte_end": 2095,
+            "text": "Observation responses always return `rewardComplete: false`."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2095,
+            "byte_end": 2231,
+            "text": "The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2231,
+            "byte_end": 2280,
+            "text": "It does not modify the original outcome receipt."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2281,
+            "byte_end": 2542,
+            "text": "A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Desktop surface] - `record_native_reward_observation_json`; - `native_reward_observation_census_json`. The Overgraph canonical append hook emits human acceptance after it certifies the two-receipt truth link. Native boot installs the restart-safe horizon observer, which submits future stability only after the maturity boundary. Existing commits and operator journals without the exact authority join remain untouched; the live corpus grows from newly linked canonical decisions.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2543,
+            "byte_end": 2562,
+            "text": "## Desktop surface"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2601,
+            "byte_end": 2794,
+            "text": "- `record_native_reward_observation_json`; - `native_reward_observation_census_json`. The Overgraph canonical append hook emits human acceptance after it certifies the two-receipt truth link."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2794,
+            "byte_end": 3066,
+            "text": "Native boot installs the restart-safe horizon observer, which submits future stability only after the maturity boundary. Existing commits and operator journals without the exact authority join remain untouched; the live corpus grows from newly linked canonical decisions."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "withdrawn",
+        "proposition": "[after: Canonical Reward Producer Integration v1 / Future-stability observer] The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1723,
+            "byte_end": 1752,
+            "text": "## Future-stability observer"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1753,
+            "byte_end": 1833,
+            "text": "The v1 policy horizon is exactly 24 hours and is part of the evidence identity."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1833,
+            "byte_end": 2278,
+            "text": "At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2279,
+            "byte_end": 2459,
+            "text": "```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ```"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 2460,
+            "byte_end": 2551,
+            "text": "The evidence and observation are timestamped at the exact cutoff, not the later wake time."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2551,
+            "byte_end": 2730,
+            "text": "Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Immutable observation] - the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension; - observe, revise, or retract semantics; - an optional score in the frozen `[-1_000_000, 1_000_000]` range; - observation time, authority class, authority identity, and evidence anchors; - the predecessor receipt for revisions and retractions. The append-only record shares the mmap-backed native decision log. Every payload has a BLAKE3 checksum, restart decoding revalidates its content identity, and retries of identical content are idempotent. A revision must extend the latest receipt for the same decision, chosen action, and dimension.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope",
+          "preserve domain / workload scope boundary",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 435,
+            "byte_end": 460,
+            "text": "## Immutable observation"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 486,
+            "byte_end": 647,
+            "text": "- the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 647,
+            "byte_end": 688,
+            "text": "- observe, revise, or retract semantics;"
+          },
+          {
+            "typed_role": "scope_limit",
+            "byte_start": 688,
+            "byte_end": 755,
+            "text": "- an optional score in the frozen `[-1_000_000, 1_000_000]` range;"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 755,
+            "byte_end": 834,
+            "text": "- observation time, authority class, authority identity, and evidence anchors;"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 834,
+            "byte_end": 891,
+            "text": "- the predecessor receipt for revisions and retractions."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 892,
+            "byte_end": 959,
+            "text": "The append-only record shares the mmap-backed native decision log."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 959,
+            "byte_end": 1096,
+            "text": "Every payload has a BLAKE3 checksum, restart decoding revalidates its content identity, and retries of identical content are idempotent."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1096,
+            "byte_end": 1191,
+            "text": "A revision must extend the latest receipt for the same decision, chosen action, and dimension."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Canonical Reward Producer Integration v1 / Verification gates] - canonical append immediately emits one human evidence receipt and one observation; - mmap restart retains and revalidates both; - an unreversed commit scores stable at the frozen horizon; - a pre-horizon retract scores unstable and names the resolving commit; - observer retry and cold restart append no duplicates; - commits without the two-receipt authority join do not enter the producer path.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3384,
+            "byte_end": 3406,
+            "text": "## Verification gates"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3437,
+            "byte_end": 3567,
+            "text": "- canonical append immediately emits one human evidence receipt and one observation; - mmap restart retains and revalidates both;"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 3567,
+            "byte_end": 3627,
+            "text": "- an unreversed commit scores stable at the frozen horizon;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3627,
+            "byte_end": 3699,
+            "text": "- a pre-horizon retract scores unstable and names the resolving commit;"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3699,
+            "byte_end": 3755,
+            "text": "- observer retry and cold restart append no duplicates;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3755,
+            "byte_end": 3836,
+            "text": "- commits without the two-receipt authority join do not enter the producer path."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Future stability] The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1634,
+            "byte_end": 1655,
+            "text": "### Future stability"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1656,
+            "byte_end": 1850,
+            "text": "The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 1850,
+            "byte_end": 1911,
+            "text": "Durable presence alone is not treated as semantic stability."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1912,
+            "byte_end": 1998,
+            "text": "All other reward dimensions fail closed until their producer contracts are installed."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Durable evidence] - decision, chosen action, truth-link, and graph-truth identities; - reward dimension and fixed-point score; - observation and stability-cutoff times; - authority class, authority identity, and producer policy; - graph lineage generation; - exact source receipt identities.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1168,
+            "byte_end": 1188,
+            "text": "## Durable evidence"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1284,
+            "byte_end": 1393,
+            "text": "- decision, chosen action, truth-link, and graph-truth identities; - reward dimension and fixed-point score;"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1393,
+            "byte_end": 1435,
+            "text": "- observation and stability-cutoff times;"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1435,
+            "byte_end": 1558,
+            "text": "- authority class, authority identity, and producer policy; - graph lineage generation; - exact source receipt identities."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "[after: Failure shields] - A recognized decision receipt without the operator receipt fails after the canonical commit and is repaired or rejected visibly on retry; it never manufactures reward. - Evidence is durable before its observation. The observer repairs either half of an interrupted append without duplication. - Only `operator_preference` can produce human acceptance. - Only `authoritative_graph_outcome` can produce future stability. - Unsupported reward dimensions remain censored. - No historical operator journals or graph commits are backfilled unless they already contain the exact native decision and operator-mutation receipt join.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2731,
+            "byte_end": 2750,
+            "text": "## Failure shields"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2751,
+            "byte_end": 3383,
+            "text": "- A recognized decision receipt without the operator receipt fails after the canonical commit and is repaired or rejected visibly on retry; it never manufactures reward. - Evidence is durable before its observation. The observer repairs either half of an interrupted append without duplication. - Only `operator_preference` can produce human acceptance. - Only `authoritative_graph_outcome` can produce future stability. - Unsupported reward dimensions remain censored. - No historical operator journals or graph commits are backfilled unless they already contain the exact native decision and operator-mutation receipt join."
+          }
+        ]
+      }
+    ],
+    "d19e7b3c66": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1753,
+            "byte_end": 2730,
+            "text": "The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 2034,
+            "byte_end": 2542,
+            "text": "Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension; - observe, revise, or retract semantics; - an optional score in the frozen `[-1_000_000, 1_000_000]` range; - observation time, authority class, authority identity, and evidence anchors; - the predecessor receipt for revisions and retractions. The append-only record shares the mmap-backed native decision log. Every payload has a BLAKE3 checksum, restart decoding revalidates its content identity, and retries of identical content are idempotent. A revision must extend the latest receipt for the same decision, chosen action, and dimension.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 486,
+            "byte_end": 1191,
+            "text": "- the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension; - observe, revise, or retract semantics; - an optional score in the frozen `[-1_000_000, 1_000_000]` range; - observation time, authority class, authority identity, and evidence anchors; - the predecessor receipt for revisions and retractions. The append-only record shares the mmap-backed native decision log. Every payload has a BLAKE3 checksum, restart decoding revalidates its content identity, and retries of identical content are idempotent. A revision must extend the latest receipt for the same decision, chosen action, and dimension."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1656,
+            "byte_end": 1998,
+            "text": "The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- canonical append immediately emits one human evidence receipt and one observation; - mmap restart retains and revalidates both; - an unreversed commit scores stable at the frozen horizon; - a pre-horizon retract scores unstable and names the resolving commit; - observer retry and cold restart append no duplicates; - commits without the two-receipt authority join do not enter the producer path.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 3437,
+            "byte_end": 3836,
+            "text": "- canonical append immediately emits one human evidence receipt and one observation; - mmap restart retains and revalidates both; - an unreversed commit scores stable at the frozen horizon; - a pre-horizon retract scores unstable and names the resolving commit; - observer retry and cold restart append no duplicates; - commits without the two-receipt authority join do not enter the producer path."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- A recognized decision receipt without the operator receipt fails after the canonical commit and is repaired or rejected visibly on retry; it never manufactures reward. - Evidence is durable before its observation. The observer repairs either half of an interrupted append without duplication. - Only `operator_preference` can produce human acceptance. - Only `authoritative_graph_outcome` can produce future stability. - Unsupported reward dimensions remain censored. - No historical operator journals or graph commits are backfilled unless they already contain the exact native decision and operator-mutation receipt join.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 2751,
+            "byte_end": 3383,
+            "text": "- A recognized decision receipt without the operator receipt fails after the canonical commit and is repaired or rejected visibly on retry; it never manufactures reward. - Evidence is durable before its observation. The observer repairs either half of an interrupted append without duplication. - Only `operator_preference` can produce human acceptance. - Only `authoritative_graph_outcome` can produce future stability. - Unsupported reward dimensions remain censored. - No historical operator journals or graph commits are backfilled unless they already contain the exact native decision and operator-mutation receipt join."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The Overgraph `GraphTruthCommit` append is the authority boundary. A commit becomes eligible for reward production only when its immutable header carries both: ```text native decision receipt ID operator-mutation receipt ID bound to the chosen outcome ``` Commits without that exact two-receipt join remain ordinary graph truth and pay only a constant receipt-count check. The producer does not infer labels from target IDs, timestamps, review state, operator journals, or current graph contents.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 79,
+            "byte_end": 578,
+            "text": "The Overgraph `GraphTruthCommit` append is the authority boundary. A commit becomes eligible for reward production only when its immutable header carries both: ```text native decision receipt ID operator-mutation receipt ID bound to the chosen outcome ``` Commits without that exact two-receipt join remain ordinary graph truth and pay only a constant receipt-count check. The producer does not infer labels from target IDs, timestamps, review state, operator journals, or current graph contents."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The observation requires `operator_preference` authority. Observation and evidence must occur no earlier than the certified decision-to-truth link. Selection or mutation timestamps are not silently converted into reward. A real canonical commit carrying both authority receipts emits a distinct immutable human-evaluation evidence receipt, and the observation references that receipt.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1248,
+            "byte_end": 1633,
+            "text": "The observation requires `operator_preference` authority. Observation and evidence must occur no earlier than the certified decision-to-truth link. Selection or mutation timestamps are not silently converted into reward. A real canonical commit carrying both authority receipts emits a distinct immutable human-evaluation evidence receipt, and the observation references that receipt."
+          }
+        ]
+      }
+    ],
+    "d504e433f3": [
+      {
+        "proposal_idx": 0,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Censorship and materialization] Observation responses always return `rewardComplete: false`. The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions. It does not modify the original outcome receipt. A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1999,
+            "byte_end": 2033,
+            "text": "## Censorship and materialization"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2034,
+            "byte_end": 2095,
+            "text": "Observation responses always return `rewardComplete: false`."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2095,
+            "byte_end": 2231,
+            "text": "The census reports active human acceptance, active future stability, retracted dimensions, and partial versus fully observed decisions."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2231,
+            "byte_end": 2280,
+            "text": "It does not modify the original outcome receipt."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2281,
+            "byte_end": 2542,
+            "text": "A later Reward Vector Materialization cut may append an outcome revision only when all eight terminal dimension chains are active, identity-consistent, and visible at the requested temporal cutoff. Until then the research dataset must treat reward as censored."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Desktop surface] - `record_native_reward_observation_json`; - `native_reward_observation_census_json`. The Overgraph canonical append hook emits human acceptance after it certifies the two-receipt truth link. Native boot installs the restart-safe horizon observer, which submits future stability only after the maturity boundary. Existing commits and operator journals without the exact authority join remain untouched; the live corpus grows from newly linked canonical decisions.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2543,
+            "byte_end": 2562,
+            "text": "## Desktop surface"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2601,
+            "byte_end": 2794,
+            "text": "- `record_native_reward_observation_json`; - `native_reward_observation_census_json`. The Overgraph canonical append hook emits human acceptance after it certifies the two-receipt truth link."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2794,
+            "byte_end": 3066,
+            "text": "Native boot installs the restart-safe horizon observer, which submits future stability only after the maturity boundary. Existing commits and operator journals without the exact authority join remain untouched; the live corpus grows from newly linked canonical decisions."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "withdrawn",
+        "proposition": "[after: Canonical Reward Producer Integration v1 / Future-stability observer] The v1 policy horizon is exactly 24 hours and is part of the evidence identity. At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff: ```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ``` The evidence and observation are timestamped at the exact cutoff, not the later wake time. Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1723,
+            "byte_end": 1752,
+            "text": "## Future-stability observer"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1753,
+            "byte_end": 1833,
+            "text": "The v1 policy horizon is exactly 24 hours and is part of the evidence identity."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1833,
+            "byte_end": 2278,
+            "text": "At native runtime boot, the observer repairs incomplete human production, scans pending links, and schedules the next eligible cutoff. When no horizon is pending, the desktop performs a five-minute discovery poll so a new canonical decision can install its exact wakeup without a long-lived native store lock. The observer evaluates a frozen graph-truth lineage containing only commits whose `committedAt` is at or before the stability cutoff:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2279,
+            "byte_end": 2459,
+            "text": "```text linked commit has no supersede, retract, or revert resolver at cutoff -> +1_000_000 linked commit has a resolver at cutoff -> -1_000_000 ```"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 2460,
+            "byte_end": 2551,
+            "text": "The evidence and observation are timestamped at the exact cutoff, not the later wake time."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2551,
+            "byte_end": 2730,
+            "text": "Delayed wakeups therefore reproduce the same IDs, score, and certificate. A positive result proves semantic survival in canonical lineage; it is not a durable-file-presence test."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Immutable observation] - the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension; - observe, revise, or retract semantics; - an optional score in the frozen `[-1_000_000, 1_000_000]` range; - observation time, authority class, authority identity, and evidence anchors; - the predecessor receipt for revisions and retractions. The append-only record shares the mmap-backed native decision log. Every payload has a BLAKE3 checksum, restart decoding revalidates its content identity, and retries of identical content are idempotent. A revision must extend the latest receipt for the same decision, chosen action, and dimension.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope",
+          "preserve domain / workload scope boundary",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 435,
+            "byte_end": 460,
+            "text": "## Immutable observation"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 486,
+            "byte_end": 647,
+            "text": "- the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension;"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 647,
+            "byte_end": 688,
+            "text": "- observe, revise, or retract semantics;"
+          },
+          {
+            "typed_role": "scope_limit",
+            "byte_start": 688,
+            "byte_end": 755,
+            "text": "- an optional score in the frozen `[-1_000_000, 1_000_000]` range;"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 755,
+            "byte_end": 834,
+            "text": "- observation time, authority class, authority identity, and evidence anchors;"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 834,
+            "byte_end": 891,
+            "text": "- the predecessor receipt for revisions and retractions."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 892,
+            "byte_end": 959,
+            "text": "The append-only record shares the mmap-backed native decision log."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 959,
+            "byte_end": 1096,
+            "text": "Every payload has a BLAKE3 checksum, restart decoding revalidates its content identity, and retries of identical content are idempotent."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 1096,
+            "byte_end": 1191,
+            "text": "A revision must extend the latest receipt for the same decision, chosen action, and dimension."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Canonical Reward Producer Integration v1 / Verification gates] - canonical append immediately emits one human evidence receipt and one observation; - mmap restart retains and revalidates both; - an unreversed commit scores stable at the frozen horizon; - a pre-horizon retract scores unstable and names the resolving commit; - observer retry and cold restart append no duplicates; - commits without the two-receipt authority join do not enter the producer path.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 43,
+            "text": "# Canonical Reward Producer Integration v1"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3384,
+            "byte_end": 3406,
+            "text": "## Verification gates"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3437,
+            "byte_end": 3567,
+            "text": "- canonical append immediately emits one human evidence receipt and one observation; - mmap restart retains and revalidates both;"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 3567,
+            "byte_end": 3627,
+            "text": "- an unreversed commit scores stable at the frozen horizon;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3627,
+            "byte_end": 3699,
+            "text": "- a pre-horizon retract scores unstable and names the resolving commit;"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3699,
+            "byte_end": 3755,
+            "text": "- observer retry and cold restart append no duplicates;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3755,
+            "byte_end": 3836,
+            "text": "- commits without the two-receipt authority join do not enter the producer path."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Future stability] The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit. Durable presence alone is not treated as semantic stability. All other reward dimensions fail closed until their producer contracts are installed.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1634,
+            "byte_end": 1655,
+            "text": "### Future stability"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 1656,
+            "byte_end": 1850,
+            "text": "The observation requires `authoritative_graph_outcome` authority. Observation and every evidence anchor must occur at or after the frozen stability horizon derived from the linked truth commit."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 1850,
+            "byte_end": 1911,
+            "text": "Durable presence alone is not treated as semantic stability."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1912,
+            "byte_end": 1998,
+            "text": "All other reward dimensions fail closed until their producer contracts are installed."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Durable evidence] - decision, chosen action, truth-link, and graph-truth identities; - reward dimension and fixed-point score; - observation and stability-cutoff times; - authority class, authority identity, and producer policy; - graph lineage generation; - exact source receipt identities.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1168,
+            "byte_end": 1188,
+            "text": "## Durable evidence"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1284,
+            "byte_end": 1393,
+            "text": "- decision, chosen action, truth-link, and graph-truth identities; - reward dimension and fixed-point score;"
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1393,
+            "byte_end": 1435,
+            "text": "- observation and stability-cutoff times;"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1435,
+            "byte_end": 1558,
+            "text": "- authority class, authority identity, and producer policy; - graph lineage generation; - exact source receipt identities."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Human acceptance] The observation requires `operator_preference` authority. Observation and evidence must occur no earlier than the certified decision-to-truth link. Selection or mutation timestamps are not silently converted into reward. A real canonical commit carrying both authority receipts emits a distinct immutable human-evaluation evidence receipt, and the observation references that receipt.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1226,
+            "byte_end": 1247,
+            "text": "### Human acceptance"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 1248,
+            "byte_end": 1396,
+            "text": "The observation requires `operator_preference` authority. Observation and evidence must occur no earlier than the certified decision-to-truth link."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 1396,
+            "byte_end": 1633,
+            "text": "Selection or mutation timestamps are not silently converted into reward. A real canonical commit carrying both authority receipts emits a distinct immutable human-evaluation evidence receipt, and the observation references that receipt."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 8,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "[after: Failure shields] - A recognized decision receipt without the operator receipt fails after the canonical commit and is repaired or rejected visibly on retry; it never manufactures reward. - Evidence is durable before its observation. The observer repairs either half of an interrupted append without duplication. - Only `operator_preference` can produce human acceptance. - Only `authoritative_graph_outcome` can produce future stability. - Unsupported reward dimensions remain censored. - No historical operator journals or graph commits are backfilled unless they already contain the exact native decision and operator-mutation receipt join.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2731,
+            "byte_end": 2750,
+            "text": "## Failure shields"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 2751,
+            "byte_end": 3383,
+            "text": "- A recognized decision receipt without the operator receipt fails after the canonical commit and is repaired or rejected visibly on retry; it never manufactures reward. - Evidence is durable before its observation. The observer repairs either half of an interrupted append without duplication. - Only `operator_preference` can produce human acceptance. - Only `authoritative_graph_outcome` can produce future stability. - Unsupported reward dimensions remain censored. - No historical operator journals or graph commits are backfilled unless they already contain the exact native decision and operator-mutation receipt join."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 9,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Contract] The Overgraph `GraphTruthCommit` append is the authority boundary. A commit becomes eligible for reward production only when its immutable header carries both: ```text native decision receipt ID operator-mutation receipt ID bound to the chosen outcome ``` Commits without that exact two-receipt join remain ordinary graph truth and pay only a constant receipt-count check. The producer does not infer labels from target IDs, timestamps, review state, operator journals, or current graph contents.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 66,
+            "byte_end": 78,
+            "text": "## Contract"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 79,
+            "byte_end": 239,
+            "text": "The Overgraph `GraphTruthCommit` append is the authority boundary. A commit becomes eligible for reward production only when its immutable header carries both:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 240,
+            "byte_end": 336,
+            "text": "```text native decision receipt ID operator-mutation receipt ID bound to the chosen outcome ```"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 337,
+            "byte_end": 454,
+            "text": "Commits without that exact two-receipt join remain ordinary graph truth and pay only a constant receipt-count check."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 454,
+            "byte_end": 578,
+            "text": "The producer does not infer labels from target IDs, timestamps, review state, operator journals, or current graph contents."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 10,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before: Purpose] Phoenix stores reward as a vector of eight independently authoritative dimensions. A native decision outcome may carry that vector only when every dimension is observed. This contract therefore persists partial observations separately instead of inventing values for dimensions that are still unknown.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 120,
+            "byte_end": 131,
+            "text": "## Purpose"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 132,
+            "byte_end": 215,
+            "text": "Phoenix stores reward as a vector of eight independently authoritative dimensions."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 215,
+            "byte_end": 302,
+            "text": "A native decision outcome may carry that vector only when every dimension is observed."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 302,
+            "byte_end": 434,
+            "text": "This contract therefore persists partial observations separately instead of inventing values for dimensions that are still unknown."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 11,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Contract] After the graph-truth append is durable, and before optional checkpoint work, the store: 1. reloads the decision and latest chosen outcome; 2. verifies that the commit carries the outcome's operator-mutation evidence; 3. derives the exact BLAKE3 decision-to-truth link; 4. appends a content-addressed human-evaluation evidence receipt; 5. appends the `human_acceptance = +1_000_000` reward observation referencing that evidence.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve domain / workload scope boundary"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 66,
+            "byte_end": 78,
+            "text": "## Contract"
+          },
+          {
+            "typed_role": "scope_limit",
+            "byte_start": 579,
+            "byte_end": 668,
+            "text": "After the graph-truth append is durable, and before optional checkpoint work, the store:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 669,
+            "byte_end": 1009,
+            "text": "1. reloads the decision and latest chosen outcome; 2. verifies that the commit carries the outcome's operator-mutation evidence; 3. derives the exact BLAKE3 decision-to-truth link; 4. appends a content-addressed human-evaluation evidence receipt; 5. appends the `human_acceptance = +1_000_000` reward observation referencing that evidence."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 12,
+        "side": "before",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[before conflict (same_side_explicit_conflict_pair)] Passage A: Observation responses always return `rewardComplete: false`. || Passage B: - the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension;",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "resolve both sides of detected conflict (same_side_explicit_conflict_pair)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1999,
+            "byte_end": 2033,
+            "text": "## Censorship and materialization"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 2034,
+            "byte_end": 2095,
+            "text": "Observation responses always return `rewardComplete: false`."
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 435,
+            "byte_end": 460,
+            "text": "## Immutable observation"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 486,
+            "byte_end": 647,
+            "text": "- the native decision receipt and chosen action; - the exact BLAKE3 decision-to-truth link; - the canonical `GraphTruthCommit` identity; - one reward dimension;"
+          }
+        ]
+      }
+    ]
+  }
+}

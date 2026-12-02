@@ -1,0 +1,439 @@
+{
+  "index_records": [
+    {
+      "engine_id": "phoenix_qps_revc_adapter",
+      "build_ms": 371.13689999999997,
+      "chunks_indexed": 5040,
+      "vocab_terms": 21667,
+      "estimated_bytes": 12413105,
+      "k_lock_setting": 8,
+      "notes": "source_docs=5040 chunked_docs=0 guard_index_bytes=2523062"
+    },
+    {
+      "engine_id": "revc_unlocked_k0",
+      "build_ms": 141.37030000000001,
+      "chunks_indexed": 5040,
+      "vocab_terms": 21667,
+      "estimated_bytes": 12413105,
+      "k_lock_setting": 0,
+      "notes": "Unconstrained experimental RevC (k_lock=0) allowing high-precision alternates into top-8."
+    },
+    {
+      "engine_id": "qps_v2_01_experiment",
+      "build_ms": 139.0468,
+      "chunks_indexed": 5040,
+      "vocab_terms": 21667,
+      "estimated_bytes": 14666641,
+      "k_lock_setting": null,
+      "notes": "Standalone phoenix-qps-experiment V2.01 crate benchmarked on same 507 spans."
+    }
+  ],
+  "wild01_graph_stats": {
+    "passage_count": 5040,
+    "edge_source_count": 696,
+    "total_directed_edges": 5364,
+    "code_clusters": 2,
+    "entity_clusters": 2786,
+    "build_us": 63361.700000000004
+  },
+  "wild02_graph_stats": {
+    "node_count": 5040,
+    "all_edges_evaluated": 114688,
+    "accepted_edges": 2908,
+    "rejected_edges": 111780,
+    "rejected_reasons": {
+      "domain_mismatch": 52584,
+      "incompatible_precondition": 34,
+      "partial_pending_anchor": 12,
+      "unratified_or_draft": 105014
+    },
+    "estimated_memory_bytes": 8800448,
+    "build_us": 430017.8
+  },
+  "wild_bridge_ipc_roundtrip_ms": 6229.127100000001,
+  "obligation_compile_latency_ms": {
+    "cold_first_ms": 0.039400000000000004,
+    "warm_mean_ms": 0.05025925925925926,
+    "warm_p50_ms": 0.045599999999999995,
+    "warm_p95_ms": 0.0738,
+    "warm_max_ms": 0.08830000000000002
+  },
+  "wild01_latency_ms": {
+    "cold_first_ms": 178.5734,
+    "warm_mean_ms": 158.5020777777778,
+    "warm_p50_ms": 176.9529,
+    "warm_p95_ms": 242.5501,
+    "warm_max_ms": 258.5004
+  },
+  "wild02_latency_ms": {
+    "cold_first_ms": 23.8116,
+    "warm_mean_ms": 30.318881481481483,
+    "warm_p50_ms": 30.4082,
+    "warm_p95_ms": 40.5974,
+    "warm_max_ms": 47.5769
+  },
+  "kammi_v3_authorized_edges": 13,
+  "overgraph_isolated_smoke_ok": true,
+  "method_summaries": [
+    {
+      "method_id": "qps_l0",
+      "category": "lexical_qps",
+      "query_count": 24,
+      "recall_at_5": 0.5347222222222222,
+      "recall_at_10": 0.6666666666666666,
+      "recall_at_20": 0.7222222222222223,
+      "doc_recall_at_10": 0.8958333333333334,
+      "mrr_at_10": 0.637202380952381,
+      "ndcg_at_10": 0.5689983946255982,
+      "packed_budget_1500_recall": 0.625,
+      "packed_budget_1500_ndcg": 0.5515739813275938,
+      "mean_packed_spans": 7.916666666666667,
+      "mean_packed_tokens": 1424.6666666666667,
+      "superseded_trap_rate_top10": 0.02,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 1.6807788014411926,
+      "abstention_max_top1_score": 2.3457164764404297,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.8416,
+        "warm_mean_ms": 0.3511098214285715,
+        "warm_p50_ms": 0.3226,
+        "warm_p95_ms": 0.6673,
+        "warm_max_ms": 0.9695
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.5416666666666666,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5792663204498982
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.8666666666666666,
+          "mrr_at_10": 0.5900000000000001,
+          "ndcg_at_10": 0.6054131199399311
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.9,
+          "ndcg_at_10": 0.6634387531939602
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.6785714285714286,
+          "ndcg_at_10": 0.6986741976406847
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.4,
+          "mrr_at_10": 0.29,
+          "ndcg_at_10": 0.3002531670683774
+        }
+      },
+      "notes": "Production incumbent literal QPS V2.01 baseline via PhoenixQpsRevCAdapter."
+    },
+    {
+      "method_id": "qps_revc_frozen_k8",
+      "category": "lexical_qps",
+      "query_count": 24,
+      "recall_at_5": 0.5347222222222222,
+      "recall_at_10": 0.6527777777777778,
+      "recall_at_20": 0.7222222222222223,
+      "doc_recall_at_10": 0.8958333333333334,
+      "mrr_at_10": 0.637202380952381,
+      "ndcg_at_10": 0.5631122707564388,
+      "packed_budget_1500_recall": 0.625,
+      "packed_budget_1500_ndcg": 0.5515739813275938,
+      "mean_packed_spans": 7.916666666666667,
+      "mean_packed_tokens": 1419.0833333333333,
+      "superseded_trap_rate_top10": 0.02,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 1.6807788014411926,
+      "abstention_max_top1_score": 2.3457164764404297,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 1.4518,
+        "warm_mean_ms": 0.9028535714285715,
+        "warm_p50_ms": 0.7871,
+        "warm_p95_ms": 1.9253,
+        "warm_max_ms": 2.1686
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.5416666666666666,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5792663204498982
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.7999999999999999,
+          "mrr_at_10": 0.5900000000000001,
+          "ndcg_at_10": 0.5771597253679652
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.9,
+          "ndcg_at_10": 0.6634387531939602
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.6785714285714286,
+          "ndcg_at_10": 0.6986741976406847
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.4,
+          "mrr_at_10": 0.29,
+          "ndcg_at_10": 0.3002531670683774
+        }
+      },
+      "notes": "Frozen RevC adapter with k_lock=8 top-8 invariant preserved."
+    },
+    {
+      "method_id": "revc_unlocked_k0",
+      "category": "lexical_revc_unlocked",
+      "query_count": 24,
+      "recall_at_5": 0.48611111111111116,
+      "recall_at_10": 0.6527777777777778,
+      "recall_at_20": 0.7222222222222223,
+      "doc_recall_at_10": 0.9166666666666666,
+      "mrr_at_10": 0.6187996031746033,
+      "ndcg_at_10": 0.5481745598140944,
+      "packed_budget_1500_recall": 0.5972222222222222,
+      "packed_budget_1500_ndcg": 0.5245817733709677,
+      "mean_packed_spans": 7.875,
+      "mean_packed_tokens": 1420.0416666666667,
+      "superseded_trap_rate_top10": 0.0,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 1.6856067478656769,
+      "abstention_max_top1_score": 2.3620824813842773,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 2.0694,
+        "warm_mean_ms": 0.8782053571428572,
+        "warm_p50_ms": 0.7897,
+        "warm_p95_ms": 1.8528,
+        "warm_max_ms": 2.1816
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.5416666666666666,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5792663204498982
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.7999999999999999,
+          "mrr_at_10": 0.5916666666666666,
+          "ndcg_at_10": 0.5706642649524964
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.9,
+          "ndcg_at_10": 0.6645617530794364
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.5952380952380952,
+          "ndcg_at_10": 0.6361037008376504
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.4,
+          "mrr_at_10": 0.2833333333333333,
+          "ndcg_at_10": 0.29649511187815103
+        }
+      },
+      "notes": "Experimental unlocked RevC (k_lock=0) using FastQueryGuardPlan + protected identifier coverage."
+    },
+    {
+      "method_id": "qps_v2_01_experiment",
+      "category": "lexical_qps_v201",
+      "query_count": 24,
+      "recall_at_5": 0.5347222222222222,
+      "recall_at_10": 0.6666666666666666,
+      "recall_at_20": 0.7222222222222223,
+      "doc_recall_at_10": 0.9166666666666666,
+      "mrr_at_10": 0.6406746031746032,
+      "ndcg_at_10": 0.5705878536230238,
+      "packed_budget_1500_recall": 0.625,
+      "packed_budget_1500_ndcg": 0.5529294820155451,
+      "mean_packed_spans": 7.916666666666667,
+      "mean_packed_tokens": 1424.6666666666667,
+      "superseded_trap_rate_top10": 0.02,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 1.6856067478656769,
+      "abstention_max_top1_score": 2.3620824813842773,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 1.1245,
+        "warm_mean_ms": 0.3338241071428572,
+        "warm_p50_ms": 0.2842,
+        "warm_p95_ms": 0.7421,
+        "warm_max_ms": 0.9541999999999999
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.5416666666666666,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5792663204498982
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.8666666666666666,
+          "mrr_at_10": 0.5900000000000001,
+          "ndcg_at_10": 0.6054131199399311
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.9,
+          "ndcg_at_10": 0.6645617530794364
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.6952380952380952,
+          "ndcg_at_10": 0.7051806009428508
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.4,
+          "mrr_at_10": 0.29,
+          "ndcg_at_10": 0.3002531670683774
+        }
+      },
+      "notes": "Isolated phoenix-qps-experiment V2.01 positional BM25F scorer."
+    },
+    {
+      "method_id": "wild01",
+      "category": "graph_wild01",
+      "query_count": 24,
+      "recall_at_5": 0.5694444444444444,
+      "recall_at_10": 0.7291666666666666,
+      "recall_at_20": 0.8194444444444443,
+      "doc_recall_at_10": 0.9583333333333334,
+      "mrr_at_10": 0.6274801587301587,
+      "ndcg_at_10": 0.5885396882605759,
+      "packed_budget_1500_recall": 0.7013888888888887,
+      "packed_budget_1500_ndcg": 0.5772353571412052,
+      "mean_packed_spans": 7.791666666666667,
+      "mean_packed_tokens": 1396.875,
+      "superseded_trap_rate_top10": 0.06000000000000001,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 22.775508451581814,
+      "abstention_max_top1_score": 28.28981745458067,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 178.5734,
+        "warm_mean_ms": 158.5020777777778,
+        "warm_p50_ms": 176.9529,
+        "warm_p95_ms": 242.5501,
+        "warm_max_ms": 258.5004
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8025156148344257
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.7333333333333333,
+          "mrr_at_10": 0.65,
+          "ndcg_at_10": 0.5811552823757096
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.7333333333333333,
+          "mrr_at_10": 0.7166666666666666,
+          "ndcg_at_10": 0.6167127065092406
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.6952380952380952,
+          "ndcg_at_10": 0.7727887605693039
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.4,
+          "mrr_at_10": 0.15,
+          "ndcg_at_10": 0.21232126232897014
+        }
+      },
+      "notes": "WILD-01 CSR passage-entity graph & symbolic obligation decomposition (inferred edges marked non-authoritative)."
+    },
+    {
+      "method_id": "wild02",
+      "category": "graph_wild02",
+      "query_count": 24,
+      "recall_at_5": 0.4861111111111111,
+      "recall_at_10": 0.6458333333333333,
+      "recall_at_20": 0.7430555555555554,
+      "doc_recall_at_10": 0.923611111111111,
+      "mrr_at_10": 0.6006944444444444,
+      "ndcg_at_10": 0.5360855123190208,
+      "packed_budget_1500_recall": 0.5833333333333334,
+      "packed_budget_1500_ndcg": 0.5103194162610007,
+      "mean_packed_spans": 7.625,
+      "mean_packed_tokens": 1420.4166666666667,
+      "superseded_trap_rate_top10": 0.04,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 24.884465533109857,
+      "abstention_max_top1_score": 32.2287499701417,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 23.8116,
+        "warm_mean_ms": 30.318881481481483,
+        "warm_p50_ms": 30.4082,
+        "warm_p95_ms": 40.5974,
+        "warm_max_ms": 47.5769
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7809097195455805
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.5333333333333334,
+          "ndcg_at_10": 0.4919109864550684
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.7333333333333332,
+          "mrr_at_10": 0.7333333333333333,
+          "ndcg_at_10": 0.6015127779515456
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.8666666666666666,
+          "mrr_at_10": 0.6166666666666666,
+          "ndcg_at_10": 0.6550589190882212
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.2,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.2
+        }
+      },
+      "notes": "WILD-02 typed proof graph & discourse graph hunter (inferred edges strictly isolated from Kammi V3 authority)."
+    }
+  ]
+}

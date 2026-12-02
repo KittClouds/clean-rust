@@ -1,0 +1,155 @@
+{
+  "schema": "genesis.gen_acq_v01.artifact_index/v1",
+  "campaign": "GEN Engineering Flight 01 / NAKED ASCENT / GEN-ACQ v01",
+  "recorded_utc_date": "2026-11-30",
+  "crate": "experiments/genesis-gen-04/gen-engine",
+  "authority_status": "proposed",
+  "review_status": "AI-only, single operator; not human-adjudicated or independently verified",
+  "retention_class": "metadata_only (files remain local; Library receives identifiers, sizes, hashes, status, provenance)",
+  "library_registration": {
+    "status": "PENDING_NOT_PERFORMED",
+    "reason": "no Worker write route in this session; read-only Phoenix connection not used for writes",
+    "script": "scripts/Register-GenAcqV01Evidence.ps1 (dry run by default)",
+    "suggested_run_key": "research:run:gen-acq-v01:naked-ascent-flight-01:<UTC timestamp> (check graph_get_node first; V02 can overwrite keys)"
+  },
+  "attempts": [
+    {
+      "id": "GEN-ACQ-v01",
+      "status": "FAILED",
+      "failed_criteria": [
+        "Gate 3: 24 V02 + 15 G-E delivery regressions vs frozen GEN",
+        "precision: 270 unrelated top-10 entries vs FTS5 259"
+      ],
+      "met": [
+        "Recall@10 0.721 >= 0.70",
+        "nDCG@10 0.784 >= 0.77",
+        "warm p95 64 us <= 75",
+        "empty menus 1 -> 0",
+        "parity 7200/7200",
+        "0 direct-pack allocations"
+      ],
+      "evidence": "results/GEN_ACQ_V01_GATE_RESULTS_V01.json"
+    },
+    {
+      "id": "GEN-ACQ-v01.1-posthoc",
+      "status": "EXPLORATORY_POSTHOC",
+      "note": "M04.1b-r1 defect corrections only; V02 regressions 24 -> 0; G-E 15 remain; S01 unchanged 0.721/0.784; does not rescue v01",
+      "evidence": "results/GEN_ACQ_V01_POSTHOC_DIAGNOSTIC_V01.json"
+    }
+  ],
+  "verification": {
+    "cargo_fmt_check": "clean",
+    "unit_tests": "16 passed",
+    "gate_tests": "8 passed",
+    "historical_parity": "7200/7200",
+    "descendant_parent_parity": "2400/2400"
+  },
+  "pre_existing_parent_index": "results/ARMORFORGE_ARTIFACT_INDEX_V02.json (unchanged)",
+  "files": {
+    "report": [
+      {
+        "path": "ARMORFORGE_GEN_ACQ_V01_REPORT.md",
+        "bytes": 17503,
+        "sha256": "976b33cd7b13ae8b8b0ea21b6de3f3ff2bafdeffac470bbe53069594f82c8c5d"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3758,
+        "sha256": "91e93023aa507d1624c0bb0afb6655a67e668e2bcb05b01037567565925edd62"
+      }
+    ],
+    "results": [
+      {
+        "path": "results/GEN_ACQ_V01_ARM_LOCK_V01.json",
+        "bytes": 8332,
+        "sha256": "b1bcb4bdd209362a724007b343a9484f1b73dfda92d1cffb49364e1f01e291fe"
+      },
+      {
+        "path": "results/GEN_ACQ_V01_GATE_RESULTS_V01.json",
+        "bytes": 1160363,
+        "sha256": "8237ef7eed3029735c65a2ae8043a17eabdc84f5acb6ad07de7011fa37c368e2"
+      },
+      {
+        "path": "results/GEN_ACQ_V01_POSTHOC_DIAGNOSTIC_V01.json",
+        "bytes": 24180,
+        "sha256": "a9e0fbdde13c550d8e71ffadede5ccae3226a3f672be2b88d1cc605c12de787e"
+      }
+    ],
+    "source_new": [
+      {
+        "path": "src/acq_v01.rs",
+        "bytes": 24638,
+        "sha256": "20c4820b684da6ddfb8de4077638a10bf82529fa70c974c1ac015a28c7f02d34"
+      },
+      {
+        "path": "src/bin/gen_acq_v01_bench.rs",
+        "bytes": 47895,
+        "sha256": "d0938a5627bd407d619d60a0eeb46ecd22f3d142e120b197447460bf5feab8fd"
+      },
+      {
+        "path": "tests/acq_v01_gates.rs",
+        "bytes": 12163,
+        "sha256": "d44f5c0785c9e37aec9828b12055ee4af8ba1f48c3f41856f574ef391bf30e50"
+      },
+      {
+        "path": "examples/ge_regression_probe.rs",
+        "bytes": 3570,
+        "sha256": "d7b48d4880a8b2ef573e0bc6dc03457c586d0ce03aebd3f3dabdea8efc3c9d92"
+      },
+      {
+        "path": "scripts/Register-GenAcqV01Evidence.ps1",
+        "bytes": 3388,
+        "sha256": "b6dea7365ed52b842413efe73c9c45a5f1c308ec776a75ecaae949fd31090133"
+      }
+    ],
+    "source_modified": [
+      {
+        "path": "src/direct_runtime.rs",
+        "bytes": 99743,
+        "sha256": "9b622c3b9248e42f7bf052a401a85a48263815f6a82c837157a81d616edac3aa"
+      },
+      {
+        "path": "src/pipeline.rs",
+        "bytes": 22677,
+        "sha256": "3a67e79f9734833ea3ff94a9a44a9b2a1d64300ecd06b86ee3d84b9547eb46de"
+      },
+      {
+        "path": "src/telemetry.rs",
+        "bytes": 20256,
+        "sha256": "27804173fc83f7416907b48c6151737dc94419c9c64faec59bf37dde72c1552e"
+      },
+      {
+        "path": "src/lib.rs",
+        "bytes": 898,
+        "sha256": "8de3ee32779fdaf3960428f21a76de315019a42e356cc9ec9eec4e47593b1179"
+      },
+      {
+        "path": "Cargo.toml",
+        "bytes": 1088,
+        "sha256": "87349af1299dc1c8d300baf6aee2fe3ce47ca581b72d7feb701620ab7ddc3e79"
+      }
+    ],
+    "frozen_unchanged": [
+      {
+        "path": "src/engine.rs",
+        "bytes": 48218,
+        "sha256": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a"
+      },
+      {
+        "path": "src/pack_eval.rs",
+        "bytes": 15103,
+        "sha256": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6"
+      },
+      {
+        "path": "tests/historical_parity.rs",
+        "bytes": 9105,
+        "sha256": "bf113befb7a33aa26cb6955b575982714c1b055213635914ed7b35ea8461cdfe"
+      },
+      {
+        "path": "src/profile.rs",
+        "bytes": 6556,
+        "sha256": "79b980ff165396d0c3beef02617f588b917ba200135fcb8b74bae7b78d39892a"
+      }
+    ]
+  }
+}

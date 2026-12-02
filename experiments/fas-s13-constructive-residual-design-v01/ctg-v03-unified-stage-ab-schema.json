@@ -1,0 +1,63 @@
+{
+  "schema": "kammi.ctg.unified-stage-ab/v3",
+  "version": "3.0.0",
+  "description": "Substrate-invariant Stage A (pre-intervention) and Stage B (sandbox post-intervention, pre-eval) CTG transformation edge schema unifying JEV, LFM3, and FAS-S13 residual-stream interventions with BANK-v5 conformal & competence metadata.",
+  "design_goal": "Eliminate the 6-feature cross-substrate bottleneck observed in BANK-07-P0 (JEV -> LFM3) by guaranteeing identical typed Stage A (16) and Stage B (14) columns across every substrate.",
+  "stage_a_pre_intervention_columns": [
+    {"name": "dose_alpha", "dtype": "float32", "unit": "dimensionless", "jev_map": "dose_alpha", "lfm3_map": "dose_alpha", "s13_map": "alpha"},
+    {"name": "rank_k_norm", "dtype": "float32", "unit": "rank/dim", "jev_map": "rank_k / hidden_dim", "lfm3_map": "rank_k / hidden_dim", "s13_map": "rank_k / 2048.0"},
+    {"name": "edit_depth_frac", "dtype": "float32", "unit": "l/L", "jev_map": "n_edited_layers / total_layers", "lfm3_map": "mean(edited_layers) / L", "s13_map": "mean(edited_layers) / L_total"},
+    {"name": "is_negative_sign", "dtype": "float32", "unit": "binary", "jev_map": "is_negative_sign", "lfm3_map": "is_negative_sign", "s13_map": "1.0 if arm == C2_NegativeSign else 0.0"},
+    {"name": "is_random_control", "dtype": "float32", "unit": "binary", "jev_map": "is_random_control", "lfm3_map": "is_random_control", "s13_map": "1.0 if arm == C1_RandomOrthogonal else 0.0"},
+    {"name": "is_same_seed_or_recip_only", "dtype": "float32", "unit": "binary", "jev_map": "is_same_seed", "lfm3_map": "0.0", "s13_map": "1.0 if arm == C4_RecipientOnlyLinear else 0.0"},
+    {"name": "rec_headroom_z", "dtype": "float32", "unit": "z-score", "jev_map": "pre_headroom_z", "lfm3_map": "standardized(1 - base_acc)", "s13_map": "standardized(1 - base_surface_acc)"},
+    {"name": "rec_src_norm_margin", "dtype": "float32", "unit": "margin/rms", "jev_map": "rec_S_norm_src", "lfm3_map": "rec_S_norm_src", "s13_map": "base_src_norm_margin"},
+    {"name": "rec_src_logit_rms", "dtype": "float32", "unit": "rms", "jev_map": "rec_rms_src", "lfm3_map": "rec_rms_src", "s13_map": "base_src_logit_rms"},
+    {"name": "don_src_norm_margin_delta", "dtype": "float32", "unit": "margin/rms", "jev_map": "don_src_S_norm_delta", "lfm3_map": "don_src_S_norm_delta", "s13_map": "donor_src_norm_margin - base_src_norm_margin"},
+    {"name": "don_src_nll_delta", "dtype": "float32", "unit": "nats", "jev_map": "don_src_nll_delta", "lfm3_map": "don_src_nll_delta", "s13_map": "donor_src_nll - base_src_nll"},
+    {"name": "align_cos_proc", "dtype": "float32", "unit": "cosine[-1,1]", "jev_map": "align_cos_proc", "lfm3_map": "align_cos_proc", "s13_map": "mean_cos(U_rec, M_proc U_don)"},
+    {"name": "align_cos_pre_proc", "dtype": "float32", "unit": "cosine[-1,1]", "jev_map": "align_cos_pre_proc", "lfm3_map": "align_cos_pre_proc", "s13_map": "mean_cos(U_rec, U_don)"},
+    {"name": "align_cos_perm_matched", "dtype": "float32", "unit": "cosine[-1,1]", "jev_map": "align_cos_perm", "lfm3_map": "0.0_or_svd_match", "s13_map": "sv_canonical_correlation_mean"},
+    {"name": "nonlin_equiv_rel", "dtype": "float32", "unit": "ratio>=0", "jev_map": "gelu_non_equiv_rel", "lfm3_map": "silu_non_equiv_rel", "s13_map": "ffn_silu_equiv_rel"},
+    {"name": "src_effective_rank_ratio", "dtype": "float32", "unit": "(0,1]", "jev_map": "eff_rank(H_rec) / k", "lfm3_map": "eff_rank(H_rec) / k", "s13_map": "eff_rank(H_rec_layer) / 2048.0"}
+  ],
+  "stage_b_sandbox_pre_eval_columns": [
+    {"name": "rel_edit_norm", "dtype": "float32", "unit": "ratio>=0", "jev_map": "rel_weight_edit_norm", "lfm3_map": "rel_weight_edit_norm", "s13_map": "mean(||delta_h||_2 / ||h||_2)"},
+    {"name": "src_fit_gain_raw", "dtype": "float32", "unit": "logits", "jev_map": "src_fit_gain_raw", "lfm3_map": "src_fit_gain_raw", "s13_map": "s13_dev_delta_raw_margin"},
+    {"name": "src_fit_gain_norm", "dtype": "float32", "unit": "margin/rms", "jev_map": "src_fit_gain_norm", "lfm3_map": "src_fit_gain_norm", "s13_map": "s13_dev_delta_norm_margin"},
+    {"name": "src_fit_nll_delta", "dtype": "float32", "unit": "nats", "jev_map": "src_fit_nll_delta", "lfm3_map": "src_fit_nll_delta", "s13_map": "s13_dev_delta_nll"},
+    {"name": "src_fit_brier_delta", "dtype": "float32", "unit": "brier", "jev_map": "src_fit_brier_delta", "lfm3_map": "src_fit_brier_delta", "s13_map": "s13_dev_delta_brier"},
+    {"name": "src_fit_acc_delta", "dtype": "float32", "unit": "acc_diff", "jev_map": "src_fit_acc_delta", "lfm3_map": "src_fit_acc_delta", "s13_map": "s13_dev_delta_acc"},
+    {"name": "src_fit_rms_ratio", "dtype": "float32", "unit": "ratio>0", "jev_map": "src_fit_rms_ratio", "lfm3_map": "src_fit_rms_ratio", "s13_map": "edited_src_rms / base_src_rms"},
+    {"name": "untargeted_token_kl", "dtype": "float32", "unit": "nats>=0", "jev_map": "neutral_prompt_kl", "lfm3_map": "neutral_token_kl", "s13_map": "KL(p_base || p_edit) on S13-DEV neutral tokens"},
+    {"name": "residual_norm_ratio", "dtype": "float32", "unit": "ratio>0", "jev_map": "1.0 + norm_shift", "lfm3_map": "residual_norm_ratio", "s13_map": "mean(||h_tilde||_2 / ||h||_2)"},
+    {"name": "e_diff_rel", "dtype": "float32", "unit": "ratio>=0", "jev_map": "E_diff_rel_w1_w6", "lfm3_map": "E_diff_rel", "s13_map": "downstream_activation_diff_rel"},
+    {"name": "e_prod_rel", "dtype": "float32", "unit": "ratio>=0", "jev_map": "E_prod_rel_w1_w6", "lfm3_map": "E_prod_rel", "s13_map": "downstream_activation_prod_rel"},
+    {"name": "src_fit_r3_delta", "dtype": "float32", "unit": "scalar", "jev_map": "src_fit_r3_delta", "lfm3_map": "src_fit_r3_delta", "s13_map": "s13_dev_probe_margin_delta"},
+    {"name": "compile_wall_ms", "dtype": "float32", "unit": "ms", "jev_map": "compile_wall_ms", "lfm3_map": "compile_wall_ms", "s13_map": "subspace_compile_wall_ms"},
+    {"name": "bootstrap_edit_stability_se", "dtype": "float32", "unit": "std", "jev_map": "host_bootstrap_src_se", "lfm3_map": "seed_bootstrap_src_se", "s13_map": "dev_cluster_bootstrap_src_se"}
+  ],
+  "target_columns": [
+    "target_delta_norm_margin",
+    "target_delta_raw_margin",
+    "target_delta_nll",
+    "target_delta_decision_acc",
+    "target_logit_rms_ratio",
+    "target_cat_Sn",
+    "target_cat_nll",
+    "target_cat_Sn_or_nll",
+    "target_cat_ANY"
+  ],
+  "bank_v5_competence_and_interval_block": [
+    "pred_delta_norm_margin_point",
+    "pred_cqr_q05_conformal",
+    "pred_cqr_q95_conformal",
+    "pred_cqr_width",
+    "pred_epistemic_ens_std",
+    "competence_knn_dist",
+    "competence_mahalanobis_dist",
+    "competence_abstention_flag",
+    "policy_bagged_lcb_utility",
+    "policy_selected_arm"
+  ]
+}

@@ -1,0 +1,577 @@
+{
+  "campaign": "sbp-02r-robust-selective-change-v01",
+  "stage": "B",
+  "runtime": {
+    "python_version": "3.13.15",
+    "numpy_version": "2.5.3",
+    "float_dtype_reference": "float64",
+    "cuda_visible_devices": "-1",
+    "omp_num_threads": "2",
+    "priority_below_normal": true,
+    "priority_class_hex": "0x4000",
+    "pid": 52816,
+    "rss_mib": 30.844,
+    "peak_rss_mib": 30.844,
+    "host_free_ram_gib": 7.076,
+    "torch_imported": false,
+    "cuda_available": false,
+    "num_threads_cap": 2
+  },
+  "B1_sherman_morrison": {
+    "max_sm_abs_diff_across_all_grid": 3.3846259128722522e-12,
+    "all_verified_under_1e_10": true,
+    "two_key_closed_form_rho096_lam010": {
+      "analytic_target_err": 0.3814147,
+      "numeric_target_err": 0.3814147,
+      "analytic_neighbor_leak": 0.332871,
+      "numeric_neighbor_leak": 0.332871,
+      "u_beta_leak_to_gain_ratio": 0.538117,
+      "u_c_neighbor_leak_when_normalized": 0.5381166
+    },
+    "sample_grid_checks": []
+  },
+  "B2_necessary_bounds": [
+    {
+      "regime": "B2_1_exact_feasible",
+      "tau": 0.15,
+      "ell": 0.1,
+      "U_max": 10.0,
+      "max_pairwise_cos": 0.75,
+      "r_norm": 0.661438,
+      "necessary_norm_lb": 1.17169,
+      "exact_dual_norm": 1.511858,
+      "clean_socp_feasible": true,
+      "clean_socp_min_norm": 1.175949,
+      "bound_valid_min_ge_lb": true
+    },
+    {
+      "regime": "B2_2_exact_infeasible_approx_feasible",
+      "tau": 0.25,
+      "ell": 0.3,
+      "U_max": 10.0,
+      "max_pairwise_cos": 0.3536,
+      "r_norm": 0.0,
+      "necessary_norm_lb": 0.0,
+      "exact_dual_norm": null,
+      "clean_socp_feasible": true,
+      "clean_socp_min_norm": 0.75,
+      "bound_valid_min_ge_lb": true
+    },
+    {
+      "regime": "B2_3_excessive_effort_exceeds_Umax",
+      "tau": 0.05,
+      "ell": 0.02,
+      "U_max": 5.0,
+      "max_pairwise_cos": 0.3535,
+      "r_norm": 0.014998,
+      "necessary_norm_lb": 59.569222,
+      "exact_dual_norm": 66.674166,
+      "clean_socp_feasible": false,
+      "clean_socp_min_norm": null,
+      "bound_valid_min_ge_lb": true
+    },
+    {
+      "regime": "B2_4_necessary_lb_strictly_loose",
+      "tau": 0.15,
+      "ell": 0.15,
+      "U_max": 10.0,
+      "max_pairwise_cos": 0.6,
+      "r_norm": 0.52915,
+      "necessary_norm_lb": 1.266181,
+      "exact_dual_norm": 1.889822,
+      "clean_socp_feasible": true,
+      "clean_socp_min_norm": 1.283828,
+      "bound_valid_min_ge_lb": true
+    },
+    {
+      "regime": "B2_5_in_span_infeasible",
+      "tau": 0.1,
+      "ell": 0.1,
+      "U_max": 10.0,
+      "max_pairwise_cos": 0.3536,
+      "r_norm": 0.0,
+      "necessary_norm_lb": null,
+      "exact_dual_norm": null,
+      "clean_socp_feasible": false,
+      "clean_socp_min_norm": null,
+      "bound_valid_min_ge_lb": true
+    },
+    {
+      "regime": "B2_6_pairwise_cos_blindness",
+      "tau": 0.15,
+      "ell": 0.12,
+      "U_max": 10.0,
+      "max_pairwise_cos": 0.3536,
+      "r_norm": 0.0,
+      "necessary_norm_lb": null,
+      "exact_dual_norm": null,
+      "clean_socp_feasible": false,
+      "clean_socp_min_norm": null,
+      "bound_valid_min_ge_lb": true
+    }
+  ],
+  "B3_B5_overlap_phase": {
+    "tau": 0.25,
+    "ell": 0.25,
+    "U_max": 6.0,
+    "phase_grid": [
+      {
+        "rho": 0.5,
+        "eta": 0.0,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 0.7638,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.5,
+        "eta": 0.03,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 0.7958,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.5,
+        "eta": 0.06,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 0.8326,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.5,
+        "eta": 0.1,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 0.8906,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.5,
+        "eta": 0.15,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 0.9823,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.85,
+        "eta": 0.0,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 1.0505,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.85,
+        "eta": 0.03,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 1.1629,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.85,
+        "eta": 0.06,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 1.3071,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.85,
+        "eta": 0.1,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 1.5768,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.85,
+        "eta": 0.15,
+        "balls_overlap": false,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.0347,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.92,
+        "eta": 0.0,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 1.3502,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.92,
+        "eta": 0.03,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 1.5708,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.92,
+        "eta": 0.06,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 1.8862,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.92,
+        "eta": 0.1,
+        "balls_overlap": false,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.0052,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.92,
+        "eta": 0.15,
+        "balls_overlap": false,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.1327,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.96,
+        "eta": 0.0,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 1.8385,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.96,
+        "eta": 0.03,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 2.3145,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.96,
+        "eta": 0.06,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 3.1414,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.96,
+        "eta": 0.1,
+        "balls_overlap": false,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.1071,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.96,
+        "eta": 0.15,
+        "balls_overlap": true,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.2753,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.985,
+        "eta": 0.0,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 2.9301,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.985,
+        "eta": 0.03,
+        "balls_overlap": false,
+        "feasible": true,
+        "u_norm": 4.4601,
+        "infeasibility_gamma": null,
+        "adv_worst_tgt_err": 0.25,
+        "adv_worst_prot_leak": 0.25,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.985,
+        "eta": 0.06,
+        "balls_overlap": false,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.0977,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.985,
+        "eta": 0.1,
+        "balls_overlap": true,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.2751,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 0.985,
+        "eta": 0.15,
+        "balls_overlap": true,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.3115,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 1.0,
+        "eta": 0.0,
+        "balls_overlap": true,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.25,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 1.0,
+        "eta": 0.03,
+        "balls_overlap": true,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.265,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 1.0,
+        "eta": 0.06,
+        "balls_overlap": true,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.28,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 1.0,
+        "eta": 0.1,
+        "balls_overlap": true,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.3,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      },
+      {
+        "rho": 1.0,
+        "eta": 0.15,
+        "balls_overlap": true,
+        "feasible": false,
+        "u_norm": null,
+        "infeasibility_gamma": 0.325,
+        "adv_worst_tgt_err": null,
+        "adv_worst_prot_leak": null,
+        "adversarial_ball_verified": true
+      }
+    ]
+  },
+  "B4_uncertainty_calibration": {
+    "known_bound_public": {
+      "n_episodes": 120,
+      "commitment_coverage": 0.8083,
+      "infeasible_defer_rate": 0.1917,
+      "true_key_leak_bound_violation_rate": 0.0,
+      "conditional_violation_rate_given_commit": 0.0,
+      "E_target_all_mean": 0.2633,
+      "E_target_cond_mean": 0.0887,
+      "L_max_cond_mean": 0.1836,
+      "u_norm_cond_mean": 1.8136
+    },
+    "calibrated_online": {
+      "n_episodes": 120,
+      "commitment_coverage": 0.4417,
+      "infeasible_defer_rate": 0.5583,
+      "true_key_leak_bound_violation_rate": 0.0,
+      "conditional_violation_rate_given_commit": 0.0,
+      "E_target_all_mean": 0.5972,
+      "E_target_cond_mean": 0.088,
+      "L_max_cond_mean": 0.1816,
+      "u_norm_cond_mean": 1.8165
+    },
+    "misspecified_under_0.4x": {
+      "n_episodes": 120,
+      "commitment_coverage": 1.0,
+      "infeasible_defer_rate": 0.0,
+      "true_key_leak_bound_violation_rate": 0.15,
+      "conditional_violation_rate_given_commit": 0.15,
+      "E_target_all_mean": 0.2053,
+      "E_target_cond_mean": 0.2053,
+      "L_max_cond_mean": 0.3655,
+      "u_norm_cond_mean": 1.2758
+    },
+    "misspecified_over_1.9x": {
+      "n_episodes": 120,
+      "commitment_coverage": 0.0,
+      "infeasible_defer_rate": 1.0,
+      "true_key_leak_bound_violation_rate": 0.0,
+      "conditional_violation_rate_given_commit": null,
+      "E_target_all_mean": 1.0,
+      "E_target_cond_mean": null,
+      "L_max_cond_mean": null,
+      "u_norm_cond_mean": null
+    },
+    "hidden_diagnostic_oracle": {
+      "n_episodes": 120,
+      "commitment_coverage": 1.0,
+      "infeasible_defer_rate": 0.0,
+      "true_key_leak_bound_violation_rate": 0.0,
+      "conditional_violation_rate_given_commit": 0.0,
+      "E_target_all_mean": 0.0591,
+      "E_target_cond_mean": 0.0591,
+      "L_max_cond_mean": 0.0362,
+      "u_norm_cond_mean": 1.9391
+    }
+  },
+  "B_counterexamples_01_06": [
+    {
+      "id": "CE2R-01",
+      "title": "Target-Normalized Ridge Equals Rescaled Ordinary Ridge and Amplifies Protected Leakage",
+      "metrics": {
+        "sm_max_abs_diff": 4.440892098500626e-16,
+        "ordinary_u_beta_leak": 0.332871,
+        "normalized_u_c_leak": 0.538117,
+        "leak_multiplier": 1.6166
+      },
+      "root_cause": "Sherman-Morrison collinearity u_c = u_beta / (k_j^T u_beta)"
+    },
+    {
+      "id": "CE2R-02",
+      "title": "Necessary Norm Bound Non-Sufficiency & In-Span Slack Deficit",
+      "metrics": {
+        "r_norm": 0.0,
+        "slack_sum_c_ell": 0.2828,
+        "required_1_minus_tau": 0.75,
+        "socp_feasible": false
+      },
+      "root_cause": "Target lies strictly inside protected span with insufficient leakage slack"
+    },
+    {
+      "id": "CE2R-03",
+      "title": "Overlapping Euclidean Uncertainty Balls Yield Robust Infeasibility Despite Separable True Keys",
+      "metrics": {
+        "ball_center_dist": 0.1732,
+        "two_eta": 0.24,
+        "exact_clean_r_norm": 0.1726,
+        "robust_socp_feasible": false,
+        "min_infeasibility_gamma": 0.2917
+      },
+      "root_cause": "Intersecting uncertainty balls with tau+ell<1 preclude single linear separator"
+    },
+    {
+      "id": "CE2R-04",
+      "title": "Under-Specified Uncertainty Radius Breaks Worst-Case Protection Bound",
+      "metrics": {
+        "declared_eta": 0.03,
+        "actual_perturbation": 0.12,
+        "ell_bound": 0.15,
+        "promised_max_leak": 0.15,
+        "realized_adversarial_leak": 0.3082
+      },
+      "root_cause": "Model misspecification (eta_declared < actual ||k_true - k_hat||)"
+    },
+    {
+      "id": "CE2R-05",
+      "title": "Over-Conservative Radius Forces Abstention While Simple Ridge Works Well",
+      "metrics": {
+        "over_eta": 0.35,
+        "robust_socp_feasible": false,
+        "simple_ridge_target_gain": 0.725,
+        "simple_ridge_prot_leak": 0.225
+      },
+      "root_cause": "Conservatism penalty rejecting feasible operating points"
+    },
+    {
+      "id": "CE2R-06",
+      "title": "Conditional-Only Fidelity Masks Abstention Cost Under Tight Tolerance",
+      "metrics": {
+        "strict_tau_0.25_ell_0.22_eta_0.15_feasible": false,
+        "conditional_error_if_1_commit": 0.18,
+        "unconditional_error_if_90pct_deferred": 0.918
+      },
+      "root_cause": "Selective commitment metric omission without matching coverage denominator"
+    }
+  ],
+  "robust_update_comparison_sha256": "1fe1b738f56b10731f2b984b124722a6cbe59459fc705868b19886410f977cb4"
+}

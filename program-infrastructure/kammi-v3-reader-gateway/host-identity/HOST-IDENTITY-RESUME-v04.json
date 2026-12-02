@@ -1,0 +1,56 @@
+{
+  "record_id": "KAMMI_V3_READER_HOST_IDENTITY_RESUME_V04",
+  "status": "SUCCESSOR_PREPARED_NOT_EXECUTED",
+  "recorded_date": "2026-11-25",
+  "scope": "Synthetic Stage A host identity only. No real Library credentials, V1 Reader, research vault, protected evaluation material, or remote ingress.",
+  "predecessor": {
+    "script": "Resume-ReaderGatewayHostIdentity-v03.ps1",
+    "attempt_outcome": "Register-ScheduledTask failed with HRESULT 0x80070005. Read-only follow-up observed no task, listener, or v03 receipt.",
+    "interpretation": "The v03 S4U registration omitted the password required when an administrator registers an S4U task for a different user. This is a concrete contract defect and a repair target; the recorded HRESULT alone does not prove it was the sole cause."
+  },
+  "accepted_binary_sha256": "sha256:44a11454be197b60c34c92558bbce89d09628a5628eb36f6f90584f370fd9208",
+  "account": {
+    "name": "KammiV3ReaderGateway",
+    "sid": "S-1-5-21-1437352242-3184704396-2143392977-1014",
+    "expected_role": "standard non-administrator"
+  },
+  "successor_files": {
+    "Resume-ReaderGatewayHostIdentity-v04.ps1": {
+      "sha256": "sha256:9374e37cb8ade90fdcfa85b3fea3f4561f6ff08f5b631b05ed9457a427e1271e",
+      "purpose": "Exact-state synthetic continuation; Task Scheduler COM validate-only preflight; deny-batch-logon inspection; account-only batch-logon grant when absent; fresh in-memory password rotation and S4U registration; protected SYSTEM/Admin task DACL; SYSTEM ownership and verified file/directory ACLs; loopback synthetic startup and auth/audit checks; create-only outcome receipt."
+    },
+    "Test-ReaderGatewayOwnerDenial-v03.ps1": {
+      "sha256": "sha256:9ca55cea69a7a72c48abcfa7fb57d1e2609a102abe41127292f4faaa0f097de2",
+      "purpose": "Ordinary-user effective-denial probes for protected data, create/write/WRITE_DAC, Task Scheduler task access, and process VM read/write/operation/termination handles; successful handle probes close handles without reading or modifying process memory."
+    }
+  },
+  "preparation_verification": {
+    "required_shell": "64-bit Windows PowerShell 5.1 Desktop edition",
+    "windows_powershell_5_1_parser": "PASS for both successor scripts",
+    "embedded_lsa_helper_compile": "PASS",
+    "embedded_denial_probe_helper_compile": "PASS",
+    "elevated_setup_executed": false,
+    "live_library_contacted": false,
+    "protected_inputs_opened": false,
+    "remote_tunnel_enabled": false
+  },
+  "v04_controls": [
+    "Refuses unexpected tree contents, reparse points, changed binary/config/token identity, nonempty audit, existing task, or occupied listener ports.",
+    "Refuses password rotation if another scheduled task or service uses the gateway identity.",
+    "Checks SeDenyBatchLogonRight against the service SID, its verified direct local group, Users, Authenticated Users, and Everyone.",
+    "Adds SeBatchLogonRight only to the dedicated service SID when absent and verifies the resulting right.",
+    "Supplies a newly generated account password to S4U task registration from process memory only; does not write it to arguments, environment, files, or receipts. S4U does not persist the password or grant network/encrypted-file access.",
+    "Uses validate-only registration before create; uses a protected task DACL for SYSTEM and Administrators and disables automatic context-principal ACE addition.",
+    "Sets and verifies SYSTEM ownership for every staged root, directory, and file; reapplies explicit DACLs.",
+    "Preserves partial state and records a create-only failure receipt after the staged-tree integrity check; never replaces a task or deletes prior attempt evidence."
+  ],
+  "receipt_path": "C:\\ProgramData\\KammiV3ReaderGateway-v01\\review\\host-identity-install-receipt-v04.json",
+  "operator_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\code land\\clean-rust\\program-infrastructure\\kammi-v3-reader-gateway\\host-identity\\Resume-ReaderGatewayHostIdentity-v04.ps1\"",
+  "next_step": "Run the v04 command from Administrator Windows PowerShell. If it succeeds, run Test-ReaderGatewayOwnerDenial-v03.ps1 from ordinary, non-elevated shuga PowerShell. Preserve any v04 failure receipt and do not rerun v04.",
+  "remaining_boundaries": [
+    "This qualifies only local synthetic host identity behavior.",
+    "Process-memory denials are not yet observed; the ordinary-user probe will report effective behavior without altering the frozen gateway binary.",
+    "Outbound egress blocking, concurrency/rate limits, service resource containment, authentic Reader integration, test-vault scope, and external-provider connections are not qualified by this package.",
+    "No remote tunnel, ChatGPT/Gemini connection, live Library credentials, or production Reader traffic is authorized by this record."
+  ]
+}

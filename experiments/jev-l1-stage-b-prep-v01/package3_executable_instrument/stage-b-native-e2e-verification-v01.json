@@ -1,0 +1,96 @@
+{
+  "schema": "jev-l1-stage-b-native-e2e-verification-v01",
+  "status": "STAGE_B_NATIVE_E2E_VERIFICATION_PASS",
+  "real_checkpoints_or_populations_accessed": false,
+  "checks_passed": 20,
+  "checks_total": 20,
+  "checks": {
+    "ckpt_valid_frozen_schema_loads": true,
+    "ckpt_rejects_head_state_dict_key": true,
+    "ckpt_rejects_unknown_extra_key": true,
+    "ckpt_rejects_wrong_seed": true,
+    "ckpt_rejects_wrong_branch": true,
+    "ckpt_rejects_non_step120": true,
+    "ckpt_rejects_panel_opened_true": true,
+    "ckpt_rejects_tampered_head_sha256": true,
+    "invalid_grant_status_rejected": true,
+    "drifted_code_hash_rejected": true,
+    "early_target_in_predict_grant_rejected": true,
+    "early_target_file_in_dev_dir_rejected": true,
+    "substituted_features_rejected": true,
+    "failed_feature_repeat_rejected": true,
+    "candidate_ordering_mismatch_rejected": true,
+    "phase1_predict_sealed_target_free": true,
+    "phase2_launcher_job_object_score_and_replay_pass": true,
+    "altered_scoring_join_rejected": true,
+    "mismatched_scoring_grant_seal_rejected": true,
+    "launcher_predict_rejects_target_arg": true
+  },
+  "phase1_synthetic_summary": {
+    "vectors_counted": 320,
+    "prediction_seal_root_sha256": "e3bebda1d8674550c639f916233fe27a957734b36044dc9d656fc92bf2c1610e",
+    "join_table_sha256": "aebcd8591a96b4b94008ecbb0ec6460f9e90c4ba0e49f5706001ec0e72edce4e",
+    "targets_accessed": false
+  },
+  "phase2_launcher_summary": {
+    "launcher_status": "STAGE_B_ScoreAndReplay_PASS",
+    "job_object_active_processes_at_exit": 0,
+    "replay_max_abs_diff": 0.0,
+    "resource_controls_audit": {
+      "cpu_time_limit_seconds": {
+        "ceiling": 14400,
+        "enforcement_mode": "OS_ENFORCED_JOB_OBJECT"
+      },
+      "host_memory_limit_bytes": {
+        "ceiling": 17179869184,
+        "enforcement_mode": "OS_ENFORCED_JOB_OBJECT"
+      },
+      "process_tree_termination": {
+        "enforcement_mode": "OS_ENFORCED_JOB_OBJECT",
+        "enabled": true
+      },
+      "gpu_wall_time_limit_ms": {
+        "ceiling": 36000000,
+        "enforcement_mode": "SUPERVISOR_WALL_TIMEOUT_KILL_JOB"
+      },
+      "gpu_vram_free_floor_mib": {
+        "enforcement_mode": "PRELAUNCH_ADMISSION_CHECK_NON_DISRUPTIVE",
+        "unrelated_gpu_workloads_terminated": false,
+        "floor": 8704,
+        "observed_mib": 6490
+      },
+      "gpu_allocation_cap_mib": {
+        "ceiling": 8192,
+        "enforcement_mode": "CPU_ONLY_CUDA_HIDDEN"
+      },
+      "scratch_and_output_cap_bytes": {
+        "enforcement_mode": "POST_RUN_MEASURED_NOT_OS_QUOTA",
+        "measured_bytes": 17206,
+        "ceiling": 10737418240
+      },
+      "create_only_output_dir": {
+        "enforced": true,
+        "enforcement_mode": "LAUNCHER_CREATE_ONLY_CHECK"
+      },
+      "host_outbound_network_block": {
+        "enforcement_mode": "NOT_OS_ENFORCED_UNELEVATED",
+        "note": "Non-admin worker cannot add Windows Firewall rules; HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1 set in child environment.",
+        "applied": false
+      },
+      "target_custody_boundary": {
+        "enforcement_mode": "TWO_PHASE_CUSTODY_SEPARATION",
+        "note": "PredictOnly accepts no target path and rejects any target file in DevManifestDir; targets stay under independent Chief/protected custody until prediction-seal-v01.json is recorded, then release only to separately authorized ScoreAndReplay."
+      }
+    }
+  },
+  "v02_fixture_vector_ledger": {
+    "prior_cumulative_vectors_spent": 748,
+    "native_e2e_synthetic_vectors_spent": 320,
+    "cumulative_fixture_vectors_spent": 1068,
+    "v02_fixture_allowance_cap": 4096,
+    "remaining_fixture_reserve": 3028,
+    "stage_b_development_planned_vectors": 1310720,
+    "held_out_128_reserved_vectors": 2621440,
+    "all_in_v02_ceiling": 3936256
+  }
+}

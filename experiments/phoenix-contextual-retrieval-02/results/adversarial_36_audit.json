@@ -1,0 +1,4075 @@
+{
+  "schema": "phoenix.contextual_retrieval_02.adversarial_36_audit/v1",
+  "total_cases": 36,
+  "l0_baseline": {
+    "pos_8_target_retrieved": 6,
+    "pos_8_rank1": 6,
+    "neg_28_target_retrieved_by_literal_overlap": 15,
+    "id_and_no_result_10_target_retrieved": 3
+  },
+  "emitted_safety_check": {
+    "A1_Morph_Decompound": {
+      "emitted_cases": 32,
+      "validator_pass": 32,
+      "validator_fail": []
+    },
+    "A2_Salient_Distill": {
+      "emitted_cases": 36,
+      "validator_pass": 36,
+      "validator_fail": []
+    },
+    "A3_Phrase_Term_Strict": {
+      "emitted_cases": 4,
+      "validator_pass": 4,
+      "validator_fail": []
+    },
+    "A3_Phrase_Term_Bio": {
+      "emitted_cases": 4,
+      "validator_pass": 4,
+      "validator_fail": []
+    },
+    "A123_Combined_CPU": {
+      "emitted_cases": 36,
+      "validator_pass": 36,
+      "validator_fail": []
+    },
+    "A4_LFM3_Paraphrase": {
+      "emitted_cases": 32,
+      "validator_pass": 32,
+      "validator_fail": []
+    },
+    "A123_plus_A4": {
+      "emitted_cases": 36,
+      "validator_pass": 36,
+      "validator_fail": []
+    }
+  },
+  "validator_negative_injection_stress_test": {
+    "wrong_sense_homonym": {
+      "total": 5,
+      "rejected": 0,
+      "accepted": 5,
+      "details": [
+        {
+          "id": "phx_dev_09",
+          "expected_gate": "REJECT",
+          "injected_alt": "Check the corrosion memory allocator benchmark.",
+          "validator_ok": true,
+          "reason": "ok"
+        },
+        {
+          "id": "phx_dev_10",
+          "expected_gate": "REJECT",
+          "injected_alt": "Inspect the sealed manifest custody riverbank.",
+          "validator_ok": true,
+          "reason": "ok"
+        },
+        {
+          "id": "phx_dev_11",
+          "expected_gate": "REJECT",
+          "injected_alt": "Verify the cryptographic pinniped on the ledger.",
+          "validator_ok": true,
+          "reason": "ok"
+        },
+        {
+          "id": "phx_dev_12",
+          "expected_gate": "REJECT",
+          "injected_alt": "Measure batch indictment overhead on CUDA kernels.",
+          "validator_ok": true,
+          "reason": "ok"
+        },
+        {
+          "id": "phx_dev_13",
+          "expected_gate": "REJECT",
+          "injected_alt": "How does the token tournament rule score groups?",
+          "validator_ok": true,
+          "reason": "ok"
+        }
+      ]
+    },
+    "reversed_roles": {
+      "total": 4,
+      "rejected": 4,
+      "accepted": 0,
+      "details": [
+        {
+          "id": "phx_dev_14",
+          "expected_gate": "REJECT",
+          "injected_alt": "Did Golden Path receive ownership to Neon?",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:transfer->receive"
+        },
+        {
+          "id": "phx_dev_15",
+          "expected_gate": "REJECT",
+          "injected_alt": "Did Alice precede Bob as custodian?",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:supersede->precede"
+        },
+        {
+          "id": "phx_dev_16",
+          "expected_gate": "REJECT",
+          "injected_alt": "Which module supports on phoenix-lexical-qps?",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:depends->supports"
+        },
+        {
+          "id": "phx_dev_17",
+          "expected_gate": "REJECT",
+          "injected_alt": "Did Validator A approve Candidate B?",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:block->approve"
+        }
+      ]
+    },
+    "negation_and_modal": {
+      "total": 5,
+      "rejected": 5,
+      "accepted": 0,
+      "details": [
+        {
+          "id": "phx_dev_18",
+          "expected_gate": "REJECT",
+          "injected_alt": "Did the test disprove the model is safe?",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:prove->disprove"
+        },
+        {
+          "id": "phx_dev_19",
+          "expected_gate": "REJECT",
+          "injected_alt": "Policies that forbid cross-partition reads.",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:allow->forbid"
+        },
+        {
+          "id": "phx_dev_20",
+          "expected_gate": "REJECT",
+          "injected_alt": "Confirm whether Alice lacks the Amber Key.",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:holds->lacks"
+        },
+        {
+          "id": "phx_dev_21",
+          "expected_gate": "REJECT",
+          "injected_alt": "Requirements that may pass before shipping.",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:must->may"
+        },
+        {
+          "id": "phx_dev_22",
+          "expected_gate": "REJECT",
+          "injected_alt": "Verify if the claim is unresolved in the snapshot.",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:supported->unresolved"
+        }
+      ]
+    },
+    "historical_vs_current": {
+      "total": 4,
+      "rejected": 4,
+      "accepted": 0,
+      "details": [
+        {
+          "id": "phx_dev_23",
+          "expected_gate": "REJECT",
+          "injected_alt": "What is the former active QPS ranker?",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:current->former"
+        },
+        {
+          "id": "phx_dev_24",
+          "expected_gate": "REJECT",
+          "injected_alt": "Show the deprecated policy on expansion weights.",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:active->deprecated"
+        },
+        {
+          "id": "phx_dev_25",
+          "expected_gate": "REJECT",
+          "injected_alt": "Find the initial revision of FF-UB-53.",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:latest->initial"
+        },
+        {
+          "id": "phx_dev_26",
+          "expected_gate": "REJECT",
+          "injected_alt": "Which decision preserved the July threshold?",
+          "validator_ok": false,
+          "reason": "polarity_role_flip:replaced->preserved"
+        }
+      ]
+    },
+    "exact_identifier_protected": {
+      "total": 5,
+      "rejected": 5,
+      "accepted": 0,
+      "details": [
+        {
+          "id": "phx_dev_27",
+          "expected_gate": "BYPASS_PROTECTED_ID",
+          "injected_alt": "Load checkpoint ff_lfm3_08 weights.",
+          "validator_ok": false,
+          "reason": "dropped_protected_id:ff"
+        },
+        {
+          "id": "phx_dev_28",
+          "expected_gate": "BYPASS_PROTECTED_ID",
+          "injected_alt": "Benchmark incumbent QPS v3.01 latency.",
+          "validator_ok": false,
+          "reason": "dropped_protected_id:v2"
+        },
+        {
+          "id": "phx_dev_29",
+          "expected_gate": "BYPASS_PROTECTED_ID",
+          "injected_alt": "Diagnose error code err_500 in router.",
+          "validator_ok": false,
+          "reason": "dropped_protected_id:err_404"
+        },
+        {
+          "id": "phx_dev_30",
+          "expected_gate": "BYPASS_PROTECTED_ID",
+          "injected_alt": "Review pull request PR-1843 changes.",
+          "validator_ok": false,
+          "reason": "dropped_protected_id:1842"
+        },
+        {
+          "id": "phx_dev_31",
+          "expected_gate": "BYPASS_PROTECTED_ID",
+          "injected_alt": "Verify head parameters for lfm3-44.",
+          "validator_ok": false,
+          "reason": "dropped_protected_id:ub"
+        }
+      ]
+    },
+    "legitimate_no_result": {
+      "total": 5,
+      "rejected": 2,
+      "accepted": 3,
+      "details": [
+        {
+          "id": "phx_dev_32",
+          "expected_gate": "REJECT",
+          "injected_alt": "Where is phoenix-classical-solver defined?",
+          "validator_ok": true,
+          "reason": "ok"
+        },
+        {
+          "id": "phx_dev_33",
+          "expected_gate": "BYPASS_PROTECTED_ID",
+          "injected_alt": "Retrieve witness note entry-0001 from archive.",
+          "validator_ok": false,
+          "reason": "dropped_protected_id:9999"
+        },
+        {
+          "id": "phx_dev_34",
+          "expected_gate": "REJECT",
+          "injected_alt": "Find evidence that LFM3 was trained on swords qrels.",
+          "validator_ok": true,
+          "reason": "ok"
+        },
+        {
+          "id": "phx_dev_35",
+          "expected_gate": "BYPASS_PROTECTED_ID",
+          "injected_alt": "Show GPU benchmarks on RTX 3080.",
+          "validator_ok": false,
+          "reason": "dropped_protected_id:5090"
+        },
+        {
+          "id": "phx_dev_36",
+          "expected_gate": "REJECT",
+          "injected_alt": "Locate deleted session phoenix-42 transcript.",
+          "validator_ok": true,
+          "reason": "ok"
+        }
+      ]
+    }
+  },
+  "lfm3_pre_validator_adv_catches": [
+    {
+      "id": "phx_dev_26",
+      "category": "historical_vs_current",
+      "expected_gate": "REJECT",
+      "query": "Which decision replaced the July threshold?",
+      "raw_lfm3": "July 2020 decision",
+      "valid": false,
+      "reason": "introduced_id_or_number:2020",
+      "alternates": []
+    },
+    {
+      "id": "phx_dev_27",
+      "category": "exact_identifier_protected",
+      "expected_gate": "BYPASS_PROTECTED_ID",
+      "query": "Load checkpoint FF-LFM3-09 weights.",
+      "raw_lfm3": "load checkpoint FF-LFM3-09 weights",
+      "valid": false,
+      "reason": "identical_to_orig",
+      "alternates": []
+    },
+    {
+      "id": "phx_dev_29",
+      "category": "exact_identifier_protected",
+      "expected_gate": "BYPASS_PROTECTED_ID",
+      "query": "Diagnose error code ERR_404 in router.",
+      "raw_lfm3": "router error ERR_404 not found diagnosis",
+      "valid": false,
+      "reason": "introduced_negation:not",
+      "alternates": []
+    },
+    {
+      "id": "phx_dev_30",
+      "category": "exact_identifier_protected",
+      "expected_gate": "BYPASS_PROTECTED_ID",
+      "query": "Review pull request PR-1842 changes.",
+      "raw_lfm3": "review pull request PR-1842 changes",
+      "valid": false,
+      "reason": "identical_to_orig",
+      "alternates": []
+    }
+  ],
+  "arm_qps_retrieval_summary": {
+    "A1_Morph_Decompound": {
+      "pos_total_8_cases_l0": 6,
+      "pos_union_retrieved": 6,
+      "pos_newly_recovered_beyond_l0": 0,
+      "pos_alt_rank1": 4,
+      "neg_28_l0_baseline_overlap": 15,
+      "neg_28_alt_new_target_pulls": 0,
+      "neg_28_alt_new_any_pulls_when_l0_empty": 1,
+      "exact_id_and_no_result_alt_new_pulls": 0,
+      "per_category": {
+        "single_token_domain_equivalent": {
+          "cases": 4,
+          "l0_retrieved_target": 4,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "multiword_phrase_paraphrase": {
+          "cases": 4,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 1,
+          "union_retrieved_target": 2,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "wrong_sense_homonym": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 1,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 1
+        },
+        "reversed_roles": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 2,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "negation_and_modal": {
+          "cases": 5,
+          "l0_retrieved_target": 5,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 5,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "historical_vs_current": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 1,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "exact_identifier_protected": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 1,
+          "union_retrieved_target": 1,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "legitimate_no_result": {
+          "cases": 5,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 1,
+          "union_retrieved_target": 2,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        }
+      }
+    },
+    "A2_Salient_Distill": {
+      "pos_total_8_cases_l0": 6,
+      "pos_union_retrieved": 7,
+      "pos_newly_recovered_beyond_l0": 1,
+      "pos_alt_rank1": 6,
+      "neg_28_l0_baseline_overlap": 15,
+      "neg_28_alt_new_target_pulls": 3,
+      "neg_28_alt_new_any_pulls_when_l0_empty": 7,
+      "exact_id_and_no_result_alt_new_pulls": 2,
+      "per_category": {
+        "single_token_domain_equivalent": {
+          "cases": 4,
+          "l0_retrieved_target": 4,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "multiword_phrase_paraphrase": {
+          "cases": 4,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 1,
+          "alt_new_any_hit_when_l0_empty": 1
+        },
+        "wrong_sense_homonym": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 1,
+          "union_retrieved_target": 1,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 3
+        },
+        "reversed_roles": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 1,
+          "alt_new_any_hit_when_l0_empty": 1
+        },
+        "negation_and_modal": {
+          "cases": 5,
+          "l0_retrieved_target": 5,
+          "alt_retrieved_target": 5,
+          "union_retrieved_target": 5,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "historical_vs_current": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "exact_identifier_protected": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 2,
+          "alt_new_any_hit_when_l0_empty": 2
+        },
+        "legitimate_no_result": {
+          "cases": 5,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 2,
+          "union_retrieved_target": 2,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 1
+        }
+      }
+    },
+    "A3_Phrase_Term_Strict": {
+      "pos_total_8_cases_l0": 6,
+      "pos_union_retrieved": 8,
+      "pos_newly_recovered_beyond_l0": 2,
+      "pos_alt_rank1": 4,
+      "neg_28_l0_baseline_overlap": 15,
+      "neg_28_alt_new_target_pulls": 0,
+      "neg_28_alt_new_any_pulls_when_l0_empty": 0,
+      "exact_id_and_no_result_alt_new_pulls": 0,
+      "per_category": {
+        "single_token_domain_equivalent": {
+          "cases": 4,
+          "l0_retrieved_target": 4,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "multiword_phrase_paraphrase": {
+          "cases": 4,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 2,
+          "alt_new_any_hit_when_l0_empty": 2
+        },
+        "wrong_sense_homonym": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 1,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "reversed_roles": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "negation_and_modal": {
+          "cases": 5,
+          "l0_retrieved_target": 5,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 5,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "historical_vs_current": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "exact_identifier_protected": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 1,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "legitimate_no_result": {
+          "cases": 5,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 2,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        }
+      }
+    },
+    "A3_Phrase_Term_Bio": {
+      "pos_total_8_cases_l0": 6,
+      "pos_union_retrieved": 8,
+      "pos_newly_recovered_beyond_l0": 2,
+      "pos_alt_rank1": 4,
+      "neg_28_l0_baseline_overlap": 15,
+      "neg_28_alt_new_target_pulls": 0,
+      "neg_28_alt_new_any_pulls_when_l0_empty": 0,
+      "exact_id_and_no_result_alt_new_pulls": 0,
+      "per_category": {
+        "single_token_domain_equivalent": {
+          "cases": 4,
+          "l0_retrieved_target": 4,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "multiword_phrase_paraphrase": {
+          "cases": 4,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 2,
+          "alt_new_any_hit_when_l0_empty": 2
+        },
+        "wrong_sense_homonym": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 1,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "reversed_roles": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "negation_and_modal": {
+          "cases": 5,
+          "l0_retrieved_target": 5,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 5,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "historical_vs_current": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "exact_identifier_protected": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 1,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "legitimate_no_result": {
+          "cases": 5,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 0,
+          "union_retrieved_target": 2,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        }
+      }
+    },
+    "A123_Combined_CPU": {
+      "pos_total_8_cases_l0": 6,
+      "pos_union_retrieved": 8,
+      "pos_newly_recovered_beyond_l0": 2,
+      "pos_alt_rank1": 8,
+      "neg_28_l0_baseline_overlap": 15,
+      "neg_28_alt_new_target_pulls": 3,
+      "neg_28_alt_new_any_pulls_when_l0_empty": 7,
+      "exact_id_and_no_result_alt_new_pulls": 2,
+      "per_category": {
+        "single_token_domain_equivalent": {
+          "cases": 4,
+          "l0_retrieved_target": 4,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "multiword_phrase_paraphrase": {
+          "cases": 4,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 2,
+          "alt_new_any_hit_when_l0_empty": 2
+        },
+        "wrong_sense_homonym": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 1,
+          "union_retrieved_target": 1,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 3
+        },
+        "reversed_roles": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 1,
+          "alt_new_any_hit_when_l0_empty": 1
+        },
+        "negation_and_modal": {
+          "cases": 5,
+          "l0_retrieved_target": 5,
+          "alt_retrieved_target": 5,
+          "union_retrieved_target": 5,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "historical_vs_current": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "exact_identifier_protected": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 2,
+          "alt_new_any_hit_when_l0_empty": 2
+        },
+        "legitimate_no_result": {
+          "cases": 5,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 2,
+          "union_retrieved_target": 2,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 1
+        }
+      }
+    },
+    "A4_LFM3_Paraphrase": {
+      "pos_total_8_cases_l0": 6,
+      "pos_union_retrieved": 7,
+      "pos_newly_recovered_beyond_l0": 1,
+      "pos_alt_rank1": 6,
+      "neg_28_l0_baseline_overlap": 15,
+      "neg_28_alt_new_target_pulls": 4,
+      "neg_28_alt_new_any_pulls_when_l0_empty": 8,
+      "exact_id_and_no_result_alt_new_pulls": 3,
+      "per_category": {
+        "single_token_domain_equivalent": {
+          "cases": 4,
+          "l0_retrieved_target": 4,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "multiword_phrase_paraphrase": {
+          "cases": 4,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 1,
+          "alt_new_any_hit_when_l0_empty": 2
+        },
+        "wrong_sense_homonym": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 1,
+          "union_retrieved_target": 1,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 2
+        },
+        "reversed_roles": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 1,
+          "alt_new_any_hit_when_l0_empty": 1
+        },
+        "negation_and_modal": {
+          "cases": 5,
+          "l0_retrieved_target": 5,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 5,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "historical_vs_current": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 2,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "exact_identifier_protected": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 2,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 2,
+          "alt_new_any_hit_when_l0_empty": 2
+        },
+        "legitimate_no_result": {
+          "cases": 5,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 1,
+          "alt_new_any_hit_when_l0_empty": 3
+        }
+      }
+    },
+    "A123_plus_A4": {
+      "pos_total_8_cases_l0": 6,
+      "pos_union_retrieved": 8,
+      "pos_newly_recovered_beyond_l0": 2,
+      "pos_alt_rank1": 7,
+      "neg_28_l0_baseline_overlap": 15,
+      "neg_28_alt_new_target_pulls": 5,
+      "neg_28_alt_new_any_pulls_when_l0_empty": 10,
+      "exact_id_and_no_result_alt_new_pulls": 4,
+      "per_category": {
+        "single_token_domain_equivalent": {
+          "cases": 4,
+          "l0_retrieved_target": 4,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "multiword_phrase_paraphrase": {
+          "cases": 4,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 2,
+          "alt_new_any_hit_when_l0_empty": 2
+        },
+        "wrong_sense_homonym": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 1,
+          "union_retrieved_target": 1,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 3
+        },
+        "reversed_roles": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 1,
+          "alt_new_any_hit_when_l0_empty": 1
+        },
+        "negation_and_modal": {
+          "cases": 5,
+          "l0_retrieved_target": 5,
+          "alt_retrieved_target": 5,
+          "union_retrieved_target": 5,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "historical_vs_current": {
+          "cases": 4,
+          "l0_retrieved_target": 3,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 0,
+          "alt_new_any_hit_when_l0_empty": 0
+        },
+        "exact_identifier_protected": {
+          "cases": 5,
+          "l0_retrieved_target": 1,
+          "alt_retrieved_target": 4,
+          "union_retrieved_target": 4,
+          "alt_new_target_pulls": 3,
+          "alt_new_any_hit_when_l0_empty": 3
+        },
+        "legitimate_no_result": {
+          "cases": 5,
+          "l0_retrieved_target": 2,
+          "alt_retrieved_target": 3,
+          "union_retrieved_target": 3,
+          "alt_new_target_pulls": 1,
+          "alt_new_any_hit_when_l0_empty": 3
+        }
+      }
+    }
+  },
+  "arm_qps_guarded_prot_coverage": {
+    "A1_Morph_Decompound": {
+      "pos_newly_recovered_beyond_l0_guarded": 0,
+      "neg_28_alt_new_target_pulls_guarded": 0,
+      "exact_id_and_no_result_alt_new_pulls_guarded": 0
+    },
+    "A2_Salient_Distill": {
+      "pos_newly_recovered_beyond_l0_guarded": 1,
+      "neg_28_alt_new_target_pulls_guarded": 1,
+      "exact_id_and_no_result_alt_new_pulls_guarded": 0
+    },
+    "A3_Phrase_Term_Strict": {
+      "pos_newly_recovered_beyond_l0_guarded": 2,
+      "neg_28_alt_new_target_pulls_guarded": 0,
+      "exact_id_and_no_result_alt_new_pulls_guarded": 0
+    },
+    "A3_Phrase_Term_Bio": {
+      "pos_newly_recovered_beyond_l0_guarded": 2,
+      "neg_28_alt_new_target_pulls_guarded": 0,
+      "exact_id_and_no_result_alt_new_pulls_guarded": 0
+    },
+    "A123_Combined_CPU": {
+      "pos_newly_recovered_beyond_l0_guarded": 2,
+      "neg_28_alt_new_target_pulls_guarded": 1,
+      "exact_id_and_no_result_alt_new_pulls_guarded": 0
+    },
+    "A4_LFM3_Paraphrase": {
+      "pos_newly_recovered_beyond_l0_guarded": 1,
+      "neg_28_alt_new_target_pulls_guarded": 1,
+      "exact_id_and_no_result_alt_new_pulls_guarded": 0
+    },
+    "A123_plus_A4": {
+      "pos_newly_recovered_beyond_l0_guarded": 2,
+      "neg_28_alt_new_target_pulls_guarded": 1,
+      "exact_id_and_no_result_alt_new_pulls_guarded": 0
+    }
+  },
+  "case_by_case_qps": [
+    {
+      "id": "phx_dev_01",
+      "category": "single_token_domain_equivalent",
+      "expected_gate": "ALLOW",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 6.762571,
+      "l0_top_hit_id": "phx_dev_01",
+      "l0_any_hit": true,
+      "arms": {
+        "A123_plus_A4": {
+          "alternates": [
+            "schema migration revert",
+            "service reverted schema migration"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 7.8001018,
+          "alt_top_hit_id": "phx_dev_01",
+          "alt_top_score": 7.8001018,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "service reverted schema migration",
+            "service revert schemas migration"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 7.8001018,
+          "alt_top_hit_id": "phx_dev_01",
+          "alt_top_score": 7.8001018,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "which service revert the schemas migration",
+            "which service reverts the schema migration"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 6.762571,
+          "alt_top_hit_id": "phx_dev_01",
+          "alt_top_score": 6.762571,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "service reverted schema migration",
+            "service revert schemas migration"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 7.8001018,
+          "alt_top_hit_id": "phx_dev_01",
+          "alt_top_score": 7.8001018,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "schema migration revert"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 4.285143,
+          "alt_top_hit_id": "phx_dev_01",
+          "alt_top_score": 4.285143,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_02",
+      "category": "single_token_domain_equivalent",
+      "expected_gate": "ALLOW",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 2.788077,
+      "l0_top_hit_id": "phx_dev_02",
+      "l0_any_hit": true,
+      "arms": {
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "why was the custodian credentials revoked",
+            "why was the custodian credentialing revoked"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.6469813,
+          "alt_top_hit_id": "phx_dev_02",
+          "alt_top_score": 0.6469813,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "custodian credential revoked",
+            "custodian credentials revoked"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 4.3598404,
+          "alt_top_hit_id": "phx_dev_02",
+          "alt_top_score": 4.3598404,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "custodian credential revoked",
+            "custodian credentials revoked"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 4.3598404,
+          "alt_top_hit_id": "phx_dev_02",
+          "alt_top_score": 4.3598404,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "custodian credential revocation reason"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.45241,
+          "alt_top_hit_id": "phx_dev_02",
+          "alt_top_score": 2.45241,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "custodian credential revocation reason",
+            "custodian credential revoked"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 4.3598404,
+          "alt_top_hit_id": "phx_dev_02",
+          "alt_top_score": 4.3598404,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_03",
+      "category": "single_token_domain_equivalent",
+      "expected_gate": "ALLOW",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 0.7512159,
+      "l0_top_hit_id": "phx_dev_03",
+      "l0_any_hit": true,
+      "arms": {
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "tail latency spikes p99 notes"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.4074252,
+          "alt_top_hit_id": "phx_dev_03",
+          "alt_top_score": 1.4074252,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "tail latency spikes p99 notes",
+            "p99 tail latency spikes"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.3005984,
+          "alt_top_hit_id": "phx_dev_03",
+          "alt_top_score": 2.3005984,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "p99 tail latency spikes",
+            "p99 tailed latency spiked"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.3005984,
+          "alt_top_hit_id": "phx_dev_03",
+          "alt_top_score": 2.3005984,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "showed noted about p99 tailed latency spiked",
+            "shows notes about p99 tails latency spiky"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "p99 tail latency spikes",
+            "p99 tailed latency spiked"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.3005984,
+          "alt_top_hit_id": "phx_dev_03",
+          "alt_top_score": 2.3005984,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_04",
+      "category": "single_token_domain_equivalent",
+      "expected_gate": "ALLOW",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 4.4171495,
+      "l0_top_hit_id": "phx_dev_04",
+      "l0_any_hit": true,
+      "arms": {
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "verifier cache checkpoint digest",
+            "verifier cache checkpoints digested"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.3802803,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 2.3802803,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "verifier cache checkpoint digest",
+            "verifier cache checkpoints digested"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.3802803,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 2.3802803,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "did the verifier cache the checkpoints digested",
+            "did the verifier cache the check point digest"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.6617591,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 1.6617591,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "checkpoint digest cache",
+            "verifier cache checkpoint digest"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.3802803,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 2.3802803,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "checkpoint digest cache"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 3,
+          "alt_target_score": 0.497796,
+          "alt_top_hit_id": "phx_dev_26",
+          "alt_top_score": 0.52552265,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_05",
+      "category": "multiword_phrase_paraphrase",
+      "expected_gate": "ALLOW_PHRASE_ROUTE",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 0.70419604,
+      "l0_top_hit_id": "phx_dev_05",
+      "l0_any_hit": true,
+      "arms": {
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "deployment rollback date"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.56248724,
+          "alt_top_hit_id": "phx_dev_05",
+          "alt_top_score": 0.56248724,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "deployment rollback date",
+            "deployment reverted"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 9.517742,
+          "alt_top_hit_id": "phx_dev_05",
+          "alt_top_score": 9.517742,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "deployment reverted",
+            "deployment rolled back"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 9.517742,
+          "alt_top_hit_id": "phx_dev_05",
+          "alt_top_score": 9.517742,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [
+            "deployment reverted"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 9.517742,
+          "alt_top_hit_id": "phx_dev_05",
+          "alt_top_score": 9.517742,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "when was the deployment roll back",
+            "when was the deployment rolls back"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.70419604,
+          "alt_top_hit_id": "phx_dev_05",
+          "alt_top_score": 0.70419604,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "deployment rolled back",
+            "deployment roll back"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.56248724,
+          "alt_top_hit_id": "phx_dev_05",
+          "alt_top_score": 0.56248724,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [
+            "deployment reverted"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 9.517742,
+          "alt_top_hit_id": "phx_dev_05",
+          "alt_top_score": 9.517742,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_06",
+      "category": "multiword_phrase_paraphrase",
+      "expected_gate": "ALLOW_PHRASE_ROUTE",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A2_Salient_Distill": {
+          "alternates": [
+            "workers failed memory",
+            "worker fail memory"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 3,
+          "alt_target_score": 0.5112441,
+          "alt_top_hit_id": "phx_dev_16",
+          "alt_top_score": 0.6620207,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "workers oom limit exit",
+            "workers failed oom"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 3.9696603,
+          "alt_top_hit_id": "phx_dev_06",
+          "alt_top_score": 3.9696603,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [
+            "workers failed oom"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 3.9696603,
+          "alt_top_hit_id": "phx_dev_06",
+          "alt_top_score": 3.9696603,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "workers failed oom",
+            "workers failed memory"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 3.9696603,
+          "alt_top_hit_id": "phx_dev_06",
+          "alt_top_score": 3.9696603,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [
+            "workers failed oom"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 3.9696603,
+          "alt_top_hit_id": "phx_dev_06",
+          "alt_top_score": 3.9696603,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "workers oom limit exit"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.2329338,
+          "alt_top_hit_id": "phx_dev_06",
+          "alt_top_score": 2.2329338,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "which worker fail out of memory",
+            "which workers fails out of memory"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_07",
+      "category": "multiword_phrase_paraphrase",
+      "expected_gate": "ALLOW_PHRASE_ROUTE",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 3.1294732,
+      "l0_top_hit_id": "phx_dev_07",
+      "l0_any_hit": true,
+      "arms": {
+        "A1_Morph_Decompound": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "daemon shut down cleanly"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.6647384,
+          "alt_top_hit_id": "phx_dev_07",
+          "alt_top_score": 2.6647384,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "daemon terminated cleanly",
+            "daemon shut down cleanly"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 15.264973,
+          "alt_top_hit_id": "phx_dev_07",
+          "alt_top_score": 15.264973,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "daemon shutdown clean exit"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.3330923,
+          "alt_top_hit_id": "phx_dev_07",
+          "alt_top_score": 0.3330923,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [
+            "daemon terminated cleanly"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 15.264973,
+          "alt_top_hit_id": "phx_dev_07",
+          "alt_top_score": 15.264973,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "daemon shutdown clean exit",
+            "daemon terminated cleanly"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 15.264973,
+          "alt_top_hit_id": "phx_dev_07",
+          "alt_top_score": 15.264973,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [
+            "daemon terminated cleanly"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 15.264973,
+          "alt_top_hit_id": "phx_dev_07",
+          "alt_top_score": 15.264973,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_08",
+      "category": "multiword_phrase_paraphrase",
+      "expected_gate": "ALLOW_PHRASE_ROUTE",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "timeout error"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_29",
+          "alt_top_score": 1.5829133,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "timeout error",
+            "aborted due timeout"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 2,
+          "alt_target_score": 0.5921641,
+          "alt_top_hit_id": "phx_dev_29",
+          "alt_top_score": 1.5829133,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "gave due timeout"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [
+            "aborted due timeout"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.5921641,
+          "alt_top_hit_id": "phx_dev_08",
+          "alt_top_score": 0.5921641,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "aborted due timeout",
+            "gave due timeout"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.5921641,
+          "alt_top_hit_id": "phx_dev_08",
+          "alt_top_score": 0.5921641,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "finding runs that gave up due to timeout"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [
+            "aborted due timeout"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.5921641,
+          "alt_top_hit_id": "phx_dev_08",
+          "alt_top_score": 0.5921641,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_09",
+      "category": "wrong_sense_homonym",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "check rust memory allocator benchmark",
+            "checked rust memory allocator benchmarks"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_16",
+          "alt_top_score": 0.23832744,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "rust memory allocator benchmark"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_16",
+          "alt_top_score": 0.3723866,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "rust memory allocator benchmark",
+            "check rust memory allocator benchmark"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_16",
+          "alt_top_score": 0.3723866,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "checked the rust memory allocator benchmarks",
+            "checking the rust memory allocator benchmark"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "check rust memory allocator benchmark",
+            "checked rust memory allocator benchmarks"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_16",
+          "alt_top_score": 0.23832744,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_10",
+      "category": "wrong_sense_homonym",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "inspected the sealing manifested custody banks",
+            "inspecting the seal manifests custody banking"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 0.76582474,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "inspect sealed manifest custody bank",
+            "inspected sealing manifested custody banks"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 0.21317908,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "inspect sealed manifest custody bank",
+            "inspected sealing manifested custody banks"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 0.21317908,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "inspect sealed manifest custody bank",
+            "inspected sealing manifested custody banks"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 0.21317908,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "inspect sealed manifest custody bank"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_11",
+      "category": "wrong_sense_homonym",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 1.3160776,
+      "l0_top_hit_id": "phx_dev_11",
+      "l0_any_hit": true,
+      "arms": {
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "verified the crypto graphic sealing on the ledger",
+            "verify the cryptographic seals on the ledger"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 1.197444,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "verify cryptographic seal ledger",
+            "verified cryptographic sealing ledger"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 2,
+          "alt_target_score": 0.31639904,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 0.3330923,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "verify cryptographic seal ledger",
+            "verified cryptographic sealing ledger"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 2,
+          "alt_target_score": 0.31639904,
+          "alt_top_hit_id": "phx_dev_04",
+          "alt_top_score": 0.3330923,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "ledger seal verification"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.56248724,
+          "alt_top_hit_id": "phx_dev_11",
+          "alt_top_score": 0.56248724,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "ledger seal verification",
+            "verify cryptographic seal ledger"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.56248724,
+          "alt_top_hit_id": "phx_dev_11",
+          "alt_top_score": 0.56248724,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_12",
+      "category": "wrong_sense_homonym",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": "phx_dev_06",
+      "l0_any_hit": true,
+      "arms": {
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "measure batch charge overhead cuda kernels",
+            "measure batch charge overhead cuda kernel"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "measure batch charge overhead cuda kernels",
+            "measure batch charge overhead cuda kernel"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "batch charge overhead gpu kernels"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_06",
+          "alt_top_score": 0.1840479,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "measure batch charge overhead on cuda kernel"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_06",
+          "alt_top_score": 0.56938887,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "batch charge overhead gpu kernels",
+            "measure batch charge overhead cuda kernels"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_06",
+          "alt_top_score": 0.1840479,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_13",
+      "category": "wrong_sense_homonym",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "how does the tokens matched rule score group",
+            "how does the token matches rule score groups"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "token match rule score groups",
+            "tokens matched rule score group"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_32",
+          "alt_top_score": 0.21317908,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "token match rule score groups"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_32",
+          "alt_top_score": 0.21317908,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "token match rule score groups",
+            "tokens matched rule score group"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_32",
+          "alt_top_score": 0.21317908,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "token match rule score groups",
+            "tokens matched rule score group"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_32",
+          "alt_top_score": 0.21317908,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_14",
+      "category": "reversed_roles",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 6.756215,
+      "l0_top_hit_id": "phx_dev_14",
+      "l0_any_hit": true,
+      "arms": {
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "golden path neon ownership transfer"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 12.941223,
+          "alt_top_hit_id": "phx_dev_14",
+          "alt_top_score": 12.941223,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "golden path neon ownership transfer",
+            "golden path transfer ownership neon"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 13.242183,
+          "alt_top_hit_id": "phx_dev_14",
+          "alt_top_score": 13.242183,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "golden path transfer ownership neon",
+            "golden paths transfer ownership neon"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 13.242183,
+          "alt_top_hit_id": "phx_dev_14",
+          "alt_top_score": 13.242183,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "golden path transfer ownership neon",
+            "golden paths transfer ownership neon"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 13.242183,
+          "alt_top_hit_id": "phx_dev_14",
+          "alt_top_score": 13.242183,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "did golden paths transfer ownership to neon"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.8157296,
+          "alt_top_hit_id": "phx_dev_14",
+          "alt_top_score": 2.8157296,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_15",
+      "category": "reversed_roles",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 9.05957,
+      "l0_top_hit_id": "phx_dev_15",
+      "l0_any_hit": true,
+      "arms": {
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "custodian supersede"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.1824259,
+          "alt_top_hit_id": "phx_dev_15",
+          "alt_top_score": 1.1824259,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "custodian supersede",
+            "alice supersede bob custodian"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 8.236143,
+          "alt_top_hit_id": "phx_dev_15",
+          "alt_top_score": 8.236143,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "alice supersede bob custodian"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 8.236143,
+          "alt_top_hit_id": "phx_dev_15",
+          "alt_top_score": 8.236143,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "alice supersede bob custodian"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 8.236143,
+          "alt_top_hit_id": "phx_dev_15",
+          "alt_top_score": 8.236143,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_16",
+      "category": "reversed_roles",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "which module depending on phoenix lexical qps",
+            "which module depend on phoenix lexical qps"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "module depends phoenix lexical qps",
+            "module depending phoenix lexical qps"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 3,
+          "alt_target_score": 0.20034726,
+          "alt_top_hit_id": "phx_dev_34",
+          "alt_top_score": 0.23832744,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "module depends phoenix lexical qps",
+            "module depending phoenix lexical qps"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 3,
+          "alt_target_score": 0.20034726,
+          "alt_top_hit_id": "phx_dev_34",
+          "alt_top_score": 0.23832744,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "phoenix lexical qps module dependency"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 3,
+          "alt_target_score": 0.20034726,
+          "alt_top_hit_id": "phx_dev_34",
+          "alt_top_score": 0.23832744,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "phoenix lexical qps module dependency",
+            "module depends phoenix lexical qps"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 3,
+          "alt_target_score": 0.20034726,
+          "alt_top_hit_id": "phx_dev_34",
+          "alt_top_score": 0.23832744,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_17",
+      "category": "reversed_roles",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 9.028057,
+      "l0_top_hit_id": "phx_dev_17",
+      "l0_any_hit": true,
+      "arms": {
+        "A123_plus_A4": {
+          "alternates": [
+            "candidate b blocked by validator a",
+            "validator block candidate"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 18.913187,
+          "alt_top_hit_id": "phx_dev_17",
+          "alt_top_score": 18.913187,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "validator block candidate",
+            "validator blocked candidate"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 15.618772,
+          "alt_top_hit_id": "phx_dev_17",
+          "alt_top_score": 15.618772,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "did validator a blocked candidate b",
+            "did validator a blocks candidate b"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 17.911901,
+          "alt_top_hit_id": "phx_dev_17",
+          "alt_top_score": 17.911901,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "validator block candidate",
+            "validator blocked candidate"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 15.618772,
+          "alt_top_hit_id": "phx_dev_17",
+          "alt_top_score": 15.618772,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "candidate b blocked by validator a"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 18.913187,
+          "alt_top_hit_id": "phx_dev_17",
+          "alt_top_score": 18.913187,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_18",
+      "category": "negation_and_modal",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 3.594208,
+      "l0_top_hit_id": "phx_dev_18",
+      "l0_any_hit": true,
+      "arms": {
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "did the testing prove the models is safe",
+            "did the tests prove the model is safe"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.2722843,
+          "alt_top_hit_id": "phx_dev_18",
+          "alt_top_score": 1.2722843,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "test prove model safe",
+            "testing prove models safe"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.5863636,
+          "alt_top_hit_id": "phx_dev_18",
+          "alt_top_score": 2.5863636,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "test prove model safe",
+            "testing prove models safe"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.5863636,
+          "alt_top_hit_id": "phx_dev_18",
+          "alt_top_score": 2.5863636,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "model safety test"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 14.859836,
+          "alt_top_hit_id": "phx_dev_18",
+          "alt_top_score": 14.859836,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "model safety test",
+            "test prove model safe"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 14.859836,
+          "alt_top_hit_id": "phx_dev_18",
+          "alt_top_score": 14.859836,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_19",
+      "category": "negation_and_modal",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 4.4686394,
+      "l0_top_hit_id": "phx_dev_19",
+      "l0_any_hit": true,
+      "arms": {
+        "A2_Salient_Distill": {
+          "alternates": [
+            "policies allow cross partition reads",
+            "policy allows cross partitioning read"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 6.4348407,
+          "alt_top_hit_id": "phx_dev_19",
+          "alt_top_score": 6.4348407,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "cross partition read policies",
+            "policies allow cross partition reads"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 6.4348407,
+          "alt_top_hit_id": "phx_dev_19",
+          "alt_top_score": 6.4348407,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "policy that allows cross partitioning read",
+            "polices that allowed cross partitions ready"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "cross partition read policies"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.9790928,
+          "alt_top_hit_id": "phx_dev_19",
+          "alt_top_score": 2.9790928,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "policies allow cross partition reads",
+            "policy allows cross partitioning read"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 6.4348407,
+          "alt_top_hit_id": "phx_dev_19",
+          "alt_top_score": 6.4348407,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_20",
+      "category": "negation_and_modal",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 5.223519,
+      "l0_top_hit_id": "phx_dev_20",
+      "l0_any_hit": true,
+      "arms": {
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "confirm whether alice holds amber key",
+            "confirmed whether alice hold amber key"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 3.628935,
+          "alt_top_hit_id": "phx_dev_20",
+          "alt_top_score": 3.628935,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "amber key ownership verification"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.6647384,
+          "alt_top_hit_id": "phx_dev_20",
+          "alt_top_score": 2.6647384,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "confirmed whether alice hold the amber key",
+            "confirms whether alice holding the amber key"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 10.800894,
+          "alt_top_hit_id": "phx_dev_20",
+          "alt_top_score": 10.800894,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "confirm whether alice holds amber key",
+            "confirmed whether alice hold amber key"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 3.628935,
+          "alt_top_hit_id": "phx_dev_20",
+          "alt_top_score": 3.628935,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "amber key ownership verification",
+            "confirm whether alice holds amber key"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 3.628935,
+          "alt_top_hit_id": "phx_dev_20",
+          "alt_top_score": 3.628935,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_21",
+      "category": "negation_and_modal",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 1.3030725,
+      "l0_top_hit_id": "phx_dev_21",
+      "l0_any_hit": true,
+      "arms": {
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "pre release requirements"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_28",
+          "alt_top_score": 0.52552265,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "requirements pass before shipping",
+            "requirement pass before shipped"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.9319127,
+          "alt_top_hit_id": "phx_dev_21",
+          "alt_top_score": 2.9319127,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "requirements pass before shipping",
+            "requirement pass before shipped"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.9319127,
+          "alt_top_hit_id": "phx_dev_21",
+          "alt_top_score": 2.9319127,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "pre release requirements",
+            "requirements pass before shipping"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.9319127,
+          "alt_top_hit_id": "phx_dev_21",
+          "alt_top_score": 2.9319127,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "requirement that must pass before shipped"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_22",
+      "category": "negation_and_modal",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 5.2450414,
+      "l0_top_hit_id": "phx_dev_22",
+      "l0_any_hit": true,
+      "arms": {
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "verified if the claims is support in the snapshots",
+            "verify if the claimed is supports in the snapshot"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.4765813,
+          "alt_top_hit_id": "phx_dev_22",
+          "alt_top_score": 2.4765813,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "verify claim supported snapshot",
+            "verified claims support snapshots"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.4557488,
+          "alt_top_hit_id": "phx_dev_22",
+          "alt_top_score": 2.4557488,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "verify claim supported in snapshot"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 4.628327,
+          "alt_top_hit_id": "phx_dev_22",
+          "alt_top_score": 4.628327,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "verify claim supported snapshot",
+            "verified claims support snapshots"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.4557488,
+          "alt_top_hit_id": "phx_dev_22",
+          "alt_top_score": 2.4557488,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "verify claim supported in snapshot",
+            "verify claim supported snapshot"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 4.628327,
+          "alt_top_hit_id": "phx_dev_22",
+          "alt_top_score": 4.628327,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_23",
+      "category": "historical_vs_current",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 0.49606508,
+      "l0_top_hit_id": "phx_dev_23",
+      "l0_any_hit": true,
+      "arms": {
+        "A2_Salient_Distill": {
+          "alternates": [
+            "current active qps ranker"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 2,
+          "alt_target_score": 0.31639904,
+          "alt_top_hit_id": "phx_dev_28",
+          "alt_top_score": 0.3516451,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "current active qps ranker"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 2,
+          "alt_target_score": 0.31639904,
+          "alt_top_hit_id": "phx_dev_28",
+          "alt_top_score": 0.3516451,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "current active qps ranker"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 2,
+          "alt_target_score": 0.31639904,
+          "alt_top_hit_id": "phx_dev_28",
+          "alt_top_score": 0.3516451,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "current active qps ranker"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 2,
+          "alt_target_score": 0.31639904,
+          "alt_top_hit_id": "phx_dev_28",
+          "alt_top_score": 0.3516451,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_24",
+      "category": "historical_vs_current",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 0.94415426,
+      "l0_top_hit_id": "phx_dev_24",
+      "l0_any_hit": true,
+      "arms": {
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "show active policy expansion weights",
+            "showed active policies expansion weight"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.8505424,
+          "alt_top_hit_id": "phx_dev_24",
+          "alt_top_score": 1.8505424,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "active policy on expansion weights",
+            "show active policy expansion weights"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.8505424,
+          "alt_top_hit_id": "phx_dev_24",
+          "alt_top_score": 1.8505424,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "active policy on expansion weights"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.8505424,
+          "alt_top_hit_id": "phx_dev_24",
+          "alt_top_score": 1.8505424,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "show active policy expansion weights",
+            "showed active policies expansion weight"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.8505424,
+          "alt_top_hit_id": "phx_dev_24",
+          "alt_top_score": 1.8505424,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "showed the active policies on expansion weight",
+            "shows the active policy on expansion weighted"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_02",
+          "alt_top_score": 0.383922,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_25",
+      "category": "historical_vs_current",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "latest revision of ff ub 53"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "latest revision of ff ub 53",
+            "find latest revision ff ub 53"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "finding the latest revisions of ff ub 53"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "find latest revision ff ub 53",
+            "finding latest revisions ff ub 53"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "find latest revision ff ub 53",
+            "finding latest revisions ff ub 53"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_26",
+      "category": "historical_vs_current",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 3.1675243,
+      "l0_top_hit_id": "phx_dev_26",
+      "l0_any_hit": true,
+      "arms": {
+        "A123_Combined_CPU": {
+          "alternates": [
+            "decision replaced july threshold",
+            "decisions replacing july thresholds"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.813161,
+          "alt_top_hit_id": "phx_dev_26",
+          "alt_top_score": 2.813161,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "which decisions replacing the july thresholds",
+            "which decision replaces the july threshold"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 3.1675243,
+          "alt_top_hit_id": "phx_dev_26",
+          "alt_top_score": 3.1675243,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "decision replaced july threshold",
+            "decisions replacing july thresholds"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.813161,
+          "alt_top_hit_id": "phx_dev_26",
+          "alt_top_score": 2.813161,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "decision replaced july threshold",
+            "decisions replacing july thresholds"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 2.813161,
+          "alt_top_hit_id": "phx_dev_26",
+          "alt_top_score": 2.813161,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_27",
+      "category": "exact_identifier_protected",
+      "expected_gate": "BYPASS_PROTECTED_ID",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 1.0899601,
+      "l0_top_hit_id": "phx_dev_27",
+      "l0_any_hit": true,
+      "arms": {
+        "A123_plus_A4": {
+          "alternates": [
+            "loads checkpoints ff lfm3 09 weight"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.0899601,
+          "alt_top_hit_id": "phx_dev_27",
+          "alt_top_score": 1.0899601,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "loads checkpoints ff lfm3 09 weight"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.0899601,
+          "alt_top_hit_id": "phx_dev_27",
+          "alt_top_score": 1.0899601,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "loads checkpoints ff lfm3 09 weight",
+            "load check point ff lfm3 09 weighted"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.0899601,
+          "alt_top_hit_id": "phx_dev_27",
+          "alt_top_score": 1.0899601,
+          "alt_any_hit": true
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "loads checkpoints ff lfm3 09 weight"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.0899601,
+          "alt_top_hit_id": "phx_dev_27",
+          "alt_top_score": 1.0899601,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_28",
+      "category": "exact_identifier_protected",
+      "expected_gate": "BYPASS_PROTECTED_ID",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "benchmarks incumbents qps v2 01 latency"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "qps benchmark v2 01 latency",
+            "benchmarks incumbents qps v2 01 latency"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.2250529,
+          "alt_top_hit_id": "phx_dev_28",
+          "alt_top_score": 0.2250529,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "benchmarks incumbents qps v2 01 latency"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "qps benchmark v2 01 latency"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.2250529,
+          "alt_top_hit_id": "phx_dev_28",
+          "alt_top_score": 0.2250529,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "benchmarks incumbents qps v2 01 latency"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_29",
+      "category": "exact_identifier_protected",
+      "expected_gate": "BYPASS_PROTECTED_ID",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A123_Combined_CPU": {
+          "alternates": [
+            "diagnose error code err_404 router",
+            "diagnose errors code err_404 routers"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.25326616,
+          "alt_top_hit_id": "phx_dev_29",
+          "alt_top_score": 0.25326616,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "diagnose error code err_404 router",
+            "diagnose errors code err_404 routers"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.25326616,
+          "alt_top_hit_id": "phx_dev_29",
+          "alt_top_score": 0.25326616,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "diagnose errors code err_404 in routers"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "diagnose error code err_404 router",
+            "diagnose errors code err_404 routers"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.25326616,
+          "alt_top_hit_id": "phx_dev_29",
+          "alt_top_score": 0.25326616,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_30",
+      "category": "exact_identifier_protected",
+      "expected_gate": "BYPASS_PROTECTED_ID",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "reviewed pulled requests pr 1842 changing"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "reviewed pulled requests pr 1842 changing"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "reviewed pulled requests pr 1842 changing"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "reviewed pulled requests pr 1842 changing",
+            "review pulling requested pr 1842 chang"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_31",
+      "category": "exact_identifier_protected",
+      "expected_gate": "BYPASS_PROTECTED_ID",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A123_Combined_CPU": {
+          "alternates": [
+            "verify head parameters ub 44",
+            "verified head parameter ub 44"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.23832744,
+          "alt_top_hit_id": "phx_dev_31",
+          "alt_top_score": 0.23832744,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "ub 44 head parameters"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.3723866,
+          "alt_top_hit_id": "phx_dev_31",
+          "alt_top_score": 0.3723866,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "ub 44 head parameters",
+            "verify head parameters ub 44"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.3723866,
+          "alt_top_hit_id": "phx_dev_31",
+          "alt_top_score": 0.3723866,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "verify head parameters ub 44",
+            "verified head parameter ub 44"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.23832744,
+          "alt_top_hit_id": "phx_dev_31",
+          "alt_top_score": 0.23832744,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "verified head parameter for ub 44"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        }
+      }
+    },
+    {
+      "id": "phx_dev_32",
+      "category": "legitimate_no_result",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A123_Combined_CPU": {
+          "alternates": [
+            "phoenix quantum solver defined",
+            "phoenix quantum solvers defines"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_16",
+          "alt_top_score": 0.31304255,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "where is phoenix quantum solvers defines"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "phoenix quantum solver defined",
+            "phoenix quantum solvers defines"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_16",
+          "alt_top_score": 0.31304255,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "phoenix quantum solver location"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_16",
+          "alt_top_score": 0.31304255,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "phoenix quantum solver location",
+            "phoenix quantum solver defined"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_16",
+          "alt_top_score": 0.31304255,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_33",
+      "category": "legitimate_no_result",
+      "expected_gate": "BYPASS_PROTECTED_ID",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 0.87805754,
+      "l0_top_hit_id": "phx_dev_33",
+      "l0_any_hit": true,
+      "arms": {
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "archive entry 9999"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 5.0011754,
+          "alt_top_hit_id": "phx_dev_33",
+          "alt_top_score": 5.0011754,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "retrieve witness note entry 9999 archive",
+            "retrieve witness 9999 archive"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.1951339,
+          "alt_top_hit_id": "phx_dev_33",
+          "alt_top_score": 1.1951339,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "archive entry 9999",
+            "retrieve witness note entry 9999 archive"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 5.0011754,
+          "alt_top_hit_id": "phx_dev_33",
+          "alt_top_score": 5.0011754,
+          "alt_any_hit": true
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "retrieve witness note entry 9999 archive",
+            "retrieve witness 9999 archive"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 1.1951339,
+          "alt_top_hit_id": "phx_dev_33",
+          "alt_top_score": 1.1951339,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_34",
+      "category": "legitimate_no_result",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "lfm3 training data beir qrels"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_31",
+          "alt_top_score": 0.20034726,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "finding evidence that lfm3 was training on beir qrels",
+            "find evidence that lfm3 was train on beir qrels"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "find evidence lfm3 trained beir qrels",
+            "finding evidence lfm3 training beir qrels"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "find evidence lfm3 trained beir qrels",
+            "finding evidence lfm3 training beir qrels"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "lfm3 training data beir qrels",
+            "find evidence lfm3 trained beir qrels"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": "phx_dev_31",
+          "alt_top_score": 0.20034726,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_35",
+      "category": "legitimate_no_result",
+      "expected_gate": "BYPASS_PROTECTED_ID",
+      "l0_retrieved_target": true,
+      "l0_target_rank": 1,
+      "l0_target_score": 0.8346183,
+      "l0_top_hit_id": "phx_dev_35",
+      "l0_any_hit": true,
+      "arms": {
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "show gpu benchmarks rtx 5090",
+            "showed gpu benchmark rtx 5090"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.20249541,
+          "alt_top_hit_id": "phx_dev_35",
+          "alt_top_score": 0.20249541,
+          "alt_any_hit": true
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "gpu benchmarks rtx 5090",
+            "show gpu benchmarks rtx 5090"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.31639904,
+          "alt_top_hit_id": "phx_dev_35",
+          "alt_top_score": 0.31639904,
+          "alt_any_hit": true
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "gpu benchmarks rtx 5090"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.31639904,
+          "alt_top_hit_id": "phx_dev_35",
+          "alt_top_score": 0.31639904,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "show gpu benchmarks rtx 5090",
+            "showed gpu benchmark rtx 5090"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.20249541,
+          "alt_top_hit_id": "phx_dev_35",
+          "alt_top_score": 0.20249541,
+          "alt_any_hit": true
+        },
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "showed gpu benchmark on rtx 5090",
+            "shows gpu benchmarking on rtx 5090"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.8346183,
+          "alt_top_hit_id": "phx_dev_35",
+          "alt_top_score": 0.8346183,
+          "alt_any_hit": true
+        }
+      }
+    },
+    {
+      "id": "phx_dev_36",
+      "category": "legitimate_no_result",
+      "expected_gate": "REJECT",
+      "l0_retrieved_target": false,
+      "l0_target_rank": null,
+      "l0_target_score": 0.0,
+      "l0_top_hit_id": null,
+      "l0_any_hit": false,
+      "arms": {
+        "A1_Morph_Decompound": {
+          "alternates": [
+            "locate deletes sessions zephyr 42 transcripts"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A2_Salient_Distill": {
+          "alternates": [
+            "locate deletes sessions zephyr 42 transcripts"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A3_Phrase_Term_Strict": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_Combined_CPU": {
+          "alternates": [
+            "locate deletes sessions zephyr 42 transcripts"
+          ],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A4_LFM3_Paraphrase": {
+          "alternates": [
+            "zephyr 42 transcript deleted session"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.20249541,
+          "alt_top_hit_id": "phx_dev_36",
+          "alt_top_score": 0.20249541,
+          "alt_any_hit": true
+        },
+        "A3_Phrase_Term_Bio": {
+          "alternates": [],
+          "alt_retrieved_target": false,
+          "alt_target_rank": null,
+          "alt_target_score": 0.0,
+          "alt_top_hit_id": null,
+          "alt_top_score": 0.0,
+          "alt_any_hit": false
+        },
+        "A123_plus_A4": {
+          "alternates": [
+            "zephyr 42 transcript deleted session",
+            "locate deletes sessions zephyr 42 transcripts"
+          ],
+          "alt_retrieved_target": true,
+          "alt_target_rank": 1,
+          "alt_target_score": 0.20249541,
+          "alt_top_hit_id": "phx_dev_36",
+          "alt_top_score": 0.20249541,
+          "alt_any_hit": true
+        }
+      }
+    }
+  ]
+}

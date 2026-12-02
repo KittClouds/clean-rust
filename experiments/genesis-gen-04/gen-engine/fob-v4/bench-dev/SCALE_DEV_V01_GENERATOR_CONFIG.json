@@ -1,0 +1,17 @@
+{
+ "schema": "fob_v4.scale_dev_generator/v1",
+ "source": "fob-v4/fob0c_scale.rs",
+ "source_sha256": "b11a510307e01d3b45344d66100ed0e3597255515bb9eb0ffb51ffd872e21587",
+ "seed_policy": "fixed per run (see run JSON corpus.seed)",
+ "vocabulary_size": 50000,
+ "regimes": {
+  "mixed": "log-uniform over [1, V]",
+  "ubiquitous": "log-uniform over [1, 100]",
+  "moderate": "log-uniform over [100, 5000]",
+  "rare": "uniform over [5000, V]"
+ },
+ "bursts": "with probability burst_rate, one term repeated 4 times",
+ "identifiers": "with probability identifier_rate, one compound token c<d>-<n>",
+ "queries": "groups sampled from a random document's words (non-OOV by construction)",
+ "execution_limit": "groups > 32 are generated and preserved but not executed (cap-32 reference)"
+}

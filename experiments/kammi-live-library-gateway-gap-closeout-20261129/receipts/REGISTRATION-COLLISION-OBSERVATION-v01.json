@@ -1,0 +1,36 @@
+{
+  "schema": "kammi-live-library.registration-collision-observation/v1",
+  "observed_utc": "2026-11-29T19:25:48.6353981Z",
+  "status": "FAILED_READBACK_PRESERVED",
+  "attempted_run_key": "research:run:kammi-live-library:gateway-gap-recovery:20261129T192001Z",
+  "attempted_status": "succeeded",
+  "source": "live_kammi_v3",
+  "failure": "The registration client read-back found hash mismatches because artifact identities were derived from basename only; distinct lib.rs and Cargo.toml files collided.",
+  "mismatch_keys": [
+    "research:artifact:kammi-live-library:lib-rs:20261129T192001Z",
+    "research:artifact:kammi-live-library:cargo-toml:20261129T192001Z"
+  ],
+  "observed_colliding_records": [
+    {
+      "current_metadata_path": "program-infrastructure/kammi-live-library-v01/baseline/pre-live-library-sources/program-infrastructure/kammi-hybrid-runtime/src/lib.rs",
+      "key": "research:artifact:kammi-live-library:lib-rs:20261129T192001Z",
+      "evidence_sha256": "0ebd6d3870c4542d18200ffc5da84f76e16c5b34334d7773a49cb33a9f130eb6"
+    },
+    {
+      "current_metadata_path": "program-infrastructure/kammi-live-library-v01/baseline/pre-live-library-sources/program-infrastructure/kammi-link-v01/Cargo.toml",
+      "key": "research:artifact:kammi-live-library:cargo-toml:20261129T192001Z",
+      "evidence_sha256": "e77eff10c41d3dae66d6f4de3334b616d81e5c18bdabc7fbf9ef89e762c7f94a"
+    }
+  ],
+  "remote_node_writes_completed_before_readback": true,
+  "verified_completion_receipt_written": false,
+  "source_contents_transmitted": false,
+  "parsed_corpus_transmitted": false,
+  "repair": {
+    "artifact_key_identity": "basename plus SHA-256 of normalized relative path",
+    "attempt_identity": "millisecond UTC plus random suffix",
+    "duplicate_key_guard": "pre-write",
+    "receipt": "write-ahead status, updated on success or failure",
+    "original_attempt": "preserve and supersede after corrected registration"
+  }
+}

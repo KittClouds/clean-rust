@@ -1,0 +1,27 @@
+{
+  "identity": "SSA-CB-01-RESOURCE-BUDGET-RECONCILIATION-v01",
+  "status": "ARITHMETIC_CORRECTION_ONLY_NO_NEW_BENCHMARK",
+  "source_benchmark_sha256": "d147957aa917f751bd3cc19bd14de696e485b9b51db7242ed46da58853b32f98",
+  "source_benchmark_identity": "SSA-CB-01-LORA-TRAINING-ONLY-BENCH-v02",
+  "evaluation_or_prediction_files_read": false,
+  "discrepancy": {
+    "raw_v02_conservative_equivalent_updates": 4096,
+    "correct_total_fit_updates": 2048,
+    "error": "The v02 code multiplied by four fits and then by two a second time. The measured step times and GPU allocation remain unchanged; only the extrapolated update count and derived ceiling were double-counted."
+  },
+  "corrected_budget": {
+    "measured_p95_seconds_per_treatment_step": 0.106647,
+    "steps_per_fit": 512,
+    "treatment_fits": 2,
+    "matched_frozen_fits": 2,
+    "conservative_updates_at_treatment_p95_for_all_fits": 2048,
+    "projected_seconds": 218.4131,
+    "ceiling_formula": "min(2700s, ceil(1.5 * projected_seconds + 600s))",
+    "derived_total_wall_ceiling_seconds": 928,
+    "hard_total_wall_ceiling_seconds": 2700,
+    "peak_allocated_vram_mib_measured": 1090.28,
+    "peak_allocated_vram_gib_hard_cap": 4.0,
+    "peak_memory_gate_passes": true
+  },
+  "interpretation": "This conservative ceiling is a proposed D09 resource cap only. It does not authorize the experiment or claim that the fit dose is sufficient."
+}

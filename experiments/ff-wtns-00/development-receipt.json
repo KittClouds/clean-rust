@@ -1,0 +1,32 @@
+{
+  "schema": "wtns.development-receipt.v1",
+  "milestone": "deterministic direct-pair CLI and offline native FF09 smoke",
+  "build": {
+    "target_directory": "D:/cargo-targets/ff-wtns-00",
+    "profile": "release",
+    "locked_offline": true,
+    "executable_sha256": "0c83551f74f1437afe37f0024a433ba194ba365481501b526c326287f1e21399",
+    "tests_passed": 14,
+    "tests_failed": 0,
+    "clippy_warnings_as_errors_passed": true
+  },
+  "replay": [
+    {"request": "examples/cutover.json", "outcome": "SUPPORTED_CHANGE", "same_output_two_processes": true},
+    {"request": "examples/insufficient.json", "outcome": "INSUFFICIENT_EVIDENCE", "same_output_two_processes": true},
+    {"request": "examples/bank-v5-dev-probe.json", "outcome": "INSUFFICIENT_EVIDENCE", "same_output_two_processes": true, "uninterpreted_lines": 198}
+  ],
+  "cli_timing": {
+    "request": "examples/cutover.json",
+    "method": "PowerShell stopwatch around fresh process and stdout capture with warm file cache",
+    "runs": 50,
+    "p50_ms": 14.3011,
+    "p95_ms": 24.5746
+  },
+  "scope": {
+    "native_ff09_smoke": "assets.json",
+    "unadjudicated_real_source_families_probed": 1,
+    "independently_adjudicated_real_source_families_scored": 0,
+    "held_out_cases_opened": 0,
+    "qps_integration_runs": 0
+  }
+}

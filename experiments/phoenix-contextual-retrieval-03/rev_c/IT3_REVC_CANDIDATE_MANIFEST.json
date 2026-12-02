@@ -1,0 +1,60 @@
+{
+  "schema": "phoenix.contextual_retrieval_03.revc_candidate_manifest/v1",
+  "candidate_id": "It3_RevC_FastLazy_StrictRevC_T4IdfCov085",
+  "frozen_at_utc": "2026-11-23T09:09:22.204475+00:00",
+  "lineage": "phoenix-contextual-retrieval-03/rev_c",
+  "supersedes_for_qualification_proposal": "It3_FastLazy_StrictRevB_PortableCovOrMargin (preserved immutable)",
+  "partition_discipline": {
+    "development_used": true,
+    "validation_reopened": false,
+    "held_out_opened": false,
+    "phoenix_native_modified": false,
+    "frozen_t8_lineage_preserved_immutable": true
+  },
+  "components": {
+    "incumbent": "phoenix-lexical-qps V2.01 (unchanged)",
+    "generator": "A123_Combined_CPU (gen_a123_combined_rev_b)",
+    "guard_index": "FastDocGuardIndex (sorted TermId CSR exact+sub_terms, bio flags, streaming compound fallback)",
+    "guard_plan": "FastQueryGuardPlan + rev_c_safety (repaired digit-bearing 3-segment technical kebab compound protection)",
+    "merge_algorithm": "merge_m1_indexed_bounded_lazy (exact tie-group parity, k_lock=8, scale=0.50, output_k=100)",
+    "guard_mode": "RevBGuardMode::StrictRevB (with RevC compound extraction)",
+    "orig_cov_mode": "OrigCovMode::RewriteCredit",
+    "trigger_policy_name": "T4_Top1IdfCov_lt_0.85",
+    "trigger_policy": {
+      "Top1IdfCovLt": 0.85
+    },
+    "trigger_formula": "l0_len < 10 || top1_idf_cov < 0.85",
+    "trigger_invariance_scope": "Invariant to positive multiplicative BM25F score rescaling (s -> c*s); NOT claimed corpus-independent"
+  },
+  "verified_dev_summary": {
+    "total_beir_dev_queries": 10363,
+    "revc_fast_vs_naive_parity_10363_beir": true,
+    "revc_fast_vs_naive_parity_real_r1_r2": true,
+    "revc_20case_repair_suite_pass": "20/20",
+    "revc_20case_old_revb_failures": "12/20",
+    "beir_dev_intentional_revb_to_revc_diffs": 0,
+    "revc_t4_pooled_net_at_10": 233,
+    "revc_t4_pooled_qnp_at_10": 686,
+    "revc_t4_pooled_displaced_at_10": 12,
+    "revc_t4_pooled_net_at_100": 322,
+    "revc_t4_non_quora_net_at_10": 3,
+    "revc_t4_non_quora_net_at_100": 35,
+    "revb_t4_pooled_net_at_10": 233,
+    "frozen_t8_pooled_net_at_10": 236,
+    "frozen_t8_pooled_qnp_at_10": 701,
+    "frozen_t8_pooled_net_at_100": 361,
+    "it2_ref_raw30522_pooled_net_at_10": 240,
+    "it2_ref_raw30522_pooled_qnp_at_10": 846
+  },
+  "sha256_hashes": {
+    "revc_cargo_toml": "5386a1cf0db5b43ce8867bf5be73c9c3a21d3d81a43596bbc3755ac1f51cdff3",
+    "revc_lib_rs": "d98663f6c1e847ad82abca1965059873a9e69870c154759f0ae8cfb2fc79f158",
+    "revc_safety_rs": "f5b10780a458dbe36f35e6042ef582dbcbdab71502be9273da617f5a987e449e",
+    "revc_ablation_rs": "9a81bb1633b2837b0a40d460b91f4fddb4efcc2c907faa0ab933a1e0b60c9bdc",
+    "revc_ablation_json": "237b713b00b4c9fa2e3b2db5418325dab5d64a3f0b1941875a98d571427d18fc",
+    "frozen_t8_manifest_json": "3dcb84fe31d5965e75f566dc71e69cdae2c4d83a8217a1916ea70798b7139829",
+    "frozen_t8_lib_rs": "fd8ce38555d8c3064dd393ff901769703a739f033d73b00feb1bb43f19574e6d",
+    "frozen_it2_revb_manifest_json": "372564b51074dd0b7c493bea6bcebbb383a66021113e5314e104298b1c0d67b7",
+    "sealed_48case_it3_safety_suite_jsonl": "dfffac9818c8a2977afae6884714d897f65ba92c6e74baa231e3e3accc126677"
+  }
+}

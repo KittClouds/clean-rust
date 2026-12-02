@@ -1,0 +1,55 @@
+{
+  "schema": "phoenix.contextual_retrieval_03.candidate_manifest/v1",
+  "candidate_id": "It3_FastLazy_StrictRevB_PortableCovOrMargin",
+  "frozen_at_utc": "2026-11-23T08:15:29.707926+00:00",
+  "lineage": "phoenix-contextual-retrieval-03",
+  "partition_discipline": {
+    "development_used": true,
+    "validation_reopened": false,
+    "held_out_opened": false,
+    "it3_48case_safety_suite_status": "SEALED_AND_UNRUN_AT_FREEZE_TIME",
+    "it3_48case_safety_suite_sha256": "dfffac9818c8a2977afae6884714d897f65ba92c6e74baa231e3e3accc126677"
+  },
+  "components": {
+    "incumbent": "phoenix-lexical-qps V2.01 (unchanged)",
+    "reference_arm": "RevB_Strict_OrigCov_RewriteCredit (l0_top1 < 30.522)",
+    "generator": "A123_Combined_CPU (gen_a123_combined_rev_b)",
+    "guard_index": "FastDocGuardIndex (sorted TermId CSR exact+sub_terms, bio flags, streaming compound fallback)",
+    "merge_algorithm": "merge_m1_indexed_bounded_lazy (exact tie-group parity, k_lock=8, scale=0.50, output_k=100)",
+    "guard_mode": "RevBGuardMode::StrictRevB",
+    "orig_cov_mode": "OrigCovMode::RewriteCredit",
+    "trigger_policy_name": "T8_Comp_IdfCov0.85_Or_Ratio1.45",
+    "trigger_policy": {
+      "CompositeIdfCovOrMargin": {
+        "tau_cov": 0.85,
+        "tau_margin": 1.45
+      }
+    },
+    "trigger_formula": "l0_len < 10 || top1_idf_cov < 0.85 || top1_to_top10_ratio < 1.45"
+  },
+  "verified_dev_summary": {
+    "total_dev_queries": 10363,
+    "exact_bit_for_bit_parity_10363_beir": true,
+    "exact_bit_for_bit_parity_120_multipage_phoenix": true,
+    "selected_pooled_net_at_10": 236,
+    "selected_pooled_qnp_at_10": 701,
+    "selected_pooled_net_at_100": 361,
+    "selected_non_quora_net_at_10": 3,
+    "selected_non_quora_net_at_100": 56,
+    "ref_revb_pooled_net_at_10": 240,
+    "ref_revb_pooled_qnp_at_10": 846,
+    "ref_revb_pooled_net_at_100": 339,
+    "ref_revb_non_quora_net_at_10": 3,
+    "ref_revb_non_quora_net_at_100": 51
+  },
+  "sha256_hashes": {
+    "it3_cargo_toml": "53ddb53ba3067d46bd594e202a0abfedbd97ea6333957d891b8fb1e7bce2d2d5",
+    "it3_lib_rs": "fd8ce38555d8c3064dd393ff901769703a739f033d73b00feb1bb43f19574e6d",
+    "it3_dev_bench_rs": "539c62eeecb643c3e3468ac2e80272444d2320eba221a40d4749574e4e7ba784",
+    "it3_dev_bench_json": "eed9090383a056488e150646938ef1ea595d02745ad3d48daf73d8d70e1f3b77",
+    "it2_ref_qps_alt_eval_lib_rs": "e99b9dbb60df89ef3736f307c6713a77d2c9b540b81b27347f7de942d80f7653",
+    "it2_ref_rev_b_safety_rs": "a91974fc0d2db4c4417f43d8d63b1932163388312755ddddc93354addf7bcc4e",
+    "it2_ref_rev_b_manifest_json": "372564b51074dd0b7c493bea6bcebbb383a66021113e5314e104298b1c0d67b7",
+    "sealed_it3_safety_suite_jsonl": "dfffac9818c8a2977afae6884714d897f65ba92c6e74baa231e3e3accc126677"
+  }
+}

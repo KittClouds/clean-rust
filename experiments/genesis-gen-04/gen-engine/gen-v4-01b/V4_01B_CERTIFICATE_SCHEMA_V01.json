@@ -1,0 +1,52 @@
+{
+  "schema": "fob_v4_01b.certificate_schema/v1",
+  "status": "contract for a future V4-05 input; not a sufficiency judgement",
+  "source": "gen-engine-v4-01b/src/competitive.rs (CompetitiveCertificate) and direct_runtime.rs (competitive_scan)",
+  "scope_statement": "inventory-relative: exact scalar top-k of the frozen post-acquisition inventory supplied to this query; not corpus-wide",
+  "fields": {
+    "version": {"type": "string", "value": "fob_v4_01b.certificate/v1", "source": "engine"},
+    "bound_contract": {"type": "string", "value": "V4-01B-BC-02", "source": "engine"},
+    "scope": {"type": "string", "source": "engine"},
+    "comparator": {"type": "string", "value": "final_score descending by f64::total_cmp, ties by internal document index ascending", "source": "engine"},
+    "query_identity": {"type": "string", "source": "caller", "note": "supplied by the harness; the engine does not hash the query"},
+    "index_identity": {"type": "string", "source": "caller", "note": "supplied by the harness (corpus hash and build configuration)"},
+    "scoring_profile_identity": {"type": "string", "source": "caller", "note": "V3Config label and VariantConfig id"},
+    "frozen_inventory_identity": {"type": "string", "source": "caller", "note": "hash of the admitted inventory ids in pool order"},
+    "k_requested": {"type": "integer", "source": "engine"},
+    "k_returned": {"type": "integer", "source": "caller", "note": "length of the returned scalar prefix"},
+    "inventory_size": {"type": "integer", "source": "engine", "note": "admitted inventory after K_A"},
+    "evaluated": {"type": "integer", "source": "engine", "note": "structurally scored candidates (includes hard-filter exclusions evaluated before the stop)"},
+    "pruned": {"type": "integer", "source": "engine", "note": "candidates skipped by the envelope"},
+    "excluded": {"type": "integer", "source": "engine", "note": "candidates removed by the metadata hard filter during evaluation"},
+    "k_multiplier": {"type": "f64", "source": "engine", "note": "K of U_i = K * cs_i; recorded as bits"},
+    "kth_exact": {"type": "f64 or null", "source": "engine"},
+    "max_remaining_upper": {"type": "f64 or null", "source": "engine", "note": "envelope of the first pruned candidate (largest remaining)"},
+    "tie_boundary_evaluated": {"type": "integer", "source": "engine", "note": "evaluated candidates whose score equals the k-th exact score"},
+    "termination": {"type": "enum", "values": ["Exhaustive", "BoundExclusion", "InventoryBelowK", "FallbackUnsupported(reason)", "FallbackBoundViolation"], "source": "engine"},
+    "bound_violations": {"type": "integer", "source": "engine", "note": "structural scores above their envelope; any value > 0 voids certification"},
+    "exact_scalar_topk": {"type": "enum", "values": ["CERTIFIED_INVENTORY_RELATIVE", "NOT_CERTIFIED_FALLBACK_EXHAUSTIVE", "NOT_CERTIFIED_BOUND_VIOLATION"], "source": "engine"},
+    "unsupported_or_fallback_reason": {"type": "string or null", "source": "engine", "note": "the FallbackUnsupported reason string"},
+    "complete_witness_set_delivery": {"type": "boolean", "value": false, "note": "never certified by this contract"},
+    "factual_correctness": {"type": "boolean", "value": false, "note": "never certified by this contract"},
+    "epistemic_sufficiency": {"type": "boolean", "value": false, "note": "never certified by this contract"},
+    "identity_binding": {"type": "boolean", "value": false, "note": "never certified by this contract"}
+  },
+  "fallback_reasons": [
+    "ZeroRequestedK",
+    "NoV3Configuration",
+    "EntropyArmUnsupported",
+    "NonContinuousAdmissionUnsupported",
+    "NegativeOrNonFiniteCoherenceWeight",
+    "ProximityDecayUnsupported",
+    "StaleFactorOutsideUnitInterval",
+    "PassiveBonusUnsupported",
+    "NonFiniteSubnormalOrOutOfRangeKey",
+    "InventoryOrderViolation"
+  ],
+  "required_checks_before_use": [
+    "exact_scalar_topk == CERTIFIED_INVENTORY_RELATIVE",
+    "bound_violations == 0",
+    "termination is not a fallback",
+    "scope statement is carried with every use"
+  ]
+}

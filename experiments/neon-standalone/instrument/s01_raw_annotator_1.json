@@ -1,0 +1,236 @@
+{
+  "annotator_id": "annotator_1",
+  "subagent_conversation_id": "f046d436-296c-4eb1-9825-0f6e0ccde788",
+  "assigned_queries": [
+    "Q01", "Q02", "Q03", "Q04", "Q05", "Q06", "Q07", "Q08",
+    "Q09", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16",
+    "Q17", "Q18", "Q19", "Q20", "Q21", "Q22", "Q23", "Q24"
+  ],
+  "all_150_docs_reviewed_per_query": true,
+  "default_for_omitted_pairs": {
+    "grade": 0,
+    "tag": "unrelated"
+  },
+  "queries": [
+    {
+      "query_id": "Q01",
+      "notable_pairs": [
+        {"doc_id": "DOC-081", "grade": 3, "tag": "equivalence", "note": "Halting reverse-mode automatic differentiation along the residual adapter path prevents upstream weight drift without mutating backbone activations."},
+        {"doc_id": "DOC-083", "grade": 1, "tag": "support", "note": "Notes freezing every transformer layer at step zero under warm-start initialization, related to protecting pretrained weights."},
+        {"doc_id": "DOC-084", "grade": 1, "tag": "support", "note": "Specifies no optimizer steps or gradient weight adjustments inside the 150M encoder trunk during head fitting."},
+        {"doc_id": "DOC-109", "grade": 0, "tag": "scope_difference", "note": "Describes post-loss telemetry .item() scalar export and explicitly notes it differs from freezing gradient flow during forward construction."}
+      ]
+    },
+    {
+      "query_id": "Q02",
+      "notable_pairs": [
+        {"doc_id": "DOC-082", "grade": 3, "tag": "equivalence", "note": "Device high-bandwidth framebuffer capacity (GPU memory) reached full saturation during large-batch tensor materialization, forcing worker abort."}
+      ]
+    },
+    {
+      "query_id": "Q03",
+      "notable_pairs": [
+        {"doc_id": "DOC-083", "grade": 3, "tag": "equivalence", "note": "Directly specifies Experiment 5 warm-start initialization loading pre-trained linear readout projection while freezing every transformer layer at step zero."},
+        {"doc_id": "DOC-084", "grade": 1, "tag": "support", "note": "Related backbone parameter lock spec prohibiting optimizer steps or gradient adjustments inside the 150M encoder trunk."},
+        {"doc_id": "DOC-101", "grade": 0, "tag": "scope_difference", "note": "High-overlap distractor describing Experiment 4 (not Experiment 5) with random orthogonal init and unfrozen upper adapter projections."}
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "notable_pairs": [
+        {"doc_id": "DOC-027", "grade": 1, "tag": "support", "note": "Identifies the Stage 3 bounded-lazy two-pointer merge (merge_m1_indexed_bounded_lazy) and FastDocGuardIndex mechanism."},
+        {"doc_id": "DOC-074", "grade": 1, "tag": "scope_difference", "note": "Describes REDLINE Phase 3 bounded candidate-pool limit and block-max heap cap truncation in QPS V3."},
+        {"doc_id": "DOC-085", "grade": 3, "tag": "equivalence", "note": "Directly explains deferred verification skips scanning candidates whose upper-bound rescaled rank cannot mathematically enter the bounded top-k heap."},
+        {"doc_id": "DOC-121", "grade": 1, "tag": "support", "note": "Contextualizes Stage 3 FastQueryGuardPlan filtering immediately before bounded lazy M1 merge."}
+      ]
+    },
+    {
+      "query_id": "Q05",
+      "notable_pairs": [
+        {"doc_id": "DOC-001", "grade": 2, "tag": "support", "note": "Confirms VALIDATION and HELD_OUT remained unopened in Iteration 0."},
+        {"doc_id": "DOC-009", "grade": 2, "tag": "support", "note": "Confirms validation and held-out partitions remain closed for this line of work."},
+        {"doc_id": "DOC-011", "grade": 2, "tag": "support", "note": "Confirms VALIDATION, HELD_OUT, swords-v1.1_test*, and coinco_test remain completely unopened."},
+        {"doc_id": "DOC-012", "grade": 1, "tag": "support", "note": "Recommends keeping VALIDATION and HELD_OUT unopened for single-token synonym transport."},
+        {"doc_id": "DOC-016", "grade": 2, "tag": "support", "note": "Confirms VALIDATION and HELD_OUT partitions remain completely unopened in Iteration 2."},
+        {"doc_id": "DOC-021", "grade": 2, "tag": "support", "note": "Confirms VALIDATION and HELD_OUT remain completely unopened at Iteration 2 freeze."},
+        {"doc_id": "DOC-026", "grade": 2, "tag": "support", "note": "Confirms HELD_OUT was not opened in Iteration 3 (while VALIDATION was not reopened)."},
+        {"doc_id": "DOC-031", "grade": 2, "tag": "support", "note": "Confirms HELD_OUT was not opened in Iteration 3 claim boundary audit."},
+        {"doc_id": "DOC-066", "grade": 1, "tag": "support", "note": "Notes protected evaluation remains closed in FF-UB qualification record."},
+        {"doc_id": "DOC-087", "grade": 3, "tag": "equivalence", "note": "Directly identifies evaluation shard E7 as strictly unopened and unmeasured with zero empirical claims."},
+        {"doc_id": "DOC-088", "grade": 0, "tag": "modality_difference", "note": "Contrasting distractor: validation run R4 was executed to completion and refuted (failed rather than untested)."},
+        {"doc_id": "DOC-134", "grade": 0, "tag": "modality_difference", "note": "BEIR HELD_OUT shards 80..99 were executed once for single-shot confirmation before permanent closure, not strictly untouched."}
+      ]
+    },
+    {
+      "query_id": "Q06",
+      "notable_pairs": [
+        {"doc_id": "DOC-089", "grade": 3, "tag": "equivalence", "note": "Directly confirms parallel throughput increased under 8-thread pooling while tail response delay for cold requests stayed elevated due to OS page faults."}
+      ]
+    },
+    {
+      "query_id": "Q07",
+      "notable_pairs": [
+        {"doc_id": "DOC-090", "grade": 3, "tag": "equivalence", "note": "Directly answers no: returning verified byte neighborhoods around a matched slice never implies every relevant passage in the file was collected."}
+      ]
+    },
+    {
+      "query_id": "Q08",
+      "notable_pairs": [
+        {"doc_id": "DOC-067", "grade": 1, "tag": "scope_difference", "note": "Mentions the exact finite graph rule as a correctness ceiling in FF-UB-53 without explaining pointwise tensor visibility."},
+        {"doc_id": "DOC-096", "grade": 3, "tag": "equivalence", "note": "Directly explains downstream graph reachability is absent from the pointwise local input tensor, collapsing two world states to bit-identical feature vectors."}
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "notable_pairs": [
+        {"doc_id": "DOC-035", "grade": 0, "tag": "scope_difference", "note": "Mentions checkpoint-seal-v3 only as an edge case in rev_b_safety.rs compound-span parsing, unrelated to compaction OOM."},
+        {"doc_id": "DOC-097", "grade": 0, "tag": "scope_difference", "note": "High-overlap distractor: wrong module checkpoint-init-v3 and opposite outcome (zero OOM errors)."},
+        {"doc_id": "DOC-133", "grade": 0, "tag": "scope_difference", "note": "Mentions checkpoint_seal_v3 and checkpoint-init-v3 in RevC safety compound-ID tests, unrelated to compaction OOM."},
+        {"doc_id": "DOC-135", "grade": 3, "tag": "alias", "note": "Directly identifies worker routine checkpoint_seal_v3 (underscore alias of checkpoint-seal-v3) hitting unrecoverable memory pressure before shard flush completion."}
+      ]
+    },
+    {
+      "query_id": "Q10",
+      "notable_pairs": [
+        {"doc_id": "DOC-028", "grade": 0, "tag": "scope_difference", "note": "High-overlap distractor describing Iteration 3 T8_Comp_IdfCov0.85_Or_Ratio1.45 trigger (RevB), not the active primary RevC trigger T4."},
+        {"doc_id": "DOC-047", "grade": 3, "tag": "support", "note": "Gives the exact active frozen RevC T4 definition (l0_len < 10 || top1_idf_cov < 0.85), without top1_to_top10_ratio."},
+        {"doc_id": "DOC-098", "grade": 2, "tag": "support", "note": "Explains experimental trigger T8's top1_to_top10_ratio < 1.45 clause was later removed due to overfitting on three dev queries."},
+        {"doc_id": "DOC-140", "grade": 3, "tag": "contradiction", "note": "Directly specifies T4 evaluates (l0_len < 10) OR (top1_idf_cov < 0.85), explicitly omitting top1_to_top10_ratio completely."}
+      ]
+    },
+    {
+      "query_id": "Q11",
+      "notable_pairs": [
+        {"doc_id": "DOC-042", "grade": 3, "tag": "contradiction", "note": "Directly refutes the claim: inspection of gate_ab_shadow_eval.rs confirms 27W/13T/7L was NOT an independent semantic judgment."},
+        {"doc_id": "DOC-043", "grade": 2, "tag": "support", "note": "Details the pure substring/concept-group proxy failure modes (fiction/narrative false positives) underlying the invalid 27W/13T/7L score."},
+        {"doc_id": "DOC-044", "grade": 1, "tag": "support", "note": "Documents the preserved 47-card rank-diff packet and stripped blinded review sheet."},
+        {"doc_id": "DOC-045", "grade": 1, "tag": "support", "note": "Reports unblinded Gate B rank-diff prevalence by cutoff across 200 screened queries."},
+        {"doc_id": "DOC-094", "grade": 1, "tag": "support", "note": "Documents heuristic keyword-counting evaluators misclassifying narrative logs due to surface echoes."},
+        {"doc_id": "DOC-099", "grade": 3, "tag": "contradiction", "note": "Directly states automated substring scoring printed 27W/13T/7L before blinded semantic auditing invalidated it."},
+        {"doc_id": "DOC-108", "grade": 1, "tag": "support", "note": "States the cryptographic-hash pre-freeze blinding rule for independent semantic judgments."},
+        {"doc_id": "DOC-144", "grade": 0, "tag": "scope_difference", "note": "Reports Gate C organic blinded grading (0W/3T/2L at @10), a different gate from Gate B."}
+      ]
+    },
+    {
+      "query_id": "Q12",
+      "notable_pairs": [
+        {"doc_id": "DOC-083", "grade": 3, "tag": "contradiction", "note": "Directly refutes it: Experiment 5 used warm-start initialization for the linear readout projection while freezing every transformer layer at step zero."},
+        {"doc_id": "DOC-084", "grade": 2, "tag": "support", "note": "Confirms no optimizer steps or gradient adjustments are allowed inside the 150M encoder trunk during head fitting."},
+        {"doc_id": "DOC-101", "grade": 0, "tag": "scope_difference", "note": "High-overlap distractor describing Experiment 4 (wrong experiment) with random orthogonal init and unfrozen upper adapter projections."}
+      ]
+    },
+    {
+      "query_id": "Q13",
+      "notable_pairs": [
+        {"doc_id": "DOC-008", "grade": 2, "tag": "support", "note": "Establishes the Iteration 1 inline +3 net @10 ceiling across L4_lfm3_v3b and the 17-param CPU reference."},
+        {"doc_id": "DOC-012", "grade": 1, "tag": "support", "note": "Summarizes Iteration 1 empirical outcome and retirement of inline single-token neural transport."},
+        {"doc_id": "DOC-015", "grade": 1, "tag": "support", "note": "Reports Iteration 1 v1 arm net @10 metrics (+3 on L2_cheap_v1)."},
+        {"doc_id": "DOC-017", "grade": 2, "tag": "support", "note": "Explicitly contrasts Iteration 1's +3 net @10 ceiling with Iteration 2's decoupled bounded alternate-query path."},
+        {"doc_id": "DOC-018", "grade": 2, "tag": "support", "note": "Provides Iteration 2 decoupled CPU alternate gains (+69 net @10 zero-displacement, +242 net @10 at B <= 1,000)."},
+        {"doc_id": "DOC-019", "grade": 1, "tag": "support", "note": "Provides matched 2,479-query cohort decoupled CPU vs LFM3 alternate net @10 comparisons."},
+        {"doc_id": "DOC-025", "grade": 2, "tag": "support", "note": "Reports guarded Iteration 2 decoupled alternate net @10 gain (+242 -> +243)."},
+        {"doc_id": "DOC-028", "grade": 1, "tag": "support", "note": "Reports Iteration 3 Delta Hit@10 (+0.01920 vs +0.01882 for RevB-Strict) without raw net @10 hit counts."},
+        {"doc_id": "DOC-102", "grade": 2, "tag": "support", "note": "Documents the Iteration 1 inline QueryGroup (weight 0.50) mechanism hitting the +3 net ceiling."},
+        {"doc_id": "DOC-107", "grade": 1, "tag": "support", "note": "Notes Quora accounted for 98.71% of net @10 gains under RevC, masking zero improvement on ArguAna."},
+        {"doc_id": "DOC-147", "grade": 1, "tag": "support", "note": "Explains QpsBuilder coverage_exponent=2.0 dilution behind Iteration 1 inline top-10 displacements."}
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "notable_pairs": [
+        {"doc_id": "DOC-103", "grade": 0, "tag": "scope_difference", "note": "High-overlap distractor describing shard-worker-02 (wrong daemon ID) rather than shard-worker-01."},
+        {"doc_id": "DOC-136", "grade": 3, "tag": "alias", "note": "Directly answers via underscore alias shard_worker_01: flushed pending WAL segments and exited with status code zero following queue quiescence."}
+      ]
+    },
+    {
+      "query_id": "Q15",
+      "notable_pairs": [
+        {"doc_id": "DOC-111", "grade": 3, "tag": "support", "note": "Directly specifies LexicalRecallIndex invokes PhoenixQpsRevCAdapter inside the worker thread after building row snapshots."},
+        {"doc_id": "DOC-112", "grade": 0, "tag": "role_reversal", "note": "Inverted architecture claim incorrectly placing PhoenixQpsRevCAdapter as orchestrator constructing DualFaceIngestionCoordinator."}
+      ]
+    },
+    {
+      "query_id": "Q16",
+      "notable_pairs": [
+        {"doc_id": "DOC-009", "grade": 2, "tag": "support", "note": "Establishes Frizz owns WITNESS post-retrieval evidence verification."},
+        {"doc_id": "DOC-010", "grade": 2, "tag": "support", "note": "Establishes Neon owns QPS source discovery."},
+        {"doc_id": "DOC-016", "grade": 1, "tag": "support", "note": "Notes Neon QPS source discovery leaves Frizz's WITNESS post-retrieval layer downstream and untouched."},
+        {"doc_id": "DOC-113", "grade": 3, "tag": "equivalence", "note": "Directly states downstream grounding verifier Frizz consumes retrieved candidate packets emitted upstream by Neon's discovery channels."},
+        {"doc_id": "DOC-114", "grade": 0, "tag": "role_reversal", "note": "Inverted dependency direction claiming Neon's discovery depends on Frizz grounding verdicts prior to search."}
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "notable_pairs": [
+        {"doc_id": "DOC-095", "grade": 1, "tag": "support", "note": "Related background on rotating active, passive, and containment phrasing to decode edge orientation cleanly."},
+        {"doc_id": "DOC-115", "grade": 3, "tag": "equivalence", "note": "Directly states Node Alpha is strictly contained immediately inside Node Beta, forming outgoing traversal step Alpha -> Beta."},
+        {"doc_id": "DOC-116", "grade": 0, "tag": "role_reversal", "note": "Reversed containment premise (Alpha contains Beta) reversing the traversal edge to Beta -> Alpha."}
+      ]
+    },
+    {
+      "query_id": "Q18",
+      "notable_pairs": [
+        {"doc_id": "DOC-024", "grade": 1, "tag": "scope_difference", "note": "Shows the earlier Iteration 2 trigger gating alternate-query generation."},
+        {"doc_id": "DOC-047", "grade": 1, "tag": "support", "note": "Specifies the active T4 trigger condition without explicitly stating A123 control-flow ordering."},
+        {"doc_id": "DOC-117", "grade": 3, "tag": "equivalence", "note": "Directly specifies Trigger T4 inspects L0 length and top1 IDF coverage first, gating whether A123 alternate-query generation executes."},
+        {"doc_id": "DOC-118", "grade": 0, "tag": "role_reversal", "note": "Inverted control flow claiming A123 runs first on every posting to compute whether Trigger T4 should fire."},
+        {"doc_id": "DOC-121", "grade": 1, "tag": "support", "note": "Shows A123 alternate hits occurring downstream of QpsIndex retrieval before M1 merge."},
+        {"doc_id": "DOC-140", "grade": 1, "tag": "support", "note": "Specifies T4 threshold rule (l0_len < 10) OR (top1_idf_cov < 0.85)."}
+      ]
+    },
+    {
+      "query_id": "Q19",
+      "notable_pairs": [
+        {"doc_id": "DOC-040", "grade": 1, "tag": "scope_difference", "note": "Chunker provenance audit confirming lossless byte slices and source_sha256 preservation on chunks."},
+        {"doc_id": "DOC-119", "grade": 3, "tag": "support", "note": "Directly specifies context expander recomputes BLAKE3 over disk-extracted UTF-8 bytes and checks equality against authoritative ContextItem.content_hash."},
+        {"doc_id": "DOC-120", "grade": 0, "tag": "role_reversal", "note": "Inverted provenance direction claiming ContextItem.content_hash dynamically overwrites stale disk checksums."},
+        {"doc_id": "DOC-125", "grade": 1, "tag": "support", "note": "Related verification rule requiring source expansion to fail closed when actual file SHA-256 diverges from expected manifest SHA-256."},
+        {"doc_id": "DOC-143", "grade": 1, "tag": "support", "note": "Reports zero provenance failures over 9,695 checks in shadow replay."}
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "notable_pairs": [
+        {"doc_id": "DOC-027", "grade": 1, "tag": "support", "note": "Confirms Stage 3 guard index and bounded-lazy two-pointer M1 merge architecture."},
+        {"doc_id": "DOC-029", "grade": 1, "tag": "scope_difference", "note": "Reports FastQueryGuardPlan safety parity (48/48) without specifying pipeline order relative to M1 merge."},
+        {"doc_id": "DOC-121", "grade": 3, "tag": "support", "note": "Directly specifies Stage 3 FastQueryGuardPlan filters already-scored A123 alternate hits after QpsIndex retrieval and before bounded lazy M1 merge."},
+        {"doc_id": "DOC-122", "grade": 0, "tag": "role_reversal", "note": "Inverted pipeline order claiming bounded lazy M1 merge assigns rank-1..8 locks first and then generates A123 rewrites."}
+      ]
+    },
+    {
+      "query_id": "Q21",
+      "notable_pairs": [
+        {"doc_id": "DOC-123", "grade": 0, "tag": "contradiction", "note": "Opposite-polarity distractor stating what SG-10 permits (offline standalone benchmarks) rather than what it strictly prohibits."},
+        {"doc_id": "DOC-124", "grade": 3, "tag": "support", "note": "Directly lists what security gate SG-10 strictly prohibits under all conditions: held-out partition readers and unapproved neural training jobs."}
+      ]
+    },
+    {
+      "query_id": "Q22",
+      "notable_pairs": [
+        {"doc_id": "DOC-119", "grade": 1, "tag": "scope_difference", "note": "Related context-expansion provenance check using BLAKE3 against ContextItem.content_hash."},
+        {"doc_id": "DOC-125", "grade": 3, "tag": "support", "note": "Directly states verified source expansion must fail closed with SourceHashMismatch whenever actual file SHA-256 diverges from expected manifest SHA-256."},
+        {"doc_id": "DOC-126", "grade": 0, "tag": "modality_difference", "note": "Incompatible modality/scope distractor: an unverified diagnostic script may optionally log missing files as warnings if strict verification is disabled."}
+      ]
+    },
+    {
+      "query_id": "Q23",
+      "notable_pairs": [
+        {"doc_id": "DOC-049", "grade": 1, "tag": "support", "note": "Documents live DualFaceIngestionCoordinator ShadowOutOfBand configuration with shadow_queue_capacity: 8."},
+        {"doc_id": "DOC-127", "grade": 3, "tag": "support", "note": "Directly confirms ShadowOutOfBand catches worker panics and sheds queue overflow (>8) so it never alters or delays authoritative ContextPacket items."},
+        {"doc_id": "DOC-128", "grade": 0, "tag": "scope_difference", "note": "Contrasting distractor describing live opt-in user activation (not ShadowOutOfBand), where RevC alters ContextItem ranks beyond top-8."},
+        {"doc_id": "DOC-143", "grade": 2, "tag": "support", "note": "Provides post-merge 10% ShadowOutOfBand replay proof (1,500 queries, cap=8, 0 authority mismatches)."}
+      ]
+    },
+    {
+      "query_id": "Q24",
+      "notable_pairs": [
+        {"doc_id": "DOC-066", "grade": 0, "tag": "contradiction", "note": "Opposite-outcome distractor: FF-UB-48 preserved the historical execution panel rather than failing nonregression."},
+        {"doc_id": "DOC-067", "grade": 3, "tag": "support", "note": "Directly identifies FF-UB-53 neutral-Goal interface as improving its fresh panel while failing historical preservation."},
+        {"doc_id": "DOC-068", "grade": 1, "tag": "support", "note": "Classifies FF-UB-53 N as an experimental inference interface not promoted as an unconditional replacement."},
+        {"doc_id": "DOC-070", "grade": 0, "tag": "contradiction", "note": "Opposite-outcome distractor: FF-UB-48 preserved all 4,320 historical executions (made 3 later STOP errors, did not fail historical nonregression)."},
+        {"doc_id": "DOC-130", "grade": 3, "tag": "support", "note": "Directly identifies FF-UB-53: reached 57/60 mixed-surface families yet failed historical nonregression with 166/4,320 errors."},
+        {"doc_id": "DOC-131", "grade": 0, "tag": "contradiction", "note": "Opposite-outcome distractor: FF-UB-48 preserved 4,320/4,320 historical test episodes while scoring 60/60 mixed pairs."}
+      ]
+    }
+  ]
+}

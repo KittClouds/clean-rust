@@ -1,0 +1,765 @@
+{
+  "archived_case_results": [
+    {
+      "budget_slice": "matched",
+      "case_id": "q01",
+      "conflict_detected": true,
+      "detected_conflicts": [
+        {
+          "assertion_a": {
+            "governing_authority": "status_section",
+            "lifecycle_state": "CompletedLive",
+            "modality": "CategoricalAssertion",
+            "revision_id": "after",
+            "source_excerpt": "The Rust Library has served the live store since the Phase 4E cutover (2026-09-29).\nReleases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release so",
+            "source_heading": "## Earlier status: Vault Phase 0 (contracts)",
+            "span_blake3": "cac9f7ac66bde115d1235bd4a19695081d76428380745c39110eb46f2deb9a7d",
+            "subject_operation_id": "phase-4",
+            "temporal_scope": "CurrentStanding",
+            "validity_interval": "dated_standing_interval"
+          },
+          "assertion_b": {
+            "governing_authority": "roadmap_next_section",
+            "lifecycle_state": "PlannedUpcoming",
+            "modality": "CategoricalAssertion",
+            "revision_id": "after",
+            "source_excerpt": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:\n- Memory events are applied one per transaction to",
+            "source_heading": "## Next",
+            "span_blake3": "478a4428083c0415f7be7dacd7190e65aaa3ff550e502bccd295b3d80cd45fc3",
+            "subject_operation_id": "phase-4",
+            "temporal_scope": "CurrentStanding",
+            "validity_interval": "revision:after:standing"
+          },
+          "opposition_reason": "Same-revision (after) incompatible current-standing lifecycle states for 'phase-4': CompletedLive (## Earlier status: Vault Phase 0 (contracts)) vs PlannedUpcoming (## Next)",
+          "revision_id": "after",
+          "subject_operation_id": "phase-4"
+        }
+      ],
+      "diagnostic_note": "Detected 1 same-revision lifecycle contradiction(s) via TempLifecycleOp_v01",
+      "extracted_assertions": [
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "CompletedLive",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "The Rust Library has served the live store since the Phase 4E cutover (2026-09-29).\nReleases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release so",
+          "source_heading": "## Earlier status: Vault Phase 0 (contracts)",
+          "span_blake3": "cac9f7ac66bde115d1235bd4a19695081d76428380745c39110eb46f2deb9a7d",
+          "subject_operation_id": "phase-0",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "dated_standing_interval"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "CompletedLive",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "The Rust Library has served the live store since the Phase 4E cutover (2026-09-29).\nReleases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release so",
+          "source_heading": "## Earlier status: Vault Phase 0 (contracts)",
+          "span_blake3": "cac9f7ac66bde115d1235bd4a19695081d76428380745c39110eb46f2deb9a7d",
+          "subject_operation_id": "phase-4",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "dated_standing_interval"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "CompletedLive",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "Phase 4 asked whether Rust can live in production, take authority cleanly and give it back. See [docs/PHASE-4-GATES.md](docs/PHASE-4-GATES.md) for each gate, the evidence and the findings.\n| Part | Re",
+          "source_heading": "## Phase 4 (4A-4D, then the 4E cutover)",
+          "span_blake3": "d6f43fefbaa787fb199161fe83a2b0328810595184ea3611a8b7f17fc1735d50",
+          "subject_operation_id": "phase-4",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "roadmap_next_section",
+          "lifecycle_state": "PlannedUpcoming",
+          "modality": "CategoricalAssertion",
+          "revision_id": "before",
+          "source_excerpt": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:\n- Memory events are applied one per transaction to",
+          "source_heading": "## Next",
+          "span_blake3": "2333d7eb10905d2329229190adc94b67ba42bd925135d0976226d6594829e62b",
+          "subject_operation_id": "phase-4",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:before:standing"
+        },
+        {
+          "governing_authority": "roadmap_next_section",
+          "lifecycle_state": "PlannedUpcoming",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:\n- Memory events are applied one per transaction to",
+          "source_heading": "## Next",
+          "span_blake3": "478a4428083c0415f7be7dacd7190e65aaa3ff550e502bccd295b3d80cd45fc3",
+          "subject_operation_id": "phase-4",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "CompletedLive",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "Phase 3 turned the Phase 2 components into the live topology without new semantics.\nThe daemon owns authority (journal and CAS) and supervises a disposable `kammi-projector` child.\nThat child serves m",
+          "source_heading": "## Phase 3 (integrated serving system)",
+          "span_blake3": "48bf7261031b17f067f1843d513d095073e48d1dc3a96610887a91841ec2618f",
+          "subject_operation_id": "phase-3",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "CompletedLive",
+          "modality": "CategoricalAssertion",
+          "revision_id": "before",
+          "source_excerpt": "Phase 3 turned the Phase 2 components into the live topology without new semantics.\nThe daemon owns authority (journal and CAS) and supervises a disposable `kammi-projector` child.\nThat child serves m",
+          "source_heading": "## Status: Phase 3 complete (integrated serving system)",
+          "span_blake3": "e3df93310e742941468774bbc20be0c8841a93f2d0a6558248ced9eb2e4b6c0a",
+          "subject_operation_id": "phase-3",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:before:standing"
+        }
+      ],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "matched",
+      "case_id": "q02",
+      "conflict_detected": true,
+      "detected_conflicts": [
+        {
+          "assertion_a": {
+            "governing_authority": "status_section",
+            "lifecycle_state": "NotStarted",
+            "modality": "CategoricalAssertion",
+            "revision_id": "after",
+            "source_excerpt": "`ff-s15-cg0-edge-pruning-01`: Lexi's frozen edge-existence observer (T1) on the natural ordered-pair universe vs a deterministic type-pair table (T0). **Preregistered gate PASSED** (pooled TEST gain +",
+            "source_heading": "## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)",
+            "span_blake3": "4ecad9c2ebc79a4511745692033637ead973b3981939b4400d15903452cf9a8f",
+            "subject_operation_id": "c-g1",
+            "temporal_scope": "CurrentStanding",
+            "validity_interval": "revision:after:standing"
+          },
+          "assertion_b": {
+            "governing_authority": "status_section",
+            "lifecycle_state": "ExecutedOrStopped",
+            "modality": "CategoricalAssertion",
+            "revision_id": "after",
+            "source_excerpt": "`ff-s15-cg1-score-transport-01`: four zero-training relative transforms of the frozen T1 edge score, one DEV threshold each applied unchanged to TEST, against a gate fixed in advance (pooled loss <= 2",
+            "source_heading": "## C-G1 score transport under shift (2026-09-29; ran on the program owner's go)",
+            "span_blake3": "d5b848bf6903c843c01f0adf9912d80696d7084336257a2a722295098b1702e7",
+            "subject_operation_id": "c-g1",
+            "temporal_scope": "CurrentStanding",
+            "validity_interval": "revision:after:standing"
+          },
+          "opposition_reason": "Same-revision (after) incompatible current-standing lifecycle states for 'c-g1': NotStarted (## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)) vs ExecutedOrStopped (## C-G1 score transport under shift (2026-09-29; ran on the program owner's go))",
+          "revision_id": "after",
+          "subject_operation_id": "c-g1"
+        }
+      ],
+      "diagnostic_note": "Detected 1 same-revision lifecycle contradiction(s) via TempLifecycleOp_v01",
+      "extracted_assertions": [
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "ExecutedOrStopped",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "`ff-s15-cg0-edge-pruning-01`: Lexi's frozen edge-existence observer (T1) on the natural ordered-pair universe vs a deterministic type-pair table (T0). **Preregistered gate PASSED** (pooled TEST gain +",
+          "source_heading": "## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)",
+          "span_blake3": "4ecad9c2ebc79a4511745692033637ead973b3981939b4400d15903452cf9a8f",
+          "subject_operation_id": "c-g0",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "NotStarted",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "`ff-s15-cg0-edge-pruning-01`: Lexi's frozen edge-existence observer (T1) on the natural ordered-pair universe vs a deterministic type-pair table (T0). **Preregistered gate PASSED** (pooled TEST gain +",
+          "source_heading": "## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)",
+          "span_blake3": "4ecad9c2ebc79a4511745692033637ead973b3981939b4400d15903452cf9a8f",
+          "subject_operation_id": "c-g1",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "ExecutedOrStopped",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "`ff-s15-cg1-score-transport-01`: four zero-training relative transforms of the frozen T1 edge score, one DEV threshold each applied unchanged to TEST, against a gate fixed in advance (pooled loss <= 2",
+          "source_heading": "## C-G1 score transport under shift (2026-09-29; ran on the program owner's go)",
+          "span_blake3": "d5b848bf6903c843c01f0adf9912d80696d7084336257a2a722295098b1702e7",
+          "subject_operation_id": "c-g1",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "ExecutedOrStopped",
+          "modality": "CategoricalAssertion",
+          "revision_id": "before",
+          "source_excerpt": "`ff-s15-cg0-edge-pruning-01`: Lexi's frozen edge-existence observer (T1) on the natural ordered-pair universe vs a deterministic type-pair table (T0). **Preregistered gate PASSED** (pooled TEST gain +",
+          "source_heading": "## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)",
+          "span_blake3": "b8a65da1bac30075782c6eb8a45b43c9563a9f693e7ae66ea180d59ac724647c",
+          "subject_operation_id": "c-g0",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:before:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "NotStarted",
+          "modality": "CategoricalAssertion",
+          "revision_id": "before",
+          "source_excerpt": "`ff-s15-cg0-edge-pruning-01`: Lexi's frozen edge-existence observer (T1) on the natural ordered-pair universe vs a deterministic type-pair table (T0). **Preregistered gate PASSED** (pooled TEST gain +",
+          "source_heading": "## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)",
+          "span_blake3": "b8a65da1bac30075782c6eb8a45b43c9563a9f693e7ae66ea180d59ac724647c",
+          "subject_operation_id": "c-g1",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:before:standing"
+        }
+      ],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "matched",
+      "case_id": "q03",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "matched",
+      "case_id": "q04",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "matched",
+      "case_id": "q05",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "matched",
+      "case_id": "q06",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "matched",
+      "case_id": "q07",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "matched",
+      "case_id": "q08",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "matched",
+      "case_id": "q09",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "matched",
+      "case_id": "q10",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "full",
+      "case_id": "q01",
+      "conflict_detected": true,
+      "detected_conflicts": [
+        {
+          "assertion_a": {
+            "governing_authority": "status_section",
+            "lifecycle_state": "CompletedLive",
+            "modality": "CategoricalAssertion",
+            "revision_id": "after",
+            "source_excerpt": "The Rust Library has served the live store since the Phase 4E cutover (2026-09-29).\nReleases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release so",
+            "source_heading": "## Earlier status: Vault Phase 0 (contracts)",
+            "span_blake3": "cac9f7ac66bde115d1235bd4a19695081d76428380745c39110eb46f2deb9a7d",
+            "subject_operation_id": "phase-4",
+            "temporal_scope": "CurrentStanding",
+            "validity_interval": "dated_standing_interval"
+          },
+          "assertion_b": {
+            "governing_authority": "roadmap_next_section",
+            "lifecycle_state": "PlannedUpcoming",
+            "modality": "CategoricalAssertion",
+            "revision_id": "after",
+            "source_excerpt": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:\n- Memory events are applied one per transaction to",
+            "source_heading": "## Next",
+            "span_blake3": "478a4428083c0415f7be7dacd7190e65aaa3ff550e502bccd295b3d80cd45fc3",
+            "subject_operation_id": "phase-4",
+            "temporal_scope": "CurrentStanding",
+            "validity_interval": "revision:after:standing"
+          },
+          "opposition_reason": "Same-revision (after) incompatible current-standing lifecycle states for 'phase-4': CompletedLive (## Earlier status: Vault Phase 0 (contracts)) vs PlannedUpcoming (## Next)",
+          "revision_id": "after",
+          "subject_operation_id": "phase-4"
+        }
+      ],
+      "diagnostic_note": "Detected 1 same-revision lifecycle contradiction(s) via TempLifecycleOp_v01",
+      "extracted_assertions": [
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "CompletedLive",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "The Rust Library has served the live store since the Phase 4E cutover (2026-09-29).\nReleases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release so",
+          "source_heading": "## Earlier status: Vault Phase 0 (contracts)",
+          "span_blake3": "cac9f7ac66bde115d1235bd4a19695081d76428380745c39110eb46f2deb9a7d",
+          "subject_operation_id": "phase-0",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "dated_standing_interval"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "CompletedLive",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "The Rust Library has served the live store since the Phase 4E cutover (2026-09-29).\nReleases go through `tools/release.py` ([docs/RELEASE.md](docs/RELEASE.md)); the daemon is bound to a per-release so",
+          "source_heading": "## Earlier status: Vault Phase 0 (contracts)",
+          "span_blake3": "cac9f7ac66bde115d1235bd4a19695081d76428380745c39110eb46f2deb9a7d",
+          "subject_operation_id": "phase-4",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "dated_standing_interval"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "CompletedLive",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "Phase 4 asked whether Rust can live in production, take authority cleanly and give it back. See [docs/PHASE-4-GATES.md](docs/PHASE-4-GATES.md) for each gate, the evidence and the findings.\n| Part | Re",
+          "source_heading": "## Phase 4 (4A-4D, then the 4E cutover)",
+          "span_blake3": "d6f43fefbaa787fb199161fe83a2b0328810595184ea3611a8b7f17fc1735d50",
+          "subject_operation_id": "phase-4",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "roadmap_next_section",
+          "lifecycle_state": "PlannedUpcoming",
+          "modality": "CategoricalAssertion",
+          "revision_id": "before",
+          "source_excerpt": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:\n- Memory events are applied one per transaction to",
+          "source_heading": "## Next",
+          "span_blake3": "2333d7eb10905d2329229190adc94b67ba42bd925135d0976226d6594829e62b",
+          "subject_operation_id": "phase-4",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:before:standing"
+        },
+        {
+          "governing_authority": "roadmap_next_section",
+          "lifecycle_state": "PlannedUpcoming",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "Phase 4: the stress and soak program, then shadow-follow of the live Python store, cutover and rehearsed `export-v1` rollback. Items carried into it:\n- Memory events are applied one per transaction to",
+          "source_heading": "## Next",
+          "span_blake3": "478a4428083c0415f7be7dacd7190e65aaa3ff550e502bccd295b3d80cd45fc3",
+          "subject_operation_id": "phase-4",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "CompletedLive",
+          "modality": "CategoricalAssertion",
+          "revision_id": "before",
+          "source_excerpt": "Phase 3 turned the Phase 2 components into the live topology without new semantics.\nThe daemon owns authority (journal and CAS) and supervises a disposable `kammi-projector` child.\nThat child serves m",
+          "source_heading": "## Status: Phase 3 complete (integrated serving system)",
+          "span_blake3": "e3df93310e742941468774bbc20be0c8841a93f2d0a6558248ced9eb2e4b6c0a",
+          "subject_operation_id": "phase-3",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:before:standing"
+        }
+      ],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "full",
+      "case_id": "q02",
+      "conflict_detected": true,
+      "detected_conflicts": [
+        {
+          "assertion_a": {
+            "governing_authority": "status_section",
+            "lifecycle_state": "NotStarted",
+            "modality": "CategoricalAssertion",
+            "revision_id": "after",
+            "source_excerpt": "`ff-s15-cg0-edge-pruning-01`: Lexi's frozen edge-existence observer (T1) on the natural ordered-pair universe vs a deterministic type-pair table (T0). **Preregistered gate PASSED** (pooled TEST gain +",
+            "source_heading": "## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)",
+            "span_blake3": "4ecad9c2ebc79a4511745692033637ead973b3981939b4400d15903452cf9a8f",
+            "subject_operation_id": "c-g1",
+            "temporal_scope": "CurrentStanding",
+            "validity_interval": "revision:after:standing"
+          },
+          "assertion_b": {
+            "governing_authority": "status_section",
+            "lifecycle_state": "ExecutedOrStopped",
+            "modality": "CategoricalAssertion",
+            "revision_id": "after",
+            "source_excerpt": "`ff-s15-cg1-score-transport-01`: four zero-training relative transforms of the frozen T1 edge score, one DEV threshold each applied unchanged to TEST, against a gate fixed in advance (pooled loss <= 2",
+            "source_heading": "## C-G1 score transport under shift (2026-09-29; ran on the program owner's go)",
+            "span_blake3": "d5b848bf6903c843c01f0adf9912d80696d7084336257a2a722295098b1702e7",
+            "subject_operation_id": "c-g1",
+            "temporal_scope": "CurrentStanding",
+            "validity_interval": "revision:after:standing"
+          },
+          "opposition_reason": "Same-revision (after) incompatible current-standing lifecycle states for 'c-g1': NotStarted (## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)) vs ExecutedOrStopped (## C-G1 score transport under shift (2026-09-29; ran on the program owner's go))",
+          "revision_id": "after",
+          "subject_operation_id": "c-g1"
+        }
+      ],
+      "diagnostic_note": "Detected 1 same-revision lifecycle contradiction(s) via TempLifecycleOp_v01",
+      "extracted_assertions": [
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "ExecutedOrStopped",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "`ff-s15-cg0-edge-pruning-01`: Lexi's frozen edge-existence observer (T1) on the natural ordered-pair universe vs a deterministic type-pair table (T0). **Preregistered gate PASSED** (pooled TEST gain +",
+          "source_heading": "## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)",
+          "span_blake3": "4ecad9c2ebc79a4511745692033637ead973b3981939b4400d15903452cf9a8f",
+          "subject_operation_id": "c-g0",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "NotStarted",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "`ff-s15-cg0-edge-pruning-01`: Lexi's frozen edge-existence observer (T1) on the natural ordered-pair universe vs a deterministic type-pair table (T0). **Preregistered gate PASSED** (pooled TEST gain +",
+          "source_heading": "## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)",
+          "span_blake3": "4ecad9c2ebc79a4511745692033637ead973b3981939b4400d15903452cf9a8f",
+          "subject_operation_id": "c-g1",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "ExecutedOrStopped",
+          "modality": "CategoricalAssertion",
+          "revision_id": "after",
+          "source_excerpt": "`ff-s15-cg1-score-transport-01`: four zero-training relative transforms of the frozen T1 edge score, one DEV threshold each applied unchanged to TEST, against a gate fixed in advance (pooled loss <= 2",
+          "source_heading": "## C-G1 score transport under shift (2026-09-29; ran on the program owner's go)",
+          "span_blake3": "d5b848bf6903c843c01f0adf9912d80696d7084336257a2a722295098b1702e7",
+          "subject_operation_id": "c-g1",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:after:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "ExecutedOrStopped",
+          "modality": "CategoricalAssertion",
+          "revision_id": "before",
+          "source_excerpt": "`ff-s15-cg0-edge-pruning-01`: Lexi's frozen edge-existence observer (T1) on the natural ordered-pair universe vs a deterministic type-pair table (T0). **Preregistered gate PASSED** (pooled TEST gain +",
+          "source_heading": "## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)",
+          "span_blake3": "b8a65da1bac30075782c6eb8a45b43c9563a9f693e7ae66ea180d59ac724647c",
+          "subject_operation_id": "c-g0",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:before:standing"
+        },
+        {
+          "governing_authority": "status_section",
+          "lifecycle_state": "NotStarted",
+          "modality": "CategoricalAssertion",
+          "revision_id": "before",
+          "source_excerpt": "`ff-s15-cg0-edge-pruning-01`: Lexi's frozen edge-existence observer (T1) on the natural ordered-pair universe vs a deterministic type-pair table (T0). **Preregistered gate PASSED** (pooled TEST gain +",
+          "source_heading": "## C-G0 residual edge-pruning census (2026-09-29; ran on the program owner's go)",
+          "span_blake3": "b8a65da1bac30075782c6eb8a45b43c9563a9f693e7ae66ea180d59ac724647c",
+          "subject_operation_id": "c-g1",
+          "temporal_scope": "CurrentStanding",
+          "validity_interval": "revision:before:standing"
+        }
+      ],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "full",
+      "case_id": "q03",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "full",
+      "case_id": "q04",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "full",
+      "case_id": "q05",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "full",
+      "case_id": "q06",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "full",
+      "case_id": "q07",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "full",
+      "case_id": "q08",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "full",
+      "case_id": "q09",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    },
+    {
+      "budget_slice": "full",
+      "case_id": "q10",
+      "conflict_detected": false,
+      "detected_conflicts": [],
+      "diagnostic_note": "No same-revision categorical lifecycle contradiction detected in admitted spans",
+      "extracted_assertions": [],
+      "mechanism_id": "TempLifecycleOp_v01",
+      "modifies_proposer_v08": false
+    }
+  ],
+  "archived_non_conflict_false_positives": 0,
+  "archived_non_conflict_slices_checked": 14,
+  "g5_pass": true,
+  "hard_negative_classes_tested": 7,
+  "hard_negative_control_outcomes": [
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "legitimate_successive_transitions",
+      "control_id": "hnc_01_successive_phase4",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "legitimate_successive_transitions",
+      "control_id": "hnc_02_successive_cg1",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "legitimate_successive_transitions",
+      "control_id": "hnc_03_successive_migration2",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 3,
+      "conflicts_detected": 0,
+      "control_class": "historical_status_descriptions",
+      "control_id": "hnc_04_historical_phase4",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 3,
+      "conflicts_detected": 0,
+      "control_class": "historical_status_descriptions",
+      "control_id": "hnc_05_historical_cg1",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "historical_status_descriptions",
+      "control_id": "hnc_06_historical_audit",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "planned_future_operations",
+      "control_id": "hnc_07_planned_only_phase5",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "planned_future_operations",
+      "control_id": "hnc_08_planned_only_cg2",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 1,
+      "conflicts_detected": 0,
+      "control_class": "planned_future_operations",
+      "control_id": "hnc_09_planned_only_release9",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "different_operations_similar_names",
+      "control_id": "hnc_10_diff_ops_phase3_vs_phase4",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "different_operations_similar_names",
+      "control_id": "hnc_11_diff_ops_cg0_vs_cg1",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "different_operations_similar_names",
+      "control_id": "hnc_12_diff_ops_run1a_vs_run1b",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "different_revisions",
+      "control_id": "hnc_13_diff_rev_commit_ab",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "different_revisions",
+      "control_id": "hnc_14_diff_rev_gate2",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "different_revisions",
+      "control_id": "hnc_15_diff_rev_stage7",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "conditional_status_assertions",
+      "control_id": "hnc_16_conditional_phase4",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "conditional_status_assertions",
+      "control_id": "hnc_17_conditional_cg1",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 1,
+      "conflicts_detected": 0,
+      "control_class": "conditional_status_assertions",
+      "control_id": "hnc_18_conditional_phase11",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "compatible_concurrent_states",
+      "control_id": "hnc_19_concurrent_complete_and_executed",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 2,
+      "conflicts_detected": 0,
+      "control_class": "compatible_concurrent_states",
+      "control_id": "hnc_20_concurrent_inprogress_and_executed",
+      "false_contradiction_triggered": false
+    },
+    {
+      "assertions_extracted": 3,
+      "conflicts_detected": 0,
+      "control_class": "compatible_concurrent_states",
+      "control_id": "hnc_21_concurrent_not_started_and_planned",
+      "false_contradiction_triggered": false
+    }
+  ],
+  "hard_negative_controls_total": 21,
+  "hard_negative_false_contradictions": 0,
+  "mechanism_id": "TempLifecycleOp_v01",
+  "modifies_proposer_v08": false,
+  "q03_lexical_gap_descriptive": "q03 (lexical_gap benchmark conflict: H41 NOT A WIN vs Instrument correction WIN vs standing re-run NOT A WIN): TempLifecycleOp_v01 conflict_detected=false (assertions=0). Preserved honestly as descriptive lexical-gap/supersession boundary.",
+  "reachable_conflicts_recovered_full": 2,
+  "reachable_conflicts_recovered_matched": 2,
+  "reachable_conflicts_total_per_slice": 2
+}

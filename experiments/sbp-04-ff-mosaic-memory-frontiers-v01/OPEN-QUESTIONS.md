@@ -1,0 +1,5 @@
+# Open Questions (`SBP-04` FF-Mosaic Closeout)
+
+1. **Learned / Adaptive Identity-Aware Authority Summaries:** Compressed group/Bloom filters lose zero-stale soundness (`0.0109` at `sigma_id=0.24`) when identity matching errs across groups. Can candidate-set group marking (marking top-`k` ambiguous neighbors above cosine threshold) restore zero stale return without saturating bits?
+2. **Peak-Memory-Constrained Dense Dual Approximation:** `A5_dense_dual_solver` won `4,096 B` persistent allocations on `W2_k28` & `W3` yet required `6,800–7,472 B` peak working RAM for `A^-1`. Can iterative conjugate-gradient or rank-1 Sherman-Morrison updates match `A5` at `< 3,500 B` peak?
+3. **Budget-Aware Joint Content + Authority + Anchor Tradeoff (`M5`):** Can an adaptive allocator switch smoothly between sparse slots, compressed `GroupOR` authority fences, and `int8` anchors as workload `(p, K/d, noise)` shifts — without triggering eviction resurrection? (Reserved for future authorized `M5` expedition.)

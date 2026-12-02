@@ -1,0 +1,261 @@
+{
+  "schema": "genesis_v4_scale_s0.opportunity_matrix/v1",
+  "generated_utc": "20261201T161356Z",
+  "status": "DESIGN_AND_MEASUREMENT_SUMMARY; NO IMPLEMENTATION AUTHORITY",
+  "statement": "Ranking is by evidence, not by projected memory reduction. Projected memory is derived from the formulas and does not show speed.",
+  "mechanisms": [
+    {
+      "id": "W1",
+      "name": "active-width storage (dense)",
+      "source_feasibility": "Feasible as a capacity change only. Winner arrays are allocated at G = 32 regardless of g; per-query g ranges 7 to 28 on R23.",
+      "required_proof": "Layout equivalence (order preserved; \u00a71.2). Capacity rule must be a supported-width contract.",
+      "measured_workload": {
+        "R23_g_min_max_mean": [
+          7,
+          28,
+          18.83
+        ]
+      },
+      "projected_memory_opportunity": {
+        "basis": "derived",
+        "W1_100K_MB": 48.3,
+        "fraction_of_W0": 0.883
+      },
+      "potential_computational_overhead": "NOT_MEASURED",
+      "unsupported_configurations": "Any workload with g above the chosen capacity; cap-128 excluded",
+      "retrieval_and_diagnostic_dependencies": "All readers index base + gi; stride change must preserve per-document order",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Mechanism characterized",
+      "smallest_attributable_experiment": "Capacity-only change with bit-exact snapshot and golden parity at the same G; memory counted by the S0 probe"
+    },
+    {
+      "id": "W2",
+      "name": "touched-only storage (sparse document mapping)",
+      "source_feasibility": "Feasible. Requires a document-to-slot map and reverse map.",
+      "required_proof": "Layout equivalence; first-seen order preserved (\u00a71.2).",
+      "measured_workload": {
+        "T_over_N_R23": 0.8738135593220339,
+        "T_over_N_mixed": 0.842936,
+        "T_over_N_ubiquitous": 0.999793
+      },
+      "projected_memory_opportunity": {
+        "basis": "derived",
+        "W2_R23_fraction_of_W0": 0.8875,
+        "W2_worst_case_fraction_of_W0": 1.0146
+      },
+      "potential_computational_overhead": "NOT_MEASURED (indirection on every write)",
+      "unsupported_configurations": "Workloads where max T approaches N (ubiquitous): no saving, and the maps add memory",
+      "retrieval_and_diagnostic_dependencies": "Diagnostics that index by document need the reverse map",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Mechanism characterized (negative result in the tested regimes)",
+      "smallest_attributable_experiment": "Only if a sparse 1M regime is measured first; otherwise deprioritized"
+    },
+    {
+      "id": "W3",
+      "name": "combined dimensional compression (touched-only and active width)",
+      "source_feasibility": "Feasible as W2 with W1 capacity.",
+      "required_proof": "Composition of W1 and W2 proofs.",
+      "measured_workload": "as W1 and W2",
+      "projected_memory_opportunity": {
+        "basis": "derived",
+        "note": "Inherits the W2 limitation; tabulated only through W1 and W2 terms"
+      },
+      "potential_computational_overhead": "NOT_MEASURED",
+      "unsupported_configurations": "as W2",
+      "retrieval_and_diagnostic_dependencies": "as W1 and W2",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "smallest_attributable_experiment": "Not before W1 and W2 are separately characterized"
+    },
+    {
+      "id": "O1",
+      "name": "query-local ordinal encoding",
+      "source_feasibility": "Feasible for non-additive groups with a fail-closed fallback. Group table (136 B per group) must persist to the last winner consumer.",
+      "required_proof": "Reconstruction lemma for non-additive groups (\u00a72.2); mixed-group rule (\u00a72.4); exceptional values open (\u00a72.6).",
+      "measured_workload": {
+        "additive_groups_R23_mixed_ubiquitous": 0,
+        "replacements_R23": 179,
+        "replacements_mixed": 4,
+        "replacements_ubiquitous": 0,
+        "equal_impact_ties_all_regimes": 0
+      },
+      "projected_memory_opportunity": {
+        "basis": "derived",
+        "O1_100K_MB": 19.5,
+        "fraction_of_W0": 0.3565
+      },
+      "potential_computational_overhead": "NOT_MEASURED (ordinal to group-table decode on every winner read)",
+      "unsupported_configurations": "Any query with an additive expansion (fail-closed); additive path is not exercised by the tested regimes",
+      "retrieval_and_diagnostic_dependencies": "Winner reads by menu, pack, V3 delivery, entropy and extraction must decode through the group table",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Mechanism characterized",
+      "smallest_attributable_experiment": "Shadow ordinal representation alongside the full one, checking bit-exact reconstruction of kind, qual and score on R23, S01 and SCALE regimes (exercises the 179 replacements on R23); memory counted, no speed claim"
+    },
+    {
+      "id": "O2",
+      "name": "group-local score buffer with late materialization",
+      "source_feasibility": "Feasible with a posting lookup per winner read.",
+      "required_proof": "Lookup equivalence under the sorted-unique posting lemma (\u00a73); missing-entry states (open).",
+      "measured_workload": {
+        "posting_lists_sorted_unique": true
+      },
+      "projected_memory_opportunity": {
+        "basis": "derived",
+        "note": "Removes the 4 B score per slot on top of O1; lookups add cost"
+      },
+      "potential_computational_overhead": "NOT_MEASURED (binary search per read)",
+      "unsupported_configurations": "Additive groups (as O1)",
+      "retrieval_and_diagnostic_dependencies": "Every score read becomes a lookup",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "smallest_attributable_experiment": "After O1 shadow: lookup cost measured on a per-read microbenchmark"
+    },
+    {
+      "id": "GAM-Exact",
+      "name": "group-at-a-time merge with exact update sequence",
+      "source_feasibility": "The current loop is already group-major. A group-local buffer does not remove persistent state, because later stages read earlier groups' winners.",
+      "required_proof": "Same per-document update sequence (\u00a74).",
+      "measured_workload": {
+        "groups_R23": 1111
+      },
+      "projected_memory_opportunity": {
+        "basis": "derived",
+        "note": "Only with O1 or O2 persistence"
+      },
+      "potential_computational_overhead": "NOT_MEASURED",
+      "unsupported_configurations": "GAM-SingleAdd excluded (changes the floating-point sequence)",
+      "retrieval_and_diagnostic_dependencies": "Structural scoring reads all groups",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "smallest_attributable_experiment": "Not separately attributable from O1"
+    },
+    {
+      "id": "Singleton",
+      "name": "singleton-group fast path",
+      "source_feasibility": "Feasible under cnt = 1, non-additive, unique posting lists and the cand_sc > 0 guard (\u00a75.2).",
+      "required_proof": "Conditions in \u00a75.2; exceptional values and acquisition branches open (\u00a75.3).",
+      "measured_workload": {
+        "singleton_group_fraction_R23": 0.39243924392439244,
+        "singleton_work_fraction_R23": 0.7470771342434863,
+        "singleton_work_fraction_mixed": 0.9998128166613842,
+        "singleton_work_fraction_ubiquitous": 1.0
+      },
+      "projected_memory_opportunity": {
+        "basis": "none",
+        "note": "A computational path, not a storage mechanism"
+      },
+      "potential_computational_overhead": "NOT_MEASURED; first-touch resets still required",
+      "unsupported_configurations": "Multi-expansion groups; additive groups",
+      "retrieval_and_diagnostic_dependencies": "Same winner state written",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Mechanism characterized (coverage); proof obligations open",
+      "smallest_attributable_experiment": "Shadow count of fast-path eligible slots with equality check, then a timed build after the sub-stage timers exist"
+    },
+    {
+      "id": "MinDF-fold",
+      "name": "group-final minimum-df fold",
+      "source_feasibility": "Feasible: the slot for group g is final when group g's loop ends.",
+      "required_proof": "\u00a76 conditions (sentinel, conversion, Tier-2 behaviour).",
+      "measured_workload": {
+        "note": "min_df_ratio reads winners_kind for every group after accumulation (liveness)"
+      },
+      "projected_memory_opportunity": {
+        "basis": "derived",
+        "fold_bytes_per_document": 4
+      },
+      "potential_computational_overhead": "NOT_MEASURED",
+      "unsupported_configurations": "None identified; sentinel behaviour to be checked",
+      "retrieval_and_diagnostic_dependencies": "Structural eligibility for Tier-2",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "smallest_attributable_experiment": "Shadow fold compared to post-hoc minimum on all regimes (exact integer equality)"
+    },
+    {
+      "id": "Q1",
+      "name": "partial exact acquisition selection",
+      "source_feasibility": "Feasible for the continuous and tiered comparators (strict total order).",
+      "required_proof": "\u00a77; full-inventory metadata; separate contract for ranks beyond K_A.",
+      "measured_workload": {
+        "A_over_E_R23": 1.0,
+        "A_over_E_mixed": 0.11872379969024265,
+        "A_over_E_ubiquitous": 0.022751385748986993
+      },
+      "projected_memory_opportunity": {
+        "basis": "none"
+      },
+      "potential_computational_overhead": "Sort share of acquisition time NOT_MEASURED",
+      "unsupported_configurations": "Consumers that need ranks beyond K_A (v3_inventory and pre-cap diagnostics)",
+      "retrieval_and_diagnostic_dependencies": "v3_inventory, pre_cap_candidates, doc_prerank",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "smallest_attributable_experiment": "Sub-stage timer for the sort, then a bit-exact pool-order comparison"
+    },
+    {
+      "id": "Q2",
+      "name": "bounded heap selection",
+      "source_feasibility": "Feasible under the same comparator.",
+      "required_proof": "As Q1.",
+      "measured_workload": "as Q1",
+      "projected_memory_opportunity": {
+        "basis": "none"
+      },
+      "potential_computational_overhead": "NOT_MEASURED",
+      "unsupported_configurations": "as Q1",
+      "retrieval_and_diagnostic_dependencies": "as Q1",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "smallest_attributable_experiment": "Run after Q1 shows the sort is material"
+    },
+    {
+      "id": "Windowed",
+      "name": "exhaustive hard-windowed traversal",
+      "source_feasibility": "Feasible in principle: posting lists are strictly increasing and unique (integrity audit).",
+      "required_proof": "\u00a78.2 per-document order (proved); \u00a78.3 global dependencies (open, including the Tier-2 two-stream reduction).",
+      "measured_workload": {
+        "posting_integrity_violations": 0,
+        "touched_fraction_mixed": 0.842936
+      },
+      "projected_memory_opportunity": {
+        "basis": "derived",
+        "window_2048_16B_bytes": 1129312,
+        "window_2048_5B_bytes": 408416
+      },
+      "potential_computational_overhead": "NOT_MEASURED; cache residency NOT_MEASURED",
+      "unsupported_configurations": "Tier-2 backfill without the two-stream proof",
+      "retrieval_and_diagnostic_dependencies": "rev_max pre-pass; global weights computed once; counters including zero backfill values",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "smallest_attributable_experiment": "Deferred until sub-stage timers show posting traversal dominates and the Tier-2 proof exists"
+    },
+    {
+      "id": "Future-lossless-index",
+      "name": "future lossless index representation",
+      "source_feasibility": "Not assessed beyond the posting integrity audit.",
+      "required_proof": "Not attempted in S0.",
+      "measured_workload": {
+        "index_retained_100K_MB_FOB": 249.84,
+        "share_of_total_retained_100K": 0.8203
+      },
+      "projected_memory_opportunity": {
+        "basis": "none",
+        "note": "Largest absolute retained bytes at 100K; no representation evaluated"
+      },
+      "potential_computational_overhead": "NOT_MEASURED",
+      "unsupported_configurations": "NOT_ASSESSED",
+      "retrieval_and_diagnostic_dependencies": "NOT_ASSESSED",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Unexplored",
+      "smallest_attributable_experiment": "Index-only memory measurement at 100K with the counting allocator, separate from workspace"
+    }
+  ],
+  "recommended_next_order_for_scientific_review_not_executed": [
+    "1. O1 shadow equivalence (bit-exact reconstruction on R23, S01 and SCALE regimes; memory counted; no speed claim)",
+    "2. Sub-stage timers in the search core (posting traversal, accumulation, eligibility, structural scoring, sort), with an overhead measurement. Required before Q1/Q2, singleton and windowed priorities can be set on cost.",
+    "3. Q1 partial selection equivalence on the SCALE regimes where A/E is small, then a timed build",
+    "4. Singleton fast-path shadow with equality checks, then a timed build",
+    "5. Min-df fold shadow equality (cheap)",
+    "6. W2 or W3 only if a sparse 1M regime is measured (current T/N makes them low-yield)",
+    "7. Windowed traversal last: largest proof burden, and the Tier-2 two-stream reduction is unproved"
+  ],
+  "scientific_order_is_a_recommendation_only": true
+}

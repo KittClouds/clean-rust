@@ -1,0 +1,125 @@
+{
+  "schema": "bonsai05.osg02r1.closeout_manifest.v1",
+  "experiment_id": "OSG-02-R1",
+  "program": "BONSAI-05 / Operational State Fabric",
+  "closed_utc": "2026-11-24T19:52:19.199343+00:00",
+  "disposition": "OSG_02_R1_COMPLETE / G0_G1_G3_G6_G7_G8_PASS / G2_G4_G5_FAIL_PRESERVED_UNRETUNED / STREAM_FWER_UNDER_10PCT_ESTABLISHED / EWMA_SUPERIOR_FOR_CONTINUOUS_TRACKING / CLOSED_LOOP_PRG_TO_PLANNER_VERIFIED / ZERO_POST_SEAL_DRIFT / ALL_ANCESTORS_FROZEN_INTACT / STOP_AT_R1_CLOSEOUT",
+  "parent_osg02_closeout_manifest_sha256": "59cc5e8a2c5b717ef60c3916f12397f7da60dfd27f86b00d4e617e76c6aa96f9",
+  "commitment_manifest_sha256": "01bb52c78a1e7d8d3b7c3b5660327ac8aa2a71b4844883c243ce263d075f9782",
+  "workstream_dispositions": {
+    "WS_A_sequential_regimes": "MIXED (G0, G1 PASS <10% FWER across K=3 & Simpson; G2 FAIL: A_EWMA beats A4/A5 on all dynamic regimes, A5 confirmation latency trails A1 slightly on recovery -> ND-OSG02R1-01)",
+    "WS_B_partial_identification": "PASS (G3 PASS: 100.0% 95% finite-sample band coverage across all 5 missingness regimes including Combined Selection Bias + MNAR)",
+    "WS_C_verifier_correction": "MIXED (G4 FAIL: Symmetric -75.9% MAE & Weak-J 100% abstention PASS; Asymmetric Se=0.95/Sp=0.80 near R*=0.80 had accidental naive cancellation -> ND-OSG02R1-02; Correlated fails honestly)",
+    "WS_D_audit_allocation": "MIXED (G5 FAIL: -61.1%/-53.8% cost savings & 100% miscal detection PASS, equal-budget beats Frozen/Uniform, but 100-step recovery rate capped at 20-27.5% under low floor + strict FWER -> ND-OSG02R1-03)",
+    "WS_E_intermediate_and_closed_loop_planning": "PASS (G6 PASS: 96.0% safe, U=8.75 == ExactOPub, +33.4pp over Frozen on PartialID; G7 PASS: 97.7% safe, NetU=8.83 vs Oracle 8.86, +2.69/+5.04 net utility over static baselines after audit cost)"
+  },
+  "gate_verdicts": {
+    "G0_parent_reconciliation_and_n120_dev_calibration": "PASS",
+    "G1_sealed_stationary_fwer_under_10pct": "PASS (A3: 0/1/1%, A4: 1/3/5%, A5: 3/9/8% [Conf 0/2/1%] across StableHom/StableHet/Simpson; T=500: 1/2/3%)",
+    "G2_dynamic_adaptation_vs_static_and_ewma": "FAIL (A4 beats A1 on all 4; A5 trails A1 slightly on recovery; A_EWMA dominates all dynamic regimes -> ND-OSG02R1-01)",
+    "G3_stratum_weighted_manski_partial_id": "PASS (100.0% CI95 coverage across all 5 regimes)",
+    "G4_rogan_gladen_and_j_floor": "FAIL (Symmetric -75.9% & Weak-J 100% abstention PASS; Asymmetric near R*=0.80 naive cancellation -> ND-OSG02R1-02)",
+    "G5_audit_throttling_and_recovery": "FAIL (-61.1%/-53.8% cost & 100% miscal PASS; 100-step recovery power 20-27.5% < 85% -> ND-OSG02R1-03)",
+    "G6_intermediate_risk_and_partial_id_planning": "PASS (U=8.75 == ExactOPub, +33.4pp over Frozen on PartialID)",
+    "G7_closed_loop_empirical_prg_to_planner": "PASS (97.7% safe, NetU=8.83 vs Oracle 8.86, 95% CIs excl 0 vs StaticAndOr & FixedReserve)",
+    "G8_replay_authority_and_parent_preservation": "PASS (100% deterministic regime replay, 0 overwrites, 0 drift)"
+  },
+  "integrity_checks": {
+    "PRE_EVAL_COMMITMENT_INTACT": true,
+    "COMMITMENT_DRIFT_COUNT": 0,
+    "COMMITMENT_DRIFT_FILES": [],
+    "OSG02_PARENT_INTACT": true,
+    "OSG01_ANCESTOR_INTACT": true,
+    "OSG00_ANCESTOR_INTACT": true,
+    "NEON_ANCESTOR_INTACT": true,
+    "PHOENIX_DIFF_COUNT": 0,
+    "OSG02R1_UNIT_TESTS": "5/5 passed (offline)",
+    "DELIVERABLES_COMPLETE": "17/17",
+    "MISSING_DELIVERABLES": [],
+    "ZERO_PROTECTED_ACCESS": true,
+    "ZERO_LIVE_MODELS_OR_KEYS": true,
+    "STOPPED_AT_OSG02_R1_CLOSEOUT": true
+  },
+  "artifacts": {
+    "OSG-02-R1-PARENT-INTEGRITY-RECEIPT.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-PARENT-INTEGRITY-RECEIPT.json",
+      "bytes": 4601,
+      "sha256": "aefe32b2b0b78e3386c9aa7c22ea9d8bf9b8b11ec2e9501e60f7e970cd6e1b68"
+    },
+    "OSG-02-R1-THRESHOLD-RECONCILIATION-RECEIPT.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-THRESHOLD-RECONCILIATION-RECEIPT.json",
+      "bytes": 1682,
+      "sha256": "a39e90da8ebe90dfd432a99836110145325c1fcad6969babde1e824440ae8399"
+    },
+    "OSG-02-R1-PROTOCOL.md": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-PROTOCOL.md",
+      "bytes": 8348,
+      "sha256": "1946a3272ecfe2f3ccdcf10d4f8d0b672f874eb794c21557a8d74644e0d63216"
+    },
+    "OSG-02-R1-STATISTICAL-SPEC.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-STATISTICAL-SPEC.json",
+      "bytes": 2986,
+      "sha256": "408ec03867a3bbd2b1931296e5dea1a33930fb2ff7365a337545a09ad98a88b3"
+    },
+    "OSG-02-R1-DEV-CALIBRATION-RESULTS.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-DEV-CALIBRATION-RESULTS.json",
+      "bytes": 8780,
+      "sha256": "e8cf65633d2a4414e7b4d2e76eeab75d809ae1d90e067b2af1abd20be1427a80"
+    },
+    "OSG-02-R1-EXPOSURE-LEDGER.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-EXPOSURE-LEDGER.json",
+      "bytes": 308,
+      "sha256": "f4b81030d29a81aa3a59daa3485b3fcd731b49cf43dd228550762421208f1b7e"
+    },
+    "OSG-02-R1-COMMITMENT-MANIFEST.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-COMMITMENT-MANIFEST.json",
+      "bytes": 4977,
+      "sha256": "01bb52c78a1e7d8d3b7c3b5660327ac8aa2a71b4844883c243ce263d075f9782"
+    },
+    "OSG-02-R1-TEMPORAL-RESULTS.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-TEMPORAL-RESULTS.json",
+      "bytes": 61658,
+      "sha256": "f88a93abdefe4e56d27387fc96a56d56b1b5d972b4c38b07739b09e6a9979018"
+    },
+    "OSG-02-R1-PARTIAL-ID-RESULTS.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-PARTIAL-ID-RESULTS.json",
+      "bytes": 2669,
+      "sha256": "d23c3d490dcee9a60b7d074551c918d41aab82321d842909b53c7eec0b7265af"
+    },
+    "OSG-02-R1-VERIFIER-CORRECTION-RESULTS.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-VERIFIER-CORRECTION-RESULTS.json",
+      "bytes": 3489,
+      "sha256": "e827c0c84cba715aee2a866c43fa641ba83b68f277845fcf0a249483fec8316b"
+    },
+    "OSG-02-R1-AUDIT-FRONTIER-RESULTS.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-AUDIT-FRONTIER-RESULTS.json",
+      "bytes": 4473,
+      "sha256": "58297df6add998fc92213e2f8e0a7fb7d990109bb71280a16bd982d666a4ec3d"
+    },
+    "OSG-02-R1-INTERMEDIATE-PLANNING-RESULTS.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-INTERMEDIATE-PLANNING-RESULTS.json",
+      "bytes": 8793,
+      "sha256": "fce0d09adad1097235458acfddeec86d65ec6b9b5698763e02227c91ff01c428"
+    },
+    "OSG-02-R1-CLOSED-LOOP-RESULTS.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-CLOSED-LOOP-RESULTS.json",
+      "bytes": 7400,
+      "sha256": "049e2c26c9d8d74a0ebb56131a2c42f3cdb14a1ddfa4d100b5983c384bcea14b"
+    },
+    "OSG-02-R1-REPLAY-AND-G8-RECEIPT.json": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-REPLAY-AND-G8-RECEIPT.json",
+      "bytes": 282,
+      "sha256": "0c1c9b8a4595737e142f24b629ccc26c7fdd56442813e3007d5673face3699e6"
+    },
+    "OSG-02-R1-NEGATIVE-DATA-LEDGER.md": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-NEGATIVE-DATA-LEDGER.md",
+      "bytes": 6291,
+      "sha256": "e499a9a6281035ee0d25980ea96694628c133225fe8cc3a0093c1abb6a1fb5d9"
+    },
+    "OSG-02-R1-CLOSEOUT-REPORT.md": {
+      "path": "c:\\code land\\clean-rust\\experiments\\bonsai-05-osg\\experiments\\osg-02-r1\\OSG-02-R1-CLOSEOUT-REPORT.md",
+      "bytes": 10575,
+      "sha256": "81900b7150fd75b6589910e064dd4a3481c9f4963087757f152386df81ecd220"
+    }
+  }
+}

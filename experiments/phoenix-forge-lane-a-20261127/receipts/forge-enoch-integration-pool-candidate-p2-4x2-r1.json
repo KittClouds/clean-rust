@@ -1,0 +1,225 @@
+{
+  "authority_boundary": {
+    "alex_ids": "provisional exact-surface seed identities",
+    "canonical_entity_ids_assigned": false,
+    "custody_or_production_accessed": false,
+    "graph_written": false,
+    "ner_mentions": "unresolved candidate evidence",
+    "roles_emitted": false,
+    "semantic_facts_emitted": false,
+    "semantic_relationships_emitted": false
+  },
+  "baseline": {
+    "ner_exact_to_frozen_b08": true,
+    "ner_fingerprint_blake3": "e243fc22d87dcc5bd3be9b13e6556b5d938db4dd29bd9329379a267b1be91e1e",
+    "receipt_sha256": "7d0b5aa33290cb84db7753ed176af6172dbd64685eea65e6984f4d33126ee645"
+  },
+  "benchmark_id": "PHOENIX_FORGE_ENOCH_INTEGRATION_F04_F06",
+  "build": {
+    "alex_source_sha256": "14d9b3144f538bde2e4f87dd230d828b1b4016f2bc26399ea0125d5bace04588",
+    "cargo_lock_sha256": "7822c18e490f3f08e9d3cd49ad448de7cedf95afd933e42d7f0102db9a53265d",
+    "chunker_lens_source_sha256": "6ebcd330b0fc7be55e1f378dc5cfb285a03984f0540e5f5ceb3a2a7d126fb413",
+    "executable_sha256": "7bc5a48c3d5720ac5ec9fe36c8ede68ac8ea1b6e00a49c895688b293ca89993f",
+    "runner_sha256": "63d8ad911b45e9cdd09dd5a9ce40254db38c121821bef519f8ac8009d642ed6c"
+  },
+  "claim_scope": "Complete Enoch only; ALEX lexical evidence and GLiNER candidates share source byte coordinates, feed Dynamic Chunking, and compile into an invariant-checked transient evidence graph; weak same-surface evidence projections are counted separately; no semantic quality or entity-resolution claim",
+  "limitations": [
+    "The ALEX seed dictionary is induced from GLiNER outputs on the training split; held-out comparison is a cross-component consistency check, not independent labeling or semantic-quality scoring.",
+    "ALEX surface IDs are provisional exact-string keys. No identity resolution, fact extraction, roles, or semantic relations are qualified.",
+    "The graph compiler receives only source-backed mentions, ALEX hits, mention links, and Dynamic Chunking frames. It is deliberately blocked from turning co-occurrence into a relation.",
+    "F01 CUDA is placed and faster in the matched ORT 1.30 arm, but output parity with the frozen CPU reference remains failed; F02 window batching remains unqualified.",
+    "No parsed Enoch data or graph generation was retained. Only this metadata receipt was written."
+  ],
+  "model": {
+    "asset_bytes": 1124912579,
+    "asset_count": 75,
+    "asset_manifest_sha256": "dc7cc1e05603f8a5066f000c14245ec0759abf640c3887e54ed4473098b3cb4c",
+    "gliner25_rs_revision": "a639bad1ee744a7884deea2bd01512fddd886b8d",
+    "onnxruntime_sha256": "5e58353170677b13f05d867f93648c8783b11ac9146f330651d281701180c186",
+    "precision": "FP32",
+    "provider": "CPUExecutionProvider",
+    "revision": "fastino/gliner2.5-base-v1@72ac19b486cd4557424c8d61114e7530c243e9b0",
+    "threads_per_worker": 2,
+    "total_intra_threads": 8,
+    "workers": 4
+  },
+  "protocol": {
+    "alex": {
+      "cue_surface_hits": 513,
+      "entity_surface_hits": 21497,
+      "full_source_scan_micros": 52276,
+      "heldout_alex_unique_spans": 9687,
+      "heldout_entity_hits": 9687,
+      "heldout_entity_surface_hits": 9687,
+      "heldout_exact_span_intersections_with_gliner": 794,
+      "heldout_gliner_unique_spans": 2001,
+      "invalid_source_ranges": 0,
+      "lexicon_build_micros": 6800,
+      "overlap_is_component_agreement_not_gold_quality": true
+    },
+    "dynamic_chunking": {
+      "base_chunks": 821,
+      "cross_sentence_model_mentions_assigned_by_start": 10,
+      "frames_by_lens": {
+        "Attribute": 622,
+        "Causal": 210,
+        "Entity": 2892,
+        "Event": 377,
+        "Evidence": 312,
+        "Relationship": 59,
+        "Temporal": 298,
+        "Worldbuilding": 52
+      },
+      "input_mentions": 4427,
+      "invalid_frames_or_references": 0,
+      "lens_micros": 168508,
+      "meaning_frames": 4822,
+      "model_dense_sentence_hints": 1135,
+      "sentences": 2566,
+      "structural_substrate_micros": 182095,
+      "surface_hits": 22010,
+      "unresolved_same_surface_edges": 3126
+    },
+    "end_to_end_micros": 134227926,
+    "graph": {
+      "atoms": 5656,
+      "bundles": 7948,
+      "evidence_anchors": 37947,
+      "exact_repeatability": true,
+      "facts": 0,
+      "fingerprint_blake3": "e046effd44286f158fbed901af47206df4ab4c9dd9806e89e7f2c65cc426bf07",
+      "invariant_failures": 0,
+      "measured_trials": [
+        {
+          "atoms": 5656,
+          "bundles": 7948,
+          "elapsed_micros": 93756,
+          "evidence_anchors": 37947,
+          "facts": 0,
+          "fingerprint": "e046effd44286f158fbed901af47206df4ab4c9dd9806e89e7f2c65cc426bf07",
+          "invariant_failures": 0,
+          "projected_edges": 3126,
+          "roles": 0,
+          "semantic_projected_edges": 0,
+          "weak_evidence_projections": 3126
+        },
+        {
+          "atoms": 5656,
+          "bundles": 7948,
+          "elapsed_micros": 91106,
+          "evidence_anchors": 37947,
+          "facts": 0,
+          "fingerprint": "e046effd44286f158fbed901af47206df4ab4c9dd9806e89e7f2c65cc426bf07",
+          "invariant_failures": 0,
+          "projected_edges": 3126,
+          "roles": 0,
+          "semantic_projected_edges": 0,
+          "weak_evidence_projections": 3126
+        },
+        {
+          "atoms": 5656,
+          "bundles": 7948,
+          "elapsed_micros": 119702,
+          "evidence_anchors": 37947,
+          "facts": 0,
+          "fingerprint": "e046effd44286f158fbed901af47206df4ab4c9dd9806e89e7f2c65cc426bf07",
+          "invariant_failures": 0,
+          "projected_edges": 3126,
+          "roles": 0,
+          "semantic_projected_edges": 0,
+          "weak_evidence_projections": 3126
+        },
+        {
+          "atoms": 5656,
+          "bundles": 7948,
+          "elapsed_micros": 124318,
+          "evidence_anchors": 37947,
+          "facts": 0,
+          "fingerprint": "e046effd44286f158fbed901af47206df4ab4c9dd9806e89e7f2c65cc426bf07",
+          "invariant_failures": 0,
+          "projected_edges": 3126,
+          "roles": 0,
+          "semantic_projected_edges": 0,
+          "weak_evidence_projections": 3126
+        },
+        {
+          "atoms": 5656,
+          "bundles": 7948,
+          "elapsed_micros": 121736,
+          "evidence_anchors": 37947,
+          "facts": 0,
+          "fingerprint": "e046effd44286f158fbed901af47206df4ab4c9dd9806e89e7f2c65cc426bf07",
+          "invariant_failures": 0,
+          "projected_edges": 3126,
+          "roles": 0,
+          "semantic_projected_edges": 0,
+          "weak_evidence_projections": 3126
+        }
+      ],
+      "median_compile_micros": 119702,
+      "projected_edges": 3126,
+      "roles": 0,
+      "semantic_projected_edges": 0,
+      "stage_total_micros": 1408986,
+      "warmup_micros": 102066,
+      "weak_evidence_projections": 3126
+    },
+    "lexicon_split": {
+      "entry_count": 678,
+      "heldout_regions": 6,
+      "heldout_start_byte": 171700,
+      "identity_semantics": "surface-hash provisional IDs only; no canonical entity resolution",
+      "policy": "first 80 percent of ordered content regions seed provisional surface entries; final 20 percent held out from lexicon construction",
+      "training_regions": 20
+    },
+    "ner": {
+      "by_label": {
+        "angel": 265,
+        "deity": 521,
+        "event": 371,
+        "people group": 690,
+        "person": 1096,
+        "place": 1226,
+        "religious text": 258
+      },
+      "completed_regions": 26,
+      "exact_frozen_b08": true,
+      "fingerprint_blake3": "e243fc22d87dcc5bd3be9b13e6556b5d938db4dd29bd9329379a267b1be91e1e",
+      "inference_micros": 127136731,
+      "invalid_labels": 0,
+      "invalid_spans": 0,
+      "mentions": 4427,
+      "model_pool_startup_micros": 16492388,
+      "non_finite_scores": 0,
+      "regions": 26
+    },
+    "parse_micros": 555,
+    "scheduler": {
+      "max_in_flight_source_bytes": 130873,
+      "oversized_jobs_admitted_alone": 1,
+      "queue_capacity": 8,
+      "simultaneous_budget_violations": 0,
+      "source_byte_budget": 65536
+    }
+  },
+  "retention": {
+    "graph_generation_persisted": false,
+    "lens_frames_persisted": false,
+    "lexicon_persisted": false,
+    "mention_surfaces_persisted": false,
+    "parsed_document_data_persisted": false,
+    "receipt_contains_only_metadata_counts_hashes_timings_and_boundaries": true,
+    "source_text_persisted": false,
+    "temporary_indexes_persisted": false
+  },
+  "schema": "phoenix_forge_enoch_integration_f04_f06_v01",
+  "source": {
+    "basename": "THE COMPLETE Enoch.txt",
+    "bytes": 329220,
+    "parsed_data_persisted": false,
+    "read_count": 1,
+    "sha256": "1fc90eda440053332599a1c88b4f89fae3174a4ded2129b2a3524e59019e40df",
+    "text_persisted": false
+  },
+  "status": "PASS_INTEGRATED_EVIDENCE_ONLY"
+}

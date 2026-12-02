@@ -1,0 +1,158 @@
+{
+  "schema": "genesis_v4_scale_s0.window_memory_model/v1",
+  "generated_utc": "20261201T160919Z",
+  "status": "ANALYTICAL_MODEL_ONLY (no implementation; no window size selected)",
+  "constants": {
+    "allocated_group_capacity_G": 32,
+    "observed_max_active_group_count_g_R23": 28,
+    "slot_bytes_current_W0": 16,
+    "slot_bytes_ordinal_O1": 5,
+    "doc_scalar_bytes_per_document": 35,
+    "doc_to_slot_map_bytes_per_document_assumed": 4,
+    "reverse_map_bytes_per_touched_assumed": 4,
+    "group_table_bytes_per_group_measured": 136,
+    "touched_fraction_measured": {
+      "R23": 0.8738135593220339,
+      "SCALE_10K_MIXED_G8": 0.842936,
+      "SCALE_10K_UBIQUITOUS_G8": 0.999793
+    },
+    "cache": {
+      "L2_per_core_bytes": 524288,
+      "L3_shared_bytes": 100663296
+    }
+  },
+  "measured_sources": [
+    "V4_SCALE_S0_ANATOMY_V01.json (element sizes, capacities at 200/10K/100K)",
+    "V4_SCALE_S0_PHYSICAL_COORDINATES_V01.json (T/N, g distribution)"
+  ],
+  "dense_full_storage_formulas": {
+    "W0_dense_capacity_G": "N x (35 + 16 x G)",
+    "W1_dense_active_width_gmax": "N x (35 + 16 x g_max)  [requires capacity = g_max; no saving at G = 32 unless the workload is capped]",
+    "O1_dense_capacity_G_ordinal": "N x (35 + 5 x G) + group table (136 B per query group)",
+    "O1_dense_active_width_gmax": "N x (35 + 5 x g_max) + group table"
+  },
+  "touched_only_formulas": {
+    "W2_touched_capacity_G": "T x (35 + 16 x G) + N x 4 + T x 4",
+    "W3_touched_active_gmax": "T x (35 + 16 x g_max) + N x 4 + T x 4",
+    "O1_touched_G_ordinal": "T x (35 + 5 x G) + N x 4 + T x 4 + group table",
+    "note": "Touched-only saves memory only when the maximum T over the workload is well below N. Measured T/N is 0.84 to 0.9998."
+  },
+  "numerical_evaluation_N_100K": {
+    "W0_dense_G_current": {
+      "bytes": 54700000,
+      "MB_decimal": 54.7,
+      "fraction_of_W0": 1.0
+    },
+    "W1_dense_gmax_current": {
+      "bytes": 48300000,
+      "MB_decimal": 48.3,
+      "fraction_of_W0": 0.883
+    },
+    "O1_dense_G_ordinal": {
+      "bytes": 19500000,
+      "MB_decimal": 19.5,
+      "fraction_of_W0": 0.3565
+    },
+    "O1_dense_gmax_ordinal": {
+      "bytes": 17500000,
+      "MB_decimal": 17.5,
+      "fraction_of_W0": 0.3199
+    },
+    "W2_touched_G_current[R23]": {
+      "bytes": 48546931,
+      "MB_decimal": 48.5469,
+      "fraction_of_W0": 0.8875,
+      "T_over_N": 0.8738135593220339
+    },
+    "W2_touched_G_current[SCALE_10K_MIXED_G8]": {
+      "bytes": 46845994,
+      "MB_decimal": 46.846,
+      "fraction_of_W0": 0.8564,
+      "T_over_N": 0.842936
+    },
+    "W2_touched_G_current[SCALE_10K_UBIQUITOUS_G8]": {
+      "bytes": 55488429,
+      "MB_decimal": 55.4884,
+      "fraction_of_W0": 1.0144,
+      "T_over_N": 0.999793
+    },
+    "T_max_equals_N_worst_case_W2_G_current": {
+      "bytes": 55500000,
+      "MB_decimal": 55.5,
+      "fraction_of_W0": 1.0146
+    }
+  },
+  "numerical_evaluation_N_1M_analytical": {
+    "W0_dense_G_current": {
+      "bytes": 547000000,
+      "MB_decimal": 547.0,
+      "fraction_of_W0": 1.0
+    },
+    "W1_dense_gmax_current": {
+      "bytes": 483000000,
+      "MB_decimal": 483.0,
+      "fraction_of_W0": 0.883
+    },
+    "O1_dense_G_ordinal": {
+      "bytes": 195000000,
+      "MB_decimal": 195.0,
+      "fraction_of_W0": 0.3565
+    },
+    "O1_dense_gmax_ordinal": {
+      "bytes": 175000000,
+      "MB_decimal": 175.0,
+      "fraction_of_W0": 0.3199
+    },
+    "W2_touched_G_current[R23]": {
+      "bytes": 485471514,
+      "MB_decimal": 485.4715,
+      "fraction_of_W0": 0.8875,
+      "T_over_N": 0.8738135593220339
+    },
+    "W2_touched_G_current[SCALE_10K_MIXED_G8]": {
+      "bytes": 468457736,
+      "MB_decimal": 468.4577,
+      "fraction_of_W0": 0.8564,
+      "T_over_N": 0.842936
+    },
+    "W2_touched_G_current[SCALE_10K_UBIQUITOUS_G8]": {
+      "bytes": 554885943,
+      "MB_decimal": 554.8859,
+      "fraction_of_W0": 1.0144,
+      "T_over_N": 0.999793
+    },
+    "T_max_equals_N_worst_case_W2_G_current": {
+      "bytes": 555000000,
+      "MB_decimal": 555.0,
+      "fraction_of_W0": 1.0146
+    }
+  },
+  "window_model_2048": {
+    "current_16B": {
+      "M_document_state_bytes": 71680,
+      "M_winners_bytes": 1048576,
+      "M_cursors_bytes_assumed_layout": 2560,
+      "M_survivors_bytes": 2400,
+      "M_other_bytes_assumed": 4096,
+      "M_window_total_bytes": 1129312,
+      "fits_L2_per_core_512KiB": false,
+      "fits_L3_shared_96MiB": true,
+      "winner_payload_fits_L2": false,
+      "measured_cache_residency": "NOT_MEASURED"
+    },
+    "ordinal_O1_5B": {
+      "M_document_state_bytes": 71680,
+      "M_winners_bytes": 327680,
+      "M_cursors_bytes_assumed_layout": 2560,
+      "M_survivors_bytes": 2400,
+      "M_other_bytes_assumed": 4096,
+      "M_window_total_bytes": 408416,
+      "fits_L2_per_core_512KiB": true,
+      "fits_L3_shared_96MiB": true,
+      "winner_payload_fits_L2": true,
+      "measured_cache_residency": "NOT_MEASURED"
+    }
+  },
+  "window_size_selected": null,
+  "window_size_statement": "No universal window size is selected in S0. The model is a function of the window size and the measured widths."
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "fob_v4_01b.scalar_parity/v1",
+ "endpoint": "ordered exact scalar top-k identity (external id and f64 score bits) against A2 on the same admitted inventory",
+ "per_battery": {
+  "CONTROLS": {
+   "queries": 2,
+   "k10_below_k": 2,
+   "k10_compared": 2,
+   "k10_identical": 2,
+   "k24_below_k": 2,
+   "k24_compared": 2,
+   "k24_identical": 2
+  },
+  "R23": {
+   "queries": 60,
+   "k10_compared": 59,
+   "k10_identical": 59,
+   "k24_compared": 59,
+   "k24_identical": 59,
+   "refused": 1,
+   "k24_below_k": 1
+  },
+  "S01": {
+   "queries": 40,
+   "k10_compared": 40,
+   "k10_identical": 40,
+   "k24_compared": 40,
+   "k24_identical": 40,
+   "k24_below_k": 15,
+   "k10_below_k": 1
+  }
+ },
+ "fixed_depth_vs_exhaustive": {
+  "CONTROLS": {
+   "compared": 2,
+   "A0_top10_identical_to_A2": 2,
+   "A1_top24_identical_to_A2": 2
+  },
+  "R23": {
+   "compared": 59,
+   "A0_top10_identical_to_A2": 12,
+   "A1_top24_identical_to_A2": 11
+  },
+  "S01": {
+   "compared": 40,
+   "A0_top10_identical_to_A2": 13,
+   "A1_top24_identical_to_A2": 25
+  }
+ },
+ "historical_preservation": {
+  "compared": 101,
+  "A0_snapshot_equal_reference_V3A": 101,
+  "A1_snapshot_equal_reference_V3AB": 101
+ },
+ "reference_run": "../fob-v4/verify_reference.json"
+}

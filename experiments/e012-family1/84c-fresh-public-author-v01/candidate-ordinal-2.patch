@@ -1,0 +1,17 @@
+diff --git a/src/fix/frame.rs b/src/fix/frame.rs
+--- a/src/fix/frame.rs
++++ b/src/fix/frame.rs
+@@ -29,6 +29,13 @@
+ 
+     pub fn seq(&self) -> Option<u64> {
+         self.get(34).and_then(|v| v.parse().ok())
+     }
++
++    /// Parse tag 34 after removing surrounding ASCII spaces.
++    pub fn try_seq(&self) -> Result<Option<u64>, std::num::ParseIntError> {
++        self.get(34)
++            .map(|value| value.trim_matches(' ').parse())
++            .transpose()
++    }
+ }
+ 

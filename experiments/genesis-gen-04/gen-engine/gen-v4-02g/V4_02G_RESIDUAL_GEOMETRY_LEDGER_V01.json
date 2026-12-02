@@ -1,0 +1,2115 @@
+{
+ "schema": "genesis.v4_02g.residual_geometry_ledger/v1",
+ "labels": {
+  "MEASURED": "recorded value",
+  "DERIVED": "arithmetic on recorded values",
+  "RECONSTRUCTED": "tokenization by engine rule",
+  "OFFLINE_ORDERING": "pre-structural capture on recorded eligible inventory; not runtime selection"
+ },
+ "constants": {
+  "coverage_floor_source": 0.2,
+  "coverage_floor_f32": 0.20000000298023224,
+  "gamma": 0.25,
+  "theta_df": 0.25,
+  "min_visible_coverage_tier2_v02": 0.08,
+  "slot_cap_v02": 10,
+  "n_docs": 200,
+  "candidate_limit_K_A": 150
+ },
+ "K_A_vs_K_R": {
+  "K_A_binding_R23": {
+   "max_eligible_per_query_R23": 104,
+   "queries_with_eligible_gt_KA": 0,
+   "eligible_total_R23": 3268
+  },
+  "K_A_binding_S01_historical": "not binding (1,161 eligible, all admitted; V3 math report)",
+  "K_R_binding": {
+   "V3_A_strong_depth_losses": [
+    "Q10/G4V2-DOC-057",
+    "Q44/G4V2-DOC-139",
+    "Q51/G4V2-DOC-009",
+    "Q56/G4V2-DOC-199"
+   ],
+   "V3_AB_strong_depth_losses": [
+    "Q51/G4V2-DOC-009",
+    "Q56/G4V2-DOC-199"
+   ],
+   "V3_AB_payload_loss": [
+    "Q44/G4V2-DOC-139 (tier 0, menu, not delivered)"
+   ]
+  }
+ },
+ "ELIGIBLE_NOT_ADMITTED_label_verification": {
+  "S01|V3-0": {
+   "queries": 40,
+   "eligible_in_inventory": 1161,
+   "structurally_scored_tier_not_null": 399,
+   "depth_excluded_eligible": 762,
+   "label_ELIGIBLE_NOT_ADMITTED_count": 762,
+   "label_equals_depth_exclusion": true,
+   "relevant_depth_excluded": {
+    "contextual": 27,
+    "strong": 9
+   }
+  },
+  "S01|V3-A": {
+   "queries": 40,
+   "eligible_in_inventory": 1161,
+   "structurally_scored_tier_not_null": 399,
+   "depth_excluded_eligible": 762,
+   "label_ELIGIBLE_NOT_ADMITTED_count": 762,
+   "label_equals_depth_exclusion": true,
+   "relevant_depth_excluded": {
+    "contextual": 26,
+    "strong": 8
+   }
+  },
+  "S01|V3-AB": {
+   "queries": 40,
+   "eligible_in_inventory": 1161,
+   "structurally_scored_tier_not_null": 880,
+   "depth_excluded_eligible": 281,
+   "label_ELIGIBLE_NOT_ADMITTED_count": 281,
+   "label_equals_depth_exclusion": true,
+   "relevant_depth_excluded": {
+    "contextual": 4,
+    "strong": 1
+   }
+  },
+  "R23|V3-0": {
+   "queries": 59,
+   "eligible_in_inventory": 3268,
+   "structurally_scored_tier_not_null": 590,
+   "depth_excluded_eligible": 2678,
+   "label_ELIGIBLE_NOT_ADMITTED_count": 2678,
+   "label_equals_depth_exclusion": true,
+   "relevant_depth_excluded": {
+    "contextual": 77,
+    "strong": 7
+   }
+  },
+  "R23|V3-A": {
+   "queries": 59,
+   "eligible_in_inventory": 3268,
+   "structurally_scored_tier_not_null": 590,
+   "depth_excluded_eligible": 2678,
+   "label_ELIGIBLE_NOT_ADMITTED_count": 2678,
+   "label_equals_depth_exclusion": true,
+   "relevant_depth_excluded": {
+    "contextual": 70,
+    "strong": 4
+   }
+  },
+  "R23|V3-AB": {
+   "queries": 59,
+   "eligible_in_inventory": 3268,
+   "structurally_scored_tier_not_null": 1414,
+   "depth_excluded_eligible": 1854,
+   "label_ELIGIBLE_NOT_ADMITTED_count": 1854,
+   "label_equals_depth_exclusion": true,
+   "relevant_depth_excluded": {
+    "contextual": 19,
+    "strong": 2
+   }
+  }
+ },
+ "strong_residual_accounting": {
+  "frozen_R23_undelivered_strong_9": {
+   "coverage_floor_S1": 7,
+   "menu_S2": 2,
+   "members": [
+    "Q05/027",
+    "Q10/168",
+    "Q30/027",
+    "Q30/028",
+    "Q45/102",
+    "Q45/196",
+    "Q56/200",
+    "Q10/057 (S2)",
+    "Q22/060 (S2)"
+   ]
+  },
+  "acq_v02_undelivered_strong_9": {
+   "tier2_slot_cap_6": [
+    "Q05/027",
+    "Q10/057",
+    "Q30/027",
+    "Q51/009",
+    "Q55/037",
+    "Q56/199"
+   ],
+   "df_gate_2": [
+    "Q22/060",
+    "Q56/200"
+   ],
+   "quality_gate_1": [
+    "Q45/196"
+   ]
+  },
+  "V3_A_depth_strong_4": [
+   "Q10/057",
+   "Q44/139",
+   "Q51/009",
+   "Q56/199"
+  ]
+ },
+ "frozen_vs_acq_strong_swap_R23": {
+  "frozen_strong_delivered": 92,
+  "acq_strong_delivered": 92,
+  "lost_by_acq": [
+   "Q51/G4V2-DOC-009",
+   "Q55/G4V2-DOC-037",
+   "Q56/G4V2-DOC-199"
+  ],
+  "gained_by_acq": [
+   "Q10/G4V2-DOC-168",
+   "Q30/G4V2-DOC-028",
+   "Q45/G4V2-DOC-102"
+  ]
+ },
+ "eligibility_gate_populations_acq_touched_R23": {
+  "tier1_floor_pass": {
+   "strong": 90,
+   "contextual": 123,
+   "grade0": 270,
+   "total": 483,
+   "strong_rate": 0.18634
+  },
+  "tier2_eligible": {
+   "strong": 8,
+   "contextual": 88,
+   "grade0": 2689,
+   "total": 2785,
+   "strong_rate": 0.00287
+  },
+  "df_gate_fail": {
+   "strong": 2,
+   "contextual": 5,
+   "grade0": 4227,
+   "total": 4234,
+   "strong_rate": 0.00047
+  },
+  "quality_gate_fail": {
+   "strong": 1,
+   "contextual": 14,
+   "grade0": 2794,
+   "total": 2809,
+   "strong_rate": 0.00036
+  }
+ },
+ "denominator_only_counterfactual_frozen_floor_missed": {
+  "floor_missed_rows": {
+   "grade0": 6652,
+   "contextual": 39,
+   "strong": 7
+  },
+  "crossing_upper_bound_reconstructed_OOV": {
+   "grade0": 1100,
+   "contextual": 10,
+   "strong": 2
+  },
+  "oov_reconstruction_agreement_with_acq_counter": "32 of 59 queries (exact-token OOV overstates engine OOV)"
+ },
+ "frozen_floor_missed_named_cases_and_chains": [
+  {
+   "query_id": "Q10",
+   "doc_id": "G4V2-DOC-057",
+   "grade_R23": 2,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.29032257199287415,
+    "frozen_tier1": true,
+    "acq_gate": "tier2_eligible",
+    "acq_C_visible": 0.12079714238643646,
+    "acq_min_df_ratio": 0.065,
+    "V3_A_in_inventory": true,
+    "V3_AB_in_inventory": true
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": null
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": false,
+    "V3_AB_structurally_scored": true
+   },
+   "stage_6_menu": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": true
+   },
+   "stage_7_delivery": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": true
+   }
+  },
+  {
+   "query_id": "Q44",
+   "doc_id": "G4V2-DOC-139",
+   "grade_R23": 2,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.2978260815143585,
+    "frozen_tier1": true,
+    "acq_gate": "tier1",
+    "acq_C_visible": 0.2073933482170105,
+    "acq_min_df_ratio": 0.04,
+    "V3_A_in_inventory": true,
+    "V3_AB_in_inventory": true
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": null
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": false,
+    "V3_AB_structurally_scored": true
+   },
+   "stage_6_menu": {
+    "frozen": true,
+    "acq_v02": true,
+    "V3_A": false,
+    "V3_AB": true
+   },
+   "stage_7_delivery": {
+    "frozen": true,
+    "acq_v02": true,
+    "V3_A": false,
+    "V3_AB": false
+   }
+  },
+  {
+   "query_id": "Q51",
+   "doc_id": "G4V2-DOC-009",
+   "grade_R23": 2,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.2222222238779068,
+    "frozen_tier1": true,
+    "acq_gate": "tier2_eligible",
+    "acq_C_visible": 0.09755166620016098,
+    "acq_min_df_ratio": 0.04,
+    "V3_A_in_inventory": true,
+    "V3_AB_in_inventory": true
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": null
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": false,
+    "V3_AB_structurally_scored": false
+   },
+   "stage_6_menu": {
+    "frozen": true,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": false
+   },
+   "stage_7_delivery": {
+    "frozen": true,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": false
+   }
+  },
+  {
+   "query_id": "Q56",
+   "doc_id": "G4V2-DOC-199",
+   "grade_R23": 3,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.25925928354263306,
+    "frozen_tier1": true,
+    "acq_gate": "tier2_eligible",
+    "acq_C_visible": 0.11805257201194763,
+    "acq_min_df_ratio": 0.11,
+    "V3_A_in_inventory": true,
+    "V3_AB_in_inventory": true
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": null
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": false,
+    "V3_AB_structurally_scored": false
+   },
+   "stage_6_menu": {
+    "frozen": true,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": false
+   },
+   "stage_7_delivery": {
+    "frozen": true,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": false
+   }
+  },
+  {
+   "query_id": "Q22",
+   "doc_id": "G4V2-DOC-060",
+   "grade_R23": 2,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.25,
+    "frozen_tier1": true,
+    "acq_gate": "df_gate_fail",
+    "acq_C_visible": 0.03170972689986229,
+    "acq_min_df_ratio": 0.745,
+    "V3_A_in_inventory": false,
+    "V3_AB_in_inventory": false
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": null
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": false,
+    "V3_AB_structurally_scored": false
+   },
+   "stage_6_menu": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": false
+   },
+   "stage_7_delivery": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": false
+   }
+  },
+  {
+   "query_id": "Q45",
+   "doc_id": "G4V2-DOC-196",
+   "grade_R23": 2,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.0476190485060215,
+    "frozen_tier1": false,
+    "acq_gate": "quality_gate_fail",
+    "acq_C_visible": 0.0646892711520195,
+    "acq_min_df_ratio": 0.04,
+    "V3_A_in_inventory": false,
+    "V3_AB_in_inventory": false
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": null
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": false,
+    "V3_AB_structurally_scored": false
+   },
+   "stage_6_menu": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": false
+   },
+   "stage_7_delivery": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": false
+   }
+  },
+  {
+   "query_id": "Q56",
+   "doc_id": "G4V2-DOC-200",
+   "grade_R23": 2,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.18518519401550293,
+    "frozen_tier1": false,
+    "acq_gate": "df_gate_fail",
+    "acq_C_visible": 0.032001689076423645,
+    "acq_min_df_ratio": 0.71,
+    "V3_A_in_inventory": false,
+    "V3_AB_in_inventory": false
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": null
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": false,
+    "V3_AB_structurally_scored": false
+   },
+   "stage_6_menu": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": false
+   },
+   "stage_7_delivery": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": false,
+    "V3_AB": false
+   }
+  },
+  {
+   "query_id": "Q30",
+   "doc_id": "G4V2-DOC-028",
+   "grade_R23": 2,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.19999998807907104,
+    "frozen_tier1": false,
+    "acq_gate": "tier1",
+    "acq_C_visible": 0.23683477938175201,
+    "acq_min_df_ratio": 0.02,
+    "V3_A_in_inventory": true,
+    "V3_AB_in_inventory": true
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": 0
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": true,
+    "V3_AB_structurally_scored": true
+   },
+   "stage_6_menu": {
+    "frozen": false,
+    "acq_v02": true,
+    "V3_A": true,
+    "V3_AB": true
+   },
+   "stage_7_delivery": {
+    "frozen": false,
+    "acq_v02": true,
+    "V3_A": true,
+    "V3_AB": true
+   }
+  },
+  {
+   "query_id": "Q30",
+   "doc_id": "G4V2-DOC-027",
+   "grade_R23": 2,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.1599999964237213,
+    "frozen_tier1": false,
+    "acq_gate": "tier2_eligible",
+    "acq_C_visible": 0.14930923283100128,
+    "acq_min_df_ratio": 0.02,
+    "V3_A_in_inventory": true,
+    "V3_AB_in_inventory": true
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": 1
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": true,
+    "V3_AB_structurally_scored": true
+   },
+   "stage_6_menu": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": true,
+    "V3_AB": true
+   },
+   "stage_7_delivery": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": true,
+    "V3_AB": true
+   }
+  },
+  {
+   "query_id": "Q05",
+   "doc_id": "G4V2-DOC-027",
+   "grade_R23": 2,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.1818181872367859,
+    "frozen_tier1": false,
+    "acq_gate": "tier2_eligible",
+    "acq_C_visible": 0.1502804160118103,
+    "acq_min_df_ratio": 0.02,
+    "V3_A_in_inventory": true,
+    "V3_AB_in_inventory": true
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": 1
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": true,
+    "V3_AB_structurally_scored": true
+   },
+   "stage_6_menu": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": true,
+    "V3_AB": true
+   },
+   "stage_7_delivery": {
+    "frozen": false,
+    "acq_v02": false,
+    "V3_A": true,
+    "V3_AB": true
+   }
+  },
+  {
+   "query_id": "Q10",
+   "doc_id": "G4V2-DOC-168",
+   "grade_R23": 3,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.19354838132858276,
+    "frozen_tier1": false,
+    "acq_gate": "tier1",
+    "acq_C_visible": 0.2617394030094147,
+    "acq_min_df_ratio": 0.015,
+    "V3_A_in_inventory": true,
+    "V3_AB_in_inventory": true
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": 0
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": true,
+    "V3_AB_structurally_scored": true
+   },
+   "stage_6_menu": {
+    "frozen": false,
+    "acq_v02": true,
+    "V3_A": true,
+    "V3_AB": true
+   },
+   "stage_7_delivery": {
+    "frozen": false,
+    "acq_v02": true,
+    "V3_A": true,
+    "V3_AB": true
+   }
+  },
+  {
+   "query_id": "Q45",
+   "doc_id": "G4V2-DOC-102",
+   "grade_R23": 2,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.1428571492433548,
+    "frozen_tier1": false,
+    "acq_gate": "tier1",
+    "acq_C_visible": 0.29465824365615845,
+    "acq_min_df_ratio": 0.01,
+    "V3_A_in_inventory": true,
+    "V3_AB_in_inventory": true
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": 0
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": true,
+    "V3_AB_structurally_scored": true
+   },
+   "stage_6_menu": {
+    "frozen": false,
+    "acq_v02": true,
+    "V3_A": true,
+    "V3_AB": true
+   },
+   "stage_7_delivery": {
+    "frozen": false,
+    "acq_v02": true,
+    "V3_A": true,
+    "V3_AB": true
+   }
+  },
+  {
+   "query_id": "Q55",
+   "doc_id": "G4V2-DOC-037",
+   "grade_R23": 3,
+   "stage_1_posting_visibility": {
+    "frozen": "touched",
+    "acq_v02": "touched",
+    "V3_A_V3_AB": "touched"
+   },
+   "stage_2_eligibility": {
+    "frozen_floor_C_f32": 0.20208334922790527,
+    "frozen_tier1": true,
+    "acq_gate": "tier2_eligible",
+    "acq_C_visible": 0.159316748380661,
+    "acq_min_df_ratio": 0.025,
+    "V3_A_in_inventory": true,
+    "V3_AB_in_inventory": true
+   },
+   "stage_3_K_A_acquisition_capacity": "not_binding (max eligible per query 104 < 150)",
+   "stage_4_pre_structural_order": {
+    "V3_A_tier": 1
+   },
+   "stage_5_K_R_depth": {
+    "V3_A_structurally_scored": true,
+    "V3_AB_structurally_scored": true
+   },
+   "stage_6_menu": {
+    "frozen": true,
+    "acq_v02": false,
+    "V3_A": true,
+    "V3_AB": true
+   },
+   "stage_7_delivery": {
+    "frozen": true,
+    "acq_v02": false,
+    "V3_A": true,
+    "V3_AB": true
+   }
+  }
+ ],
+ "named_case_coverage_by_arm": [
+  {
+   "query_id": "Q10",
+   "doc_id": "G4V2-DOC-057",
+   "grade_R23": 2,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.29032257199287415,
+     "floor_ge_f32": true,
+     "tier1_by_floor": true,
+     "margin_to_floor_f32": 0.0903225690126419,
+     "min_df_ratio": 0.065
+    },
+    "acq": {
+     "C_visible": 0.12079714238643646,
+     "min_df_ratio": 0.065,
+     "gate": "tier2_eligible",
+     "tier_ledger": 255,
+     "pool_key": 0.15219064056873322
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "acq_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "V3-A": {
+    "in_inventory": true,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 10.429766,
+    "C": 0.12079714238643646,
+    "pool_key": 0.15219064056873322
+   },
+   "V3-AB": {
+    "in_inventory": true,
+    "tier": 1,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 10.429766,
+    "C": 0.12079714238643646,
+    "pool_key": 0.15219064056873322
+   }
+  },
+  {
+   "query_id": "Q44",
+   "doc_id": "G4V2-DOC-139",
+   "grade_R23": 2,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.2978260815143585,
+     "floor_ge_f32": true,
+     "tier1_by_floor": true,
+     "margin_to_floor_f32": 0.09782607853412628,
+     "min_df_ratio": 0.04
+    },
+    "acq": {
+     "C_visible": 0.2073933482170105,
+     "min_df_ratio": 0.04,
+     "gate": "tier1",
+     "tier_ledger": 0,
+     "pool_key": 0.4876255691051483
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": true,
+    "delivered": true
+   },
+   "acq_menu_delivered": {
+    "menu": true,
+    "delivered": true
+   },
+   "V3-A": {
+    "in_inventory": true,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 11.33696477,
+    "C": 0.2073933482170105,
+    "pool_key": 0.4876255691051483
+   },
+   "V3-AB": {
+    "in_inventory": true,
+    "tier": 0,
+    "menu": true,
+    "delivered": false,
+    "lex_total_credit": 11.33696477,
+    "C": 0.2073933482170105,
+    "pool_key": 0.4876255691051483
+   }
+  },
+  {
+   "query_id": "Q51",
+   "doc_id": "G4V2-DOC-009",
+   "grade_R23": 2,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.2222222238779068,
+     "floor_ge_f32": true,
+     "tier1_by_floor": true,
+     "margin_to_floor_f32": 0.02222222089767456,
+     "min_df_ratio": 0.04
+    },
+    "acq": {
+     "C_visible": 0.09755166620016098,
+     "min_df_ratio": 0.04,
+     "gate": "tier2_eligible",
+     "tier_ledger": 255,
+     "pool_key": 0.05061860755085945
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": true,
+    "delivered": true
+   },
+   "acq_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "V3-A": {
+    "in_inventory": true,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 5.319132199999999,
+    "C": 0.09755166620016098,
+    "pool_key": 0.05061860755085945
+   },
+   "V3-AB": {
+    "in_inventory": true,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 5.319132199999999,
+    "C": 0.09755166620016098,
+    "pool_key": 0.05061860755085945
+   }
+  },
+  {
+   "query_id": "Q56",
+   "doc_id": "G4V2-DOC-199",
+   "grade_R23": 3,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.25925928354263306,
+     "floor_ge_f32": true,
+     "tier1_by_floor": true,
+     "margin_to_floor_f32": 0.05925928056240082,
+     "min_df_ratio": 0.11
+    },
+    "acq": {
+     "C_visible": 0.11805257201194763,
+     "min_df_ratio": 0.11,
+     "gate": "tier2_eligible",
+     "tier_ledger": 255,
+     "pool_key": 0.09989690035581589
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": true,
+    "delivered": true
+   },
+   "acq_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "V3-A": {
+    "in_inventory": true,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 7.168051599999999,
+    "C": 0.11805257201194763,
+    "pool_key": 0.09989690035581589
+   },
+   "V3-AB": {
+    "in_inventory": true,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 7.168051599999999,
+    "C": 0.11805257201194763,
+    "pool_key": 0.09989690035581589
+   }
+  },
+  {
+   "query_id": "Q22",
+   "doc_id": "G4V2-DOC-060",
+   "grade_R23": 2,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.25,
+     "floor_ge_f32": true,
+     "tier1_by_floor": true,
+     "margin_to_floor_f32": 0.04999999701976776,
+     "min_df_ratio": 0.745
+    },
+    "acq": {
+     "C_visible": 0.03170972689986229,
+     "min_df_ratio": 0.745,
+     "gate": "df_gate_fail",
+     "tier_ledger": 255,
+     "pool_key": 0.0011823277454823256
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "acq_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "V3-A": {
+    "in_inventory": false,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 1.17585264,
+    "C": 0.03170972689986229,
+    "pool_key": 0.0011823277454823256
+   },
+   "V3-AB": {
+    "in_inventory": false,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 1.17585264,
+    "C": 0.03170972689986229,
+    "pool_key": 0.0011823277454823256
+   }
+  },
+  {
+   "query_id": "Q45",
+   "doc_id": "G4V2-DOC-196",
+   "grade_R23": 2,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.0476190485060215,
+     "floor_ge_f32": false,
+     "tier1_by_floor": false,
+     "margin_to_floor_f32": -0.15238095447421074,
+     "min_df_ratio": 0.04
+    },
+    "acq": {
+     "C_visible": 0.0646892711520195,
+     "min_df_ratio": 0.04,
+     "gate": "quality_gate_fail",
+     "tier_ledger": 255,
+     "pool_key": 0.02096235752105713
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "acq_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "V3-A": {
+    "in_inventory": false,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 5.009283,
+    "C": 0.0646892711520195,
+    "pool_key": 0.02096235752105713
+   },
+   "V3-AB": {
+    "in_inventory": false,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 5.009283,
+    "C": 0.0646892711520195,
+    "pool_key": 0.02096235752105713
+   }
+  },
+  {
+   "query_id": "Q56",
+   "doc_id": "G4V2-DOC-200",
+   "grade_R23": 2,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.18518519401550293,
+     "floor_ge_f32": false,
+     "tier1_by_floor": false,
+     "margin_to_floor_f32": -0.014814808964729309,
+     "min_df_ratio": 0.71
+    },
+    "acq": {
+     "C_visible": 0.032001689076423645,
+     "min_df_ratio": 0.71,
+     "gate": "df_gate_fail",
+     "tier_ledger": 255,
+     "pool_key": 0.002440722892060876
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "acq_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "V3-A": {
+    "in_inventory": false,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 2.38326676,
+    "C": 0.032001689076423645,
+    "pool_key": 0.002440722892060876
+   },
+   "V3-AB": {
+    "in_inventory": false,
+    "tier": null,
+    "menu": false,
+    "delivered": false,
+    "lex_total_credit": 2.38326676,
+    "C": 0.032001689076423645,
+    "pool_key": 0.002440722892060876
+   }
+  },
+  {
+   "query_id": "Q30",
+   "doc_id": "G4V2-DOC-028",
+   "grade_R23": 2,
+   "label": "frozen-floor-boundary",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.19999998807907104,
+     "floor_ge_f32": false,
+     "tier1_by_floor": false,
+     "margin_to_floor_f32": -1.4901161193847656e-08,
+     "min_df_ratio": 0.02
+    },
+    "acq": {
+     "C_visible": 0.23683477938175201,
+     "min_df_ratio": 0.02,
+     "gate": "tier1",
+     "tier_ledger": 0,
+     "pool_key": 1.2340545654296875
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "acq_menu_delivered": {
+    "menu": true,
+    "delivered": true
+   },
+   "V3-A": {
+    "in_inventory": true,
+    "tier": 0,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 22.0010477,
+    "C": 0.23683477938175201,
+    "pool_key": 1.2340545654296875
+   },
+   "V3-AB": {
+    "in_inventory": true,
+    "tier": 0,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 22.0010477,
+    "C": 0.23683477938175201,
+    "pool_key": 1.2340545654296875
+   }
+  },
+  {
+   "query_id": "Q30",
+   "doc_id": "G4V2-DOC-027",
+   "grade_R23": 2,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.1599999964237213,
+     "floor_ge_f32": false,
+     "tier1_by_floor": false,
+     "margin_to_floor_f32": -0.040000006556510925,
+     "min_df_ratio": 0.02
+    },
+    "acq": {
+     "C_visible": 0.14930923283100128,
+     "min_df_ratio": 0.02,
+     "gate": "tier2_eligible",
+     "tier_ledger": 255,
+     "pool_key": 0.3470704257488251
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "acq_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "V3-A": {
+    "in_inventory": true,
+    "tier": 1,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 15.5684116,
+    "C": 0.14930923283100128,
+    "pool_key": 0.3470704257488251
+   },
+   "V3-AB": {
+    "in_inventory": true,
+    "tier": 1,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 15.5684116,
+    "C": 0.14930923283100128,
+    "pool_key": 0.3470704257488251
+   }
+  },
+  {
+   "query_id": "Q05",
+   "doc_id": "G4V2-DOC-027",
+   "grade_R23": 2,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.1818181872367859,
+     "floor_ge_f32": false,
+     "tier1_by_floor": false,
+     "margin_to_floor_f32": -0.01818181574344635,
+     "min_df_ratio": 0.02
+    },
+    "acq": {
+     "C_visible": 0.1502804160118103,
+     "min_df_ratio": 0.02,
+     "gate": "tier2_eligible",
+     "tier_ledger": 255,
+     "pool_key": 0.33051931858062744
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "acq_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "V3-A": {
+    "in_inventory": true,
+    "tier": 1,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 14.6349774,
+    "C": 0.1502804160118103,
+    "pool_key": 0.33051931858062744
+   },
+   "V3-AB": {
+    "in_inventory": true,
+    "tier": 1,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 14.6349774,
+    "C": 0.1502804160118103,
+    "pool_key": 0.33051931858062744
+   }
+  },
+  {
+   "query_id": "Q10",
+   "doc_id": "G4V2-DOC-168",
+   "grade_R23": 3,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.19354838132858276,
+     "floor_ge_f32": false,
+     "tier1_by_floor": false,
+     "margin_to_floor_f32": -0.006451621651649475,
+     "min_df_ratio": 0.015
+    },
+    "acq": {
+     "C_visible": 0.2617394030094147,
+     "min_df_ratio": 0.015,
+     "gate": "tier1",
+     "tier_ledger": 0,
+     "pool_key": 1.5444178581237793
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "acq_menu_delivered": {
+    "menu": true,
+    "delivered": true
+   },
+   "V3-A": {
+    "in_inventory": true,
+    "tier": 0,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 22.5437729,
+    "C": 0.2617394030094147,
+    "pool_key": 1.5444178581237793
+   },
+   "V3-AB": {
+    "in_inventory": true,
+    "tier": 0,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 22.5437729,
+    "C": 0.2617394030094147,
+    "pool_key": 1.5444178581237793
+   }
+  },
+  {
+   "query_id": "Q45",
+   "doc_id": "G4V2-DOC-102",
+   "grade_R23": 2,
+   "label": "strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.1428571492433548,
+     "floor_ge_f32": false,
+     "tier1_by_floor": false,
+     "margin_to_floor_f32": -0.05714285373687744,
+     "min_df_ratio": 0.01
+    },
+    "acq": {
+     "C_visible": 0.29465824365615845,
+     "min_df_ratio": 0.01,
+     "gate": "tier1",
+     "tier_ledger": 0,
+     "pool_key": 1.673143744468689
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "acq_menu_delivered": {
+    "menu": true,
+    "delivered": true
+   },
+   "V3-A": {
+    "in_inventory": true,
+    "tier": 0,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 19.2706382,
+    "C": 0.29465824365615845,
+    "pool_key": 1.673143744468689
+   },
+   "V3-AB": {
+    "in_inventory": true,
+    "tier": 0,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 19.2706382,
+    "C": 0.29465824365615845,
+    "pool_key": 1.673143744468689
+   }
+  },
+  {
+   "query_id": "Q55",
+   "doc_id": "G4V2-DOC-037",
+   "grade_R23": 3,
+   "label": "contextual-or-strong",
+   "eligibility": {
+    "frozen": {
+     "C_uniform_over_all_groups": 0.20208334922790527,
+     "floor_ge_f32": true,
+     "tier1_by_floor": true,
+     "margin_to_floor_f32": 0.0020833462476730347,
+     "min_df_ratio": 0.025
+    },
+    "acq": {
+     "C_visible": 0.159316748380661,
+     "min_df_ratio": 0.025,
+     "gate": "tier2_eligible",
+     "tier_ledger": 255,
+     "pool_key": 0.2775604724884033
+    }
+   },
+   "frozen_menu_delivered": {
+    "menu": true,
+    "delivered": true
+   },
+   "acq_menu_delivered": {
+    "menu": false,
+    "delivered": false
+   },
+   "V3-A": {
+    "in_inventory": true,
+    "tier": 1,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 10.9354023,
+    "C": 0.159316748380661,
+    "pool_key": 0.2775604724884033
+   },
+   "V3-AB": {
+    "in_inventory": true,
+    "tier": 1,
+    "menu": true,
+    "delivered": true,
+    "lex_total_credit": 10.9354023,
+    "C": 0.159316748380661,
+    "pool_key": 0.2775604724884033
+   }
+  }
+ ],
+ "denominator_counterfactual_named": {
+  "Q10/G4V2-DOC-057": {
+   "raw_groups": 31,
+   "oov_groups_reconstructed": 1,
+   "oov_tokens": [
+    "statistic"
+   ],
+   "C_frozen": 0.29032257199287415,
+   "C_denominator_only_counterfactual": 0.2999999910593033,
+   "crosses_floor_f32_counterfactual": true,
+   "crosses_floor_f32_frozen": true
+  },
+  "Q44/G4V2-DOC-139": {
+   "raw_groups": 23,
+   "oov_groups_reconstructed": 1,
+   "oov_tokens": [
+    "account"
+   ],
+   "C_frozen": 0.2978260815143585,
+   "C_denominator_only_counterfactual": 0.3113636306741021,
+   "crosses_floor_f32_counterfactual": true,
+   "crosses_floor_f32_frozen": true
+  },
+  "Q51/G4V2-DOC-009": {
+   "raw_groups": 18,
+   "oov_groups_reconstructed": 3,
+   "oov_tokens": [
+    "rated",
+    "fluency",
+    "produce"
+   ],
+   "C_frozen": 0.2222222238779068,
+   "C_denominator_only_counterfactual": 0.26666666865348815,
+   "crosses_floor_f32_counterfactual": true,
+   "crosses_floor_f32_frozen": true
+  },
+  "Q56/G4V2-DOC-199": {
+   "raw_groups": 27,
+   "oov_groups_reconstructed": 7,
+   "oov_tokens": [
+    "how",
+    "many",
+    "twelve",
+    "met",
+    "condition",
+    "condition",
+    "tallies"
+   ],
+   "C_frozen": 0.25925928354263306,
+   "C_denominator_only_counterfactual": 0.35000003278255465,
+   "crosses_floor_f32_counterfactual": true,
+   "crosses_floor_f32_frozen": true
+  },
+  "Q22/G4V2-DOC-060": {
+   "raw_groups": 12,
+   "oov_groups_reconstructed": 1,
+   "oov_tokens": [
+    "study"
+   ],
+   "C_frozen": 0.25,
+   "C_denominator_only_counterfactual": 0.2727272727272727,
+   "crosses_floor_f32_counterfactual": true,
+   "crosses_floor_f32_frozen": true
+  },
+  "Q45/G4V2-DOC-196": {
+   "raw_groups": 21,
+   "oov_groups_reconstructed": 3,
+   "oov_tokens": [
+    "saturation",
+    "confirm",
+    "modify"
+   ],
+   "C_frozen": 0.0476190485060215,
+   "C_denominator_only_counterfactual": 0.055555556590358414,
+   "crosses_floor_f32_counterfactual": false,
+   "crosses_floor_f32_frozen": false
+  },
+  "Q56/G4V2-DOC-200": {
+   "raw_groups": 27,
+   "oov_groups_reconstructed": 7,
+   "oov_tokens": [
+    "how",
+    "many",
+    "twelve",
+    "met",
+    "condition",
+    "condition",
+    "tallies"
+   ],
+   "C_frozen": 0.18518519401550293,
+   "C_denominator_only_counterfactual": 0.25000001192092897,
+   "crosses_floor_f32_counterfactual": true,
+   "crosses_floor_f32_frozen": false
+  },
+  "Q30/G4V2-DOC-028": {
+   "raw_groups": 25,
+   "oov_groups_reconstructed": 4,
+   "oov_tokens": [
+    "declines",
+    "earn",
+    "credit",
+    "recovering"
+   ],
+   "C_frozen": 0.19999998807907104,
+   "C_denominator_only_counterfactual": 0.238095223903656,
+   "crosses_floor_f32_counterfactual": true,
+   "crosses_floor_f32_frozen": false
+  },
+  "Q30/G4V2-DOC-027": {
+   "raw_groups": 25,
+   "oov_groups_reconstructed": 4,
+   "oov_tokens": [
+    "declines",
+    "earn",
+    "credit",
+    "recovering"
+   ],
+   "C_frozen": 0.1599999964237213,
+   "C_denominator_only_counterfactual": 0.19047618621871584,
+   "crosses_floor_f32_counterfactual": false,
+   "crosses_floor_f32_frozen": false
+  },
+  "Q05/G4V2-DOC-027": {
+   "raw_groups": 22,
+   "oov_groups_reconstructed": 1,
+   "oov_tokens": [
+    "earn"
+   ],
+   "C_frozen": 0.1818181872367859,
+   "C_denominator_only_counterfactual": 0.19047619615282332,
+   "crosses_floor_f32_counterfactual": false,
+   "crosses_floor_f32_frozen": false
+  },
+  "Q10/G4V2-DOC-168": {
+   "raw_groups": 31,
+   "oov_groups_reconstructed": 1,
+   "oov_tokens": [
+    "statistic"
+   ],
+   "C_frozen": 0.19354838132858276,
+   "C_denominator_only_counterfactual": 0.19999999403953553,
+   "crosses_floor_f32_counterfactual": false,
+   "crosses_floor_f32_frozen": false
+  },
+  "Q45/G4V2-DOC-102": {
+   "raw_groups": 21,
+   "oov_groups_reconstructed": 3,
+   "oov_tokens": [
+    "saturation",
+    "confirm",
+    "modify"
+   ],
+   "C_frozen": 0.1428571492433548,
+   "C_denominator_only_counterfactual": 0.16666667411724725,
+   "crosses_floor_f32_counterfactual": false,
+   "crosses_floor_f32_frozen": false
+  },
+  "Q55/G4V2-DOC-037": {
+   "raw_groups": 24,
+   "oov_groups_reconstructed": 4,
+   "oov_tokens": [
+    "how",
+    "item",
+    "items",
+    "accompany"
+   ],
+   "C_frozen": 0.20208334922790527,
+   "C_denominator_only_counterfactual": 0.24250001907348634,
+   "crosses_floor_f32_counterfactual": true,
+   "crosses_floor_f32_frozen": true
+  }
+ },
+ "q30_028_boundary": {
+  "raw_groups_Q30": 25,
+  "recorded_C_frozen_f32": 0.19999998807907104,
+  "floor_f32_value": 0.20000000298023224,
+  "floor_as_real": 0.2,
+  "C_times_groups_recorded": 4.999999701976776,
+  "exact_real_value_if_sum_q_integer_over_groups": null,
+  "sum_q_rounded": 5,
+  "exact_rational_sum_over_groups": "5/25",
+  "exact_rational_value": 0.2,
+  "exact_rational_ge_real_0_2": true,
+  "exact_rational_ge_f32_floor": false
+ },
+ "offline_ordering_capture": {
+  "V3-0 tiered (tier, lex*C^2)": {
+   "K10": {
+    "strong_captured": 91,
+    "contextual_captured": 134,
+    "grade0_captured": 365,
+    "named_residuals_captured": [
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q45/G4V2-DOC-102"
+    ]
+   },
+   "K24": {
+    "strong_captured": 95,
+    "contextual_captured": 184,
+    "grade0_captured": 1135,
+    "named_residuals_captured": [
+     "Q05/G4V2-DOC-027",
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q30/G4V2-DOC-027",
+     "Q44/G4V2-DOC-139",
+     "Q45/G4V2-DOC-102",
+     "Q55/G4V2-DOC-037"
+    ]
+   }
+  },
+  "V3-A continuous (lex*(g+(1-g)C^2))": {
+   "K10": {
+    "strong_captured": 94,
+    "contextual_captured": 141,
+    "grade0_captured": 355,
+    "named_residuals_captured": [
+     "Q05/G4V2-DOC-027",
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q30/G4V2-DOC-027",
+     "Q45/G4V2-DOC-102",
+     "Q55/G4V2-DOC-037"
+    ]
+   },
+   "K24": {
+    "strong_captured": 96,
+    "contextual_captured": 192,
+    "grade0_captured": 1126,
+    "named_residuals_captured": [
+     "Q05/G4V2-DOC-027",
+     "Q10/G4V2-DOC-057",
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q30/G4V2-DOC-027",
+     "Q44/G4V2-DOC-139",
+     "Q45/G4V2-DOC-102",
+     "Q55/G4V2-DOC-037"
+    ]
+   }
+  },
+  "lex only": {
+   "K10": {
+    "strong_captured": 94,
+    "contextual_captured": 146,
+    "grade0_captured": 350,
+    "named_residuals_captured": [
+     "Q05/G4V2-DOC-027",
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q30/G4V2-DOC-027",
+     "Q45/G4V2-DOC-102",
+     "Q55/G4V2-DOC-037"
+    ]
+   },
+   "K24": {
+    "strong_captured": 96,
+    "contextual_captured": 192,
+    "grade0_captured": 1126,
+    "named_residuals_captured": [
+     "Q05/G4V2-DOC-027",
+     "Q10/G4V2-DOC-057",
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q30/G4V2-DOC-027",
+     "Q44/G4V2-DOC-139",
+     "Q45/G4V2-DOC-102",
+     "Q55/G4V2-DOC-037"
+    ]
+   }
+  },
+  "coverage only (C, ties by lex)": {
+   "K10": {
+    "strong_captured": 91,
+    "contextual_captured": 128,
+    "grade0_captured": 371,
+    "named_residuals_captured": [
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q45/G4V2-DOC-102"
+    ]
+   },
+   "K24": {
+    "strong_captured": 95,
+    "contextual_captured": 176,
+    "grade0_captured": 1143,
+    "named_residuals_captured": [
+     "Q05/G4V2-DOC-027",
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q30/G4V2-DOC-027",
+     "Q44/G4V2-DOC-139",
+     "Q45/G4V2-DOC-102",
+     "Q55/G4V2-DOC-037"
+    ]
+   }
+  },
+  "lex*C (linear)": {
+   "K10": {
+    "strong_captured": 92,
+    "contextual_captured": 137,
+    "grade0_captured": 361,
+    "named_residuals_captured": [
+     "Q05/G4V2-DOC-027",
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q45/G4V2-DOC-102"
+    ]
+   },
+   "K24": {
+    "strong_captured": 95,
+    "contextual_captured": 184,
+    "grade0_captured": 1135,
+    "named_residuals_captured": [
+     "Q05/G4V2-DOC-027",
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q30/G4V2-DOC-027",
+     "Q44/G4V2-DOC-139",
+     "Q45/G4V2-DOC-102",
+     "Q55/G4V2-DOC-037"
+    ]
+   }
+  },
+  "lex*C^2 (no tier, no smoothing)": {
+   "K10": {
+    "strong_captured": 91,
+    "contextual_captured": 135,
+    "grade0_captured": 364,
+    "named_residuals_captured": [
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q45/G4V2-DOC-102"
+    ]
+   },
+   "K24": {
+    "strong_captured": 95,
+    "contextual_captured": 184,
+    "grade0_captured": 1135,
+    "named_residuals_captured": [
+     "Q05/G4V2-DOC-027",
+     "Q10/G4V2-DOC-168",
+     "Q30/G4V2-DOC-028",
+     "Q30/G4V2-DOC-027",
+     "Q44/G4V2-DOC-139",
+     "Q45/G4V2-DOC-102",
+     "Q55/G4V2-DOC-037"
+    ]
+   }
+  }
+ },
+ "offline_relevance_oracle_ceiling": {
+  "K10": {
+   "strong_capturable_ceiling": 98,
+   "contextual_capturable_ceiling": 208
+  },
+  "K24": {
+   "strong_capturable_ceiling": 98,
+   "contextual_capturable_ceiling": 211
+  }
+ },
+ "eligible_inventory_relevance_R23": {
+  "grade0": 2959,
+  "strong": 98,
+  "contextual": 211
+ },
+ "v3a_depth_competitors": {
+  "Q10/G4V2-DOC-057": {
+   "eligible_inventory_size": 67,
+   "V3_A_rank_in_eligible_inventory": 21,
+   "target": {
+    "lex": 10.429766,
+    "C": 0.12079714238643646,
+    "tier": 1,
+    "grade": 2,
+    "continuous_score": 2.7215844649271266
+   },
+   "top10_competitors": [
+    {
+     "doc": "G4V2-DOC-166",
+     "grade": 3,
+     "lex": 47.53129878,
+     "C": 0.582108736038208,
+     "tier": 0,
+     "continuous_score": 23.96233083520815
+    },
+    {
+     "doc": "G4V2-DOC-165",
+     "grade": 3,
+     "lex": 28.7330418,
+     "C": 0.2886113226413727,
+     "tier": 0,
+     "continuous_score": 8.97828171647034
+    },
+    {
+     "doc": "G4V2-DOC-167",
+     "grade": 1,
+     "lex": 25.7016103,
+     "C": 0.2656592130661011,
+     "tier": 0,
+     "continuous_score": 7.785817417031448
+    },
+    {
+     "doc": "G4V2-DOC-168",
+     "grade": 3,
+     "lex": 22.5437729,
+     "C": 0.2617394030094147,
+     "tier": 0,
+     "continuous_score": 6.794256621560743
+    },
+    {
+     "doc": "G4V2-DOC-182",
+     "grade": 0,
+     "lex": 16.352064,
+     "C": 0.2304803431034088,
+     "tier": 0,
+     "continuous_score": 4.739496806280896
+    },
+    {
+     "doc": "G4V2-DOC-060",
+     "grade": 2,
+     "lex": 15.92179838,
+     "C": 0.1819314956665039,
+     "tier": 1,
+     "continuous_score": 4.3756971237664235
+    },
+    {
+     "doc": "G4V2-DOC-023",
+     "grade": 0,
+     "lex": 14.5433115,
+     "C": 0.16023331880569458,
+     "tier": 1,
+     "continuous_score": 3.9158744243147465
+    },
+    {
+     "doc": "G4V2-DOC-026",
+     "grade": 0,
+     "lex": 13.67200546,
+     "C": 0.1901094764471054,
+     "tier": 1,
+     "continuous_score": 3.7885976130607184
+    },
+    {
+     "doc": "G4V2-DOC-047",
+     "grade": 0,
+     "lex": 12.104330880000001,
+     "C": 0.19350844621658325,
+     "tier": 1,
+     "continuous_score": 3.3660224317573997
+    },
+    {
+     "doc": "G4V2-DOC-036",
+     "grade": 0,
+     "lex": 11.5515297,
+     "C": 0.18467755615711212,
+     "tier": 1,
+     "continuous_score": 3.183363044049871
+    }
+   ],
+   "top10_grade_counts": {
+    "strong": 4,
+    "contextual": 1,
+    "grade0": 5
+   }
+  },
+  "Q44/G4V2-DOC-139": {
+   "eligible_inventory_size": 70,
+   "V3_A_rank_in_eligible_inventory": 17,
+   "target": {
+    "lex": 11.33696477,
+    "C": 0.2073933482170105,
+    "tier": 0,
+    "grade": 2,
+    "continuous_score": 3.199960346537468
+   },
+   "top10_competitors": [
+    {
+     "doc": "G4V2-DOC-138",
+     "grade": 2,
+     "lex": 24.13155618,
+     "C": 0.4748156666755676,
+     "tier": 0,
+     "continuous_score": 10.113232054198155
+    },
+    {
+     "doc": "G4V2-DOC-192",
+     "grade": 1,
+     "lex": 21.11037117,
+     "C": 0.37292253971099854,
+     "tier": 0,
+     "continuous_score": 7.479476607336136
+    },
+    {
+     "doc": "G4V2-DOC-140",
+     "grade": 1,
+     "lex": 20.00319776,
+     "C": 0.3462303876876831,
+     "tier": 0,
+     "continuous_score": 6.799219160139901
+    },
+    {
+     "doc": "G4V2-DOC-034",
+     "grade": 0,
+     "lex": 16.468647,
+     "C": 0.2690434753894806,
+     "tier": 0,
+     "continuous_score": 5.011216495790876
+    },
+    {
+     "doc": "G4V2-DOC-035",
+     "grade": 0,
+     "lex": 14.51549588,
+     "C": 0.24489210546016693,
+     "tier": 0,
+     "continuous_score": 4.281768019421393
+    },
+    {
+     "doc": "G4V2-DOC-189",
+     "grade": 1,
+     "lex": 14.89013596,
+     "C": 0.20740750432014465,
+     "tier": 0,
+     "continuous_score": 4.202940471566006
+    },
+    {
+     "doc": "G4V2-DOC-078",
+     "grade": 0,
+     "lex": 14.24751178,
+     "C": 0.24486371874809265,
+     "tier": 0,
+     "continuous_score": 4.202569751142996
+    },
+    {
+     "doc": "G4V2-DOC-013",
+     "grade": 0,
+     "lex": 14.37142396,
+     "C": 0.20402753353118896,
+     "tier": 0,
+     "continuous_score": 4.04153796580195
+    },
+    {
+     "doc": "G4V2-DOC-142",
+     "grade": 0,
+     "lex": 14.13855048,
+     "C": 0.20374222099781036,
+     "tier": 0,
+     "continuous_score": 3.974815508052764
+    },
+    {
+     "doc": "G4V2-DOC-159",
+     "grade": 0,
+     "lex": 13.27957361,
+     "C": 0.24580714106559753,
+     "tier": 0,
+     "continuous_score": 3.921668740233669
+    }
+   ],
+   "top10_grade_counts": {
+    "strong": 1,
+    "contextual": 3,
+    "grade0": 6
+   }
+  },
+  "Q51/G4V2-DOC-009": {
+   "eligible_inventory_size": 61,
+   "V3_A_rank_in_eligible_inventory": 29,
+   "target": {
+    "lex": 5.319132199999999,
+    "C": 0.09755166620016098,
+    "tier": 1,
+    "grade": 2,
+    "continuous_score": 1.3677470033361216
+   },
+   "top10_competitors": [
+    {
+     "doc": "G4V2-DOC-198",
+     "grade": 0,
+     "lex": 15.5573085,
+     "C": 0.3958543539047241,
+     "tier": 0,
+     "continuous_score": 5.7177076182381805
+    },
+    {
+     "doc": "G4V2-DOC-036",
+     "grade": 0,
+     "lex": 11.0258483,
+     "C": 0.2900042235851288,
+     "tier": 0,
+     "continuous_score": 3.4519377140148917
+    },
+    {
+     "doc": "G4V2-DOC-197",
+     "grade": 0,
+     "lex": 10.5419084,
+     "C": 0.23355954885482788,
+     "tier": 0,
+     "continuous_score": 3.0667734244233187
+    },
+    {
+     "doc": "G4V2-DOC-035",
+     "grade": 0,
+     "lex": 10.1388941,
+     "C": 0.23464778065681458,
+     "tier": 0,
+     "continuous_score": 2.953405970462373
+    },
+    {
+     "doc": "G4V2-DOC-014",
+     "grade": 1,
+     "lex": 9.93398254,
+     "C": 0.2398606687784195,
+     "tier": 0,
+     "continuous_score": 2.912145544353628
+    },
+    {
+     "doc": "G4V2-DOC-013",
+     "grade": 1,
+     "lex": 9.12717232,
+     "C": 0.18669308722019196,
+     "tier": 1,
+     "continuous_score": 2.5203840419922687
+    },
+    {
+     "doc": "G4V2-DOC-053",
+     "grade": 0,
+     "lex": 7.822809,
+     "C": 0.17831292748451233,
+     "tier": 1,
+     "continuous_score": 2.1422498433038415
+    },
+    {
+     "doc": "G4V2-DOC-011",
+     "grade": 1,
+     "lex": 7.3919798,
+     "C": 0.15815402567386627,
+     "tier": 1,
+     "continuous_score": 1.9866649567771542
+    },
+    {
+     "doc": "G4V2-DOC-016",
+     "grade": 1,
+     "lex": 7.230869780000001,
+     "C": 0.16886481642723083,
+     "tier": 1,
+     "continuous_score": 1.962360403011255
+    },
+    {
+     "doc": "G4V2-DOC-159",
+     "grade": 0,
+     "lex": 6.49570838,
+     "C": 0.22574977576732635,
+     "tier": 0,
+     "continuous_score": 1.8722074958897672
+    }
+   ],
+   "top10_grade_counts": {
+    "grade0": 6,
+    "contextual": 4
+   }
+  },
+  "Q56/G4V2-DOC-199": {
+   "eligible_inventory_size": 53,
+   "V3_A_rank_in_eligible_inventory": 25,
+   "target": {
+    "lex": 7.168051599999999,
+    "C": 0.11805257201194763,
+    "tier": 1,
+    "grade": 3,
+    "continuous_score": 1.866935578201485
+   },
+   "top10_competitors": [
+    {
+     "doc": "G4V2-DOC-083",
+     "grade": 1,
+     "lex": 16.72096664,
+     "C": 0.2830200493335724,
+     "tier": 0,
+     "continuous_score": 5.184758099143242
+    },
+    {
+     "doc": "G4V2-DOC-082",
+     "grade": 0,
+     "lex": 16.09535172,
+     "C": 0.27070966362953186,
+     "tier": 0,
+     "continuous_score": 4.90848339049324
+    },
+    {
+     "doc": "G4V2-DOC-038",
+     "grade": 0,
+     "lex": 11.82720938,
+     "C": 0.2231251299381256,
+     "tier": 0,
+     "continuous_score": 3.398413994585539
+    },
+    {
+     "doc": "G4V2-DOC-127",
+     "grade": 0,
+     "lex": 12.05862834,
+     "C": 0.20258691906929016,
+     "tier": 0,
+     "continuous_score": 3.3858348674953542
+    },
+    {
+     "doc": "G4V2-DOC-084",
+     "grade": 1,
+     "lex": 11.83658505,
+     "C": 0.1911403238773346,
+     "tier": 1,
+     "continuous_score": 3.283480145463794
+    },
+    {
+     "doc": "G4V2-DOC-144",
+     "grade": 0,
+     "lex": 11.21540196,
+     "C": 0.2031233310699463,
+     "tier": 0,
+     "continuous_score": 3.1509034291625153
+    },
+    {
+     "doc": "G4V2-DOC-187",
+     "grade": 0,
+     "lex": 10.40462664,
+     "C": 0.2598395049571991,
+     "tier": 0,
+     "continuous_score": 3.1280201741657336
+    },
+    {
+     "doc": "G4V2-DOC-081",
+     "grade": 1,
+     "lex": 9.743639,
+     "C": 0.15913866460323334,
+     "tier": 1,
+     "continuous_score": 2.620978830515216
+    },
+    {
+     "doc": "G4V2-DOC-114",
+     "grade": 0,
+     "lex": 9.27385956,
+     "C": 0.16795982420444489,
+     "tier": 1,
+     "continuous_score": 2.514680069051951
+    },
+    {
+     "doc": "G4V2-DOC-043",
+     "grade": 0,
+     "lex": 8.9175781,
+     "C": 0.16538487374782562,
+     "tier": 1,
+     "continuous_score": 2.412330768607262
+    }
+   ],
+   "top10_grade_counts": {
+    "contextual": 3,
+    "grade0": 7
+   }
+  }
+ },
+ "telemetry_blocked": {
+  "frozen_per_pair_eligibility_and_admission": "not exported (frozen rows exist only for touched candidates in G0)",
+  "per_group_weights_r_norm_r_vis": "not exported (BLOCKED_BY_TELEMETRY)",
+  "frozen_exact_OOV_counts_per_query": "not exported; reconstructed with exact-token rule (32/59 agreement with engine ACQ counter)",
+  "positional_coherence_components_prox_ord_phr_seg_and_f_cov": "not exported; G-P cannot test coherence components",
+  "V3_structural_final_scores": "not exported in ledgers",
+  "V3_acquisition_counters": "not exported for V3 arms (00B rows cover per-candidate features only)"
+ }
+}

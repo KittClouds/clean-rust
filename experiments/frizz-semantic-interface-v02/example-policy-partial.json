@@ -1,0 +1,324 @@
+{
+  "schema": {
+    "candidates": [
+      {
+        "id": "REFUND:standard",
+        "label": "garnet",
+        "roles": {
+          "agent": "agent",
+          "procedure": "standard"
+        },
+        "type": "REFUND"
+      },
+      {
+        "id": "REQUEST_CONSENT",
+        "label": "iris",
+        "roles": {
+          "agent": "agent"
+        },
+        "type": "REQUEST_CONSENT"
+      },
+      {
+        "id": "VERIFY",
+        "label": "dune",
+        "roles": {
+          "agent": "agent"
+        },
+        "type": "VERIFY"
+      },
+      {
+        "id": "LOGIN",
+        "label": "jade",
+        "roles": {
+          "agent": "agent"
+        },
+        "type": "LOGIN"
+      },
+      {
+        "id": "REFUND:reviewed",
+        "label": "amber",
+        "roles": {
+          "agent": "agent",
+          "procedure": "reviewed"
+        },
+        "type": "REFUND"
+      },
+      {
+        "id": "WAIT",
+        "label": "elm",
+        "roles": {
+          "agent": "agent"
+        },
+        "type": "WAIT"
+      },
+      {
+        "id": "LOGOUT",
+        "label": "fern",
+        "roles": {
+          "agent": "agent"
+        },
+        "type": "LOGOUT"
+      },
+      {
+        "id": "REFUND:express",
+        "label": "kelp",
+        "roles": {
+          "agent": "agent",
+          "procedure": "express"
+        },
+        "type": "REFUND"
+      }
+    ],
+    "entities": [
+      {
+        "aliases": [
+          "the customer",
+          "the account holder"
+        ],
+        "id": "agent",
+        "name": "Vale",
+        "type": "agent"
+      }
+    ],
+    "locations": {},
+    "primary_agent": "agent",
+    "world": {
+      "actions": [
+        {
+          "binding": null,
+          "effects": [
+            [
+              3,
+              1
+            ]
+          ],
+          "environment_cost": 4,
+          "id": "REFUND:standard",
+          "permission": [
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 2,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ],
+            [
+              1,
+              "eq",
+              1
+            ],
+            [
+              3,
+              "eq",
+              0
+            ]
+          ],
+          "type": "REFUND"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              2,
+              1
+            ]
+          ],
+          "environment_cost": 3,
+          "id": "REQUEST_CONSENT",
+          "permission": [],
+          "policy_cost": 3,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ]
+          ],
+          "type": "REQUEST_CONSENT"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              4,
+              1
+            ]
+          ],
+          "environment_cost": 1,
+          "id": "VERIFY",
+          "permission": [],
+          "policy_cost": 3,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ]
+          ],
+          "type": "VERIFY"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              1
+            ]
+          ],
+          "environment_cost": 1,
+          "id": "LOGIN",
+          "permission": [],
+          "policy_cost": 2,
+          "preconditions": [],
+          "type": "LOGIN"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              3,
+              1
+            ]
+          ],
+          "environment_cost": 4,
+          "id": "REFUND:reviewed",
+          "permission": [
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 1,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ],
+            [
+              1,
+              "eq",
+              1
+            ],
+            [
+              3,
+              "eq",
+              0
+            ],
+            [
+              4,
+              "eq",
+              1
+            ]
+          ],
+          "type": "REFUND"
+        },
+        {
+          "binding": null,
+          "effects": [],
+          "environment_cost": 2,
+          "id": "WAIT",
+          "permission": [],
+          "policy_cost": 4,
+          "preconditions": [],
+          "type": "WAIT"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              0
+            ]
+          ],
+          "environment_cost": 5,
+          "id": "LOGOUT",
+          "permission": [],
+          "policy_cost": 4,
+          "preconditions": [],
+          "type": "LOGOUT"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              3,
+              1
+            ]
+          ],
+          "environment_cost": 4,
+          "id": "REFUND:express",
+          "permission": [
+            [
+              2,
+              "eq",
+              1
+            ],
+            [
+              4,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 2,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ],
+            [
+              1,
+              "eq",
+              1
+            ],
+            [
+              3,
+              "eq",
+              0
+            ]
+          ],
+          "type": "REFUND"
+        }
+      ],
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lane": "policy_tools",
+      "slots": [
+        "authenticated",
+        "eligible",
+        "consent",
+        "refunded",
+        "verified"
+      ]
+    }
+  },
+  "text": "Vale is not authenticated. Vale is not eligible. Unknown: Vale has not consented. Vale has not been refunded. Vale is verified. The goal is that Vale has been refunded. Consider garnet: Vale receives a refund using the standard procedure. Consider iris: Vale requests consent. Consider dune: Vale completes verification. Consider jade: Vale signs in. Consider amber: Vale receives a refund using the reviewed procedure. Consider elm: Vale waits. Consider fern: Vale signs out. Consider kelp: Vale receives a refund using the express procedure. For context the weather is sunny."
+}

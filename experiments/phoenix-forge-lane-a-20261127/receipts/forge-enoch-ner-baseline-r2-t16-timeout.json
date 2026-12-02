@@ -1,0 +1,47 @@
+{
+  "schema": "phoenix_forge_benchmark_attempt_v01",
+  "benchmark_id": "PHOENIX_FORGE_ENOCH_B02_GLINER_THREAD_COUNT_PROBE",
+  "status": "INCOMPLETE_STOPPED_AFTER_RUNTIME_BOUND",
+  "candidate": {
+    "threads": 16,
+    "precision": "fp32",
+    "device": "cpu",
+    "chunk_words": 384,
+    "overlap_words": 64,
+    "threshold": 0.5,
+    "measured_trials_requested": 3
+  },
+  "baseline_receipt": {
+    "name": "forge-enoch-ner-baseline-r1.json",
+    "sha256": "8793aabfcc219082bb4aa66c4e1ca4b4490e37ebe25e5a21fa89e7cab6238326",
+    "threads": 8,
+    "median_full_source_inference_micros": 107306136
+  },
+  "source": {
+    "basename": "THE COMPLETE Enoch.txt",
+    "bytes": 329220,
+    "sha256": "1fc90eda440053332599a1c88b4f89fae3174a4ded2129b2a3524e59019e40df",
+    "source_text_persisted": false,
+    "parsed_document_data_persisted": false
+  },
+  "model_revision": "fastino/gliner2.5-base-v1@72ac19b486cd4557424c8d61114e7530c243e9b0",
+  "process": {
+    "pid": 10808,
+    "started_local": "2026-11-28T02:30:17-05:00",
+    "stopped_local": "2026-11-28T02:52:15-05:00",
+    "elapsed_seconds": 1318,
+    "cpu_seconds_at_stop": 12735.03125,
+    "sampled_working_set_bytes": 1267322880,
+    "sampled_private_bytes": 1393864704,
+    "receipt_write_reached": false
+  },
+  "verification": {
+    "output_fingerprint": null,
+    "exact_output_parity_with_8_thread_baseline": "unverified",
+    "source_span_validity": "unverified",
+    "performance_winner": false
+  },
+  "termination_reason": "The 16-thread run exceeded 12 times the complete 8-thread median per-pass time without reaching its receipt write. The process was stopped to avoid further CPU use.",
+  "extracted_text_persisted": false,
+  "source_copied": false
+}

@@ -1,0 +1,355 @@
+{
+  "blocks": [
+    {
+      "source_id": "0",
+      "source_span": {
+        "end": 165,
+        "quote": "Aster S201 is not authenticated. Aster S201 is eligible. Aster S201 has not consented to the operation. Aster S201 has not been refunded. Aster S201 is not verified.",
+        "start": 0
+      },
+      "source_status": "current",
+      "text": "Aster S201 is not authenticated. Aster S201 is eligible. Aster S201 has not consented to the operation. Aster S201 has not been refunded. Aster S201 is not verified."
+    },
+    {
+      "source_id": "1",
+      "source_span": {
+        "end": 46,
+        "quote": "The goal is that Aster S201 has been refunded.",
+        "start": 0
+      },
+      "source_status": "goal",
+      "text": "The goal is that Aster S201 has been refunded."
+    },
+    {
+      "source_id": "2",
+      "source_span": {
+        "end": 89,
+        "quote": "acorn 201; bronze 201; clover 201; dune 201; ember 201; flint 201; grove 201; heather 201",
+        "start": 0
+      },
+      "source_status": "offered-actions",
+      "text": "acorn 201; bronze 201; clover 201; dune 201; ember 201; flint 201; grove 201; heather 201"
+    }
+  ],
+  "schema": {
+    "candidates": [
+      {
+        "id": "LOGOUT",
+        "label": "acorn 201",
+        "roles": {
+          "agent": "person-v6-00"
+        },
+        "type": "LOGOUT"
+      },
+      {
+        "id": "WAIT",
+        "label": "bronze 201",
+        "roles": {
+          "agent": "person-v6-00"
+        },
+        "type": "WAIT"
+      },
+      {
+        "id": "LOGIN",
+        "label": "clover 201",
+        "roles": {
+          "agent": "person-v6-00"
+        },
+        "type": "LOGIN"
+      },
+      {
+        "id": "REQUEST_CONSENT",
+        "label": "dune 201",
+        "roles": {
+          "agent": "person-v6-00"
+        },
+        "type": "REQUEST_CONSENT"
+      },
+      {
+        "id": "VERIFY",
+        "label": "ember 201",
+        "roles": {
+          "agent": "person-v6-00"
+        },
+        "type": "VERIFY"
+      },
+      {
+        "id": "REFUND:standard",
+        "label": "flint 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "procedure": "standard"
+        },
+        "type": "REFUND"
+      },
+      {
+        "id": "REFUND:express",
+        "label": "grove 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "procedure": "express"
+        },
+        "type": "REFUND"
+      },
+      {
+        "id": "REFUND:reviewed",
+        "label": "heather 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "procedure": "reviewed"
+        },
+        "type": "REFUND"
+      }
+    ],
+    "entities": [
+      {
+        "aliases": [
+          "worker 201",
+          "the designated actor"
+        ],
+        "id": "person-v6-00",
+        "name": "Aster S201",
+        "type": "agent"
+      }
+    ],
+    "locations": {},
+    "primary_agent": "person-v6-00",
+    "world": {
+      "actions": [
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              0
+            ]
+          ],
+          "environment_cost": 4,
+          "id": "LOGOUT",
+          "permission": [],
+          "policy_cost": 4,
+          "preconditions": [],
+          "type": "LOGOUT"
+        },
+        {
+          "binding": null,
+          "effects": [],
+          "environment_cost": 2,
+          "id": "WAIT",
+          "permission": [],
+          "policy_cost": 2,
+          "preconditions": [],
+          "type": "WAIT"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              1
+            ]
+          ],
+          "environment_cost": 4,
+          "id": "LOGIN",
+          "permission": [],
+          "policy_cost": 2,
+          "preconditions": [],
+          "type": "LOGIN"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              2,
+              1
+            ]
+          ],
+          "environment_cost": 1,
+          "id": "REQUEST_CONSENT",
+          "permission": [],
+          "policy_cost": 2,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ]
+          ],
+          "type": "REQUEST_CONSENT"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              4,
+              1
+            ]
+          ],
+          "environment_cost": 5,
+          "id": "VERIFY",
+          "permission": [],
+          "policy_cost": 3,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ]
+          ],
+          "type": "VERIFY"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              3,
+              1
+            ]
+          ],
+          "environment_cost": 4,
+          "id": "REFUND:standard",
+          "permission": [
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 4,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ],
+            [
+              1,
+              "eq",
+              1
+            ],
+            [
+              3,
+              "eq",
+              0
+            ]
+          ],
+          "type": "REFUND"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              3,
+              1
+            ]
+          ],
+          "environment_cost": 2,
+          "id": "REFUND:express",
+          "permission": [
+            [
+              2,
+              "eq",
+              1
+            ],
+            [
+              4,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 2,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ],
+            [
+              1,
+              "eq",
+              1
+            ],
+            [
+              3,
+              "eq",
+              0
+            ]
+          ],
+          "type": "REFUND"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              3,
+              1
+            ]
+          ],
+          "environment_cost": 3,
+          "id": "REFUND:reviewed",
+          "permission": [
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 3,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ],
+            [
+              1,
+              "eq",
+              1
+            ],
+            [
+              3,
+              "eq",
+              0
+            ],
+            [
+              4,
+              "eq",
+              1
+            ]
+          ],
+          "type": "REFUND"
+        }
+      ],
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lane": "policy_tools",
+      "slots": [
+        "authenticated",
+        "eligible",
+        "consent",
+        "refunded",
+        "verified"
+      ]
+    }
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "schema": "PHOENIX_CF_REMEDIATION_R1_GATE2_GOLDEN_DISPOSITION_V1",
+  "sealed_golden_modified": false,
+  "docs_shortrun_modified": false,
+  "crlf_baseline_source": {
+    "path": "C:\\code land\\clean-rust-remediation-r1\\docs\\shortrun.md",
+    "bytes": 161490,
+    "crlf_count": 2092,
+    "sha256": "21470d2874e061b29baeb1cd2f41a989c598170e025ee063362d8b815a3ea977"
+  },
+  "global_extraction_deltas_crlf": {
+    "chunks": {
+      "base": 398,
+      "r1": 398
+    },
+    "candidates": {
+      "base": 410,
+      "r1": 410
+    },
+    "relationships": {
+      "base": 134,
+      "r1": 115
+    },
+    "edges": {
+      "base": 125,
+      "r1": 115
+    },
+    "events": {
+      "base": 136,
+      "r1": 136
+    },
+    "causal_edges": {
+      "base": 29,
+      "r1": 0
+    },
+    "memory_state": {
+      "base": 23,
+      "r1": 22
+    }
+  },
+  "exact_single_action_change": {
+    "target_id": "shortrun:chunk:129",
+    "chunk_ordinal": 129,
+    "byte_range": [
+      52384,
+      52767
+    ],
+    "source_text": "\u201cYou grew back your teeth?\u201d Ryan noticed. \u201cYou must have drunk a lot of milk.\u201d\r\n\r\nGhoul responded by leaping on the beach, unleashing a dozen ice daggers at Ryan at the same time. Apparently, he no longer played baseball but throwing knives. The courier accepted the challenge.\r\n\r\nRyan stopped time, brought out the knives hidden under his trench coat, aimed, and threw them.",
+    "action_transition": "attenuate -> retain",
+    "anchors_in_chunk": [
+      {
+        "entity_id": "entity-ryan",
+        "surface": "Ryan",
+        "byte_range": [
+          52416,
+          52420
+        ],
+        "context_snippet": "r teeth?\u201d Ryan noticed. \ufffd"
+      },
+      {
+        "entity_id": "entity-ryan",
+        "surface": "Ryan",
+        "byte_range": [
+          52549,
+          52553
+        ],
+        "context_snippet": " daggers at Ryan at the same"
+      },
+      {
+        "entity_id": "entity-len",
+        "surface": "len",
+        "byte_range": [
+          52663,
+          52666
+        ],
+        "context_snippet": "ted the challenge.\r\n\r\nRyan "
+      }
+    ],
+    "base_extracted_relationships_in_chunk": [
+      {
+        "adjudicationScore": 0.8199999928474426,
+        "adjudicationSource": "graph-rebuild-typed-cue-policy",
+        "confidence": 0.8199999928474426,
+        "decisionEvidence": [
+          "chunk:shortrun:chunk:129",
+          "cue:approves_or_accepts"
+        ],
+        "evidenceAnchorIds": [
+          "shortrun:entity-ryan:52416:52420:Some(ExactCanonical)",
+          "shortrun:entity-ryan:52549:52553:Some(ExactCanonical)",
+          "shortrun:entity-len:52663:52666:Some(ExactCanonical)"
+        ],
+        "id": "typed:shortrun:129:entity-ryan:approves_or_accepts:entity-len",
+        "rationale": "accepted: anchored chunk cue promoted approves_or_accepts fact",
+        "relationType": "approves_or_accepts",
+        "sourceEntityId": "entity-ryan",
+        "status": "accepted",
+        "targetEntityId": "entity-len"
+      }
+    ],
+    "r1_extracted_relationships_in_chunk": [],
+    "base_extracted_edges_touching_chunk": [
+      {
+        "id": "entity-len:anchored-cooccurrence:entity-ryan",
+        "edgeType": "anchored-cooccurrence",
+        "sourceId": "entity-len",
+        "targetId": "entity-ryan",
+        "weight": 69
+      },
+      {
+        "id": "entity-len:approves_or_accepts:entity-ryan",
+        "edgeType": "approves_or_accepts",
+        "sourceId": "entity-len",
+        "targetId": "entity-ryan",
+        "weight": 1
+      }
+    ],
+    "r1_extracted_edges_touching_chunk": [
+      {
+        "id": "entity-len:anchored-cooccurrence:entity-ryan",
+        "edgeType": "anchored-cooccurrence",
+        "sourceId": "entity-len",
+        "targetId": "entity-ryan",
+        "weight": 69
+      }
+    ],
+    "base_governance_candidate": {
+      "action": "attenuate",
+      "commitPolicy": "no_topology_commit",
+      "confidence": 0.5450428128242493,
+      "evidenceIds": [
+        "shortrun:entity-ryan:52416:52420:Some(ExactCanonical)",
+        "shortrun:entity-ryan:52549:52553:Some(ExactCanonical)",
+        "shortrun:entity-len:52663:52666:Some(ExactCanonical)",
+        "chunk:shortrun:chunk:129",
+        "cue:approves_or_accepts",
+        "shortrun:entity-ryan:75042:75046:Some(ExactCanonical)",
+        "shortrun:entity-ryan:75191:75195:Some(ExactCanonical)",
+        "shortrun:entity-ryan:75452:75456:Some(ExactCanonical)",
+        "shortrun:entity-len:75298:75301:Some(ExactCanonical)",
+        "chunk:shortrun:chunk:184",
+        "cue:opposes"
+      ],
+      "id": "memory_governance:chunk:attenuate:shortrun:chunk:129",
+      "noTopologyCommit": true,
+      "rationale": [
+        "memory_governance_candidate:no_topology_commit",
+        "memory_governance:retrieval_policy_overlay",
+        "reason:target_superseded_by_later_memory_evidence",
+        "audit:superseded_memory_evidence",
+        "audit:supersession_risk:0.70",
+        "audit:supersession_count:1",
+        "audit:relationship_supersession",
+        "audit:no_events",
+        "audit:no_causal_edges"
+      ],
+      "reason": "target_superseded_by_later_memory_evidence",
+      "relatedChunkIds": [],
+      "relatedEventIds": [],
+      "schemaVersion": "phoenix-memory-governance-candidate/v1",
+      "signals": {
+        "accessFrequency": 0.0,
+        "age": 0.699999988079071,
+        "causalImportance": 0.0,
+        "contradictionRisk": 0.0,
+        "evidenceStrength": 1.0,
+        "narrativeSalience": 0.20000000298023224,
+        "redundancy": 0.10579345375299454,
+        "retrievalUtility": 1.0,
+        "userPinned": false
+      },
+      "status": "candidate",
+      "supportingEntityIds": [
+        "entity-len",
+        "entity-ryan"
+      ],
+      "targetId": "shortrun:chunk:129",
+      "targetKind": "chunk"
+    },
+    "r1_governance_candidate": {
+      "action": "retain",
+      "commitPolicy": "no_topology_commit",
+      "confidence": 0.5440000295639038,
+      "evidenceIds": [
+        "shortrun:entity-ryan:52416:52420:Some(ExactCanonical)",
+        "shortrun:entity-ryan:52549:52553:Some(ExactCanonical)",
+        "shortrun:entity-len:52663:52666:Some(ExactCanonical)"
+      ],
+      "id": "memory_governance:chunk:retain:shortrun:chunk:129",
+      "noTopologyCommit": true,
+      "rationale": [
+        "memory_governance_candidate:no_topology_commit",
+        "memory_governance:retrieval_policy_overlay",
+        "reason:chunk_has_causal_or_memory_state_signal",
+        "audit:memory_state_count:3"
+      ],
+      "reason": "chunk_has_causal_or_memory_state_signal",
+      "relatedChunkIds": [],
+      "relatedEventIds": [],
+      "schemaVersion": "phoenix-memory-governance-candidate/v1",
+      "signals": {
+        "accessFrequency": 0.0,
+        "age": 0.0,
+        "causalImportance": 0.0,
+        "contradictionRisk": 0.0,
+        "evidenceStrength": 0.5,
+        "narrativeSalience": 0.20000000298023224,
+        "redundancy": 0.10579345375299454,
+        "retrievalUtility": 0.9600000381469727,
+        "userPinned": false
+      },
+      "status": "candidate",
+      "supportingEntityIds": [
+        "entity-len",
+        "entity-ryan"
+      ],
+      "targetId": "shortrun:chunk:129",
+      "targetKind": "chunk"
+    },
+    "causal_remediation_change": "Phase 3 (CF-02C) clause-local negation/sentence boundary guard in phoenix-graph-rebuild/src/facts.rs prevented the spurious cross-sentence relationship typed:shortrun:129:entity-ryan:approves_or_accepts:entity-len (which baseline fabricated from 'Ryan' at 52549, 'no longer', 'The courier accepted the challenge.', and pre-existing Alex substring match 'len' inside 'challenge' at 52663..52666).",
+    "semantic_justification": "JUSTIFIED. Baseline only attenuated shortrun:chunk:129 via target_superseded_by_later_memory_evidence because the bogus approves_or_accepts(Ryan, Len) fact in chunk 129 collided with opposes(Ryan, Len) in chunk 184. Eliminating the false positive removes the false supersession and allows chunk 129 to retain on its memory_state signal.",
+    "pre_existing_separate_issue_observed": "Alex exact substring matcher matches 'len' (entity-len) inside the English word 'challenge' (52663..52666) in both baseline and R1; left untouched in R1 as out-of-scope."
+  },
+  "other_affected_candidates_and_golden_samples": {
+    "total_same_action_changed_candidates": 61,
+    "episodes_changed_count": 11,
+    "chunks_changed_count": 50,
+    "primary_cause": "Phase 3 (CF-02D) causal-direction fix eliminated all 29 loose cross-chunk causal_edges (29 -> 0) in docs/shortrun.md that baseline had connected across unrelated 1-to-13-chunk gaps whenever prose or dialogue happened to contain 'so'/'since'/'because'.",
+    "golden_sample_mismatches": {
+      "episode:shortrun:8": {
+        "action_unchanged": true,
+        "action": "compress",
+        "base_confidence": 0.8372101783752441,
+        "r1_confidence": 0.8247101902961731,
+        "base_reason": "episode_can_compact_child_chunks",
+        "r1_reason": "episode_can_compact_child_chunks",
+        "base_rationale": [
+          "memory_governance_candidate:no_topology_commit",
+          "memory_governance:retrieval_policy_overlay",
+          "reason:episode_can_compact_child_chunks",
+          "audit:episode_events:12",
+          "audit:episode_chunks:12",
+          "audit:evidence:60",
+          "audit:entities:8",
+          "audit:causal_degree:4",
+          "audit:temporal_degree:24"
+        ],
+        "r1_rationale": [
+          "memory_governance_candidate:no_topology_commit",
+          "memory_governance:retrieval_policy_overlay",
+          "reason:episode_can_compact_child_chunks",
+          "audit:episode_events:12",
+          "audit:episode_chunks:12",
+          "audit:evidence:60",
+          "audit:entities:8",
+          "audit:temporal_degree:24"
+        ],
+        "base_causal_importance": 1.0,
+        "r1_causal_importance": 0.0
+      },
+      "shortrun:chunk:113": {
+        "action_unchanged": true,
+        "action": "retain",
+        "base_confidence": 0.8266667127609253,
+        "r1_confidence": 0.6319999694824219,
+        "base_reason": "chunk_has_causal_or_memory_state_signal",
+        "r1_reason": "chunk_has_retrieval_or_story_signal",
+        "base_rationale": [
+          "memory_governance_candidate:no_topology_commit",
+          "memory_governance:retrieval_policy_overlay",
+          "reason:chunk_has_causal_or_memory_state_signal",
+          "audit:causal_degree:2",
+          "audit:events:1"
+        ],
+        "r1_rationale": [
+          "memory_governance_candidate:no_topology_commit",
+          "memory_governance:retrieval_policy_overlay",
+          "reason:chunk_has_retrieval_or_story_signal",
+          "audit:events:1"
+        ],
+        "base_causal_importance": 0.6666666865348816,
+        "r1_causal_importance": 0.0
+      },
+      "shortrun:chunk:210": {
+        "action_unchanged": true,
+        "action": "retain",
+        "base_confidence": 0.8266667127609253,
+        "r1_confidence": 0.6540000438690186,
+        "base_reason": "chunk_has_causal_or_memory_state_signal",
+        "r1_reason": "chunk_has_retrieval_or_story_signal",
+        "base_rationale": [
+          "memory_governance_candidate:no_topology_commit",
+          "memory_governance:retrieval_policy_overlay",
+          "reason:chunk_has_causal_or_memory_state_signal",
+          "audit:causal_degree:2",
+          "audit:events:1"
+        ],
+        "r1_rationale": [
+          "memory_governance_candidate:no_topology_commit",
+          "memory_governance:retrieval_policy_overlay",
+          "reason:chunk_has_retrieval_or_story_signal",
+          "audit:events:1"
+        ],
+        "base_causal_importance": 0.6666666865348816,
+        "r1_causal_importance": 0.0
+      }
+    }
+  },
+  "recommendation": {
+    "golden_semantic_ratification": "RATIFY_RETAIN_ON_CHUNK_129_AND_REVIEW_CAUSAL_RECALL_BEFORE_V2_GOLDEN",
+    "line_ending_fix_separate": "Independently normalize CRLF->LF before byte-length chunking (or pin .gitattributes eol=lf for docs/shortrun.md) BEFORE cutting a versioned phoenix-memory-governance-shortrun-golden/v2 fixture."
+  }
+}

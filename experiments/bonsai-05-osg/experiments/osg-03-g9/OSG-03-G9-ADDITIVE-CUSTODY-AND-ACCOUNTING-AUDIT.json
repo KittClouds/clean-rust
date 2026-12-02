@@ -1,0 +1,151 @@
+{
+  "schema": "bonsai05.osg03.g9.additive_custody_and_accounting_audit.v1",
+  "experiment_id": "BONSAI-05 · OSG-03-G9",
+  "bound_closeout_manifest": "OSG-03-G9-CLOSEOUT-MANIFEST.json",
+  "bound_closeout_sha256": "f275492d5951f8dc6be5e55db8e82eee4457949378751a74d2c2b4ee3355c6ca",
+  "bound_dispositions": [
+    "ACCEPT_NEGATIVE_QUALIFICATION_RESULT",
+    "G9_FRESH_QUALIFICATION_COMPLETE_MIXED_NO_RESCUE",
+    "TRACK_1_STATIC_COMPOSITION_QUALIFICATION_FAIL",
+    "G9_G1_INSTRUMENT_VALIDITY_PASS_REPORTED",
+    "G9_G2_RELIABILITY_MEMORY_BENEFIT_NOT_DEMONSTRATED",
+    "DUAL_SCIENTIST_CONCURRENCE_ON_FAILURE_PRESERVATION"
+  ],
+  "non_mutating_addendum": true,
+  "audit_date": "2026-11-25",
+  "chronology_reconciliation": {
+    "commitment_v1_1_sealed_utc": "2026-11-25T23:18:07Z",
+    "commitment_v1_1_sha256": "ad454bdfa6fe43dc9342057047417b9ff5d74345784b11fe78e41e417cbba3a5",
+    "runner_binary_sha256": "a9a4918a0efa34c01f535a0d0422eb3960a56e9826ad546df921bae33fe74697",
+    "fresh_sources_opened_at_seal": 0,
+    "owner_go_utc": "2026-11-25T23:28:53Z",
+    "initial_fresh_inspection_window_utc": "2026-11-25T23:29Z..23:37Z",
+    "packet_sealed_utc": "2026-11-25T23:38:53Z",
+    "fresh_packet_seal_sha256": "0a10f2a49c80dcb7e7591432a089ae362628cd71a262b9cc450d690bad5b5a9e"
+  },
+  "wrapper_creation_and_revision": {
+    "path": "experiments/bonsai-05-osg/experiments/osg-03-g9/scripts/run_frozen_frizz_and_g9.py",
+    "created_utc": "2026-11-25T23:39:37Z",
+    "revised_utc": "2026-11-25T23:39:59Z",
+    "revision_scope": "Row dict span lookup fix (evidence.byte_start / unique_span_token_spend / raw byte slicing fallback); zero policy/threshold/Rust binary changes.",
+    "finding_id": "AUDIT-01"
+  },
+  "failed_invocations_and_partial_outputs": {
+    "curate_run_1": "2026-11-25T23:38:12Z clean fail-closed exit=1 caught 2 overlapping pre-existing SHA-256s before packet seal.",
+    "wrapper_run_1": "2026-11-25T23:39:38Z KeyError 'span' on matched g9_01 before writing slices, Frizz outputs, or invoking frozen runner.",
+    "frozen_rust_binary_executions": "1 deterministic fresh run (verified identical SHA-256 dbe1bb4d... across repeat run, 0 errors, 27/27 hash parity)."
+  },
+  "actor_exposure": {
+    "curator_vs_orchestrator_airgap": false,
+    "single_coordinating_session": true,
+    "blinded_reviewers": [
+      "7b701e7d-1bfa-490e-8e87-7a11174128c1",
+      "14cdfc09-6132-4ff8-b057-8d70d9a614c8",
+      "fa129cb4-4ba5-4f86-91ba-0dfb9d2400b5"
+    ],
+    "reviewer_isolation": "Blind reviewers saw only BLIND-ADJUDICATION-PACKET.json + raw before.md/after.md; excluded from privileged_reference.json, G9-FRESH-EXECUTION-OUTPUT.json, FRIZZ-RAW-EXECUTION-RECEIPT.json."
+  },
+  "candidate_source_pool": {
+    "local_markdown_files_surveyed": 969,
+    "local_breakdown": {
+      "clean-rust": 739,
+      "northstar-singular-authority": 115,
+      "phoenix-story-gate0-20261114": 71,
+      "adaptive-runtime-cleanroom-archive-20260920": 28,
+      "turbovec-review-20260810": 16
+    },
+    "cargo_registry_versions_scanned": 1310,
+    "rejected_contaminated_candidates": [
+      {
+        "initial_slot": "g9_12 after",
+        "path": "phoenix-story/docs/MEMORY_RUNTIME_CUT_V1.md",
+        "sha256": "230d5398d577c058209c901c3af555f86d972457ecb613a201548ca264e3334d",
+        "reason": "Matched opened WTNS-003/004/005 hash"
+      },
+      {
+        "initial_slot": "g9_13 after",
+        "path": "northstar/northstar-rl/docs/FORGE_RL_00.md",
+        "sha256": "5cabb1769a19a0f7771082c452e842376fef73efc3dd21a4f77e437a97a11287",
+        "reason": "Matched opened WTNS-003/004/005 hash"
+      }
+    ]
+  },
+  "cumulative_family_and_hash_deduplication": {
+    "cumulative_retired_families": 61,
+    "cumulative_slots_before_after": 122,
+    "cumulative_unique_sha256": 113,
+    "prior_opened_unique_sha256": 50,
+    "fresh_g9_unique_sha256": 63,
+    "intra_g9_reused_slots": 9,
+    "intra_g9_reused_blobs": 8,
+    "identical_byte_pair_different_questions": [
+      "g9_08",
+      "g9_31"
+    ],
+    "cross_partition_overlap_count": 0,
+    "finding_id": "AUDIT-02"
+  },
+  "organic_vs_controlled_strata": {
+    "organic_unmodified_families": 33,
+    "organic_share_pct": 91.67,
+    "controlled_counterfactual_families": 3,
+    "controlled_ids": [
+      "g9_04",
+      "g9_05",
+      "g9_06"
+    ],
+    "finding_id": "AUDIT-03"
+  },
+  "disposition_vs_completion_reconciliation": {
+    "stratum_d_scorer_completed": "2/3",
+    "stratum_d_strict_explicit_supersession_flagged": "1/3 (g9_12 only)",
+    "stratum_c_reclassified_g9_09": "SupersededAssertion by both blinded reviewers",
+    "finding_id": "AUDIT-04"
+  },
+  "chronological_slice_feedback": {
+    "slice_ordering": "indices 0..35 matched, indices 36..71 full",
+    "n_prg_updates": 72,
+    "finding_id": "AUDIT-05"
+  },
+  "provider_and_resource_accounting": {
+    "closeout_report_parenthetical_erratum": 36645,
+    "actual_fresh_matched_provider_tokens": 23877,
+    "actual_fresh_full_provider_tokens": 43574,
+    "actual_fresh_total_provider_tokens": 67451,
+    "arm_f_coldstart_formula_verified_exact": {
+      "provider_invocation_tokens": 67451,
+      "returned_tokens": 9250,
+      "raw_source_tokens_inspected": 581239,
+      "index_tokens": 33732,
+      "selection_tokens": 3255,
+      "repeated_acquisition_tokens": 368,
+      "verification_units": 98.5,
+      "prg_ops": 72,
+      "total_cost_tokens_equiv": 114618.69
+    },
+    "comparative_totals_tokens_equiv": {
+      "Ab4_StaticMatchedPolicy_NoPRG": 114474.69,
+      "F_PRG_ColdStart": 114618.69,
+      "F_PRG_OnlineEvidenceChronological": 114762.69,
+      "E_OSG_IndependentAcq_Escalation": 119634.69,
+      "G_VerifyAll_Reference": 792066.90
+    },
+    "finding_id": "AUDIT-06"
+  },
+  "historical_20_5_pct_derivation": {
+    "origin": "Pre-AMD-03 v1.0 DEV calibration (20 q01-q10 slices)",
+    "v1_0_dev_arm_e": 49693.0,
+    "v1_0_dev_arm_f_coldstart": 39490.0,
+    "v1_0_dev_reduction_pct": 20.5321,
+    "v1_1_dev_reduction_pct": 27.56,
+    "v1_1_fresh_reduction_pct": 4.1928
+  },
+  "audit_findings": [
+    "AUDIT-01",
+    "AUDIT-02",
+    "AUDIT-03",
+    "AUDIT-04",
+    "AUDIT-05",
+    "AUDIT-06"
+  ]
+}

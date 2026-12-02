@@ -1,0 +1,201 @@
+{
+  "schema": "phoenix-hybrid-01.component-identity-manifest/v1",
+  "flight": "PHOENIX-HYBRID-01-H0",
+  "repo_root": "C:\\code land\\clean-rust",
+  "branch": "loopus-qwen35-08b-2026-10-02",
+  "audited_commit_head": "4daf48d04c9930255f2df05139f97343cc0c0f04",
+  "working_tree_note": "H0 operates isolated in experiments/phoenix-hybrid-01/; canonical clean-rust crates remain unmodified.",
+  "generated_utc_epoch_s": 1795768911,
+  "components": [
+    {
+      "component_id": "kammi-embed",
+      "workstream": "B",
+      "crate_or_asset": "kammi_embed::PhoenixEmbedder",
+      "path": "program-infrastructure/kammi-ledger-rs/crates/kammi-embed",
+      "version_or_format": "0.1.0 (ORT 1.30.0 pinned; PadFree/Padded/Single)",
+      "sha256_or_digest": "sha256:668e2e886f1a419948b9fef447f7ebcd57d89ad69ddd3214ba56cd9a6d8044ab",
+      "status": "reused_active",
+      "notes": "Enforces PadFree for Gemma300/Mdbr, Padded for JinaV5, Single numpy-parity for BGE."
+    },
+    {
+      "component_id": "phoenix-embed",
+      "workstream": "B",
+      "crate_or_asset": "phoenix_embed::OrtTextEmbedder",
+      "path": "rust-native/phoenix/crates/phoenix-embed",
+      "version_or_format": "0.1.1",
+      "sha256_or_digest": "sha256:5f9f7e49eb30e597af8fa1f1da20d2f8464f5ba6c2457361604e7ed271b3b13b",
+      "status": "reused_via_kammi_embed",
+      "notes": "Underlying ORT session/pooling backend wrapped by kammi-embed."
+    },
+    {
+      "component_id": "ort-1.30.0",
+      "workstream": "B",
+      "crate_or_asset": "onnxruntime.dll",
+      "path": "C:\\code land\\clean-rust\\program-infrastructure\\kammi-ledger-rs\\vendor\\onnxruntime-1.30.0\\onnxruntime.dll",
+      "version_or_format": "1.30.0",
+      "sha256_or_digest": "sha256:5e58353170677b13f05d867f93648c8783b11ac9146f330651d281701180c186",
+      "status": "reused_verified",
+      "notes": "Verified against vendor/onnxruntime-1.30.0/SHA256SUMS."
+    },
+    {
+      "component_id": "phoenix-memory-embeddings",
+      "workstream": "B/C",
+      "crate_or_asset": "VerifiedEmbeddingPagesV1 (.phxe1)",
+      "path": "phoenix-native/crates/phoenix-memory-embeddings",
+      "version_or_format": "0.1.0 / PHXE1 v1",
+      "sha256_or_digest": "sha256:5d741e89e54540050bd399e006135c64d51e6605a4abaadb507db7fbb8224ce4",
+      "status": "reused_active",
+      "notes": "Page-aligned exact f32 embedding store with BLAKE3 integrity."
+    },
+    {
+      "component_id": "phoenix-turboquant",
+      "workstream": "C",
+      "crate_or_asset": "VerifiedQuantizedIndex (.phxq1)",
+      "path": "rust-native/phoenix-spikes/phoenix-turboquant",
+      "version_or_format": "0.1.0 / PHXTQ001 (2-bit & 4-bit Hadamard MSE + exact rerank)",
+      "sha256_or_digest": "sha256:6b3331c042217b937db36b7e3e0d2695111cae9775d59a96e686e8c3cd428d8c",
+      "status": "reused_active",
+      "notes": "2-round splitmix64 sign-block Hadamard + Lloyd-Max N(0,1/d) + exact .phxe1 rerank."
+    },
+    {
+      "component_id": "phoenix-hyperbolic-ann-v2",
+      "workstream": "C/F",
+      "crate_or_asset": "HyperbolicDiskHnsw (PHXANN2)",
+      "path": "rust-native/phoenix/crates/phoenix-hyperbolic",
+      "version_or_format": "0.1.1 / PHXANN2 v2 (NOT DiskANN)",
+      "sha256_or_digest": "sha256:700a33e0d85768796d02bfd9fd8fb9e9ca0ae51f4633a43f0200296634e174ab",
+      "status": "reused_active",
+      "notes": "Page-aligned mmap HNSW; DiskAnnReadiness reports vamana_built=false, pq_codes=false, asynchronous_beam_io=false."
+    },
+    {
+      "component_id": "vector-wgpu-kernel",
+      "workstream": "C",
+      "crate_or_asset": "vector-wgpu-kernel (wgpu 30.0)",
+      "path": "rust-native/phoenix-spikes/vector-wgpu-kernel",
+      "version_or_format": "0.1.0",
+      "sha256_or_digest": "sha256:bbd4148fced9e1dea08f004a005bf0bb6e1905a531e7406213692882f5ef3ada",
+      "status": "blocked_offline_cache",
+      "notes": "Offline build fails on uncached bit-set v0.10.0; CPU PHXVIDX2-equivalent multi-band LSH implemented cleanly alongside blocker record."
+    },
+    {
+      "component_id": "phoenix-lexical-qps",
+      "workstream": "D",
+      "crate_or_asset": "QpsBuilder / QpsIndex (QPS V2.01 & V3)",
+      "path": "phoenix-native/crates/phoenix-lexical-qps",
+      "version_or_format": "0.1.0",
+      "sha256_or_digest": "sha256:a4a1b151e2e83c631ff4076d13dd492e2e8a1f3fe6a10b666cad577f118fb37a",
+      "status": "reused_active",
+      "notes": "Bounded positional BM25F/QPS with sparse/SIMD dense selection."
+    },
+    {
+      "component_id": "phoenix-qps-experiment-v201",
+      "workstream": "D",
+      "crate_or_asset": "phoenix_qps_experiment::QpsIndex",
+      "path": "rust-native/phoenix/crates/phoenix-qps-experiment",
+      "version_or_format": "0.1.1 / V2.01 isolated cut",
+      "sha256_or_digest": "sha256:c44d360d67bc549c28980756435feecdac37ae8d2c453ef755c46959230360f6",
+      "status": "reused_active",
+      "notes": "Exercised in standalone V2.01 smoke check alongside phoenix-lexical-qps."
+    },
+    {
+      "component_id": "phoenix-qps-revc-adapter",
+      "workstream": "D/E",
+      "crate_or_asset": "PhoenixQpsRevCAdapter + qps_it3_revc",
+      "path": "experiments/phoenix-qps-revc-integration/phoenix-qps-revc-adapter",
+      "version_or_format": "0.1.0 / It3_RevC",
+      "sha256_or_digest": "sha256:334520a088fed7fea2ac773ad44e167a08e0958821d085cea00db9b642bc6fb3",
+      "status": "reused_active",
+      "notes": "Used BOTH in frozen k_lock=8 mode (baseline comparison) AND unlocked mode (no top-8 lock in hybrid fusion)."
+    },
+    {
+      "component_id": "wild-bridge-01-02",
+      "workstream": "D",
+      "crate_or_asset": "phoenix-wild-01 + phoenix-wild-02 (CorpusGraphIndex & TypedGraphIndex)",
+      "path": "experiments/phoenix-hybrid-01/crates/wild-bridge",
+      "version_or_format": "0.1.0",
+      "sha256_or_digest": "sha256:24668d4cb46b65fa0b9f81ea13e15de82a3f1ad7241a47fb1ada38eb0fd7b93e",
+      "status": "reused_active",
+      "notes": "Isolated sub-crate bridge avoiding phoenix-lexical-qps path collision while calling untouched WILD-01 & WILD-02 graph/discourse libraries."
+    },
+    {
+      "component_id": "phoenix-graph-rebuild-overgraph",
+      "workstream": "D/F",
+      "crate_or_asset": "phoenix_graph_rebuild + phoenix_store_overgraph::AnnMetric",
+      "path": "rust-native/phoenix/crates/phoenix-graph-rebuild",
+      "version_or_format": "0.1.1",
+      "sha256_or_digest": "sha256:1f31185f601768be7f65969fde1ba6b1da6b1d258cfea24dbcb681088f8bd59b",
+      "status": "reused_active",
+      "notes": "Busemann signature & graph compilation + V2 graph_adapter / graph_hardening / OverGraph AnnMetric."
+    },
+    {
+      "component_id": "phoenix-rel-post-nli",
+      "workstream": "E",
+      "crate_or_asset": "phoenix_rel_post::NliModel",
+      "path": "rust-native/phoenix/crates/phoenix-rel-post",
+      "version_or_format": "0.1.1 (ModernBERT / DeBERTa NLI)",
+      "sha256_or_digest": "sha256:656c73ca71f7ae27f1d313ee315d1ea83c909352aa8f69b25fd99950db1f51ec",
+      "status": "reused_active",
+      "notes": "Optional neural NLI reranker over top hybrid candidate pool."
+    },
+    {
+      "component_id": "model-gemma300-q4",
+      "workstream": "B",
+      "crate_or_asset": "D:\\phoenix-models\\embeddinggemma-300m-ONNX\\onnx\\model_q4.onnx",
+      "path": "D:\\phoenix-models\\embeddinggemma-300m-ONNX\\onnx\\model_q4.onnx",
+      "version_or_format": "onnx",
+      "sha256_or_digest": "sha256:ad1dfee81a70f7944b9b9d1cc6e48075b832881cf33fab2f2b248be78f3f0043",
+      "status": "asset_present",
+      "notes": "Verified on disk prior to H0 execution."
+    },
+    {
+      "component_id": "model-jina-v5-q4f16",
+      "workstream": "B",
+      "crate_or_asset": "D:\\phoenix-models\\jina-embeddings-v5-text-nano-retrieval\\onnx\\model_q4f16.onnx",
+      "path": "D:\\phoenix-models\\jina-embeddings-v5-text-nano-retrieval\\onnx\\model_q4f16.onnx",
+      "version_or_format": "onnx",
+      "sha256_or_digest": "sha256:2f139a9c44942032ef6fff72e792e67ed06dc15d9badef261cb99e0ec25054ca",
+      "status": "asset_present",
+      "notes": "Verified on disk prior to H0 execution."
+    },
+    {
+      "component_id": "model-mdbr-leaf-mt",
+      "workstream": "B",
+      "crate_or_asset": "D:\\phoenix-models\\mdbr-leaf-mt\\onnx\\model.onnx",
+      "path": "D:\\phoenix-models\\mdbr-leaf-mt\\onnx\\model.onnx",
+      "version_or_format": "onnx",
+      "sha256_or_digest": null,
+      "status": "blocked_asset_missing",
+      "notes": "Model weights missing on host; recorded as exact blocker."
+    },
+    {
+      "component_id": "model-bge-small-q",
+      "workstream": "B",
+      "crate_or_asset": "program-infrastructure\\kammi-ledger\\vendor\\runtime-v1\\embedding-cache\\models--Qdrant--bge-small-en-v1.5-onnx-Q\\snapshots\\aa8f8b060edb00e03bfdd08813a2949946c8ba55\\model_optimized.onnx",
+      "path": "C:\\code land\\clean-rust\\program-infrastructure\\kammi-ledger\\vendor\\runtime-v1\\embedding-cache\\models--Qdrant--bge-small-en-v1.5-onnx-Q\\snapshots\\aa8f8b060edb00e03bfdd08813a2949946c8ba55\\model_optimized.onnx",
+      "version_or_format": "onnx",
+      "sha256_or_digest": "sha256:51f1bd0addd6e859e42c2c8021a5e5461385bb676a649f4b269aa445449f2431",
+      "status": "asset_present",
+      "notes": "Verified on disk prior to H0 execution."
+    },
+    {
+      "component_id": "model-modernbert-nli-q4f16",
+      "workstream": "E",
+      "crate_or_asset": "D:\\phoenix-models\\modernbert-base-nli-onnx\\onnx\\model_q4f16.onnx",
+      "path": "D:\\phoenix-models\\modernbert-base-nli-onnx\\onnx\\model_q4f16.onnx",
+      "version_or_format": "onnx",
+      "sha256_or_digest": "sha256:6ca9910704a0631dc9b77b5ded678ce28b6b6f7f75b6bf6365b42517ee489b42",
+      "status": "asset_present",
+      "notes": "Verified on disk prior to H0 execution."
+    },
+    {
+      "component_id": "model-deberta-nli",
+      "workstream": "E",
+      "crate_or_asset": "D:\\phoenix-models\\nli-deberta-v3-small\\onnx\\model.onnx",
+      "path": "D:\\phoenix-models\\nli-deberta-v3-small\\onnx\\model.onnx",
+      "version_or_format": "onnx",
+      "sha256_or_digest": "sha256:cd38d5ab3bea0905dad99ff66c3c1a8660ec49db8830b3dc421365b1954ccb57",
+      "status": "asset_present",
+      "notes": "Verified on disk prior to H0 execution."
+    }
+  ]
+}

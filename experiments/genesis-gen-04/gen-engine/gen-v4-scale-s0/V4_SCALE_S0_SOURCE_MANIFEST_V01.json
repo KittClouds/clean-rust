@@ -1,0 +1,62 @@
+{
+  "schema": "genesis_v4_scale_s0.source_manifest/v1",
+  "generated_utc": "20261201T161356Z",
+  "trees": {
+    "canonical_gen_engine": {
+      "path": "experiments/genesis-gen-04/gen-engine",
+      "file_count": 25,
+      "aggregate_sha256": "d206894787dd1613349269ce31ff4a4b5764897e4ad7aace894b4d04f81b1d80",
+      "modified": false
+    },
+    "fob_cap32_reference_origin": {
+      "path": "experiments/genesis-gen-04/gen-engine-fob-v4-ref",
+      "file_count": 27,
+      "aggregate_sha256": "c5d05f360de7c18ebf088a845ce3f4965dd5c81c330d86ad0933032838fb08c2"
+    },
+    "s0_tree": {
+      "path": "experiments/genesis-gen-04/gen-engine-scale-s0",
+      "file_count": 30,
+      "aggregate_sha256": "46f3a1948b77b565c5fcb295a79f6b10f26fcc93db50dbf17dd0374b57e70143",
+      "diagnostic_patch": "gen-v4-scale-s0/diagnostics/S0_DIAGNOSTIC_PATCH_V01.diff",
+      "diagnostic_patch_sha256": "20eb09dd6898ae278e24fc1b9a1d2562b194caf89208f91ae6aa08de1b565772"
+    },
+    "s0_bound_audit_tree": {
+      "path": "experiments/genesis-gen-04/gen-engine-scale-s0-bound-audit",
+      "file_count": 33,
+      "aggregate_sha256": "60b54b0b9c7c90e5dcca7dd8e0d50713f012c5c9bfca4e1fe491542739be714b",
+      "note": "copy of the V4-01B tree plus diagnostics/s0_reconcile.rs (src/bin)"
+    }
+  },
+  "executables_sha256": {
+    "s0_work.exe": "1ac4304b239acc6d740af169e73381cacdb5a18775a3b84a7c0b37f402def493",
+    "s0_highwater.exe": "84356175afe9d2cbaef7cefabc45e6771fbf8deeb64c3c8e39a323f8c171a3bc",
+    "s0_anatomy.exe": "d80f409000d88340c6a3fdc08d64ea8e1823315873b9c4412188071f1524f5a9",
+    "gen-golden.exe": "4f5e63b69d1ea626a4a9fea3b5eb8477b3f30699558996c75775221655978879",
+    "s0_reconcile.exe (bound-audit tree)": "efd3a4a5f0d7e222fa287582ac536f066c1a511c1a4e750d887893c501e7d0d8"
+  },
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25); release profile opt-level=3 lto=thin codegen-units=1",
+  "diagnostic_scripts": [
+    "s0a_build_timing_reconciliation.py",
+    "s0b_state_map.py",
+    "s0b_build_anatomy.py",
+    "s0c_analyze.py",
+    "s0d_build_stage_costs.py",
+    "s0e_build_models.py",
+    "s0_finalize.py"
+  ],
+  "diagnostic_sources": [
+    "diagnostics/s0_reconcile.rs",
+    "gen-engine-scale-s0/src/bin/s0_anatomy.rs",
+    "gen-engine-scale-s0/src/bin/s0_work.rs",
+    "gen-engine-scale-s0/src/bin/s0_highwater.rs"
+  ],
+  "raw_outputs": {
+    "s0_golden_verify.txt": "37b4eeb98e8013bbdc76ed00a482c0f3d7ee43ec25ed5b86c01316df586a0f8c",
+    "s0a_reconcile_r23.json": "7b590e92e4716982dc598747d587a5b635c5922a421f18cd797b9bfd15ab8e35",
+    "s0b_anatomy_probe.json": "6b734bf176081918bed31f81a89b41bd5280075df0eb284b3836c31f87c30283",
+    "s0c_highwater.json": "7a4b60d41fcfbc475709bb7778c54332aa23fac66568de56c413b43efe072252",
+    "s0c_work_10k_mixed_g8.json": "22a9b004c81ab3e3cb5b82e7e909f7369b78de940fc9bc619bd0e2a8c800db3c",
+    "s0c_work_10k_ubiquitous_g8.json": "80f7ae4018cc9f4801cd883badddf1f29fc88cafca6c6835878669e17b16a021",
+    "s0c_work_r23.json": "4f30e3f42c7d766d3bec29840db2ff843c6b00e5c7b2613594b8049e42bbbb22"
+  }
+}

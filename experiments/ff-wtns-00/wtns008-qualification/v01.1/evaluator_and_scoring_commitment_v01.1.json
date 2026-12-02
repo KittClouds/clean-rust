@@ -1,0 +1,44 @@
+{
+  "schema": "wtns008.evaluator_and_scoring_commitment.v01.1",
+  "protocol_id": "WTNS-008-QUAL-v01.1",
+  "protocol_commitment_sha256": "463949b607712ba9399be85c21d227e9a2c05105b8eeb1f1aeb37b691122533f",
+  "frozen_evaluator_files": {
+    "evaluate_qual_v01_1.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-wtns-00\\wtns008-qualification\\v01.1\\evaluate_qual_v01_1.py",
+      "size_bytes": 30552,
+      "sha256": "6d8b20695913530a38c6b7e25672900686770f364fcfb798f950609f4cce085d"
+    },
+    "test_eval_qual_v01_1.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-wtns-00\\wtns008-qualification\\v01.1\\test_eval_qual_v01_1.py",
+      "size_bytes": 12044,
+      "sha256": "1997bc70a72f2791a77b6d63cfc8b08d4cb498c2b2d53f26f99a7d15b8723326"
+    }
+  },
+  "synthetic_self_test_summary": {
+    "passed": true,
+    "test_count": 8,
+    "fresh_source_contact_during_self_test": false
+  },
+  "locked_mechanics": {
+    "zero_denominator_treatment": "0/0 -> {numerator: 0, denominator: 0, value: null, status: 'NOT_DEMONSTRATED'} (never PASS)",
+    "calibration_rule": "Defined, finite Cohen's kappa >= 0.85 (1 - p_e > 0) AND 100% planted defect detection on cal_01..cal_04 with 0 false alarms on cal_05..cal_06",
+    "disagreement_semantics": "Zero-override: ANY unsupported interpretation by EITHER calibrated reviewer FAILS Gate 3; disagreements preserved verbatim; optional human spot-check strictly non-overriding",
+    "conflict_qualification": "Separate lexically_reachable vs lexical_gap strata; 6 metrics reported separately; E2E reachable >= incumbent with >= 1 recovered on EACH slice; conditional proposer non-regression with empty denominator -> NOT_DEMONSTRATED",
+    "negative_control_qualification": "Curator-sealed positive_target_obligation required on every embedded negative-control family; 4-stage accounting (admitted, extracted, correctly_interpreted, abstained_or_omitted); abstention/omission FAILS",
+    "token_accounting": "Identical declared tokenizer across all arms; enforced_token_cap, arm_declared_token_charge, unique_span_token_spend, raw_non_dedup_token_sum, underfill_tokens, budget_coverage_ratio recorded separately per family & arm",
+    "blind_serialization": "Opaque sha256 bnd_* and hash-ordered deduplicated reg_* (up to 5 per arm/case); uniform JSON schema across arms; SHA-256 commitment prior to adjudication",
+    "runtime_and_percentiles": {
+      "timing_warmups": 1,
+      "timing_repeats": 9,
+      "menu_p50_ms_max": 120.0,
+      "menu_p95_ms_max": 250.0,
+      "proposer_p50_ms_max": 60.0,
+      "proposer_p95_ms_max": 120.0,
+      "e2e_p50_ms_max": 180.0,
+      "e2e_p95_ms_max": 360.0,
+      "peak_traced_bytes_max": 8388608
+    },
+    "authority_boundary": "100% frozen wtns-verify-hardened.exe verified (0 rejected, 100% State 3 proposed, 0 State 4/5 promotions) + 38/38 hardened sandbox authority controls byte-exact"
+  },
+  "no_changes_permitted_after_fresh_source_contact": true
+}

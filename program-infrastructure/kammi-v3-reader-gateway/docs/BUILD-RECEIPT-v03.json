@@ -1,0 +1,47 @@
+{
+  "contract": "KAMMI_V3_RESEARCH_READER_GATEWAY_V01",
+  "status": "LOCAL_BUILD_AND_SYNTHETIC_BOUNDARY_SELF_TEST_PASS_WITH_LIMITS_AND_V3_ONLY",
+  "observed_date": "2026-11-26",
+  "package_version": "0.1.0",
+  "target_directory": "D:\\cargo-targets\\kammi-v3-reader-gateway",
+  "prior_receipt": "BUILD-RECEIPT-v02.json",
+  "changes_from_v02": [
+    "Added bounded concurrency semaphore (default 16, cap 256 -> HTTP 503 Retry-After: 1, JSON-RPC -32028) and per-client + anonymous token-bucket ingress rate limiting (default 120/min, burst 30 -> HTTP 429 Retry-After: 1, JSON-RPC -32029) in src/server.rs and src/config.rs, closing gotcha audit #6.",
+    "Added explicit v3_only mode in src/config.rs, src/reader.rs, and src/main.rs: rejects configuring v1_reader and serves artifact metadata cleanly without V1 vault bindings."
+  ],
+  "commands": [
+    "cargo test --manifest-path program-infrastructure/kammi-v3-reader-gateway/Cargo.toml",
+    "cargo clippy --manifest-path program-infrastructure/kammi-v3-reader-gateway/Cargo.toml --all-targets -- -D warnings",
+    "cargo build --release --manifest-path program-infrastructure/kammi-v3-reader-gateway/Cargo.toml"
+  ],
+  "results": {
+    "library_unit_tests_passed": 24,
+    "hostile_boundary_tests_passed": 17,
+    "total_tests_passed": 41,
+    "tests_failed": 0,
+    "clippy_warnings": 0,
+    "release_build_exit_code": 0
+  },
+  "release_binary": {
+    "path": "D:\\cargo-targets\\kammi-v3-reader-gateway\\release\\kammi-v3-reader-gateway.exe",
+    "bytes": 1905664,
+    "sha256": "0b4f534f87d8f4c6602f0bf935c2d1db5c701c5087b870efa7b91861d2cf6b75"
+  },
+  "cargo_lock_sha256": "ba1aa6b8c808113162c168f1cc29c98f95cf162347237c12b76d057bc3cb774e",
+  "source_bindings": {
+    "Cargo.toml": "sha256:58f7afc6a8d23da11bdcf6158c39c90e0e6ca083b935afd7cdf0ef6db754091b",
+    "src/config.rs": "sha256:dd94917ffb20cf64804832c4d9c86fd3b73cebee0499d86e972c43f1a4dfb197",
+    "src/main.rs": "sha256:50435b278e140948e4f765fe93b871554a0504cc4b6fe351886aac7dcb5b2258",
+    "src/reader.rs": "sha256:88ecddb153925fa32aec6292c9d99aeb9c42b7c93298bf39dad6ae523e9334ec",
+    "src/server.rs": "sha256:b867d853b7f785beb93ccd1ac23f42e4955127ee11380aca57c4f17072873152",
+    "src/backend.rs": "sha256:265b54a6255e7283e474893747d47263ca0fc3e581283c0fadb5afc234348f4f",
+    "src/http.rs": "sha256:1abf26aab890f42cf9c54db5a848ece17c8ad6f16264ed3eabdc7dcdbd2765ab",
+    "src/audit.rs": "sha256:fa4f51ea7524c2633e766bed1304e36f658111b6e9f36cfe4e0396dc285e472d",
+    "tests/hostile_boundary.rs": "sha256:381738277685f6eba30cd72ec45fd6372007e720453c0f2ae69031b4f574c76"
+  },
+  "live_host_binary_not_yet_reinstalled": true,
+  "firewall_egress_and_job_object_remain_open": [
+    "#4 OS-enforced firewall egress rule blocking non-loopback outbound traffic",
+    "#7 Windows Job Object containment on scheduled gateway task"
+  ]
+}

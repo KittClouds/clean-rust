@@ -1,0 +1,82 @@
+{
+  "all_pairs_only_slot_cap_and_label": true,
+  "allowed_tier2_fields": [
+    "slot_cap"
+  ],
+  "allowed_top_level_fields": [
+    "label",
+    "tier2"
+  ],
+  "arms": [
+    {
+      "arm": "A",
+      "base": "Gen",
+      "compound": "Some(CompoundConfig { surface_quality: 1.0, identity_quality: 0.95, fragment_quality: 0.85, retain_m041_alias: true, dedupe_fragments: true, fragment_credit: false })",
+      "idf_coverage": "Some(VisibleOnly)",
+      "label": "GEN-ACQ-v02-T2off",
+      "tier2_k_target_min": 24,
+      "tier2_min_visible_coverage": 0.07999999821186066,
+      "tier2_slot_cap": 0,
+      "tier2_theta_df": 0.25,
+      "validate": true
+    },
+    {
+      "arm": "B",
+      "base": "Gen",
+      "compound": "Some(CompoundConfig { surface_quality: 1.0, identity_quality: 0.95, fragment_quality: 0.85, retain_m041_alias: true, dedupe_fragments: true, fragment_credit: false })",
+      "idf_coverage": "Some(VisibleOnly)",
+      "label": "GEN-ACQ-v02",
+      "tier2_k_target_min": 24,
+      "tier2_min_visible_coverage": 0.07999999821186066,
+      "tier2_slot_cap": 10,
+      "tier2_theta_df": 0.25,
+      "validate": true
+    },
+    {
+      "arm": "C",
+      "base": "Gen",
+      "compound": "Some(CompoundConfig { surface_quality: 1.0, identity_quality: 0.95, fragment_quality: 0.85, retain_m041_alias: true, dedupe_fragments: true, fragment_credit: false })",
+      "idf_coverage": "Some(VisibleOnly)",
+      "label": "GEN-ACQ-v02-T2K24",
+      "tier2_k_target_min": 24,
+      "tier2_min_visible_coverage": 0.07999999821186066,
+      "tier2_slot_cap": 24,
+      "tier2_theta_df": 0.25,
+      "validate": true
+    }
+  ],
+  "diffs": [
+    {
+      "only_slot_cap_and_label": true,
+      "pair": "B-A",
+      "tier2_fields_differing": [
+        "slot_cap"
+      ],
+      "top_level_fields_differing": [
+        "label"
+      ]
+    },
+    {
+      "only_slot_cap_and_label": true,
+      "pair": "B-C",
+      "tier2_fields_differing": [
+        "slot_cap"
+      ],
+      "top_level_fields_differing": [
+        "label"
+      ]
+    },
+    {
+      "only_slot_cap_and_label": true,
+      "pair": "A-C",
+      "tier2_fields_differing": [
+        "slot_cap"
+      ],
+      "top_level_fields_differing": [
+        "label"
+      ]
+    }
+  ],
+  "purpose": "Arm isolation for the G0 Tier-2 budget investigation. Read-only; no retrieval run.",
+  "schema": "genesis.g0_tier2.arm_config_diff/v1"
+}

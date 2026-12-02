@@ -1,0 +1,40 @@
+--- frozen/e4_independent_audit_v04/replay.py
++++ PROPOSED-VERSION-ONLY/replay.py
+@@ -460,8 +460,35 @@
+     terminal = read_json(seal.entries["E4_SCORING_TERMINAL_RECEIPT_V01"].path)
+     if label_open.get("escrow_label_file_open_count") != 0 or label_open.get("status") != "PRIMARY_TERMINAL_LABELS_OPENED_ONCE":
+         raise AuditError("score label-open receipt reports an escrow access or invalid one-open status")
+-    if terminal.get("primary_label_file_open_count") != 1 or terminal.get("heldout_template_rows_inferred") != 0:
+-        raise AuditError("score terminal receipt crossed the frozen truth boundary")
++    if terminal.get("schema") != "FAS_E4_0_FRESH_SCORING_TERMINAL_V01":
++        raise AuditError("unexpected Ledger scoring terminal schema")
++    required_counts = {
++        "ledger_panel_open_event_count": 1,
++        "scorer_materialized_file_open_attempt_count": 1,
++        "scorer_materialized_file_open_count": 1,
++        "scorer_semantic_label_parse_count": GATES.primary_rows,
++        "heldout_template_rows_inferred": 0,
++    }
++    if any(type(terminal.get(key)) is not int or terminal.get(key) != value
++           for key, value in required_counts.items()):
++        raise AuditError("Ledger terminal receipt crossed the frozen truth boundary")
++    for key in ("scorer_materialized_file_open_attempt_count", "scorer_materialized_file_open_count",
++                "scorer_semantic_label_parse_count"):
++        if type(label_open.get(key)) is not int or label_open.get(key) != terminal[key]:
++            raise AuditError("Ledger terminal and label receipt counts disagree")
++    if (type(label_open.get("ledger_open_panel_event_count")) is not int
++            or label_open.get("ledger_open_panel_event_count") != 1):
++        raise AuditError("Ledger label receipt does not record exactly one gateway open")
++    for receipt in (terminal, label_open):
++        if (receipt.get("heldout_template_labels_opened") is not False
++                or receipt.get("joint_template_labels_opened") is not False):
++            raise AuditError("Ledger receipt does not exclude escrow access")
++    exposure = terminal.get("library_open_panel_event_id")
++    if (not isinstance(exposure, str) or not exposure
++            or exposure != label_open.get("ledger_exposure_event_id")
++            or terminal.get("library_panel_id") != "e4-0-primary-terminal-v01"
++            or label_open.get("ledger_panel_id") != "e4-0-primary-terminal-v01"):
++        raise AuditError("Ledger terminal and label receipt exposure bindings disagree")
+     if terminal.get("terminal_disposition") != metrics["terminal_disposition"]:
+         raise AuditError("score terminal receipt disagrees with independent all-eight replay")
+     return {

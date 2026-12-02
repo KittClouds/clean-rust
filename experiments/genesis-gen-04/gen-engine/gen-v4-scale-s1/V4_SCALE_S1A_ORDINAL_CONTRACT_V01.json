@@ -1,0 +1,58 @@
+{
+  "schema": "genesis_v4_scale_s1a.ordinal_contract/v1",
+  "generated_utc": "20261201T163950Z",
+  "hypothesis": "For a supported non-additive max-winner group, (score f32, quality f32, kind) is recoverable exactly from (score f32, ordinal u8) and the query-local ordered group descriptor.",
+  "representation": {
+    "ordinal_0": "unmatched",
+    "ordinal_k_plus_1": "expansion index k of the group",
+    "valid_range": "1 to 10",
+    "score": "original f32 winner score"
+  },
+  "authority": "shadow only; the historical winner state remains authoritative throughout",
+  "independence": "the shadow computes its own transitions from posting events and the descriptor; it never reads authoritative winner arrays to decide transitions and never reconstructs ordinals from final kinds",
+  "transition_rule": "replace when cand > prev (strict); first-seen wins ties; literal-first guard blocks Stem over Lit when active; unmatched slots reset at first touch",
+  "descriptor_lifetime": {
+    "kept_in": "DenseScratch.s1_desc (copied at accumulation, valid until the next query)",
+    "checked_through": [
+      "accumulation",
+      "group completion",
+      "structural",
+      "acquisition",
+      "menu",
+      "pack",
+      "diagnostic"
+    ]
+  },
+  "fallback": "whole query, when any active group has an additive expansion",
+  "shadow_storage": {
+    "layout": "capacity width G = 32, addressing unchanged",
+    "bytes_per_slot": 5
+  },
+  "checkpoints": {
+    "1_initialization": "shadow reset at workspace enable and at first touch of each document",
+    "2_first_touch_reset": "checked when slots are compared after group completion",
+    "3_initial_assignment": "counted (initial_assignments)",
+    "4_rejected_competitor": "counted (rejected_not_greater)",
+    "5_successful_replacement": "counted (replacements)",
+    "6_equal_impact": "counted (equal_impact_rejections)",
+    "7_group_completion": "per-group checkpoint",
+    "8_acquisition_completion": "checkpoint",
+    "9_structural_evaluation": "checkpoint before structural ordering",
+    "10_menu_selection": "checkpoint at the start of selection",
+    "11_packing_and_v3_delivery": "checkpoint at the start of pack (V3 delivery runs inside pack)",
+    "12_diagnostic_extraction": "checkpoint through the engine diagnostic hook; extraction accessors not separately instrumented",
+    "13_workspace_reuse": "covered by repeated persistent-workspace runs with first-touch reset"
+  },
+  "exact_comparison_fields": [
+    "score bits",
+    "quality bits",
+    "kind (variant and payload)",
+    "document frequency derived from the decoded identity",
+    "unmatched sentinel (ordinal 0 gives score 0.0 and kind None)"
+  ],
+  "not_claimed": [
+    "authoritative compact representation",
+    "any speed or cache benefit",
+    "any qualification"
+  ]
+}

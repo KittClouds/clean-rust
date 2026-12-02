@@ -1,0 +1,431 @@
+{
+  "schema": "phoenix-forge-enoch-lanea-index-receipt-v3",
+  "run_id": "forge-enoch-lanea-1795848459417729900",
+  "status": "PASS",
+  "source_path": "D:\\1-story\\1-Notes Central\\1- Core story\\Newest Data\\1-clean data\\Lore\\part 2\\World\\1-rewrite\\!1-notes\\! V5 rewite\\E notes\\F notes\\THE COMPLETE Enoch.txt",
+  "source_bytes": 329220,
+  "source_sha256": "1fc90eda440053332599a1c88b4f89fae3174a4ded2129b2a3524e59019e40df",
+  "cache_state": "source resident in memory; cold-cache and disk-read time excluded",
+  "profiling_scope": "parse, chapter materialization, QPS setup, insertion, and finalize; output fingerprint is outside the timed interval",
+  "qps_implementation": "benchmark-only isolated QPS copy with the parity-verified ASCII fast tokenizer",
+  "physical_lines": 4862,
+  "preamble_bytes": 13352,
+  "books": 5,
+  "chapters": 25,
+  "output_signatures_equal": true,
+  "output_signature_blake3": "97972d742a137b63828d8315f2709bb8072db7192a24cd32266a3b7825c89ae4",
+  "unscored_warmup_pairs": 2,
+  "paired_trials": 15,
+  "borrowed_median_speedup_percent": 0.3905847316877613,
+  "paired_bootstrap_95_percent_interval": [
+    -6.01297518779877,
+    3.301293568091987
+  ],
+  "bootstrap_resamples": 10000,
+  "winner": "no_supported_winner",
+  "winner_rule": "at least 5% median speedup and paired 95% bootstrap interval wholly beyond zero",
+  "reference_copy": {
+    "name": "reference_line_parser_copy_chapters_qps",
+    "p50_ns": 8849500,
+    "p95_ns": 10122100,
+    "min_ns": 8298700,
+    "max_ns": 10897300,
+    "median_decimal_mb_per_second": 37.20210181366179,
+    "copied_chapter_bytes": 315466,
+    "stage_p50_ns": {
+      "parse_ns": 213100,
+      "chapter_materialize_ns": 117400,
+      "qps_setup_ns": 600,
+      "qps_insert_ns": 4391500,
+      "qps_finalize_ns": 4223800,
+      "uninstrumented_ns": 51500
+    },
+    "index": {
+      "documents": 25,
+      "terms": 4992,
+      "posting_rows": 12795,
+      "positions": 58594,
+      "estimated_bytes": 846232
+    }
+  },
+  "memchr_borrowed": {
+    "name": "memchr_line_parser_borrow_chapters_qps",
+    "p50_ns": 9314300,
+    "p95_ns": 10018200,
+    "min_ns": 8489300,
+    "max_ns": 10454000,
+    "median_decimal_mb_per_second": 35.34565131035075,
+    "copied_chapter_bytes": 0,
+    "stage_p50_ns": {
+      "parse_ns": 233600,
+      "chapter_materialize_ns": 0,
+      "qps_setup_ns": 700,
+      "qps_insert_ns": 4554700,
+      "qps_finalize_ns": 4272700,
+      "uninstrumented_ns": 600
+    },
+    "index": {
+      "documents": 25,
+      "terms": 4992,
+      "posting_rows": 12795,
+      "positions": 58594,
+      "estimated_bytes": 846232
+    }
+  },
+  "raw_pairs": [
+    {
+      "pair": 1,
+      "first": "reference_line_parser_copy_chapters_qps",
+      "reference_ns": 9841300,
+      "borrowed_ns": 9509000,
+      "borrowed_speedup_percent": 3.376586426589983,
+      "reference_stages": {
+        "parse_ns": 216400,
+        "chapter_materialize_ns": 133100,
+        "qps_setup_ns": 600,
+        "qps_insert_ns": 4888000,
+        "qps_finalize_ns": 4546100,
+        "uninstrumented_ns": 57100
+      },
+      "borrowed_stages": {
+        "parse_ns": 251700,
+        "chapter_materialize_ns": 0,
+        "qps_setup_ns": 800,
+        "qps_insert_ns": 4661600,
+        "qps_finalize_ns": 4594000,
+        "uninstrumented_ns": 900
+      }
+    },
+    {
+      "pair": 2,
+      "first": "memchr_line_parser_borrow_chapters_qps",
+      "reference_ns": 8786000,
+      "borrowed_ns": 9314300,
+      "borrowed_speedup_percent": -6.01297518779877,
+      "reference_stages": {
+        "parse_ns": 208000,
+        "chapter_materialize_ns": 111600,
+        "qps_setup_ns": 600,
+        "qps_insert_ns": 4082300,
+        "qps_finalize_ns": 4306500,
+        "uninstrumented_ns": 77000
+      },
+      "borrowed_stages": {
+        "parse_ns": 246100,
+        "chapter_materialize_ns": 0,
+        "qps_setup_ns": 800,
+        "qps_insert_ns": 4532300,
+        "qps_finalize_ns": 4534400,
+        "uninstrumented_ns": 700
+      }
+    },
+    {
+      "pair": 3,
+      "first": "reference_line_parser_copy_chapters_qps",
+      "reference_ns": 8432400,
+      "borrowed_ns": 9867100,
+      "borrowed_speedup_percent": -17.014135951804942,
+      "reference_stages": {
+        "parse_ns": 208600,
+        "chapter_materialize_ns": 110900,
+        "qps_setup_ns": 500,
+        "qps_insert_ns": 4206800,
+        "qps_finalize_ns": 3872700,
+        "uninstrumented_ns": 32900
+      },
+      "borrowed_stages": {
+        "parse_ns": 409600,
+        "chapter_materialize_ns": 0,
+        "qps_setup_ns": 1700,
+        "qps_insert_ns": 4771000,
+        "qps_finalize_ns": 4684100,
+        "uninstrumented_ns": 700
+      }
+    },
+    {
+      "pair": 4,
+      "first": "memchr_line_parser_borrow_chapters_qps",
+      "reference_ns": 8346000,
+      "borrowed_ns": 8950100,
+      "borrowed_speedup_percent": -7.238197939132518,
+      "reference_stages": {
+        "parse_ns": 214700,
+        "chapter_materialize_ns": 105500,
+        "qps_setup_ns": 600,
+        "qps_insert_ns": 3998300,
+        "qps_finalize_ns": 3971800,
+        "uninstrumented_ns": 55100
+      },
+      "borrowed_stages": {
+        "parse_ns": 233600,
+        "chapter_materialize_ns": 100,
+        "qps_setup_ns": 700,
+        "qps_insert_ns": 4554700,
+        "qps_finalize_ns": 4160600,
+        "uninstrumented_ns": 400
+      }
+    },
+    {
+      "pair": 5,
+      "first": "reference_line_parser_copy_chapters_qps",
+      "reference_ns": 8615900,
+      "borrowed_ns": 8489300,
+      "borrowed_speedup_percent": 1.4693763855197948,
+      "reference_stages": {
+        "parse_ns": 241000,
+        "chapter_materialize_ns": 112100,
+        "qps_setup_ns": 500,
+        "qps_insert_ns": 4251000,
+        "qps_finalize_ns": 3984500,
+        "uninstrumented_ns": 26800
+      },
+      "borrowed_stages": {
+        "parse_ns": 232400,
+        "chapter_materialize_ns": 100,
+        "qps_setup_ns": 600,
+        "qps_insert_ns": 4493200,
+        "qps_finalize_ns": 3762600,
+        "uninstrumented_ns": 400
+      }
+    },
+    {
+      "pair": 6,
+      "first": "memchr_line_parser_borrow_chapters_qps",
+      "reference_ns": 8298700,
+      "borrowed_ns": 8646700,
+      "borrowed_speedup_percent": -4.193427886295444,
+      "reference_stages": {
+        "parse_ns": 207600,
+        "chapter_materialize_ns": 120200,
+        "qps_setup_ns": 500,
+        "qps_insert_ns": 3853000,
+        "qps_finalize_ns": 4065900,
+        "uninstrumented_ns": 51500
+      },
+      "borrowed_stages": {
+        "parse_ns": 268300,
+        "chapter_materialize_ns": 0,
+        "qps_setup_ns": 1000,
+        "qps_insert_ns": 4384900,
+        "qps_finalize_ns": 3992100,
+        "uninstrumented_ns": 400
+      }
+    },
+    {
+      "pair": 7,
+      "first": "reference_line_parser_copy_chapters_qps",
+      "reference_ns": 8817700,
+      "borrowed_ns": 9455600,
+      "borrowed_speedup_percent": -7.234312802658289,
+      "reference_stages": {
+        "parse_ns": 210000,
+        "chapter_materialize_ns": 102600,
+        "qps_setup_ns": 500,
+        "qps_insert_ns": 4440500,
+        "qps_finalize_ns": 4007400,
+        "uninstrumented_ns": 56700
+      },
+      "borrowed_stages": {
+        "parse_ns": 233200,
+        "chapter_materialize_ns": 0,
+        "qps_setup_ns": 600,
+        "qps_insert_ns": 4785900,
+        "qps_finalize_ns": 4435400,
+        "uninstrumented_ns": 500
+      }
+    },
+    {
+      "pair": 8,
+      "first": "memchr_line_parser_borrow_chapters_qps",
+      "reference_ns": 8996100,
+      "borrowed_ns": 9641800,
+      "borrowed_speedup_percent": -7.177554718155645,
+      "reference_stages": {
+        "parse_ns": 209300,
+        "chapter_materialize_ns": 111300,
+        "qps_setup_ns": 700,
+        "qps_insert_ns": 4391500,
+        "qps_finalize_ns": 4235500,
+        "uninstrumented_ns": 47800
+      },
+      "borrowed_stages": {
+        "parse_ns": 233500,
+        "chapter_materialize_ns": 100,
+        "qps_setup_ns": 700,
+        "qps_insert_ns": 4889300,
+        "qps_finalize_ns": 4517500,
+        "uninstrumented_ns": 700
+      }
+    },
+    {
+      "pair": 9,
+      "first": "reference_line_parser_copy_chapters_qps",
+      "reference_ns": 8730500,
+      "borrowed_ns": 8696400,
+      "borrowed_speedup_percent": 0.3905847316877613,
+      "reference_stages": {
+        "parse_ns": 209300,
+        "chapter_materialize_ns": 105400,
+        "qps_setup_ns": 600,
+        "qps_insert_ns": 3866800,
+        "qps_finalize_ns": 4431000,
+        "uninstrumented_ns": 117400
+      },
+      "borrowed_stages": {
+        "parse_ns": 230900,
+        "chapter_materialize_ns": 100,
+        "qps_setup_ns": 600,
+        "qps_insert_ns": 4391200,
+        "qps_finalize_ns": 4073100,
+        "uninstrumented_ns": 500
+      }
+    },
+    {
+      "pair": 10,
+      "first": "memchr_line_parser_borrow_chapters_qps",
+      "reference_ns": 10122100,
+      "borrowed_ns": 10018200,
+      "borrowed_speedup_percent": 1.026466839885004,
+      "reference_stages": {
+        "parse_ns": 355200,
+        "chapter_materialize_ns": 122500,
+        "qps_setup_ns": 800,
+        "qps_insert_ns": 4519400,
+        "qps_finalize_ns": 5072900,
+        "uninstrumented_ns": 51300
+      },
+      "borrowed_stages": {
+        "parse_ns": 232600,
+        "chapter_materialize_ns": 0,
+        "qps_setup_ns": 500,
+        "qps_insert_ns": 4721500,
+        "qps_finalize_ns": 5062900,
+        "uninstrumented_ns": 700
+      }
+    },
+    {
+      "pair": 11,
+      "first": "reference_line_parser_copy_chapters_qps",
+      "reference_ns": 10897300,
+      "borrowed_ns": 10454000,
+      "borrowed_speedup_percent": 4.067980141870005,
+      "reference_stages": {
+        "parse_ns": 455600,
+        "chapter_materialize_ns": 174400,
+        "qps_setup_ns": 800,
+        "qps_insert_ns": 5221800,
+        "qps_finalize_ns": 4995900,
+        "uninstrumented_ns": 48800
+      },
+      "borrowed_stages": {
+        "parse_ns": 314700,
+        "chapter_materialize_ns": 0,
+        "qps_setup_ns": 1000,
+        "qps_insert_ns": 5865000,
+        "qps_finalize_ns": 4272700,
+        "uninstrumented_ns": 600
+      }
+    },
+    {
+      "pair": 12,
+      "first": "memchr_line_parser_borrow_chapters_qps",
+      "reference_ns": 8905600,
+      "borrowed_ns": 8611600,
+      "borrowed_speedup_percent": 3.301293568091987,
+      "reference_stages": {
+        "parse_ns": 218800,
+        "chapter_materialize_ns": 117400,
+        "qps_setup_ns": 600,
+        "qps_insert_ns": 4416800,
+        "qps_finalize_ns": 4094500,
+        "uninstrumented_ns": 57500
+      },
+      "borrowed_stages": {
+        "parse_ns": 234600,
+        "chapter_materialize_ns": 100,
+        "qps_setup_ns": 900,
+        "qps_insert_ns": 4400500,
+        "qps_finalize_ns": 3974900,
+        "uninstrumented_ns": 600
+      }
+    },
+    {
+      "pair": 13,
+      "first": "reference_line_parser_copy_chapters_qps",
+      "reference_ns": 10070500,
+      "borrowed_ns": 9228900,
+      "borrowed_speedup_percent": 8.357082567896331,
+      "reference_stages": {
+        "parse_ns": 213100,
+        "chapter_materialize_ns": 127700,
+        "qps_setup_ns": 600,
+        "qps_insert_ns": 5467700,
+        "qps_finalize_ns": 4223800,
+        "uninstrumented_ns": 37600
+      },
+      "borrowed_stages": {
+        "parse_ns": 231600,
+        "chapter_materialize_ns": 0,
+        "qps_setup_ns": 600,
+        "qps_insert_ns": 4241600,
+        "qps_finalize_ns": 4754400,
+        "uninstrumented_ns": 700
+      }
+    },
+    {
+      "pair": 14,
+      "first": "memchr_line_parser_borrow_chapters_qps",
+      "reference_ns": 9530600,
+      "borrowed_ns": 9728900,
+      "borrowed_speedup_percent": -2.0806664847963403,
+      "reference_stages": {
+        "parse_ns": 207400,
+        "chapter_materialize_ns": 120900,
+        "qps_setup_ns": 800,
+        "qps_insert_ns": 4450800,
+        "qps_finalize_ns": 4670100,
+        "uninstrumented_ns": 80600
+      },
+      "borrowed_stages": {
+        "parse_ns": 246400,
+        "chapter_materialize_ns": 100,
+        "qps_setup_ns": 500,
+        "qps_insert_ns": 5283000,
+        "qps_finalize_ns": 4198500,
+        "uninstrumented_ns": 400
+      }
+    },
+    {
+      "pair": 15,
+      "first": "reference_line_parser_copy_chapters_qps",
+      "reference_ns": 8849500,
+      "borrowed_ns": 8530100,
+      "borrowed_speedup_percent": 3.6092434600824905,
+      "reference_stages": {
+        "parse_ns": 287300,
+        "chapter_materialize_ns": 147500,
+        "qps_setup_ns": 900,
+        "qps_insert_ns": 4247800,
+        "qps_finalize_ns": 4129600,
+        "uninstrumented_ns": 36400
+      },
+      "borrowed_stages": {
+        "parse_ns": 231400,
+        "chapter_materialize_ns": 0,
+        "qps_setup_ns": 500,
+        "qps_insert_ns": 4193900,
+        "qps_finalize_ns": 4103700,
+        "uninstrumented_ns": 600
+      }
+    }
+  ],
+  "source_text_persisted": false,
+  "parsed_data_persisted": false,
+  "explicitly_unmeasured": [
+    "disk read and hashing time",
+    "cold-cache behavior",
+    "peak RSS and allocator volume",
+    "NER, dynamic chunking, graph construction, dense indexing, and publication",
+    "retrieval relevance quality beyond structural/index parity probes"
+  ]
+}

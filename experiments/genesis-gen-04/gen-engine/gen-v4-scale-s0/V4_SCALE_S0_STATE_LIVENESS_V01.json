@@ -1,0 +1,1573 @@
+{
+  "schema": "genesis_v4_scale_s0.state_liveness/v1",
+  "generated_utc": "20261201T160050Z",
+  "source": "V4_SCALE_S0_STATE_SITES_V01.json (lexical scan of S0 tree with brace-depth scoping)",
+  "stage_order": [
+    "allocation",
+    "query_parse_and_plan",
+    "group_construction",
+    "posting_traversal_and_winner_accumulation",
+    "eligibility_and_candidate_inventory",
+    "tier2_backfill",
+    "structural_scoring_and_ordering",
+    "menu_selection",
+    "physical_packing",
+    "diagnostic_collection",
+    "telemetry",
+    "tests_or_module_scope"
+  ],
+  "active_group_count_R23": {
+    "queries": 59,
+    "min_g": 7,
+    "max_g": 28,
+    "mean_g": 18.831,
+    "allocated_G": 32
+  },
+  "variables": {
+    "acq_counters": {
+      "category": "diagnostic storage",
+      "contract": "diagnostic",
+      "representation": "AcqCounters (48 B)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          322
+        ]
+      },
+      "writer_stages": [
+        "group_construction"
+      ],
+      "reader_stages": [
+        "group_construction",
+        "posting_traversal_and_winner_accumulation",
+        "eligibility_and_candidate_inventory",
+        "tier2_backfill",
+        "structural_scoring_and_ordering"
+      ],
+      "instrumentation_reader_stages": [
+        "telemetry",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 19,
+      "last_retrieval_use_stage": "structural_scoring_and_ordering",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "by_field": {
+      "category": "structural scoring scratch",
+      "contract": "retrieval",
+      "representation": "[(u32,u16,u64); 2]",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          306
+        ]
+      },
+      "writer_stages": [
+        "structural_scoring_and_ordering"
+      ],
+      "reader_stages": [],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 4,
+      "last_retrieval_use_stage": "structural_scoring_and_ordering",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 4
+    },
+    "cov_uniform": {
+      "category": "coverage state",
+      "contract": "retrieval",
+      "representation": "f32 (n)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          320
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "eligibility_and_candidate_inventory"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 3,
+      "last_retrieval_use_stage": "eligibility_and_candidate_inventory",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "cov_visible": {
+      "category": "coverage state",
+      "contract": "retrieval",
+      "representation": "f32 (n)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          321
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "eligibility_and_candidate_inventory",
+        "tier2_backfill"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 4,
+      "last_retrieval_use_stage": "tier2_backfill",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "cov_weight": {
+      "category": "coverage state",
+      "contract": "retrieval",
+      "representation": "f32",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          298
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "eligibility_and_candidate_inventory",
+        "tier2_backfill",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 6,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "doc_final_scores": {
+      "category": "structural scoring scratch",
+      "contract": "retrieval+diagnostic",
+      "representation": "f64 (n)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          313
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation",
+        "structural_scoring_and_ordering"
+      ],
+      "reader_stages": [
+        "menu_selection",
+        "physical_packing",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 9,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "doc_prerank": {
+      "category": "pre-ranking state",
+      "contract": "retrieval",
+      "representation": "u16 (n)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          325
+        ]
+      },
+      "writer_stages": [
+        "eligibility_and_candidate_inventory"
+      ],
+      "reader_stages": [
+        "structural_scoring_and_ordering"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 5,
+      "last_retrieval_use_stage": "structural_scoring_and_ordering",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "doc_stamp": {
+      "category": "touched-document bookkeeping",
+      "contract": "retrieval",
+      "representation": "u32",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          294
+        ]
+      },
+      "writer_stages": [
+        "group_construction",
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 3,
+      "last_retrieval_use_stage": "posting_traversal_and_winner_accumulation",
+      "diagnostic_reader": null,
+      "reset_sites": [
+        1723
+      ],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "doc_tier": {
+      "category": "eligibility state",
+      "contract": "retrieval",
+      "representation": "u8 (n)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          319
+        ]
+      },
+      "writer_stages": [
+        "eligibility_and_candidate_inventory",
+        "tier2_backfill"
+      ],
+      "reader_stages": [
+        "eligibility_and_candidate_inventory",
+        "structural_scoring_and_ordering"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 6,
+      "last_retrieval_use_stage": "structural_scoring_and_ordering",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "ent_diag": {
+      "category": "diagnostic storage",
+      "contract": "diagnostic",
+      "representation": "EntropyDiagnosticSummary",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          343
+        ]
+      },
+      "writer_stages": [
+        "query_parse_and_plan"
+      ],
+      "reader_stages": [
+        "structural_scoring_and_ordering",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 6,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "ent_e": {
+      "category": "diagnostic storage",
+      "contract": "diagnostic",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          341
+        ]
+      },
+      "writer_stages": [
+        "query_parse_and_plan"
+      ],
+      "reader_stages": [
+        "query_parse_and_plan",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 3,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "ent_lex": {
+      "category": "diagnostic storage",
+      "contract": "diagnostic",
+      "representation": "f32 (Vec)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          344
+        ]
+      },
+      "writer_stages": [
+        "allocation",
+        "eligibility_and_candidate_inventory"
+      ],
+      "reader_stages": [
+        "structural_scoring_and_ordering"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 3,
+      "last_retrieval_use_stage": "structural_scoring_and_ordering",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "ent_ratio_n": {
+      "category": "diagnostic storage",
+      "contract": "diagnostic",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          346
+        ]
+      },
+      "writer_stages": [
+        "query_parse_and_plan",
+        "structural_scoring_and_ordering"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 3,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "ent_ratio_sum": {
+      "category": "diagnostic storage",
+      "contract": "diagnostic",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          345
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation",
+        "structural_scoring_and_ordering"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "ent_rep": {
+      "category": "diagnostic storage",
+      "contract": "diagnostic",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          342
+        ]
+      },
+      "writer_stages": [
+        "query_parse_and_plan"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "ent_rpci": {
+      "category": "diagnostic storage",
+      "contract": "diagnostic",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          340
+        ]
+      },
+      "writer_stages": [
+        "query_parse_and_plan"
+      ],
+      "reader_stages": [
+        "eligibility_and_candidate_inventory",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 3,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "epoch": {
+      "category": "touched-document bookkeeping",
+      "contract": "retrieval",
+      "representation": "u32",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          295
+        ]
+      },
+      "writer_stages": [
+        "group_construction"
+      ],
+      "reader_stages": [
+        "group_construction"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 3,
+      "last_retrieval_use_stage": "group_construction",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "fpg": {
+      "category": "match masks and group counts",
+      "contract": "retrieval",
+      "representation": "(u32,u16,u64)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          307
+        ]
+      },
+      "writer_stages": [
+        "structural_scoring_and_ordering"
+      ],
+      "reader_stages": [
+        "structural_scoring_and_ordering"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 35,
+      "last_retrieval_use_stage": "structural_scoring_and_ordering",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "greedy_ids": {
+      "category": "menu and packing scratch",
+      "contract": "diagnostic",
+      "representation": "u64 (Vec, cap 64 in QueryWorkspace)",
+      "birth": null,
+      "writer_stages": [
+        "physical_packing"
+      ],
+      "reader_stages": [],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 3,
+      "last_retrieval_use_stage": "physical_packing",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "lexical": {
+      "category": "document lexical state",
+      "contract": "retrieval",
+      "representation": "f32",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          297
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "eligibility_and_candidate_inventory",
+        "tier2_backfill",
+        "structural_scoring_and_ordering"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 6,
+      "last_retrieval_use_stage": "structural_scoring_and_ordering",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "mechanism_activity": {
+      "category": "diagnostic storage",
+      "contract": "diagnostic",
+      "representation": "MechanismActivity [13] (24 B)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          304
+        ]
+      },
+      "writer_stages": [
+        "telemetry"
+      ],
+      "reader_stages": [
+        "query_parse_and_plan"
+      ],
+      "instrumentation_reader_stages": [
+        "telemetry",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 4,
+      "last_retrieval_use_stage": "query_parse_and_plan",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "menu_cur_g": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "f32 (32)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          308
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "menu_selection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 4,
+      "last_retrieval_use_stage": "menu_selection",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "menu_ids": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "u64 (Vec, cap 64 in QueryWorkspace)",
+      "birth": null,
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "menu_selection",
+        "physical_packing",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 19,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "menu_pool_max_g": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "f32 (32)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          309
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "menu_selection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 4,
+      "last_retrieval_use_stage": "menu_selection",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "menu_remaining": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "(f64, u32)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          310
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "menu_selection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 7,
+      "last_retrieval_use_stage": "menu_selection",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "out_internal_docs": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "u32",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          312
+        ]
+      },
+      "writer_stages": [
+        "query_parse_and_plan",
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "menu_selection",
+        "physical_packing",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 21,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 8
+    },
+    "pack_att_docs": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "u32",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          318
+        ]
+      },
+      "writer_stages": [
+        "physical_packing"
+      ],
+      "reader_stages": [
+        "physical_packing"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 3,
+      "last_retrieval_use_stage": "physical_packing",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "pack_cur_g": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "f32 (32)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          315
+        ]
+      },
+      "writer_stages": [
+        "physical_packing"
+      ],
+      "reader_stages": [
+        "physical_packing"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 4,
+      "last_retrieval_use_stage": "physical_packing",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "pack_menu_max_g": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "f32 (32)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          314
+        ]
+      },
+      "writer_stages": [
+        "physical_packing"
+      ],
+      "reader_stages": [
+        "physical_packing"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 4,
+      "last_retrieval_use_stage": "physical_packing",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "pack_rem_docs": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "u32",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          316
+        ]
+      },
+      "writer_stages": [
+        "physical_packing"
+      ],
+      "reader_stages": [
+        "physical_packing"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 7,
+      "last_retrieval_use_stage": "physical_packing",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "pack_sel_docs": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "u32",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          317
+        ]
+      },
+      "writer_stages": [
+        "physical_packing"
+      ],
+      "reader_stages": [
+        "physical_packing"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 8,
+      "last_retrieval_use_stage": "physical_packing",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "packed_ids": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "u64 (Vec, cap 64 in QueryWorkspace)",
+      "birth": null,
+      "writer_stages": [
+        "physical_packing"
+      ],
+      "reader_stages": [
+        "physical_packing",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 15,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "pool_cands": {
+      "category": "candidate inventory",
+      "contract": "retrieval",
+      "representation": "(f32, u32, f32)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          302
+        ]
+      },
+      "writer_stages": [
+        "eligibility_and_candidate_inventory",
+        "tier2_backfill"
+      ],
+      "reader_stages": [
+        "eligibility_and_candidate_inventory",
+        "tier2_backfill",
+        "structural_scoring_and_ordering"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 20,
+      "last_retrieval_use_stage": "structural_scoring_and_ordering",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 8
+    },
+    "pool_scored": {
+      "category": "candidate inventory",
+      "contract": "retrieval+diagnostic",
+      "representation": "(f64, u32)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          305
+        ]
+      },
+      "writer_stages": [
+        "structural_scoring_and_ordering"
+      ],
+      "reader_stages": [
+        "structural_scoring_and_ordering",
+        "menu_selection",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 20,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "pre_cap_candidates": {
+      "category": "candidate inventory",
+      "contract": "retrieval+diagnostic",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          303
+        ]
+      },
+      "writer_stages": [
+        "eligibility_and_candidate_inventory",
+        "tier2_backfill"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "rev_max": {
+      "category": "query descriptors",
+      "contract": "retrieval",
+      "representation": "i64",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          311
+        ]
+      },
+      "writer_stages": [
+        "tier2_backfill"
+      ],
+      "reader_stages": [
+        "tier2_backfill",
+        "structural_scoring_and_ordering"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 4,
+      "last_retrieval_use_stage": "structural_scoring_and_ordering",
+      "diagnostic_reader": null,
+      "reset_sites": [
+        1961
+      ],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "touched": {
+      "category": "touched-document bookkeeping",
+      "contract": "retrieval",
+      "representation": "u32 (Vec, cap min(n,512))",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          296
+        ]
+      },
+      "writer_stages": [
+        "group_construction",
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "eligibility_and_candidate_inventory",
+        "tier2_backfill",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 10,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "v3_byte_budget": {
+      "category": "query descriptors",
+      "contract": "retrieval",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          338
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "v3_diag": {
+      "category": "diagnostic storage",
+      "contract": "diagnostic",
+      "representation": "V3DiagnosticSummary (168 B)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          323
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation",
+        "eligibility_and_candidate_inventory",
+        "structural_scoring_and_ordering",
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "query_parse_and_plan",
+        "posting_traversal_and_winner_accumulation",
+        "structural_scoring_and_ordering",
+        "menu_selection",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 17,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 5
+    },
+    "v3_final_cur": {
+      "category": "scheduler scratch",
+      "contract": "diagnostic",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          332
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "v3_final_masks": {
+      "category": "scheduler scratch",
+      "contract": "diagnostic",
+      "representation": "u64 [64]",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          333
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "v3_group_count": {
+      "category": "scheduler scratch",
+      "contract": "retrieval",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          327
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "menu_selection",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 6,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "v3_inventory": {
+      "category": "candidate inventory",
+      "contract": "retrieval+diagnostic",
+      "representation": "u32 (cap n)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          324
+        ]
+      },
+      "writer_stages": [
+        "eligibility_and_candidate_inventory"
+      ],
+      "reader_stages": [
+        "menu_selection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 4,
+      "last_retrieval_use_stage": "menu_selection",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "v3_item_limit_hit": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          336
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "v3_nsteps": {
+      "category": "scheduler scratch",
+      "contract": "retrieval+diagnostic",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          331
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "menu_selection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 4,
+      "last_retrieval_use_stage": "menu_selection",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "v3_rel_denom": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          337
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "v3_rem_bytes": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          334
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "v3_rem_tokens": {
+      "category": "menu and packing scratch",
+      "contract": "retrieval",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          335
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "v3_sel": {
+      "category": "scheduler scratch",
+      "contract": "retrieval",
+      "representation": "u32 (cap 64)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          329
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "menu_selection",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 19,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 8
+    },
+    "v3_smax": {
+      "category": "scheduler scratch",
+      "contract": "retrieval",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          328
+        ]
+      },
+      "writer_stages": [
+        "query_parse_and_plan",
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "menu_selection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "menu_selection",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 2
+    },
+    "v3_steps": {
+      "category": "scheduler scratch",
+      "contract": "retrieval+diagnostic",
+      "representation": "SelectionStep [64] (56 B)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          330
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "menu_selection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 3,
+      "last_retrieval_use_stage": "menu_selection",
+      "diagnostic_reader": null,
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "v3_token_budget": {
+      "category": "query descriptors",
+      "contract": "retrieval",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          339
+        ]
+      },
+      "writer_stages": [
+        "menu_selection"
+      ],
+      "reader_stages": [
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 2,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "v3_wg": {
+      "category": "scheduler scratch",
+      "contract": "retrieval",
+      "representation": "see layout",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          326
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "posting_traversal_and_winner_accumulation",
+        "menu_selection",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 11,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 1
+    },
+    "winners_kind": {
+      "category": "winner state",
+      "contract": "retrieval+diagnostic",
+      "representation": "WinnerKind (8 B, n x 32)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          301
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "posting_traversal_and_winner_accumulation",
+        "eligibility_and_candidate_inventory",
+        "tier2_backfill",
+        "structural_scoring_and_ordering",
+        "menu_selection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 17,
+      "last_retrieval_use_stage": "menu_selection",
+      "diagnostic_reader": null,
+      "reset_sites": [
+        1816
+      ],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "winners_qual": {
+      "category": "winner state",
+      "contract": "retrieval+diagnostic",
+      "representation": "f32 (n x 32)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          300
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "posting_traversal_and_winner_accumulation",
+        "eligibility_and_candidate_inventory",
+        "menu_selection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 8,
+      "last_retrieval_use_stage": "menu_selection",
+      "diagnostic_reader": null,
+      "reset_sites": [
+        1815
+      ],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    },
+    "winners_score": {
+      "category": "winner state",
+      "contract": "retrieval+diagnostic",
+      "representation": "f32 (n x 32)",
+      "birth": {
+        "function": "with_capacity",
+        "lines": [
+          299
+        ]
+      },
+      "writer_stages": [
+        "posting_traversal_and_winner_accumulation"
+      ],
+      "reader_stages": [
+        "posting_traversal_and_winner_accumulation",
+        "eligibility_and_candidate_inventory",
+        "menu_selection",
+        "physical_packing",
+        "diagnostic_collection"
+      ],
+      "instrumentation_reader_stages": [
+        "allocation",
+        "tests_or_module_scope"
+      ],
+      "reader_sites_count": 13,
+      "last_retrieval_use_stage": "diagnostic_collection",
+      "diagnostic_reader": "diagnostic_collection",
+      "reset_sites": [
+        1814
+      ],
+      "retention_reason": "allocated once per index (with_capacity) and reused across queries; no shrink policy; capacity equals logical length",
+      "writer_sites_count": 3
+    }
+  },
+  "notes": [
+    "winners_score, winners_qual and winners_kind are written only inside the posting-traversal loop of search_into_impl (write sites at lines 1814-1816, 1832-1835 and 1876-1878; group-local reset by fill at 1741-1743). They are read after acquisition by menu selection, packing, V3 delivery, entropy diagnostics and extraction helpers, so they are not dead after structural scoring.",
+    "Unmatched-group reset is a fill over the document's group slice (search_into_impl, fill lines near 1741-1743).",
+    "Heuristic scope: access classes come from a lexical scan; method-call writes are caught by the mutator list. Each site is in the JSON for audit."
+  ]
+}

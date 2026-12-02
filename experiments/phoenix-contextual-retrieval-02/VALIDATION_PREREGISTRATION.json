@@ -1,0 +1,104 @@
+{
+  "schema": "phoenix.contextual_retrieval_02.validation_preregistration/v1",
+  "preregistered_at_utc": "2026-11-23T06:04:22.057762+00:00",
+  "authorization": "Neon | QPS RevB Single-Shot VALIDATION Authorization",
+  "execution_status_at_preregistration": {
+    "validation_opened": false,
+    "held_out_opened": false,
+    "phoenix_native_modified": false,
+    "v1_22_hashes_verified_intact": true,
+    "rev_b_27_hashes_verified_intact": true
+  },
+  "frozen_lineage_hashes": {
+    "v1_manifest_path": "experiments/phoenix-contextual-retrieval-02/FROZEN_CANDIDATE_MANIFEST.json",
+    "v1_manifest_sha256": "317c25501bd65652e30d808bd12f2fa3e66f86297a16891c1927e07845c21bdf",
+    "rev_b_manifest_path": "experiments/phoenix-contextual-retrieval-02/FROZEN_CANDIDATE_REVB_MANIFEST.json",
+    "rev_b_manifest_sha256": "372564b51074dd0b7c493bea6bcebbb383a66021113e5314e104298b1c0d67b7",
+    "partition_manifest_sha256": "2c5449319005a809f7c9138e6ed00200e05101be687d74c525144e0c3bd77f44",
+    "src_lib_rs_sha256": "e99b9dbb60df89ef3736f307c6713a77d2c9b540b81b27347f7de942d80f7653",
+    "src_rev_b_safety_rs_sha256": "a91974fc0d2db4c4417f43d8d63b1932163388312755ddddc93354addf7bcc4e",
+    "corpus_lexicon_sha256": "fbc5250ea8a9051ed816731f456842dc46eac08712cfc6e453f1dcc3334de9cc"
+  },
+  "partition_scope": {
+    "evaluated_partition": "VALIDATION (hash buckets 60..79 from partition_manifest.json)",
+    "expected_validation_query_counts": {
+      "arguana": 295,
+      "quora": 3059,
+      "scidocs": 191,
+      "trec-covid": 9
+    },
+    "held_out_partition_policy": "STRICTLY_UNOPENED (hash buckets 80..99 never materialized, scored, or inspected)"
+  },
+  "frozen_comparison_arms": {
+    "incumbent": {
+      "name": "L0_literal",
+      "engine": "Unchanged phoenix-lexical-qps V2.01 (MAXIMUM_QUERY_GROUPS=128, TOP_K=100)"
+    },
+    "primary_candidate": {
+      "name": "RevB_Strict_OrigCov_RewriteCredit",
+      "guard_mode": "RevBGuardMode::StrictRevB",
+      "orig_cov_mode": "OrigCovMode::RewriteCredit",
+      "generator": "gen_a123_combined_rev_b (frozen Rust A123_Combined_CPU)",
+      "merge_policy": "M1_LockTopP",
+      "k_lock": 8,
+      "scale": 0.5,
+      "trigger": "l0_hits.len() < 10 || l0_top1_score < 30.522"
+    },
+    "diagnostic_companion": {
+      "name": "RevB_BioConsistentScoped_OrigCov_RewriteCredit",
+      "guard_mode": "RevBGuardMode::BioConsistentScoped",
+      "orig_cov_mode": "OrigCovMode::RewriteCredit",
+      "generator": "gen_a123_combined_rev_b (frozen Rust A123_Combined_CPU)",
+      "merge_policy": "M1_LockTopP",
+      "k_lock": 8,
+      "scale": 0.5,
+      "trigger": "l0_hits.len() < 10 || l0_top1_score < 30.522",
+      "role_restriction": "Diagnostic of the audited biomedical lexical-equivalence route only; NOT an alternative candidate selectable after observing VALIDATION results."
+    }
+  },
+  "primary_qualification_criteria": {
+    "evaluated_on": "Primary arm RevB_Strict_OrigCov_RewriteCredit vs L0_literal on VALIDATION",
+    "criteria": [
+      {
+        "id": "C1_positive_aggregate_net_at_10",
+        "rule": "aggregate_net_gain_at_10 > 0"
+      },
+      {
+        "id": "C2_positive_aggregate_net_at_100",
+        "rule": "aggregate_net_gain_at_100 > 0"
+      },
+      {
+        "id": "C3_positive_aggregate_hit_at_10",
+        "rule": "aggregate_hit_at_10(RevB_Strict) > aggregate_hit_at_10(L0_literal)"
+      },
+      {
+        "id": "C4_non_quora_combined_non_negative",
+        "rule": "non_quora_combined_net_gain_at_10 >= 0 AND non_quora_combined_net_gain_at_100 >= 0 (across arguana + trec-covid + scidocs)"
+      },
+      {
+        "id": "C5_zero_safety_suite_regressions",
+        "rule": "0 newly introduced protected-ID or original-coverage adversarial failures on existing 36-case adversarial suite and 12 negative targeted counterexamples"
+      }
+    ]
+  },
+  "mandatory_reporting_obligations": [
+    "Per-corpus (arguana, quora, trec-covid, scidocs), non-Quora combined, macro-average across corpora, and pooled micro aggregate metrics.",
+    "Query count and trigger rate.",
+    "Relevant recoveries, L0 displacements, and net gains @10 and @100.",
+    "qnp @10 and @100, qnp admissions per query, and qnp admissions per recovered relevant document (without claiming universal precision from incomplete qrels).",
+    "Hit@10, Recall@10, Recall@32, Recall@100, and MRR@10.",
+    "Guard checks and rejections (total, by protected ID, by original-query coverage floor, queries with rejection).",
+    "End-to-end median, p95, p99 latency for L0_literal and both RevB arms (pooled and per-corpus).",
+    "Stage 3 (guard + merge) median, p95, p99 latency separately (pooled and per-corpus), explicitly reporting the SciDocs long-document regression.",
+    "Explicitly state if a favorable pooled aggregate result is dominated by Quora."
+  ],
+  "explicit_claim_limitations": [
+    "Does not establish cross-domain improvement on long queries.",
+    "Does not establish scale-invariant trigger behavior.",
+    "Does not establish production latency suitability for long documents.",
+    "Does not establish general semantic role, polarity, or contradiction safety.",
+    "Does not establish governed factual correctness.",
+    "Does not authorize modifying phoenix-native/."
+  ],
+  "stop_rule": "Run exactly once. Archive all outputs, source/configuration hashes, per-corpus measurements, and execution receipts. Do not change parameters after observing VALIDATION, rerun to select a winner, open HELD_OUT, or modify QPS V2.01. Report the result whether it passes or fails."
+}

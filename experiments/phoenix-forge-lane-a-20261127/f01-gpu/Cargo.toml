@@ -1,0 +1,27 @@
+[package]
+name = "forge-enoch-f01-gpu"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+anyhow = "=1.0.105"
+blake3 = "=1.8.5"
+gliner25-rs = { git = "https://github.com/dariofinardi/gliner25-rs.git", rev = "a639bad1ee744a7884deea2bd01512fddd886b8d" }
+memchr = "=2.8.3"
+phoenix-gliner25 = { path = "vendor/phoenix-gliner25-f01" }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.151"
+sha2 = "=0.10.9"
+
+[patch."https://github.com/dariofinardi/gliner25-rs.git"]
+gliner25-rs = { path = "../vendor/gliner25-rs-f01/crates/gliner25-rs" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

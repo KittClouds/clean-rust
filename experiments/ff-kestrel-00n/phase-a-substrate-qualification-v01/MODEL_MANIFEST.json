@@ -1,0 +1,59 @@
+{
+  "schema": "ff-kestrel-00n.phase-a-substrate-qualification.v1",
+  "record_status": "proposed",
+  "campaign": "FF-KESTREL-00N",
+  "phase": "Phase A — Substrate Qualification",
+  "execution_date": "2026-11-28",
+  "execution_id": "FF-KESTREL-00N-PA-SUBQUAL-20261128-01",
+  "scientific_status": "substrate checks only; no semantic capability demonstrated",
+  "training": {
+    "started": false,
+    "training_updates": 0,
+    "heads_created": false,
+    "training_configuration": null
+  },
+  "model": {
+    "repository": "dmis-lab/UltraBERT-150M",
+    "revision": "f821af159246ab4ac84669d42533281366bc55ab",
+    "snapshot_path": "C:/Users/shuga/.cache/huggingface/hub/models--dmis-lab--UltraBERT-150M/snapshots/f821af159246ab4ac84669d42533281366bc55ab",
+    "files": [
+      {"name": "model.safetensors", "bytes": 759869312, "sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44"},
+      {"name": "config.json", "bytes": 1717, "sha256": "fa964fef36aad5866bcbb9393a26644a9ab9403aeec8a76b8cf0803be93c59dc"},
+      {"name": "configuration_ultrabert.py", "bytes": 2209, "sha256": "823d10bda19f5164da4f79f8f9c01e5ebd7a75569abce78c0a26b7674fc78cd9"},
+      {"name": "modeling_ultrabert.py", "bytes": 30581, "sha256": "bfca1bd08af72cd170e58b5a048c67b52bc9d06a2a42847c7a387751f527f333"},
+      {"name": "tokenizer.json", "bytes": 3523470, "sha256": "38734bb17ef19f84c67b5eb5692bea19801ffd02cb5c5ffc11429e76b0242e08"},
+      {"name": "tokenizer_config.json", "bytes": 765, "sha256": "3a612a73deb56eb875a917534a2436ee1934e0c6b9458e28b326cb3bfb4661a9"}
+    ],
+    "retained_configuration_copies": [
+      {"name": "config.json", "bytes": 1717, "sha256": "fa964fef36aad5866bcbb9393a26644a9ab9403aeec8a76b8cf0803be93c59dc"},
+      {"name": "tokenizer_config.json", "bytes": 765, "sha256": "3a612a73deb56eb875a917534a2436ee1934e0c6b9458e28b326cb3bfb4661a9"}
+    ],
+    "checkpoint_parameters": 189960960,
+    "loaded_encoder_parameters": 151032576,
+    "excluded_mlm_parameters": 38928384,
+    "load_missing_keys": [],
+    "load_unexpected_keys": ["cls.weight", "head.linear1.weight", "head.linear2.weight"],
+    "load_errors": []
+  },
+  "runtime": {
+    "transformers": "5.16.1",
+    "pytorch": "2.11.0+cu128",
+    "device": "NVIDIA GeForce RTX 3080",
+    "dtype": "float32",
+    "deterministic_algorithms": true,
+    "tf32": false,
+    "cudnn_benchmark": false,
+    "model_eval": true,
+    "gradients_disabled": true,
+    "reference_batching": "one packet, no padding, no truncation",
+    "output": "raw last_hidden_state before pooling",
+    "maximum_tokens": 2048
+  },
+  "phase_boundary": {
+    "semantic_families_generated": false,
+    "hidden_labels_exposed": false,
+    "observer_heads_trained": false,
+    "phases_b_through_d_started": false,
+    "protected_data_accessed": false
+  }
+}

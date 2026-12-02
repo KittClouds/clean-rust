@@ -1,0 +1,69 @@
+{
+  "identity": "SSA-CB-01-PREPARATION-v01",
+  "status": "OWNER_REVIEW_READY_POLICY_PROPOSED",
+  "policy_status": "PROPOSED_NOT_ACTIVE",
+  "experiment_identity": "SSA-D09-v01",
+  "d09_training_authorized": false,
+  "fresh_or_protected_evaluation_contact": false,
+  "evaluation_predictions_or_references_read": false,
+  "fit_runner_invoked": false,
+  "fit_release_lock_enabled": true,
+  "verification": {
+    "python_sources_compiled": true,
+    "unit_tests_passed": 11,
+    "unit_test_suite": "py -m unittest discover -s experiments/ssa-02/ssa-cb-01 -p test_*.py -v",
+    "fit_lock_test": "run_fit refuses before reading train bundle or approval receipt and creates no output directory",
+    "checkpoint_or_fit_receipt_found": false
+  },
+  "design_results": {
+    "precision_simulation_identity": "SSA-CB-01-DESIGN-PRECISION-SIM-v01",
+    "hypothetical_replicates_per_condition": 1200,
+    "bootstrap_resamples_per_simulated_dataset": 499,
+    "proposed_evaluation_families": 24,
+    "proposed_worlds_per_family": 8,
+    "proposed_name_pairs_per_family": 4,
+    "proposed_primary_effect_pp": 15,
+    "proposed_positive_family_breadth": "at least 18 of 24",
+    "interpretation": "Sensitivity simulation only; assumptions are not empirical estimates or power guarantees."
+  },
+  "training_support_audit": {
+    "d07_d08b_rows": 64,
+    "exact_active_passive_template_pair_ids": 16,
+    "semantic_worlds": 16,
+    "worlds_per_declared_family": 1,
+    "proposed_train_family_world_combinations": 192,
+    "available_fraction_of_proposed_floor": 0.083333,
+    "new_train_corpus_built": false,
+    "evaluation_inputs_or_predictions_opened": false
+  },
+  "resource_design": {
+    "measurement_identity": "SSA-CB-01-LORA-TRAINING-ONLY-BENCH-v03",
+    "device": "NVIDIA GeForce RTX 3080",
+    "measured_p95_seconds_per_update_at_64_tokens": 0.114773,
+    "measured_peak_allocated_mib": 1156.53,
+    "proposed_total_updates": 2048,
+    "proposed_total_wall_cap_seconds": 953,
+    "proposed_per_process_peak_vram_cap_gib": 4,
+    "proposed_start_free_vram_gib": 5,
+    "saved_model_checkpoint": false,
+    "quality_or_arm_selection_from_benchmark": false
+  },
+  "pending_gates": [
+    "program-owner approval of the complete numerical and resource contract",
+    "Chief/Library registration and independent evaluation freeze",
+    "new training-only 24-family by 8-world corpus with substantive family taxonomy and source audit",
+    "separately reviewed fit-capable release after all approval and freeze gates"
+  ],
+  "sha256": {
+    "proposal_v03": "fa6789e43e716578a2b4aa95d2e53e02088917650e479540ab771969c6ce40d0",
+    "precision_simulation_script": "c1015905a34c3126b1299380964807697fb93485033d27e2e127cc6ad630ed73",
+    "precision_simulation_result": "d4de21bc082f6bee58863c3763a3f1ab90445c49d778a4e82bba1cdce1056e99",
+    "support_audit_script_v02": "f1035ce54abec39995482daf87b6b91ca1d6f52cbedc94fb847e54742348959b",
+    "support_audit_result_v02": "5d491b5581df003d358da5dc0f020d6ac547f7a767b836aa824fd9825e049dd3",
+    "resource_benchmark_script_v03": "ef865937e1389dac94596748a5464aa2641f5f367c3835cda85dc14336586480",
+    "resource_benchmark_result_v03": "0a8e63d188bb4da7af84865195e1f3d9490f6d63b39933e43c437523fe1db69c",
+    "resource_budget_final_v01": "fefa63c83aec334b5aa60fb7e6eaba44098bc0600924eabc77413e6e72c89f8b",
+    "matched_trainer_with_release_lock": "ab1e8bd67b3b642f278364a77974e61e73be38761f3860178417f04e8d482e93",
+    "matched_trainer_tests": "cede512e1f1cb5747076efc0d71fe2cac91d80b398854f95d2022b72807019c0"
+  }
+}

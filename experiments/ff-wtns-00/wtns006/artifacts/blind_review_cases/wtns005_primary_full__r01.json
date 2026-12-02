@@ -1,0 +1,1404 @@
+{
+  "family": "Lepori joint surface ablation",
+  "question": "Did the Phase 1 single-surface ablations establish redundancy across depth? What did the joint ablations change about that inference, and how should the reported accuracy deltas be read?",
+  "scope": "Phase 1 report at the baseline and correction commits. Compare claims within the evaluated lane.",
+  "claim_ids": [
+    "r01-c1",
+    "r01-c2",
+    "r01-c3"
+  ],
+  "bundles": {
+    "55f349b362": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — and the correction of my own reading of it] **I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6981,
+            "byte_end": 7029,
+            "text": "**I originally read this as \"depth redundancy\"."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7029,
+            "byte_end": 7224,
+            "text": "That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — the graft is not using the depth diversity] **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5811,
+            "byte_end": 5882,
+            "text": "## Surface contribution — the graft is not using the depth diversity"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6214,
+            "byte_end": 6578,
+            "text": "**Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6578,
+            "byte_end": 6731,
+            "text": "But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6731,
+            "byte_end": 6847,
+            "text": "Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — and the correction of my own reading of it] **Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7498,
+            "byte_end": 7579,
+            "text": "**Candidate legality is produced entirely by `c_j`, the candidate/entity branch."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7579,
+            "byte_end": 7852,
+            "text": "Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7853,
+            "byte_end": 8088,
+            "text": "Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: An inherited bug found and fixed at the source] **This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1443,
+            "byte_end": 1493,
+            "text": "## An inherited bug found and fixed at the source"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2138,
+            "byte_end": 2534,
+            "text": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: An inherited bug found and fixed at the source] **This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1998,
+            "byte_end": 2048,
+            "text": "## An inherited bug found and fixed at the source"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2693,
+            "byte_end": 3089,
+            "text": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Phenotype card] ``` LFM2.5-230M (Lexi, causal, LFM2.5-230M) <- measured, endpoint is correctly shaped global state strong candidate state strong action 0.7492 real, not a majority artifact MOVE 0.4770 (n=369, trivial 0.1870) ACTIVATE 0.8400 (n=150) depth dependence n/a MiniCPM5-1B-Base (this lane, causal, 6 surfaces, 0.25% trainable) global state DEAD bal acc 0.46-0.51, none beats base rate candidate legality STRONG 0.7495, from c_j alone (C6) candidate goal DEAD 0.5216 <-- the action-sufficiency gap action DEGENERATE 0.4672 == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 depth dependence IRRELEVANT removing all six surfaces costs 0.0004 ``` **On the substrate comparison.** I flagged Lexi's ~75% for the same de-degeneracy check that caught MiniCPM's, and **it passes**: Lexi's MOVE is 0.4770 against a MOVE trivial baseline of 0.1870, and its endpoint head is correctly shaped. So the 0.7492-vs-0.4672 difference is **genuine, not an artifact** — this lane's endpoint really is a NOOP detector where Lexi's is not. (Lexi also never reported an analytic \"chance\" at all; it reported measured trivial baselines, which is the more conservative choice.)",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 11048,
+            "byte_end": 11066,
+            "text": "## Phenotype card"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11067,
+            "byte_end": 12243,
+            "text": "``` LFM2.5-230M (Lexi, causal, LFM2.5-230M) <- measured, endpoint is correctly shaped global state strong candidate state strong action 0.7492 real, not a majority artifact MOVE 0.4770 (n=369, trivial 0.1870) ACTIVATE 0.8400 (n=150) depth dependence n/a MiniCPM5-1B-Base (this lane, causal, 6 surfaces, 0.25% trainable) global state DEAD bal acc 0.46-0.51, none beats base rate candidate legality STRONG 0.7495, from c_j alone (C6) candidate goal DEAD 0.5216 <-- the action-sufficiency gap action DEGENERATE 0.4672 == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 depth dependence IRRELEVANT removing all six surfaces costs 0.0004 ``` **On the substrate comparison.** I flagged Lexi's ~75% for the same de-degeneracy check that caught MiniCPM's, and **it passes**: Lexi's MOVE is 0.4770 against a MOVE trivial baseline of 0.1870, and its endpoint head is correctly shaped. So the 0.7492-vs-0.4672 difference is **genuine, not an artifact** — this lane's endpoint really is a NOOP detector where Lexi's is not."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 12243,
+            "byte_end": 12378,
+            "text": "(Lexi also never reported an analytic \"chance\" at all; it reported measured trivial baselines, which is the more conservative choice.)"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Phenotype card] ``` MiniCPM5-1B-Base (causal, 6 surfaces, 0.25% trainable) global semantic state DEAD bal acc 0.46-0.51, none beats base rate candidate state STRONG 0.7495, and renderer-stable (0 disagreements) action DEGENERATE 46.7% == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 recurrence not tried; no mechanism earned yet depth dependence REDUNDANT no single surface is load-bearing ```",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6848,
+            "byte_end": 6866,
+            "text": "## Phenotype card"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6867,
+            "byte_end": 7362,
+            "text": "``` MiniCPM5-1B-Base (causal, 6 surfaces, 0.25% trainable) global semantic state DEAD bal acc 0.46-0.51, none beats base rate candidate state STRONG 0.7495, and renderer-stable (0 disagreements) action DEGENERATE 46.7% == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 recurrence not tried; no mechanism earned yet depth dependence REDUNDANT no single surface is load-bearing ```"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / The action endpoint is a NOOP detector] `0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making. On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3780,
+            "byte_end": 3822,
+            "text": "## The action endpoint is a NOOP detector"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3964,
+            "byte_end": 4114,
+            "text": "`0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 4114,
+            "byte_end": 4457,
+            "text": "On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own."
+          }
+        ]
+      }
+    ],
+    "7298930ecd": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6981,
+            "byte_end": 7224,
+            "text": "**I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1443,
+            "byte_end": 1493,
+            "text": "## An inherited bug found and fixed at the source"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2138,
+            "byte_end": 2534,
+            "text": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1998,
+            "byte_end": 2048,
+            "text": "## An inherited bug found and fixed at the source"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2693,
+            "byte_end": 3089,
+            "text": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5811,
+            "byte_end": 5882,
+            "text": "## Surface contribution — the graft is not using the depth diversity"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6214,
+            "byte_end": 6847,
+            "text": "**Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7498,
+            "byte_end": 8088,
+            "text": "**Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "``` LFM2.5-230M (Lexi, causal, LFM2.5-230M) <- measured, endpoint is correctly shaped global state strong candidate state strong action 0.7492 real, not a majority artifact MOVE 0.4770 (n=369, trivial 0.1870) ACTIVATE 0.8400 (n=150) depth dependence n/a MiniCPM5-1B-Base (this lane, causal, 6 surfaces, 0.25% trainable) global state DEAD bal acc 0.46-0.51, none beats base rate candidate legality STRONG 0.7495, from c_j alone (C6) candidate goal DEAD 0.5216 <-- the action-sufficiency gap action DEGENERATE 0.4672 == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 depth dependence IRRELEVANT removing all six surfaces costs 0.0004 ``` **On the substrate comparison.** I flagged Lexi's ~75% for the same de-degeneracy check that caught MiniCPM's, and **it passes**: Lexi's MOVE is 0.4770 against a MOVE trivial baseline of 0.1870, and its endpoint head is correctly shaped. So the 0.7492-vs-0.4672 difference is **genuine, not an artifact** — this lane's endpoint really is a NOOP detector where Lexi's is not. (Lexi also never reported an analytic \"chance\" at all; it reported measured trivial baselines, which is the more conservative choice.)",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11048,
+            "byte_end": 11066,
+            "text": "## Phenotype card"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11067,
+            "byte_end": 12378,
+            "text": "``` LFM2.5-230M (Lexi, causal, LFM2.5-230M) <- measured, endpoint is correctly shaped global state strong candidate state strong action 0.7492 real, not a majority artifact MOVE 0.4770 (n=369, trivial 0.1870) ACTIVATE 0.8400 (n=150) depth dependence n/a MiniCPM5-1B-Base (this lane, causal, 6 surfaces, 0.25% trainable) global state DEAD bal acc 0.46-0.51, none beats base rate candidate legality STRONG 0.7495, from c_j alone (C6) candidate goal DEAD 0.5216 <-- the action-sufficiency gap action DEGENERATE 0.4672 == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 depth dependence IRRELEVANT removing all six surfaces costs 0.0004 ``` **On the substrate comparison.** I flagged Lexi's ~75% for the same de-degeneracy check that caught MiniCPM's, and **it passes**: Lexi's MOVE is 0.4770 against a MOVE trivial baseline of 0.1870, and its endpoint head is correctly shaped. So the 0.7492-vs-0.4672 difference is **genuine, not an artifact** — this lane's endpoint really is a NOOP detector where Lexi's is not. (Lexi also never reported an analytic \"chance\" at all; it reported measured trivial baselines, which is the more conservative choice.)"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- Candidate-local legality is the transferable capability: 0.7495 here, 0.7509 on the encoder. Whatever makes that work is not substrate-specific and should be treated as the reusable part. - The global pathway is dead on two substrates, two fabrics, and two architectures. Per your Phase 3 disposition, that is a fair shot. It is now a *shared* structural result. - `MOVE` at exactly 0.0000 while `candidate_legal` is 0.7495 is the sharpest localisation we have: the graft knows **which candidates are legal** and cannot turn that into **which action to take**. That is a composition/computation gap, not a perception gap, and it is the natural first target for a mechanism chosen on *this* lane's evidence. - Do **not** copy Lexi's recurrence because it worked there. Nothing here has earned it. If a recurrent organ gets first contact on this lane, the question it should answer is the candidate-state → action composition question above.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8561,
+            "byte_end": 8597,
+            "text": "## What is earned for the next rung"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8598,
+            "byte_end": 9556,
+            "text": "- Candidate-local legality is the transferable capability: 0.7495 here, 0.7509 on the encoder. Whatever makes that work is not substrate-specific and should be treated as the reusable part. - The global pathway is dead on two substrates, two fabrics, and two architectures. Per your Phase 3 disposition, that is a fair shot. It is now a *shared* structural result. - `MOVE` at exactly 0.0000 while `candidate_legal` is 0.7495 is the sharpest localisation we have: the graft knows **which candidates are legal** and cannot turn that into **which action to take**. That is a composition/computation gap, not a perception gap, and it is the natural first target for a mechanism chosen on *this* lane's evidence. - Do **not** copy Lexi's recurrence because it worked there. Nothing here has earned it. If a recurrent organ gets first contact on this lane, the question it should answer is the candidate-state → action composition question above."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "`0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making. On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3780,
+            "byte_end": 3822,
+            "text": "## The action endpoint is a NOOP detector"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3964,
+            "byte_end": 4457,
+            "text": "`0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making. On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own."
+          }
+        ]
+      }
+    ],
+    "875cb1d588": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — and the correction of my own reading of it] **I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6981,
+            "byte_end": 7029,
+            "text": "**I originally read this as \"depth redundancy\"."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7029,
+            "byte_end": 7224,
+            "text": "That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: An inherited bug found and fixed at the source] **This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1443,
+            "byte_end": 1493,
+            "text": "## An inherited bug found and fixed at the source"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2138,
+            "byte_end": 2534,
+            "text": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: An inherited bug found and fixed at the source] **This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1998,
+            "byte_end": 2048,
+            "text": "## An inherited bug found and fixed at the source"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2693,
+            "byte_end": 3089,
+            "text": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — the graft is not using the depth diversity] **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5811,
+            "byte_end": 5882,
+            "text": "## Surface contribution — the graft is not using the depth diversity"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6214,
+            "byte_end": 6578,
+            "text": "**Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6578,
+            "byte_end": 6731,
+            "text": "But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6731,
+            "byte_end": 6847,
+            "text": "Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — and the correction of my own reading of it] **Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7498,
+            "byte_end": 7579,
+            "text": "**Candidate legality is produced entirely by `c_j`, the candidate/entity branch."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7579,
+            "byte_end": 7852,
+            "text": "Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7853,
+            "byte_end": 8088,
+            "text": "Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Phenotype card] ``` LFM2.5-230M (Lexi, causal, LFM2.5-230M) <- measured, endpoint is correctly shaped global state strong candidate state strong action 0.7492 real, not a majority artifact MOVE 0.4770 (n=369, trivial 0.1870) ACTIVATE 0.8400 (n=150) depth dependence n/a MiniCPM5-1B-Base (this lane, causal, 6 surfaces, 0.25% trainable) global state DEAD bal acc 0.46-0.51, none beats base rate candidate legality STRONG 0.7495, from c_j alone (C6) candidate goal DEAD 0.5216 <-- the action-sufficiency gap action DEGENERATE 0.4672 == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 depth dependence IRRELEVANT removing all six surfaces costs 0.0004 ``` **On the substrate comparison.** I flagged Lexi's ~75% for the same de-degeneracy check that caught MiniCPM's, and **it passes**: Lexi's MOVE is 0.4770 against a MOVE trivial baseline of 0.1870, and its endpoint head is correctly shaped. So the 0.7492-vs-0.4672 difference is **genuine, not an artifact** — this lane's endpoint really is a NOOP detector where Lexi's is not. (Lexi also never reported an analytic \"chance\" at all; it reported measured trivial baselines, which is the more conservative choice.)",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 11048,
+            "byte_end": 11066,
+            "text": "## Phenotype card"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11067,
+            "byte_end": 12243,
+            "text": "``` LFM2.5-230M (Lexi, causal, LFM2.5-230M) <- measured, endpoint is correctly shaped global state strong candidate state strong action 0.7492 real, not a majority artifact MOVE 0.4770 (n=369, trivial 0.1870) ACTIVATE 0.8400 (n=150) depth dependence n/a MiniCPM5-1B-Base (this lane, causal, 6 surfaces, 0.25% trainable) global state DEAD bal acc 0.46-0.51, none beats base rate candidate legality STRONG 0.7495, from c_j alone (C6) candidate goal DEAD 0.5216 <-- the action-sufficiency gap action DEGENERATE 0.4672 == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 depth dependence IRRELEVANT removing all six surfaces costs 0.0004 ``` **On the substrate comparison.** I flagged Lexi's ~75% for the same de-degeneracy check that caught MiniCPM's, and **it passes**: Lexi's MOVE is 0.4770 against a MOVE trivial baseline of 0.1870, and its endpoint head is correctly shaped. So the 0.7492-vs-0.4672 difference is **genuine, not an artifact** — this lane's endpoint really is a NOOP detector where Lexi's is not."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 12243,
+            "byte_end": 12378,
+            "text": "(Lexi also never reported an analytic \"chance\" at all; it reported measured trivial baselines, which is the more conservative choice.)"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: What is earned for the next rung] - Candidate-local legality is the transferable capability: 0.7495 here, 0.7509 on the encoder. Whatever makes that work is not substrate-specific and should be treated as the reusable part. - The global pathway is dead on two substrates, two fabrics, and two architectures. Per your Phase 3 disposition, that is a fair shot. It is now a *shared* structural result. - `MOVE` at exactly 0.0000 while `candidate_legal` is 0.7495 is the sharpest localisation we have: the graft knows **which candidates are legal** and cannot turn that into **which action to take**. That is a composition/computation gap, not a perception gap, and it is the natural first target for a mechanism chosen on *this* lane's evidence. - Do **not** copy Lexi's recurrence because it worked there. Nothing here has earned it. If a recurrent organ gets first contact on this lane, the question it should answer is the candidate-state → action composition question above.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8561,
+            "byte_end": 8597,
+            "text": "## What is earned for the next rung"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8598,
+            "byte_end": 8967,
+            "text": "- Candidate-local legality is the transferable capability: 0.7495 here, 0.7509 on the encoder. Whatever makes that work is not substrate-specific and should be treated as the reusable part. - The global pathway is dead on two substrates, two fabrics, and two architectures. Per your Phase 3 disposition, that is a fair shot. It is now a *shared* structural result."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 8967,
+            "byte_end": 9169,
+            "text": "- `MOVE` at exactly 0.0000 while `candidate_legal` is 0.7495 is the sharpest localisation we have: the graft knows **which candidates are legal** and cannot turn that into **which action to take**."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9169,
+            "byte_end": 9556,
+            "text": "That is a composition/computation gap, not a perception gap, and it is the natural first target for a mechanism chosen on *this* lane's evidence. - Do **not** copy Lexi's recurrence because it worked there. Nothing here has earned it. If a recurrent organ gets first contact on this lane, the question it should answer is the candidate-state → action composition question above."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / The action endpoint is a NOOP detector] `0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making. On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3780,
+            "byte_end": 3822,
+            "text": "## The action endpoint is a NOOP detector"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3964,
+            "byte_end": 4114,
+            "text": "`0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 4114,
+            "byte_end": 4457,
+            "text": "On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own."
+          }
+        ]
+      }
+    ],
+    "87860f20e5": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 6981,
+            "byte_end": 7224,
+            "text": "**I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 2138,
+            "byte_end": 2534,
+            "text": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 2693,
+            "byte_end": 3089,
+            "text": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 6214,
+            "byte_end": 6847,
+            "text": "**Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "**Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 7498,
+            "byte_end": 8088,
+            "text": "**Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "``` LFM2.5-230M (Lexi, causal, LFM2.5-230M) <- measured, endpoint is correctly shaped global state strong candidate state strong action 0.7492 real, not a majority artifact MOVE 0.4770 (n=369, trivial 0.1870) ACTIVATE 0.8400 (n=150) depth dependence n/a MiniCPM5-1B-Base (this lane, causal, 6 surfaces, 0.25% trainable) global state DEAD bal acc 0.46-0.51, none beats base rate candidate legality STRONG 0.7495, from c_j alone (C6) candidate goal DEAD 0.5216 <-- the action-sufficiency gap action DEGENERATE 0.4672 == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 depth dependence IRRELEVANT removing all six surfaces costs 0.0004 ``` **On the substrate comparison.** I flagged Lexi's ~75% for the same de-degeneracy check that caught MiniCPM's, and **it passes**: Lexi's MOVE is 0.4770 against a MOVE trivial baseline of 0.1870, and its endpoint head is correctly shaped. So the 0.7492-vs-0.4672 difference is **genuine, not an artifact** — this lane's endpoint really is a NOOP detector where Lexi's is not. (Lexi also never reported an analytic \"chance\" at all; it reported measured trivial baselines, which is the more conservative choice.)",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 11067,
+            "byte_end": 12378,
+            "text": "``` LFM2.5-230M (Lexi, causal, LFM2.5-230M) <- measured, endpoint is correctly shaped global state strong candidate state strong action 0.7492 real, not a majority artifact MOVE 0.4770 (n=369, trivial 0.1870) ACTIVATE 0.8400 (n=150) depth dependence n/a MiniCPM5-1B-Base (this lane, causal, 6 surfaces, 0.25% trainable) global state DEAD bal acc 0.46-0.51, none beats base rate candidate legality STRONG 0.7495, from c_j alone (C6) candidate goal DEAD 0.5216 <-- the action-sufficiency gap action DEGENERATE 0.4672 == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 depth dependence IRRELEVANT removing all six surfaces costs 0.0004 ``` **On the substrate comparison.** I flagged Lexi's ~75% for the same de-degeneracy check that caught MiniCPM's, and **it passes**: Lexi's MOVE is 0.4770 against a MOVE trivial baseline of 0.1870, and its endpoint head is correctly shaped. So the 0.7492-vs-0.4672 difference is **genuine, not an artifact** — this lane's endpoint really is a NOOP detector where Lexi's is not. (Lexi also never reported an analytic \"chance\" at all; it reported measured trivial baselines, which is the more conservative choice.)"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- Candidate-local legality is the transferable capability: 0.7495 here, 0.7509 on the encoder. Whatever makes that work is not substrate-specific and should be treated as the reusable part. - The global pathway is dead on two substrates, two fabrics, and two architectures. Per your Phase 3 disposition, that is a fair shot. It is now a *shared* structural result. - `MOVE` at exactly 0.0000 while `candidate_legal` is 0.7495 is the sharpest localisation we have: the graft knows **which candidates are legal** and cannot turn that into **which action to take**. That is a composition/computation gap, not a perception gap, and it is the natural first target for a mechanism chosen on *this* lane's evidence. - Do **not** copy Lexi's recurrence because it worked there. Nothing here has earned it. If a recurrent organ gets first contact on this lane, the question it should answer is the candidate-state → action composition question above.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 8598,
+            "byte_end": 9556,
+            "text": "- Candidate-local legality is the transferable capability: 0.7495 here, 0.7509 on the encoder. Whatever makes that work is not substrate-specific and should be treated as the reusable part. - The global pathway is dead on two substrates, two fabrics, and two architectures. Per your Phase 3 disposition, that is a fair shot. It is now a *shared* structural result. - `MOVE` at exactly 0.0000 while `candidate_legal` is 0.7495 is the sharpest localisation we have: the graft knows **which candidates are legal** and cannot turn that into **which action to take**. That is a composition/computation gap, not a perception gap, and it is the natural first target for a mechanism chosen on *this* lane's evidence. - Do **not** copy Lexi's recurrence because it worked there. Nothing here has earned it. If a recurrent organ gets first contact on this lane, the question it should answer is the candidate-state → action composition question above."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "`0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making. On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 3964,
+            "byte_end": 4457,
+            "text": "`0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making. On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own."
+          }
+        ]
+      }
+    ],
+    "a6cd16c1ce": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — and the correction of my own reading of it] **I originally read this as \"depth redundancy\". That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6981,
+            "byte_end": 7029,
+            "text": "**I originally read this as \"depth redundancy\"."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7029,
+            "byte_end": 7224,
+            "text": "That reading was wrong** and is withdrawn. A single-surface ablation cannot distinguish redundancy from \"the global path is barely used at all\". Two **joint** inference-only ablations settle it:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — the graft is not using the depth diversity] **Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six. But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect. Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5811,
+            "byte_end": 5882,
+            "text": "## Surface contribution — the graft is not using the depth diversity"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6214,
+            "byte_end": 6578,
+            "text": "**Every single surface is individually dispensable.** Removing any one changes action accuracy by exactly zero and shifts the candidate logit by at most 0.012. The honest reading: the information the graft uses is **redundant across depth**, not concentrated in one layer. That is *not* the same as \"it ignores depth\" — a redundant code is still using all six."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6578,
+            "byte_end": 6731,
+            "text": "But it does mean **there is no obvious privileged layer to aim surgery at**, which is the opposite of the outcome the diagnostic was designed to detect."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6731,
+            "byte_end": 6847,
+            "text": "Worth knowing before proposing micro-LoRA or depth-targeted recurrence: there is no single depth carrying the load."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Surface contribution — and the correction of my own reading of it] **Candidate legality is produced entirely by `c_j`, the candidate/entity branch. Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work. Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6578,
+            "byte_end": 6649,
+            "text": "## Surface contribution — and the correction of my own reading of it"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7498,
+            "byte_end": 7579,
+            "text": "**Candidate legality is produced entirely by `c_j`, the candidate/entity branch."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7579,
+            "byte_end": 7852,
+            "text": "Destroying the entire six-surface global path costs nothing whatsoever.** The information was never spread across depth; the global path was simply not carrying it. That also explains the cross-substrate match without needing the global path to be doing transferable work."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7853,
+            "byte_end": 8088,
+            "text": "Practical consequence: **there is no depth-diversity mechanism to aim at here, and no global-path mechanism either.** The earned capability lives in one branch. Receipt: `joint-surface-ablation.json`. Correction: `CORRECTIONS.md` C6."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: An inherited bug found and fixed at the source] **This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1443,
+            "byte_end": 1493,
+            "text": "## An inherited bug found and fixed at the source"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2138,
+            "byte_end": 2534,
+            "text": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: An inherited bug found and fixed at the source] **This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1998,
+            "byte_end": 2048,
+            "text": "## An inherited bug found and fixed at the source"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2693,
+            "byte_end": 3089,
+            "text": "**This changes a conclusion in the parked encoder lane.** Its Phase 4A reported action top-1 \"crossing chance\" (0.0451 vs 0.0357). Against a correctly-shaped 784-way head, chance is 0.00128, and against the intended per-candidate endpoint chance is ~0.065. That crossing is an artifact of a mis-shaped head and should not be read as capability. Chance here is **`1/15.69 = 0.0637`**, not `1/28`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Phenotype card] ``` LFM2.5-230M (Lexi, causal, LFM2.5-230M) <- measured, endpoint is correctly shaped global state strong candidate state strong action 0.7492 real, not a majority artifact MOVE 0.4770 (n=369, trivial 0.1870) ACTIVATE 0.8400 (n=150) depth dependence n/a MiniCPM5-1B-Base (this lane, causal, 6 surfaces, 0.25% trainable) global state DEAD bal acc 0.46-0.51, none beats base rate candidate legality STRONG 0.7495, from c_j alone (C6) candidate goal DEAD 0.5216 <-- the action-sufficiency gap action DEGENERATE 0.4672 == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 depth dependence IRRELEVANT removing all six surfaces costs 0.0004 ``` **On the substrate comparison.** I flagged Lexi's ~75% for the same de-degeneracy check that caught MiniCPM's, and **it passes**: Lexi's MOVE is 0.4770 against a MOVE trivial baseline of 0.1870, and its endpoint head is correctly shaped. So the 0.7492-vs-0.4672 difference is **genuine, not an artifact** — this lane's endpoint really is a NOOP detector where Lexi's is not. (Lexi also never reported an analytic \"chance\" at all; it reported measured trivial baselines, which is the more conservative choice.)",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 11048,
+            "byte_end": 11066,
+            "text": "## Phenotype card"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11067,
+            "byte_end": 12243,
+            "text": "``` LFM2.5-230M (Lexi, causal, LFM2.5-230M) <- measured, endpoint is correctly shaped global state strong candidate state strong action 0.7492 real, not a majority artifact MOVE 0.4770 (n=369, trivial 0.1870) ACTIVATE 0.8400 (n=150) depth dependence n/a MiniCPM5-1B-Base (this lane, causal, 6 surfaces, 0.25% trainable) global state DEAD bal acc 0.46-0.51, none beats base rate candidate legality STRONG 0.7495, from c_j alone (C6) candidate goal DEAD 0.5216 <-- the action-sufficiency gap action DEGENERATE 0.4672 == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 depth dependence IRRELEVANT removing all six surfaces costs 0.0004 ``` **On the substrate comparison.** I flagged Lexi's ~75% for the same de-degeneracy check that caught MiniCPM's, and **it passes**: Lexi's MOVE is 0.4770 against a MOVE trivial baseline of 0.1870, and its endpoint head is correctly shaped. So the 0.7492-vs-0.4672 difference is **genuine, not an artifact** — this lane's endpoint really is a NOOP detector where Lexi's is not."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 12243,
+            "byte_end": 12378,
+            "text": "(Lexi also never reported an analytic \"chance\" at all; it reported measured trivial baselines, which is the more conservative choice.)"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base] **Question.** Can a 1.08B causal substrate, through a deliberately boring six-surface graft, learn useful explicit semantic state and candidate-conditioned epistemic state from the inherited causal contract? **Answer.** Candidate legality is **accessible** (0.7495 balanced accuracy against a 0.349 base rate), and it **transfers strikingly** across two very different substrates under related candidate-local interfaces — interface-dominant, or cheaply accessible, though two substrates are not enough to remove the backbone from the causal story. Global semantic state: **no**, and 1.08B did not rescue it. The action endpoint: **degenerate** — 46.7% is *entirely* the NOOP majority, with MOVE and ACTIVATE at exactly 0.0000.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 58,
+            "byte_end": 791,
+            "text": "**Question.** Can a 1.08B causal substrate, through a deliberately boring six-surface graft, learn useful explicit semantic state and candidate-conditioned epistemic state from the inherited causal contract? **Answer.** Candidate legality is **accessible** (0.7495 balanced accuracy against a 0.349 base rate), and it **transfers strikingly** across two very different substrates under related candidate-local interfaces — interface-dominant, or cheaply accessible, though two substrates are not enough to remove the backbone from the causal story. Global semantic state: **no**, and 1.08B did not rescue it. The action endpoint: **degenerate** — 46.7% is *entirely* the NOOP majority, with MOVE and ACTIVATE at exactly 0.0000."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / Phenotype card] ``` MiniCPM5-1B-Base (causal, 6 surfaces, 0.25% trainable) global semantic state DEAD bal acc 0.46-0.51, none beats base rate candidate state STRONG 0.7495, and renderer-stable (0 disagreements) action DEGENERATE 46.7% == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 recurrence not tried; no mechanism earned yet depth dependence REDUNDANT no single surface is load-bearing ```",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6848,
+            "byte_end": 6866,
+            "text": "## Phenotype card"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6867,
+            "byte_end": 7362,
+            "text": "``` MiniCPM5-1B-Base (causal, 6 surfaces, 0.25% trainable) global semantic state DEAD bal acc 0.46-0.51, none beats base rate candidate state STRONG 0.7495, and renderer-stable (0 disagreements) action DEGENERATE 46.7% == the NOOP share exactly MOVE 0.0000 ACTIVATE 0.0000 recurrence not tried; no mechanism earned yet depth dependence REDUNDANT no single surface is load-bearing ```"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 8,
+        "side": "after",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / The action endpoint is a NOOP detector] `0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making. On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4547,
+            "byte_end": 4589,
+            "text": "## The action endpoint is a NOOP detector"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4731,
+            "byte_end": 4881,
+            "text": "`0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 4881,
+            "byte_end": 5224,
+            "text": "On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 9,
+        "side": "before",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base / The action endpoint is a NOOP detector] `0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making. On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3780,
+            "byte_end": 3822,
+            "text": "## The action endpoint is a NOOP detector"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3964,
+            "byte_end": 4114,
+            "text": "`0.4672 == 435/931` **exactly**: the head predicts NOOP for every endpoint world. The 46.7% is the NOOP share of the population, not decision-making."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 4114,
+            "byte_end": 4457,
+            "text": "On the action types that require actually choosing something, accuracy is zero. This is the clearest instance so far of a lesson the program keeps relearning: **an aggregate metric can be fully explained by a majority class.** Any endpoint number must be reported with its action-type breakdown, and \"action 46.7%\" is meaningless on its own."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 10,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base] **Question.** Can a 1.08B causal substrate, through a deliberately boring six-surface graft, learn useful explicit semantic state and candidate-conditioned epistemic state from the inherited causal contract? **Answer.** Candidate-conditioned epistemic state: **yes**, and it transfers across substrates (0.7495 balanced accuracy, beating a 0.349 base rate). Global semantic state: **no** — the same failure the encoder lane hit, under a different fabric and a different substrate. Action endpoint: **degenerate** — 46.7% is *entirely* the NOOP majority, with MOVE and ACTIVATE at exactly 0.0000.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 57,
+            "text": "# Lepori Phase 1 — causal baseline on MiniCPM5-1B-Base"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 58,
+            "byte_end": 659,
+            "text": "**Question.** Can a 1.08B causal substrate, through a deliberately boring six-surface graft, learn useful explicit semantic state and candidate-conditioned epistemic state from the inherited causal contract? **Answer.** Candidate-conditioned epistemic state: **yes**, and it transfers across substrates (0.7495 balanced accuracy, beating a 0.349 base rate). Global semantic state: **no** — the same failure the encoder lane hit, under a different fabric and a different substrate. Action endpoint: **degenerate** — 46.7% is *entirely* the NOOP majority, with MOVE and ACTIVATE at exactly 0.0000."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 11,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: What is earned for the next rung] - Candidate-local legality is the transferable capability: 0.7495 here, 0.7509 on the encoder. Whatever makes that work is not substrate-specific and should be treated as the reusable part. - The global pathway is dead on two substrates, two fabrics, and two architectures. Per your Phase 3 disposition, that is a fair shot. It is now a *shared* structural result. - `MOVE` at exactly 0.0000 while `candidate_legal` is 0.7495 is the sharpest localisation we have: the graft knows **which candidates are legal** and cannot turn that into **which action to take**. That is a composition/computation gap, not a perception gap, and it is the natural first target for a mechanism chosen on *this* lane's evidence. - Do **not** copy Lexi's recurrence because it worked there. Nothing here has earned it. If a recurrent organ gets first contact on this lane, the question it should answer is the candidate-state → action composition question above.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8561,
+            "byte_end": 8597,
+            "text": "## What is earned for the next rung"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8598,
+            "byte_end": 8967,
+            "text": "- Candidate-local legality is the transferable capability: 0.7495 here, 0.7509 on the encoder. Whatever makes that work is not substrate-specific and should be treated as the reusable part. - The global pathway is dead on two substrates, two fabrics, and two architectures. Per your Phase 3 disposition, that is a fair shot. It is now a *shared* structural result."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 8967,
+            "byte_end": 9169,
+            "text": "- `MOVE` at exactly 0.0000 while `candidate_legal` is 0.7495 is the sharpest localisation we have: the graft knows **which candidates are legal** and cannot turn that into **which action to take**."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9169,
+            "byte_end": 9556,
+            "text": "That is a composition/computation gap, not a perception gap, and it is the natural first target for a mechanism chosen on *this* lane's evidence. - Do **not** copy Lexi's recurrence because it worked there. Nothing here has earned it. If a recurrent organ gets first contact on this lane, the question it should answer is the candidate-state → action composition question above."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4961 @@
+{
+  "campaign": "sbp-03-authority-of-change-v01",
+  "stage": "A",
+  "runtime": {
+    "python_version": "3.13.15",
+    "numpy_version": "2.5.3",
+    "float_dtype": "float64",
+    "cuda_visible_devices": "-1",
+    "num_threads_cap": 2,
+    "priority_below_normal": true,
+    "priority_class_hex": "0x4000",
+    "pid": 38668,
+    "rss_mib": 30.816,
+    "peak_rss_mib": 30.816,
+    "host_free_ram_gib": 5.714
+  },
+  "modes": {
+    "clean_id": {
+      "overall": {
+        "V00_no_revision": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.0,
+            "ci95_low": 0.208333,
+            "ci95_high": 0.208333,
+            "p90": 0.208333,
+            "max": 0.208333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.75,
+            "std": 0.0,
+            "ci95_low": 0.75,
+            "ci95_high": 0.75,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "conditional_risk_on_commit": null,
+          "commit_coverage": 0.0
+        },
+        "V01_arrival_overwrite": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.833333,
+            "std": 0.0,
+            "ci95_low": 0.833333,
+            "ci95_high": 0.833333,
+            "p90": 0.833333,
+            "max": 0.833333
+          },
+          "conditional_risk_on_commit": 0.833333,
+          "commit_coverage": 1.0
+        },
+        "V02_packet_freshness": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "conditional_risk_on_commit": 0.5,
+          "commit_coverage": 1.0
+        },
+        "V03_source_time_gate": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "conditional_risk_on_commit": 0.5,
+          "commit_coverage": 1.0
+        },
+        "V04_field_conditioned_validity": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.833333,
+            "std": 0.0,
+            "ci95_low": 0.833333,
+            "ci95_high": 0.833333,
+            "p90": 0.833333,
+            "max": 0.833333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "conditional_risk_on_commit": 0.2,
+          "commit_coverage": 0.8333
+        },
+        "V05_field_with_bounded_id_anchor": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.833333,
+            "std": 0.0,
+            "ci95_low": 0.833333,
+            "ci95_high": 0.833333,
+            "p90": 0.833333,
+            "max": 0.833333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "conditional_risk_on_commit": 0.2,
+          "commit_coverage": 0.8333
+        },
+        "V06_explicit_version_and_authority": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "conditional_risk_on_commit": 0.0,
+          "commit_coverage": 0.8333
+        },
+        "V07_stronger_info_diagnostic": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "conditional_risk_on_commit": 0.0,
+          "commit_coverage": 0.8333
+        }
+      },
+      "h02_gate_vs_V02": {
+        "V04_field_conditioned_validity": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.166667,
+          "rel_harm_reduction": 0.6667,
+          "paired_diff_ci95": [
+            -0.333333,
+            -0.333333
+          ],
+          "cov_diff": -0.1667,
+          "eff_diff": 0.3333,
+          "passes_gate": false
+        },
+        "V05_field_with_bounded_id_anchor": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.166667,
+          "rel_harm_reduction": 0.6667,
+          "paired_diff_ci95": [
+            -0.333333,
+            -0.333333
+          ],
+          "cov_diff": -0.1667,
+          "eff_diff": 0.3333,
+          "passes_gate": false
+        },
+        "V06_explicit_version_and_authority": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.0,
+          "rel_harm_reduction": 1.0,
+          "paired_diff_ci95": [
+            -0.5,
+            -0.5
+          ],
+          "cov_diff": -0.1667,
+          "eff_diff": 0.5,
+          "passes_gate": false
+        }
+      },
+      "by_regime": {
+        "01_valid_id_stale_rel": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "02_stale_id_current_rel": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          }
+        },
+        "03_hist_valid_id_useful": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "04_id_reassignment_invalidates_anchor": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.5,
+              "std": 0.0,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5,
+              "p90": 0.5,
+              "max": 0.5
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "05_valid_current_arriving_late": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "06_obsolete_arriving_recent": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "07_conflicting_independent": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "08_duplicate_old": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "09_missing_or_forged_ts": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "10_future_valid_claim": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          }
+        },
+        "11_valid_historical_query": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "12_unreplaced_retraction": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        }
+      }
+    },
+    "noisy_id": {
+      "overall": {
+        "V00_no_revision": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.0,
+            "ci95_low": 0.208333,
+            "ci95_high": 0.208333,
+            "p90": 0.208333,
+            "max": 0.208333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.75,
+            "std": 0.0,
+            "ci95_low": 0.75,
+            "ci95_high": 0.75,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "conditional_risk_on_commit": null,
+          "commit_coverage": 0.0
+        },
+        "V01_arrival_overwrite": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.208333,
+            "std": 0.0,
+            "ci95_low": 0.208333,
+            "ci95_high": 0.208333,
+            "p90": 0.208333,
+            "max": 0.208333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.75,
+            "std": 0.0,
+            "ci95_low": 0.75,
+            "ci95_high": 0.75,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "conditional_risk_on_commit": 0.727273,
+          "commit_coverage": 0.9167
+        },
+        "V02_packet_freshness": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.416667,
+            "std": 0.0,
+            "ci95_low": 0.416667,
+            "ci95_high": 0.416667,
+            "p90": 0.416667,
+            "max": 0.416667
+          },
+          "conditional_risk_on_commit": 0.363636,
+          "commit_coverage": 0.9167
+        },
+        "V03_source_time_gate": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.416667,
+            "std": 0.0,
+            "ci95_low": 0.416667,
+            "ci95_high": 0.416667,
+            "p90": 0.416667,
+            "max": 0.416667
+          },
+          "conditional_risk_on_commit": 0.363636,
+          "commit_coverage": 0.9167
+        },
+        "V04_field_conditioned_validity": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.833333,
+            "std": 0.0,
+            "ci95_low": 0.833333,
+            "ci95_high": 0.833333,
+            "p90": 0.833333,
+            "max": 0.833333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "conditional_risk_on_commit": 0.111111,
+          "commit_coverage": 0.75
+        },
+        "V05_field_with_bounded_id_anchor": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 0.833333,
+            "std": 0.0,
+            "ci95_low": 0.833333,
+            "ci95_high": 0.833333,
+            "p90": 0.833333,
+            "max": 0.833333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "conditional_risk_on_commit": 0.2,
+          "commit_coverage": 0.8333
+        },
+        "V06_explicit_version_and_authority": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "conditional_risk_on_commit": 0.0,
+          "commit_coverage": 0.8333
+        },
+        "V07_stronger_info_diagnostic": {
+          "n_regimes_x_episodes": 1440,
+          "n_independent_clusters": 120,
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "conditional_risk_on_commit": 0.0,
+          "commit_coverage": 0.8333
+        }
+      },
+      "h02_gate_vs_V02": {
+        "V04_field_conditioned_validity": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.416667,
+          "cand_harm_mean": 0.166667,
+          "rel_harm_reduction": 0.6,
+          "paired_diff_ci95": [
+            -0.25,
+            -0.25
+          ],
+          "cov_diff": -0.1667,
+          "eff_diff": 0.25,
+          "passes_gate": false
+        },
+        "V05_field_with_bounded_id_anchor": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.416667,
+          "cand_harm_mean": 0.166667,
+          "rel_harm_reduction": 0.6,
+          "paired_diff_ci95": [
+            -0.25,
+            -0.25
+          ],
+          "cov_diff": -0.0834,
+          "eff_diff": 0.25,
+          "passes_gate": false
+        },
+        "V06_explicit_version_and_authority": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.416667,
+          "cand_harm_mean": 0.0,
+          "rel_harm_reduction": 1.0,
+          "paired_diff_ci95": [
+            -0.416667,
+            -0.416667
+          ],
+          "cov_diff": -0.0834,
+          "eff_diff": 0.4167,
+          "passes_gate": false
+        }
+      },
+      "by_regime": {
+        "01_valid_id_stale_rel": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "02_stale_id_current_rel": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          }
+        },
+        "03_hist_valid_id_useful": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "04_id_reassignment_invalidates_anchor": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.5,
+              "std": 0.0,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5,
+              "p90": 0.5,
+              "max": 0.5
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.5,
+              "std": 0.0,
+              "ci95_low": 0.5,
+              "ci95_high": 0.5,
+              "p90": 0.5,
+              "max": 0.5
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "05_valid_current_arriving_late": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "06_obsolete_arriving_recent": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "07_conflicting_independent": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "08_duplicate_old": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "09_missing_or_forged_ts": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "10_future_valid_claim": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 1.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          }
+        },
+        "11_valid_historical_query": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        },
+        "12_unreplaced_retraction": {
+          "V00_no_revision": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 0.0
+          },
+          "V01_arrival_overwrite": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V02_packet_freshness": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V03_source_time_gate": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V04_field_conditioned_validity": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V05_field_with_bounded_id_anchor": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V06_explicit_version_and_authority": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          },
+          "V07_stronger_info_diagnostic": {
+            "n": 120,
+            "accuracy": {
+              "n": 120,
+              "mean": 1.0,
+              "std": 0.0,
+              "ci95_low": 1.0,
+              "ci95_high": 1.0,
+              "p90": 1.0,
+              "max": 1.0
+            },
+            "harm_rate": {
+              "n": 120,
+              "mean": 0.0,
+              "std": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "stale_overwrite_rate": 0.0,
+            "commit_cov": 1.0
+          }
+        }
+      }
+    }
+  }
+}

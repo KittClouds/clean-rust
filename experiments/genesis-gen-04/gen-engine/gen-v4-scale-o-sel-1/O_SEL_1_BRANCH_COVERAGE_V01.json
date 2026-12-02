@@ -1,0 +1,65 @@
+{
+ "schema": "genesis_v4_scale_o_sel_1.branch_coverage/v1",
+ "status": "CONTINUOUS_AND_TIERED_EVALUATED",
+ "continuous": {
+  "executed_by": [
+   "A0 V3-A K_R10 (V3Admission::Continuous gamma)",
+   "A1 V3-AB K_R24",
+   "A2 exhaustive (V3-AB depth MAX)",
+   "A3 competitive k10 (Continuous, depth MAX)",
+   "A4 competitive k24 (Continuous, depth MAX)"
+  ],
+  "populations": [
+   "R23_titled",
+   "S01",
+   "LONGPROSE_DEV",
+   "SCALE_10K_moderate",
+   "SCALE_10K_ubiquitous",
+   "SCALE_10K_mixed",
+   "SCALE_10K_rare",
+   "SCALE_100K_mixed"
+  ],
+  "comparator": "b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1))",
+  "certificate_domain": "V4-01B certificate applies to these arms only"
+ },
+ "tiered": {
+  "executed_by_admission_mode_OSEL_ADMISSION_tiered": [
+   "A0 V3-0 K_R10",
+   "A1 V3-B K_R24",
+   "A2 V3-B depth MAX",
+   "A3/A4 competitive on Tiered (existing NonContinuousAdmissionUnsupported fallback)"
+  ],
+  "populations": [
+   "R23_titled",
+   "S01",
+   "LONGPROSE_DEV",
+   "SCALE_10K_moderate",
+   "SCALE_10K_ubiquitous",
+   "SCALE_10K_mixed",
+   "SCALE_10K_rare"
+  ],
+  "comparator": "tiers[a.1].cmp(&tiers[b.1]).then_with(|| b.0.total_cmp(&a.0)).then_with(|| a.1.cmp(&b.1))",
+  "certificate_domain_note": "Tiered equivalence does not extend the V4-01B certificate",
+  "arm_label_note": "In tiered mode the arm slots keep their S1c labels; the admission mode is recorded in each file as admission_mode"
+ },
+ "synthetic_controls": {
+  "location": "src/osel.rs unit tests",
+  "cases": [
+   "empty and zero cap",
+   "single and boundary sizes",
+   "equal scores and ties across boundary (continuous and tiered)",
+   "signed zero, infinities and NaN",
+   "tier boundary dominates score",
+   "randomized oracle, 400 trials, both branches, with forced exact ties"
+  ],
+  "passed": 6
+ },
+ "not_evaluated": [
+  "V3-AB-Ratio",
+  "V3-ABC",
+  "witness-utility arms",
+  "entropy arms",
+  "GEN-ACQ non-V3 path",
+  "capacity-128 integration"
+ ]
+}

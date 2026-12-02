@@ -1,0 +1,2623 @@
+{
+  "schema": "claudia_gf.architecture_registry.v1",
+  "updated_utc": "2026-12-01T23:21:05.199027+00:00",
+  "historical_baseline_architectures": [
+    {
+      "arch_id": "tp",
+      "run_name": "tp",
+      "family": "tensor_product_role_binding",
+      "params": 564887,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/tp.py",
+      "historical_disposition": "PRESERVE + INTEGRATE",
+      "qualification_status": "HISTORICAL_QUALIFIED_DEV",
+      "exploration_status": "BASELINE_PRESERVED",
+      "strengths": [
+        "1.0000 cand_exact / 1.000 root_exact_all / 1.000 UNK F1 at 0.56M params",
+        "Implements declared-completeness algebra (deletion-A 0.888 vs graph 0.03-0.07)",
+        "Best in-domain role-swap (0.862) and perfect stages 8-9 size extrapolation (1.0000)",
+        "Zero id-draw flips; unsupervised role-selector recovery of clause templates"
+      ],
+      "failure_modes": [
+        "Treats missing slot declaration similarly to missing fact on deletion-B (0.758 vs graph 0.893)",
+        "Fails undeclared-slot role-swaps (0.028)"
+      ]
+    },
+    {
+      "arch_id": "graph",
+      "run_name": "graph",
+      "family": "typed_relational_gcn",
+      "params": 2486897,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/graph.py",
+      "historical_disposition": "PRESERVE + INTEGRATE",
+      "qualification_status": "HISTORICAL_QUALIFIED_DEV",
+      "exploration_status": "BASELINE_PRESERVED",
+      "strengths": [
+        "1.0000 cand_exact / 0.999 root_exact_all / 1.000 UNK F1",
+        "Strong deletion-B UNKNOWN-by-absence (0.893) and undeclared-slot role-swap (0.262)",
+        "Encode-once state reuse (15.8x CPU speedup at 83 candidates)"
+      ],
+      "failure_modes": [
+        "Fact-presence shortcut instead of declared-completeness algebra (deletion-A 0.070; 886/888 TRAIN-val deleted AT predicted UNKNOWN)",
+        "Loses TAKE:AT:1 under stages 0-7 -> 8-9 size extrapolation (0.9841)",
+        "4 rare legality-composed BLOCKED/CONNECTED fact-query swap errors (root_exact_all 0.9994)"
+      ]
+    },
+    {
+      "arch_id": "recurrent",
+      "run_name": "recurrent",
+      "family": "shared_layer_recurrent_rgcn",
+      "params": 1305969,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/graph.py",
+      "historical_disposition": "RETIRE_AS_RECURRENT (keep as weight-shared 1-round graph)",
+      "qualification_status": "HISTORICAL_QUALIFIED_DEV",
+      "exploration_status": "INERT_OR_REDUNDANT",
+      "strengths": [
+        "Matches 3-layer graph (1.0000 cand_exact / 0.9994 root_exact_all) with ~52% params",
+        "16.5x CPU encode-once reuse speedup"
+      ],
+      "failure_modes": [
+        "Loop inert across R=1..8 on BANK-v3-expanded (no multi-hop clauses in bank)",
+        "Same deletion-A shortcut (0.028) and TAKE:AT:1 extrapolation loss (0.9841) as graph"
+      ]
+    },
+    {
+      "arch_id": "recurrent_cond",
+      "run_name": "recurrent-cond",
+      "family": "candidate_conditioned_recurrent_rgcn",
+      "params": 1308401,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/archs2.py",
+      "historical_disposition": "PRESERVE_NARROW_DIAGNOSTIC",
+      "qualification_status": "HISTORICAL_QUALIFIED_DEV",
+      "exploration_status": "DIAGNOSTIC_SIGNAL",
+      "strengths": [
+        "1.0000 size extrapolation on stages 8-9 (fixes graph TAKE:AT:1 gap)",
+        "Highest undeclared-slot role-swap (0.340) and overall role-swap (0.486)"
+      ],
+      "failure_modes": [
+        "Re-encodes world per candidate: 13x slower on CPU (188.7ms vs 14ms), 2.2x reuse speedup",
+        "Same deletion-A shortcut (0.056)",
+        "GPU scatter duplicate-index nondeterminism (0.96 max logit diff set vs alone on GPU; 6.7e-6 on CPU)"
+      ]
+    },
+    {
+      "arch_id": "ruler",
+      "run_name": "ruler",
+      "family": "typed_cross_attention_reference",
+      "params": 286321,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/archs.py",
+      "historical_disposition": "RETIRE (reference baseline)",
+      "qualification_status": "HISTORICAL_RETIRED",
+      "exploration_status": "MECHANISTIC_FAILURE_LOCALIZED",
+      "strengths": [
+        "Simplest / lowest CPU latency (3.5ms at 83 cands)",
+        "Capacity/budget controls (ruler-deep 0.95M, ruler-30k) confirm gap is structural"
+      ],
+      "failure_modes": [
+        "Stalls at 0.9581 cand_exact / 0.590 root_exact_all / 0.720 UNK F1",
+        "High seed variance (0.901-0.958), permission lookup failure (0.950), grounding stages ~0.78-0.79"
+      ]
+    },
+    {
+      "arch_id": "proof_ruler",
+      "run_name": "proof-ruler",
+      "family": "neural_symbolic_query_pointer",
+      "params": 307836,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/archs2.py",
+      "historical_disposition": "RETIRE as world-state arch; keep as decomposition diagnostic",
+      "qualification_status": "HISTORICAL_RETIRED",
+      "exploration_status": "DIAGNOSTIC_SIGNAL",
+      "note": "Exploits public fact-query scaffold explicitly"
+    },
+    {
+      "arch_id": "proof_graph",
+      "run_name": "proof-graph",
+      "family": "neural_symbolic_query_pointer",
+      "params": 2508412,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/archs2.py",
+      "historical_disposition": "RETIRE",
+      "qualification_status": "HISTORICAL_RETIRED",
+      "exploration_status": "INERT_OR_REDUNDANT"
+    },
+    {
+      "arch_id": "energy",
+      "run_name": "energy",
+      "family": "structured_joint_map",
+      "params": 288625,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/archs2.py",
+      "historical_disposition": "RETIRE",
+      "qualification_status": "HISTORICAL_RETIRED",
+      "exploration_status": "INERT_OR_REDUNDANT"
+    },
+    {
+      "arch_id": "experts",
+      "run_name": "experts",
+      "family": "action_type_experts",
+      "params": 1480945,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/archs2.py",
+      "historical_disposition": "REJECT",
+      "qualification_status": "HISTORICAL_REJECTED",
+      "exploration_status": "MECHANISTIC_FAILURE_LOCALIZED"
+    },
+    {
+      "arch_id": "film",
+      "run_name": "film",
+      "family": "action_type_film",
+      "params": 452913,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/archs2.py",
+      "historical_disposition": "REJECT",
+      "qualification_status": "HISTORICAL_REJECTED",
+      "exploration_status": "MECHANISTIC_FAILURE_LOCALIZED"
+    },
+    {
+      "arch_id": "slots",
+      "run_name": "slots8/16/32",
+      "family": "competitive_slot_attention",
+      "params": 503665,
+      "source_ref": "experiments/Claudia/world-state-architectures-20261003-v01/source/archs2.py",
+      "historical_disposition": "REJECT",
+      "qualification_status": "HISTORICAL_REJECTED",
+      "exploration_status": "MECHANISTIC_FAILURE_LOCALIZED"
+    }
+  ],
+  "greenfield_candidates": [
+    {
+      "arch_id": "gf_oracle_ref",
+      "run_name": "oracle_ref",
+      "family": "deterministic_public_oracle_reference",
+      "params": 0,
+      "source_ref": "experiments/claudia-gf-v01/src/models/baselines.py",
+      "qualification_status": "REFERENCE_VERIFIED_1.0000",
+      "exploration_status": "BASELINE_PRESERVED",
+      "invariances_passed": true,
+      "headline": {
+        "TRAIN_val": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "legality_acc": 1.0,
+          "perm_acc": 1.0,
+          "root_exact_all": 1.0,
+          "fq_unk_f1": 1.0,
+          "clause_unk_f1": 1.0,
+          "q_conflict_acc": 1.0,
+          "q_conflict_f1": 1.0,
+          "b1_fq_cells": {
+            "COMPLETE_ABSENT": 1.0,
+            "COMPLETE_CONFLICTING": 1.0,
+            "COMPLETE_NEGATED": 1.0,
+            "COMPLETE_PRESENT": 1.0,
+            "INCOMPLETE_ABSENT": 1.0,
+            "INCOMPLETE_CONFLICTING": 1.0,
+            "INCOMPLETE_NEGATED": 1.0,
+            "INCOMPLETE_PRESENT": 1.0
+          },
+          "b2_fq_swaps": {
+            "in_domain": 1.0,
+            "multi_rel_same_pair": 1.0,
+            "original": 1.0,
+            "repeated_entity": 1.0,
+            "undeclared_slot": 1.0
+          },
+          "b2_cand_swaps": {
+            "in_domain": 1.0,
+            "multi_rel_same_pair": 1.0,
+            "original": 1.0,
+            "repeated_entity": 1.0,
+            "undeclared_slot": 1.0
+          },
+          "b3_fq_target_depths": {
+            "1": 1.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0
+          },
+          "b3_cand_depths": {
+            "1": 1.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0
+          },
+          "b4": {
+            "pair_exact": 1.0,
+            "fq_flip_recovered": 1.0,
+            "fq_unaffected_preserved": 1.0,
+            "fq_cross_binding_interference": 0.0,
+            "clause_flip_recovered": 1.0,
+            "clause_unaffected_preserved": 1.0,
+            "perm_flip_recovered": 1.0,
+            "perm_unaffected_preserved": 1.0
+          }
+        },
+        "DEV_IN": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "legality_acc": 1.0,
+          "perm_acc": 1.0,
+          "root_exact_all": 1.0,
+          "fq_unk_f1": 1.0,
+          "clause_unk_f1": 1.0,
+          "q_conflict_acc": 1.0,
+          "q_conflict_f1": 1.0,
+          "b1_fq_cells": {
+            "COMPLETE_ABSENT": 1.0,
+            "COMPLETE_CONFLICTING": 1.0,
+            "COMPLETE_NEGATED": 1.0,
+            "COMPLETE_PRESENT": 1.0,
+            "INCOMPLETE_ABSENT": 1.0,
+            "INCOMPLETE_CONFLICTING": 1.0,
+            "INCOMPLETE_NEGATED": 1.0,
+            "INCOMPLETE_PRESENT": 1.0
+          },
+          "b2_fq_swaps": {
+            "in_domain": 1.0,
+            "multi_rel_same_pair": 1.0,
+            "original": 1.0,
+            "repeated_entity": 1.0,
+            "undeclared_slot": 1.0
+          },
+          "b2_cand_swaps": {
+            "in_domain": 1.0,
+            "multi_rel_same_pair": 1.0,
+            "original": 1.0,
+            "repeated_entity": 1.0,
+            "undeclared_slot": 1.0
+          },
+          "b3_fq_target_depths": {
+            "1": 1.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0
+          },
+          "b3_cand_depths": {
+            "1": 1.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0
+          },
+          "b4": {
+            "pair_exact": 1.0,
+            "fq_flip_recovered": 1.0,
+            "fq_unaffected_preserved": 1.0,
+            "fq_cross_binding_interference": 0.0,
+            "clause_flip_recovered": 1.0,
+            "clause_unaffected_preserved": 1.0,
+            "perm_flip_recovered": 1.0,
+            "perm_unaffected_preserved": 1.0
+          }
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "legality_acc": 1.0,
+          "perm_acc": 1.0,
+          "root_exact_all": 1.0,
+          "fq_unk_f1": 1.0,
+          "clause_unk_f1": 1.0,
+          "q_conflict_acc": 1.0,
+          "q_conflict_f1": null,
+          "b3_fq_target_depths": {
+            "5": 1.0,
+            "6": 1.0
+          },
+          "b3_cand_depths": {
+            "1": 1.0,
+            "5": 1.0,
+            "6": 1.0
+          }
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "legality_acc": 1.0,
+          "perm_acc": 1.0,
+          "root_exact_all": 1.0,
+          "fq_unk_f1": 1.0,
+          "clause_unk_f1": 1.0,
+          "q_conflict_acc": 1.0,
+          "q_conflict_f1": null,
+          "b3_fq_target_depths": {
+            "1": 1.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0,
+            "5": 1.0,
+            "6": 1.0
+          },
+          "b3_cand_depths": {
+            "1": 1.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0,
+            "5": 1.0,
+            "6": 1.0
+          },
+          "b4": {
+            "pair_exact": 1.0,
+            "fq_flip_recovered": 1.0,
+            "fq_unaffected_preserved": 1.0,
+            "fq_cross_binding_interference": 0.0,
+            "clause_flip_recovered": 1.0,
+            "clause_unaffected_preserved": 1.0,
+            "perm_flip_recovered": 1.0,
+            "perm_unaffected_preserved": 1.0
+          }
+        }
+      },
+      "results_ref": "D:\\codex-runs\\claudia-gf-v01\\runs\\baselines\\oracle_ref_results.json"
+    },
+    {
+      "arch_id": "gf_typed_mlp",
+      "run_name": "typed_mlp",
+      "family": "shallow_typed_global_pooling_control",
+      "params": 457105,
+      "cfg": {
+        "d": 128,
+        "ffn_mult": 2
+      },
+      "source_ref": "experiments/claudia-gf-v01/src/models/baselines.py",
+      "qualification_status": "BASELINE_CONTROL_EVALUATED",
+      "exploration_status": "MECHANISTIC_FAILURE_LOCALIZED",
+      "invariances_passed": true,
+      "strengths": [
+        "Exact permutation and entity-relabelling equivariance via GFEmbedder + mean/max pool",
+        "Low inference latency (0.4216 ms/root CPU)"
+      ],
+      "failure_modes": [
+        "Global mean/max pooling destroys role-entity pointer alignment across fresh orthonormal IDs",
+        "Fails B2 role swaps, B3 multi-hop chains, B4 selective revision, and POLICY permission routing"
+      ],
+      "headline": {
+        "TRAIN_val": {
+          "fq_acc": 0.7122366082762123,
+          "clause_acc": 0.8885209713024282,
+          "cand_exact": 0.6652116979484941,
+          "legality_acc": 0.8075076385857705,
+          "perm_acc": 0.7904845045831514,
+          "root_exact_all": 0.08009708737864078,
+          "fq_unk_f1": 0.6869704602702084,
+          "clause_unk_f1": 0.8954877239548772,
+          "q_conflict_acc": 0.921045950748921,
+          "q_conflict_f1": 0.21464646464646464,
+          "b1_fq_cells": {
+            "COMPLETE_ABSENT": 0.9320388349514563,
+            "COMPLETE_CONFLICTING": 0.540453074433657,
+            "COMPLETE_NEGATED": 0.720873786407767,
+            "COMPLETE_PRESENT": 0.39805825242718446,
+            "INCOMPLETE_ABSENT": 0.8009708737864077,
+            "INCOMPLETE_CONFLICTING": 0.7508090614886731,
+            "INCOMPLETE_NEGATED": 0.8932038834951457,
+            "INCOMPLETE_PRESENT": 0.6427184466019418
+          },
+          "b2_fq_swaps": {
+            "in_domain": 0.3883495145631068,
+            "multi_rel_same_pair": 0.9407766990291262,
+            "original": 0.5364077669902912,
+            "repeated_entity": 0.8398058252427184,
+            "undeclared_slot": 0.2912621359223301
+          },
+          "b2_cand_swaps": {
+            "in_domain": 0.24271844660194175,
+            "multi_rel_same_pair": 0.9563106796116505,
+            "original": 0.5752427184466019,
+            "repeated_entity": 0.7184466019417476,
+            "undeclared_slot": 0.32524271844660196
+          },
+          "b3_fq_target_depths": {
+            "1": 0.5967741935483871,
+            "2": 0.6,
+            "3": 0.42857142857142855,
+            "4": 0.43548387096774194
+          },
+          "b3_cand_depths": {
+            "1": 0.6964285714285714,
+            "2": 0.55,
+            "3": 0.5714285714285714,
+            "4": 0.5645161290322581
+          },
+          "b4": {
+            "pair_exact": 0.0,
+            "fq_flip_recovered": 0.5825242718446602,
+            "fq_unaffected_preserved": 0.56957928802589,
+            "fq_cross_binding_interference": 0.4854368932038835,
+            "clause_flip_recovered": 0.5972222222222222,
+            "clause_unaffected_preserved": 0.9594348222424794,
+            "perm_flip_recovered": 0.17204301075268819,
+            "perm_unaffected_preserved": 0.964968152866242
+          }
+        },
+        "DEV_IN": {
+          "fq_acc": 0.713031045751634,
+          "clause_acc": 0.8939670932358318,
+          "cand_exact": 0.6750351123595506,
+          "legality_acc": 0.8135533707865169,
+          "perm_acc": 0.8000351123595506,
+          "root_exact_all": 0.0693359375,
+          "fq_unk_f1": 0.6853722409277965,
+          "clause_unk_f1": 0.9028267376122381,
+          "q_conflict_acc": 0.9203431372549019,
+          "q_conflict_f1": 0.23529411764705882,
+          "b1_fq_cells": {
+            "COMPLETE_ABSENT": 0.935546875,
+            "COMPLETE_CONFLICTING": 0.5364583333333334,
+            "COMPLETE_NEGATED": 0.716796875,
+            "COMPLETE_PRESENT": 0.4125,
+            "INCOMPLETE_ABSENT": 0.80859375,
+            "INCOMPLETE_CONFLICTING": 0.7005208333333334,
+            "INCOMPLETE_NEGATED": 0.85546875,
+            "INCOMPLETE_PRESENT": 0.6921875
+          },
+          "b2_fq_swaps": {
+            "in_domain": 0.3828125,
+            "multi_rel_same_pair": 0.9421875,
+            "original": 0.53515625,
+            "repeated_entity": 0.8984375,
+            "undeclared_slot": 0.29296875
+          },
+          "b2_cand_swaps": {
+            "in_domain": 0.3203125,
+            "multi_rel_same_pair": 0.94140625,
+            "original": 0.564453125,
+            "repeated_entity": 0.7421875,
+            "undeclared_slot": 0.37890625
+          },
+          "b3_fq_target_depths": {
+            "1": 0.546875,
+            "2": 0.59375,
+            "3": 0.484375,
+            "4": 0.4375
+          },
+          "b3_cand_depths": {
+            "1": 0.6875,
+            "2": 0.609375,
+            "3": 0.65625,
+            "4": 0.59375
+          },
+          "b4": {
+            "pair_exact": 0.0,
+            "fq_flip_recovered": 0.6159420289855072,
+            "fq_unaffected_preserved": 0.5647985989492119,
+            "fq_cross_binding_interference": 0.453125,
+            "clause_flip_recovered": 0.6458333333333334,
+            "clause_unaffected_preserved": 0.9643382352941177,
+            "perm_flip_recovered": 0.1875,
+            "perm_unaffected_preserved": 0.96875
+          }
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.77124773960217,
+          "clause_acc": 0.8059895833333334,
+          "cand_exact": 0.564327485380117,
+          "legality_acc": 0.564327485380117,
+          "perm_acc": 0.7660818713450293,
+          "root_exact_all": 0.2109375,
+          "fq_unk_f1": 0.3253012048192771,
+          "clause_unk_f1": 0.41025641025641024,
+          "q_conflict_acc": 1.0,
+          "q_conflict_f1": null,
+          "b3_fq_target_depths": {
+            "5": 0.4453125,
+            "6": 0.359375
+          },
+          "b3_cand_depths": {
+            "1": 0.8604651162790697,
+            "5": 0.46875,
+            "6": 0.4609375
+          }
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.7088815789473685,
+          "clause_acc": 0.91875,
+          "cand_exact": 0.7752976190476191,
+          "legality_acc": 0.7931547619047619,
+          "perm_acc": 0.8720238095238095,
+          "root_exact_all": 0.14453125,
+          "fq_unk_f1": 0.6144329896907217,
+          "clause_unk_f1": 0.8759398496240601,
+          "q_conflict_acc": 1.0,
+          "q_conflict_f1": null,
+          "b3_fq_target_depths": {
+            "1": 0.40625,
+            "2": 0.3125,
+            "3": 0.34375,
+            "4": 0.3125,
+            "5": 0.3125,
+            "6": 0.3125
+          },
+          "b3_cand_depths": {
+            "1": 0.734375,
+            "2": 0.28125,
+            "3": 0.71875,
+            "4": 0.3125,
+            "5": 0.3125,
+            "6": 0.46875
+          },
+          "b4": {
+            "pair_exact": 0.0,
+            "fq_flip_recovered": 0.6176470588235294,
+            "fq_unaffected_preserved": 0.5454545454545454,
+            "fq_cross_binding_interference": 0.45833333333333337,
+            "clause_flip_recovered": 0.5833333333333334,
+            "clause_unaffected_preserved": 0.9602941176470589,
+            "perm_flip_recovered": 0.20833333333333334,
+            "perm_unaffected_preserved": 0.98
+          }
+        }
+      },
+      "checkpoint_sha256": "71048c74d3310d0ceda80285084347e4a17499a7e4284973f9a58573ac313b03",
+      "results_ref": "D:\\codex-runs\\claudia-gf-v01\\runs\\baselines\\typed_mlp_results.json"
+    },
+    {
+      "arch_id": "gf_ruler_baseline",
+      "run_name": "ruler_baseline",
+      "family": "typed_cross_attention_control",
+      "params": 293265,
+      "cfg": {
+        "d": 128,
+        "heads": 4,
+        "layers": 1,
+        "enc_layers": 0
+      },
+      "source_ref": "experiments/claudia-gf-v01/src/models/baselines.py",
+      "qualification_status": "BASELINE_CONTROL_EVALUATED",
+      "exploration_status": "BASELINE_PRESERVED",
+      "invariances_passed": true,
+      "strengths": [
+        "Cross-attends candidate/query representations onto epistemic-separated world tokens",
+        "Exact permutation & entity-relabelling equivariance; handles 1-hop lookup and policy routing better than global pooling"
+      ],
+      "failure_modes": [
+        "Single cross-attention block cannot propagate multi-hop B3 reachability/CONTAINS or upstream gated chains (d >= 2)",
+        "Suffers multi-role interference and incomplete B2/B4 precision without relational node/tensor message passing"
+      ],
+      "headline": {
+        "TRAIN_val": {
+          "fq_acc": 0.9687738004569688,
+          "clause_acc": 0.9054018958576808,
+          "cand_exact": 0.7060235704932344,
+          "legality_acc": 0.8354430379746836,
+          "perm_acc": 0.7946311654299433,
+          "root_exact_all": 0.16262135922330098,
+          "fq_unk_f1": 0.955719557195572,
+          "clause_unk_f1": 0.9124493927125507,
+          "q_conflict_acc": 0.9942878903274943,
+          "q_conflict_f1": 0.9639711769415532,
+          "b1_fq_cells": {
+            "COMPLETE_ABSENT": 0.9805825242718447,
+            "COMPLETE_CONFLICTING": 0.9805825242718447,
+            "COMPLETE_NEGATED": 1.0,
+            "COMPLETE_PRESENT": 0.9805825242718447,
+            "INCOMPLETE_ABSENT": 0.9514563106796117,
+            "INCOMPLETE_CONFLICTING": 0.9935275080906149,
+            "INCOMPLETE_NEGATED": 0.9951456310679612,
+            "INCOMPLETE_PRESENT": 0.9786407766990292
+          },
+          "b2_fq_swaps": {
+            "in_domain": 0.9805825242718447,
+            "multi_rel_same_pair": 0.9922330097087378,
+            "original": 0.9878640776699029,
+            "repeated_entity": 0.9854368932038835,
+            "undeclared_slot": 0.941747572815534
+          },
+          "b2_cand_swaps": {
+            "in_domain": 0.4368932038834951,
+            "multi_rel_same_pair": 0.9029126213592233,
+            "original": 0.6941747572815534,
+            "repeated_entity": 0.9077669902912622,
+            "undeclared_slot": 0.4854368932038835
+          },
+          "b3_fq_target_depths": {
+            "1": 0.9193548387096774,
+            "2": 0.575,
+            "3": 0.5,
+            "4": 0.6612903225806451
+          },
+          "b3_cand_depths": {
+            "1": 0.8839285714285714,
+            "2": 0.575,
+            "3": 0.5,
+            "4": 0.6451612903225806
+          },
+          "b4": {
+            "pair_exact": 0.21359223300970873,
+            "fq_flip_recovered": 0.8155339805825242,
+            "fq_unaffected_preserved": 0.9762675296655879,
+            "fq_cross_binding_interference": 0.0,
+            "clause_flip_recovered": 0.6388888888888888,
+            "clause_unaffected_preserved": 0.97538742023701,
+            "perm_flip_recovered": 0.25806451612903225,
+            "perm_unaffected_preserved": 0.964968152866242
+          }
+        },
+        "DEV_IN": {
+          "fq_acc": 0.9719158496732027,
+          "clause_acc": 0.9078088273700705,
+          "cand_exact": 0.7120786516853933,
+          "legality_acc": 0.8409410112359551,
+          "perm_acc": 0.8003862359550562,
+          "root_exact_all": 0.1728515625,
+          "fq_unk_f1": 0.9586064806143473,
+          "clause_unk_f1": 0.9170228645091254,
+          "q_conflict_acc": 0.9937704248366013,
+          "q_conflict_f1": 0.9601567602873938,
+          "b1_fq_cells": {
+            "COMPLETE_ABSENT": 0.98828125,
+            "COMPLETE_CONFLICTING": 0.9817708333333334,
+            "COMPLETE_NEGATED": 1.0,
+            "COMPLETE_PRESENT": 0.9859375,
+            "INCOMPLETE_ABSENT": 0.943359375,
+            "INCOMPLETE_CONFLICTING": 0.9895833333333334,
+            "INCOMPLETE_NEGATED": 0.99609375,
+            "INCOMPLETE_PRESENT": 0.9921875
+          },
+          "b2_fq_swaps": {
+            "in_domain": 0.99609375,
+            "multi_rel_same_pair": 1.0,
+            "original": 0.990234375,
+            "repeated_entity": 0.9921875,
+            "undeclared_slot": 0.94921875
+          },
+          "b2_cand_swaps": {
+            "in_domain": 0.46875,
+            "multi_rel_same_pair": 0.91015625,
+            "original": 0.697265625,
+            "repeated_entity": 0.91796875,
+            "undeclared_slot": 0.48046875
+          },
+          "b3_fq_target_depths": {
+            "1": 0.859375,
+            "2": 0.71875,
+            "3": 0.796875,
+            "4": 0.59375
+          },
+          "b3_cand_depths": {
+            "1": 0.875,
+            "2": 0.703125,
+            "3": 0.703125,
+            "4": 0.6875
+          },
+          "b4": {
+            "pair_exact": 0.2109375,
+            "fq_flip_recovered": 0.7608695652173914,
+            "fq_unaffected_preserved": 0.9772329246935202,
+            "fq_cross_binding_interference": 0.0,
+            "clause_flip_recovered": 0.6041666666666666,
+            "clause_unaffected_preserved": 0.9797794117647058,
+            "perm_flip_recovered": 0.1875,
+            "perm_unaffected_preserved": 0.96875
+          }
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.7938517179023508,
+          "clause_acc": 0.8828125,
+          "cand_exact": 0.7368421052631579,
+          "legality_acc": 0.7368421052631579,
+          "perm_acc": 0.7309941520467836,
+          "root_exact_all": 0.26953125,
+          "fq_unk_f1": 0.4163265306122449,
+          "clause_unk_f1": 0.5555555555555556,
+          "q_conflict_acc": 1.0,
+          "q_conflict_f1": null,
+          "b3_fq_target_depths": {
+            "5": 0.65625,
+            "6": 0.6015625
+          },
+          "b3_cand_depths": {
+            "1": 0.9883720930232558,
+            "5": 0.6875,
+            "6": 0.6171875
+          }
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.8963815789473685,
+          "clause_acc": 0.9453125,
+          "cand_exact": 0.8497023809523809,
+          "legality_acc": 0.8735119047619048,
+          "perm_acc": 0.8690476190476191,
+          "root_exact_all": 0.38671875,
+          "fq_unk_f1": 0.847457627118644,
+          "clause_unk_f1": 0.8853046594982079,
+          "q_conflict_acc": 1.0,
+          "q_conflict_f1": null,
+          "b3_fq_target_depths": {
+            "1": 0.8125,
+            "2": 0.78125,
+            "3": 0.5625,
+            "4": 0.53125,
+            "5": 0.65625,
+            "6": 0.53125
+          },
+          "b3_cand_depths": {
+            "1": 0.90625,
+            "2": 0.71875,
+            "3": 0.46875,
+            "4": 0.6875,
+            "5": 0.46875,
+            "6": 0.53125
+          },
+          "b4": {
+            "pair_exact": 0.25,
+            "fq_flip_recovered": 0.7941176470588235,
+            "fq_unaffected_preserved": 0.972027972027972,
+            "fq_cross_binding_interference": 0.0,
+            "clause_flip_recovered": 0.625,
+            "clause_unaffected_preserved": 0.9794117647058823,
+            "perm_flip_recovered": 0.16666666666666666,
+            "perm_unaffected_preserved": 0.98
+          }
+        }
+      },
+      "checkpoint_sha256": "f5c7c4cf89ed4ea2d39c92527af36a68f344bb71c65e86978f6cad40df4aa7ea",
+      "results_ref": "D:\\codex-runs\\claudia-gf-v01\\runs\\baselines\\ruler_baseline_results.json"
+    }
+  ],
+  "greenfield_architectures": [
+    {
+      "arch_id": "typed_mlp",
+      "family": "mlp_baseline",
+      "params_gf": 457105,
+      "qualification_status": "QUALIFICATION_INSUFFICIENT",
+      "exploration_status": "BASELINE_CAPACITY_FLOOR",
+      "disposition": "KEEP_AS_LOWER_BOUND",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.713,
+          "clause_acc": 0.894,
+          "cand_exact": 0.675,
+          "root_exact_all": 0.0693
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.7712,
+          "clause_acc": 0.806,
+          "cand_exact": 0.5643,
+          "root_exact_all": 0.2109
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.7089,
+          "clause_acc": 0.9187,
+          "cand_exact": 0.7753,
+          "root_exact_all": 0.1445
+        }
+      },
+      "bank_v4_dev": {
+        "roots": 3584,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 0.9711283340315598,
+        "cand_exact_grounding": 0.9608993157380255,
+        "root_exact_grounding": 0.8113839285714286,
+        "partial_unresolved_cand_f1": 0.9870747288664389,
+        "partial_unresolved_root_exact": 0.98046875,
+        "mode_acc": 0.7952008928571429,
+        "act_vs_ask_acc": 0.8383311603650587,
+        "act_argmax_in_opt": 0.7763794772507261,
+        "act_set_exact": 0.48838334946757017,
+        "act_set_f1": 0.6815968841285297,
+        "v4_ask_slot_acc": 1.0,
+        "v5_ask_argmax_in_opt": null,
+        "v5_ask_set_exact": null,
+        "v5_ask_set_f1": null,
+        "legal_acc": 0.9749336684820555,
+        "next_state_acc": 0.5517188143268835,
+        "goal_delta_acc": 0.9857454545454546,
+        "by_mode": {
+          "full": {
+            "roots": 1792,
+            "cand_legality_acc": 0.9745147325792487,
+            "act_vs_ask_acc": 0.9378306878306878,
+            "act_argmax_in_opt": 0.7182539682539683
+          },
+          "partial": {
+            "roots": 1792,
+            "cand_legality_acc": 0.967741935483871,
+            "act_vs_ask_acc": 0.7416452442159382,
+            "act_argmax_in_opt": 0.9350180505415162
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.808837890625,
+            "act_vs_ask_acc": 0.80078125,
+            "act_argmax_in_opt": 0.723463687150838
+          },
+          "graph": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.9985250737463127,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.734375
+          },
+          "household": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.859375,
+            "act_argmax_in_opt": 0.6646341463414634
+          },
+          "planning": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8359375,
+            "act_argmax_in_opt": 0.5941176470588235
+          },
+          "policy_tools": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.5,
+            "act_argmax_in_opt": 0.9836956521739131
+          },
+          "sokoban": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.99365234375,
+            "act_vs_ask_acc": 0.591304347826087,
+            "act_argmax_in_opt": 0.5319148936170213
+          },
+          "sudoku": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.9970703125,
+            "act_vs_ask_acc": 0.9921568627450981,
+            "act_argmax_in_opt": 1.0
+          }
+        }
+      },
+      "bank_v5_dev": {
+        "roots": 10240,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 1.0,
+        "cand_exact_grounding": 0.9944888752178817,
+        "root_exact_grounding": 0.97109375,
+        "partial_unresolved_cand_f1": 1.0,
+        "partial_unresolved_root_exact": 1.0,
+        "mode_acc": 0.815234375,
+        "act_vs_ask_acc": 0.902230971128609,
+        "act_argmax_in_opt": 0.9186299383834723,
+        "act_set_exact": 0.6496919173613628,
+        "act_set_f1": 0.8265615524560339,
+        "v4_ask_slot_acc": null,
+        "v5_ask_argmax_in_opt": 0.8606089438629876,
+        "v5_ask_set_exact": 0.5566127497621313,
+        "v5_ask_set_f1": 0.8561151079136691,
+        "legal_acc": 1.0,
+        "next_state_acc": 0.5345282891109413,
+        "goal_delta_acc": 0.9922046771936838,
+        "by_mode": {
+          "full": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9812302125734962,
+            "act_argmax_in_opt": 0.9183627317955676
+          },
+          "partial": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.792995622263915,
+            "act_argmax_in_opt": 0.9197080291970803
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.815668202764977,
+            "act_argmax_in_opt": 1.0
+          },
+          "evidence_authorization": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9959758551307847,
+            "act_argmax_in_opt": 0.9659442724458205
+          },
+          "graph": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.873485868102288,
+            "act_argmax_in_opt": 0.8143712574850299
+          },
+          "household": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8091697645600991,
+            "act_argmax_in_opt": 0.9098786828422877
+          },
+          "inspection_routing": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.984375
+          },
+          "planning": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9950186799501868,
+            "act_argmax_in_opt": 0.9745627980922098
+          },
+          "policy_tools": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.7744227353463587,
+            "act_argmax_in_opt": 0.909433962264151
+          },
+          "resource_scheduling": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8014184397163121,
+            "act_argmax_in_opt": 0.8778998778998779
+          },
+          "sokoban": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.8021978021978022
+          },
+          "sudoku": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9887323943661972,
+            "act_argmax_in_opt": 0.9980769230769231
+          }
+        },
+        "v5_partial_unresolved_slices": {
+          "partial_zero_unresolved": {
+            "roots": 512,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.5466101694915254,
+            "act_argmax_in_opt": 1.0,
+            "v5_ask_argmax_in_opt": 0.9361702127659575
+          },
+          "partial_nonzero_unresolved": {
+            "roots": 4608,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.8356566397652238,
+            "act_argmax_in_opt": 0.8916256157635468,
+            "v5_ask_argmax_in_opt": 0.8531870428422152
+          }
+        }
+      },
+      "strengths": [
+        "Fast CPU/GPU inference (2.7ms CPU @ K83)"
+      ],
+      "limitations": [
+        "Fails B1-B4 binding/composition (DEV_IN root_all 0.0693, B4 0.0)"
+      ]
+    },
+    {
+      "arch_id": "ruler_baseline",
+      "family": "transformer_cross_attn",
+      "params_gf": 293265,
+      "qualification_status": "QUALIFICATION_INSUFFICIENT",
+      "exploration_status": "BASELINE_ROLE_ROUTING_CEILING",
+      "disposition": "KEEP_AS_ATTENTION_BASELINE",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9719,
+          "clause_acc": 0.9078,
+          "cand_exact": 0.7121,
+          "root_exact_all": 0.1729
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.7939,
+          "clause_acc": 0.8828,
+          "cand_exact": 0.7368,
+          "root_exact_all": 0.2695
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.8964,
+          "clause_acc": 0.9453,
+          "cand_exact": 0.8497,
+          "root_exact_all": 0.3867
+        }
+      },
+      "bank_v4_dev": {
+        "roots": 3584,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 0.9713378019829633,
+        "cand_exact_grounding": 0.9611087836894289,
+        "root_exact_grounding": 0.8119419642857143,
+        "partial_unresolved_cand_f1": 0.9875148632580262,
+        "partial_unresolved_root_exact": 0.9810267857142857,
+        "mode_acc": 0.9302455357142857,
+        "act_vs_ask_acc": 0.9390482398956975,
+        "act_argmax_in_opt": 0.8693126815101646,
+        "act_set_exact": 0.7037754114230397,
+        "act_set_f1": 0.8545194858192205,
+        "v4_ask_slot_acc": 1.0,
+        "v5_ask_argmax_in_opt": null,
+        "v5_ask_set_exact": null,
+        "v5_ask_set_f1": null,
+        "legal_acc": 0.9749336684820555,
+        "next_state_acc": 0.5907523672293125,
+        "goal_delta_acc": 0.9857454545454546,
+        "by_mode": {
+          "full": {
+            "roots": 1792,
+            "cand_legality_acc": 0.9749336684820555,
+            "act_vs_ask_acc": 0.953042328042328,
+            "act_argmax_in_opt": 0.843915343915344
+          },
+          "partial": {
+            "roots": 1792,
+            "cand_legality_acc": 0.967741935483871,
+            "act_vs_ask_acc": 0.9254498714652957,
+            "act_argmax_in_opt": 0.9386281588447654
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.808837890625,
+            "act_vs_ask_acc": 0.99609375,
+            "act_argmax_in_opt": 0.8016759776536313
+          },
+          "graph": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.75390625
+          },
+          "household": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.96875,
+            "act_argmax_in_opt": 0.9207317073170732
+          },
+          "planning": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9765625,
+            "act_argmax_in_opt": 0.7970588235294118
+          },
+          "policy_tools": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.7464285714285714,
+            "act_argmax_in_opt": 1.0
+          },
+          "sokoban": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.99365234375,
+            "act_vs_ask_acc": 0.6434782608695652,
+            "act_argmax_in_opt": 0.5638297872340425
+          },
+          "sudoku": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.9970703125,
+            "act_vs_ask_acc": 0.9921568627450981,
+            "act_argmax_in_opt": 1.0
+          }
+        }
+      },
+      "bank_v5_dev": {
+        "roots": 10240,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 1.0,
+        "cand_exact_grounding": 0.9935660822311084,
+        "root_exact_grounding": 0.9640625,
+        "partial_unresolved_cand_f1": 1.0,
+        "partial_unresolved_root_exact": 1.0,
+        "mode_acc": 0.84384765625,
+        "act_vs_ask_acc": 0.9066929133858268,
+        "act_argmax_in_opt": 0.9231605654222544,
+        "act_set_exact": 0.6629213483146067,
+        "act_set_f1": 0.8307315580042853,
+        "v4_ask_slot_acc": null,
+        "v5_ask_argmax_in_opt": 0.8606089438629876,
+        "v5_ask_set_exact": 0.5490009514747859,
+        "v5_ask_set_f1": 0.8571428571428571,
+        "legal_acc": 0.9999743668614786,
+        "next_state_acc": 0.5965524913183529,
+        "goal_delta_acc": 0.9920714238123792,
+        "by_mode": {
+          "full": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9667571234735414,
+            "act_argmax_in_opt": 0.9258254183627318
+          },
+          "partial": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8236397748592871,
+            "act_argmax_in_opt": 0.9124087591240876
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.967741935483871,
+            "act_argmax_in_opt": 1.0
+          },
+          "evidence_authorization": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9577464788732394,
+            "act_argmax_in_opt": 0.9752321981424149
+          },
+          "graph": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8761776581426649,
+            "act_argmax_in_opt": 0.8383233532934131
+          },
+          "household": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8091697645600991,
+            "act_argmax_in_opt": 0.9185441941074524
+          },
+          "inspection_routing": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9919354838709677,
+            "act_argmax_in_opt": 0.984375
+          },
+          "planning": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9202988792029888,
+            "act_argmax_in_opt": 0.9777424483306836
+          },
+          "policy_tools": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.7477797513321492,
+            "act_argmax_in_opt": 0.9735849056603774
+          },
+          "resource_scheduling": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8014184397163121,
+            "act_argmax_in_opt": 0.8778998778998779
+          },
+          "sokoban": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.782967032967033
+          },
+          "sudoku": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9887323943661972,
+            "act_argmax_in_opt": 0.9980769230769231
+          }
+        },
+        "v5_partial_unresolved_slices": {
+          "partial_zero_unresolved": {
+            "roots": 512,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.559322033898305,
+            "act_argmax_in_opt": 1.0,
+            "v5_ask_argmax_in_opt": 0.9042553191489362
+          },
+          "partial_nonzero_unresolved": {
+            "roots": 4608,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.8694057226705796,
+            "act_argmax_in_opt": 0.8817733990147784,
+            "v5_ask_argmax_in_opt": 0.8563218390804598
+          }
+        }
+      },
+      "strengths": [
+        "Strong atomic fact lookup (0.9719 DEV_IN fq)"
+      ],
+      "limitations": [
+        "Fails multi-role clause composition (0.7121 cand_exact, 0.1729 root_all) and V5 zero-unresolved ask (0.5593)"
+      ]
+    },
+    {
+      "arch_id": "tp_v0",
+      "family": "tensor_product_v0",
+      "params_gf": 434039,
+      "qualification_status": "QUALIFICATION_INSUFFICIENT",
+      "exploration_status": "DIAGNOSTIC_NEGATIVE_ANCHOR",
+      "disposition": "RETIRE_FOR_V3",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.8694,
+          "clause_acc": 0.9592,
+          "cand_exact": 0.8671,
+          "root_exact_all": 0.2998
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.5723,
+          "clause_acc": 0.8073,
+          "cand_exact": 0.5673,
+          "root_exact_all": 0.0391
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.8322,
+          "clause_acc": 0.949,
+          "cand_exact": 0.8542,
+          "root_exact_all": 0.3633
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "Zero id-draw flips",
+        "0.5x CPU scaling"
+      ],
+      "limitations": [
+        "No declared-completeness vs absence contrast, no 2-hop composition (0.2998 root_all)"
+      ]
+    },
+    {
+      "arch_id": "tp_v0_wide",
+      "family": "tensor_product_v0_width_control",
+      "params_gf": 1086055,
+      "qualification_status": "QUALIFICATION_INSUFFICIENT",
+      "exploration_status": "NEGATIVE_WIDTH_CONTROL",
+      "disposition": "RETIRE_CONTROL",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.8696,
+          "clause_acc": 0.9603,
+          "cand_exact": 0.8706,
+          "root_exact_all": 0.2998
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.5723,
+          "clause_acc": 0.8073,
+          "cand_exact": 0.5673,
+          "root_exact_all": 0.0391
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.8322,
+          "clause_acc": 0.949,
+          "cand_exact": 0.8542,
+          "root_exact_all": 0.3633
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "Parameter-matched to tp_v2 (1,086,055p)"
+      ],
+      "limitations": [
+        "Identical ceiling to tp_v0 (0.2998 root_all): proves width cannot replace inductive bias"
+      ]
+    },
+    {
+      "arch_id": "tp_v1",
+      "family": "epistemic_tensor_product",
+      "params_gf": 754295,
+      "qualification_status": "QUALIFICATION_PARTIAL_1HOP",
+      "exploration_status": "MECHANISM_MILESTONE_EPISTEMIC",
+      "disposition": "SUPERSEDED_BY_TPV3",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9788,
+          "clause_acc": 0.9939,
+          "cand_exact": 0.9796,
+          "root_exact_all": 0.7988
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.8074,
+          "clause_acc": 0.8438,
+          "cand_exact": 0.6491,
+          "root_exact_all": 0.3398
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.8734,
+          "clause_acc": 0.963,
+          "cand_exact": 0.8943,
+          "root_exact_all": 0.5312
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "1.0000 across all 5 B2 role-swaps",
+        "0.9994 q_conf_f1",
+        "1.0000 B3 d=1"
+      ],
+      "limitations": [
+        "Single-hop only; fails B3 d>=2 (0.3398 DEV_EXTRAP_DEPTH)"
+      ]
+    },
+    {
+      "arch_id": "tp_v2",
+      "family": "compositional_tensor_product",
+      "params_gf": 1081756,
+      "qualification_status": "QUALIFICATION_NEAR_COMPLETE_DRIFT_AT_D6",
+      "exploration_status": "STRONG_STANDALONE_TP",
+      "disposition": "SUPERSEDED_BY_TPV3",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9994,
+          "clause_acc": 0.9981,
+          "cand_exact": 0.994,
+          "root_exact_all": 0.9668
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.9919,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 0.9648
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        }
+      },
+      "bank_v4_dev": {
+        "roots": 3584,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 0.9713378019829633,
+        "cand_exact_grounding": 0.9611087836894289,
+        "root_exact_grounding": 0.8119419642857143,
+        "partial_unresolved_cand_f1": 0.9875148632580262,
+        "partial_unresolved_root_exact": 0.9810267857142857,
+        "mode_acc": 0.7952008928571429,
+        "act_vs_ask_acc": 0.8383311603650587,
+        "act_argmax_in_opt": 0.7933204259438529,
+        "act_set_exact": 0.5125847047434656,
+        "act_set_f1": 0.7397416413373861,
+        "v4_ask_slot_acc": 1.0,
+        "v5_ask_argmax_in_opt": null,
+        "v5_ask_set_exact": null,
+        "v5_ask_set_f1": null,
+        "legal_acc": 0.9749336684820555,
+        "next_state_acc": 0.6835374639769453,
+        "goal_delta_acc": 0.9857454545454546,
+        "by_mode": {
+          "full": {
+            "roots": 1792,
+            "cand_legality_acc": 0.9749336684820555,
+            "act_vs_ask_acc": 0.9378306878306878,
+            "act_argmax_in_opt": 0.7387566137566137
+          },
+          "partial": {
+            "roots": 1792,
+            "cand_legality_acc": 0.967741935483871,
+            "act_vs_ask_acc": 0.7416452442159382,
+            "act_argmax_in_opt": 0.9422382671480144
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.808837890625,
+            "act_vs_ask_acc": 0.80078125,
+            "act_argmax_in_opt": 0.7402234636871509
+          },
+          "graph": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.734375
+          },
+          "household": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.859375,
+            "act_argmax_in_opt": 0.6524390243902439
+          },
+          "planning": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8359375,
+            "act_argmax_in_opt": 0.6764705882352942
+          },
+          "policy_tools": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.5,
+            "act_argmax_in_opt": 0.9945652173913043
+          },
+          "sokoban": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.99365234375,
+            "act_vs_ask_acc": 0.591304347826087,
+            "act_argmax_in_opt": 0.5638297872340425
+          },
+          "sudoku": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.9970703125,
+            "act_vs_ask_acc": 0.9921568627450981,
+            "act_argmax_in_opt": 1.0
+          }
+        }
+      },
+      "bank_v5_dev": {
+        "roots": 10240,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 1.0,
+        "cand_exact_grounding": 0.9944888752178817,
+        "root_exact_grounding": 0.97109375,
+        "partial_unresolved_cand_f1": 1.0,
+        "partial_unresolved_root_exact": 1.0,
+        "mode_acc": 0.81689453125,
+        "act_vs_ask_acc": 0.9030183727034121,
+        "act_argmax_in_opt": 0.9160927872417542,
+        "act_set_exact": 0.667451975353389,
+        "act_set_f1": 0.8288148721920992,
+        "v4_ask_slot_acc": null,
+        "v5_ask_argmax_in_opt": 0.9205518553758325,
+        "v5_ask_set_exact": 0.538534728829686,
+        "v5_ask_set_f1": 0.8530290681879924,
+        "legal_acc": 1.0,
+        "next_state_acc": 0.6710066841428143,
+        "goal_delta_acc": 0.9922046771936838,
+        "by_mode": {
+          "full": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9789687924016283,
+            "act_argmax_in_opt": 0.9170058796924468
+          },
+          "partial": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.7979987492182614,
+            "act_argmax_in_opt": 0.9124087591240876
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.815668202764977,
+            "act_argmax_in_opt": 1.0
+          },
+          "evidence_authorization": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9959758551307847,
+            "act_argmax_in_opt": 0.978328173374613
+          },
+          "graph": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.873485868102288,
+            "act_argmax_in_opt": 0.8163672654690619
+          },
+          "household": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8091697645600991,
+            "act_argmax_in_opt": 0.9064124783362218
+          },
+          "inspection_routing": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9758064516129032,
+            "act_argmax_in_opt": 0.984375
+          },
+          "planning": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9950186799501868,
+            "act_argmax_in_opt": 0.9618441971383148
+          },
+          "policy_tools": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8028419182948491,
+            "act_argmax_in_opt": 0.9132075471698113
+          },
+          "resource_scheduling": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8095238095238095,
+            "act_argmax_in_opt": 0.8778998778998779
+          },
+          "sokoban": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.7898351648351648
+          },
+          "sudoku": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9887323943661972,
+            "act_argmax_in_opt": 0.9961538461538462
+          }
+        },
+        "v5_partial_unresolved_slices": {
+          "partial_zero_unresolved": {
+            "roots": 512,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.6949152542372882,
+            "act_argmax_in_opt": 1.0,
+            "v5_ask_argmax_in_opt": 1.0
+          },
+          "partial_nonzero_unresolved": {
+            "roots": 4608,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.8158473954512105,
+            "act_argmax_in_opt": 0.8817733990147784,
+            "v5_ask_argmax_in_opt": 0.912748171368861
+          }
+        }
+      },
+      "strengths": [
+        "1.0000 DEV_EXTRAP_SIZE",
+        "Constant state footprint in N (928.1 KiB)"
+      ],
+      "limitations": [
+        "1x-logit gate leak (~0.08) + Frobenius cap_total=3.07 compression drops d=6 (0.961->0.891 at R=8)"
+      ]
+    },
+    {
+      "arch_id": "tp_v3",
+      "family": "sharp_multiscale_tensor_product",
+      "params_gf": 1338908,
+      "qualification_status": "DEV_CURRICULUM_FRONTIER_TP",
+      "exploration_status": "ADVANCE_STAND_ALONE_TP_CHAMPION",
+      "disposition": "ADVANCE_PARETO_CONSTANT_STATE",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9987,
+          "clause_acc": 0.9993,
+          "cand_exact": 0.9979,
+          "root_exact_all": 0.9756
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "1.0000 DEV_EXTRAP_DEPTH (d=5..6) & DEV_EXTRAP_SIZE",
+        "Zero drift R=6..8 (1.0000)",
+        "Constant runtime state bytes in N (928.1 KiB)"
+      ],
+      "limitations": [
+        "Slightly higher B1 INCOMPLETE_ABSENT micro-error (0.9756 root_all) & trails R-GCN on BANK-v4/v5 multi-entity policy"
+      ]
+    },
+    {
+      "arch_id": "rgcn_v0",
+      "family": "epistemic_naive_rgcn_3layer",
+      "params_gf": 3785489,
+      "qualification_status": "QUALIFICATION_INSUFFICIENT",
+      "exploration_status": "LEGACY_REPAIRED_V0",
+      "disposition": "RETIRE_FOR_RGCNV3",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9674,
+          "clause_acc": 0.9909,
+          "cand_exact": 0.971,
+          "root_exact_all": 0.7812
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.9421,
+          "clause_acc": 0.9635,
+          "cand_exact": 0.9181,
+          "root_exact_all": 0.7969
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.9753,
+          "clause_acc": 0.9943,
+          "cand_exact": 0.9836,
+          "root_exact_all": 0.9023
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "Stronger than baselines (0.7812 DEV_IN root_all)"
+      ],
+      "limitations": [
+        "3.79M params, lacks explicit epistemic skip channels, non-zero id-draw variance (0.0441)"
+      ]
+    },
+    {
+      "arch_id": "recurrent_graph_v0",
+      "family": "shared_layer_recurrent_rgcn",
+      "params_gf": 1752593,
+      "qualification_status": "QUALIFICATION_PARTIAL",
+      "exploration_status": "RECURRENT_V0_WITH_LATE_DRIFT",
+      "disposition": "RETIRE_FOR_RGCNV3",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.974,
+          "clause_acc": 0.9932,
+          "cand_exact": 0.9788,
+          "root_exact_all": 0.8193
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.9521,
+          "clause_acc": 0.9818,
+          "cand_exact": 0.9591,
+          "root_exact_all": 0.9414
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.9696,
+          "clause_acc": 0.9943,
+          "cand_exact": 0.9836,
+          "root_exact_all": 0.957
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "Matches deeper propagation up to R=6"
+      ],
+      "limitations": [
+        "Drifts R=7..8, weak B1 incomplete-absent (0.85)"
+      ]
+    },
+    {
+      "arch_id": "recurrent_cond_v0",
+      "family": "candidate_conditioned_recurrent_rgcn",
+      "params_gf": 1755281,
+      "qualification_status": "QUALIFICATION_FAILED_COST_AND_STABILITY",
+      "exploration_status": "SCATTER_FIXED_NEGATIVE_COST_ANCHOR",
+      "disposition": "RETIRE_COST_PARETO_DOMINATED",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9398,
+          "clause_acc": 0.9951,
+          "cand_exact": 0.9856,
+          "root_exact_all": 0.5605
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.9864,
+          "clause_acc": 0.9818,
+          "cand_exact": 0.9591,
+          "root_exact_all": 0.9414
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.991,
+          "clause_acc": 0.9943,
+          "cand_exact": 0.9836,
+          "root_exact_all": 0.957
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "Scatter fix yields 1.0000 repeated_entity B2"
+      ],
+      "limitations": [
+        "O(K) candidate cost (15.17x CPU K1->K83, 1.0x reuse), steep R=6..8 drift, 0.5605 DEV_IN root_all"
+      ]
+    },
+    {
+      "arch_id": "rgcn_v1",
+      "family": "epistemic_basis_rgcn_3layer",
+      "params_gf": 1324532,
+      "qualification_status": "QUALIFICATION_PARTIAL_FIXED_DEPTH",
+      "exploration_status": "STRONG_SHALLOW_RGCN",
+      "disposition": "SUPERSEDED_BY_RGCNV3",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9993,
+          "clause_acc": 0.9992,
+          "cand_exact": 0.9977,
+          "root_exact_all": 0.9814
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.9711,
+          "clause_acc": 0.9635,
+          "cand_exact": 0.9181,
+          "root_exact_all": 0.875
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.986,
+          "clause_acc": 0.9943,
+          "cand_exact": 0.9836,
+          "root_exact_all": 0.9336
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "1.0000 B2/B3/B4 DEV_IN, 0.9814 root_all"
+      ],
+      "limitations": [
+        "Fixed L=3 fails d=5..6 CONTAINS_CHAIN (0.8750 DEV_EXTRAP_DEPTH)"
+      ]
+    },
+    {
+      "arch_id": "rgcn_v2",
+      "family": "recurrent_epistemic_rgcn_v2",
+      "params_gf": 952582,
+      "qualification_status": "QUALIFICATION_FAILED_SIZE_EXTRAP",
+      "exploration_status": "LOCALIZED_SIZE_COLLAPSE",
+      "disposition": "RETIRE_FOR_RGCNV3",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9994,
+          "clause_acc": 0.9999,
+          "cand_exact": 0.9996,
+          "root_exact_all": 0.9932
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 0.903,
+          "clause_acc": 0.9526,
+          "cand_exact": 0.8646,
+          "root_exact_all": 0.543
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "0.9932 DEV_IN root_all, 1.0000 DEPTH"
+      ],
+      "limitations": [
+        "Leaky sigmoid gates collapse DEV_EXTRAP_SIZE to 0.5430 root_all at N=24..48"
+      ]
+    },
+    {
+      "arch_id": "rgcn_v3",
+      "family": "sparse_norm_recurrent_rgcn",
+      "params_gf": 954534,
+      "qualification_status": "DEV_CURRICULUM_AND_BANK_STRONGEST_RGCN",
+      "exploration_status": "ADVANCE_STANDALONE_RGCN_CHAMPION",
+      "disposition": "ADVANCE_PARETO_LOWEST_PARAM",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.999,
+          "clause_acc": 0.9997,
+          "cand_exact": 0.9991,
+          "root_exact_all": 0.9873
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        }
+      },
+      "bank_v4_dev": {
+        "roots": 3584,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 0.9997207093981287,
+        "cand_exact_grounding": 0.9997207093981287,
+        "root_exact_grounding": 0.9988839285714286,
+        "partial_unresolved_cand_f1": 0.9994102034797995,
+        "partial_unresolved_root_exact": 1.0,
+        "mode_acc": 0.9720982142857143,
+        "act_vs_ask_acc": 0.9680573663624511,
+        "act_argmax_in_opt": 0.9685382381413359,
+        "act_set_exact": 0.9244917715392061,
+        "act_set_f1": 0.9628482972136223,
+        "v4_ask_slot_acc": 1.0,
+        "v5_ask_argmax_in_opt": null,
+        "v5_ask_set_exact": null,
+        "v5_ask_set_f1": null,
+        "legal_acc": 1.0,
+        "next_state_acc": 0.9592167558666118,
+        "goal_delta_acc": 1.0,
+        "by_mode": {
+          "full": {
+            "roots": 1792,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9695767195767195,
+            "act_argmax_in_opt": 0.957010582010582
+          },
+          "partial": {
+            "roots": 1792,
+            "cand_legality_acc": 0.9994414187962575,
+            "act_vs_ask_acc": 0.9665809768637532,
+            "act_argmax_in_opt": 1.0
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.99609375,
+            "act_argmax_in_opt": 0.9860335195530726
+          },
+          "graph": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.97265625
+          },
+          "household": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 1.0
+          },
+          "planning": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.984375,
+            "act_argmax_in_opt": 0.9882352941176471
+          },
+          "policy_tools": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9928571428571429,
+            "act_argmax_in_opt": 0.9456521739130435
+          },
+          "sokoban": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.6434782608695652,
+            "act_argmax_in_opt": 0.5851063829787234
+          },
+          "sudoku": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.998046875,
+            "act_vs_ask_acc": 0.9921568627450981,
+            "act_argmax_in_opt": 1.0
+          }
+        }
+      },
+      "bank_v5_dev": {
+        "roots": 10240,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 1.0,
+        "cand_exact_grounding": 0.9974879524248949,
+        "root_exact_grounding": 0.98671875,
+        "partial_unresolved_cand_f1": 1.0,
+        "partial_unresolved_root_exact": 1.0,
+        "mode_acc": 0.932421875,
+        "act_vs_ask_acc": 0.9548556430446195,
+        "act_argmax_in_opt": 0.9356650960492933,
+        "act_set_exact": 0.7774555998550199,
+        "act_set_f1": 0.8971143677292642,
+        "v4_ask_slot_acc": null,
+        "v5_ask_argmax_in_opt": 0.9838249286393911,
+        "v5_ask_set_exact": 0.8468125594671742,
+        "v5_ask_set_f1": 0.9425981873111783,
+        "legal_acc": 1.0,
+        "next_state_acc": 0.9182232368275955,
+        "goal_delta_acc": 0.998067825971084,
+        "by_mode": {
+          "full": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9923111714156491,
+            "act_argmax_in_opt": 0.9382632293080054
+          },
+          "partial": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9030644152595372,
+            "act_argmax_in_opt": 0.9251824817518248
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.967391304347826
+          },
+          "evidence_authorization": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9879275653923542,
+            "act_argmax_in_opt": 0.9659442724458205
+          },
+          "graph": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.7981157469717362,
+            "act_argmax_in_opt": 0.9121756487025948
+          },
+          "household": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9801734820322181,
+            "act_argmax_in_opt": 0.9636048526863085
+          },
+          "inspection_routing": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9758064516129032,
+            "act_argmax_in_opt": 0.984375
+          },
+          "planning": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9950186799501868,
+            "act_argmax_in_opt": 0.985691573926868
+          },
+          "policy_tools": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9786856127886323,
+            "act_argmax_in_opt": 0.969811320754717
+          },
+          "resource_scheduling": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8723404255319149,
+            "act_argmax_in_opt": 0.905982905982906
+          },
+          "sokoban": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.7857142857142857
+          },
+          "sudoku": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9830985915492958,
+            "act_argmax_in_opt": 1.0
+          }
+        },
+        "v5_partial_unresolved_slices": {
+          "partial_zero_unresolved": {
+            "roots": 512,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.8305084745762712,
+            "act_argmax_in_opt": 1.0,
+            "v5_ask_argmax_in_opt": 1.0
+          },
+          "partial_nonzero_unresolved": {
+            "roots": 4608,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.9156272927366104,
+            "act_argmax_in_opt": 0.8990147783251231,
+            "v5_ask_argmax_in_opt": 0.9822361546499477
+          }
+        }
+      },
+      "strengths": [
+        "954K params: 0.9873 DEV_IN, 1.0000 DEPTH, 1.0000 SIZE, 1.0000 R=4..8 zero drift",
+        "Strong BANK-v4 (0.9989 root_gnd, 0.9721 mode) & V5 (0.8305 PZU)"
+      ],
+      "limitations": [
+        "Quadratic N^2 edge-state memory (1593 KiB at N=48); weak V4 Sokoban policy (0.585)"
+      ]
+    },
+    {
+      "arch_id": "e1_tp_to_rgcn",
+      "family": "hybrid_tp_frontend_to_rgcn",
+      "params_gf": 1079347,
+      "qualification_status": "DEV_CURRICULUM_AND_BANK_CHAMPION",
+      "exploration_status": "ADVANCE_PRIMARY_HYBRID",
+      "disposition": "ADVANCE_PRIMARY_PARETO_WINNER",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9993,
+          "clause_acc": 0.9998,
+          "cand_exact": 0.9995,
+          "root_exact_all": 0.9922
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        }
+      },
+      "bank_v4_dev": {
+        "roots": 3584,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 1.0,
+        "cand_exact_grounding": 1.0,
+        "root_exact_grounding": 1.0,
+        "partial_unresolved_cand_f1": 1.0,
+        "partial_unresolved_root_exact": 1.0,
+        "mode_acc": 0.9112723214285714,
+        "act_vs_ask_acc": 0.9889178617992177,
+        "act_argmax_in_opt": 0.9719264278799613,
+        "act_set_exact": 0.9230396902226524,
+        "act_set_f1": 0.963855421686747,
+        "v4_ask_slot_acc": 1.0,
+        "v5_ask_argmax_in_opt": null,
+        "v5_ask_set_exact": null,
+        "v5_ask_set_f1": null,
+        "legal_acc": 1.0,
+        "next_state_acc": 0.9088616714697406,
+        "goal_delta_acc": 0.9995636363636363,
+        "by_mode": {
+          "full": {
+            "roots": 1792,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.9616402116402116
+          },
+          "partial": {
+            "roots": 1792,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9781491002570694,
+            "act_argmax_in_opt": 1.0
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.99609375,
+            "act_argmax_in_opt": 0.9916201117318436
+          },
+          "graph": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.97265625
+          },
+          "household": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 1.0
+          },
+          "planning": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.95703125,
+            "act_argmax_in_opt": 0.9882352941176471
+          },
+          "policy_tools": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9785714285714285,
+            "act_argmax_in_opt": 0.9728260869565217
+          },
+          "sokoban": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.5851063829787234
+          },
+          "sudoku": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9921568627450981,
+            "act_argmax_in_opt": 1.0
+          }
+        }
+      },
+      "bank_v5_dev": {
+        "roots": 10240,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 1.0,
+        "cand_exact_grounding": 1.0,
+        "root_exact_grounding": 1.0,
+        "partial_unresolved_cand_f1": 1.0,
+        "partial_unresolved_root_exact": 1.0,
+        "mode_acc": 0.93525390625,
+        "act_vs_ask_acc": 0.9426509186351706,
+        "act_argmax_in_opt": 0.9334903950706778,
+        "act_set_exact": 0.7988401594780717,
+        "act_set_f1": 0.9046492098633484,
+        "v4_ask_slot_acc": null,
+        "v5_ask_argmax_in_opt": 0.9819219790675547,
+        "v5_ask_set_exact": 0.857278782112274,
+        "v5_ask_set_f1": 0.9500756429652042,
+        "legal_acc": 0.9998974674459141,
+        "next_state_acc": 0.9489548167422784,
+        "goal_delta_acc": 0.9995336131654341,
+        "by_mode": {
+          "full": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9920850293984622,
+            "act_argmax_in_opt": 0.9360018091361375
+          },
+          "partial": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.874296435272045,
+            "act_argmax_in_opt": 0.9233576642335767
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.967741935483871,
+            "act_argmax_in_opt": 0.9596273291925466
+          },
+          "evidence_authorization": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9839034205231388,
+            "act_argmax_in_opt": 0.9659442724458205
+          },
+          "graph": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.7967698519515478,
+            "act_argmax_in_opt": 0.9201596806387226
+          },
+          "household": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9603469640644362,
+            "act_argmax_in_opt": 0.9722703639514731
+          },
+          "inspection_routing": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9758064516129032,
+            "act_argmax_in_opt": 0.984375
+          },
+          "planning": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9950186799501868,
+            "act_argmax_in_opt": 0.9507154213036566
+          },
+          "policy_tools": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9786856127886323,
+            "act_argmax_in_opt": 0.9849056603773585
+          },
+          "resource_scheduling": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8723404255319149,
+            "act_argmax_in_opt": 0.9133089133089133
+          },
+          "sokoban": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.7802197802197802
+          },
+          "sudoku": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9183098591549296,
+            "act_argmax_in_opt": 1.0
+          }
+        },
+        "v5_partial_unresolved_slices": {
+          "partial_zero_unresolved": {
+            "roots": 512,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.8305084745762712,
+            "act_argmax_in_opt": 1.0,
+            "v5_ask_argmax_in_opt": 1.0
+          },
+          "partial_nonzero_unresolved": {
+            "roots": 4608,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.8818782098312545,
+            "act_argmax_in_opt": 0.896551724137931,
+            "v5_ask_argmax_in_opt": 0.9801462904911181
+          }
+        }
+      },
+      "strengths": [
+        "1,079,347p: Highest curriculum DEV_IN root_all (0.9922), 1.0000 DEPTH, 1.0000 SIZE, 1.0000 R=4..8",
+        "1.0000 root_exact_grounding on BOTH BANK-v4 & BANK-v5",
+        "16.18x CUDA / 12.23x CPU encode-once speedup@83"
+      ],
+      "limitations": [
+        "Quadratic R-GCN edge memory at N>=48; Sokoban push lookahead ceiling (0.585 V4, 0.780 V5)"
+      ]
+    },
+    {
+      "arch_id": "e2_rgcn_to_tp",
+      "family": "hybrid_rgcn_to_tp_readout",
+      "params_gf": 1214640,
+      "qualification_status": "QUALIFICATION_STRONG_ALT",
+      "exploration_status": "ALT_HYBRID_SECOND_TIER",
+      "disposition": "KEEP_FOR_CONSTANT_READOUT_STUDY",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9989,
+          "clause_acc": 0.9987,
+          "cand_exact": 0.9958,
+          "root_exact_all": 0.9697
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.9973,
+          "clause_acc": 0.9961,
+          "cand_exact": 0.9912,
+          "root_exact_all": 0.9883
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "Constant 847.1 KiB TP readout state",
+        "1.0000 DEV_EXTRAP_SIZE"
+      ],
+      "limitations": [
+        "Trails E1 on DEV_IN (0.9697 vs 0.9922) and DEPTH (0.9883 vs 1.0000) due to TP readout bottleneck"
+      ]
+    },
+    {
+      "arch_id": "e3_parallel_fusion",
+      "family": "hybrid_parallel_tp_rgcn",
+      "params_gf": 1305293,
+      "qualification_status": "QUALIFICATION_STRONG_ALT",
+      "exploration_status": "ALT_HYBRID_IN_DIST_TIE",
+      "disposition": "KEEP_ABLATION_REF",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9996,
+          "clause_acc": 0.9997,
+          "cand_exact": 0.9991,
+          "root_exact_all": 0.9922
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 0.9964,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 0.9844
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 1.0,
+          "clause_acc": 0.999,
+          "cand_exact": 0.997,
+          "root_exact_all": 0.9922
+        }
+      },
+      "bank_v4_dev": null,
+      "bank_v5_dev": null,
+      "strengths": [
+        "Ties E1 DEV_IN root_all (0.9922)"
+      ],
+      "limitations": [
+        "Drifts on DEPTH R=6->8 (0.9844) and SIZE (0.9922), 2.30 MiB peak state"
+      ]
+    },
+    {
+      "arch_id": "e4_coupled_recurrent",
+      "family": "hybrid_coupled_recurrent_tp_rgcn",
+      "params_gf": 1179133,
+      "qualification_status": "DEV_CURRICULUM_AND_BANK_V5_POLICY_CO_CHAMPION",
+      "exploration_status": "ADVANCE_COUPLED_HYBRID",
+      "disposition": "ADVANCE_PARETO_MAX_V5_POLICY",
+      "gf_curriculum_dev": {
+        "DEV_IN": {
+          "fq_acc": 0.9989,
+          "clause_acc": 0.9999,
+          "cand_exact": 0.9996,
+          "root_exact_all": 0.9873
+        },
+        "DEV_EXTRAP_DEPTH": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        },
+        "DEV_EXTRAP_SIZE": {
+          "fq_acc": 1.0,
+          "clause_acc": 1.0,
+          "cand_exact": 1.0,
+          "root_exact_all": 1.0
+        }
+      },
+      "bank_v4_dev": {
+        "roots": 3584,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 1.0,
+        "cand_exact_grounding": 1.0,
+        "root_exact_grounding": 1.0,
+        "partial_unresolved_cand_f1": 1.0,
+        "partial_unresolved_root_exact": 1.0,
+        "mode_acc": 0.9405691964285714,
+        "act_vs_ask_acc": 0.9928292046936115,
+        "act_argmax_in_opt": 0.9675701839303001,
+        "act_set_exact": 0.9123910939012585,
+        "act_set_f1": 0.9605776736924277,
+        "v4_ask_slot_acc": 1.0,
+        "v5_ask_argmax_in_opt": null,
+        "v5_ask_set_exact": null,
+        "v5_ask_set_f1": null,
+        "legal_acc": 0.9997905320485966,
+        "next_state_acc": 0.902609098394401,
+        "goal_delta_acc": 1.0,
+        "by_mode": {
+          "full": {
+            "roots": 1792,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.9556878306878307
+          },
+          "partial": {
+            "roots": 1792,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9858611825192802,
+            "act_argmax_in_opt": 1.0
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.99609375,
+            "act_argmax_in_opt": 0.9804469273743017
+          },
+          "graph": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.96875
+          },
+          "household": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 1.0
+          },
+          "planning": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.98046875,
+            "act_argmax_in_opt": 0.9882352941176471
+          },
+          "policy_tools": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9785714285714285,
+            "act_argmax_in_opt": 0.9456521739130435
+          },
+          "sokoban": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.5957446808510638
+          },
+          "sudoku": {
+            "roots": 512,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9921568627450981,
+            "act_argmax_in_opt": 1.0
+          }
+        }
+      },
+      "bank_v5_dev": {
+        "roots": 10240,
+        "obs_status_acc": 1.0,
+        "cand_legality_acc": 0.9999871834307392,
+        "cand_exact_grounding": 0.9999359171536963,
+        "root_exact_grounding": 0.99951171875,
+        "partial_unresolved_cand_f1": 1.0,
+        "partial_unresolved_root_exact": 1.0,
+        "mode_acc": 0.9359375,
+        "act_vs_ask_acc": 0.9412073490813648,
+        "act_argmax_in_opt": 0.9450888002899601,
+        "act_set_exact": 0.8164189923885465,
+        "act_set_f1": 0.9129010134877695,
+        "v4_ask_slot_acc": null,
+        "v5_ask_argmax_in_opt": 0.9828734538534729,
+        "v5_ask_set_exact": 0.8658420551855376,
+        "v5_ask_set_f1": 0.9536981358989778,
+        "legal_acc": 1.0,
+        "next_state_acc": 0.9428607357393668,
+        "goal_delta_acc": 0.9995336131654341,
+        "by_mode": {
+          "full": {
+            "roots": 5120,
+            "cand_legality_acc": 0.9999743668614786,
+            "act_vs_ask_acc": 0.9968340117593849,
+            "act_argmax_in_opt": 0.9500226142017186
+          },
+          "partial": {
+            "roots": 5120,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8642901813633521,
+            "act_argmax_in_opt": 0.9251824817518248
+          }
+        },
+        "by_domain": {
+          "api_binding": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.967741935483871,
+            "act_argmax_in_opt": 0.9813664596273292
+          },
+          "evidence_authorization": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.959758551307847,
+            "act_argmax_in_opt": 0.9690402476780186
+          },
+          "graph": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 0.9998779296875,
+            "act_vs_ask_acc": 0.800807537012113,
+            "act_argmax_in_opt": 0.9201596806387226
+          },
+          "household": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9727385377942999,
+            "act_argmax_in_opt": 0.9618717504332756
+          },
+          "inspection_routing": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9758064516129032,
+            "act_argmax_in_opt": 0.984375
+          },
+          "planning": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9950186799501868,
+            "act_argmax_in_opt": 0.9761526232114467
+          },
+          "policy_tools": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9786856127886323,
+            "act_argmax_in_opt": 0.9849056603773585
+          },
+          "resource_scheduling": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.8723404255319149,
+            "act_argmax_in_opt": 0.9633699633699634
+          },
+          "sokoban": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 1.0,
+            "act_argmax_in_opt": 0.7774725274725275
+          },
+          "sudoku": {
+            "roots": 1024,
+            "obs_status_acc": 1.0,
+            "cand_legality_acc": 1.0,
+            "act_vs_ask_acc": 0.9014084507042254,
+            "act_argmax_in_opt": 1.0
+          }
+        },
+        "v5_partial_unresolved_slices": {
+          "partial_zero_unresolved": {
+            "roots": 512,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.8305084745762712,
+            "act_argmax_in_opt": 1.0,
+            "v5_ask_argmax_in_opt": 1.0
+          },
+          "partial_nonzero_unresolved": {
+            "roots": 4608,
+            "partial_unresolved_root_exact": 1.0,
+            "act_vs_ask_acc": 0.8701393983859135,
+            "act_argmax_in_opt": 0.8990147783251231,
+            "v5_ask_argmax_in_opt": 0.9811912225705329
+          }
+        }
+      },
+      "strengths": [
+        "1.0000 DEPTH & SIZE, 0.9873 DEV_IN (0.9999 clause)",
+        "Best BANK-v5 policy (0.9451 act_in_opt, 0.8164 act_set_exact, 0.8658 v5_ask_set_exact)"
+      ],
+      "limitations": [
+        "Slowest training & inference latency (85.0ms CPU / 207.9ms CUDA @ K83) and 2.30 MiB state@48"
+      ]
+    }
+  ]
+}

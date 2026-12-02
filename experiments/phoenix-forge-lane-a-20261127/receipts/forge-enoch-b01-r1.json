@@ -1,0 +1,626 @@
+{
+  "schema": "phoenix-forge-lane-a-receipt-v6",
+  "run_id": "forge-lane-a-1795845618136904600",
+  "status": "PASS",
+  "started_unix_ns": 1795845618136904600,
+  "completed_unix_ns": 1795845619259690500,
+  "corpus_root": "\\\\?\\D:\\phoenix-forge-enoch-bench-20261128",
+  "corpus_files": 1,
+  "corpus_bytes": 329220,
+  "max_file_bytes": 329220,
+  "duplicate_content_groups": 0,
+  "manifest_sha256": "87b048b98bae98679bd8c2faa17c5d0c5ed194eb559f41674c66662bbbf3c795",
+  "cache_state": "warm_after_full_preflight; cold-cache not measured",
+  "corpus_retained": false,
+  "parsed_documents_retained": false,
+  "analyzer_repeatability_probe": {
+    "analyses_per_document": 2,
+    "documents": 1,
+    "documents_with_output_variation": 1,
+    "documents_with_scalar_variation": 0,
+    "raw_variation_by_lens": {
+      "Phrases": 1
+    },
+    "selected_values_changed_by_lens": {
+      "Phrases": 1
+    },
+    "interpretation": "unscored repeatability diagnostic; output arrays are compared as returned, while selected values are compared after deterministic item ordering; no analysis result is persisted"
+  },
+  "suites": [
+    {
+      "suite": "FORGE-B00",
+      "measured_operation": "open and read every fixed corpus file, BLAKE3-hash its bytes, validate against the preflight content identity, and reduce to a digest",
+      "correctness_comparison_policy": "exact file count, byte count, per-file content fingerprints, and aggregate signature",
+      "unscored_warmup_pairs": 2,
+      "paired_trials": 15,
+      "order": "alternating by pair; candidate A first on even pairs, candidate B first on odd pairs",
+      "output_signatures_equal": true,
+      "output_signature_blake3": "920c6c8efca27450176fc5f2b898839b4626c9b5461b1bec16a568607357e0bb",
+      "candidate_a": {
+        "candidate": "owned_read_to_end",
+        "p50_elapsed_ns": 332000,
+        "p95_elapsed_ns": 431700,
+        "min_elapsed_ns": 230900,
+        "max_elapsed_ns": 431700,
+        "median_decimal_mb_per_second": 991.6265060240963,
+        "median_documents_per_second": 3012.0481927710844,
+        "median_source_whitespace_tokens_per_second": 0.0,
+        "core_derived_payload_bytes": 0
+      },
+      "candidate_b": {
+        "candidate": "read_only_mmap",
+        "p50_elapsed_ns": 355900,
+        "p95_elapsed_ns": 556600,
+        "min_elapsed_ns": 259400,
+        "max_elapsed_ns": 556600,
+        "median_decimal_mb_per_second": 925.0351222253441,
+        "median_documents_per_second": 2809.7780275358245,
+        "median_source_whitespace_tokens_per_second": 0.0,
+        "core_derived_payload_bytes": 0
+      },
+      "median_candidate_b_speedup_percent": -8.665749656121047,
+      "paired_bootstrap_95_percent_interval": [
+        -12.900792153904185,
+        11.18291654959258
+      ],
+      "bootstrap_resamples": 10000,
+      "winner": "no_supported_winner",
+      "winner_rule": "candidate B must have >=5% median paired speed advantage and paired 95% bootstrap interval excludes zero; symmetric rule applies to candidate A",
+      "raw_pairs": [
+        {
+          "pair": 0,
+          "first": "owned_read_to_end",
+          "candidate_a_elapsed_ns": 241900,
+          "candidate_b_elapsed_ns": 259400,
+          "candidate_b_speedup_percent": -6.746337702390126
+        },
+        {
+          "pair": 1,
+          "first": "read_only_mmap",
+          "candidate_a_elapsed_ns": 235100,
+          "candidate_b_elapsed_ns": 295000,
+          "candidate_b_speedup_percent": -20.305084745762713
+        },
+        {
+          "pair": 2,
+          "first": "owned_read_to_end",
+          "candidate_a_elapsed_ns": 311200,
+          "candidate_b_elapsed_ns": 277900,
+          "candidate_b_speedup_percent": 11.982727599856059
+        },
+        {
+          "pair": 3,
+          "first": "read_only_mmap",
+          "candidate_a_elapsed_ns": 230900,
+          "candidate_b_elapsed_ns": 265100,
+          "candidate_b_speedup_percent": -12.900792153904185
+        },
+        {
+          "pair": 4,
+          "first": "owned_read_to_end",
+          "candidate_a_elapsed_ns": 318600,
+          "candidate_b_elapsed_ns": 357100,
+          "candidate_b_speedup_percent": -10.781293755250632
+        },
+        {
+          "pair": 5,
+          "first": "read_only_mmap",
+          "candidate_a_elapsed_ns": 431700,
+          "candidate_b_elapsed_ns": 402500,
+          "candidate_b_speedup_percent": 7.25465838509316
+        },
+        {
+          "pair": 6,
+          "first": "owned_read_to_end",
+          "candidate_a_elapsed_ns": 333500,
+          "candidate_b_elapsed_ns": 556600,
+          "candidate_b_speedup_percent": -40.082644628099175
+        },
+        {
+          "pair": 7,
+          "first": "read_only_mmap",
+          "candidate_a_elapsed_ns": 370700,
+          "candidate_b_elapsed_ns": 407900,
+          "candidate_b_speedup_percent": -9.119882324099049
+        },
+        {
+          "pair": 8,
+          "first": "owned_read_to_end",
+          "candidate_a_elapsed_ns": 242400,
+          "candidate_b_elapsed_ns": 498300,
+          "candidate_b_speedup_percent": -51.354605659241415
+        },
+        {
+          "pair": 9,
+          "first": "read_only_mmap",
+          "candidate_a_elapsed_ns": 332000,
+          "candidate_b_elapsed_ns": 363500,
+          "candidate_b_speedup_percent": -8.665749656121047
+        },
+        {
+          "pair": 10,
+          "first": "owned_read_to_end",
+          "candidate_a_elapsed_ns": 333200,
+          "candidate_b_elapsed_ns": 370900,
+          "candidate_b_speedup_percent": -10.164464815314101
+        },
+        {
+          "pair": 11,
+          "first": "read_only_mmap",
+          "candidate_a_elapsed_ns": 321100,
+          "candidate_b_elapsed_ns": 348700,
+          "candidate_b_speedup_percent": -7.915113277889308
+        },
+        {
+          "pair": 12,
+          "first": "owned_read_to_end",
+          "candidate_a_elapsed_ns": 349300,
+          "candidate_b_elapsed_ns": 287200,
+          "candidate_b_speedup_percent": 21.622562674094702
+        },
+        {
+          "pair": 13,
+          "first": "read_only_mmap",
+          "candidate_a_elapsed_ns": 420100,
+          "candidate_b_elapsed_ns": 355900,
+          "candidate_b_speedup_percent": 18.038774936779987
+        },
+        {
+          "pair": 14,
+          "first": "owned_read_to_end",
+          "candidate_a_elapsed_ns": 395700,
+          "candidate_b_elapsed_ns": 355900,
+          "candidate_b_speedup_percent": 11.18291654959258
+        }
+      ]
+    },
+    {
+      "suite": "FORGE-B01-PLANNER",
+      "measured_operation": "read_to_end, BLAKE3 content identity, UTF-8 validation, newline census, then equivalent plain paragraph planning; compare existing planner against exact-capacity mapping/segment reservation, one document resident at a time",
+      "correctness_comparison_policy": "exact semantic digest over source identity, every mapping and segment range, reconstructed copied source bytes, and aggregate counters; borrowed-view candidates must match the existing planner before each measured pass; analytics are unscored",
+      "unscored_warmup_pairs": 2,
+      "paired_trials": 15,
+      "order": "alternating by pair; candidate A first on even pairs, candidate B first on odd pairs",
+      "output_signatures_equal": true,
+      "output_signature_blake3": "5f61e6e264320a78759deb073287d2782a1876c50a1928b144bd7da6596c86a7",
+      "candidate_a": {
+        "candidate": "existing_plain_planner",
+        "p50_elapsed_ns": 5313100,
+        "p95_elapsed_ns": 7212600,
+        "min_elapsed_ns": 4785500,
+        "max_elapsed_ns": 7212600,
+        "median_decimal_mb_per_second": 61.963825262088044,
+        "median_documents_per_second": 188.21403700287968,
+        "median_source_whitespace_tokens_per_second": 10745327.586531404,
+        "core_derived_payload_bytes": 669538
+      },
+      "candidate_b": {
+        "candidate": "preallocated_plain_planner",
+        "p50_elapsed_ns": 5560900,
+        "p95_elapsed_ns": 6598900,
+        "min_elapsed_ns": 4732600,
+        "max_elapsed_ns": 6598900,
+        "median_decimal_mb_per_second": 59.2026470535345,
+        "median_documents_per_second": 179.82700641982413,
+        "median_source_whitespace_tokens_per_second": 10266503.62351418,
+        "core_derived_payload_bytes": 669538
+      },
+      "median_candidate_b_speedup_percent": -4.268939166616659,
+      "paired_bootstrap_95_percent_interval": [
+        -8.79890794862096,
+        -1.5258929174262414
+      ],
+      "bootstrap_resamples": 10000,
+      "winner": "no_supported_winner",
+      "winner_rule": "candidate B must have >=5% median paired speed advantage and paired 95% bootstrap interval excludes zero; symmetric rule applies to candidate A",
+      "raw_pairs": [
+        {
+          "pair": 0,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5560900,
+          "candidate_b_elapsed_ns": 5425500,
+          "candidate_b_speedup_percent": 2.495622523269736
+        },
+        {
+          "pair": 1,
+          "first": "preallocated_plain_planner",
+          "candidate_a_elapsed_ns": 5161700,
+          "candidate_b_elapsed_ns": 4732600,
+          "candidate_b_speedup_percent": 9.066897688374254
+        },
+        {
+          "pair": 2,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 4785500,
+          "candidate_b_elapsed_ns": 4998900,
+          "candidate_b_speedup_percent": -4.268939166616659
+        },
+        {
+          "pair": 3,
+          "first": "preallocated_plain_planner",
+          "candidate_a_elapsed_ns": 4847500,
+          "candidate_b_elapsed_ns": 5194900,
+          "candidate_b_speedup_percent": -6.687327956264799
+        },
+        {
+          "pair": 4,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 4888100,
+          "candidate_b_elapsed_ns": 5179000,
+          "candidate_b_speedup_percent": -5.616914462251399
+        },
+        {
+          "pair": 5,
+          "first": "preallocated_plain_planner",
+          "candidate_a_elapsed_ns": 4816200,
+          "candidate_b_elapsed_ns": 5918300,
+          "candidate_b_speedup_percent": -18.621901559569476
+        },
+        {
+          "pair": 6,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5020500,
+          "candidate_b_elapsed_ns": 5007800,
+          "candidate_b_speedup_percent": 0.2536043771716123
+        },
+        {
+          "pair": 7,
+          "first": "preallocated_plain_planner",
+          "candidate_a_elapsed_ns": 4893900,
+          "candidate_b_elapsed_ns": 5560900,
+          "candidate_b_speedup_percent": -11.994461328202267
+        },
+        {
+          "pair": 8,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5834000,
+          "candidate_b_elapsed_ns": 5924400,
+          "candidate_b_speedup_percent": -1.5258929174262414
+        },
+        {
+          "pair": 9,
+          "first": "preallocated_plain_planner",
+          "candidate_a_elapsed_ns": 5545300,
+          "candidate_b_elapsed_ns": 6080300,
+          "candidate_b_speedup_percent": -8.79890794862096
+        },
+        {
+          "pair": 10,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5962500,
+          "candidate_b_elapsed_ns": 6548000,
+          "candidate_b_speedup_percent": -8.941661576053761
+        },
+        {
+          "pair": 11,
+          "first": "preallocated_plain_planner",
+          "candidate_a_elapsed_ns": 5313100,
+          "candidate_b_elapsed_ns": 5450600,
+          "candidate_b_speedup_percent": -2.5226580559938316
+        },
+        {
+          "pair": 12,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5330500,
+          "candidate_b_elapsed_ns": 5713000,
+          "candidate_b_speedup_percent": -6.695256432697361
+        },
+        {
+          "pair": 13,
+          "first": "preallocated_plain_planner",
+          "candidate_a_elapsed_ns": 7212600,
+          "candidate_b_elapsed_ns": 6598900,
+          "candidate_b_speedup_percent": 9.300034854293893
+        },
+        {
+          "pair": 14,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5502600,
+          "candidate_b_elapsed_ns": 5720900,
+          "candidate_b_speedup_percent": -3.8158331731021344
+        }
+      ]
+    },
+    {
+      "suite": "FORGE-B01-MEMCHR",
+      "measured_operation": "read_to_end, BLAKE3 content identity, UTF-8 validation, newline census, then equivalent paragraph planning; compare the existing planner against a fused memchr line scanner",
+      "correctness_comparison_policy": "exact semantic digest over source identity, every mapping and segment range, reconstructed copied source bytes, and aggregate counters; borrowed-view candidates must match the existing planner before each measured pass; analytics are unscored",
+      "unscored_warmup_pairs": 2,
+      "paired_trials": 15,
+      "order": "alternating by pair; candidate A first on even pairs, candidate B first on odd pairs",
+      "output_signatures_equal": true,
+      "output_signature_blake3": "5f61e6e264320a78759deb073287d2782a1876c50a1928b144bd7da6596c86a7",
+      "candidate_a": {
+        "candidate": "existing_plain_planner",
+        "p50_elapsed_ns": 6930400,
+        "p95_elapsed_ns": 8519700,
+        "min_elapsed_ns": 5537700,
+        "max_elapsed_ns": 8519700,
+        "median_decimal_mb_per_second": 47.50375158720997,
+        "median_documents_per_second": 144.29181576820963,
+        "median_source_whitespace_tokens_per_second": 8237764.054022856,
+        "core_derived_payload_bytes": 669538
+      },
+      "candidate_b": {
+        "candidate": "memchr_plain_planner",
+        "p50_elapsed_ns": 6665900,
+        "p95_elapsed_ns": 8536300,
+        "min_elapsed_ns": 5489900,
+        "max_elapsed_ns": 8536300,
+        "median_decimal_mb_per_second": 49.38867969816529,
+        "median_documents_per_second": 150.01725198397816,
+        "median_source_whitespace_tokens_per_second": 8564634.933017297,
+        "core_derived_payload_bytes": 669538
+      },
+      "median_candidate_b_speedup_percent": 0.8706898122005757,
+      "paired_bootstrap_95_percent_interval": [
+        -1.2766563310763757,
+        5.976144861257038
+      ],
+      "bootstrap_resamples": 10000,
+      "winner": "no_supported_winner",
+      "winner_rule": "candidate B must have >=5% median paired speed advantage and paired 95% bootstrap interval excludes zero; symmetric rule applies to candidate A",
+      "raw_pairs": [
+        {
+          "pair": 0,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 6240500,
+          "candidate_b_elapsed_ns": 6321200,
+          "candidate_b_speedup_percent": -1.2766563310763757
+        },
+        {
+          "pair": 1,
+          "first": "memchr_plain_planner",
+          "candidate_a_elapsed_ns": 6603800,
+          "candidate_b_elapsed_ns": 7958100,
+          "candidate_b_speedup_percent": -17.017881152536408
+        },
+        {
+          "pair": 2,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 6120000,
+          "candidate_b_elapsed_ns": 5574300,
+          "candidate_b_speedup_percent": 9.789569990850877
+        },
+        {
+          "pair": 3,
+          "first": "memchr_plain_planner",
+          "candidate_a_elapsed_ns": 6930600,
+          "candidate_b_elapsed_ns": 6688200,
+          "candidate_b_speedup_percent": 3.6242935318919978
+        },
+        {
+          "pair": 4,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 6930400,
+          "candidate_b_elapsed_ns": 7602200,
+          "candidate_b_speedup_percent": -8.836915629686148
+        },
+        {
+          "pair": 5,
+          "first": "memchr_plain_planner",
+          "candidate_a_elapsed_ns": 6775700,
+          "candidate_b_elapsed_ns": 6403900,
+          "candidate_b_speedup_percent": 5.805837068036657
+        },
+        {
+          "pair": 6,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 8519700,
+          "candidate_b_elapsed_ns": 6665900,
+          "candidate_b_speedup_percent": 27.810198172789867
+        },
+        {
+          "pair": 7,
+          "first": "memchr_plain_planner",
+          "candidate_a_elapsed_ns": 7197800,
+          "candidate_b_elapsed_ns": 7162700,
+          "candidate_b_speedup_percent": 0.49003867256760536
+        },
+        {
+          "pair": 8,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 6965300,
+          "candidate_b_elapsed_ns": 7216900,
+          "candidate_b_speedup_percent": -3.4862614141806025
+        },
+        {
+          "pair": 9,
+          "first": "memchr_plain_planner",
+          "candidate_a_elapsed_ns": 7047900,
+          "candidate_b_elapsed_ns": 6690500,
+          "candidate_b_speedup_percent": 5.341902697855172
+        },
+        {
+          "pair": 10,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 6859200,
+          "candidate_b_elapsed_ns": 6472400,
+          "candidate_b_speedup_percent": 5.976144861257038
+        },
+        {
+          "pair": 11,
+          "first": "memchr_plain_planner",
+          "candidate_a_elapsed_ns": 6937800,
+          "candidate_b_elapsed_ns": 5992500,
+          "candidate_b_speedup_percent": 15.77471839799749
+        },
+        {
+          "pair": 12,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5537700,
+          "candidate_b_elapsed_ns": 5489900,
+          "candidate_b_speedup_percent": 0.8706898122005757
+        },
+        {
+          "pair": 13,
+          "first": "memchr_plain_planner",
+          "candidate_a_elapsed_ns": 5709500,
+          "candidate_b_elapsed_ns": 5765300,
+          "candidate_b_speedup_percent": -0.9678594348949798
+        },
+        {
+          "pair": 14,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 7945600,
+          "candidate_b_elapsed_ns": 8536300,
+          "candidate_b_speedup_percent": -6.919859892459257
+        }
+      ]
+    },
+    {
+      "suite": "FORGE-B01-SOURCE-VIEW",
+      "measured_operation": "read_to_end, BLAKE3 content identity, UTF-8 validation, then build exact source mappings and paragraph ranges without materializing a second spoken-text buffer; compare against the existing validated planner",
+      "correctness_comparison_policy": "exact semantic digest over source identity, every mapping and segment range, reconstructed copied source bytes, and aggregate counters; borrowed-view candidates must match the existing planner before each measured pass; analytics are unscored",
+      "unscored_warmup_pairs": 2,
+      "paired_trials": 15,
+      "order": "alternating by pair; candidate A first on even pairs, candidate B first on odd pairs",
+      "output_signatures_equal": true,
+      "output_signature_blake3": "5f61e6e264320a78759deb073287d2782a1876c50a1928b144bd7da6596c86a7",
+      "candidate_a": {
+        "candidate": "existing_plain_planner",
+        "p50_elapsed_ns": 5859100,
+        "p95_elapsed_ns": 7628600,
+        "min_elapsed_ns": 4990500,
+        "max_elapsed_ns": 7628600,
+        "median_decimal_mb_per_second": 56.18951716133877,
+        "median_documents_per_second": 170.6746769981738,
+        "median_source_whitespace_tokens_per_second": 9743987.98450274,
+        "core_derived_payload_bytes": 669538
+      },
+      "candidate_b": {
+        "candidate": "borrowed_source_views",
+        "p50_elapsed_ns": 4124300,
+        "p95_elapsed_ns": 4972000,
+        "min_elapsed_ns": 3537100,
+        "max_elapsed_ns": 4972000,
+        "median_decimal_mb_per_second": 79.82445505904032,
+        "median_documents_per_second": 242.4653880658536,
+        "median_source_whitespace_tokens_per_second": 13842591.470067648,
+        "core_derived_payload_bytes": 589824
+      },
+      "median_candidate_b_speedup_percent": 40.51653493351661,
+      "paired_bootstrap_95_percent_interval": [
+        28.702033864342248,
+        65.24639878695982
+      ],
+      "bootstrap_resamples": 10000,
+      "winner": "borrowed_source_views",
+      "winner_rule": "candidate B must have >=5% median paired speed advantage and paired 95% bootstrap interval excludes zero; symmetric rule applies to candidate A",
+      "raw_pairs": [
+        {
+          "pair": 0,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 6687800,
+          "candidate_b_elapsed_ns": 4972000,
+          "candidate_b_speedup_percent": 34.509251810136774
+        },
+        {
+          "pair": 1,
+          "first": "borrowed_source_views",
+          "candidate_a_elapsed_ns": 6403700,
+          "candidate_b_elapsed_ns": 3971900,
+          "candidate_b_speedup_percent": 61.225106372265174
+        },
+        {
+          "pair": 2,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5859100,
+          "candidate_b_elapsed_ns": 4044400,
+          "candidate_b_speedup_percent": 44.86944911482544
+        },
+        {
+          "pair": 3,
+          "first": "borrowed_source_views",
+          "candidate_a_elapsed_ns": 7628500,
+          "candidate_b_elapsed_ns": 3838500,
+          "candidate_b_speedup_percent": 98.73648560635664
+        },
+        {
+          "pair": 4,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 7176000,
+          "candidate_b_elapsed_ns": 3537100,
+          "candidate_b_speedup_percent": 102.87806395069406
+        },
+        {
+          "pair": 5,
+          "first": "borrowed_source_views",
+          "candidate_a_elapsed_ns": 7628600,
+          "candidate_b_elapsed_ns": 4616500,
+          "candidate_b_speedup_percent": 65.24639878695982
+        },
+        {
+          "pair": 6,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 6538900,
+          "candidate_b_elapsed_ns": 4522100,
+          "candidate_b_speedup_percent": 44.59874836912054
+        },
+        {
+          "pair": 7,
+          "first": "borrowed_source_views",
+          "candidate_a_elapsed_ns": 5553300,
+          "candidate_b_elapsed_ns": 4124300,
+          "candidate_b_speedup_percent": 34.64830395461047
+        },
+        {
+          "pair": 8,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5815700,
+          "candidate_b_elapsed_ns": 4685300,
+          "candidate_b_speedup_percent": 24.126523381640453
+        },
+        {
+          "pair": 9,
+          "first": "borrowed_source_views",
+          "candidate_a_elapsed_ns": 5232800,
+          "candidate_b_elapsed_ns": 4394900,
+          "candidate_b_speedup_percent": 19.065280211153834
+        },
+        {
+          "pair": 10,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 6081200,
+          "candidate_b_elapsed_ns": 3637200,
+          "candidate_b_speedup_percent": 67.19454525459145
+        },
+        {
+          "pair": 11,
+          "first": "borrowed_source_views",
+          "candidate_a_elapsed_ns": 5138300,
+          "candidate_b_elapsed_ns": 3992400,
+          "candidate_b_speedup_percent": 28.702033864342248
+        },
+        {
+          "pair": 12,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5388000,
+          "candidate_b_elapsed_ns": 4520900,
+          "candidate_b_speedup_percent": 19.179809330000673
+        },
+        {
+          "pair": 13,
+          "first": "borrowed_source_views",
+          "candidate_a_elapsed_ns": 4990500,
+          "candidate_b_elapsed_ns": 4210200,
+          "candidate_b_speedup_percent": 18.5335613510047
+        },
+        {
+          "pair": 14,
+          "first": "existing_plain_planner",
+          "candidate_a_elapsed_ns": 5315600,
+          "candidate_b_elapsed_ns": 3782900,
+          "candidate_b_speedup_percent": 40.51653493351661
+        }
+      ]
+    }
+  ],
+  "explicitly_unmeasured": [
+    "durable write throughput (excluded to avoid retaining corpus data)",
+    "cold-cache performance",
+    "CPU occupancy, physical disk traffic, allocator counts/headers, temporary allocation peaks, and peak RSS",
+    "dynamic NER, dynamic chunking, concurrency, indexing, graph build, and publication",
+    "semantic quality and downstream retrieval quality"
+  ]
+}

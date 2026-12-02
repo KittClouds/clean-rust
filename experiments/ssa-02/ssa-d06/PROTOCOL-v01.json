@@ -1,0 +1,65 @@
+{
+  "identity": "SSA-D06-SUPERVISION-SUPPORT-v01",
+  "status": "FROZEN_DEVELOPMENT_DIAGNOSTIC",
+  "question": "Does increasing the number and diversity of independent TRUSTS teaching examples improve voice-invariant ordered-role binding for the same frozen LFM representation and joint-pair readout?",
+  "scope": "Bounded synthetic development experiment. Two matched curricula, two seeds, nested support levels 8/32/64, fixed 64-update maximum per fit. No backbone update, qualification, protected evaluation, or operational authority.",
+  "predecessor": {
+    "identity": "SSA-D05-BINDING-LESSON-v01",
+    "final_receipt_sha256": "ea69ddbb80675bfac66478d61ea4642b3474ef56ad64c3ed76366df858b0a155",
+    "results_sha256": "8a4ceea502453e119ac2ae97e7eb65a0d5fd36a24e779315981970ff6ef02fa6",
+    "encoder_revision": "0b649ad0c684378b03d4d8304f7577a662ab89bc",
+    "encoder_weights_sha256": "e2365f4805d311697d46c9aa326e50862466dab0b62c94b67c22b61aa779e45d"
+  },
+  "support_ladder": [
+    {"source_examples": 8, "new_examples": 0, "construction_families": 1, "source_family_count": 6, "description": "The eight strict-positive D05/D02 TRAIN_FIT source examples, unchanged as the nested low-support anchor."},
+    {"source_examples": 32, "new_examples": 24, "construction_families": 7, "source_family_count": 12, "description": "The same eight plus six locally stipulated frame families with four fresh entity-pair source examples each."},
+    {"source_examples": 64, "new_examples": 32, "construction_families": 15, "source_family_count": 20, "description": "The nested 32 plus eight further locally stipulated frame families with four fresh entity-pair source examples each."}
+  ],
+  "training": {
+    "source_rows": "Only sealed D05 training examples derived from D02 TRAIN_FIT for the first eight; all additions are locally authored synthetic TRUSTS teaching examples. No D02 TRAIN_VAL or D05 evaluation rows enter fitting.",
+    "support_unit": "One positive assertion family paired with one fresh entity pair. Each source example produces four role/voice presentations in the lesson; support counts are unique source examples, not presentation rows.",
+    "control": "Four matched presentations per source example: active original and reversed assertions, each repeated once. Both directions are balanced; no passive teaching input.",
+    "binding_lesson": "Four matched presentations per source example: active original, active reversed, passive original, passive reversed.",
+    "matching": "At each support level and seed, both arms have exactly four presentations per source example, identical source examples, pair feature ABI, 641 parameters, initialization, optimizer, full-batch update count, and checkpoint schedule. Only passive-form exposure differs.",
+    "seeds": [101, 211],
+    "projection": {"dimension": 128, "context_seed": 140245, "entity_seed": 140261, "feature_width": 640},
+    "optimizer": {"name": "Adam", "learning_rate": 0.02, "weight_decay": 0.0001, "full_batch_updates": 64, "checkpoint_every": 4, "device": "cpu"},
+    "checkpoint_selection": "At every 4 updates choose the earliest checkpoint attaining the maximum exact ordered-pair accuracy on the fixed 18-row, three-family D02 TRAIN_VAL TRUSTS feature cache already used in D05. All selection targets use gold-role-first ordered pairs. The two D06 final audit strata are never used for checkpoint or procedure selection.",
+    "support_interpretation": "Support count and construction-family diversity increase together by design. This is a nested teaching-support package test, not a factorial decomposition of row quantity versus lexical diversity. Report both source-example counts and family counts."
+  },
+  "synthetic_frame_families": {
+    "support_32": ["relies_on", "depends_on", "has_faith_in", "vouches_for", "counts_on", "regards_dependable"],
+    "support_64": ["entrusts_task", "benefit_of_doubt", "takes_at_word", "leans_for_support", "believes_in", "banks_on", "puts_trust_in", "looks_to"],
+    "semantics": "Frame-to-TRUSTS mappings and active/passive equivalences are prospective local stipulations for this synthetic diagnostic, not independently adjudicated natural-language facts."
+  },
+  "final_audit": {
+    "construction_held_out": {
+      "active": "The person whom {agent} trusts is {recipient}.",
+      "passive": "{recipient} is the person trusted by {agent}.",
+      "squares": 8,
+      "role": "Known trust lexical family, unseen relative-clause/copular construction pair."
+    },
+    "lexical_family_held_out": {
+      "active": "{agent} places confidence in {recipient}.",
+      "passive": "Confidence is placed in {recipient} by {agent}.",
+      "squares": 8,
+      "role": "Confidence lexical family absent from D06 training; same local stipulation as the D04 development frame."
+    },
+    "fresh_name_pairs": [
+      ["Ravendor", "Silexen"], ["Tirvane", "Ulmorin"], ["Vaskera", "Wendrel"], ["Xandori", "Yevran"],
+      ["Zorveth", "Aldessa"], ["Brinovar", "Cethali"], ["Dervosk", "Elnira"], ["Falmorin", "Greska"],
+      ["Havrel", "Ithovan"], ["Jaskeri", "Kelmora"], ["Lenvik", "Mordessa"], ["Nerovan", "Oskira"],
+      ["Peldrin", "Quenava"], ["Rethali", "Sovren"], ["Talmora", "Uverik"], ["Veldessa", "Worvan"]
+    ],
+    "cells_per_square": 4,
+    "total_rows": 64,
+    "primary_endpoint": "Complete four-cell square: exact ordered TRUSTS arguments for active/passive × forward/reversed roles.",
+    "secondary_endpoints": ["typed-row exactness", "active/passive same-role equivalence", "role-reversal pair exactness", "active and passive row accuracy", "stratum-specific results"]
+  },
+  "prohibitions": [
+    "No R3, LoRA, backbone updates, architecture search, TP/R-GCN, added thresholds, or audit-directed repair.",
+    "No use of D04/D05 evaluation rows or labels for fitting or selection; D05 TRAIN_FIT-derived source examples only for the low-support anchor.",
+    "No qualification or protected evaluation inputs, references, predictions, or evaluators.",
+    "No claim that synthetic stipulations establish natural-language semantic equivalence or independent transfer qualification."
+  ]
+}

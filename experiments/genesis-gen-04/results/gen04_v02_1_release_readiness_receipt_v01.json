@@ -1,0 +1,109 @@
+{
+  "schema": "genesis_gen.gen04_v02_1_release_readiness_receipt/v1",
+  "protocol_id": "GEN-04-V02.1-PROSPECTIVE-QUALIFICATION-LOCK",
+  "release_readiness_status": "GEN_04_V02_1_STATISTICAL_CONTRACT_REVIEW_REQUIRED",
+  "concurrent_blockers": [
+    "H2_PERMUTATION_TEST_EXCHANGEABILITY_DEFECT: Registered 10,000-draw paired sign-flip permutation tests sharp paired exchangeability (A_i, B_i) =d (B_i, A_i), not composite H0: Delta_CVaR <= 0; empirical alpha=0.05 Type-I error reaches 0.1800-0.2750 on smooth continuous equal-CVaR distributions and 0.2375-0.3440 (persisting at 0.2840-0.3320 for n=600) on discrete/zero-inflated equal-CVaR distributions.",
+    "STAGE3_SCIENTIST1_CUSTODY_STILL_PRIVATE: Scientist 2 disclosed note_90ca95f5aee94739 rev=2 (rev1 SHA-256 verified against 26ec002d... under Kammi Notebook serialization), whereas Scientist 1 note_c16d138b0154449d remains author_private (-32003 caller 'antigravity' lacks access), preventing final GEN-05 custody closure without bypassing access control."
+  ],
+  "authority_flags": {
+    "prospective_consumed": false,
+    "explicit_owner_go": false,
+    "production_promotion_authorized": false,
+    "canonical_qps_v201_commit": "4daf48d04c9930255f2df05139f97343cc0c0f04",
+    "canonical_qps_clean": true,
+    "executable_modified": false
+  },
+  "section1_forecast_custody_audit": {
+    "notebook_digest_contract": "sha256_hex(\"{domain}|{note_id}|{rev}|{title}|{body}\") verified in program-infrastructure/kammi-link-v01/crates/kammi-notebook-store/src/store.rs:2997-2999",
+    "scientist_2": {
+      "author_id": "scientist_2_gemini",
+      "note_id": "note_90ca95f5aee94739",
+      "access_tier": "domain_shared",
+      "disclosure_revision": 2,
+      "committed_rev1_sha256": "26ec002dff6942fd9b05520bd63b7d7e0e509af7cfbef893d5d73a3667add288",
+      "computed_rev1_sha256": "26ec002dff6942fd9b05520bd63b7d7e0e509af7cfbef893d5d73a3667add288",
+      "rev1_digest_match": true,
+      "recorded_rev2_sha256": "937e7764aeb0057a2910b454cb0053f03ba5c33287d03b8a47c09c3137a66678",
+      "computed_rev2_sha256": "937e7764aeb0057a2910b454cb0053f03ba5c33287d03b8a47c09c3137a66678",
+      "rev2_digest_match": true,
+      "raw_utf8_body_sha256": "5aed7e4c47ed29b3904df7411f95e0c646b04bad9e72bf9a6b6a85e1f02db9f5",
+      "body_bytes_utf8": 10614
+    },
+    "scientist_1": {
+      "author_id": "scientist_1_chatgpt",
+      "note_id": "note_c16d138b0154449d",
+      "access_tier": "author_private",
+      "committed_rev1_sha256": "6a882eff848a5e081cd1fe0d83288478e09dad577b0a787fafbceef03cb81ba6",
+      "read_check_result": "ACCESS_DENIED (-32003: caller 'antigravity' lacks access to private record 'note_c16d138b0154449d')",
+      "exact_body_verified": false
+    },
+    "manifest_status": "LEFT_INCOMPLETE_AWAITING_SCIENTIST_1_AUTHORIZED_DISCLOSURE"
+  },
+  "section2_h2_statistical_contract_audit": {
+    "verdict": "STATISTICAL_CONTRACT_REVIEW_REQUIRED",
+    "registered_test": "stats_lock.rs::compute_paired_cluster_hypothesis (10,000 paired sign-flip permutations dynamically recomputing fractional CVaR_0.20)",
+    "declared_null": "H0: Delta_CVaR <= 0",
+    "actual_supported_null": "Sharp paired-exchangeability null (A_i, B_i) =d (B_i, A_i) ONLY; swapping pools F_A and F_B into M = 0.5*F_A + 0.5*F_B and distorts CVaR_0.20 quantile-crossover variance",
+    "stage2_null_calibration_gap": "validate_dev_null_calibration synthesized strictly symmetric exchangeable pairs (uu +/- 0.5*sign*du), hiding non-exchangeable Type-I inflation.",
+    "synthetic_mathematical_fixtures_no_prospective_data": [
+      { "fixture": "S0_EXCHANGEABLE_BASELINE", "n": 120, "perm_type_i_alpha_0p05": 0.025 },
+      { "fixture": "CONT_NORM_EQUAL_CVAR (A tight, B wide; equal CVaR=0.43)", "n": 120, "perm_type_i_alpha_0p05": 0.180, "boot05_gt_0": 0.110 },
+      { "fixture": "CONT_COUPLED_POS_DEP_EQUAL_CVAR (shared world difficulty)", "n": 120, "perm_type_i_alpha_0p05": 0.275, "boot05_gt_0": 0.115 },
+      { "fixture": "S2_ASYM_TAIL_VOLATILE_A_VS_CONST_B (equal CVaR=0.20)", "n": 120, "perm_type_i_alpha_0p05": 0.260, "boot_lb95_gt_0": 0.024 },
+      { "fixture": "S2_ASYM_TAIL_VOLATILE_A_VS_CONST_B (asymptotic n=600)", "n": 600, "perm_type_i_alpha_0p05": 0.284, "boot_lb95_gt_0": 0.008 },
+      { "fixture": "S3_ASYM_TAIL_CONST_A_VS_VOLATILE_B (equal CVaR=0.20)", "n": 120, "perm_type_i_alpha_0p05": 0.344, "boot_lb95_gt_0": 0.028 },
+      { "fixture": "S3_ASYM_TAIL_CONST_A_VS_VOLATILE_B (asymptotic n=600)", "n": 600, "perm_type_i_alpha_0p05": 0.332, "boot_lb95_gt_0": 0.028 },
+      { "fixture": "S5_ZERO_INFLATED_UNEQUAL_P0_EQUAL_CVAR (CVaR=0.05)", "n": 120, "perm_type_i_alpha_0p05": 0.2375 },
+      { "fixture": "S6_NEG_DEP_PAIR_EQUAL_CVAR (CVaR=0.18)", "n": 120, "perm_type_i_alpha_0p05": 0.095 }
+    ],
+    "ci_tost_compatibility_note": "holm_adjusted_p_sup (exchangeable sign-flip) and ci95_holm_adjusted (unstudentized paired bootstrap) are not test-inverted from a unified null model; even unstudentized percentile boot05>0 reaches 0.110-0.115 under continuous unequal-variance CVaR."
+  },
+  "section3_information_boundary_audit": {
+    "status": "PASS",
+    "synthetic_perturbation_probe": "INFO_BOUNDARY_SYNTHETIC_PERTURBATION_ALL_6_ARMS_PASS",
+    "novelty_definitions_verified": ["N1_InstanceNovelty", "N2_CompositionalNovelty", "N3_MechanismBoundaryNovelty"],
+    "report_ref": "GEN_04_INFORMATION_BOUNDARY_AND_TRACK2_AUDIT_V01.md"
+  },
+  "section4_track2_readiness": {
+    "status": "PASS_WITH_DOCUMENTED_POOLING_LIMITATION",
+    "slot_count": 60,
+    "families": 6,
+    "kappa_target": 0.70,
+    "span_iou_target": 0.75,
+    "pooling_depth_contract": "primary_depth=24, pool_limit=min(256, max(64, 16*top_k)), plus independent dense retriever (pool discovery only) + source discovery"
+  },
+  "section5_supplementary_annex": {
+    "status": "REGISTERED",
+    "annex_ref": "GEN_04_SUPPLEMENTARY_REPORTING_ANNEX_V01.md",
+    "h2_claim_ceiling_preserved": true
+  },
+  "section6_full_execution_identity_reconciliation": {
+    "all_4_prompt_hashes_match": true,
+    "v02_1_protocol_rev2": {
+      "path": "GEN_04_V02_1_PROTOCOL_LOCK.json",
+      "bytes": 6380,
+      "sha256": "7740049de61a0cd9e7ed905009e835b1ee993a281fe64247b140bdfe581ae851"
+    },
+    "compiled_executable": {
+      "path": "target/release/gen_04_qual.exe",
+      "bytes": 1116672,
+      "sha256": "5db90b5be671face27145552655057bb74a9fffdcae634f4fc6f72d1d1e263f9"
+    },
+    "stage2_preflight_rev2": {
+      "path": "results/gen04_stage2_dev_preflight_receipt_v01.json",
+      "bytes": 30698,
+      "sha256": "e107d3bf2565b303587fb7f1f301c4c73555e44fe13378f10a8b4d5c5d86778f"
+    },
+    "gen05_computational_predictors": {
+      "path": "GEN_05_COMPUTATIONAL_PREDICTORS_LOCK_V01.json",
+      "bytes": 2171,
+      "sha256": "d85590ad6c7ab4631022f92443b060dfacf15ad474b759dfc3b42a051b4194d6"
+    },
+    "stage4_receipt_staged": {
+      "path": "GEN_04_STAGE4_OWNER_GO_RECEIPT.json",
+      "bytes": 2090,
+      "sha256": "e6d90d9a91b9feab06befec082bfecd12215eb948e3e7237746aa2ddb1fe69d2"
+    }
+  }
+}

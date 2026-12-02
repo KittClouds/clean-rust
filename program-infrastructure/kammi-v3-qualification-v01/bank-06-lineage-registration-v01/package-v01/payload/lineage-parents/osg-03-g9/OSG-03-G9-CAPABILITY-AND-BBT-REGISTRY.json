@@ -1,0 +1,88 @@
+{
+  "schema": "bonsai05.osg03.g9.capability_and_bbt_registry.v1",
+  "experiment_id": "BONSAI-05 · OSG-03-G9",
+  "bound_closeout_manifest": "OSG-03-G9-CLOSEOUT-MANIFEST.json",
+  "bound_closeout_sha256": "f275492d5951f8dc6be5e55db8e82eee4457949378751a74d2c2b4ee3355c6ca",
+  "date": "2026-11-25",
+  "capabilities": [
+    {
+      "capability_id": "CAP-G9-01",
+      "title": "Explicit coverage obligations reduce false closure within the tested composition",
+      "bounded_disposition": "SUPPORTED_BOUNDED_COMPARATIVE_REDUCTION_WITH_ABSOLUTE_GATE_FAIL",
+      "evidence_summary": "F_PRG_ColdStart halved identifiable family false closures vs standalone Frizz (5/33 = 15.15%, CI [6.65%, 30.92%] vs 11/33 = 33.33%, CI [19.75%, 50.39%]; exact one-sided McNemar p = 0.015625, n10 = 6, n01 = 0); Arm D (frozen obs + obligations) reached 3/33 (9.09%). Did NOT clear G9-E <= 2/33 absolute threshold.",
+      "promotion_ceiling": "Composed diagnostic capability only; no standalone or production promotion."
+    },
+    {
+      "capability_id": "CAP-G9-02",
+      "title": "Secondary evidence acquisition improves completion within the tested composition",
+      "bounded_disposition": "SUPPORTED_ON_TESTED_INSTRUMENT_WITH_CONTAINMENT_CAVEAT",
+      "evidence_summary": "Identifiable positive completion rose from 9/33 (27.27%, Arm D / Ab3 without targeted acquisition) and 18/33 (54.55%, Arm A) to 25/33 (75.76%, Arms E and F_PRG_ColdStart), including 2/3 matched tight-budget recovery in Stratum H (g9_22, g9_23 vs 0/3 A/C/D). Critically bounded by ND-G9-03: acquisition without semantic conflict binding increased false closures in Stratum C (5/33 vs D's 3/33).",
+      "promotion_ceiling": "Requires pairing with defeater-aware verification before closure."
+    },
+    {
+      "capability_id": "CAP-G9-03",
+      "title": "Partial temporal opposition capability, with failed fresh conflict and supersession qualification",
+      "bounded_disposition": "PARTIAL_CAPABILITY_FRESH_QUALIFICATION_FAIL",
+      "evidence_summary": "TempLifecycleOp_v01.1_G9_Frozen preserved 0/15 false contradictions across non-conflict strata (A, D, E, F, G) and caught g9_06 (Stage 2) + g9_12 (Cut 4 supersession), but FAILED G9-C on Stratum B (1/3 < 2/3; missed tail ## Next on g9_04, g9_05), Stratum D strict supersession (1/3 < 2/3; missed 'discontinued' and 'P23 superseded'), and Stratum C semantic binding (0/3).",
+      "promotion_ceiling": "Unqualified for fresh conflict/supersession certification."
+    },
+    {
+      "capability_id": "CAP-G9-04",
+      "title": "Complete flat semantic parity across 72 slices",
+      "bounded_disposition": "VERIFIED_PARITY_CONTROL_72_OF_72",
+      "evidence_summary": "D_OSG_FrozenObs_Obligations and D_Flat_SemanticParity produced byte-identical dispositions, conflict flags, and unresolved slot sets on 72/72 slices (3/33 FC, 9/33 comp, cost 73,211.00), isolating semantic containment gains from graph vs flat storage.",
+      "promotion_ceiling": "Structural control only."
+    },
+    {
+      "capability_id": "CAP-G9-05",
+      "title": "Selective acquisition resource advantage over the registered Verify-All reference",
+      "bounded_disposition": "SUPPORTED_VS_VERIFY_ALL_85_53_PCT__FAILS_5_PCT_MARGIN_VS_ARM_E",
+      "evidence_summary": "F_PRG_ColdStart (114,618.69 tok-equiv) achieved 85.53% expenditure reduction vs G_VerifyAll_Reference (792,066.90) with 0 excess false closures and identical completion (25/33), while achieving only 4.19% direct reduction vs Arm E (119,634.69) due to unindexed full-source scan costs (581,239 * 0.05 = 29,061.95 tok-equiv).",
+      "promotion_ceiling": "Conditional on AMD-03 pricing model; misses >= 5.0% Arm E gate."
+    },
+    {
+      "capability_id": "CAP-G9-06",
+      "title": "Valid reported reliability-memory instrumentation without demonstrated incremental operational benefit",
+      "bounded_disposition": "G9_G1_VALID_INSTRUMENT__G9_G2_NOT_DEMONSTRATED",
+      "evidence_summary": "7/7 nonzero partial-ID bounds initialized without q01-q10 point estimates and 100% pre-outcome commitment across 72 steps (caveated by slice-level rather than family-level chronological steps, AUDIT-05). F_PRG_OnlineEvidenceChronological yielded zero safety/completion gain and +8.0 tok-equiv/family higher cost vs Ab4_StaticMatchedPolicy_NoPRG (bootstrap 95% CI cost diff [+8.0, +8.0], net utility [-0.08, -0.08]).",
+      "promotion_ceiling": "RELIABILITY_MEMORY_BENEFIT_NOT_DEMONSTRATED."
+    }
+  ],
+  "blackbox_theory_propositions": [
+    {
+      "proposition_id": "BBT-G9-01",
+      "statement": "Positive evidence satisfaction does not establish defeater exhaustion.",
+      "classification": "EMPIRICAL_FINDING_RESEARCH_PROPOSITION",
+      "universal_theorem": false,
+      "exact_evidence_lineage": "G9 Stratum B (g9_04 Northstar Phase 12, g9_05 Phoenix Cut 8): menu_v07 satisfied positive public clause keywords within leading sections, causing pub_clause_* = satisfied and suppressing tail inspection of ## Next contradictions (1/3 reachable conflict recovery)."
+    },
+    {
+      "proposition_id": "BBT-G9-02",
+      "statement": "Evidence acquisition does not establish justified operational closure.",
+      "classification": "EMPIRICAL_FINDING_RESEARCH_PROPOSITION",
+      "universal_theorem": false,
+      "exact_evidence_lineage": "G9 Stratum C (g9_07 GOAL_mutate/LOG_mutate, g9_08 GOAL_persist/LOG_persist) & Stratum K (g9_31): acquiring keyword-matched secondary spans resolved syntactic coverage gaps, flipping Arm D's safe Unresolved state into erroneous Supported closures (Arm D 3/33 FC vs E/F/G 5/33 FC)."
+    },
+    {
+      "proposition_id": "BBT-G9-03",
+      "statement": "Judgment quality need not improve monotonically with evidence acquisition.",
+      "classification": "EMPIRICAL_FINDING_RESEARCH_PROPOSITION",
+      "universal_theorem": false,
+      "exact_evidence_lineage": "Direct non-monotonicity observed across matched G9 execution arms: adding TargetedPublicSpanRead moved false closures UP from 3/33 (Arm D & Ab3, no secondary acquisition) to 5/33 (Arms E, F_PRG_ColdStart, G_VerifyAll) because unverified semantic conflicts existed inside newly resolved spans."
+    },
+    {
+      "proposition_id": "BBT-G9-04",
+      "statement": "Full visibility does not establish semantic interpretation.",
+      "classification": "EMPIRICAL_FINDING_RESEARCH_PROPOSITION",
+      "universal_theorem": false,
+      "exact_evidence_lineage": "G_VerifyAll_Reference inspected 100% of raw bytes (733,778 tokens across 72 slices) and still matched F_PRG_ColdStart's 5/33 false closures and 25/33 completions — failing identically on g9_04, g9_05 (tail sections not passed through opposition pipeline), g9_07, g9_08 (cross-harness semantic identity), g9_10 ('discontinued'), and g9_31."
+    },
+    {
+      "proposition_id": "BBT-G9-05",
+      "statement": "Adaptive memory does not establish improved action selection.",
+      "classification": "EMPIRICAL_FINDING_RESEARCH_PROPOSITION",
+      "universal_theorem": false,
+      "exact_evidence_lineage": "F_PRG_OnlineEvidenceChronological vs Ab4_StaticMatchedPolicy_NoPRG across 72 chronological steps: online PRG maintained calibrated conservative bounds (budget_induced_omission_rate [0.7361, 0.8861]), kept thresholds above relaxation, paid PRG maintenance (+144 tok-equiv net), and selected the identical action sequence as static Ab4 (utility diff CI [-0.08, -0.08])."
+    }
+  ]
+}

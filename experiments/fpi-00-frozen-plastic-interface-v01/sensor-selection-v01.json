@@ -1,0 +1,47 @@
+{
+  "contract_id": "FPI00_SENSOR_SELECTION_V01",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "frozen_backbone": {
+    "model_id": "LiquidAI/LFM2.5-1.2B-Base",
+    "model_revision": "7453bca97ca1e67754c4035a4b4c584e1c9dd725",
+    "delta_theta": 0,
+    "layer": "final hidden layer",
+    "hidden_dim": 2048,
+    "batch_size": 1,
+    "padding": false,
+    "dtype": "float32 little-endian",
+    "input_utf8_formation": "Observation: <observation or [none]>\nQuery: <query>\nCandidates: safe | risky | idle"
+  },
+  "historical_motivation": {
+    "source": "FAS-S05-S11-OBSERVER-GEOMETRY-SYNTHESIS-V01.md (S05 & S08)",
+    "fas00_context_ba": {"M_mean_full": 0.5654, "F_final_position": 0.6722},
+    "fas00_entity_ba": {"M_mean_full": 0.8119, "F_final_position": 0.6676},
+    "s08_plane_overlap": "79.6 deg & 86.8 deg principal angles (~1.78% overlap) on S01",
+    "conclusion": "Neither M nor F alone dominates both context and entity factors."
+  },
+  "candidate_observation_surfaces": [
+    {"id": "Sensor_M", "formula": "h_t^M = mean_{i=1..n_t} H_{t,i}^{(L)}", "dim": 2048},
+    {"id": "Sensor_F", "formula": "h_t^F = H_{t,n_t}^{(L)}", "dim": 2048},
+    {"id": "Sensor_MF", "formula": "h_t^{MF} = [h_t^M ; h_t^F]", "dim": 4096}
+  ],
+  "width_and_regularization_controls": [
+    {
+      "id": "Control_MM",
+      "formula": "[h_t^M ; h_t^M]",
+      "dim": 4096,
+      "scaling_rule": "Scale input features by 1/sqrt(2) (or scale L2 regularization lambda by 2x) so linear and nonlinear probes have matched effective norm and weight-decay penalty relative to Sensor_M and Sensor_MF."
+    },
+    {
+      "id": "Control_FF",
+      "formula": "[h_t^F ; h_t^F]",
+      "dim": 4096,
+      "scaling_rule": "Scale input features by 1/sqrt(2) (or scale L2 regularization lambda by 2x) so linear and nonlinear probes have matched effective norm and weight-decay penalty relative to Sensor_F and Sensor_MF."
+    }
+  ],
+  "qualification_gates_stage_0a2": {
+    "factor_stratified_requirement": "A candidate surface passes Stage 0A.2 ONLY if it passes BOTH held-out context-term AND held-out entity-term balanced accuracy gates (>=0.60 minimum, targeting >=0.75) alongside observed_state, context, entity, relation (>=0.90), and query-only leakage <=0.40 (upper CI <=0.45).",
+    "selection_rule": "Pre-commit one winning surface (M, F, or MF — selecting MF only if it outperforms both M/F and matched-width MM/FF controls) before launching Stage 0B adaptive arms."
+  },
+  "stage_1_documentary_note": "When FPI advances beyond single-event FAS streams to NEON/FF-UB-53 length-shift documents (Stage 1), frozen observations MUST be chunk-level or token-level sequences h_{t,1..m} rather than single 1024-token mean-pooled vectors."
+}

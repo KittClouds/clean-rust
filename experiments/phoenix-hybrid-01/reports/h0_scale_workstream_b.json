@@ -1,0 +1,118 @@
+{
+  "schema": "PHOENIX_HYBRID_01_GENERATION_MANIFEST_V1",
+  "ort_dylib": "C:\\code land\\clean-rust\\program-infrastructure\\kammi-ledger-rs\\vendor\\onnxruntime-1.30.0\\onnxruntime.dll",
+  "source_corpus_blake3_hex": "1b2da862bf4c478081a1c132209d6c2fc37e2a1e74b5ef55d4447bb8e08c325d",
+  "models": {
+    "bge_small_q": {
+      "model_id": "bge_small_q",
+      "family_label": "bge-small-en-v1.5",
+      "model_identity": "sha256:acad41dbd1203821e767e5ad3a393f38941a84ef856821b570ebf240c59de7f5",
+      "status": "completed_verified",
+      "model_root": "C:\\code land\\clean-rust\\program-infrastructure\\kammi-ledger-rs\\crates\\kammi-embed\\../../../kammi-ledger/vendor/runtime-v1/embedding-cache",
+      "model_onnx_sha256": null,
+      "dims": 384,
+      "scheduler_contract": "Single",
+      "query_prefix": "",
+      "document_prefix": "",
+      "load_ms": 414.4925,
+      "span_count": 5040,
+      "span_embed_total_ms": 493394.59040000004,
+      "spans_per_sec": 10.214947828905098,
+      "query_embed_latency_ms": {
+        "cold_first_ms": 12.1631,
+        "warm_mean_ms": 18.262514814814818,
+        "warm_p50_ms": 18.212,
+        "warm_p95_ms": 23.2559,
+        "warm_max_ms": 28.1438
+      },
+      "parity_single_vs_batch": {
+        "sample_count": 3,
+        "max_abs_diff_single_vs_batch": 0.0,
+        "min_cosine_single_vs_batch": 0.9999999797583403,
+        "passed": true
+      },
+      "spans_phxe1_path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\h0_scale\\phxe1\\bge_small_q.spans.phxe1",
+      "spans_phxe1_bytes": 8225664,
+      "queries_phxe1_path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\h0_scale\\phxe1\\bge_small_q.queries.phxe1",
+      "queries_phxe1_bytes": 46080,
+      "generation_hash_hex": "162dbfac5e57761ac08b359b675280114a3fb1ff282b306aec68d665bf4da10c"
+    },
+    "gemma300_q4": {
+      "model_id": "gemma300_q4",
+      "family_label": "embeddinggemma-300m",
+      "model_identity": "phoenix-embed:embeddinggemma-300m:model_q4.onnx:sha256:f30c8e9b3115bc328a45b3d6f79d6270a06fe9a39dc310ca793749b6c5af3711",
+      "status": "completed_verified",
+      "model_root": "D:\\phoenix-models\\embeddinggemma-300m-ONNX",
+      "model_onnx_sha256": "sha256:ad1dfee81a70f7944b9b9d1cc6e48075b832881cf33fab2f2b248be78f3f0043",
+      "dims": 768,
+      "scheduler_contract": "PadFree",
+      "query_prefix": "task: search result | query: ",
+      "document_prefix": "title: none | text: ",
+      "load_ms": 6030.3361,
+      "span_count": 5040,
+      "span_embed_total_ms": 1241296.7825999998,
+      "spans_per_sec": 4.060269929519433,
+      "query_embed_latency_ms": {
+        "cold_first_ms": 51.9917,
+        "warm_mean_ms": 56.47364074074075,
+        "warm_p50_ms": 53.345,
+        "warm_p95_ms": 84.5143,
+        "warm_max_ms": 94.488
+      },
+      "parity_single_vs_batch": {
+        "sample_count": 3,
+        "max_abs_diff_single_vs_batch": 0.0,
+        "min_cosine_single_vs_batch": 0.9999999957348561,
+        "passed": true
+      },
+      "spans_phxe1_path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\h0_scale\\phxe1\\gemma300_q4.spans.phxe1",
+      "spans_phxe1_bytes": 15967104,
+      "queries_phxe1_path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\h0_scale\\phxe1\\gemma300_q4.queries.phxe1",
+      "queries_phxe1_bytes": 89088,
+      "generation_hash_hex": "3474e9390c3ead245a9adc8a7b72da0faf5c1d6ee58bb1bd80d4d05c01ab2120"
+    },
+    "jina_v5_nano_q4f16": {
+      "model_id": "jina_v5_nano_q4f16",
+      "family_label": "jina-embeddings-v5-text-nano-retrieval",
+      "model_identity": "phoenix-embed:jina-embeddings-v5-text-nano-retrieval:model_q4f16.onnx:sha256:824c96127e36e681fea0397f1bf2e015ee2cf9d3e80b6242d9d1b938701a7916",
+      "status": "completed_verified",
+      "model_root": "D:\\phoenix-models\\jina-embeddings-v5-text-nano-retrieval",
+      "model_onnx_sha256": "sha256:2f139a9c44942032ef6fff72e792e67ed06dc15d9badef261cb99e0ec25054ca",
+      "dims": 768,
+      "scheduler_contract": "Padded",
+      "query_prefix": "Query: ",
+      "document_prefix": "Document: ",
+      "load_ms": 3926.1544000000004,
+      "span_count": 5040,
+      "span_embed_total_ms": 1022590.8574999999,
+      "spans_per_sec": 4.928657402943777,
+      "query_embed_latency_ms": {
+        "cold_first_ms": 42.9103,
+        "warm_mean_ms": 34.196644444444445,
+        "warm_p50_ms": 33.8708,
+        "warm_p95_ms": 39.2095,
+        "warm_max_ms": 45.9606
+      },
+      "parity_single_vs_batch": {
+        "sample_count": 3,
+        "max_abs_diff_single_vs_batch": 0.0,
+        "min_cosine_single_vs_batch": 0.9999999678266158,
+        "passed": true
+      },
+      "spans_phxe1_path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\h0_scale\\phxe1\\jina_v5_nano_q4f16.spans.phxe1",
+      "spans_phxe1_bytes": 15967104,
+      "queries_phxe1_path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\h0_scale\\phxe1\\jina_v5_nano_q4f16.queries.phxe1",
+      "queries_phxe1_bytes": 89088,
+      "generation_hash_hex": "c31956afd4678f4124381bc167cda12d4d771a80921f12452cd68dcb2832f653"
+    }
+  },
+  "blockers": [
+    {
+      "model_id": "mdbr-leaf-mt",
+      "family_label": "mdbr-leaf-mt",
+      "expected_root": "D:\\phoenix-models\\mdbr-leaf-mt",
+      "status": "blocked_missing_model_asset",
+      "reason": "Model directory absent on host; cannot run offline ORT inference without local ONNX asset."
+    }
+  ]
+}

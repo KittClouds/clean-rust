@@ -1,0 +1,35 @@
+{
+  "components": {
+    "in_process_qps_wild02_linked": true,
+    "ipc_overhead_ms": 0.0,
+    "kammi_embed_crate": "kammi-embed (program-infrastructure/kammi-ledger-rs/crates/kammi-embed)",
+    "link_library_crate": "kammi-link-library (program-infrastructure/kammi-link-v01/crates/kammi-link-library)",
+    "memory_embeddings_crate": "phoenix-memory-embeddings (phoenix-native/crates/phoenix-memory-embeddings)",
+    "qps_crate": "phoenix-lexical-qps (experiments/phoenix-wild-02 shim -> phoenix-native/crates/phoenix-lexical-qps)",
+    "runtime_crate": "kammi-hybrid-runtime",
+    "runtime_version": "0.1.0-dev",
+    "turboquant_crate": "phoenix-turboquant (rust-native/phoenix-spikes/phoenix-turboquant)",
+    "wild02_crate": "phoenix-wild-02 (experiments/phoenix-wild-02)"
+  },
+  "embedding_contract": {
+    "chunker_contract": "ast_heading_stack_v1",
+    "dims": 768,
+    "doc_prefix": "title: none | text: ",
+    "family_label": "embeddinggemma-300m",
+    "model_id": "gemma300_q4",
+    "model_identity": "phoenix-embed:embeddinggemma-300m:model_q4.onnx:sha256:f30c8e9b3115bc328a45b3d6f79d6270a06fe9a39dc310ca793749b6c5af3711",
+    "model_onnx_sha256": "sha256:ad1dfee81a70f7944b9b9d1cc6e48075b832881cf33fab2f2b248be78f3f0043",
+    "normalization_contract": "l2_unit_f64",
+    "ort_version": "onnxruntime-1.30.0",
+    "pooling_contract": "mean_l2_unit_f64",
+    "query_prefix": "task: search result | query: ",
+    "scheduler_contract": "PadFree",
+    "tokenizer_sha256": "sha256:4dda02faaf32bc91031dc8c88457ac272b00c1016cc679757d1c441b248b9c47"
+  },
+  "lockfile_path": "program-infrastructure/kammi-hybrid-runtime/Cargo.lock",
+  "lockfile_sha256": "b4b92a077c19d1255bae5228aebe503a512a212e7696b32527464b2db2294f1e",
+  "resolved_linking_notes": "phoenix-lexical-qps (via experiments/phoenix-wild-02 shim) and phoenix-wild-02 linked IN-PROCESS in one workspace alongside kammi-embed, phoenix-memory-embeddings, phoenix-turboquant, and kammi-link-library. Zero canonical crate modifications and 0.0 ms IPC overhead.",
+  "schema": "fob-01.b1.component-dependency-manifest/v1",
+  "unresolved_blockers": [],
+  "workspace_manifest": "program-infrastructure/kammi-hybrid-runtime/Cargo.toml"
+}

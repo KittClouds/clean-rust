@@ -1,0 +1,488 @@
+{
+  "campaign": "sbp-00-selective-bounded-propagation-v01",
+  "generated_utc": "2026-12-01T20:48:56Z",
+  "isolation": {
+    "cpu_only": true,
+    "cuda_available": false,
+    "torch_num_threads": 2,
+    "claudia_gf_contact": false,
+    "train_eval_overlap_exp_b": 0,
+    "pycache_count": 0
+  },
+  "expedition_a_highlights": {
+    "A1_N1024_uniform_mean": {
+      "n_irr": 1024,
+      "acc": 0.25,
+      "signal_cosine": 0.0302,
+      "mean_norm": 0.0608
+    },
+    "A1_N1024_static_gate": {
+      "n_irr": 1024,
+      "acc": 0.6438,
+      "signal_cosine": 0.2704,
+      "mean_norm": 1.0
+    },
+    "A1_N1024_adaptive_topk_sat": {
+      "n_irr": 1024,
+      "acc": 0.8812,
+      "signal_cosine": 0.5345,
+      "mean_norm": 0.9962
+    },
+    "A3_FAS_rank16": {
+      "rank": 16,
+      "reconstruction_r2": 0.9954,
+      "decision_margin": 0.0011,
+      "acc": 0.3325
+    },
+    "A3_op11_selective_bounded": {
+      "eval_acc": 0.985,
+      "true_vs_rest_gap": 0.2753,
+      "signal_to_nuisance_norm_ratio": 0.2768
+    },
+    "A4_anti_shortcut": {
+      "uniform_mean": {
+        "weak_evidence_acc": 1.0,
+        "conjunctive_acc": 0.5,
+        "alternative_or_acc": 0.5,
+        "defeater_unknown_acc": 0.66
+      },
+      "unbounded_sum": {
+        "weak_evidence_acc": 1.0,
+        "conjunctive_acc": 0.5,
+        "alternative_or_acc": 0.83,
+        "defeater_unknown_acc": 0.66
+      },
+      "hard_top1_max_shortcut": {
+        "weak_evidence_acc": 0.5,
+        "conjunctive_acc": 0.0,
+        "alternative_or_acc": 1.0,
+        "defeater_unknown_acc": 0.66
+      },
+      "high_threshold_gate_0_5": {
+        "weak_evidence_acc": 0.5,
+        "conjunctive_acc": 0.5,
+        "alternative_or_acc": 1.0,
+        "defeater_unknown_acc": 1.0
+      },
+      "selective_bounded_conjunctive": {
+        "weak_evidence_acc": 1.0,
+        "conjunctive_acc": 1.0,
+        "alternative_or_acc": 1.0,
+        "defeater_unknown_acc": 1.0
+      }
+    }
+  },
+  "expedition_b_highlights": {
+    "learned_neural_operators": {
+      "mean_learned_mp": {
+        "params": 3655,
+        "DEV_IN": 0.6667,
+        "DEV_SIZE_64": 0.6167,
+        "DEV_SIZE_128": 0.6333,
+        "DEV_DENSITY": 0.5333,
+        "DEV_DEPTH_18": 0.7,
+        "PAIR1_V24_LOW_DENS": 0.6833,
+        "PAIR1_V24_HIGH_DENS": 0.4833,
+        "PAIR2_LOW_DENS_V16": 0.7167,
+        "PAIR2_LOW_DENS_V96": 0.7,
+        "PAIR3_SPARSE_LONG": 0.6667,
+        "PAIR3_DENSE_SHORT": 0.5333,
+        "PAIR4_DISJOINT_HUB": 0.6833,
+        "PAIR4_SHARED_HUB": 0.5667,
+        "PAIR5_ACYCLIC": 0.6667,
+        "PAIR5_CYCLIC": 0.7333
+      },
+      "sum_learned_mp": {
+        "params": 3655,
+        "DEV_IN": 1.0,
+        "DEV_SIZE_64": 0.95,
+        "DEV_SIZE_128": 0.9833,
+        "DEV_DENSITY": 0.8167,
+        "DEV_DEPTH_18": 0.6,
+        "PAIR1_V24_LOW_DENS": 1.0,
+        "PAIR1_V24_HIGH_DENS": 0.8,
+        "PAIR2_LOW_DENS_V16": 1.0,
+        "PAIR2_LOW_DENS_V96": 0.9833,
+        "PAIR3_SPARSE_LONG": 0.6667,
+        "PAIR3_DENSE_SHORT": 0.9167,
+        "PAIR4_DISJOINT_HUB": 1.0,
+        "PAIR4_SHARED_HUB": 0.8333,
+        "PAIR5_ACYCLIC": 0.9667,
+        "PAIR5_CYCLIC": 0.9833
+      },
+      "gated_mean_learned_mp": {
+        "params": 3655,
+        "DEV_IN": 0.8667,
+        "DEV_SIZE_64": 0.75,
+        "DEV_SIZE_128": 0.75,
+        "DEV_DENSITY": 1.0,
+        "DEV_DEPTH_18": 0.6667,
+        "PAIR1_V24_LOW_DENS": 1.0,
+        "PAIR1_V24_HIGH_DENS": 1.0,
+        "PAIR2_LOW_DENS_V16": 1.0,
+        "PAIR2_LOW_DENS_V96": 1.0,
+        "PAIR3_SPARSE_LONG": 0.6667,
+        "PAIR3_DENSE_SHORT": 1.0,
+        "PAIR4_DISJOINT_HUB": 1.0,
+        "PAIR4_SHARED_HUB": 1.0,
+        "PAIR5_ACYCLIC": 1.0,
+        "PAIR5_CYCLIC": 1.0
+      },
+      "residual_layernorm_mp": {
+        "params": 3655,
+        "DEV_IN": 0.6667,
+        "DEV_SIZE_64": 0.7333,
+        "DEV_SIZE_128": 0.65,
+        "DEV_DENSITY": 0.6667,
+        "DEV_DEPTH_18": 0.7,
+        "PAIR1_V24_LOW_DENS": 0.6167,
+        "PAIR1_V24_HIGH_DENS": 0.6667,
+        "PAIR2_LOW_DENS_V16": 0.6167,
+        "PAIR2_LOW_DENS_V96": 0.6,
+        "PAIR3_SPARSE_LONG": 0.6667,
+        "PAIR3_DENSE_SHORT": 0.6833,
+        "PAIR4_DISJOINT_HUB": 0.6667,
+        "PAIR4_SHARED_HUB": 0.6667,
+        "PAIR5_ACYCLIC": 0.75,
+        "PAIR5_CYCLIC": 0.6167
+      },
+      "sbp_learned_dual_bounded": {
+        "params": 3655,
+        "DEV_IN": 1.0,
+        "DEV_SIZE_64": 1.0,
+        "DEV_SIZE_128": 1.0,
+        "DEV_DENSITY": 1.0,
+        "DEV_DEPTH_18": 1.0,
+        "PAIR1_V24_LOW_DENS": 1.0,
+        "PAIR1_V24_HIGH_DENS": 1.0,
+        "PAIR2_LOW_DENS_V16": 1.0,
+        "PAIR2_LOW_DENS_V96": 1.0,
+        "PAIR3_SPARSE_LONG": 1.0,
+        "PAIR3_DENSE_SHORT": 1.0,
+        "PAIR4_DISJOINT_HUB": 1.0,
+        "PAIR4_SHARED_HUB": 1.0,
+        "PAIR5_ACYCLIC": 1.0,
+        "PAIR5_CYCLIC": 1.0
+      }
+    },
+    "algebraic_dev_in": {
+      "1_mean_agg": 0.3333,
+      "2_sum_agg": 0.35,
+      "3_softmax_attn": 0.3444,
+      "4_leaky_sigmoid_mp": 0.5,
+      "5_residual_layernorm_mp": 0.4167,
+      "6_max_monotone_no_defeat": 0.6667,
+      "7_dual_bounded_unselective": 1.0,
+      "8_selective_unbounded": 1.0,
+      "9_sbp_dual_selective_bounded": 1.0
+    }
+  },
+  "expedition_c_highlights": {
+    "C1_K32_ortho_vs_nonortho_rho050": {
+      "ortho_K32": {
+        "K": 32,
+        "occupancy": 1.0,
+        "cos_1step": 1.0,
+        "acc_1step": 1.0,
+        "acc_4step": 1.0,
+        "acc_8step": 1.0,
+        "gram_leak_per_key": 0.0
+      },
+      "ortho_K40": {
+        "K": 40,
+        "occupancy": 1.25,
+        "cos_1step": 0.675,
+        "acc_1step": 0.9944,
+        "acc_4step": 0.3225,
+        "acc_8step": 0.1575,
+        "gram_leak_per_key": 0.1747
+      },
+      "nonortho_rho050_K32": {
+        "K": 32,
+        "occupancy": 1.0,
+        "cos_1step": 0.7089,
+        "acc_1step": 0.9938,
+        "acc_4step": 0.2891,
+        "acc_8step": 0.1414,
+        "gram_leak_per_key": 0.1776
+      },
+      "shared_filler_K32": {
+        "K": 32,
+        "occupancy": 1.0,
+        "cos_1step": 0.7365,
+        "acc_1step": 0.8141,
+        "acc_4step": 0.4102,
+        "acc_8step": 0.3453,
+        "gram_leak_per_key": 0.1718
+      }
+    },
+    "C2_colliding_roles_K12": {
+      "1_blind_additive_overwrite": {
+        "target_revised_acc": 0.5,
+        "others_retained_acc": 0.9985,
+        "rel_norm_drift": 0.0432
+      },
+      "2_global_decay_append": {
+        "target_revised_acc": 1.0,
+        "others_retained_acc": 0.9545,
+        "rel_norm_drift": 0.3768
+      },
+      "3_naive_projection_sub": {
+        "target_revised_acc": 1.0,
+        "others_retained_acc": 0.9803,
+        "rel_norm_drift": 0.0264
+      },
+      "4_bounded_delta_eta0_7": {
+        "target_revised_acc": 0.6333,
+        "others_retained_acc": 1.0,
+        "rel_norm_drift": 0.0406
+      },
+      "5_biorthogonal_pinv_erase": {
+        "target_revised_acc": 1.0,
+        "others_retained_acc": 1.0,
+        "rel_norm_drift": 0.0091
+      },
+      "6_selective_gated_residual_slot": {
+        "target_revised_acc": 1.0,
+        "others_retained_acc": 1.0,
+        "rel_norm_drift": 0.0004
+      }
+    },
+    "C3_capacity_collapse": [
+      {
+        "K": 4,
+        "K_over_dr": 0.1667,
+        "fixed_bilinear_acc": 1.0,
+        "fixed_pinv_acc": 1.0,
+        "expanding_sparse_slot_acc": 1.0
+      },
+      {
+        "K": 8,
+        "K_over_dr": 0.3333,
+        "fixed_bilinear_acc": 1.0,
+        "fixed_pinv_acc": 1.0,
+        "expanding_sparse_slot_acc": 1.0
+      },
+      {
+        "K": 12,
+        "K_over_dr": 0.5,
+        "fixed_bilinear_acc": 1.0,
+        "fixed_pinv_acc": 1.0,
+        "expanding_sparse_slot_acc": 1.0
+      },
+      {
+        "K": 16,
+        "K_over_dr": 0.6667,
+        "fixed_bilinear_acc": 0.9938,
+        "fixed_pinv_acc": 1.0,
+        "expanding_sparse_slot_acc": 1.0
+      },
+      {
+        "K": 20,
+        "K_over_dr": 0.8333,
+        "fixed_bilinear_acc": 0.9867,
+        "fixed_pinv_acc": 1.0,
+        "expanding_sparse_slot_acc": 1.0
+      },
+      {
+        "K": 24,
+        "K_over_dr": 1.0,
+        "fixed_bilinear_acc": 0.975,
+        "fixed_pinv_acc": 1.0,
+        "expanding_sparse_slot_acc": 1.0
+      },
+      {
+        "K": 30,
+        "K_over_dr": 1.25,
+        "fixed_bilinear_acc": 0.9178,
+        "fixed_pinv_acc": 1.0,
+        "expanding_sparse_slot_acc": 1.0
+      },
+      {
+        "K": 36,
+        "K_over_dr": 1.5,
+        "fixed_bilinear_acc": 0.8991,
+        "fixed_pinv_acc": 0.9944,
+        "expanding_sparse_slot_acc": 1.0
+      },
+      {
+        "K": 48,
+        "K_over_dr": 2.0,
+        "fixed_bilinear_acc": 0.8194,
+        "fixed_pinv_acc": 0.9715,
+        "expanding_sparse_slot_acc": 1.0
+      }
+    ]
+  },
+  "expedition_d_highlights": {
+    "D1_2x2_factorial": {
+      "Sel=0_Bnd=0": {
+        "graph_dev_in": 0.2444,
+        "graph_density": 0.0222,
+        "graph_depth16": 0.0,
+        "graph_cyclic": 0.2444,
+        "distractor_n512_acc": 0.34,
+        "tensor_colliding_rev_joint_acc": 0.38
+      },
+      "Sel=0_Bnd=1": {
+        "graph_dev_in": 0.3333,
+        "graph_density": 0.3333,
+        "graph_depth16": 0.3333,
+        "graph_cyclic": 0.3333,
+        "distractor_n512_acc": 0.33,
+        "tensor_colliding_rev_joint_acc": 0.0
+      },
+      "Sel=1_Bnd=0": {
+        "graph_dev_in": 1.0,
+        "graph_density": 1.0,
+        "graph_depth16": 1.0,
+        "graph_cyclic": 1.0,
+        "distractor_n512_acc": 0.4,
+        "tensor_colliding_rev_joint_acc": 0.7
+      },
+      "Sel=1_Bnd=1": {
+        "graph_dev_in": 1.0,
+        "graph_density": 1.0,
+        "graph_depth16": 1.0,
+        "graph_cyclic": 1.0,
+        "distractor_n512_acc": 0.74,
+        "tensor_colliding_rev_joint_acc": 1.0
+      }
+    },
+    "D2_ablations": {
+      "full_sbp_iter4": {
+        "graph_dev_in": 1.0,
+        "graph_density": 1.0,
+        "graph_depth16": 1.0
+      },
+      "-remove_selectivity": {
+        "graph_dev_in": 0.3333,
+        "graph_density": 0.3333,
+        "graph_depth16": 0.3333
+      },
+      "-remove_boundedness": {
+        "graph_dev_in": 1.0,
+        "graph_density": 1.0,
+        "graph_depth16": 1.0
+      },
+      "-remove_dual_polarity": {
+        "graph_dev_in": 0.6667,
+        "graph_density": 0.6667,
+        "graph_depth16": 0.6667
+      },
+      "-remove_conjunctive_min": {
+        "graph_dev_in": 0.8333,
+        "graph_density": 0.8333,
+        "graph_depth16": 0.8333
+      }
+    },
+    "D3_candidate_matrix": {
+      "Iter1_StaticGate_FixedRank": {
+        "Adv01_DistractorFlood_N1024": 0.7667,
+        "Adv02_WeakCoherentEvidence": 0.5,
+        "Adv03_IncoherentWeakDistractors": 0.5,
+        "Adv04_AdditiveConjunctiveShortcut": 1.0,
+        "Adv05_DefeaterUnderStrongSupport": 1.0,
+        "Adv06_HighDegreeCycleDepth20": 1.0,
+        "Adv11_FP16QuantizedDepth24": 1.0,
+        "Adv07_NonOrthoRoleChain_T8": 0.3153,
+        "Adv08_CollidingRoleRevision": 0.6833,
+        "Adv09_CapacityOverflow_K48_dr24": 0.9576,
+        "Adv10_LowVarDecisionSubspace_FAS": 0.3333
+      },
+      "Iter2_AdaptiveGate_NoWeakBand": {
+        "Adv01_DistractorFlood_N1024": 0.9167,
+        "Adv02_WeakCoherentEvidence": 0.5,
+        "Adv03_IncoherentWeakDistractors": 0.5,
+        "Adv04_AdditiveConjunctiveShortcut": 1.0,
+        "Adv05_DefeaterUnderStrongSupport": 1.0,
+        "Adv06_HighDegreeCycleDepth20": 1.0,
+        "Adv11_FP16QuantizedDepth24": 1.0,
+        "Adv07_NonOrthoRoleChain_T8": 0.3236,
+        "Adv08_CollidingRoleRevision": 0.5333,
+        "Adv09_CapacityOverflow_K48_dr24": 0.9569,
+        "Adv10_LowVarDecisionSubspace_FAS": 1.0
+      },
+      "Iter3_SoftWeakBand_Unguarded": {
+        "Adv01_DistractorFlood_N1024": 0.9333,
+        "Adv02_WeakCoherentEvidence": 1.0,
+        "Adv03_IncoherentWeakDistractors": 0.5,
+        "Adv04_AdditiveConjunctiveShortcut": 1.0,
+        "Adv05_DefeaterUnderStrongSupport": 1.0,
+        "Adv06_HighDegreeCycleDepth20": 1.0,
+        "Adv11_FP16QuantizedDepth24": 1.0,
+        "Adv07_NonOrthoRoleChain_T8": 0.2889,
+        "Adv08_CollidingRoleRevision": 1.0,
+        "Adv09_CapacityOverflow_K48_dr24": 0.9535,
+        "Adv10_LowVarDecisionSubspace_FAS": 1.0
+      },
+      "Iter4_CoherentSelectiveBounded_DualSlot": {
+        "Adv01_DistractorFlood_N1024": 0.9,
+        "Adv02_WeakCoherentEvidence": 1.0,
+        "Adv03_IncoherentWeakDistractors": 0.95,
+        "Adv04_AdditiveConjunctiveShortcut": 1.0,
+        "Adv05_DefeaterUnderStrongSupport": 1.0,
+        "Adv06_HighDegreeCycleDepth20": 1.0,
+        "Adv11_FP16QuantizedDepth24": 1.0,
+        "Adv07_NonOrthoRoleChain_T8": 1.0,
+        "Adv08_CollidingRoleRevision": 1.0,
+        "Adv09_CapacityOverflow_K48_dr24": 1.0,
+        "Adv10_LowVarDecisionSubspace_FAS": 1.0
+      }
+    },
+    "D3_counterexample_count": 12
+  },
+  "expedition_e_highlights": {
+    "variants": {
+      "1_unbounded_hebbian": {
+        "spectral_norm_p1": 1.0,
+        "spectral_norm_final": 2.5,
+        "after_burst_core_retention": 1.0,
+        "after_burst_distractor_leak": 2.5,
+        "old_superseded_key0_energy": 1.0,
+        "revised_new_key_energy": 1.0,
+        "final_uninvolved_core_energy": 1.0,
+        "shift_keys_energy": 1.0,
+        "core_to_distractor_snr": 0.4
+      },
+      "2_uniform_decay_lam0_92": {
+        "spectral_norm_p1": 1.0,
+        "spectral_norm_final": 1.0,
+        "after_burst_core_retention": 0.0013,
+        "after_burst_distractor_leak": 0.2309,
+        "old_superseded_key0_energy": 0.0009,
+        "revised_new_key_energy": 0.7787,
+        "final_uninvolved_core_energy": 0.0009,
+        "shift_keys_energy": 0.9221,
+        "core_to_distractor_snr": 0.0
+      },
+      "3_trace_normalized_cov": {
+        "spectral_norm_p1": 1.0,
+        "spectral_norm_final": 0.6,
+        "after_burst_core_retention": 0.0017,
+        "after_burst_distractor_leak": 0.2268,
+        "old_superseded_key0_energy": 0.001,
+        "revised_new_key_energy": 0.6,
+        "final_uninvolved_core_energy": 0.001,
+        "shift_keys_energy": 0.6,
+        "core_to_distractor_snr": 0.0
+      },
+      "4_selective_bounded_cov": {
+        "spectral_norm_p1": 1.0,
+        "spectral_norm_final": 1.0,
+        "after_burst_core_retention": 1.0,
+        "after_burst_distractor_leak": -0.0,
+        "old_superseded_key0_energy": 0.0,
+        "revised_new_key_energy": 1.0,
+        "final_uninvolved_core_energy": 1.0,
+        "shift_keys_energy": 1.0,
+        "core_to_distractor_snr": 10000.0
+      }
+    },
+    "capacity_boundary_K48_in_R32": {
+      "mean_key_energy": 1.2436,
+      "unseen_noise_probe_energy": 0.7059,
+      "diagnosis": "Even selective rank-1 bounded covariance P in R^{d x d} saturates to ~I once K >= d; unseen probes become indistinguishable from stored keys without dynamic sparse slot expansion."
+    }
+  }
+}

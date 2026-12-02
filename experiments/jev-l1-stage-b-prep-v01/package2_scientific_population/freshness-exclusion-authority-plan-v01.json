@@ -1,0 +1,78 @@
+{
+  "schema": "jev-l1-stage-b-freshness-and-population-plan-v01",
+  "status": "PREPARED_ZERO_NEIGHBORHOODS_CONSTRUCTED",
+  "development_population_constructed": false,
+  "held_out_population_constructed": false,
+  "r3_evaluation_panel_opened": false,
+  "freshness_contract": {
+    "identity_fields": [
+      "world_id",
+      "root_id",
+      "episode_id",
+      "full_rendered_input_hash",
+      "selector_input_hash"
+    ],
+    "comparison": "Exact field-wise domain-hashed set membership; zero fuzzy matching.",
+    "domain_hash_formula": "SHA256('jev-v08q-exclusion-v01:' + field + ':' + value)",
+    "fail_closed_stop_code": "FRESHNESS_NOT_EVALUABLE",
+    "exclusion_authorities": {
+      "r3_base_exclusion_payload": {
+        "path": "D:\\codex-runs\\jev-information-density-v08q-r3-selectivity-v03\\identity-exclusions-v02\\field-exclusion-domain-hashes.json",
+        "sha256": "e206a995582cd47a50f5b6c6411f8660fafd985ab80a1620f4db4caed0066ac3",
+        "covers": [
+          "all R3 balanced & reverse-SHAM training occurrences",
+          "E1 + E1 2,000-neighborhood hash denylist",
+          "P-R2",
+          "Q",
+          "Q-R1",
+          "Q-R2",
+          "R3 calibration panel"
+        ],
+        "counts": {
+          "world_id": 17000,
+          "root_id": 17000,
+          "episode_id": 171500,
+          "full_rendered_input_hash": 171247,
+          "selector_input_hash": 169000,
+          "e1_neighborhood_hashes": 2000
+        }
+      },
+      "r3_confirmatory_panel_target_free_manifest": {
+        "path": "D:\\codex-runs\\jev-information-density-v08q-r3-selectivity-v03\\panel-v03\\r3-panel-inference-manifest.jsonl",
+        "sealed_sha256_from_r3_panel_seal_v01": "debe6ac5367315990d8a8751728ec9498d0a6b7c37a7ef718744e1d4d986bd54",
+        "r3_panel_seal_root": "ca6129627a2772a9ff6a23ddb590c0b26872ed826338ce3db371ad0d15f7e268",
+        "opened_during_preparation": false,
+        "target_file_excluded_permanently": "r3-panel-targets-v01.jsonl",
+        "extension_builder_script": "C:\\code land\\clean-rust\\experiments\\jev-l1-stage-b-prep-v01\\package2_scientific_population\\build_l1_exclusion_sets_v01.py",
+        "execution_gate": "Run ONLY after Stage B admission; allowlists the 5 identity string fields bytewise and never emits raw IDs."
+      }
+    }
+  },
+  "development_population_specification": {
+    "partition": "jev_l1_dev_v01",
+    "seed_derivation": "First 8 bytes SHA256('jev-l1-stage-b-dev-panel-v01/panel-seed'), little-endian uint64.",
+    "families": [
+      "exposure_control",
+      "respiratory_monitoring",
+      "salinity_control",
+      "vibration_monitoring"
+    ],
+    "directions": [
+      "high_to_low",
+      "low_to_high"
+    ],
+    "crossed_identity_pairings": [
+      ["high_a", "low_a"],
+      ["high_a", "low_b"],
+      ["high_b", "low_a"],
+      ["high_b", "low_b"]
+    ],
+    "neighborhoods_per_cell": 20,
+    "total_development_neighborhoods": 640,
+    "total_development_views": 1280,
+    "candidate_identities_total": 24,
+    "hard_candidate_budget_per_family": 320,
+    "target_separation_required": true,
+    "construction_gate": "Construct ONLY after (1) Stage B Chief admission, (2) independent blinded candidate adjudication PASS, and (3) L1 exclusion set seal."
+  }
+}

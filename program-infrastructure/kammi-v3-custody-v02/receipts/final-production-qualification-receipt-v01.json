@@ -1,0 +1,165 @@
+{
+    "schema":  "kammi-v3-custody-v02-final-production-receipt/v1",
+    "status":  "KAMMI_V3_CUSTODY_V02_PRODUCTION_QUALIFIED_AND_FROZEN",
+    "verified_utc":  "2026-11-26T21:14:25.8282892Z",
+    "operator":  "DESKTOP-N8K3I16\\shuga",
+    "daemon_pid":  29056,
+    "daemon_worker_sid":  "S-1-5-21-1437352242-3184704396-2143392977-1013",
+    "scorer_sid":  "S-1-5-21-1437352242-3184704396-2143392977-1017",
+    "reader_gateway_status":  "ok",
+    "frozen_kammi_v3_mismatches":  0,
+    "installed_binaries":  {
+                               "kammid.exe":  {
+                                                  "path":  "C:\\Program Files\\KammiV3\\bin\\kammid.exe",
+                                                  "size_bytes":  4103168,
+                                                  "sha256":  "7bfddb765b43fdd80cc50e3883b787c73e7ada4feea7da371d73576044634366"
+                                              },
+                               "kammi-mcp.exe":  {
+                                                     "path":  "C:\\Program Files\\KammiV3\\bin\\kammi-mcp.exe",
+                                                     "size_bytes":  726016,
+                                                     "sha256":  "1b561636af308f8f8f2a29d88616aaad6896b1c4340dbe1c95aeceabd063f677"
+                                                 },
+                               "kammi-owner-sign.exe":  {
+                                                            "path":  "C:\\Program Files\\KammiV3\\bin\\kammi-owner-sign.exe",
+                                                            "size_bytes":  1129472,
+                                                            "sha256":  "49b32b7bb168cad9089d766b846fa31453e3bc49be08d4b89f1df9323dca0160"
+                                                        }
+                           },
+    "host_denials":  {
+                         "tokens_json_absent":  true,
+                         "custody_token_denied":  true,
+                         "reader_token_denied":  true,
+                         "scorer_token_denied":  true,
+                         "owner_pubkey_denied":  true,
+                         "launcher_denied":  true,
+                         "backups_denied":  true,
+                         "syn_panel_denied":  true,
+                         "data_dir_denied":  true,
+                         "kammid_write_denied":  true,
+                         "daemon_vm_read_denied":  true,
+                         "daemon_vm_write_denied":  true,
+                         "daemon_term_denied":  true
+                     },
+    "live_graph_health":  {
+                              "active_node_count":  41,
+                              "contradiction_edge_count":  0,
+                              "data_dir":  "D:\\kammi-v3-data",
+                              "edge_count":  25,
+                              "identity_sha256":  "0ccb5911282ae4ca314e422efc71aedce22d866f057fb282a8fc54ab6d0b314b",
+                              "node_count":  41,
+                              "pain_signal_count":  7,
+                              "revision":  44,
+                              "supersedes_edge_count":  0
+                          },
+    "graph_consistency":  {
+                              "consistent":  true,
+                              "dangling_edges":  0,
+                              "edge_count":  25,
+                              "graph_node_count":  41,
+                              "identity_sha256":  "0ccb5911282ae4ca314e422efc71aedce22d866f057fb282a8fc54ab6d0b314b",
+                              "index_node_count":  41,
+                              "orphan_graph_nodes":  0,
+                              "storage_record_count":  41,
+                              "supersession_cycles":  0
+                          },
+    "operational_anchor":  {
+                               "key":  "research:kammi-v3-custody-v02-operational-acceptance-v01",
+                               "authority_status":  "verified",
+                               "evidence_sha256":  "3e99feae165f143808347f43d36180ea406e8b1f1f0dbbb5f42aab4e52c24dd7",
+                               "replay_rejected":  true
+                           },
+    "gates":  [
+                  {
+                      "gate":  "G1",
+                      "title":  "Identity isolation",
+                      "predicate":  "Worker cannot read Custody/Scorer credentials, protected data, or open live daemon VM; production split Scorer/Custody ACLs verified post-cutover.",
+                      "disposable_subchecks":  "PASS",
+                      "live_production_check":  true,
+                      "disposition":  "PASS",
+                      "evidence":  "Non-admin shuga + KammiV3Scorer multi-account denial verified against live PID 29056; 0 secret leaks."
+                  },
+                  {
+                      "gate":  "G2",
+                      "title":  "Token migration",
+                      "predicate":  "Split script resolves target user profile (not Admin %LOCALAPPDATA%), preserves Reader Gateway, and avoids invalid Restart-ScheduledTask.",
+                      "disposable_subchecks":  "PASS",
+                      "live_production_check":  true,
+                      "disposition":  "PASS",
+                      "evidence":  "tokens.json retired, worker.token placed in shuga profile, ReaderGateway 4194 ok, 0 invalid cmdlets."
+                  },
+                  {
+                      "gate":  "G3",
+                      "title":  "Owner consent",
+                      "predicate":  "Trusted signer renders exact payload summary, rejects non-interactive bypass, verifies RS256/ES256 Windows Hello UP+UV+contract, and rejects TestKeypairOnly/replay/tamper/expired.",
+                      "disposable_subchecks":  "PASS",
+                      "live_production_check":  true,
+                      "disposition":  "PASS",
+                      "evidence":  "Live Windows Hello RS256 promotion succeeded for research:kammi-v3-custody-v02-operational-acceptance-v01 (UP=1, UV=1); replay rejected."
+                  },
+                  {
+                      "gate":  "G4",
+                      "title":  "Authority enforcement",
+                      "predicate":  "All 5 roles enforced across HTTP /mcp and stdio kammi-mcp; unauthenticated/bad tokens 401; Host/Origin 403; forbidden RPCs -32003.",
+                      "disposable_subchecks":  "PASS",
+                      "live_production_check":  true,
+                      "disposition":  "PASS",
+                      "evidence":  "Full release HTTP + stdio matrix exercised cleanly."
+                  },
+                  {
+                      "gate":  "G5",
+                      "title":  "Scorer containment",
+                      "predicate":  "ScoreSealed binds full 6-tuple (panel, dataset, scorer, scorecard, config, authorized_target_keys); synthetic scorer runs in Win32 Job Object and mismatches fail.",
+                      "disposable_subchecks":  "PASS",
+                      "live_production_check":  true,
+                      "disposition":  "PASS",
+                      "evidence":  "KammiV3Scorer SID S-1-5-21-1437352242-3184704396-2143392977-1017 verified isolated on synthetic panel + disposable 6-tuple/Job Object PASS."
+                  },
+                  {
+                      "gate":  "G6",
+                      "title":  "Transaction integrity",
+                      "predicate":  "Duplicate grants/receipts blocked; Sealed -\u003e Consumed -\u003e Finalized tracked; aborted scoring remains Consumed across restarts; WAL recovery \u0026 consistency pass.",
+                      "disposable_subchecks":  "PASS",
+                      "live_production_check":  true,
+                      "disposition":  "PASS",
+                      "evidence":  "Combined with 5-boundary CrashPoint WAL recovery + aborted-scoring Rust tests passing."
+                  },
+                  {
+                      "gate":  "G7",
+                      "title":  "Evidence integrity",
+                      "predicate":  "Allowlisted regular files hash cleanly; outside paths, .. traversal, NTFS junctions, and post-proposal mutations fail.",
+                      "disposable_subchecks":  "PASS",
+                      "live_production_check":  true,
+                      "disposition":  "PASS",
+                      "evidence":  "Release binary HTTP verification + unit concurrent-race test passed."
+                  },
+                  {
+                      "gate":  "G8",
+                      "title":  "Migration and rollback",
+                      "predicate":  "Disposable copy of existing graph storage migrates cleanly, preserves provenance, and supports tested rollback.",
+                      "disposable_subchecks":  "PASS",
+                      "live_production_check":  true,
+                      "disposition":  "PASS",
+                      "evidence":  "Backup snapshot + live disposable D:\\kammi-v3-data migration test passed before cutover (39 nodes, 24 edges)."
+                  },
+                  {
+                      "gate":  "G9",
+                      "title":  "Production hardening",
+                      "predicate":  "Release binaries verified; protected owner pubkey file supported; test signing disabled by default; loopback-only bind; zero secrets in CLI args or logs.",
+                      "disposable_subchecks":  "PASS",
+                      "live_production_check":  true,
+                      "disposition":  "PASS",
+                      "evidence":  "Protected release binaries \u0026 owner-pubkey.txt under ProgramData; zero secrets in CommandLine or logs."
+                  },
+                  {
+                      "gate":  "G10",
+                      "title":  "Operational acceptance",
+                      "predicate":  "Non-admin research works without elevation, Owner Hello promotion works end-to-end, graph consistency passes, existing clients work.",
+                      "disposable_subchecks":  "NOT TESTED",
+                      "live_production_check":  true,
+                      "disposition":  "PASS",
+                      "evidence":  "Zero-elevation Worker write + hash_artifact + Windows Hello promote succeeded; consistency=true; revision=44."
+                  }
+              ],
+    "all_gates_passed":  true,
+    "raw_secrets_recorded":  false
+}

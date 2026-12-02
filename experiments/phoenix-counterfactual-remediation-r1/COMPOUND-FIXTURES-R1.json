@@ -1,0 +1,267 @@
+{
+  "schema": "PHOENIX_CF_REMEDIATION_R1_COMPOUND_FIXTURES_V1",
+  "total_compound_fixtures": 4,
+  "structural_pass_count": 4,
+  "semantic_pass_count": 4,
+  "fixtures": [
+    {
+      "id": "compound_cf01_x_cf04",
+      "interaction": "CF-01 x CF-04",
+      "semantic_pass": true,
+      "stage2_rejected_count": 5,
+      "stage3_rejected_count": 11,
+      "stage4c_admitted_stale_facts": 0,
+      "stage4c_rejected_count": 1,
+      "stale_sidecar_rejected_at_stage2_3_4c": true,
+      "v1_text": "Alex approved Rowan before the breach. Alex stayed at the gate.",
+      "v2_alex_deferred_with_2_candidates": true,
+      "v2_mentions_orderA": [
+        {
+          "candidate_entity_ids": [
+            "e-alex-char",
+            "e-alex-concept"
+          ],
+          "entity_id": null,
+          "id": "mention:compound_cf01_x_cf04:0:4",
+          "range": [
+            0,
+            4
+          ],
+          "resolution_rationale": "deferred_ambiguous:top=0.00:second=0.00",
+          "status": "deferred_ambiguous",
+          "surface": "Alex"
+        }
+      ],
+      "v2_mentions_orderB": [
+        {
+          "candidate_entity_ids": [
+            "e-alex-char",
+            "e-alex-concept"
+          ],
+          "entity_id": null,
+          "id": "mention:compound_cf01_x_cf04:0:4",
+          "range": [
+            0,
+            4
+          ],
+          "resolution_rationale": "deferred_ambiguous:top=0.00:second=0.00",
+          "status": "deferred_ambiguous",
+          "surface": "Alex"
+        }
+      ],
+      "v2_order_invariant": true,
+      "v2_text": "Alex appeared in the log."
+    },
+    {
+      "budget_20_target_discovered": true,
+      "budget_20_windows_routed": 20,
+      "directed_warns_dr_vance_to_quicksave": true,
+      "id": "compound_cf02_x_cf03",
+      "interaction": "CF-02 x CF-03",
+      "no_negated_passive_approval": true,
+      "semantic_pass": true,
+      "tail_edges": [
+        {
+          "edge_type": "anchored-cooccurrence",
+          "id": "e-dr-vance:anchored-cooccurrence:e-mira",
+          "source": "e-dr-vance",
+          "target": "e-mira",
+          "weight": 1
+        },
+        {
+          "edge_type": "anchored-cooccurrence",
+          "id": "e-dr-vance:anchored-cooccurrence:e-quicksave",
+          "source": "e-dr-vance",
+          "target": "e-quicksave",
+          "weight": 1
+        },
+        {
+          "edge_type": "anchored-cooccurrence",
+          "id": "e-dr-vance:anchored-cooccurrence:e-rowan",
+          "source": "e-dr-vance",
+          "target": "e-rowan",
+          "weight": 1
+        },
+        {
+          "edge_type": "anchored-cooccurrence",
+          "id": "e-mira:anchored-cooccurrence:e-quicksave",
+          "source": "e-mira",
+          "target": "e-quicksave",
+          "weight": 1
+        },
+        {
+          "edge_type": "anchored-cooccurrence",
+          "id": "e-mira:anchored-cooccurrence:e-rowan",
+          "source": "e-mira",
+          "target": "e-rowan",
+          "weight": 1
+        },
+        {
+          "edge_type": "anchored-cooccurrence",
+          "id": "e-quicksave:anchored-cooccurrence:e-rowan",
+          "source": "e-quicksave",
+          "target": "e-rowan",
+          "weight": 1
+        },
+        {
+          "edge_type": "warns",
+          "id": "e-dr-vance:warns:e-quicksave",
+          "source": "e-dr-vance",
+          "target": "e-quicksave",
+          "weight": 1
+        }
+      ],
+      "tail_relationships": [
+        {
+          "id": "relationship:e-dr-vance:anchored-cooccurrence:e-mira",
+          "rationale": "review: anchor evidence across 1 bucket(s) with 2 anchor evidence refs; needs typed relation/NLI confirmation before fact promotion",
+          "relation_type": "co_occurs_with",
+          "source": "e-dr-vance",
+          "status": "review",
+          "target": "e-mira"
+        },
+        {
+          "id": "relationship:e-dr-vance:anchored-cooccurrence:e-quicksave",
+          "rationale": "review: anchor evidence across 1 bucket(s) with 2 anchor evidence refs; needs typed relation/NLI confirmation before fact promotion",
+          "relation_type": "co_occurs_with",
+          "source": "e-dr-vance",
+          "status": "review",
+          "target": "e-quicksave"
+        },
+        {
+          "id": "relationship:e-dr-vance:anchored-cooccurrence:e-rowan",
+          "rationale": "review: anchor evidence across 1 bucket(s) with 2 anchor evidence refs; needs typed relation/NLI confirmation before fact promotion",
+          "relation_type": "co_occurs_with",
+          "source": "e-dr-vance",
+          "status": "review",
+          "target": "e-rowan"
+        },
+        {
+          "id": "relationship:e-mira:anchored-cooccurrence:e-quicksave",
+          "rationale": "review: anchor evidence across 1 bucket(s) with 2 anchor evidence refs; needs typed relation/NLI confirmation before fact promotion",
+          "relation_type": "co_occurs_with",
+          "source": "e-mira",
+          "status": "review",
+          "target": "e-quicksave"
+        },
+        {
+          "id": "relationship:e-mira:anchored-cooccurrence:e-rowan",
+          "rationale": "review: anchor evidence across 1 bucket(s) with 2 anchor evidence refs; needs typed relation/NLI confirmation before fact promotion",
+          "relation_type": "co_occurs_with",
+          "source": "e-mira",
+          "status": "review",
+          "target": "e-rowan"
+        },
+        {
+          "id": "relationship:e-quicksave:anchored-cooccurrence:e-rowan",
+          "rationale": "review: anchor evidence across 1 bucket(s) with 2 anchor evidence refs; needs typed relation/NLI confirmation before fact promotion",
+          "relation_type": "co_occurs_with",
+          "source": "e-quicksave",
+          "status": "review",
+          "target": "e-rowan"
+        },
+        {
+          "id": "typed:compound_cf02_x_cf03_tail_after_discovery:0:e-dr-vance:warns:e-quicksave",
+          "rationale": "accepted: anchored chunk cue promoted warns fact",
+          "relation_type": "warns",
+          "source": "e-dr-vance",
+          "status": "accepted",
+          "target": "e-quicksave"
+        }
+      ],
+      "tail_text": "Rowan was not approved by Mira after the alarm. Dr. Vance warned Quicksave after the alarm."
+    },
+    {
+      "id": "compound_cf01_x_cf02",
+      "interaction": "CF-01 x CF-02",
+      "semantic_pass": true,
+      "stale_4c_rejected_count": 1,
+      "stale_v1_blocked_against_v2": true,
+      "v1_had_mira_approved_rowan": true,
+      "v1_relationships": [
+        {
+          "id": "relationship:e-mira:anchored-cooccurrence:e-rowan",
+          "rationale": "review: anchor evidence across 1 bucket(s) with 2 anchor evidence refs; needs typed relation/NLI confirmation before fact promotion",
+          "relation_type": "co_occurs_with",
+          "source": "e-mira",
+          "status": "review",
+          "target": "e-rowan"
+        },
+        {
+          "id": "typed:compound_cf01_x_cf02:0:e-mira:approves_or_accepts:e-rowan",
+          "rationale": "accepted: anchored chunk cue promoted approves_or_accepts fact",
+          "relation_type": "approves_or_accepts",
+          "source": "e-mira",
+          "status": "accepted",
+          "target": "e-rowan"
+        }
+      ],
+      "v1_text": "Mira approved Rowan before the council.",
+      "v2_has_directed_rowan_warns_mira": true,
+      "v2_no_phantom_approval": true,
+      "v2_relationships": [
+        {
+          "id": "relationship:e-mira:anchored-cooccurrence:e-rowan",
+          "rationale": "review: anchor evidence across 1 bucket(s) with 4 anchor evidence refs; needs typed relation/NLI confirmation before fact promotion",
+          "relation_type": "co_occurs_with",
+          "source": "e-mira",
+          "status": "review",
+          "target": "e-rowan"
+        },
+        {
+          "id": "typed:compound_cf01_x_cf02:0:e-rowan:warns:e-mira",
+          "rationale": "accepted: anchored chunk cue promoted warns fact",
+          "relation_type": "warns",
+          "source": "e-rowan",
+          "status": "accepted",
+          "target": "e-mira"
+        }
+      ],
+      "v2_text": "Rowan warned Mira. Mira did not approve Rowan."
+    },
+    {
+      "alex_deferred_ambiguous": true,
+      "id": "compound_cf02_x_cf04",
+      "interaction": "CF-02 x CF-04",
+      "no_arbitrary_first_entry_edge_a": true,
+      "no_arbitrary_first_entry_edge_b": true,
+      "semantic_pass": true,
+      "text_a": "Alex was approved by Rowan.",
+      "text_a_mentions": [
+        {
+          "candidate_entity_ids": [
+            "e-alex-char",
+            "e-alex-concept"
+          ],
+          "entity_id": null,
+          "id": "mention:compound_cf02_x_cf04_a:0:4",
+          "range": [
+            0,
+            4
+          ],
+          "resolution_rationale": "deferred_ambiguous:top=0.00:second=0.00",
+          "status": "deferred_ambiguous",
+          "surface": "Alex"
+        },
+        {
+          "candidate_entity_ids": [
+            "e-rowan"
+          ],
+          "entity_id": "e-rowan",
+          "id": "compound_cf02_x_cf04_a:e-rowan:21:26:Some(ExactCanonical)",
+          "range": [
+            21,
+            26
+          ],
+          "resolution_rationale": "unique_lexicon_match",
+          "status": "accepted",
+          "surface": "Rowan"
+        }
+      ],
+      "text_a_order_invariant": true,
+      "text_a_relationships": [],
+      "text_b": "Rowan was approved by Alex.",
+      "text_b_order_invariant": true
+    }
+  ]
+}

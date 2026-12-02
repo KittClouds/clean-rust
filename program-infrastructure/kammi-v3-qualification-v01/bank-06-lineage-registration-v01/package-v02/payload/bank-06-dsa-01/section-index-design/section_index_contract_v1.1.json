@@ -1,0 +1,37 @@
+{
+  "schema": "eng_idx_01.section_index_contract.v1.1",
+  "study_id": "ENG-IDX-01",
+  "status": "STANDALONE_ENGINEERING_DESIGN_V1_1_NO_EXECUTION",
+  "independent_from_bank06_schedule": true,
+  "complexity_claims_require_profiling_first": true,
+  "zero_mutation_targets": [
+    "phoenix-native/",
+    "experiments/neon-standalone/",
+    "experiments/bonsai-05-osg/experiments/osg-03-g9/",
+    "D:/wtns008/"
+  ],
+  "mandatory_section_span_table_fields": [
+    "doc_id",
+    "source_id",
+    "source_sha256",
+    "revision_id",
+    "byte_start",
+    "byte_end",
+    "span_blake3",
+    "heading_path",
+    "channel_flags"
+  ],
+  "strict_utf8_decoding_required": true,
+  "required_channels": [
+    "positive_evidence_bm25f",
+    "structural_and_opposition_cue_manifest",
+    "semantic_relationship_and_alias_binding"
+  ],
+  "benchmark_matrix": {
+    "query_counts_Q": [1, 2, 4, 8, 16, 32],
+    "revision_churn_counts_R": [0, 1, 4, 16],
+    "comparators": ["direct_linear_scan", "transient_per_query_index", "persistent_content_addressed_index"],
+    "reported_components": ["build_ms_rss_bytes", "lookup_ms", "materialize_strict_utf8_ms", "maint_rebuild_gc_ms", "crossover_Q_star"]
+  },
+  "menu_v07_profiling_protocol": "ENG-IDX-PROF-01 (2KB..320KB empirical scaling over incumbent_mod.blocks vs generate_windows vs select_v07)"
+}

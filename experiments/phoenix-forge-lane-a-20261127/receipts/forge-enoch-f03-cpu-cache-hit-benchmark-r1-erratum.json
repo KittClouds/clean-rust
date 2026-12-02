@@ -1,0 +1,43 @@
+{
+  "schema": "phoenix_forge_enoch_f03_cpu_cache_hit_benchmark_erratum_v01",
+  "erratum_id": "FORGE_ENOCH_F03_CPU_CACHE_HIT_MEDIAN_R1",
+  "source": "THE COMPLETE Enoch.txt",
+  "source_sha256": "1fc90eda440053332599a1c88b4f89fae3174a4ded2129b2a3524e59019e40df",
+  "original_receipt": "forge-enoch-f03-cpu-cache-hit-benchmark-r1.json",
+  "original_receipt_sha256": "5534014e0e40fadb99b147a5a56d94f0c994f28c2b65a30f5aff95c47b6ef6e2",
+  "monitor_receipt": "forge-enoch-f03-cpu-cache-hit-monitor-r1.json",
+  "monitor_receipt_sha256": "6d99619533b529eac08a9fb335416771d7bd507e07a1ff947d5d1dac46e1dccf",
+  "correction": "The original runner shared an upper-middle order-statistic helper for even sample counts. This erratum reports the conventional arithmetic median of the two middle samples; original receipts remain unchanged.",
+  "calculation": {
+    "sample_count": 6,
+    "cache_sample_micros": [
+      726,
+      6690,
+      729,
+      758,
+      722,
+      798
+    ],
+    "clean_sample_micros": [
+      101868406,
+      100838634,
+      100542083,
+      100190377,
+      99888466,
+      105359172
+    ],
+    "cache_median_micros": 743.5,
+    "clean_median_micros": 100690358.5,
+    "clean_over_cache_speedup": 135427.51647612642,
+    "minimum_required_speedup": 1.03,
+    "all_six_pairs_cache_won": true,
+    "all_outputs_exact": true,
+    "performance_decision_unchanged": true
+  },
+  "retention": {
+    "source_text_persisted": false,
+    "parsed_data_persisted": false,
+    "mention_surfaces_persisted": false,
+    "receipt_contains_only_metadata": true
+  }
+}

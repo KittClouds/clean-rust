@@ -1,0 +1,49 @@
+{
+  "schema_id": "rdc-candidate-presentation.v1",
+  "task_digest_hex": "bea0168e935913ea53a8ba323bc95bc9ffa5b756a7445ede2b91e308164fa749",
+  "request_id_hex": "9d5bb6b41e201974626d8a5651335da076da841f9b715d2f7e5501b6fafe4755",
+  "receipt_hex": "52444351010004000000bea0168e935913ea53a8ba323bc95bc9ffa5b756a7445ede2b91e308164fa749e4a5c628c8e30ec3a8c1734e694077fe0b426fc43d0089f1585e840b201fd3076d162c498dc33d6b7423ee33fd22c5198bf42ff2a52d9d64f22c56b8aebc93d29adf7ac0aebf1650b1323c8b9a4b2933f7b6f7729b7559457567bdfffbae3ffb8e5b9a693a7c4cc4c43e83d261f89fe34ef505860706fafc426b13b76575d398f9e3da0915fd23b20036181f0379610a9f83857055bcd26ff585d56a84e9fc5523fb278fb2cdb07c",
+  "receipt_digest_hex": "0a3468528565f771972098ce18a05320ab98874c95d818053683131c0cf85ea4",
+  "ordered_options": [
+    {
+      "producer_ordinal": 0,
+      "action": {
+        "id": 5741,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/fix/frame.rs b/src/fix/frame.rs\n@@ -203,13 +203,17 @@\n     Ok(fields)\n }\n \n /// parse an already received raw body into fields (used by tests)\n pub fn parse_body(body: &str) -> Vec<(u32, String)> {\n-    parse_fields(body).unwrap_or_default()\n+    parse_body_result(body).unwrap_or_default()\n+}\n+\n+pub fn parse_body_result(body: &str) -> std::io::Result<Vec<(u32, String)>> {\n+    parse_fields(body)\n }\n \n /// SendingTime (52) format, e.g. \"20260912-19:24:59.056\"\n pub fn utc_timestamp() -> String {\n     chrono::Utc::now().format(\"%Y%m%d-%H:%M:%S%.3f\").to_string()\n }\n ",
+      "patch_sha256": "2c498dc33d6b7423ee33fd22c5198bf42ff2a52d9d64f22c56b8aebc93d29adf"
+    },
+    {
+      "producer_ordinal": 1,
+      "action": {
+        "id": 49274,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/fix/frame.rs b/src/fix/frame.rs\n@@ -203,13 +203,17 @@\n     Ok(fields)\n }\n \n /// parse an already received raw body into fields (used by tests)\n pub fn parse_body(body: &str) -> Vec<(u32, String)> {\n     parse_fields(body).unwrap_or_default()\n }\n \n+pub fn parse_body_result(body: &str) -> std::io::Result<Vec<(u32, String)>> {\n+    parse_fields(body)\n+}\n+\n /// SendingTime (52) format, e.g. \"20260912-19:24:59.056\"\n pub fn utc_timestamp() -> String {\n     chrono::Utc::now().format(\"%Y%m%d-%H:%M:%S%.3f\").to_string()\n }\n ",
+      "patch_sha256": "aebf1650b1323c8b9a4b2933f7b6f7729b7559457567bdfffbae3ffb8e5b9a69"
+    },
+    {
+      "producer_ordinal": 2,
+      "action": {
+        "id": 31802,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/fix/frame.rs b/src/fix/frame.rs\n@@ -203,13 +203,19 @@\n     Ok(fields)\n }\n \n /// parse an already received raw body into fields (used by tests)\n pub fn parse_body(body: &str) -> Vec<(u32, String)> {\n     parse_fields(body).unwrap_or_default()\n }\n \n+pub fn parse_body_result(body: &str) -> std::io::Result<Vec<(u32, String)>> {\n+    let mut fields = parse_fields(body)?;\n+    fields.truncate(1);\n+    Ok(fields)\n+}\n+\n /// SendingTime (52) format, e.g. \"20260912-19:24:59.056\"\n pub fn utc_timestamp() -> String {\n     chrono::Utc::now().format(\"%Y%m%d-%H:%M:%S%.3f\").to_string()\n }\n ",
+      "patch_sha256": "4cc4c43e83d261f89fe34ef505860706fafc426b13b76575d398f9e3da0915fd"
+    },
+    {
+      "producer_ordinal": 3,
+      "action": {
+        "id": 45603,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/fix/frame.rs b/src/fix/frame.rs\n@@ -203,13 +203,17 @@\n     Ok(fields)\n }\n \n /// parse an already received raw body into fields (used by tests)\n pub fn parse_body(body: &str) -> Vec<(u32, String)> {\n     parse_fields(body).unwrap_or_default()\n }\n \n+pub fn parse_body_result(body: &str) -> std::io::Result<Vec<(u32, String)>> {\n+    Ok(parse_fields(body).unwrap_or_default())\n+}\n+\n /// SendingTime (52) format, e.g. \"20260912-19:24:59.056\"\n pub fn utc_timestamp() -> String {\n     chrono::Utc::now().format(\"%Y%m%d-%H:%M:%S%.3f\").to_string()\n }\n ",
+      "patch_sha256": "0036181f0379610a9f83857055bcd26ff585d56a84e9fc5523fb278fb2cdb07c"
+    }
+  ]
+}

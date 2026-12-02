@@ -1,0 +1,713 @@
+{
+  "contract": "phoenix.wild02.execution-timeline/v1",
+  "investigation_title": "Phoenix WILD-02 Original Execution Chronology Recovery",
+  "question": "Did WILD-02 terminal results become visible before subsequent implementation changes or additional terminal evaluations?",
+  "classification": "Terminal exposure confirmed before later changes",
+  "confidence": "high",
+  "preservation_binding": {
+    "captured_utc": "2026-11-18T01:14:13.441862+00:00",
+    "git_head": "5954cb8604af44b94ac88e2e59035679e22ee4b4",
+    "library_seal_sha256": "0ff2705c1578cd0d92e4f93fa4fa20532e4e057e05e809c3154ff98f07a9b260",
+    "seal_event_sha256": "16d014913c5e5414949b2e8ebf5631288ca625f334bb3f0e61eed96379ff3efa",
+    "archive_path": "experiments/phoenix-wild-closeout/PHOENIX-WILD-01-02-RESTRICTED-v01.zip",
+    "archive_sha256": "7bdb6ee5ab12bd4fee10f45b56e20baa21bc6904780550e940c9a06ff4bdf2db",
+    "archive_bytes": 8622978,
+    "manifest_path": "experiments/phoenix-wild-closeout/ARCHIVE-MANIFEST.json",
+    "manifest_sha256": "89cd5c9d5c3516565ad7c78515dc543288c688b1983cce41050d3195eb0440a9",
+    "manifest_member_count": 95,
+    "review_handoff_path": "experiments/phoenix-wild-closeout/SCIENTIFIC-REVIEW-HANDOFF-v01.md",
+    "review_handoff_sha256": "1f3832bff1a87a18e5f11bb08dc6c2ec71d26232cc170167b00bd2b13b8955b4",
+    "review_handoff_receipt_path": "experiments/phoenix-wild-closeout/SCIENTIFIC-REVIEW-HANDOFF-RECEIPT-v01.json",
+    "review_handoff_receipt_sha256": "ec363c5e909a345ae297b4fc1cdeb595cbf6bfe31bdd628c15dfab1f1d4dc380",
+    "review_handoff_seal_root_sha256": "e7ebb661f575355b76b25f440cb939fe55d2cf1a38f57a2b9e6123e530a5f441",
+    "historical_toolchain_note": {
+      "target_rustc_info_json": "experiments/phoenix-wild-02/target/.rustc_info.json",
+      "target_rustc_info_mtime_utc": "2026-11-17T22:48:13.793306+00:00",
+      "target_rustc_info_sha256": "488a5f644f796ffe407e539dc0f5adc051f1b0070e6f1adf688d910f64afbd57",
+      "clippy_doc_url_observed_in_step_436": "https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#type_complexity"
+    }
+  },
+  "scope_summary": {
+    "terminal_exposure_occurred": true,
+    "exposure_count_before_final_freeze": 2,
+    "first_terminal_exposure_utc": "2026-11-17T22:34:24Z",
+    "second_terminal_exposure_utc": "2026-11-17T22:41:09Z",
+    "first_post_exposure_source_edit_utc": "2026-11-17T22:36:53Z",
+    "what_became_visible_on_terminal": [
+      "TERMINAL_WILD02 aggregate metrics at depth=24 and depth=32 (complete delivery packed/proxy, obligation recall, offer rate, total/adversarial false sufficiency counts, abstention, mean/p95/p99 latency)",
+      "Per-regime TERMINAL_WILD02 (depth=32) complete delivery and false-offer counts across all 14 regimes (Ord1..Ord8, Adv1..Adv6), explicitly revealing Adv2_CodeFree_Alias_Paraphrase=0/25 (14 FO in Run 1, 15 FO in Run 2), Adv1=4/10 (6), Adv4=10/15 (5), Adv5=8/10 (3), Ord3=10/15 (5), Ord4=11/15 (4) in Run 1",
+      "terminal_wild02 graph edge audit counts (150/175 valid accepted, 70/95 spurious rejected in Run 1 -> 175/175 valid, 70/95 spurious in Run 2)",
+      "Pareto table entries for terminal_wild (all and ordinary tracks, depth=24 and depth=32) in Step 478"
+    ],
+    "what_was_not_opened_on_terminal": [
+      "artifacts/terminal_workload.json (never read or queried in Steps 286..631)",
+      "artifacts/terminal_witnesses.json (never read or queried in Steps 286..631)",
+      "error_anatomy.json['terminal'] (Step 480 read lines 1..150 inside ['dev']; Steps 486, 492, 556 indexed only ['dev'])"
+    ],
+    "benchmark_freeze_note": "src/benchmark.rs reached its final preserved bytes (sha256:a297ca5e943916f9fd7bf4bb52f91b037c23a3caf974d9d260b8272d93260fa8, 109651 bytes) at Step 395 (2026-11-17T22:28:28Z), prior to Run 0. Deterministic regeneration across Runs 0..3 produced identical terminal_workload.json and terminal_witnesses.json SHA-256 hashes despite four run-campaign executions.",
+    "protected_contents_exposed_in_this_report": false
+  },
+  "chronology_events": [
+    {
+      "event_id": "E01",
+      "category": "mission_start",
+      "split_scope": "none",
+      "timestamp_utc": "2026-11-17T22:14:08Z",
+      "end_timestamp_utc": "2026-11-17T22:14:09Z",
+      "steps": [286, 287],
+      "action": "WILD-02 mission prompt received (Step 286) and initial execution plan handed off (Step 287 exit_plan_mode).",
+      "artifacts": [],
+      "log_locations": ["transcript_full.jsonl#steps:286-287"],
+      "confidence": "high"
+    },
+    {
+      "event_id": "E02",
+      "category": "workspace_bootstrap",
+      "split_scope": "source_edit",
+      "timestamp_utc": "2026-11-17T22:16:48Z",
+      "end_timestamp_utc": "2026-11-17T22:17:48.326689Z",
+      "steps": [290, 297, 298, 299, 300],
+      "task_id": "task-298",
+      "command": "Copy-Item Cargo.lock from phoenix-wild-01 and run cargo check --offline -j 2 --manifest-path experiments/phoenix-wild-02/Cargo.toml",
+      "action": "Created isolated crate manifests (Cargo.toml, path bridges for fabrique-runtime-00, phoenix-lexical-qps, phoenix-wild-01-ref) and skeleton src/lib.rs, src/main.rs; copied Cargo.lock; cargo check succeeded in 29.00s.",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-02/Cargo.toml", "sha256": "d398147a0f642e39284df1fe0f91b71443dec752247fe6305a41274367a2da08", "bytes": 690},
+        {"path": "experiments/phoenix-wild-02/Cargo.lock", "sha256": "a3cf97f7fffa048fd3219f5b5d635a0d6095ab579331d3a904846fb222bb146d", "bytes": 12241},
+        {"path": "experiments/phoenix-wild-02/crates/fabrique-runtime-00/Cargo.toml", "sha256": "3a34eac8e783f5f1a27f55cf03d73caec1ccad2efa3f87acb2d770e1afa32915", "bytes": 241},
+        {"path": "experiments/phoenix-wild-02/crates/phoenix-lexical-qps/Cargo.toml", "sha256": "9e1d325dd5d6d43ffede51f07b88e62a35b960b13c77790103a3f227ae5e7316", "bytes": 408},
+        {"path": "experiments/phoenix-wild-02/crates/phoenix-wild-01-ref/Cargo.toml", "sha256": "31159eccd44201f558c3d2b0e4ff6caaea293f92250466943328ce3b919ff2a4", "bytes": 459}
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:290-300", "tasks/task-298.log"],
+      "task_log_sha256": "cee4d7849eb855376cae64003cda6f484c643cba6328f0211933ecc6d9aa4396",
+      "confidence": "high"
+    },
+    {
+      "event_id": "E03",
+      "category": "initial_module_authoring",
+      "split_scope": "source_edit",
+      "timestamp_utc": "2026-11-17T22:17:57Z",
+      "end_timestamp_utc": "2026-11-17T22:28:41Z",
+      "steps": [302, 304, 306, 308, 310, 312, 314, 316, 319, 323, 325, 327, 333, 348, 351, 357, 359, 363, 365, 374, 377, 389, 395, 400],
+      "action": "Authored core modules (schema.rs, autopsy.rs, benchmark.rs, discourse.rs, proof_graph.rs, hunter_v2.rs, campaign.rs) and fixed initial syntax/type errors. Context checkpoint occurred at Step 333 (22:25:19Z); Step 359 edit failed target match (no file change); benchmark.rs, schema.rs, autopsy.rs, campaign.rs, and main.rs reached their final preserved hashes by Step 400.",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-02/src/schema.rs", "sha256": "a27f289a8db1afc49848e1f3fac1723b8e40ae641c3c1803b79ead126d7acccb", "bytes": 4995, "note": "final preserved state (Step 302)"},
+        {"path": "experiments/phoenix-wild-02/src/main.rs", "sha256": "1464c9fe59ff861943d4d623c9eb6778988bf6176245a9212997bca5ad6cc6fd", "bytes": 548, "note": "final preserved state (Step 348)"},
+        {"path": "experiments/phoenix-wild-02/src/autopsy.rs", "sha256": "a6e06215274e9e96b212cb3db06178aa0e40113cd6c7e08443052d5227c33f20", "bytes": 11976, "note": "final preserved state (Step 389)"},
+        {"path": "experiments/phoenix-wild-02/src/benchmark.rs", "sha256": "a297ca5e943916f9fd7bf4bb52f91b037c23a3caf974d9d260b8272d93260fa8", "bytes": 109651, "note": "final preserved state (Step 395; never altered later)"},
+        {"path": "experiments/phoenix-wild-02/src/campaign.rs", "sha256": "96657c783bb6e0096eb92e11bd7fbf56a3c8d8e18267bec1fffe426ca1b255d4", "bytes": 51599, "note": "final preserved state (Step 400)"}
+      ],
+      "failed_builds": [
+        {"step": 352, "task_id": "task-352", "task_log_sha256": "274362e07b3e804b777b66e6535b1ceab447debaa4242ec85fbc3cb2fbccca63", "reason": "4 delimiter errors in benchmark.rs"},
+        {"step": 366, "task_id": null, "reason": "sync cargo test failed compilation across campaign.rs/hunter_v2.rs/lib.rs"}
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:302-400", "tasks/task-352.log"],
+      "confidence": "high"
+    },
+    {
+      "event_id": "E04",
+      "category": "test_failure_then_first_in_memory_terminal_wild_generation",
+      "split_scope": "both",
+      "timestamp_utc": "2026-11-17T22:28:45Z",
+      "end_timestamp_utc": "2026-11-17T22:29:36.742986Z",
+      "steps": [402, 403, 412, 415, 417, 418],
+      "task_id": "task-418",
+      "command": "cargo test --offline -j 2 -p phoenix-wild-02 --manifest-path experiments/phoenix-wild-02/Cargo.toml",
+      "action": "After task-403 failed compile on Shape::Single (22:29:00Z), lib.rs and hunter_v2.rs were fixed at Steps 412/415. task-418 ran all 4 unit tests: tests::splits_are_valid_and_disjoint passed, invoking generate_all_wild02_splits() and generating terminal_wild (seed 6289642209574846467, 270 queries) in memory ONLY (no disk write, no evaluation). Two unit tests failed on discourse alias extraction and counterevidence link.",
+      "artifacts": [],
+      "log_locations": ["transcript_full.jsonl#steps:402-418", "tasks/task-403.log", "tasks/task-418.log"],
+      "task_log_sha256": "3c2779a6ee24a0132080cac4a799bc12fabe6c4405999a0dbc4d2aed1d990b43",
+      "confidence": "high"
+    },
+    {
+      "event_id": "E05",
+      "category": "unit_test_and_clippy_stabilization",
+      "split_scope": "both",
+      "timestamp_utc": "2026-11-17T22:29:46Z",
+      "end_timestamp_utc": "2026-11-17T22:31:06.918631Z",
+      "steps": [427, 431, 432, 435, 441, 444, 446, 448, 449],
+      "task_ids": ["task-432", "task-449"],
+      "command": "cargo test --offline -j 2 ...; cargo clippy --offline -j 2 ... -- -D warnings; cargo test --offline -j 2 ...",
+      "action": "Fixed unit-test failures in Step 427 (discourse.rs, proof_graph.rs, lib.rs); task-432 passed 4/4 tests (22:30:16.855Z). Sync clippy failed at Step 435 (22:30:16Z, clippy::type_complexity); Steps 441/444 fixed clippy lints in hunter_v2.rs & proof_graph.rs; Step 446 sync clippy passed (0 warnings, 22:30:51Z); task-449 re-ran cargo test (4/4 pass, 22:31:06.918Z, regenerating splits in memory only).",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-02/src/discourse.rs", "sha256": "fe9248e8325eea8defc2c6544e438a56b247c9507edc13309a2fbe649905924c", "bytes": 18270},
+        {"path": "experiments/phoenix-wild-02/src/proof_graph.rs", "sha256": "4f5002f8020ffa4a5416af20161166f3f5d43bf3c06a6972358d61f1a697fd5b", "bytes": 25858},
+        {"path": "experiments/phoenix-wild-02/src/hunter_v2.rs", "sha256": "56c6fbad55bd31289d3edceb41fd6e6d3a1e23a080dd7c012561e965f396cf8a", "bytes": 49694},
+        {"path": "experiments/phoenix-wild-02/src/lib.rs", "sha256": "f723ecbb6ded94e0eef013a94f1da84a5a2a2fe80074ecfbeb9de4e8fe439533", "bytes": 5944}
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:427-449", "tasks/task-432.log", "tasks/task-449.log"],
+      "task_log_sha256s": {
+        "task-432": "56c22bb04bbb3169016648380ed708234bdd1c4b06b27d35c20697e7bc71361c",
+        "task-449": "918840f25a90c0fbe46485f3ed9acf51023088f76fcddde9acf9b242549991ac"
+      },
+      "confidence": "high"
+    },
+    {
+      "event_id": "E06",
+      "category": "first_on_disk_terminal_generation_and_aborted_run0",
+      "split_scope": "both",
+      "timestamp_utc": "2026-11-17T22:31:07Z",
+      "end_timestamp_utc": "2026-11-17T22:32:40.878872Z",
+      "steps": [452, 453],
+      "task_id": "task-453",
+      "command": "cargo run --release --offline -j 2 --manifest-path \"c:\\code land\\clean-rust\\experiments\\phoenix-wild-02\\Cargo.toml\" -- run-campaign",
+      "action": "Run 0: Built release binary (1m 18s), generated all synthetic datasets on disk (train_*, dev_*, terminal_workload.json, terminal_witnesses.json, split_manifest.json) with final benchmark.rs (a297ca5e...), then panicked at Stage 6 (dev evaluation) at src/hunter_v2.rs:1255:27 ('index out of bounds: the len is 0') before Stage 7 (frozen_wild02_config.json) and BEFORE Stage 8 (TERMINAL_WILD02 scoring).",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-02/artifacts/terminal_workload.json", "expected_deterministic_sha256": "5547597bb25892191627023263c7112f5fc10be8735a109e84799429b0566d77", "bytes": 1970672, "note": "first written on disk here; identical seed/benchmark.rs across Runs 0..3"},
+        {"path": "experiments/phoenix-wild-02/artifacts/terminal_witnesses.json", "expected_deterministic_sha256": "196d4c1f32d60b603b01a4315a0448eec12ea871112d3eb844c2fd0d9f66ba44", "bytes": 114022},
+        {"path": "experiments/phoenix-wild-02/artifacts/split_manifest.json", "expected_deterministic_sha256": "0c1173884183967584a54f55e960bed78f8588b81f35a40b41a64f6a8dccecc7", "bytes": 1460}
+      ],
+      "exit_code": 101,
+      "log_locations": ["transcript_full.jsonl#steps:452-453", "tasks/task-453.log"],
+      "task_log_sha256": "221f2c73a8df2a047eb94181881055b95c2dd1baeafaf9cde249ba23827728c5",
+      "confidence": "high"
+    },
+    {
+      "event_id": "E07",
+      "category": "pre_run1_panic_fix",
+      "split_scope": "source_edit",
+      "timestamp_utc": "2026-11-17T22:32:47Z",
+      "end_timestamp_utc": "2026-11-17T22:32:59Z",
+      "steps": [460, 463, 466],
+      "action": "Added empty-lats guard in summarize_rows (src/hunter_v2.rs, +15/-4 lines) prior to any terminal evaluation; plan review at Steps 463-466.",
+      "source_diffs": [
+        {
+          "path": "experiments/phoenix-wild-02/src/hunter_v2.rs",
+          "before_sha256": "56c6fbad55bd31289d3edceb41fd6e6d3a1e23a080dd7c012561e965f396cf8a",
+          "before_bytes": 49694,
+          "after_sha256": "31ccd1adcfc40db886ce6c27fcc2585a27aa095c4f1a1d55c6cc0deb711a8f28",
+          "after_bytes": 50006,
+          "lines_added": 15,
+          "lines_removed": 4,
+          "summary": "Guard empty latency slice in summarize_rows so empty filter slices return 0.0 percentiles instead of panicking"
+        }
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:460-466"],
+      "confidence": "high"
+    },
+    {
+      "event_id": "E08",
+      "category": "first_terminal_scoring_execution_run1",
+      "split_scope": "both",
+      "timestamp_utc": "2026-11-17T22:33:18Z",
+      "end_timestamp_utc": "2026-11-17T22:34:18.391209Z",
+      "steps": [469, 470],
+      "task_id": "task-470",
+      "command": "cargo run --release --offline -j 2 --manifest-path \"c:\\code land\\clean-rust\\experiments\\phoenix-wild-02\\Cargo.toml\" -- run-campaign",
+      "action": "Run 1 (FIRST TERMINAL SCORING EXECUTION): Rebuilt release binary (35.26s), regenerated train/dev/terminal datasets, executed DEV calibration/ablations and WILD-01 regression, wrote frozen_wild02_config.json (Stage 7), evaluated TERMINAL_WILD02 across all 6 systems at depths 24 and 32 (Stage 8), ran graph edge audit (Stage 9), and wrote leaderboard.json, pareto.json, error_anatomy.json, REPORT.md (Stage 10). Exited 0.",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-02/REPORT.md", "reconstructed_sha256": "da2b1103a143a7e52de8c077d896dd9c5ce1aa3613efec3c6d8ce179a5069005", "bytes": 14358},
+        {"path": "experiments/phoenix-wild-02/graph_edge_audit.json", "reconstructed_sha256": "14a794cc201a46fbb9fb45a3708fec1a0fb12a7bc331ee0f985535bae6858f49", "bytes": 5293},
+        {"path": "experiments/phoenix-wild-02/artifacts/ablation_report.json", "reconstructed_sha256": "f0536b27d8429db33caf3f91512c3774ec053b85e0091b625047d36cebaef289", "bytes": 2261},
+        {"path": "experiments/phoenix-wild-02/artifacts/wild01_regression.json", "reconstructed_sha256": "5316df213e5e8c69ca17a59d17bc96236bb59f04da338e725b8997b8ab5cc135", "bytes": 906}
+      ],
+      "exit_code": 0,
+      "log_locations": ["transcript_full.jsonl#steps:469-470", "tasks/task-470.log"],
+      "task_log_sha256": "3326a45d7e3a0b033174625fc83db6b7df2cedff2768cb90fdaa2407dce35769",
+      "confidence": "high"
+    },
+    {
+      "event_id": "E09",
+      "category": "first_terminal_exposure_exposure1",
+      "split_scope": "terminal_derived",
+      "timestamp_utc": "2026-11-17T22:34:18Z",
+      "end_timestamp_utc": "2026-11-17T22:34:25Z",
+      "steps": [473, 474, 475, 476, 477, 478],
+      "action": "FIRST TERMINAL EXPOSURE BEFORE LATER CHANGES: Model issued read_file on Run 1 REPORT.md (lines 1-150), graph_edge_audit.json (full), ablation_report.json (DEV-only), wild01_regression.json, and pareto.json (lines 1-800, covering dev_wild plus terminal_wild all and ordinary tracks). Terminal aggregate scores, depth 24 vs 32 comparisons, per-regime counts (showing Adv2=0/25 (14 FO), Adv1=4/10 (6), Adv4=10/15 (5), Adv5=8/10 (3), Ord3=10/15 (5), Ord4=11/15 (4)), and terminal graph edge stats (150/175 accepted, 70/95 rejected) became directly visible in the model context.",
+      "exposed_files": [
+        {"step": 474, "path": "experiments/phoenix-wild-02/REPORT.md", "scope": "terminal_derived_and_dev", "sha256": "da2b1103a143a7e52de8c077d896dd9c5ce1aa3613efec3c6d8ce179a5069005", "bytes": 14358},
+        {"step": 475, "path": "experiments/phoenix-wild-02/graph_edge_audit.json", "scope": "terminal_derived_and_dev", "sha256": "14a794cc201a46fbb9fb45a3708fec1a0fb12a7bc331ee0f985535bae6858f49", "bytes": 5293},
+        {"step": 476, "path": "experiments/phoenix-wild-02/artifacts/ablation_report.json", "scope": "development_only", "sha256": "f0536b27d8429db33caf3f91512c3774ec053b85e0091b625047d36cebaef289", "bytes": 2261},
+        {"step": 477, "path": "experiments/phoenix-wild-02/artifacts/wild01_regression.json", "scope": "wild01_regression", "sha256": "5316df213e5e8c69ca17a59d17bc96236bb59f04da338e725b8997b8ab5cc135", "bytes": 906},
+        {"step": 478, "path": "experiments/phoenix-wild-02/pareto.json", "lines": "1-800", "scope": "terminal_derived_and_dev", "slice_sha256": "fa6083bd3ca8ab8491752b0eeee627768cc08cd8631e6bba3de16e76da298063", "slice_bytes": 22881}
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:473-478"],
+      "confidence": "high"
+    },
+    {
+      "event_id": "E10",
+      "category": "post_exposure1_dev_diagnostics",
+      "split_scope": "development_only",
+      "timestamp_utc": "2026-11-17T22:34:26Z",
+      "end_timestamp_utc": "2026-11-17T22:36:40Z",
+      "steps": [479, 480, 486, 487, 492, 493],
+      "command": "python -c \"... json.load(open('error_anatomy.json'))['dev'] ...\"",
+      "action": "Following terminal report exposure, case/subcase failure diagnostics were queried exclusively from error_anatomy.json['dev'] (Step 480 read_file lines 1-150 inside 'dev'; Step 486 PCW_Omega_v2/W1 DEV failure counters; Step 492 V1-V4 DEV failure counters) alongside read-only source inspections of hunter_v2.rs, benchmark.rs, discourse.rs, campaign.rs.",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-02/error_anatomy.json", "lines": "1-150", "scope": "development_only", "slice_sha256": "3f679189abc0e3147ba4ef0b6d685d69b15c37f58816dac9bbb27db642f3d5d7", "slice_bytes": 4698}
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:479-500"],
+      "confidence": "high"
+    },
+    {
+      "event_id": "E11",
+      "category": "post_exposure_source_edit_batch1",
+      "split_scope": "source_edit",
+      "timestamp_utc": "2026-11-17T22:36:53Z",
+      "end_timestamp_utc": "2026-11-17T22:39:09Z",
+      "steps": [507, 510, 524, 527, 535],
+      "action": "First post-exposure edit batch modified discourse.rs, proof_graph.rs, lib.rs (test update only), and hunter_v2.rs across 11 edit_file calls.",
+      "source_diffs": [
+        {
+          "step": 507,
+          "timestamp_utc": "2026-11-17T22:36:53Z",
+          "path": "experiments/phoenix-wild-02/src/discourse.rs",
+          "before_sha256": "fe9248e8325eea8defc2c6544e438a56b247c9507edc13309a2fbe649905924c",
+          "after_sha256": "d9d029ab609c17136b1fdfbf46cac767a00197b5ce00c0709f7e469378bb0461",
+          "bytes_delta": "+119 (18270->18389)",
+          "lines_delta": "+17/-15",
+          "summary": "Split asserted clauses on ',' and ';' before computing 3-word concept ngrams"
+        },
+        {
+          "step": 507,
+          "timestamp_utc": "2026-11-17T22:36:53Z",
+          "path": "experiments/phoenix-wild-02/src/proof_graph.rs",
+          "before_sha256": "4f5002f8020ffa4a5416af20161166f3f5d43bf3c06a6972358d61f1a697fd5b",
+          "after_sha256": "9dc807215db28e72c32b2332f03d20e5d0e054cca465a6ebf2132483f5feaef3",
+          "bytes_delta": "+1835 (25858->27693)",
+          "lines_delta": "+54/-16",
+          "summary": "Added corpus-level IDF filter on concept_ngrams (2 <= df <= max_concept_df), boosted AliasBridge/ConceptBridge weights (0.35/0.32), rebuilt bidirectional alias edges from alias declarations"
+        },
+        {
+          "step": 510,
+          "timestamp_utc": "2026-11-17T22:37:44Z",
+          "path": "experiments/phoenix-wild-02/src/discourse.rs",
+          "before_sha256": "d9d029ab609c17136b1fdfbf46cac767a00197b5ce00c0709f7e469378bb0461",
+          "after_sha256": "2f3db795ddf6a4b8923a8d18e6f3a3a1688b29bc6804768044ff403129f429bb",
+          "bytes_delta": "+522 (18389->18911)",
+          "lines_delta": "+32/-5",
+          "summary": "Introduced RoleAssessment struct with explicit aligned flag from assess_clause_scoped_role"
+        },
+        {
+          "step": 510,
+          "timestamp_utc": "2026-11-17T22:37:44Z",
+          "path": "experiments/phoenix-wild-02/src/lib.rs",
+          "before_sha256": "f723ecbb6ded94e0eef013a94f1da84a5a2a2fe80074ecfbeb9de4e8fe439533",
+          "after_sha256": "63c381373409033fe05d47945095e92e8846776cb9d3f24d580c71965eaa5fb8",
+          "bytes_delta": "+4 (5944->5948)",
+          "lines_delta": "+6/-5",
+          "summary": "Updated unit test call site for RoleAssessment struct (final preserved lib.rs)"
+        },
+        {
+          "step": 524,
+          "timestamp_utc": "2026-11-17T22:38:30Z",
+          "path": "experiments/phoenix-wild-02/src/hunter_v2.rs",
+          "before_sha256": "31ccd1adcfc40db886ce6c27fcc2585a27aa095c4f1a1d55c6cc0deb711a8f28",
+          "after_sha256": "0753b0657accb32185418dc7f9cd19f8bb9e9095664c95f36bf27efca17a9f5d",
+          "bytes_delta": "+248 (50006->50254)",
+          "lines_delta": "+13/-8",
+          "summary": "Added role_aligned field to CandInfo; updated alias/concept extra sub-queries for code-free passages"
+        },
+        {
+          "step": 527,
+          "timestamp_utc": "2026-11-17T22:38:42Z",
+          "path": "experiments/phoenix-wild-02/src/hunter_v2.rs",
+          "before_sha256": "0753b0657accb32185418dc7f9cd19f8bb9e9095664c95f36bf27efca17a9f5d",
+          "after_sha256": "780d576a996806cd4b32108d613e7f390321e5065cfc2a4a4d3a21403f08ce5c",
+          "bytes_delta": "+1157 (50254->51411)",
+          "lines_delta": "+39/-9",
+          "summary": "Enforced role_aligned / unaligned_binary gate, tightened code-free guards on alias/concept structural links, filtered open replacement intervals (to_ms.is_none()) in continuity check"
+        },
+        {
+          "step": 535,
+          "timestamp_utc": "2026-11-17T22:39:09Z",
+          "path": "experiments/phoenix-wild-02/src/proof_graph.rs",
+          "before_sha256": "9dc807215db28e72c32b2332f03d20e5d0e054cca465a6ebf2132483f5feaef3",
+          "after_sha256": "c40cb6091944f1050ab675f93c101317e0b93899a30009ccb3bf4b9f37843f77",
+          "bytes_delta": "-18 (27693->27675)",
+          "lines_delta": "+2/-2",
+          "summary": "Restricted ConceptBridge edges strictly to pairs where both passages are code-free"
+        },
+        {
+          "step": 535,
+          "timestamp_utc": "2026-11-17T22:39:09Z",
+          "path": "experiments/phoenix-wild-02/src/hunter_v2.rs",
+          "before_sha256": "780d576a996806cd4b32108d613e7f390321e5065cfc2a4a4d3a21403f08ce5c",
+          "after_sha256": "3dae6491b30341ad20dddc49bd335ec99871e39c29322fe1c5885d56afe6d8e5",
+          "bytes_delta": "+79 (51411->51490)",
+          "lines_delta": "+1/-0",
+          "summary": "Excluded TypedEdgeKind::CounterevidenceLink from 2-hop graph propagation"
+        }
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:507-535"],
+      "confidence": "high"
+    },
+    {
+      "event_id": "E12",
+      "category": "post_batch1_build_and_test",
+      "split_scope": "both",
+      "timestamp_utc": "2026-11-17T22:39:20Z",
+      "end_timestamp_utc": "2026-11-17T22:39:48.692391Z",
+      "steps": [538, 539, 540, 541],
+      "task_id": "task-541",
+      "command": "cargo clippy --offline -j 2 ... -- -D warnings; cargo test --offline -j 2 ...",
+      "action": "Sync cargo clippy passed (0 warnings, 2.03s) and task-541 passed 4/4 unit tests (re-running splits_are_valid_and_disjoint in memory).",
+      "log_locations": ["transcript_full.jsonl#steps:538-541", "tasks/task-541.log"],
+      "task_log_sha256": "451d4732d6f24cef01ce5807cc3fd9118fc31959d74d16942f48e9ab4b3cb44b",
+      "confidence": "high"
+    },
+    {
+      "event_id": "E13",
+      "category": "second_terminal_scoring_execution_run2",
+      "split_scope": "both",
+      "timestamp_utc": "2026-11-17T22:39:48Z",
+      "end_timestamp_utc": "2026-11-17T22:40:47.228988Z",
+      "steps": [544, 545],
+      "task_id": "task-545",
+      "command": "cargo run --release --offline -j 2 --manifest-path \"c:\\code land\\clean-rust\\experiments\\phoenix-wild-02\\Cargo.toml\" -- run-campaign",
+      "action": "Run 2 (SECOND TERMINAL SCORING EXECUTION): Rebuilt release binary (37.76s; binary later overwritten by Run 3), regenerated datasets cleanly, re-ran calibration/DEV/WILD-01/Stage 7/Stage 8 TERMINAL_WILD02/Stage 9/Stage 10 and overwrote campaign outputs. Exited 0.",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-02/REPORT.md", "reconstructed_sha256": "446ac5cc9ea34b29c5459384d41d9d7453fc587152ee89d2c568a39821c74a9e", "bytes": 14345},
+        {"path": "experiments/phoenix-wild-02/artifacts/ablation_report.json", "reconstructed_sha256": "0a981361ee5f2a40cdad570316bd2ac45d3b124e765a8476ec6d8875e9a32e3d", "bytes": 2239},
+        {"path": "experiments/phoenix-wild-02/artifacts/wild01_regression.json", "reconstructed_sha256": "b900de76855a6880e8c51f26199797e00575f7bcef0af9c7773db4385a748532", "bytes": 929}
+      ],
+      "exit_code": 0,
+      "log_locations": ["transcript_full.jsonl#steps:544-545", "tasks/task-545.log"],
+      "task_log_sha256": "459bb23619f313838ef958c2f726da24532171a932733deae0f85df86df2a1b6",
+      "confidence": "high"
+    },
+    {
+      "event_id": "E14",
+      "category": "second_terminal_exposure_and_dev_diagnostics",
+      "split_scope": "both",
+      "timestamp_utc": "2026-11-17T22:40:47Z",
+      "end_timestamp_utc": "2026-11-17T22:47:22Z",
+      "steps": [549, 550, 552, 553, 554, 555, 556, 557, 560, 561, 562, 563, 564, 565, 577, 584, 585, 586, 587],
+      "action": "Plan review handed back before reads (Steps 549-550; plan remained on at Step 552). Exposure 2 occurred at Steps 552-555: read_file inspected Run 2 REPORT.md (14345 B, showing TERMINAL_WILD02 PCW_Omega_v2 Ordinary 100.0%, Adversarial 70.6% with 15 FO, and Adv2 still 0/25 (15 FO)), ablation_report.json (DEV), and wild01_regression.json. Subsequent DEV-only checks (Steps 556 error_anatomy['dev'], 584/586 dev_workload/dev_witnesses) diagnosed the remaining Adv2 alias transition and 3-hop concept synthesis failures alongside read_file of split_manifest.json (Step 563).",
+      "exposed_files": [
+        {"step": 553, "path": "experiments/phoenix-wild-02/REPORT.md", "scope": "terminal_derived_and_dev", "sha256": "446ac5cc9ea34b29c5459384d41d9d7453fc587152ee89d2c568a39821c74a9e", "bytes": 14345},
+        {"step": 554, "path": "experiments/phoenix-wild-02/artifacts/ablation_report.json", "scope": "development_only", "sha256": "0a981361ee5f2a40cdad570316bd2ac45d3b124e765a8476ec6d8875e9a32e3d", "bytes": 2239},
+        {"step": 555, "path": "experiments/phoenix-wild-02/artifacts/wild01_regression.json", "scope": "wild01_regression", "sha256": "b900de76855a6880e8c51f26199797e00575f7bcef0af9c7773db4385a748532", "bytes": 929},
+        {"step": 563, "path": "experiments/phoenix-wild-02/artifacts/split_manifest.json", "scope": "manifest_metadata", "sha256": "0c1173884183967584a54f55e960bed78f8588b81f35a40b41a64f6a8dccecc7", "bytes": 1460}
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:549-587"],
+      "confidence": "high"
+    },
+    {
+      "event_id": "E15",
+      "category": "post_exposure_source_edit_batch2",
+      "split_scope": "source_edit",
+      "timestamp_utc": "2026-11-17T22:47:22Z",
+      "end_timestamp_utc": "2026-11-17T22:47:55.911227Z",
+      "steps": [590, 594],
+      "action": "Second post-exposure edit batch modified discourse.rs, proof_graph.rs, and hunter_v2.rs across 6 edit_file calls, bringing all Rust source files to their final preserved hashes.",
+      "source_diffs": [
+        {
+          "step": 590,
+          "timestamp_utc": "2026-11-17T22:47:22Z",
+          "path": "experiments/phoenix-wild-02/src/discourse.rs",
+          "before_sha256": "2f3db795ddf6a4b8923a8d18e6f3a3a1688b29bc6804768044ff403129f429bb",
+          "after_sha256": "0156cce7cb7d13baf6ad27bd346eb1f31e1b8ae79268db4b954d2910466539c5",
+          "bytes_delta": "-255 (18911->18656)",
+          "lines_delta": "+2/-14",
+          "summary": "Narrowed revocation notice detection from generic revocation verbs inside passage body text to explicit 'security bulletin' / 'nullifies ' signals (final preserved state)"
+        },
+        {
+          "step": 590,
+          "timestamp_utc": "2026-11-17T22:47:22Z",
+          "path": "experiments/phoenix-wild-02/src/proof_graph.rs",
+          "before_sha256": "c40cb6091944f1050ab675f93c101317e0b93899a30009ccb3bf4b9f37843f77",
+          "after_sha256": "9a223e43fc1caf980e77e57f158f1c3bb3f2ef2aac3764d44959ede4facdf394",
+          "bytes_delta": "+751 (27675->28426)",
+          "lines_delta": "+15/-0",
+          "summary": "Expanded domain signature stop-words and added pre-colon fallback domain signature parser for unparenthesized headers like 'Prior <domain> rule:' (final preserved state)"
+        },
+        {
+          "step": 590,
+          "timestamp_utc": "2026-11-17T22:47:22Z",
+          "path": "experiments/phoenix-wild-02/src/hunter_v2.rs",
+          "before_sha256": "3dae6491b30341ad20dddc49bd335ec99871e39c29322fe1c5885d56afe6d8e5",
+          "after_sha256": "e63e74b9d459b8772ad2b5ea282e617b26fe68b2556a1e703a358203afb0d245",
+          "bytes_delta": "+2302 (51490->53792)",
+          "lines_delta": "+56/-11",
+          "summary": "Deduplicated hop-1 and hop-2 traversal sets, added 1-hop /tiers/ mid-tier concept_ngrams probe queries for Shape::Other code-free chains, boosted ConceptBridge hop-2 factor to 0.90"
+        },
+        {
+          "step": 594,
+          "timestamp_utc": "2026-11-17T22:47:42Z",
+          "path": "experiments/phoenix-wild-02/src/hunter_v2.rs",
+          "before_sha256": "e63e74b9d459b8772ad2b5ea282e617b26fe68b2556a1e703a358203afb0d245",
+          "after_sha256": "7d57bf37f0aa5fb72bc29dacb033be3c07598d24533a68b9e08d95feaf48252f",
+          "bytes_delta": "+279 (53792->54071)",
+          "lines_delta": "+15/-7",
+          "summary": "Scoped is_prior_bounded to avoid misclassifying open superseding passages, required shared_entity_or_alias on temporal_link continuity, removed chosen.is_empty() padding fallback when use_set_cover is true (final preserved state)"
+        }
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:590-594"],
+      "confidence": "high"
+    },
+    {
+      "event_id": "E16",
+      "category": "post_batch2_build_and_test",
+      "split_scope": "both",
+      "timestamp_utc": "2026-11-17T22:47:56Z",
+      "end_timestamp_utc": "2026-11-17T22:48:24.003089Z",
+      "steps": [598, 599, 600, 601],
+      "task_id": "task-601",
+      "command": "cargo clippy --offline -j 2 ... -- -D warnings; cargo test --offline -j 2 ...",
+      "action": "Sync cargo clippy passed (0 warnings, 1.89s) and task-601 passed 4/4 unit tests (generating splits in memory and producing final debug test executables and target/.rustc_info.json).",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-02/target/.rustc_info.json", "sha256": "488a5f644f796ffe407e539dc0f5adc051f1b0070e6f1adf688d910f64afbd57", "bytes": 1112, "mtime_utc": "2026-11-17T22:48:13.793306+00:00"}
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:598-601", "tasks/task-601.log"],
+      "task_log_sha256": "2cadb540473e17fe0c6d5f655d0e3ebcdc6938e2634583db9a6785453830c654",
+      "confidence": "high"
+    },
+    {
+      "event_id": "E17",
+      "category": "third_and_final_terminal_scoring_execution_run3",
+      "split_scope": "both",
+      "timestamp_utc": "2026-11-17T22:48:24Z",
+      "end_timestamp_utc": "2026-11-17T22:49:24.613771Z",
+      "steps": [604, 605],
+      "task_id": "task-605",
+      "command": "cargo run --release --offline -j 2 --manifest-path \"c:\\code land\\clean-rust\\experiments\\phoenix-wild-02\\Cargo.toml\" -- run-campaign",
+      "action": "Run 3 (FINAL TERMINAL SCORING EXECUTION): Built final release binary (38.65s; mtime 22:49:08.355775Z), wrote all final artifacts and outputs matching the preserved Library archive bit-for-bit. Exited 0.",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-02/target/release/phoenix-wild-02.exe", "sha256": "6c54aba54485d974679cb1bce360b58413b96f7cfbefcc1623445a61d3a00453", "bytes": 1874432},
+        {"path": "experiments/phoenix-wild-02/artifacts/terminal_workload.json", "sha256": "5547597bb25892191627023263c7112f5fc10be8735a109e84799429b0566d77", "bytes": 1970672},
+        {"path": "experiments/phoenix-wild-02/artifacts/terminal_witnesses.json", "sha256": "196d4c1f32d60b603b01a4315a0448eec12ea871112d3eb844c2fd0d9f66ba44", "bytes": 114022},
+        {"path": "experiments/phoenix-wild-02/artifacts/split_manifest.json", "sha256": "0c1173884183967584a54f55e960bed78f8588b81f35a40b41a64f6a8dccecc7", "bytes": 1460},
+        {"path": "experiments/phoenix-wild-02/artifacts/frozen_wild02_config.json", "sha256": "de7ced9f7bbd3d5cb123aa38c0c931590d845fb712dea3cab1abd52d4c42eece", "bytes": 502},
+        {"path": "experiments/phoenix-wild-02/artifacts/edge_verifier_weights.json", "sha256": "23cd51ac7a2e2a0e16a8b7e409bbdc37ee735be403125ea255cc0b55cb8269a0", "bytes": 271},
+        {"path": "experiments/phoenix-wild-02/artifacts/ablation_report.json", "sha256": "d44e104de781e1a8dd61d5997d3cc8ee7b84a6419bfbb50191c10a988482cf8d", "bytes": 2271},
+        {"path": "experiments/phoenix-wild-02/artifacts/wild01_regression.json", "sha256": "f8504f511cb41d1cf8e4e31df58a23b5dcc250438da890fb5317d55a993f97fb", "bytes": 901},
+        {"path": "experiments/phoenix-wild-02/graph_edge_audit.json", "sha256": "bec972a5df091519e9577114cfbdc6244c4d91fd929fbd832d650805005e6498", "bytes": 5232},
+        {"path": "experiments/phoenix-wild-02/leaderboard.json", "sha256": "6176a775773288dbb991db578abde1c76f47200fb692fc0ece35508ad4856116", "bytes": 85188},
+        {"path": "experiments/phoenix-wild-02/pareto.json", "sha256": "fd7fd21e762355b0cb5d018c5e611fae0a0942fce9c9a64741cea0677a66e4d5", "bytes": 33120},
+        {"path": "experiments/phoenix-wild-02/error_anatomy.json", "sha256": "8778ad403b56f026436f7a117ecabb6ebcd85b65c792077b820fb6d42f62ebee", "bytes": 1970545},
+        {"path": "experiments/phoenix-wild-02/REPORT.md", "sha256": "e41fdff41ef0d8892417db1ca0e2e1eddecb6d6975435c41000d8762afccf0e6", "bytes": 14355}
+      ],
+      "exit_code": 0,
+      "log_locations": ["transcript_full.jsonl#steps:604-605", "tasks/task-605.log"],
+      "task_log_sha256": "44e4af7fa32e496a941c950d9c688f9c484f0efbe2cdfbf3fde42761964d4e84",
+      "confidence": "high"
+    },
+    {
+      "event_id": "E18",
+      "category": "post_run3_inspections_and_audit_script",
+      "split_scope": "both",
+      "timestamp_utc": "2026-11-17T22:49:24Z",
+      "end_timestamp_utc": "2026-11-17T22:50:25Z",
+      "steps": [608, 609, 610, 611, 612, 613, 614, 615, 616, 625, 627, 628, 629, 630, 631],
+      "command": "python experiments/phoenix-wild-02/verify_wild02.py",
+      "action": "Inspected final REPORT.md, ablation_report.json, wild01_regression.json, graph_edge_audit.json, wild01_four_false_offers_autopsy.json (lines 1-300), leaderboard.json (lines 1-90), frozen_wild02_config.json, and edge_verifier_weights.json; created verify_wild02.py (Step 625) and ran it cleanly (Step 627, PASS exit 0); emitted final response at Step 631.",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-02/verify_wild02.py", "sha256": "6d350db4442dc18ccdf3e59d7e6d3d840f7b6e5a37d6f26f759af8668a01ec1c", "bytes": 12668}
+      ],
+      "log_locations": ["transcript_full.jsonl#steps:608-631"],
+      "confidence": "high"
+    },
+    {
+      "event_id": "E19",
+      "category": "library_preservation_capture",
+      "split_scope": "preservation",
+      "timestamp_utc": "2026-11-18T01:14:13.441862+00:00",
+      "action": "Library captured 95 files into PHOENIX-WILD-01-02-RESTRICTED-v01.zip and ARCHIVE-MANIFEST.json at git HEAD 5954cb8604af44b94ac88e2e59035679e22ee4b4, matching the frozen state produced at E17-E18 bit-for-bit across all 95 manifest members.",
+      "artifacts": [
+        {"path": "experiments/phoenix-wild-closeout/PHOENIX-WILD-01-02-RESTRICTED-v01.zip", "sha256": "7bdb6ee5ab12bd4fee10f45b56e20baa21bc6904780550e940c9a06ff4bdf2db", "bytes": 8622978},
+        {"path": "experiments/phoenix-wild-closeout/ARCHIVE-MANIFEST.json", "sha256": "89cd5c9d5c3516565ad7c78515dc543288c688b1983cce41050d3195eb0440a9", "bytes": 28144}
+      ],
+      "log_locations": ["experiments/phoenix-wild-closeout/ARCHIVE-MANIFEST.json", "experiments/phoenix-wild-closeout/CLOSEOUT-REPORT.md"],
+      "confidence": "high"
+    }
+  ],
+  "source_lineage_summary": [
+    {
+      "path": "experiments/phoenix-wild-02/Cargo.toml",
+      "created_step": 290,
+      "created_utc": "2026-11-17T22:16:48Z",
+      "frozen_before_run0_sha256": "d398147a0f642e39284df1fe0f91b71443dec752247fe6305a41274367a2da08",
+      "final_preserved_sha256": "d398147a0f642e39284df1fe0f91b71443dec752247fe6305a41274367a2da08",
+      "bytes": 690,
+      "modified_after_exposure1": false
+    },
+    {
+      "path": "experiments/phoenix-wild-02/Cargo.lock",
+      "created_step": 297,
+      "created_utc": "2026-11-17T22:17:12Z",
+      "frozen_before_run0_sha256": "a3cf97f7fffa048fd3219f5b5d635a0d6095ab579331d3a904846fb222bb146d",
+      "final_preserved_sha256": "a3cf97f7fffa048fd3219f5b5d635a0d6095ab579331d3a904846fb222bb146d",
+      "bytes": 12241,
+      "modified_after_exposure1": false
+    },
+    {
+      "path": "experiments/phoenix-wild-02/crates/fabrique-runtime-00/Cargo.toml",
+      "created_step": 290,
+      "created_utc": "2026-11-17T22:16:48Z",
+      "final_preserved_sha256": "3a34eac8e783f5f1a27f55cf03d73caec1ccad2efa3f87acb2d770e1afa32915",
+      "bytes": 241,
+      "modified_after_exposure1": false
+    },
+    {
+      "path": "experiments/phoenix-wild-02/crates/phoenix-lexical-qps/Cargo.toml",
+      "created_step": 290,
+      "created_utc": "2026-11-17T22:16:48Z",
+      "final_preserved_sha256": "9e1d325dd5d6d43ffede51f07b88e62a35b960b13c77790103a3f227ae5e7316",
+      "bytes": 408,
+      "modified_after_exposure1": false
+    },
+    {
+      "path": "experiments/phoenix-wild-02/crates/phoenix-wild-01-ref/Cargo.toml",
+      "created_step": 290,
+      "created_utc": "2026-11-17T22:16:48Z",
+      "final_preserved_sha256": "31159eccd44201f558c3d2b0e4ff6caaea293f92250466943328ce3b919ff2a4",
+      "bytes": 459,
+      "modified_after_exposure1": false
+    },
+    {
+      "path": "experiments/phoenix-wild-02/src/main.rs",
+      "created_step": 290,
+      "created_utc": "2026-11-17T22:16:48Z",
+      "last_edit_step": 348,
+      "last_edit_utc": "2026-11-17T22:26:05Z",
+      "final_preserved_sha256": "1464c9fe59ff861943d4d623c9eb6778988bf6176245a9212997bca5ad6cc6fd",
+      "bytes": 548,
+      "modified_after_exposure1": false
+    },
+    {
+      "path": "experiments/phoenix-wild-02/src/schema.rs",
+      "created_step": 302,
+      "created_utc": "2026-11-17T22:17:57Z",
+      "last_edit_step": 302,
+      "last_edit_utc": "2026-11-17T22:17:57Z",
+      "final_preserved_sha256": "a27f289a8db1afc49848e1f3fac1723b8e40ae641c3c1803b79ead126d7acccb",
+      "bytes": 4995,
+      "modified_after_exposure1": false
+    },
+    {
+      "path": "experiments/phoenix-wild-02/src/autopsy.rs",
+      "created_step": 304,
+      "created_utc": "2026-11-17T22:18:09Z",
+      "last_edit_step": 389,
+      "last_edit_utc": "2026-11-17T22:28:14Z",
+      "final_preserved_sha256": "a6e06215274e9e96b212cb3db06178aa0e40113cd6c7e08443052d5227c33f20",
+      "bytes": 11976,
+      "modified_after_exposure1": false
+    },
+    {
+      "path": "experiments/phoenix-wild-02/src/benchmark.rs",
+      "created_step": 306,
+      "created_utc": "2026-11-17T22:18:31Z",
+      "last_edit_step": 395,
+      "last_edit_utc": "2026-11-17T22:28:28Z",
+      "final_preserved_sha256": "a297ca5e943916f9fd7bf4bb52f91b037c23a3caf974d9d260b8272d93260fa8",
+      "bytes": 109651,
+      "modified_after_exposure1": false
+    },
+    {
+      "path": "experiments/phoenix-wild-02/src/campaign.rs",
+      "created_step": 325,
+      "created_utc": "2026-11-17T22:23:52Z",
+      "last_edit_step": 400,
+      "last_edit_utc": "2026-11-17T22:28:41Z",
+      "final_preserved_sha256": "96657c783bb6e0096eb92e11bd7fbf56a3c8d8e18267bec1fffe426ca1b255d4",
+      "bytes": 51599,
+      "modified_after_exposure1": false
+    },
+    {
+      "path": "experiments/phoenix-wild-02/src/lib.rs",
+      "created_step": 290,
+      "created_utc": "2026-11-17T22:16:48Z",
+      "run1_sha256": "f723ecbb6ded94e0eef013a94f1da84a5a2a2fe80074ecfbeb9de4e8fe439533",
+      "run2_sha256": "63c381373409033fe05d47945095e92e8846776cb9d3f24d580c71965eaa5fb8",
+      "final_preserved_sha256": "63c381373409033fe05d47945095e92e8846776cb9d3f24d580c71965eaa5fb8",
+      "bytes": 5948,
+      "modified_after_exposure1": true,
+      "post_exposure_edit_steps": [510]
+    },
+    {
+      "path": "experiments/phoenix-wild-02/src/discourse.rs",
+      "created_step": 308,
+      "created_utc": "2026-11-17T22:20:15Z",
+      "run1_sha256": "fe9248e8325eea8defc2c6544e438a56b247c9507edc13309a2fbe649905924c",
+      "run2_sha256": "2f3db795ddf6a4b8923a8d18e6f3a3a1688b29bc6804768044ff403129f429bb",
+      "final_preserved_sha256": "0156cce7cb7d13baf6ad27bd346eb1f31e1b8ae79268db4b954d2910466539c5",
+      "bytes": 18656,
+      "modified_after_exposure1": true,
+      "post_exposure_edit_steps": [507, 510, 590]
+    },
+    {
+      "path": "experiments/phoenix-wild-02/src/proof_graph.rs",
+      "created_step": 310,
+      "created_utc": "2026-11-17T22:20:48Z",
+      "run1_sha256": "4f5002f8020ffa4a5416af20161166f3f5d43bf3c06a6972358d61f1a697fd5b",
+      "run2_sha256": "c40cb6091944f1050ab675f93c101317e0b93899a30009ccb3bf4b9f37843f77",
+      "final_preserved_sha256": "9a223e43fc1caf980e77e57f158f1c3bb3f2ef2aac3764d44959ede4facdf394",
+      "bytes": 28426,
+      "modified_after_exposure1": true,
+      "post_exposure_edit_steps": [507, 535, 590]
+    },
+    {
+      "path": "experiments/phoenix-wild-02/src/hunter_v2.rs",
+      "created_step": 314,
+      "created_utc": "2026-11-17T22:21:42Z",
+      "run0_sha256": "56c6fbad55bd31289d3edceb41fd6e6d3a1e23a080dd7c012561e965f396cf8a",
+      "run1_sha256": "31ccd1adcfc40db886ce6c27fcc2585a27aa095c4f1a1d55c6cc0deb711a8f28",
+      "run2_sha256": "3dae6491b30341ad20dddc49bd335ec99871e39c29322fe1c5885d56afe6d8e5",
+      "final_preserved_sha256": "7d57bf37f0aa5fb72bc29dacb033be3c07598d24533a68b9e08d95feaf48252f",
+      "bytes": 54071,
+      "modified_after_exposure1": true,
+      "post_exposure_edit_steps": [524, 527, 535, 590, 594]
+    },
+    {
+      "path": "experiments/phoenix-wild-02/verify_wild02.py",
+      "created_step": 625,
+      "created_utc": "2026-11-17T22:49:57Z",
+      "final_preserved_sha256": "6d350db4442dc18ccdf3e59d7e6d3d840f7b6e5a37d6f26f759af8668a01ec1c",
+      "bytes": 12668,
+      "modified_after_exposure1": true,
+      "note": "Read-only post-Run-3 audit script executed at Step 627"
+    }
+  ],
+  "task_log_inventory": [
+    {"task_id": "task-298", "launch_step": 297, "launch_utc": "2026-11-17T22:17:12Z", "mtime_utc": "2026-11-17T22:17:48.326689+00:00", "bytes": 2082, "sha256": "cee4d7849eb855376cae64003cda6f484c643cba6328f0211933ecc6d9aa4396", "command_kind": "cargo check --offline", "outcome": "ok (29.00s)"},
+    {"task_id": "task-352", "launch_step": 351, "launch_utc": "2026-11-17T22:26:21Z", "mtime_utc": "2026-11-17T22:26:47.222549+00:00", "bytes": 3870, "sha256": "274362e07b3e804b777b66e6535b1ceab447debaa4242ec85fbc3cb2fbccca63", "command_kind": "cargo test --offline", "outcome": "failed compile (4 errors in benchmark.rs)"},
+    {"task_id": "task-403", "launch_step": 402, "launch_utc": "2026-11-17T22:28:45Z", "mtime_utc": "2026-11-17T22:29:00.327984+00:00", "bytes": 1193, "sha256": "7ae3e9391e363d37f4e8a580e0e43046eeb34b1abb120acdc7b52c14f667eacf", "command_kind": "cargo test --offline", "outcome": "failed compile (Shape::Single in lib.rs)"},
+    {"task_id": "task-418", "launch_step": 417, "launch_utc": "2026-11-17T22:29:19Z", "mtime_utc": "2026-11-17T22:29:36.742986+00:00", "bytes": 1501, "sha256": "3c2779a6ee24a0132080cac4a799bc12fabe6c4405999a0dbc4d2aed1d990b43", "command_kind": "cargo test --offline", "outcome": "2 passed / 2 failed (splits_are_valid_and_disjoint ok -> first in-memory terminal_wild)"},
+    {"task_id": "task-432", "launch_step": 431, "launch_utc": "2026-11-17T22:30:01Z", "mtime_utc": "2026-11-17T22:30:16.855191+00:00", "bytes": 1018, "sha256": "56c22bb04bbb3169016648380ed708234bdd1c4b06b27d35c20697e7bc71361c", "command_kind": "cargo test --offline", "outcome": "4 passed / 0 failed (8.82s)"},
+    {"task_id": "task-449", "launch_step": 448, "launch_utc": "2026-11-17T22:30:51Z", "mtime_utc": "2026-11-17T22:31:06.918631+00:00", "bytes": 1018, "sha256": "918840f25a90c0fbe46485f3ed9acf51023088f76fcddde9acf9b242549991ac", "command_kind": "cargo test --offline", "outcome": "4 passed / 0 failed (8.94s, post-clippy)"},
+    {"task_id": "task-453", "launch_step": 452, "launch_utc": "2026-11-17T22:31:07Z", "mtime_utc": "2026-11-17T22:32:40.878872+00:00", "bytes": 2491, "sha256": "221f2c73a8df2a047eb94181881055b95c2dd1baeafaf9cde249ba23827728c5", "command_kind": "cargo run --release --offline -- run-campaign (Run 0)", "outcome": "exit 101 panic at src/hunter_v2.rs:1255:27 (Stage 6 dev); generated splits on disk before crash"},
+    {"task_id": "task-470", "launch_step": 469, "launch_utc": "2026-11-17T22:33:18Z", "mtime_utc": "2026-11-17T22:34:18.391209+00:00", "bytes": 334, "sha256": "3326a45d7e3a0b033174625fc83db6b7df2cedff2768cb90fdaa2407dce35769", "command_kind": "cargo run --release --offline -- run-campaign (Run 1)", "outcome": "exit 0 (35.26s release compile; FIRST TERMINAL SCORING EXECUTION)"},
+    {"task_id": "task-541", "launch_step": 540, "launch_utc": "2026-11-17T22:39:29Z", "mtime_utc": "2026-11-17T22:39:48.692391+00:00", "bytes": 1018, "sha256": "451d4732d6f24cef01ce5807cc3fd9118fc31959d74d16942f48e9ab4b3cb44b", "command_kind": "cargo test --offline", "outcome": "4 passed / 0 failed (9.00s, post-Batch-1)"},
+    {"task_id": "task-545", "launch_step": 544, "launch_utc": "2026-11-17T22:39:48Z", "mtime_utc": "2026-11-17T22:40:47.228988+00:00", "bytes": 334, "sha256": "459bb23619f313838ef958c2f726da24532171a932733deae0f85df86df2a1b6", "command_kind": "cargo run --release --offline -- run-campaign (Run 2)", "outcome": "exit 0 (37.76s release compile; SECOND TERMINAL SCORING EXECUTION)"},
+    {"task_id": "task-601", "launch_step": 600, "launch_utc": "2026-11-17T22:48:04Z", "mtime_utc": "2026-11-17T22:48:24.003089+00:00", "bytes": 1018, "sha256": "2cadb540473e17fe0c6d5f655d0e3ebcdc6938e2634583db9a6785453830c654", "command_kind": "cargo test --offline", "outcome": "4 passed / 0 failed (9.54s, post-Batch-2)"},
+    {"task_id": "task-605", "launch_step": 604, "launch_utc": "2026-11-17T22:48:24Z", "mtime_utc": "2026-11-17T22:49:24.613771+00:00", "bytes": 334, "sha256": "44e4af7fa32e496a941c950d9c688f9c484f0efbe2cdfbf3fde42761964d4e84", "command_kind": "cargo run --release --offline -- run-campaign (Run 3)", "outcome": "exit 0 (38.65s release compile; THIRD & FINAL TERMINAL SCORING EXECUTION)"}
+  ],
+  "reconstructed_interim_artifacts": [
+    {"run": "Run 1", "step": 474, "timestamp_utc": "2026-11-17T22:34:24Z", "path": "experiments/phoenix-wild-02/REPORT.md", "coverage": "full (lines 1-151)", "bytes": 14358, "sha256": "da2b1103a143a7e52de8c077d896dd9c5ce1aa3613efec3c6d8ce179a5069005", "matches_preserved_disk": false},
+    {"run": "Run 1", "step": 475, "timestamp_utc": "2026-11-17T22:34:24Z", "path": "experiments/phoenix-wild-02/graph_edge_audit.json", "coverage": "full (lines 1-214)", "bytes": 5293, "sha256": "14a794cc201a46fbb9fb45a3708fec1a0fb12a7bc331ee0f985535bae6858f49", "matches_preserved_disk": false},
+    {"run": "Run 1", "step": 476, "timestamp_utc": "2026-11-17T22:34:24Z", "path": "experiments/phoenix-wild-02/artifacts/ablation_report.json", "coverage": "full (lines 1-82)", "bytes": 2261, "sha256": "f0536b27d8429db33caf3f91512c3774ec053b85e0091b625047d36cebaef289", "matches_preserved_disk": false},
+    {"run": "Run 1", "step": 477, "timestamp_utc": "2026-11-17T22:34:25Z", "path": "experiments/phoenix-wild-02/artifacts/wild01_regression.json", "coverage": "full (lines 1-34)", "bytes": 906, "sha256": "5316df213e5e8c69ca17a59d17bc96236bb59f04da338e725b8997b8ab5cc135", "matches_preserved_disk": false},
+    {"run": "Run 1", "step": 478, "timestamp_utc": "2026-11-17T22:34:25Z", "path": "experiments/phoenix-wild-02/pareto.json", "coverage": "partial slice (lines 1-800, containing dev_wild and terminal_wild all/ordinary rows)", "bytes": 22881, "sha256": "fa6083bd3ca8ab8491752b0eeee627768cc08cd8631e6bba3de16e76da298063", "matches_preserved_disk": false},
+    {"run": "Run 1", "step": 480, "timestamp_utc": "2026-11-17T22:34:31Z", "path": "experiments/phoenix-wild-02/error_anatomy.json", "coverage": "partial slice (lines 1-150 inside ['dev'])", "bytes": 4698, "sha256": "3f679189abc0e3147ba4ef0b6d685d69b15c37f58816dac9bbb27db642f3d5d7", "matches_preserved_disk": false},
+    {"run": "Run 2", "step": 553, "timestamp_utc": "2026-11-17T22:41:09Z", "path": "experiments/phoenix-wild-02/REPORT.md", "coverage": "full (lines 1-151)", "bytes": 14345, "sha256": "446ac5cc9ea34b29c5459384d41d9d7453fc587152ee89d2c568a39821c74a9e", "matches_preserved_disk": false},
+    {"run": "Run 2", "step": 554, "timestamp_utc": "2026-11-17T22:41:09Z", "path": "experiments/phoenix-wild-02/artifacts/ablation_report.json", "coverage": "full (lines 1-82)", "bytes": 2239, "sha256": "0a981361ee5f2a40cdad570316bd2ac45d3b124e765a8476ec6d8875e9a32e3d", "matches_preserved_disk": false},
+    {"run": "Run 2", "step": 555, "timestamp_utc": "2026-11-17T22:41:10Z", "path": "experiments/phoenix-wild-02/artifacts/wild01_regression.json", "coverage": "full (lines 1-34)", "bytes": 929, "sha256": "b900de76855a6880e8c51f26199797e00575f7bcef0af9c7773db4385a748532", "matches_preserved_disk": false},
+    {"run": "Run 2", "step": 563, "timestamp_utc": "2026-11-17T22:43:15Z", "path": "experiments/phoenix-wild-02/artifacts/split_manifest.json", "coverage": "full (lines 1-46)", "bytes": 1460, "sha256": "0c1173884183967584a54f55e960bed78f8588b81f35a40b41a64f6a8dccecc7", "matches_preserved_disk": true},
+    {"run": "Run 3", "step": 609, "timestamp_utc": "2026-11-17T22:49:28Z", "path": "experiments/phoenix-wild-02/REPORT.md", "coverage": "full (lines 1-151)", "bytes": 14355, "sha256": "e41fdff41ef0d8892417db1ca0e2e1eddecb6d6975435c41000d8762afccf0e6", "matches_preserved_disk": true},
+    {"run": "Run 3", "step": 610, "timestamp_utc": "2026-11-17T22:49:28Z", "path": "experiments/phoenix-wild-02/artifacts/ablation_report.json", "coverage": "full (lines 1-82)", "bytes": 2271, "sha256": "d44e104de781e1a8dd61d5997d3cc8ee7b84a6419bfbb50191c10a988482cf8d", "matches_preserved_disk": true},
+    {"run": "Run 3", "step": 611, "timestamp_utc": "2026-11-17T22:49:29Z", "path": "experiments/phoenix-wild-02/artifacts/wild01_regression.json", "coverage": "full (lines 1-34)", "bytes": 901, "sha256": "f8504f511cb41d1cf8e4e31df58a23b5dcc250438da890fb5317d55a993f97fb", "matches_preserved_disk": true},
+    {"run": "Run 3", "step": 612, "timestamp_utc": "2026-11-17T22:49:29Z", "path": "experiments/phoenix-wild-02/graph_edge_audit.json", "coverage": "full (lines 1-214)", "bytes": 5232, "sha256": "bec972a5df091519e9577114cfbdc6244c4d91fd929fbd832d650805005e6498", "matches_preserved_disk": true},
+    {"run": "Run 3", "step": 616, "timestamp_utc": "2026-11-17T22:49:40Z", "path": "experiments/phoenix-wild-02/artifacts/frozen_wild02_config.json", "coverage": "full (lines 1-10)", "bytes": 502, "sha256": "de7ced9f7bbd3d5cb123aa38c0c931590d845fb712dea3cab1abd52d4c42eece", "matches_preserved_disk": true},
+    {"run": "Run 3", "step": 630, "timestamp_utc": "2026-11-17T22:50:25Z", "path": "experiments/phoenix-wild-02/artifacts/edge_verifier_weights.json", "coverage": "full (lines 1-18)", "bytes": 271, "sha256": "23cd51ac7a2e2a0e16a8b7e409bbdc37ee735be403125ea255cc0b55cb8269a0", "matches_preserved_disk": true}
+  ],
+  "terminal_metric_progression": {
+    "terminal_wild02_depth32_pcw_omega_v2": [
+      {"run": "Run 1", "step": 474, "timestamp_utc": "2026-11-17T22:34:24Z", "all_complete_pct": 75.3, "ord_complete_pct": 91.4, "adv_complete_pct": 55.3, "all_offer_rate_pct": 61.5, "all_false_offers": 37, "adv_false_offers": 28, "adv2_codefree_comp": "0/25 (14 FO)", "adv1_comp": "4/10 (6 FO)", "adv4_comp": "10/15 (5 FO)", "adv5_comp": "8/10 (3 FO)", "ord3_comp": "10/15 (5 FO)", "ord4_comp": "11/15 (4 FO)", "terminal_edge_valid_accepted": "150/175 (85.7%)", "terminal_edge_spurious_rejected": "70/95 (73.7%)"},
+      {"run": "Run 2", "step": 553, "timestamp_utc": "2026-11-17T22:41:09Z", "all_complete_pct": 86.8, "ord_complete_pct": 100.0, "adv_complete_pct": 70.6, "all_offer_rate_pct": 66.7, "all_false_offers": 15, "adv_false_offers": 15, "adv2_codefree_comp": "0/25 (15 FO)", "adv1_comp": "10/10 (0 FO)", "adv4_comp": "15/15 (0 FO)", "adv5_comp": "10/10 (0 FO)", "ord3_comp": "15/15 (0 FO)", "ord4_comp": "15/15 (0 FO)", "terminal_edge_valid_accepted": "175/175 (100.0%)", "terminal_edge_spurious_rejected": "70/95 (73.7%)"},
+      {"run": "Run 3 (Final)", "step": 609, "timestamp_utc": "2026-11-17T22:49:28Z", "all_complete_pct": 92.1, "ord_complete_pct": 100.0, "adv_complete_pct": 82.4, "all_offer_rate_pct": 70.4, "all_false_offers": 15, "adv_false_offers": 15, "adv2_codefree_comp": "10/25 (15 FO)", "adv1_comp": "10/10 (0 FO)", "adv4_comp": "15/15 (0 FO)", "adv5_comp": "10/10 (0 FO)", "ord3_comp": "15/15 (0 FO)", "ord4_comp": "15/15 (0 FO)", "terminal_edge_valid_accepted": "175/175 (100.0%)", "terminal_edge_spurious_rejected": "70/95 (73.7%)"}
+    ],
+    "terminal_wild02_depth24_pcw_omega_v2": [
+      {"run": "Run 1", "step": 474, "d24_menu_avail_pct": 86.3, "all_complete_pct": 75.8, "all_false_offers": 34},
+      {"run": "Run 2", "step": 553, "d24_menu_avail_pct": 94.7, "all_complete_pct": 86.8, "all_false_offers": 15},
+      {"run": "Run 3 (Final)", "step": 609, "d24_menu_avail_pct": 99.5, "all_complete_pct": 91.6, "all_false_offers": 15}
+    ]
+  },
+  "unestablished_historical_records": [
+    {"artifact": "experiments/phoenix-wild-02/target/release/phoenix-wild-02.exe (Runs 0, 1, 2)", "reason": "Overwritten in place by Run 3 release build (task-605, mtime 2026-11-17T22:49:08.355775+00:00, sha256:6c54aba54485d974679cb1bce360b58413b96f7cfbefcc1623445a61d3a00453). Intermediate .exe hashes are unrecoverable."},
+    {"artifact": "Run 1 full leaderboard.json, frozen_wild02_config.json, edge_verifier_weights.json, error_anatomy.json (outside DEV slices/counts), pareto.json (lines 801..end)", "reason": "Not read in full via read_file before Run 2 overwrote disk files."},
+    {"artifact": "Run 2 full graph_edge_audit.json, leaderboard.json, pareto.json, frozen_wild02_config.json, edge_verifier_weights.json, error_anatomy.json (outside DEV Step 557 counts)", "reason": "Not read via read_file before Run 3 overwrote disk files."},
+    {"artifact": "Cargo task logs for synchronous cargo clippy invocations (Steps 435, 446, 538, 598) and failed test compile Step 365", "reason": "Finished within WaitMsBeforeAsync=10000 and did not spawn tasks/*.log files; outputs survive only in transcript_full.jsonl."},
+    {"artifact": "Full terminal case text and gold witness judgments in this timeline", "reason": "Excluded intentionally under protected-data handling rules."}
+  ]
+}

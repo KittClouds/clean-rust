@@ -1,0 +1,64 @@
+{
+  "role": "adjudicator_J2",
+  "questions": [
+    {
+      "query_id": "Q59",
+      "components": [
+        {
+          "component_id": "Q59-C1",
+          "description": "Identifies layer_m4_final as the surface that narrowly fails the two-sided M1 transfer check, its HOLD/CAL harm gap exceeding two points.",
+          "type": "alternative",
+          "doc_ids": ["G4V2-DOC-029", "G4V2-DOC-048"]
+        },
+        {
+          "component_id": "Q59-C2",
+          "description": "ASK rule never met a precision target, so it was omitted everywhere; truth-ASK rows were mostly left unresolved, with a few executed harmfully.",
+          "type": "alternative",
+          "doc_ids": ["G4V2-DOC-032"]
+        }
+      ],
+      "related_doc_ids": ["G4V2-DOC-031", "G4V2-DOC-045"],
+      "contradictory_or_insufficient": [
+        {
+          "doc_id": "G4V2-DOC-047",
+          "reason": "Unfilled template placeholders for all values; concerns the primary surface's cap transfer, not the surface missing M1, and does not address ASK."
+        },
+        {
+          "doc_id": "G4V2-DOC-045",
+          "reason": "Contains unfilled template placeholders (row and policy counts); describes threshold fitting only, so it establishes neither component."
+        }
+      ],
+      "all_components_established": true,
+      "notes": "DOC-048 is a templated variant of DOC-029: surface identity and narrow M1 failure are stated in text, numeric values are placeholders, so DOC-029 is the stronger source. DOC-031 defines M1 only."
+    },
+    {
+      "query_id": "Q60",
+      "components": [
+        {
+          "component_id": "Q60-C1",
+          "description": "No restart before sign-in: supervising tasks run only after user logon and no pre-login service was installed, because it needs elevation.",
+          "type": "alternative",
+          "doc_ids": ["G4V2-DOC-106"]
+        },
+        {
+          "component_id": "Q60-C2",
+          "description": "The earlier gateway task's nonzero exit cause remains unresolved; stderr looked normal and no matching crash event was found.",
+          "type": "alternative",
+          "doc_ids": ["G4V2-DOC-107"]
+        }
+      ],
+      "related_doc_ids": [],
+      "contradictory_or_insufficient": [],
+      "all_components_established": true,
+      "notes": "Both halves answered negatively by one excerpt each; the answer to each yes/no part is no. No placeholders observed."
+    }
+  ],
+  "provenance": {
+    "role": "adjudicator",
+    "adjudicator_id": "J2",
+    "session": "unknown",
+    "model": "claude-opus-5-5 (Claude Opus 5.5)",
+    "date_utc": "2026-11-30T16:57:16Z",
+    "review_type": "AI adjudication, not human"
+  }
+}

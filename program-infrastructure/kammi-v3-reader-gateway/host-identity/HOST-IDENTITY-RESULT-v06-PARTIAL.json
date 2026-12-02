@@ -1,0 +1,42 @@
+{
+  "record_id": "KAMMI_V3_READER_HOST_IDENTITY_V06_PARTIAL_TRIAGE",
+  "status": "TASK_CREATED_STARTUP_UNHEALTHY_DIAGNOSTIC_REQUIRED",
+  "observed_utc": "2026-11-26T03:03:59.9733446Z",
+  "v06_failure_receipt": {
+    "path": "C:\\ProgramData\\KammiV3ReaderGateway-v01\\review\\host-identity-install-receipt-v06.json",
+    "sha256": "dda0f16c18fa46cb679e0913c6689b02c79241cb6bcb196131b98846f2918af9",
+    "failure_stage": "task_start_and_synthetic_runtime_checks",
+    "message": "Synthetic gateway failed to become healthy on loopback.",
+    "account_password_rotated_by_v06": true,
+    "batch_logon_right_added_by_v06": false,
+    "task_created_or_running_may_be_partial": true,
+    "live_daemon_contacted": false,
+    "v1_reader_configured": false,
+    "external_tunnel_enabled": false
+  },
+  "direct_followup_checks": {
+    "ordinary_shell_task_query": "ACCESS_DENIED (HRESULT 0x80070005)",
+    "gateway_process_visible": "no",
+    "port_4194_listener_count": 0,
+    "port_4197_listener_count": 0
+  },
+  "denial_probe": {
+    "attempted": true,
+    "result": "NOT_RUN",
+    "reason": "The probe was invoked in the elevated PowerShell context and stopped at its intentional non-elevated precondition.",
+    "effective_denials_proven": false
+  },
+  "diagnostic": {
+    "script": "Inspect-ReaderGatewayHostIdentity-v06.ps1",
+    "sha256": "d207178f965ab046965548c1d91f21e35f088001a5e27515fbe3078f82c5c55d",
+    "status": "prepared_read_only_not_executed",
+    "next": "Run once in Administrator Windows PowerShell 5.1; it reads task result, task SDDL, process/listener status and filesystem ACL metadata only."
+  },
+  "scope": {
+    "live_v1_v3_credentials": "not used",
+    "research_vault": "not opened",
+    "protected_panels": "not opened",
+    "live_daemon_contacted": false,
+    "external_tunnel_enabled": false
+  }
+}

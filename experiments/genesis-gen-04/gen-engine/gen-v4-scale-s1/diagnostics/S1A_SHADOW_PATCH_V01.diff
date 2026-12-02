@@ -1,0 +1,550 @@
+Only in gen-engine-scale-s1a/src/bin: s1a_alloc.rs
+Only in gen-engine-scale-s1a/src/bin: s1a_shadow.rs
+diff -ru gen-engine-fob-v4-ref/src/direct_runtime.rs gen-engine-scale-s1a/src/direct_runtime.rs
+--- gen-engine-fob-v4-ref/src/direct_runtime.rs	2026-12-01 00:59:21.311541500 -0500
++++ gen-engine-scale-s1a/src/direct_runtime.rs	2026-12-01 11:32:01.497950500 -0500
+@@ -227,6 +227,68 @@
+     Frag(u32),
+ }
+ 
++/// GEN-V4-SCALE-S1a ordinal reconstruction shadow (diagnostic). The shadow never feeds retrieval.
++pub const S1_MODE_OFF: u8 = 0;
++pub const S1_MODE_SUPPORTED: u8 = 1;
++pub const S1_MODE_FALLBACK: u8 = 2;
++pub const S1_STAGE_GROUP: u8 = 1;
++pub const S1_STAGE_ACCUMULATION: u8 = 2;
++pub const S1_STAGE_STRUCTURAL: u8 = 3;
++pub const S1_STAGE_ACQUISITION: u8 = 4;
++pub const S1_STAGE_MENU: u8 = 5;
++pub const S1_STAGE_PACK: u8 = 6;
++pub const S1_STAGE_DIAGNOSTIC: u8 = 7;
++
++/// First mismatch between the authoritative winner state and the compact shadow decode.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct S1Mismatch {
++    pub stage: u8,
++    pub doc: u32,
++    pub group: u16,
++    /// Shadow ordinal (0 = unmatched, k+1 = expansion k).
++    pub ordinal: u8,
++    /// 0 score bits, 1 quality bits, 2 kind, 3 document frequency.
++    pub field: u8,
++    pub auth_bits: u64,
++    pub shadow_bits: u64,
++}
++
++#[derive(Clone, Copy, Debug, Default, PartialEq)]
++pub struct S1Stats {
++    pub checkpoints: u64,
++    pub group_checkpoints: u64,
++    pub slots_compared: u64,
++    pub mismatches: u64,
++    pub mismatches_by_field: [u64; 4],
++    pub postings_visited: u64,
++    pub initial_assignments: u64,
++    pub replacements: u64,
++    pub rejected_not_greater: u64,
++    pub equal_impact_rejections: u64,
++    pub literal_first_rejections: u64,
++    pub nonpositive_candidates: u64,
++    pub nonfinite_candidates: u64,
++    pub subnormal_candidates: u64,
++    pub supported_queries: u64,
++    pub fallback_queries: u64,
++    pub additive_groups_seen: u64,
++    pub first_mismatch: Option<S1Mismatch>,
++    /// Checkpoint executions by stage code (index = S1_STAGE_*).
++    pub stage_checks: [u64; 8],
++}
++
++fn s1_kind_key(k: WinnerKind) -> u64 {
++    match k {
++        WinnerKind::None => 0,
++        WinnerKind::Lit(x) => (1u64 << 32) | u64::from(x),
++        WinnerKind::Alias(x) => (2u64 << 32) | u64::from(x),
++        WinnerKind::Morph(x) => (3u64 << 32) | u64::from(x),
++        WinnerKind::Stem(x) => (4u64 << 32) | u64::from(x),
++        WinnerKind::Compound(x) => (5u64 << 32) | u64::from(x),
++        WinnerKind::Frag(x) => (6u64 << 32) | u64::from(x),
++    }
++}
++
+ pub struct DenseScratch {
+     doc_stamp: Vec<u32>,
+     epoch: u32,
+@@ -286,9 +348,98 @@
+     ent_lex: Vec<f32>,
+     ent_ratio_sum: f64,
+     ent_ratio_n: u32,
++    /// S1a shadow: enable switch, mode for the current query, compact state, descriptor, stats.
++    pub s1_on: bool,
++    pub s1_mode: u8,
++    pub s1_lf: bool,
++    pub s1_gc: usize,
++    pub s1_fallback_group: u16,
++    pub s1_ord: Vec<u8>,
++    pub s1_score: Vec<f32>,
++    pub s1_desc: [GroupItems; MAX_GROUPS],
++    pub s1_stats: S1Stats,
++    /// Sensitivity control only: 1 stores ordinal k instead of k+1 (must cause mismatches).
++    pub s1_fault: u8,
+ }
+ 
+ impl DenseScratch {
++    /// Allocate the compact shadow at capacity width G = 32 (S1a diagnostic).
++    pub fn s1_allocate(&mut self) {
++        let n = self.doc_stamp.len();
++        self.s1_on = true;
++        self.s1_ord = vec![0u8; n * MAX_GROUPS];
++        self.s1_score = vec![0.0f32; n * MAX_GROUPS];
++    }
++
++    /// Per-query setup from the ordered descriptor. Chooses supported or whole-query fallback.
++    pub fn s1_setup(&mut self, g_items: &[GroupItems; MAX_GROUPS], group_count: usize, literal_first: bool) {
++        self.s1_gc = group_count;
++        self.s1_lf = literal_first;
++        self.s1_desc[..group_count].copy_from_slice(&g_items[..group_count]);
++        let mut first: Option<usize> = None;
++        for gi in 0..group_count {
++            if g_items[gi].additive != 0 {
++                self.s1_stats.additive_groups_seen += 1;
++                if first.is_none() {
++                    first = Some(gi);
++                }
++            }
++        }
++        match first {
++            Some(gi) => {
++                self.s1_mode = S1_MODE_FALLBACK;
++                self.s1_fallback_group = gi as u16 + 1;
++                self.s1_stats.fallback_queries += 1;
++            }
++            None => {
++                self.s1_mode = S1_MODE_SUPPORTED;
++                self.s1_fallback_group = 0;
++                self.s1_stats.supported_queries += 1;
++            }
++        }
++    }
++
++    /// Independent shadow transition. Uses only posting events and the descriptor, never the
++    /// authoritative winner arrays. Rule: replace when cand > prev (strict, first-seen wins ties),
++    /// with the historical literal-first guard for a Stem candidate over a Lit winner.
++    pub fn s1_step(&mut self, di: usize, gi: usize, k: usize, impact: f32, q: f32) {
++        let cand = impact * q;
++        let slot = di * MAX_GROUPS + gi;
++        let prev_ord = self.s1_ord[slot];
++        let prev = self.s1_score[slot];
++        self.s1_stats.postings_visited += 1;
++        if cand.is_nan() || cand.is_infinite() {
++            self.s1_stats.nonfinite_candidates += 1;
++        } else if cand != 0.0 && cand.abs() < f32::MIN_POSITIVE {
++            self.s1_stats.subnormal_candidates += 1;
++        }
++        if !(cand > 0.0) {
++            self.s1_stats.nonpositive_candidates += 1;
++        }
++        if cand > prev {
++            let kind_k = self.s1_desc[gi].kinds[k];
++            if prev_ord != 0
++                && self.s1_lf
++                && matches!(kind_k, WinnerKind::Stem(_))
++                && matches!(self.s1_desc[gi].kinds[prev_ord as usize - 1], WinnerKind::Lit(_))
++            {
++                self.s1_stats.literal_first_rejections += 1;
++                return;
++            }
++            if prev_ord == 0 {
++                self.s1_stats.initial_assignments += 1;
++            } else {
++                self.s1_stats.replacements += 1;
++            }
++            self.s1_score[slot] = cand;
++            self.s1_ord[slot] = if self.s1_fault == 1 { k as u8 } else { (k + 1) as u8 };
++        } else if prev_ord != 0 && cand == prev {
++            self.s1_stats.equal_impact_rejections += 1;
++        } else {
++            self.s1_stats.rejected_not_greater += 1;
++        }
++    }
++
+     pub fn with_capacity(n_docs: usize, n_rev_groups: usize) -> Self {
+         Self {
+             doc_stamp: vec![0; n_docs],
+@@ -344,6 +495,16 @@
+             ent_lex: Vec::new(),
+             ent_ratio_sum: 0.0,
+             ent_ratio_n: 0,
++            s1_on: false,
++            s1_mode: S1_MODE_OFF,
++            s1_lf: false,
++            s1_gc: 0,
++            s1_fallback_group: 0,
++            s1_ord: Vec::new(),
++            s1_score: Vec::new(),
++            s1_desc: [GroupItems::EMPTY; MAX_GROUPS],
++            s1_stats: S1Stats::default(),
++            s1_fault: 0,
+         }
+     }
+ 
+@@ -1411,6 +1572,78 @@
+         scratch.acq_counters.tier2_backfilled = (scratch.pool_cands.len() - start) as u32;
+     }
+ 
++    /// S1a shadow checkpoint over every touched document and every active group. Read-only with
++    /// respect to authoritative state.
++    pub fn s1_check_into(&self, scratch: &mut DenseScratch, stage: u8) {
++        scratch.s1_stats.checkpoints += 1;
++        scratch.s1_stats.stage_checks[stage as usize] += 1;
++        let gc = scratch.s1_gc;
++        let docs = scratch.touched.clone();
++        for d in docs {
++            for g in 0..gc {
++                self.s1_compare(scratch, d as usize, g, stage);
++            }
++        }
++    }
++
++    /// S1a per-group checkpoint, run when a group's accumulation completes.
++    pub fn s1_check_group_into(&self, scratch: &mut DenseScratch, group: usize, stage: u8) {
++        scratch.s1_stats.group_checkpoints += 1;
++        scratch.s1_stats.stage_checks[stage as usize] += 1;
++        let docs = scratch.touched.clone();
++        for d in docs {
++            self.s1_compare(scratch, d as usize, group, stage);
++        }
++    }
++
++    fn s1_compare(&self, scratch: &mut DenseScratch, di: usize, g: usize, stage: u8) {
++        let slot = di * MAX_GROUPS + g;
++        let ord = scratch.s1_ord[slot];
++        let sh_score = scratch.s1_score[slot];
++        let (sh_kind, sh_qual) = if ord == 0 {
++            (WinnerKind::None, 0.0f32)
++        } else {
++            let d = &scratch.s1_desc[g];
++            (d.kinds[ord as usize - 1], d.quals[ord as usize - 1])
++        };
++        let au_score = scratch.winners_score[slot];
++        let au_qual = scratch.winners_qual[slot];
++        let au_kind = scratch.winners_kind[slot];
++        scratch.s1_stats.slots_compared += 1;
++        let au_key = s1_kind_key(au_kind);
++        let sh_key = s1_kind_key(sh_kind);
++        let field: Option<(u8, u64, u64)> = if au_score.to_bits() != sh_score.to_bits() {
++            Some((0, u64::from(au_score.to_bits()), u64::from(sh_score.to_bits())))
++        } else if au_qual.to_bits() != sh_qual.to_bits() {
++            Some((1, u64::from(au_qual.to_bits()), u64::from(sh_qual.to_bits())))
++        } else if au_key != sh_key {
++            Some((2, au_key, sh_key))
++        } else {
++            let au_df = self.winner_df(au_kind) as u64;
++            let sh_df = self.winner_df(sh_kind) as u64;
++            if au_df != sh_df {
++                Some((3, au_df, sh_df))
++            } else {
++                None
++            }
++        };
++        if let Some((f, a, s)) = field {
++            scratch.s1_stats.mismatches += 1;
++            scratch.s1_stats.mismatches_by_field[f as usize] += 1;
++            if scratch.s1_stats.first_mismatch.is_none() {
++                scratch.s1_stats.first_mismatch = Some(S1Mismatch {
++                    stage,
++                    doc: di as u32,
++                    group: g as u16,
++                    ordinal: ord,
++                    field: f,
++                    auth_bits: a,
++                    shadow_bits: s,
++                });
++            }
++        }
++    }
++
+     pub fn new_scratch(&self) -> DenseScratch {
+         let mut s = DenseScratch::with_capacity(self.external_ids.len(), self.n_rev_groups);
+         if self.entropy.is_some() {
+@@ -1560,6 +1793,7 @@
+     ) -> Result<usize, &'static str> {
+         out_ids.clear();
+         scratch.out_internal_docs.clear();
++        scratch.s1_mode = S1_MODE_OFF;
+         let raw_toks = tokenize_qps_exact(query_text);
+         if raw_toks.is_empty() {
+             return Err("EmptyQuery");
+@@ -1715,6 +1949,9 @@
+             }
+         }
+ 
++        if scratch.s1_on {
++            scratch.s1_setup(&g_items, group_count, literal_first && acq.is_some());
++        }
+         for gi in 0..group_count {
+             let r_norm = g_rnorm[gi];
+             let r_uni = g_runi[gi];
+@@ -1741,6 +1978,10 @@
+                         scratch.winners_score[base..base + group_count].fill(0.0);
+                         scratch.winners_qual[base..base + group_count].fill(0.0);
+                         scratch.winners_kind[base..base + group_count].fill(WinnerKind::None);
++                        if scratch.s1_mode == S1_MODE_SUPPORTED {
++                            scratch.s1_ord[base..base + group_count].fill(0);
++                            scratch.s1_score[base..base + group_count].fill(0.0);
++                        }
+                         if acq.is_some() {
+                             scratch.cov_uniform[di] = 0.0;
+                             scratch.cov_visible[di] = 0.0;
+@@ -1749,6 +1990,9 @@
+                     let cand_sc = p.impact * q;
+                     let slot = di * MAX_GROUPS + gi;
+                     let prev_sc = scratch.winners_score[slot];
++                    if scratch.s1_mode == S1_MODE_SUPPORTED {
++                        scratch.s1_step(di, gi, k, p.impact, q);
++                    }
+                     if is_additive {
+                         // M04.1b scattered fragments: subordinate additive credit within ONE
+                         // concept group (fragments precede the compound keys in the group).
+@@ -1806,6 +2050,12 @@
+                     }
+                 }
+             }
++            if scratch.s1_mode == S1_MODE_SUPPORTED {
++                self.s1_check_group_into(scratch, gi, S1_STAGE_GROUP);
++            }
++        }
++        if scratch.s1_mode == S1_MODE_SUPPORTED {
++            self.s1_check_into(scratch, S1_STAGE_ACCUMULATION);
+         }
+ 
+         if let Some(v3) = self.v3.as_ref() {
+@@ -2222,9 +2472,15 @@
+         }
+ 
+         if self.v3.is_some() {
++            if scratch.s1_mode == S1_MODE_SUPPORTED {
++                self.s1_check_into(scratch, S1_STAGE_STRUCTURAL);
++            }
+             self.v3_finish_scoring(scratch);
+         }
+ 
++        if scratch.s1_mode == S1_MODE_SUPPORTED {
++            self.s1_check_into(scratch, S1_STAGE_ACQUISITION);
++        }
+         flush_activity::<S>(scratch, telemetry);
+ 
+         if run_menu {
+@@ -3995,3 +4251,138 @@
+     }
+     None
+ }
++
++/// GEN-V4-SCALE-S1a rule-level adversarial controls. Each case replays an ordered event list through
++/// the compact shadow and through an independent restatement of the historical winner rule, then
++/// compares every decoded (score bits, quality bits, kind) of each group.
++pub fn s1_rule_controls() -> serde_json::Value {
++    type Kinds = &'static [WinnerKind];
++    type Quals = &'static [f32];
++    fn items_from(kinds: &[(usize, Kinds, Quals)], additive_group: Option<usize>) -> [GroupItems; MAX_GROUPS] {
++        let mut g = [GroupItems::EMPTY; MAX_GROUPS];
++        for &(gi, ks, qs) in kinds {
++            for (k, (kind, q)) in ks.iter().zip(qs.iter()).enumerate() {
++                g[gi].kinds[k] = *kind;
++                g[gi].quals[k] = *q;
++            }
++            g[gi].cnt = ks.len();
++        }
++        if let Some(gi) = additive_group {
++            g[gi].additive = 1;
++        }
++        g
++    }
++    static TEN_KINDS: [WinnerKind; 10] = [
++        WinnerKind::Lit(0), WinnerKind::Lit(1), WinnerKind::Lit(2), WinnerKind::Lit(3), WinnerKind::Lit(4),
++        WinnerKind::Lit(5), WinnerKind::Lit(6), WinnerKind::Lit(7), WinnerKind::Lit(8), WinnerKind::Lit(9),
++    ];
++    static TEN_QS: [f32; 10] = [1.0; 10];
++    static EQ_KINDS: [WinnerKind; 2] = [WinnerKind::Lit(1), WinnerKind::Alias(2)];
++    static EQ_QS: [f32; 2] = [1.0, 1.0];
++    static SAME_KIND_KINDS: [WinnerKind; 2] = [WinnerKind::Lit(7), WinnerKind::Lit(7)];
++    static SAME_KIND_QS: [f32; 2] = [0.5, 0.9];
++    static ZERO_KINDS: [WinnerKind; 1] = [WinnerKind::Lit(1)];
++    static ZERO_QS: [f32; 1] = [1.0];
++    static LF_KINDS: [WinnerKind; 2] = [WinnerKind::Lit(4), WinnerKind::Stem(4)];
++    static LF_QS: [f32; 2] = [1.0, 0.8];
++    static MIX_KINDS_G0: [WinnerKind; 1] = [WinnerKind::Lit(9)];
++    static MIX_QS_G0: [f32; 1] = [1.0];
++    static MIX_KINDS_G1: [WinnerKind; 1] = [WinnerKind::Lit(3)];
++    static MIX_QS_G1: [f32; 1] = [1.0];
++    static LIT3_KINDS: [WinnerKind; 1] = [WinnerKind::Lit(3)];
++    static LIT3_QS: [f32; 1] = [1.0];
++    static INF_KINDS: [WinnerKind; 2] = [WinnerKind::Lit(11), WinnerKind::Lit(12)];
++    static INF_QS: [f32; 2] = [1.0, 1.0];
++    static SUB_KINDS: [WinnerKind; 1] = [WinnerKind::Lit(13)];
++    static SUB_QS: [f32; 1] = [1.0];
++    static NEG_KINDS: [WinnerKind; 1] = [WinnerKind::Lit(14)];
++    static NEG_QS: [f32; 1] = [1.0];
++    static EMPTY_KINDS: [WinnerKind; 0] = [];
++    static EMPTY_QS: [f32; 0] = [];
++    let max_events: Vec<(usize, usize, f32, f32)> = (0..10).map(|k| (0, k, (k as f32 + 1.0) / 10.0, 1.0)).collect();
++    // (name, group descriptors, additive group, literal-first, events, expected fallback)
++    type Spec = (&'static str, Vec<(usize, Kinds, Quals)>, Option<usize>, bool, Vec<(usize, usize, f32, f32)>, bool);
++    let specs: Vec<Spec> = vec![
++        ("equal_impact_first_seen", vec![(0, &EQ_KINDS, &EQ_QS)], None, false, vec![(0, 0, 0.5, 1.0), (0, 1, 0.5, 1.0)], false),
++        ("same_kind_different_quality", vec![(0, &SAME_KIND_KINDS, &SAME_KIND_QS)], None, false, vec![(0, 0, 1.0, 0.5), (0, 1, 1.0, 0.9)], false),
++        ("multiple_replacements_increasing", vec![(0, &TEN_KINDS, &TEN_QS)], None, false, max_events.clone(), false),
++        ("maximum_ten_expansions_last_wins", vec![(0, &TEN_KINDS, &TEN_QS)], None, false, vec![(0, 9, 0.5, 1.0)], false),
++        ("zero_impact_guard", vec![(0, &ZERO_KINDS, &ZERO_QS)], None, false, vec![(0, 0, 0.0, 1.0)], false),
++        ("signed_zero_guard", vec![(0, &ZERO_KINDS, &ZERO_QS)], None, false, vec![(0, 0, -0.0, 1.0)], false),
++        ("negative_impact_guard", vec![(0, &NEG_KINDS, &NEG_QS)], None, false, vec![(0, 0, -1.0, 1.0)], false),
++        ("unmatched_group_no_events", vec![(0, &EMPTY_KINDS, &EMPTY_QS)], None, false, vec![], false),
++        ("empty_group_beside_matched_group", vec![(0, &EMPTY_KINDS, &EMPTY_QS), (1, &LIT3_KINDS, &LIT3_QS)], None, false, vec![(1, 0, 1.0, 1.0)], false),
++        ("literal_first_guard_on", vec![(0, &LF_KINDS, &LF_QS)], None, true, vec![(0, 0, 1.0, 1.0), (0, 1, 2.0, 0.8)], false),
++        ("literal_first_guard_off", vec![(0, &LF_KINDS, &LF_QS)], None, false, vec![(0, 0, 1.0, 1.0), (0, 1, 2.0, 0.8)], false),
++        ("subnormal_candidate_exact", vec![(0, &SUB_KINDS, &SUB_QS)], None, false, vec![(0, 0, f32::MIN_POSITIVE / 2.0, 1.0), (0, 0, f32::MIN_POSITIVE / 4.0, 1.0)], false),
++        ("infinite_then_nan_candidate", vec![(0, &INF_KINDS, &INF_QS)], None, false, vec![(0, 0, f32::INFINITY, 1.0), (0, 1, f32::NAN, 1.0)], false),
++        ("additive_group_fail_closed", vec![(0, &LIT3_KINDS, &LIT3_QS)], Some(0), false, vec![], true),
++        ("mixed_additive_and_max_fail_closed", vec![(0, &MIX_KINDS_G0, &MIX_QS_G0), (1, &MIX_KINDS_G1, &MIX_QS_G1)], Some(1), false, vec![], true),
++    ];
++    let mut out = Vec::new();
++    let mut all_pass = true;
++    for (name, kinds, add, lf, events, expect_fb) in specs {
++        let groups = items_from(&kinds, add);
++        let gc = kinds.iter().map(|x| x.0 + 1).max().unwrap_or(0).max(1);
++        let mut sc = DenseScratch::with_capacity(1, 1);
++        sc.s1_allocate();
++        sc.s1_setup(&groups, gc, lf);
++        let mode_ok = (sc.s1_mode == S1_MODE_FALLBACK) == expect_fb;
++        let mut refs: Vec<(f32, f32, WinnerKind)> = vec![(0.0, 0.0, WinnerKind::None); gc];
++        let supported = sc.s1_mode == S1_MODE_SUPPORTED;
++        if supported {
++            for &(gi, k, impact, q) in &events {
++                let kind_k = groups[gi].kinds[k];
++                sc.s1_step(0, gi, k, impact, q);
++                // independent restatement of the historical rule (strict replacement, first-seen ties)
++                let cand = impact * q;
++                let (ps, _, pk) = refs[gi];
++                if cand > ps {
++                    let blocked = lf && matches!(kind_k, WinnerKind::Stem(_)) && matches!(pk, WinnerKind::Lit(_));
++                    if !blocked {
++                        refs[gi] = (cand, q, kind_k);
++                    }
++                }
++            }
++        }
++        let mut mismatches: Vec<String> = Vec::new();
++        if supported {
++            for gi in 0..gc {
++                let ord = sc.s1_ord[gi];
++                let (sh_s, sh_q, sh_k) = if ord == 0 {
++                    (0.0f32, 0.0f32, WinnerKind::None)
++                } else {
++                    (sc.s1_score[gi], groups[gi].quals[ord as usize - 1], groups[gi].kinds[ord as usize - 1])
++                };
++                let (rs, rq, rk) = refs[gi];
++                let ok = sh_s.to_bits() == rs.to_bits() && sh_q.to_bits() == rq.to_bits() && s1_kind_key(sh_k) == s1_kind_key(rk);
++                if !ok {
++                    mismatches.push(format!("group {gi}: ord {ord} score bits {:#x} reference {:#x}", sh_s.to_bits(), rs.to_bits()));
++                }
++            }
++        }
++        let pass = mode_ok && mismatches.is_empty();
++        all_pass &= pass;
++        out.push(serde_json::json!({
++            "case": name,
++            "expected_fallback": expect_fb,
++            "observed_mode": sc.s1_mode,
++            "observed_fallback_group": sc.s1_fallback_group,
++            "events": events.len(),
++            "stats": {
++                "initial_assignments": sc.s1_stats.initial_assignments,
++                "replacements": sc.s1_stats.replacements,
++                "rejected_not_greater": sc.s1_stats.rejected_not_greater,
++                "equal_impact_rejections": sc.s1_stats.equal_impact_rejections,
++                "literal_first_rejections": sc.s1_stats.literal_first_rejections,
++                "nonpositive_candidates": sc.s1_stats.nonpositive_candidates,
++                "nonfinite_candidates": sc.s1_stats.nonfinite_candidates,
++                "subnormal_candidates": sc.s1_stats.subnormal_candidates,
++                "additive_groups_seen": sc.s1_stats.additive_groups_seen,
++            },
++            "slot_mismatches": mismatches,
++            "pass": pass,
++        }));
++    }
++    serde_json::json!({"cases": out, "all_pass": all_pass})
++}
+diff -ru gen-engine-fob-v4-ref/src/pipeline.rs gen-engine-scale-s1a/src/pipeline.rs
+--- gen-engine-fob-v4-ref/src/pipeline.rs	2026-12-01 00:59:21.314547800 -0500
++++ gen-engine-scale-s1a/src/pipeline.rs	2026-12-01 11:32:01.498942800 -0500
+@@ -66,6 +66,35 @@
+         self.capacity_snapshot()
+     }
+ 
++    /// S1a shadow controls (diagnostic only).
++    pub fn s1_enable(&mut self) {
++        self.scratch.s1_allocate();
++    }
++
++    pub fn s1_set_fault(&mut self, fault: u8) {
++        self.scratch.s1_fault = fault;
++    }
++
++    pub fn s1_stats(&self) -> crate::direct_runtime::S1Stats {
++        self.scratch.s1_stats
++    }
++
++    pub fn s1_reset_stats(&mut self) {
++        self.scratch.s1_stats = Default::default();
++    }
++
++    pub fn s1_mode(&self) -> u8 {
++        self.scratch.s1_mode
++    }
++
++    pub fn s1_fallback_group(&self) -> u16 {
++        self.scratch.s1_fallback_group
++    }
++
++    pub fn s1_group_count(&self) -> usize {
++        self.scratch.s1_gc
++    }
++
+     pub fn selected_menu(&self) -> &[u64] {
+         &self.menu_ids
+     }
+@@ -232,6 +261,18 @@
+         QueryWorkspace::new(&self.index)
+     }
+ 
++    /// S1a: stage checkpoint for menu and pack consumers (diagnostic; no effect on outputs).
++    pub fn s1_check(&self, workspace: &mut QueryWorkspace, stage: u8) {
++        if workspace.scratch.s1_mode == crate::direct_runtime::S1_MODE_SUPPORTED {
++            self.index.s1_check_into(&mut workspace.scratch, stage);
++        }
++    }
++
++    /// S1a: diagnostic-stage checkpoint for an acquired workspace.
++    pub fn s1_check_diagnostic(&self, workspace: &mut QueryWorkspace) {
++        self.s1_check(workspace, crate::direct_runtime::S1_STAGE_DIAGNOSTIC);
++    }
++
+     pub fn acquire_score<'a, S: TelemetrySink>(
+         &'a self,
+         plan: QueryPlan<'_>,
+@@ -385,6 +426,7 @@
+             menu_depth,
+             budget,
+         } = self;
++        engine.s1_check(workspace, crate::direct_runtime::S1_STAGE_MENU);
+         let pool_len = engine.index.pool_scored_slice(&workspace.scratch).len();
+         telemetry.set_stage(StageId::MenuSelect);
+         let capacity_before = S::ENABLED.then(|| workspace.capacity_snapshot());
+@@ -461,6 +503,7 @@
+             group_count,
+             budget,
+         } = self;
++        engine.s1_check(workspace, crate::direct_runtime::S1_STAGE_PACK);
+         telemetry.set_stage(StageId::EvidencePack);
+         let started = S::ENABLED.then(Instant::now);
+         let capacity_before = S::ENABLED.then(|| workspace.capacity_snapshot());

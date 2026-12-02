@@ -1,0 +1,212 @@
+{
+  "schema": "genesis_gen.env_matrix/v1",
+  "protocol_id": "GEN-00-BASELINE-ATLAS-V01",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "axes": {
+    "G1": {
+      "name": "Lexical surface, morphology, identifiers, and wording variation",
+      "primary_intervention_level_hypothesis": "L1",
+      "cells": [
+        {
+          "cell_id": "G1_CASE_MORPH_SYNTAX",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-A", "G-B"],
+          "exposure_status": "OPEN_DEV",
+          "partition_split": "ORDINARY_DEV",
+          "intended_property": "INVARIANCE",
+          "description": "Case folding, inflections, punctuation spacing, and equivalent phrasing variants preserving witness identity.",
+          "planned_families": 4,
+          "queries_per_family": 8,
+          "expected_metric_signature": "QPS_V201 & BM25F maintain >= 90% of literal anchor Recall@10/Complete; sensitivity deltas near 0."
+        },
+        {
+          "cell_id": "G1_COMPOUND_IDENTIFIERS",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-A", "G-C", "G-D"],
+          "exposure_status": "GEN_00_DIAGNOSTIC_OR_TRANSFER_DEV",
+          "partition_split": "TRANSFER_DEV",
+          "intended_property": "MIXED_INVARIANCE_AND_SENSITIVITY",
+          "description": "Underscore vs hyphen vs camelCase identifiers (e.g., foo_bar_v2 vs foo-bar-v2 vs FooBarV2) paired with strict near-ID collision traps (foo_bar_v3 vs foo_bar_v2).",
+          "planned_families": 4,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Underscore-preserving tokenize.rs passes snake_case exact matches, splits hyphenated foo-bar into separate tokens creating P2 tokenization/collision risk."
+        },
+        {
+          "cell_id": "G1_ZERO_OVERLAP_CONTROLS",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-A", "G-D"],
+          "exposure_status": "GEN_00_DIAGNOSTIC_OR_TRANSFER_DEV",
+          "partition_split": "TRANSFER_DEV",
+          "intended_property": "OBSERVABILITY_NEGATIVE_CONTROL",
+          "description": "Paraphrases & conceptual analogies with zero shared tokenize.rs tokens between query and witness.",
+          "planned_families": 3,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Must attribute cleanly to P1_LEXICAL_OBSERVABILITY_CEILING rather than scoring failure; score_abstention checks calibrated score gap."
+        }
+      ]
+    },
+    "G2": {
+      "name": "Structural variation in queries and evidence obligations",
+      "primary_intervention_level_hypothesis": "L2",
+      "cells": [
+        {
+          "cell_id": "G2_CLAUSE_ORDER_INVARIANCE",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-A", "G-C"],
+          "exposure_status": "OPEN_DEV",
+          "partition_split": "ORDINARY_DEV",
+          "intended_property": "INVARIANCE",
+          "description": "Reordered query conjuncts and equivalent structural clause permutations.",
+          "planned_families": 3,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Checks whether QPS order_weight=0.15 over-penalizes valid unordered witness spans relative to BM25F."
+        },
+        {
+          "cell_id": "G2_MATCHED_TOKEN_REVERSAL",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-C", "G-D", "G-E"],
+          "exposure_status": "GEN_00_DIAGNOSTIC_ON_EXECUTION (distinct G-E/G-D packets reserved separately under PROSPECTIVE_QUAL_FROZEN)",
+          "partition_split": "TRANSFER_DEV_AND_GEN00_DIAGNOSTIC",
+          "intended_property": "SENSITIVITY_MATCHED_COLLISION",
+          "description": "Minimal pairs with identical multiset of tokenize.rs tokens where subject/object roles flip (service_a calls service_b vs service_b calls service_a).",
+          "planned_families": 4,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Matches NEON F2: bag-of-tokens BM25F ties identically; QPS order/phrase weights partially break ties only on adjacent templates and fail on long/rephrased predicates."
+        },
+        {
+          "cell_id": "G2_NEGATION_AND_MODALITY",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-B", "G-D", "G-E"],
+          "exposure_status": "GEN_00_DIAGNOSTIC_ON_EXECUTION (distinct packets reserved separately under PROSPECTIVE_QUAL_FROZEN)",
+          "partition_split": "TRANSFER_DEV_AND_GEN00_DIAGNOSTIC",
+          "intended_property": "SENSITIVITY_MATCHED_COLLISION",
+          "description": "Polarity flips (permitted vs prohibited / not enabled vs enabled) and modality contrasts (must vs may vs deprecated).",
+          "planned_families": 4,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Isolates lexical collision where cue words appear in distractors or negation reverses obligation validity."
+        },
+        {
+          "cell_id": "G2_MULTI_OBLIGATION_AND_JOINTS",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-A", "G-C", "G-D"],
+          "exposure_status": "OPEN_DEV_OR_TRANSFER_DEV",
+          "partition_split": "ORDINARY_DEV_AND_TRANSFER_DEV",
+          "intended_property": "SENSITIVITY",
+          "description": "Queries requiring 2 or 3 distinct passages jointly vs high-scoring partial foils matching 80% of terms in one passage.",
+          "planned_families": 4,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Tests whether QPS coverage_exponent=2.0 + single-doc coherence starves the second complementary passage (Packing/Ranking split)."
+        }
+      ]
+    },
+    "G3": {
+      "name": "Novel compositions of familiar requirements",
+      "primary_intervention_level_hypothesis": "L0_L2",
+      "cells": [
+        {
+          "cell_id": "G3_CROSS_AXIS_COMPOSITIONS",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-C", "G-D", "G-E"],
+          "exposure_status": "GEN_00_DIAGNOSTIC_ON_EXECUTION (distinct packets reserved separately under PROSPECTIVE_QUAL_FROZEN)",
+          "partition_split": "TRANSFER_DEV_AND_GEN00_DIAGNOSTIC",
+          "intended_property": "SENSITIVITY_AND_INVARIANCE",
+          "description": "Novel combinations of familiar primitives not co-appearing in ORDINARY_DEV (e.g., G1 compound IDs + G2 negation + G6 temporal validity cutoff).",
+          "planned_families": 5,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Tests compositional generalization gap between single-primitive performance and joint composition accuracy."
+        }
+      ]
+    },
+    "G4": {
+      "name": "Cross-domain transfer",
+      "primary_intervention_level_hypothesis": "L0_L1_L2",
+      "cells": [
+        {
+          "cell_id": "G4_MULTI_DOMAIN_PROCEDURAL",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-D", "G-E"],
+          "exposure_status": "GEN_00_DIAGNOSTIC_ON_EXECUTION (distinct G-E/G-D packets reserved separately under PROSPECTIVE_QUAL_FROZEN)",
+          "partition_split": "TRANSFER_DEV_AND_GEN00_DIAGNOSTIC",
+          "intended_property": "SENSITIVITY_TO_HOMOGRAPHS_INVARIANCE_TO_TEMPLATE",
+          "description": "Held-out domains (distributed systems incident runbooks, compliance/custody rules, hardware/EDA bring-up logs, biomedical protocol specs) sharing structural schemas plus homograph distractors.",
+          "planned_families": 5,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Evaluates IDF/field-weight transfer (BM25F vs BM25) and worst-domain CVaR under domain vocabulary shifts."
+        },
+        {
+          "cell_id": "G4_G_F_NATURAL_PROSE_REALITY_GEN00",
+          "tier": "Tier_2_Natural_Prose",
+          "novelty_tiers": ["G-F"],
+          "exposure_status": "GEN_00_DIAGNOSTIC_EXPOSED_ONCE_RUN",
+          "partition_split": "GEN_00_DIAGNOSTIC_TIER2",
+          "intended_property": "EXTERNAL_VALIDITY",
+          "description": "GEN-00 diagnostic natural-prose reality packet (fresh open RFCs/specs/postmortems outside Clean-Rust, fob01, BEIR, WITNESS, H1, AND strictly disjoint from future prospective qualification G-F packets).",
+          "planned_families": 6,
+          "queries_per_family": 10,
+          "expected_metric_signature": "Establishes Tier 2 baseline anchor in GEN-00; becomes permanently ineligible to qualify OPT-DEV or OPT-GEN once inspected. A fresh separate G-F packet is held under PROSPECTIVE_QUAL_FROZEN."
+        }
+      ]
+    },
+    "G5": {
+      "name": "Distributional robustness to length, noise, duplication, and distractors",
+      "primary_intervention_level_hypothesis": "L0_PACKING",
+      "cells": [
+        {
+          "cell_id": "G5_BOILERPLATE_LENGTH_SHIFT",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-B", "G-D"],
+          "exposure_status": "GEN_00_DIAGNOSTIC_OR_TRANSFER_DEV",
+          "partition_split": "TRANSFER_DEV",
+          "intended_property": "INVARIANCE",
+          "description": "Witness passage padded from ~96 tokens up to 512 / 1,500 / 3,500 tokens of realistic irrelevant context & multi-segment boundaries; isolates BM25 length_norm & byte-budget exhaustion.",
+          "planned_families": 4,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Separates scoring degradation (BM25F b=0.75 over-penalizing long doc) from physical ContextCannotFit / whole-passage packing overflow (q02/q07/q10 Flight 01 mechanism)."
+        },
+        {
+          "cell_id": "G5_DUPLICATION_AND_OVERLAP_FLOOD",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-B", "G-C", "G-E"],
+          "exposure_status": "GEN_00_DIAGNOSTIC_ON_EXECUTION",
+          "partition_split": "TRANSFER_DEV_AND_GEN00_DIAGNOSTIC",
+          "intended_property": "INVARIANCE_UNTIL_BUDGET_CONFLICT",
+          "description": "Near-duplicate witnesses and Kx (K in {4, 16, 64}) high-lexical-overlap distractor flooding to stress candidate pool cap=256 and item/byte budget eviction.",
+          "planned_families": 4,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Triggers P3 candidate_pool_cap_truncation and P5 duplicate-witness budget starvation."
+        }
+      ]
+    },
+    "G6": {
+      "name": "Temporal transfer and revision-sensitive retrieval",
+      "primary_intervention_level_hypothesis": "L2",
+      "cells": [
+        {
+          "cell_id": "G6_REVISION_AND_ASOF_SENSITIVITY",
+          "tier": "Tier_1_Procedural",
+          "novelty_tiers": ["G-A", "G-C", "G-D", "G-E"],
+          "exposure_status": "GEN_00_DIAGNOSTIC_ON_EXECUTION",
+          "partition_split": "ORDINARY_DEV_AND_TRANSFER_DEV_AND_GEN00_DIAGNOSTIC",
+          "intended_property": "SENSITIVITY_TO_TIMELINE_INVARIANCE_TO_UNRELATED_EDITS",
+          "description": "Three temporal query modes: explicit_version, historical_as_of_ms, and implicit_current_state over multi-revision chains (valid -> amended -> superseded/revoked) with rich-overlap stale traps.",
+          "planned_families": 5,
+          "queries_per_family": 8,
+          "expected_metric_signature": "Naked lexical QPS & BM25F lack temporal state binding -> high StaleEvidenceAdmissionRate on implicit_current and historical_as_of queries while passing explicit_version."
+        }
+      ]
+    }
+  },
+  "corpus_sizing_summary": {
+    "tier_1_procedural_total_planned_families": 49,
+    "tier_1_procedural_total_planned_queries": 392,
+    "tier_1_partition_split_targets": {
+      "ORDINARY_DEV": "16 families (128 queries, G-A/G-B, exposure=OPEN_DEV)",
+      "TRANSFER_DEV": "17 families (136 queries, G-B/G-C/G-D, exposure=EXPOSED_FOR_SELECTION_ONCE_OPT_RUNS)",
+      "GEN_00_DIAGNOSTIC_G_E": "16 families (128 queries, G-D/G-E, exposure=GEN_00_DIAGNOSTIC_EXPOSED_INELIGIBLE_FOR_POST_00_QUAL)"
+    },
+    "tier_2_natural_prose_gen00_diagnostic_queries": 60,
+    "tier_2_gen00_exposure_status": "GEN_00_DIAGNOSTIC_TIER2 (ineligible to qualify future OPT-DEV/OPT-GEN winners)",
+    "separate_post_00_prospective_qual_reserve": "Fresh non-overlapping PROSPECTIVE_QUAL_FROZEN packets (G-D/G-E/G-F) commissioned separately prior to OPT-DEV vs OPT-GEN evaluation"
+  }
+}

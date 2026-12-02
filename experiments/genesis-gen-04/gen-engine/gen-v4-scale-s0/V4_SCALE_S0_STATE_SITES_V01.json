@@ -1,0 +1,4861 @@
+{
+ "schema": "genesis_v4_scale_s0.state_sites/v1",
+ "tree": "experiments/genesis-gen-04/gen-engine-scale-s0",
+ "method": "lexical scan with brace-depth scoping; access = write | read (heuristic, see s0b_state_map.py)",
+ "state_fields": {
+  "DenseScratch": [
+   "doc_stamp",
+   "epoch",
+   "touched",
+   "lexical",
+   "cov_weight",
+   "winners_score",
+   "winners_qual",
+   "winners_kind",
+   "pool_cands",
+   "pre_cap_candidates",
+   "mechanism_activity",
+   "pool_scored",
+   "by_field",
+   "fpg",
+   "menu_cur_g",
+   "menu_pool_max_g",
+   "menu_remaining",
+   "rev_max",
+   "out_internal_docs",
+   "doc_final_scores",
+   "pack_menu_max_g",
+   "pack_cur_g",
+   "pack_rem_docs",
+   "pack_sel_docs",
+   "pack_att_docs",
+   "doc_tier",
+   "cov_uniform",
+   "cov_visible",
+   "acq_counters",
+   "v3_diag",
+   "v3_inventory",
+   "doc_prerank",
+   "v3_wg",
+   "v3_group_count",
+   "v3_smax",
+   "v3_sel",
+   "v3_steps",
+   "v3_nsteps",
+   "v3_final_cur",
+   "v3_final_masks",
+   "v3_rem_bytes",
+   "v3_rem_tokens",
+   "v3_item_limit_hit",
+   "v3_rel_denom",
+   "v3_byte_budget",
+   "v3_token_budget",
+   "ent_rpci",
+   "ent_e",
+   "ent_rep",
+   "ent_diag",
+   "ent_lex",
+   "ent_ratio_sum",
+   "ent_ratio_n"
+  ],
+  "QueryWorkspace": [
+   "menu_ids",
+   "packed_ids",
+   "greedy_ids"
+  ]
+ },
+ "sites": {
+  "doc_stamp": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 231,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "doc_stamp: Vec<u32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 294,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "doc_stamp: vec![0; n_docs],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 368,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"doc_stamp\", self.doc_stamp.len(), self.doc_stamp.capacity(), size_of::<u32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1723,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.doc_stamp.fill(0);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1807,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "if scratch.doc_stamp[di] != ep {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1808,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.doc_stamp[di] = ep;"
+   }
+  ],
+  "epoch": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 232,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "epoch: u32,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 295,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "epoch: 0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1721,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.epoch = scratch.epoch.wrapping_add(1);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1722,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "if scratch.epoch == 0 {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1724,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.epoch = 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1726,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let ep = scratch.epoch;"
+   }
+  ],
+  "touched": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 233,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "touched: Vec<u32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 296,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "touched: Vec::with_capacity(n_docs.min(512)),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 352,
+    "function": "alloc_snapshot",
+    "top_function": "alloc_snapshot",
+    "access": "read",
+    "text": "self.touched.capacity(),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 369,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"touched\", self.touched.len(), self.touched.capacity(), size_of::<u32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1446,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "for ti in 0..scratch.touched.len() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1447,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "let doc = scratch.touched[ti];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1727,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.touched.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1809,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.touched.push(p.doc);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1895,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "for &doc in &scratch.touched {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2676,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "for ti in 0..scratch.touched.len() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2677,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "let doc = scratch.touched[ti];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2752,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "d.touched = scratch.touched.len() as u32;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3819,
+    "function": "touched_coverage_into",
+    "top_function": "touched_coverage_into",
+    "access": "read",
+    "text": "for &doc in &scratch.touched {"
+   }
+  ],
+  "lexical": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 234,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "lexical: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 297,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "lexical: vec![0.0; n_docs],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 370,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"lexical\", self.lexical.len(), self.lexical.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1477,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": ".push((scratch.lexical[di] * cf, doc, cov));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1810,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.lexical[di] = 0.0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1828,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.lexical[di] += cand_sc;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1874,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.lexical[di] += cand_sc - prev_sc;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1906,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": ".push((scratch.lexical[di] * cf, doc, cov));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2692,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "let mut lex = scratch.lexical[di];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2792,
+    "function": "v3_finish_scoring",
+    "top_function": "v3_finish_scoring",
+    "access": "read",
+    "text": "scratch.lexical[doc as usize]"
+   }
+  ],
+  "cov_weight": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 235,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "cov_weight: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 298,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "cov_weight: vec![0.0; n_docs],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 371,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"cov_weight\", self.cov_weight.len(), self.cov_weight.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1449,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "let cov = scratch.cov_weight[di].min(1.0);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1811,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.cov_weight[di] = 0.0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1829,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.cov_weight[di] += q * r_norm;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1875,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.cov_weight[di] += (q - prev_q) * r_norm;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1897,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let cov = scratch.cov_weight[di].min(1.0);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2679,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "let cov = scratch.cov_weight[di].min(1.0);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3822,
+    "function": "touched_coverage_into",
+    "top_function": "touched_coverage_into",
+    "access": "read",
+    "text": "scratch.cov_weight[doc as usize].min(1.0),"
+   }
+  ],
+  "winners_score": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 236,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "winners_score: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 299,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "winners_score: vec![0.0; n_docs * MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 372,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"winners_score\", self.winners_score.len(), self.winners_score.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1814,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.winners_score[base..base + group_count].fill(0.0);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1824,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let prev_sc = scratch.winners_score[slot];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1832,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.winners_score[slot] = prev_sc + cand_sc;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1876,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.winners_score[slot] = cand_sc;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2330,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "let v = scratch.winners_score[base + g];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2370,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "(scratch.winners_score[base + g] - scratch.menu_cur_g[g]).max(0.0),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2393,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "let v = scratch.winners_score[base + g];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2437,
+    "function": "extract_pool_evidence",
+    "top_function": "extract_pool_evidence",
+    "access": "read",
+    "text": "group_strengths.insert(ext, scratch.winners_score[base..base + gcount].to_vec());"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2457,
+    "function": "extract_menu_evidence",
+    "top_function": "extract_menu_evidence",
+    "access": "read",
+    "text": "group_strengths.insert(ext, scratch.winners_score[base..base + gcount].to_vec());"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2500,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "let v = scratch.winners_score[base + g];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2539,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "(scratch.winners_score[base + g] - scratch.pack_cur_g[g]).max(0.0),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2578,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "let v = scratch.winners_score[base + g];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3607,
+    "function": "entropy_pci_lexical",
+    "top_function": "entropy_pci_lexical",
+    "access": "read",
+    "text": "l += scratch.winners_score[base + g] * self.pci_h(kind);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3834,
+    "function": "doc_winners_scores",
+    "top_function": "doc_winners_scores",
+    "access": "read",
+    "text": "&scratch.winners_score[base..base + group_count.min(MAX_GROUPS)]"
+   }
+  ],
+  "winners_qual": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 237,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "winners_qual: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 300,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "winners_qual: vec![0.0; n_docs * MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 373,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"winners_qual\", self.winners_qual.len(), self.winners_qual.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1815,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.winners_qual[base..base + group_count].fill(0.0);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1833,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.winners_qual[slot] += q;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1856,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let prev_q = scratch.winners_qual[slot];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1873,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let prev_q = scratch.winners_qual[slot];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1877,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.winners_qual[slot] = q;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2846,
+    "function": "v3_set_coverage",
+    "top_function": "v3_set_coverage",
+    "access": "read",
+    "text": "cur[g] = cur[g].max(scratch.winners_qual[base + g]);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2861,
+    "function": "v3_group_mask",
+    "top_function": "v3_group_mask",
+    "access": "read",
+    "text": "q[g] = scratch.winners_qual[base + g];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3224,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "cur[g] = cur[g].max(scratch.winners_qual[base + g]);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3592,
+    "function": "entropy_pci_coverage",
+    "top_function": "entropy_pci_coverage",
+    "access": "read",
+    "text": "c += scratch.ent_rpci[g] * scratch.winners_qual[base + g];"
+   }
+  ],
+  "winners_kind": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 238,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "winners_kind: Vec<WinnerKind>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 301,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "winners_kind: vec![WinnerKind::None; n_docs * MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 374,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"winners_kind\", self.winners_kind.len(), self.winners_kind.capacity(), size_of::<WinnerKind>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1140,
+    "function": "min_df_ratio",
+    "top_function": "min_df_ratio",
+    "access": "read",
+    "text": "let kind = scratch.winners_kind[base + g];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1456,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "let kind = scratch.winners_kind[base + g];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1816,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.winners_kind[base..base + group_count].fill(WinnerKind::None);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1834,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "if matches!(scratch.winners_kind[slot], WinnerKind::None) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1835,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.winners_kind[slot] = kinds[k];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1841,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "match (kinds[k], scratch.winners_kind[slot]) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1878,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.winners_kind[slot] = kinds[k];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1984,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "if !matches!(scratch.winners_kind[base + g], WinnerKind::None) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1994,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let occs: &[DensePos] = match scratch.winners_kind[base + g] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2095,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&scratch.winners_kind[base..base + group_count],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2108,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&scratch.winners_kind[base..base + group_count],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2124,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&scratch.winners_kind[base..base + group_count],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2134,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&scratch.winners_kind[base..base + group_count],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2844,
+    "function": "v3_set_coverage",
+    "top_function": "v3_set_coverage",
+    "access": "read",
+    "text": "let kind = scratch.winners_kind[base + g];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2859,
+    "function": "v3_group_mask",
+    "top_function": "v3_group_mask",
+    "access": "read",
+    "text": "if !matches!(scratch.winners_kind[base + g], WinnerKind::None) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3223,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "if !matches!(scratch.winners_kind[base + g], WinnerKind::None) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3591,
+    "function": "entropy_pci_coverage",
+    "top_function": "entropy_pci_coverage",
+    "access": "read",
+    "text": "if !matches!(scratch.winners_kind[base + g], WinnerKind::None) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3605,
+    "function": "entropy_pci_lexical",
+    "top_function": "entropy_pci_lexical",
+    "access": "read",
+    "text": "let kind = scratch.winners_kind[base + g];"
+   }
+  ],
+  "pool_cands": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 239,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pool_cands: Vec<(f32, u32, f32)>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 302,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "pool_cands: Vec::with_capacity(256),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 353,
+    "function": "alloc_snapshot",
+    "top_function": "alloc_snapshot",
+    "access": "read",
+    "text": "self.pool_cands.capacity(),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 375,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"pool_cands\", self.pool_cands.len(), self.pool_cands.capacity(), size_of::<(f32, u32, f32)>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1443,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "let start = scratch.pool_cands.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1476,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": ".pool_cands"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1479,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "scratch.pool_cands[start..]"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1481,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "write",
+    "text": "scratch.pool_cands.truncate(start + slots);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1484,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "scratch.acq_counters.tier2_backfilled = (scratch.pool_cands.len() - start) as u32;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1894,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.pool_cands.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1905,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": ".pool_cands"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1932,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.pre_cap_candidates = scratch.pool_cands.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1935,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": ".pool_cands"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1938,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let k1 = scratch.pool_cands.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1953,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.pre_cap_candidates = scratch.pool_cands.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1955,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.pool_cands.truncate(limit);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1962,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "for &(_, doc, _) in &scratch.pool_cands {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1978,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "for ci in 0..scratch.pool_cands.len() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1979,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let (cs, doc, _) = scratch.pool_cands[ci];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2674,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.pool_cands.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2714,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.pool_cands.push((score, doc, cov));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2719,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.pool_cands.sort_unstable_by(|a, b| {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2727,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": ".pool_cands"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2731,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "for (i, &(_, doc, _)) in scratch.pool_cands.iter().enumerate() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2743,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "let eligible = scratch.pool_cands.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2745,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.pool_cands.truncate(k_a);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2746,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "let admitted = scratch.pool_cands.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2747,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.pool_cands.truncate(v3.structural_depth);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2748,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "let scored = scratch.pool_cands.len();"
+   }
+  ],
+  "pre_cap_candidates": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 240,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pre_cap_candidates: usize,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 303,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "pre_cap_candidates: 0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1932,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.pre_cap_candidates = scratch.pool_cands.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1953,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.pre_cap_candidates = scratch.pool_cands.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2744,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.pre_cap_candidates = eligible;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3779,
+    "function": "pre_cap_candidate_count",
+    "top_function": "pre_cap_candidate_count",
+    "access": "read",
+    "text": "scratch.pre_cap_candidates"
+   }
+  ],
+  "mechanism_activity": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 241,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "mechanism_activity: [MechanismActivity; MECHANISM_COUNT],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 304,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "mechanism_activity: [MechanismActivity::default(); MECHANISM_COUNT],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 440,
+    "function": "activity_evaluated",
+    "top_function": "activity_evaluated",
+    "access": "read",
+    "text": "scratch.mechanism_activity[id as usize].evaluated = 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 447,
+    "function": "activity_triggered",
+    "top_function": "activity_triggered",
+    "access": "write",
+    "text": "let slot = &mut scratch.mechanism_activity[id as usize];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 460,
+    "function": "activity_output_changed",
+    "top_function": "activity_output_changed",
+    "access": "write",
+    "text": "let slot = &mut scratch.mechanism_activity[id as usize];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 469,
+    "function": "activity_excluded",
+    "top_function": "activity_excluded",
+    "access": "write",
+    "text": "let slot = &mut scratch.mechanism_activity[id as usize];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 493,
+    "function": "flush_activity",
+    "top_function": "flush_activity",
+    "access": "read",
+    "text": "for (id, activity) in IDS.into_iter().zip(scratch.mechanism_activity) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1644,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": ".mechanism_activity"
+   }
+  ],
+  "pool_scored": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 242,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pool_scored: Vec<(f64, u32)>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 305,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "pool_scored: Vec::with_capacity(256),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 354,
+    "function": "alloc_snapshot",
+    "top_function": "alloc_snapshot",
+    "access": "read",
+    "text": "self.pool_scored.capacity(),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 376,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"pool_scored\", self.pool_scored.len(), self.pool_scored.capacity(), size_of::<(f64, u32)>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1976,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.pool_scored.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2264,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.pool_scored.push((final_sc, doc));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2274,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": ".pool_scored"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2282,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.pool_scored.sort_unstable_by(|a, b| {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2293,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": ".pool_scored"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2322,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": ".pool_scored"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2327,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "for &(_, d) in &scratch.pool_scored {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2344,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": ".extend_from_slice(&scratch.pool_scored);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2403,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": ".zip(scratch.pool_scored.iter().take(top_k))"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2405,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "|| out_ids.len() != scratch.pool_scored.len().min(top_k);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2412,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "for &(_, d) in scratch.pool_scored.iter().take(top_k) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2431,
+    "function": "extract_pool_evidence",
+    "top_function": "extract_pool_evidence",
+    "access": "read",
+    "text": "pool_ids.reserve(scratch.pool_scored.len());"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2432,
+    "function": "extract_pool_evidence",
+    "top_function": "extract_pool_evidence",
+    "access": "read",
+    "text": "for &(sc, doc) in &scratch.pool_scored {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2765,
+    "function": "v3_finish_scoring",
+    "top_function": "v3_finish_scoring",
+    "access": "read",
+    "text": "let n = scratch.pool_scored.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2769,
+    "function": "v3_finish_scoring",
+    "top_function": "v3_finish_scoring",
+    "access": "read",
+    "text": "let pj = scratch.doc_prerank[scratch.pool_scored[j].1 as usize];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2774,
+    "function": "v3_finish_scoring",
+    "top_function": "v3_finish_scoring",
+    "access": "read",
+    "text": "if scratch.doc_prerank[scratch.pool_scored[k].1 as usize] < pj {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2788,
+    "function": "v3_finish_scoring",
+    "top_function": "v3_finish_scoring",
+    "access": "read",
+    "text": "for &(final_sc, doc) in &scratch.pool_scored {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3752,
+    "function": "v3_score_hat_for_external",
+    "top_function": "v3_score_hat_for_external",
+    "access": "read",
+    "text": "(true, Ok(di)) if scratch.pool_scored.iter().any(|x| x.1 as usize == di) => {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3769,
+    "function": "pool_scored_ids_into",
+    "top_function": "pool_scored_ids_into",
+    "access": "read",
+    "text": "for &(_, d) in &scratch.pool_scored {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3775,
+    "function": "pool_scored_slice",
+    "top_function": "pool_scored_slice",
+    "access": "read",
+    "text": "&scratch.pool_scored"
+   }
+  ],
+  "by_field": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 243,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "by_field: [Vec<(u32, u16, u64)>; 2],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 306,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "by_field: [Vec::with_capacity(128), Vec::with_capacity(128)],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 355,
+    "function": "alloc_snapshot",
+    "top_function": "alloc_snapshot",
+    "access": "read",
+    "text": "self.by_field[0].capacity() + self.by_field[1].capacity(),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 377,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"by_field_0\", self.by_field[0].len(), self.by_field[0].capacity(), size_of::<(u32, u16, u64)>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 378,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"by_field_1\", self.by_field[1].len(), self.by_field[1].capacity(), size_of::<(u32, u16, u64)>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1991,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.by_field[0].clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1992,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.by_field[1].clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2019,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.by_field[po.field as usize].push((po.pos, po.seg, gmask));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2025,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "let raw = &mut scratch.by_field[fi];"
+   }
+  ],
+  "fpg": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 244,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "fpg: Vec<(u32, u16, u64)>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 307,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "fpg: Vec::with_capacity(128),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 379,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"fpg\", self.fpg.len(), self.fpg.capacity(), size_of::<(u32, u16, u64)>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2030,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.fpg.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2032,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "if let Some(last) = scratch.fpg.last_mut() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2038,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.fpg.push((p, s, m));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2041,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "for &x in &scratch.fpg {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2055,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "for right in 0..scratch.fpg.len() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2057,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "if scratch.fpg[right].2 & (1_u64 << g) != 0 {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2066,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.fpg[right].0.saturating_sub(scratch.fpg[left].0) + 1,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2069,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "if scratch.fpg[left].2 & (1_u64 << g) != 0 {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2094,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&scratch.fpg,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2100,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "while cur < scratch.fpg.len() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2101,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let s = scratch.fpg[cur].1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2103,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "while cur < scratch.fpg.len() && scratch.fpg[cur].1 == s {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2107,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&scratch.fpg[st..cur],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2116,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "while cur < scratch.fpg.len() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2117,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let s = scratch.fpg[cur].1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2119,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "while cur < scratch.fpg.len() && scratch.fpg[cur].1 == s {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2123,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&scratch.fpg[st..cur],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2127,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "for i in 0..scratch.fpg.len() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2128,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let p0 = scratch.fpg[i].0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2130,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.fpg[i..].iter().take_while(|x| x.0 - p0 < 6).count()"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2133,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&scratch.fpg[i..end],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2147,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&scratch.fpg,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2168,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&& exact_phrase_slice(&scratch.fpg, group_count)"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2177,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "while cur < scratch.fpg.len() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2178,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let s = scratch.fpg[cur].1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2180,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "while cur < scratch.fpg.len() && scratch.fpg[cur].1 == s {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2181,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "m |= scratch.fpg[cur].2;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3967,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "fn ordered_frac_slice(fpg: &[(u32, u16, u64)], kinds: &[WinnerKind]) -> f32 {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3983,
+    "function": "ordered_frac_slice",
+    "top_function": "ordered_frac_slice",
+    "access": "read",
+    "text": "if let Some(off) = fpg[cursor..].iter().position(|it| it.2 & mask != 0) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3991,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "fn exact_phrase_slice(fpg: &[(u32, u16, u64)], total_groups: usize) -> bool {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3994,
+    "function": "exact_phrase_slice",
+    "top_function": "exact_phrase_slice",
+    "access": "read",
+    "text": "for &(pos, _, mask) in fpg {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 4014,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "fpg: &[(u32, u16, u64)],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 4028,
+    "function": "check_passive",
+    "top_function": "check_passive",
+    "access": "read",
+    "text": "let Some(v_occ) = fpg"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 4043,
+    "function": "check_passive",
+    "top_function": "check_passive",
+    "access": "read",
+    "text": "let Some(pat_occ) = fpg"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 4050,
+    "function": "check_passive",
+    "top_function": "check_passive",
+    "access": "read",
+    "text": "let Some(ag_occ) = fpg"
+   }
+  ],
+  "menu_cur_g": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 245,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "menu_cur_g: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 308,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "menu_cur_g: vec![0.0; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 380,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"menu_cur_g\", self.menu_cur_g.len(), self.menu_cur_g.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2340,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "write",
+    "text": "scratch.menu_cur_g[..group_count].fill(0.0);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2370,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "(scratch.winners_score[base + g] - scratch.menu_cur_g[g]).max(0.0),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2394,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "if v > scratch.menu_cur_g[g] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2395,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "write",
+    "text": "scratch.menu_cur_g[g] = v;"
+   }
+  ],
+  "menu_pool_max_g": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 246,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "menu_pool_max_g: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 309,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "menu_pool_max_g: vec![0.0; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 381,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"menu_pool_max_g\", self.menu_pool_max_g.len(), self.menu_pool_max_g.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2326,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "write",
+    "text": "scratch.menu_pool_max_g[..group_count].fill(0.0);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2331,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "if v > scratch.menu_pool_max_g[g] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2332,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "write",
+    "text": "scratch.menu_pool_max_g[g] = v;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2336,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "let m_pool: f64 = scratch.menu_pool_max_g[..group_count]"
+   }
+  ],
+  "menu_remaining": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 247,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "menu_remaining: Vec<(f64, u32)>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 310,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "menu_remaining: Vec::with_capacity(256),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 356,
+    "function": "alloc_snapshot",
+    "top_function": "alloc_snapshot",
+    "access": "read",
+    "text": "self.menu_remaining.capacity(),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 382,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"menu_remaining\", self.menu_remaining.len(), self.menu_remaining.capacity(), size_of::<(f64, u32)>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2341,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "write",
+    "text": "scratch.menu_remaining.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2343,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": ".menu_remaining"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2346,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "while out_ids.len() < top_k && !scratch.menu_remaining.is_empty() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2353,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "for (i, &(sc, doc)) in scratch.menu_remaining.iter().enumerate() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2387,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "read",
+    "text": "let (_, chosen) = scratch.menu_remaining.swap_remove(best_i);"
+   }
+  ],
+  "rev_max": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 248,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "rev_max: Vec<i64>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 311,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "rev_max: vec![i64::MIN; n_rev_groups.max(1)],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 383,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"rev_max\", self.rev_max.len(), self.rev_max.capacity(), size_of::<i64>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1961,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.rev_max.fill(i64::MIN);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1968,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "if vf > scratch.rev_max[rg as usize] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1969,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.rev_max[rg as usize] = vf;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2227,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": ".is_some_and(|(rg, vf)| vf < scratch.rev_max[rg as usize]);"
+   }
+  ],
+  "out_internal_docs": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 250,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pub out_internal_docs: Vec<u32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 312,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "out_internal_docs: Vec::with_capacity(64),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 357,
+    "function": "alloc_snapshot",
+    "top_function": "alloc_snapshot",
+    "access": "read",
+    "text": "self.out_internal_docs.capacity()"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 384,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"out_internal_docs\", self.out_internal_docs.len(), self.out_internal_docs.capacity(), size_of::<u32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1619,
+    "function": "select_menu_into",
+    "top_function": "select_menu_into",
+    "access": "write",
+    "text": "scratch.out_internal_docs.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1635,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.out_internal_docs.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2399,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "write",
+    "text": "scratch.out_internal_docs.push(chosen);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2414,
+    "function": "select_menu_from_scored",
+    "top_function": "select_menu_from_scored",
+    "access": "write",
+    "text": "scratch.out_internal_docs.push(d);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2452,
+    "function": "extract_menu_evidence",
+    "top_function": "extract_menu_evidence",
+    "access": "read",
+    "text": "for &doc in &scratch.out_internal_docs {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2485,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "for &doc in &scratch.out_internal_docs {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2491,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "let n_groups = if scratch.out_internal_docs.is_empty() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2497,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "for &doc in &scratch.out_internal_docs {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2514,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": ".extend_from_slice(&scratch.out_internal_docs);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2585,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "for &doc in &scratch.out_internal_docs {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2882,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let menu_len = scratch.out_internal_docs.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2885,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "let menu = std::mem::take(&mut scratch.out_internal_docs);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2887,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.out_internal_docs = menu;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2898,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_sel.extend_from_slice(&scratch.out_internal_docs);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2907,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let s1 = self.v3_score_hat(scratch, scratch.out_internal_docs[0] as usize);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2915,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let d = scratch.out_internal_docs[i];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2952,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": ".out_internal_docs"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2984,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "self.external_ids[scratch.out_internal_docs[bi] as usize]"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3005,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let d = scratch.out_internal_docs[i];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3043,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "for &d in &scratch.out_internal_docs {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3093,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": ".out_internal_docs"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3127,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "self.external_ids[scratch.out_internal_docs[bi] as usize]"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3148,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let d = scratch.out_internal_docs[i];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3202,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "std::mem::swap(&mut scratch.out_internal_docs, &mut scratch.v3_sel);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3213,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "std::mem::swap(&mut scratch.out_internal_docs, &mut scratch.v3_sel);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3265,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "b.in_menu = scratch.out_internal_docs.iter().any(|&d| d as usize == di);"
+   }
+  ],
+  "doc_final_scores": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 251,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "doc_final_scores: Vec<f64>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 313,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "doc_final_scores: vec![0.0; n_docs],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 385,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"doc_final_scores\", self.doc_final_scores.len(), self.doc_final_scores.capacity(), size_of::<f64>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1812,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.doc_final_scores[di] = 0.0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2263,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.doc_final_scores[di] = final_sc;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2455,
+    "function": "extract_menu_evidence",
+    "top_function": "extract_menu_evidence",
+    "access": "read",
+    "text": "scores_by_id.insert(ext, scratch.doc_final_scores[di]);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2486,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "let sc = scratch.doc_final_scores[doc as usize];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2544,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "let sc = scratch.doc_final_scores[di];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2832,
+    "function": "v3_score_hat",
+    "top_function": "v3_score_hat",
+    "access": "read",
+    "text": "scratch.doc_final_scores[di] / b"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3044,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let s = scratch.doc_final_scores[d as usize];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3057,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let s = scratch.doc_final_scores[di];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3292,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "RelevanceMode::Relative => scratch.doc_final_scores[di] / denom,"
+   }
+  ],
+  "pack_menu_max_g": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 252,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pack_menu_max_g: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 314,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "pack_menu_max_g: vec![0.0; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 386,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"pack_menu_max_g\", self.pack_menu_max_g.len(), self.pack_menu_max_g.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2496,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "write",
+    "text": "scratch.pack_menu_max_g[..n_groups].fill(0.0);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2501,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "if v > scratch.pack_menu_max_g[g] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2502,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "write",
+    "text": "scratch.pack_menu_max_g[g] = v;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2506,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "let m_menu: f64 = scratch.pack_menu_max_g[..n_groups]"
+   }
+  ],
+  "pack_cur_g": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 253,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pack_cur_g: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 315,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "pack_cur_g: vec![0.0; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 387,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"pack_cur_g\", self.pack_cur_g.len(), self.pack_cur_g.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2510,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "write",
+    "text": "scratch.pack_cur_g[..n_groups].fill(0.0);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2539,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "(scratch.winners_score[base + g] - scratch.pack_cur_g[g]).max(0.0),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2579,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "if v > scratch.pack_cur_g[g] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2580,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "write",
+    "text": "scratch.pack_cur_g[g] = v;"
+   }
+  ],
+  "pack_rem_docs": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 254,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pack_rem_docs: Vec<u32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 316,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "pack_rem_docs: Vec::with_capacity(64),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 358,
+    "function": "alloc_snapshot",
+    "top_function": "alloc_snapshot",
+    "access": "read",
+    "text": "+ self.pack_rem_docs.capacity()"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 388,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"pack_rem_docs\", self.pack_rem_docs.len(), self.pack_rem_docs.capacity(), size_of::<u32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2511,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "write",
+    "text": "scratch.pack_rem_docs.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2513,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": ".pack_rem_docs"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2519,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "while scratch.pack_sel_docs.len() < item_budget && !scratch.pack_rem_docs.is_empty() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2525,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "for (idx, &doc) in scratch.pack_rem_docs.iter().enumerate() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2568,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "let chosen = scratch.pack_rem_docs.remove(pos);"
+   }
+  ],
+  "pack_sel_docs": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 255,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pack_sel_docs: Vec<u32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 317,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "pack_sel_docs: Vec::with_capacity(64),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 359,
+    "function": "alloc_snapshot",
+    "top_function": "alloc_snapshot",
+    "access": "read",
+    "text": "+ self.pack_sel_docs.capacity(),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 389,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"pack_sel_docs\", self.pack_sel_docs.len(), self.pack_sel_docs.capacity(), size_of::<u32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2476,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "write",
+    "text": "scratch.pack_sel_docs.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2519,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "while scratch.pack_sel_docs.len() < item_budget && !scratch.pack_rem_docs.is_empty() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2575,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "write",
+    "text": "scratch.pack_sel_docs.push(chosen);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2595,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "write",
+    "text": "scratch.pack_sel_docs.push(doc);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2596,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "if scratch.pack_sel_docs.len() == item_budget {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2603,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "for i in 0..scratch.pack_sel_docs.len() {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2604,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": "let doc = scratch.pack_sel_docs[i];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2630,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": ".pack_sel_docs"
+   }
+  ],
+  "pack_att_docs": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 256,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pack_att_docs: Vec<u32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 318,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "pack_att_docs: Vec::with_capacity(64),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 390,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"pack_att_docs\", self.pack_att_docs.len(), self.pack_att_docs.capacity(), size_of::<u32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2477,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "write",
+    "text": "scratch.pack_att_docs.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2610,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "write",
+    "text": "scratch.pack_att_docs.push(doc);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2620,
+    "function": "pack_direct_into",
+    "top_function": "pack_direct_into",
+    "access": "read",
+    "text": ".pack_att_docs"
+   }
+  ],
+  "doc_tier": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 258,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "doc_tier: Vec<u8>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 319,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "doc_tier: vec![0; n_docs],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 391,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"doc_tier\", self.doc_tier.len(), self.doc_tier.capacity(), size_of::<u8>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1474,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "write",
+    "text": "scratch.doc_tier[di] = 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1908,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.doc_tier[di] = 0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2281,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let tiers = &scratch.doc_tier;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2708,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.doc_tier[di] = tier;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2718,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "let tiers = &scratch.doc_tier;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3807,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pub fn doc_tier(&self, scratch: &DenseScratch, internal_doc: u32) -> u8 {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3809,
+    "function": "doc_tier",
+    "top_function": "doc_tier",
+    "access": "read",
+    "text": "scratch.doc_tier[internal_doc as usize]"
+   }
+  ],
+  "cov_uniform": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 259,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "cov_uniform: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 320,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "cov_uniform: vec![0.0; n_docs],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 392,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"cov_uniform\", self.cov_uniform.len(), self.cov_uniform.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1818,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.cov_uniform[di] = 0.0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1830,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.cov_uniform[di] += q * r_uni;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1857,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.cov_uniform[di] += (q - prev_q) * r_uni;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1910,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "&& scratch.cov_uniform[di].min(1.0) < self.cfg.coverage_floor"
+   }
+  ],
+  "cov_visible": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 260,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "cov_visible: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 321,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "cov_visible: vec![0.0; n_docs],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 393,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"cov_visible\", self.cov_visible.len(), self.cov_visible.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1465,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "if min_visible_coverage.is_some_and(|m| scratch.cov_visible[di].min(1.0) < m) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1819,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.cov_visible[di] = 0.0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1831,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.cov_visible[di] += q * r_vis;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1858,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.cov_visible[di] += (q - prev_q) * r_vis;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2686,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": ".is_none_or(|m| scratch.cov_visible[di].min(1.0) >= m)"
+   }
+  ],
+  "acq_counters": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 261,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "acq_counters: AcqCounters,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 322,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "acq_counters: AcqCounters::default(),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1308,
+    "function": "build_acq_groups",
+    "top_function": "build_acq_groups",
+    "access": "read",
+    "text": "scratch.acq_counters.compound_groups += 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1482,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "scratch.acq_counters.backfill_df_suppressed = suppressed;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1483,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "scratch.acq_counters.backfill_quality_suppressed = quality_suppressed;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1484,
+    "function": "tier2_backfill",
+    "top_function": "tier2_backfill",
+    "access": "read",
+    "text": "scratch.acq_counters.tier2_backfilled = (scratch.pool_cands.len() - start) as u32;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1674,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.acq_counters = AcqCounters::default();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1752,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.acq_counters.oov_groups = oov;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1753,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.acq_counters.unmet_oov_demand = unmet;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1766,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.acq_counters.zero_visible_query = 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1846,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.acq_counters.stem_hits += 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1848,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.acq_counters.stem_over_literal += 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1852,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.acq_counters.compound_key_hits += 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1912,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.acq_counters.idf_floor_rescues += 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1939,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.acq_counters.tier1_admitted = k1.min(limit) as u32;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2277,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "telemetry.record(TelemetryEvent::Acquisition(scratch.acq_counters));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2289,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "telemetry.record(TelemetryEvent::Acquisition(scratch.acq_counters));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2749,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "scratch.acq_counters.tier1_admitted = e1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2750,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "read",
+    "text": "scratch.acq_counters.tier2_backfilled = e2;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3797,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pub fn acq_counters(&self, scratch: &DenseScratch) -> AcqCounters {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3799,
+    "function": "acq_counters",
+    "top_function": "acq_counters",
+    "access": "read",
+    "text": "scratch.acq_counters"
+   }
+  ],
+  "v3_diag": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 263,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_diag: V3DiagnosticSummary,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 323,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_diag: V3DiagnosticSummary::default(),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1770,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.v3_diag = V3DiagnosticSummary {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1780,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.v3_smax = scratch.v3_diag.score_bound;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2751,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "let d = &mut scratch.v3_diag;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2779,
+    "function": "v3_finish_scoring",
+    "top_function": "v3_finish_scoring",
+    "access": "read",
+    "text": "let (b_lex, b_full) = (scratch.v3_diag.lexical_bound, scratch.v3_diag.score_bound);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2817,
+    "function": "v3_finish_scoring",
+    "top_function": "v3_finish_scoring",
+    "access": "write",
+    "text": "let d = &mut scratch.v3_diag;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2883,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_diag.menu = menu_len as u32;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2884,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_diag.coverage_menu = {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2897,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_diag.stop_reason = StopReason::NotAdaptive;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2930,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_diag.stop_reason = reason;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3024,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "let dg = &mut scratch.v3_diag;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3184,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "let dg = &mut scratch.v3_diag;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3194,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_diag.selected = selected as u32;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3195,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_diag.coverage_selected = {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3215,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_diag.delivered = delivered as u32;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3216,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_diag.selected_undelivered = selected.saturating_sub(delivered) as u32;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3217,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_diag.coverage_delivered = {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3573,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "read",
+    "text": "scratch.v3_diag.lexical_bound"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3576,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "read",
+    "text": "scratch.v3_diag.lexical_bound = lexical_bound;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3577,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "read",
+    "text": "scratch.v3_diag.score_bound = (lexical_bound * coherence_multiplier_bound(&self.cfg)"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3580,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "read",
+    "text": "scratch.v3_smax = scratch.v3_diag.score_bound;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3717,
+    "function": "v3_diagnostics",
+    "top_function": "v3_diagnostics",
+    "access": "read",
+    "text": "scratch.v3_diag"
+   }
+  ],
+  "v3_inventory": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 264,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_inventory: Vec<u32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 324,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_inventory: Vec::with_capacity(n_docs),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 394,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"v3_inventory\", self.v3_inventory.len(), self.v3_inventory.capacity(), size_of::<u32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2730,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.v3_inventory.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2732,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.v3_inventory.push(doc);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3729,
+    "function": "v3_inventory_into",
+    "top_function": "v3_inventory_into",
+    "access": "read",
+    "text": ".v3_inventory"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3761,
+    "function": "v3_capacity_snapshot",
+    "top_function": "v3_capacity_snapshot",
+    "access": "read",
+    "text": "scratch.v3_inventory.capacity(),"
+   }
+  ],
+  "doc_prerank": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 265,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "doc_prerank: Vec<u16>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 325,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "doc_prerank: vec![0; n_docs],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 395,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"doc_prerank\", self.doc_prerank.len(), self.doc_prerank.capacity(), size_of::<u16>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2733,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.doc_prerank[doc as usize] = i.min(u16::MAX as usize) as u16;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2769,
+    "function": "v3_finish_scoring",
+    "top_function": "v3_finish_scoring",
+    "access": "read",
+    "text": "let pj = scratch.doc_prerank[scratch.pool_scored[j].1 as usize];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2774,
+    "function": "v3_finish_scoring",
+    "top_function": "v3_finish_scoring",
+    "access": "read",
+    "text": "if scratch.doc_prerank[scratch.pool_scored[k].1 as usize] < pj {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3763,
+    "function": "v3_capacity_snapshot",
+    "top_function": "v3_capacity_snapshot",
+    "access": "read",
+    "text": "scratch.doc_prerank.capacity(),"
+   }
+  ],
+  "v3_wg": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 266,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_wg: [f32; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 326,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_wg: [0.0; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1782,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.v3_wg = [0.0; MAX_GROUPS];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1783,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.v3_wg[..group_count].copy_from_slice(&g_rnorm[..group_count]);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2850,
+    "function": "v3_set_coverage",
+    "top_function": "v3_set_coverage",
+    "access": "read",
+    "text": "weighted_coverage(&scratch.v3_wg[..gc], &cur[..gc])"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2971,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let d_f = marginal_coverage(&scratch.v3_wg[..gc], &cur[..gc], &q[..gc]);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2974,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "r = r.max(weighted_jaccard(&scratch.v3_wg[..gc], mask, m));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3112,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let d_f = marginal_coverage(&scratch.v3_wg[..gc], &cur[..gc], &q[..gc]);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3116,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "r = r.max(weighted_jaccard(&scratch.v3_wg[..gc], mask, m));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3229,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "weighted_coverage(&scratch.v3_wg[..gc], &cur[..gc])"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3294,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "b.delta_f = marginal_coverage(&scratch.v3_wg[..gc], &scratch.v3_final_cur[..gc], &q[..gc]);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3299,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": ".max(weighted_jaccard(&scratch.v3_wg[..gc], mask, m));"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3674,
+    "function": "entropy_group_rows",
+    "top_function": "entropy_group_rows",
+    "access": "read",
+    "text": "visible_share: f64::from(scratch.v3_wg[g]),"
+   }
+  ],
+  "v3_group_count": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 267,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_group_count: usize,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 327,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_group_count: 0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1781,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.v3_group_count = group_count;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2839,
+    "function": "v3_set_coverage",
+    "top_function": "v3_set_coverage",
+    "access": "read",
+    "text": "let gc = scratch.v3_group_count;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2854,
+    "function": "v3_group_mask",
+    "top_function": "v3_group_mask",
+    "access": "read",
+    "text": "let gc = scratch.v3_group_count;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2894,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let gc = scratch.v3_group_count;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3279,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "let gc = scratch.v3_group_count;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3637,
+    "function": "entropy_group_rows",
+    "top_function": "entropy_group_rows",
+    "access": "read",
+    "text": "for g in 0..scratch.v3_group_count {"
+   }
+  ],
+  "v3_smax": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 268,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_smax: f64,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 328,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_smax: 0.0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1780,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.v3_smax = scratch.v3_diag.score_bound;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2830,
+    "function": "v3_score_hat",
+    "top_function": "v3_score_hat",
+    "access": "read",
+    "text": "let b = scratch.v3_smax;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3580,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "write",
+    "text": "scratch.v3_smax = scratch.v3_diag.score_bound;"
+   }
+  ],
+  "v3_sel": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 269,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_sel: Vec<u32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 329,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_sel: Vec::with_capacity(MAX_SELECTED),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 396,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"v3_sel\", self.v3_sel.len(), self.v3_sel.capacity(), size_of::<u32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2890,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_sel.clear();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2898,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_sel.extend_from_slice(&scratch.out_internal_docs);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2921,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "if scratch.v3_sel.len() >= item_budget.min(MAX_SELECTED) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2925,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_sel.push(d);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2946,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "if scratch.v3_sel.len() >= item_budget.min(MAX_SELECTED) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2973,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "for &m in &sel_masks[..scratch.v3_sel.len()] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2995,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "break if any_feasible || scratch.v3_sel.len() < limit {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3012,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "sel_masks[scratch.v3_sel.len()] = mask;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3013,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_sel.push(d);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3020,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "if scratch.v3_sel.len() == menu_len {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3086,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "if scratch.v3_sel.len() >= item_budget.min(MAX_SELECTED) {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3115,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "for &m in &sel_masks[..scratch.v3_sel.len()] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3138,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "break if any_feasible || scratch.v3_sel.len() < limit {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3155,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "sel_masks[scratch.v3_sel.len()] = mask;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3168,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_sel.push(d);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3175,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "if scratch.v3_sel.len() == menu_len {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3193,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "let selected = scratch.v3_sel.len();"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3196,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "let sel = std::mem::take(&mut scratch.v3_sel);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3198,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_sel = sel;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3202,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "std::mem::swap(&mut scratch.out_internal_docs, &mut scratch.v3_sel);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3213,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "std::mem::swap(&mut scratch.out_internal_docs, &mut scratch.v3_sel);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3266,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "b.selected = scratch.v3_sel.iter().any(|&d| d as usize == di);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3296,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "for &m in &scratch.v3_final_masks[..scratch.v3_sel.len()] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3742,
+    "function": "v3_selected_into",
+    "top_function": "v3_selected_into",
+    "access": "read",
+    "text": ".v3_sel"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3762,
+    "function": "v3_capacity_snapshot",
+    "top_function": "v3_capacity_snapshot",
+    "access": "read",
+    "text": "scratch.v3_sel.capacity(),"
+   }
+  ],
+  "v3_steps": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 271,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_steps: [SelectionStep; MAX_SELECTED],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 330,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_steps: [SelectionStep::default(); MAX_SELECTED],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3157,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_steps[scratch.v3_nsteps] = SelectionStep {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3235,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pub fn v3_steps<'a>(&self, scratch: &'a DenseScratch) -> &'a [SelectionStep] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3236,
+    "function": "v3_steps",
+    "top_function": "v3_steps",
+    "access": "read",
+    "text": "&scratch.v3_steps[..scratch.v3_nsteps]"
+   }
+  ],
+  "v3_nsteps": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 272,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_nsteps: usize,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 331,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_nsteps: 0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2891,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_nsteps = 0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3075,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_nsteps = 0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3156,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "if scratch.v3_nsteps < MAX_SELECTED {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3157,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "read",
+    "text": "scratch.v3_steps[scratch.v3_nsteps] = SelectionStep {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3166,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_nsteps += 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3236,
+    "function": "v3_steps",
+    "top_function": "v3_steps",
+    "access": "read",
+    "text": "&scratch.v3_steps[..scratch.v3_nsteps]"
+   }
+  ],
+  "v3_final_cur": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 273,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_final_cur: [f32; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 332,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_final_cur: [0.0; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3179,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_final_cur = cur;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3294,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "b.delta_f = marginal_coverage(&scratch.v3_wg[..gc], &scratch.v3_final_cur[..gc], &q[..gc]);"
+   }
+  ],
+  "v3_final_masks": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 274,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_final_masks: [u64; MAX_SELECTED],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 333,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_final_masks: [0; MAX_SELECTED],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3180,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_final_masks = sel_masks;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3296,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "for &m in &scratch.v3_final_masks[..scratch.v3_sel.len()] {"
+   }
+  ],
+  "v3_rem_bytes": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 275,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_rem_bytes: usize,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 334,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_rem_bytes: 0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3181,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_rem_bytes = rem_bytes;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3287,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "b.feasible = need <= scratch.v3_rem_bytes && toks <= scratch.v3_rem_tokens;"
+   }
+  ],
+  "v3_rem_tokens": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 276,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_rem_tokens: usize,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 335,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_rem_tokens: 0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3182,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_rem_tokens = rem_tokens;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3287,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "b.feasible = need <= scratch.v3_rem_bytes && toks <= scratch.v3_rem_tokens;"
+   }
+  ],
+  "v3_item_limit_hit": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 277,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_item_limit_hit: bool,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 336,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_item_limit_hit: false,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3183,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_item_limit_hit = item_limit_hit;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3307,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "scratch.v3_item_limit_hit,"
+   }
+  ],
+  "v3_rel_denom": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 278,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_rel_denom: f64,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 337,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_rel_denom: 0.0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3052,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_rel_denom = denom;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3280,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "let denom = scratch.v3_rel_denom;"
+   }
+  ],
+  "v3_byte_budget": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 279,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_byte_budget: usize,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 338,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_byte_budget: 0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2892,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_byte_budget = byte_budget;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3302,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "b.cost = normalized_cost(need, scratch.v3_byte_budget, toks, scratch.v3_token_budget);"
+   }
+  ],
+  "v3_token_budget": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 280,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "v3_token_budget: Option<usize>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 339,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "v3_token_budget: None,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2893,
+    "function": "v3_deliver_into",
+    "top_function": "v3_deliver_into",
+    "access": "write",
+    "text": "scratch.v3_token_budget = token_budget;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3302,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": "b.cost = normalized_cost(need, scratch.v3_byte_budget, toks, scratch.v3_token_budget);"
+   }
+  ],
+  "ent_rpci": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 282,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "ent_rpci: [f32; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 340,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "ent_rpci: [0.0; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3549,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "write",
+    "text": "scratch.ent_rpci[gi] = if total_pci > 0.0 {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3592,
+    "function": "entropy_pci_coverage",
+    "top_function": "entropy_pci_coverage",
+    "access": "read",
+    "text": "c += scratch.ent_rpci[g] * scratch.winners_qual[base + g];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3675,
+    "function": "entropy_group_rows",
+    "top_function": "entropy_group_rows",
+    "access": "read",
+    "text": "pci_share: f64::from(scratch.ent_rpci[g]),"
+   }
+  ],
+  "ent_e": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 283,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "ent_e: [f32; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 341,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "ent_e: [0.0; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3554,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "write",
+    "text": "scratch.ent_e[gi] = if visible[gi] {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3559,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "read",
+    "text": "sum_e += f64::from(scratch.ent_e[gi]);"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3673,
+    "function": "entropy_group_rows",
+    "top_function": "entropy_group_rows",
+    "access": "read",
+    "text": "e_g: f64::from(scratch.ent_e[g]),"
+   }
+  ],
+  "ent_rep": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 284,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "ent_rep: [WinnerKind; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 342,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "ent_rep: [WinnerKind::None; MAX_GROUPS],"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3488,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "write",
+    "text": "scratch.ent_rep = [WinnerKind::None; MAX_GROUPS];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3529,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "write",
+    "text": "scratch.ent_rep[gi] = rep;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3638,
+    "function": "entropy_group_rows",
+    "top_function": "entropy_group_rows",
+    "access": "read",
+    "text": "let rep = scratch.ent_rep[g];"
+   }
+  ],
+  "ent_diag": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 285,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "ent_diag: EntropyDiagnosticSummary,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 343,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "ent_diag: EntropyDiagnosticSummary::default(),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2205,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let m = scratch.ent_diag.visible_groups;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2208,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "let add = scratch.ent_diag.additive_coefficient * c_b;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2213,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "if r > scratch.ent_diag.additive_ratio_max {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2214,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "read",
+    "text": "scratch.ent_diag.additive_ratio_max = r;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3581,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "write",
+    "text": "scratch.ent_diag = d;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3619,
+    "function": "entropy_diagnostics",
+    "top_function": "entropy_diagnostics",
+    "access": "read",
+    "text": "let mut d = scratch.ent_diag;"
+   }
+  ],
+  "ent_lex": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 286,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "ent_lex: Vec<f32>,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 344,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "ent_lex: Vec::new(),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 397,
+    "function": "s0_allocation_report",
+    "top_function": "s0_allocation_report",
+    "access": "read",
+    "text": "(\"ent_lex\", self.ent_lex.len(), self.ent_lex.capacity(), size_of::<f32>()),"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1490,
+    "function": "new_scratch",
+    "top_function": "new_scratch",
+    "access": "write",
+    "text": "s.ent_lex = vec![0.0; self.external_ids.len()];"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2700,
+    "function": "v3_build_pool",
+    "top_function": "v3_build_pool",
+    "access": "write",
+    "text": "scratch.ent_lex[di] = lex;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2790,
+    "function": "v3_finish_scoring",
+    "top_function": "v3_finish_scoring",
+    "access": "read",
+    "text": "scratch.ent_lex[doc as usize]"
+   }
+  ],
+  "ent_ratio_sum": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 287,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "ent_ratio_sum: f64,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 345,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "ent_ratio_sum: 0.0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 1785,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.ent_ratio_sum = 0.0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2211,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.ent_ratio_sum += r;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3621,
+    "function": "entropy_diagnostics",
+    "top_function": "entropy_diagnostics",
+    "access": "read",
+    "text": "d.additive_ratio_mean = scratch.ent_ratio_sum / f64::from(scratch.ent_ratio_n);"
+   }
+  ],
+  "ent_ratio_n": [
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 288,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "ent_ratio_n: u32,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 346,
+    "function": "with_capacity",
+    "top_function": "with_capacity",
+    "access": "read",
+    "text": "ent_ratio_n: 0,"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 2212,
+    "function": "search_into_impl",
+    "top_function": "search_into_impl",
+    "access": "write",
+    "text": "scratch.ent_ratio_n += 1;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3582,
+    "function": "entropy_prepare_query",
+    "top_function": "entropy_prepare_query",
+    "access": "write",
+    "text": "scratch.ent_ratio_n = 0;"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3620,
+    "function": "entropy_diagnostics",
+    "top_function": "entropy_diagnostics",
+    "access": "read",
+    "text": "if scratch.ent_ratio_n > 0 {"
+   },
+   {
+    "file": "src/direct_runtime.rs",
+    "line": 3621,
+    "function": "entropy_diagnostics",
+    "top_function": "entropy_diagnostics",
+    "access": "read",
+    "text": "d.additive_ratio_mean = scratch.ent_ratio_sum / f64::from(scratch.ent_ratio_n);"
+   }
+  ],
+  "menu_ids": [
+   {
+    "file": "src/pipeline.rs",
+    "line": 31,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "menu_ids: Vec<u64>,"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 40,
+    "function": "new",
+    "top_function": "new",
+    "access": "read",
+    "text": "menu_ids: Vec::with_capacity(64),"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 59,
+    "function": "capacity_snapshot",
+    "top_function": "capacity_snapshot",
+    "access": "read",
+    "text": "self.menu_ids.capacity(),"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 70,
+    "function": "selected_menu",
+    "top_function": "selected_menu",
+    "access": "read",
+    "text": "&self.menu_ids"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 400,
+    "function": "select_menu",
+    "top_function": "select_menu",
+    "access": "write",
+    "text": "&mut workspace.menu_ids,"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 405,
+    "function": "select_menu",
+    "top_function": "select_menu",
+    "access": "read",
+    "text": "size: workspace.menu_ids.len(),"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 406,
+    "function": "select_menu",
+    "top_function": "select_menu",
+    "access": "read",
+    "text": "evicted: pool_len.saturating_sub(workspace.menu_ids.len()),"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 420,
+    "function": "select_menu",
+    "top_function": "select_menu",
+    "access": "read",
+    "text": "for &id in &workspace.menu_ids {"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 449,
+    "function": "ids",
+    "top_function": "ids",
+    "access": "read",
+    "text": "&self.workspace.menu_ids"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 467,
+    "function": "pack",
+    "top_function": "pack",
+    "access": "read",
+    "text": "let menu_ids = &workspace.menu_ids;"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 469,
+    "function": "pack",
+    "top_function": "pack",
+    "access": "read",
+    "text": "menu_ids"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 482,
+    "function": "pack",
+    "top_function": "pack",
+    "access": "read",
+    "text": "greedy_reference_pack(&engine.index, menu_ids, budget, &mut workspace.greedy_ids)"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 556,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pub fn menu_ids(&self) -> &[u64] {"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 557,
+    "function": "menu_ids",
+    "top_function": "menu_ids",
+    "access": "read",
+    "text": "&self.workspace.menu_ids"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 567,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "menu_ids: &[u64],"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 574,
+    "function": "greedy_reference_pack",
+    "top_function": "greedy_reference_pack",
+    "access": "read",
+    "text": "for &id in menu_ids {"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 709,
+    "function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "top_function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "access": "read",
+    "text": "let plain_menu = plain.menu_ids().to_vec();"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 718,
+    "function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "top_function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "access": "read",
+    "text": "assert_eq!(plain_menu, observed_result.menu_ids());"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 723,
+    "function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "top_function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "access": "read",
+    "text": "observed_result.menu_ids().len()"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 765,
+    "function": "bounded_trace_observes_all_three_pipeline_stages_without_changing_output",
+    "top_function": "bounded_trace_observes_all_three_pipeline_stages_without_changing_output",
+    "access": "read",
+    "text": "assert_eq!(result.menu_ids(), &[1, 2]);"
+   }
+  ],
+  "packed_ids": [
+   {
+    "file": "src/pipeline.rs",
+    "line": 32,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "packed_ids: Vec<u64>,"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 41,
+    "function": "new",
+    "top_function": "new",
+    "access": "read",
+    "text": "packed_ids: Vec::with_capacity(64),"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 60,
+    "function": "capacity_snapshot",
+    "top_function": "capacity_snapshot",
+    "access": "read",
+    "text": "self.packed_ids.capacity(),"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 73,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pub fn packed_ids(&self) -> &[u64] {"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 74,
+    "function": "packed_ids",
+    "top_function": "packed_ids",
+    "access": "read",
+    "text": "&self.packed_ids"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 182,
+    "function": "v3_explain",
+    "top_function": "v3_explain",
+    "access": "read",
+    "text": ".v3_explain(&workspace.scratch, ext, &workspace.packed_ids)"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 493,
+    "function": "pack",
+    "top_function": "pack",
+    "access": "write",
+    "text": "&mut workspace.packed_ids,"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 504,
+    "function": "pack",
+    "top_function": "pack",
+    "access": "write",
+    "text": "&mut workspace.packed_ids,"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 509,
+    "function": "pack",
+    "top_function": "pack",
+    "access": "read",
+    "text": "if baseline_ids.is_some_and(|baseline| workspace.packed_ids.as_slice() != baseline) {"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 521,
+    "function": "pack",
+    "top_function": "pack",
+    "access": "read",
+    "text": "items: workspace.packed_ids.len(),"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 535,
+    "function": "pack",
+    "top_function": "pack",
+    "access": "read",
+    "text": "for &id in &workspace.packed_ids {"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 560,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "pub fn packed_ids(&self) -> &[u64] {"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 561,
+    "function": "packed_ids",
+    "top_function": "packed_ids",
+    "access": "read",
+    "text": "&self.workspace.packed_ids"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 710,
+    "function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "top_function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "access": "read",
+    "text": "let plain_pack = plain.packed_ids().to_vec();"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 719,
+    "function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "top_function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "access": "read",
+    "text": "assert_eq!(plain_pack, observed_result.packed_ids());"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 727,
+    "function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "top_function": "telemetry_does_not_change_results_and_delivery_is_grounded",
+    "access": "read",
+    "text": "observed_result.packed_ids().len()"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 766,
+    "function": "bounded_trace_observes_all_three_pipeline_stages_without_changing_output",
+    "top_function": "bounded_trace_observes_all_three_pipeline_stages_without_changing_output",
+    "access": "read",
+    "text": "assert_eq!(result.packed_ids(), &[1, 2]);"
+   }
+  ],
+  "greedy_ids": [
+   {
+    "file": "src/pipeline.rs",
+    "line": 33,
+    "function": "<module>",
+    "top_function": "<module>",
+    "access": "read",
+    "text": "greedy_ids: Vec<u64>,"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 42,
+    "function": "new",
+    "top_function": "new",
+    "access": "read",
+    "text": "greedy_ids: Vec::with_capacity(64),"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 61,
+    "function": "capacity_snapshot",
+    "top_function": "capacity_snapshot",
+    "access": "read",
+    "text": "self.greedy_ids.capacity(),"
+   },
+   {
+    "file": "src/pipeline.rs",
+    "line": 482,
+    "function": "pack",
+    "top_function": "pack",
+    "access": "write",
+    "text": "greedy_reference_pack(&engine.index, menu_ids, budget, &mut workspace.greedy_ids)"
+   }
+  ]
+ }
+}

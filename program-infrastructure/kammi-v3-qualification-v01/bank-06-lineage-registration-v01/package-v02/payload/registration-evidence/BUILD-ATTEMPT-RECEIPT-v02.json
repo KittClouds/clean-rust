@@ -1,0 +1,24 @@
+{
+  "schema": "kammi.bank06.lineage_archive_build_attempt_receipt.v02",
+  "receipt_id": "BANK06_DSA01_ARCHIVE_BUILD_ATTEMPT_V02",
+  "observed_utc": "2026-11-26T05:19:12.8096102Z",
+  "status": "ARCHIVE_BUILD_FAILURES_PRESERVED",
+  "attempts": [
+    {
+      "attempt": "v01 archive build",
+      "failure": "Measure-Object could not sum bytes from OrderedDictionary entries",
+      "effect": "Stopped before manifest and archive; 123 staged files retained in package-v01/payload; no Library calls; no Bank source changes."
+    },
+    {
+      "attempt": "v01 failure receipt emission",
+      "failure": "PowerShell Boolean literal was written as true instead of $true; the first receipt output is the literal JSON null plus newline.",
+      "effect": "The incomplete 6-byte output is preserved as BUILD-ATTEMPT-RECEIPT-v01.json; this v02 receipt is the complete record."
+    }
+  ],
+  "partial_staging_path": "C:\\code land\\clean-rust\\program-infrastructure\\kammi-v3-qualification-v01\\bank-06-lineage-registration-v01\\package-v01\\payload",
+  "partial_staging_file_count": 123,
+  "partial_tree_preserved": true,
+  "library_calls_made": false,
+  "experiment_sources_modified": false,
+  "archive_created": false
+}

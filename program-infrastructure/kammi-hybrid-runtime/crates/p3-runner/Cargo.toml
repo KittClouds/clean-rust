@@ -1,0 +1,20 @@
+[package]
+name = "p3-runner"
+version = "0.1.0-dev"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1.0"
+blake3 = "1.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+kammi-core = { path = "../../../kammi-ledger-rs/crates/kammi-core" }
+kammi-hybrid-runtime = { path = "../.." }
+phoenix-alex = { path = "../../../../rust-native/phoenix/crates/phoenix-alex" }
+phoenix_chunker_native = { package = "phoenix-chunker", path = "../../../../rust-native/phoenix/crates/phoenix-chunker" }
+phoenix-rel-post = { path = "../../../../rust-native/phoenix/crates/phoenix-rel-post" }
+phoenix-turboquant = { path = "../../../../rust-native/phoenix-spikes/phoenix-turboquant" }
+phoenix-types = { path = "../../../../rust-native/phoenix/crates/phoenix-types" }

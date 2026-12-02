@@ -1,0 +1,317 @@
+Only in src/bin: s0_anatomy.rs
+Only in src/bin: s0_highwater.rs
+Only in src/bin: s0_work.rs
+diff -ru ../gen-engine-fob-v4-ref/src/direct_runtime.rs src/direct_runtime.rs
+--- ../gen-engine-fob-v4-ref/src/direct_runtime.rs	2026-12-01 00:59:21.311541500 -0500
++++ src/direct_runtime.rs	2026-12-01 11:08:01.298689800 -0500
+@@ -227,6 +227,35 @@
+     Frag(u32),
+ }
+ 
++/// GEN-V4-SCALE-S0-C measurement-only work counters. Incremented only when `DenseScratch::s0_on` is set;
++/// never read by retrieval logic. Reset per query by the caller.
++#[derive(Clone, Copy, Debug, Default)]
++pub struct S0Counters {
++    /// P: posting entries visited (all expansions of all groups).
++    pub posting_visits: u64,
++    /// T: unique touched documents (first-touch events).
++    pub touched_first: u64,
++    /// H: unique occupied document-group slots (None -> set transitions).
++    pub occupied_slots: u64,
++    /// W: successful winner-state writes (additive accumulations plus max-winner assignments).
++    pub winner_updates: u64,
++    pub additive_accumulations: u64,
++    pub initial_max_assignments: u64,
++    pub max_replacements: u64,
++    pub equal_impact_ties: u64,
++    pub quality_changing_replacements: u64,
++    pub posting_length_changing_replacements: u64,
++    pub groups: u64,
++    pub singleton_groups: u64,
++    pub singleton_posting_visits: u64,
++    pub multi_groups: u64,
++    pub multi_posting_visits: u64,
++    pub additive_groups: u64,
++    pub maxpool_groups: u64,
++    /// Histogram of configured expansion count per group, index m = 0..=10 (10 means >= 10).
++    pub expansion_hist: [u64; 11],
++}
++
+ pub struct DenseScratch {
+     doc_stamp: Vec<u32>,
+     epoch: u32,
+@@ -286,6 +315,9 @@
+     ent_lex: Vec<f32>,
+     ent_ratio_sum: f64,
+     ent_ratio_n: u32,
++    /// GEN-V4-SCALE-S0-C measurement switch (default off) and counters.
++    pub s0_on: bool,
++    pub s0: S0Counters,
+ }
+ 
+ impl DenseScratch {
+@@ -344,6 +376,8 @@
+             ent_lex: Vec::new(),
+             ent_ratio_sum: 0.0,
+             ent_ratio_n: 0,
++            s0_on: false,
++            s0: S0Counters::default(),
+         }
+     }
+ 
+@@ -359,6 +393,79 @@
+                 + self.pack_sel_docs.capacity(),
+         )
+     }
++
++    /// GEN-V4-SCALE-S0 measurement-only accessor (no retrieval state is read or written).
++    /// Every resident Vec of the scratch: (name, logical length, capacity, element size in bytes).
++    pub fn s0_allocation_report(&self) -> Vec<(&'static str, usize, usize, usize)> {
++        use std::mem::size_of;
++        vec![
++            ("doc_stamp", self.doc_stamp.len(), self.doc_stamp.capacity(), size_of::<u32>()),
++            ("touched", self.touched.len(), self.touched.capacity(), size_of::<u32>()),
++            ("lexical", self.lexical.len(), self.lexical.capacity(), size_of::<f32>()),
++            ("cov_weight", self.cov_weight.len(), self.cov_weight.capacity(), size_of::<f32>()),
++            ("winners_score", self.winners_score.len(), self.winners_score.capacity(), size_of::<f32>()),
++            ("winners_qual", self.winners_qual.len(), self.winners_qual.capacity(), size_of::<f32>()),
++            ("winners_kind", self.winners_kind.len(), self.winners_kind.capacity(), size_of::<WinnerKind>()),
++            ("pool_cands", self.pool_cands.len(), self.pool_cands.capacity(), size_of::<(f32, u32, f32)>()),
++            ("pool_scored", self.pool_scored.len(), self.pool_scored.capacity(), size_of::<(f64, u32)>()),
++            ("by_field_0", self.by_field[0].len(), self.by_field[0].capacity(), size_of::<(u32, u16, u64)>()),
++            ("by_field_1", self.by_field[1].len(), self.by_field[1].capacity(), size_of::<(u32, u16, u64)>()),
++            ("fpg", self.fpg.len(), self.fpg.capacity(), size_of::<(u32, u16, u64)>()),
++            ("menu_cur_g", self.menu_cur_g.len(), self.menu_cur_g.capacity(), size_of::<f32>()),
++            ("menu_pool_max_g", self.menu_pool_max_g.len(), self.menu_pool_max_g.capacity(), size_of::<f32>()),
++            ("menu_remaining", self.menu_remaining.len(), self.menu_remaining.capacity(), size_of::<(f64, u32)>()),
++            ("rev_max", self.rev_max.len(), self.rev_max.capacity(), size_of::<i64>()),
++            ("out_internal_docs", self.out_internal_docs.len(), self.out_internal_docs.capacity(), size_of::<u32>()),
++            ("doc_final_scores", self.doc_final_scores.len(), self.doc_final_scores.capacity(), size_of::<f64>()),
++            ("pack_menu_max_g", self.pack_menu_max_g.len(), self.pack_menu_max_g.capacity(), size_of::<f32>()),
++            ("pack_cur_g", self.pack_cur_g.len(), self.pack_cur_g.capacity(), size_of::<f32>()),
++            ("pack_rem_docs", self.pack_rem_docs.len(), self.pack_rem_docs.capacity(), size_of::<u32>()),
++            ("pack_sel_docs", self.pack_sel_docs.len(), self.pack_sel_docs.capacity(), size_of::<u32>()),
++            ("pack_att_docs", self.pack_att_docs.len(), self.pack_att_docs.capacity(), size_of::<u32>()),
++            ("doc_tier", self.doc_tier.len(), self.doc_tier.capacity(), size_of::<u8>()),
++            ("cov_uniform", self.cov_uniform.len(), self.cov_uniform.capacity(), size_of::<f32>()),
++            ("cov_visible", self.cov_visible.len(), self.cov_visible.capacity(), size_of::<f32>()),
++            ("v3_inventory", self.v3_inventory.len(), self.v3_inventory.capacity(), size_of::<u32>()),
++            ("doc_prerank", self.doc_prerank.len(), self.doc_prerank.capacity(), size_of::<u16>()),
++            ("v3_sel", self.v3_sel.len(), self.v3_sel.capacity(), size_of::<u32>()),
++            ("ent_lex", self.ent_lex.len(), self.ent_lex.capacity(), size_of::<f32>()),
++        ]
++    }
++}
++
++/// GEN-V4-SCALE-S0 measurement-only: size and alignment of the layout-relevant types.
++pub fn s0_type_layouts() -> Vec<(&'static str, usize, usize)> {
++    use crate::pipeline::QueryWorkspace;
++    use crate::telemetry::{AcqCounters, MechanismActivity, StageTelemetry, TelemetryEvent};
++    use crate::v3_math::{SelectionStep, V3DiagnosticSummary};
++    use std::mem::{align_of, size_of};
++    macro_rules! lay {
++        ($t:ty) => {
++            (stringify!($t), size_of::<$t>(), align_of::<$t>())
++        };
++    }
++    vec![
++        lay!(WinnerKind),
++        lay!(GroupItems),
++        lay!(DensePosting),
++        lay!(DensePos),
++        lay!(DenseHelper),
++        lay!(DenseTemporal),
++        lay!(DenseScratch),
++        lay!(DenseIndex),
++        lay!(QueryWorkspace),
++        lay!(MechanismActivity),
++        lay!(AcqCounters),
++        lay!(StageTelemetry),
++        lay!(TelemetryEvent),
++        lay!(V3DiagnosticSummary),
++        lay!(SelectionStep),
++        lay!(Vec<u8>),
++        lay!((f32, u32, f32)),
++        lay!((f64, u32)),
++        lay!((u32, u16, u64)),
++        lay!(DenseFootprint),
++    ]
+ }
+ 
+ #[inline(always)]
+@@ -1411,6 +1518,49 @@
+         scratch.acq_counters.tier2_backfilled = (scratch.pool_cands.len() - start) as u32;
+     }
+ 
++    /// GEN-V4-SCALE-S0 measurement-only posting integrity audit (reads only).
++    /// Per family: (family, lists, entries, lists with out-of-order doc ids, adjacent duplicate doc ids,
++    /// entries with doc id >= N, longest list).
++    pub fn s0_posting_integrity(&self) -> Vec<(&'static str, u64, u64, u64, u64, u64, u64)> {
++        let n = self.external_ids.len();
++        fn family(
++            name: &'static str,
++            lists: &[Vec<DensePosting>],
++            n: usize,
++        ) -> (&'static str, u64, u64, u64, u64, u64, u64) {
++            let (mut n_lists, mut entries, mut unsorted, mut dup, mut oor, mut maxlen) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
++            for l in lists {
++                n_lists += 1;
++                entries += l.len() as u64;
++                maxlen = maxlen.max(l.len() as u64);
++                let mut prev: Option<u32> = None;
++                let mut bad_order = false;
++                for p in l {
++                    if p.doc as usize >= n {
++                        oor += 1;
++                    }
++                    if let Some(pd) = prev {
++                        if p.doc < pd {
++                            bad_order = true;
++                        } else if p.doc == pd {
++                            dup += 1;
++                        }
++                    }
++                    prev = Some(p.doc);
++                }
++                unsorted += u64::from(bad_order);
++            }
++            (name, n_lists, entries, unsorted, dup, oor, maxlen)
++        }
++        vec![
++            family("lit", &self.lit_postings, n),
++            family("alias", &self.alias_postings, n),
++            family("morph", &self.morph_postings, n),
++            family("stem", &self.stem_postings, n),
++            family("compound", &self.compound_postings, n),
++        ]
++    }
++
+     pub fn new_scratch(&self) -> DenseScratch {
+         let mut s = DenseScratch::with_capacity(self.external_ids.len(), self.n_rev_groups);
+         if self.entropy.is_some() {
+@@ -1725,13 +1875,41 @@
+                 additive,
+                 cnt,
+             } = g_items[gi];
++            if scratch.s0_on {
++                let mut work = 0u64;
++                for k in 0..cnt {
++                    work += self.postings_for(kinds[k]).len() as u64;
++                }
++                scratch.s0.groups += 1;
++                scratch.s0.expansion_hist[cnt.min(10)] += 1;
++                if cnt == 1 {
++                    scratch.s0.singleton_groups += 1;
++                    scratch.s0.singleton_posting_visits += work;
++                } else {
++                    scratch.s0.multi_groups += 1;
++                    scratch.s0.multi_posting_visits += work;
++                }
++                if additive != 0 {
++                    scratch.s0.additive_groups += 1;
++                }
++                let nonadditive = (0..cnt).filter(|&k| additive & (1 << k) == 0).count();
++                if cnt >= 2 && nonadditive >= 1 {
++                    scratch.s0.maxpool_groups += 1;
++                }
++            }
+             for k in 0..cnt {
+                 let q = quals[k];
+                 let is_additive = additive & (1 << k) != 0;
+                 let plist: &[DensePosting] = self.postings_for(kinds[k]);
+                 for p in plist {
+                     let di = p.doc as usize;
++                    if scratch.s0_on {
++                        scratch.s0.posting_visits += 1;
++                    }
+                     if scratch.doc_stamp[di] != ep {
++                        if scratch.s0_on {
++                            scratch.s0.touched_first += 1;
++                        }
+                         scratch.doc_stamp[di] = ep;
+                         scratch.touched.push(p.doc);
+                         scratch.lexical[di] = 0.0;
+@@ -1758,6 +1936,13 @@
+                         scratch.cov_visible[di] += q * r_vis;
+                         scratch.winners_score[slot] = prev_sc + cand_sc;
+                         scratch.winners_qual[slot] += q;
++                        if scratch.s0_on {
++                            scratch.s0.additive_accumulations += 1;
++                            scratch.s0.winner_updates += 1;
++                            if matches!(scratch.winners_kind[slot], WinnerKind::None) {
++                                scratch.s0.occupied_slots += 1;
++                            }
++                        }
+                         if matches!(scratch.winners_kind[slot], WinnerKind::None) {
+                             scratch.winners_kind[slot] = kinds[k];
+                         }
+@@ -1798,11 +1983,32 @@
+                             );
+                         }
+                         let prev_q = scratch.winners_qual[slot];
++                        if scratch.s0_on {
++                            let prev_kind = scratch.winners_kind[slot];
++                            scratch.s0.winner_updates += 1;
++                            if matches!(prev_kind, WinnerKind::None) {
++                                scratch.s0.initial_max_assignments += 1;
++                                scratch.s0.occupied_slots += 1;
++                            } else {
++                                scratch.s0.max_replacements += 1;
++                                if prev_q != q {
++                                    scratch.s0.quality_changing_replacements += 1;
++                                }
++                                if self.postings_for(prev_kind).len() != plist.len() {
++                                    scratch.s0.posting_length_changing_replacements += 1;
++                                }
++                            }
++                        }
+                         scratch.lexical[di] += cand_sc - prev_sc;
+                         scratch.cov_weight[di] += (q - prev_q) * r_norm;
+                         scratch.winners_score[slot] = cand_sc;
+                         scratch.winners_qual[slot] = q;
+                         scratch.winners_kind[slot] = kinds[k];
++                    } else if scratch.s0_on
++                        && cand_sc == prev_sc
++                        && !matches!(scratch.winners_kind[slot], WinnerKind::None)
++                    {
++                        scratch.s0.equal_impact_ties += 1;
+                     }
+                 }
+             }
+diff -ru ../gen-engine-fob-v4-ref/src/pipeline.rs src/pipeline.rs
+--- ../gen-engine-fob-v4-ref/src/pipeline.rs	2026-12-01 00:59:21.314547800 -0500
++++ src/pipeline.rs	2026-12-01 11:08:05.624872200 -0500
+@@ -66,6 +66,21 @@
+         self.capacity_snapshot()
+     }
+ 
++    /// GEN-V4-SCALE-S0-C measurement-only: enable or disable the work counters (default off).
++    pub fn set_s0_observation(&mut self, on: bool) {
++        self.scratch.s0_on = on;
++    }
++
++    /// GEN-V4-SCALE-S0-C measurement-only: zero the counters before a query.
++    pub fn s0_reset(&mut self) {
++        self.scratch.s0 = Default::default();
++    }
++
++    /// GEN-V4-SCALE-S0-C measurement-only: counters accumulated since the last `s0_reset`.
++    pub fn s0_counters(&self) -> crate::direct_runtime::S0Counters {
++        self.scratch.s0
++    }
++
+     pub fn selected_menu(&self) -> &[u64] {
+         &self.menu_ids
+     }
+@@ -232,6 +247,11 @@
+         QueryWorkspace::new(&self.index)
+     }
+ 
++    /// GEN-V4-SCALE-S0 measurement-only: posting-list integrity of the built index (reads only).
++    pub fn s0_posting_integrity(&self) -> Vec<(&'static str, u64, u64, u64, u64, u64, u64)> {
++        self.index.s0_posting_integrity()
++    }
++
+     pub fn acquire_score<'a, S: TelemetrySink>(
+         &'a self,
+         plan: QueryPlan<'_>,

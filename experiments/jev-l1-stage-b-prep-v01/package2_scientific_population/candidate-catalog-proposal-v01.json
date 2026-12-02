@@ -1,0 +1,253 @@
+{
+  "schema": "jev-l1-stage-b-candidate-catalog-proposal-v01",
+  "status": "PROPOSED_PENDING_INDEPENDENT_BLINDED_ADJUDICATION",
+  "adjudication_required_before_extraction": true,
+  "fail_closed_stop_code": "CANDIDATE_IDENTITIES_UNAVAILABLE",
+  "families_count": 4,
+  "identities_per_family": 6,
+  "total_candidate_identities": 24,
+  "crossed_pairings_per_family": 4,
+  "candidate_text_format": "{name} — {description}",
+  "families": [
+    {
+      "family_slug": "exposure_control",
+      "domain": "exposure control",
+      "asset": "imaging station",
+      "metric": "exposure level",
+      "high_pole": [
+        {
+          "slot_role": "high_a",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "exposure_control::overexposure",
+          "name": "Overexposure",
+          "description": "The exposure level exceeds the target range.",
+          "text": "Overexposure — The exposure level exceeds the target range."
+        },
+        {
+          "slot_role": "high_b",
+          "provenance": "l1_prospective_alternate",
+          "candidate_semantic_id": "exposure_control::excess_exposure",
+          "name": "Excess exposure",
+          "description": "Measured illumination sits above the intended exposure band.",
+          "text": "Excess exposure — Measured illumination sits above the intended exposure band."
+        }
+      ],
+      "low_pole": [
+        {
+          "slot_role": "low_a",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "exposure_control::underexposure",
+          "name": "Underexposure",
+          "description": "The exposure level falls below the target range.",
+          "text": "Underexposure — The exposure level falls below the target range."
+        },
+        {
+          "slot_role": "low_b",
+          "provenance": "l1_prospective_alternate",
+          "candidate_semantic_id": "exposure_control::insufficient_exposure",
+          "name": "Insufficient exposure",
+          "description": "Measured illumination sits below the intended exposure band.",
+          "text": "Insufficient exposure — Measured illumination sits below the intended exposure band."
+        }
+      ],
+      "fixed_other_roles": [
+        {
+          "slot_role": "other_1",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "exposure_control::contrast_drift",
+          "name": "Contrast drift",
+          "description": "Image contrast differs from the expected profile.",
+          "text": "Contrast drift — Image contrast differs from the expected profile."
+        },
+        {
+          "slot_role": "other_2",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "exposure_control::sensor_bias",
+          "name": "Sensor bias",
+          "description": "The exposure measurement channel has a persistent offset.",
+          "text": "Sensor bias — The exposure measurement channel has a persistent offset."
+        }
+      ]
+    },
+    {
+      "family_slug": "respiratory_monitoring",
+      "domain": "respiratory monitoring",
+      "asset": "breathing monitor",
+      "metric": "breathing rate",
+      "high_pole": [
+        {
+          "slot_role": "high_a",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "respiratory_monitoring::rapid_breathing",
+          "name": "Rapid breathing",
+          "description": "The breathing rate exceeds the expected range.",
+          "text": "Rapid breathing — The breathing rate exceeds the expected range."
+        },
+        {
+          "slot_role": "high_b",
+          "provenance": "l1_prospective_alternate",
+          "candidate_semantic_id": "respiratory_monitoring::elevated_breathing_rate",
+          "name": "Elevated breathing rate",
+          "description": "Measured ventilation pace is faster than the normal band.",
+          "text": "Elevated breathing rate — Measured ventilation pace is faster than the normal band."
+        }
+      ],
+      "low_pole": [
+        {
+          "slot_role": "low_a",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "respiratory_monitoring::slow_breathing",
+          "name": "Slow breathing",
+          "description": "The breathing rate falls below the expected range.",
+          "text": "Slow breathing — The breathing rate falls below the expected range."
+        },
+        {
+          "slot_role": "low_b",
+          "provenance": "l1_prospective_alternate",
+          "candidate_semantic_id": "respiratory_monitoring::depressed_breathing_rate",
+          "name": "Depressed breathing rate",
+          "description": "Measured ventilation pace is slower than the normal band.",
+          "text": "Depressed breathing rate — Measured ventilation pace is slower than the normal band."
+        }
+      ],
+      "fixed_other_roles": [
+        {
+          "slot_role": "other_1",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "respiratory_monitoring::irregular_breathing",
+          "name": "Irregular breathing",
+          "description": "Breaths occur with inconsistent timing.",
+          "text": "Irregular breathing — Breaths occur with inconsistent timing."
+        },
+        {
+          "slot_role": "other_2",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "respiratory_monitoring::sensor_bias",
+          "name": "Sensor bias",
+          "description": "The breathing-rate channel has a persistent offset.",
+          "text": "Sensor bias — The breathing-rate channel has a persistent offset."
+        }
+      ]
+    },
+    {
+      "family_slug": "salinity_control",
+      "domain": "salinity control",
+      "asset": "water sample",
+      "metric": "salinity",
+      "high_pole": [
+        {
+          "slot_role": "high_a",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "salinity_control::high_salinity",
+          "name": "High salinity",
+          "description": "The salinity exceeds the expected operating range.",
+          "text": "High salinity — The salinity exceeds the expected operating range."
+        },
+        {
+          "slot_role": "high_b",
+          "provenance": "l1_prospective_alternate",
+          "candidate_semantic_id": "salinity_control::elevated_salt_concentration",
+          "name": "Elevated salt concentration",
+          "description": "Dissolved salt content rises above the intended salinity band.",
+          "text": "Elevated salt concentration — Dissolved salt content rises above the intended salinity band."
+        }
+      ],
+      "low_pole": [
+        {
+          "slot_role": "low_a",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "salinity_control::low_salinity",
+          "name": "Low salinity",
+          "description": "The salinity falls below the expected operating range.",
+          "text": "Low salinity — The salinity falls below the expected operating range."
+        },
+        {
+          "slot_role": "low_b",
+          "provenance": "l1_prospective_alternate",
+          "candidate_semantic_id": "salinity_control::depleted_salt_concentration",
+          "name": "Depleted salt concentration",
+          "description": "Dissolved salt content drops below the intended salinity band.",
+          "text": "Depleted salt concentration — Dissolved salt content drops below the intended salinity band."
+        }
+      ],
+      "fixed_other_roles": [
+        {
+          "slot_role": "other_1",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "salinity_control::mineral_imbalance",
+          "name": "Mineral imbalance",
+          "description": "The mineral mixture differs from its expected profile.",
+          "text": "Mineral imbalance — The mineral mixture differs from its expected profile."
+        },
+        {
+          "slot_role": "other_2",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "salinity_control::sensor_bias",
+          "name": "Sensor bias",
+          "description": "The salinity measurement channel has a persistent offset.",
+          "text": "Sensor bias — The salinity measurement channel has a persistent offset."
+        }
+      ]
+    },
+    {
+      "family_slug": "vibration_monitoring",
+      "domain": "vibration monitoring",
+      "asset": "rotating platform",
+      "metric": "vibration amplitude",
+      "high_pole": [
+        {
+          "slot_role": "high_a",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "vibration_monitoring::excess_vibration",
+          "name": "Excess vibration",
+          "description": "The vibration amplitude exceeds the expected range.",
+          "text": "Excess vibration — The vibration amplitude exceeds the expected range."
+        },
+        {
+          "slot_role": "high_b",
+          "provenance": "l1_prospective_alternate",
+          "candidate_semantic_id": "vibration_monitoring::elevated_vibration_amplitude",
+          "name": "Elevated vibration amplitude",
+          "description": "Measured oscillation magnitude rises above the acceptable band.",
+          "text": "Elevated vibration amplitude — Measured oscillation magnitude rises above the acceptable band."
+        }
+      ],
+      "low_pole": [
+        {
+          "slot_role": "low_a",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "vibration_monitoring::low_vibration",
+          "name": "Low vibration",
+          "description": "The vibration amplitude falls below the expected range.",
+          "text": "Low vibration — The vibration amplitude falls below the expected range."
+        },
+        {
+          "slot_role": "low_b",
+          "provenance": "l1_prospective_alternate",
+          "candidate_semantic_id": "vibration_monitoring::diminished_vibration_amplitude",
+          "name": "Diminished vibration amplitude",
+          "description": "Measured oscillation magnitude drops below the acceptable band.",
+          "text": "Diminished vibration amplitude — Measured oscillation magnitude drops below the acceptable band."
+        }
+      ],
+      "fixed_other_roles": [
+        {
+          "slot_role": "other_1",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "vibration_monitoring::resonance",
+          "name": "Resonance",
+          "description": "The platform has a frequency-specific oscillation.",
+          "text": "Resonance — The platform has a frequency-specific oscillation."
+        },
+        {
+          "slot_role": "other_2",
+          "provenance": "r3_baseline_family_spec",
+          "candidate_semantic_id": "vibration_monitoring::sensor_bias",
+          "name": "Sensor bias",
+          "description": "The vibration measurement channel has a persistent offset.",
+          "text": "Sensor bias — The vibration measurement channel has a persistent offset."
+        }
+      ]
+    }
+  ]
+}

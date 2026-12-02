@@ -1,0 +1,48 @@
+# RP02 principal boundary implementation and acceptance contract
+
+**Proposed v1 · November 3, 2026 · For Chief review**
+
+The program owner accepted the direction of separating worker and broker authority. This contract specifies the candidate and the evidence Chief needs to review it. Account creation, service installation, permission changes, broker implementation, and test execution require separate authorization. RP02 remains paused. Historical collection and E4-01 remain closed.
+
+## 1. Principals and protected resources
+
+Treat arbitrary code running under the real worker account as the adversary. Include the worker's effective and available credentials, privileges, inherited handles, writable directories, delegated service rights, and access to administrative interfaces. The trusted base includes Windows, the administrator who controls the broker host, the protected broker service, and the Library's authorization and custody endpoints. Verify this model using the deployed worker account. The current filtered administrator shell is insufficient evidence of the proposed standard-user boundary.
+
+Use a dedicated nonadministrator worker account and a separate least privilege service identity for the broker. The broker owns its private sources, keys, staging, unpublished outputs, and private logs. A trusted installer controls the executable, dependencies, configuration, and their parent directories. Protect both the service object and the SCM rights that could create or alter a privileged launch path. Workers must lack rights to change service configuration, controls, ownership, or permissions, as well as access to broker tokens, process memory, and handles. Start child processes with an explicit handle inventory and verify job attachment before resume. Broker credentials stay outside the worker's profile, environment, IPC messages, and logs. [Microsoft service security and access rights](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights)
+
+If workers require administrator authority, place them inside a worker VM. Keep broker execution, credentials, storage, and hypervisor controls outside guest reach. The same host design is eligible only when the deployed worker has no path to broker host administration. Declare any privileged operator or delegated interface that can change the boundary in the reviewed deployment manifest.
+
+## 2. Request interface and authorization
+
+The initial synthetic candidate has two operations. `project_batch` submits a registered immutable operation manifest and request ID. `read_published` retrieves a committed projection by registered ID. The broker resolves resource identities from its approved registry. The request schema accepts no arbitrary paths, commands, URLs, or query predicates. Each operation has an explicit byte, item, time, and concurrency budget. Responses contain only the allowed projection or a bounded receipt.
+
+Use a local named pipe for the same host candidate. Protect server instance creation, reject remote clients, and authenticate the broker to the worker before the worker sends any authority-bearing request. Give clients explicit access rights without `FILE_CREATE_PIPE_INSTANCE`. On each request, derive the caller from the OS token associated with that request. Keep impersonation scoped to identifying the caller, verify reversion, and abort on either failure. Take privileged actions only after successful reversion and authorization. Bind the caller SID to an approved Library actor using trusted configuration. [Microsoft named pipe security](https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights) · [Microsoft client impersonation API](https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-impersonatenamedpipeclient)
+
+Resolve the grant against the live Library using the authenticated actor, operation, exact manifest and resource IDs, and stage. Enforce expiry, revocation, and any lease or fencing requirement. Bind request IDs to the actor and canonical payload. A repeat can retrieve the existing disposition within its authorization scope. A reused ID with a different payload is refused. Define the authorization decision at the publication commit, including how a grant expiring or a fence changing during execution prevents release. The implementation must demonstrate that check and commit are serialized with the applicable authorization change. A missing authority check or unavailable Library produces a refusal.
+
+## 3. Verification and publication
+
+The proposed release interface serves only committed objects through the broker. Keep staging and final packet storage private to the service. A worker receives the authorized metadata bytes through `read_published` after commit. This avoids granting file ACLs to consumers while the packet is being assembled or moved.
+
+1. Create the staged packet in a broker-owned root with exclusive creation. Bind its complete inventory, bytes, hashes, detached signature, and expected ACLs to the operation and verifier receipt. Validate the drive, root, and descendants during the operation. Keep the root pinned across verification and placement. Resolve registered objects under that root and reject reparse, alias, or unexpected object changes.
+2. Place the verified packet in a create-only final slot within the private root. Bind the final volume and object identities to the staged inventory. Where Windows requires descendant handles to close for placement, reopen from the protected root and independently verify the exact final inventory, object identities, bytes, signatures, and ACLs before commit. Require immutable bytes through commit and retrieval, using pinned verified handles or a bounded verified byte snapshot. Any mismatch leaves the packet unavailable to consumers.
+3. Commit one custody record for the verified final packet under the valid grant. The commit is the visibility point. Read requests use only committed IDs and verify the same immutable identity. A crash before commit can leave a private orphan. Recovery may reconcile it using existing receipts and authorization, or quarantine it. Crash recovery and retries must preserve one committed disposition and the original audit trail.
+
+## 4. Adversarial acceptance
+
+An independent auditor runs the approved synthetic cases from the actual worker account, with a trusted host observer and explicit positive controls. Capture bounded receipts and verified artifact identities. A missing target, failed setup, or unobserved operation leaves the corresponding check open.
+
+| Gate | Required demonstration |
+|---|---|
+| Authority separation | The worker cannot read, write, replace, or change ACLs on broker-private resources or broker code and dependencies. Service control, SCM creation, token duplication, process-memory access, impersonation, and handle inheritance attempts are denied. The broker can perform its intended operations. |
+| IPC | A valid caller and exact grant succeed. Another SID, fake server, unauthorized operation, out-of-scope resource, stale fence, revoked or expired grant, malformed request, changed replay, and identity or impersonation failure are refused. Exercise both a single request and a reused connection. |
+| Filesystem | Exercise exact-path access, reparse and junction substitution, aliases, directory replacement, and drive or root remapping. Bind the tested root and objects to the evidence. |
+| Publication | Concurrent workers attempt reads by final ID and exact private path throughout verification, placement, and commit. Concurrent writers attempt to substitute or mutate staging and final objects. Inject crashes, grant expiry and fence changes around placement and commit. The first readable response is the verified committed packet. Tampered, partial, or uncommitted packets stay inaccessible. |
+| Process and runtime | Demonstrate child denial on the supported launch routes and explicit job breakaway. Bind the actual runtime image inventory to the reviewed build. Admit an RPC exception only with the approved module, execution phase and event behavior, and record its disposition. |
+| Network | Bind the production-equivalent consumer token and approved destinations. Validate TCP and UDP over IPv4 and IPv6 using positive controls and an independent observer. Accept `DENIED_BY_POLICY` only for an observed denied attempt or a policy proof explicitly approved in the test contract. Preserve `CONNECTION_ALLOWED`, `PROBE_UNAVAILABLE`, and `NOT_OBSERVED` as distinct outcomes. |
+
+The November 2 study provides four working network positive controls. Restricted Winsock initialization returned `10107` before attempts, so the restricted cases remain `PROBE_UNAVAILABLE`. They cannot satisfy the network gate. [Prior synthetic audit](../kammi-ledger-rs/engineering/rp02-network-audit-20261102/AUDIT-20261102.md)
+
+## 5. Chief review and disposition
+
+Review the architecture as one package before implementation. Require a proposed deployment manifest with the actual principal model, service and filesystem permissions, IPC schema and rights, authorized operation and resource bindings, publication commit semantics, failure behavior, and the independent test plan. Approve exact synthetic implementation and test scopes separately. The final audit must bind source, build and transitive runtime, OS and principal configuration, resource and key identities, grants, and result hashes. Record each gate as passed, failed, or unresolved with its evidence. Qualification requires all gates to pass for the same reviewed deployment. Any historical collection requires its own Chief decision and exact operation grant.

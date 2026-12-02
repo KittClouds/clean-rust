@@ -1,0 +1,1178 @@
+{
+  "schema": "neon.standalone.s02d3_visibility_aware_oracle.v1",
+  "stage": "NEON-S02-D3-PREP",
+  "target_norm_dcg10_pct": 83.1613,
+  "label_provenance_and_transparency": {
+    "uses_binary_relevance_for_compatible_state": true,
+    "uses_grade_magnitudes_3_vs_2_vs_1": false,
+    "uses_body_only_observability_gate": true,
+    "open_dir_unresolved_pairs_primary_count": 8,
+    "open_dir_unresolved_pairs_primary": [
+      "Q16:DOC-113",
+      "Q16:DOC-114",
+      "Q18:DOC-117",
+      "Q18:DOC-118",
+      "Q19:DOC-119",
+      "Q19:DOC-120",
+      "Q20:DOC-121",
+      "Q20:DOC-122"
+    ],
+    "ultra_strict_whole_query_abstain_qids": [
+      "Q16",
+      "Q18",
+      "Q19",
+      "Q20"
+    ],
+    "state_distribution_543_primary": {
+      "compatible": 123,
+      "incompatible": 29,
+      "unrelated": 383,
+      "unresolved": 8
+    },
+    "state_distribution_543_ultra_strict": {
+      "compatible": 112,
+      "incompatible": 24,
+      "unrelated": 354,
+      "unresolved": 53
+    },
+    "critical_scientific_distinction": "1) Demoting body_only-resolvable incompatible semantic distractors ALONE yields only 80.6033% over B3 (BELOW 83.1613%; 83.87% over B5). 2) Even a 100%-accurate visibility-aware typed compatibility oracle under weak beta=0.25/0.35 reaches only 82.4981%/83.0874% over B3 (BELOW 83.1613%). 3) Under bounded additive intervention beta=0.50 (b_norm + 0.50 * z_compat, z in [-1,+1], 0 on abstention), the visibility-aware body_only oracle reaches 86.0837% over B3 (85.1834% ultra-strict) and 87.9504% over B5 (87.5098% ultra-strict), confirming that the retained 83.1613% target IS mathematically supported under the factorized compatibility + sufficiency operator with committed intervention scale beta=0.50."
+  },
+  "amd10_gate_verdict": {
+    "supports_83_1613_under_hard_3tier_primary": true,
+    "supports_83_1613_under_hard_3tier_ultra_strict": true,
+    "supports_83_1613_under_bounded_additive_beta025": false,
+    "supports_83_1613_under_bounded_additive_beta035": false,
+    "supports_83_1613_under_bounded_additive_beta050_primary": true,
+    "supports_83_1613_under_bounded_additive_beta050_ultra_strict": true,
+    "supports_83_1613_under_distractor_demotion_only_B3": false,
+    "supports_83_1613_under_distractor_demotion_only_B5": true,
+    "committed_d3_bounded_intervention_scale_beta": 0.5,
+    "proceed_to_d3a_with_retained_83_1613_target": true
+  },
+  "oracles": {
+    "over_B3": {
+      "Oracle_VisB_Hard3Tier_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_Hard3Tier_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          86.1152,
+          81.2444,
+          90.8664
+        ],
+        "delta_vs_base_pp_ci95": [
+          7.7578,
+          3.279,
+          12.6343
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 2.9539,
+        "remaining_Pq_inversions_total": 1,
+        "remaining_Pq_inversions_body_only_resolvable": 0,
+        "remaining_Pq_inversions_open_dir_underdet": 1,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 53.9234,
+            "subset_specific_ndcg10_pct": 68.9218
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 82.8166,
+            "subset_specific_ndcg10_pct": 91.5992
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta025_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta025_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          82.4981,
+          76.4485,
+          88.4442
+        ],
+        "delta_vs_base_pp_ci95": [
+          4.1408,
+          1.8494,
+          7.1439
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -0.6632,
+        "remaining_Pq_inversions_total": 20,
+        "remaining_Pq_inversions_body_only_resolvable": 8,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 44.1441,
+            "subset_specific_ndcg10_pct": 60.6245
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 81.094,
+            "subset_specific_ndcg10_pct": 90.4759
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta035_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta035_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          83.0874,
+          77.2578,
+          88.9621
+        ],
+        "delta_vs_base_pp_ci95": [
+          4.7301,
+          2.3,
+          7.8253
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -0.0739,
+        "remaining_Pq_inversions_total": 19,
+        "remaining_Pq_inversions_body_only_resolvable": 7,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 45.2324,
+            "subset_specific_ndcg10_pct": 61.0847
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 81.1699,
+            "subset_specific_ndcg10_pct": 90.4759
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta050_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta050_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          86.0837,
+          80.5563,
+          91.2131
+        ],
+        "delta_vs_base_pp_ci95": [
+          7.7264,
+          4.4218,
+          11.5467
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 2.9224,
+        "remaining_Pq_inversions_total": 11,
+        "remaining_Pq_inversions_body_only_resolvable": 1,
+        "remaining_Pq_inversions_open_dir_underdet": 10,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 50.4772,
+            "subset_specific_ndcg10_pct": 67.3085
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 83.9779,
+            "subset_specific_ndcg10_pct": 92.5884
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta075_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta075_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          85.6948,
+          80.1835,
+          91.0245
+        ],
+        "delta_vs_base_pp_ci95": [
+          7.3374,
+          3.8085,
+          11.3409
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 2.5335,
+        "remaining_Pq_inversions_total": 7,
+        "remaining_Pq_inversions_body_only_resolvable": 0,
+        "remaining_Pq_inversions_open_dir_underdet": 7,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 51.8369,
+            "subset_specific_ndcg10_pct": 67.3924
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 82.9169,
+            "subset_specific_ndcg10_pct": 91.9252
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha025_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha025_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          82.4173,
+          76.3304,
+          88.4003
+        ],
+        "delta_vs_base_pp_ci95": [
+          4.0599,
+          1.7963,
+          7.0615
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -0.744,
+        "remaining_Pq_inversions_total": 25,
+        "remaining_Pq_inversions_body_only_resolvable": 13,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 44.0967,
+            "subset_specific_ndcg10_pct": 60.526
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 80.9325,
+            "subset_specific_ndcg10_pct": 89.5296
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha035_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha035_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          82.4981,
+          76.4485,
+          88.4442
+        ],
+        "delta_vs_base_pp_ci95": [
+          4.1408,
+          1.8494,
+          7.1439
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -0.6632,
+        "remaining_Pq_inversions_total": 19,
+        "remaining_Pq_inversions_body_only_resolvable": 7,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 44.1441,
+            "subset_specific_ndcg10_pct": 60.6245
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 81.094,
+            "subset_specific_ndcg10_pct": 90.4759
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha050_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha050_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          86.0837,
+          80.5563,
+          91.2131
+        ],
+        "delta_vs_base_pp_ci95": [
+          7.7264,
+          4.4218,
+          11.5467
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 2.9224,
+        "remaining_Pq_inversions_total": 11,
+        "remaining_Pq_inversions_body_only_resolvable": 1,
+        "remaining_Pq_inversions_open_dir_underdet": 10,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 50.4772,
+            "subset_specific_ndcg10_pct": 67.3085
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 83.9779,
+            "subset_specific_ndcg10_pct": 92.5884
+          }
+        }
+      },
+      "Oracle_VisB_DemoteIncompatOnly_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_DemoteIncompatOnly_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          80.6033,
+          74.2326,
+          86.937
+        ],
+        "delta_vs_base_pp_ci95": [
+          2.2459,
+          0.4113,
+          5.1848
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -2.558,
+        "remaining_Pq_inversions_total": 12,
+        "remaining_Pq_inversions_body_only_resolvable": 0,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 37.1029,
+            "subset_specific_ndcg10_pct": 55.4287
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 80.5721,
+            "subset_specific_ndcg10_pct": 88.4147
+          }
+        }
+      },
+      "Oracle_VisB_CompatSufficiencyOnly_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_CompatSufficiencyOnly_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          86.1152,
+          81.2444,
+          90.8664
+        ],
+        "delta_vs_base_pp_ci95": [
+          7.7578,
+          3.279,
+          12.6343
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 2.9539,
+        "remaining_Pq_inversions_total": 1,
+        "remaining_Pq_inversions_body_only_resolvable": 0,
+        "remaining_Pq_inversions_open_dir_underdet": 1,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 53.9234,
+            "subset_specific_ndcg10_pct": 68.9218
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 82.8166,
+            "subset_specific_ndcg10_pct": 91.5992
+          }
+        }
+      },
+      "Oracle_VisB_Hard3Tier_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_Hard3Tier_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          87.0277,
+          82.5774,
+          91.6695
+        ],
+        "delta_vs_base_pp_ci95": [
+          8.6703,
+          4.8373,
+          13.1052
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 3.8664,
+        "remaining_Pq_inversions_total": 18,
+        "remaining_Pq_inversions_body_only_resolvable": 6,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 47.21,
+            "subset_specific_ndcg10_pct": 65.742
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 85.8948,
+            "subset_specific_ndcg10_pct": 92.54
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta025_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta025_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          81.9921,
+          75.782,
+          87.9281
+        ],
+        "delta_vs_base_pp_ci95": [
+          3.6347,
+          1.4167,
+          6.7265
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -1.1692,
+        "remaining_Pq_inversions_total": 24,
+        "remaining_Pq_inversions_body_only_resolvable": 12,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 41.6716,
+            "subset_specific_ndcg10_pct": 59.0718
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 81.0886,
+            "subset_specific_ndcg10_pct": 90.4668
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta035_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta035_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          82.5814,
+          76.6421,
+          88.5278
+        ],
+        "delta_vs_base_pp_ci95": [
+          4.224,
+          1.8062,
+          7.3326
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -0.5799,
+        "remaining_Pq_inversions_total": 23,
+        "remaining_Pq_inversions_body_only_resolvable": 11,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 42.7599,
+            "subset_specific_ndcg10_pct": 59.5321
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 81.1645,
+            "subset_specific_ndcg10_pct": 90.4668
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta050_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta050_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          85.1834,
+          79.3061,
+          90.5252
+        ],
+        "delta_vs_base_pp_ci95": [
+          6.826,
+          3.6817,
+          10.548
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 2.0221,
+        "remaining_Pq_inversions_total": 19,
+        "remaining_Pq_inversions_body_only_resolvable": 7,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 46.0067,
+            "subset_specific_ndcg10_pct": 64.1287
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 84.253,
+            "subset_specific_ndcg10_pct": 92.54
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta075_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta075_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          85.5676,
+          79.9737,
+          90.8061
+        ],
+        "delta_vs_base_pp_ci95": [
+          7.2102,
+          3.9564,
+          10.9378
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 2.4063,
+        "remaining_Pq_inversions_total": 18,
+        "remaining_Pq_inversions_body_only_resolvable": 6,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 46.5852,
+            "subset_specific_ndcg10_pct": 64.2126
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 84.4198,
+            "subset_specific_ndcg10_pct": 92.54
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha025_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha025_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          81.9113,
+          75.6913,
+          87.8751
+        ],
+        "delta_vs_base_pp_ci95": [
+          3.5539,
+          1.3487,
+          6.6546
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -1.25,
+        "remaining_Pq_inversions_total": 29,
+        "remaining_Pq_inversions_body_only_resolvable": 17,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 41.6242,
+            "subset_specific_ndcg10_pct": 58.9733
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 80.9271,
+            "subset_specific_ndcg10_pct": 89.5204
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha035_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha035_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          81.9921,
+          75.782,
+          87.9281
+        ],
+        "delta_vs_base_pp_ci95": [
+          3.6347,
+          1.4167,
+          6.7265
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -1.1692,
+        "remaining_Pq_inversions_total": 23,
+        "remaining_Pq_inversions_body_only_resolvable": 11,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 41.6716,
+            "subset_specific_ndcg10_pct": 59.0718
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 81.0886,
+            "subset_specific_ndcg10_pct": 90.4668
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha050_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha050_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          85.1834,
+          79.3061,
+          90.5252
+        ],
+        "delta_vs_base_pp_ci95": [
+          6.826,
+          3.6817,
+          10.548
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 2.0221,
+        "remaining_Pq_inversions_total": 19,
+        "remaining_Pq_inversions_body_only_resolvable": 7,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 46.0067,
+            "subset_specific_ndcg10_pct": 64.1287
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 84.253,
+            "subset_specific_ndcg10_pct": 92.54
+          }
+        }
+      },
+      "Oracle_VisB_DemoteIncompatOnly_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_DemoteIncompatOnly_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          80.5023,
+          74.0939,
+          86.8789
+        ],
+        "delta_vs_base_pp_ci95": [
+          2.1449,
+          0.2985,
+          5.0378
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -2.659,
+        "remaining_Pq_inversions_total": 18,
+        "remaining_Pq_inversions_body_only_resolvable": 6,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 36.4532,
+            "subset_specific_ndcg10_pct": 54.9166
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 80.5721,
+            "subset_specific_ndcg10_pct": 88.4147
+          }
+        }
+      },
+      "Oracle_VisB_CompatSufficiencyOnly_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_CompatSufficiencyOnly_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          87.0277,
+          82.5774,
+          91.6695
+        ],
+        "delta_vs_base_pp_ci95": [
+          8.6703,
+          4.8373,
+          13.1052
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 3.8664,
+        "remaining_Pq_inversions_total": 18,
+        "remaining_Pq_inversions_body_only_resolvable": 6,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 47.21,
+            "subset_specific_ndcg10_pct": 65.742
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 85.8948,
+            "subset_specific_ndcg10_pct": 92.54
+          }
+        }
+      }
+    },
+    "over_B5": {
+      "Oracle_VisB_Hard3Tier_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_Hard3Tier_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          87.1202,
+          82.3511,
+          91.7
+        ],
+        "delta_vs_base_pp_ci95": [
+          9.159,
+          3.5132,
+          14.9227
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 3.9589,
+        "remaining_Pq_inversions_total": 1,
+        "remaining_Pq_inversions_body_only_resolvable": 0,
+        "remaining_Pq_inversions_open_dir_underdet": 1,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 52.4548,
+            "subset_specific_ndcg10_pct": 69.0346
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 85.4713,
+            "subset_specific_ndcg10_pct": 91.5992
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta025_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta025_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          82.2952,
+          76.5827,
+          87.8765
+        ],
+        "delta_vs_base_pp_ci95": [
+          4.334,
+          2.4977,
+          6.3
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -0.8661,
+        "remaining_Pq_inversions_total": 22,
+        "remaining_Pq_inversions_body_only_resolvable": 10,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 46.3016,
+            "subset_specific_ndcg10_pct": 65.8062
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 81.6297,
+            "subset_specific_ndcg10_pct": 85.7602
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta035_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta035_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          87.4164,
+          82.8819,
+          92.0802
+        ],
+        "delta_vs_base_pp_ci95": [
+          9.4552,
+          5.4001,
+          13.7681
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 4.2551,
+        "remaining_Pq_inversions_total": 13,
+        "remaining_Pq_inversions_body_only_resolvable": 2,
+        "remaining_Pq_inversions_open_dir_underdet": 11,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 47.836,
+            "subset_specific_ndcg10_pct": 67.9575
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 87.1403,
+            "subset_specific_ndcg10_pct": 90.6527
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta050_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta050_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          87.9504,
+          83.6872,
+          92.511
+        ],
+        "delta_vs_base_pp_ci95": [
+          9.9891,
+          5.7885,
+          14.3458
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 4.7891,
+        "remaining_Pq_inversions_total": 10,
+        "remaining_Pq_inversions_body_only_resolvable": 0,
+        "remaining_Pq_inversions_open_dir_underdet": 10,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 49.0267,
+            "subset_specific_ndcg10_pct": 67.9924
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 87.6492,
+            "subset_specific_ndcg10_pct": 92.5052
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta075_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta075_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          87.5477,
+          83.1664,
+          92.208
+        ],
+        "delta_vs_base_pp_ci95": [
+          9.5865,
+          5.0322,
+          14.2004
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 4.3864,
+        "remaining_Pq_inversions_total": 8,
+        "remaining_Pq_inversions_body_only_resolvable": 0,
+        "remaining_Pq_inversions_open_dir_underdet": 8,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 50.3536,
+            "subset_specific_ndcg10_pct": 68.1294
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 86.5484,
+            "subset_specific_ndcg10_pct": 91.9252
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha025_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha025_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          81.1245,
+          75.0218,
+          87.0546
+        ],
+        "delta_vs_base_pp_ci95": [
+          3.1633,
+          1.8439,
+          4.7442
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -2.0368,
+        "remaining_Pq_inversions_total": 24,
+        "remaining_Pq_inversions_body_only_resolvable": 12,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 45.3555,
+            "subset_specific_ndcg10_pct": 64.9962
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 80.7181,
+            "subset_specific_ndcg10_pct": 84.8443
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha035_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha035_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          84.5107,
+          79.1434,
+          89.6331
+        ],
+        "delta_vs_base_pp_ci95": [
+          6.5495,
+          3.2354,
+          10.3797
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 1.3494,
+        "remaining_Pq_inversions_total": 19,
+        "remaining_Pq_inversions_body_only_resolvable": 7,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 46.8501,
+            "subset_specific_ndcg10_pct": 65.8641
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 83.7335,
+            "subset_specific_ndcg10_pct": 88.0151
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha050_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha050_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          87.9504,
+          83.6872,
+          92.511
+        ],
+        "delta_vs_base_pp_ci95": [
+          9.9891,
+          5.7885,
+          14.3458
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 4.7891,
+        "remaining_Pq_inversions_total": 10,
+        "remaining_Pq_inversions_body_only_resolvable": 0,
+        "remaining_Pq_inversions_open_dir_underdet": 10,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 49.0267,
+            "subset_specific_ndcg10_pct": 67.9924
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 87.6492,
+            "subset_specific_ndcg10_pct": 92.5052
+          }
+        }
+      },
+      "Oracle_VisB_DemoteIncompatOnly_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_DemoteIncompatOnly_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          83.8729,
+          78.048,
+          89.5281
+        ],
+        "delta_vs_base_pp_ci95": [
+          5.9117,
+          2.0304,
+          10.4861
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 0.7116,
+        "remaining_Pq_inversions_total": 12,
+        "remaining_Pq_inversions_body_only_resolvable": 0,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 39.4234,
+            "subset_specific_ndcg10_pct": 59.3786
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 85.3537,
+            "subset_specific_ndcg10_pct": 89.3551
+          }
+        }
+      },
+      "Oracle_VisB_CompatSufficiencyOnly_PrimaryPairUnresolved": {
+        "oracle_id": "Oracle_VisB_CompatSufficiencyOnly_PrimaryPairUnresolved",
+        "norm_dcg10_ci95": [
+          87.1202,
+          82.3511,
+          91.7
+        ],
+        "delta_vs_base_pp_ci95": [
+          9.159,
+          3.5132,
+          14.9227
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 3.9589,
+        "remaining_Pq_inversions_total": 1,
+        "remaining_Pq_inversions_body_only_resolvable": 0,
+        "remaining_Pq_inversions_open_dir_underdet": 1,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 52.4548,
+            "subset_specific_ndcg10_pct": 69.0346
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 85.4713,
+            "subset_specific_ndcg10_pct": 91.5992
+          }
+        }
+      },
+      "Oracle_VisB_Hard3Tier_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_Hard3Tier_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          88.4046,
+          84.0778,
+          92.7406
+        ],
+        "delta_vs_base_pp_ci95": [
+          10.4433,
+          5.596,
+          15.5781
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 5.2433,
+        "remaining_Pq_inversions_total": 16,
+        "remaining_Pq_inversions_body_only_resolvable": 4,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 47.683,
+            "subset_specific_ndcg10_pct": 66.8751
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 88.5515,
+            "subset_specific_ndcg10_pct": 92.5269
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta025_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta025_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          81.9131,
+          76.232,
+          87.4695
+        ],
+        "delta_vs_base_pp_ci95": [
+          3.9518,
+          2.2044,
+          5.8884
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -1.2482,
+        "remaining_Pq_inversions_total": 26,
+        "remaining_Pq_inversions_body_only_resolvable": 14,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 44.8497,
+            "subset_specific_ndcg10_pct": 63.6467
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 81.604,
+            "subset_specific_ndcg10_pct": 85.7379
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta035_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta035_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          86.996,
+          82.1479,
+          91.8019
+        ],
+        "delta_vs_base_pp_ci95": [
+          9.0348,
+          4.976,
+          13.4721
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 3.8347,
+        "remaining_Pq_inversions_total": 18,
+        "remaining_Pq_inversions_body_only_resolvable": 6,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 46.1384,
+            "subset_specific_ndcg10_pct": 65.798
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 87.1146,
+            "subset_specific_ndcg10_pct": 90.6304
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta050_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta050_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          87.5098,
+          83.0498,
+          92.0438
+        ],
+        "delta_vs_base_pp_ci95": [
+          9.5486,
+          5.3498,
+          13.9673
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 4.3485,
+        "remaining_Pq_inversions_total": 16,
+        "remaining_Pq_inversions_body_only_resolvable": 4,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 47.199,
+            "subset_specific_ndcg10_pct": 65.8329
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 87.6235,
+            "subset_specific_ndcg10_pct": 92.4829
+          }
+        }
+      },
+      "Oracle_VisB_BoundedAdditive_beta075_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedAdditive_beta075_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          87.5917,
+          83.1218,
+          92.091
+        ],
+        "delta_vs_base_pp_ci95": [
+          9.6305,
+          5.424,
+          14.0864
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 4.4304,
+        "remaining_Pq_inversions_total": 16,
+        "remaining_Pq_inversions_body_only_resolvable": 4,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 47.3619,
+            "subset_specific_ndcg10_pct": 65.9699
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 87.6601,
+            "subset_specific_ndcg10_pct": 92.5269
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha025_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha025_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          80.7423,
+          74.5312,
+          86.7363
+        ],
+        "delta_vs_base_pp_ci95": [
+          2.7811,
+          1.5207,
+          4.3362
+        ],
+        "supports_83_1613_target": false,
+        "margin_vs_83_1613_pp": -2.419,
+        "remaining_Pq_inversions_total": 28,
+        "remaining_Pq_inversions_body_only_resolvable": 16,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 43.9036,
+            "subset_specific_ndcg10_pct": 62.8367
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 80.6924,
+            "subset_specific_ndcg10_pct": 84.822
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha035_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha035_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          84.1286,
+          78.6626,
+          89.4168
+        ],
+        "delta_vs_base_pp_ci95": [
+          6.1674,
+          2.9526,
+          9.9993
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 0.9673,
+        "remaining_Pq_inversions_total": 23,
+        "remaining_Pq_inversions_body_only_resolvable": 11,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 45.3983,
+            "subset_specific_ndcg10_pct": 63.7046
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 83.7078,
+            "subset_specific_ndcg10_pct": 87.9928
+          }
+        }
+      },
+      "Oracle_VisB_BoundedBlend_alpha050_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_BoundedBlend_alpha050_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          87.5098,
+          83.0498,
+          92.0438
+        ],
+        "delta_vs_base_pp_ci95": [
+          9.5486,
+          5.3498,
+          13.9673
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 4.3485,
+        "remaining_Pq_inversions_total": 16,
+        "remaining_Pq_inversions_body_only_resolvable": 4,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 47.199,
+            "subset_specific_ndcg10_pct": 65.8329
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 87.6235,
+            "subset_specific_ndcg10_pct": 92.4829
+          }
+        }
+      },
+      "Oracle_VisB_DemoteIncompatOnly_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_DemoteIncompatOnly_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          83.8392,
+          78.0144,
+          89.4652
+        ],
+        "delta_vs_base_pp_ci95": [
+          5.878,
+          1.9906,
+          10.4532
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 0.6779,
+        "remaining_Pq_inversions_total": 16,
+        "remaining_Pq_inversions_body_only_resolvable": 4,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 39.2071,
+            "subset_specific_ndcg10_pct": 58.7903
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 85.3537,
+            "subset_specific_ndcg10_pct": 89.3551
+          }
+        }
+      },
+      "Oracle_VisB_CompatSufficiencyOnly_UltraStrictWholeOpenDirQueryAbstain": {
+        "oracle_id": "Oracle_VisB_CompatSufficiencyOnly_UltraStrictWholeOpenDirQueryAbstain",
+        "norm_dcg10_ci95": [
+          88.4046,
+          84.0778,
+          92.7406
+        ],
+        "delta_vs_base_pp_ci95": [
+          10.4433,
+          5.596,
+          15.5781
+        ],
+        "supports_83_1613_target": true,
+        "margin_vs_83_1613_pp": 5.2433,
+        "remaining_Pq_inversions_total": 16,
+        "remaining_Pq_inversions_body_only_resolvable": 4,
+        "remaining_Pq_inversions_open_dir_underdet": 12,
+        "authentic_vs_controlled": {
+          "authentic_80": {
+            "corpus_position_contrib_pct": 47.683,
+            "subset_specific_ndcg10_pct": 66.8751
+          },
+          "controlled_70": {
+            "corpus_position_contrib_pct": 88.5515,
+            "subset_specific_ndcg10_pct": 92.5269
+          }
+        }
+      }
+    }
+  }
+}

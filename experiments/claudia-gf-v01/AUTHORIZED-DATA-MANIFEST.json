@@ -1,0 +1,117 @@
+{
+  "schema": "claudia_gf.authorized_data_manifest.v1",
+  "created_utc": "2026-12-01T12:14:00Z",
+  "stage": "Stage_1_Scaffold_And_Historical_Recovery",
+  "admitted_sources": {
+    "bank_v3_expanded": {
+      "root": "C:\\phoenix-target-overgraph\\bank-v3-expanded-20261003-v02",
+      "release": "BANK-v3-expanded-v2-20261003",
+      "release_identity": "720b5f077c9f72d7eded5b1216c93fb39839c1665de77247972fc658e2644b29",
+      "corpus_identity": "748cf49fcfac317eb3eafb1c96fea1ec636f9d62b8d51beda5f8b6bfd0e43652",
+      "release_seal_sha256": "083d6df89c69b51637d4e7c5182c1c64ed807b75ccaa06e69a2d37499ed8c519",
+      "seal_replay_sha256": "8ec74c9dd89e360531beb7228373c296165b7cf3280bf4dc10aa107c3cb9c0fd",
+      "admitted_splits": {
+        "TRAIN": {
+          "roots": 42000,
+          "families": 21000,
+          "renderings": 84000,
+          "manifest_path": "C:\\phoenix-target-overgraph\\bank-v3-expanded-20261003-v02\\TRAIN-MANIFEST.json",
+          "manifest_sha256": "d88b999b4e8e52f867fab1a9e06dbe888fbb6981f04a2f5774dbd1524468e9fe",
+          "historical_cache_tensors": "C:\\code land\\clean-rust\\experiments\\Claudia\\world-state-architectures-20261003-v01\\cache\\tensors-TRAIN.pkl",
+          "historical_cache_tensors_sha256": "c5bdbc13aba14e4cc4c58d2d1a5c9fd8064af92cc7c8aa521868ce61c4ccee05",
+          "usage": "TRAIN-fit / family-disjoint TRAIN-val (read-only)"
+        },
+        "DEV": {
+          "roots": 6900,
+          "families": 3450,
+          "renderings": 13800,
+          "manifest_path": "C:\\phoenix-target-overgraph\\bank-v3-expanded-20261003-v02\\DEV-MANIFEST.json",
+          "manifest_sha256": "84664886c377d2dc8f8483553f10076bef174df3a0a5a35c3e2a16a45cdfe1a4",
+          "historical_cache_tensors": "C:\\code land\\clean-rust\\experiments\\Claudia\\world-state-architectures-20261003-v01\\cache\\tensors-DEV.pkl",
+          "historical_cache_tensors_sha256": "b711d7a6b3d462832cb5927a545dad3efee38b286876db5dfa1b12a2804ae9d5",
+          "historical_cache_synth": "C:\\code land\\clean-rust\\experiments\\Claudia\\world-state-architectures-20261003-v01\\cache\\synth-DEV.pkl",
+          "historical_cache_synth_sha256": "ba0a421d369d0a1953527b95c4addb2f0d76dbe21093b452c42913c42098aad8",
+          "usage": "Prospective-freeze DEV evaluation only; every contact logged in EXPOSURE-LEDGER.jsonl"
+        }
+      },
+      "input_restriction": "public model_inputs only; targets/oracle outputs never fed as input"
+    },
+    "bank_v4": {
+      "root": "C:\\phoenix-data\\banks\\BANK-v4-20261003-v01",
+      "identity": "BANK-v4-typed-seven-20261003-v01",
+      "release_root_hash": "698413fe9d85684dc7c8466e056416a75ae7da112160ff5d5fe082e64ebe9f05",
+      "contract_sha256": "ee920359e4ac8e687caecd65e8105afffea7350644cba8006095c15058eba61c",
+      "release_sha256": "936f0c8b0fb2a0e4c7dddee278649be1f2599adb8caf79088f8912d39cc42d2c",
+      "lanes": ["planning", "sokoban", "sudoku", "household", "policy_tools", "graph", "api_binding"],
+      "admitted_splits": {
+        "TRAIN": {
+          "families_per_lane": 1024,
+          "total_files": 28,
+          "total_bytes": 591401436,
+          "usage": "TRAIN acquisition (read-only)"
+        },
+        "DEV": {
+          "families_per_lane": 128,
+          "total_files": 28,
+          "total_bytes": 73941116,
+          "usage": "DEV selection/evaluation under exposure logging (read-only)"
+        }
+      },
+      "input_restriction": "public input files only (corpus/{TRAIN,DEV}/); never touch corpus/TRANSFER/"
+    },
+    "bank_v5": {
+      "root": "C:\\phoenix-data\\banks\\BANK-v5-20261118-v01",
+      "identity": "BANK-v5-bounded-inquiry-20261118-v01",
+      "corpus_manifest_root": "35fb9fe86a643e6516b5696bd564180f865b77741a6bb4fc315922c0942b72f5",
+      "contract_sha256": "f6a97a8cf7613968e3ec9897610f13ccaab855ffbb9ad98f03207527bfb0eeef",
+      "build_sha256": "90f0dbaa2001a0c9a776899b943f15ce2466c354279b4e893452943a60def4b6",
+      "lanes": [
+        "api_binding", "evidence_authorization", "graph", "household", "inspection_routing",
+        "planning", "policy_tools", "resource_scheduling", "sokoban", "sudoku"
+      ],
+      "admitted_splits": {
+        "TRAIN": {
+          "families_per_lane": 2048,
+          "total_files": 50,
+          "usage": "TRAIN acquisition (read-only)"
+        },
+        "DEV": {
+          "families_per_lane": 256,
+          "total_files": 50,
+          "usage": "DEV evaluation under exposure logging (read-only)"
+        },
+        "IID_AUDIT": {
+          "families_per_lane": 256,
+          "total_files": 50,
+          "diagnostic_paired_files": 20,
+          "usage": "IID audit only when explicitly authorized and logged in EXPOSURE-LEDGER.jsonl"
+        }
+      },
+      "input_restriction": "public frames only; never touch MECHANISM_TRANSFER, JOINT_TRANSFER, or JOINT_TRANSFER_FAMILIAR"
+    }
+  },
+  "forbidden_splits": [
+    "bank-v3-expanded: PROTECTED_EVALUATION",
+    "bank-v4: TRANSFER (C:\\phoenix-data\\banks\\BANK-v4-20261003-v01\\corpus\\TRANSFER)",
+    "bank-v5: MECHANISM_TRANSFER (C:\\phoenix-data\\banks\\BANK-v5-20261118-v01\\corpus\\MECHANISM_TRANSFER)",
+    "bank-v5: JOINT_TRANSFER (C:\\phoenix-data\\banks\\BANK-v5-20261118-v01\\corpus\\JOINT_TRANSFER)",
+    "bank-v5: JOINT_TRANSFER_FAMILIAR (C:\\phoenix-data\\banks\\BANK-v5-20261118-v01\\diagnostic_views\\JOINT_TRANSFER_FAMILIAR)",
+    "any sealed, confirmatory, holdout, stage-b, r3, or 128-jev slice"
+  ],
+  "forbidden_backbones": [
+    "LFM (any LFM / LFM2 / LFM2.5 / LFM3 weights or frozen features)",
+    "Qwen (any Qwen / Qwen3.5 weights or frozen features)",
+    "DeBERTa (any DeBERTa weights or frozen features)",
+    "Any pretrained external language model backbone"
+  ],
+  "read_only_immutable_paths": [
+    "C:\\code land\\clean-rust\\experiments\\Claudia\\",
+    "C:\\phoenix-target-overgraph\\bank-v3-expanded-20261003-v02\\",
+    "C:\\phoenix-data\\banks\\BANK-v4-20261003-v01\\",
+    "C:\\phoenix-data\\banks\\BANK-v5-20261118-v01\\"
+  ],
+  "write_boundaries": {
+    "code_docs_ledgers_only": "C:\\code land\\clean-rust\\experiments\\claudia-gf-v01\\",
+    "heavy_outputs_caches_logs_only": "D:\\codex-runs\\claudia-gf-v01\\"
+  }
+}

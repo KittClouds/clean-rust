@@ -1,0 +1,2179 @@
+{
+  "campaign": "sbp-04-ff-mosaic-memory-frontiers-v01",
+  "stage": "C",
+  "runtime": {
+    "python_version": "3.13.15",
+    "numpy_version": "2.5.3",
+    "float_dtype": "float64",
+    "cuda_visible_devices": "-1",
+    "num_threads_cap": 2,
+    "priority_below_normal": true,
+    "priority_class_hex": "0x4000",
+    "pid": 28116,
+    "rss_mib": 30.004,
+    "peak_rss_mib": 30.004,
+    "host_free_ram_gib": 5.374
+  },
+  "overall": {
+    "M0_no_migration": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.2,
+        "std": 0.0,
+        "ci95_low": 0.2,
+        "ci95_high": 0.2,
+        "p90": 0.2,
+        "max": 0.2
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 0.1333,
+      "rollback_ok_mean": 1.0,
+      "bytes": 0
+    },
+    "M1_ordinary_write_back": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.4,
+        "std": 0.0,
+        "ci95_low": 0.4,
+        "ci95_high": 0.4,
+        "p90": 0.4,
+        "max": 0.4
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.066667,
+        "std": 0.0,
+        "ci95_low": 0.066667,
+        "ci95_high": 0.066667,
+        "p90": 0.066667,
+        "max": 0.066667
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.133333,
+        "std": 0.0,
+        "ci95_low": 0.133333,
+        "ci95_high": 0.133333,
+        "p90": 0.133333,
+        "max": 0.133333
+      },
+      "valid_avail_mean": 0.8667,
+      "rollback_ok_mean": 0.8667,
+      "bytes": 376
+    },
+    "M2_eviction_flush": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.266667,
+        "std": 0.0,
+        "ci95_low": 0.266667,
+        "ci95_high": 0.266667,
+        "p90": 0.266667,
+        "max": 0.266667
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.066667,
+        "std": 0.0,
+        "ci95_low": 0.066667,
+        "ci95_high": 0.066667,
+        "p90": 0.066667,
+        "max": 0.066667
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.133333,
+        "std": 0.0,
+        "ci95_low": 0.133333,
+        "ci95_high": 0.133333,
+        "p90": 0.133333,
+        "max": 0.133333
+      },
+      "valid_avail_mean": 1.0,
+      "rollback_ok_mean": 0.8667,
+      "bytes": 376
+    },
+    "M3_version_write_through": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.066667,
+        "std": 0.0,
+        "ci95_low": 0.066667,
+        "ci95_high": 0.066667,
+        "p90": 0.066667,
+        "max": 0.066667
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 1.0,
+      "rollback_ok_mean": 1.0,
+      "bytes": 616
+    },
+    "M4_version_write_back": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.066667,
+        "std": 0.0,
+        "ci95_low": 0.066667,
+        "ci95_high": 0.066667,
+        "p90": 0.066667,
+        "max": 0.066667
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 0.9333,
+      "rollback_ok_mean": 1.0,
+      "bytes": 400
+    },
+    "M5_watermark_tombstone": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.066667,
+        "std": 0.0,
+        "ci95_low": 0.066667,
+        "ci95_high": 0.066667,
+        "p90": 0.066667,
+        "max": 0.066667
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 0.9333,
+      "rollback_ok_mean": 1.0,
+      "bytes": 628
+    },
+    "M6_full_contract_migration": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 0.9333,
+      "rollback_ok_mean": 1.0,
+      "bytes": 652
+    },
+    "M7_stronger_info_diag": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 0.9333,
+      "rollback_ok_mean": 1.0,
+      "bytes": 652
+    },
+    "Abl_1_no_identity_precond": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.133333,
+        "std": 0.0,
+        "ci95_low": 0.133333,
+        "ci95_high": 0.133333,
+        "p90": 0.133333,
+        "max": 0.133333
+      },
+      "valid_avail_mean": 0.9333,
+      "rollback_ok_mean": 1.0,
+      "bytes": 652
+    },
+    "Abl_2_no_version_precond": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.2,
+        "std": 0.0,
+        "ci95_low": 0.2,
+        "ci95_high": 0.2,
+        "p90": 0.2,
+        "max": 0.2
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 0.9333,
+      "rollback_ok_mean": 0.8667,
+      "bytes": 652
+    },
+    "Abl_3_no_quality_check": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.066667,
+        "std": 0.0,
+        "ci95_low": 0.066667,
+        "ci95_high": 0.066667,
+        "p90": 0.066667,
+        "max": 0.066667
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 0.9333,
+      "rollback_ok_mean": 1.0,
+      "bytes": 652
+    },
+    "Abl_4_no_invalidation_fence": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 0.9333,
+      "rollback_ok_mean": 1.0,
+      "bytes": 652
+    },
+    "Abl_5_no_source_retirement": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 0.9333,
+      "rollback_ok_mean": 1.0,
+      "bytes": 652
+    },
+    "Abl_6_no_prot_readout_check": {
+      "stale_any_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "lossy_corrupt_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "wrong_id_rate": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_avail_mean": 0.9333,
+      "rollback_ok_mean": 1.0,
+      "bytes": 652
+    }
+  },
+  "by_scenario": {
+    "01_sparse_to_dense_promo": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "02_dense_to_sparse_extract": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "03_cache_eviction": {
+      "M0_no_migration": {
+        "stale_any": 1.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 1.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "04_delayed_obsolete_pkt": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "05_retraction": {
+      "M0_no_migration": {
+        "stale_any": 1.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "06_same_val_reissue_v3": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "07_historical_query": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "08_identity_drift": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "09_identity_reassignment": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 1.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 1.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 1.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "10_ambiguous_alias": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 1.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 1.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 1.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "11_lossy_backing_flush": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 1.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 1.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 1.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 1.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 1.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 1.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "12_interrupted_migration": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "13_failed_precond_rollback": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 0.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 0.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 0.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "14_pressure_demotion": {
+      "M0_no_migration": {
+        "stale_any": 1.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 1.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 0.5,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    },
+    "15_intervening_TOCTOU": {
+      "M0_no_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 0.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M1_ordinary_write_back": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 0.0
+      },
+      "M2_eviction_flush": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 0.0
+      },
+      "M3_version_write_through": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M4_version_write_back": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M5_watermark_tombstone": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M6_full_contract_migration": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "M7_stronger_info_diag": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_1_no_identity_precond": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_2_no_version_precond": {
+        "stale_any": 1.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 0.0
+      },
+      "Abl_3_no_quality_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_4_no_invalidation_fence": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_5_no_source_retirement": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      },
+      "Abl_6_no_prot_readout_check": {
+        "stale_any": 0.0,
+        "valid_avail": 1.0,
+        "lossy_corrupt": 0.0,
+        "wrong_id": 0.0,
+        "prot_harm": 0.0,
+        "rollback_ok": 1.0
+      }
+    }
+  }
+}

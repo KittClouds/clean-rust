@@ -1,0 +1,541 @@
+{
+  "schema": "genesis.gate4_v02.selection_receipt/v1",
+  "identity": {
+    "model": "Haiku 5.5",
+    "model_id": "claude-haiku-5-5",
+    "role": "independent AI selector"
+  },
+  "session_date_utc": "2026-11-30",
+  "protocol": "GATE4_V02_PROTOCOL_R22.md (section 4 selection, section 5 authenticity)",
+  "stage0_hashes_checked": {
+    "protocol_sha256_file": "d246fa8ddaec14be918faf1e8093b3e1005f0d4321d11f332b291de170145bf4",
+    "protocol_sha256_stage0": "d246fa8ddaec14be918faf1e8093b3e1005f0d4321d11f332b291de170145bf4",
+    "script_sha256_file": "4ab8604b60957a6c85f70845d605caf975ca426ccabc06e7e0c1eb95434b1b37",
+    "script_sha256_stage0": "4ab8604b60957a6c85f70845d605caf975ca426ccabc06e7e0c1eb95434b1b37",
+    "seed_commitment_sha256_stage0": "ae19bad75806d794916759b25c91925c882269fe30cda38ef838a5b27a1084bf",
+    "match": true
+  },
+  "commands_run": [
+    {
+      "command": "python -I SELECT_GATE4_V02_R22.py --seed <R2.2 seed> --check",
+      "exit_status": 0,
+      "output": "commitment and script hash verified"
+    },
+    {
+      "command": "python -I SELECT_GATE4_V02_R22.py --seed <R2.2 seed>",
+      "exit_status": 0,
+      "output": "selection completed; corpus_sha256 f8f5d5da90b132d69b64f353c40d795274888c9ba8709c6b39e7eb095340adfd; files_chosen 50; excerpts 200"
+    },
+    {
+      "command": "read-only structure, count and hash verification of selection_v02 outputs",
+      "exit_status": 0
+    },
+    {
+      "command": "read-only origin-path isolation check against gate4/, results/ and forbidden name tokens",
+      "exit_status": 0,
+      "output": "0 forbidden paths among 50"
+    },
+    {
+      "command": "first duplicate-check attempt in verification (inline code error: unhashable list key)",
+      "exit_status": 1,
+      "note": "inline check only; no output file written; corrected re-run exit 0"
+    },
+    {
+      "command": "read-only label scan of 50 origin files (key labels and booleans only)",
+      "exit_status": 0
+    },
+    {
+      "command": "read-only family cross-reference boolean scan (6 members)",
+      "exit_status": 0
+    },
+    {
+      "command": "hash comparison against STAGE0_R22_FREEZE.json and file hashes",
+      "exit_status": 0
+    },
+    {
+      "command": "read-only Read and Grep of GATE4_V02_PROTOCOL_R22.md and SELECT_GATE4_V02_R22.py",
+      "exit_status": 0
+    }
+  ],
+  "verification_results": {
+    "corpus_doc_count": 200,
+    "corpus_docs_len": 200,
+    "corpus_doc_ids_exact_G4V2_DOC_001_to_200": true,
+    "corpus_doc_ids_unique": true,
+    "corpus_sha256_file": "f8f5d5da90b132d69b64f353c40d795274888c9ba8709c6b39e7eb095340adfd",
+    "corpus_sha256_manifest": "f8f5d5da90b132d69b64f353c40d795274888c9ba8709c6b39e7eb095340adfd",
+    "corpus_sha256_matches_manifest": true,
+    "manifest_files_chosen": 50,
+    "manifest_chosen_files_len": 50,
+    "manifest_excerpts": 200,
+    "manifest_universe_files": 281,
+    "manifest_eligible_files": 215,
+    "manifest_exclusion_reasons": {
+      "excluded_dir_prefix": 5,
+      "excluded_s01_origin": 10,
+      "protected_path": 3,
+      "ineligible_too_few_paragraphs": 66,
+      "near_dup_exposed_paragraphs": 0,
+      "within_corpus_near_dup_file": 2
+    },
+    "manifest_revision_families_seeded_count": 3,
+    "manifest_family_eligibility_count": 3,
+    "chosen_revision_family_member_counts": {
+      "ssa-02/fit-preflight": 2,
+      "fas-s12-observer-plane-causal-dependence-v01/fas-s12-protocol": 2,
+      "ssa-02/ssa-cb-01-proposal": 2
+    },
+    "corpus_text_sha256_duplicate_groups": 0,
+    "chosen_paragraph_hashes_total": 200,
+    "chosen_paragraph_hashes_unique": 200,
+    "chosen_origin_path_duplicates": 0,
+    "manifest_contains_text_key": false,
+    "corpus_docs_with_text_field": 200,
+    "corpus_doc_fields": [
+      "doc_id",
+      "origin_path",
+      "revision_family",
+      "source_type",
+      "text",
+      "text_sha256",
+      "title"
+    ]
+  },
+  "per_file_metadata_review_section5": [
+    {
+      "origin_path": "ssa-02/FIT-PREFLIGHT-v04.md",
+      "revision_family": "ssa-02/fit-preflight",
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false,
+      "family_member_self_identifies_as_same_work_mechanical": false,
+      "sibling_version_token_mentioned": false,
+      "own_version_token_in_text": true
+    },
+    {
+      "origin_path": "ssa-02/FIT-PREFLIGHT-v05.md",
+      "revision_family": "ssa-02/fit-preflight",
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false,
+      "family_member_self_identifies_as_same_work_mechanical": false,
+      "sibling_version_token_mentioned": true,
+      "own_version_token_in_text": true
+    },
+    {
+      "origin_path": "fas-s12-observer-plane-causal-dependence-v01/FAS-S12-PROTOCOL-V02.md",
+      "revision_family": "fas-s12-observer-plane-causal-dependence-v01/fas-s12-protocol",
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false,
+      "family_member_self_identifies_as_same_work_mechanical": false,
+      "sibling_version_token_mentioned": true,
+      "own_version_token_in_text": true
+    },
+    {
+      "origin_path": "fas-s12-observer-plane-causal-dependence-v01/FAS-S12-PROTOCOL-V01.md",
+      "revision_family": "fas-s12-observer-plane-causal-dependence-v01/fas-s12-protocol",
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false,
+      "family_member_self_identifies_as_same_work_mechanical": false,
+      "sibling_version_token_mentioned": true,
+      "own_version_token_in_text": true
+    },
+    {
+      "origin_path": "ssa-02/SSA-CB-01-PROPOSAL-v02.md",
+      "revision_family": "ssa-02/ssa-cb-01-proposal",
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false,
+      "family_member_self_identifies_as_same_work_mechanical": true,
+      "sibling_version_token_mentioned": true,
+      "own_version_token_in_text": false
+    },
+    {
+      "origin_path": "ssa-02/SSA-CB-01-PROPOSAL-v01.md",
+      "revision_family": "ssa-02/ssa-cb-01-proposal",
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false,
+      "family_member_self_identifies_as_same_work_mechanical": false,
+      "sibling_version_token_mentioned": false,
+      "own_version_token_in_text": false
+    },
+    {
+      "origin_path": "frizz-predicate-v09/SCORING-CONTRACT.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "ff-s15-c1-observers-01/RESULTS.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "ff-s15-c3a-risk-geometry-01/RESULTS.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "ff-s15-bank-03/BANK-V3-FREEZE.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": true,
+      "labelled_field_key_types": [
+        "date:date"
+      ],
+      "authentic_version_or_date_stated": true
+    },
+    {
+      "origin_path": "fly-reach-03/F4-SYMMETRY-01-CONTRACT-v0.1.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "ff-s15-c1-observers-01/RESULTS.template.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "drosophila-heresy/PROTOCOL.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "fas-r1-semantic-particle-reachability-v00/DESIGN-AUDIT.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "vcs-0/CORRECTION-2026-09-30.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "fly-reach-03/F4-INVARIANT-01-IMPLEMENTATION-SPEC-v0.1.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "fas-s09-depthwise-decision-subspace-emergence-v09/FAS-S09-PROTOCOL.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "fas-s12-accessibility-necessity-dissociation-v01/FAS-S12-PROPOSAL-V01.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "frizz-semantic-interface-v04/REPORT.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "phoenix-forge-lane-a-20261127/NEXT_RESEARCH_PASS.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "jev-information-density-v08q-r1/Q-R1-DRAFT-V01.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "bonsai-05-osg/OSG-00-CLOSEOUT-REPORT.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": true,
+      "labelled_field_key_types": [
+        "date:date"
+      ],
+      "authentic_version_or_date_stated": true
+    },
+    {
+      "origin_path": "phase0-semantic-interface/PHASE1.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "lamplight-01/README.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "frizz-proposition-v08/README.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "phoenix-counterfactual-trace-01/REPORT.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "kammi-live-library-gateway-gap-closeout-20261129/GAP-CLOSEOUT-v02.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "ff-lfm3-01/REPORT.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "fas-s01-frozen-sensor-transfer-cartography/FAS-S01-PROTOCOL.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "s15-frizz-phase5-split-forge/PLAN.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": true,
+      "labelled_field_key_types": [
+        "date:date"
+      ],
+      "authentic_version_or_date_stated": true
+    },
+    {
+      "origin_path": "frizz-semantic-interface-v06/README.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "fas-s06-representation-scaler-probe-compatibility-cube-v01/S06-PROTOCOL.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "ff-s15-nli-census-01/README.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "phoenix-forge-lane-a-20261127/PHOENIX-SANDBOX-FORGE-CONNECTION-HANDOFF-v01.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": true,
+      "labelled_field_key_types": [
+        "date:date"
+      ],
+      "authentic_version_or_date_stated": true
+    },
+    {
+      "origin_path": "frizz-semantic-interface-v07/REPORT.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "fas-s09-depthwise-decision-subspace-emergence/S09-PROTOCOL.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "frizz-proposition-v08/REPORT.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "s15-lepori-minicpm-causal/README.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "fas-r1-semantic-particle-reachability-v00/EXECUTOR-DIRECTIVE.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "bend-ac-00/PROTOCOL.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "fas-s10-cross-depth-observer-transport-v02/S10-PROTOCOL.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "vcs-0/RESULT.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "phase0-semantic-interface/PHASE3.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "lamplight-00/README.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "frizz-bank-v4-engine-v01/README.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "ff-s15-cg0-edge-pruning-01/RESULTS.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "jev-information-density-v08q/Q-X1-BOUNDARY-GEOMETRY-DIAGNOSTIC-V01.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "frizz-semantic-interface-v07/README.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "phoenix-counterfactual-trace-01/README.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    },
+    {
+      "origin_path": "jev-information-density-v08q-r1/Q-R1-RESEARCH-READOUT-V01.md",
+      "revision_family": null,
+      "labelled_version_field_present": false,
+      "labelled_date_field_present": false,
+      "labelled_field_key_types": [],
+      "authentic_version_or_date_stated": false
+    }
+  ],
+  "summary_metadata": {
+    "chosen_files_total": 50,
+    "with_labelled_version_field": 0,
+    "with_labelled_date_field": 4,
+    "with_authentic_version_or_date_stated": 4,
+    "family_members_total": 6,
+    "family_members_self_identifying_mechanical": 1
+  },
+  "deviations": "Section 5 review was a deterministic label and token scan of each origin file, not a semantic judgement. A field counts only when a line is labelled version/revision or date/as-of/created/updated/frozen/sealed/written (key labels recorded, values not recorded). Title tokens such as v04 and unlabelled dates in body text were not counted as authentic statements. Family self-identification is mechanical: a line containing a version-relation phrase that names a sibling version token. Wording was not confirmed by a human or a semantic reading. No version, date or validity interval was inferred or added. One inline verification check raised a TypeError (exit 1) and was corrected and re-run; no output was affected. Origin files were read in-process only for this review; no document text appears in this receipt or the final report."
+}

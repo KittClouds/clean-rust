@@ -1,0 +1,376 @@
+{
+  "schema": "PHOENIX_CF_REMEDIATION_R1_PHASE6_QUALIFICATION_RECEIPT_V1",
+  "final_disposition": "REMEDIATION_QUALIFIED_WITH_LIMITS",
+  "worktree": "C:\\code land\\clean-rust-remediation-r1",
+  "worktree_branch": "phoenix-cf-remediation-r1",
+  "baseline_commit": "5954cb8604af44b94ac88e2e59035679e22ee4b4",
+  "full_default_cargo_test_worktree": {
+    "command": "cargo test --manifest-path \"C:/code land/clean-rust-remediation-r1/rust-native/phoenix/Cargo.toml\" --locked --no-fail-fast -p phoenix-types -p phoenix-alex -p phoenix-dynamic-ner -p phoenix-chunker -p phoenix-machine -p phoenix-proposition -p phoenix-graph-rebuild --target-dir D:/cargo-targets/phoenix-remediation-r1-native",
+    "workaround_lib_tests_used": false,
+    "total_passed": 297,
+    "total_failed": 1,
+    "total_ignored": 0,
+    "by_crate": {
+      "phoenix-types": {
+        "passed": 32,
+        "failed": 0
+      },
+      "phoenix-alex": {
+        "passed": 15,
+        "failed": 0
+      },
+      "phoenix-chunker": {
+        "passed": 39,
+        "failed": 0
+      },
+      "phoenix-dynamic-ner": {
+        "passed": 111,
+        "failed": 0,
+        "notes": "Includes pipeline_parity example (0 warnings) and ner_phase_probe bin"
+      },
+      "phoenix-machine": {
+        "passed": 11,
+        "failed": 0
+      },
+      "phoenix-proposition": {
+        "passed": 4,
+        "failed": 0
+      },
+      "phoenix-graph-rebuild": {
+        "passed": 85,
+        "failed": 1,
+        "failed_tests": [
+          "memory_governance::tests::shortrun_golden_fixture_matches_rust_governance"
+        ],
+        "failure_reason": "BASE-02: 1-chunk semantic shift (total_delta=0, attenuate=-1, retain=+1) on un-regenerated sealed CRLF golden after Phase 3 CF-02 fixes; golden intentionally kept immutable."
+      }
+    }
+  },
+  "downstream_crate_checks": {
+    "phoenix-graph-research_and_phoenix-ingest-overgraph": "PASS (exit 0, --locked --lib --tests)",
+    "phoenix-api_touched_targets": "PASS (exit 0, --locked --lib --bin phoenix-phase123-smoke --bin phoenix-dynamic-chunking-bench)",
+    "phoenix-dynamic-ner_jina_router_example": "PASS (exit 0, --locked --example pipeline_parity --features jina-router)"
+  },
+  "standalone_harness_qualification": {
+    "command": "cargo run --manifest-path \"c:/code land/clean-rust/experiments/phoenix-counterfactual-remediation-r1/harness/Cargo.toml\" --offline --target-dir D:/cargo-targets/phoenix-remediation-r1-harness ...",
+    "warnings": 0,
+    "frozen_fixtures_structural_pass": "21/21",
+    "frozen_fixtures_semantic_pass": "21/21",
+    "cf03_budget_saturation_21plus_probe_semantic_pass": true,
+    "compound_fixtures_semantic_pass": "4/4",
+    "legacy_json_backwards_compat": {
+      "all_passed": true,
+      "legacy_graph_mention_ok": true,
+      "legacy_graph_rebuild_snapshot_ok": true,
+      "legacy_lens_chunk_hint_ok": true,
+      "legacy_lens_mention_ok": true,
+      "legacy_lens_surface_hit_ok": true
+    },
+    "clean_vs_incremental_equivalence": {
+      "clean_fact_count": 1,
+      "clean_projected_edge_count": 4,
+      "clean_vs_rebuilt_facts_identical": true,
+      "clean_vs_rebuilt_projected_edges_identical": true,
+      "rebuilt_fact_count": 1,
+      "rebuilt_projected_edge_count": 4,
+      "stale_v1_admitted_facts": 0,
+      "stale_v1_rejected_dispositions": 1,
+      "stale_v1_rejected_on_incremental_transition": true
+    }
+  },
+  "immutability_audit": {
+    "primary_repo_production_and_frozen_paths_clean": true,
+    "primary_repo_tracked_modified_lines": [
+      " M experiments/Claudia/README.md"
+    ],
+    "primary_repo_untracked_lines": [
+      "?? \"docs/a story/\"",
+      "?? docs/e012-family1-author-intent-disposition-20261112.md",
+      "?? docs/e012-first-cell-stage5-chief-binding-preparation-20261112.md",
+      "?? docs/e012-first-cell-stage5-leakage-binding-check-20261112.md",
+      "?? docs/frozen-fabrique-applicability-design-clarification-v01-20261112.md",
+      "?? docs/frozen-fabrique-applicability-feasibility-review-20261112-v01.md",
+      "?? docs/frozen-fabrique-applicability-minimal-design-20261112.md",
+      "?? docs/frozen-fabrique-program-execution-register-20261019.md",
+      "?? docs/frozen-fabrique-span-screen-desk-review-20261112-v01.md",
+      "?? docs/frozen-fabrique-span-screen-protocol-design-20261112-v01.md",
+      "?? docs/horizon-1-reviewer-handoff-20261112-v2.md",
+      "?? docs/horizon-1-reviewer-handoff-20261112-v3.md",
+      "?? docs/horizon-1-reviewer-handoff-20261112.md",
+      "?? docs/jev-l1-chief-freeze-review-20261112.md",
+      "?? docs/jev-l1-freeze-readiness-and-development-request-v03.md",
+      "?? docs/jev-l1-prospective-localization-v01.md",
+      "?? docs/jev-l1-prospective-localization-v02-clarification.md",
+      "?? docs/jev-l1-stage-a-static-review-output-checklist-20261113.md",
+      "?? docs/kammi-library-external-agent-guide.md",
+      "?? experiments/Claudia/relation-network-20261003-v01/",
+      "?? experiments/Claudia/world-state-architectures-20261003-v01/",
+      "?? experiments/e012-family1/",
+      "?? experiments/e012-pc-public-presentation-v01/",
+      "?? experiments/e012-stage5/",
+      "?? experiments/e012-trogue-public-v01/",
+      "?? experiments/fabrique-runtime-00/",
+      "?? experiments/ff-lfm3-00/",
+      "?? experiments/ff-lfm3-01/",
+      "?? experiments/ff-lfm3-02/",
+      "?? experiments/ff-lfm3-03/",
+      "?? experiments/ff-lfm3-04/",
+      "?? experiments/ff-lfm3-05/",
+      "?? experiments/ff-lfm3-06/",
+      "?? experiments/ff-lfm3-07/",
+      "?? experiments/ff-lfm3-08/",
+      "?? experiments/ff-lfm3-09/",
+      "?? experiments/ff-s15-bank-05/",
+      "?? experiments/ff-s15-bank-expanded-01/",
+      "?? experiments/ff-ub-01/",
+      "?? experiments/ff-ub-02/",
+      "?? experiments/ff-ub-03/",
+      "?? experiments/ff-ub-04/",
+      "?? experiments/ff-ub-05/",
+      "?? experiments/ff-ub-06/",
+      "?? experiments/ff-ub-07/",
+      "?? experiments/ff-ub-08/",
+      "?? experiments/ff-ub-09/",
+      "?? experiments/ff-ub-10/",
+      "?? experiments/ff-ub-11/",
+      "?? experiments/ff-ub-12/",
+      "?? experiments/ff-ub-13/",
+      "?? experiments/ff-ub-14-ledger/",
+      "?? experiments/ff-ub-14/",
+      "?? experiments/ff-ub-15/",
+      "?? experiments/ff-ub-16/",
+      "?? experiments/ff-ub-17/",
+      "?? experiments/ff-ub-18/",
+      "?? experiments/ff-ub-19/",
+      "?? experiments/ff-ub-20/",
+      "?? experiments/ff-ub-21/",
+      "?? experiments/ff-ub-22/",
+      "?? experiments/ff-ub-23/",
+      "?? experiments/ff-ub-25/",
+      "?? experiments/ff-ub-26/",
+      "?? experiments/ff-ub-27/",
+      "?? experiments/ff-ub-28/",
+      "?? experiments/ff-ub-29/",
+      "?? experiments/ff-ub-30/",
+      "?? experiments/ff-ub-31/",
+      "?? experiments/ff-ub-32/",
+      "?? experiments/ff-ub-33/",
+      "?? experiments/ff-ub-34/",
+      "?? experiments/ff-ub-35/",
+      "?? experiments/ff-ub-36/",
+      "?? experiments/ff-ub-37/",
+      "?? experiments/ff-ub-38/",
+      "?? experiments/ff-ub-39/",
+      "?? experiments/ff-ub-40/",
+      "?? experiments/ff-ub-41/",
+      "?? experiments/ff-ub-42/",
+      "?? experiments/ff-ub-43/",
+      "?? experiments/ff-ub-44/",
+      "?? experiments/ff-ub-45/",
+      "?? experiments/ff-ub-46/",
+      "?? experiments/ff-ub-47/",
+      "?? experiments/ff-ub-48-v02/",
+      "?? experiments/ff-ub-48/",
+      "?? experiments/ff-ub-49/",
+      "?? experiments/ff-ub-50/",
+      "?? experiments/ff-ub-51/",
+      "?? experiments/ff-ub-52/",
+      "?? experiments/ff-ub-53/",
+      "?? experiments/ff-ub-relational-operator-qualification/",
+      "?? experiments/ff-ultrabert-opportunities/",
+      "?? experiments/frizz-bank-v4-engine-v01/",
+      "?? experiments/frizz-predicate-v09/",
+      "?? experiments/frizz-proposition-v08/",
+      "?? experiments/frizz-semantic-interface-v02/",
+      "?? experiments/frizz-semantic-interface-v03/",
+      "?? experiments/frizz-semantic-interface-v04/",
+      "?? experiments/frizz-semantic-interface-v05/",
+      "?? experiments/frizz-semantic-interface-v06/",
+      "?? experiments/frizz-semantic-interface-v07/",
+      "?? experiments/frozen-fabrique-exposure-ledger/",
+      "?? experiments/jev-l1-stage-a-executor-v01/",
+      "?? experiments/jev-l1-stage-a-source-v01/",
+      "?? experiments/jev-l1-stage-a-source-v02/",
+      "?? experiments/jev-l1-stage-a-source-v03/",
+      "?? experiments/jev-l1-stage-a-source-v04/",
+      "?? experiments/phoenix-counterfactual-remediation-r1/",
+      "?? experiments/phoenix-counterfactual-trace-01/",
+      "?? experiments/phoenix-wild-01/",
+      "?? experiments/phoenix-wild-02/",
+      "?? experiments/phoenix-wild-closeout/",
+      "?? experiments/s15-frizz-expanded-consequence/",
+      "?? experiments/s15-lexi-expanded-acquire-01/",
+      "?? experiments/s15-lexi-phase6g-observable-01/",
+      "?? experiments/ssa-01/",
+      "?? experiments/ssa-02-qualification/",
+      "?? experiments/ssa-02/",
+      "?? phoenix-native/apps/phoenix-memory-lock/fixtures/",
+      "?? phoenix-native/apps/phoenix-memory-lock/src/bin/qps_residual_map.rs",
+      "?? phoenix-native/apps/phoenix-memory-lock/src/bin/qps_residual_map/",
+      "?? phoenix-native/docs/QPS_HISTORY_2026-11-17.md",
+      "?? program-infrastructure/governance/close_e4_scoring_authority_receipts_v3.py",
+      "?? program-infrastructure/governance/close_e4_terminal_custody_v1.py",
+      "?? program-infrastructure/governance/e4_independent_replay_ledger_v1/",
+      "?? program-infrastructure/governance/execute_e4_scoring_and_replay_v1.py",
+      "?? program-infrastructure/governance/execute_e4_scoring_and_replay_v2.py",
+      "?? program-infrastructure/governance/finish_e4_terminal_custody_v2.py",
+      "?? program-infrastructure/governance/inbox/20261009/",
+      "?? program-infrastructure/governance/inbox/20261019/",
+      "?? program-infrastructure/governance/inbox/20261020/",
+      "?? program-infrastructure/governance/inbox/20261021/",
+      "?? program-infrastructure/governance/inbox/20261022/",
+      "?? program-infrastructure/governance/inbox/20261104/",
+      "?? program-infrastructure/governance/inbox/20261112/",
+      "?? program-infrastructure/governance/inbox/20261116/",
+      "?? program-infrastructure/governance/prepare_e4_cpu_and_replay_boundary_v1.py",
+      "?? program-infrastructure/governance/qualify_e4_ledger_replay_v1.py",
+      "?? program-infrastructure/governance/qualify_e4_ledger_replay_v2.py",
+      "?? program-infrastructure/governance/reconcile_e4_01_entry_record_v1.py",
+      "?? program-infrastructure/governance/reconcile_e4_scoring_authority_v2.py",
+      "?? program-infrastructure/governance/record_e4_01_contract_handoff_v1.py",
+      "?? program-infrastructure/governance/record_e4_01_recovery_intake_v1.py",
+      "?? program-infrastructure/governance/record_e4_01_static_proof_v1.py",
+      "?? program-infrastructure/governance/refreeze_e4_telemetry_amendment_v1.py",
+      "?? program-infrastructure/governance/review_e4_01_candidate_v1.py",
+      "?? program-infrastructure/governance/review_e4_01_capacity_access_proposal_v1.py",
+      "?? program-infrastructure/governance/review_e4_01_recovery_preparation_v1.py",
+      "?? program-infrastructure/governance/review_e4_01_v02_capacity_v1.py",
+      "?? program-infrastructure/governance/rp02-principal-boundary-build-controls-20261103.md",
+      "?? program-infrastructure/governance/rp02-principal-boundary-build-scope-20261103.md",
+      "?? program-infrastructure/governance/rp02-principal-boundary-contract-20261103.md",
+      "?? program-infrastructure/governance/rp02-principal-boundary-contract-v2-20261103.md",
+      "?? program-infrastructure/governance/rp02-principal-boundary-synthetic-intake-20261103.md",
+      "?? program-infrastructure/governance/rp02_build_isolation_v1/",
+      "?? program-infrastructure/governance/rp02_failure_diagnostics_v1/",
+      "?? program-infrastructure/governance/rp02_projection_audit_control_v1/",
+      "?? program-infrastructure/governance/rp02_projection_boundary_v1/",
+      "?? program-infrastructure/governance/rp02_projection_boundary_v2/",
+      "?? program-infrastructure/governance/rp02_projection_completion_v1/",
+      "?? program-infrastructure/governance/rp02_projection_engineering_v1/",
+      "?? program-infrastructure/governance/rp02_projection_engineering_v2/",
+      "?? program-infrastructure/governance/rp02_projection_engineering_v3/",
+      "?? program-infrastructure/governance/rp02_projection_engineering_v4/",
+      "?? program-infrastructure/governance/rp02_projection_test_stage_v1/",
+      "?? program-infrastructure/governance/rp02_source_preparation_v1/",
+      "?? program-infrastructure/governance/run_e4_ledger_replay_v1.py",
+      "?? program-infrastructure/governance/seal_e4_01_inheritance_v1.py",
+      "?? program-infrastructure/governance/test_reconcile_e4_scoring_authority_v2.py",
+      "?? program-infrastructure/kammi-ledger-rs/engineering/",
+      "?? rust-native/phoenix/crates/phoenix-store-overgraph/src/bin/canonical-graph-truth-reconstruction-apply.rs"
+    ],
+    "all_pinned_phase0_hashes_match": true,
+    "pinned_hash_checks_total": 17,
+    "pinned_hash_checks_passed": 17,
+    "pinned_hash_checks": [
+      {
+        "name": "phoenix-counterfactual-trace-01/FROZEN-CONTRACT.json",
+        "expected_sha256": "ad40f5a9e0462d47a8d4b45b63fdc0139ceeff9a5b2fa060ee0a0c716bfd49d2",
+        "actual_sha256": "ad40f5a9e0462d47a8d4b45b63fdc0139ceeff9a5b2fa060ee0a0c716bfd49d2",
+        "match": true
+      },
+      {
+        "name": "phoenix-counterfactual-trace-01/FROZEN-FIXTURES.json",
+        "expected_sha256": "66096f25ad29eebeeea4a14ef1752dae0ac448a1f0b4b9b1254b681587571818",
+        "actual_sha256": "66096f25ad29eebeeea4a14ef1752dae0ac448a1f0b4b9b1254b681587571818",
+        "match": true
+      },
+      {
+        "name": "phoenix-counterfactual-trace-01/TRACE-MATRIX.json",
+        "expected_sha256": "6137a5c2d80a69cc4308e906e3723f82def4c9bf20762c5c11bfbb2e77b17aa3",
+        "actual_sha256": "6137a5c2d80a69cc4308e906e3723f82def4c9bf20762c5c11bfbb2e77b17aa3",
+        "match": true
+      },
+      {
+        "name": "phoenix-counterfactual-trace-01/NATIVE-TEST-RECEIPT.json",
+        "expected_sha256": "8f9540c5e8e428f25d89a91c7efca7a8967e49c86f854c81e41d544c84e30733",
+        "actual_sha256": "8f9540c5e8e428f25d89a91c7efca7a8967e49c86f854c81e41d544c84e30733",
+        "match": true
+      },
+      {
+        "name": "phoenix-counterfactual-trace-01/MINIMIZED-COUNTEREXAMPLES.json",
+        "expected_sha256": "f85ab2578eb7657bf55631f2d7d1b371c05b367c74a42476b051fcd71bca2169",
+        "actual_sha256": "f85ab2578eb7657bf55631f2d7d1b371c05b367c74a42476b051fcd71bca2169",
+        "match": true
+      },
+      {
+        "name": "phoenix-counterfactual-trace-01/REPORT.md",
+        "expected_sha256": "f73b7cd937c05e6b86a4afe8eaf16c124aecff56fe25ba313186197a7923053d",
+        "actual_sha256": "f73b7cd937c05e6b86a4afe8eaf16c124aecff56fe25ba313186197a7923053d",
+        "match": true
+      },
+      {
+        "name": "phoenix-counterfactual-trace-01/README.md",
+        "expected_sha256": "d6369c1a05f1fdcc4be008bc3827fec9cb5980e0be44ea9fa10dd7911b4ee615",
+        "actual_sha256": "d6369c1a05f1fdcc4be008bc3827fec9cb5980e0be44ea9fa10dd7911b4ee615",
+        "match": true
+      },
+      {
+        "name": "phoenix-counterfactual-trace-01/src/main.rs",
+        "expected_sha256": "505ba180daa19d242d28496dfa7b3feed8b7100b6fe7aa44b0fde5a8dc282346",
+        "actual_sha256": "505ba180daa19d242d28496dfa7b3feed8b7100b6fe7aa44b0fde5a8dc282346",
+        "match": true
+      },
+      {
+        "name": "phoenix-counterfactual-trace-01/run_traces.py",
+        "expected_sha256": "c5543d976550bb225ba62a7cd0206308c076fabfbb7f3b5835d4408582d10f22",
+        "actual_sha256": "c5543d976550bb225ba62a7cd0206308c076fabfbb7f3b5835d4408582d10f22",
+        "match": true
+      },
+      {
+        "name": "phoenix-counterfactual-trace-01/freeze_m_a.py",
+        "expected_sha256": "d1de81b6977fa671574344efcd1743f18492d4c7525bfc309af94495a802c36c",
+        "actual_sha256": "d1de81b6977fa671574344efcd1743f18492d4c7525bfc309af94495a802c36c",
+        "match": true
+      },
+      {
+        "name": "phoenix-counterfactual-trace-01/rust_traces.json",
+        "expected_sha256": "cd1edf3481818b992a29b5b219c67934252df4c5c3146ba84969f72184c9b26b",
+        "actual_sha256": "cd1edf3481818b992a29b5b219c67934252df4c5c3146ba84969f72184c9b26b",
+        "match": true
+      },
+      {
+        "name": "docs/shortrun.md",
+        "expected_sha256": "46e0435a6946baa60b00ba15ea30d222e78c04078cab02095477695bdb3fa7e3",
+        "actual_sha256": "46e0435a6946baa60b00ba15ea30d222e78c04078cab02095477695bdb3fa7e3",
+        "match": true
+      },
+      {
+        "name": "docs/midrun.md",
+        "expected_sha256": "bc8a53a77aa2314c7b5dbaad3e0662c332d68937e784d6692d872becc303bc79",
+        "actual_sha256": "bc8a53a77aa2314c7b5dbaad3e0662c332d68937e784d6692d872becc303bc79",
+        "match": true
+      },
+      {
+        "name": "src/app/graph-rebuild/fixtures/memory-governance-shortrun-golden.json",
+        "expected_sha256": "804a01d54e5e043a3a09682ba8eae06b74275017a6da9af75c3582653acffc46",
+        "actual_sha256": "804a01d54e5e043a3a09682ba8eae06b74275017a6da9af75c3582653acffc46",
+        "match": true
+      },
+      {
+        "name": "worktree/rust-native/phoenix/Cargo.toml",
+        "expected_sha256": "e6ca7ebb7da121c6a390d1ad5eecf24fce3808fe23c631418694961cc07398df",
+        "actual_sha256": "e6ca7ebb7da121c6a390d1ad5eecf24fce3808fe23c631418694961cc07398df",
+        "match": true
+      },
+      {
+        "name": "primary/rust-native/phoenix/Cargo.lock",
+        "expected_sha256": "8049293feada7fe002371019cb01fab0b05cf17fba5cec211b128af11b1b43a7",
+        "actual_sha256": "8049293feada7fe002371019cb01fab0b05cf17fba5cec211b128af11b1b43a7",
+        "match": true
+      },
+      {
+        "name": "worktree/rust-native/phoenix/Cargo.lock",
+        "expected_sha256": "8049293feada7fe002371019cb01fab0b05cf17fba5cec211b128af11b1b43a7",
+        "actual_sha256": "8049293feada7fe002371019cb01fab0b05cf17fba5cec211b128af11b1b43a7",
+        "match": true
+      }
+    ]
+  },
+  "explicit_limits_justifying_REMEDIATION_QUALIFIED_WITH_LIMITS": [
+    "1. BASE-02 sealed golden: memory_governance::tests::shortrun_golden_fixture_matches_rust_governance fails in both primary LF (-4 candidates from CRLF-vs-LF byte-length shift) and worktree CRLF (0 total_delta, 1-chunk attenuate=-1/retain=+1 semantic shift from Phase 3 CF-02 fixes); sealed golden was intentionally NOT regenerated.",
+    "2. Stage 2 -> Stage 4a builder disconnect: build_graph_rebuild_snapshot() still scans phoenix_alex::Lexicon directly without ingesting Stage 2 SurfaceNerOutput; Stage 2 model discovery changes downstream graph facts only when callers promote discovered entities into the working entity set or compile_graph_snapshot().",
+    "3. Stage 5 bounded inquiry: BANK-v5 remains NOT_EXERCISED_NATIVE_SHADOW_ONLY; no native Phoenix runtime wiring was claimed or added.",
+    "4. Multi-occurrence pair_window in facts.rs: EntityInChunk tracks first_start/first_end per chunk, so if the same entity appears in two different sentences inside one chunk, cross-sentence pair windows start at the first occurrence.",
+    "5. CF-03 benchmark uses a deterministic controlled offline injected DynamicNerModel (controlled_injected_model=true); no live neural model weights were trained, fine-tuned, or executed."
+  ]
+}

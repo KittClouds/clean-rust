@@ -1,0 +1,63 @@
+{
+  "schema": "genesis_v4_scale_s1a.allocation_results/v1",
+  "generated_utc": "20261201T163950Z",
+  "classification": "ALLOCATION_ONLY_NOT_PERFORMANCE",
+  "raw": "raw/s1a_allocation.json",
+  "raw_sha256": "c0de913a8d55d21ba69ffdeea95c4a5864c93c039c79a12b3c67d9e29323fcf3",
+  "results": {
+    "classification": "ALLOCATION_ONLY_NOT_PERFORMANCE",
+    "layouts": {
+      "DenseScratch_inline_bytes": 10960,
+      "S1Stats_bytes": 264,
+      "shadow_descriptor_array_bytes_32_groups_assumed_GroupItems_136": 4352
+    },
+    "measurement": "requested live bytes under a counting GlobalAlloc; peak = maximum requested live bytes during the closure",
+    "regimes": [
+      {
+        "allocated_group_capacity_G": 32,
+        "authoritative_plus_shadow_peak_bytes": 7091256,
+        "authoritative_plus_shadow_requested_bytes": 7091256,
+        "compact_ordinal_payload_formula_bytes": 1600000,
+        "compact_ordinal_payload_requested_bytes": 1600000,
+        "compact_peak_bytes": 1600000,
+        "historical_scratch_bytes_per_doc": 549.1256,
+        "historical_scratch_peak_bytes": 5491256,
+        "historical_scratch_requested_bytes": 5491256,
+        "historical_winner_payload_requested_bytes": 5120000,
+        "n_docs": 10000,
+        "projected_compact_scratch_bytes_historical_minus_winners_plus_compact": 1971256,
+        "projected_compact_scratch_formula_bytes": 19521256,
+        "projected_saving_bytes_from_winner_payload": 3520000,
+        "retained_high_water_note": "requested live bytes; no shrink policy; peak equals requested for these constructions",
+        "shadow_requested_bytes": 1600000,
+        "winner_payload_formula_bytes": 5120000
+      },
+      {
+        "allocated_group_capacity_G": 32,
+        "authoritative_plus_shadow_peak_bytes": 70721256,
+        "authoritative_plus_shadow_requested_bytes": 70721256,
+        "compact_ordinal_payload_formula_bytes": 16000000,
+        "compact_ordinal_payload_requested_bytes": 16000000,
+        "compact_peak_bytes": 16000000,
+        "historical_scratch_bytes_per_doc": 547.21256,
+        "historical_scratch_peak_bytes": 54721256,
+        "historical_scratch_requested_bytes": 54721256,
+        "historical_winner_payload_requested_bytes": 51200000,
+        "n_docs": 100000,
+        "projected_compact_scratch_bytes_historical_minus_winners_plus_compact": 19521256,
+        "projected_compact_scratch_formula_bytes": 19521256,
+        "projected_saving_bytes_from_winner_payload": 35200000,
+        "retained_high_water_note": "requested live bytes; no shrink policy; peak equals requested for these constructions",
+        "shadow_requested_bytes": 16000000,
+        "winner_payload_formula_bytes": 51200000
+      }
+    ],
+    "schema": "genesis_v4_scale_s1a.allocation/v1"
+  },
+  "reading": "Requested bytes and peak under the counting allocator. The compact representation alone is 16,000,000 B at 100K; historical scratch 54,721,256 B; projected compact scratch (historical minus winner payload plus compact) 19,521,256 B, matching the directive projection. The authoritative-plus-shadow allocation is 70,721,256 B and must not be reported as the footprint of an authoritative compact engine.",
+  "not_measured": [
+    "allocator-resident bytes beyond requested",
+    "process RSS",
+    "runtime speed"
+  ]
+}

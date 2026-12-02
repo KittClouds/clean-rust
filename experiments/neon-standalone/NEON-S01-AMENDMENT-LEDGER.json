@@ -1,0 +1,38 @@
+{
+  "schema": "neon.s01.amendment_ledger.v1",
+  "preserved_original_design_path": "experiments/neon-standalone/NEON-S01-EXPERIMENTAL-DESIGN.md",
+  "preserved_original_design_sha256": "863dcd7a94a504d12c3d6532b1f7a0667b92099c84752c31622952b0f52ea199",
+  "amended_protocol_path": "experiments/neon-standalone/NEON-S01-PROTOCOL.md",
+  "amendments": [
+    {
+      "id": "AMEND-01",
+      "topic": "Clean 2x2 factorial B-E + fixed s=0.50 separation from scale",
+      "original": "Arm C lifted both k_lock=8 and scale=0.50",
+      "amended": "Primary B-E fixes s=0.50 across all 4 arms varying only k_lock in {8, 0} and T4 in {Enabled, Always}; secondary fixed-inventory sweep tests s in {0.50, 0.75, 1.00} cleanly"
+    },
+    {
+      "id": "AMEND-02",
+      "topic": "Complete candidate visibility ladder & bounded F_1000 vs true F_all distinction",
+      "original": "Proposed F_100 and F_all without explicit F_1000 / PreGuard_Oracle separation or lazy-vs-fixed split",
+      "amended": "Tracks full ladder (Postings, PreGuard_Oracle, Guard_Admitted/F_all on 150-doc corpus, F_1000 on 1024-pool, F_100, Lazy-pruned diffs) across BOTH Natural and Fixed-Inventory modes"
+    },
+    {
+      "id": "AMEND-03",
+      "topic": "Exact 150-doc x 40-query exhaustive instrument with independent calibrated dual review",
+      "original": "Uncommitted ~150 docs x ~40-60 queries placeholder",
+      "amended": "Locked 150 docs x 40 queries (8/6/6/6/6/4/4 strata), 0-3 utility rubric + separate 9-class relation tags, 20% duplicate review overlap (QWK 0.9402), 6,000 resolved pairs frozen prior to S01 code execution"
+    },
+    {
+      "id": "AMEND-04",
+      "topic": "BEIR DEV ordering & sparse-qrel bounds",
+      "original": "Mentioned optimistic/pessimistic bounds informally",
+      "amended": "Requires per-corpus first, non-Quora second, macro third, query-weighted last, plus explicit unjudged counts and pessimistic/optimistic DCG bounds"
+    },
+    {
+      "id": "AMEND-05",
+      "topic": "Explicit 5 pp headroom margin & S01 parity check vs original RevC archive",
+      "original": "Informal dominance criterion",
+      "amended": "Preregistered H_R vs H_D normalized headroom formula with 5 pp practical margin, complementary joint-sufficiency metric, and s01_orig_ref_parity_audit.json prerequisite"
+    }
+  ]
+}

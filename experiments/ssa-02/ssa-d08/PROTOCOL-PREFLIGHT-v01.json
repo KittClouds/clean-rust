@@ -1,0 +1,38 @@
+{
+  "identity": "SSA-D08-ROLE-EQUIVARIANCE-PREFLIGHT-v01",
+  "status": "STOPPED_BEFORE_FIT_OR_NEW_EVALUATION",
+  "question": "Does D07's existing shared ordered-pair scorer already implement the proposed antisymmetric candidate-exchange readout?",
+  "scope": "Read-only algebra and replay against the sealed D07 feature cache and high-diversity checkpoints. No new model fit, encoder extraction, panel generation, or evaluation contact.",
+  "frozen_predecessor": {
+    "identity": "SSA-D07-TWO-AXIS-BINDING-v01",
+    "final_receipt_sha256": "f1d11c84b9bf0155e5668ef07e55a3fd881dcba2d36dd4110c182365b382540e",
+    "feature_cache_sha256": "fb8829163c383f39592baf09bc1daa61441ffea86282f08cc4096c3621902fa5"
+  },
+  "existing_readout": {
+    "feature_shape": "(N, 2, 640): shared ordered-pair features for candidate-0-as-agent and candidate-1-as-agent",
+    "score": "s_theta(f) = theta dot f + bias, applied with the same parameters to both ordered candidate pairs",
+    "logits": "[s_theta(f_ab), s_theta(f_ba)]",
+    "decision": "argmax of the two shared candidate-pair scores"
+  },
+  "proposed_readout_equivalence": {
+    "margin": "d(a,b|x) = s_theta(f_ab) - s_theta(f_ba)",
+    "centered_logits": "[d/2, -d/2]",
+    "identity": "These logits equal the existing logits after subtracting their common mean. Softmax probabilities and hard decisions are unchanged for identical theta.",
+    "candidate_exchange": "Swapping candidate order swaps the existing two logits; the existing hard decision therefore flips except at an exact tie. This is the same exchange consistency requested of the proposed readout.",
+    "warning": "Using [d,-d] instead changes only logit temperature/optimization scale, not the decision function or representational family."
+  },
+  "audit": {
+    "models": ["high_diversity-seed-101", "high_diversity-seed-211"],
+    "rows_per_model": 512,
+    "primary_check": "Exact decision and softmax equivalence between saved D07 logits and centered antisymmetric logits.",
+    "secondary_check": "Candidate-order swap exchanges logits and complements every non-tied decision.",
+    "endpoint_or_selection": "None; only sealed D07 endpoint checkpoints are replayed."
+  },
+  "decision_boundary": "If the algebraic audit passes, do not run the proposed D08 comparison as written. A scientifically distinct readout hypothesis and its matched control must be specified prospectively before any new fit or panel inference.",
+  "prohibitions": [
+    "Do not modify D07 files, checkpoints, outputs, or seals.",
+    "Do not fit any model or extract new features.",
+    "Do not generate, inspect, or score a new evaluation panel.",
+    "Do not access qualification or protected-evaluation material."
+  ]
+}

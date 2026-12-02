@@ -1,0 +1,16 @@
+# RP02 v2 build execution controls
+
+**November 3, 2026 · Scope binding for Chief review**
+
+Applies to [`RP02_V2_SYNTHETIC_SOURCE_AND_BUILD_V1`](rp02-principal-boundary-build-scope-20261103.md), SHA-256 `038b5432590d71d6b88830ec2807b89c6fbdea8f72f973a227908206be39f374`. The v2 architecture and four build deliverables in that scope govern this flight. This record adds the build execution controls requested in the owner review.
+
+| Phase | Authority to bind before launch |
+|---|---|
+| Dependency staging | Bind a separate staging invocation and isolated cache. Allow official registry metadata and the exact packages in the reviewed graph, including `rustls` exactly `0.23.46`. Resolve and record the `Cargo.lock` bytes, verify registry checksums, and inventory the archive and unpacked source bytes. Bind destination, allowed registry endpoints, network and time limits, and the staging tool identity. Staging permits acquisition and inspection only. |
+| Compilation | Bind an isolated Windows build environment and a dedicated build principal. Bring in read-only copies of the approved source snapshot, lock, staged dependencies, toolchain, SDK and native inputs. Give the build principal write access only to its declared target, temporary and evidence slots. Exclude host workspace mounts, credential stores, tokens, signing keys and live Library access. Enforce network denial at the environment boundary, including for child processes. Use `--locked --offline` for both normal compilation and test compilation with `--no-run`. |
+
+The compilation authority covers the compiler, linker, procedural macros, `build.rs` programs and their approved child commands. Freeze their package versions, executable and source identities, flags, inputs and output paths before the build. The proposed starting ceiling is two virtual CPUs, 8 GiB of memory, 32 active processes, 32 GiB of build output and 45 minutes of wall time. Enforce the approved ceilings for the entire build process tree and record the observed limits and exit. Stop if enforcement, a required toolchain input, or dependency closure is unavailable. [Cargo build scripts](https://doc.rust-lang.org/cargo/reference/build-scripts.html) · [Rust procedural macros](https://doc.rust-lang.org/reference/procedural-macros.html)
+
+Preserve the lock hash, registry and source checksums, resolved build input inventory, target and toolchain identities, bounded build log, actual output inventory and executable hashes. Bind the six compiled harness suites and proposed deployment manifest to that same closure. Startup, account or service provisioning and audit execution are separate operations. Future runtime observations and principal SIDs are recorded as unbound until measured under their own grants.
+
+**Preflight disposition.** `STOP_PENDING_EXACT_AUTHORIZATION_AND_PRINCIPAL_BINDING`. The accepted scope hash matched. The proposed source and target roots were absent. The available host shell is the filtered interactive principal. No reviewed isolated Windows build environment, enforced build limits or Library grant is bound to this operation. Chief can bind source preparation, dependency staging and compilation as separate authorities against the scope and these controls. Compilation requires the actual isolation binding before launch.

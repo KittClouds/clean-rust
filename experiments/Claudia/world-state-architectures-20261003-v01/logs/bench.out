@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\code land\clean-rust\experiments\Claudia\world-state-architectures-20261003-v01\source\bench.py", line 106, in <module>
+    main()
+    ~~~~^^
+  File "C:\code land\clean-rust\experiments\Claudia\world-state-architectures-20261003-v01\source\bench.py", line 98, in main
+    res = {r: bench(r) for r in a.runs.split(',')}
+              ~~~~~^^^
+  File "C:\code land\clean-rust\experiments\Claudia\world-state-architectures-20261003-v01\source\bench.py", line 87, in bench
+    diffs.append((full[0, c][torch.as_tensor(m, device=device)] - part[0, 0][torch.as_tensor(m, device=device)]).abs().max().item())
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: max(): Expected reduction dim to be specified for input.numel() == 0. Specify the reduction dim with the 'dim' argument.

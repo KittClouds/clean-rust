@@ -1,0 +1,42 @@
+{
+  "record": "gen_engine_smoke_benchmark_v04",
+  "profile": "GEN",
+  "corpus_documents": 512,
+  "repeats_per_mode": 7,
+  "iterations_per_repeat": 10000,
+  "off_median_us": 1230630,
+  "aggregate_telemetry_median_us": 1299384,
+  "aggregate_overhead_percent": 5.587,
+  "bounded_trace_median_us": 1259258,
+  "bounded_trace_overhead_percent": 2.326,
+  "allocations_per_query": {
+    "telemetry_off": {"calls": 14.0, "bytes": 530.0},
+    "aggregate_telemetry": {"calls": 14.0, "bytes": 530.0},
+    "bounded_trace": {"calls": 14.0, "bytes": 530.0}
+  },
+  "trace_sink": {
+    "capacity": 1024,
+    "events_last_query": 315,
+    "dropped_events_last_query": 0
+  },
+  "direct_pack": {
+    "elapsed_us_for_2000_calls": 12140,
+    "allocation_calls": 0,
+    "allocation_bytes": 0,
+    "scratch_capacity_stable": true
+  },
+  "warm_scratch_capacity_stable": true,
+  "allocation_control": {
+    "positive_control_calls": 1,
+    "free_control_calls": 0
+  },
+  "stage_telemetry_size_bytes": 416,
+  "last_query": {
+    "candidate_pool": 256,
+    "menu": 24,
+    "packed": 24,
+    "m05_trigger_events": 0,
+    "m05_score_change_events": 0
+  },
+  "scope_note": "Local release smoke measurement on a synthetic 512-document corpus; this is not a Phoenix serving or production latency result. Full query allocations include tokenizer/alias-path allocations; zero allocations are established only for direct packing in this controlled path."
+}

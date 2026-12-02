@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kammi.invalid/schemas/investigation-receipt-v1.json",
+  "title": "Kammi Pager Investigation Receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id","request_sha256","investigator_agent_id","execution_identity","started_at_utc","completed_at_utc","source_scope_id","execution_exit_code","codex_cli_version","source_manifest_sha256","execution_log_sha256","execution_log_bytes","stderr_sha256","stderr_bytes","actual_operations","source_evidence","findings","unresolved","evidence_level"],
+  "properties": {
+    "request_id":{"type":"string","pattern":"^inv_[a-f0-9]{32}$"},
+    "request_sha256":{"$ref":"#/$defs/sha256"},
+    "investigator_agent_id":{"const":"codex_pager_worker"},
+    "execution_identity":{"type":"string","minLength":1,"maxLength":500},
+    "started_at_utc":{"type":"string","format":"date-time"},
+    "completed_at_utc":{"type":"string","format":"date-time"},
+    "source_scope_id":{"type":"string","minLength":1,"maxLength":96},
+    "source_revision":{"type":["string","null"],"maxLength":200},
+    "source_dirty":{"type":["boolean","null"]},
+    "execution_exit_code":{"const":0},
+    "codex_cli_version":{"type":"string","minLength":1,"maxLength":200},
+    "source_manifest_sha256":{"$ref":"#/$defs/sha256"},
+    "execution_log_sha256":{"$ref":"#/$defs/sha256"},
+    "execution_log_bytes":{"type":"integer","minimum":0,"maximum":16777216},
+    "stderr_sha256":{"$ref":"#/$defs/sha256"},
+    "stderr_bytes":{"type":"integer","minimum":0,"maximum":16777216},
+    "actual_operations":{"type":"array","maxItems":64,"items":{"type":"string","maxLength":1000}},
+    "source_evidence":{"type":"array","maxItems":512,"items":{"type":"object","additionalProperties":false,"required":["relative_path","sha256","bytes"],"properties":{"relative_path":{"type":"string","minLength":1,"maxLength":512},"sha256":{"$ref":"#/$defs/sha256"},"bytes":{"type":"integer","minimum":0}}}},
+    "findings":{"type":"string","maxLength":65536},
+    "unresolved":{"type":"array","maxItems":256,"items":{"type":"string","maxLength":1000}},
+    "evidence_level":{"type":"string","minLength":1,"maxLength":128}
+  },
+  "$defs":{"sha256":{"type":"string","pattern":"^[a-fA-F0-9]{64}$"}}
+}

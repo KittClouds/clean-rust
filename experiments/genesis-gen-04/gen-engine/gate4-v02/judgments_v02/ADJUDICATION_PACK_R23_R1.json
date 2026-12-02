@@ -1,0 +1,777 @@
+{
+  "schema": "genesis.gate4_v02.adjudication_pack/v1",
+  "protocol": "R2.3 section 11 step 4",
+  "disagreement_count": 6,
+  "disagreements": [
+    {
+      "pair_id": "Q51|G4V2-DOC-013",
+      "query_id": "Q51",
+      "query_text": "What human-rated fluency change did the observer-plane intervention produce in the model's own generated text?",
+      "requested_operation": "value_lookup",
+      "intended_reading": null,
+      "doc_id": "G4V2-DOC-013",
+      "title": "FAS-S12: Observer-Plane Causal Dependence",
+      "text": "Does removing the exact rank-2 decision plane of a frozen S09 linear observer at layers 4, 8, or 12 change its downstream terminal observer decisions more than an event-wise norm-matched random rank-2 perturbation?",
+      "judgments": {
+        "A": {
+          "grade": 0,
+          "relation_tag": "unrelated",
+          "notes": ""
+        },
+        "B": {
+          "grade": 1,
+          "relation_tag": "support",
+          "notes": "Outcome is terminal observer decisions, not generated text fluency."
+        }
+      }
+    },
+    {
+      "pair_id": "Q51|G4V2-DOC-014",
+      "query_id": "Q51",
+      "query_text": "What human-rated fluency change did the observer-plane intervention produce in the model's own generated text?",
+      "requested_operation": "value_lookup",
+      "intended_reading": null,
+      "doc_id": "G4V2-DOC-014",
+      "title": "FAS-S12: Observer-Plane Causal Dependence",
+      "text": "For each event, process the six sites in fixed order: layer 4 M, layer 4 F, layer 8 M, layer 8 F, layer 12 M, layer 12 F. At each site, process strength-major, then target arm, then controls 1–8. Record both terminal M and F probe logits for every branch. The inference runner does not load event targets, regime labels, or quartet membership; it seals logits and intervention checksums before analysis opens labels.",
+      "judgments": {
+        "A": {
+          "grade": 0,
+          "relation_tag": "unrelated",
+          "notes": ""
+        },
+        "B": {
+          "grade": 1,
+          "relation_tag": "support",
+          "notes": "Records probe logits only; no generated text or human ratings."
+        }
+      }
+    },
+    {
+      "pair_id": "Q55|G4V2-DOC-039",
+      "query_id": "Q55",
+      "query_text": "In the BANK-v3 freeze, how must each derived item be tied to its starting point, and which documented items must accompany that tie?",
+      "requested_operation": "rule_lookup",
+      "intended_reading": null,
+      "doc_id": "G4V2-DOC-039",
+      "title": "BANK-v3 FREEZE — constitution v0.1 (SCAFFOLD, pre-code)",
+      "text": "Disagreements are a **dataset diagnostic**, never silently reconciled. Where the human annotation is itself ambiguous, the case is recorded as `ANNOTATION_AMBIGUOUS` rather than counted as a derivation failure — separating a bad reconstruction from an ambiguous annotation is what makes the agreement rate actionable.",
+      "judgments": {
+        "A": {
+          "grade": 1,
+          "relation_tag": "support",
+          "notes": "BANK-v3 freeze handling of derivation disagreements; background only."
+        },
+        "B": {
+          "grade": 0,
+          "relation_tag": "unrelated",
+          "notes": ""
+        }
+      }
+    },
+    {
+      "pair_id": "Q55|G4V2-DOC-040",
+      "query_id": "Q55",
+      "query_text": "In the BANK-v3 freeze, how must each derived item be tied to its starting point, and which documented items must accompany that tie?",
+      "requested_operation": "rule_lookup",
+      "intended_reading": null,
+      "doc_id": "G4V2-DOC-040",
+      "title": "BANK-v3 FREEZE — constitution v0.1 (SCAFFOLD, pre-code)",
+      "text": "Full ledger, rubric and candidate inventory: `source-ledger-v1.json`. **On ambiguity all four flags default to false** and the source is held. A code license does not transfer to separately hosted data derived from it — the documented ProofWriter/RuleTaker wrinkle.",
+      "judgments": {
+        "A": {
+          "grade": 1,
+          "relation_tag": "support",
+          "notes": "Same freeze references source ledger provenance, not the derivation-tie rule."
+        },
+        "B": {
+          "grade": 0,
+          "relation_tag": "unrelated",
+          "notes": ""
+        }
+      }
+    },
+    {
+      "pair_id": "Q56|G4V2-DOC-084",
+      "query_id": "Q56",
+      "query_text": "In the fixed-dose replication, how many of the twelve trajectories met the multi-condition target, and why must the individual condition tallies never be added together?",
+      "requested_operation": "count_lookup",
+      "intended_reading": null,
+      "doc_id": "G4V2-DOC-084",
+      "title": "JEV v0.8Q-R1 — Fixed-Dose Response-Phenotype Replication",
+      "text": "This is 48 runs (four arms × 12 seeds), four scientific checkpoints per run (192 trained checkpoints), and 12 shared initialization states. At Q's four-view panel shape the prediction matrix is 1,632,000 rows—four times Q's run count, while retaining the same small frozen head and 120-step budget.",
+      "judgments": {
+        "A": {
+          "grade": 1,
+          "relation_tag": "support",
+          "notes": "Design background: 12 seeds and trajectories, no outcome."
+        },
+        "B": {
+          "grade": 0,
+          "relation_tag": "unrelated",
+          "notes": ""
+        }
+      }
+    },
+    {
+      "pair_id": "Q59|G4V2-DOC-047",
+      "query_id": "Q59",
+      "query_text": "Which observer surface narrowly misses the preregistered transfer check M1, and under the ASK rule, how are the true ASK rows handled?",
+      "requested_operation": "multi_excerpt_synthesis",
+      "intended_reading": null,
+      "doc_id": "G4V2-DOC-047",
+      "title": "C1 results — the real Rung 0 observers behind the C0 controller",
+      "text": "**Confidence carries real information, and the cap transfers.** On the primary surface the controller executed {executed} actions and {harmful} were harmful (H = {h_hold}); the no-threshold argmax baseline is wrong {h_base} of the time it acts. Shuffling the confidences among the same candidates gives a median H of {perm_median} (5th percentile {perm_p5}), so the confidence ordering is doing the work. The fitted threshold held out of sample: H = {h_hold} on HOLD against {h_cal} on CAL, target 5%. That is the black-box premise in miniature — a small typed head's confidence, cut at an integer threshold by a deterministic rule, buys a harm rate the head does not have on its own.",
+      "judgments": {
+        "A": {
+          "grade": 1,
+          "relation_tag": "support",
+          "notes": "Cap transfer on primary surface; related M1 context without naming the narrow miss."
+        },
+        "B": {
+          "grade": 0,
+          "relation_tag": "unrelated",
+          "notes": ""
+        }
+      }
+    }
+  ],
+  "corpus_absent_review": [
+    {
+      "query_id": "Q24",
+      "query_text": "What per-case latency did the BANK-v4 engine achieve on its solve and bench runs?",
+      "requested_operation": "value_lookup",
+      "intended_reading": null,
+      "author_absence_reason": "The BANK-v4 engine excerpts (G4V2-DOC-177 to 180) list commands and semantics, and state that the bench run checks zero allocations, but no timing figure appears. The only throughput numbers in the corpus (G4V2-DOC-075) belong to FRIZZ-v04, a different release.",
+      "excerpts": [
+        {
+          "doc_id": "G4V2-DOC-177",
+          "title": "Frizz BANK-v4 computational engine",
+          "text": "Single-frame CLI: `solve 0 FRAME.json` for canonical JSON, or `solve 1 FRAME.txt` for typed lines (`key<TAB>JSON(value)`). `row ROW.json` accepts a corpus input envelope. `bench ROW.json 100000` checks zero allocations in the transition/permission kernel.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Describes solve and bench CLI modes; bench checks zero allocations but reports no latency value."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Describes BANK-v4 solve and bench CLI modes; bench checks zero allocations but reports no per-case latency."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "Q25",
+      "query_text": "What measured match-stream results did the BEND-AC-00 fixture produce on a Windows host?",
+      "requested_operation": "fact_lookup",
+      "intended_reading": null,
+      "author_absence_reason": "The BEND-AC-00 excerpts (G4V2-DOC-157 to 160) state that Bend execution cannot begin on the current Windows host and describe the fixture only as defining expected match tuples. No measured match-stream result is reported in any excerpt.",
+      "excerpts": [
+        {
+          "doc_id": "G4V2-DOC-157",
+          "title": "BEND-AC-00 protocol v0.1",
+          "text": "The current workstation is Windows and has no WSL distribution installed. The Bend project currently documents Windows as unsupported and WSL as the supported path. No WSL or other system-level setup is part of this draft. The oracle fixture can be generated on Windows; Bend execution cannot begin until a supported host is available.",
+          "judgments": {
+            "A": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "Windows host unsupported; Bend execution cannot begin, so no measured Windows match-stream results exist."
+            },
+            "B": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "States Bend execution cannot begin on the Windows host; only the oracle fixture can be generated, so no measured results."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-158",
+          "title": "BEND-AC-00 protocol v0.1",
+          "text": "The fixture exercises the `a/aa/aaa/aaaa`, `he/she/his/hers`, `abc/bc/c`, and `foo/foobar/bar` prefix/suffix families. It stores source bytes as hex and expected results as `(pattern_id, start_byte, end_byte)` tuples.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Describes fixture pattern families and expected match tuple format, not measured results."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Describes fixture pattern families and expected tuple format, not measured results."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-159",
+          "title": "BEND-AC-00 protocol v0.1",
+          "text": "Alex constructs an opaque `daachorse::DoubleArrayAhoCorasick`; its use site exposes matching, not a public enumeration of trie states, failure links, or output lists. Exporting those internals from Alex would require changing Alex or relying on private implementation details, both outside this scope. Therefore phase 1 seals the ordered match stream and input fixture. Bend's own state/failure/output summary must be deterministic and satisfy its local construction invariants, but it cannot be called byte-for-byte Alex parity.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Phase 1 seals the ordered match stream and fixture; no measured Windows outcome given."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Phase 1 seals the ordered match stream; no measured results reported."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-160",
+          "title": "BEND-AC-00 protocol v0.1",
+          "text": "- Phase 2: measure construction and scan separately after phase 1 passes. - Phase 3: add medium and adversarial synthetic corpora, including dense suffix inheritance. - Phase 4: only after prior gates, evaluate a frozen compact representation and Rust interoperability.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Phase plan for later measurement; background only."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Later phases planned; no measured results reported."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "Q26",
+      "query_text": "What sensor qualification accuracy did FAS-R1 reach?",
+      "requested_operation": "value_lookup",
+      "intended_reading": null,
+      "author_absence_reason": "The FAS-R1 excerpts (G4V2-DOC-153 to 155) stop at a construction-ready status and explicitly exclude model contact, sensor qualification, training and evaluation. The sensor failure in G4V2-DOC-056 concerns FAS-00, a different identity, not FAS-R1.",
+      "excerpts": [
+        {
+          "doc_id": "G4V2-DOC-054",
+          "title": "FAS-R1 design audit v0.1",
+          "text": "The advancement claim additionally requires `R(B)` to improve, acceptable selection loss, and a measured compute curve showing that canonicalization/resampling overhead does not erase the advantage. If the sensor qualification fails, report sensor failure; do not interpret a search comparison as evidence against organized width.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Mentions FAS-R1 sensor qualification possibly failing; gives no accuracy value."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Mentions sensor qualification failure handling for R1 but gives no accuracy value."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-056",
+          "title": "FAS-R1 design audit v0.1",
+          "text": "The live [FAS-00 closure](../fas-frozen-adaptive-substrate-v00/closure-v01/FAS00-CLOSURE.md) records `SENSOR_FAIL_NO_SIGNAL`, denies FAS Phase 4/5 authorization, and requires a new identity for subsequent sensor work. Its [protocol](../fas-frozen-adaptive-substrate-v00/FAS-00-PROTOCOL.md) names the model family/revision as the only intended shared identity. Those documents do not authorize R1 to use FAS feature caches or run model inference.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "scope_difference",
+              "notes": "Sensor failure recorded for parent FAS-00, not an R1 qualification accuracy."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "scope_difference",
+              "notes": "Reports FAS-00 sensor failure, not an FAS-R1 sensor accuracy."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-155",
+          "title": "FAS-R1 executor directive v0.1",
+          "text": "Create R1 as `fas-r1-semantic-particle-reachability-v00`. Keep its sources/contracts/fixtures/receipts separate from FAS-00, S05, Phoenix, and active experiments. The only proposed shared identity is the LFM model family and revision; reverify both under an R1 manifest. Implement Stage 0 only in the first executor pass: an exact synthetic world and validator, symmetry checker, deterministic search scheduler with stub features/controller, operation ledger, trajectory schema, and construction receipts. Stop at `R1_CONSTRUCTION_READY` after the Stage 0 gates below. This status does not mean model contact, sensor qualification, training, or evaluation occurred.",
+          "judgments": {
+            "A": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "R1 stops at construction readiness, which explicitly does not mean sensor qualification occurred."
+            },
+            "B": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "R1 stops at construction-ready; status explicitly does not mean sensor qualification occurred, so no accuracy exists."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "Q27",
+      "query_text": "Which GPU model ran the Forge analysis?",
+      "requested_operation": "fact_lookup",
+      "intended_reading": null,
+      "author_absence_reason": "No excerpt names any GPU model. The Forge-related GPU text (G4V2-DOC-133) is only a conditional CUDA candidate, and G4V2-DOC-140 reports a CPU run of a different system (FRIZZ-v07) with no GPU used.",
+      "excerpts": [
+        {
+          "doc_id": "G4V2-DOC-078",
+          "title": "Phoenix Forge · Next Research Pass",
+          "text": "For every candidate, report windows/regions screened, windows actually sent to the model, exact identity and span agreement, recall of the full-run mention set, end-to-end latency, peak RAM, and any GPU memory. A filter that drops a full-run mention is a correctness failure unless a separate, predeclared quality contract explicitly permits it. Do not use B08 or model agreement as human ground truth; this work measures preservation of the existing runner's behavior, not scientific entity quality.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Forge pass asks to report GPU memory; names no GPU model."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Forge pass asks to report GPU memory; no GPU model named."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-080",
+          "title": "Phoenix Forge · Next Research Pass",
+          "text": "Treat routing as blocked until provider and F02 batch-shape outputs satisfy an explicit correctness contract. The F01 diagnostic found 4,421 shared mention identities and two unmatched identities on each side; both providers differed from frozen B08. First establish operator-placement evidence and localize the provider differences. Then qualify fixed-shape CPU/GPU and mixed schedules against a frozen reference before testing a dispatcher.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Mentions CPU/GPU schedule qualification for Forge routing; no GPU model named."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Mentions CPU/GPU schedule qualification for Forge; no GPU model named."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-133",
+          "title": "Phoenix Sandbox ↔ Forge ↔ Kammi Library",
+          "text": "**Gate 3:** configured and warm runtime, evidenced device placement, source-coordinate smoke, and clean resource receipt. If CUDA output is not correct, retain CPU as the engineering reference and CUDA as an unqualified candidate.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Gate 3 covers device placement and CUDA candidacy; no GPU model named."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Forge-related gate mentions device placement and CUDA candidate but names no GPU model."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "Q51",
+      "query_text": "What human-rated fluency change did the observer-plane intervention produce in the model's own generated text?",
+      "requested_operation": "value_lookup",
+      "intended_reading": null,
+      "author_absence_reason": "The FAS-S12 excerpts state that S12 does not measure native LFM generation and that its endpoint is a fixed observer probe. No excerpt reports a fluency rating or any generated-text measure, so the question is plausible for this material but unanswered.",
+      "excerpts": [
+        {
+          "doc_id": "G4V2-DOC-009",
+          "title": "FAS-S12 v02: Observer-Plane Causal Dependence",
+          "text": "The endpoint is the established fixed-observer task. S12 does not measure native LFM generation, does not establish mathematical necessity, and does not identify a transformer circuit.",
+          "judgments": {
+            "A": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "States S12 does not measure native LFM generation, refuting a generated-text fluency outcome."
+            },
+            "B": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "S12 explicitly does not measure native LFM generation, so no generated-text fluency result exists."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-011",
+          "title": "FAS-S12 v02: Observer-Plane Causal Dependence",
+          "text": "The v02 implementation applies separate checks. For the target arm it checks `P_target q' = (1-lambda) P_target q` within the contracted tolerance. For a random control it checks that the requested displacement belongs to that control plane and that the applied summary displacement equals the negative requested displacement. The scientific estimand, model, panel, observers, planes, strengths, repeat set, and bootstrap plan are unchanged. The layer/surface endpoint is still the fixed observer probe, and all margins are probe-logit margins.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "States all margins are probe-logit margins at the fixed observer endpoint, not generated text."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Endpoint is fixed observer probe with probe-logit margins, not human fluency ratings."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-013",
+          "title": "FAS-S12: Observer-Plane Causal Dependence",
+          "text": "Does removing the exact rank-2 decision plane of a frozen S09 linear observer at layers 4, 8, or 12 change its downstream terminal observer decisions more than an event-wise norm-matched random rank-2 perturbation?",
+          "judgments": {
+            "A": {
+              "grade": 0,
+              "relation_tag": "unrelated",
+              "notes": ""
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Outcome is terminal observer decisions, not generated text fluency."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-014",
+          "title": "FAS-S12: Observer-Plane Causal Dependence",
+          "text": "For each event, process the six sites in fixed order: layer 4 M, layer 4 F, layer 8 M, layer 8 F, layer 12 M, layer 12 F. At each site, process strength-major, then target arm, then controls 1–8. Record both terminal M and F probe logits for every branch. The inference runner does not load event targets, regime labels, or quartet membership; it seals logits and intervention checksums before analysis opens labels.",
+          "judgments": {
+            "A": {
+              "grade": 0,
+              "relation_tag": "unrelated",
+              "notes": ""
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Records probe logits only; no generated text or human ratings."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-016",
+          "title": "FAS-S12: Observer-Plane Causal Dependence",
+          "text": "Secondary outputs include accuracy, balanced accuracy, per-class recall, confusion matrices, probe probabilities, predictions, sham-relative changes, pairwise class probe-logit margins, target-class and A/C/E/P descriptions, prediction transitions, and λ=.25/.50 descriptions. These do not replace the primary contrast.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Secondary outputs are probe metrics; no fluency measure."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Lists S12 secondary outputs; none is human-rated fluency."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-069",
+          "title": "FAS-S12 Proposal: Accessibility–Necessity Dissociation",
+          "text": "This tests causal dependence of a specified `LFM + fixed probe` system on a hidden activation subspace. It does not equate linear accessibility with necessity, and it does not establish necessity for the LFM’s native language-model output.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "contradiction",
+              "notes": "Says S12 does not establish necessity for native language-model output; no fluency measure."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Scope limited to LFM plus fixed probe; no claim about native language-model output."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-070",
+          "title": "FAS-S12 Proposal: Accessibility–Necessity Dissociation",
+          "text": "- target-vs-best-rival logit margin and all three class-pair margins; - target probability under the frozen probe softmax; - predicted class, correctness, and prediction transition from sham; - balanced accuracy, accuracy, per-class recall, and confusion matrix by intervention site/strength.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Outcome list is probe margins and accuracy; no human-rated fluency."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Lists proposal outcome measures; probe metrics only, no fluency rating."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "Q52",
+      "query_text": "How much energy in joules did the FRIZZ-v04 compact batch consume?",
+      "requested_operation": "value_lookup",
+      "intended_reading": null,
+      "author_absence_reason": "The FRIZZ-v04 measurement table reports throughput, sampled process-tree peak memory, single-request latency, parity and GPU requirement, but no energy or power measurement appears in any excerpt.",
+      "excerpts": [
+        {
+          "doc_id": "G4V2-DOC-075",
+          "title": "FRIZZ-v04 release: useful local discourse extensions, failed independent coverage",
+          "text": "| Measurement | Result | |---|---:| | Detailed throughput | 195.7 cases/s | | Compact throughput | 204.9 cases/s | | Compact sampled process-tree peak RSS | 40.0 MiB | | Single request median / p95 | 315 / 393 ms | | Compact/detailed decision parity | 360/360 | | GPU or model requirement | None |",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Gives FRIZZ-v04 compact throughput and RSS but no energy in joules."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "FRIZZ-v04 compact throughput and RSS reported; no energy in joules."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "Q53",
+      "query_text": "How many records does the full Kammi Library hold in total?",
+      "requested_operation": "count_lookup",
+      "intended_reading": null,
+      "author_absence_reason": "The LAMPlight-00 excerpt states that the desktop Reader exposes only the approved QPS records and that a failed search is not proof that the full Library lacks a record. No excerpt gives a total record count.",
+      "excerpts": [
+        {
+          "doc_id": "G4V2-DOC-176",
+          "title": "LAMPlight-00 · First Contact",
+          "text": "The currently installed desktop Reader is scoped to approved QPS records. In live tests, `search_library(\"QPS\")` returned the approved Phoenix QPS closeout, while `search_library(\"ff-lfm3-09\")` returned zero. LAMPlight must report this as a Reader-scope limit, not as proof the full Library lacks the record. The prototype is therefore a real Library-connected pilot, but not yet a full-library explorer.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Reader is scoped to QPS records and cannot speak for the full Library; no total count given."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Reader is scoped to approved records and is not a full-library explorer; no total count given."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "Q54",
+      "query_text": "What construction throughput did the BEND-AC-00 Aho-Corasick build reach on a large synthetic corpus?",
+      "requested_operation": "value_lookup",
+      "intended_reading": null,
+      "author_absence_reason": "The BEND-AC-00 excerpts say Bend execution cannot begin on the current Windows host and that construction measurement follows a passed phase 1. No excerpt reports any Bend construction time or throughput.",
+      "excerpts": [
+        {
+          "doc_id": "G4V2-DOC-157",
+          "title": "BEND-AC-00 protocol v0.1",
+          "text": "The current workstation is Windows and has no WSL distribution installed. The Bend project currently documents Windows as unsupported and WSL as the supported path. No WSL or other system-level setup is part of this draft. The oracle fixture can be generated on Windows; Bend execution cannot begin until a supported host is available.",
+          "judgments": {
+            "A": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "Bend execution cannot start on this host, so no construction throughput exists."
+            },
+            "B": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "Bend execution cannot begin on the current host, so no construction throughput exists."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-158",
+          "title": "BEND-AC-00 protocol v0.1",
+          "text": "The fixture exercises the `a/aa/aaa/aaaa`, `he/she/his/hers`, `abc/bc/c`, and `foo/foobar/bar` prefix/suffix families. It stores source bytes as hex and expected results as `(pattern_id, start_byte, end_byte)` tuples.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Describes the small fixture pattern families; no throughput."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Small fixture families described; no large-corpus construction throughput."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-159",
+          "title": "BEND-AC-00 protocol v0.1",
+          "text": "Alex constructs an opaque `daachorse::DoubleArrayAhoCorasick`; its use site exposes matching, not a public enumeration of trie states, failure links, or output lists. Exporting those internals from Alex would require changing Alex or relying on private implementation details, both outside this scope. Therefore phase 1 seals the ordered match stream and input fixture. Bend's own state/failure/output summary must be deterministic and satisfy its local construction invariants, but it cannot be called byte-for-byte Alex parity.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Discusses Bend construction invariants and Alex parity limits; no throughput."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Discusses Bend construction invariants without throughput figures."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-160",
+          "title": "BEND-AC-00 protocol v0.1",
+          "text": "- Phase 2: measure construction and scan separately after phase 1 passes. - Phase 3: add medium and adversarial synthetic corpora, including dense suffix inheritance. - Phase 4: only after prior gates, evaluate a frozen compact representation and Rust interoperability.",
+          "judgments": {
+            "A": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "Construction measurement and larger synthetic corpora are future phases, so no throughput was measured."
+            },
+            "B": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "Construction measurement is a later phase after phase 1; no throughput reported yet."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "complementary_components": [
+    {
+      "query_id": "Q59",
+      "query_text": "Which observer surface narrowly misses the preregistered transfer check M1, and under the ASK rule, how are the true ASK rows handled?",
+      "requested_operation": "multi_excerpt_synthesis",
+      "intended_reading": null,
+      "multipart": true,
+      "candidates": [
+        {
+          "doc_id": "G4V2-DOC-029",
+          "title": "C1 results — the real Rung 0 observers behind the C0 controller",
+          "text": "`final_plus_mean` passes M1, M3, M4 and fails only M2. `layer_m4_final` fails M1 narrowly — its harm on HOLD (1.1%) was *lower* than on CAL (3.3%), so the cap held, but the preregistered M1 is two-sided and the 2.1% gap exceeds 2 points; the criterion was not changed after the fact. `full_mean` fits no ACT rule at α = 0.05 (nothing executed), consistent with its Rung 0 role as an ABSTAIN specialist rather than a router.",
+          "judgments": {
+            "A": {
+              "grade": 2,
+              "relation_tag": "support",
+              "notes": "layer_m4_final narrowly fails M1 two-sided transfer check; answers first half."
+            },
+            "B": {
+              "grade": 2,
+              "relation_tag": "support",
+              "notes": "layer_m4_final fails M1 narrowly; covers the surface half only."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-031",
+          "title": "C1 results — the real Rung 0 observers behind the C0 controller",
+          "text": "M1 transfer: `|H_hold − H_cal| ≤ 2 points` and `H_hold ≤ α + 2 points`. M2: coverage ≥ 20% **and** correct-executed ≥ 10% of all rows. M3: H below the 5th percentile of 200 confidence-shuffled controls. M4: H ≤ half the no-threshold argmax baseline H₀ at coverage ≥ 20%. A surface with no ACT rule at this α executes nothing, so its criteria cannot be evaluated and fail, as preregistered.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Defines the M1 transfer criterion without naming the failing surface."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Defines the M1 transfer criterion; background for the first half."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-032",
+          "title": "C1 results — the real Rung 0 observers behind the C0 controller",
+          "text": "**ASK is not handled at all.** No threshold reached even the loosest precision target for the ASK rule, so it was omitted at every α and on every surface: of 584 truth-ASK rows on the primary surface, 555 were left unresolved and 6 were *executed* (harmful). This is the Rung 0 finding (low ASK recall) arriving intact at the controller: the fast tier cannot ask for help when it should.",
+          "judgments": {
+            "A": {
+              "grade": 2,
+              "relation_tag": "support",
+              "notes": "ASK rule omitted everywhere; 555 of 584 truth-ASK rows unresolved and 6 executed; second half."
+            },
+            "B": {
+              "grade": 2,
+              "relation_tag": "support",
+              "notes": "ASK rule omitted everywhere; truth-ASK rows mostly unresolved, some executed; ASK half only."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-045",
+          "title": "C1 results — the real Rung 0 observers behind the C0 controller",
+          "text": "Thresholds for three rules (abstain, ask, act) were fitted on the calibration half (11,890 rows) at five precision targets α. The HOLD half ({hold_rows} rows, no world or graph shared with CAL) was then run through the **real C0 runtime**: {runtime_rows} runs across {policies} policies. A numpy re-implementation of the rules agreed with the runtime on every row, and 500 rows per policy re-run byte-identical.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Ask rule thresholds were fitted on calibration half; background only."
+            },
+            "B": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Describes fitting abstain/ask/act thresholds; background for the ASK rule."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-047",
+          "title": "C1 results — the real Rung 0 observers behind the C0 controller",
+          "text": "**Confidence carries real information, and the cap transfers.** On the primary surface the controller executed {executed} actions and {harmful} were harmful (H = {h_hold}); the no-threshold argmax baseline is wrong {h_base} of the time it acts. Shuffling the confidences among the same candidates gives a median H of {perm_median} (5th percentile {perm_p5}), so the confidence ordering is doing the work. The fitted threshold held out of sample: H = {h_hold} on HOLD against {h_cal} on CAL, target 5%. That is the black-box premise in miniature — a small typed head's confidence, cut at an integer threshold by a deterministic rule, buys a harm rate the head does not have on its own.",
+          "judgments": {
+            "A": {
+              "grade": 1,
+              "relation_tag": "support",
+              "notes": "Cap transfer on primary surface; related M1 context without naming the narrow miss."
+            },
+            "B": {
+              "grade": 0,
+              "relation_tag": "unrelated",
+              "notes": ""
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-048",
+          "title": "C1 results — the real Rung 0 observers behind the C0 controller",
+          "text": "`final_plus_mean` passes M1, M3, M4 and fails only M2. `layer_m4_final` fails M1 narrowly — its harm on HOLD ({lm4_hold}) was *lower* than on CAL ({lm4_cal}), so the cap held, but the preregistered M1 is two-sided and the {lm4_diff} gap exceeds 2 points; the criterion was not changed after the fact. `full_mean` fits no ACT rule at α = 0.05 (nothing executed), consistent with its Rung 0 role as an ABSTAIN specialist rather than a router.",
+          "judgments": {
+            "A": {
+              "grade": 2,
+              "relation_tag": "support",
+              "notes": "Template version: layer_m4_final narrowly fails M1, values are placeholders; surface half only."
+            },
+            "B": {
+              "grade": 2,
+              "relation_tag": "support",
+              "notes": "Same finding that layer_m4_final fails M1 narrowly, with numbers templated; first half."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "Q60",
+      "query_text": "Does the Kammi live gateway restart on its own before anyone signs in, and has the cause of the earlier task's nonzero exit been established?",
+      "requested_operation": "status_check",
+      "intended_reading": null,
+      "multipart": true,
+      "candidates": [
+        {
+          "doc_id": "G4V2-DOC-106",
+          "title": "Kammi Live Library Gateway — Final Reconciliation",
+          "text": "The current tasks supervise the pinned executables after the signed-in user logs on. They are not Windows services. A pre-login service was not installed: the available service installer requires an elevated Windows action. If the three scheduled restart attempts are exhausted, manual recovery may still be needed. The service installer’s non-mutating preflight passed.",
+          "judgments": {
+            "A": {
+              "grade": 2,
+              "relation_tag": "support",
+              "notes": "Tasks run only after the signed-in user logs on; no pre-login service installed."
+            },
+            "B": {
+              "grade": 2,
+              "relation_tag": "contradiction",
+              "notes": "Tasks supervise only after user logon; no pre-login service installed, so no restart before sign-in."
+            }
+          }
+        },
+        {
+          "doc_id": "G4V2-DOC-107",
+          "title": "Kammi Live Library Gateway — Final Reconciliation",
+          "text": "The earlier gateway task ended with 0xFFFFFFFF; its captured stderr showed normal startup/indexing, and no matching Windows application crash event was found. Its cause is still unresolved.",
+          "judgments": {
+            "A": {
+              "grade": 2,
+              "relation_tag": "support",
+              "notes": "Earlier gateway task's nonzero exit cause is still unresolved."
+            },
+            "B": {
+              "grade": 2,
+              "relation_tag": "support",
+              "notes": "Earlier gateway task exit 0xFFFFFFFF cause remains unresolved."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+ "schema": "genesis.gen_v4_04c.closure_audit/v1",
+ "step": "Step 0 (source and offline feasibility only)",
+ "paths": {
+  "pack_greedy (historical two-stage)": {
+   "text_first": true,
+   "attachment_reserved_before_text": false,
+   "text_admission": "whole passages in order, against item, byte and token budgets",
+   "attachment_pass": "after text, for packed text only, if cost <= remaining bytes",
+   "stranding_possible": true,
+   "completion_check": "finalize_pack requires every span text packed, and every requires_attachment span's attachment packed"
+  },
+  "pack_cost_normalized_density (M01.2)": {
+   "text_first": true,
+   "attachment_reserved_before_text": false,
+   "text_admission_cost": "text tokens and text bytes only; attachment cost excluded from the selection objective",
+   "attachment_pass": "after text, as in pack_greedy",
+   "stranding_possible": true
+  },
+  "pack_direct and v3 Original delivery (direct_runtime)": {
+   "text_first": true,
+   "attachment_reserved_before_text": false,
+   "text_admission_cost": "doc_text_bytes and doc_tok_counts; doc_att_bytes used only in the attachment pass",
+   "attachment_pass": "after text, for selected documents, if cost <= remaining bytes",
+   "stranding_possible": true,
+   "completion_check": "complete when some alternative's spans are packed and its required attachments are packed"
+  },
+  "V3 feasibility-aware selection (minimum_feasible_alt, alternative_satisfied_by_ids)": {
+   "exists": true,
+   "checks": "joint text plus required attachment bytes and tokens for an alternative, within the item budget",
+   "used_for": "feasibility computation (ranking side and oracle), not a reservation inside the packer",
+   "reserves_attachment_capacity": false
+  }
+ },
+ "mandatory_dependency_metadata_before_selection": {
+  "available": true,
+  "where": "PassageRecord.attachment_bytes and the witness requires_attachment flag, both known before packing (doc_att_bytes in the index)"
+ },
+ "shared_dependency_identity": {
+  "unambiguous": true,
+  "key": "passage_id",
+  "note": "minimum_feasible_alt counts shared passages once; the packers pack each passage once, so shared cost is not double counted"
+ },
+ "offline_exact_feasibility_oracle": {
+  "population_A_track1_multi_witness_144_queries": {
+   "attachment_requiring_spans": 0,
+   "attachment_starvation_possible": false,
+   "result": "No witness requires an attachment, so closure is not the binding constraint in this population."
+  },
+  "population_B_gen00_ge_v02_packet": {
+   "alternatives_with_required_attachment": 24,
+   "attachment_bytes_per_alternative": 2048,
+   "exact_feasible_under_items_24_bytes_32768": "24 of 24",
+   "result": "Mathematically feasible. Any historical failure there is a packing or allocation decision, not an infeasibility."
+  }
+ },
+ "historical_attachment_starvation_failures": {
+  "eight_failures": "UNRESOLVED. The cited artifact cannot be read here, and no local record of eight attachment-starvation failures was found. Not reconstructed.",
+  "ninth_failure": "Preserved as a menu-selection failure. No menu-level evidence was available to re-check it.",
+  "local_P5_sentinels": "GEN-00 calibration reports P5_PACKING_STARVATION_DUAL_RESCUE 6 of 6 passed. Reported by that calibration; not re-run here."
+ },
+ "budget_decoupling_seam": {
+  "structural_depth": "V3Config.structural_depth (K_R), applied once at direct_runtime truncate(v3.structural_depth)",
+  "menu_depth": "QueryPlan.menu_depth: search depth, and the Tier-2 target via menu_depth_hint",
+  "delivery_item_cap": "QueryPlan.budget.items, enforced in the pack loops (pipeline pack, direct_runtime pack_direct and v3_deliver_into)",
+  "independent_now": "K_R and budget.items are already independent controls",
+  "coupling": "menu_depth also sets the Tier-2 target, so a depth-24 examination arm with a 10-item cap also changes admission unless menu_depth is held fixed separately"
+ },
+ "generated_utc": "2026-12-01T02:49:19+00:00"
+}

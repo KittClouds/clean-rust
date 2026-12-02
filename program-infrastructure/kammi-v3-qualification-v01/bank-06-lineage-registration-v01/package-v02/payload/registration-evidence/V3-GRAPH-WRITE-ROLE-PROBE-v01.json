@@ -1,0 +1,37 @@
+{
+  "schema": "kammi.v3.graph-write-admission-probe/v01",
+  "receipt_id": "BANK06_V3_GRAPH_WRITE_ROLE_PROBE_V01",
+  "observed_utc": "2026-11-26T05:09:08.8032727Z",
+  "endpoint": "http://127.0.0.1:4193/mcp",
+  "auth_variables_tested": [
+    "KAMMI_V3_WORKER_TOKEN",
+    "KAMMI_V3_TOKEN"
+  ],
+  "secret_values_logged": false,
+  "tools_list": {
+    "graph_stats": true,
+    "graph_verify_consistency": true,
+    "custody_tools_count": 0,
+    "graph_traverse": true,
+    "graph_search_nodes": true,
+    "graph_get_node": true,
+    "graph_upsert_node": false,
+    "graph_link": false
+  },
+  "capability_probe": {
+    "jsonrpc_error_code": -32003,
+    "server_message": "capability denied: role 'Reader' cannot invoke 'graph_upsert_node'",
+    "mutating_arguments_submitted": false,
+    "tool": "graph_upsert_node",
+    "arguments_sent": {}
+  },
+  "live_graph_after_probe": {
+    "node_count": 0,
+    "revision": 1,
+    "identity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "edge_count": 0
+  },
+  "disposition": "V3_GRAPH_REGISTRATION_BLOCKED_READER_ROLE_ONLY",
+  "required_binding": "An existing authorized Worker or Custody token mapped by kammid to the matching PrincipalRole, with permission to write the research namespace.",
+  "authority_boundary": "No role self-appointment, token alteration, auth configuration change, node write, or edge write was attempted."
+}

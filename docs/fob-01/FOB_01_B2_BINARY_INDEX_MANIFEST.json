@@ -1,0 +1,75 @@
+{
+  "b1_reference_generation_id": "gen-0001-live-library",
+  "canonical_crates_modified": 0,
+  "file_digests": {
+    "corpus_spans.phxsp": {
+      "blake3": "7bc2ed5df189f433c4f8a6062c5104217caf1aaa690e3e77ec2a4f6bf53cdfe1",
+      "bytes": 8229287,
+      "sha256": "08e6dc468deed77ce1f4ccb25e71c93a8d3ac723563c2100beec3d0f43019cee"
+    },
+    "gemma300_q4.b2.phxq1": {
+      "blake3": "a04308b976b365ef028db38333fbeb63419719546c542f6ce4593bb0f7c30a46",
+      "bytes": 1054784,
+      "sha256": "df7e55c04c4f9bd1b90c365d4425762e03493fac399ad41feddc224d2d475afc"
+    },
+    "gemma300_q4.b4.phxq1": {
+      "blake3": "9976388e7a11b511617596845d50b0938644cbac3d28c975756ae48070ccbaa6",
+      "bytes": 2047040,
+      "sha256": "5c5f4e743a489619341b87cb257cb81211bba0bffd1236a94ec2513adc74911c"
+    },
+    "gemma300_q4.spans.phxe1": {
+      "blake3": "05014d4be6db3c5ad950ebe7cf828dba2eedb9b79b6bd689a4df4730bed7fb51",
+      "bytes": 16356800,
+      "sha256": "8faa90b80a4c8319601a6a48ee8d1a195c6326003350c63339b83eb4f873a4dd"
+    },
+    "qps_feed.phxqps": {
+      "blake3": "3ed414d33d05e0be1479f8cf03cfae07902eaeefa4454b25661e52827a9d317c",
+      "bytes": 3948884,
+      "sha256": "25e2ac9721906952561e0f7a3482cd4e80aa18b317a580ed8a9ad9c8c33dc498"
+    },
+    "wild02_graph.phxw2": {
+      "blake3": "f461475b2b55984b166921614fc41cf7e939106fa7bc6be9ccc6cfbee8a9073c",
+      "bytes": 31311992,
+      "sha256": "ecbb5534708b917d2fd443073c24bdc32d18483def36ca9b0f4b9ee447aa7c0e"
+    }
+  },
+  "generation_id": "gen-0002-b2-binary",
+  "generation_load_comparison_ms": {
+    "b1_legacy_open_ms": 1310.9876,
+    "b1_qps_rebuild_ms": 164.5067,
+    "b1_wild02_rebuild_ms": 1014.3243,
+    "b2_binary_open_cold_timings": {
+      "manifest_verify_ms": 111.0742,
+      "phxe1_tq_open_ms": 25.3851,
+      "qps_load_ms": 185.85219999999998,
+      "snapshot_load_ms": 26.0318,
+      "total_open_ms": 326.3461,
+      "used_binary_persistence": true,
+      "wild02_load_ms": 127.82370000000002
+    },
+    "b2_binary_open_warm_dist_ms": {
+      "cold_first_ms": 326.3461,
+      "warm_max_ms": 310.4631,
+      "warm_mean_ms": 304.64603999999997,
+      "warm_p50_ms": 306.43179999999995,
+      "warm_p95_ms": 310.4631,
+      "warm_p99_ms": 310.4631
+    },
+    "speedup_cold_x": 4.017169501949004,
+    "speedup_warm_p50_x": 4.278236136066819
+  },
+  "parity_vs_b1_rebuild": {
+    "qps_max_score_diff": 0.0,
+    "qps_top10_exact_matches": 28,
+    "queries_checked": 28,
+    "wild02_max_score_diff": 0.0,
+    "wild02_top10_exact_matches": 28
+  },
+  "persistence_notes": {
+    "corpus_snapshot": "corpus_spans.phxsp: bincode+BLAKE3+mmap direct snapshot load",
+    "qps": "qps_feed.phxqps: bincode+BLAKE3+mmap pre-normalized feed + exact QpsStats parity check (canonical phoenix-lexical-qps kept untouched, loaded concurrently with wild02 & phxe1)",
+    "wild02": "wild02_graph.phxw2: bincode+BLAKE3+mmap direct TypedGraphIndex+DiscourseAnalysis+IDF+Passages zero-rebuild persistence"
+  },
+  "schema": "fob-01.b2.binary-index-manifest/v1",
+  "sha256_manifest_file": "d26087ea776c2a62ee2dbcafb0b84d50209d7dcb4654a73217524f2aa587319a"
+}
