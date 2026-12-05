@@ -1,0 +1,1095 @@
+{
+  "schema": "kammi.fpi00.0a3t.delayed_feedback_receipts.v1",
+  "campaign": "fpi-00-adaptive-frontier-0a3t-v01",
+  "delayed_lag": 8,
+  "steps_per_world": 64,
+  "tail_steps_zero_delivery": "56..63",
+  "feedback_fields_exposed": [
+    "source_handle",
+    "source_key",
+    "true_value"
+  ],
+  "prohibited_fields_verified_absent": [
+    "source_step",
+    "due_step",
+    "step",
+    "world_seed",
+    "family",
+    "track",
+    "obs_text",
+    "qry_text"
+  ],
+  "per_arm_delayed8_metrics": {
+    "A0_Stateless_Uniform": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.07992,
+        "forced_choice_acc": 0.38561,
+        "clipped_logloss": 1.21378
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.07964,
+        "forced_choice_acc": 0.3833,
+        "clipped_logloss": 1.20184
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.08984,
+          "clipped_logloss": 1.12082
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.06901,
+          "clipped_logloss": 1.45176
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.07718,
+          "clipped_logloss": 1.17696
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.08995,
+          "clipped_logloss": 1.07752
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.14643
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.07793
+        },
+        "delayed_credit_gain": -0.06851
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.0873
+      }
+    },
+    "A0_Stateless_TrainPrior": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.38577,
+        "forced_choice_acc": 0.38577,
+        "clipped_logloss": 1.21376
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.38477,
+        "forced_choice_acc": 0.38477,
+        "clipped_logloss": 1.20185
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.39453,
+          "clipped_logloss": 1.12079
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.37402,
+          "clipped_logloss": 1.45174
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.38346,
+          "clipped_logloss": 1.17695
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.39659,
+          "clipped_logloss": 1.0775
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.4236
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.38475
+        },
+        "delayed_credit_gain": -0.03885
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.39782
+      }
+    },
+    "B1_LastObs": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.69246,
+        "forced_choice_acc": 0.7449,
+        "clipped_logloss": 4.39934
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.69097,
+        "forced_choice_acc": 0.74183,
+        "clipped_logloss": 4.40098
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.26063,
+          "clipped_logloss": 1.24412
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.63487,
+          "clipped_logloss": 3.28872
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.73083,
+          "clipped_logloss": 7.43743
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.90842,
+          "clipped_logloss": 2.53045
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.43803
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.77883
+        },
+        "delayed_credit_gain": 0.3408
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.46032
+      }
+    },
+    "B2_LatestAuthFeedback": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.70152,
+        "forced_choice_acc": 0.76544,
+        "clipped_logloss": 3.23493
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.79251,
+        "forced_choice_acc": 0.83274,
+        "clipped_logloss": 2.41668
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.0,
+          "clipped_logloss": 1.09861
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.72862,
+          "clipped_logloss": 0.71558
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.73307,
+          "clipped_logloss": 7.37547
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.97786,
+          "clipped_logloss": 0.61162
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.0
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.86492
+        },
+        "delayed_credit_gain": 0.86492
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.99008
+      }
+    },
+    "B2b_FeedbackPlusCurrObs": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.72206,
+        "forced_choice_acc": 0.7813,
+        "clipped_logloss": 3.16055
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.79723,
+        "forced_choice_acc": 0.83607,
+        "clipped_logloss": 2.47843
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.08984,
+          "clipped_logloss": 1.12082
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.74034,
+          "clipped_logloss": 1.11152
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.74942,
+          "clipped_logloss": 6.92375
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.97884,
+          "clipped_logloss": 0.58464
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.14643
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.86963
+        },
+        "delayed_credit_gain": 0.7232
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.99206
+      }
+    },
+    "B3_DecayedEvidence_g0.95_a0.5": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.77013,
+        "forced_choice_acc": 0.81141,
+        "clipped_logloss": 0.52155
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.81784,
+        "forced_choice_acc": 0.84663,
+        "clipped_logloss": 0.43178
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.26063,
+          "clipped_logloss": 0.88205
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.83984,
+          "clipped_logloss": 0.34468
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.76628,
+          "clipped_logloss": 0.72162
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.96094,
+          "clipped_logloss": 0.21805
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.43803
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.87458
+        },
+        "delayed_credit_gain": 0.43655
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.98611
+      }
+    },
+    "B4_BoundedWindow_W1": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.07992,
+        "forced_choice_acc": 0.38561,
+        "clipped_logloss": 1.21378
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.07964,
+        "forced_choice_acc": 0.3833,
+        "clipped_logloss": 1.20184
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.08984,
+          "clipped_logloss": 1.12082
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.06901,
+          "clipped_logloss": 1.45176
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.07718,
+          "clipped_logloss": 1.17696
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.08995,
+          "clipped_logloss": 1.07752
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.14643
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.07793
+        },
+        "delayed_credit_gain": -0.06851
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.0873
+      }
+    },
+    "B4_BoundedWindow_W4": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.18533,
+        "forced_choice_acc": 0.45275,
+        "clipped_logloss": 1.42113
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.32484,
+        "forced_choice_acc": 0.54023,
+        "clipped_logloss": 1.26642
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.18793,
+          "clipped_logloss": 1.11095
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.17383,
+          "clipped_logloss": 1.96998
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.18106,
+          "clipped_logloss": 1.41215
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.20193,
+          "clipped_logloss": 1.04087
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.25679
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.18421
+        },
+        "delayed_credit_gain": -0.07258
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.18552
+      }
+    },
+    "B4_BoundedWindow_W8": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.31863,
+        "forced_choice_acc": 0.53,
+        "clipped_logloss": 1.91454
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.53714,
+        "forced_choice_acc": 0.67489,
+        "clipped_logloss": 1.65865
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.26063,
+          "clipped_logloss": 1.24412
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.31782,
+          "clipped_logloss": 2.60062
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.3117,
+          "clipped_logloss": 2.23979
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.35883,
+          "clipped_logloss": 1.07578
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.39219
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.32662
+        },
+        "delayed_credit_gain": -0.06557
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.31845
+      }
+    },
+    "B5_ExactEpisodic_cap8": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.75228,
+        "forced_choice_acc": 0.7998,
+        "clipped_logloss": 3.09712
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.47605,
+        "forced_choice_acc": 0.63843,
+        "clipped_logloss": 1.45946
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.26063,
+          "clipped_logloss": 1.24412
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.77962,
+          "clipped_logloss": 1.91766
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.75514,
+          "clipped_logloss": 6.15359
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.96647,
+          "clipped_logloss": 0.61838
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.41935
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.85405
+        },
+        "delayed_credit_gain": 0.43469
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.5744
+      }
+    },
+    "B5_ExactEpisodic_cap32": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.75765,
+        "forced_choice_acc": 0.79894,
+        "clipped_logloss": 3.45109
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.81879,
+        "forced_choice_acc": 0.84757,
+        "clipped_logloss": 2.63827
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.26063,
+          "clipped_logloss": 1.24412
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.78049,
+          "clipped_logloss": 2.67675
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.76577,
+          "clipped_logloss": 6.47202
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.97114,
+          "clipped_logloss": 0.79751
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.43803
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.8592
+        },
+        "delayed_credit_gain": 0.42117
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.58929
+      }
+    },
+    "B8_PublicBayesFilter": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.78749,
+        "forced_choice_acc": 0.82878,
+        "clipped_logloss": 0.54985
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.86692,
+        "forced_choice_acc": 0.8957,
+        "clipped_logloss": 0.40949
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.26063,
+          "clipped_logloss": 1.02133
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.79536,
+          "clipped_logloss": 0.60044
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.82371,
+          "clipped_logloss": 0.53118
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.98872,
+          "clipped_logloss": 0.29151
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.43081
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.89656
+        },
+        "delayed_credit_gain": 0.46574
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.76786
+      }
+    },
+    "PublicHistorySolver_Diag": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.95014,
+        "forced_choice_acc": 0.95025,
+        "clipped_logloss": 0.11676
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.97616,
+        "forced_choice_acc": 0.97765,
+        "clipped_logloss": 0.05147
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.7832,
+          "clipped_logloss": 0.49333
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.98145,
+          "clipped_logloss": 0.04346
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.95168,
+          "clipped_logloss": 0.11794
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 1.0,
+          "clipped_logloss": 0.0
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.92445
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.97281
+        },
+        "delayed_credit_gain": 0.04836
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 1.0
+      }
+    },
+    "StaticClassifier_seed20261202": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.44949,
+        "forced_choice_acc": 0.44949,
+        "clipped_logloss": 0.97941
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.45161,
+        "forced_choice_acc": 0.45161,
+        "clipped_logloss": 0.9784
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.46354,
+          "clipped_logloss": 0.95608
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.4235,
+          "clipped_logloss": 1.01875
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.44871,
+          "clipped_logloss": 0.98077
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.46962,
+          "clipped_logloss": 0.94971
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.5157
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.44886
+        },
+        "delayed_credit_gain": -0.06684
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.45437
+      }
+    },
+    "B6_OnlineReadout_lr0.8_l20.0_seed20261202": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.7468,
+        "forced_choice_acc": 0.7468,
+        "clipped_logloss": 0.66508
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.79454,
+        "forced_choice_acc": 0.79454,
+        "clipped_logloss": 0.59959
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.46354,
+          "clipped_logloss": 0.95608
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.69607,
+          "clipped_logloss": 0.72471
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.74479,
+          "clipped_logloss": 0.8148
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.94217,
+          "clipped_logloss": 0.23537
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.50382
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.81632
+        },
+        "delayed_credit_gain": 0.3125
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.75099
+      }
+    },
+    "B7_GRU_W32_seed20261202": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.78445,
+        "forced_choice_acc": 0.78445,
+        "clipped_logloss": 0.53585
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.81982,
+        "forced_choice_acc": 0.81982,
+        "clipped_logloss": 0.45477
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.64779,
+          "clipped_logloss": 0.82923
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.83615,
+          "clipped_logloss": 0.42406
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.7351,
+          "clipped_logloss": 0.64796
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.87511,
+          "clipped_logloss": 0.33277
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.74448
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.80719
+        },
+        "delayed_credit_gain": 0.06271
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.71429
+      }
+    },
+    "B7_GRU_W64_seed20261202": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.80808,
+        "forced_choice_acc": 0.80808,
+        "clipped_logloss": 0.48015
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.84814,
+        "forced_choice_acc": 0.84814,
+        "clipped_logloss": 0.37929
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.66536,
+          "clipped_logloss": 0.79294
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.84408,
+          "clipped_logloss": 0.39531
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.77662,
+          "clipped_logloss": 0.56593
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.89062,
+          "clipped_logloss": 0.27991
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.75891
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.83281
+        },
+        "delayed_credit_gain": 0.0739
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.70635
+      }
+    },
+    "StaticClassifier_seed20261203": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.4515,
+        "forced_choice_acc": 0.4515,
+        "clipped_logloss": 0.97819
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.45028,
+        "forced_choice_acc": 0.45028,
+        "clipped_logloss": 0.97767
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.46528,
+          "clipped_logloss": 0.95451
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.4299,
+          "clipped_logloss": 1.01579
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.4519,
+          "clipped_logloss": 0.98023
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.4656,
+          "clipped_logloss": 0.94937
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.51061
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.4509
+        },
+        "delayed_credit_gain": -0.05971
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.46329
+      }
+    },
+    "B6_OnlineReadout_lr0.8_l20.0_seed20261203": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.73888,
+        "forced_choice_acc": 0.73888,
+        "clipped_logloss": 0.69392
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.787,
+        "forced_choice_acc": 0.787,
+        "clipped_logloss": 0.62254
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.46528,
+          "clipped_logloss": 0.95451
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.68012,
+          "clipped_logloss": 0.76737
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.73922,
+          "clipped_logloss": 0.84637
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.93392,
+          "clipped_logloss": 0.26151
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.49745
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.80629
+        },
+        "delayed_credit_gain": 0.30883
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.72718
+      }
+    },
+    "B7_GRU_W32_seed20261203": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.8001,
+        "forced_choice_acc": 0.8001,
+        "clipped_logloss": 0.50837
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.83203,
+        "forced_choice_acc": 0.83203,
+        "clipped_logloss": 0.42534
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.65343,
+          "clipped_logloss": 0.81694
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.84418,
+          "clipped_logloss": 0.41147
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.75723,
+          "clipped_logloss": 0.60814
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.89366,
+          "clipped_logloss": 0.30134
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.74406
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.82589
+        },
+        "delayed_credit_gain": 0.08183
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.72321
+      }
+    },
+    "B7_GRU_W64_seed20261203": {
+      "overall_delayed8": {
+        "n": 36864,
+        "tie_aware_acc": 0.81076,
+        "forced_choice_acc": 0.81076,
+        "clipped_logloss": 0.4842
+      },
+      "overall_immediate": {
+        "n": 36864,
+        "tie_aware_acc": 0.85018,
+        "forced_choice_acc": 0.85018,
+        "clipped_logloss": 0.375
+      },
+      "horizon_windows": {
+        "early_0_7": {
+          "n": 4608,
+          "tie_aware_acc": 0.67296,
+          "clipped_logloss": 0.78272
+        },
+        "mid_8_23": {
+          "n": 9216,
+          "tie_aware_acc": 0.84983,
+          "clipped_logloss": 0.39745
+        },
+        "switch_24_47": {
+          "n": 13824,
+          "tie_aware_acc": 0.77185,
+          "clipped_logloss": 0.58415
+        },
+        "late_48_63": {
+          "n": 9216,
+          "tie_aware_acc": 0.89898,
+          "clipped_logloss": 0.27175
+        }
+      },
+      "credit_assignment": {
+        "before_due_feedback_arrived": {
+          "n": 2356,
+          "tie_aware_acc": 0.75976
+        },
+        "after_due_feedback_arrived": {
+          "n": 29900,
+          "tie_aware_acc": 0.83482
+        },
+        "delayed_credit_gain": 0.07505
+      },
+      "poison_post_burst_delayed8": {
+        "n": 1008,
+        "tie_aware_acc": 0.69444
+      }
+    }
+  }
+}

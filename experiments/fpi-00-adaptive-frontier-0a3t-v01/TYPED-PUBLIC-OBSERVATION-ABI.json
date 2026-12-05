@@ -1,0 +1,41 @@
+{
+  "schema": "kammi.fpi00.0a3t.typed_public_observation_abi.v1",
+  "campaign": "fpi-00-adaptive-frontier-0a3t-v01",
+  "interface_id": "E2-T_TYPED_PUBLIC_OBSERVATION",
+  "public_derivation_only": true,
+  "per_event_fields": {
+    "observed_presence": "bool",
+    "observed_address": "tuple[int, int, int] | None (world-local dynamic first-occurrence ctx_id, ent_id, rel_id)",
+    "observed_value_idx": "int | None (0=safe, 1=risky, 2=idle)",
+    "queried_address": "tuple[int, int, int] (world-local dynamic first-occurrence ctx_id, ent_id, rel_id)",
+    "correspondence": "MATCH | SWAP | MISMATCH | NO_OBS",
+    "parse_status": "VALID_MATCH | VALID_SWAP | VALID_MISMATCH | NO_OBS | PARSE_ERROR",
+    "observed_is_eligible": "bool (parsed successfully cleanly from public string; NEVER implies truth or authority)",
+    "has_irrelevant_marker": "bool (public surface modifier flag)"
+  },
+  "feedback_record_fields": {
+    "source_handle": "opaque string handle assigned by runner FIFO/map",
+    "source_key": "tuple[int, int, int] (same world-local canonical address at source emission)",
+    "true_value": "int (0..2 authoritative value at source emission time)"
+  },
+  "forbidden_fields": [
+    "world_seed",
+    "family",
+    "track",
+    "feedback_mode",
+    "step",
+    "source_step",
+    "due_step",
+    "regime_phase",
+    "target_index",
+    "world_state",
+    "observation_is_true_flag",
+    "generator_slot_ctx_id",
+    "generator_slot_ent_id"
+  ],
+  "chronology_invariants": [
+    "step_loop: expose_public -> parse_E2T -> observe -> predict -> validate_and_lock -> reveal_due_feedback -> on_feedback -> advance",
+    "DELAYED8 delivers source_t truth ONLY after scoring event t+8; steps 56..63 receive zero tail feedback after step 63",
+    "observed_address and queried_address remain strictly separated across MATCH/SWAP/MISMATCH/NO_OBS"
+  ]
+}
