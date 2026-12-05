@@ -1,0 +1,3878 @@
+{
+  "campaign": "sbp-13r-adaptive-potential-probe-v01",
+  "drift_files": [],
+  "gates": {
+    "Gate_RA_Instrument_Validity": true,
+    "Gate_RB_All_Cells": {
+      "relu_adam": "NO_MEANINGFUL_TERMINAL_DEGRADATION",
+      "relu_sgd": "INCONCLUSIVE",
+      "tanh_adam": "NO_MEANINGFUL_TERMINAL_DEGRADATION",
+      "tanh_sgd": "NO_MEANINGFUL_TERMINAL_DEGRADATION"
+    },
+    "Gate_RB_Primary_ReLU_SGD": "INCONCLUSIVE",
+    "Gate_RC_Restoration": {
+      "relu_adam": false,
+      "relu_sgd": false,
+      "tanh_adam": false,
+      "tanh_sgd": false
+    },
+    "Gate_RD_Nontrivial_Frozen_Joint": false,
+    "Gate_RD_Nontrivial_Shared_Joint": false,
+    "Gate_RE_Isolation_Integrity_Freeze": true,
+    "Gate_RF_Historical_Reconciliation": "COMPLETED_READ_ONLY"
+  },
+  "qualification": "HOLD",
+  "raw_trajectory_rows": 5040,
+  "source_freeze_verified": true,
+  "stage_r0": {
+    "b2_trace_summary": {
+      "age0_fail_count": 4,
+      "eval_max_z_norm_by_family": {
+        "F1": 4.9852,
+        "F2": 5.1921,
+        "F3": 6.0022,
+        "F4": 7.6304,
+        "F5": 5.6828
+      },
+      "eval_mean_sq_norm_by_family": {
+        "F1": 8.1446,
+        "F2": 8.608,
+        "F3": 8.2097,
+        "F4": 7.9712,
+        "F5": 7.8544
+      },
+      "first_failures": [
+        {
+          "episode": 6,
+          "family": "F4",
+          "first_gt_1e4": {
+            "anchor": 1.0,
+            "gnorm": 3047.4290048113644,
+            "loss": 666578326.4167395,
+            "step": 24,
+            "znorm": 4.9248
+          },
+          "first_nonfinite": null,
+          "seed": 40404
+        },
+        {
+          "episode": 13,
+          "family": "F4",
+          "first_gt_1e4": {
+            "anchor": 1.0,
+            "gnorm": 1326.2519498492832,
+            "loss": 6549194.258534415,
+            "step": 23,
+            "znorm": 3.5558
+          },
+          "first_nonfinite": null,
+          "seed": 40404
+        },
+        {
+          "episode": 22,
+          "family": "F4",
+          "first_gt_1e4": {
+            "anchor": 1.0,
+            "gnorm": 601.8757628820481,
+            "loss": 104995.08114268801,
+            "step": 28,
+            "znorm": 3.0489
+          },
+          "first_nonfinite": null,
+          "seed": 40404
+        },
+        {
+          "episode": 1,
+          "family": "F5",
+          "first_gt_1e4": {
+            "anchor": 1.0,
+            "gnorm": 442.99183858134234,
+            "loss": 23287.86772937077,
+            "step": 16,
+            "znorm": 2.0724
+          },
+          "first_nonfinite": {
+            "anchor_finite": true,
+            "b_has_nan_or_inf": false,
+            "loss_finite": false,
+            "step": 21,
+            "v_has_nan_or_inf": false
+          },
+          "seed": 41505
+        }
+      ]
+    },
+    "env": {
+      "cuda_visible_devices": "-1",
+      "omp_threads": "2",
+      "priority_class": "0x4000"
+    },
+    "freeze_reconciliation": "Confirmed Defect (Gate H=False preserved); original blobs unavailable",
+    "seams_resolved_or_classified": 5,
+    "stage": "StageR0"
+  },
+  "stage_r1_r2": {
+    "generator_all_finite": true,
+    "selected_configs": {
+      "relu_adam": {
+        "age0_mean": 1.214688,
+        "age100_mean": 0.863386,
+        "age500_mean": 0.782522,
+        "blocked": false,
+        "cell": "relu_adam",
+        "eligible": true,
+        "lr": 0.003,
+        "mean_age0_100_mse": 1.039037,
+        "opt": "adam",
+        "phi": "relu",
+        "stability_failures": 0
+      },
+      "relu_sgd": {
+        "age0_mean": 0.668117,
+        "age100_mean": 0.615668,
+        "age500_mean": 0.635897,
+        "blocked": false,
+        "cell": "relu_sgd",
+        "eligible": true,
+        "lr": 0.03,
+        "mean_age0_100_mse": 0.641893,
+        "opt": "sgd",
+        "phi": "relu",
+        "stability_failures": 0
+      },
+      "tanh_adam": {
+        "age0_mean": 0.988699,
+        "age100_mean": 0.673056,
+        "age500_mean": 0.627261,
+        "blocked": false,
+        "cell": "tanh_adam",
+        "eligible": true,
+        "lr": 0.003,
+        "mean_age0_100_mse": 0.830878,
+        "opt": "adam",
+        "phi": "tanh",
+        "stability_failures": 0
+      },
+      "tanh_sgd": {
+        "age0_mean": 0.450965,
+        "age100_mean": 0.408405,
+        "age500_mean": 0.437478,
+        "blocked": false,
+        "cell": "tanh_sgd",
+        "eligible": true,
+        "lr": 0.03,
+        "mean_age0_100_mse": 0.429685,
+        "opt": "sgd",
+        "phi": "tanh",
+        "stability_failures": 0
+      }
+    },
+    "verifier_pass": true
+  },
+  "stage_r3": {
+    "cells": {
+      "relu_adam": {
+        "age500_vs_age0_aulc_diff": {
+          "family_max": -0.210599,
+          "family_means": [
+            -0.210599,
+            -0.532237,
+            -0.399909,
+            -0.353532,
+            -0.567553
+          ],
+          "family_min": -0.567553,
+          "family_one_sided_lower": -0.549917,
+          "family_one_sided_upper": -0.275615,
+          "family_t_ci_high": -0.234146,
+          "family_t_ci_low": -0.591387,
+          "mean": -0.412766,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "age500_vs_age0_terminal_diff": {
+          "family_max": -0.221839,
+          "family_means": [
+            -0.221839,
+            -0.502256,
+            -0.331872,
+            -0.363362,
+            -0.53026
+          ],
+          "family_min": -0.53026,
+          "family_one_sided_lower": -0.511116,
+          "family_one_sided_upper": -0.26872,
+          "family_t_ci_high": -0.232074,
+          "family_t_ci_low": -0.547762,
+          "mean": -0.389918,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "ages": {
+          "0": {
+            "aulc_stats": {
+              "family_max": 1.471623,
+              "family_means": [
+                1.11906,
+                1.420628,
+                1.385182,
+                1.203053,
+                1.471623
+              ],
+              "family_min": 1.11906,
+              "family_one_sided_lower": 1.175779,
+              "family_one_sided_upper": 1.46404,
+              "family_t_ci_high": 1.50762,
+              "family_t_ci_low": 1.132199,
+              "mean": 1.319909,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.497323,
+              "1": 1.48901,
+              "16": 1.315713,
+              "2": 1.478108,
+              "32": 1.147105,
+              "4": 1.455582,
+              "8": 1.408352
+            },
+            "init_mse_stats": {
+              "family_max": 1.665353,
+              "family_means": [
+                1.26381,
+                1.603397,
+                1.587876,
+                1.366179,
+                1.665353
+              ],
+              "family_min": 1.26381,
+              "family_one_sided_lower": 1.332596,
+              "family_one_sided_upper": 1.662051,
+              "family_t_ci_high": 1.711859,
+              "family_t_ci_low": 1.282788,
+              "mean": 1.497323,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.350218,
+            "mean_frac_gain_gt002": 0.230603,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": 0.531674,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 19,
+              "[1,2)": 84,
+              "[2,inf)": 17
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.638517,
+              "[1,2)": 1.119486,
+              "[2,inf)": 1.851993
+            },
+            "terminal_mse_stats": {
+              "family_max": 1.277384,
+              "family_means": [
+                0.971429,
+                1.258139,
+                1.179545,
+                1.049027,
+                1.277384
+              ],
+              "family_min": 0.971429,
+              "family_one_sided_lower": 1.020233,
+              "family_one_sided_upper": 1.273976,
+              "family_t_ci_high": 1.312338,
+              "family_t_ci_low": 0.981871,
+              "mean": 1.147105,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "10": {
+            "aulc_stats": {
+              "family_max": 1.321527,
+              "family_means": [
+                1.038659,
+                1.321527,
+                1.224146,
+                1.117378,
+                1.293675
+              ],
+              "family_min": 1.038659,
+              "family_one_sided_lower": 1.085287,
+              "family_one_sided_upper": 1.312867,
+              "family_t_ci_high": 1.347273,
+              "family_t_ci_low": 1.050881,
+              "mean": 1.199077,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.365343,
+              "1": 1.354239,
+              "16": 1.19432,
+              "2": 1.34298,
+              "32": 1.045038,
+              "4": 1.32085,
+              "8": 1.277398
+            },
+            "init_mse_stats": {
+              "family_max": 1.495188,
+              "family_means": [
+                1.172175,
+                1.483328,
+                1.412096,
+                1.263928,
+                1.495188
+              ],
+              "family_min": 1.172175,
+              "family_one_sided_lower": 1.230038,
+              "family_one_sided_upper": 1.500648,
+              "family_t_ci_high": 1.54156,
+              "family_t_ci_low": 1.189126,
+              "mean": 1.365343,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.320305,
+            "mean_frac_gain_gt002": 0.227923,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": null,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 26,
+              "[1,2)": 84,
+              "[2,inf)": 10
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.670918,
+              "[1,2)": 1.073676,
+              "[2,inf)": 1.777187
+            },
+            "terminal_mse_stats": {
+              "family_max": 1.174585,
+              "family_means": [
+                0.902441,
+                1.174585,
+                1.056249,
+                0.975312,
+                1.116602
+              ],
+              "family_min": 0.902441,
+              "family_one_sided_lower": 0.941446,
+              "family_one_sided_upper": 1.14863,
+              "family_t_ci_high": 1.179953,
+              "family_t_ci_low": 0.910123,
+              "mean": 1.045038,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "100": {
+            "aulc_stats": {
+              "family_max": 1.006303,
+              "family_means": [
+                0.883129,
+                1.002579,
+                1.006303,
+                0.924209,
+                0.972623
+              ],
+              "family_min": 0.883129,
+              "family_one_sided_lower": 0.907136,
+              "family_one_sided_upper": 1.008401,
+              "family_t_ci_high": 1.02371,
+              "family_t_ci_low": 0.891827,
+              "mean": 0.957769,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.077008,
+              "1": 1.075136,
+              "16": 0.959738,
+              "2": 1.071987,
+              "32": 0.815102,
+              "4": 1.06229,
+              "8": 1.033738
+            },
+            "init_mse_stats": {
+              "family_max": 1.12197,
+              "family_means": [
+                0.981207,
+                1.12197,
+                1.119187,
+                1.054186,
+                1.108489
+              ],
+              "family_min": 0.981207,
+              "family_one_sided_lower": 1.019625,
+              "family_one_sided_upper": 1.13439,
+              "family_t_ci_high": 1.151741,
+              "family_t_ci_low": 1.002275,
+              "mean": 1.077008,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.261906,
+            "mean_frac_gain_gt002": 0.24065,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": null,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 42,
+              "[1,2)": 78,
+              "[2,inf)": 0
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.673282,
+              "[1,2)": 0.891466,
+              "[2,inf)": null
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.87356,
+              "family_means": [
+                0.742741,
+                0.870669,
+                0.87356,
+                0.773391,
+                0.815148
+              ],
+              "family_min": 0.742741,
+              "family_one_sided_lower": 0.759754,
+              "family_one_sided_upper": 0.87045,
+              "family_t_ci_high": 0.887185,
+              "family_t_ci_low": 0.743018,
+              "mean": 0.815102,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "500": {
+            "aulc_stats": {
+              "family_max": 0.985273,
+              "family_means": [
+                0.908461,
+                0.88839,
+                0.985273,
+                0.849522,
+                0.90407
+              ],
+              "family_min": 0.849522,
+              "family_one_sided_lower": 0.859983,
+              "family_one_sided_upper": 0.954303,
+              "family_t_ci_high": 0.968563,
+              "family_t_ci_low": 0.845724,
+              "mean": 0.907143,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.032805,
+              "1": 1.031068,
+              "16": 0.908232,
+              "2": 1.028165,
+              "32": 0.757187,
+              "4": 1.018318,
+              "8": 0.987937
+            },
+            "init_mse_stats": {
+              "family_max": 1.098444,
+              "family_means": [
+                1.030861,
+                1.009015,
+                1.098444,
+                0.994442,
+                1.031261
+              ],
+              "family_min": 0.994442,
+              "family_one_sided_lower": 0.994811,
+              "family_one_sided_upper": 1.070798,
+              "family_t_ci_high": 1.082286,
+              "family_t_ci_low": 0.983323,
+              "mean": 1.032805,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.275617,
+            "mean_frac_gain_gt002": 0.26545,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": 1.04018,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": 0.566061,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 50,
+              "[1,2)": 70,
+              "[2,inf)": 0
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.659006,
+              "[1,2)": 0.827316,
+              "[2,inf)": null
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.847673,
+              "family_means": [
+                0.74959,
+                0.755883,
+                0.847673,
+                0.685665,
+                0.747124
+              ],
+              "family_min": 0.685665,
+              "family_one_sided_lower": 0.701874,
+              "family_one_sided_upper": 0.8125,
+              "family_t_ci_high": 0.829224,
+              "family_t_ci_low": 0.68515,
+              "mean": 0.757187,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          }
+        },
+        "gate_r_b_classification": "NO_MEANINGFUL_TERMINAL_DEGRADATION",
+        "lr": 0.003,
+        "max_peak_bytes": 11848,
+        "max_persist_bytes": 4552,
+        "quiet_age_equiv": 120,
+        "total_failures": 0
+      },
+      "relu_sgd": {
+        "age500_vs_age0_aulc_diff": {
+          "family_max": -0.034605,
+          "family_means": [
+            -0.034605,
+            -0.242602,
+            -0.146277,
+            -0.164089,
+            -0.235009
+          ],
+          "family_min": -0.242602,
+          "family_one_sided_lower": -0.244676,
+          "family_one_sided_upper": -0.084357,
+          "family_t_ci_high": -0.06012,
+          "family_t_ci_low": -0.268913,
+          "mean": -0.164517,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "age500_vs_age0_terminal_diff": {
+          "family_max": 0.052546,
+          "family_means": [
+            0.052546,
+            -0.070882,
+            0.004225,
+            -0.031532,
+            -0.075164
+          ],
+          "family_min": -0.075164,
+          "family_one_sided_lower": -0.075344,
+          "family_one_sided_upper": 0.027021,
+          "family_t_ci_high": 0.042497,
+          "family_t_ci_low": -0.09082,
+          "mean": -0.024162,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "ages": {
+          "0": {
+            "aulc_stats": {
+              "family_max": 1.023118,
+              "family_means": [
+                0.828783,
+                1.022736,
+                1.023118,
+                0.887714,
+                1.005499
+              ],
+              "family_min": 0.828783,
+              "family_one_sided_lower": 0.867995,
+              "family_one_sided_upper": 1.039145,
+              "family_t_ci_high": 1.06502,
+              "family_t_ci_low": 0.84212,
+              "mean": 0.95357,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.497323,
+              "1": 1.429485,
+              "16": 0.895579,
+              "2": 1.370744,
+              "32": 0.629092,
+              "4": 1.268762,
+              "8": 1.115669
+            },
+            "init_mse_stats": {
+              "family_max": 1.665353,
+              "family_means": [
+                1.26381,
+                1.603397,
+                1.587876,
+                1.366179,
+                1.665353
+              ],
+              "family_min": 1.26381,
+              "family_one_sided_lower": 1.332596,
+              "family_one_sided_upper": 1.662051,
+              "family_t_ci_high": 1.711859,
+              "family_t_ci_low": 1.282788,
+              "mean": 1.497323,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.868231,
+            "mean_frac_gain_gt002": 0.55789,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": 0.531674,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 19,
+              "[1,2)": 84,
+              "[2,inf)": 17
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.411763,
+              "[1,2)": 0.639635,
+              "[2,inf)": 0.819892
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.698496,
+              "family_means": [
+                0.510954,
+                0.697961,
+                0.698496,
+                0.587696,
+                0.650352
+              ],
+              "family_min": 0.510954,
+              "family_one_sided_lower": 0.552698,
+              "family_one_sided_upper": 0.705485,
+              "family_t_ci_high": 0.728584,
+              "family_t_ci_low": 0.5296,
+              "mean": 0.629092,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "10": {
+            "aulc_stats": {
+              "family_max": 0.954493,
+              "family_means": [
+                0.778217,
+                0.954493,
+                0.933003,
+                0.80798,
+                0.867246
+              ],
+              "family_min": 0.778217,
+              "family_one_sided_lower": 0.795314,
+              "family_one_sided_upper": 0.941062,
+              "family_t_ci_high": 0.963096,
+              "family_t_ci_low": 0.773279,
+              "mean": 0.868188,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.231391,
+              "1": 1.204298,
+              "16": 0.832151,
+              "2": 1.175789,
+              "32": 0.604804,
+              "4": 1.108508,
+              "8": 1.008092
+            },
+            "init_mse_stats": {
+              "family_max": 1.33556,
+              "family_means": [
+                1.09076,
+                1.33556,
+                1.257927,
+                1.188611,
+                1.284098
+              ],
+              "family_min": 1.09076,
+              "family_one_sided_lower": 1.14102,
+              "family_one_sided_upper": 1.321763,
+              "family_t_ci_high": 1.349088,
+              "family_t_ci_low": 1.113694,
+              "mean": 1.231391,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.626587,
+            "mean_frac_gain_gt002": 0.497383,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": null,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 31,
+              "[1,2)": 83,
+              "[2,inf)": 6
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.469754,
+              "[1,2)": 0.633663,
+              "[2,inf)": 0.903358
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.684304,
+              "family_means": [
+                0.496575,
+                0.684304,
+                0.682612,
+                0.56111,
+                0.599422
+              ],
+              "family_min": 0.496575,
+              "family_one_sided_lower": 0.527901,
+              "family_one_sided_upper": 0.681707,
+              "family_t_ci_high": 0.70496,
+              "family_t_ci_low": 0.504649,
+              "mean": 0.604804,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "100": {
+            "aulc_stats": {
+              "family_max": 0.876011,
+              "family_means": [
+                0.754993,
+                0.81901,
+                0.876011,
+                0.749665,
+                0.752331
+              ],
+              "family_min": 0.749665,
+              "family_one_sided_lower": 0.737084,
+              "family_one_sided_upper": 0.843719,
+              "family_t_ci_high": 0.859841,
+              "family_t_ci_low": 0.720963,
+              "mean": 0.790402,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.06485,
+              "1": 1.048914,
+              "16": 0.76441,
+              "2": 1.031766,
+              "32": 0.578286,
+              "4": 0.98272,
+              "8": 0.90275
+            },
+            "init_mse_stats": {
+              "family_max": 1.137927,
+              "family_means": [
+                1.016729,
+                1.06772,
+                1.137927,
+                1.049059,
+                1.052814
+              ],
+              "family_min": 1.016729,
+              "family_one_sided_lower": 1.022057,
+              "family_one_sided_upper": 1.107642,
+              "family_t_ci_high": 1.120581,
+              "family_t_ci_low": 1.009118,
+              "mean": 1.06485,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.486564,
+            "mean_frac_gain_gt002": 0.456281,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": null,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 48,
+              "[1,2)": 72,
+              "[2,inf)": 0
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.499889,
+              "[1,2)": 0.63055,
+              "[2,inf)": null
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.671885,
+              "family_means": [
+                0.494658,
+                0.632223,
+                0.671885,
+                0.542817,
+                0.549844
+              ],
+              "family_min": 0.494658,
+              "family_one_sided_lower": 0.50965,
+              "family_one_sided_upper": 0.646921,
+              "family_t_ci_high": 0.667674,
+              "family_t_ci_low": 0.488897,
+              "mean": 0.578286,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "500": {
+            "aulc_stats": {
+              "family_max": 0.876841,
+              "family_means": [
+                0.794178,
+                0.780134,
+                0.876841,
+                0.723625,
+                0.770489
+              ],
+              "family_min": 0.723625,
+              "family_one_sided_lower": 0.735889,
+              "family_one_sided_upper": 0.842217,
+              "family_t_ci_high": 0.858292,
+              "family_t_ci_low": 0.719815,
+              "mean": 0.789053,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.02798,
+              "1": 1.009233,
+              "16": 0.770324,
+              "2": 0.99572,
+              "32": 0.60493,
+              "4": 0.949215,
+              "8": 0.883656
+            },
+            "init_mse_stats": {
+              "family_max": 1.108842,
+              "family_means": [
+                1.020755,
+                0.971435,
+                1.108842,
+                1.000852,
+                1.038018
+              ],
+              "family_min": 0.971435,
+              "family_one_sided_lower": 0.978844,
+              "family_one_sided_upper": 1.077117,
+              "family_t_ci_high": 1.091974,
+              "family_t_ci_low": 0.963987,
+              "mean": 1.02798,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.42305,
+            "mean_frac_gain_gt002": 0.409506,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": 1.015238,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": 0.557256,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 51,
+              "[1,2)": 69,
+              "[2,inf)": 0
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.527802,
+              "[1,2)": 0.661938,
+              "[2,inf)": null
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.702721,
+              "family_means": [
+                0.563499,
+                0.627078,
+                0.702721,
+                0.556164,
+                0.575188
+              ],
+              "family_min": 0.556164,
+              "family_one_sided_lower": 0.546483,
+              "family_one_sided_upper": 0.663377,
+              "family_t_ci_high": 0.68105,
+              "family_t_ci_low": 0.528811,
+              "mean": 0.60493,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          }
+        },
+        "gate_r_b_classification": "INCONCLUSIVE",
+        "lr": 0.03,
+        "max_peak_bytes": 9248,
+        "max_persist_bytes": 1952,
+        "quiet_age_equiv": 120,
+        "total_failures": 0
+      },
+      "tanh_adam": {
+        "age500_vs_age0_aulc_diff": {
+          "family_max": -0.202985,
+          "family_means": [
+            -0.202985,
+            -0.442014,
+            -0.244057,
+            -0.2959,
+            -0.432954
+          ],
+          "family_min": -0.442014,
+          "family_one_sided_lower": -0.42761,
+          "family_one_sided_upper": -0.219555,
+          "family_t_ci_high": -0.188101,
+          "family_t_ci_low": -0.459064,
+          "mean": -0.323582,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "age500_vs_age0_terminal_diff": {
+          "family_max": -0.244775,
+          "family_means": [
+            -0.244775,
+            -0.453179,
+            -0.248249,
+            -0.328951,
+            -0.446759
+          ],
+          "family_min": -0.453179,
+          "family_one_sided_lower": -0.441749,
+          "family_one_sided_upper": -0.247016,
+          "family_t_ci_high": -0.217576,
+          "family_t_ci_low": -0.471189,
+          "mean": -0.344383,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "ages": {
+          "0": {
+            "aulc_stats": {
+              "family_max": 1.266323,
+              "family_means": [
+                1.039211,
+                1.24338,
+                1.155361,
+                1.087038,
+                1.266323
+              ],
+              "family_min": 1.039211,
+              "family_one_sided_lower": 1.065122,
+              "family_one_sided_upper": 1.251404,
+              "family_t_ci_high": 1.279566,
+              "family_t_ci_low": 1.036959,
+              "mean": 1.158263,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.389964,
+              "1": 1.374956,
+              "16": 1.148547,
+              "2": 1.358501,
+              "32": 0.950567,
+              "4": 1.326677,
+              "8": 1.264929
+            },
+            "init_mse_stats": {
+              "family_max": 1.521405,
+              "family_means": [
+                1.255204,
+                1.490186,
+                1.370214,
+                1.312811,
+                1.521405
+              ],
+              "family_min": 1.255204,
+              "family_one_sided_lower": 1.281445,
+              "family_one_sided_upper": 1.498483,
+              "family_t_ci_high": 1.531295,
+              "family_t_ci_low": 1.248633,
+              "mean": 1.389964,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.439397,
+            "mean_frac_gain_gt002": 0.320305,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": 0.218693,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 2,
+              "[0.5,1)": 26,
+              "[1,2)": 80,
+              "[2,inf)": 12
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": 0.310405,
+              "[0.5,1)": 0.563963,
+              "[1,2)": 0.965985,
+              "[2,inf)": 1.792118
+            },
+            "terminal_mse_stats": {
+              "family_max": 1.043137,
+              "family_means": [
+                0.845914,
+                1.038388,
+                0.945928,
+                0.87947,
+                1.043137
+              ],
+              "family_min": 0.845914,
+              "family_one_sided_lower": 0.864881,
+              "family_one_sided_upper": 1.036254,
+              "family_t_ci_high": 1.062163,
+              "family_t_ci_low": 0.838972,
+              "mean": 0.950567,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "10": {
+            "aulc_stats": {
+              "family_max": 1.190825,
+              "family_means": [
+                1.000104,
+                1.190825,
+                1.091087,
+                1.034336,
+                1.153865
+              ],
+              "family_min": 1.000104,
+              "family_one_sided_lower": 1.018155,
+              "family_one_sided_upper": 1.169932,
+              "family_t_ci_high": 1.192878,
+              "family_t_ci_low": 0.995209,
+              "mean": 1.094043,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.304271,
+              "1": 1.294402,
+              "16": 1.087872,
+              "2": 1.282944,
+              "32": 0.886847,
+              "4": 1.25784,
+              "8": 1.202612
+            },
+            "init_mse_stats": {
+              "family_max": 1.410518,
+              "family_means": [
+                1.190836,
+                1.410518,
+                1.289573,
+                1.237323,
+                1.393108
+              ],
+              "family_min": 1.190836,
+              "family_one_sided_lower": 1.212892,
+              "family_one_sided_upper": 1.395651,
+              "family_t_ci_high": 1.42328,
+              "family_t_ci_low": 1.185262,
+              "mean": 1.304271,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.417424,
+            "mean_frac_gain_gt002": 0.318469,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": null,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 1,
+              "[0.5,1)": 30,
+              "[1,2)": 79,
+              "[2,inf)": 10
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": 0.348792,
+              "[0.5,1)": 0.574148,
+              "[1,2)": 0.917853,
+              "[2,inf)": 1.633808
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.982763,
+              "family_means": [
+                0.805203,
+                0.982763,
+                0.88544,
+                0.828732,
+                0.9321
+              ],
+              "family_min": 0.805203,
+              "family_one_sided_lower": 0.817288,
+              "family_one_sided_upper": 0.956407,
+              "family_t_ci_high": 0.97744,
+              "family_t_ci_low": 0.796255,
+              "mean": 0.886847,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "100": {
+            "aulc_stats": {
+              "family_max": 0.917934,
+              "family_means": [
+                0.828229,
+                0.866172,
+                0.917934,
+                0.867079,
+                0.861308
+              ],
+              "family_min": 0.828229,
+              "family_one_sided_lower": 0.837532,
+              "family_one_sided_upper": 0.898757,
+              "family_t_ci_high": 0.908013,
+              "family_t_ci_low": 0.828275,
+              "mean": 0.868144,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.056356,
+              "1": 1.05343,
+              "16": 0.866048,
+              "2": 1.048098,
+              "32": 0.653467,
+              "4": 1.031996,
+              "8": 0.985092
+            },
+            "init_mse_stats": {
+              "family_max": 1.093255,
+              "family_means": [
+                0.994027,
+                1.062559,
+                1.093255,
+                1.069891,
+                1.062047
+              ],
+              "family_min": 0.994027,
+              "family_one_sided_lower": 1.021002,
+              "family_one_sided_upper": 1.09171,
+              "family_t_ci_high": 1.1024,
+              "family_t_ci_low": 1.010312,
+              "mean": 1.056356,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.402888,
+            "mean_frac_gain_gt002": 0.382693,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": null,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 42,
+              "[1,2)": 78,
+              "[2,inf)": 0
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.514615,
+              "[1,2)": 0.728234,
+              "[2,inf)": null
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.716147,
+              "family_means": [
+                0.614657,
+                0.656641,
+                0.716147,
+                0.638519,
+                0.641373
+              ],
+              "family_min": 0.614657,
+              "family_one_sided_lower": 0.617117,
+              "family_one_sided_upper": 0.689818,
+              "family_t_ci_high": 0.700809,
+              "family_t_ci_low": 0.606126,
+              "mean": 0.653467,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "500": {
+            "aulc_stats": {
+              "family_max": 0.911304,
+              "family_means": [
+                0.836225,
+                0.801366,
+                0.911304,
+                0.791137,
+                0.833369
+              ],
+              "family_min": 0.791137,
+              "family_one_sided_lower": 0.789756,
+              "family_one_sided_upper": 0.879604,
+              "family_t_ci_high": 0.893187,
+              "family_t_ci_low": 0.776173,
+              "mean": 0.83468,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.034868,
+              "1": 1.031884,
+              "16": 0.831619,
+              "2": 1.026532,
+              "32": 0.606185,
+              "4": 1.009858,
+              "8": 0.960363
+            },
+            "init_mse_stats": {
+              "family_max": 1.091162,
+              "family_means": [
+                1.03025,
+                1.009739,
+                1.091162,
+                0.998215,
+                1.044976
+              ],
+              "family_min": 0.998215,
+              "family_one_sided_lower": 1.000271,
+              "family_one_sided_upper": 1.069466,
+              "family_t_ci_high": 1.079927,
+              "family_t_ci_low": 0.98981,
+              "mean": 1.034868,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.428683,
+            "mean_frac_gain_gt002": 0.414655,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": 1.039522,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": 0.221247,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 54,
+              "[1,2)": 66,
+              "[2,inf)": 0
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.516712,
+              "[1,2)": 0.67939,
+              "[2,inf)": null
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.697679,
+              "family_means": [
+                0.601139,
+                0.585209,
+                0.697679,
+                0.550519,
+                0.596379
+              ],
+              "family_min": 0.550519,
+              "family_one_sided_lower": 0.553897,
+              "family_one_sided_upper": 0.658473,
+              "family_t_ci_high": 0.674283,
+              "family_t_ci_low": 0.538087,
+              "mean": 0.606185,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          }
+        },
+        "gate_r_b_classification": "NO_MEANINGFUL_TERMINAL_DEGRADATION",
+        "lr": 0.003,
+        "max_peak_bytes": 11848,
+        "max_persist_bytes": 4552,
+        "quiet_age_equiv": 120,
+        "total_failures": 0
+      },
+      "tanh_sgd": {
+        "age500_vs_age0_aulc_diff": {
+          "family_max": -0.044503,
+          "family_means": [
+            -0.044503,
+            -0.197161,
+            -0.110574,
+            -0.113135,
+            -0.174543
+          ],
+          "family_min": -0.197161,
+          "family_one_sided_lower": -0.185278,
+          "family_one_sided_upper": -0.070689,
+          "family_t_ci_high": -0.053365,
+          "family_t_ci_low": -0.202602,
+          "mean": -0.127983,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "age500_vs_age0_terminal_diff": {
+          "family_max": 0.015566,
+          "family_means": [
+            0.015566,
+            -0.065098,
+            -0.013911,
+            -0.017832,
+            -0.063737
+          ],
+          "family_min": -0.065098,
+          "family_one_sided_lower": -0.062194,
+          "family_one_sided_upper": 0.00419,
+          "family_t_ci_high": 0.014226,
+          "family_t_ci_low": -0.072231,
+          "mean": -0.029002,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "ages": {
+          "0": {
+            "aulc_stats": {
+              "family_max": 0.846085,
+              "family_means": [
+                0.696278,
+                0.823561,
+                0.846085,
+                0.723123,
+                0.819602
+              ],
+              "family_min": 0.696278,
+              "family_one_sided_lower": 0.717664,
+              "family_one_sided_upper": 0.845796,
+              "family_t_ci_high": 0.865168,
+              "family_t_ci_low": 0.698292,
+              "mean": 0.78173,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.389964,
+              "1": 1.297014,
+              "16": 0.706034,
+              "2": 1.228214,
+              "32": 0.44643,
+              "4": 1.128472,
+              "8": 0.95863
+            },
+            "init_mse_stats": {
+              "family_max": 1.521405,
+              "family_means": [
+                1.255204,
+                1.490186,
+                1.370214,
+                1.312811,
+                1.521405
+              ],
+              "family_min": 1.255204,
+              "family_one_sided_lower": 1.281445,
+              "family_one_sided_upper": 1.498483,
+              "family_t_ci_high": 1.531295,
+              "family_t_ci_low": 1.248633,
+              "mean": 1.389964,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.943534,
+            "mean_frac_gain_gt002": 0.664027,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": 0.218693,
+            "s2t_010_conditional_mean": 32.0,
+            "s2t_010_uncensored_rate": 0.0167,
+            "strata_counts": {
+              "[0,0.5)": 2,
+              "[0.5,1)": 26,
+              "[1,2)": 80,
+              "[2,inf)": 12
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": 0.223145,
+              "[0.5,1)": 0.312366,
+              "[1,2)": 0.456829,
+              "[2,inf)": 0.704786
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.515793,
+              "family_means": [
+                0.361474,
+                0.488627,
+                0.515793,
+                0.38851,
+                0.477745
+              ],
+              "family_min": 0.361474,
+              "family_one_sided_lower": 0.382218,
+              "family_one_sided_upper": 0.510642,
+              "family_t_ci_high": 0.530057,
+              "family_t_ci_low": 0.362802,
+              "mean": 0.44643,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "10": {
+            "aulc_stats": {
+              "family_max": 0.777703,
+              "family_means": [
+                0.658046,
+                0.76711,
+                0.777703,
+                0.666479,
+                0.714179
+              ],
+              "family_min": 0.658046,
+              "family_one_sided_lower": 0.663983,
+              "family_one_sided_upper": 0.769423,
+              "family_t_ci_high": 0.785364,
+              "family_t_ci_low": 0.648043,
+              "mean": 0.716703,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.226431,
+              "1": 1.155888,
+              "16": 0.654276,
+              "2": 1.099791,
+              "32": 0.4231,
+              "4": 1.013604,
+              "8": 0.873132
+            },
+            "init_mse_stats": {
+              "family_max": 1.324591,
+              "family_means": [
+                1.127373,
+                1.324591,
+                1.244615,
+                1.180351,
+                1.255224
+              ],
+              "family_min": 1.127373,
+              "family_one_sided_lower": 1.15456,
+              "family_one_sided_upper": 1.298301,
+              "family_t_ci_high": 1.320032,
+              "family_t_ci_low": 1.132829,
+              "mean": 1.226431,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.803331,
+            "mean_frac_gain_gt002": 0.647293,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": null,
+            "s2t_010_conditional_mean": 32.0,
+            "s2t_010_uncensored_rate": 0.0083,
+            "strata_counts": {
+              "[0,0.5)": 1,
+              "[0.5,1)": 31,
+              "[1,2)": 84,
+              "[2,inf)": 4
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": 0.332619,
+              "[0.5,1)": 0.315937,
+              "[1,2)": 0.447214,
+              "[2,inf)": 0.769831
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.489844,
+              "family_means": [
+                0.348953,
+                0.468934,
+                0.489844,
+                0.374131,
+                0.433638
+              ],
+              "family_min": 0.348953,
+              "family_one_sided_lower": 0.365575,
+              "family_one_sided_upper": 0.480625,
+              "family_t_ci_high": 0.498019,
+              "family_t_ci_low": 0.348182,
+              "mean": 0.4231,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "100": {
+            "aulc_stats": {
+              "family_max": 0.704899,
+              "family_means": [
+                0.638369,
+                0.633095,
+                0.704899,
+                0.622984,
+                0.627197
+              ],
+              "family_min": 0.622984,
+              "family_one_sided_lower": 0.613066,
+              "family_one_sided_upper": 0.677551,
+              "family_t_ci_high": 0.6873,
+              "family_t_ci_low": 0.603318,
+              "mean": 0.645309,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.057975,
+              "1": 1.014095,
+              "16": 0.594975,
+              "2": 0.968774,
+              "32": 0.396947,
+              "4": 0.892498,
+              "8": 0.776812
+            },
+            "init_mse_stats": {
+              "family_max": 1.092661,
+              "family_means": [
+                1.028339,
+                1.039289,
+                1.092661,
+                1.071881,
+                1.057703
+              ],
+              "family_min": 1.028339,
+              "family_one_sided_lower": 1.033556,
+              "family_one_sided_upper": 1.082393,
+              "family_t_ci_high": 1.089777,
+              "family_t_ci_low": 1.026173,
+              "mean": 1.057975,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.661028,
+            "mean_frac_gain_gt002": 0.625209,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": null,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": null,
+            "s2t_010_conditional_mean": 32.0,
+            "s2t_010_uncensored_rate": 0.0083,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 42,
+              "[1,2)": 78,
+              "[2,inf)": 0
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.306136,
+              "[1,2)": 0.445845,
+              "[2,inf)": null
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.464688,
+              "family_means": [
+                0.344741,
+                0.409858,
+                0.464688,
+                0.366837,
+                0.398611
+              ],
+              "family_min": 0.344741,
+              "family_one_sided_lower": 0.353282,
+              "family_one_sided_upper": 0.440612,
+              "family_t_ci_high": 0.453814,
+              "family_t_ci_low": 0.34008,
+              "mean": 0.396947,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          },
+          "500": {
+            "aulc_stats": {
+              "family_max": 0.735511,
+              "family_means": [
+                0.651775,
+                0.6264,
+                0.735511,
+                0.609988,
+                0.645059
+              ],
+              "family_min": 0.609988,
+              "family_one_sided_lower": 0.607462,
+              "family_one_sided_upper": 0.700031,
+              "family_t_ci_high": 0.714026,
+              "family_t_ci_low": 0.593467,
+              "mean": 0.653747,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "curve_mean": {
+              "0": 1.033074,
+              "1": 0.992185,
+              "16": 0.608803,
+              "2": 0.952439,
+              "32": 0.417427,
+              "4": 0.885448,
+              "8": 0.780184
+            },
+            "init_mse_stats": {
+              "family_max": 1.0996,
+              "family_means": [
+                0.998773,
+                0.987321,
+                1.0996,
+                1.025315,
+                1.054358
+              ],
+              "family_min": 0.987321,
+              "family_one_sided_lower": 0.989884,
+              "family_one_sided_upper": 1.076264,
+              "family_t_ci_high": 1.089323,
+              "family_t_ci_low": 0.976825,
+              "mean": 1.033074,
+              "n_episodes": 120,
+              "n_families": 5
+            },
+            "max_anchor_drift": 0.0,
+            "mean_abs_gain": 0.615646,
+            "mean_frac_gain_gt002": 0.595472,
+            "mean_inactive_frac": 0.0,
+            "mean_jac_eff_rank": 64.0,
+            "mean_last_aging_mse": 1.002374,
+            "n_failures": 0,
+            "rep_ridge_k32_mse": 0.215761,
+            "s2t_010_conditional_mean": null,
+            "s2t_010_uncensored_rate": 0.0,
+            "strata_counts": {
+              "[0,0.5)": 0,
+              "[0.5,1)": 56,
+              "[1,2)": 64,
+              "[2,inf)": 0
+            },
+            "strata_terminal_mse": {
+              "[0,0.5)": null,
+              "[0.5,1)": 0.361865,
+              "[1,2)": 0.466044,
+              "[2,inf)": null
+            },
+            "terminal_mse_stats": {
+              "family_max": 0.501882,
+              "family_means": [
+                0.37704,
+                0.423529,
+                0.501882,
+                0.370678,
+                0.414008
+              ],
+              "family_min": 0.370678,
+              "family_one_sided_lower": 0.367435,
+              "family_one_sided_upper": 0.467419,
+              "family_t_ci_high": 0.482535,
+              "family_t_ci_low": 0.35232,
+              "mean": 0.417427,
+              "n_episodes": 120,
+              "n_families": 5
+            }
+          }
+        },
+        "gate_r_b_classification": "NO_MEANINGFUL_TERMINAL_DEGRADATION",
+        "lr": 0.03,
+        "max_peak_bytes": 9248,
+        "max_persist_bytes": 1952,
+        "quiet_age_equiv": 120,
+        "total_failures": 0
+      }
+    },
+    "total_failures": 0
+  },
+  "stage_r4": {
+    "relu_adam": {
+      "full_reset_diag": {
+        "d_old_imm_stats": {
+          "family_max": 0.579473,
+          "family_means": [
+            0.506976,
+            0.579473,
+            0.530478,
+            0.521478,
+            0.486269
+          ],
+          "family_min": 0.486269,
+          "family_one_sided_lower": 0.491789,
+          "family_one_sided_upper": 0.55808,
+          "family_t_ci_high": 0.568102,
+          "family_t_ci_low": 0.481767,
+          "mean": 0.524935,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 1.14122,
+          "family_means": [
+            1.14122,
+            1.062424,
+            1.11844,
+            1.099059,
+            1.089446
+          ],
+          "family_min": 1.062424,
+          "family_one_sided_lower": 1.073751,
+          "family_one_sided_upper": 1.130484,
+          "family_t_ci_high": 1.139061,
+          "family_t_ci_low": 1.065174,
+          "mean": 1.102118,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.398212,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.579509,
+          "family_means": [
+            0.403901,
+            0.579509,
+            0.484286,
+            0.429306,
+            0.432093
+          ],
+          "family_min": 0.403901,
+          "family_one_sided_lower": 0.399131,
+          "family_one_sided_upper": 0.532507,
+          "family_t_ci_high": 0.552671,
+          "family_t_ci_low": 0.378967,
+          "mean": 0.465819,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": -0.270768,
+          "family_means": [
+            -0.39163,
+            -0.30654,
+            -0.270768,
+            -0.413394,
+            -0.342322
+          ],
+          "family_min": -0.413394,
+          "family_one_sided_lower": -0.401029,
+          "family_one_sided_upper": -0.288833,
+          "family_t_ci_high": -0.271871,
+          "family_t_ci_low": -0.417991,
+          "mean": -0.344931,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "gate_r_c_qualified_restoration": false,
+      "native": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.847673,
+          "family_means": [
+            0.74959,
+            0.755883,
+            0.847673,
+            0.685665,
+            0.747124
+          ],
+          "family_min": 0.685665,
+          "family_one_sided_lower": 0.701874,
+          "family_one_sided_upper": 0.8125,
+          "family_t_ci_high": 0.829224,
+          "family_t_ci_low": 0.68515,
+          "mean": 0.757187,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.062536,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "opt_reset": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.906999,
+          "family_means": [
+            0.85082,
+            0.82704,
+            0.906999,
+            0.787746,
+            0.826574
+          ],
+          "family_min": 0.787746,
+          "family_one_sided_lower": 0.798048,
+          "family_one_sided_upper": 0.881623,
+          "family_t_ci_high": 0.894258,
+          "family_t_ci_low": 0.785413,
+          "mean": 0.839836,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.028191,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": -0.059326,
+          "family_means": [
+            -0.101229,
+            -0.071157,
+            -0.059326,
+            -0.102081,
+            -0.07945
+          ],
+          "family_min": -0.102081,
+          "family_one_sided_lower": -0.100543,
+          "family_one_sided_upper": -0.064754,
+          "family_t_ci_high": -0.059344,
+          "family_t_ci_low": -0.105954,
+          "mean": -0.082649,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "random_renewal": {
+        "d_old_imm_stats": {
+          "family_max": 0.005271,
+          "family_means": [
+            0.003349,
+            0.005271,
+            0.004848,
+            0.002605,
+            0.001914
+          ],
+          "family_min": 0.001914,
+          "family_one_sided_lower": 0.002229,
+          "family_one_sided_upper": 0.004966,
+          "family_t_ci_high": 0.00538,
+          "family_t_ci_low": 0.001815,
+          "mean": 0.003597,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.826813,
+          "family_means": [
+            0.746536,
+            0.749535,
+            0.826813,
+            0.685445,
+            0.741386
+          ],
+          "family_min": 0.685445,
+          "family_one_sided_lower": 0.701908,
+          "family_one_sided_upper": 0.797978,
+          "family_t_ci_high": 0.812502,
+          "family_t_ci_low": 0.687384,
+          "mean": 0.749943,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.072026,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.007179,
+          "family_means": [
+            0.007016,
+            0.007179,
+            -0.012958,
+            -0.003097,
+            0.000857
+          ],
+          "family_min": -0.012958,
+          "family_one_sided_lower": -0.00816,
+          "family_one_sided_upper": 0.007759,
+          "family_t_ci_high": 0.010165,
+          "family_t_ci_low": -0.010567,
+          "mean": -0.000201,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 42,
+        "vs_native_gain_stats": {
+          "family_max": 0.02086,
+          "family_means": [
+            0.003054,
+            0.006348,
+            0.02086,
+            0.00022,
+            0.005738
+          ],
+          "family_min": 0.00022,
+          "family_one_sided_lower": -0.000373,
+          "family_one_sided_upper": 0.014862,
+          "family_t_ci_high": 0.017165,
+          "family_t_ci_low": -0.002677,
+          "mean": 0.007244,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "selective_renewal": {
+        "d_old_imm_stats": {
+          "family_max": 0.00194,
+          "family_means": [
+            0.000474,
+            0.00194,
+            0.000393,
+            0.001697,
+            0.000699
+          ],
+          "family_min": 0.000393,
+          "family_one_sided_lower": 0.00035,
+          "family_one_sided_upper": 0.001731,
+          "family_t_ci_high": 0.00194,
+          "family_t_ci_low": 0.000141,
+          "mean": 0.001041,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.81341,
+          "family_means": [
+            0.729517,
+            0.745649,
+            0.81341,
+            0.664938,
+            0.73637
+          ],
+          "family_min": 0.664938,
+          "family_one_sided_lower": 0.687623,
+          "family_one_sided_upper": 0.78833,
+          "family_t_ci_high": 0.803555,
+          "family_t_ci_low": 0.672398,
+          "mean": 0.737977,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.077371,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.009658,
+          "family_means": [
+            -0.000881,
+            0.009658,
+            -0.005488,
+            0.004239,
+            -0.003383
+          ],
+          "family_min": -0.005488,
+          "family_one_sided_lower": -0.005012,
+          "family_one_sided_upper": 0.00667,
+          "family_t_ci_high": 0.008436,
+          "family_t_ci_low": -0.006779,
+          "mean": 0.000829,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 1,
+        "vs_native_gain_stats": {
+          "family_max": 0.034263,
+          "family_means": [
+            0.020073,
+            0.010235,
+            0.034263,
+            0.020727,
+            0.010754
+          ],
+          "family_min": 0.010235,
+          "family_one_sided_lower": 0.009897,
+          "family_one_sided_upper": 0.028524,
+          "family_t_ci_high": 0.03134,
+          "family_t_ci_low": 0.007081,
+          "mean": 0.01921,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "selective_vs_random_gain_stats": {
+        "family_max": 0.020507,
+        "family_means": [
+          0.017019,
+          0.003886,
+          0.013403,
+          0.020507,
+          0.005016
+        ],
+        "family_min": 0.003886,
+        "family_one_sided_lower": 0.004991,
+        "family_one_sided_upper": 0.018942,
+        "family_t_ci_high": 0.021051,
+        "family_t_ci_low": 0.002882,
+        "mean": 0.011966,
+        "n_episodes": 120,
+        "n_families": 5
+      },
+      "sham": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.847673,
+          "family_means": [
+            0.74959,
+            0.755883,
+            0.847673,
+            0.685665,
+            0.747124
+          ],
+          "family_min": 0.685665,
+          "family_one_sided_lower": 0.701874,
+          "family_one_sided_upper": 0.8125,
+          "family_t_ci_high": 0.829224,
+          "family_t_ci_low": 0.68515,
+          "mean": 0.757187,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.062536,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      }
+    },
+    "relu_sgd": {
+      "full_reset_diag": {
+        "d_old_imm_stats": {
+          "family_max": 0.641731,
+          "family_means": [
+            0.641731,
+            0.578564,
+            0.571504,
+            0.496581,
+            0.463184
+          ],
+          "family_min": 0.463184,
+          "family_one_sided_lower": 0.482758,
+          "family_one_sided_upper": 0.617868,
+          "family_t_ci_high": 0.638294,
+          "family_t_ci_low": 0.462332,
+          "mean": 0.550313,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.751915,
+          "family_means": [
+            0.54088,
+            0.629563,
+            0.751915,
+            0.587301,
+            0.609535
+          ],
+          "family_min": 0.54088,
+          "family_one_sided_lower": 0.548681,
+          "family_one_sided_upper": 0.698997,
+          "family_t_ci_high": 0.721722,
+          "family_t_ci_low": 0.525955,
+          "mean": 0.623839,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.494583,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.603788,
+          "family_means": [
+            0.598402,
+            0.603788,
+            0.591267,
+            0.421039,
+            0.577557
+          ],
+          "family_min": 0.421039,
+          "family_one_sided_lower": 0.484599,
+          "family_one_sided_upper": 0.632222,
+          "family_t_ci_high": 0.65454,
+          "family_t_ci_low": 0.462281,
+          "mean": 0.55841,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.022619,
+          "family_means": [
+            0.022619,
+            -0.002484,
+            -0.049194,
+            -0.031137,
+            -0.034347
+          ],
+          "family_min": -0.049194,
+          "family_one_sided_lower": -0.04629,
+          "family_one_sided_upper": 0.008473,
+          "family_t_ci_high": 0.016752,
+          "family_t_ci_low": -0.054569,
+          "mean": -0.018908,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "gate_r_c_qualified_restoration": false,
+      "native": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.702721,
+          "family_means": [
+            0.563499,
+            0.627078,
+            0.702721,
+            0.556164,
+            0.575188
+          ],
+          "family_min": 0.556164,
+          "family_one_sided_lower": 0.546483,
+          "family_one_sided_upper": 0.663377,
+          "family_t_ci_high": 0.68105,
+          "family_t_ci_low": 0.528811,
+          "mean": 0.60493,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.24435,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "opt_reset": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.702721,
+          "family_means": [
+            0.563499,
+            0.627078,
+            0.702721,
+            0.556164,
+            0.575188
+          ],
+          "family_min": 0.556164,
+          "family_one_sided_lower": 0.546483,
+          "family_one_sided_upper": 0.663377,
+          "family_t_ci_high": 0.68105,
+          "family_t_ci_low": 0.528811,
+          "mean": 0.60493,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.24435,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "random_renewal": {
+        "d_old_imm_stats": {
+          "family_max": 0.002625,
+          "family_means": [
+            0.002301,
+            0.002625,
+            0.001083,
+            0.001387,
+            0.002149
+          ],
+          "family_min": 0.001083,
+          "family_one_sided_lower": 0.001292,
+          "family_one_sided_upper": 0.002527,
+          "family_t_ci_high": 0.002713,
+          "family_t_ci_low": 0.001105,
+          "mean": 0.001909,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.706431,
+          "family_means": [
+            0.569435,
+            0.615674,
+            0.706431,
+            0.568376,
+            0.571147
+          ],
+          "family_min": 0.568376,
+          "family_one_sided_lower": 0.549514,
+          "family_one_sided_upper": 0.662911,
+          "family_t_ci_high": 0.680055,
+          "family_t_ci_low": 0.53237,
+          "mean": 0.606212,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.245925,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.006864,
+          "family_means": [
+            -0.005444,
+            -0.001636,
+            -0.008523,
+            0.006864,
+            -0.003259
+          ],
+          "family_min": -0.008523,
+          "family_one_sided_lower": -0.007916,
+          "family_one_sided_upper": 0.003117,
+          "family_t_ci_high": 0.004785,
+          "family_t_ci_low": -0.009584,
+          "mean": -0.0024,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 24,
+        "vs_native_gain_stats": {
+          "family_max": 0.011404,
+          "family_means": [
+            -0.005936,
+            0.011404,
+            -0.003709,
+            -0.012212,
+            0.004042
+          ],
+          "family_min": -0.012212,
+          "family_one_sided_lower": -0.010024,
+          "family_one_sided_upper": 0.007459,
+          "family_t_ci_high": 0.010103,
+          "family_t_ci_low": -0.012667,
+          "mean": -0.001282,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "selective_renewal": {
+        "d_old_imm_stats": {
+          "family_max": 0.000831,
+          "family_means": [
+            6.4e-05,
+            0.00048,
+            0.000783,
+            0.000419,
+            0.000831
+          ],
+          "family_min": 6.4e-05,
+          "family_one_sided_lower": 0.000219,
+          "family_one_sided_upper": 0.000812,
+          "family_t_ci_high": 0.000901,
+          "family_t_ci_low": 0.00013,
+          "mean": 0.000515,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.700138,
+          "family_means": [
+            0.576393,
+            0.602652,
+            0.700138,
+            0.572085,
+            0.597787
+          ],
+          "family_min": 0.572085,
+          "family_one_sided_lower": 0.560054,
+          "family_one_sided_upper": 0.659568,
+          "family_t_ci_high": 0.674612,
+          "family_t_ci_low": 0.54501,
+          "mean": 0.609811,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.240335,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.005244,
+          "family_means": [
+            -3.9e-05,
+            0.005244,
+            -0.006856,
+            0.004596,
+            -0.00367
+          ],
+          "family_min": -0.006856,
+          "family_one_sided_lower": -0.005122,
+          "family_one_sided_upper": 0.004832,
+          "family_t_ci_high": 0.006337,
+          "family_t_ci_low": -0.006626,
+          "mean": -0.000145,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.024426,
+          "family_means": [
+            -0.012894,
+            0.024426,
+            0.002583,
+            -0.015921,
+            -0.022598
+          ],
+          "family_min": -0.022598,
+          "family_one_sided_lower": -0.02281,
+          "family_one_sided_upper": 0.013048,
+          "family_t_ci_high": 0.01847,
+          "family_t_ci_low": -0.028231,
+          "mean": -0.004881,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "selective_vs_random_gain_stats": {
+        "family_max": 0.013022,
+        "family_means": [
+          -0.006958,
+          0.013022,
+          0.006293,
+          -0.00371,
+          -0.02664
+        ],
+        "family_min": -0.02664,
+        "family_one_sided_lower": -0.018028,
+        "family_one_sided_upper": 0.010831,
+        "family_t_ci_high": 0.015194,
+        "family_t_ci_low": -0.022391,
+        "mean": -0.003598,
+        "n_episodes": 120,
+        "n_families": 5
+      },
+      "sham": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.702721,
+          "family_means": [
+            0.563499,
+            0.627078,
+            0.702721,
+            0.556164,
+            0.575188
+          ],
+          "family_min": 0.556164,
+          "family_one_sided_lower": 0.546483,
+          "family_one_sided_upper": 0.663377,
+          "family_t_ci_high": 0.68105,
+          "family_t_ci_low": 0.528811,
+          "mean": 0.60493,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.24435,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      }
+    },
+    "tanh_adam": {
+      "full_reset_diag": {
+        "d_old_imm_stats": {
+          "family_max": 0.47834,
+          "family_means": [
+            0.388216,
+            0.397523,
+            0.354258,
+            0.368686,
+            0.47834
+          ],
+          "family_min": 0.354258,
+          "family_one_sided_lower": 0.351381,
+          "family_one_sided_upper": 0.443428,
+          "family_t_ci_high": 0.457344,
+          "family_t_ci_low": 0.337465,
+          "mean": 0.397405,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.996394,
+          "family_means": [
+            0.88695,
+            0.996394,
+            0.903143,
+            0.882669,
+            0.936726
+          ],
+          "family_min": 0.882669,
+          "family_one_sided_lower": 0.876258,
+          "family_one_sided_upper": 0.966094,
+          "family_t_ci_high": 0.979676,
+          "family_t_ci_low": 0.862677,
+          "mean": 0.921176,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.32281,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.43648,
+          "family_means": [
+            0.214532,
+            0.374741,
+            0.347085,
+            0.43648,
+            0.377542
+          ],
+          "family_min": 0.214532,
+          "family_one_sided_lower": 0.271444,
+          "family_one_sided_upper": 0.428708,
+          "family_t_ci_high": 0.452484,
+          "family_t_ci_low": 0.247668,
+          "mean": 0.350076,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": -0.205464,
+          "family_means": [
+            -0.285811,
+            -0.411184,
+            -0.205464,
+            -0.33215,
+            -0.340348
+          ],
+          "family_min": -0.411184,
+          "family_one_sided_lower": -0.387346,
+          "family_one_sided_upper": -0.242637,
+          "family_t_ci_high": -0.22076,
+          "family_t_ci_low": -0.409223,
+          "mean": -0.314991,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "gate_r_c_qualified_restoration": false,
+      "native": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.697679,
+          "family_means": [
+            0.601139,
+            0.585209,
+            0.697679,
+            0.550519,
+            0.596379
+          ],
+          "family_min": 0.550519,
+          "family_one_sided_lower": 0.553897,
+          "family_one_sided_upper": 0.658473,
+          "family_t_ci_high": 0.674283,
+          "family_t_ci_low": 0.538087,
+          "mean": 0.606185,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.113571,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "opt_reset": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.761003,
+          "family_means": [
+            0.719582,
+            0.681892,
+            0.761003,
+            0.660373,
+            0.690054
+          ],
+          "family_min": 0.660373,
+          "family_one_sided_lower": 0.665446,
+          "family_one_sided_upper": 0.739716,
+          "family_t_ci_high": 0.750944,
+          "family_t_ci_low": 0.654217,
+          "mean": 0.702581,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.06096,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": -0.063324,
+          "family_means": [
+            -0.118443,
+            -0.096683,
+            -0.063324,
+            -0.109854,
+            -0.093675
+          ],
+          "family_min": -0.118443,
+          "family_one_sided_lower": -0.116442,
+          "family_one_sided_upper": -0.07635,
+          "family_t_ci_high": -0.070288,
+          "family_t_ci_low": -0.122504,
+          "mean": -0.096396,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "random_renewal": {
+        "d_old_imm_stats": {
+          "family_max": 0.004889,
+          "family_means": [
+            0.001848,
+            0.004202,
+            0.0008,
+            0.004889,
+            0.002091
+          ],
+          "family_min": 0.0008,
+          "family_one_sided_lower": 0.001133,
+          "family_one_sided_upper": 0.004399,
+          "family_t_ci_high": 0.004892,
+          "family_t_ci_low": 0.000639,
+          "mean": 0.002766,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.695617,
+          "family_means": [
+            0.595025,
+            0.579818,
+            0.695617,
+            0.538467,
+            0.586573
+          ],
+          "family_min": 0.538467,
+          "family_one_sided_lower": 0.543636,
+          "family_one_sided_upper": 0.654563,
+          "family_t_ci_high": 0.671334,
+          "family_t_ci_low": 0.526866,
+          "mean": 0.5991,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.123593,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": -0.006016,
+          "family_means": [
+            -0.008055,
+            -0.014832,
+            -0.006016,
+            -0.014459,
+            -0.012908
+          ],
+          "family_min": -0.014832,
+          "family_one_sided_lower": -0.015052,
+          "family_one_sided_upper": -0.007456,
+          "family_t_ci_high": -0.006307,
+          "family_t_ci_low": -0.016201,
+          "mean": -0.011254,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 57,
+        "vs_native_gain_stats": {
+          "family_max": 0.012052,
+          "family_means": [
+            0.006114,
+            0.005392,
+            0.002061,
+            0.012052,
+            0.009805
+          ],
+          "family_min": 0.002061,
+          "family_one_sided_lower": 0.003358,
+          "family_one_sided_upper": 0.010812,
+          "family_t_ci_high": 0.011939,
+          "family_t_ci_low": 0.002231,
+          "mean": 0.007085,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "selective_renewal": {
+        "d_old_imm_stats": {
+          "family_max": 0.000201,
+          "family_means": [
+            8.6e-05,
+            5.5e-05,
+            8.9e-05,
+            0.000201,
+            0.000112
+          ],
+          "family_min": 5.5e-05,
+          "family_one_sided_lower": 5.6e-05,
+          "family_one_sided_upper": 0.000162,
+          "family_t_ci_high": 0.000178,
+          "family_t_ci_low": 4e-05,
+          "mean": 0.000109,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.675194,
+          "family_means": [
+            0.564195,
+            0.561911,
+            0.675194,
+            0.535569,
+            0.563415
+          ],
+          "family_min": 0.535569,
+          "family_one_sided_lower": 0.528082,
+          "family_one_sided_upper": 0.632032,
+          "family_t_ci_high": 0.647748,
+          "family_t_ci_low": 0.512366,
+          "mean": 0.580057,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.133712,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.002972,
+          "family_means": [
+            -0.002726,
+            0.002972,
+            -7.6e-05,
+            -0.000747,
+            0.001867
+          ],
+          "family_min": -0.002726,
+          "family_one_sided_lower": -0.001873,
+          "family_one_sided_upper": 0.002389,
+          "family_t_ci_high": 0.003033,
+          "family_t_ci_low": -0.002517,
+          "mean": 0.000258,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 5,
+        "vs_native_gain_stats": {
+          "family_max": 0.036943,
+          "family_means": [
+            0.036943,
+            0.023299,
+            0.022485,
+            0.01495,
+            0.032963
+          ],
+          "family_min": 0.01495,
+          "family_one_sided_lower": 0.017736,
+          "family_one_sided_upper": 0.03452,
+          "family_t_ci_high": 0.037058,
+          "family_t_ci_low": 0.015198,
+          "mean": 0.026128,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "selective_vs_random_gain_stats": {
+        "family_max": 0.030829,
+        "family_means": [
+          0.030829,
+          0.017907,
+          0.020423,
+          0.002897,
+          0.023158
+        ],
+        "family_min": 0.002897,
+        "family_one_sided_lower": 0.009277,
+        "family_one_sided_upper": 0.028809,
+        "family_t_ci_high": 0.031762,
+        "family_t_ci_low": 0.006324,
+        "mean": 0.019043,
+        "n_episodes": 120,
+        "n_families": 5
+      },
+      "sham": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.697679,
+          "family_means": [
+            0.601139,
+            0.585209,
+            0.697679,
+            0.550519,
+            0.596379
+          ],
+          "family_min": 0.550519,
+          "family_one_sided_lower": 0.553897,
+          "family_one_sided_upper": 0.658473,
+          "family_t_ci_high": 0.674283,
+          "family_t_ci_low": 0.538087,
+          "mean": 0.606185,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.113571,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      }
+    },
+    "tanh_sgd": {
+      "full_reset_diag": {
+        "d_old_imm_stats": {
+          "family_max": 0.481547,
+          "family_means": [
+            0.405803,
+            0.372634,
+            0.442596,
+            0.481547,
+            0.47483
+          ],
+          "family_min": 0.372634,
+          "family_one_sided_lower": 0.3914,
+          "family_one_sided_upper": 0.479564,
+          "family_t_ci_high": 0.492894,
+          "family_t_ci_low": 0.37807,
+          "mean": 0.435482,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.54085,
+          "family_means": [
+            0.382493,
+            0.362697,
+            0.54085,
+            0.383723,
+            0.530008
+          ],
+          "family_min": 0.362697,
+          "family_one_sided_lower": 0.3564,
+          "family_one_sided_upper": 0.523508,
+          "family_t_ci_high": 0.548772,
+          "family_t_ci_low": 0.331137,
+          "mean": 0.439954,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.495454,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.434111,
+          "family_means": [
+            0.284723,
+            0.335394,
+            0.409005,
+            0.434111,
+            0.345919
+          ],
+          "family_min": 0.284723,
+          "family_one_sided_lower": 0.304731,
+          "family_one_sided_upper": 0.418929,
+          "family_t_ci_high": 0.436194,
+          "family_t_ci_low": 0.287466,
+          "mean": 0.36183,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.060832,
+          "family_means": [
+            -0.005453,
+            0.060832,
+            -0.038968,
+            -0.013044,
+            -0.116
+          ],
+          "family_min": -0.116,
+          "family_one_sided_lower": -0.083457,
+          "family_one_sided_upper": 0.038404,
+          "family_t_ci_high": 0.056827,
+          "family_t_ci_low": -0.101881,
+          "mean": -0.022527,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "gate_r_c_qualified_restoration": false,
+      "native": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.501882,
+          "family_means": [
+            0.37704,
+            0.423529,
+            0.501882,
+            0.370678,
+            0.414008
+          ],
+          "family_min": 0.370678,
+          "family_one_sided_lower": 0.367435,
+          "family_one_sided_upper": 0.467419,
+          "family_t_ci_high": 0.482535,
+          "family_t_ci_low": 0.35232,
+          "mean": 0.417427,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.349111,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "opt_reset": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.501882,
+          "family_means": [
+            0.37704,
+            0.423529,
+            0.501882,
+            0.370678,
+            0.414008
+          ],
+          "family_min": 0.370678,
+          "family_one_sided_lower": 0.367435,
+          "family_one_sided_upper": 0.467419,
+          "family_t_ci_high": 0.482535,
+          "family_t_ci_low": 0.35232,
+          "mean": 0.417427,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.349111,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "random_renewal": {
+        "d_old_imm_stats": {
+          "family_max": 0.003891,
+          "family_means": [
+            0.003442,
+            0.001884,
+            0.002816,
+            0.003891,
+            0.003039
+          ],
+          "family_min": 0.001884,
+          "family_one_sided_lower": 0.002296,
+          "family_one_sided_upper": 0.003732,
+          "family_t_ci_high": 0.00395,
+          "family_t_ci_low": 0.002079,
+          "mean": 0.003014,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.51141,
+          "family_means": [
+            0.368022,
+            0.445806,
+            0.51141,
+            0.372875,
+            0.423272
+          ],
+          "family_min": 0.368022,
+          "family_one_sided_lower": 0.368149,
+          "family_one_sided_upper": 0.480405,
+          "family_t_ci_high": 0.497376,
+          "family_t_ci_low": 0.351178,
+          "mean": 0.424277,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.348855,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.003936,
+          "family_means": [
+            -0.003432,
+            -0.01062,
+            0.003169,
+            0.003936,
+            -0.003361
+          ],
+          "family_min": -0.01062,
+          "family_one_sided_lower": -0.007705,
+          "family_one_sided_upper": 0.003582,
+          "family_t_ci_high": 0.005288,
+          "family_t_ci_low": -0.009411,
+          "mean": -0.002062,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 42,
+        "vs_native_gain_stats": {
+          "family_max": 0.009018,
+          "family_means": [
+            0.009018,
+            -0.022277,
+            -0.009528,
+            -0.002196,
+            -0.009264
+          ],
+          "family_min": -0.022277,
+          "family_one_sided_lower": -0.017766,
+          "family_one_sided_upper": 0.004067,
+          "family_t_ci_high": 0.007368,
+          "family_t_ci_low": -0.021067,
+          "mean": -0.00685,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "selective_renewal": {
+        "d_old_imm_stats": {
+          "family_max": 9.1e-05,
+          "family_means": [
+            5.6e-05,
+            5.6e-05,
+            9e-05,
+            8.4e-05,
+            9.1e-05
+          ],
+          "family_min": 5.6e-05,
+          "family_one_sided_lower": 5.8e-05,
+          "family_one_sided_upper": 9.2e-05,
+          "family_t_ci_high": 9.7e-05,
+          "family_t_ci_low": 5.3e-05,
+          "mean": 7.5e-05,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.498893,
+          "family_means": [
+            0.372353,
+            0.430343,
+            0.498893,
+            0.371256,
+            0.424743
+          ],
+          "family_min": 0.371256,
+          "family_one_sided_lower": 0.369525,
+          "family_one_sided_upper": 0.46951,
+          "family_t_ci_high": 0.484627,
+          "family_t_ci_low": 0.354408,
+          "mean": 0.419518,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.347662,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.001024,
+          "family_means": [
+            0.001024,
+            -0.000366,
+            -0.002011,
+            0.000911,
+            0.000303
+          ],
+          "family_min": -0.002011,
+          "family_one_sided_lower": -0.001209,
+          "family_one_sided_upper": 0.001154,
+          "family_t_ci_high": 0.001511,
+          "family_t_ci_low": -0.001566,
+          "mean": -2.8e-05,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 2,
+        "vs_native_gain_stats": {
+          "family_max": 0.004686,
+          "family_means": [
+            0.004686,
+            -0.006814,
+            0.002989,
+            -0.000578,
+            -0.010735
+          ],
+          "family_min": -0.010735,
+          "family_one_sided_lower": -0.008325,
+          "family_one_sided_upper": 0.004144,
+          "family_t_ci_high": 0.00603,
+          "family_t_ci_low": -0.01021,
+          "mean": -0.00209,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      },
+      "selective_vs_random_gain_stats": {
+        "family_max": 0.015463,
+        "family_means": [
+          -0.004331,
+          0.015463,
+          0.012518,
+          0.001619,
+          -0.001471
+        ],
+        "family_min": -0.004331,
+        "family_one_sided_lower": -0.00358,
+        "family_one_sided_upper": 0.013099,
+        "family_t_ci_high": 0.015621,
+        "family_t_ci_low": -0.006102,
+        "mean": 0.004759,
+        "n_episodes": 120,
+        "n_families": 5
+      },
+      "sham": {
+        "d_old_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "fresh_k32_stats": {
+          "family_max": 0.501882,
+          "family_means": [
+            0.37704,
+            0.423529,
+            0.501882,
+            0.370678,
+            0.414008
+          ],
+          "family_min": 0.370678,
+          "family_one_sided_lower": 0.367435,
+          "family_one_sided_upper": 0.467419,
+          "family_t_ci_high": 0.482535,
+          "family_t_ci_low": 0.35232,
+          "mean": 0.417427,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "max_anchor_drift": 0.0,
+        "mean_d_old_post_acq": 0.349111,
+        "n_failures": 0,
+        "old_loss_diff_imm_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "rollbacks": 0,
+        "vs_native_gain_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        }
+      }
+    }
+  },
+  "stage_r5": {
+    "branches": {
+      "frozen_trunk_comparator": {
+        "A_deg_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "A_initial_acquire_rate": 0.0167,
+        "age500_A_post_mean": 0.233867,
+        "age500_A_pre_mean": 0.233867,
+        "conditional_joint_success_given_A": 0.0,
+        "d_old_A_stats": {
+          "family_max": 0.0,
+          "family_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "family_min": 0.0,
+          "family_one_sided_lower": 0.0,
+          "family_one_sided_upper": 0.0,
+          "family_t_ci_high": 0.0,
+          "family_t_ci_low": 0.0,
+          "mean": 0.0,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "init_A_mse_mean": 0.233867,
+        "max_anchor_drift": 0.0,
+        "novel_k32_stats": {
+          "family_max": 0.908397,
+          "family_means": [
+            0.872988,
+            0.8517,
+            0.908397,
+            0.900581,
+            0.877321
+          ],
+          "family_min": 0.8517,
+          "family_one_sided_lower": 0.860546,
+          "family_one_sided_upper": 0.903849,
+          "family_t_ci_high": 0.910396,
+          "family_t_ci_low": 0.853999,
+          "mean": 0.882198,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "peak_bytes": 14280,
+        "per_family_joint_success": {
+          "F1": 0.0,
+          "F2": 0.0,
+          "F3": 0.0,
+          "F4": 0.0,
+          "F5": 0.0
+        },
+        "persist_bytes": 6984,
+        "unconditional_joint_success": 0.0
+      },
+      "shared_trunk_adaptive": {
+        "A_deg_stats": {
+          "family_max": 0.248299,
+          "family_means": [
+            0.155767,
+            0.144581,
+            0.198088,
+            0.248299,
+            0.133209
+          ],
+          "family_min": 0.133209,
+          "family_one_sided_lower": 0.13091,
+          "family_one_sided_upper": 0.221068,
+          "family_t_ci_high": 0.234698,
+          "family_t_ci_low": 0.117279,
+          "mean": 0.175989,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "A_initial_acquire_rate": 0.0167,
+        "age500_A_post_mean": 0.409855,
+        "age500_A_pre_mean": 0.39988,
+        "conditional_joint_success_given_A": 0.0,
+        "d_old_A_stats": {
+          "family_max": 0.221152,
+          "family_means": [
+            0.156666,
+            0.127328,
+            0.158036,
+            0.221152,
+            0.136625
+          ],
+          "family_min": 0.127328,
+          "family_one_sided_lower": 0.125035,
+          "family_one_sided_upper": 0.194888,
+          "family_t_ci_high": 0.205449,
+          "family_t_ci_low": 0.114474,
+          "mean": 0.159961,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "init_A_mse_mean": 0.233867,
+        "max_anchor_drift": 0.0,
+        "novel_k32_stats": {
+          "family_max": 0.820672,
+          "family_means": [
+            0.761941,
+            0.720937,
+            0.820672,
+            0.773265,
+            0.782678
+          ],
+          "family_min": 0.720937,
+          "family_one_sided_lower": 0.737546,
+          "family_one_sided_upper": 0.806251,
+          "family_t_ci_high": 0.816638,
+          "family_t_ci_low": 0.727159,
+          "mean": 0.771898,
+          "n_episodes": 120,
+          "n_families": 5
+        },
+        "peak_bytes": 14280,
+        "per_family_joint_success": {
+          "F1": 0.0,
+          "F2": 0.0,
+          "F3": 0.0,
+          "F4": 0.0,
+          "F5": 0.0
+        },
+        "persist_bytes": 6984,
+        "unconditional_joint_success": 0.0
+      }
+    },
+    "gate_r_d_frozen_target_met": false,
+    "gate_r_d_shared_target_met": false,
+    "lr": 0.003,
+    "renewals": {
+      "shared_random_renewal": {
+        "age500_A_post_mean": 0.412357,
+        "d_old_A_mean": 0.161493,
+        "novel_k32_mean": 0.767353,
+        "rollbacks": 86,
+        "unconditional_joint_success": 0.0
+      },
+      "shared_selective_renewal": {
+        "age500_A_post_mean": 0.411627,
+        "d_old_A_mean": 0.161175,
+        "novel_k32_mean": 0.754933,
+        "rollbacks": 17,
+        "unconditional_joint_success": 0.0
+      }
+    }
+  }
+}
