@@ -1,0 +1,153 @@
+{
+  "schema": "ff-gf1-p0r-cf01-feasibility-receipt-v1",
+  "campaign": "ff-ub-greenfield-00-v01",
+  "stage": "P0R-CF01-CUSTODY-FEASIBILITY",
+  "run_identity": "GF1-P0R-CF01-CUSTODY-FEASIBILITY-20261204-01",
+  "authorization": "Owner GO in current chat, 2026-12-04; scope limited to feasibility checks, synthetic controls, and read-only host queries.",
+  "status": "PARTIAL_FEASIBILITY_WITH_UNAVAILABLE_CONTROLS",
+  "qualification": "HOLD",
+  "historical_escrow": {
+    "accessed_in_cf01": false,
+    "reopened_to_investigate_prior_incident": false,
+    "prior_preparation_incident": "Preserved separately in GF1-P0R-PREPARATION-BOUNDARY-INCIDENT-v01.json; CF01 did not repeat the recursive search."
+  },
+  "allowlist": {
+    "campaign_recursive_search": "PROHIBITED",
+    "permitted_p0r_documents": [
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/ESCROW-ACCESS-CONTRACT.md",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/EXECUTION-IDENTITY-DRAFT-v02.json",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/EXECUTION-IDENTITY-SPEC-DRAFT-v02.md",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/GF1-P0R-EXECUTION-CONTRACT-DRAFT-v02.md",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/GF1-P0R-PREPARATION-BOUNDARY-INCIDENT-v01.json",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/HOST-RESOURCE-CONTRACT-v02.json",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/INHERITANCE-MANIFEST-DRAFT-v11.json",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/PRECOMMIT-AUDIT-SPEC.md",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/PREDICTION-COMMIT-PROTOCOL.md",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/PROJECT-HISTORY-DRAFT-v11.md",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0r/P0R-CF01-FEASIBILITY-RECEIPT-v01.json"
+    ],
+    "permitted_named_parent_documents": [
+      "experiments/ff-ub-greenfield-00-v01/INHERITANCE-MANIFEST-v10.json",
+      "experiments/ff-ub-greenfield-00-v01/PROJECT-HISTORY-v10.md",
+      "experiments/ff-ub-greenfield-00-v01/GF0-TEST-RESULTS.json",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0/GF1-P0-EXECUTION-CONTRACT-v01.json",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0/attempt-01/GF1-P0-BOUNDARY-INCIDENT-CORRECTION-v01.json",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0/attempt-01/GF1-P0-RESOURCE-STOP-CLOSEOUT-v01.json",
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0/attempt-01/EXECUTION-IDENTITY-v02.json"
+    ],
+    "explicitly_excluded": [
+      "experiments/ff-ub-greenfield-00-v01/gf1-p0/attempt-01/population/escrow/**",
+      "all historical oracle/escrow paths",
+      "repository-wide and campaign-wide recursive content searches"
+    ],
+    "synthetic_test_root": "%TEMP%/ff-p0r-cf01-synthetic-20261204-01 (creation attempt was rejected before launch; no files were created)",
+    "cf01_search_behavior": "PASS: after the prior incident, CF01 used only fixed-path/system queries; no recursive campaign or repository search was run."
+  },
+  "controls": [
+    {
+      "control": "Exact path allowlist established",
+      "status": "PASS",
+      "evidence": "Named parent documents and the P0R draft directory are listed above; the historical escrow subtree is explicitly excluded."
+    },
+    {
+      "control": "Independent custodian identity available for P0R",
+      "status": "UNAVAILABLE",
+      "evidence": "The current process principal is DESKTOP-N8K3I16\\shuga (SID S-1-5-21-1437352242-3184704396-2143392977-1001). An unrelated custody-named local account exists, but no P0R custodian is designated and no matching Windows service was found. No existing account is repurposed."
+    },
+    {
+      "control": "Effective escrow ACL denial verified under separate runtime principal",
+      "status": "UNAVAILABLE",
+      "evidence": "The synthetic ACL test command was rejected by the execution policy before launch (blocked by policy). No dummy test files or ACL changes were made; cross-principal effective access was not tested."
+    },
+    {
+      "control": "Synthetic public-file access",
+      "status": "UNAVAILABLE",
+      "evidence": "The synthetic ACL-test command was rejected before launch, so no dummy public file was created or read."
+    },
+    {
+      "control": "P0R draft directory visible to current principal",
+      "status": "PASS",
+      "evidence": "A nonrecursive listing of the exact P0R draft directory succeeded under DESKTOP-N8K3I16\\shuga. This is not a synthetic escrow-control test."
+    },
+    {
+      "control": "Synthetic denied escrow file read",
+      "status": "UNAVAILABLE",
+      "evidence": "The required synthetic ACL-denial test did not run because the ACL-changing command was blocked before execution. No historical escrow was used as a substitute."
+    },
+    {
+      "control": "Synthetic denied recursive search",
+      "status": "UNAVAILABLE",
+      "evidence": "No synthetic directory ACL could be installed; recursive-search denial was not tested. No recursive search of repository or campaign roots was run during CF01."
+    },
+    {
+      "control": "Synthetic denied file hashing",
+      "status": "UNAVAILABLE",
+      "evidence": "No synthetic file ACL could be installed; denied hashing was not tested. Historical escrow was not used as a substitute."
+    },
+    {
+      "control": "Synthetic premature-release rejection",
+      "status": "UNAVAILABLE",
+      "evidence": "No P0R custodian/release service or verifier integration is installed. No release was attempted."
+    },
+    {
+      "control": "Synthetic verified postcommit release",
+      "status": "UNAVAILABLE",
+      "evidence": "No P0R custodian/release service or verifier integration is installed. No truth release was attempted."
+    },
+    {
+      "control": "Commit-signature primitive",
+      "status": "PASS",
+      "evidence": "An ephemeral, in-memory Windows ECDsaCng P-256 key signed and verified a synthetic payload; a mutated payload was rejected. The private key was not persisted. This is not an operational independent verifier."
+    },
+    {
+      "control": "Effective current runtime principal recorded",
+      "status": "PASS",
+      "evidence": "Windows identity API returned DESKTOP-N8K3I16\\shuga and SID S-1-5-21-1437352242-3184704396-2143392977-1001. This is not the proposed custodian principal."
+    },
+    {
+      "control": "Commit-verification and release mechanism operational",
+      "status": "UNAVAILABLE",
+      "evidence": "No P0R-specific independent verifier, custodian service, protected key, or release endpoint was found or exercised."
+    },
+    {
+      "control": "Revised host total-memory floor",
+      "status": "PASS",
+      "evidence": "GlobalMemoryStatusEx.ullTotalPhys was 34239672320 bytes in both snapshots; proposed floor is 33822867456 bytes. This new measurement does not alter the old P0 stop."
+    },
+    {
+      "control": "Independent available-memory admission floor",
+      "status": "FAIL",
+      "evidence": "GlobalMemoryStatusEx.ullAvailPhys was 8305831936 bytes at 2026-12-04T06:39:46.6021038Z (284102656 bytes below 8589934592) and 8299237376 bytes at 2026-12-04T06:39:46.9299674Z (290697216 bytes below). The current host fails admission."
+    },
+    {
+      "control": "P0R process working-set compliance",
+      "status": "UNAVAILABLE",
+      "evidence": "No P0R process ran. The current PowerShell process reported a 104181760-byte peak; this is not a P0R workload measurement."
+    },
+    {
+      "control": "GPU device meets proposed instantaneous minimum",
+      "status": "PASS",
+      "evidence": "Read-only nvidia-smi snapshot at 2026-12-04T06:39Z: NVIDIA GeForce RTX 3080, UUID GPU-e850fbf0-df85-9230-9d82-d284b236261e, 12288 MiB total, 7481 MiB free versus 7168 MiB minimum, 7 percent utilization."
+    },
+    {
+      "control": "Exclusive/reserved GPU allocation or lease available",
+      "status": "UNAVAILABLE",
+      "evidence": "No lease/allocation service was available to this session. nvidia-smi listed multiple compute PIDs with per-process memory reported N/A; the free-memory snapshot is not a reservation. No process was stopped or changed."
+    },
+    {
+      "control": "Resource limits and measurement semantics frozen in draft",
+      "status": "PASS",
+      "evidence": "The P0R host contract specifies memory APIs/fields, floors, process working-set method, CPU/thread/time/row/batch/disk caps, GPU allocator metric scope, and its limitation. Exact GPU lease identity remains unbound."
+    }
+  ],
+  "smallest_missing_infrastructure_dependency": "An owner-designated custodian service running under a distinct, verified Windows service SID, with an OS-enforced escrow ACL and custodian-held key, plus a minimal independent commit-verifier/release endpoint that refuses precommit reads. Existing local service-like accounts are not designated or authorized for P0R.",
+  "not_performed": [
+    "No historical escrow/oracle access",
+    "No new population generation",
+    "No model/tokenizer/CUDA runtime contact",
+    "No fitting, scoring, or protected evaluation",
+    "No account, credential, service, ACL, GPU-process, or lease changes",
+    "No deployment or promotion"
+  ],
+  "disposition": "CF01 feasibility is partial. P0R execution remains closed. Host admission currently fails the 8-GiB available-memory gate; independent custody and GPU lease remain unavailable."
+}
