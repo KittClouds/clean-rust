@@ -1,0 +1,133 @@
+{
+ "schema": "genesis_v4_scale_o_dfg_1.synthetic_fixtures/v1",
+ "file": "tests/dfg_gate_fixtures.rs",
+ "status": "SYNTHETIC_FIXTURES_VERIFIED",
+ "tests": [
+  {
+   "name": "additive_retained_kind_and_mixed_group_semantics",
+   "result": "ok"
+  },
+  {
+   "name": "all_mixed_query_still_short_circuits",
+   "result": "ok"
+  },
+  {
+   "name": "allrare_group_without_retained_winner_does_not_accept",
+   "result": "ok"
+  },
+  {
+   "name": "channel_specific_frequency_lookup",
+   "result": "ok"
+  },
+  {
+   "name": "defect_mixed_as_allrare_is_detected",
+   "result": "ok"
+  },
+  {
+   "name": "equal_impact_first_seen_winner_is_retained",
+   "result": "ok"
+  },
+  {
+   "name": "exact_threshold_equality_is_inclusive",
+   "result": "ok"
+  },
+  {
+   "name": "classification_classes",
+   "result": "ok"
+  },
+  {
+   "name": "common_to_rare_replacement_passes",
+   "result": "ok"
+  },
+  {
+   "name": "defect_strict_inequality_is_detected_at_equality",
+   "result": "ok"
+  },
+  {
+   "name": "neighbours_of_the_computed_ratio",
+   "result": "ok"
+  },
+  {
+   "name": "float32_rounding_boundary_near_two_pow_24",
+   "result": "ok"
+  },
+  {
+   "name": "literal_first_suppression_leaves_literal_final",
+   "result": "ok"
+  },
+  {
+   "name": "multiple_replacements_keep_the_last_write",
+   "result": "ok"
+  },
+  {
+   "name": "no_winner_and_empty_expansion_sets",
+   "result": "ok"
+  },
+  {
+   "name": "rare_to_common_replacement_uses_only_the_final_winner",
+   "result": "ok"
+  },
+  {
+   "name": "nonfinite_thresholds_take_the_historical_fallback",
+   "result": "ok"
+  },
+  {
+   "name": "single_expansion_groups_are_all_or_none",
+   "result": "ok"
+  },
+  {
+   "name": "zero_and_one_thresholds",
+   "result": "ok"
+  },
+  {
+   "name": "claim_e_randomized_bare_gate_matches_historical",
+   "result": "ok"
+  },
+  {
+   "name": "claim_c_randomized_classified_gate_matches_historical",
+   "result": "ok"
+  }
+ ],
+ "coverage": {
+  "group_classification": [
+   "classification_classes",
+   "single_expansion_groups_are_all_or_none",
+   "allrare_group_without_retained_winner_does_not_accept",
+   "no_winner_and_empty_expansion_sets"
+  ],
+  "winner_transitions": [
+   "rare_to_common_replacement_uses_only_the_final_winner",
+   "common_to_rare_replacement_passes",
+   "multiple_replacements_keep_the_last_write",
+   "equal_impact_first_seen_winner_is_retained",
+   "literal_first_suppression_leaves_literal_final",
+   "additive_retained_kind_and_mixed_group_semantics",
+   "channel_specific_frequency_lookup"
+  ],
+  "numerical_boundaries": [
+   "exact_threshold_equality_is_inclusive",
+   "neighbours_of_the_computed_ratio",
+   "zero_and_one_thresholds",
+   "float32_rounding_boundary_near_two_pow_24",
+   "nonfinite_thresholds_take_the_historical_fallback"
+  ],
+  "randomized_equivalence": [
+   "claim_e_randomized_bare_gate_matches_historical (20,000 slot sets, 6 thresholds each)",
+   "claim_c_randomized_classified_gate_matches_historical (20,000 query states)"
+  ],
+  "all_mixed_and_early_exit": [
+   "all_mixed_query_still_short_circuits"
+  ],
+  "defect_detection": [
+   "defect_strict_inequality_is_detected_at_equality",
+   "defect_mixed_as_allrare_is_detected"
+  ],
+  "not_constructed_at_engine_level": [
+   "hand-built corpora forcing specific engine write transitions (covered at population level by the shadow gate)",
+   "engine-level non-finite threshold route (unreachable in validated configurations; covered by the pure guard)",
+   "engine-level query-width alternation fixture (covered by population shadow with per-query reuse)"
+  ]
+ },
+ "passed": 21,
+ "failed": 0
+}

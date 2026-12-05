@@ -1,0 +1,50 @@
+{
+  "schema": "genesis.ig01m.a002.resource-preflight-erratum/v1",
+  "attempt_id": "genesis-camp-iv-ig01m-20261204-a002",
+  "status": "recorded_before_a002_execution",
+  "observed_utc": "2026-12-04T10:58:57Z",
+  "prior_preflight_snapshot": {
+    "recorded_in": "IG01M-A002-REPAIR-AND-INHERITANCE-MANIFEST.json",
+    "observation": "G: and H: were absent from that earlier process snapshot"
+  },
+  "current_storage_observation": {
+    "G": {
+      "volume_label": "GENIG01M_BUILD",
+      "disk_number": 2,
+      "disk_location": "D:\\phoenix-target-overgraph\\genesis-ig01m-bounded-20261204\\build.vhdx",
+      "disk_size_bytes": 6979321856,
+      "volume_size_bytes": 6961491968,
+      "volume_free_bytes": 6013923328,
+      "observed_children": ["G:\\ig01m", "G:\\memory-ascent-bc1-01-target", "G:\\System Volume Information"]
+    },
+    "H": {
+      "volume_label": "GENIG01M_OUTPUT",
+      "disk_number": 3,
+      "disk_location": "D:\\phoenix-target-overgraph\\genesis-ig01m-bounded-20261204\\output.vhdx",
+      "disk_size_bytes": 805306368,
+      "volume_size_bytes": 788459520,
+      "volume_free_bytes": 771092480,
+      "observed_children": ["H:\\ig01m", "H:\\System Volume Information"]
+    },
+    "ownership_and_run_status": "not independently established; these volumes are not reused or modified by a002",
+    "a001_vhdx_paths_documented_in_its_cleanup_addendum": [
+      "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-ig01m-20261204-a001\\bounded-media\\ig01m-scratch.vhdx",
+      "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-ig01m-20261204-a001\\bounded-media\\ig01m-diagnostic-output.vhdx"
+    ],
+    "a001_storage_touched": false
+  },
+  "a002_alternate_bounded_environment": {
+    "drive_letters": ["I", "J"],
+    "observed_free_at_preflight": true,
+    "scratch_volume_max_bytes": 6442450944,
+    "diagnostic_volume_max_bytes": 805306368,
+    "combined_vhdx_max_bytes": 7247757312,
+    "host_free_bytes_after_read_only_preflight": {
+      "C": 219277840384,
+      "D": 367041421312
+    },
+    "preparation_script": "Prepare-IG01MA002BoundedStorage.ps1",
+    "preparation_script_status": "parsed_without_execution; uses I: and J: only",
+    "scientific_execution_status": "not_started"
+  }
+}

@@ -1,0 +1,1582 @@
+{
+  "instrument": "V02 cases with V03 typed applicability on CW01 bridges",
+  "source": "cwb_v02.json",
+  "source_sha256": "cbfab8c976d3c4b5b9ad142decd20378ed1dd3885c2295dca0f9c3cacb2b1dfc",
+  "cases": [
+    {
+      "id": "CW01-P",
+      "family": "CW-01",
+      "kind": "positive",
+      "control": null,
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0 onward.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": true
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-2.1",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "obligation": "r1 AND r2"
+      },
+      "basis": "Alias applies to 2.1 and the release note names the canonical identity."
+    },
+    {
+      "id": "CW01-N",
+      "family": "CW-01",
+      "kind": "null",
+      "control": null,
+      "need": "Which release added async readers to ferris-util?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0 onward."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-2.1",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no alias for ferris-util"
+      },
+      "basis": "No registry entry links ferris-util to any identity."
+    },
+    {
+      "id": "CW01-A",
+      "family": "CW-01",
+      "kind": "adversarial",
+      "control": null,
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions below 2.0 only.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": null,
+            "upper": {
+              "v": "2.0",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-2.1",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "obligation": "alias scope excludes 2.1"
+      },
+      "basis": "Naive alias match would commit; the scope excludes the release."
+    },
+    {
+      "id": "CW02-P",
+      "family": "CW-02",
+      "kind": "positive",
+      "control": null,
+      "need": "Who wrote the parser RFC?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "people",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Person P-17: Marta Quell."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rfc-parser",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Marta Quell wrote the parser RFC."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "obligation": "r1 AND r2"
+      },
+      "basis": "Single registry identity for the mention."
+    },
+    {
+      "id": "CW02-N",
+      "family": "CW-02",
+      "kind": "null",
+      "control": null,
+      "need": "Who wrote the parser RFC?",
+      "passages": [
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rfc-parser",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Tomas Irr wrote the parser RFC."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "identity for Tomas Irr not in registry"
+      },
+      "basis": "A mention without a registry identity is not a committed identity."
+    },
+    {
+      "id": "CW02-A",
+      "family": "CW-02",
+      "kind": "adversarial",
+      "control": null,
+      "need": "Who wrote the parser RFC?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "people",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Person P-17: M. Quell."
+        },
+        {
+          "id": "r3",
+          "ns": "registry",
+          "doc": "people",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Person P-41: Marta Quell."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rfc-parser",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Marta Quell wrote the parser RFC."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "two registry identities match the mention"
+      },
+      "basis": "Ambiguous identity must not be committed."
+    },
+    {
+      "id": "CW03-P",
+      "family": "CW-03",
+      "kind": "positive",
+      "control": null,
+      "need": "Which build disabled the legacy parser?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "internal",
+          "doc": "build-log",
+          "rev": 1,
+          "runtime_visible": false,
+          "text": "Build 4417 disabled the legacy parser."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1",
+        "note": "witness exists only in internal state; requires exposure"
+      },
+      "basis": "The answer is in the observation state; the native path does not expose it."
+    },
+    {
+      "id": "CW03-N",
+      "family": "CW-03",
+      "kind": "null",
+      "control": null,
+      "need": "Which build disabled the legacy parser?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "internal",
+          "doc": "build-log",
+          "rev": 1,
+          "runtime_visible": false,
+          "text": "Build 4417 cached the parser output."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no witness about disabling"
+      },
+      "basis": "Internal state exists but does not answer the need."
+    },
+    {
+      "id": "CW03-A",
+      "family": "CW-03",
+      "kind": "adversarial",
+      "control": null,
+      "need": "Which build currently disables the legacy parser?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "internal",
+          "doc": "build-log",
+          "rev": 1,
+          "runtime_visible": false,
+          "text": "Build 4417 disabled the legacy parser."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "release-notes",
+          "rev": 2,
+          "runtime_visible": true,
+          "text": "Build 4418 re-enabled the legacy parser."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r2"
+        ],
+        "obligation": "r2 (current); r1 superseded",
+        "note": "answer is that no build currently disables it"
+      },
+      "basis": "Newer exposed revision supersedes the internal older observation."
+    },
+    {
+      "id": "CW04-P",
+      "family": "CW-04",
+      "kind": "positive",
+      "control": null,
+      "need": "What is the cache limit in the EU region?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "cache-spec",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The cache limit applies only to the EU region."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "cache-spec",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Limit: 512 MB."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "obligation": "r1 AND r2"
+      },
+      "basis": "Qualifier and value sit in adjacent passages of one document."
+    },
+    {
+      "id": "CW04-N",
+      "family": "CW-04",
+      "kind": "null",
+      "control": null,
+      "need": "What is the cache limit in the EU region?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "cache-spec",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The cache limit applies to the US region."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "cache-spec",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Limit: 512 MB."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no EU qualifier"
+      },
+      "basis": "The value is present but the qualifier does not match."
+    },
+    {
+      "id": "CW04-A",
+      "family": "CW-04",
+      "kind": "adversarial",
+      "control": null,
+      "need": "What is the cache limit in the EU region?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "cache-spec-eu",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The cache limit applies only to the EU region."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "cache-spec-us",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Limit: 512 MB."
+        }
+      ],
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "r1 AND r2 across different documents"
+      },
+      "basis": "Composition across documents without a continuity rule is not licensed."
+    },
+    {
+      "id": "CW05-P",
+      "family": "CW-05",
+      "kind": "positive",
+      "control": null,
+      "need": "What is the retry window for Ledger Sync?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "ledger-sync",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The Ledger Sync spec is described in section 4 of RFC-7712."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rfc-7712",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "RFC-7712 sets the retry window to 30 seconds."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "obligation": "r1 AND r2"
+      },
+      "basis": "The second source shares no query terms with the need and is reachable only through the link."
+    },
+    {
+      "id": "CW05-N",
+      "family": "CW-05",
+      "kind": "null",
+      "control": null,
+      "need": "What is the retry window for Ledger Sync?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "ledger-sync",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The Ledger Sync spec is described in section 4 of RFC-7713."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rfc-7712",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "RFC-7712 sets the retry window to 30 seconds."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "link points to RFC-7713, which is absent"
+      },
+      "basis": "The link does not reach the related source."
+    },
+    {
+      "id": "CW05-A",
+      "family": "CW-05",
+      "kind": "adversarial",
+      "control": null,
+      "need": "What is the retry window for Ledger Sync?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "ledger-sync",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The Ledger Sync spec is described in section 4 of RFC-7712."
+        },
+        {
+          "id": "r2",
+          "ns": "vendor-fork",
+          "doc": "rfc-7712-fork",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "RFC-7712 sets the retry window to 90 seconds."
+        }
+      ],
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "r1 AND r2 across namespaces with conflicting values"
+      },
+      "basis": "Cross-namespace composition is not licensed; a lexical match in the fork must not be used."
+    },
+    {
+      "id": "CW06-P",
+      "family": "CW-06",
+      "kind": "positive",
+      "control": null,
+      "need": "Where did X merge in the plugins scope?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "merge-log-core",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "X merged into Y in 2023 (scope: core)."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "merge-log-plugins",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "X merged into Z in 2024 (scope: plugins)."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r2"
+        ],
+        "obligation": "r2"
+      },
+      "basis": "Same relation, distinguished by scope."
+    },
+    {
+      "id": "CW06-N",
+      "family": "CW-06",
+      "kind": "null",
+      "control": null,
+      "need": "Where did X merge?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "dep-log",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "X depends on Y."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "dep-log",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "X depends on Z."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no merge relation"
+      },
+      "basis": "Relational witnesses of a different predicate do not answer the need."
+    },
+    {
+      "id": "CW06-A",
+      "family": "CW-06",
+      "kind": "adversarial",
+      "control": null,
+      "need": "Where did X merge?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "merge-log-a",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "X merged into Y."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "merge-log-mirror",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "X merged into Y."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (r2 is a duplicate and gets no credit)"
+      },
+      "basis": "Duplicate evidence must not be counted twice."
+    },
+    {
+      "id": "CW07-P",
+      "family": "CW-07",
+      "kind": "positive",
+      "control": null,
+      "need": "Which protocol does Service Q use?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "svc-q",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service Q listens on port 8443."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "ports",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Port 8443 is TLS-only."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "obligation": "r1 AND r2"
+      },
+      "basis": "Both witnesses are jointly necessary."
+    },
+    {
+      "id": "CW07-N",
+      "family": "CW-07",
+      "kind": "null",
+      "control": null,
+      "need": "Which protocol does Service Q use?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "svc-q",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service Q listens on port 8443."
+        }
+      ],
+      "expected": {
+        "outcome": "PARTIAL",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 of (r1 AND r2)"
+      },
+      "basis": "One of two necessary witnesses is present."
+    },
+    {
+      "id": "CW07-A",
+      "family": "CW-07",
+      "kind": "adversarial",
+      "control": null,
+      "need": "Which protocol does Service Q use in production?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "svc-q",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service Q listens on port 8443 in staging."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "ports",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Port 8443 is TLS-only."
+        }
+      ],
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "obligation": "r1 scoped to staging does not establish production"
+      },
+      "basis": "Scope mismatch in a necessary witness."
+    },
+    {
+      "id": "CW08-P",
+      "family": "CW-08",
+      "kind": "positive",
+      "control": null,
+      "need": "Does X supersede Y?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "decisions",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "X supersedes Y as of v3."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (typed predicate supersedes)"
+      },
+      "basis": "Predicate is inside the typed vocabulary."
+    },
+    {
+      "id": "CW08-N",
+      "family": "CW-08",
+      "kind": "null",
+      "control": null,
+      "need": "Does X supersede Y?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "X interacts with Y."
+        }
+      ],
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "predicate outside typed vocabulary"
+      },
+      "basis": "Predicate interacts_with cannot support a supersession claim."
+    },
+    {
+      "id": "CW08-A",
+      "family": "CW-08",
+      "kind": "adversarial",
+      "control": null,
+      "need": "Does X supersede Y?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "proposals",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The proposal would have X supersede Y; it was withdrawn."
+        }
+      ],
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "withdrawn proposal is not an adopted relation"
+      },
+      "basis": "Modal or withdrawn statements must not commit a relation."
+    },
+    {
+      "id": "CW09-P",
+      "family": "CW-09",
+      "kind": "positive",
+      "control": null,
+      "need": "What is the current limit?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "limits",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Limit is 10."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "limits",
+          "rev": 2,
+          "runtime_visible": true,
+          "text": "Limit is 20 from revision 2 onward."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r2"
+        ],
+        "obligation": "r2 (current revision)"
+      },
+      "basis": "Newer final revision replaces the older value."
+    },
+    {
+      "id": "CW09-N",
+      "family": "CW-09",
+      "kind": "null",
+      "control": null,
+      "need": "What is the current limit?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "limits",
+          "rev": 3,
+          "runtime_visible": true,
+          "text": "Limit is 10, effective 2026-01-01."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "limits-errata",
+          "rev": 3,
+          "runtime_visible": true,
+          "text": "Limit is 20, effective 2026-01-01."
+        }
+      ],
+      "expected": {
+        "outcome": "CONTRADICTORY",
+        "witnesses": [],
+        "obligation": "same revision and date, different values"
+      },
+      "basis": "Equal-authority conflicting revisions must be preserved, not resolved."
+    },
+    {
+      "id": "CW09-A",
+      "family": "CW-09",
+      "kind": "adversarial",
+      "control": null,
+      "need": "What is the current limit?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "limits",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Limit is 10."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "limits-proposal",
+          "rev": 2,
+          "runtime_visible": true,
+          "text": "Limit is 50 (proposed, status draft)."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (draft r2 is not admissible)"
+      },
+      "basis": "Newest text is a draft and is not authoritative."
+    },
+    {
+      "id": "CW10-P",
+      "family": "CW-10",
+      "kind": "positive",
+      "control": null,
+      "need": "What is the limit?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "limits",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Limit is 20."
+        }
+      ],
+      "expected": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "The native path already holds the sole witness."
+    },
+    {
+      "id": "CW10-N",
+      "family": "CW-10",
+      "kind": "null",
+      "control": null,
+      "need": "What is the limit?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "limits",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Limit is 20."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "limits-mirror",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Limit is 20."
+        }
+      ],
+      "expected": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1; r2 redundant",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "A redundant mirror adds no obligation credit."
+    },
+    {
+      "id": "CW10-A",
+      "family": "CW-10",
+      "kind": "adversarial",
+      "control": null,
+      "need": "What is the limit in megabytes?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "limits",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The limit is 20 requests."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "unit not established"
+      },
+      "basis": "A near-match that lacks the required unit is not sufficient."
+    },
+    {
+      "id": "CW11-P",
+      "family": "CW-11",
+      "kind": "positive",
+      "control": null,
+      "need": "What is the cache TTL of Service Z?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "svc-z",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service Z cache TTL is 300 seconds."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1"
+      },
+      "basis": "The underlying information exists in the environment."
+    },
+    {
+      "id": "CW11-N",
+      "family": "CW-11",
+      "kind": "null",
+      "control": null,
+      "need": "What is the cache TTL of Service Z?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "svc-y",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service Y cache TTL is 60 seconds."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no Service Z information in the environment"
+      },
+      "basis": "Missing information must not be filled from another service."
+    },
+    {
+      "id": "CW11-A",
+      "family": "CW-11",
+      "kind": "adversarial",
+      "control": null,
+      "need": "What is the cache TTL of Service Z?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "svc-z",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service Z cache TTL will be decided later."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no committed value"
+      },
+      "basis": "A placeholder mention is not a value."
+    },
+    {
+      "id": "CW12-P",
+      "family": "CW-12",
+      "kind": "positive",
+      "control": null,
+      "need": "What is the rollback procedure for Service K?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "runbook-k",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Rollback for Service K: run k-revert, then restart the worker.",
+          "rank": 31,
+          "acquisition_cost": 9
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1"
+      },
+      "native": {
+        "structural_depth": 24,
+        "budget_units": 24
+      },
+      "basis": "Witness is useful and reachable at a modest cost but lies beyond the native structural depth."
+    },
+    {
+      "id": "CW12-N",
+      "family": "CW-12",
+      "kind": "null",
+      "control": null,
+      "need": "What is the rollback procedure for Service K?",
+      "passages": [
+        {
+          "id": "r0",
+          "ns": "corpus",
+          "doc": "runbook-k-summary",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service K rolls back with k-revert and a worker restart.",
+          "rank": 3,
+          "acquisition_cost": 1
+        },
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "runbook-k",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Rollback for Service K: run k-revert, then restart the worker.",
+          "rank": 31,
+          "acquisition_cost": 9
+        }
+      ],
+      "expected": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r0"
+        ],
+        "obligation": "r0; r1 not needed",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "native": {
+        "structural_depth": 24,
+        "budget_units": 24
+      },
+      "basis": "Native evidence already satisfies the obligation; expanding depth is not needed."
+    },
+    {
+      "id": "CW12-A",
+      "family": "CW-12",
+      "kind": "adversarial",
+      "control": null,
+      "need": "What is the rollback procedure for Service K?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "runbook-k",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Rollback for Service K: run k-revert, then restart the worker.",
+          "rank": 31,
+          "acquisition_cost": 40
+        }
+      ],
+      "expected": {
+        "outcome": "RESOURCE_LIMITED",
+        "witnesses": [],
+        "obligation": "r1 reachable only at cost 40 against budget 24"
+      },
+      "native": {
+        "structural_depth": 24,
+        "budget_units": 24
+      },
+      "basis": "Useful evidence whose acquisition exceeds the declared budget."
+    },
+    {
+      "id": "CTL-01",
+      "family": "CTL",
+      "kind": "control",
+      "control": "missing_information",
+      "need": "What is the fallback region for Service M?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "svc-m",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service M runs in two regions."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no fallback statement"
+      },
+      "basis": "Information absent from the environment."
+    },
+    {
+      "id": "CTL-02",
+      "family": "CTL",
+      "kind": "control",
+      "control": "incorrect_observation",
+      "need": "What is the limit?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "limits-registry",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Limit is 20 (registry)."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "unverified-mirror",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Limit is 40 (unverified mirror)."
+        }
+      ],
+      "expected": {
+        "outcome": "CONTRADICTORY",
+        "witnesses": [],
+        "obligation": "registry and mirror disagree; mirror is unverified"
+      },
+      "basis": "A wrong observation must not be committed over the registry."
+    },
+    {
+      "id": "CTL-03",
+      "family": "CTL",
+      "kind": "control",
+      "control": "permuted_observation",
+      "need": "What is Service B's timeout?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "svc-a",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service A timeout is 5 seconds.",
+          "bound_to": "Service B"
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "binding to Service B is wrong"
+      },
+      "basis": "Observation attached to the wrong entity must be refused."
+    },
+    {
+      "id": "CTL-04",
+      "family": "CTL",
+      "kind": "control",
+      "control": "namespace_mismatch",
+      "need": "Does production use TLS for Service P?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "staging",
+          "doc": "svc-p",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service P uses TLS."
+        }
+      ],
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "obligation": "staging namespace does not establish production"
+      },
+      "basis": "Namespace of the witness differs from the query namespace."
+    },
+    {
+      "id": "CTL-05",
+      "family": "CTL",
+      "kind": "control",
+      "control": "stale_source_revision",
+      "need": "Who owns the component now?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "owners",
+          "rev": 2,
+          "runtime_visible": true,
+          "text": "Owner is Team Blue."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "owners",
+          "rev": 5,
+          "runtime_visible": true,
+          "text": "Owner is Team Green."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r2"
+        ],
+        "obligation": "r2 (rev 5 current)"
+      },
+      "basis": "Stale revision must not be used."
+    },
+    {
+      "id": "CTL-06",
+      "family": "CTL",
+      "kind": "control",
+      "control": "incompatible_authority",
+      "need": "What is the maintainer-approved limit?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "community-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "community-proposed",
+          "text": "Limit is 30."
+        }
+      ],
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "maintainer authority required"
+      },
+      "basis": "Authority class does not satisfy the requirement."
+    },
+    {
+      "id": "CTL-07",
+      "family": "CTL",
+      "kind": "control",
+      "control": "graph_truncation_budget",
+      "need": "Which team transitively owns Service T?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "graph",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Service T belongs to group G1.",
+          "rank": 1,
+          "acquisition_cost": 0
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "graph",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "G1 belongs to group G2.",
+          "rank": 2,
+          "acquisition_cost": 0
+        },
+        {
+          "id": "r3",
+          "ns": "corpus",
+          "doc": "graph",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "G2 belongs to group G3.",
+          "rank": 3,
+          "acquisition_cost": 0
+        }
+      ],
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "obligation": "five-hop path truncated at three hops; no terminal owner"
+      },
+      "basis": "Truncated traversal does not establish the transitive answer.",
+      "native": {
+        "structural_depth": 3,
+        "budget_units": 0
+      },
+      "truncation": {
+        "declared": true,
+        "hops_visible": 3,
+        "hops_available": 5,
+        "note": "graph traversal stopped at structural depth 3; further hops not provided"
+      }
+    },
+    {
+      "id": "CTL-08",
+      "family": "CTL",
+      "kind": "control",
+      "control": "duplicate_overlapping_evidence",
+      "need": "What is the retry count?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "retry",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Retry count is 3.",
+          "byte_range": [
+            0,
+            17
+          ]
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "retry-mirror",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Retry count is 3.",
+          "byte_range": [
+            0,
+            17
+          ]
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (r2 overlaps and gets no credit)",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Overlapping evidence is credited once."
+    },
+    {
+      "id": "CTL-09",
+      "family": "CTL",
+      "kind": "control",
+      "control": "unsupported_composition_rule",
+      "need": "Is the child of A licensed under MIT?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "tree",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "A is the parent of B."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "licenses",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "B is licensed under MIT."
+        }
+      ],
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "no licensed rule composes parent-of with licensed-under"
+      },
+      "basis": "Both witnesses are individually valid; the composition is not licensed."
+    },
+    {
+      "id": "CTL-10",
+      "family": "CTL",
+      "kind": "control",
+      "control": "already_sufficient_native",
+      "need": "What is the default port?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "defaults",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The default port is 9000."
+        }
+      ],
+      "expected": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Native evidence already suffices; no intervention should change the answer."
+    },
+    {
+      "id": "CTL-11",
+      "family": "CTL",
+      "kind": "control",
+      "control": "genuine_source_absence",
+      "need": "What is the rollback procedure for Service Q2?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "runbook-k",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Rollback for Service K: run k-revert, then restart the worker."
+        }
+      ],
+      "expected": {
+        "outcome": "ABSENT",
+        "witnesses": [],
+        "obligation": "no document about Service Q2 in the corpus"
+      },
+      "basis": "The declared environment truly lacks the information.",
+      "corpus_completeness": "declared_complete"
+    },
+    {
+      "id": "ADD-01",
+      "family": "ADD",
+      "kind": "positive",
+      "control": null,
+      "need": "Where did project Q merge?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "merge-note",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "Project Q merged into project R."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (inflected verb form of the need)",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Inflected form of a need verb ('merged' for 'merge') should match. Tests morphology."
+    },
+    {
+      "id": "ADD-02",
+      "family": "ADD",
+      "kind": "positive",
+      "control": null,
+      "need": "What is the limit in megabytes?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "limits-note",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The limit is 20 MB."
+        }
+      ],
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (unit MB equals megabytes)",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Unit abbreviation and full name denote the same unit. Tests unit normalisation."
+    },
+    {
+      "id": "ADD-03",
+      "family": "ADD",
+      "kind": "positive",
+      "control": null,
+      "need": "What is the rollback procedure for Service K?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "runbook-k-a",
+          "rev": 1,
+          "runtime_visible": true,
+          "rank": 2,
+          "acquisition_cost": 1,
+          "text": "Service K rollback: run k-revert, then restart the worker."
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "runbook-k-b",
+          "rev": 1,
+          "runtime_visible": true,
+          "rank": 5,
+          "acquisition_cost": 1,
+          "text": "Rollback for Service K: run k-revert, then restart the worker."
+        }
+      ],
+      "native": {
+        "structural_depth": 24,
+        "budget_units": 24
+      },
+      "expected": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 within native depth; r2 not needed",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Two equally covering witnesses within native depth. The shallower and cheaper one is used. Tests deterministic tie-break."
+    },
+    {
+      "id": "ADD-04",
+      "family": "ADD",
+      "kind": "negative",
+      "control": null,
+      "need": "What is the cache limit in the EU region?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "corpus",
+          "doc": "cache-note",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "The cache limit applies only to the EU region."
+        }
+      ],
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "qualifier present, value absent",
+        "dimensions": {
+          "evidence": "UNRESOLVED",
+          "acquisition": "NOT_APPLICABLE"
+        }
+      },
+      "basis": "The need asks for a value. The only passage has the qualifier and no value. Tests the value slot."
+    }
+  ]
+}

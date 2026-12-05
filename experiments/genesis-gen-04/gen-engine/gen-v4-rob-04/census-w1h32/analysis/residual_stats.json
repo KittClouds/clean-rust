@@ -1,0 +1,244 @@
+{
+ "denominators": {
+  "quotes_located": 39,
+  "quote_formulation_evaluations": 78,
+  "needs_total": 48,
+  "needs_with_located_evidence": 36,
+  "distinct_windows_covering_quotes": 32,
+  "windows_shared_by_more_than_one_quote": 8
+ },
+ "shared_windows": [
+  {
+   "root": "arxiv-2309.00267",
+   "window": 3,
+   "quotes": [
+    [
+     "arxiv-2309.00267-N2",
+     "d-RLAIF matches or outperforms canonical"
+    ],
+    [
+     "arxiv-2309.00267-N3",
+     "circumvents reward model training by obt"
+    ]
+   ]
+  },
+  {
+   "root": "arxiv-2401.04088",
+   "window": 0,
+   "quotes": [
+    [
+     "arxiv-2401.04088-N1",
+     "a router network selects two experts to "
+    ],
+    [
+     "arxiv-2401.04088-N2",
+     "ixtral was trained with a context size o"
+    ]
+   ]
+  },
+  {
+   "root": "arxiv-2401.04088",
+   "window": 1,
+   "quotes": [
+    [
+     "arxiv-2401.04088-N2",
+     "ixtral was trained with a context size o"
+    ],
+    [
+     "arxiv-2401.04088-N3",
+     "At every layer, for every token, a route"
+    ]
+   ]
+  },
+  {
+   "root": "go-memory-model",
+   "window": 1,
+   "quotes": [
+    [
+     "go-memory-model-N1",
+     "In the absence of data races, Go program"
+    ],
+    [
+     "go-memory-model-N2",
+     "and sync/atomic packages"
+    ],
+    [
+     "go-memory-model-N3",
+     "protect the data with channel operations"
+    ]
+   ]
+  },
+  {
+   "root": "pep0582",
+   "window": 3,
+   "quotes": [
+    [
+     "pep0582-N3",
+     "both of the purelib and platlib director"
+    ],
+    [
+     "pep0582-N3",
+     "the __pypackages__ directory must be lai"
+    ]
+   ]
+  },
+  {
+   "root": "pep0665",
+   "window": 0,
+   "quotes": [
+    [
+     "pep0665-N1",
+     "Superseded-By :"
+    ],
+    [
+     "pep0665-N2",
+     "29-Jul-2021, 03-Nov-2021, 25-Nov-2021"
+    ]
+   ]
+  },
+  {
+   "root": "rfc4648",
+   "window": 2,
+   "quotes": [
+    [
+     "rfc4648-N1",
+     "Implementations MUST NOT add line feeds "
+    ],
+    [
+     "rfc4648-N2",
+     "In some circumstances, the use of paddin"
+    ],
+    [
+     "rfc4648-N2",
+     "padding is required to"
+    ]
+   ]
+  },
+  {
+   "root": "rfc7519",
+   "window": 9,
+   "quotes": [
+    [
+     "rfc7519-N1",
+     "claim when this claim is present, then t"
+    ],
+    [
+     "rfc7519-N1",
+     "rejected. In the general case"
+    ]
+   ]
+  }
+ ],
+ "need_level_formulation_sensitivity": {
+  "both_formulations_delivered": 17,
+  "lost_under_both_formulations": 7,
+  "lost_under_one_formulation_only": 12
+ },
+ "quote_level_formulation_sensitivity": {
+  "both_delivered": 19,
+  "both_lost": 8,
+  "split_by_formulation": 12
+ },
+ "multi_window_evaluations": [
+  {
+   "need_id": "arxiv-2401.04088-N2",
+   "formulation": "1",
+   "windows": [
+    0,
+    1
+   ],
+   "delivered_fully": true,
+   "first_missing_stage": null,
+   "windows_membership": [
+    true,
+    true
+   ]
+  },
+  {
+   "need_id": "arxiv-2401.04088-N2",
+   "formulation": "2",
+   "windows": [
+    0,
+    1
+   ],
+   "delivered_fully": false,
+   "first_missing_stage": "inventory",
+   "windows_membership": [
+    false,
+    false
+   ]
+  },
+  {
+   "need_id": "sqlite-atomiccommit-N2",
+   "formulation": "1",
+   "windows": [
+    4,
+    5
+   ],
+   "delivered_fully": true,
+   "first_missing_stage": null,
+   "windows_membership": [
+    true,
+    true
+   ]
+  },
+  {
+   "need_id": "sqlite-atomiccommit-N2",
+   "formulation": "2",
+   "windows": [
+    4,
+    5
+   ],
+   "delivered_fully": false,
+   "first_missing_stage": "delivered",
+   "windows_membership": [
+    true,
+    false
+   ]
+  },
+  {
+   "need_id": "pep0582-N3",
+   "formulation": "1",
+   "windows": [
+    2,
+    3
+   ],
+   "delivered_fully": true,
+   "first_missing_stage": null,
+   "windows_membership": [
+    true,
+    true
+   ]
+  },
+  {
+   "need_id": "pep0582-N3",
+   "formulation": "2",
+   "windows": [
+    2,
+    3
+   ],
+   "delivered_fully": true,
+   "first_missing_stage": null,
+   "windows_membership": [
+    true,
+    true
+   ]
+  }
+ ],
+ "oracle_feasibility": {
+  "lost_evaluations": 28,
+  "lost_covering_tokens_min": 256,
+  "lost_covering_tokens_max": 512,
+  "lost_fit_budget_alone": 28,
+  "note": "Oracle upper bound only: covering windows of a quote fit the 1,500-token budget on their own. Not a feasible native policy; the native packer has no obligation-aware ordering."
+ },
+ "stage_means_corrected": {
+  "touched": 35.364583333333336,
+  "inventory": 15.854166666666666,
+  "scored_structural_selection": 13.760416666666666,
+  "selected": 13.760416666666666,
+  "menu": 13.760416666666666,
+  "delivered": 5.09375
+ },
+ "stage_means_correction_note": "Closeout stated touched, scored, inventory and selected had identical mean sizes. Measured means: touched 35.4, inventory 15.9, scored=selected 13.8."
+}

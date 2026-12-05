@@ -1,0 +1,16 @@
+[package]
+name = "gen04-h1-stat-qualification-v01"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[workspace]
+
+[dependencies]
+statrs = "=0.18.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

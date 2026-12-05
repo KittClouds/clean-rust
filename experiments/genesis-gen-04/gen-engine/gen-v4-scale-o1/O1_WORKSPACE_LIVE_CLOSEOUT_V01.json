@@ -1,0 +1,71 @@
+{
+ "schema": "genesis_o1.workspace_live_closeout/v1",
+ "measurement": "net live requested heap bytes (counting allocator, this binary only) at engine build, workspace creation, and after warm-up over every query of the SCALE population; QueryWorkspace inline size via size_of",
+ "reference": "O-SEL-1 source built unmodified (sibling copy, same harness); O1 reference build (features off) reproduces it exactly",
+ "fixed_descriptor_cost": {
+  "desc_kind_bytes": 2560,
+  "desc_qual_bytes": 1280,
+  "total_bytes": 3840,
+  "location": "inline in DenseScratch (QueryWorkspace inline size), compact builds only; measured inline delta 3864 B = 3840 descriptors + 24 B flags"
+ },
+ "per_winner_slot": {
+  "historical_bytes": 12,
+  "compact_bytes": 1
+ },
+ "rows": [
+  {
+   "population": "mixed_10000",
+   "docs": 10000,
+   "oselref_workspace_heap_bytes": 5572792,
+   "o1_ref_workspace_heap_bytes": 5572792,
+   "o1_compact_workspace_heap_bytes": 2052792,
+   "heap_saving_bytes": 3520000,
+   "heap_saving_predicted_bytes": 3520000,
+   "heap_saving_exact": true,
+   "oselref_after_warmup_bytes": 37367411,
+   "o1_compact_after_warmup_bytes": 33847411,
+   "warmup_saving_bytes": 3520000,
+   "engine_live_bytes": 31678843,
+   "oselref_equals_o1_ref_all_fields": true,
+   "queryworkspace_inline_bytes_oselref": 6664,
+   "queryworkspace_inline_bytes_compact": 10528,
+   "fixed_descriptor_bytes": 3840
+  },
+  {
+   "population": "ubiquitous_10000",
+   "docs": 10000,
+   "oselref_workspace_heap_bytes": 5572792,
+   "o1_ref_workspace_heap_bytes": 5572792,
+   "o1_compact_workspace_heap_bytes": 2052792,
+   "heap_saving_bytes": 3520000,
+   "heap_saving_predicted_bytes": 3520000,
+   "heap_saving_exact": true,
+   "oselref_after_warmup_bytes": 26434642,
+   "o1_compact_after_warmup_bytes": 22914642,
+   "warmup_saving_bytes": 3520000,
+   "engine_live_bytes": 20697450,
+   "oselref_equals_o1_ref_all_fields": true,
+   "queryworkspace_inline_bytes_oselref": 6664,
+   "queryworkspace_inline_bytes_compact": 10528,
+   "fixed_descriptor_bytes": 3840
+  },
+  {
+   "population": "mixed_100000",
+   "docs": 100000,
+   "oselref_workspace_heap_bytes": 55522792,
+   "o1_ref_workspace_heap_bytes": 55522792,
+   "o1_compact_workspace_heap_bytes": 20322792,
+   "heap_saving_bytes": 35200000,
+   "heap_saving_predicted_bytes": 35200000,
+   "heap_saving_exact": true,
+   "oselref_after_warmup_bytes": 306302452,
+   "o1_compact_after_warmup_bytes": 271102452,
+   "warmup_saving_bytes": 35200000,
+   "engine_live_bytes": 249740044,
+   "oselref_equals_o1_ref_all_fields": true,
+   "queryworkspace_inline_bytes_oselref": 6664,
+   "queryworkspace_inline_bytes_compact": 10528,
+   "fixed_descriptor_bytes": 3840
+  }
+ ]
+}

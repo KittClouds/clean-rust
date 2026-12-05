@@ -1,0 +1,280 @@
+diff -ru gen-engine-scale-s1c/Cargo.toml gen-engine-scale-o-sel-1/Cargo.toml
+--- gen-engine-scale-s1c/Cargo.toml	2026-12-01 14:54:57.706250100 -0500
++++ gen-engine-scale-o-sel-1/Cargo.toml	2026-12-01 18:49:47.057241800 -0500
+@@ -61,6 +61,14 @@
+ name = "s1c_timing"
+ path = "src/bin/s1c_timing.rs"
+ 
++[[bin]]
++name = "osel_timing"
++path = "src/bin/osel_timing.rs"
++
++[[bin]]
++name = "osel_alloc"
++path = "src/bin/osel_alloc.rs"
++
+ [features]
+ # S1b features (retained; S1b-derived marks and counters).
+ s1_timers = []
+@@ -70,3 +78,6 @@
+ # S1c: C2 work-counter build = S1b counters plus eligibility and traversal decomposition counters.
+ # No wall-clock timers in this build.
+ s1c_counters = ["s1_counters"]
++# O-SEL-1 diagnostic counters (selection comparisons, prefix lengths, lazy-inventory calls).
++# Absent from principal timing builds.
++osel_counters = []
+Only in gen-engine-scale-o-sel-1/src/bin: osel_alloc.rs
+Only in gen-engine-scale-o-sel-1/src/bin: osel_timing.rs
+diff -ru gen-engine-scale-s1c/src/direct_runtime.rs gen-engine-scale-o-sel-1/src/direct_runtime.rs
+--- gen-engine-scale-s1c/src/direct_runtime.rs	2026-12-01 14:58:11.447858200 -0500
++++ gen-engine-scale-o-sel-1/src/direct_runtime.rs	2026-12-01 18:49:47.055726000 -0500
+@@ -15,6 +15,7 @@
+     extract_compound_canonical_aliases, morph_canonical_stem, OrderScope, TemporalMode,
+     VariantConfig,
+ };
++use crate::osel;
+ use crate::entropy_math::{
+     beta, finalize_pci, historical_entropy_term, EntropyArm, EntropyDiagnosticSummary,
+     PostingAccumulator,
+@@ -303,6 +304,20 @@
+     }
+ }
+ 
++/// O-SEL-1 diagnostic counters (feature `osel_counters` only; absent from principal timing builds).
++#[cfg(feature = "osel_counters")]
++#[derive(Debug, Default)]
++pub struct OselCounters {
++    /// Complete eligible inventory size E of the last V3 query.
++    pub eligible_len: u64,
++    /// Admitted prefix length P = min(E, K_A) of the last V3 query.
++    pub admitted_len: u64,
++    /// Comparator invocations in the selection and prefix sort of the last query.
++    pub comparisons: u64,
++    /// Calls to the lazy full-inventory accessor (must stay zero on the retrieval path).
++    pub lazy_inventory_calls: std::sync::atomic::AtomicU64,
++}
++
+ pub struct DenseScratch {
+     /// S1b stage timers (compile-time feature `s1_timers` only; absent from the C0 build).
+     #[cfg(feature = "s1_timers")]
+@@ -354,7 +369,11 @@
+     acq_counters: AcqCounters,
+     // GEN-V3-MATH resident buffers (allocated once; unused by frozen and GEN-ACQ profiles)
+     v3_diag: V3DiagnosticSummary,
+-    v3_inventory: Vec<u32>,
++    /// O-SEL-1: complete eligible tuples of the last V3 query (permuted; the admitted prefix is
++    /// ordered). Source for the lazily materialized full inventory; never read by retrieval.
++    elig_cands: Vec<(f32, u32, f32)>,
++    #[cfg(feature = "osel_counters")]
++    pub osel: OselCounters,
+     doc_prerank: Vec<u16>,
+     v3_wg: [f32; MAX_GROUPS],
+     v3_group_count: usize,
+@@ -461,7 +480,9 @@
+             cov_visible: vec![0.0; n_docs],
+             acq_counters: AcqCounters::default(),
+             v3_diag: V3DiagnosticSummary::default(),
+-            v3_inventory: Vec::with_capacity(n_docs),
++            elig_cands: Vec::with_capacity(n_docs),
++            #[cfg(feature = "osel_counters")]
++            osel: OselCounters::default(),
+             doc_prerank: vec![0; n_docs],
+             v3_wg: [0.0; MAX_GROUPS],
+             v3_group_count: 0,
+@@ -3087,6 +3108,7 @@
+         #[cfg(feature = "s1c_timers")]
+         scratch.s1c_mark(0);
+         scratch.pool_cands.clear();
++        scratch.elig_cands.clear();
+         let (mut e1, mut e2) = (0_u32, 0_u32);
+         for ti in 0..scratch.touched.len() {
+             let doc = scratch.touched[ti];
+@@ -3164,40 +3186,14 @@
+             } else {
+                 e2 += 1;
+             }
+-            scratch.pool_cands.push((score, doc, cov));
++            scratch.elig_cands.push((score, doc, cov));
+         }
+         #[cfg(feature = "s1c_timers")]
+         scratch.s1c_mark(1);
+-        match v3.admission {
+-            V3Admission::Tiered => {
+-                let tiers = &scratch.doc_tier;
+-                scratch.pool_cands.sort_unstable_by(|a, b| {
+-                    tiers[a.1 as usize]
+-                        .cmp(&tiers[b.1 as usize])
+-                        .then_with(|| b.0.total_cmp(&a.0))
+-                        .then_with(|| a.1.cmp(&b.1))
+-                });
+-            }
+-            V3Admission::Continuous { .. } => scratch
+-                .pool_cands
+-                .sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1))),
+-        }
+-        #[cfg(feature = "s1c_timers")]
+-        scratch.s1c_mark(2);
+-        scratch.v3_inventory.clear();
+-        for (i, &(_, doc, _)) in scratch.pool_cands.iter().enumerate() {
+-            scratch.v3_inventory.push(doc);
+-            scratch.doc_prerank[doc as usize] = i.min(u16::MAX as usize) as u16;
+-        }
+-        #[cfg(feature = "s1c_counters")]
+-        {
+-            // Full-inventory recording: one u32 document id and one u16 pre-rank per eligible
+-            // candidate (logical bytes of the written records).
+-            scratch.s1c.elig_inventory_records += scratch.pool_cands.len() as u64;
+-            scratch.s1c.elig_inventory_bytes_logical += scratch.pool_cands.len() as u64 * (4 + 2);
+-        }
+-        #[cfg(feature = "s1c_timers")]
+-        scratch.s1c_mark(3);
++        // O-SEL-1: exact acquisition selection. `elig_cands` keeps every eligible tuple. Only the
++        // admitted prefix P = min(E, K_A) is ordered, under the historical total order, and copied
++        // into `pool_cands`. The unadmitted suffix is never ordered on the retrieval path; the full
++        // inventory is materialized only by `v3_inventory_into` (see `osel.rs`).
+         let legacy_limit = if self.cfg.exhaustive_pool {
+             self.external_ids.len()
+         } else if raw_token_count == 1 {
+@@ -3206,10 +3202,58 @@
+             top_k.saturating_mul(16).max(64).min(256).max(top_k)
+         };
+         let k_a = explicit_pool_limit.unwrap_or(legacy_limit);
+-        let eligible = scratch.pool_cands.len();
++        let eligible = scratch.elig_cands.len();
+         scratch.pre_cap_candidates = eligible;
+-        scratch.pool_cands.truncate(k_a);
+-        let admitted = scratch.pool_cands.len();
++        #[cfg(not(feature = "osel_counters"))]
++        let admitted = {
++            let tiers = &scratch.doc_tier;
++            match v3.admission {
++                V3Admission::Tiered => {
++                    osel::select_exact_prefix(&mut scratch.elig_cands, k_a, |a, b| {
++                        osel::tiered_cmp(tiers, a, b)
++                    })
++                }
++                V3Admission::Continuous { .. } => {
++                    osel::select_exact_prefix(&mut scratch.elig_cands, k_a, osel::continuous_cmp)
++                }
++            }
++        };
++        #[cfg(feature = "osel_counters")]
++        let admitted = {
++            let tiers = &scratch.doc_tier;
++            let mut n_cmp: u64 = 0;
++            let p = match v3.admission {
++                V3Admission::Tiered => {
++                    osel::select_exact_prefix(&mut scratch.elig_cands, k_a, |a, b| {
++                        n_cmp += 1;
++                        osel::tiered_cmp(tiers, a, b)
++                    })
++                }
++                V3Admission::Continuous { .. } => {
++                    osel::select_exact_prefix(&mut scratch.elig_cands, k_a, |a, b| {
++                        n_cmp += 1;
++                        osel::continuous_cmp(a, b)
++                    })
++                }
++            };
++            scratch.osel.comparisons += n_cmp;
++            scratch.osel.eligible_len = eligible as u64;
++            scratch.osel.admitted_len = p as u64;
++            p
++        };
++        #[cfg(feature = "s1c_timers")]
++        scratch.s1c_mark(2);
++        // Pre-ranks for the admitted prefix only. The prefix is sorted under a total order, so an
++        // index in the prefix equals the index in the full historical order.
++        for (i, &(_, doc, _)) in scratch.elig_cands[..admitted].iter().enumerate() {
++            scratch.doc_prerank[doc as usize] = i.min(u16::MAX as usize) as u16;
++        }
++        #[cfg(feature = "s1c_timers")]
++        scratch.s1c_mark(3);
++        scratch.pool_cands.clear();
++        scratch
++            .pool_cands
++            .extend_from_slice(&scratch.elig_cands[..admitted]);
+         scratch.pool_cands.truncate(v3.structural_depth);
+         let scored = scratch.pool_cands.len();
+         #[cfg(feature = "s1c_timers")]
+@@ -4196,17 +4240,29 @@
+         }
+     }
+ 
+-    /// Ranked common eligible inventory of the last V3 query (external IDs, pre-truncation).
++    /// Ranked common eligible inventory of the last V3 query (external IDs, complete, pre-truncation).
++    ///
++    /// O-SEL-1: materialized on request only. Retrieval keeps the complete eligible tuples and orders
++    /// only the admitted prefix. This accessor sorts a copy of the complete tuples under the arm's
++    /// historical comparator. The comparator is a strict total order (document identities are
++    /// unique), so the output equals the historical full sort. The scratch is not mutated.
+     pub fn v3_inventory_into(&self, scratch: &DenseScratch, out: &mut Vec<u64>) {
+         out.clear();
+-        if self.v3.is_some() {
+-            out.extend(
+-                scratch
+-                    .v3_inventory
+-                    .iter()
+-                    .map(|&d| self.external_ids[d as usize]),
+-            );
++        let Some(v3) = self.v3.as_ref() else {
++            return;
++        };
++        #[cfg(feature = "osel_counters")]
++        scratch
++            .osel
++            .lazy_inventory_calls
++            .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++        let mut all: Vec<(f32, u32, f32)> = scratch.elig_cands.clone();
++        let tiers = &scratch.doc_tier;
++        match v3.admission {
++            V3Admission::Tiered => all.sort_unstable_by(|a, b| osel::tiered_cmp(tiers, a, b)),
++            V3Admission::Continuous { .. } => all.sort_unstable_by(osel::continuous_cmp),
+         }
++        out.extend(all.iter().map(|t| self.external_ids[t.1 as usize]));
+     }
+ 
+     /// Ids selected by V3 adaptive delivery in the last query (before physical packing).
+@@ -4234,7 +4290,7 @@
+ 
+     pub fn v3_capacity_snapshot(&self, scratch: &DenseScratch) -> [usize; 3] {
+         [
+-            scratch.v3_inventory.capacity(),
++            scratch.elig_cands.capacity(),
+             scratch.v3_sel.capacity(),
+             scratch.doc_prerank.capacity(),
+         ]
+diff -ru gen-engine-scale-s1c/src/lib.rs gen-engine-scale-o-sel-1/src/lib.rs
+--- gen-engine-scale-s1c/src/lib.rs	2026-12-01 14:54:54.260400100 -0500
++++ gen-engine-scale-o-sel-1/src/lib.rs	2026-12-01 18:49:47.057241800 -0500
+@@ -9,6 +9,7 @@
+ pub mod direct_runtime;
+ pub mod engine;
+ pub mod entropy_math;
++pub mod osel;
+ pub mod pack_eval;
+ pub mod pipeline;
+ pub mod profile;
+Only in gen-engine-scale-o-sel-1/src: osel.rs
+diff -ru gen-engine-scale-s1c/src/pipeline.rs gen-engine-scale-o-sel-1/src/pipeline.rs
+--- gen-engine-scale-s1c/src/pipeline.rs	2026-12-01 14:56:27.799072000 -0500
++++ gen-engine-scale-o-sel-1/src/pipeline.rs	2026-12-01 18:49:47.056233400 -0500
+@@ -119,6 +119,18 @@
+         self.scratch.s1c = Default::default();
+     }
+ 
++    /// O-SEL-1: reset the selection diagnostics (feature `osel_counters` only).
++    #[cfg(feature = "osel_counters")]
++    pub fn osel_reset(&mut self) {
++        self.scratch.osel = Default::default();
++    }
++
++    /// O-SEL-1: selection diagnostics of the last acquisition (feature `osel_counters` only).
++    #[cfg(feature = "osel_counters")]
++    pub fn osel_counters(&self) -> &crate::direct_runtime::OselCounters {
++        &self.scratch.osel
++    }
++
+     /// S1c: decomposition work counters of the last acquisition (feature `s1c_counters` only).
+     #[cfg(feature = "s1c_counters")]
+     pub fn s1c_counters(&self) -> crate::direct_runtime::S1cWorkCounters {

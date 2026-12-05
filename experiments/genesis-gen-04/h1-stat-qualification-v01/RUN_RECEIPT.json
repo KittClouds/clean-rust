@@ -1,0 +1,48 @@
+{
+  "schema": "gen04_h1_stat_qualification_run_v01/v1",
+  "disposition": "C_H1_CONFIRMATORY_INFERENCE_NOT_QUALIFIED_AT_N120",
+  "authority": "OWNER_GO_SYNTHETIC_ONLY",
+  "execution_mode": "release_synthetic_qualification",
+  "command": "CARGO_TARGET_DIR=D:\\phoenix-target-overgraph\\gen04-h1-stat-v01; cargo run --release --manifest-path experiments/genesis-gen-04/h1-stat-qualification-v01/Cargo.toml --offline -- qualify experiments/genesis-gen-04/h1-stat-qualification-v01/results/qualification",
+  "run_completed": true,
+  "elapsed_seconds": 27.246341,
+  "fixture_count": 720,
+  "replications_per_fixture": 2000,
+  "synthetic_datasets": 1440000,
+  "result_methods": ["stratified_welch_satterthwaite", "sebb_reference"],
+  "result_rows": 1440,
+  "generated_paired_world_differences": 799200000,
+  "input_freeze": {
+    "path": "FREEZE_RECEIPT.json",
+    "sha256": "98B576B71EA5DFE680C23DB5FCB19DB54BA733696BB8EC9529441EA66113C389",
+    "all_frozen_source_and_binary_hashes_match": true
+  },
+  "release_binary": {
+    "path": "D:/phoenix-target-overgraph/gen04-h1-stat-v01/release/gen04-h1-stat-qualification-v01.exe",
+    "sha256": "3FB94047B278AB554CD8337B197D0BFAC06829291214230C83D3401CF66AB50C"
+  },
+  "outputs": [
+    { "path": "results/qualification/results.csv", "sha256": "EAE8B046DE5AB84FC7E920D110421B8813437AD985F52D72EC1C13BA966254A4", "bytes": 493866 },
+    { "path": "results/qualification/results.json", "sha256": "328BE1FA392A9D22C01DC749102F17DC74F3D9E9D63E85D467F40889BB14E633", "bytes": 1356020 }
+  ],
+  "verification": {
+    "cargo_test_passed": 15,
+    "cargo_test_failed": 0,
+    "smoke_output_json_parsed": true,
+    "qualification_output_json_parsed": true,
+    "qualification_row_count_verified": true,
+    "canonical_v02_1_executable_matches_lock": true,
+    "canonical_executable_modified_by_this_task": false,
+    "canonical_protocol_lock_modified_by_this_task": false,
+    "gen05_forecast_bodies_accessed": false,
+    "gen05_forecasts_modified": false,
+    "prospective_data_consumed": false,
+    "production_integration_or_execution_progression": false
+  },
+  "environment": {
+    "cpu": "AMD Ryzen 7 5800X3D 8-Core Processor",
+    "logical_processors": 16,
+    "visible_memory_gib_rounded": 31.9,
+    "release_target_dir": "D:/phoenix-target-overgraph/gen04-h1-stat-v01"
+  }
+}

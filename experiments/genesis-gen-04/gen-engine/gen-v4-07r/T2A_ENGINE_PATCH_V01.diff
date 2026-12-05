@@ -1,0 +1,150 @@
+Only in gen-engine-t2a/src/bin: t2a_battery.rs
+diff -ru gen-engine/src/direct_runtime.rs gen-engine-t2a/src/direct_runtime.rs
+--- gen-engine/src/direct_runtime.rs	2026-11-30 14:21:09.400798300 -0500
++++ gen-engine-t2a/src/direct_runtime.rs	2026-11-30 23:57:26.321580700 -0500
+@@ -254,6 +254,11 @@
+     pack_rem_docs: Vec<u32>,
+     pack_sel_docs: Vec<u32>,
+     pack_att_docs: Vec<u32>,
++    // T2a observation-only fragment route (allocated lazily; unused unless enabled)
++    obs_pairs: Vec<(u32, u32)>,
++    obs_tids: Vec<u32>,
++    obs_scanned: usize,
++    obs_already_touched: usize,
+     // GEN-ACQ v01 resident buffers (allocated once; unused by frozen profiles)
+     doc_tier: Vec<u8>,
+     cov_uniform: Vec<f32>,
+@@ -316,6 +321,10 @@
+             pack_rem_docs: Vec::with_capacity(64),
+             pack_sel_docs: Vec::with_capacity(64),
+             pack_att_docs: Vec::with_capacity(64),
++            obs_pairs: Vec::new(),
++            obs_tids: Vec::new(),
++            obs_scanned: 0,
++            obs_already_touched: 0,
+             doc_tier: vec![0; n_docs],
+             cov_uniform: vec![0.0; n_docs],
+             cov_visible: vec![0.0; n_docs],
+@@ -457,6 +466,8 @@
+     n_rev_groups: usize,
+     text_stale_marker: Vec<bool>,
+     pub footprint: DenseFootprint,
++    /// T2a: observation-only fragment route. False = historical behaviour (no observation pass).
++    pub fragment_observation: bool,
+ 
+     /// `Some` only for GEN-ACQ descendant arms. Frozen profiles keep `None`.
+     acq: Option<AcqV01Config>,
+@@ -1020,6 +1031,7 @@
+             },
+             acq,
+             v3: None,
++            fragment_observation: false,
+             entropy: None,
+             stem_dict,
+             stem_postings,
+@@ -3995,3 +4007,59 @@
+     }
+     None
+ }
++
++
++impl DenseIndex {
++    /// Lexical vocabulary as owned (token, posting id) pairs. Used by the observation report only.
++    pub fn vocab_pairs(&self) -> Vec<(String, u32)> {
++        self.lit_dict.iter().map(|(k, &v)| (k.clone(), v)).collect()
++    }
++
++    /// T2a observation-only fragment route.
++    ///
++    /// Runs after the scoring traversal of the same query. It reads the lexical posting lists of the
++    /// segments of each compound span in the query and records every (document, segment) pair whose
++    /// document the scoring traversal did NOT touch. It reads `doc_stamp` and `epoch` but never writes
++    /// them, and never touches touched lists, scores, winners, groups, admission, structure, or
++    /// budgets. The output is an observation record only; nothing here enters scoring or delivery.
++    pub fn observe_fragments(&self, query_text: &str, scratch: &mut DenseScratch) {
++        scratch.obs_pairs.clear();
++        scratch.obs_tids.clear();
++        scratch.obs_scanned = 0;
++        scratch.obs_already_touched = 0;
++        let ep = scratch.epoch;
++        let mut tids = std::mem::take(&mut scratch.obs_tids);
++        scan_compound_spans(query_text, |c: CompoundSpan| {
++            for_each_compound_segment(&query_text[c.start..c.end], |seg| {
++                if let Some(&tid) = self.lit_dict.get(seg) {
++                    tids.push(tid);
++                }
++            });
++        });
++        for &tid in &tids {
++            let plist: &[DensePosting] = &self.lit_postings[tid as usize];
++            scratch.obs_scanned += plist.len();
++            for p in plist {
++                if scratch.doc_stamp[p.doc as usize] == ep {
++                    scratch.obs_already_touched += 1;
++                    continue;
++                }
++                scratch.obs_pairs.push((p.doc, tid));
++            }
++        }
++        scratch.obs_tids = tids;
++    }
++
++    /// Observation record of the most recent query: (external id, lexical token id) pairs.
++    pub fn observation_pairs<'a>(&self, scratch: &'a DenseScratch) -> &'a [(u32, u32)] {
++        &scratch.obs_pairs
++    }
++
++    pub fn observation_stats(&self, scratch: &DenseScratch) -> (usize, usize) {
++        (scratch.obs_scanned, scratch.obs_already_touched)
++    }
++
++    pub fn external_id_of(&self, doc: u32) -> u64 {
++        self.external_ids[doc as usize]
++    }
++}
+diff -ru gen-engine/src/pipeline.rs gen-engine-t2a/src/pipeline.rs
+--- gen-engine/src/pipeline.rs	2026-11-30 14:21:09.427140500 -0500
++++ gen-engine-t2a/src/pipeline.rs	2026-11-30 23:57:26.336180500 -0500
+@@ -248,6 +248,10 @@
+             &mut workspace.scratch,
+             telemetry,
+         )?;
++        if self.index.fragment_observation {
++            // T2a: observation-only route, after scoring. Writes only the observation buffers.
++            self.index.observe_fragments(plan.query, &mut workspace.scratch);
++        }
+         if S::ENABLED {
+             telemetry.record(TelemetryEvent::CandidateCounts {
+                 before_cap: self.index.pre_cap_candidate_count(&workspace.scratch),
+@@ -793,3 +797,31 @@
+         assert_eq!(FrozenProfile::ALL.len(), 6);
+     }
+ }
++
++
++impl GenEngine {
++    /// T2a isolation switch: enable the observation-only fragment route. Off = historical behaviour.
++    pub fn with_fragment_observation(mut self, on: bool) -> Self {
++        self.index.fragment_observation = on;
++        self
++    }
++
++    /// Observation record of the most recent acquisition: (external id, lexical token id) pairs.
++    pub fn last_fragment_observation(&self, workspace: &QueryWorkspace) -> Vec<(u64, u32)> {
++        self.index
++            .observation_pairs(&workspace.scratch)
++            .iter()
++            .map(|&(d, t)| (self.index.external_id_of(d), t))
++            .collect()
++    }
++
++    /// (postings scanned by the observation route, documents already touched by scoring).
++    pub fn last_fragment_stats(&self, workspace: &QueryWorkspace) -> (usize, usize) {
++        self.index.observation_stats(&workspace.scratch)
++    }
++
++    /// Lexical vocabulary as owned (token, posting id) pairs.
++    pub fn vocab_pairs(&self) -> Vec<(String, u32)> {
++        self.index.vocab_pairs()
++    }
++}

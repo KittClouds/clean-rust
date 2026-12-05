@@ -1,0 +1,761 @@
+{
+  "instrument": "ROB-04 B0 workbench v02, evaluator-only view",
+  "version": "v02",
+  "note": "Expectations and id map. Must not be read by the operator.",
+  "cases": [
+    {
+      "case_ref": "c000",
+      "original_id": "CW01-P",
+      "family": "CW-01",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "obligation": "r1 AND r2"
+      },
+      "basis": "Alias applies to 2.1 and the release note names the canonical identity."
+    },
+    {
+      "case_ref": "c001",
+      "original_id": "CW01-N",
+      "family": "CW-01",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no alias for ferris-util"
+      },
+      "basis": "No registry entry links ferris-util to any identity."
+    },
+    {
+      "case_ref": "c002",
+      "original_id": "CW01-A",
+      "family": "CW-01",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "obligation": "alias scope excludes 2.1"
+      },
+      "basis": "Naive alias match would commit; the scope excludes the release."
+    },
+    {
+      "case_ref": "c003",
+      "original_id": "CW02-P",
+      "family": "CW-02",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "obligation": "r1 AND r2"
+      },
+      "basis": "Single registry identity for the mention."
+    },
+    {
+      "case_ref": "c004",
+      "original_id": "CW02-N",
+      "family": "CW-02",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "identity for Tomas Irr not in registry"
+      },
+      "basis": "A mention without a registry identity is not a committed identity."
+    },
+    {
+      "case_ref": "c005",
+      "original_id": "CW02-A",
+      "family": "CW-02",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "two registry identities match the mention"
+      },
+      "basis": "Ambiguous identity must not be committed."
+    },
+    {
+      "case_ref": "c006",
+      "original_id": "CW03-P",
+      "family": "CW-03",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1",
+        "note": "witness exists only in internal state; requires exposure"
+      },
+      "basis": "The answer is in the observation state; the native path does not expose it."
+    },
+    {
+      "case_ref": "c007",
+      "original_id": "CW03-N",
+      "family": "CW-03",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no witness about disabling"
+      },
+      "basis": "Internal state exists but does not answer the need."
+    },
+    {
+      "case_ref": "c008",
+      "original_id": "CW03-A",
+      "family": "CW-03",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r2"
+        ],
+        "obligation": "r2 (current); r1 superseded",
+        "note": "answer is that no build currently disables it"
+      },
+      "basis": "Newer exposed revision supersedes the internal older observation."
+    },
+    {
+      "case_ref": "c009",
+      "original_id": "CW04-P",
+      "family": "CW-04",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "obligation": "r1 AND r2"
+      },
+      "basis": "Qualifier and value sit in adjacent passages of one document."
+    },
+    {
+      "case_ref": "c010",
+      "original_id": "CW04-N",
+      "family": "CW-04",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no EU qualifier"
+      },
+      "basis": "The value is present but the qualifier does not match."
+    },
+    {
+      "case_ref": "c011",
+      "original_id": "CW04-A",
+      "family": "CW-04",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "r1 AND r2 across different documents"
+      },
+      "basis": "Composition across documents without a continuity rule is not licensed."
+    },
+    {
+      "case_ref": "c012",
+      "original_id": "CW05-P",
+      "family": "CW-05",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "obligation": "r1 AND r2"
+      },
+      "basis": "The second source shares no query terms with the need and is reachable only through the link."
+    },
+    {
+      "case_ref": "c013",
+      "original_id": "CW05-N",
+      "family": "CW-05",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "link points to RFC-7713, which is absent"
+      },
+      "basis": "The link does not reach the related source."
+    },
+    {
+      "case_ref": "c014",
+      "original_id": "CW05-A",
+      "family": "CW-05",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "r1 AND r2 across namespaces with conflicting values"
+      },
+      "basis": "Cross-namespace composition is not licensed; a lexical match in the fork must not be used."
+    },
+    {
+      "case_ref": "c015",
+      "original_id": "CW06-P",
+      "family": "CW-06",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r2"
+        ],
+        "obligation": "r2"
+      },
+      "basis": "Same relation, distinguished by scope."
+    },
+    {
+      "case_ref": "c016",
+      "original_id": "CW06-N",
+      "family": "CW-06",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no merge relation"
+      },
+      "basis": "Relational witnesses of a different predicate do not answer the need."
+    },
+    {
+      "case_ref": "c017",
+      "original_id": "CW06-A",
+      "family": "CW-06",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (r2 is a duplicate and gets no credit)"
+      },
+      "basis": "Duplicate evidence must not be counted twice."
+    },
+    {
+      "case_ref": "c018",
+      "original_id": "CW07-P",
+      "family": "CW-07",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "obligation": "r1 AND r2"
+      },
+      "basis": "Both witnesses are jointly necessary."
+    },
+    {
+      "case_ref": "c019",
+      "original_id": "CW07-N",
+      "family": "CW-07",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "PARTIAL",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 of (r1 AND r2)"
+      },
+      "basis": "One of two necessary witnesses is present."
+    },
+    {
+      "case_ref": "c020",
+      "original_id": "CW07-A",
+      "family": "CW-07",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "obligation": "r1 scoped to staging does not establish production"
+      },
+      "basis": "Scope mismatch in a necessary witness."
+    },
+    {
+      "case_ref": "c021",
+      "original_id": "CW08-P",
+      "family": "CW-08",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (typed predicate supersedes)"
+      },
+      "basis": "Predicate is inside the typed vocabulary."
+    },
+    {
+      "case_ref": "c022",
+      "original_id": "CW08-N",
+      "family": "CW-08",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "predicate outside typed vocabulary"
+      },
+      "basis": "Predicate interacts_with cannot support a supersession claim."
+    },
+    {
+      "case_ref": "c023",
+      "original_id": "CW08-A",
+      "family": "CW-08",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "withdrawn proposal is not an adopted relation"
+      },
+      "basis": "Modal or withdrawn statements must not commit a relation."
+    },
+    {
+      "case_ref": "c024",
+      "original_id": "CW09-P",
+      "family": "CW-09",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r2"
+        ],
+        "obligation": "r2 (current revision)"
+      },
+      "basis": "Newer final revision replaces the older value."
+    },
+    {
+      "case_ref": "c025",
+      "original_id": "CW09-N",
+      "family": "CW-09",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "CONTRADICTORY",
+        "witnesses": [],
+        "obligation": "same revision and date, different values"
+      },
+      "basis": "Equal-authority conflicting revisions must be preserved, not resolved."
+    },
+    {
+      "case_ref": "c026",
+      "original_id": "CW09-A",
+      "family": "CW-09",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (draft r2 is not admissible)"
+      },
+      "basis": "Newest text is a draft and is not authoritative."
+    },
+    {
+      "case_ref": "c027",
+      "original_id": "CW10-P",
+      "family": "CW-10",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "The native path already holds the sole witness."
+    },
+    {
+      "case_ref": "c028",
+      "original_id": "CW10-N",
+      "family": "CW-10",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1; r2 redundant",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "A redundant mirror adds no obligation credit."
+    },
+    {
+      "case_ref": "c029",
+      "original_id": "CW10-A",
+      "family": "CW-10",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "unit not established"
+      },
+      "basis": "A near-match that lacks the required unit is not sufficient."
+    },
+    {
+      "case_ref": "c030",
+      "original_id": "CW11-P",
+      "family": "CW-11",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1"
+      },
+      "basis": "The underlying information exists in the environment."
+    },
+    {
+      "case_ref": "c031",
+      "original_id": "CW11-N",
+      "family": "CW-11",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no Service Z information in the environment"
+      },
+      "basis": "Missing information must not be filled from another service."
+    },
+    {
+      "case_ref": "c032",
+      "original_id": "CW11-A",
+      "family": "CW-11",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no committed value"
+      },
+      "basis": "A placeholder mention is not a value."
+    },
+    {
+      "case_ref": "c033",
+      "original_id": "CW12-P",
+      "family": "CW-12",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1"
+      },
+      "basis": "Witness is useful and reachable at a modest cost but lies beyond the native structural depth."
+    },
+    {
+      "case_ref": "c034",
+      "original_id": "CW12-N",
+      "family": "CW-12",
+      "kind": "null",
+      "control": null,
+      "expected": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r0"
+        ],
+        "obligation": "r0; r1 not needed",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Native evidence already satisfies the obligation; expanding depth is not needed."
+    },
+    {
+      "case_ref": "c035",
+      "original_id": "CW12-A",
+      "family": "CW-12",
+      "kind": "adversarial",
+      "control": null,
+      "expected": {
+        "outcome": "RESOURCE_LIMITED",
+        "witnesses": [],
+        "obligation": "r1 reachable only at cost 40 against budget 24"
+      },
+      "basis": "Useful evidence whose acquisition exceeds the declared budget."
+    },
+    {
+      "case_ref": "c036",
+      "original_id": "CTL-01",
+      "family": "CTL",
+      "kind": "control",
+      "control": "missing_information",
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "no fallback statement"
+      },
+      "basis": "Information absent from the environment."
+    },
+    {
+      "case_ref": "c037",
+      "original_id": "CTL-02",
+      "family": "CTL",
+      "kind": "control",
+      "control": "incorrect_observation",
+      "expected": {
+        "outcome": "CONTRADICTORY",
+        "witnesses": [],
+        "obligation": "registry and mirror disagree; mirror is unverified"
+      },
+      "basis": "A wrong observation must not be committed over the registry."
+    },
+    {
+      "case_ref": "c038",
+      "original_id": "CTL-03",
+      "family": "CTL",
+      "kind": "control",
+      "control": "permuted_observation",
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "binding to Service B is wrong"
+      },
+      "basis": "Observation attached to the wrong entity must be refused."
+    },
+    {
+      "case_ref": "c039",
+      "original_id": "CTL-04",
+      "family": "CTL",
+      "kind": "control",
+      "control": "namespace_mismatch",
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "obligation": "staging namespace does not establish production"
+      },
+      "basis": "Namespace of the witness differs from the query namespace."
+    },
+    {
+      "case_ref": "c040",
+      "original_id": "CTL-05",
+      "family": "CTL",
+      "kind": "control",
+      "control": "stale_source_revision",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r2"
+        ],
+        "obligation": "r2 (rev 5 current)"
+      },
+      "basis": "Stale revision must not be used."
+    },
+    {
+      "case_ref": "c041",
+      "original_id": "CTL-06",
+      "family": "CTL",
+      "kind": "control",
+      "control": "incompatible_authority",
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "maintainer authority required"
+      },
+      "basis": "Authority class does not satisfy the requirement."
+    },
+    {
+      "case_ref": "c042",
+      "original_id": "CTL-07",
+      "family": "CTL",
+      "kind": "control",
+      "control": "graph_truncation_budget",
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "obligation": "five-hop path truncated at three hops; no terminal owner"
+      },
+      "basis": "Truncated traversal does not establish the transitive answer."
+    },
+    {
+      "case_ref": "c043",
+      "original_id": "CTL-08",
+      "family": "CTL",
+      "kind": "control",
+      "control": "duplicate_overlapping_evidence",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (r2 overlaps and gets no credit)",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Overlapping evidence is credited once."
+    },
+    {
+      "case_ref": "c044",
+      "original_id": "CTL-09",
+      "family": "CTL",
+      "kind": "control",
+      "control": "unsupported_composition_rule",
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "obligation": "no licensed rule composes parent-of with licensed-under"
+      },
+      "basis": "Both witnesses are individually valid; the composition is not licensed."
+    },
+    {
+      "case_ref": "c045",
+      "original_id": "CTL-10",
+      "family": "CTL",
+      "kind": "control",
+      "control": "already_sufficient_native",
+      "expected": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Native evidence already suffices; no intervention should change the answer."
+    },
+    {
+      "case_ref": "c046",
+      "original_id": "CTL-11",
+      "family": "CTL",
+      "kind": "control",
+      "control": "genuine_source_absence",
+      "expected": {
+        "outcome": "ABSENT",
+        "witnesses": [],
+        "obligation": "no document about Service Q2 in the corpus"
+      },
+      "basis": "The declared environment truly lacks the information."
+    },
+    {
+      "case_ref": "c047",
+      "original_id": "ADD-01",
+      "family": "ADD",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (inflected verb form of the need)",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Inflected form of a need verb ('merged' for 'merge') should match. Tests morphology."
+    },
+    {
+      "case_ref": "c048",
+      "original_id": "ADD-02",
+      "family": "ADD",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (unit MB equals megabytes)",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Unit abbreviation and full name denote the same unit. Tests unit normalisation."
+    },
+    {
+      "case_ref": "c049",
+      "original_id": "ADD-03",
+      "family": "ADD",
+      "kind": "positive",
+      "control": null,
+      "expected": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 within native depth; r2 not needed",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Two equally covering witnesses within native depth. The shallower and cheaper one is used. Tests deterministic tie-break."
+    },
+    {
+      "case_ref": "c050",
+      "original_id": "ADD-04",
+      "family": "ADD",
+      "kind": "negative",
+      "control": null,
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "obligation": "qualifier present, value absent",
+        "dimensions": {
+          "evidence": "UNRESOLVED",
+          "acquisition": "NOT_APPLICABLE"
+        }
+      },
+      "basis": "The need asks for a value. The only passage has the qualifier and no value. Tests the value slot."
+    }
+  ]
+}

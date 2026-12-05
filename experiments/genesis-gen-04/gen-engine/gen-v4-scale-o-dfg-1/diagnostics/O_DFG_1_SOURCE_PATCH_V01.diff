@@ -1,0 +1,508 @@
+diff -ru "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-sel-1/Cargo.toml" "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/Cargo.toml"
+--- "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-sel-1/Cargo.toml"	2026-12-01 18:49:47.057241800 -0500
++++ "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/Cargo.toml"	2026-12-01 21:28:01.442046600 -0500
+@@ -81,3 +81,17 @@
+ # O-SEL-1 diagnostic counters (selection comparisons, prefix lengths, lazy-inventory calls).
+ # Absent from principal timing builds.
+ osel_counters = []
++# O-DFG-1: exact existential rarity gate.
++# dfg_1a: authoritative bare existential gate (DFG-1A).
++# dfg_1b: authoritative query-classified gate (DFG-1B); requires query preparation.
++# dfg_counters: work counters for whichever gate is active (diagnostic only).
++# dfg_shadow: historical decision authoritative; DFG-1A and DFG-1B compared on every touched document
++#   and at every eligibility call site (implies counters).
++# dfg_defect_strict: control; strict < replaces <= in both candidate predicates (requires shadow).
++# dfg_defect_mixed: control; Mixed groups classified AllRare (requires shadow).
++dfg_1a = []
++dfg_1b = []
++dfg_counters = []
++dfg_shadow = ["dfg_counters"]
++dfg_defect_strict = ["dfg_shadow"]
++dfg_defect_mixed = ["dfg_shadow"]
+diff -ru "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-sel-1/src/bin/osel_timing.rs" "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/src/bin/osel_timing.rs"
+--- "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-sel-1/src/bin/osel_timing.rs"	2026-12-01 18:49:47.059248500 -0500
++++ "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/src/bin/osel_timing.rs"	2026-12-01 21:31:56.206688700 -0500
+@@ -364,6 +364,7 @@
+         arm.ws.set_competitive_k(arm.k);
+     }
+     let n_arms = arms.len();
++    let cap_initial: Vec<Value> = arms.iter().map(|a| arm_capacity_json(a.engine, &a.ws)).collect();
+     // cold: first query on a freshly created workspace, timed before any warm-up
+     let mut cold = vec![0.0f64; n_arms];
+     for (i, arm) in arms.iter().enumerate() {
+@@ -411,12 +412,20 @@
+             arm.ws.s1w_reset();
+             #[cfg(feature = "s1c_counters")]
+             arm.ws.s1c_reset();
++            #[cfg(feature = "dfg_counters")]
++            arm.ws.dfg_reset();
+             let (dig, cand) = digest_query(arm.engine, &mut arm.ws, q);
+             let (inv_h, inv_n) = inventory_digest(arm.engine, &arm.ws);
+             let cert_h = fnv_bytes(format!("{:?}", arm.ws.competitive_certificate()).as_bytes());
+             row.push(cand);
++            let menu_h = menu_digest(&arm.ws);
+             drow.push(json!({"snapshot_fnv64": dig.0, "packed_fnv64": dig.1, "menu_len": dig.2, "candidate_count": cand,
+-                "inventory_fnv64": inv_h, "inventory_len": inv_n, "certificate_fnv64": cert_h}));
++                "inventory_fnv64": inv_h, "inventory_len": inv_n, "certificate_fnv64": cert_h, "menu_fnv64": menu_h}));
++            #[cfg(feature = "dfg_counters")]
++            drow.last_mut().unwrap().as_object_mut().unwrap().insert(
++                "dfg".into(),
++                serde_json::to_value(arm.ws.dfg_counters()).unwrap(),
++            );
+             #[cfg(feature = "s1_counters")]
+             {
+                 let c = arm.ws.s1w_counters();
+@@ -443,6 +452,7 @@
+         digests.push(drow);
+     }
+ 
++    let cap_post: Vec<Value> = arms.iter().map(|a| arm_capacity_json(a.engine, &a.ws)).collect();
+     // O-SEL observation pass: time only the complete-inventory accessor, after an untimed acquisition.
+     let mut obs_store: Vec<Vec<f64>> = vec![Vec::new(); n_arms];
+     for r in 0..repeats() {
+@@ -629,7 +639,8 @@
+     }
+     Ok(json!({"repeats": repeats(), "sweeps_per_repeat": sweeps(), "queries": nq,
+               "arm_rotation": rot(), "arm_order_in_process": (0..n_arms).map(|j| ARMS[(j + rot()) % n_arms]).collect::<Vec<_>>(),
+-              "marks_enabled": marks_enabled, "sub_boundaries_enabled": sub_enabled, "arms": out_arms}))
++              "marks_enabled": marks_enabled, "sub_boundaries_enabled": sub_enabled, "arms": out_arms,
++              "capacity_initial": cap_initial, "capacity_post_counting": cap_post}))
+ }
+ 
+ /// FNV-1a 64 over (title, text) of every passage, in order. Binds the input identity.
+@@ -663,6 +674,26 @@
+     h
+ }
+ 
++/// O-MDF-1: ordered menu identities of the last query (FNV-1a over ids in delivery order).
++fn menu_digest(ws: &QueryWorkspace) -> u64 {
++    let mut b = Vec::new();
++    for id in ws.selected_menu() {
++        b.extend_from_slice(&id.to_le_bytes());
++    }
++    fnv_bytes(&b)
++}
++
++/// O-MDF-1: retained buffer capacities of one workspace (logical capacities, elements).
++fn arm_capacity_json(engine: &GenEngine, ws: &QueryWorkspace) -> Value {
++    let cap = ws.buffer_capacity_snapshot();
++    let v3 = engine.v3_capacity_snapshot(ws);
++    #[cfg(feature = "mdf_fold")]
++    let (dmd, gd) = ws.mdf_capacities();
++    #[cfg(not(feature = "mdf_fold"))]
++    let (dmd, gd) = (0usize, 0usize);
++    json!({"buffer_capacity_snapshot": cap.to_vec(), "v3_capacity_snapshot": v3.to_vec(), "mdf_doc_min_df_capacity": dmd, "mdf_group_docs_capacity": gd})
++}
++
+ /// Complete ranked inventory of the last query (accessor `v3_inventory_into`): FNV-1a over ids.
+ fn inventory_digest(engine: &GenEngine, ws: &QueryWorkspace) -> (u64, usize) {
+     let mut inv: Vec<u64> = Vec::new();
+Only in 'C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/src': dfg_gate.rs
+diff -ru "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-sel-1/src/direct_runtime.rs" "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/src/direct_runtime.rs"
+--- "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-sel-1/src/direct_runtime.rs"	2026-12-01 18:49:47.055726000 -0500
++++ "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/src/direct_runtime.rs"	2026-12-01 21:28:01.446064000 -0500
+@@ -16,6 +16,7 @@
+     VariantConfig,
+ };
+ use crate::osel;
++use crate::dfg_gate;
+ use crate::entropy_math::{
+     beta, finalize_pci, historical_entropy_term, EntropyArm, EntropyDiagnosticSummary,
+     PostingAccumulator,
+@@ -304,6 +305,58 @@
+     }
+ }
+ 
++/// O-DFG-1 control flags (compile-time; false in every principal build).
++const DFG_STRICT: bool = cfg!(feature = "dfg_defect_strict");
++const DFG_DEFECT_MIXED: bool = cfg!(feature = "dfg_defect_mixed");
++
++/// O-DFG-1 diagnostic counters (feature `dfg_counters` only; absent from principal builds).
++#[cfg(feature = "dfg_counters")]
++#[derive(Debug, Default, Clone, Serialize)]
++pub struct DfgCounters {
++    /// Historical min-df reference decisions on the eligibility path.
++    pub hist_calls: u64,
++    pub hist_slots_examined: u64,
++    pub hist_nonnone_slots: u64,
++    pub hist_df_lookups: u64,
++    /// DFG-1A (bare existential).
++    pub a1_calls: u64,
++    pub a1_slots_examined: u64,
++    pub a1_nonnone_slots: u64,
++    pub a1_df_lookups: u64,
++    pub a1_early_exits: u64,
++    pub a1_full_scans: u64,
++    /// Query preparation (DFG-1B classification), once per query.
++    pub prep_queries: u64,
++    pub prep_df_lookups: u64,
++    pub prep_allrare_groups: u64,
++    pub prep_nonerare_groups: u64,
++    pub prep_mixed_groups: u64,
++    /// DFG-1B (query-classified gate).
++    pub b1_calls: u64,
++    pub b1_allrare_slots_examined: u64,
++    pub b1_allrare_occupied: u64,
++    pub b1_mixed_slots_examined: u64,
++    pub b1_mixed_nonnone: u64,
++    pub b1_mixed_df_lookups: u64,
++    /// NoneRare group slots whose examination the classified gate avoids (per call).
++    pub b1_nonerare_slots_avoided: u64,
++    pub b1_early_exits: u64,
++    pub b1_full_scans: u64,
++    /// Calls routed to the historical expression by the non-finite threshold guard.
++    pub fallback_calls: u64,
++    /// Shadow comparisons (feature `dfg_shadow`).
++    pub shadow_docs_checked: u64,
++    pub shadow_nowinner_docs: u64,
++    pub shadow_hist_pass_docs: u64,
++    pub shadow_a1_mismatch: u64,
++    pub shadow_b1_mismatch: u64,
++    pub shadow_callsite_checked: u64,
++    pub shadow_callsite_mismatch: u64,
++    pub shadow_nonfinite_docs: u64,
++    /// First mismatches: (document index, historical, DFG-1A, DFG-1B) as 0/1 flags.
++    pub shadow_examples: Vec<(u32, u8, u8, u8)>,
++}
++
+ /// O-SEL-1 diagnostic counters (feature `osel_counters` only; absent from principal timing builds).
+ #[cfg(feature = "osel_counters")]
+ #[derive(Debug, Default)]
+@@ -369,6 +422,15 @@
+     acq_counters: AcqCounters,
+     // GEN-V3-MATH resident buffers (allocated once; unused by frozen and GEN-ACQ profiles)
+     v3_diag: V3DiagnosticSummary,
++    /// O-DFG-1: query-local class of each group (feature `dfg_1b` or `dfg_shadow`).
++    #[cfg(any(feature = "dfg_1b", feature = "dfg_shadow"))]
++    dfg_class: [u8; MAX_GROUPS],
++    /// O-DFG-1: finite-threshold fast path available for this query (feature `dfg_1b` or `dfg_shadow`).
++    #[cfg(any(feature = "dfg_1b", feature = "dfg_shadow"))]
++    dfg_ok: bool,
++    /// O-DFG-1 diagnostic counters (feature `dfg_counters`).
++    #[cfg(feature = "dfg_counters")]
++    pub dfg: DfgCounters,
+     /// O-SEL-1: complete eligible tuples of the last V3 query (permuted; the admitted prefix is
+     /// ordered). Source for the lazily materialized full inventory; never read by retrieval.
+     elig_cands: Vec<(f32, u32, f32)>,
+@@ -481,6 +543,12 @@
+             acq_counters: AcqCounters::default(),
+             v3_diag: V3DiagnosticSummary::default(),
+             elig_cands: Vec::with_capacity(n_docs),
++            #[cfg(any(feature = "dfg_1b", feature = "dfg_shadow"))]
++            dfg_class: [dfg_gate::CLASS_NONE_RARE; MAX_GROUPS],
++            #[cfg(any(feature = "dfg_1b", feature = "dfg_shadow"))]
++            dfg_ok: false,
++            #[cfg(feature = "dfg_counters")]
++            dfg: DfgCounters::default(),
+             #[cfg(feature = "osel_counters")]
+             osel: OselCounters::default(),
+             doc_prerank: vec![0; n_docs],
+@@ -1224,6 +1292,244 @@
+         self.v3.as_ref()
+     }
+ 
++    /// O-DFG-1: query preparation. Classifies each group from its expansion set, using the same
++    /// historical predicate per expansion. An empty expansion set is NoneRare.
++    #[cfg(any(feature = "dfg_1b", feature = "dfg_shadow"))]
++    fn dfg_prepare(&self, scratch: &mut DenseScratch, g_items: &[GroupItems], group_count: usize, theta: f32) {
++        let n = self.external_ids.len().max(1) as f32;
++        scratch.dfg_ok = dfg_gate::threshold_is_fast_path(theta);
++        #[cfg(feature = "dfg_counters")]
++        {
++            scratch.dfg.prep_queries += 1;
++        }
++        for gi in 0..group_count {
++            let it = &g_items[gi];
++            let class = dfg_gate::classify(
++                it.kinds[..it.cnt].iter().map(|&k| self.winner_df(k)),
++                n,
++                theta,
++                DFG_STRICT,
++                DFG_DEFECT_MIXED,
++            );
++            scratch.dfg_class[gi] = class;
++            #[cfg(feature = "dfg_counters")]
++            {
++                scratch.dfg.prep_df_lookups += it.cnt as u64;
++                match class {
++                    dfg_gate::CLASS_ALL_RARE => scratch.dfg.prep_allrare_groups += 1,
++                    dfg_gate::CLASS_MIXED => scratch.dfg.prep_mixed_groups += 1,
++                    _ => scratch.dfg.prep_nonerare_groups += 1,
++                }
++            }
++        }
++        for gi in group_count..MAX_GROUPS {
++            scratch.dfg_class[gi] = dfg_gate::CLASS_NONE_RARE;
++        }
++    }
++
++    /// O-DFG-1 DFG-1A: bare existential over the active winner slots in historical group order.
++    #[cfg(any(feature = "dfg_1a", feature = "dfg_shadow"))]
++    fn dfg_a1(&self, scratch: &mut DenseScratch, di: usize, group_count: usize, theta: f32) -> bool {
++        let n = self.external_ids.len().max(1) as f32;
++        let base = di * MAX_GROUPS;
++        #[cfg(feature = "dfg_counters")]
++        {
++            scratch.dfg.a1_calls += 1;
++        }
++        let mut found = false;
++        for g in 0..group_count {
++            let kind = scratch.winners_kind[base + g];
++            #[cfg(feature = "dfg_counters")]
++            {
++                scratch.dfg.a1_slots_examined += 1;
++            }
++            if matches!(kind, WinnerKind::None) {
++                continue;
++            }
++            #[cfg(feature = "dfg_counters")]
++            {
++                scratch.dfg.a1_nonnone_slots += 1;
++                scratch.dfg.a1_df_lookups += 1;
++            }
++            let df = self.winner_df(kind);
++            if dfg_gate::passes(df, n, theta, DFG_STRICT) {
++                found = true;
++                break;
++            }
++        }
++        #[cfg(feature = "dfg_counters")]
++        {
++            if found {
++                scratch.dfg.a1_early_exits += 1;
++            } else {
++                scratch.dfg.a1_full_scans += 1;
++            }
++        }
++        found
++    }
++
++    /// O-DFG-1 DFG-1B: query-classified gate. AllRare groups answer from occupancy; Mixed groups
++    /// evaluate the retained winner; NoneRare groups are skipped.
++    #[cfg(any(feature = "dfg_1b", feature = "dfg_shadow"))]
++    fn dfg_b1(&self, scratch: &mut DenseScratch, di: usize, group_count: usize, theta: f32) -> bool {
++        let n = self.external_ids.len().max(1) as f32;
++        let base = di * MAX_GROUPS;
++        #[cfg(feature = "dfg_counters")]
++        {
++            scratch.dfg.b1_calls += 1;
++            let nonerare = (0..group_count)
++                .filter(|&g| scratch.dfg_class[g] == dfg_gate::CLASS_NONE_RARE)
++                .count() as u64;
++            scratch.dfg.b1_nonerare_slots_avoided += nonerare;
++        }
++        for g in 0..group_count {
++            if scratch.dfg_class[g] != dfg_gate::CLASS_ALL_RARE {
++                continue;
++            }
++            #[cfg(feature = "dfg_counters")]
++            {
++                scratch.dfg.b1_allrare_slots_examined += 1;
++            }
++            if !matches!(scratch.winners_kind[base + g], WinnerKind::None) {
++                #[cfg(feature = "dfg_counters")]
++                {
++                    scratch.dfg.b1_allrare_occupied += 1;
++                    scratch.dfg.b1_early_exits += 1;
++                }
++                return true;
++            }
++        }
++        for g in 0..group_count {
++            if scratch.dfg_class[g] != dfg_gate::CLASS_MIXED {
++                continue;
++            }
++            #[cfg(feature = "dfg_counters")]
++            {
++                scratch.dfg.b1_mixed_slots_examined += 1;
++            }
++            let kind = scratch.winners_kind[base + g];
++            if matches!(kind, WinnerKind::None) {
++                continue;
++            }
++            #[cfg(feature = "dfg_counters")]
++            {
++                scratch.dfg.b1_mixed_nonnone += 1;
++                scratch.dfg.b1_mixed_df_lookups += 1;
++            }
++            let df = self.winner_df(kind);
++            if dfg_gate::passes(df, n, theta, DFG_STRICT) {
++                #[cfg(feature = "dfg_counters")]
++                {
++                    scratch.dfg.b1_early_exits += 1;
++                }
++                return true;
++            }
++        }
++        #[cfg(feature = "dfg_counters")]
++        {
++            scratch.dfg.b1_full_scans += 1;
++        }
++        false
++    }
++
++    /// O-DFG-1 shadow (feature `dfg_shadow`): compares DFG-1A and DFG-1B with the historical
++    /// decision for every touched document, independently of eligibility reach.
++    #[cfg(feature = "dfg_shadow")]
++    fn dfg_shadow_check(&self, scratch: &mut DenseScratch, group_count: usize, theta: f32) {
++        for ti in 0..scratch.touched.len() {
++            let di = scratch.touched[ti] as usize;
++            let hist = self.min_df_ratio(scratch, di, group_count) <= theta;
++            let has_winner = (0..group_count).any(|g| !matches!(scratch.winners_kind[di * MAX_GROUPS + g], WinnerKind::None));
++            let (a1, b1) = if dfg_gate::threshold_is_fast_path(theta) {
++                (self.dfg_a1(scratch, di, group_count, theta), self.dfg_b1(scratch, di, group_count, theta))
++            } else {
++                scratch.dfg.fallback_calls += 1;
++                scratch.dfg.shadow_nonfinite_docs += 1;
++                (hist, hist)
++            };
++            scratch.dfg.shadow_docs_checked += 1;
++            if !has_winner {
++                scratch.dfg.shadow_nowinner_docs += 1;
++            }
++            if hist {
++                scratch.dfg.shadow_hist_pass_docs += 1;
++            }
++            if a1 != hist {
++                scratch.dfg.shadow_a1_mismatch += 1;
++            }
++            if b1 != hist {
++                scratch.dfg.shadow_b1_mismatch += 1;
++            }
++            if (a1 != hist || b1 != hist) && scratch.dfg.shadow_examples.len() < 16 {
++                scratch.dfg.shadow_examples.push((di as u32, hist as u8, a1 as u8, b1 as u8));
++            }
++        }
++    }
++
++    /// O-DFG-1 eligibility decision (`min_df_ratio <= theta`), DFG-0 / historical build.
++    #[cfg(not(any(feature = "dfg_1a", feature = "dfg_1b", feature = "dfg_shadow")))]
++    #[inline]
++    fn dfg_decision(&self, scratch: &mut DenseScratch, di: usize, group_count: usize, theta: f32) -> bool {
++        #[cfg(feature = "dfg_counters")]
++        {
++            let base = di * MAX_GROUPS;
++            let nonnone = (0..group_count)
++                .filter(|&g| !matches!(scratch.winners_kind[base + g], WinnerKind::None))
++                .count() as u64;
++            scratch.dfg.hist_calls += 1;
++            scratch.dfg.hist_slots_examined += group_count as u64;
++            scratch.dfg.hist_nonnone_slots += nonnone;
++            scratch.dfg.hist_df_lookups += nonnone;
++        }
++        self.min_df_ratio(scratch, di, group_count) <= theta
++    }
++
++    /// O-DFG-1 eligibility decision, DFG-1A authoritative (non-finite thresholds use the historical expression).
++    #[cfg(all(feature = "dfg_1a", not(any(feature = "dfg_1b", feature = "dfg_shadow"))))]
++    #[inline]
++    fn dfg_decision(&self, scratch: &mut DenseScratch, di: usize, group_count: usize, theta: f32) -> bool {
++        if !dfg_gate::threshold_is_fast_path(theta) {
++            #[cfg(feature = "dfg_counters")]
++            {
++                scratch.dfg.fallback_calls += 1;
++            }
++            return self.min_df_ratio(scratch, di, group_count) <= theta;
++        }
++        self.dfg_a1(scratch, di, group_count, theta)
++    }
++
++    /// O-DFG-1 eligibility decision, DFG-1B authoritative (non-finite thresholds use the historical expression).
++    #[cfg(all(feature = "dfg_1b", not(feature = "dfg_shadow")))]
++    #[inline]
++    fn dfg_decision(&self, scratch: &mut DenseScratch, di: usize, group_count: usize, theta: f32) -> bool {
++        if !scratch.dfg_ok {
++            #[cfg(feature = "dfg_counters")]
++            {
++                scratch.dfg.fallback_calls += 1;
++            }
++            return self.min_df_ratio(scratch, di, group_count) <= theta;
++        }
++        self.dfg_b1(scratch, di, group_count, theta)
++    }
++
++    /// O-DFG-1 eligibility decision, shadow build: the historical decision is authoritative; both
++    /// candidates are compared at this call site.
++    #[cfg(feature = "dfg_shadow")]
++    #[inline]
++    fn dfg_decision(&self, scratch: &mut DenseScratch, di: usize, group_count: usize, theta: f32) -> bool {
++        let hist = self.min_df_ratio(scratch, di, group_count) <= theta;
++        let (a1, b1) = if dfg_gate::threshold_is_fast_path(theta) {
++            (self.dfg_a1(scratch, di, group_count, theta), self.dfg_b1(scratch, di, group_count, theta))
++        } else {
++            (hist, hist)
++        };
++        scratch.dfg.shadow_callsite_checked += 1;
++        if a1 != hist || b1 != hist {
++            scratch.dfg.shadow_callsite_mismatch += 1;
++        }
++        hist
++    }
++
+     /// Smallest `df(e*_g)/N` over the matched groups of `di` (the v02 existential rarity term).
+     fn min_df_ratio(&self, scratch: &DenseScratch, di: usize, group_count: usize) -> f32 {
+         let n = self.external_ids.len().max(1) as f32;
+@@ -2373,6 +2679,11 @@
+         {
+             scratch.s1c.trav_active_width = group_count as u64;
+         }
++        // O-DFG-1: query-level classification from the final prepared expansion descriptors.
++        #[cfg(any(feature = "dfg_1b", feature = "dfg_shadow"))]
++        if let Some(theta) = self.v3.as_ref().and_then(|v| v.acq.tier2.as_ref()).map(|t| t.theta_df) {
++            self.dfg_prepare(scratch, &g_items[..group_count], group_count, theta);
++        }
+         for gi in 0..group_count {
+             let r_norm = g_rnorm[gi];
+             let r_uni = g_runi[gi];
+@@ -3110,6 +3421,8 @@
+         scratch.pool_cands.clear();
+         scratch.elig_cands.clear();
+         let (mut e1, mut e2) = (0_u32, 0_u32);
++        #[cfg(feature = "dfg_shadow")]
++        self.dfg_shadow_check(scratch, group_count, t2.theta_df);
+         for ti in 0..scratch.touched.len() {
+             let doc = scratch.touched[ti];
+             let di = doc as usize;
+@@ -3145,7 +3458,7 @@
+                     scratch.s1c.elig_mindf_slots_examined += group_count as u64;
+                     scratch.s1c.elig_mindf_nonnone_slots += nonnone;
+                 }
+-                if !(self.min_df_ratio(scratch, di, group_count) <= t2.theta_df) {
++                if !(self.dfg_decision(scratch, di, group_count, t2.theta_df)) {
+                     #[cfg(feature = "s1c_counters")]
+                     {
+                         scratch.s1c.elig_reject_mindf += 1;
+diff -ru "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-sel-1/src/lib.rs" "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/src/lib.rs"
+--- "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-sel-1/src/lib.rs"	2026-12-01 18:49:47.057241800 -0500
++++ "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/src/lib.rs"	2026-12-01 21:28:01.443046100 -0500
+@@ -7,6 +7,7 @@
+ pub mod acq_v01;
+ pub mod competitive;
+ pub mod direct_runtime;
++pub mod dfg_gate;
+ pub mod engine;
+ pub mod entropy_math;
+ pub mod osel;
+diff -ru "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-sel-1/src/pipeline.rs" "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/src/pipeline.rs"
+--- "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-sel-1/src/pipeline.rs"	2026-12-01 18:49:47.056233400 -0500
++++ "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/src/pipeline.rs"	2026-12-01 21:28:01.446064000 -0500
+@@ -119,6 +119,18 @@
+         self.scratch.s1c = Default::default();
+     }
+ 
++    /// O-DFG-1: reset the rarity-gate diagnostics (feature `dfg_counters` only).
++    #[cfg(feature = "dfg_counters")]
++    pub fn dfg_reset(&mut self) {
++        self.scratch.dfg = Default::default();
++    }
++
++    /// O-DFG-1: rarity-gate diagnostics of the last acquisition (feature `dfg_counters` only).
++    #[cfg(feature = "dfg_counters")]
++    pub fn dfg_counters(&self) -> &crate::direct_runtime::DfgCounters {
++        &self.scratch.dfg
++    }
++
+     /// O-SEL-1: reset the selection diagnostics (feature `osel_counters` only).
+     #[cfg(feature = "osel_counters")]
+     pub fn osel_reset(&mut self) {
+Only in 'C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-o-dfg-1/tests': dfg_gate_fixtures.rs

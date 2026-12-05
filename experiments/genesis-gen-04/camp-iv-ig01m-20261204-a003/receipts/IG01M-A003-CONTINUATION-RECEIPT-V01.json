@@ -1,0 +1,257 @@
+{
+  "schema": "genesis.ig01m.a003.continuation-closeout/v1",
+  "status": "CLOSED_WITH_QUALIFICATION_GAPS",
+  "scientific_classification": "developmental_only",
+  "recorded_at_utc": "2026-12-04T20:49:11Z",
+  "authority": "OWNER GO · A003 Operational Flexibility Amendment",
+  "lineage": {
+    "authoritative_attempt": "genesis-camp-iv-ig01m-20261204-a003",
+    "parent_stop_run": "research:run:genesis-gen-04-camp-iv-ig01m:a003-capacity-stop-20261204t131151z-r02:a001",
+    "parent_stop_receipt_preserved": true,
+    "continuation_is_append_only": true,
+    "a001_a002_and_bounded_storage_remediation_preserved": true,
+    "preflight_source_tree_sha256": "528d9959eb50ceae04c02c4f33d6df6e4edf6b5cbe5522eeed31b0a9a7cc1b5e",
+    "compiled_source_tree_sha256": "411d4f5ed75e4600a685c61330bd17265f641ade3207722cf5edf7a4fc7bfe5a",
+    "compiled_source_file_count": 44,
+    "cargo_manifest_sha256": "0766ffccbabc14334d138fc859773d6e1db096a4fab101d1403c765a3b1ae539",
+    "cargo_lock_sha256": "d5b9e16816c2a5949c0e669e78690d950b936d53a6badfc5a7897d00aabd75a0",
+    "parent_42_files_and_13_kernel_modules": "inherited_verified_hash_audit; no frozen-parent edits"
+  },
+  "storage_and_isolation": {
+    "build_target": "G:\\ig01m-a003\\target",
+    "cargo_home": "G:\\ig01m-a003\\cargo-home",
+    "temporary_root": "D:\\genesis-ig01m-a003-flex-20261204\\temp",
+    "new_output_root": "D:\\genesis-ig01m-a003-flex-20261204\\output",
+    "retained_historical_output_accounted": "H:\\ig01a003\\output",
+    "scientific_storage_treatment_changed": false,
+    "protected_artifacts_deleted_or_modified": false,
+    "temporary_junction_cleanup": "three verified junction objects removed; their C:\\code land\\clean-rust\\experiments targets remained intact"
+  },
+  "qualification": {
+    "m_qc": {
+      "status": "PARTIAL",
+      "configurations": [
+        {"layout": "R0", "features": ["o1_compact", "w1_active", "ig01m_instrument"], "compile": "PASS", "scale_execution": "PASS"},
+        {"layout": "P1", "features": ["o1_compact", "w1_active", "idx_p1", "ig01m_instrument"], "compile": "PASS", "scale_compare": "FAILED_EXIT_1"},
+        {"layout": "P2", "features": ["o1_compact", "w1_active", "idx_p2", "ig01m_instrument"], "compile": "PASS", "scale_compare": "FAILED_EXIT_1"},
+        {"layout": "P2 replay", "features": ["o1_compact", "w1_active", "idx_p2", "ig01m_instrument"], "compile_and_execution": "PASS_M5_R05"}
+      ],
+      "limitations": [
+        "P1/P2 full-scale comparison attempts produced no complete comparison receipt; exact failure cause is unresolved.",
+        "P1 golden suite was not executed.",
+        "Current-source typed entropy-refusal matrix and expanded persistence defect matrix were not fully requalified."
+      ]
+    },
+    "m_qs": {
+      "status": "PARTIAL",
+      "historical_twelve_control_receipt": "inherited only for its pinned source/configuration",
+      "small_corpus_r0_p1_p2_comparisons": "PASS; three 8-document layout comparisons",
+      "current_source_r0_golden": {"status": "PASS", "checks": 7120},
+      "current_source_p1_golden": {"status": "NOT_RUN"},
+      "current_source_p2_golden": {"status": "PASS", "checks": 7120},
+      "first_golden_invocation_failure": "preserved in resource ledger"
+    },
+    "m_qa": {
+      "overall": "INCOMPLETE_FAIL_CLOSED",
+      "m3_scoped_acceptance": "PASS",
+      "whole_instrument_acceptance": "NOT_ESTABLISHED",
+      "reason": "P1/P2 full-scale comparisons, P1 golden, current-source entropy refusal coverage, and expanded persistence defect controls remain incomplete."
+    }
+  },
+  "entropy_refusal_receipt": {
+    "status": "NOT_REQUALIFIED_ON_LATEST_SOURCE",
+    "expected_r0_behavior": "accept the frozen entropy configuration",
+    "expected_p1_p2_behavior": "typed EntropyArmUnsupported refusal; no silent fallback",
+    "arms": [
+      "PciCoverage",
+      "PciLexical",
+      "AddUnit",
+      "AddMean(mu=0.5)",
+      "ResoEntropy"
+    ],
+    "current_source_execution": "not run; prior test evidence remains pinned to its earlier source/configuration"
+  },
+  "persistence_defect_controls": {
+    "status": "PARTIAL_CURRENT_SOURCE_EVIDENCE",
+    "complete_output_and_independent_readback": "M3 trace output completed and was read/replayed; scoped positive evidence",
+    "invalid_population_negative_controls": [
+      {"control": "missing required observation", "expected": "reject or explicitly incomplete", "current_status": "NOT_REQUALIFIED"},
+      {"control": "duplicate sequence record", "expected": "reject", "current_status": "NOT_REQUALIFIED"},
+      {"control": "invalid sequence order", "expected": "reject when binding", "current_status": "NOT_REQUALIFIED"},
+      {"control": "truncated record", "expected": "reject", "current_status": "NOT_REQUALIFIED"},
+      {"control": "malformed encoded record", "expected": "reject", "current_status": "NOT_REQUALIFIED"},
+      {"control": "incorrect attempt identity", "expected": "reject", "current_status": "NOT_REQUALIFIED"},
+      {"control": "incorrect workload or source binding", "expected": "reject", "current_status": "NOT_REQUALIFIED"},
+      {"control": "missing completion marker", "expected": "population remains incomplete", "current_status": "NOT_REQUALIFIED"},
+      {"control": "invalid output destination", "expected": "explicit execution failure", "current_status": "NOT_REQUALIFIED"},
+      {"control": "interrupted child process", "expected": "partial observations and independent resource receipt preserved", "current_status": "NOT_REQUALIFIED"}
+    ]
+  },
+  "repair_history": [
+    {"attempt": "ig01m-a003-offline-replay-r01", "status": "FAILED_COMPILE", "note": "typed engine errors were passed to a Display-only wrapper"},
+    {"attempt": "ig01m-a003-offline-replay-r02", "status": "FAILED_COMPILE", "note": "same typed-error conversion defect; no program execution"},
+    {"attempt": "ig01m-a003-offline-replay-r03", "status": "FAILED_COMPILE", "note": "mutable geometry digest borrowed by two callbacks; count type mismatches"},
+    {"attempt": "ig01m-a003-offline-replay-r04", "status": "FAILED_COMPILE", "note": "usize/u64 semantic replay count comparison remained mismatched"},
+    {"attempt": "ig01m-a003-offline-replay-r05", "status": "PASS", "note": "isolated diagnostic adapter compiled and completed the offline replay"}
+  ],
+  "observation_acceptance_receipt": {
+    "m3_trace": "PASS_SCOPED; complete marker, all 36 query rows and 3,923 events; independently read and replayed",
+    "r0_projection": "36/36 exact rows",
+    "p2_projection": "36/36 exact rows including position work",
+    "whole_instrument": "NOT_ACCEPTED; mandatory cross-layout and negative-control coverage is incomplete"
+  },
+  "complete_resource_receipt": {
+    "authority": "same A003 cumulative resource envelope; relocation did not reset accounting",
+    "supervisor": "camp-iv-ig01m/scripts/supervise.py; Windows Job Object limits verified in each ledger row",
+    "ledger_is_authoritative": true,
+    "limits_and_observations": "see resource_accounting"
+  },
+  "m1_r0_scale100k": {
+    "status": "MEASURED_R0_ONLY",
+    "source_sha256": "76e1c56f6b0accf7b278b257215d39409f86f8e72e02401dbdeadcc49f8f67ef",
+    "regime": "mixed",
+    "seed": 102,
+    "documents": 100000,
+    "engine_live_bytes": 249740044,
+    "construction_peak_extra_bytes": 375972092,
+    "pre_build_baseline_live_bytes": 66408054,
+    "construction_gross_alloc_calls": 36078826,
+    "construction_gross_requested_bytes": 3105215525,
+    "census_gross_alloc_calls": 653787,
+    "census_gross_requested_bytes": 199886705,
+    "census_net_live_bytes": 1762,
+    "post_engine_drop_live_delta_bytes": 30379,
+    "modeled_capacity_bytes_sum": 249739956,
+    "modeled_len_bytes_sum": 197079844,
+    "unattributed_vs_capacity_bytes": 88,
+    "unattributed_vs_len_bytes": 52660200,
+    "postings": {"logical_postings": 5894854, "serialized_records": 5978134, "bytes": 99937567, "file_sha256": "3272bc94ea2492b811f6f54cf9417d21c5209842f73a4a8ec01463a4f078345e"},
+    "occurrences": {"records": 5894854, "bytes": 92026074, "file_sha256": "5241f978ee2d716c3e55e00eebf78fc7725fb44512e94d620b61c434f7312981"},
+    "terms_sidecar": {"bytes": 38164280, "file_sha256": "668a3912444efa836ef098c3f658787e234c3ebef129c3d0c4adeacfe6379ffb"},
+    "independent_full_scale_cross_layout_comparison": "NOT_ESTABLISHED"
+  },
+  "m2_p2_longprose_geometry": {
+    "status": "VALIDATED_FOR_REPLAY_DOMAIN",
+    "documents": 101,
+    "queries": 36,
+    "stream_blocks": 505,
+    "nonempty_blocks": 404,
+    "empty_blocks": 101,
+    "span_headers": 45289,
+    "stream_bytes": 488561,
+    "encoded_header_bytes": 91044,
+    "encoded_payload_bytes": 396827,
+    "boundary_key_payload_and_occurrence_invariants": true
+  },
+  "m3_longprose_p2": {
+    "status": "PASS",
+    "query_invocations": 36,
+    "repeat_query_invocations": 0,
+    "trace_attempt": "ig01m-a003-longprose-p2-r02",
+    "trace_workload": "ig01m-longprose-dev-v01:p2:v3-ab:single-pass",
+    "sections_sha256": "4532a494f87fef21a7825fae0bd2ee3534796f3d798325ff350d7dde0c8356cb",
+    "queries_sha256": "cfcdd2491f33e6236080a90d9fe4b235b36be9fd82f2c980a03b9d20d708218c",
+    "source_binding_sha256": "d70be5908fc110fdcce17e5add6b50f28a7be8dd515269772e375536d146595d",
+    "trace_sha256": "ebe0768b9fdd5d43749422f18d1e46dcfdeba832f0a9a7e5ae2dacfc1e17c3d5",
+    "events": 3923,
+    "header_visits": 314562,
+    "header_bytes_inspected": 638414,
+    "payload_bytes_accessed": 59560,
+    "materialized_spans": 3923,
+    "materialized_occurrences": 21288,
+    "header_visits_per_materialized_span": 80.1840428243691,
+    "independent_baseline_replay_events_matched": 3923,
+    "historical_r0_projection_rows_matched": 36,
+    "historical_p2_projection_rows_with_position_work_matched": 36,
+    "parent_event_count": 0,
+    "exclusive_equals_inclusive_for_this_trace": true,
+    "max_recorded_workspace_scratch_capacity_component_bytes": 384,
+    "per_event_allocator_calls_recorded": false
+  },
+  "m4_allocator_lifecycle": {
+    "status": "R0_ONLY",
+    "r0_lifecycle_measurements": "reported_under_m1_r0_scale100k",
+    "matched_current_p1_p2_allocator_live_screen": "UNAVAILABLE",
+    "capacity_reclamation_performed": false
+  },
+  "m5_offline_replay": {
+    "status": "PASS_OFFLINE_REPLAY_ONLY",
+    "source_tree_sha256": "411d4f5ed75e4600a685c61330bd17265f641ade3207722cf5edf7a4fc7bfe5a",
+    "replay_binary_sha256": "74b3d2da96353f02cbf91dc06186787ea9b7b5cee3d551e44fc0e75fa472714d",
+    "attempt": "ig01m-a003-offline-replay-r05",
+    "baseline_events_matched": 3923,
+    "historical_r0_rows_matched": 36,
+    "historical_p2_rows_matched": 36,
+    "restart_intervals": [
+      {"spans": 8, "restart_header_visits": 17218, "reduction_percent": 94.52635728409662, "recovered_visits": 297344, "checkpoints": 5836, "modeled_metadata_bytes": 221184, "directory_key_comparisons": 19937, "access_events_matched": 3923},
+      {"spans": 16, "restart_header_visits": 32338, "reduction_percent": 89.71967370502476, "recovered_visits": 282224, "checkpoints": 3025, "modeled_metadata_bytes": 117177, "directory_key_comparisons": 16274, "access_events_matched": 3923},
+      {"spans": 32, "restart_header_visits": 59490, "reduction_percent": 81.08798901329467, "recovered_visits": 255072, "checkpoints": 1639, "modeled_metadata_bytes": 65895, "directory_key_comparisons": 12800, "access_events_matched": 3923}
+    ],
+    "query_local_reuse": {
+      "baseline_header_visits": 314562,
+      "modeled_header_visits": 136400,
+      "recovered_header_visits": 178162,
+      "recovered_share_percent": 56.6381190353571,
+      "peak_modeled_scratch_bytes": 109567,
+      "scratch_budget_bytes": 1048576,
+      "budget_fallbacks": 0,
+      "exact_operation_outcome_and_payload_replay_matches": 3923,
+      "repeated_key_events_and_hits": 16,
+      "same_stream_new_key_accesses": 2778,
+      "same_stream_prefix_visits_saved": 177015,
+      "metadata_widths_are_modeled_not_measured": true
+    }
+  },
+  "treatment_triggers": {
+    "p2_r": {"classification": "UNEVALUABLE_FROM_AVAILABLE_EVIDENCE", "structural_replay_thresholds_met": true, "memory_screen_available": false, "reason": "No compatible current P1/P2 retained-allocation comparison was published."},
+    "p2_m": {"classification": "SUPPORTED_FOR_TREATMENT_PROPOSAL", "offline_thresholds_met": true, "native_treatment_implemented": false, "latency_or_pareto_claim": false}
+  },
+  "golden_verification": {
+    "r0": {"checks": 7120, "status": "PASS"},
+    "p1": {"checks": 0, "status": "NOT_RUN"},
+    "p2": {"checks": 7120, "status": "PASS"},
+    "aggregate_checks_passed": 14240,
+    "p1_obligation_remains_open": true
+  },
+  "additional_deliverable_equivalents": {
+    "authoritative_lineage_manifest": "lineage and source_identity fields in this receipt",
+    "consolidation_diff": "IG01M-A003-CONSOLIDATION-DIFF.txt",
+    "layout_qualification_matrix": "qualification.m_qc and qualification.m_qs",
+    "entropy_refusal_receipt": "entropy_refusal_receipt",
+    "persistence_defect_controls": "persistence_defect_controls",
+    "repair_history": "repair_history plus append-only resource ledger",
+    "observation_acceptance_receipt": "observation_acceptance_receipt",
+    "complete_resource_receipt": "complete_resource_receipt and resource_accounting"
+  },
+  "resource_accounting": {
+    "ledger_path": "receipts/IG01M-A003-RESOURCE-LEDGER.jsonl",
+    "ledger_sha256": "8d7598dc56cf989d00e9848c1e10b71c1b28decd19a586e80a4331458069f549",
+    "supervised_command_count": 50,
+    "cumulative_supervised_seconds": 1730.0202932001557,
+    "cumulative_limit_seconds": 5400,
+    "remaining_seconds_at_close": 3669.9797067998443,
+    "max_process_group_commit_bytes": 634544128,
+    "process_group_commit_ceiling_bytes": 4294967296,
+    "peak_sampled_disk_growth_bytes": 5385679641,
+    "sampled_disk_stop_bytes": 5905580032,
+    "final_supervised_output_bytes": 232237460,
+    "output_stop_bytes": 943718400,
+    "stop_reason": null,
+    "launch_accounting_note": "The six remaining check/test/verifier launches recorded at preflight were consumed by the three layout comparisons and golden verification attempts; later supervised entries were authorized developmental workloads or M5 replay attempts."
+  },
+  "gate_disposition": {
+    "iv_g0": "PASS_BOUNDED_FOUNDATION_AND_REFERENCE_INTEGRITY",
+    "iv_g1": "PARTIAL; R0 and P2 LONGPROSE anatomy qualified only within reported scope",
+    "iv_g2": "P2-M SUPPORTED_FOR_TREATMENT_PROPOSAL; P2-R UNEVALUABLE; no treatment authorized",
+    "iv_g3": "PROPOSALS_ONLY; comparative distribution evidence is insufficient for broad representation-treatment conclusions",
+    "overall": "A003 closeout is complete as an honest partial disposition; full M-QA and global IG-01M qualification were not achieved."
+  },
+  "containment": {
+    "frozen_parent_modified": false,
+    "production_integration": false,
+    "protected_evaluation_access": false,
+    "representation_treatment_implemented": false,
+    "capacity_reclaimed": false,
+    "new_population_or_query_grid": false
+  }
+}

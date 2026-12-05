@@ -1,0 +1,21 @@
+{
+  "schema":"genesis.ig01.execution-resource-receipt/v1",
+  "disposition":"OPEN_UNRESOLVED",
+  "frozen_contract":"IG01-FROZEN-DIAGNOSTIC-EXECUTION-CONTRACT-V01.json",
+  "actual_attempts":[
+    {"attempt_id":"ig01-r0-longprose-a001","layout":"IDX-R0","workload":"LONGPROSE_DEV_V01","status":"failed_output_persistence_no_usable_observations","launch_count":1,"index_constructions":1,"query_loop_invocations":36,"basis":"harness records output only after the fixed 36-query loop; the captured OS error 123 occurs on final result-path creation/write","error":"The filename, directory name, or volume label syntax is incorrect. (os error 123)","stdout":"empty","stderr_path":"D:/phoenix-target-overgraph/genesis-ig01/run-r0-longprose.stderr.log","stderr_bytes":89,"result_artifact":"not produced","durable_rows_or_aggregates":"none","memory_peak":"not captured in the wrapper receipt","temporary_disk_growth":"not captured as a before/after measurement","timings":"not recoverable because final JSON was not written","action":"preserve failure; do not rerun under one-pass contract"}
+  ],
+  "not_started":[
+    {"layout":"IDX-P0","workload":"LONGPROSE_DEV_V01","reason":"no valid persisted R0 baseline; dependent comparison stop"},
+    {"layout":"IDX-P1","workload":"LONGPROSE_DEV_V01","reason":"no valid persisted R0 baseline; dependent comparison stop"},
+    {"layout":"IDX-P2","workload":"LONGPROSE_DEV_V01","reason":"no valid persisted R0 baseline; dependent comparison stop"},
+    {"layout":"IDX-R0","workload":"SCALE_100000_mixed_G8_seed102","reason":"dependent comparison stop; no automatic rerun or partial envelope spending"},
+    {"layout":"IDX-P0","workload":"SCALE_100000_mixed_G8_seed102","reason":"dependent comparison stop"},
+    {"layout":"IDX-P1","workload":"SCALE_100000_mixed_G8_seed102","reason":"dependent comparison stop"},
+    {"layout":"IDX-P2","workload":"SCALE_100000_mixed_G8_seed102","reason":"dependent comparison stop"}
+  ],
+  "monitored_builds":{"process_tree_peak_sampling":"Win32_Process.PrivatePageCount once per second across Cargo and descendants","results":[{"layout":"P0","seconds":165.3,"peak_mib":376.3},{"layout":"P1","seconds":34.2,"peak_mib":266.9},{"layout":"P2","seconds":31.7,"peak_mib":267.1},{"layout":"R0","seconds":31.6,"peak_mib":276.2}],"total_wall_seconds":262.8,"highest_build_peak_mib":376.3},
+  "resource_limits":{"private_commit_bytes":4294967296,"temp_disk_growth_bytes":8589934592,"cumulative_machine_seconds":5400,"builds_observed_within_private_commit_and_elapsed_limits":true,"query_attempt_resource_compliance":"unresolved because run monitor receipt did not preserve a peak or disk delta","preflight_compile_test_peak":"unobserved as predeclared in frozen contract"},
+  "integrity_and_stop":"No exact R0 result artifact was available for checking output parity. No dependent layout or SCALE run was started. No automatic rerun occurred.",
+  "scope_claim":"One attempted diagnostic arm only; no comparative result and no latency qualification."
+}

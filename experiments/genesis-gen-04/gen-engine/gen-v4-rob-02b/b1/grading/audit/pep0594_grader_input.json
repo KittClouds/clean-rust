@@ -1,0 +1,947 @@
+{
+ "root": "pep0594",
+ "information_needs": [
+  {
+   "id": "pep0594-N1",
+   "need": "Why did the proposal argue that unmaintained standard library modules should be taken out of Python?"
+  },
+  {
+   "id": "pep0594-N2",
+   "need": "When would deprecated standard library modules begin issuing warnings, and how long would they remain shipped?"
+  }
+ ],
+ "passages": [
+  {
+   "passage_id": "pep0594-P0000",
+   "text": "PEP 594 – Removing dead batteries from the standard library | peps.python.org"
+  },
+  {
+   "passage_id": "pep0594-P0001",
+   "text": "PEP 594 – Removing dead batteries from the standard library"
+  },
+  {
+   "passage_id": "pep0594-P0002",
+   "text": "PEP 594 – Removing dead batteries from the standard library"
+  },
+  {
+   "passage_id": "pep0594-P0003",
+   "text": "Creating/maintaining a separate repo for the deprecated modules"
+  },
+  {
+   "passage_id": "pep0594-P0004",
+   "text": "This PEP proposed a list of standard library modules to be removed from the"
+  },
+  {
+   "passage_id": "pep0594-P0005",
+   "text": "standard library. The modules are mostly historic data formats (e.g. Commodore"
+  },
+  {
+   "passage_id": "pep0594-P0006",
+   "text": "and SUN file formats), APIs and operating systems that have been superseded a"
+  },
+  {
+   "passage_id": "pep0594-P0007",
+   "text": "long time ago (e.g. Mac OS 9), or modules that have security implications and"
+  },
+  {
+   "passage_id": "pep0594-P0008",
+   "text": "The PEP follows in the footsteps of other PEPS like PEP 3108. The"
+  },
+  {
+   "passage_id": "pep0594-P0009",
+   "text": "Standard Library Reorganization proposal removed a bunch of modules from"
+  },
+  {
+   "passage_id": "pep0594-P0010",
+   "text": "Python 3.0. In 2007, the PEP referred to maintenance burden as:"
+  },
+  {
+   "passage_id": "pep0594-P0011",
+   "text": "“Over the years, certain modules have become a heavy burden upon python-dev"
+  },
+  {
+   "passage_id": "pep0594-P0012",
+   "text": "to maintain. In situations like this, it is better for the module to be"
+  },
+  {
+   "passage_id": "pep0594-P0013",
+   "text": "given to the community to maintain to free python-dev to focus more on"
+  },
+  {
+   "passage_id": "pep0594-P0014",
+   "text": "language support and other modules in the standard library that do not take"
+  },
+  {
+   "passage_id": "pep0594-P0015",
+   "text": "up an undue amount of time and effort.”"
+  },
+  {
+   "passage_id": "pep0594-P0016",
+   "text": "The withdrawn PEP 206 from 2000 expresses issues with the Python standard"
+  },
+  {
+   "passage_id": "pep0594-P0017",
+   "text": "“[…] the standard library modules aren’t always the best choices for a"
+  },
+  {
+   "passage_id": "pep0594-P0018",
+   "text": "job. Some library modules were quick hacks (e.g. calendar,"
+  },
+  {
+   "passage_id": "pep0594-P0019",
+   "text": "commands), some were designed poorly and are now near-impossible to"
+  },
+  {
+   "passage_id": "pep0594-P0020",
+   "text": "fix (cgi), and some have been rendered obsolete by other, more complete"
+  },
+  {
+   "passage_id": "pep0594-P0021",
+   "text": "Back in the early days of Python, the interpreter came with a large set of"
+  },
+  {
+   "passage_id": "pep0594-P0022",
+   "text": "useful modules. This was often referred to as “batteries included”"
+  },
+  {
+   "passage_id": "pep0594-P0023",
+   "text": "philosophy and was one of the cornerstones to Python’s success story."
+  },
+  {
+   "passage_id": "pep0594-P0024",
+   "text": "Users didn’t have to figure out how to download and install separate"
+  },
+  {
+   "passage_id": "pep0594-P0025",
+   "text": "packages in order to write a simple web server or parse email."
+  },
+  {
+   "passage_id": "pep0594-P0026",
+   "text": "Times have changed. With the introduction of PyPI (née Cheeseshop), setuptools,"
+  },
+  {
+   "passage_id": "pep0594-P0027",
+   "text": "and later pip, it became simple and straightforward to download and install"
+  },
+  {
+   "passage_id": "pep0594-P0028",
+   "text": "packages. Nowadays Python has a rich and vibrant ecosystem of third-party"
+  },
+  {
+   "passage_id": "pep0594-P0029",
+   "text": "packages. It’s pretty much standard to either install packages from PyPI or"
+  },
+  {
+   "passage_id": "pep0594-P0030",
+   "text": "use one of the many Python or Linux distributions."
+  },
+  {
+   "passage_id": "pep0594-P0031",
+   "text": "On the other hand, Python’s standard library is piling up with cruft, unnecessary"
+  },
+  {
+   "passage_id": "pep0594-P0032",
+   "text": "duplication of functionality, and dispensable features. This is undesirable"
+  },
+  {
+   "passage_id": "pep0594-P0033",
+   "text": "Any additional module increases the maintenance cost for the Python core"
+  },
+  {
+   "passage_id": "pep0594-P0034",
+   "text": "development team. The team has limited resources, reduced maintenance cost"
+  },
+  {
+   "passage_id": "pep0594-P0035",
+   "text": "Modules in the standard library are generally favored and seen as the"
+  },
+  {
+   "passage_id": "pep0594-P0036",
+   "text": "de facto solution for a problem. A majority of users only pick third-party"
+  },
+  {
+   "passage_id": "pep0594-P0037",
+   "text": "modules to replace a stdlib module, when they have a compelling reason, e.g."
+  },
+  {
+   "passage_id": "pep0594-P0038",
+   "text": "lxml instead of xml. The removal of an unmaintained stdlib module"
+  },
+  {
+   "passage_id": "pep0594-P0039",
+   "text": "increases the chances of a community-contributed module to become widely"
+  },
+  {
+   "passage_id": "pep0594-P0040",
+   "text": "A lean and mean standard library benefits platforms with limited resources"
+  },
+  {
+   "passage_id": "pep0594-P0041",
+   "text": "like devices with just a few hundred kilobyte of storage (e.g. BBC"
+  },
+  {
+   "passage_id": "pep0594-P0042",
+   "text": "Micro:bit). Python on mobile platforms like BeeWare or WebAssembly"
+  },
+  {
+   "passage_id": "pep0594-P0043",
+   "text": "(e.g. pyodide) also benefit from reduced download size."
+  },
+  {
+   "passage_id": "pep0594-P0044",
+   "text": "The modules in this PEP have been selected for deprecation because their"
+  },
+  {
+   "passage_id": "pep0594-P0045",
+   "text": "removal is either least controversial or most beneficial. For example,"
+  },
+  {
+   "passage_id": "pep0594-P0046",
+   "text": "least controversial are 30-year-old multimedia formats like the sunau"
+  },
+  {
+   "passage_id": "pep0594-P0047",
+   "text": "audio format, which was used on SPARC and NeXT workstations in the late"
+  },
+  {
+   "passage_id": "pep0594-P0048",
+   "text": "1980s. The crypt module has fundamental flaws that are better solved"
+  },
+  {
+   "passage_id": "pep0594-P0049",
+   "text": "This PEP also designates some modules as not scheduled for removal. Some"
+  },
+  {
+   "passage_id": "pep0594-P0050",
+   "text": "modules have been deprecated for several releases or seem unnecessary at"
+  },
+  {
+   "passage_id": "pep0594-P0051",
+   "text": "first glance. However it is beneficial to keep the modules in the standard"
+  },
+  {
+   "passage_id": "pep0594-P0052",
+   "text": "library, mostly for environments where installing a package from PyPI is not"
+  },
+  {
+   "passage_id": "pep0594-P0053",
+   "text": "an option. This can be corporate environments or classrooms where external"
+  },
+  {
+   "passage_id": "pep0594-P0054",
+   "text": "The usage of FTP is declining, but some files are still provided over"
+  },
+  {
+   "passage_id": "pep0594-P0055",
+   "text": "the FTP protocol or hosters offer FTP to upload content. Therefore,"
+  },
+  {
+   "passage_id": "pep0594-P0056",
+   "text": "The optparse and getopt modules are widely used. They are mature"
+  },
+  {
+   "passage_id": "pep0594-P0057",
+   "text": "According to David Beazley [5] the wave module is easy to teach to"
+  },
+  {
+   "passage_id": "pep0594-P0058",
+   "text": "kids and can make crazy sounds. Making a computer generate sounds is a"
+  },
+  {
+   "passage_id": "pep0594-P0059",
+   "text": "powerful and highly motivating exercise for a nine-year-old aspiring developer."
+  },
+  {
+   "passage_id": "pep0594-P0060",
+   "text": "Starting with Python 3.11, deprecated modules will start issuing"
+  },
+  {
+   "passage_id": "pep0594-P0061",
+   "text": "DeprecationWarning. The estimated EOL of Python 3.10, the last"
+  },
+  {
+   "passage_id": "pep0594-P0062",
+   "text": "There should be no specific change compared to Python 3.11."
+  },
+  {
+   "passage_id": "pep0594-P0063",
+   "text": "This is the last version of Python with the deprecated modules,"
+  },
+  {
+   "passage_id": "pep0594-P0064",
+   "text": "All modules deprecated by this PEP are removed from the main branch"
+  },
+  {
+   "passage_id": "pep0594-P0065",
+   "text": "of the CPython repository and are no longer distributed as part of Python."
+  },
+  {
+   "passage_id": "pep0594-P0066",
+   "text": "The modules are grouped as data encoding, multimedia, network, OS interface,"
+  },
+  {
+   "passage_id": "pep0594-P0067",
+   "text": "and misc modules. The majority of modules are for old data formats or"
+  },
+  {
+   "passage_id": "pep0594-P0068",
+   "text": "old APIs. Some others are rarely useful and have better replacements on"
+  },
+  {
+   "passage_id": "pep0594-P0069",
+   "text": "PyPI, e.g. Pillow for image processing or NumPy-based projects to deal with"
+  },
+  {
+   "passage_id": "pep0594-P0070",
+   "text": "Some module deprecations proposed by PEP 3108 for 3.0 and PEP 206 for"
+  },
+  {
+   "passage_id": "pep0594-P0071",
+   "text": "2.0. The added in column illustrates, when a module was originally designed"
+  },
+  {
+   "passage_id": "pep0594-P0072",
+   "text": "and added to the standard library. The has maintainer column refers to the"
+  },
+  {
+   "passage_id": "pep0594-P0073",
+   "text": "uuencode format, an old binary encoding format for email from 1980. The uu"
+  },
+  {
+   "passage_id": "pep0594-P0074",
+   "text": "format has been replaced by MIME. The uu codec is provided by the binascii"
+  },
+  {
+   "passage_id": "pep0594-P0075",
+   "text": "module. There’s also encodings/uu_codec.py which is a codec for the"
+  },
+  {
+   "passage_id": "pep0594-P0076",
+   "text": "the Sun External Data Representation Standard. XDR is an old binary"
+  },
+  {
+   "passage_id": "pep0594-P0077",
+   "text": "serialization format from 1987. These days it’s rarely used outside"
+  },
+  {
+   "passage_id": "pep0594-P0078",
+   "text": "support for reading and writing AIFF and AIFF-C files. The Audio Interchange"
+  },
+  {
+   "passage_id": "pep0594-P0079",
+   "text": "File Format is an old audio format from 1988 based on Amiga IFF. It was most"
+  },
+  {
+   "passage_id": "pep0594-P0080",
+   "text": "commonly used on the Apple Macintosh. These days only few specialized"
+  },
+  {
+   "passage_id": "pep0594-P0081",
+   "text": "A user disclosed [6] that the post production film industry makes heavy"
+  },
+  {
+   "passage_id": "pep0594-P0082",
+   "text": "use of the AIFC file format. The usage of the aifc module in closed source"
+  },
+  {
+   "passage_id": "pep0594-P0083",
+   "text": "and internal software was unknown prior to the first posting of this PEP. This"
+  },
+  {
+   "passage_id": "pep0594-P0084",
+   "text": "may be a compelling argument to keep the aifc module in the standard"
+  },
+  {
+   "passage_id": "pep0594-P0085",
+   "text": "library. The file format is stable and the module does not require much"
+  },
+  {
+   "passage_id": "pep0594-P0086",
+   "text": "maintenance. The strategic benefits for Python may outmatch the burden."
+  },
+  {
+   "passage_id": "pep0594-P0087",
+   "text": "contains helper functions to manipulate raw audio data and adaptive"
+  },
+  {
+   "passage_id": "pep0594-P0088",
+   "text": "differential pulse-code modulated audio data. The module is implemented in"
+  },
+  {
+   "passage_id": "pep0594-P0089",
+   "text": "C without any additional dependencies. The aifc, sunau, and wave"
+  },
+  {
+   "passage_id": "pep0594-P0090",
+   "text": "The byteswap operation in the wave module can be substituted with little"
+  },
+  {
+   "passage_id": "pep0594-P0091",
+   "text": "extra work. In case aifc is not deprecated as well, a reduced version of"
+  },
+  {
+   "passage_id": "pep0594-P0092",
+   "text": "the audioop module is converted into a private implementation detail,"
+  },
+  {
+   "passage_id": "pep0594-P0093",
+   "text": "support for reading and writing Electronic Arts’ Interchange File Format."
+  },
+  {
+   "passage_id": "pep0594-P0094",
+   "text": "IFF is an old audio file format originally introduced for Commodore and"
+  },
+  {
+   "passage_id": "pep0594-P0095",
+   "text": "simple tool to guess the image file format from the first 32 bytes"
+  },
+  {
+   "passage_id": "pep0594-P0096",
+   "text": "of a file or buffer. It supports only a limited number of formats and"
+  },
+  {
+   "passage_id": "pep0594-P0097",
+   "text": "module provides support for Open Sound System, an interface to sound"
+  },
+  {
+   "passage_id": "pep0594-P0098",
+   "text": "playback and capture devices. OSS was initially free software, but later"
+  },
+  {
+   "passage_id": "pep0594-P0099",
+   "text": "support for newer sound devices and improvements were proprietary. Linux"
+  },
+  {
+   "passage_id": "pep0594-P0100",
+   "text": "community abandoned OSS in favor of ALSA [1]. Some operating systems like"
+  },
+  {
+   "passage_id": "pep0594-P0101",
+   "text": "OpenBSD and NetBSD provide an incomplete [2] emulation of OSS."
+  },
+  {
+   "passage_id": "pep0594-P0102",
+   "text": "To best of my knowledge, FreeBSD is the only widespread operating system"
+  },
+  {
+   "passage_id": "pep0594-P0103",
+   "text": "that uses Open Sound System as of today. The ossaudiodev hasn’t seen any"
+  },
+  {
+   "passage_id": "pep0594-P0104",
+   "text": "improvements or new features since 2003. All commits since 2003 are"
+  },
+  {
+   "passage_id": "pep0594-P0105",
+   "text": "project-wide code cleanups and a couple of bug fixes. It would be beneficial"
+  },
+  {
+   "passage_id": "pep0594-P0106",
+   "text": "for both FreeBSD community and core development, if the module would be"
+  },
+  {
+   "passage_id": "pep0594-P0107",
+   "text": "maintained and distributed by people that care for it and use it."
+  },
+  {
+   "passage_id": "pep0594-P0108",
+   "text": "The standard library used to have more audio-related modules. The other"
+  },
+  {
+   "passage_id": "pep0594-P0109",
+   "text": "were removed in 2007 as part of the PEP 3108 stdlib re-organization."
+  },
+  {
+   "passage_id": "pep0594-P0110",
+   "text": "similar to the imghdr module but for audio formats. It guesses file"
+  },
+  {
+   "passage_id": "pep0594-P0111",
+   "text": "format, channels, frame rate, and sample widths from the first 512 bytes of"
+  },
+  {
+   "passage_id": "pep0594-P0112",
+   "text": "a file or buffer. The module only supports AU, AIFF, HCOM, VOC, WAV, and"
+  },
+  {
+   "passage_id": "pep0594-P0113",
+   "text": "support for Sun AU sound format. It’s yet another old, obsolete file format."
+  },
+  {
+   "passage_id": "pep0594-P0114",
+   "text": "The asynchat module is built on top of"
+  },
+  {
+   "passage_id": "pep0594-P0115",
+   "text": "asyncore and has been deprecated since Python 3.6."
+  },
+  {
+   "passage_id": "pep0594-P0116",
+   "text": "the first module for asynchronous socket service clients and servers. It"
+  },
+  {
+   "passage_id": "pep0594-P0117",
+   "text": "has been replaced by asyncio and is deprecated since Python 3.6."
+  },
+  {
+   "passage_id": "pep0594-P0118",
+   "text": "The asyncore module is also used in stdlib tests. The tests for"
+  },
+  {
+   "passage_id": "pep0594-P0119",
+   "text": "ftplib, logging, smptd, smtplib, and ssl are partly"
+  },
+  {
+   "passage_id": "pep0594-P0120",
+   "text": "based on asyncore. These tests must be updated to use asyncio or"
+  },
+  {
+   "passage_id": "pep0594-P0121",
+   "text": "module for Common Gateway Interface (CGI) scripts. CGI is deemed as"
+  },
+  {
+   "passage_id": "pep0594-P0122",
+   "text": "inefficient because every incoming request is handled in a new process."
+  },
+  {
+   "passage_id": "pep0594-P0123",
+   "text": "“[…] designed poorly and are now near-impossible to fix (cgi) […]”"
+  },
+  {
+   "passage_id": "pep0594-P0124",
+   "text": "Replacements for the various parts of cgi which are not directly"
+  },
+  {
+   "passage_id": "pep0594-P0125",
+   "text": "parse with urllib.parse.parse_qs (parse is just a wrapper)"
+  },
+  {
+   "passage_id": "pep0594-P0126",
+   "text": "typically be replaced by using multipart (for POST and PUT"
+  },
+  {
+   "passage_id": "pep0594-P0127",
+   "text": "As an explicit example of how close parse_header and"
+  },
+  {
+   "passage_id": "pep0594-P0128",
+   "text": "helper for the cgi module for configurable tracebacks."
+  },
+  {
+   "passage_id": "pep0594-P0129",
+   "text": "The cgitb module is not used by any major Python web framework (Django,"
+  },
+  {
+   "passage_id": "pep0594-P0130",
+   "text": "Pyramid, Plone, Flask, CherryPy, or Bottle). Only Paste uses it in an"
+  },
+  {
+   "passage_id": "pep0594-P0131",
+   "text": "a simple implementation of a SMTP mail server. The module documentation"
+  },
+  {
+   "passage_id": "pep0594-P0132",
+   "text": "marks the module as deprecated and recommends aiosmtpd instead. The"
+  },
+  {
+   "passage_id": "pep0594-P0133",
+   "text": "deprecation message was added in releases 3.4.7, 3.5.4, and 3.6.1."
+  },
+  {
+   "passage_id": "pep0594-P0134",
+   "text": "implements the client side of the Network News Transfer Protocol (nntp). News"
+  },
+  {
+   "passage_id": "pep0594-P0135",
+   "text": "groups used to be a dominant platform for online discussions. Over the last"
+  },
+  {
+   "passage_id": "pep0594-P0136",
+   "text": "two decades, news has been slowly but steadily replaced with mailing lists"
+  },
+  {
+   "passage_id": "pep0594-P0137",
+   "text": "activity since 2014. This is a good indicator that the public interest in"
+  },
+  {
+   "passage_id": "pep0594-P0138",
+   "text": "The nntplib tests have been the cause of additional work in the recent"
+  },
+  {
+   "passage_id": "pep0594-P0139",
+   "text": "past. Python only contains the client side of NNTP, so the tests connect to"
+  },
+  {
+   "passage_id": "pep0594-P0140",
+   "text": "external news servers. The servers are sometimes unavailable, too slow, or do"
+  },
+  {
+   "passage_id": "pep0594-P0141",
+   "text": "not work correctly over IPv6. The situation causes flaky test runs on"
+  },
+  {
+   "passage_id": "pep0594-P0142",
+   "text": "provides a Telnet class that implements the Telnet protocol."
+  },
+  {
+   "passage_id": "pep0594-P0143",
+   "text": "password hashing based on the crypt(3) function from libcrypt or"
+  },
+  {
+   "passage_id": "pep0594-P0144",
+   "text": "libxcrypt on Unix-like platforms. The algorithms are mostly old, of poor"
+  },
+  {
+   "passage_id": "pep0594-P0145",
+   "text": "quality and insecure. Users are discouraged from using them."
+  },
+  {
+   "passage_id": "pep0594-P0146",
+   "text": "The module is not available on Windows. Cross-platform applications need"
+  },
+  {
+   "passage_id": "pep0594-P0147",
+   "text": "Only DES encryption is guaranteed to be available. DES has an extremely"
+  },
+  {
+   "passage_id": "pep0594-P0148",
+   "text": "MD5, salted SHA256, salted SHA512, and Blowfish are optional extensions."
+  },
+  {
+   "passage_id": "pep0594-P0149",
+   "text": "SSHA256 and SSHA512 are glibc extensions. Blowfish (bcrypt) is the only"
+  },
+  {
+   "passage_id": "pep0594-P0150",
+   "text": "algorithm that is still secure. However it’s in glibc and therefore not"
+  },
+  {
+   "passage_id": "pep0594-P0151",
+   "text": "Depending on the platform, the crypt module is not thread safe. Only"
+  },
+  {
+   "passage_id": "pep0594-P0152",
+   "text": "The module was never useful to interact with system user and password"
+  },
+  {
+   "passage_id": "pep0594-P0153",
+   "text": "databases. On BSD, macOS, and Linux, all user authentication and"
+  },
+  {
+   "passage_id": "pep0594-P0154",
+   "text": "password modification operations must go through PAM (pluggable"
+  },
+  {
+   "passage_id": "pep0594-P0155",
+   "text": "NIS/YP support. Network Information Service / Yellow Pages is an old and"
+  },
+  {
+   "passage_id": "pep0594-P0156",
+   "text": "deprecated directory service protocol developed by Sun Microsystems. Its"
+  },
+  {
+   "passage_id": "pep0594-P0157",
+   "text": "designed successor NIS+ from 1992 never took off. For a long time, libc’s"
+  },
+  {
+   "passage_id": "pep0594-P0158",
+   "text": "Name Service Switch, LDAP, and Kerberos/GSSAPI have been considered a more powerful"
+  },
+  {
+   "passage_id": "pep0594-P0159",
+   "text": "direct access to Unix shadow password database using non-standard APIs."
+  },
+  {
+   "passage_id": "pep0594-P0160",
+   "text": "In general, it’s a bad idea to use spwd. It circumvents system"
+  },
+  {
+   "passage_id": "pep0594-P0161",
+   "text": "security policies, does not use the PAM stack, and is only compatible"
+  },
+  {
+   "passage_id": "pep0594-P0162",
+   "text": "with local user accounts, because it ignores NSS. The use of the spwd"
+  },
+  {
+   "passage_id": "pep0594-P0163",
+   "text": "module for access control must be considered a security bug, as it bypasses"
+  },
+  {
+   "passage_id": "pep0594-P0164",
+   "text": "Functions like getspnam(3) access the /etc/shadow file directly. This"
+  },
+  {
+   "passage_id": "pep0594-P0165",
+   "text": "is dangerous and even forbidden for confined services on systems with a"
+  },
+  {
+   "passage_id": "pep0594-P0166",
+   "text": "reads mail capability files to assist in handling a file attachment in"
+  },
+  {
+   "passage_id": "pep0594-P0167",
+   "text": "an email. In most modern operating systems the email client itself handles reacting to"
+  },
+  {
+   "passage_id": "pep0594-P0168",
+   "text": "file attachments. Operating systems also have their own way to register"
+  },
+  {
+   "passage_id": "pep0594-P0169",
+   "text": "handling files by their file name extension. Finally, the module has"
+  },
+  {
+   "passage_id": "pep0594-P0170",
+   "text": "against it while having no maintainer to help fix it."
+  },
+  {
+   "passage_id": "pep0594-P0171",
+   "text": "Windows-only package. It supports the creation of Microsoft Installers (MSI)."
+  },
+  {
+   "passage_id": "pep0594-P0172",
+   "text": "The package also exposes additional APIs to create cabinet files (CAB). The"
+  },
+  {
+   "passage_id": "pep0594-P0173",
+   "text": "module is used to facilitate distutils to create MSI installers with the"
+  },
+  {
+   "passage_id": "pep0594-P0174",
+   "text": "bdist_msi command. In the past it was used to create CPython’s official"
+  },
+  {
+   "passage_id": "pep0594-P0175",
+   "text": "Microsoft is slowly moving away from MSI in favor of Windows 10 Apps (AppX)"
+  },
+  {
+   "passage_id": "pep0594-P0176",
+   "text": "helpers to pipe the input of one command into the output of another command."
+  },
+  {
+   "passage_id": "pep0594-P0177",
+   "text": "The module is built on top of os.popen. Users are encouraged to use"
+  },
+  {
+   "passage_id": "pep0594-P0178",
+   "text": "Some modules were originally proposed for deprecation but are no longer"
+  },
+  {
+   "passage_id": "pep0594-P0179",
+   "text": "defines color conversion functions between RGB, YIQ, HSL, and HSV coordinate"
+  },
+  {
+   "passage_id": "pep0594-P0180",
+   "text": "Walter Dörwald, Petr Viktorin, and others requested to keep colorsys. The"
+  },
+  {
+   "passage_id": "pep0594-P0181",
+   "text": "module is useful to convert CSS colors between coordinate systems. The"
+  },
+  {
+   "passage_id": "pep0594-P0182",
+   "text": "implementation is simple, mature, and does not impose maintenance overhead"
+  },
+  {
+   "passage_id": "pep0594-P0183",
+   "text": "The PyPI packages colormath, colour, and colorspacious provide more and"
+  },
+  {
+   "passage_id": "pep0594-P0184",
+   "text": "advanced features. The Pillow library is better suited to transform images"
+  },
+  {
+   "passage_id": "pep0594-P0185",
+   "text": "implements helpers to iterate over a list of files from sys.argv. The"
+  },
+  {
+   "passage_id": "pep0594-P0186",
+   "text": "module predates the optparse and argparse modules. The same functionality"
+  },
+  {
+   "passage_id": "pep0594-P0187",
+   "text": "Several core developers expressed their interest to keep the module in the"
+  },
+  {
+   "passage_id": "pep0594-P0188",
+   "text": "standard library, as it is handy for quick scripts."
+  },
+  {
+   "passage_id": "pep0594-P0189",
+   "text": "Although users are encouraged to use argparse instead, the getopt module is"
+  },
+  {
+   "passage_id": "pep0594-P0190",
+   "text": "still widely used. The module is small, simple, and handy for C developers"
+  },
+  {
+   "passage_id": "pep0594-P0191",
+   "text": "Although it has been deprecated for many years, it’s still too widely used"
+  },
+  {
+   "passage_id": "pep0594-P0192",
+   "text": "The module is not deprecated, because the WAV format is still relevant these"
+  },
+  {
+   "passage_id": "pep0594-P0193",
+   "text": "days. The wave module is also used in education, e.g. to show kids how"
+  },
+  {
+   "passage_id": "pep0594-P0194",
+   "text": "The module uses one simple function from the audioop module to perform"
+  },
+  {
+   "passage_id": "pep0594-P0195",
+   "text": "byte swapping between little and big endian formats. Before 24 bit WAV"
+  },
+  {
+   "passage_id": "pep0594-P0196",
+   "text": "support was added, byte swap used to be implemented with the array"
+  },
+  {
+   "passage_id": "pep0594-P0197",
+   "text": "module. To remove wave’s dependency on audioop, the byte swap"
+  },
+  {
+   "passage_id": "pep0594-P0198",
+   "text": "function could be either be moved to another module (e.g. operator) or"
+  },
+  {
+   "passage_id": "pep0594-P0199",
+   "text": "the array module could gain support for 24-bit (3-byte) arrays."
+  },
+  {
+   "passage_id": "pep0594-P0200",
+   "text": "Elana Hashman and Alyssa Coghlan suggested to keep the getopt module."
+  },
+  {
+   "passage_id": "pep0594-P0201",
+   "text": "Berker Peksag proposed to deprecate and remove msilib."
+  },
+  {
+   "passage_id": "pep0594-P0202",
+   "text": "Brett Cannon recommended to delay active deprecation warnings and removal"
+  },
+  {
+   "passage_id": "pep0594-P0203",
+   "text": "of modules like imp until Python 3.10. Version 3.8 will be released"
+  },
+  {
+   "passage_id": "pep0594-P0204",
+   "text": "shortly before Python 2 reaches end-of-life. A delay reduced churn for"
+  },
+  {
+   "passage_id": "pep0594-P0205",
+   "text": "users that migrate from Python 2 to 3.8."
+  },
+  {
+   "passage_id": "pep0594-P0206",
+   "text": "At one point, distutils was mentioned in the same sentence as this PEP."
+  },
+  {
+   "passage_id": "pep0594-P0207",
+   "text": "To avoid lengthy discussion and delay of the PEP, I decided against dealing"
+  },
+  {
+   "passage_id": "pep0594-P0208",
+   "text": "with distutils. Deprecation of the distutils package will be handled by"
+  },
+  {
+   "passage_id": "pep0594-P0209",
+   "text": "Multiple people (Gregory P. Smith, David Beazley, Alyssa Coghlan, …)"
+  },
+  {
+   "passage_id": "pep0594-P0210",
+   "text": "convinced me to keep the wave module. [4]"
+  },
+  {
+   "passage_id": "pep0594-P0211",
+   "text": "Gregory P. Smith proposed to deprecate nntplib. [4]"
+  },
+  {
+   "passage_id": "pep0594-P0212",
+   "text": "Andrew Svetlov mentioned the socketserver module is questionable."
+  },
+  {
+   "passage_id": "pep0594-P0213",
+   "text": "However it’s used to implement http.server and xmlrpc.server. The"
+  },
+  {
+   "passage_id": "pep0594-P0214",
+   "text": "stdlib doesn’t have a replacement for the servers, yet."
+  },
+  {
+   "passage_id": "pep0594-P0215",
+   "text": "Creating/maintaining a separate repo for the deprecated modules"
+  },
+  {
+   "passage_id": "pep0594-P0216",
+   "text": "It was previously proposed to create a separate repository containing the"
+  },
+  {
+   "passage_id": "pep0594-P0217",
+   "text": "deprecated modules packaged for installation. One of the PEP authors went so far"
+  },
+  {
+   "passage_id": "pep0594-P0218",
+   "text": "as to create a demo repository. In the"
+  },
+  {
+   "passage_id": "pep0594-P0219",
+   "text": "end, though, it was decided that the added workload to create and maintain such"
+  },
+  {
+   "passage_id": "pep0594-P0220",
+   "text": "a repo officially wasn’t justified, as the source code will continue to be"
+  },
+  {
+   "passage_id": "pep0594-P0221",
+   "text": "available in the CPython repository for people to vendor as necessary. Similar"
+  },
+  {
+   "passage_id": "pep0594-P0222",
+   "text": "work has also not been done when previous modules were deprecated and removed,"
+  },
+  {
+   "passage_id": "pep0594-P0223",
+   "text": "and it seemingly wasn’t an undue burden on the community."
+  },
+  {
+   "passage_id": "pep0594-P0224",
+   "text": "Elaborate why crypt and spwd are dangerous and bad"
+  },
+  {
+   "passage_id": "pep0594-P0225",
+   "text": "Improve sections for cgitb, colorsys, nntplib, and smtpd modules"
+  },
+  {
+   "passage_id": "pep0594-P0226",
+   "text": "The colorsys, crypt, imghdr, sndhdr, and spwd sections now"
+  },
+  {
+   "passage_id": "pep0594-P0227",
+   "text": "Mention that socketserver is going to stay for http.server and"
+  },
+  {
+   "passage_id": "pep0594-P0228",
+   "text": "The future maintenance section now states that the deprecated modules"
+  },
+  {
+   "passage_id": "pep0594-P0229",
+   "text": "Update sections for aifc, audioop, cgi, and wave."
+  },
+  {
+   "passage_id": "pep0594-P0230",
+   "text": "Keep the legacy email API modules. Internal deprecations will be"
+  },
+  {
+   "passage_id": "pep0594-P0231",
+   "text": "Examples of how to replace the relevant parts of cgi"
+  },
+  {
+   "passage_id": "pep0594-P0232",
+   "text": "This document is placed in the public domain or under the"
+  }
+ ]
+}

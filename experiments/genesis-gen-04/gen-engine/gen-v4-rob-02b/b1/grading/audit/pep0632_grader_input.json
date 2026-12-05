@@ -1,0 +1,435 @@
+{
+ "root": "pep0632",
+ "information_needs": [
+  {
+   "id": "pep0632-N1",
+   "need": "Why does PEP 632 propose removing the distutils module from the Python standard library?"
+  },
+  {
+   "id": "pep0632-N2",
+   "need": "What should projects that currently import distutils use instead once it is removed?"
+  }
+ ],
+ "passages": [
+  {
+   "passage_id": "pep0632-P0000",
+   "text": "PEP 632 – Deprecate distutils module | peps.python.org"
+  },
+  {
+   "passage_id": "pep0632-P0001",
+   "text": "The distutils module [1] has for a long time recommended using the"
+  },
+  {
+   "passage_id": "pep0632-P0002",
+   "text": "setuptools package [2] instead. Setuptools has recently integrated a"
+  },
+  {
+   "passage_id": "pep0632-P0003",
+   "text": "complete copy of distutils and is no longer dependent on the standard"
+  },
+  {
+   "passage_id": "pep0632-P0004",
+   "text": "library [3]. Pip has been silently replacing distutils with"
+  },
+  {
+   "passage_id": "pep0632-P0005",
+   "text": "setuptools when installing packages for a long time already, and the"
+  },
+  {
+   "passage_id": "pep0632-P0006",
+   "text": "distutils documentation has stated that it is being phased out since"
+  },
+  {
+   "passage_id": "pep0632-P0007",
+   "text": "2014 (or earlier). It is time to remove it from the standard library."
+  },
+  {
+   "passage_id": "pep0632-P0008",
+   "text": "distutils [1] is a largely undocumented and unmaintained collection"
+  },
+  {
+   "passage_id": "pep0632-P0009",
+   "text": "of utilities for packaging and distributing Python packages, including"
+  },
+  {
+   "passage_id": "pep0632-P0010",
+   "text": "compilation of native extension modules. It defines a configuration"
+  },
+  {
+   "passage_id": "pep0632-P0011",
+   "text": "format that describes a Python distribution and provides the tools to"
+  },
+  {
+   "passage_id": "pep0632-P0012",
+   "text": "convert a directory of source code into a source distribution, and"
+  },
+  {
+   "passage_id": "pep0632-P0013",
+   "text": "some forms of binary distribution. Because of its place in the"
+  },
+  {
+   "passage_id": "pep0632-P0014",
+   "text": "standard library, many updates can only be released with a major"
+  },
+  {
+   "passage_id": "pep0632-P0015",
+   "text": "release, and users cannot rely on particular fixes being available."
+  },
+  {
+   "passage_id": "pep0632-P0016",
+   "text": "setuptools [2] is a better documented and well maintained enhancement"
+  },
+  {
+   "passage_id": "pep0632-P0017",
+   "text": "based on distutils. While it provides very similar functionality, it"
+  },
+  {
+   "passage_id": "pep0632-P0018",
+   "text": "is much better able to support users on earlier Python releases, and"
+  },
+  {
+   "passage_id": "pep0632-P0019",
+   "text": "can respond to bug reports more quickly. A number of platform-specific"
+  },
+  {
+   "passage_id": "pep0632-P0020",
+   "text": "enhancements already exist in setuptools that have not been added to"
+  },
+  {
+   "passage_id": "pep0632-P0021",
+   "text": "distutils, and there is been a long-standing recommendation in the"
+  },
+  {
+   "passage_id": "pep0632-P0022",
+   "text": "Historically, setuptools has extended distutils using subclassing and"
+  },
+  {
+   "passage_id": "pep0632-P0023",
+   "text": "monkeypatching, but has now taken a copy of the underlying code. [3]"
+  },
+  {
+   "passage_id": "pep0632-P0024",
+   "text": "As a result, the second last major dependency on distutils is gone and"
+  },
+  {
+   "passage_id": "pep0632-P0025",
+   "text": "there is no need to keep it in the standard library."
+  },
+  {
+   "passage_id": "pep0632-P0026",
+   "text": "The final dependency on distutils is CPython itself, which uses it to"
+  },
+  {
+   "passage_id": "pep0632-P0027",
+   "text": "build native extension modules in the standard library (except on"
+  },
+  {
+   "passage_id": "pep0632-P0028",
+   "text": "Windows). Because this is a CPython build-time dependency, it is"
+  },
+  {
+   "passage_id": "pep0632-P0029",
+   "text": "possible to continue to use distutils for this specific case without"
+  },
+  {
+   "passage_id": "pep0632-P0030",
+   "text": "Deprecation and removal will make it obvious that issues should be"
+  },
+  {
+   "passage_id": "pep0632-P0031",
+   "text": "fixed in the setuptools project, and will reduce a source of bug"
+  },
+  {
+   "passage_id": "pep0632-P0032",
+   "text": "reports and unnecessary test maintenance. It will also help promote"
+  },
+  {
+   "passage_id": "pep0632-P0033",
+   "text": "the development of alternative build backends, which can now be"
+  },
+  {
+   "passage_id": "pep0632-P0034",
+   "text": "In Python 3.10 and 3.11, distutils will be formally marked as"
+  },
+  {
+   "passage_id": "pep0632-P0035",
+   "text": "deprecated. All known issues will be closed at this time."
+  },
+  {
+   "passage_id": "pep0632-P0036",
+   "text": "import distutils will raise a deprecation warning. New issues that"
+  },
+  {
+   "passage_id": "pep0632-P0037",
+   "text": "would be considered release blocking may still be fixed, but support"
+  },
+  {
+   "passage_id": "pep0632-P0038",
+   "text": "for new tools or platforms will not be added."
+  },
+  {
+   "passage_id": "pep0632-P0039",
+   "text": "During Python 3.10 and 3.11, uses of distutils within the standard"
+  },
+  {
+   "passage_id": "pep0632-P0040",
+   "text": "In Python 3.12, distutils will no longer be installed by make"
+  },
+  {
+   "passage_id": "pep0632-P0041",
+   "text": "install or any of the first-party distribution. Third-party"
+  },
+  {
+   "passage_id": "pep0632-P0042",
+   "text": "redistributors should no longer include distutils in their bundles or"
+  },
+  {
+   "passage_id": "pep0632-P0043",
+   "text": "This PEP makes no specification on migrating the parts of the CPython"
+  },
+  {
+   "passage_id": "pep0632-P0044",
+   "text": "build process that currently use distutils. Depending on"
+  },
+  {
+   "passage_id": "pep0632-P0045",
+   "text": "contributions, this migration may occur at any time."
+  },
+  {
+   "passage_id": "pep0632-P0046",
+   "text": "After Python 3.12 is started and when the CPython build process no"
+  },
+  {
+   "passage_id": "pep0632-P0047",
+   "text": "longer depends on distutils being in the standard library, the entire"
+  },
+  {
+   "passage_id": "pep0632-P0048",
+   "text": "Other references to distutils will be cleaned up. As of Python 3.9’s"
+  },
+  {
+   "passage_id": "pep0632-P0049",
+   "text": "initial release, the following modules have references in code or"
+  },
+  {
+   "passage_id": "pep0632-P0050",
+   "text": "The following Tools in CPython also refer to distutils. Note that none"
+  },
+  {
+   "passage_id": "pep0632-P0051",
+   "text": "Tools/peg_generator (will be adapted to a different build tool)"
+  },
+  {
+   "passage_id": "pep0632-P0052",
+   "text": "As the distutils code is already included in setuptools, there is no"
+  },
+  {
+   "passage_id": "pep0632-P0053",
+   "text": "need to republish it in any other form. Those who require access to"
+  },
+  {
+   "passage_id": "pep0632-P0054",
+   "text": "the functionality should use setuptools or an alternative build"
+  },
+  {
+   "passage_id": "pep0632-P0055",
+   "text": "Code that imports distutils will no longer work from Python 3.12."
+  },
+  {
+   "passage_id": "pep0632-P0056",
+   "text": "The suggested migration path is to use the equivalent (though not"
+  },
+  {
+   "passage_id": "pep0632-P0057",
+   "text": "identical) imports from setuptools (see [5]), or to migrate to an"
+  },
+  {
+   "passage_id": "pep0632-P0058",
+   "text": "Code already exists in setuptools to transparently switch setup.py"
+  },
+  {
+   "passage_id": "pep0632-P0059",
+   "text": "files using distutils onto their equivalents, and so most working"
+  },
+  {
+   "passage_id": "pep0632-P0060",
+   "text": "build scripts are already known to work with setuptools. Such scripts"
+  },
+  {
+   "passage_id": "pep0632-P0061",
+   "text": "may need to update their import statements. Consult the setuptools"
+  },
+  {
+   "passage_id": "pep0632-P0062",
+   "text": "Some projects use alternate sets of patches over distutils, notably,"
+  },
+  {
+   "passage_id": "pep0632-P0063",
+   "text": "numpy.distutils. [6] Projects that we know are doing this have been"
+  },
+  {
+   "passage_id": "pep0632-P0064",
+   "text": "Many build scripts use custom commands or narrowly scoped patches. As"
+  },
+  {
+   "passage_id": "pep0632-P0065",
+   "text": "these packages are already subject to setuptools overriding distutils,"
+  },
+  {
+   "passage_id": "pep0632-P0066",
+   "text": "we expect minimal disruption as a result of distutils being removed."
+  },
+  {
+   "passage_id": "pep0632-P0067",
+   "text": "Scripts may still need to be updated to avoid importing distutils."
+  },
+  {
+   "passage_id": "pep0632-P0068",
+   "text": "setuptools version 48 includes the complete copy of distutils, and as"
+  },
+  {
+   "passage_id": "pep0632-P0069",
+   "text": "such is no longer dependent on the standard library’s copy. Most"
+  },
+  {
+   "passage_id": "pep0632-P0070",
+   "text": "implementation issues they have faced are due to the continuing"
+  },
+  {
+   "passage_id": "pep0632-P0071",
+   "text": "existence of distutils in the standard library, and so removal will"
+  },
+  {
+   "passage_id": "pep0632-P0072",
+   "text": "There is not yet a reference implementation for the removal of"
+  },
+  {
+   "passage_id": "pep0632-P0073",
+   "text": "distutils from the standard library, nor is there an implementation"
+  },
+  {
+   "passage_id": "pep0632-P0074",
+   "text": "for CPython’s native module builds without relying on the standard"
+  },
+  {
+   "passage_id": "pep0632-P0075",
+   "text": "This section suggests some alternative replacements for popular"
+  },
+  {
+   "passage_id": "pep0632-P0076",
+   "text": "functionality that is being formally deprecated with this PEP. It"
+  },
+  {
+   "passage_id": "pep0632-P0077",
+   "text": "is current at time of writing, but is not kept up to date."
+  },
+  {
+   "passage_id": "pep0632-P0078",
+   "text": "For these modules or types, setuptools is the best substitute:"
+  },
+  {
+   "passage_id": "pep0632-P0079",
+   "text": "For these modules or types, use the standards-defined Python Packaging"
+  },
+  {
+   "passage_id": "pep0632-P0080",
+   "text": "For these modules or functions, use the standard library module shown:"
+  },
+  {
+   "passage_id": "pep0632-P0081",
+   "text": "For these functions, and any others not mentioned here, you will need"
+  },
+  {
+   "passage_id": "pep0632-P0082",
+   "text": "to reimplement the functionality yourself. The legacy documentation"
+  },
+  {
+   "passage_id": "pep0632-P0083",
+   "text": "The primary concern with this approach is that distutils most"
+  },
+  {
+   "passage_id": "pep0632-P0084",
+   "text": "frequently breaks because of platform differences, which means that"
+  },
+  {
+   "passage_id": "pep0632-P0085",
+   "text": "without maintenance, it will stop working out-of-sync with any"
+  },
+  {
+   "passage_id": "pep0632-P0086",
+   "text": "Python release. This makes it impossible for libraries to reliably"
+  },
+  {
+   "passage_id": "pep0632-P0087",
+   "text": "In contrast, this PEP proposes a concrete date, known well in advance,"
+  },
+  {
+   "passage_id": "pep0632-P0088",
+   "text": "when distutils will stop working, and commits to not breaking the API"
+  },
+  {
+   "passage_id": "pep0632-P0089",
+   "text": "before that time. This gives maintainers a predictable schedule,"
+  },
+  {
+   "passage_id": "pep0632-P0090",
+   "text": "ensures any breakage occurs at a point where users will already be"
+  },
+  {
+   "passage_id": "pep0632-P0091",
+   "text": "expecting changed behavior, and provides a reliable detection"
+  },
+  {
+   "passage_id": "pep0632-P0092",
+   "text": "Finally, as long as distutils remains in the standard library in any"
+  },
+  {
+   "passage_id": "pep0632-P0093",
+   "text": "form, it will interfere with third-party packages that provide shims"
+  },
+  {
+   "passage_id": "pep0632-P0094",
+   "text": "package at a known version makes it possible for third-parties to"
+  },
+  {
+   "passage_id": "pep0632-P0095",
+   "text": "This suggestion assumes that there exists a volunteer to maintain"
+  },
+  {
+   "passage_id": "pep0632-P0096",
+   "text": "whatever is left, which is not true. It also implies that anybody"
+  },
+  {
+   "passage_id": "pep0632-P0097",
+   "text": "knows which functionality should remain, which as seen in the"
+  },
+  {
+   "passage_id": "pep0632-P0098",
+   "text": "Most helper functions in distutils already have supported (and"
+  },
+  {
+   "passage_id": "pep0632-P0099",
+   "text": "improved) alternatives, often in the standard library, and there is"
+  },
+  {
+   "passage_id": "pep0632-P0100",
+   "text": "little that can be done to the legacy versions without breaking"
+  },
+  {
+   "passage_id": "pep0632-P0101",
+   "text": "compatibility. (And any break requiring maintainers to update their"
+  },
+  {
+   "passage_id": "pep0632-P0102",
+   "text": "code is essentially equivalent to requiring them to import a different"
+  },
+  {
+   "passage_id": "pep0632-P0103",
+   "text": "The last point from the previous section also applies here."
+  },
+  {
+   "passage_id": "pep0632-P0104",
+   "text": "This document is placed in the public domain or under the"
+  }
+ ]
+}

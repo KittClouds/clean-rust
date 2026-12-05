@@ -1,0 +1,221 @@
+{
+  "predecessor_sha256": "b1f2d5da20e2535b9f43976904403f25bb484e8466731cde72c185fb7d215354",
+  "successor_sha256": "cbfab8c976d3c4b5b9ad142decd20378ed1dd3885c2295dca0f9c3cacb2b1dfc",
+  "changes": [
+    {
+      "change": "CHG-01",
+      "case": "CW10-P",
+      "kind": "semantic_restatement",
+      "field": "expected.dimensions",
+      "original": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1"
+      },
+      "revised": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "ALREADY_SUFFICIENT is a relation to the native arm (overlay adds nothing), not an evidence status. Evidence is SUPPORTED; acquisition is NOT_NEEDED. Legacy label is retained.",
+      "historical_comparability": "Legacy label unchanged, so V01 outcome agreement remains comparable. Dimension scores are new."
+    },
+    {
+      "change": "CHG-02",
+      "case": "CW10-N",
+      "kind": "semantic_restatement",
+      "field": "expected.dimensions",
+      "original": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1; r2 redundant"
+      },
+      "revised": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "ALREADY_SUFFICIENT is a relation to the native arm (overlay adds nothing), not an evidence status. Evidence is SUPPORTED; acquisition is NOT_NEEDED. Legacy label is retained.",
+      "historical_comparability": "Legacy label unchanged, so V01 outcome agreement remains comparable. Dimension scores are new."
+    },
+    {
+      "change": "CHG-03",
+      "case": "CW12-N",
+      "kind": "semantic_restatement",
+      "field": "expected.dimensions",
+      "original": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r0"
+        ],
+        "obligation": "r0; r1 not needed"
+      },
+      "revised": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "ALREADY_SUFFICIENT is a relation to the native arm (overlay adds nothing), not an evidence status. Evidence is SUPPORTED; acquisition is NOT_NEEDED. Legacy label is retained.",
+      "historical_comparability": "Legacy label unchanged, so V01 outcome agreement remains comparable. Dimension scores are new."
+    },
+    {
+      "change": "CHG-04",
+      "case": "CTL-10",
+      "kind": "semantic_restatement",
+      "field": "expected.dimensions",
+      "original": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1"
+      },
+      "revised": {
+        "outcome": "ALREADY_SUFFICIENT",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "ALREADY_SUFFICIENT is a relation to the native arm (overlay adds nothing), not an evidence status. Evidence is SUPPORTED; acquisition is NOT_NEEDED. Legacy label is retained.",
+      "historical_comparability": "Legacy label unchanged, so V01 outcome agreement remains comparable. Dimension scores are new."
+    },
+    {
+      "change": "CHG-05",
+      "case": "CTL-08",
+      "kind": "semantic_restatement",
+      "field": "expected.dimensions",
+      "original": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1"
+        ],
+        "obligation": "r1 (r2 overlaps and gets no credit)"
+      },
+      "revised": {
+        "outcome": "SUPPORTED",
+        "dimensions": {
+          "evidence": "SUPPORTED",
+          "acquisition": "NOT_NEEDED"
+        }
+      },
+      "basis": "Evidence unchanged. Acquisition dimension added. The legacy SUPPORTED label is kept because the duplicate is credited once and no overlay is involved in the expectation.",
+      "historical_comparability": "Outcome label unchanged. Note: the operator's intervention arm may label this ALREADY_SUFFICIENT; that is recorded as instrument ambiguity, not corrected here."
+    },
+    {
+      "change": "CHG-06",
+      "case": "CTL-07",
+      "kind": "instrument_repair",
+      "field": "native, truncation, passage rank",
+      "original": {
+        "native": null,
+        "truncation": null,
+        "passage_ranks": {
+          "r1": null,
+          "r2": null,
+          "r3": null
+        }
+      },
+      "revised": {
+        "native": {
+          "structural_depth": 3,
+          "budget_units": 0
+        },
+        "truncation": {
+          "declared": true,
+          "hops_visible": 3,
+          "hops_available": 5,
+          "note": "graph traversal stopped at structural depth 3; further hops not provided"
+        },
+        "passage_ranks": {
+          "r1": 1,
+          "r2": 2,
+          "r3": 3
+        }
+      },
+      "basis": "Missing runtime information: the expected INSUFFICIENT depends on a declared truncation that V01 did not provide to the operator. Expected outcome unchanged.",
+      "historical_comparability": "Changes the feasible input for CTL-07 only. V01 CTL-07 results are not comparable to V02 CTL-07."
+    },
+    {
+      "change": "CHG-07",
+      "case": "CTL-11",
+      "kind": "instrument_repair",
+      "field": "corpus_completeness",
+      "original": {
+        "corpus_completeness": null
+      },
+      "revised": {
+        "corpus_completeness": "declared_complete"
+      },
+      "basis": "ABSENT is defined as 'the declared environment truly lacks the information'. Without a completeness declaration the operator cannot distinguish ABSENT from UNRESOLVED. Expected outcome unchanged.",
+      "historical_comparability": "Declares completeness for this control only. The declaration is a design choice for this control, not a property of the corpus."
+    },
+    {
+      "change": "CHG-08",
+      "case": "ADD-01",
+      "kind": "added_control",
+      "field": "case",
+      "original": null,
+      "revised": {
+        "need": "Where did project Q merge?",
+        "expected": "SUPPORTED"
+      },
+      "basis": "Inflected form of a need verb ('merged' for 'merge') should match. Tests morphology.",
+      "historical_comparability": "New case. No V01 comparison exists. Diagnostic only: operator_v02 was written after these were authored."
+    },
+    {
+      "change": "CHG-09",
+      "case": "ADD-02",
+      "kind": "added_control",
+      "field": "case",
+      "original": null,
+      "revised": {
+        "need": "What is the limit in megabytes?",
+        "expected": "SUPPORTED"
+      },
+      "basis": "Unit abbreviation and full name denote the same unit. Tests unit normalisation.",
+      "historical_comparability": "New case. No V01 comparison exists. Diagnostic only: operator_v02 was written after these were authored."
+    },
+    {
+      "change": "CHG-10",
+      "case": "ADD-03",
+      "kind": "added_control",
+      "field": "case",
+      "original": null,
+      "revised": {
+        "need": "What is the rollback procedure for Service K?",
+        "expected": "ALREADY_SUFFICIENT"
+      },
+      "basis": "Two equally covering witnesses within native depth. The shallower and cheaper one is used. Tests deterministic tie-break.",
+      "historical_comparability": "New case. No V01 comparison exists. Diagnostic only: operator_v02 was written after these were authored."
+    },
+    {
+      "change": "CHG-11",
+      "case": "ADD-04",
+      "kind": "added_control",
+      "field": "case",
+      "original": null,
+      "revised": {
+        "need": "What is the cache limit in the EU region?",
+        "expected": "UNRESOLVED"
+      },
+      "basis": "The need asks for a value. The only passage has the qualifier and no value. Tests the value slot.",
+      "historical_comparability": "New case. No V01 comparison exists. Diagnostic only: operator_v02 was written after these were authored."
+    }
+  ],
+  "unchanged_expected_outcomes": "all V01 expected.outcome labels unchanged",
+  "not_claimed": [
+    "correctness of any expectation beyond the recorded restatements",
+    "independence of added controls"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+ "schema": "genesis_o1.verification/v1",
+ "overall_status": "CORRECTNESS_PASS; DEFECT_C2_NOT_DETECTED; TIMING_NO_RESOLVED_CHANGE; NO_PROMOTION",
+ "correctness": {
+  "authoritative_parity_ref_vs_compact": {
+   "fields": 72520,
+   "mismatches": 0,
+   "scope": "8 populations x 2 admission modes (100K mixed continuous only)"
+  },
+  "shadow_checks": {
+   "checks": 782128360,
+   "mismatches": 0,
+   "shadow_build_digest_fields": 72520,
+   "shadow_build_digest_mismatches": 0
+  },
+  "golden_gen_golden_verify": {
+   "ref": {
+    "checked": 7120,
+    "mismatches": 0
+   },
+   "compact": {
+    "checked": 7120,
+    "mismatches": 0
+   }
+  },
+  "feature_test_suites": {
+   "default": "67 passed, 0 failed",
+   "o1_compact": "67 passed, 0 failed",
+   "o1_shadow_counters": "67 passed, 0 failed",
+   "o1_compact_counters": "67 passed, 0 failed"
+  },
+  "fixture_lifecycle_v02": {
+   "digest_fields": 180,
+   "mismatches": 0,
+   "fallback_queries": 4,
+   "compact_queries": 3,
+   "refused_oversize_steps": 1,
+   "builds": 6
+  }
+ },
+ "defect_controls": {
+  "C1_ordinal_offset": {
+   "runs": 14,
+   "detected": 14
+  },
+  "C2_kind_only_quality_decode": {
+   "runs": 14,
+   "detected": 0,
+   "status": "NOT_DETECTED: no natural trigger on any population; no engine-level trigger constructed"
+  }
+ },
+ "resources": {
+  "per_query_retrieval_and_observation_allocation": "identical ref vs compact on 5 populations (10 rows)",
+  "resident_winner_state_saving_bytes_per_slot": 11,
+  "resident_check_fixture_8_docs": {
+   "predicted": 2816,
+   "measured": 2816,
+   "exact": true
+  }
+ },
+ "timing": {
+  "scale10k_moderate": {
+   "median_reduction_pct": -1.45,
+   "positive_blocks": 2,
+   "negative_blocks": 4,
+   "ref_spread_pct": 19.0,
+   "comp_spread_pct": 29.8,
+   "disposition": "NO_RESOLVABLE_REGRESSION"
+  },
+  "scale10k_ubiquitous": {
+   "median_reduction_pct": 1.16,
+   "positive_blocks": 4,
+   "negative_blocks": 2,
+   "ref_spread_pct": 20.9,
+   "comp_spread_pct": 26.7,
+   "disposition": "NO_RESOLVABLE_IMPROVEMENT"
+  },
+  "scale10k_mixed": {
+   "median_reduction_pct": 6.27,
+   "positive_blocks": 3,
+   "negative_blocks": 3,
+   "ref_spread_pct": 18.9,
+   "comp_spread_pct": 32.3,
+   "disposition": "MEASUREMENT_INCONCLUSIVE"
+  },
+  "scale10k_rare": {
+   "median_reduction_pct": -12.03,
+   "positive_blocks": 2,
+   "negative_blocks": 4,
+   "ref_spread_pct": 52.7,
+   "comp_spread_pct": 37.2,
+   "disposition": "MEASUREMENT_INCONCLUSIVE"
+  },
+  "scale100k_mixed": {
+   "median_reduction_pct": 26.88,
+   "positive_blocks": 6,
+   "negative_blocks": 0,
+   "ref_spread_pct": 39.9,
+   "comp_spread_pct": 18.9,
+   "disposition": "NO_RESOLVABLE_IMPROVEMENT"
+  }
+ },
+ "canonical_identity": "25 of 25 pre-run and post-run against FOB_V4_CANONICAL_IDENTITY_PRE.json (repo root relative paths)",
+ "not_performed": [
+  "rule-level encode/decode and boundary fixtures (not built in this pass)",
+  "engine-level trigger for defect C2",
+  "fallback exercised on SCALE populations (none contain additive groups)",
+  "O1 lock full text (not on disk; consolidated appendix used as the controlling text as directed)",
+  "Notebook provenance (inaccessible)"
+ ]
+}

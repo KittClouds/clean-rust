@@ -1,0 +1,30 @@
+{
+  "schema": "genesis_v4_scale_s0.realization_contracts/v1",
+  "generated_utc": "20261201T161356Z",
+  "status": "PROPOSED_CONTRACTS_ONLY",
+  "normal_retrieval": {
+    "exact_inventory_and_retrieval_behaviour": "required",
+    "menu_and_delivery_behaviour": "required",
+    "public_interface_semantics": "required",
+    "historical_refusals_preserved": [
+      "QueryTooLarge for Q43 on R23 (historical)"
+    ]
+  },
+  "certified_scalar_search": {
+    "exact_ranking_within_declared_inventory_scope": "required",
+    "bound_and_tie_semantics": "required: strict comparator (score total order, document index ascending)",
+    "scope": "frozen post-acquisition inventory (K_A = 150), not the corpus"
+  },
+  "comprehensive_observation": {
+    "full_touched_and_eligible_inventory": "required when requested",
+    "requested_winner_rows": "required when requested; reconstructable under O1 for non-additive groups, and by lookup under O2",
+    "complete_stage_attribution": "required for diagnostic runs only"
+  },
+  "observation_failure_isolation": "Observation capacity exhaustion must not alter retrieval; to be tested in S1",
+  "retained_vs_reconstructable_decisions": {
+    "winner_kind_qual": "reconstructable under O1 for non-additive groups (fail-closed otherwise); retained in the current layout",
+    "winner_score": "retained under O1; reconstructable under O2 by lookup",
+    "touched_inventory": "retained in the current layout; reverse map needed under W2",
+    "pre_cap_candidates_and_v3_inventory": "retained; not reconstructable from a bounded selector (ranks beyond K_A are lost)"
+  }
+}

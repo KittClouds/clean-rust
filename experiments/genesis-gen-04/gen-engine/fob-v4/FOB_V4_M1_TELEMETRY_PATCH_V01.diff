@@ -1,0 +1,234 @@
+Only in gen-engine-fob-v4/src/bin: fob_resource.rs
+Only in gen-engine-fob-v4/src/bin: fob_verify.rs
+diff -ru gen-engine/src/direct_runtime.rs gen-engine-fob-v4/src/direct_runtime.rs
+--- gen-engine/src/direct_runtime.rs	2026-11-30 14:21:09.400798300 -0500
++++ gen-engine-fob-v4/src/direct_runtime.rs	2026-12-01 00:58:14.666089200 -0500
+@@ -254,6 +254,8 @@
+     pack_rem_docs: Vec<u32>,
+     pack_sel_docs: Vec<u32>,
+     pack_att_docs: Vec<u32>,
++    /// FOB-0B M1 observation sink (caller-enabled; None = historical behaviour).
++    pub(crate) obs: Option<Box<crate::fob_obs::FobObs>>,
+     // GEN-ACQ v01 resident buffers (allocated once; unused by frozen profiles)
+     doc_tier: Vec<u8>,
+     cov_uniform: Vec<f32>,
+@@ -316,6 +318,7 @@
+             pack_rem_docs: Vec::with_capacity(64),
+             pack_sel_docs: Vec::with_capacity(64),
+             pack_att_docs: Vec::with_capacity(64),
++            obs: None,
+             doc_tier: vec![0; n_docs],
+             cov_uniform: vec![0.0; n_docs],
+             cov_visible: vec![0.0; n_docs],
+@@ -1715,6 +1718,23 @@
+             }
+         }
+ 
++        let mut fob = scratch.obs.take();
++        if let Some(o) = fob.as_mut() {
++            o.begin_query();
++            o.group_count = group_count as u32;
++            for gi in 0..group_count {
++                o.push_group(crate::fob_obs::FobGroupObs {
++                    index: gi as u32,
++                    is_oov: g_items[gi].cnt == 0,
++                    item_count: g_items[gi].cnt as u32,
++                    rarity: g_rarities[gi],
++                    r_norm: g_rnorm[gi],
++                    r_uniform: g_runi[gi],
++                    r_visible: if acq.is_some() { Some(g_rvis[gi]) } else { None },
++                });
++            }
++        }
++        scratch.obs = fob;
+         for gi in 0..group_count {
+             let r_norm = g_rnorm[gi];
+             let r_uni = g_runi[gi];
+@@ -1808,6 +1828,34 @@
+             }
+         }
+ 
++        let mut fob = scratch.obs.take();
++        if let Some(o) = fob.as_mut() {
++            for ti in 0..scratch.touched.len() {
++                let doc = scratch.touched[ti];
++                let di = doc as usize;
++                let base = di * MAX_GROUPS;
++                let mut matched = 0_u32;
++                let mut min_df: Option<u32> = None;
++                for g in 0..group_count {
++                    let kind = scratch.winners_kind[base + g];
++                    if !matches!(kind, WinnerKind::None) {
++                        matched += 1;
++                        let df = self.winner_df(kind) as u32;
++                        min_df = Some(min_df.map_or(df, |m| m.min(df)));
++                    }
++                }
++                o.push_touched(crate::fob_obs::FobTouchObs {
++                    doc,
++                    cov_weight: scratch.cov_weight[di],
++                    cov_uniform: if acq.is_some() { Some(scratch.cov_uniform[di]) } else { None },
++                    cov_visible: if acq.is_some() { Some(scratch.cov_visible[di]) } else { None },
++                    lexical: scratch.lexical[di],
++                    matched_groups: matched,
++                    min_winner_df: min_df,
++                });
++            }
++        }
++        scratch.obs = fob;
+         if let Some(v3) = self.v3.as_ref() {
+             self.v3_build_pool(
+                 v3,
+@@ -1902,6 +1950,7 @@
+ 
+         scratch.pool_scored.clear();
+ 
++        let mut fob = scratch.obs.take();
+         for ci in 0..scratch.pool_cands.len() {
+             let (cs, doc, _) = scratch.pool_cands[ci];
+             let di = doc as usize;
+@@ -2015,6 +2064,7 @@
+                     0.0
+                 };
+ 
++                let mut passive_hit = false;
+                 let mut ord = if self.cfg.order_weight != 0.0 {
+                     match self.cfg.order_scope {
+                         OrderScope::GlobalField => ordered_frac_slice(
+@@ -2088,6 +2138,7 @@
+                             );
+                         }
+                         ord = po;
++                        passive_hit = true;
+                     }
+                 }
+ 
+@@ -2120,6 +2171,19 @@
+                         + self.cfg.order_weight * ord
+                         + self.cfg.phrase_weight * phr
+                         + self.cfg.segment_weight * seg_c);
++                if let Some(o) = fob.as_mut() {
++                    o.coh.push(crate::fob_obs::FobCohObs {
++                        doc,
++                        field: fi as u8,
++                        f_cov,
++                        prox,
++                        ord,
++                        passive_applied: passive_hit,
++                        phr,
++                        seg: seg_c,
++                        coh,
++                    });
++                }
+                 if coh > best_coh {
+                     best_coh = coh;
+                 }
+@@ -2190,6 +2254,7 @@
+             scratch.doc_final_scores[di] = final_sc;
+             scratch.pool_scored.push((final_sc, doc));
+         }
++        scratch.obs = fob.take();
+ 
+         let tier_rank_key = acq.is_some()
+             && !self
+@@ -2221,6 +2286,20 @@
+                 .sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+         }
+ 
++        let mut fob = scratch.obs.take();
++        if let Some(o) = fob.as_mut() {
++            if self.v3.is_some() {
++                o.v3_inventory.extend(scratch.v3_inventory.iter().copied());
++            }
++            for &(sc, d) in &scratch.pool_scored {
++                o.pool_order.push(crate::fob_obs::FobPoolEntry {
++                    doc: d,
++                    tier: if acq.is_some() { Some(scratch.doc_tier[d as usize]) } else { None },
++                    final_score: sc,
++                });
++            }
++        }
++        scratch.obs = fob;
+         if self.v3.is_some() {
+             self.v3_finish_scoring(scratch);
+         }
+@@ -3995,3 +4074,11 @@
+     }
+     None
+ }
++
++
++impl DenseIndex {
++    /// External id of an internal document index (FOB-0B observation mapping only).
++    pub fn external_id_of(&self, doc: u32) -> u64 {
++        self.external_ids[doc as usize]
++    }
++}
+Only in gen-engine-fob-v4/src: fob_obs.rs
+diff -ru gen-engine/src/lib.rs gen-engine-fob-v4/src/lib.rs
+--- gen-engine/src/lib.rs	2026-11-30 03:39:20.647896900 -0500
++++ gen-engine-fob-v4/src/lib.rs	2026-12-01 00:58:14.667656900 -0500
+@@ -8,6 +8,7 @@
+ pub mod direct_runtime;
+ pub mod engine;
+ pub mod entropy_math;
++pub mod fob_obs;
+ pub mod pack_eval;
+ pub mod pipeline;
+ pub mod profile;
+diff -ru gen-engine/src/pipeline.rs gen-engine-fob-v4/src/pipeline.rs
+--- gen-engine/src/pipeline.rs	2026-11-30 14:21:09.427140500 -0500
++++ gen-engine-fob-v4/src/pipeline.rs	2026-12-01 00:58:14.667656900 -0500
+@@ -66,6 +66,20 @@
+         self.capacity_snapshot()
+     }
+ 
++    /// FOB-0B: enable the caller-owned observation sink for this workspace (touched-record cap).
++    pub fn enable_fob_observation(&mut self, touched_cap: usize) {
++        self.scratch.obs = Some(Box::new(crate::fob_obs::FobObs::new(touched_cap)));
++    }
++
++    pub fn disable_fob_observation(&mut self) {
++        self.scratch.obs = None;
++    }
++
++    /// FOB-0B: the observation record of the most recent query, when enabled.
++    pub fn fob_observation(&self) -> Option<&crate::fob_obs::FobObs> {
++        self.scratch.obs.as_deref()
++    }
++
+     pub fn selected_menu(&self) -> &[u64] {
+         &self.menu_ids
+     }
+@@ -224,6 +238,11 @@
+         self.index.document_count()
+     }
+ 
++    /// FOB-0B: external id of an internal document index from an observation record.
++    pub fn fob_external_id(&self, doc: u32) -> u64 {
++        self.index.external_id_of(doc)
++    }
++
+     pub fn index_footprint(&self) -> &crate::direct_runtime::DenseFootprint {
+         &self.index.footprint
+     }
+@@ -400,6 +419,9 @@
+             &mut workspace.menu_ids,
+             telemetry,
+         );
++        if let Some(o) = workspace.scratch.obs.as_mut() {
++            o.menu = workspace.menu_ids.clone();
++        }
+         if S::ENABLED {
+             telemetry.record(TelemetryEvent::MenuCounts {
+                 size: workspace.menu_ids.len(),
+@@ -504,6 +526,9 @@
+                 &mut workspace.packed_ids,
+             )
+         };
++        if let Some(o) = workspace.scratch.obs.as_mut() {
++            o.delivered = workspace.packed_ids.clone();
++        }
+         if compare_pack {
+             telemetry.record(TelemetryEvent::MechanismEvaluated(MechanismId::M01_3Pack));
+             if baseline_ids.is_some_and(|baseline| workspace.packed_ids.as_slice() != baseline) {

@@ -1,0 +1,122 @@
+{
+  "schema": "genesis_v4_scale_s0.timing_reconciliation/v1",
+  "generated_utc": "20261201T155607Z",
+  "dataset": "R23",
+  "queries": 60,
+  "refused_queries": [
+    "Q43 (QueryTooLarge, all arms)"
+  ],
+  "classification_per_discrepancy": {
+    "A1": "INPUT_DIFFERENCE",
+    "A2": "INPUT_DIFFERENCE",
+    "A3": "INPUT_DIFFERENCE",
+    "A4": "INPUT_DIFFERENCE",
+    "A0": "NO_DISCREPANCY (counts equal; V3-A pool is capped at 10 structural evaluations per query, so the count is 10 per admitted query)"
+  },
+  "aggregate": [
+    {
+      "arm": "A0_V3-A_K_R10",
+      "historical_correctness_count": 590,
+      "historical_timing_count": 590,
+      "residual_correctness_minus_timing": 0,
+      "reproduced_correctness_titled": 590,
+      "reproduced_timing_untitled_protocol": 590,
+      "reproduced_timing_count_matches_history": true,
+      "reproduced_correctness_matches_history": true,
+      "explained_by": "INPUT_DIFFERENCE (document titles)"
+    },
+    {
+      "arm": "A1_V3-AB_K_R24",
+      "historical_correctness_count": 1414,
+      "historical_timing_count": 1401,
+      "residual_correctness_minus_timing": 13,
+      "reproduced_correctness_titled": 1414,
+      "reproduced_timing_untitled_protocol": 1401,
+      "reproduced_timing_count_matches_history": true,
+      "reproduced_correctness_matches_history": true,
+      "explained_by": "INPUT_DIFFERENCE (document titles)"
+    },
+    {
+      "arm": "A2_exhaustive",
+      "historical_correctness_count": 3268,
+      "historical_timing_count": 3017,
+      "residual_correctness_minus_timing": 251,
+      "reproduced_correctness_titled": 3268,
+      "reproduced_timing_untitled_protocol": 3017,
+      "reproduced_timing_count_matches_history": true,
+      "reproduced_correctness_matches_history": true,
+      "explained_by": "INPUT_DIFFERENCE (document titles)"
+    },
+    {
+      "arm": "A3_competitive_k10",
+      "historical_correctness_count": 1452,
+      "historical_timing_count": 1466,
+      "residual_correctness_minus_timing": -14,
+      "reproduced_correctness_titled": 1452,
+      "reproduced_timing_untitled_protocol": 1466,
+      "reproduced_timing_count_matches_history": true,
+      "reproduced_correctness_matches_history": true,
+      "explained_by": "INPUT_DIFFERENCE (document titles)"
+    },
+    {
+      "arm": "A4_competitive_k24",
+      "historical_correctness_count": 2522,
+      "historical_timing_count": 2403,
+      "residual_correctness_minus_timing": 119,
+      "reproduced_correctness_titled": 2522,
+      "reproduced_timing_untitled_protocol": 2403,
+      "reproduced_timing_count_matches_history": true,
+      "reproduced_correctness_matches_history": true,
+      "explained_by": "INPUT_DIFFERENCE (document titles)"
+    }
+  ],
+  "per_arm_per_query": {
+    "A0": {
+      "queries_compared": 59,
+      "queries_candidate_count_differs_titled_vs_untitled": 0,
+      "queries_timing_protocol_equals_verify_protocol_untitled_input (count and snapshot)": 59,
+      "queries_fresh_workspace_equals_persistent_titled (count and snapshot)": 59,
+      "queries_inventory_identical_titled_vs_untitled": 0
+    },
+    "A1": {
+      "queries_compared": 59,
+      "queries_candidate_count_differs_titled_vs_untitled": 3,
+      "queries_timing_protocol_equals_verify_protocol_untitled_input (count and snapshot)": 59,
+      "queries_fresh_workspace_equals_persistent_titled (count and snapshot)": 59,
+      "queries_inventory_identical_titled_vs_untitled": 0
+    },
+    "A2": {
+      "queries_compared": 59,
+      "queries_candidate_count_differs_titled_vs_untitled": 56,
+      "queries_timing_protocol_equals_verify_protocol_untitled_input (count and snapshot)": 59,
+      "queries_fresh_workspace_equals_persistent_titled (count and snapshot)": 59,
+      "queries_inventory_identical_titled_vs_untitled": 0
+    },
+    "A3": {
+      "queries_compared": 59,
+      "queries_candidate_count_differs_titled_vs_untitled": 58,
+      "queries_timing_protocol_equals_verify_protocol_untitled_input (count and snapshot)": 59,
+      "queries_fresh_workspace_equals_persistent_titled (count and snapshot)": 59,
+      "queries_inventory_identical_titled_vs_untitled": 0
+    },
+    "A4": {
+      "queries_compared": 59,
+      "queries_candidate_count_differs_titled_vs_untitled": 56,
+      "queries_timing_protocol_equals_verify_protocol_untitled_input (count and snapshot)": 59,
+      "queries_fresh_workspace_equals_persistent_titled (count and snapshot)": 59,
+      "queries_inventory_identical_titled_vs_untitled": 0
+    }
+  },
+  "protocol_and_state_tests": {
+    "timing_protocol_replica_untitled_reproduces_history": true,
+    "verify_protocol_titled_reproduces_history": true,
+    "counter_semantics_checked": "candidate_count == candidate_snapshot length == audit.evaluated (A2) == cert.evaluated (A3/A4) per query",
+    "persistent_versus_fresh_workspace": "identical per query, all arms (no cross-query state)",
+    "timing_warmup_and_end_to_end_effect": "none on counts (timing protocol replica reproduces counts exactly)"
+  },
+  "residual_disposition": {
+    "TIMING_RESIDUAL_RECONCILED": true,
+    "statement": "The R23 residuals (A1 13, A2 251, A3 -14, A4 119) are fully explained by the title field. The timing harness indexed R23 with empty titles. Re-running the exact timing protocol with titles restored reproduces the correctness counts. Historical results are not rewritten."
+  },
+  "implication_for_historical_claims": "V4-01B R23 timing figures (top-10 about 29 percent latency gain, top-24 none) were measured on a title-stripped R23 index. Exactness and correctness figures were measured on the titled corpus. The two are different index variants and the R23 latency statement must be qualified accordingly."
+}

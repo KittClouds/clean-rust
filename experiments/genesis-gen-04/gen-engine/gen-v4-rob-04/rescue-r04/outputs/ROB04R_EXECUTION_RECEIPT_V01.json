@@ -1,0 +1,84 @@
+{
+ "receipt": "ROB04R_EXECUTION_RECEIPT_V01",
+ "date": "2026-12-03",
+ "status": "EXECUTED_ONCE_EACH: G00, G01, G10, G11 (96 invocations each; 384 total); reference integrity passed; mechanical analysis complete; Stage 7 DEFERRED",
+ "authority": "OWNER_GO__ROB04R_GEOMETRY_OF_DELIVERY__BOUNDED_FACTORIAL_RESCUE__384_INVOCATIONS__FROZEN_PARENT__OPERATIONAL_AUTONOMY",
+ "invocation_log": {
+  "G00": {
+   "invocations": 96,
+   "retries": 0,
+   "budget_tokens": 1500,
+   "window_tokens": 256
+  },
+  "G01": {
+   "invocations": 96,
+   "retries": 0,
+   "budget_tokens": 1536,
+   "window_tokens": 256
+  },
+  "G10": {
+   "invocations": 96,
+   "retries": 0,
+   "budget_tokens": 1500,
+   "window_tokens": 128
+  },
+  "G11": {
+   "invocations": 96,
+   "retries": 0,
+   "budget_tokens": 1536,
+   "window_tokens": 128
+  }
+ },
+ "synthetic_smoke": "not run as a separate step; G00 reproduction covers the runtime path",
+ "sha256": {
+  "executables": {
+   "target/release/rescue_run.exe": "91047b5207c0a33addb7d64afa02b287172251ddb08ed0336c554bbf9d4631da",
+   "target/release/rescue_packet.exe": "58bf2352dd639866b95cd0ff6a9381ed28537d21748f472f6a997c1ae8af1c11"
+  },
+  "lock": {
+   "Cargo.lock": "fde129f4a2baec8ed0ac2e3efde5bd90bf90aaf3630303256269fb9942e6ad07",
+   "Cargo.toml": "44990f80cd887c62705c3fe96278ca3d794bbc0a80126a95e94e95e43b48ba8c"
+  },
+  "contracts": {
+   "contracts/ROB04R_EXPERIMENTAL_CONTRACT_V01.md": "521bf671b6886e1b1831bad77090576152e85ffdfcd3f7797c6df2a32e33ae7d"
+  },
+  "packets": {
+   "packets/w128/census_runtime_dev_v02.json": "859f6a605daa0c7378eef96569164ea9445935dd4c061e79723988a5f207f162",
+   "packets/w128/census_evaluator_dev_v02.json": "e34aead2fe115a840caed8ba6df2c5f1d6926748cc333d46b8cd81cabc0af1d4",
+   "packets/w128/packet_manifest_dev_v02.json": "afd30490565a4b4a233820c7c5f2a4a4bb2c785161cffe9fcd599812fdf0673f",
+   "packets/repro_w256/census_runtime_dev_v02.json": "7c8b870a44f16ea0eb92cb56d2d4ef479480cf20c764d94d64a5d4169a44b58d",
+   "packets/repro_w256/census_evaluator_dev_v02.json": "c43d65243fcf9037990519c4d94e5c4cf1bd1bd2d7e742251bc0445f3a07bcd9"
+  },
+  "arms": {
+   "outputs/arm_G00.json": "cccbf671bd310d4f9c326c7d7c258f26ee497ee5a015eb8e6a39095b6f1eafac",
+   "outputs/arm_G01.json": "4422f16a1bfe3fdf21f687dc81770cfa63da648bfb26b8e74532d6338a0eeef6",
+   "outputs/arm_G10.json": "25662802511edbf41580726e9ec89f18a37770f1836b7faa2151d74bbe796af1",
+   "outputs/arm_G11.json": "5a4afb643589eb10820e9ec91ece1cf7c7dcbc340bd77e07917185cf77e844e5"
+  },
+  "analysis": {
+   "analysis/reference_integrity.py": "3e9104ad215fa2f1ee9bd97d1906c9f30b1003db4bcf2ef187e0246415dc4d8d",
+   "analysis/rescue_analysis.py": "2e308c85ecccd67ffacb0b336c37c4ef952b6b2b55c231a45e84330ef61aa9d9",
+   "analysis/diagnostics.py": "eed4334c1b4afb576846b0edf94b6241c7360fa85ab08792f6a1c556bbc665d8",
+   "analysis/ROB04R_CLOSEOUT_V01.md": "45ab9c8258f7c879f06e4d84d081450ed3e19c5a7e1e10af9c5e3ca42acf20d1",
+   "outputs/arm_summary.json": "302eea7110cf4170aaf1f65976f24a9935ddbbb25ab7847fdf7168ec4cbdf722",
+   "outputs/evidence_journey_comparison.json": "7683646b901e7a88e6527005803f11400267f8d53d7962debe6de9c8e70ab816",
+   "outputs/paired_rescue_ledger.json": "0a4102098e8b55ea434cf4d8c1f6ff65c0940ca4d0320478e5fc88ae2b2c2b4e",
+   "outputs/factorial_analysis.json": "e99e1cab24856cb16803168cf307ed83575e73b6842bb82dcc00e9dd0930d002",
+   "outputs/oracle_feasibility.json": "cedf261b1b376459d2465bb4598f9b85336db7b5dd90bd08bb45fa7687b68d1f",
+   "outputs/resource_economics.json": "887a305865c263872d024933d1bd3eaa608624f90924751d0f74935a4eeee8f1",
+   "outputs/negative_data_ledger_rescue.json": "f3e8172e8ad18d370abf40da506fe24dbb97986d33382d0bd86965e860abdb91",
+   "outputs/diagnostics.json": "b3cc6059dbcc5a0a0e30cc66afc3cebe691c729c1508cfb108c9883d5f8689f9",
+   "receipts/ROB04R_REFERENCE_INTEGRITY_V01.json": "42cc0f2dbaa6089e4199d33f2e996340342b67b5afdcdf6a3b386dddee45bda7"
+  },
+  "census_correction": {
+   "../census-w1h32/outputs/CENSUS_CLOSEOUT_V01_CORRECTION_02.md": "3b484716626139ee85916b1396c6a88f8f3cd111c3861aad3574dbad7c3deaa6"
+  }
+ },
+ "dependency_versions_note": "Cargo.lock differs from RG01 census lock only by the new root package entry; third-party versions to be confirmed by diff",
+ "census_lockfile_sha256": "0666e2a116b7b8b6d7e554ad76c5410d02b1f7e172dc6ef1d96e7cb2a9e6326c",
+ "parent_source_manifest_check": {
+  "files": 42,
+  "mismatches": [],
+  "ok": true
+ }
+}

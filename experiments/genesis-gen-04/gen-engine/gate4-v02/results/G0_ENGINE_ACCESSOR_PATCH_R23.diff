@@ -1,0 +1,123 @@
+--- a/src/direct_runtime.rs
++++ b/src/direct_runtime.rs
+@@ -3751,6 +3751,66 @@
+         }
+     }
+ 
++    /// G0 admission ledger (diagnostic, read-only; GEN-ACQ v02 admission atlas). For every
++    /// document touched by the last acquisition: its Tier-1 admission coverage, its uniform-weight
++    /// and visible-IDF coverages (GEN-ACQ only), the smallest winner df over its matched groups,
++    /// the matched group count, and its pool membership and tier. Reads scratch only.
++    pub fn touched_ledger_into(
++        &self,
++        scratch: &DenseScratch,
++        group_count: usize,
++        out: &mut Vec<TouchedLedgerRow>,
++    ) {
++        out.clear();
++        let acq = self.acq.is_some();
++        let mut pool_mark = vec![TIER_NOT_ADMITTED; self.external_ids.len()];
++        for &(_, doc) in &scratch.pool_scored {
++            pool_mark[doc as usize] = if acq {
++                scratch.doc_tier[doc as usize]
++            } else {
++                0
++            };
++        }
++        let p = self.cfg.coverage_exponent;
++        for &doc in &scratch.touched {
++            let di = doc as usize;
++            let cov = scratch.cov_weight[di].min(1.0);
++            let base = di * MAX_GROUPS;
++            let mut matched = 0_u32;
++            let mut min_df = u32::MAX;
++            for g in 0..group_count {
++                let kind = scratch.winners_kind[base + g];
++                if !matches!(kind, WinnerKind::None) {
++                    matched += 1;
++                    min_df = min_df.min(self.winner_df(kind) as u32);
++                }
++            }
++            let cf = if (p - 2.0).abs() < 1e-6 {
++                cov * cov
++            } else {
++                cov.powf(p)
++            };
++            out.push(TouchedLedgerRow {
++                ext_id: self.external_ids[di],
++                cov_admit: cov,
++                cov_uniform: if acq {
++                    scratch.cov_uniform[di].min(1.0)
++                } else {
++                    cov
++                },
++                cov_visible: if acq {
++                    scratch.cov_visible[di].min(1.0)
++                } else {
++                    0.0
++                },
++                min_winner_df: min_df,
++                matched_groups: matched,
++                tier: pool_mark[di],
++                pool_key: scratch.lexical[di] * cf,
++            });
++        }
++    }
++
+     pub fn doc_winners_scores<'a>(
+         &self,
+         scratch: &'a DenseScratch,
+@@ -3762,6 +3822,28 @@
+     }
+ }
+ 
++/// `tier` value of a touched document that is not in the scored pool.
++pub const TIER_NOT_ADMITTED: u8 = u8::MAX;
++
++/// One row of the G0 admission ledger (see `DenseIndex::touched_ledger_into`).
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct TouchedLedgerRow {
++    pub ext_id: u64,
++    /// Tier-1 admission coverage (`cov_weight`, clamped to 1).
++    pub cov_admit: f32,
++    /// Uniform-weight coverage (GEN-ACQ: `cov_uniform`; frozen profiles: equal to `cov_admit`).
++    pub cov_uniform: f32,
++    /// Visible-IDF coverage (GEN-ACQ only; 0 for frozen profiles).
++    pub cov_visible: f32,
++    /// Smallest winner df over matched groups (`u32::MAX` when no group matched).
++    pub min_winner_df: u32,
++    pub matched_groups: u32,
++    /// 0 = Tier 1, 1 = Tier-2 backfill, `TIER_NOT_ADMITTED` = not in the scored pool.
++    pub tier: u8,
++    /// Pool key before rank ordering: lexical impact times `cov_admit^p`.
++    pub pool_key: f32,
++}
++
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub enum CandidatePoolPolicy {
+     /// Reproduce the historical pool cap derived from the requested menu depth.
+--- a/src/pipeline.rs
++++ b/src/pipeline.rs
+@@ -2,7 +2,7 @@
+ 
+ use crate::acq_v01::AcqV01Config;
+ pub use crate::direct_runtime::CandidatePoolPolicy;
+-use crate::direct_runtime::{DenseIndex, DenseScratch, DirectPackSummary};
++use crate::direct_runtime::{DenseIndex, DenseScratch, DirectPackSummary, TouchedLedgerRow};
+ use crate::engine::VariantConfig;
+ use crate::pack_eval::{PassageRecord, SemanticFoil, SpanWitness};
+ use crate::profile::FrozenProfile;
+@@ -372,6 +372,13 @@
+             .touched_coverage_into(&self.workspace.scratch, out);
+     }
+ 
++    /// G0 admission ledger of every touched document (diagnostic, read-only).
++    pub fn touched_ledger_into(&self, out: &mut Vec<TouchedLedgerRow>) {
++        self.engine
++            .index
++            .touched_ledger_into(&self.workspace.scratch, self.group_count, out);
++    }
++
+     /// Query concept-group count used by menu selection and packing.
+     pub fn group_count(&self) -> usize {
+         self.group_count

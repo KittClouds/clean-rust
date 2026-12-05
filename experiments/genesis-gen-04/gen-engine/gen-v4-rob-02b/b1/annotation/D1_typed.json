@@ -1,0 +1,377 @@
+{
+  "pilot": "D1",
+  "annotator": "blind-typed-annotator-D1",
+  "passages": [
+    {
+      "passage_id": "D1-P000",
+      "observations": []
+    },
+    {
+      "passage_id": "D1-P001",
+      "observations": [
+        {"passage_id": "D1-P001", "predicate": "PERMITS", "subject": "const generics", "object": "types generic over constant values", "polarity": "asserted", "grounding": "Allow types to be generic over constant values", "note": ""},
+        {"passage_id": "D1-P001", "predicate": "ENABLES", "subject": "const generics", "object": "impls abstract over all array types", "polarity": "asserted", "grounding": "this will allow users to write impls which are abstract over all array types", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P002",
+      "observations": [
+        {"passage_id": "D1-P002", "predicate": "FORBIDS", "subject": "users", "object": "defining own types generic over constant values", "polarity": "asserted", "grounding": "users cannot define their own types which are generic over constant values", "note": ""},
+        {"passage_id": "D1-P002", "predicate": "FORBIDS", "subject": "users", "object": "implementing traits for all arrays", "polarity": "asserted", "grounding": "cannot implement traits for all arrays", "note": ""},
+        {"passage_id": "D1-P002", "predicate": "CAUSES", "subject": "const generics not being a first class feature", "object": "users cannot define own generic types", "polarity": "asserted", "grounding": "because const generics are not a first class feature", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P003",
+      "observations": [
+        {"passage_id": "D1-P003", "predicate": "LIMITS", "subject": "standard library trait implementations", "object": "arrays longer than 32", "polarity": "asserted", "grounding": "the standard library only contains trait implementations for arrays up to a length of 32", "note": ""},
+        {"passage_id": "D1-P003", "predicate": "CAUSES", "subject": "limitation on array trait implementations", "object": "arrays treated as second-class language feature", "polarity": "asserted", "grounding": "as a result, arrays are often treated as a second-class language feature", "note": ""},
+        {"passage_id": "D1-P003", "predicate": "COMPARES", "subject": "heap allocated vector", "object": "array type", "polarity": "asserted", "grounding": "it is more common to heap allocate it using a vector than to use an array type", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P004",
+      "observations": [
+        {"passage_id": "D1-P004", "predicate": "PERMITS", "subject": "const parameters", "object": "users specifying generic type variants as values", "polarity": "asserted", "grounding": "Const parameters can also be used to allow users to more naturally specify variants of a generic type", "note": ""},
+        {"passage_id": "D1-P004", "predicate": "COMPARES", "subject": "taking a &'static str parameter", "object": "taking a unit type that provides the name", "polarity": "asserted", "grounding": "it may make more sense to take a `&'static str` than take a unit type which provides the name", "note": ""},
+        {"passage_id": "D1-P004", "predicate": "CAUSES", "subject": "value-based const parameters", "object": "simpler APIs", "polarity": "asserted", "grounding": "This can simplify APIs.", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P005",
+      "observations": [
+        {"passage_id": "D1-P005", "predicate": "PERMITS", "subject": "consts used as parameters", "object": "values determined at typecheck time", "polarity": "asserted", "grounding": "consts can be used as parameters to make certain values determined at typecheck time", "note": ""},
+        {"passage_id": "D1-P005", "predicate": "ENABLES", "subject": "orphan rules limiting trait implementations", "object": "crate ensuring only safe values are used", "polarity": "asserted", "grounding": "the orphan rules can enable a crate to ensure that only some safe values are used", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P006",
+      "observations": [
+        {"passage_id": "D1-P006", "predicate": "PERMITS", "subject": "types", "object": "parameterization by values computable at compile time", "polarity": "asserted", "grounding": "We will additionally allow types to be parameterized by values, so long as those values can be computed at compile time.", "note": ""},
+        {"passage_id": "D1-P006", "predicate": "REQUIRES", "subject": "parameterization by values", "object": "values computable at compile time", "polarity": "asserted", "grounding": "so long as those values can be computed at compile time", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P007",
+      "observations": [
+        {"passage_id": "D1-P007", "predicate": "PERMITS", "subject": "integers and basic arithmetic operations", "object": "compile-time computation", "polarity": "hypothetical", "grounding": "integers and their basic arithmetic operations can be computed at compile time", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P008",
+      "observations": [
+        {"passage_id": "D1-P008", "predicate": "DEFINES", "subject": "const", "object": "Rust value fully evaluated at compile time", "polarity": "asserted", "grounding": "A Rust value which is guaranteed to be fully evaluated at compile time", "note": ""},
+        {"passage_id": "D1-P008", "predicate": "COMPARES", "subject": "consts", "object": "statics", "polarity": "asserted", "grounding": "Unlike statics, consts will be inlined at their use sites rather than existing in the data section of the compiled binary.", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P009",
+      "observations": [
+        {"passage_id": "D1-P009", "predicate": "DEFINES", "subject": "const parameter", "object": "const a type or function is abstract over", "polarity": "asserted", "grounding": "A const which a type or function is abstract over", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P010",
+      "observations": [
+        {"passage_id": "D1-P010", "predicate": "DEFINES", "subject": "associated const", "object": "const associated with a trait", "polarity": "asserted", "grounding": "A const associated with a trait, similar to an associated type", "note": ""},
+        {"passage_id": "D1-P010", "predicate": "COMPARES", "subject": "associated const", "object": "const parameter", "polarity": "asserted", "grounding": "Unlike a const parameter, an associated const is *determined* by a type.", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P011",
+      "observations": [
+        {"passage_id": "D1-P011", "predicate": "DEFINES", "subject": "const variable", "object": "const undetermined in this context", "polarity": "asserted", "grounding": "a const which is undetermined in this context (prior to monomorphization)", "note": ""},
+        {"passage_id": "D1-P011", "predicate": "COMPARES", "subject": "const variable", "object": "concrete const", "polarity": "asserted", "grounding": "contrast with concrete const", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P012",
+      "observations": [
+        {"passage_id": "D1-P012", "predicate": "DEFINES", "subject": "concrete const", "object": "const with a known and singular value", "polarity": "asserted", "grounding": "a const which has a known and singular value in this context", "note": ""},
+        {"passage_id": "D1-P012", "predicate": "COMPARES", "subject": "concrete const", "object": "const variable", "polarity": "asserted", "grounding": "In contrast to a const variable", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P013",
+      "observations": [
+        {"passage_id": "D1-P013", "predicate": "DEFINES", "subject": "const expression", "object": "expression evaluating to a const", "polarity": "asserted", "grounding": "An expression which evaluates to a const", "note": ""},
+        {"passage_id": "D1-P013", "predicate": "REQUIRES", "subject": "const expression", "object": "evaluation by Rust's const system", "polarity": "asserted", "grounding": "so long as it can be evaluated by Rust's const system", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P014",
+      "observations": [
+        {"passage_id": "D1-P014", "predicate": "DEFINES", "subject": "abstract const expression", "object": "const expression involving a const variable", "polarity": "asserted", "grounding": "A const expression which involves a const variable", "note": ""},
+        {"passage_id": "D1-P014", "predicate": "REQUIRES", "subject": "value of abstract const expression", "object": "monomorphization", "polarity": "asserted", "grounding": "the value that it evaluates to cannot be determined until after monomorphization", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P015",
+      "observations": [
+        {"passage_id": "D1-P015", "predicate": "DEFINES", "subject": "const projection", "object": "value of an abstract const expression", "polarity": "asserted", "grounding": "The value of an abstract const expression", "note": ""},
+        {"passage_id": "D1-P015", "predicate": "CAUSES", "subject": "dependence on a const variable", "object": "value undetermined in generic context", "polarity": "asserted", "grounding": "cannot be determined in a generic context because it is dependent on a const variable", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P016",
+      "observations": [
+        {"passage_id": "D1-P016", "predicate": "DEFINES", "subject": "identity expression", "object": "expression not evaluable further except by substitution", "polarity": "asserted", "grounding": "An expression which cannot be evaluated further except by substituting it with names in scope", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P017",
+      "observations": [
+        {"passage_id": "D1-P017", "predicate": "PERMITS", "subject": "const parameters", "object": "declaration in sequences of type parameter declarations", "polarity": "asserted", "grounding": "const parameters can also be declared", "note": ""},
+        {"passage_id": "D1-P017", "predicate": "DEFINES", "subject": "const parameter declaration", "object": "form const $ident: $ty", "polarity": "asserted", "grounding": "Const parameters declarations take the form `const $ident: $ty`", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P018",
+      "observations": []
+    },
+    {
+      "passage_id": "D1-P019",
+      "observations": [
+        {"passage_id": "D1-P019", "predicate": "REQUIRES", "subject": "const parameter values", "object": "type ascribed to the parameter", "polarity": "asserted", "grounding": "all values must be of the type ascribed to it", "note": ""},
+        {"passage_id": "D1-P019", "predicate": "LIMITS", "subject": "types ascribed to const parameters", "object": "allowed types", "polarity": "asserted", "grounding": "Which types can be ascribed to const parameters is restricted later in this RFC", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P020",
+      "observations": [
+        {"passage_id": "D1-P020", "predicate": "PERMITS", "subject": "const parameter", "object": "use throughout the body of its declaring item", "polarity": "asserted", "grounding": "The const parameter is in scope for the entire body of the item", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P021",
+      "observations": [
+        {"passage_id": "D1-P021", "predicate": "PERMITS", "subject": "const expression of the ascribed type", "object": "application as a const parameter", "polarity": "asserted", "grounding": "Any const expression of the type ascribed to a const parameter can be applied as that parameter", "note": ""},
+        {"passage_id": "D1-P021", "predicate": "REQUIRES", "subject": "non-identity expression applied as const parameter (non-array)", "object": "enclosing block", "polarity": "asserted", "grounding": "the expression must be contained within a block", "note": ""},
+        {"passage_id": "D1-P021", "predicate": "PREVENTS", "subject": "syntactic block restriction", "object": "infinite lookahead when parsing", "polarity": "asserted", "grounding": "This syntactic restriction is necessary to avoid requiring infinite lookahead when parsing an expression inside of a type", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P022",
+      "observations": []
+    },
+    {
+      "passage_id": "D1-P023",
+      "observations": [
+        {"passage_id": "D1-P023", "predicate": "DEFINES", "subject": "array syntax", "object": "[T; CONST]", "polarity": "asserted", "grounding": "Arrays have a special construction syntax: `[T; CONST]`", "note": ""},
+        {"passage_id": "D1-P023", "predicate": "PERMITS", "subject": "array syntax", "object": "const expressions without braces", "polarity": "asserted", "grounding": "In array syntax, braces are not needed around any const expressions", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P024",
+      "observations": []
+    },
+    {
+      "passage_id": "D1-P025",
+      "observations": [
+        {"passage_id": "D1-P025", "predicate": "PERMITS", "subject": "const variable", "object": "use as a const in listed contexts", "polarity": "asserted", "grounding": "A const variable can be used as a const in any of these contexts", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P026",
+      "observations": [
+        {"passage_id": "D1-P026", "predicate": "PERMITS", "subject": "const variable", "object": "use in a type forming part of the item signature", "polarity": "asserted", "grounding": "As an applied const to any type which forms a part of the signature of the item in question", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P027",
+      "observations": [
+        {"passage_id": "D1-P027", "predicate": "PERMITS", "subject": "const variable", "object": "use where a const can be used", "polarity": "asserted", "grounding": "In general, a const variable can be used where a const can", "note": ""},
+        {"passage_id": "D1-P027", "predicate": "FORBIDS", "subject": "const variables", "object": "use in construction of consts, statics, functions or types inside a function body", "polarity": "asserted", "grounding": "const variables cannot be used in the construction of consts, statics, functions, or types inside a function body", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P028",
+      "observations": []
+    },
+    {
+      "passage_id": "D1-P029",
+      "observations": [
+        {"passage_id": "D1-P029", "predicate": "COMPARES", "subject": "const variable restriction", "object": "type variable restriction", "polarity": "asserted", "grounding": "This restriction can be analogized to the restriction on using type variables in types constructed in the body of functions", "note": ""},
+        {"passage_id": "D1-P029", "predicate": "REQUIRES", "subject": "declarations inside a function body", "object": "independence from the item", "polarity": "asserted", "grounding": "all of these declarations, though private to this item, must be independent of it", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P030",
+      "observations": []
+    },
+    {
+      "passage_id": "D1-P031",
+      "observations": [
+        {"passage_id": "D1-P031", "predicate": "REQUIRES", "subject": "unification and overlap check", "object": "determining type equivalence", "polarity": "asserted", "grounding": "it is essential to determine when two types are equivalent or not", "note": ""},
+        {"passage_id": "D1-P031", "predicate": "CAUSES", "subject": "types dependent on consts", "object": "need to define const expression equality", "polarity": "asserted", "grounding": "Because types can now be dependent on consts, we must define how we will compare the equality of two constant expressions", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P032",
+      "observations": [
+        {"passage_id": "D1-P032", "predicate": "DEFINES", "subject": "const equality", "object": "equal values", "polarity": "asserted", "grounding": "two constant values are equal if they are equal to one another", "note": ""},
+        {"passage_id": "D1-P032", "predicate": "LIMITS", "subject": "const equality reasoning", "object": "caveats", "polarity": "asserted", "grounding": "But there are some particular caveats", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P033",
+      "observations": [
+        {"passage_id": "D1-P033", "predicate": "REQUIRES", "subject": "const parameter types", "object": "structural match property", "polarity": "asserted", "grounding": "Only types which have the \"structural match\" property can be used as const parameters", "note": ""},
+        {"passage_id": "D1-P033", "predicate": "FORBIDS", "subject": "floats", "object": "use as const parameters", "polarity": "asserted", "grounding": "This would exclude floats, for example", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P034",
+      "observations": [
+        {"passage_id": "D1-P034", "predicate": "REQUIRES", "subject": "type equality", "object": "reflexive equality of the const parameter solution", "polarity": "asserted", "grounding": "whatever solution const parameters use will guarantee that the equality is *reflexive*", "note": ""},
+        {"passage_id": "D1-P034", "predicate": "COMPARES", "subject": "standard floating point equality", "object": "reflexive equality", "polarity": "negated", "grounding": "The standard definition of equality for floating point numbers is not reflexive", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P035",
+      "observations": [
+        {"passage_id": "D1-P035", "predicate": "COMPARES", "subject": "equality definition used by match", "object": "equality definition used by const parameters", "polarity": "negated", "grounding": "it is not necessary that matching and const parameters use the same definition of equality", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P036",
+      "observations": [
+        {"passage_id": "D1-P036", "predicate": "FORBIDS", "subject": "const parameter ascribed to a type variable", "object": "introduction of such a parameter", "polarity": "asserted", "grounding": "it is not possible to introduce a const parameter which is ascribed to a type variable", "note": ""},
+        {"passage_id": "D1-P036", "predicate": "CAUSES", "subject": "structural match not enforceable for a type variable", "object": "impossibility of a type-variable-ascribed const parameter", "polarity": "asserted", "grounding": "Because consts must have the structural match property, and this property cannot be enforced for a type variable", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P037",
+      "observations": [
+        {"passage_id": "D1-P037", "predicate": "FORBIDS", "subject": "comparing equality of abstract const expressions", "object": "their values", "polarity": "asserted", "grounding": "we cannot compare the equality of their values", "note": ""},
+        {"passage_id": "D1-P037", "predicate": "CAUSES", "subject": "dependence on a const variable", "object": "values not comparable before monomorphization", "polarity": "asserted", "grounding": "because their values are determined by a const variable, the value of which is unknown prior to monomorphization", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P038",
+      "observations": [
+        {"passage_id": "D1-P038", "predicate": "PROPOSES", "subject": "return values of const expressions", "object": "treatment as projections", "polarity": "asserted", "grounding": "we will (initially, at least) treat the return value of const expressions as *projections*", "note": ""},
+        {"passage_id": "D1-P038", "predicate": "DEFINES", "subject": "const projection", "object": "values determined by the input but not themselves known", "polarity": "asserted", "grounding": "values determined by the input, but which are not themselves known", "note": ""},
+        {"passage_id": "D1-P038", "predicate": "COMPARES", "subject": "const projections", "object": "associated types", "polarity": "asserted", "grounding": "This is similar to how we treat associated types today", "note": ""},
+        {"passage_id": "D1-P038", "predicate": "STATES_RISK", "subject": "const projection", "object": "equality comparison", "polarity": "asserted", "grounding": "its equality is always unknown", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P039",
+      "observations": [
+        {"passage_id": "D1-P039", "predicate": "CAUSES", "subject": "const expression", "object": "new anonymous projection", "polarity": "asserted", "grounding": "Each const expression generates a new projection", "note": ""},
+        {"passage_id": "D1-P039", "predicate": "FORBIDS", "subject": "unifying anonymous projections", "object": "two projections", "polarity": "asserted", "grounding": "It is not possible to unify two anonymous projections", "note": ""},
+        {"passage_id": "D1-P039", "predicate": "REQUIRES", "subject": "unification of const expressions", "object": "same AST node", "polarity": "asserted", "grounding": "const expressions do not unify with one another unless they are *literally references to the same AST node*", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P040",
+      "observations": [
+        {"passage_id": "D1-P040", "predicate": "CAUSES", "subject": "N + 1 appearing in two different types", "object": "failure to typecheck", "polarity": "asserted", "grounding": "this does not typecheck, because `N + 1` appears in two different types", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P041",
+      "observations": []
+    },
+    {
+      "passage_id": "D1-P042",
+      "observations": [
+        {"passage_id": "D1-P042", "predicate": "CAUSES", "subject": "expression appearing only once", "object": "successful typecheck", "polarity": "asserted", "grounding": "But this does, because it appears only once", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P043",
+      "observations": []
+    },
+    {
+      "passage_id": "D1-P044",
+      "observations": []
+    },
+    {
+      "passage_id": "D1-P045",
+      "observations": [
+        {"passage_id": "D1-P045", "predicate": "PROPOSES", "subject": "this RFC", "object": "building knowledge of operation properties into the language", "polarity": "negated", "grounding": "this RFC does not proposing building any knowledge of that sort into the language", "note": ""},
+        {"passage_id": "D1-P045", "predicate": "ENABLES", "subject": "knowledge of operation properties", "object": "smarter equality judgments on const projections", "polarity": "hypothetical", "grounding": "to begin making smarter judgments on the equality of const projections", "note": ""},
+        {"passage_id": "D1-P045", "predicate": "REQUIRES", "subject": "building such knowledge into the language", "object": "a future RFC", "polarity": "hypothetical", "grounding": "doing so would require a future RFC", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P046",
+      "observations": [
+        {"passage_id": "D1-P046", "predicate": "REQUIRES", "subject": "specialization", "object": "defined ordering of specificity for const parameters", "polarity": "asserted", "grounding": "It is also necessary for specialization that const parameters have a defined ordering of specificity", "note": ""},
+        {"passage_id": "D1-P046", "predicate": "COMPARES", "subject": "literals", "object": "other expressions", "polarity": "asserted", "grounding": "literals are defined as more specific than other expressions", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P047",
+      "observations": [
+        {"passage_id": "D1-P047", "predicate": "PERMITS", "subject": "more advanced definitions of specificity", "object": "more advanced specificity ordering", "polarity": "hypothetical", "grounding": "we could some day support more advanced definitions of specificity", "note": ""},
+        {"passage_id": "D1-P047", "predicate": "COMPARES", "subject": "(0, PARAM2)", "object": "(PARAM1, PARAM2)", "polarity": "hypothetical", "grounding": "we could determine that `(0, PARAM2)` is more specific than `(PARAM1, PARAM2)`", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P048",
+      "observations": [
+        {"passage_id": "D1-P048", "predicate": "REQUIRES", "subject": "const generics", "object": "significant educational materials", "polarity": "asserted", "grounding": "Const generics is a large feature, and will require significant educational materials", "note": ""},
+        {"passage_id": "D1-P048", "predicate": "REQUIRES", "subject": "documenting const generics", "object": "documentation in the book and the reference", "polarity": "asserted", "grounding": "it will need to be documented in both the book and the reference", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P049",
+      "observations": [
+        {"passage_id": "D1-P049", "predicate": "LIMITS", "subject": "const generics", "object": "exposure to new users early in their use of Rust", "polarity": "asserted", "grounding": "it should not be something we expose to new users early in their use of Rust", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P050",
+      "observations": [
+        {"passage_id": "D1-P050", "predicate": "CAUSES", "subject": "this feature", "object": "complexity in the type system", "polarity": "asserted", "grounding": "This feature adds a significant amount of complexity to the type system", "note": ""},
+        {"passage_id": "D1-P050", "predicate": "CAUSES", "subject": "rules for abstract const equality", "object": "surprising edge cases", "polarity": "asserted", "grounding": "It requires determining the rules around abstract const equality, which result in surprising edge cases", "note": ""},
+        {"passage_id": "D1-P050", "predicate": "COMPARES", "subject": "language with this feature", "object": "simpler language without this feature", "polarity": "hypothetical", "grounding": "The language would definitely be simpler if we don't adopt this feature", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P051",
+      "observations": [
+        {"passage_id": "D1-P051", "predicate": "DEFINES", "subject": "array type", "object": "type determined by a constant", "polarity": "asserted", "grounding": "a type which is determined by a constant - the array type", "note": ""},
+        {"passage_id": "D1-P051", "predicate": "CAUSES", "subject": "earlier decision to introduce array type", "object": "inevitability of generalizing const-determined types", "polarity": "asserted", "grounding": "Generalizing this feature seems natural and even inevitable given that early decision", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P052",
+      "observations": [
+        {"passage_id": "D1-P052", "predicate": "OTHER", "subject": "alternatives to const generics", "object": "not doing this or staging it differently", "polarity": "negated", "grounding": "There are not really alternatives other than not doing this, or staging it differently", "note": "No listed predicate fits; the passage says the only options are not doing it or staging it differently."}
+      ]
+    },
+    {
+      "passage_id": "D1-P053",
+      "observations": [
+        {"passage_id": "D1-P053", "predicate": "LIMITS", "subject": "const generics", "object": "type usize", "polarity": "hypothetical", "grounding": "We could limit const generics to the type `usize`", "note": ""},
+        {"passage_id": "D1-P053", "predicate": "CAUSES", "subject": "limiting const generics to usize", "object": "simpler implementation", "polarity": "negated", "grounding": "this would not make the implementation simpler", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P054",
+      "observations": [
+        {"passage_id": "D1-P054", "predicate": "CAUSES", "subject": "moving quickly to complex equality notions", "object": "more complex implementation up front", "polarity": "hypothetical", "grounding": "this would make the implementation more complex up front", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P055",
+      "observations": [
+        {"passage_id": "D1-P055", "predicate": "PROPOSES", "subject": "alternative syntax", "object": "semicolon separating consts from types", "polarity": "hypothetical", "grounding": "such as separating consts from types with a semicolon", "note": ""}
+      ]
+    },
+    {
+      "passage_id": "D1-P056",
+      "observations": [
+        {"passage_id": "D1-P056", "predicate": "LIMITS", "subject": "RFC unification", "object": "abstract const expressions", "polarity": "asserted", "grounding": "This RFC performs the most minimal unification of abstract const expressions possible", "note": ""},
+        {"passage_id": "D1-P056", "predicate": "STATES_RISK", "subject": "minimal unification", "object": "stabilization UX", "polarity": "hypothetical", "grounding": "Possibly this will be an unacceptable UX for stabilization", "note": ""},
+        {"passage_id": "D1-P056", "predicate": "REQUIRES", "subject": "well-formedness of types", "object": "no panic during monomorphization", "polarity": "asserted", "grounding": "Types should be considered well formed only if during monomorphization they will not panic", "note": ""},
+        {"passage_id": "D1-P056", "predicate": "STATES_RISK", "subject": "overflow and out-of-bounds array access", "object": "well-formedness of const expressions", "polarity": "asserted", "grounding": "This is tricky for overflow and out of bound array access", "note": ""},
+        {"passage_id": "D1-P056", "predicate": "LIMITS", "subject": "well-formedness constraints", "object": "function signatures", "polarity": "asserted", "grounding": "we can only actually provide well formedness constraints of expressions in the signature of functions", "note": ""}
+      ]
+    }
+  ]
+}

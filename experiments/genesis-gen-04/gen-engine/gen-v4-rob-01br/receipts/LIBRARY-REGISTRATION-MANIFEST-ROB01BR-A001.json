@@ -1,0 +1,50 @@
+{
+ "campaign": "genesis-gen-04-rob-01br",
+ "run_slug": "20261203-rob01br-typed-authority-v01-a001",
+ "title": "ROB-01B-R typed authority rescue v01 (isolated validator, R1 typed contracts, R2 structured-source reader parity; development examples)",
+ "summary": "Development-example flight. Three pinned public authority systems (PyPA name normalization, Unicode PropertyValueAliases, RFC 9562 textual form). 33 source-derived decisions and 9 adversarial controls (X1-X9; X6 and X8 use labelled synthetic contracts). R1 (typed operands and contract to isolated validator): 33/33 correct, 0 wrong commitments. R2 (structured-source reader; parity with R1 holds, 0 mismatches): 33/33 correct. Controls: 9/9 on both routes. R0 (frozen ROB-01B V3 census): 0 of 66 operands match the frozen identifier shape, so no frozen verifier call was keyed. Result measures validator and contract implementation against one author's reading of three specifications; the author also wrote the ledger and controls. Operand extraction from natural prose was not tested. ROB-01C not authorized and not run. Verbatim source text, packets and alias copies are metadata-only and not registered. AI-only review, exploratory.",
+ "status": "succeeded",
+ "review": {
+  "kind": "ai_only",
+  "reviewers": []
+ },
+ "provenance": {
+  "produced_by": {
+   "label": "Claude Code agent (ROB-01B-R run)",
+   "basis": "manifest-declared"
+  },
+  "program": "GENESIS Camp III ROB-01B-R",
+  "classification": "exploratory_development_flight"
+ },
+ "tags": [
+  "GENESIS",
+  "ROB-01B-R",
+  "typed-authority",
+  "isolated-validator",
+  "structured-source-reader",
+  "parity",
+  "development-examples",
+  "controls",
+  "ai-only-review",
+  "no-canonical-promotion",
+  "no-rob-01c",
+  "no-natural-extraction-tested"
+ ],
+ "artifacts": [
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\ROB01BR_FINDINGS_V01.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "ROB01BR_FINDINGS_V01.md"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\ROB01BR_PREREGISTRATION_V01.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "ROB01BR_PREREGISTRATION_V01.md (frozen before validator and run)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\inputs\\rob01br_reference_ledger.json", "artifact_class": "artifact", "media_type": "application/json", "label": "rob01br_reference_ledger.json (33 source-derived decisions, expected verdicts)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\inputs\\rob01br_controls.json", "artifact_class": "artifact", "media_type": "application/json", "label": "rob01br_controls.json (adversarial controls X1-X9)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\inputs\\rob01br_contracts_R1.json", "artifact_class": "artifact", "media_type": "application/json", "label": "rob01br_contracts_R1.json (compiled authority contracts)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\analysis\\rob01br_validator.py", "artifact_class": "artifact", "media_type": "text/x-python", "label": "rob01br_validator.py (isolated validator, frozen)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\analysis\\rob01br_reader.py", "artifact_class": "artifact", "media_type": "text/x-python", "label": "rob01br_reader.py (R2 structured-source reader)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\analysis\\rob01br_run.py", "artifact_class": "artifact", "media_type": "text/x-python", "label": "rob01br_run.py (run driver; calls frozen ROB-01B verifier for census only)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\analysis\\rob01br_compile_r1.py", "artifact_class": "artifact", "media_type": "text/x-python", "label": "rob01br_compile_r1.py (R1 contract compiler)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\raw\\rob01br\\run_results.json", "artifact_class": "artifact", "media_type": "application/json", "label": "run_results.json (R0 census, R1 and R2 per-decision verdicts)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\raw\\rob01br\\controls_results.json", "artifact_class": "artifact", "media_type": "application/json", "label": "controls_results.json (controls, R1 and R2)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\raw\\rob01br\\analysis.json", "artifact_class": "artifact", "media_type": "application/json", "label": "analysis.json (summary by arm, parity, validator refusal)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\receipts\\ROB01BR-FREEZE-RECORD.json", "artifact_class": "receipt", "media_type": "application/json", "label": "ROB01BR-FREEZE-RECORD.json (hashes of sources, inputs, code, outputs)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\receipts\\ROB01BR-VALIDATOR-FREEZE-v01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "ROB01BR-VALIDATOR-FREEZE-v01.json (validator freeze before reader and run)"},
+  {"path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine\\gen-v4-rob-01br\\receipts\\ROB01BR-RUN-FREEZE-v01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "ROB01BR-RUN-FREEZE-v01.json (reader and driver freeze before first run)"}
+ ]
+}

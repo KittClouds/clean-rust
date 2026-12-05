@@ -1,0 +1,2999 @@
+{
+ "root": "whatsnew312-deprecated",
+ "information_needs": [
+  {
+   "id": "whatsnew312-deprecated-N1",
+   "need": "Which modules were removed from the Python standard library in version 3.12?"
+  },
+  {
+   "id": "whatsnew312-deprecated-N2",
+   "need": "What new syntax did Python 3.12 add for declaring generic classes and type aliases?"
+  }
+ ],
+ "passages": [
+  {
+   "passage_id": "whatsnew312-deprecated-P0000",
+   "text": "What’s New In Python 3.12 — Python 3.12.16 documentation"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0001",
+   "text": "This article explains the new features in Python 3.12, compared to 3.11."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0002",
+   "text": "Python 3.12 was released on October 2, 2023."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0003",
+   "text": "Python 3.12 is a stable release of the Python programming language,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0004",
+   "text": "with a mix of changes to the language and the standard library."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0005",
+   "text": "The library changes focus on cleaning up deprecated APIs, usability, and correctness."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0006",
+   "text": "Of note, the distutils package has been removed from the standard library."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0007",
+   "text": "Filesystem support in os and pathlib has seen a number of improvements,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0008",
+   "text": "and ‘Did you mean …’ suggestions continue to improve."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0009",
+   "text": "and type statement improve ergonomics for using generic types and type aliases with static type checkers."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0010",
+   "text": "This article doesn’t attempt to provide a complete specification of all new features,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0011",
+   "text": "For full details, you should refer to the documentation,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0012",
+   "text": "If you want to understand the complete implementation and design rationale for a change,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0013",
+   "text": "refer to the PEP for a particular new feature;"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0014",
+   "text": "but note that PEPs usually are not kept up-to-date"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0015",
+   "text": "PEP 695, type parameter syntax and the type statement"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0016",
+   "text": "PEP 688, using the buffer protocol from Python"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0017",
+   "text": "The os module received several improvements for Windows support"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0018",
+   "text": "A command-line interface has been added to the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0019",
+   "text": "isinstance() checks against runtime-checkable protocols enjoy a speed up of between two and 20 times"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0020",
+   "text": "The asyncio package has had a number of performance improvements,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0021",
+   "text": "with some benchmarks showing a 75% speed up."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0022",
+   "text": "A command-line interface has been added to the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0023",
+   "text": "producing tokens via the tokenize module is up to 64% faster."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0024",
+   "text": "SHA1, SHA3, SHA2-384, SHA2-512, and MD5 with formally verified code from the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0025",
+   "text": "These builtin implementations remain as fallbacks that are only used when"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0026",
+   "text": "PEP 623: Remove wstr from Unicode objects in Python’s C API,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0027",
+   "text": "reducing the size of every str object by at least 8 bytes."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0028",
+   "text": "if you still require it in Python 3.12 and beyond."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0029",
+   "text": "gh-95299: Do not pre-install setuptools in virtual environments"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0030",
+   "text": "and easy_install will no longer available by default; to access these"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0031",
+   "text": "The asynchat, asyncore, and imp modules have been"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0032",
+   "text": "Generic classes and functions under PEP 484 were declared using a verbose syntax"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0033",
+   "text": "that left the scope of type parameters unclear and required explicit declarations of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0034",
+   "text": "PEP 695 introduces a new, more compact and explicit way to create"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0035",
+   "text": "In addition, the PEP introduces a new way to declare type aliases"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0036",
+   "text": "using the type statement, which creates an instance of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0037",
+   "text": "type HashableSequence[T: Hashable] = Sequence[T] # TypeVar with bound"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0038",
+   "text": "type IntOrStrSequence[T: (int, str)] = Sequence[T] # TypeVar with constraints"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0039",
+   "text": "The value of type aliases and the bound and constraints of type variables"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0040",
+   "text": "created through this syntax are evaluated only on demand (see"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0041",
+   "text": "lazy evaluation). This means type aliases are able to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0042",
+   "text": "refer to other types defined later in the file."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0043",
+   "text": "Type parameters declared through a type parameter list are visible within the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0044",
+   "text": "scope of the declaration and any nested scopes, but not in the outer scope. For"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0045",
+   "text": "example, they can be used in the type annotations for the methods of a generic"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0046",
+   "text": "class or in the class body. However, they cannot be used in the module scope after"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0047",
+   "text": "the class is defined. See Type parameter lists for a detailed description of the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0048",
+   "text": "In order to support these scoping semantics, a new kind of scope is introduced,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0049",
+   "text": "the annotation scope. Annotation scopes behave for the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0050",
+   "text": "most part like function scopes, but interact differently with enclosing class scopes."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0051",
+   "text": "In Python 3.13, annotations will also be evaluated in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0052",
+   "text": "(PEP written by Eric Traut. Implementation by Jelle Zijlstra, Eric Traut,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0053",
+   "text": "PEP 701 lifts some restrictions on the usage of f-strings."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0054",
+   "text": "Expression components inside f-strings can now be any valid Python expression,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0055",
+   "text": "including strings reusing the same quote as the containing f-string,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0056",
+   "text": "multi-line expressions, comments, backslashes, and unicode escape sequences."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0057",
+   "text": "Quote reuse: in Python 3.11, reusing the same quotes as the enclosing f-string"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0058",
+   "text": "raises a SyntaxError, forcing the user to either use other available"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0059",
+   "text": "quotes (like using double quotes or triple quotes if the f-string uses single"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0060",
+   "text": "quotes). In Python 3.12, you can now do things like this:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0061",
+   "text": ">>> songs = ['Take me back to Eden', 'Alkaline', 'Ascensionism']"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0062",
+   "text": "'This is the playlist: Take me back to Eden, Alkaline, Ascensionism'"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0063",
+   "text": "Note that before this change there was no explicit limit in how f-strings can"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0064",
+   "text": "be nested, but the fact that string quotes cannot be reused inside the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0065",
+   "text": "expression component of f-strings made it impossible to nest f-strings"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0066",
+   "text": "arbitrarily. In fact, this is the most nested f-string that could be written:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0067",
+   "text": "As now f-strings can contain any valid Python expression inside expression"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0068",
+   "text": "components, it is now possible to nest f-strings arbitrarily:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0069",
+   "text": "Multi-line expressions and comments: In Python 3.11, f-string expressions"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0070",
+   "text": "must be defined in a single line, even if the expression within the f-string"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0071",
+   "text": "(like literal lists being defined over multiple lines),"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0072",
+   "text": "making them harder to read. In Python 3.12 you can now define f-strings"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0073",
+   "text": "... 'Take me back to Eden', # My, my, those eyes like fire"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0074",
+   "text": "... 'Ascensionism' # Take to the broken skies at last"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0075",
+   "text": "'This is the playlist: Take me back to Eden, Alkaline, Ascensionism'"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0076",
+   "text": "Backslashes and unicode characters: before Python 3.12 f-string expressions"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0077",
+   "text": "couldn’t contain any \\ character. This also affected unicode escape"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0078",
+   "text": "the \\N part that previously could not be part of expression components of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0079",
+   "text": "f-strings. Now, you can define expressions like this:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0080",
+   "text": "This is the playlist: Take me back to Eden"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0081",
+   "text": ">>> print(f\"This is the playlist: {\"\\N{BLACK HEART SUIT}\".join(songs)}\")"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0082",
+   "text": "This is the playlist: Take me back to Eden♥Alkaline♥Ascensionism"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0083",
+   "text": "As a positive side-effect of how this feature has been implemented (by parsing f-strings"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0084",
+   "text": "with the PEG parser), now error messages for f-strings are more precise"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0085",
+   "text": "and include the exact location of the error. For example, in Python 3.11, the following"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0086",
+   "text": ">>> my_string = f\"{x z y}\" + f\"{1 + 1}\""
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0087",
+   "text": "SyntaxError: f-string: invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0088",
+   "text": "but the error message doesn’t include the exact location of the error within the line and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0089",
+   "text": "also has the expression artificially surrounded by parentheses. In Python 3.12, as f-strings"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0090",
+   "text": "are parsed with the PEG parser, error messages can be more precise and show the entire line:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0091",
+   "text": ">>> my_string = f\"{x z y}\" + f\"{1 + 1}\""
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0092",
+   "text": "my_string = f\"{x z y}\" + f\"{1 + 1}\""
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0093",
+   "text": "SyntaxError: invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0094",
+   "text": "(Contributed by Pablo Galindo, Batuhan Taskaya, Lysandros Nikolaou, Cristián"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0095",
+   "text": "Maureira-Fredes and Marta Gómez in gh-102856. PEP written by Pablo Galindo,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0096",
+   "text": "so that sub-interpreters may now be created with a unique GIL per interpreter."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0097",
+   "text": "This allows Python programs to take full advantage of multiple CPU"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0098",
+   "text": "cores. This is currently only available through the C-API,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0099",
+   "text": "though a Python API is anticipated for 3.13."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0100",
+   "text": "/* The new interpreter is now active in the current thread. */"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0101",
+   "text": "For further examples how to use the C-API for sub-interpreters with a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0102",
+   "text": "PEP 669 defines a new API for profilers,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0103",
+   "text": "debuggers, and other tools to monitor events in CPython."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0104",
+   "text": "It covers a wide range of events, including calls,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0105",
+   "text": "This means that you only pay for what you use, providing support"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0106",
+   "text": "PEP 688: Making the buffer protocol accessible in Python¶"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0107",
+   "text": "PEP 688 introduces a way to use the buffer protocol"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0108",
+   "text": "from Python code. Classes that implement the __buffer__() method"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0109",
+   "text": "way to represent buffer objects, for example in type annotations."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0110",
+   "text": "The new inspect.BufferFlags enum represents the flags that"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0111",
+   "text": "Dictionary, list, and set comprehensions are now inlined, rather than creating a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0112",
+   "text": "new single-use function object for each execution of the comprehension. This"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0113",
+   "text": "speeds up execution of a comprehension by up to two times."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0114",
+   "text": "Comprehension iteration variables remain isolated and don’t overwrite a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0115",
+   "text": "variable of the same name in the outer scope, nor are they visible after the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0116",
+   "text": "comprehension. Inlining does result in a few visible behavior changes:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0117",
+   "text": "There is no longer a separate frame for the comprehension in tracebacks,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0118",
+   "text": "and tracing/profiling no longer shows the comprehension as a function call."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0119",
+   "text": "The symtable module will no longer produce child symbol tables for each"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0120",
+   "text": "comprehension; instead, the comprehension’s locals will be included in the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0121",
+   "text": "Calling locals() inside a comprehension now includes variables"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0122",
+   "text": "from outside the comprehension, and no longer includes the synthetic .0"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0123",
+   "text": "A comprehension iterating directly over locals() (e.g. [k for k in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0124",
+   "text": "locals()]) may see “RuntimeError: dictionary changed size during iteration”"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0125",
+   "text": "when run under tracing (e.g. code coverage measurement). This is the same"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0126",
+   "text": "behavior already seen in e.g. for k in locals():. To avoid the error, first"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0127",
+   "text": "create a list of keys to iterate over: keys = list(locals()); [k for k in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0128",
+   "text": "(Contributed by Carl Meyer and Vladimir Matveev in PEP 709.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0129",
+   "text": "Modules from the standard library are now potentially suggested as part of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0130",
+   "text": "the error messages displayed by the interpreter when a NameError is"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0131",
+   "text": "raised to the top level. (Contributed by Pablo Galindo in gh-98254.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0132",
+   "text": "NameError: name 'sys' is not defined. Did you forget to import 'sys'?"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0133",
+   "text": "Improve the error suggestion for NameError exceptions for instances."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0134",
+   "text": "Now if a NameError is raised in a method and the instance has an"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0135",
+   "text": "attribute that’s exactly equal to the name in the exception, the suggestion"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0136",
+   "text": "will include self.<NAME> instead of the closest match in the method"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0137",
+   "text": "NameError: name 'blech' is not defined. Did you mean: 'self.blech'?"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0138",
+   "text": "Improve the SyntaxError error message when the user types import x"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0139",
+   "text": "from y instead of from y import x. (Contributed by Pablo Galindo in gh-98931.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0140",
+   "text": "SyntaxError: Did you mean to use 'from ... import ...' instead?"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0141",
+   "text": "ImportError exceptions raised from failed from <module> import"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0142",
+   "text": "<name> statements now include suggestions for the value of <name> based on the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0143",
+   "text": "available names in <module>. (Contributed by Pablo Galindo in gh-91058.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0144",
+   "text": "ImportError: cannot import name 'chainmap' from 'collections'. Did you mean: 'ChainMap'?"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0145",
+   "text": "This section covers major changes affecting type hints and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0146",
+   "text": "PEP 692: Using TypedDict for more precise **kwargs typing¶"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0147",
+   "text": "Typing **kwargs in a function signature as introduced by PEP 484 allowed"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0148",
+   "text": "for valid annotations only in cases where all of the **kwargs were of the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0149",
+   "text": "PEP 692 specifies a more precise way of typing **kwargs by relying on"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0150",
+   "text": "A new decorator typing.override() has been added to the typing"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0151",
+   "text": "module. It indicates to type checkers that the method is intended to override"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0152",
+   "text": "a method in a superclass. This allows type checkers to catch mistakes where"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0153",
+   "text": "a method that is intended to override something in a base class"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0154",
+   "text": "@override # type checker error: does not override Base.get_color"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0155",
+   "text": "The parser now raises SyntaxError when parsing source code containing"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0156",
+   "text": "null bytes. (Contributed by Pablo Galindo in gh-96670.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0157",
+   "text": "A backslash-character pair that is not a valid escape sequence now generates"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0158",
+   "text": "(\"\\d\" is an invalid escape sequence, use raw strings for regular"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0159",
+   "text": "In a future Python version, SyntaxError will eventually be raised,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0160",
+   "text": "Octal escapes with value larger than 0o377 (ex: \"\\477\"), deprecated"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0161",
+   "text": "in Python 3.11, now produce a SyntaxWarning, instead of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0162",
+   "text": "In a future Python version they will be eventually a SyntaxError."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0163",
+   "text": "Variables used in the target part of comprehensions that are not stored to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0164",
+   "text": "can now be used in assignment expressions (:=)."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0165",
+   "text": "For example, in [(b := 1) for a, b.prop in some_iter], the assignment to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0166",
+   "text": "b is now allowed. Note that assigning to variables stored to in the target"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0167",
+   "text": "part of comprehensions (like a) is still disallowed, as per PEP 572."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0168",
+   "text": "Exceptions raised in a class or type’s __set_name__ method are no longer"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0169",
+   "text": "wrapped by a RuntimeError. Context information is added to the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0170",
+   "text": "exception as a PEP 678 note. (Contributed by Irit Katriel in gh-77757.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0171",
+   "text": "When a try-except* construct handles the entire ExceptionGroup"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0172",
+   "text": "and raises one other exception, that exception is no longer wrapped in an"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0173",
+   "text": "ExceptionGroup. Also changed in version 3.11.4. (Contributed by Irit"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0174",
+   "text": "The Garbage Collector now runs only on the eval breaker mechanism of the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0175",
+   "text": "Python bytecode evaluation loop instead of object allocations. The GC can"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0176",
+   "text": "also run when PyErr_CheckSignals() is called so C extensions that"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0177",
+   "text": "need to run for a long time without executing any Python code also have a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0178",
+   "text": "chance to execute the GC periodically. (Contributed by Pablo Galindo in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0179",
+   "text": "All builtin and extension callables expecting boolean parameters now accept"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0180",
+   "text": "arguments of any type instead of just bool and int."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0181",
+   "text": "memoryview now supports the half-float type (the “e” format code)."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0182",
+   "text": "(Contributed by Donghee Na and Antoine Pitrou in gh-90751.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0183",
+   "text": "slice objects are now hashable, allowing them to be used as dict keys and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0184",
+   "text": "set items. (Contributed by Will Bradshaw, Furkan Onder, and Raymond Hettinger in gh-101264.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0185",
+   "text": "sum() now uses Neumaier summation to improve accuracy and commutativity"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0186",
+   "text": "when summing floats or mixed ints and floats."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0187",
+   "text": "when parsing source code containing null bytes. (Contributed by Pablo Galindo"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0188",
+   "text": "have a new a filter argument that allows limiting tar features than may be"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0189",
+   "text": "surprising or dangerous, such as creating files outside the destination"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0190",
+   "text": "In Python 3.14, the default will switch to 'data'."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0191",
+   "text": "types.MappingProxyType instances are now hashable if the underlying"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0192",
+   "text": "Add support for the perf profiler through the new"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0193",
+   "text": "(Design by Pablo Galindo. Contributed by Pablo Galindo and Christian Heimes"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0194",
+   "text": "with contributions from Gregory P. Smith [Google] and Mark Shannon"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0195",
+   "text": "The array.array class now supports subscripting, making it a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0196",
+   "text": "generic type. (Contributed by Jelle Zijlstra in gh-98658.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0197",
+   "text": "The performance of writing to sockets in asyncio has been"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0198",
+   "text": "significantly improved. asyncio now avoids unnecessary copying when"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0199",
+   "text": "writing to sockets and uses sendmsg() if the platform"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0200",
+   "text": "supports it. (Contributed by Kumar Aditya in gh-91166.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0201",
+   "text": "functions to allow opting an event loop in to eager task execution,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0202",
+   "text": "(Contributed by Jacob Bower & Itamar Oren in gh-102853, gh-104140, and gh-104138)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0203",
+   "text": "if os.pidfd_open() is available and functional instead of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0204",
+   "text": "The event loop now uses the best available child watcher for each platform"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0205",
+   "text": "Add loop_factory parameter to asyncio.run() to allow specifying"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0206",
+   "text": "Add C implementation of asyncio.current_task() for 4x-6x speedup."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0207",
+   "text": "(Contributed by Itamar Oren and Pranav Thulasiram Bhat in gh-100344.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0208",
+   "text": "defining months of the year and days of the week."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0209",
+   "text": "provide finer grained control of None and empty strings by"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0210",
+   "text": "Pseudo instruction opcodes (which are used by the compiler but"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0211",
+   "text": "do not appear in executable bytecode) are now exposed in the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0212",
+   "text": "but it is not useful for pseudo instructions. Use the new"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0213",
+   "text": "Add the dis.hasexc collection to signify instructions that set"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0214",
+   "text": "an exception handler. (Contributed by Irit Katriel in gh-94216.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0215",
+   "text": "Add inspect.markcoroutinefunction() to mark sync functions that return"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0216",
+   "text": "for determining the current state of asynchronous generators."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0217",
+   "text": "improved. Most calls to the function should be at least 2x faster than they"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0218",
+   "text": "were in Python 3.11. (Contributed by Alex Waygood in gh-103193.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0219",
+   "text": "tuples where the last batch may be shorter than the rest."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0220",
+   "text": "Add math.sumprod() for computing a sum of products."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0221",
+   "text": "for moving up or down multiple steps at a time. (Contributed by"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0222",
+   "text": "Matthias Goergens, Mark Dickinson, and Raymond Hettinger in gh-94906.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0223",
+   "text": "for a process with os.pidfd_open() in non-blocking mode."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0224",
+   "text": "method to check if the entry is a junction."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0225",
+   "text": "functions on Windows for enumerating drives, volumes and mount points."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0226",
+   "text": "os.stat() and os.lstat() are now more accurate on Windows."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0227",
+   "text": "The st_birthtime field will now be filled with the creation time"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0228",
+   "text": "of the file, and st_ctime is deprecated but still contains the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0229",
+   "text": "creation time (but in the future will return the last metadata change,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0230",
+   "text": "for consistency with other platforms). st_dev may be up to 64 bits"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0231",
+   "text": "and st_ino up to 128 bits depending on your file system, and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0232",
+   "text": "st_rdev is always set to zero rather than incorrect values."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0233",
+   "text": "Both functions may be significantly faster on newer releases of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0234",
+   "text": "As of 3.12.4, os.mkdir() and os.makedirs() on Windows"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0235",
+   "text": "now support passing a mode value of 0o700 to apply access"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0236",
+   "text": "control to the new directory. This implicitly affects"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0237",
+   "text": "tempfile.mkdtemp() and is a mitigation for CVE 2024-4030."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0238",
+   "text": "Other values for mode continue to be ignored."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0239",
+   "text": "Add os.path.isjunction() to check if a given path is a junction."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0240",
+   "text": "Add os.path.splitroot() to split a path into a triad"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0241",
+   "text": "(drive, root, tail). (Contributed by Barney Gale in gh-101000.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0242",
+   "text": "Add pathlib.Path.walk() for walking the directory trees and generating"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0243",
+   "text": "all file or directory names within them, similar to os.walk()."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0244",
+   "text": "to allow the insertion of .. entries in the result; this behavior is"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0245",
+   "text": "the path’s case sensitivity, allowing for more precise control over the matching process."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0246",
+   "text": "Add support for detecting Windows 11 and Windows Server releases past 2012."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0247",
+   "text": "Previously, lookups on Windows Server platforms newer than Windows Server 2012"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0248",
+   "text": "Add convenience variables to hold values temporarily for debug session"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0249",
+   "text": "and provide quick access to values like the current frame or the return"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0250",
+   "text": "shutil.make_archive() now passes the root_dir argument to custom"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0251",
+   "text": "In this case it no longer temporarily changes the current working directory"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0252",
+   "text": "of the process to root_dir to perform archiving."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0253",
+   "text": "shutil.rmtree() now accepts a new argument onexc which is an"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0254",
+   "text": "error handler like onerror but which expects an exception instance"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0255",
+   "text": "rather than a (typ, val, tb) triplet. onerror is deprecated."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0256",
+   "text": "shutil.which() now consults the PATHEXT environment variable to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0257",
+   "text": "find matches within PATH on Windows even when the given cmd includes"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0258",
+   "text": "querying for executables on Windows to determine if the current working"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0259",
+   "text": "directory should be prepended to the search path."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0260",
+   "text": "shutil.which() will return a path matching the cmd with a component"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0261",
+   "text": "from PATHEXT prior to a direct match elsewhere in the search path on"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0262",
+   "text": "to make configuration changes to a database connection."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0263",
+   "text": "Extend statistics.correlation() to include as a ranked method"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0264",
+   "text": "for computing the Spearman correlation of ranked data."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0265",
+   "text": "Add the sys.monitoring namespace to expose the new PEP 669 monitoring API."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0266",
+   "text": "with contributions from Gregory P. Smith [Google] and Mark Shannon"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0267",
+   "text": "Add sys.last_exc which holds the last unhandled exception that"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0268",
+   "text": "was raised (for post-mortem debugging use cases). Deprecate the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0269",
+   "text": "three fields that have the same information in its legacy form:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0270",
+   "text": "sys._current_exceptions() now returns a mapping from thread-id to an"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0271",
+   "text": "exception instance, rather than to a (typ, exc, tb) tuple."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0272",
+   "text": "The recursion limit now applies only to Python code. Builtin functions do"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0273",
+   "text": "not use the recursion limit, but are protected by a different mechanism"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0274",
+   "text": "that prevents recursion from causing a virtual machine crash."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0275",
+   "text": "The tempfile.NamedTemporaryFile function has a new optional parameter"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0276",
+   "text": "tempfile.mkdtemp() now always returns an absolute path, even if the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0277",
+   "text": "argument provided to the dir parameter is a relative path."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0278",
+   "text": "As of 3.12.4 on Windows, the default mode 0o700 used by"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0279",
+   "text": "tempfile.mkdtemp() now limits access to the new directory due to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0280",
+   "text": "changes to os.mkdir(). This is a mitigation for CVE 2024-4030."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0281",
+   "text": "profiling functions in all running threads in addition to the calling one."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0282",
+   "text": "It now accepts not only coordinates as separate arguments"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0283",
+   "text": "(x1, y1, x2, y2, ...) and a sequence of coordinates"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0284",
+   "text": "([x1, y1, x2, y2, ...]), but also coordinates grouped in pairs"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0285",
+   "text": "((x1, y1), (x2, y2), ... and [(x1, y1), (x2, y2), ...]),"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0286",
+   "text": "The tokenize module includes the changes introduced in PEP 701."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0287",
+   "text": "(Contributed by Marta Gómez Macías and Pablo Galindo in gh-102856.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0288",
+   "text": "See Porting to Python 3.12 for more information on the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0289",
+   "text": "Add types.get_original_bases() to allow for further introspection of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0290",
+   "text": "attributes exist. This means that descriptors and __getattr__()"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0291",
+   "text": "methods are no longer unexpectedly evaluated during isinstance() checks"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0292",
+   "text": "against runtime-checkable protocols. However, it may also mean that some"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0293",
+   "text": "objects which used to be considered instances of a runtime-checkable protocol"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0294",
+   "text": "may no longer be considered instances of that protocol on Python 3.12+, and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0295",
+   "text": "vice versa. Most users are unlikely to be affected by this change."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0296",
+   "text": "The members of a runtime-checkable protocol are now considered “frozen” at"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0297",
+   "text": "runtime as soon as the class has been created. Monkey-patching attributes"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0298",
+   "text": "onto a runtime-checkable protocol will still work, but will have no impact on"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0299",
+   "text": "isinstance() checks comparing objects to the protocol. For example:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0300",
+   "text": ">>> isinstance(f, HasX) # unchanged, even though HasX now also has a \"y\" attribute"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0301",
+   "text": "This change was made in order to speed up isinstance() checks against"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0302",
+   "text": "significantly. Most isinstance() checks against protocols with only a few"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0303",
+   "text": "members should be at least 2x faster than in 3.11, and some may be 20x"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0304",
+   "text": "faster or more. However, isinstance() checks against protocols with many"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0305",
+   "text": "members may be slower than in Python 3.11. (Contributed by Alex"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0306",
+   "text": "All typing.TypedDict and typing.NamedTuple classes now have the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0307",
+   "text": "__orig_bases__ attribute. (Contributed by Adrian Garcia Badaracco in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0308",
+   "text": "The Unicode database has been updated to version 15.0.0. (Contributed by"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0309",
+   "text": "Add a --durations command line option, showing the N slowest test cases:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0310",
+   "text": "(0.000 durations hidden. Use -v to show these durations.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0311",
+   "text": "Remove wstr and wstr_length members from Unicode objects."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0312",
+   "text": "It reduces object size by 8 or 16 bytes on 64bit platform. (PEP 623)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0313",
+   "text": "Add experimental support for using the BOLT binary optimizer in the build"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0314",
+   "text": "(Contributed by Kevin Modzelewski in gh-90536 and tuned by Donghee Na in gh-101525)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0315",
+   "text": "Speed up the regular expression substitution (functions re.sub() and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0316",
+   "text": "replacement strings containing group references by 2–3 times."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0317",
+   "text": "Speed up asyncio.Task creation by deferring expensive string formatting."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0318",
+   "text": "up to 64% faster as a side effect of the changes required to cover PEP 701 in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0319",
+   "text": "the tokenize module. (Contributed by Marta Gómez Macías and Pablo Galindo"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0320",
+   "text": "Speed up super() method calls and attribute loads via the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0321",
+   "text": "new LOAD_SUPER_ATTR instruction. (Contributed by Carl Meyer and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0322",
+   "text": "Remove the LOAD_METHOD instruction. It has been merged into"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0323",
+   "text": "LOAD_ATTR. LOAD_ATTR will now behave like the old"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0324",
+   "text": "LOAD_METHOD instruction if the low bit of its oparg is set."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0325",
+   "text": "Remove the PRECALL instruction. (Contributed by Mark Shannon in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0326",
+   "text": "Add the LOAD_FAST_AND_CLEAR instruction as part of the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0327",
+   "text": "implementation of PEP 709. (Contributed by Carl Meyer in gh-101441.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0328",
+   "text": "and LOAD_LOCALS opcodes as part of the implementation of PEP 695."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0329",
+   "text": "Remove the LOAD_CLASSDEREF opcode, which can be replaced with"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0330",
+   "text": "Add the LOAD_SUPER_ATTR instruction. (Contributed by Carl Meyer and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0331",
+   "text": "Add the RETURN_CONST instruction. (Contributed by Wenyang Wang in gh-101632.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0332",
+   "text": "Remove the Tools/demo/ directory which contained old demo scripts. A copy"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0333",
+   "text": "Remove outdated example scripts of the Tools/scripts/ directory."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0334",
+   "text": "A copy can be found in the old-demos project."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0335",
+   "text": "ast: The following ast features have been deprecated in documentation since"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0336",
+   "text": "Python 3.8, now cause a DeprecationWarning to be emitted at runtime"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0337",
+   "text": "when they are accessed or used, and will be removed in Python 3.14:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0338",
+   "text": "default event loop policy now emits a DeprecationWarning if there"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0339",
+   "text": "is no current event loop set and it decides to create one."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0340",
+   "text": "(Contributed by Serhiy Storchaka and Guido van Rossum in gh-100160.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0341",
+   "text": "calendar: calendar.January and calendar.February constants are deprecated and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0342",
+   "text": "For use in typing, prefer a union, like bytes | bytearray, or collections.abc.Buffer."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0343",
+   "text": "removed in a future version. Instead, use timezone-aware objects to represent"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0344",
+   "text": "importlib.abc: Deprecated the following classes, scheduled for removal in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0345",
+   "text": "(Contributed by Jason R. Coombs and Hugo van Kemenade in gh-93963.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0346",
+   "text": "itertools: Deprecate the support for copy, deepcopy, and pickle operations,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0347",
+   "text": "which is undocumented, inefficient, historically buggy, and inconsistent."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0348",
+   "text": "This will be removed in 3.14 for a significant reduction in code"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0349",
+   "text": "start method will change to a safer one on Linux, BSDs,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0350",
+   "text": "and other non-macOS POSIX platforms where 'fork' is currently"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0351",
+   "text": "the default (gh-84559). Adding a runtime warning about this was deemed too"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0352",
+   "text": "disruptive as the majority of code is not expected to care. Use the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0353",
+   "text": "your code requires 'fork'. See contexts and start methods."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0354",
+   "text": "are deprecated and will be removed in Python 3.14;"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0355",
+   "text": "pty: The module has two undocumented master_open() and slave_open()"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0356",
+   "text": "functions that have been deprecated since Python 2 but only gained a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0357",
+   "text": "proper DeprecationWarning in 3.12. Remove them in 3.14."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0358",
+   "text": "(Contributed by Soumendra Ganguly and Gregory P. Smith in gh-85984.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0359",
+   "text": "The st_ctime fields return by os.stat() and os.lstat() on"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0360",
+   "text": "Windows are deprecated. In a future release, they will contain the last"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0361",
+   "text": "metadata change time, consistent with other platforms. For now, they still"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0362",
+   "text": "contain the creation time, which is also available in the new st_birthtime"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0363",
+   "text": "On POSIX platforms, os.fork() can now raise a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0364",
+   "text": "DeprecationWarning when it can detect being called from a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0365",
+   "text": "multithreaded process. There has always been a fundamental incompatibility"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0366",
+   "text": "with the POSIX platform when doing so. Even if such code appeared to work."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0367",
+   "text": "We added the warning to raise awareness as issues encountered by code doing"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0368",
+   "text": "this are becoming more frequent. See the os.fork() documentation for"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0369",
+   "text": "more details along with this discussion on fork being incompatible with threads for why we’re now surfacing this"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0370",
+   "text": "When this warning appears due to usage of multiprocessing or"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0371",
+   "text": "concurrent.futures the fix is to use a different"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0372",
+   "text": "multiprocessing start method such as \"spawn\" or \"forkserver\"."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0373",
+   "text": "shutil: The onerror argument of shutil.rmtree() is deprecated;"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0374",
+   "text": "use onexc instead. (Contributed by Irit Katriel in gh-102828.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0375",
+   "text": "parameters supplied as a sequence instead of as a dict."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0376",
+   "text": "Starting from Python 3.14, using named placeholders with parameters supplied"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0377",
+   "text": "tarfile: Extracting tar archives without specifying filter is deprecated until"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0378",
+   "text": "Python 3.14, when 'data' filter will become the default."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0379",
+   "text": "typing.ByteString, deprecated since Python 3.9, now causes a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0380",
+   "text": "DeprecationWarning to be emitted when it is used."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0381",
+   "text": "when testing the truth value of an xml.etree.ElementTree.Element."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0382",
+   "text": "Before, the Python implementation emitted FutureWarning, and the C"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0383",
+   "text": "The 3-arg signatures (type, value, traceback) of coroutine throw(), generator throw() and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0384",
+   "text": "may be removed in a future version of Python. Use the single-arg versions"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0385",
+   "text": "of these functions instead. (Contributed by Ofey Chan in gh-89874.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0386",
+   "text": "DeprecationWarning is now raised when __package__ on a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0387",
+   "text": "module is deprecated, and will cease to be set or taken into consideration by"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0388",
+   "text": "the import system in Python 3.14. (Contributed by Brett Cannon in gh-65961.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0389",
+   "text": "The bitwise inversion operator (~) on bool is deprecated. It will throw an"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0390",
+   "text": "error in Python 3.16. Use not for logical negation of bools instead."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0391",
+   "text": "In the rare case that you really need the bitwise inversion of the underlying"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0392",
+   "text": "int, convert to int explicitly: ~int(x). (Contributed by Tim Hoffmann"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0393",
+   "text": "Accessing co_lnotab on code objects was deprecated in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0394",
+   "text": "but it only got a proper DeprecationWarning in 3.12."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0395",
+   "text": "Use importlib.resources.files() instead. Refer to importlib-resources: Migrating from Legacy (gh-106531)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0396",
+   "text": "ast: The following features have been deprecated in documentation"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0397",
+   "text": "since Python 3.8, now cause a DeprecationWarning to be emitted at"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0398",
+   "text": "runtime when they are accessed or used, and will be removed in Python 3.14:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0399",
+   "text": "default event loop policy now emits a DeprecationWarning if there"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0400",
+   "text": "is no current event loop set and it decides to create one."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0401",
+   "text": "(Contributed by Serhiy Storchaka and Guido van Rossum in gh-100160.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0402",
+   "text": "For use in typing, prefer a union, like bytes | bytearray,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0403",
+   "text": "importlib: __package__ and __cached__ will cease to be set or"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0404",
+   "text": "taken into consideration by the import system (gh-97879)."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0405",
+   "text": "(Contributed by Jason R. Coombs and Hugo van Kemenade in gh-93963.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0406",
+   "text": "and inconsistent support for copy, deepcopy, and pickle operations."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0407",
+   "text": "This will be removed in 3.14 for a significant reduction in code"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0408",
+   "text": "multiprocessing: The default start method will change to a safer one on"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0409",
+   "text": "Linux, BSDs, and other non-macOS POSIX platforms where 'fork' is currently"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0410",
+   "text": "the default (gh-84559). Adding a runtime warning about this was deemed too"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0411",
+   "text": "disruptive as the majority of code is not expected to care. Use the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0412",
+   "text": "your code requires 'fork'. See Contexts and start methods."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0413",
+   "text": "parameters is a sequence instead of a dict."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0414",
+   "text": "now causes a DeprecationWarning to be emitted when it is used."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0415",
+   "text": "urllib.parse.Quoter is deprecated: it was not intended to be a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0416",
+   "text": "related --cgi flag to python -m http.server. It was obsolete and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0417",
+   "text": "rarely used. No direct replacement exists. Anything is better than CGI"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0418",
+   "text": "to interface a web server with a request handler."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0419",
+   "text": "and originally planned for removal in Python 3.13 (gh-90817),"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0420",
+   "text": "but removal has been postponed to Python 3.15."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0421",
+   "text": "removal in Python 3.15. From Python 3.13 onwards, use os.path.isreserved"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0422",
+   "text": "java_ver() is deprecated and will be removed in 3.15."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0423",
+   "text": "It was largely untested, had a confusing API,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0424",
+   "text": "Passing any arguments to threading.RLock() is now deprecated."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0425",
+   "text": "C version allows any numbers of args and kwargs,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0426",
+   "text": "but they are just ignored. Python version does not allow any arguments."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0427",
+   "text": "All arguments will be removed from threading.RLock() in Python 3.15."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0428",
+   "text": "The undocumented keyword argument syntax for creating NamedTuple classes"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0429",
+   "text": "(NT = NamedTuple(\"NT\", x=int)) is deprecated, and will be disallowed in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0430",
+   "text": "3.15. Use the class-based syntax or the functional syntax instead."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0431",
+   "text": "since 3.10 and was planned to be removed in 3.12,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0432",
+   "text": "but it only got a proper DeprecationWarning in 3.12."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0433",
+   "text": "When using the functional syntax to create a NamedTuple class, failing to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0434",
+   "text": "pass a value to the fields parameter (NT = NamedTuple(\"NT\")) is"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0435",
+   "text": "(NT = NamedTuple(\"NT\", None)) is also deprecated. Both will be"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0436",
+   "text": "disallowed in Python 3.15. To create a NamedTuple class with 0 fields, use"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0437",
+   "text": "class NT(NamedTuple): pass or NT = NamedTuple(\"NT\", [])."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0438",
+   "text": "typing.TypedDict: When using the functional syntax to create a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0439",
+   "text": "TypedDict class, failing to pass a value to the fields parameter (TD ="
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0440",
+   "text": "TypedDict(\"TD\")) is deprecated. Passing None to the fields parameter"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0441",
+   "text": "(TD = TypedDict(\"TD\", None)) is also deprecated. Both will be disallowed"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0442",
+   "text": "in Python 3.15. To create a TypedDict class with 0 fields, use class"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0443",
+   "text": "is deprecated. In Python 3.16, __loader__ will cease to be set or"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0444",
+   "text": "taken into consideration by the import system or the standard library."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0445",
+   "text": "Deprecate symtable.Class.get_methods() due to the lack of interest."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0446",
+   "text": "The following APIs will be removed in the future,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0447",
+   "text": "although there is currently no date scheduled for their removal."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0448",
+   "text": "argparse: Nesting argument groups and nesting mutually exclusive"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0449",
+   "text": "Generators: throw(type, exc, tb) and athrow(type, exc, tb)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0450",
+   "text": "signature is deprecated: use throw(exc) and athrow(exc) instead,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0451",
+   "text": "Currently Python accepts numeric literals immediately followed by keywords,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0452",
+   "text": "for example 0in x, 1or x, 0if 1else 2. It allows confusing and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0453",
+   "text": "ambiguous expressions like [0x1for x in y] (which can be interpreted as"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0454",
+   "text": "[0x1 for x in y] or [0x1f or x in y]). A syntax warning is raised"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0455",
+   "text": "if the numeric literal is immediately followed by one of keywords"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0456",
+   "text": "in, is and or. In a future release it"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0457",
+   "text": "will be changed to a syntax error. (gh-87999)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0458",
+   "text": "Support for __index__() and __int__() method returning non-int type:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0459",
+   "text": "these methods will be required to return an instance of a strict subclass of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0460",
+   "text": "Support for __float__() method returning a strict subclass of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0461",
+   "text": "float: these methods will be required to return an instance of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0462",
+   "text": "Support for __complex__() method returning a strict subclass of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0463",
+   "text": "complex: these methods will be required to return an instance of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0464",
+   "text": "Passing a complex number as the real or imag argument in the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0465",
+   "text": "complex() constructor is now deprecated; it should only be passed"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0466",
+   "text": "mailbox: Use of StringIO input and text mode is deprecated, use"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0467",
+   "text": "pydoc.ErrorDuringImport: A tuple value for exc_info parameter is"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0468",
+   "text": "re: More strict rules are now applied for numerical group references"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0469",
+   "text": "and group names in regular expressions. Only sequence of ASCII digits is now"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0470",
+   "text": "accepted as a numerical reference. The group name in bytes patterns and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0471",
+   "text": "replacement strings can now only contain ASCII letters and digits and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0472",
+   "text": "unittest.IsolatedAsyncioTestCase: it is deprecated to return a value"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0473",
+   "text": "that is not None from a test case."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0474",
+   "text": "Element is deprecated. In a future release it"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0475",
+   "text": "will always return True. Prefer explicit len(elem) or"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0476",
+   "text": "Several names deprecated in the configparser way back in 3.2 have"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0477",
+   "text": "or argument. Use the source attribute and argument instead."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0478",
+   "text": "configparser no longer has a SafeConfigParser class. Use the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0479",
+   "text": "Remove the distutils package. It was deprecated in Python 3.10 by"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0480",
+   "text": "PEP 632 “Deprecate distutils module”. For projects still using"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0481",
+   "text": "distutils and cannot be updated to something else, the setuptools"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0482",
+   "text": "project can be installed: it still provides distutils."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0483",
+   "text": "and stop installing setuptools in environments created by venv."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0484",
+   "text": "pip (>= 22.1) does not require setuptools to be installed in the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0485",
+   "text": "can still be used with pip install, since pip will provide"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0486",
+   "text": "setuptools in the build environment it uses for building a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0487",
+   "text": "are no longer provided by default in environments created with"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0488",
+   "text": "venv or bootstrapped with ensurepip, since they are part of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0489",
+   "text": "the setuptools package. For projects relying on these at runtime,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0490",
+   "text": "the setuptools project should be declared as a dependency and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0491",
+   "text": "Remove enum’s EnumMeta.__getattr__, which is no longer needed for"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0492",
+   "text": "deprecated since Python 2.6, use the name attribute"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0493",
+   "text": "instead. In write mode, the filename attribute added '.gz' file"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0494",
+   "text": "hashlib.pbkdf2_hmac(), deprecated in Python 3.10. Python 3.10 and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0495",
+   "text": "newer requires OpenSSL 1.1.1 (PEP 644): this OpenSSL version provides"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0496",
+   "text": "a C implementation of pbkdf2_hmac() which is faster."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0497",
+   "text": "Many previously deprecated cleanups in importlib have now been"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0498",
+   "text": "References to, and support for module_repr() has been removed."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0499",
+   "text": "Brett Cannon and Nikita Sobolev in gh-65961 and gh-97850.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0500",
+   "text": "Support for find_loader() and find_module() APIs have been"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0501",
+   "text": "have been removed. (Contributed by Barry Warsaw in gh-98040.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0502",
+   "text": "The imp module has been removed. (Contributed by Barry Warsaw in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0503",
+   "text": "# The module is always executed and not cached in sys.modules."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0504",
+   "text": "# Uncomment the following line to cache the module."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0505",
+   "text": "Remove imp functions and attributes with no replacements:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0506",
+   "text": "the locking scheme has changed in Python 3.3 to per-module locks."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0507",
+   "text": "Remove io’s io.OpenWrapper and _pyio.OpenWrapper, deprecated in Python"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0508",
+   "text": "3.10: just use open() instead. The open() (io.open())"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0509",
+   "text": "function is a built-in function. Since Python 3.10, _pyio.open() is"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0510",
+   "text": "Remove locale’s locale.format() function, deprecated in Python 3.7:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0511",
+   "text": "The smtpd module has been removed according to the schedule in PEP 594,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0512",
+   "text": "having been deprecated in Python 3.4.7 and 3.5.4."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0513",
+   "text": "Use the aiosmtpd PyPI module or any other"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0514",
+   "text": "The following undocumented sqlite3 features, deprecated in Python"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0515",
+   "text": "If a shared cache must be used, open the database in URI mode using the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0516",
+   "text": "The sqlite3.OptimizedUnicode text factory has been an alias for"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0517",
+   "text": "str since Python 3.3. Code that previously set the text factory to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0518",
+   "text": "OptimizedUnicode can either use str explicitly, or rely on the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0519",
+   "text": "Remove ssl’s ssl.RAND_pseudo_bytes() function, deprecated in Python 3.6:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0520",
+   "text": "It was deprecated in Python 3.7. OpenSSL performs"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0521",
+   "text": "hostname matching since Python 3.7, Python no longer uses the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0522",
+   "text": "Remove the ssl.wrap_socket() function, deprecated in Python 3.7:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0523",
+   "text": "instead, create a ssl.SSLContext object and call its"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0524",
+   "text": "ssl.wrap_socket() is broken and insecure. The function neither sends a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0525",
+   "text": "SNI TLS extension nor validates the server hostname. Code is subject to CWE 295"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0526",
+   "text": "The removed browsers include: Grail, Mosaic, Netscape, Galeon, Skipstone,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0527",
+   "text": "Iceape, Firebird, and Firefox versions 35 and below (gh-102871)."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0528",
+   "text": "pure Python implementation, deprecated in Python 3.10, use the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0529",
+   "text": "copy.copy() function instead. The C implementation of xml.etree.ElementTree"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0530",
+   "text": "has no copy() method, only a __copy__() method."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0531",
+   "text": "deprecated in Python 3.10: use the find_spec() method instead. See"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0532",
+   "text": "Remove the suspicious rule from the documentation Makefile and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0533",
+   "text": "Remove the keyfile and certfile parameters from the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0534",
+   "text": "and the key_file, cert_file and check_hostname parameters from the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0535",
+   "text": "all deprecated since Python 3.6. Use the context parameter"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0536",
+   "text": "Remove Jython compatibility hacks from several stdlib modules and tests."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0537",
+   "text": "This section lists previously described changes and other bugfixes"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0538",
+   "text": "More strict rules are now applied for numerical group references and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0539",
+   "text": "Only sequence of ASCII digits is now accepted as a numerical reference."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0540",
+   "text": "The group name in bytes patterns and replacement strings can now only"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0541",
+   "text": "Remove randrange() functionality deprecated since Python 3.10. Formerly,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0542",
+   "text": "randrange(10.0) losslessly converted to randrange(10). Now, it raises a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0543",
+   "text": "TypeError. Also, the exception raised for non-integer values such as"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0544",
+   "text": "randrange(10.5) or randrange('10') has been changed from ValueError to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0545",
+   "text": "TypeError. This also prevents bugs where randrange(1e25) would silently"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0546",
+   "text": "for reading arguments from file (e.g. fromfile_prefix_chars option)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0547",
+   "text": "Argument files should be encoded in UTF-8 instead of ANSI Codepage on Windows."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0548",
+   "text": "Remove the asyncore-based smtpd module deprecated in Python 3.4.7"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0549",
+   "text": "shlex.split(): Passing None for s argument now raises an"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0550",
+   "text": "exception, rather than reading sys.stdin. The feature was deprecated"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0551",
+   "text": "The os module no longer accepts bytes-like paths, like"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0552",
+   "text": "syslog.openlog() and syslog.closelog() now fail if used in subinterpreters."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0553",
+   "text": "but now only if syslog.openlog() has already been called in the main interpreter."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0554",
+   "text": "These new restrictions do not apply to the main interpreter,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0555",
+   "text": "so only a very small set of users might be affected."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0556",
+   "text": "This change helps with interpreter isolation. Furthermore, syslog is a wrapper"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0557",
+   "text": "around process-global resources, which are best managed from the main interpreter."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0558",
+   "text": "is removed, because it locked across all instances of the class, leading to high"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0559",
+   "text": "lock contention. This means that a cached property getter function could now run"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0560",
+   "text": "more than once for a single instance, if two threads race. For most simple"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0561",
+   "text": "cached properties (e.g. those that are idempotent and simply calculate a value"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0562",
+   "text": "based on other attributes of the instance) this will be fine. If"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0563",
+   "text": "synchronization is needed, implement locking within the cached property getter"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0564",
+   "text": "sys._current_exceptions() now returns a mapping from thread-id to an"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0565",
+   "text": "exception instance, rather than to a (typ, exc, tb) tuple."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0566",
+   "text": "shutil.unpack_archive(), pass the filter argument to limit features"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0567",
+   "text": "functions is now changed due to the changes introduced in PEP 701. This"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0568",
+   "text": "means that STRING tokens are not emitted any more for f-strings and the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0569",
+   "text": "tokens described in PEP 701 are now produced instead: FSTRING_START,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0570",
+   "text": "FSTRING_MIDDLE and FSTRING_END are now emitted for f-string “string”"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0571",
+   "text": "parts in addition to the appropriate tokens for the tokenization in the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0572",
+   "text": "expression components. For example for the f-string f\"start {1+1} end\""
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0573",
+   "text": "Additionally, there may be some minor behavioral changes as a consequence of the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0574",
+   "text": "changes required to support PEP 701. Some of these changes include:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0575",
+   "text": "The type attribute of the tokens emitted when tokenizing some invalid Python"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0576",
+   "text": "characters such as ! has changed from ERRORTOKEN to OP."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0577",
+   "text": "Incomplete single-line strings now also raise tokenize.TokenError as incomplete"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0578",
+   "text": "Some incomplete or invalid Python code now raises tokenize.TokenError instead of"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0579",
+   "text": "Mixing tabs and spaces as indentation in the same file is not supported anymore and will"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0580",
+   "text": "The threading module now expects the _thread module to have"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0581",
+   "text": "an _is_main_interpreter attribute. It is a function with no"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0582",
+   "text": "arguments that returns True if the current interpreter is the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0583",
+   "text": "Any library or application that provides a custom _thread module"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0584",
+   "text": "Python no longer uses setup.py to build shared C extension modules."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0585",
+   "text": "Build parameters like headers and libraries are detected in configure"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0586",
+   "text": "script. Extensions are built by Makefile. Most extensions use"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0587",
+   "text": "va_start() is no longer called with a single parameter."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0588",
+   "text": "CPython now uses the ThinLTO option as the default link time optimization policy"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0589",
+   "text": "Add COMPILEALL_OPTS variable in Makefile to override compileall"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0590",
+   "text": "options (default: -j0) in make install. Also merged the 3"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0591",
+   "text": "compileall commands into a single command to build .pyc files for all"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0592",
+   "text": "Autoconf 2.71 and aclocal 1.16.4 is now required to regenerate"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0593",
+   "text": "Windows builds and macOS installers from python.org now use OpenSSL 3.0."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0594",
+   "text": "PEP 697: Introduce the Unstable C API tier,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0595",
+   "text": "intended for low-level tools like debuggers and JIT compilers."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0596",
+   "text": "This API may change in each minor release of CPython without deprecation"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0597",
+   "text": "Its contents are marked by the PyUnstable_ prefix in names."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0598",
+   "text": "The original names will continue to be available until the respective"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0599",
+   "text": "PEP 697: Add an API for extending types whose instance memory layout is"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0600",
+   "text": "PyType_Spec.basicsize can be zero or negative to specify"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0601",
+   "text": "added to allow access to subclass-specific instance data."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0602",
+   "text": "added to allow safely extending certain variable-sized types, including"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0603",
+   "text": "Add the new limited C API function PyType_FromMetaclass(),"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0604",
+   "text": "API for creating objects that can be called using"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0605",
+   "text": "The Py_TPFLAGS_HAVE_VECTORCALL flag is now removed from a class"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0606",
+   "text": "This makes vectorcall safe to use with mutable types (i.e. heap types"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0607",
+   "text": "Mutable types that do not override tp_call now"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0608",
+   "text": "flags have been added. This allows extensions classes to support object"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0609",
+   "text": "This means that both the incoming and outgoing ends of the vector call"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0610",
+   "text": "protocol are now available in the Limited API. (Contributed"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0611",
+   "text": "PyEval_SetTraceAllThreads(), that allow to set tracing and profiling"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0612",
+   "text": "functions in all running threads in addition to the calling one. (Contributed"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0613",
+   "text": "Add new function PyFunction_SetVectorcall() to the C API"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0614",
+   "text": "which sets the vectorcall field of a given PyFunctionObject."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0615",
+   "text": "The C API now permits registering callbacks via PyDict_AddWatcher(),"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0616",
+   "text": "PyDict_Watch() and related APIs to be called whenever a dictionary"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0617",
+   "text": "is modified. This is intended for use by optimizing interpreters, JIT"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0618",
+   "text": "callbacks to receive notification on changes to a type."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0619",
+   "text": "APIs to register callbacks to receive notification on creation and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0620",
+   "text": "These functions return and accept a single exception object,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0621",
+   "text": "rather than the triple arguments of the now-deprecated"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0622",
+   "text": "This is less error prone and a bit more efficient."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0623",
+   "text": "to replace the legacy-API _PyErr_ChainExceptions, which is now"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0624",
+   "text": "PEP 683: Introduce Immortal Objects, which allows objects"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0625",
+   "text": "to bypass reference counts, and related changes to the C-API:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0626",
+   "text": "_Py_IMMORTAL_REFCNT: The reference count that defines an object"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0627",
+   "text": "_Py_IsImmortal Checks if an object has the immortal reference count."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0628",
+   "text": "PyObject_HEAD_INIT This will now initialize reference count to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0629",
+   "text": "sys.getunicodeinternedsize This returns the total number of unicode"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0630",
+   "text": "objects that have been interned. This is now needed for refleak.py to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0631",
+   "text": "(See PEP 684: A Per-Interpreter GIL for more info.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0632",
+   "text": "In the limited C API version 3.12, Py_INCREF() and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0633",
+   "text": "Py_DECREF() functions are now implemented as opaque function calls to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0634",
+   "text": "Legacy Unicode APIs based on Py_UNICODE* representation has been removed."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0635",
+   "text": "Please migrate to APIs based on UTF-8 or wchar_t*."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0636",
+   "text": "Py_UNICODE* based format (e.g. u, Z) anymore. Please migrate"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0637",
+   "text": "to other formats for Unicode like s, z, es, and U."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0638",
+   "text": "tp_weaklist for all static builtin types is always NULL."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0639",
+   "text": "but we’re pointing out the change in case someone happens to be"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0640",
+   "text": "accessing the field directly anyway. To avoid breakage, consider"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0641",
+   "text": "using the existing public C-API instead, or, if necessary, the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0642",
+   "text": "a valid object pointer. Its type was changed to void* to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0643",
+   "text": "reflect this. We mention this in case someone happens to be accessing the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0644",
+   "text": "To get a list of subclasses, call the Python method"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0645",
+   "text": "Add support of more formatting options (left aligning, octals, uppercase"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0646",
+   "text": "strings, variable width and precision) in PyUnicode_FromFormat() and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0647",
+   "text": "In previous versions it caused all the rest of the format string to be"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0648",
+   "text": "copied as-is to the result string, and any extra arguments discarded."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0649",
+   "text": "Extension classes wanting to add a __dict__ or weak reference slot"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0650",
+   "text": "The use of tp_dictoffset and tp_weaklistoffset is still"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0651",
+   "text": "supported, but does not fully support multiple inheritance"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0652",
+   "text": "paths, like bytearray and memoryview types: only the exact"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0653",
+   "text": "macros now only evaluate their arguments once. If an argument has side"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0654",
+   "text": "effects, these side effects are no longer duplicated."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0655",
+   "text": "The interpreter’s error indicator is now always normalized. This means"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0656",
+   "text": "functions that set the error indicator now normalize the exception"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0657",
+   "text": "before storing it. (Contributed by Mark Shannon in gh-101578.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0658",
+   "text": "_Py_RefTotal is no longer authoritative and only kept around"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0659",
+   "text": "for ABI compatibility. Note that it is an internal global and only"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0660",
+   "text": "available on debug builds. If you happen to be using it then you’ll"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0661",
+   "text": "The following functions now select an appropriate metaclass for the newly"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0662",
+   "text": "is deprecated, and in Python 3.14+ it will be disallowed."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0663",
+   "text": "Note that these functions ignore tp_new of the metaclass, possibly"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0664",
+   "text": "already disallows creating classes whose metaclass overrides tp_new"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0665",
+   "text": "Since tp_new overrides almost everything PyType_From* functions do,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0666",
+   "text": "The existing behavior – ignoring the metaclass for several steps"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0667",
+   "text": "of type creation – is unsafe in general, since (meta)classes assume that"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0668",
+   "text": "There is no simple general workaround. One of the following may work for you:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0669",
+   "text": "If you control the metaclass, avoid using tp_new in it:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0670",
+   "text": "If initialization can be skipped, it can be done in"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0671",
+   "text": "If the metaclass doesn’t need to be instantiated from Python,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0672",
+   "text": "Avoid PyType_From* functions: if you don’t need C-specific features"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0673",
+   "text": "(slots or setting the instance size), create types by calling"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0674",
+   "text": "If you know the tp_new can be skipped safely, filter the deprecation"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0675",
+   "text": "because clients generally rely on process-wide global state (since these"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0676",
+   "text": "callbacks have no way of recovering extension module state)."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0677",
+   "text": "This also avoids situations where extensions may find themselves running in a"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0678",
+   "text": "subinterpreter that they don’t support (or haven’t yet been loaded in). See"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0679",
+   "text": "PyLongObject has had its internals changed for better performance."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0680",
+   "text": "Although the internals of PyLongObject are private, they are used"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0681",
+   "text": "The internal fields should no longer be accessed directly, instead the API"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0682",
+   "text": "Two new unstable API functions are provided for efficient access to the"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0683",
+   "text": "value of PyLongObjects which fit into a single machine word:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0684",
+   "text": "required to be thread-safe, regardless of memory domain. Allocators"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0685",
+   "text": "that don’t have their own state, including “hooks”, are not affected."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0686",
+   "text": "If your custom allocator is not already thread-safe and you need"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0687",
+   "text": "guidance then please create a new GitHub issue"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0688",
+   "text": "In accordance with PEP 699, the ma_version_tag field in PyDictObject"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0689",
+   "text": "is deprecated for extension modules. Accessing this field will generate a compiler"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0690",
+   "text": "warning at compile time. This field will be removed in Python 3.14."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0691",
+   "text": "(Contributed by Ramvikrams and Kumar Aditya in gh-101193. PEP by Ken Jin.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0692",
+   "text": "bases is deprecated and will be disabled in Python 3.14. (gh-95388)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0693",
+   "text": "The structmember.h header is deprecated, though it continues to be"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0694",
+   "text": "available and there are no plans to remove it."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0695",
+   "text": "Its contents are now available just by including Python.h,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0696",
+   "text": "with a Py prefix added if it was missing:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0697",
+   "text": "In some configurations, <stddef.h> is not included from Python.h."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0698",
+   "text": "It should be included manually when using offsetof()."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0699",
+   "text": "The deprecated header continues to provide its original"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0700",
+   "text": "Your old code can stay unchanged, unless the extra include and non-namespaced"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0701",
+   "text": "(Contributed in gh-47146 by Petr Viktorin, based on"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0702",
+   "text": "earlier work by Alexander Belopolsky and Matthias Braun.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0703",
+   "text": "or PyType_FromModuleAndSpec() to create a class whose metaclass"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0704",
+   "text": "The ma_version_tag field in PyDictObject for extension modules"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0705",
+   "text": "Functions to configure Python’s initialization, deprecated in Python 3.11:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0706",
+   "text": "The following APIs are deprecated and will be removed,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0707",
+   "text": "although there is currently no date scheduled for their removal."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0708",
+   "text": "Remove the token.h header file. There was never any public tokenizer C"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0709",
+   "text": "API. The token.h header file was only designed to be used by Python"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0710",
+   "text": "Legacy Unicode APIs have been removed. See PEP 623 for detail."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0711",
+   "text": "Headers with embedded newlines are now quoted on output."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0712",
+   "text": "The generator will now refuse to serialize (write) headers"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0713",
+   "text": "that are improperly folded or delimited, such that they would be parsed as"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0714",
+   "text": "If you need to turn this safety feature off,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0715",
+   "text": "(Contributed by Bas Bloemsaat and Petr Viktorin in gh-121650.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0716",
+   "text": "('', '') 2-tuples in more situations where invalid email addresses are"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0717",
+   "text": "An optional strict parameter was added to these two functions:"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0718",
+   "text": "use strict=False to get the old behavior, accepting malformed inputs."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0719",
+   "text": "(Contributed by Thomas Dwyer and Victor Stinner for gh-102988 to improve"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0720",
+   "text": "which only exists in specialized builds of Python, may now return objects"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0721",
+   "text": "from other interpreters than the one it’s called in."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0722",
+   "text": "The strict parameter to os.path.realpath() accepts a new value,"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0723",
+   "text": "If used, errors other than FileNotFoundError will be re-raised;"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0724",
+   "text": "the resulting path can be missing but it will be free of symlinks."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0725",
+   "text": "data_filter() now normalizes symbolic link targets in order to"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0726",
+   "text": "(Contributed by Petr Viktorin in gh-127987 and CVE 2025-4138.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0727",
+   "text": "when a directory was removed or replaced by another kind of file."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0728",
+   "text": "(Contributed by Petr Viktorin in gh-127987 and CVE 2024-12718.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0729",
+   "text": "now (re-)apply the extraction filter when substituting a link (hard or"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0730",
+   "text": "symbolic) with a copy of another archive member, and when fixing up"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0731",
+   "text": "(Contributed by Petr Viktorin for CVE 2025-4330 and CVE 2024-12718.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0732",
+   "text": "(Contributed by Matt Prodani and Petr Viktorin in gh-112887"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0733",
+   "text": "The ssl module now rejects TLS certificate chains that contain one"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0734",
+   "text": "of a set of compromised eMudhra intermediate CA certificates. The affected"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0735",
+   "text": "certificates are identified by their public key, so cross-signed copies that"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0736",
+   "text": "reuse the same key are blocked as well. It is a defense-in-depth backstop"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0737",
+   "text": "that applies even when an application supplies its own root CA bundle, and"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0738",
+   "text": "regardless of whether the platform trust store has removed trust."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0739",
+   "text": "(Contributed by Christian Heimes in gh-160040 for CVE 2026-115557.)"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0740",
+   "text": "PEP 688: Making the buffer protocol accessible in Python"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0741",
+   "text": "PEP 692: Using TypedDict for more precise **kwargs typing"
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0742",
+   "text": "This page is licensed under the Python Software Foundation License Version 2."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0743",
+   "text": "Examples, recipes, and other code in the documentation are additionally licensed under the Zero Clause BSD License."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0744",
+   "text": "The Python Software Foundation is a non-profit corporation."
+  },
+  {
+   "passage_id": "whatsnew312-deprecated-P0745",
+   "text": "Last updated on Oct 26, 2026 (15:00 UTC)."
+  }
+ ]
+}

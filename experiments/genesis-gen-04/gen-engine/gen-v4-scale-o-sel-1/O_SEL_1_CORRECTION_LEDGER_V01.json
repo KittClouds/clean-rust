@@ -1,0 +1,37 @@
+{
+ "schema": "genesis_v4_scale_o_sel_1.correction_ledger/v1",
+ "policy": "append-only; original S1c artifacts are not overwritten",
+ "corrections": [
+  {
+   "id": "C1",
+   "target": "V4_SCALE_S1C_NEXT_FLIGHT_PROPOSAL_V01.md section 2 and OPPORTUNITY_MATRIX rank 1",
+   "correction": "Branch targeting: the proposal targeted the Tiered branch. The measured A0-A4 arms execute Continuous admission. O-SEL-1 targets Continuous first and applies the same mechanism to Tiered."
+  },
+  {
+   "id": "C2",
+   "target": "V4_SCALE_S1C_NEXT_FLIGHT_PROPOSAL_V01.md section 2 (prefix length)",
+   "correction": "Prefix length: the proposal used K_A + structural depth. The exact prefix is P = min(E, K_A); structural depth is applied after the prefix is ordered."
+  },
+  {
+   "id": "C3",
+   "target": "V4_SCALE_S1C_NEXT_FLIGHT_PROPOSAL_V01.md section 5 (immutable observation)",
+   "correction": "v3_inventory_into takes immutable scratch. The lazy full inventory is materialized from a retained complete tuple buffer by sorting a copy in the accessor; no mutation of scratch."
+  },
+  {
+   "id": "C4",
+   "target": "V4_SCALE_S1C_NEXT_FLIGHT_PROPOSAL_V01.md section 2 (retained suffix)",
+   "correction": "Retained-suffix consumers: the suffix is retained only in elig_cands; no retrieval consumer reads it. Consumers were audited (O_SEL_1_CONSUMER_AUDIT_V01.json)."
+  },
+  {
+   "id": "C5",
+   "target": "V4_SCALE_S1C_SOURCE_MANIFEST_V01.json and S1C_RECEIPT (canonical aggregate)",
+   "correction": "Canonical identity method: the S1c local aggregate c2164c2e... did not reproduce the trusted aggregate d206894787.... O-SEL-1 verifies all 25 canonical files per file against the trusted manifest, pre and post experiment; the aggregate remains unreproduced and is disclosed."
+  }
+ ],
+ "research_distinctions_preserved": [
+  "Minimum-df folding must consume final group winners, not transient winners (S1c finding; not implemented here)",
+  "W1 active-width storage remains distinct from the already active-width-bounded reset operation",
+  "O2 winner-state late materialization remains distinct from lazy eligible-inventory ordering (this flight is the latter)",
+  "Index footprint is not a direct measurement of memory-bandwidth cost"
+ ]
+}

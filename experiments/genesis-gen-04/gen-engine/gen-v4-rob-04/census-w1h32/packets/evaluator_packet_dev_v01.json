@@ -1,0 +1,513 @@
+{
+ "packet": "CENSUS_EVALUATOR_DEV_V01",
+ "scope": "development partition only; evaluator-only; never in runtime inputs",
+ "needs": [
+  {
+   "need_id": "rfc4648-N1",
+   "root": "rfc4648",
+   "category": "native_success_candidate",
+   "need": "Are encoders allowed to insert line breaks into base-encoded output?",
+   "evidence_quotes": [
+    "Implementations MUST NOT add line feeds to base-encoded data unless"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "rfc4648-N2",
+   "root": "rfc4648",
+   "category": "difficult_acquisition",
+   "need": "When may padding characters be left out of base-encoded data?",
+   "evidence_quotes": [
+    "In some circumstances, the use of padding",
+    "padding is required to"
+   ],
+   "obligation": "q1 AND q2",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "rfc4648-N3",
+   "root": "rfc4648",
+   "category": "representational_limitation",
+   "need": "Which base-64 alphabet is suitable for use in URLs and file names?",
+   "evidence_quotes": [
+    "encoding with an URL and filename safe alphabet has been"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "rfc4648-N4",
+   "root": "rfc4648",
+   "category": "correctly_unresolved",
+   "need": "What default RSA key size should be used when base-64 encoding a key?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "rfc8259-N1",
+   "root": "rfc8259",
+   "category": "native_success_candidate",
+   "need": "Must the member names inside a JSON object be unique?",
+   "evidence_quotes": [
+    "The names within an object SHOULD be unique."
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "rfc8259-N2",
+   "root": "rfc8259",
+   "category": "native_success_candidate",
+   "need": "Should a JSON encoder write a byte order mark at the start of its output?",
+   "evidence_quotes": [
+    "Implementations MUST NOT add a byte order mark (U+FEFF) to the"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "rfc8259-N3",
+   "root": "rfc8259",
+   "category": "cross_source_obligation",
+   "need": "Is the JSON text pinned to one specific version of the Unicode standard?",
+   "evidence_quotes": [
+    "Note that this citation references the latest version of Unicode"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "rfc8259-N4",
+   "root": "rfc8259",
+   "category": "correctly_unresolved",
+   "need": "What maximum nesting depth must a conforming JSON parser accept?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "rfc7519-N1",
+   "root": "rfc7519",
+   "category": "difficult_acquisition",
+   "need": "Must a recipient reject a JWT whose audience does not include it?",
+   "evidence_quotes": [
+    "claim when this claim is present, then the JWT MUST be",
+    "rejected. In the general case"
+   ],
+   "obligation": "q1 AND q2",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "rfc7519-N2",
+   "root": "rfc7519",
+   "category": "native_success_candidate",
+   "need": "Should a JWT parser accept a token that repeats a claim name?",
+   "evidence_quotes": [
+    "JWT parsers MUST either reject JWTs with duplicate"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "rfc7519-N3",
+   "root": "rfc7519",
+   "category": "native_success_candidate",
+   "need": "What does the exp claim identify?",
+   "evidence_quotes": [
+    "identifies the expiration time on"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "rfc7519-N4",
+   "root": "rfc7519",
+   "category": "correctly_unresolved",
+   "need": "What is the longest lifetime an issuer may give a token through exp?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "arxiv-2310.11511-N1",
+   "root": "arxiv-2310.11511",
+   "category": "native_success_candidate",
+   "need": "Does the model decide for itself when to retrieve, instead of retrieving every time?",
+   "evidence_quotes": [
+    "learn to use retrieval on-demand"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "arxiv-2310.11511-N2",
+   "root": "arxiv-2310.11511",
+   "category": "difficult_acquisition",
+   "need": "What training set size was used in the ablation study?",
+   "evidence_quotes": [
+    "we use a training instance size of 50k"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "arxiv-2310.11511-N3",
+   "root": "arxiv-2310.11511",
+   "category": "native_success_candidate",
+   "need": "Which retriever does the default setup use to fetch passages?",
+   "evidence_quotes": [
+    "By default, we use Contriever-MS MARCO to retrieve the top five documents"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "arxiv-2310.11511-N4",
+   "root": "arxiv-2310.11511",
+   "category": "correctly_unresolved",
+   "need": "How many hours of GPU compute were used to train the critic model?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "arxiv-2401.04088-N1",
+   "root": "arxiv-2401.04088",
+   "category": "native_success_candidate",
+   "need": "How many experts process each token at a given layer?",
+   "evidence_quotes": [
+    "a router network selects two experts to process the current state"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "arxiv-2401.04088-N2",
+   "root": "arxiv-2401.04088",
+   "category": "difficult_acquisition",
+   "need": "What context length was the model trained with?",
+   "evidence_quotes": [
+    "ixtral was trained with a context size of 32k tokens"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "arxiv-2401.04088-N3",
+   "root": "arxiv-2401.04088",
+   "category": "representational_limitation",
+   "need": "Does the router choose experts once per sequence or once per token?",
+   "evidence_quotes": [
+    "At every layer, for every token, a router network chooses two"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "arxiv-2401.04088-N4",
+   "root": "arxiv-2401.04088",
+   "category": "correctly_unresolved",
+   "need": "What was the total training cost in US dollars?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "arxiv-2309.00267-N1",
+   "root": "arxiv-2309.00267",
+   "category": "native_success_candidate",
+   "need": "Does RLAIF match RLHF on the evaluated tasks?",
+   "evidence_quotes": [
+    "RLAIF achieves comparable performance to RLHF for the tasks of summarization"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "arxiv-2309.00267-N2",
+   "root": "arxiv-2309.00267",
+   "category": "difficult_acquisition",
+   "need": "How does direct RLAIF compare with canonical RLAIF?",
+   "evidence_quotes": [
+    "d-RLAIF matches or outperforms canonical RLAIF"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "arxiv-2309.00267-N3",
+   "root": "arxiv-2309.00267",
+   "category": "representational_limitation",
+   "need": "Does direct RLAIF still train a separate reward model?",
+   "evidence_quotes": [
+    "circumvents reward model training by obtaining rewards directly from an off-the"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "arxiv-2309.00267-N4",
+   "root": "arxiv-2309.00267",
+   "category": "correctly_unresolved",
+   "need": "What is the human agreement rate on the harmlessness labels?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "nodejs-event-loop-N1",
+   "root": "nodejs-event-loop",
+   "category": "native_success_candidate",
+   "need": "How do setImmediate and setTimeout differ?",
+   "evidence_quotes": [
+    "setImmediate() and setTimeout() are similar, but behave in different"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "nodejs-event-loop-N2",
+   "root": "nodejs-event-loop",
+   "category": "difficult_acquisition",
+   "need": "When does process.nextTick run relative to the event loop?",
+   "evidence_quotes": [
+    "callback after the rest of the user's code and before the event loop"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "nodejs-event-loop-N3",
+   "root": "nodejs-event-loop",
+   "category": "representational_limitation",
+   "need": "Which event-loop phase runs setTimeout callbacks?",
+   "evidence_quotes": [
+    "timers : this phase executes callbacks scheduled by setTimeout()"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "nodejs-event-loop-N4",
+   "root": "nodejs-event-loop",
+   "category": "correctly_unresolved",
+   "need": "What is the default size of the libuv thread pool?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "go-memory-model-N1",
+   "root": "go-memory-model",
+   "category": "native_success_candidate",
+   "need": "What guarantee do Go programs get when there are no data races?",
+   "evidence_quotes": [
+    "In the absence of data races, Go programs behave as if all the goroutines"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "go-memory-model-N2",
+   "root": "go-memory-model",
+   "category": "identity_ambiguity",
+   "need": "Which standard-library packages provide atomic operations?",
+   "evidence_quotes": [
+    "and sync/atomic packages"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "go-memory-model-N3",
+   "root": "go-memory-model",
+   "category": "representational_limitation",
+   "need": "How can goroutines protect shared data from races?",
+   "evidence_quotes": [
+    "protect the data with channel operations or other synchronization primitives"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "go-memory-model-N4",
+   "root": "go-memory-model",
+   "category": "correctly_unresolved",
+   "need": "What default GOMAXPROCS value does the memory model specify?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "sqlite-atomiccommit-N1",
+   "root": "sqlite-atomiccommit",
+   "category": "native_success_candidate",
+   "need": "What kinds of failures must an atomic commit survive?",
+   "evidence_quotes": [
+    "operating system crash or power failure"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "sqlite-atomiccommit-N2",
+   "root": "sqlite-atomiccommit",
+   "category": "representational_limitation",
+   "need": "What does SQLite assume about flush and fsync operations?",
+   "evidence_quotes": [
+    "SQLite assumes that the flush or fsync will not return until"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "sqlite-atomiccommit-N3",
+   "root": "sqlite-atomiccommit",
+   "category": "difficult_acquisition",
+   "need": "What happens if a power failure interrupts a write?",
+   "evidence_quotes": [
+    "If a power failure occurs in the middle of a"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "sqlite-atomiccommit-N4",
+   "root": "sqlite-atomiccommit",
+   "category": "correctly_unresolved",
+   "need": "What is the maximum database file size SQLite supports?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "pep0665-N1",
+   "root": "pep0665",
+   "category": "native_success_candidate",
+   "need": "Was PEP 665 superseded, and if so by what?",
+   "evidence_quotes": [
+    "Superseded-By :"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "pep0665-N2",
+   "root": "pep0665",
+   "category": "difficult_acquisition",
+   "need": "On which dates was the discussion of PEP 665 posted?",
+   "evidence_quotes": [
+    "29-Jul-2021, 03-Nov-2021, 25-Nov-2021"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "pep0665-N3",
+   "root": "pep0665",
+   "category": "representational_limitation",
+   "need": "Must installers produce deterministic installations from this file format?",
+   "evidence_quotes": [
+    "Installers must lead to an deterministic installation"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "pep0665-N4",
+   "root": "pep0665",
+   "category": "correctly_unresolved",
+   "need": "What is the maximum number of artifacts a lock file may list?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "pep0582-N1",
+   "root": "pep0582",
+   "category": "native_success_candidate",
+   "need": "Where in sys.path is the local packages directory inserted?",
+   "evidence_quotes": [
+    "The new directory will be added at the start of sys.path"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "pep0582-N2",
+   "root": "pep0582",
+   "category": "representational_limitation",
+   "need": "Do linters and type checkers understand the __pypackages__ layout?",
+   "evidence_quotes": [
+    "it is not understood by tools like linters and type checkers"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "pep0582-N3",
+   "root": "pep0582",
+   "category": "difficult_acquisition",
+   "need": "What must the __pypackages__ directory contain to be recognised?",
+   "evidence_quotes": [
+    "the __pypackages__ directory must be laid out",
+    "both of the purelib and platlib directories must be"
+   ],
+   "obligation": "q1 AND q2",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "pep0582-N4",
+   "root": "pep0582",
+   "category": "correctly_unresolved",
+   "need": "What performance overhead does scanning __pypackages__ add to interpreter start-up?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  },
+  {
+   "need_id": "pep0751-N1",
+   "root": "pep0751",
+   "category": "native_success_candidate",
+   "need": "What file name must a lock file have?",
+   "evidence_quotes": [
+    "A lock file MUST be named pylock.toml or match the regular expression"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "pep0751-N2",
+   "root": "pep0751",
+   "category": "difficult_acquisition",
+   "need": "Which earlier proposal does this lock format replace?",
+   "evidence_quotes": [
+    "Replaces :"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "pep0751-N3",
+   "root": "pep0751",
+   "category": "representational_limitation",
+   "need": "Is the existing requirements file format secure by default?",
+   "evidence_quotes": [
+    "Lastly, it is not secure by default"
+   ],
+   "obligation": "q1",
+   "expected": "SUPPORTED"
+  },
+  {
+   "need_id": "pep0751-N4",
+   "root": "pep0751",
+   "category": "correctly_unresolved",
+   "need": "What is the maximum number of environments a lock file may record?",
+   "evidence_quotes": [],
+   "obligation": "NONE",
+   "expected": "UNRESOLVED"
+  }
+ ]
+}

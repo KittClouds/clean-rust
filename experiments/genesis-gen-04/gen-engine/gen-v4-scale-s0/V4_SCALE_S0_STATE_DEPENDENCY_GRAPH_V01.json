@@ -1,0 +1,340 @@
+{
+  "schema": "genesis_v4_scale_s0.state_dependency_graph/v1",
+  "generated_utc": "20261201T160050Z",
+  "nodes": [
+    "query_parse_and_plan",
+    "group_construction",
+    "posting_traversal_and_winner_accumulation",
+    "eligibility_and_candidate_inventory",
+    "tier2_backfill",
+    "structural_scoring_and_ordering",
+    "menu_selection",
+    "physical_packing",
+    "diagnostic_collection"
+  ],
+  "edges": [
+    {
+      "from_stage": "query_parse_and_plan",
+      "to_stage": "eligibility_and_candidate_inventory",
+      "state_fields": [
+        "ent_rpci"
+      ]
+    },
+    {
+      "from_stage": "query_parse_and_plan",
+      "to_stage": "structural_scoring_and_ordering",
+      "state_fields": [
+        "ent_diag"
+      ]
+    },
+    {
+      "from_stage": "query_parse_and_plan",
+      "to_stage": "menu_selection",
+      "state_fields": [
+        "out_internal_docs",
+        "v3_smax"
+      ]
+    },
+    {
+      "from_stage": "query_parse_and_plan",
+      "to_stage": "physical_packing",
+      "state_fields": [
+        "out_internal_docs"
+      ]
+    },
+    {
+      "from_stage": "query_parse_and_plan",
+      "to_stage": "diagnostic_collection",
+      "state_fields": [
+        "ent_diag",
+        "ent_e",
+        "ent_ratio_n",
+        "ent_rep",
+        "ent_rpci",
+        "out_internal_docs"
+      ]
+    },
+    {
+      "from_stage": "group_construction",
+      "to_stage": "posting_traversal_and_winner_accumulation",
+      "state_fields": [
+        "acq_counters",
+        "doc_stamp"
+      ]
+    },
+    {
+      "from_stage": "group_construction",
+      "to_stage": "eligibility_and_candidate_inventory",
+      "state_fields": [
+        "acq_counters",
+        "touched"
+      ]
+    },
+    {
+      "from_stage": "group_construction",
+      "to_stage": "tier2_backfill",
+      "state_fields": [
+        "acq_counters",
+        "touched"
+      ]
+    },
+    {
+      "from_stage": "group_construction",
+      "to_stage": "structural_scoring_and_ordering",
+      "state_fields": [
+        "acq_counters"
+      ]
+    },
+    {
+      "from_stage": "group_construction",
+      "to_stage": "diagnostic_collection",
+      "state_fields": [
+        "touched"
+      ]
+    },
+    {
+      "from_stage": "posting_traversal_and_winner_accumulation",
+      "to_stage": "query_parse_and_plan",
+      "state_fields": [
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "posting_traversal_and_winner_accumulation",
+      "to_stage": "eligibility_and_candidate_inventory",
+      "state_fields": [
+        "cov_uniform",
+        "cov_visible",
+        "cov_weight",
+        "lexical",
+        "touched",
+        "winners_kind",
+        "winners_qual",
+        "winners_score"
+      ]
+    },
+    {
+      "from_stage": "posting_traversal_and_winner_accumulation",
+      "to_stage": "tier2_backfill",
+      "state_fields": [
+        "cov_visible",
+        "cov_weight",
+        "lexical",
+        "touched",
+        "winners_kind"
+      ]
+    },
+    {
+      "from_stage": "posting_traversal_and_winner_accumulation",
+      "to_stage": "structural_scoring_and_ordering",
+      "state_fields": [
+        "lexical",
+        "v3_diag",
+        "winners_kind"
+      ]
+    },
+    {
+      "from_stage": "posting_traversal_and_winner_accumulation",
+      "to_stage": "menu_selection",
+      "state_fields": [
+        "doc_final_scores",
+        "v3_diag",
+        "v3_group_count",
+        "v3_smax",
+        "v3_wg",
+        "winners_kind",
+        "winners_qual",
+        "winners_score"
+      ]
+    },
+    {
+      "from_stage": "posting_traversal_and_winner_accumulation",
+      "to_stage": "physical_packing",
+      "state_fields": [
+        "doc_final_scores",
+        "winners_score"
+      ]
+    },
+    {
+      "from_stage": "posting_traversal_and_winner_accumulation",
+      "to_stage": "diagnostic_collection",
+      "state_fields": [
+        "cov_weight",
+        "doc_final_scores",
+        "ent_ratio_sum",
+        "touched",
+        "v3_diag",
+        "v3_group_count",
+        "v3_wg",
+        "winners_score"
+      ]
+    },
+    {
+      "from_stage": "eligibility_and_candidate_inventory",
+      "to_stage": "query_parse_and_plan",
+      "state_fields": [
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "eligibility_and_candidate_inventory",
+      "to_stage": "posting_traversal_and_winner_accumulation",
+      "state_fields": [
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "eligibility_and_candidate_inventory",
+      "to_stage": "tier2_backfill",
+      "state_fields": [
+        "pool_cands"
+      ]
+    },
+    {
+      "from_stage": "eligibility_and_candidate_inventory",
+      "to_stage": "structural_scoring_and_ordering",
+      "state_fields": [
+        "doc_prerank",
+        "doc_tier",
+        "ent_lex",
+        "pool_cands",
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "eligibility_and_candidate_inventory",
+      "to_stage": "menu_selection",
+      "state_fields": [
+        "v3_diag",
+        "v3_inventory"
+      ]
+    },
+    {
+      "from_stage": "eligibility_and_candidate_inventory",
+      "to_stage": "diagnostic_collection",
+      "state_fields": [
+        "pre_cap_candidates",
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "tier2_backfill",
+      "to_stage": "eligibility_and_candidate_inventory",
+      "state_fields": [
+        "doc_tier",
+        "pool_cands"
+      ]
+    },
+    {
+      "from_stage": "tier2_backfill",
+      "to_stage": "structural_scoring_and_ordering",
+      "state_fields": [
+        "doc_tier",
+        "pool_cands",
+        "rev_max"
+      ]
+    },
+    {
+      "from_stage": "tier2_backfill",
+      "to_stage": "diagnostic_collection",
+      "state_fields": [
+        "pre_cap_candidates"
+      ]
+    },
+    {
+      "from_stage": "structural_scoring_and_ordering",
+      "to_stage": "query_parse_and_plan",
+      "state_fields": [
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "structural_scoring_and_ordering",
+      "to_stage": "posting_traversal_and_winner_accumulation",
+      "state_fields": [
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "structural_scoring_and_ordering",
+      "to_stage": "menu_selection",
+      "state_fields": [
+        "doc_final_scores",
+        "pool_scored",
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "structural_scoring_and_ordering",
+      "to_stage": "physical_packing",
+      "state_fields": [
+        "doc_final_scores"
+      ]
+    },
+    {
+      "from_stage": "structural_scoring_and_ordering",
+      "to_stage": "diagnostic_collection",
+      "state_fields": [
+        "doc_final_scores",
+        "ent_ratio_n",
+        "ent_ratio_sum",
+        "pool_scored",
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "menu_selection",
+      "to_stage": "query_parse_and_plan",
+      "state_fields": [
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "menu_selection",
+      "to_stage": "posting_traversal_and_winner_accumulation",
+      "state_fields": [
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "menu_selection",
+      "to_stage": "structural_scoring_and_ordering",
+      "state_fields": [
+        "v3_diag"
+      ]
+    },
+    {
+      "from_stage": "menu_selection",
+      "to_stage": "physical_packing",
+      "state_fields": [
+        "menu_ids",
+        "out_internal_docs"
+      ]
+    },
+    {
+      "from_stage": "menu_selection",
+      "to_stage": "diagnostic_collection",
+      "state_fields": [
+        "menu_ids",
+        "out_internal_docs",
+        "v3_byte_budget",
+        "v3_diag",
+        "v3_final_cur",
+        "v3_final_masks",
+        "v3_item_limit_hit",
+        "v3_rel_denom",
+        "v3_rem_bytes",
+        "v3_rem_tokens",
+        "v3_sel",
+        "v3_token_budget"
+      ]
+    },
+    {
+      "from_stage": "physical_packing",
+      "to_stage": "diagnostic_collection",
+      "state_fields": [
+        "packed_ids"
+      ]
+    }
+  ]
+}

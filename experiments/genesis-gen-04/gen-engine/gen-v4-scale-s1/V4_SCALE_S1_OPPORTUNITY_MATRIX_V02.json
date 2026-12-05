@@ -1,0 +1,126 @@
+{
+  "schema": "genesis_v4_scale_s1.opportunity_matrix/v02",
+  "generated_utc": "20261201T180040Z",
+  "statement": "Measured cost attribution and predicted benefit are separate fields. Ranking is by evidence for the next isolated experiment, not by projected memory reduction. No candidate is combined with another without independent controls.",
+  "mechanisms": [
+    {
+      "mechanism": "Traversal and eligibility decomposition metrology (measurement-only)",
+      "measured_cost_attribution": {
+        "traversal_share_dense_pct": "27-68",
+        "eligibility_share_dense_pct": "28-36"
+      },
+      "predicted_benefit": "none (measurement)",
+      "qualification_status": "NOT QUALIFIED (not an optimization)",
+      "exploration_status": "Preliminary",
+      "rank": 1,
+      "smallest_attributable_experiment": "feature-gated decomposed timers, parity and overhead controls"
+    },
+    {
+      "mechanism": "Singleton specialization",
+      "measured_cost_attribution": {
+        "singleton_posting_share_R23": 0.747,
+        "singleton_posting_share_mixed": 0.9998,
+        "traversal_share_mixed_pct": 45.1,
+        "traversal_share_ubiquitous_pct": 50.8
+      },
+      "measured_workload": {
+        "singleton_groups_R23": 436,
+        "replacements_R23": 179
+      },
+      "predicted_benefit": "reduction of traversal arithmetic on dense populations; magnitude unmeasured",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "rank": 2,
+      "smallest_attributable_experiment": "single change after traversal decomposition; equality controls at cand_sc > 0 and first-touch reset"
+    },
+    {
+      "mechanism": "Minimum-df fold",
+      "measured_cost_attribution": {
+        "eligibility_share_moderate_pct": 35.8,
+        "eligibility_share_mixed_pct": 29.3,
+        "min_df_split": "not measured"
+      },
+      "predicted_benefit": "removes per-candidate kind scan; magnitude unmeasured",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "rank": 3,
+      "smallest_attributable_experiment": "integer-equality shadow fold, then eligibility split"
+    },
+    {
+      "mechanism": "Q1 bounded acquisition selection",
+      "measured_cost_attribution": {
+        "post_scoring_sort_max_pct": 1.4,
+        "A_over_E_mixed": 0.1187,
+        "A_over_E_ubiquitous": 0.0228
+      },
+      "predicted_benefit": "little on the measured stage; pre-scoring sort unmeasured",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "rank": 4,
+      "smallest_attributable_experiment": "measure pre-scoring sort inside eligibility, then equivalence check"
+    },
+    {
+      "mechanism": "O1 authoritative ordinal representation",
+      "measured_cost_attribution": {
+        "structural_share_R23_pct": 57.7,
+        "structural_share_LONGPROSE_pct": 79.8,
+        "traversal_share_mixed_pct": 45.1
+      },
+      "measured_workload": {
+        "additive_groups": "0 on historical populations",
+        "fallback_verified": "engine control only",
+        "S1a_slot_comparisons": 696761811,
+        "S1a_mismatches": 0
+      },
+      "measured_memory": {
+        "historical_scratch_100K_bytes": 54721256,
+        "compact_scratch_projection_100K_bytes": 19521256,
+        "basis": "allocation-only probe"
+      },
+      "predicted_benefit": "none measured; possible decode cost on structural path",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Mechanism characterized",
+      "rank": 5,
+      "smallest_attributable_experiment": "none before traversal decomposition (rank 1); later an authoritative A/B with decode-cost measurement"
+    },
+    {
+      "mechanism": "Active-width allocation (W1)",
+      "measured_cost_attribution": {
+        "traversal_effect": "not expected: loops iterate the active width"
+      },
+      "measured_memory": {
+        "saving_at_g28_pct": 11.7,
+        "basis": "derived from formula"
+      },
+      "predicted_benefit": "memory only",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Mechanism characterized",
+      "rank": 6,
+      "smallest_attributable_experiment": "capacity-only change with bit-exact parity"
+    },
+    {
+      "mechanism": "Windowed traversal",
+      "measured_cost_attribution": {
+        "traversal_share_100K_pct": 67.6
+      },
+      "predicted_benefit": "not inferred (no locality measurement; no bandwidth measurement)",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Preliminary",
+      "rank": 7,
+      "smallest_attributable_experiment": "deferred until traversal decomposition"
+    },
+    {
+      "mechanism": "Lossless index representation",
+      "measured_cost_attribution": {
+        "index_retained_100K_MB_FOB": 249.84,
+        "share_of_total_retained_pct": 82.0,
+        "index_time": "not measured"
+      },
+      "predicted_benefit": "unknown",
+      "qualification_status": "NOT TESTED",
+      "exploration_status": "Unexplored",
+      "rank": 8,
+      "smallest_attributable_experiment": "index-only build and decode cost measurement"
+    }
+  ]
+}
