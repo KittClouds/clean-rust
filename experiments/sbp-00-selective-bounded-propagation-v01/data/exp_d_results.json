@@ -1,0 +1,219 @@
+{
+  "expedition": "SBP-00-D",
+  "runtime": {
+    "python_version": "3.13.15",
+    "numpy_version": "2.5.3",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": false,
+    "torch_num_threads": 2,
+    "priority_below_normal": false,
+    "pid": 45640,
+    "rss_mib": -1.0,
+    "host_free_ram_gib": 9.955
+  },
+  "seed": 20261203,
+  "D1_2x2_factorial": {
+    "Sel=0_Bnd=0": {
+      "graph_dev_in": 0.2444,
+      "graph_density": 0.0222,
+      "graph_depth16": 0.0,
+      "graph_cyclic": 0.2444,
+      "distractor_n512_acc": 0.34,
+      "tensor_colliding_rev_joint_acc": 0.38
+    },
+    "Sel=0_Bnd=1": {
+      "graph_dev_in": 0.3333,
+      "graph_density": 0.3333,
+      "graph_depth16": 0.3333,
+      "graph_cyclic": 0.3333,
+      "distractor_n512_acc": 0.33,
+      "tensor_colliding_rev_joint_acc": 0.0
+    },
+    "Sel=1_Bnd=0": {
+      "graph_dev_in": 1.0,
+      "graph_density": 1.0,
+      "graph_depth16": 1.0,
+      "graph_cyclic": 1.0,
+      "distractor_n512_acc": 0.4,
+      "tensor_colliding_rev_joint_acc": 0.7
+    },
+    "Sel=1_Bnd=1": {
+      "graph_dev_in": 1.0,
+      "graph_density": 1.0,
+      "graph_depth16": 1.0,
+      "graph_cyclic": 1.0,
+      "distractor_n512_acc": 0.74,
+      "tensor_colliding_rev_joint_acc": 1.0
+    }
+  },
+  "D2_ablations": {
+    "full_sbp_iter4": {
+      "graph_dev_in": 1.0,
+      "graph_density": 1.0,
+      "graph_depth16": 1.0
+    },
+    "-remove_selectivity": {
+      "graph_dev_in": 0.3333,
+      "graph_density": 0.3333,
+      "graph_depth16": 0.3333
+    },
+    "-remove_boundedness": {
+      "graph_dev_in": 1.0,
+      "graph_density": 1.0,
+      "graph_depth16": 1.0
+    },
+    "-remove_dual_polarity": {
+      "graph_dev_in": 0.6667,
+      "graph_density": 0.6667,
+      "graph_depth16": 0.6667
+    },
+    "-remove_conjunctive_min": {
+      "graph_dev_in": 0.8333,
+      "graph_density": 0.8333,
+      "graph_depth16": 0.8333
+    }
+  },
+  "D3_adversarial_suite": {
+    "stressors": [
+      "Adv01_DistractorFlood_N1024",
+      "Adv02_WeakCoherentEvidence",
+      "Adv03_IncoherentWeakDistractors",
+      "Adv04_AdditiveConjunctiveShortcut",
+      "Adv05_DefeaterUnderStrongSupport",
+      "Adv06_HighDegreeCycleDepth20",
+      "Adv07_NonOrthoRoleChain_T8",
+      "Adv08_CollidingRoleRevision",
+      "Adv09_CapacityOverflow_K48_dr24",
+      "Adv10_LowVarDecisionSubspace_FAS",
+      "Adv11_FP16QuantizedDepth24"
+    ],
+    "candidate_matrix": {
+      "Iter1_StaticGate_FixedRank": {
+        "Adv01_DistractorFlood_N1024": 0.7667,
+        "Adv02_WeakCoherentEvidence": 0.5,
+        "Adv03_IncoherentWeakDistractors": 0.5,
+        "Adv04_AdditiveConjunctiveShortcut": 1.0,
+        "Adv05_DefeaterUnderStrongSupport": 1.0,
+        "Adv06_HighDegreeCycleDepth20": 1.0,
+        "Adv11_FP16QuantizedDepth24": 1.0,
+        "Adv07_NonOrthoRoleChain_T8": 0.3153,
+        "Adv08_CollidingRoleRevision": 0.6833,
+        "Adv09_CapacityOverflow_K48_dr24": 0.9576,
+        "Adv10_LowVarDecisionSubspace_FAS": 0.3333
+      },
+      "Iter2_AdaptiveGate_NoWeakBand": {
+        "Adv01_DistractorFlood_N1024": 0.9167,
+        "Adv02_WeakCoherentEvidence": 0.5,
+        "Adv03_IncoherentWeakDistractors": 0.5,
+        "Adv04_AdditiveConjunctiveShortcut": 1.0,
+        "Adv05_DefeaterUnderStrongSupport": 1.0,
+        "Adv06_HighDegreeCycleDepth20": 1.0,
+        "Adv11_FP16QuantizedDepth24": 1.0,
+        "Adv07_NonOrthoRoleChain_T8": 0.3236,
+        "Adv08_CollidingRoleRevision": 0.5333,
+        "Adv09_CapacityOverflow_K48_dr24": 0.9569,
+        "Adv10_LowVarDecisionSubspace_FAS": 1.0
+      },
+      "Iter3_SoftWeakBand_Unguarded": {
+        "Adv01_DistractorFlood_N1024": 0.9333,
+        "Adv02_WeakCoherentEvidence": 1.0,
+        "Adv03_IncoherentWeakDistractors": 0.5,
+        "Adv04_AdditiveConjunctiveShortcut": 1.0,
+        "Adv05_DefeaterUnderStrongSupport": 1.0,
+        "Adv06_HighDegreeCycleDepth20": 1.0,
+        "Adv11_FP16QuantizedDepth24": 1.0,
+        "Adv07_NonOrthoRoleChain_T8": 0.2889,
+        "Adv08_CollidingRoleRevision": 1.0,
+        "Adv09_CapacityOverflow_K48_dr24": 0.9535,
+        "Adv10_LowVarDecisionSubspace_FAS": 1.0
+      },
+      "Iter4_CoherentSelectiveBounded_DualSlot": {
+        "Adv01_DistractorFlood_N1024": 0.9,
+        "Adv02_WeakCoherentEvidence": 1.0,
+        "Adv03_IncoherentWeakDistractors": 0.95,
+        "Adv04_AdditiveConjunctiveShortcut": 1.0,
+        "Adv05_DefeaterUnderStrongSupport": 1.0,
+        "Adv06_HighDegreeCycleDepth20": 1.0,
+        "Adv11_FP16QuantizedDepth24": 1.0,
+        "Adv07_NonOrthoRoleChain_T8": 1.0,
+        "Adv08_CollidingRoleRevision": 1.0,
+        "Adv09_CapacityOverflow_K48_dr24": 1.0,
+        "Adv10_LowVarDecisionSubspace_FAS": 1.0
+      }
+    },
+    "counterexamples": [
+      {
+        "candidate": "Iter1_StaticGate_FixedRank",
+        "stressor": "Adv01_DistractorFlood_N1024",
+        "accuracy": 0.7667,
+        "diagnosis": "Static gate tail leakage"
+      },
+      {
+        "candidate": "Iter1_StaticGate_FixedRank",
+        "stressor": "Adv02_WeakCoherentEvidence",
+        "accuracy": 0.5,
+        "diagnosis": "Static high threshold starves coherent weak evidence"
+      },
+      {
+        "candidate": "Iter1_StaticGate_FixedRank",
+        "stressor": "Adv03_IncoherentWeakDistractors",
+        "accuracy": 0.5,
+        "diagnosis": "Incoherent random-direction weak noise sums above norm threshold without directional coherence check"
+      },
+      {
+        "candidate": "Iter1_StaticGate_FixedRank",
+        "stressor": "Adv07_NonOrthoRoleChain_T8",
+        "accuracy": 0.3153,
+        "diagnosis": "Non-orthogonal role Gram drift amplifies cross-talk over 8 composition steps"
+      },
+      {
+        "candidate": "Iter1_StaticGate_FixedRank",
+        "stressor": "Adv08_CollidingRoleRevision",
+        "accuracy": 0.6833,
+        "diagnosis": "Naive rank-1 subtraction corrupts colliding role (cos=0.96)"
+      },
+      {
+        "candidate": "Iter1_StaticGate_FixedRank",
+        "stressor": "Adv10_LowVarDecisionSubspace_FAS",
+        "accuracy": 0.3333,
+        "diagnosis": "Variance-preserving compression drops low-variance decision subspace (FAS R^2-vs-margin gap)"
+      },
+      {
+        "candidate": "Iter2_AdaptiveGate_NoWeakBand",
+        "stressor": "Adv02_WeakCoherentEvidence",
+        "accuracy": 0.5,
+        "diagnosis": "Static high threshold starves coherent weak evidence"
+      },
+      {
+        "candidate": "Iter2_AdaptiveGate_NoWeakBand",
+        "stressor": "Adv03_IncoherentWeakDistractors",
+        "accuracy": 0.5,
+        "diagnosis": "Incoherent random-direction weak noise sums above norm threshold without directional coherence check"
+      },
+      {
+        "candidate": "Iter2_AdaptiveGate_NoWeakBand",
+        "stressor": "Adv07_NonOrthoRoleChain_T8",
+        "accuracy": 0.3236,
+        "diagnosis": "Non-orthogonal role Gram drift amplifies cross-talk over 8 composition steps"
+      },
+      {
+        "candidate": "Iter2_AdaptiveGate_NoWeakBand",
+        "stressor": "Adv08_CollidingRoleRevision",
+        "accuracy": 0.5333,
+        "diagnosis": "Naive rank-1 subtraction corrupts colliding role (cos=0.96)"
+      },
+      {
+        "candidate": "Iter3_SoftWeakBand_Unguarded",
+        "stressor": "Adv03_IncoherentWeakDistractors",
+        "accuracy": 0.5,
+        "diagnosis": "Incoherent random-direction weak noise sums above norm threshold without directional coherence check"
+      },
+      {
+        "candidate": "Iter3_SoftWeakBand_Unguarded",
+        "stressor": "Adv07_NonOrthoRoleChain_T8",
+        "accuracy": 0.2889,
+        "diagnosis": "Non-orthogonal role Gram drift amplifies cross-talk over 8 composition steps"
+      }
+    ]
+  }
+}
