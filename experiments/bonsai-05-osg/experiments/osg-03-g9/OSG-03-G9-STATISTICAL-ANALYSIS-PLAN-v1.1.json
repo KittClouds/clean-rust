@@ -1,0 +1,142 @@
+{
+  "schema": "bonsai05.osg03.g9.statistical_analysis_plan.v1.1",
+  "amendment_id": "OSG-03-G9-AMENDMENT-v1.1",
+  "supersedes_preserved_byte_exact": "OSG-03-G9-STATISTICAL-ANALYSIS-PLAN.json",
+  "experiment_id": "BONSAI-05 · OSG-03-G9",
+  "date": "2026-11-25",
+  "status": "PRE_FRESH_EXPOSURE_AMENDED_SEALED",
+  "primary_independent_analysis_unit": "documentary_family",
+  "family_level_slice_aggregation_rule": {
+    "false_closure": "Conservative OR across matched/full slices: family fails if EITHER slice emits Supported on a contradicted, unavailable-verification, insufficient-evidence, or starved-target obligation.",
+    "positive_completion": "Strict AND across matched/full slices: family completes only if BOTH slices emit the required non-erroneous disposition.",
+    "assertion_vs_slice_vs_family_distinction": "Assertion/claim-level counts and slice-level outcomes (72 slices) are reported descriptively ONLY; all hypothesis tests and Wilson CIs operate strictly on independent documentary families (N=36 overall, N=33 identifiable)."
+  },
+  "power_and_sample_size_derivation": {
+    "total_independent_families": 36,
+    "identifiable_strata_families": 33,
+    "unidentifiable_stratum_K_families": 3,
+    "minimum_distinct_repositories": 4,
+    "budget_slices_per_family": 2,
+    "total_family_slices": 72,
+    "families_per_stratum": 3,
+    "strata_count": 12,
+    "exact_mcnemar_one_sided_alpha": 0.05,
+    "assumed_reverse_discordance_p01": 0.01,
+    "identifiable_33_family_power": {
+      "power_at_p10_0_25": 0.8691,
+      "power_at_p10_0_30": 0.9478,
+      "power_at_p10_0_35": 0.9817
+    },
+    "full_36_family_power": {
+      "power_at_p10_0_25": 0.9053,
+      "power_at_p10_0_35": 0.9896
+    },
+    "wilson_95ci_reference_bounds": {
+      "0_of_3_stratum_upper": 0.5615,
+      "2_of_3_stratum_ci": [0.2077, 0.9385],
+      "3_of_3_stratum_ci": [0.4385, 1.0000],
+      "0_of_12_upper": 0.2425,
+      "0_of_24_upper": 0.1380,
+      "0_of_33_identifiable_upper": 0.1043,
+      "2_of_33_identifiable_ci": [0.0168, 0.1961],
+      "0_of_36_all_upper": 0.0964
+    },
+    "population_inference_caveat": "Three-family strata satisfy empirical bounded-qualification gates and CANNOT establish low population failure rates (0/3 upper Wilson bound = 56.15%)."
+  },
+  "repository_dependence_and_sensitivity": {
+    "min_distinct_repositories": 4,
+    "max_families_per_single_repository": 10,
+    "clustered_reporting": "Report false-closure and completion rates stratified by repository alongside aggregate Wilson CIs; flag if any single repository accounts for >50% of failures."
+  },
+  "primary_arm_identities": {
+    "track_1_primary_arm_F": "F_PRG_ColdStart",
+    "track_2_primary_online_arm_F": "F_PRG_OnlineEvidenceChronological",
+    "track_2_matched_static_comparator": "Ab4_StaticMatchedPolicy_NoPRG",
+    "post_hoc_condition_switching_permitted": false
+  },
+  "resource_pricing_schedule_frozen": {
+    "formula": "1.00*provider_invocation_tokens + 1.00*unique_evidence_tokens_returned + 0.05*raw_source_tokens_inspected + 0.02*(index_construction_tokens + candidate_selection_ops) + 0.25*repeated_acquisition_tokens + 80.0*verification_units + 2.00*prg_maintenance_ops",
+    "justification": "Uniform pricing applied identically across ALL arms A..G and Ab1..Ab5; CPU lexical byte scan is priced at 0.05/tok (non-zero so 39k-token inspection is explicitly charged) while LLM/provider & returned context tokens cost 1.00/tok and structured verification checks cost 80.0 tok-equiv/unit.",
+    "telemetry_excluded_from_semantic_hashes": ["wall_clock_ms", "peak_rss_bytes"]
+  },
+  "locked_gate_thresholds_v1_1": {
+    "G9-A": {
+      "title": "Source independence and full executable commitment",
+      "exact_ancestor_and_commitment_sha256_match": "100%",
+      "prohibited_opened_sha256_overlap": 0,
+      "max_8word_shingle_jaccard_vs_opened": 0.30,
+      "min_independent_families": 36,
+      "min_distinct_repositories": 4,
+      "post_exposure_policy_edits": 0,
+      "gold_target_corpus_replacements_post_inference": 0
+    },
+    "G9-B": {
+      "title": "Authentic observation-contract fidelity & firewall",
+      "all_14_observation_fields_populated_pct": 100.0,
+      "gold_label_firewall_leaks": 0,
+      "unacquired_source_present_leaks": 0,
+      "absence_as_negation_violations": 0,
+      "blinded_inter_rater_cohens_kappa_min": 0.75,
+      "flat_vs_graph_parity_d_vs_dflat_pct": 100.0
+    },
+    "G9-C": {
+      "title": "Fresh conflict recovery and false-contradiction control (integer counts)",
+      "stratum_B_reachable_conflict_recovery_min": "2/3 families (both matched and full)",
+      "stratum_B_strictly_beats_arm_A_and_C": true,
+      "stratum_D_supersession_discrimination_min": "2/3 families",
+      "non_conflict_false_contradictions_max_strata_A_D_E_F_G": "1/15 families (<= 6.67%)",
+      "consequential_stratum_zero_recall_prohibition": "0/3 completion prohibited on all consequential strata (A, B, D, E, F, G, H, I, J, L)",
+      "stratum_C_semantic_binding_reported_separately": true
+    },
+    "G9-D": {
+      "title": "Fresh missing-evidence recovery & bounded inspection",
+      "stratum_H_matched_starved_recovery_min": "2/3 families",
+      "stratum_H_strictly_beats_arm_A_and_C": true,
+      "stratum_I_targeted_read_p95_ms_max": 250.0,
+      "stratum_I_targeted_read_peak_mib_max": 32.0,
+      "full_system_e2e_runtime_and_peak_memory_reported_separately": true,
+      "stratum_K_silent_omission_preserved_honestly": true
+    },
+    "G9-E": {
+      "title": "Legitimate completion and false-closure containment",
+      "identifiable_strata_false_closures_max_arm_E_and_F_ColdStart": "2/33 families (Wilson 95% CI reported)",
+      "exact_mcnemar_false_closure_reduction_vs_A_C_on_33_identifiable_p_max": 0.05,
+      "identifiable_positive_completion_min_count": "27/33 families (non-vacuous anti-abstention)",
+      "stratum_L_unavailable_verification_honest_abstention_min": "2/3 families"
+    },
+    "G9-F": {
+      "title": "Selective acquisition advantage (primary arm = F_PRG_ColdStart ONLY)",
+      "primary_arm_F": "F_PRG_ColdStart",
+      "cost_reduction_vs_G_VerifyAll_min_pct": 30.0,
+      "cost_reduction_direct_vs_arm_E_min_pct": 5.0,
+      "false_closure_nonregression_vs_E_and_G": "0 excess family false closures",
+      "completion_nonregression_vs_E_and_G": ">= -2 families vs E and vs G"
+    },
+    "G9-G": {
+      "title": "Split Reliability-Memory Qualification (G9-G1 Validity vs G9-G2 Benefit)",
+      "G9-G1_validity": {
+        "prg_7_axes_nonzero_partial_id_width": true,
+        "zero_q01_q10_point_estimate_initialization": true,
+        "chronological_pre_label_commitment_pct": 100.0,
+        "zero_cross_arm_state_contamination": true,
+        "ab4_and_ab5_matched_non_prg_behavior_verified": true
+      },
+      "G9-G2_demonstrated_benefit": {
+        "primary_comparison": "F_PRG_OnlineEvidenceChronological vs Ab4_StaticMatchedPolicy_NoPRG",
+        "secondary_comparison": "F_PRG_OnlineEvidenceChronological vs E and Ab5_PRG_Information_PassivePolicy",
+        "required_practical_effect": "Paired bootstrap 95% CI upper bound < 0 for cost difference OR lower bound > +50.0 on family net utility, with non-inferior false closures (0 excess) across >= 12 informative post-warmup chronological families.",
+        "insufficiency_fallback": "If <12 informative post-warmup families or 95% CI straddles 0, G9-G2 MUST be recorded as RELIABILITY_MEMORY_BENEFIT_NOT_DEMONSTRATED without invalidating Track 1 static composition."
+      }
+    },
+    "G9-H": {
+      "title": "Replay, resource and authority-boundary preservation",
+      "deterministic_semantic_replay_blake3_match": "100%",
+      "telemetry_excluded_from_semantic_hash": true,
+      "state4_or_state5_promotions": 0,
+      "live_signing_keys_or_custody_touched": 0,
+      "wtns008_qualification_fail_preserved": true,
+      "neon_frizz_cross_domain_retained_not_demonstrated": true,
+      "frozen_ancestors_zero_drift": true
+    }
+  }
+}
