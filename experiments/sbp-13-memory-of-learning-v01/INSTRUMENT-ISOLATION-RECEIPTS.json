@@ -1,0 +1,107 @@
+{
+  "all_stage0_checks_pass": true,
+  "campaign": "sbp-13-memory-of-learning-v01",
+  "env": {
+    "cuda_visible_devices": "-1",
+    "host_avail_phys_gib": 5.841,
+    "host_total_phys_gib": 31.888,
+    "omp_threads": "2",
+    "peak_rss_mib": 29.94,
+    "priority_class_hex": "0x4000",
+    "rss_mib": 29.8
+  },
+  "historical_sbp12": {
+    "e2_comparison": {
+      "best_ord": "reduced_packed_rls_fp32",
+      "best_ord_mse": 0.0,
+      "gsl_mse": 0.249084,
+      "stats": {
+        "ep_ci_high": -0.230617,
+        "ep_ci_low": -0.268751,
+        "family_max": -0.152998,
+        "family_means": [
+          -0.263476,
+          -0.25903,
+          -0.264069,
+          -0.305846,
+          -0.152998
+        ],
+        "family_min": -0.305846,
+        "family_one_sided_lower": -0.303405,
+        "family_one_sided_upper": -0.194763,
+        "family_t_ci_high": -0.178339,
+        "family_t_ci_low": -0.319829,
+        "mean": -0.249084,
+        "n_episodes": 120,
+        "n_families": 5
+      }
+    },
+    "gates": {
+      "Gate_A_exact_math_1e10": true,
+      "Gate_B_compact_primary_8KiB": false,
+      "Gate_C_credit_corrupt_p025": true,
+      "Gate_D_protected_trajectory": false,
+      "Gate_E_stage0_isolation_and_no_leak": true,
+      "Gate_F_compass_beats_best_ordinary": false,
+      "Gate_F_compass_competence_and_safety": false,
+      "Gate_G_resource_compliance_all": true,
+      "Gate_H_pre_eval_exec_freeze_intact": true,
+      "Gate_H_report_compiler_unchanged": false
+    },
+    "present": true,
+    "sbp12_results_sha256": "ab1613d69e1c55286c6d3292880a1bf3675cb193d43e4e92b63a92d41bab5bb6"
+  },
+  "isolation_checks": {
+    "abi_guards": {
+      "all_forbidden_blocked": true,
+      "forbidden_count": 14,
+      "probes": {
+        "corruption_flag": true,
+        "evaluator_restoration_state": true,
+        "future_context": true,
+        "future_goal": true,
+        "future_resource_demand": true,
+        "future_schedule": true,
+        "hidden_context": true,
+        "hidden_twin_index": true,
+        "is_corrupt": true,
+        "oracle_gradient": true,
+        "oracle_state": true,
+        "query_label": true,
+        "true_regime": true,
+        "true_w": true
+      }
+    },
+    "latent_tamper_invariant": true,
+    "preflight_caps": {
+      "t2k_rejects_5ctx_packed": true,
+      "t4k_allows_5ctx_packed_3700B": {
+        "feasible": false,
+        "peak_bytes": 3700,
+        "peak_cap": 8192,
+        "peak_persist_bytes": 3700,
+        "persist_bytes": 3700,
+        "persist_cap": 4096,
+        "persist_payload_bytes": 3540,
+        "preflight_rejects": 1,
+        "violations": 0
+      },
+      "t4k_rejects_8ctx_packed": true
+    },
+    "probe_isolation": {
+      "campaign": "sbp-13-memory-of-learning-v01",
+      "clone_acquired_delta_norm": 1.106788,
+      "clone_initial_equiv_max_diff": 0.0,
+      "main_trajectory_mutation_after_probe": 0.0,
+      "probe_isolation_pass": true,
+      "stage": "Stage0E"
+    },
+    "tamper_predictions": [
+      1.454372623574,
+      1.454372623574
+    ],
+    "valid_noop_learned_drift": 0.0,
+    "valid_noop_receipts": 1
+  },
+  "stage": "Stage0"
+}
