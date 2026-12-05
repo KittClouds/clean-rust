@@ -1,0 +1,77 @@
+{
+  "A1_transported_rank": {
+    "pool_size": 28,
+    "all_triples_count": 3276,
+    "enum_rank_counts": {
+      "1": 28,
+      "2": 1456,
+      "3": 1792
+    },
+    "expected_random_without_replacement": 3.7011764705882353,
+    "expected_target": 3.7011764705882353,
+    "exact_match_blind": true,
+    "rank_aware_selection_queries": 3.0,
+    "ordinary_pooled_known_rank_queries": 3.0,
+    "savings_vs_random_pct": 18.9446916719644,
+    "full_rank_cdf_3_to_8": {
+      "3": 0.5470085470085471,
+      "4": 0.8314529914529916,
+      "5": 0.9435897435897437,
+      "6": 0.9828316610925307,
+      "7": 0.9953177257525084,
+      "8": 0.9988851727982163
+    },
+    "note": "Ordinary static independent basis / pooled known-rank ties rank-aware at 3.0 queries."
+  },
+  "A2_matroid_cost": {
+    "triples_evaluated": 3276,
+    "full_rank_triples": 1792,
+    "bruteforce_min_cost": 3,
+    "optimal_triple_count": 56,
+    "greedy_matroid_cost": 3,
+    "greedy_matches_bruteforce": true,
+    "chosen_records": [
+      {
+        "idx": 2,
+        "stage": 0,
+        "dir": 3,
+        "price": 1
+      },
+      {
+        "idx": 5,
+        "stage": 0,
+        "dir": 6,
+        "price": 1
+      },
+      {
+        "idx": 8,
+        "stage": 1,
+        "dir": 2,
+        "price": 1
+      }
+    ],
+    "note": "Known-cost rank matroid solved exactly by deterministic greedy sorting without RL."
+  },
+  "A3_scout_witness": {
+    "worlds_count": 8,
+    "budget": 2,
+    "eig_scout_direct_bits": 0.0,
+    "eig_probe_before_scout_bits": 0.25,
+    "eig_probe_after_scout_bits": 1.0,
+    "adaptive_submodularity_violated": true,
+    "myopic_greedy_target_ident_prob": 0.5,
+    "myopic_bayes_acc": 0.75,
+    "nonmyopic_scout_plus_probe_ident_prob": 1.0,
+    "nonmyopic_bayes_acc": 1.0,
+    "ordinary_exact_pomdp_matches": true,
+    "oracle_known_mode_budget1_acc": 1.0
+  },
+  "A4_rank3_rescue": {
+    "n_instances": 120,
+    "redundant_direction_rescue_count": 0,
+    "independent_direction_rescue_count": 120,
+    "m0_singular_rank_lt_4_verified": true,
+    "m1_partial_exact_on_S_count": 120,
+    "m1_partial_distinct_outside_S_count": 120
+  }
+}
