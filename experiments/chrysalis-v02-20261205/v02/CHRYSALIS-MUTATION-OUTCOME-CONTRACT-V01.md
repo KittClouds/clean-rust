@@ -28,9 +28,19 @@ rebuild marked overdue, so the next mutation retries it.
 
 ## Bulk insert
 
-`bulk_insert` plans and applies each key without rebuilding. If any key fails, the earlier keys are
-undone in reverse order, so the call is all-or-nothing. `finish_bulk_operations_and_rebuild_if_needed`
-then rebuilds if anything is pending, as in V01.
+`bulk_insert` plans and applies each key without rebuilding. If any key fails within the call, the
+earlier keys of that call are undone in reverse order, so the call is all-or-nothing. A call that
+returns `Ok` is committed: its keys are visible at once, as in V01.
+
+`finish_bulk_operations_and_rebuild_if_needed` then rebuilds if anything is pending, as in V01. If
+that rebuild fails, the call returns `Err`, changes nothing in the buffer or base, and counts the
+failed rebuild in the metrics. Keys committed by earlier `bulk_insert` calls are not undone. The
+rebuild stays due, so the next `finish` or mutation retries it.
+
+The guarantee is per call. A bulk sequence (one or more `bulk_insert` calls followed by `finish`)
+has no all-or-nothing guarantee across calls. This is unchanged from V01. It is pinned by
+`failed_finish_keeps_committed_bulk_keys_and_retries` (set) and
+`failed_map_finish_keeps_committed_bulk_entries_and_retries` (map).
 
 ## Metrics (F8)
 

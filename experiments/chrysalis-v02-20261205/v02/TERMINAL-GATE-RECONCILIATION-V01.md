@@ -342,3 +342,15 @@ Statements:
 - The `succeeded` Library status describes execution, not scientific acceptance.
 
 **Requested for independent scientific review:** the gate matrix (section 3), the treatment matrix (section 4), the residual ledger (section 8), and the proposed disposition (section 13).
+
+---
+
+## 14. Addendum: N1 re-examined in the fix pass
+
+This addendum supersedes the N1 statements in sections 3, 3.1, 4, 8 (RL-11) and 9 (N1, N8). The rest of the reviewed record stands as written.
+
+- **N1 is withdrawn as a defect.** A failed `finish` leaves the buffer and base unchanged. The keys it leaves buffered were committed by earlier `bulk_insert` calls that returned `Ok`, which is V01 behaviour. The per-call contract held in `2ea87fc2`. The gap was an untested path and an unstated cross-call boundary.
+- **Pinned, not changed.** Two tests were added and pass on the pre-fix code. Doc comments and the two contract documents now state the per-call scope. Full detail, verification and the owner decision are in [N1-FIX-PASS-V01.md](N1-FIX-PASS-V01.md).
+- **Status changes.** CH-G5 sub-responsibility "bulk finish `Err` leaves no change for the call": FAIL becomes PASS_SCOPED. CH-G5 remains PARTIAL, because the arena-limit path and the bulk undo on a key-level failure are untested. CH-04 and CH-08 remain PARTIAL for the same reasons. RL-11 is closed. N8 is closed.
+- **Open decision.** Whether a bulk sequence should be all-or-nothing across calls. This needs a staged-visibility change, which is a V01-visible behaviour change, and is not made here.
+- **Disposition unchanged:** `CHRYSALIS_PARTIAL`. CH-G3 (F14), CH-G7, CH-G9 and CH-G13 remain as stated in section 3.

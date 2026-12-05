@@ -144,7 +144,9 @@ impl IncrementalFstMap {
     ///
     /// Never rebuilds on its own. Follow it with
     /// [`finish_bulk_operations_and_rebuild_if_needed`](Self::finish_bulk_operations_and_rebuild_if_needed)
-    /// to fold the buffer in. Either every entry is applied or none is.
+    /// to fold the buffer in. Within one call, either every entry is applied or none is. Each
+    /// call that returns `Ok` is committed: its entries are visible at once, and a later failure
+    /// of `finish` does not undo it.
     pub fn bulk_insert<K, I>(&self, entries: I) -> Result<FstMutationResult>
     where
         K: AsRef<[u8]>,
@@ -160,6 +162,11 @@ impl IncrementalFstMap {
     }
 
     /// Ends a bulk sequence, attempting a rebuild if anything is pending.
+    ///
+    /// On `Err` the buffer and base are unchanged by this call, and the failed rebuild is
+    /// recorded in the metrics. Entries committed by earlier `bulk_insert` calls stay committed
+    /// and visible, and the rebuild stays due: the next call to this method or the next
+    /// mutation retries it.
     pub fn finish_bulk_operations_and_rebuild_if_needed(&self) -> Result<FstMutationResult> {
         let mut state = core::write_lock(&self.state);
         let has_data = state.buffer.raw_len() > 0;

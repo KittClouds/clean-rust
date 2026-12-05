@@ -24,7 +24,7 @@ Reads (`contains`, `get`, `len`, `is_empty`, `stream`, `search`) reflect the log
 
 | ID | Guarantee | Evidence |
 |---|---|---|
-| S1 | A mutating call takes full effect or returns an error with no change. | `rollback_tests` (5 tests) |
+| S1 | A mutating call takes full effect or returns an error with no change. For `bulk_insert` and `finish`, the guarantee is per call: a committed `bulk_insert` is not undone by a failed `finish` (mutation-outcome contract, Bulk insert). | `rollback_tests` (7 tests, including `failed_finish_keeps_committed_bulk_keys_and_retries` and `failed_map_finish_keeps_committed_bulk_entries_and_retries`) |
 | S2 | A redundant mutation reports `NoChange`, writes nothing, and triggers no rebuild. | `nc4_*`, `restore...` in `v02_contracts`; differential tests |
 | S3 | `checkpoint()` captures base, buffer, generation and revision under one lock. | `nc1_checkpoint_keeps_a_mutation_across_a_rebuild` |
 | S4 | A buffer restored from serialised form is validated before any field is read. | `restore_rejects_*`, `restore_accepts_*` |
