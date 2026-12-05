@@ -1,0 +1,35 @@
+{
+  "campaign": "fpi-00-acquisition-pilot-0b2bip-v01",
+  "run_id": "FPI-00-0B2BI-PILOT-V01",
+  "authorization_executed": "BOUNDED_ACQUISITION_TRAIN_TUNE_ONLY",
+  "qualification_status": "HOLD",
+  "disposition": "INSUFFICIENT_ACQUISITION_EVIDENCE",
+  "confirmation_materialized": false,
+  "confirm_rules_remaining_sealed": 54,
+  "criteria_evaluation": {
+    "gate00_04_math_abi_parity_pass": true,
+    "seed_20261204": {
+      "passes_acq_screen": false,
+      "passes_p_causal_screen": false,
+      "passes_incremental_over_p0_all": false,
+      "rank5_native_acc": 0.3151,
+      "rank5_a2_withheld_acc": 0.3151,
+      "native_vs_post_zeroP_cll_gain_nat": -0.004343,
+      "p1_vs_p0_all_cll_gain_nat": -0.00512
+    },
+    "seed_20261205": {
+      "passes_acq_screen": false,
+      "passes_p_causal_screen": false,
+      "passes_incremental_over_p0_all": false,
+      "rank5_native_acc": 0.30729,
+      "rank5_a2_withheld_acc": 0.32422,
+      "native_vs_post_zeroP_cll_gain_nat": 0.000737,
+      "p1_vs_p0_all_cll_gain_nat": -4.1e-05
+    }
+  },
+  "cumulative_cpu_seconds_incl_all_failures": 645.717,
+  "cpu_budget_cap_seconds": 2400.0,
+  "remaining_cpu_budget_seconds": 1754.283,
+  "checkpoints_verified_immutable_post_tune": true,
+  "recommendation": "HOLD: Do NOT proceed to DEV_CONFIRM or transplantation. Retain P0/P1 E2-OP negative acquisition finding as baseline evidence and examine multi-factor bottlenecks (optimization horizon/curriculum, bilinear P coordinate expressivity for mod-3 composition, and rank-1 P spectral collapse) before any further training authorization."
+}

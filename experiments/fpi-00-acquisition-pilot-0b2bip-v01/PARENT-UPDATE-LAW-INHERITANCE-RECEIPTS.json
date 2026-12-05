@@ -1,0 +1,147 @@
+{
+  "campaign": "fpi-00-acquisition-pilot-0b2bip-v01",
+  "inherited_constants_verification": {
+    "Z_MIN_RAW": {
+      "expected_0b1_code": 0.25,
+      "actual": 0.25,
+      "exact_match": true
+    },
+    "Z_SKIP_TOL": {
+      "expected_0b1_code": 0.0001,
+      "actual": 0.0001,
+      "exact_match": true
+    },
+    "LAMBDA_P": {
+      "expected_0b1_code": 0.02,
+      "actual": 0.02,
+      "exact_match": true
+    },
+    "ETA_0_DEFAULT": {
+      "expected_0b1_code": 0.35,
+      "actual": 0.35,
+      "exact_match": true
+    },
+    "E_MAX": {
+      "expected_0b1_code": 4.0,
+      "actual": 4.0,
+      "exact_match": true
+    },
+    "P_MAX": {
+      "expected_0b1_code": 4.0,
+      "actual": 4.0,
+      "exact_match": true
+    },
+    "EPS": {
+      "expected_0b1_code": 0.0001,
+      "actual": 0.0001,
+      "exact_match": true
+    }
+  },
+  "eta_0_discrepancy_resolution": "E2OP-ACQUISITION-ABI.md erroneously printed ETA_0_DEFAULT=0.90; actual parent Stage 0B.1 code (fpi_0b1_models.py:104) defines ETA_0_DEFAULT=0.35 and alpha_t=eta_0*sigmoid(w_g(...)) in (0, 0.35], satisfying Lock 01 <=0.50 bound. Preserved exact 0.35 unchanged.",
+  "custody_duplicate_0b2bi_resolution": "The two 0B.2B-I V3 run entries (...051920z:a001 and ...051947z:a001) represent ONE single execution (9.9063 CPU-s) where the first client post succeeded server-side before raising KeyError parsing the key; the 27s-later retry created a second identical run key.",
+  "source_hashes": {
+    "fpi_0b1_models.py": "9e949ac6d86a40b1514ecc597655e8093cdedeaa00467a9b3410b8f177af56d5",
+    "fpi_0b1_full_models.py": "54a662bed75b5102689c035cee77257653eac8154420ae628030a0533b94987a",
+    "ternary_affine_witness.py": "46277668056cb1984fa7f1efbb7c97a2031e0f529b30e0342ae757fc75e2f53d",
+    "e2op_pilot_env.py": "ecd89fad6f4a941ef85d199ecd8a3e6423f385c6331aeae0e27c67834e83f403",
+    "e2op_pilot_models.py": "d075d99fa4383c64c948467f2adea82e6deed38526544d6b78d0fddf14109b28"
+  },
+  "abi_and_memory_address_audit": {
+    "d_in": 32,
+    "d_out": 3,
+    "d_fb": 20,
+    "lossless_81_roundtrip_both_phases": true,
+    "memory_slots": 8,
+    "domain_size": 81,
+    "address_fn": "(27*x0 + 9*x1 + 3*x2 + x3) % 8",
+    "bucket_sizes": {
+      "0": 11,
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10,
+      "6": 10,
+      "7": 10
+    },
+    "min_bucket_occupancy": 10,
+    "max_bucket_occupancy": 11,
+    "theoretical_pair_collision_prob": 0.1142,
+    "uses_gold_or_rule_id": false,
+    "identical_across_support_and_query": true,
+    "identical_across_P0_and_P1": true,
+    "realized_qry_hits_supp_bucket_rate_TRAIN": 0.73032,
+    "realized_qry_hits_supp_bucket_rate_TUNE": 0.74036
+  },
+  "gate04_differentiability_and_parity": {
+    "forward_native_vs_detach_max_diff": 0.0,
+    "gradients_native": {
+      "proj_z": 0.025962,
+      "w_e": 0.006636,
+      "w_g": 0.0005236,
+      "gru_obs": 0.195604,
+      "gru_fb": 0.0026133,
+      "m_write_obs": 0.023845,
+      "m_write_fb": 0.0094221,
+      "out_head": 0.4928323
+    },
+    "gradients_detached": {
+      "proj_z": {
+        "has_grad": true,
+        "norm": 0.013257107659996669
+      },
+      "w_e": {
+        "has_grad": false,
+        "norm": 0.0
+      },
+      "w_g": {
+        "has_grad": false,
+        "norm": 0.0
+      },
+      "out_head": {
+        "has_grad": true,
+        "norm": 0.4913566877451934
+      }
+    },
+    "float64_central_fd_checks": {
+      "w_e.weight[0,0]": {
+        "autograd": -0.0002886458,
+        "finite_diff": -0.0002886458,
+        "rel_err": 1.119e-07
+      },
+      "w_g.weight[0,0]": {
+        "autograd": -0.0001927638,
+        "finite_diff": -0.0001927639,
+        "rel_err": 3.707e-07
+      },
+      "proj_z.weight[0,0]": {
+        "autograd": -0.0004818424,
+        "finite_diff": -0.0004818425,
+        "rel_err": 1.384e-07
+      },
+      "gru_obs.weight_ih[0,0]": {
+        "autograd": -2.50668e-05,
+        "finite_diff": -2.50669e-05,
+        "rel_err": 5.2063e-06
+      },
+      "out_head.weight[0,0]": {
+        "autograd": -0.0022149475,
+        "finite_diff": -0.0022149474,
+        "rel_err": 5e-09
+      }
+    },
+    "runtime_serial_parity_and_reset": {
+      "P0_MatchedFixedP_W64": {
+        "serial_vs_batch_max_prob_diff": 5.960464477539063e-08,
+        "hard_decision_exact": true,
+        "repeat_reset_diff": 0.0
+      },
+      "P1_PlasticCTM_FastP_T4_W64": {
+        "serial_vs_batch_max_prob_diff": 5.960464477539063e-08,
+        "hard_decision_exact": true,
+        "repeat_reset_diff": 0.0
+      }
+    },
+    "query_phase_zero_P_mutation_and_blk1_zero_verified": true
+  }
+}
