@@ -1,0 +1,133 @@
+{
+  "analysis_code": "R1-ATLAS-ANALYSIS-v03.py",
+  "analysis_code_sha256": "29be062046218fbb00d32977062f444ea56b3e32610f0f743c2d2adad91054e9",
+  "analysis_identity": "ff-ub-rescue-50-53-r01-r1-atlas-v03",
+  "authoritative_release": {
+    "identity": "FF-UB-53-20261018-v02",
+    "path": "C:\\phoenix-target-overgraph\\ff-ub-53-20261018-v02",
+    "run_manifest_sha256": "bd2c9779f162efd8ded1b38261a105bc0799d9a9bd29e05817e38c5dfc1c04b7"
+  },
+  "authorized_truth": {
+    "other_oracle_files_permitted": false,
+    "path": "C:\\phoenix-target-overgraph\\ff-ub-53-20261018-v02\\LOCAL-DECISION-LEDGER.jsonl",
+    "permitted_purpose": "Calculate the frozen matched-initial-state R/Q/N correctness estimand retrospectively.",
+    "sha256": "a2ce9f48fa9a2ec4d1c933c5128df80036356b05a97515a1b4c221004228c53e",
+    "sole_truth_field_consumed": "correct"
+  },
+  "binding_checks": [
+    "all input hashes before ledger access",
+    "exactly one initial ledger record per mapped packet and each policy R/Q/N",
+    "exactly one existing prediction request per mapped packet",
+    "native ledger choice equals REQUESTS choice for each policy",
+    "ledger correct agrees with source-defined public target calculation",
+    "candidate order and STOP sentinel semantics match the public packet",
+    "preserve all five population strata"
+  ],
+  "campaign": "ff-ub-rescue-50-53-r01",
+  "classification": "RETROSPECTIVE_DEVELOPMENTAL_ENGINEERING_ANALYSIS",
+  "correctness_semantics": {
+    "analysis_validation": "Recompute target from bound public premise records; check native choice against target and existing REQUESTS choices; consume only ledger field correct.",
+    "definition": "correct = (choice == target); target is the outgoing premise_id for the public Current, or STOP index n if no outgoing premise exists.",
+    "source": "source/score.py sha256 a1cde1e4954328c33e004ecf4b33d39bd6bb7f0132c69461cced78fbd9fe99b0"
+  },
+  "expected_initial_packets": 21120,
+  "expected_packets_by_population": {
+    "FRESH": 16800,
+    "HISTORY": 2880,
+    "UB42-12": 480,
+    "UB42-24": 480,
+    "UB42-36": 480
+  },
+  "expected_policy_rows": 63360,
+  "frozen_estimand_ref": "note_91818cb49109490b@rev1",
+  "incident_disposition": "ACCEPTED_AS_DOCUMENTED_PREPARATION_FAILURE; CLEAN_PRETRUTH_GATE_REMAINS_INVALIDATED",
+  "inference_policy": "Descriptive retrospective counts only; no confidence intervals or independent-qualification claims. Packet counts are clustered within families and surfaces.",
+  "input_paths": {
+    "authoritative_manifest": "C:\\phoenix-target-overgraph\\ff-ub-53-20261018-v02\\RUN-MANIFEST.json",
+    "authorized_truth_ledger": "C:\\phoenix-target-overgraph\\ff-ub-53-20261018-v02\\LOCAL-DECISION-LEDGER.jsonl",
+    "incident_receipt": "C:\\code land\\clean-rust\\experiments\\ff-ub-rescue-50-53-r01\\R1-PRETRUTH-ACCESS-INCIDENT-v01.json",
+    "native_scoring_source": "C:\\phoenix-target-overgraph\\ff-ub-53-20261018-v02\\source\\score.py",
+    "owner_authorization": "C:\\code land\\clean-rust\\experiments\\ff-ub-rescue-50-53-r01\\R1-ATLAS-OWNER-GO-v01.md",
+    "prediction_records": "C:\\phoenix-target-overgraph\\ff-ub-53-20261018-v02\\REQUESTS.jsonl",
+    "prior_attempt_stop": "C:\\code land\\clean-rust\\experiments\\ff-ub-rescue-50-53-r01\\R1-ATLAS-STOP-v01.json",
+    "prior_attempt_stop_v02": "C:\\code land\\clean-rust\\experiments\\ff-ub-rescue-50-53-r01\\R1-ATLAS-STOP-v02.json",
+    "public_fresh": "C:\\phoenix-target-overgraph\\ff-ub-53-20261018-v02\\PUBLIC.jsonl",
+    "public_identity_map": "C:\\code land\\clean-rust\\experiments\\ff-ub-rescue-50-53-r01\\RQN-PUBLIC-INITIAL-IDENTITY-MAP-v02.jsonl",
+    "public_join_report": "C:\\code land\\clean-rust\\experiments\\ff-ub-rescue-50-53-r01\\RQN-PUBLIC-JOIN-VERIFICATION-v02.json",
+    "public_regression": "C:\\phoenix-target-overgraph\\ff-ub-53-20261018-v02\\REGRESSION-PUBLIC.jsonl"
+  },
+  "input_sha256": {
+    "authoritative_manifest": "bd2c9779f162efd8ded1b38261a105bc0799d9a9bd29e05817e38c5dfc1c04b7",
+    "authorized_truth_ledger": "a2ce9f48fa9a2ec4d1c933c5128df80036356b05a97515a1b4c221004228c53e",
+    "incident_receipt": "1d8626c1229d7df70a126e70299a4ba97ad618059a333ea3cc515cfaf43d9dd0",
+    "native_scoring_source": "a1cde1e4954328c33e004ecf4b33d39bd6bb7f0132c69461cced78fbd9fe99b0",
+    "owner_authorization": "353886dc1f2f1408649cd06ee99eb56dd798e24f641715b4e0a0a6ac686aaab7",
+    "prediction_records": "c748de1236036bc148de870daf863c9680bd16c244f5d37d912e6f0a0f18a8ce",
+    "prior_attempt_stop": "4997222c9e2d930b09c8c79edac8553efa66ed173f4853df7f5d2659e54e0231",
+    "prior_attempt_stop_v02": "eead356072d24a7d2a4e181c07cf760506f205da6ab0d887939d45ce75f1a156",
+    "public_fresh": "990e78807f96a569c1c15e0db5a338769241e4bdfde53016d48f2cf07110e396",
+    "public_identity_map": "60cbe0e23ffd744ad34729230c54291eb5dcdcc0d9f0d333d7f70920b4d453a5",
+    "public_join_report": "89a9c9911fdf785b650487e6595c1ccba74c7502e23a4b3234db734bf46c835a",
+    "public_regression": "8ae63e0e2d9fc4ae616927998b5b9af2a893a95039cfcad15b1d2ac95fdae5fe"
+  },
+  "lab": "Frozen Fabrique",
+  "owner_go_record": "R1-ATLAS-OWNER-GO-v01.md",
+  "policy_order": [
+    "R",
+    "Q",
+    "N"
+  ],
+  "primary_unit": "One public-identity-map row keyed by domain, case_id, surface, condition, public Current; only the initial state.",
+  "principal_engineer": "Fabbi",
+  "prohibited": [
+    "opening any additional oracle artifact",
+    "complete-execution rescoring",
+    "fitting or threshold tuning",
+    "model, tokenizer, CUDA, or encoder contact",
+    "protected evaluation, deployment, or canonical promotion",
+    "routing on gold actions, correctness labels, or family identity",
+    "blinded, prospective-terminal, or independent-qualification claims"
+  ],
+  "qualification": "HOLD",
+  "required_outputs": [
+    "all eight R/Q/N joint-correctness patterns",
+    "native policy accuracy",
+    "pairwise action disagreement and both-wrong error overlap",
+    "oracle-union ceiling and headroom over strongest policy",
+    "per-population and per-family error anatomy",
+    "sensitivity excluding the whole FRESH incident family",
+    "prioritized engineering opportunities"
+  ],
+  "schema": "FF_UB_RESCUE_R1_ATLAS_CONTRACT_V03",
+  "sensitivity": {
+    "exclusion": "Drop every initial packet with domain FRESH and family_id UB53F:000; report separately from primary which includes it.",
+    "incident_case_locator": {
+      "case_id": "UB53F:000:STOP",
+      "domain": "FRESH"
+    },
+    "incident_family_id": "UB53F:000"
+  },
+  "supersedes_attempt": {
+    "analysis_identity": "ff-ub-rescue-50-53-r01-r1-atlas-v01",
+    "classification": "PRETRUTH_PUBLIC_SCHEMA_DIAGNOSTIC_FAILURE",
+    "status": "STOP_PRESERVE_AND_REPORT",
+    "stop_path": "C:\\code land\\clean-rust\\experiments\\ff-ub-rescue-50-53-r01\\R1-ATLAS-STOP-v01.json",
+    "stop_sha256": "4997222c9e2d930b09c8c79edac8553efa66ed173f4853df7f5d2659e54e0231"
+  },
+  "supersedes_attempts": [
+    {
+      "analysis_identity": "ff-ub-rescue-50-53-r01-r1-atlas-v01",
+      "classification": "PRETRUTH_PUBLIC_SCHEMA_DIAGNOSTIC_FAILURE",
+      "status": "STOP_PRESERVE_AND_REPORT",
+      "stop_path": "C:\\code land\\clean-rust\\experiments\\ff-ub-rescue-50-53-r01\\R1-ATLAS-STOP-v01.json",
+      "stop_sha256": "4997222c9e2d930b09c8c79edac8553efa66ed173f4853df7f5d2659e54e0231"
+    },
+    {
+      "analysis_identity": "ff-ub-rescue-50-53-r01-r1-atlas-v02",
+      "classification": "PRETRUTH_CONTRACT_FIELD_PATH_FAILURE",
+      "status": "STOP_PRESERVE_AND_REPORT",
+      "stop_path": "C:\\code land\\clean-rust\\experiments\\ff-ub-rescue-50-53-r01\\R1-ATLAS-STOP-v02.json",
+      "stop_sha256": "eead356072d24a7d2a4e181c07cf760506f205da6ab0d887939d45ce75f1a156"
+    }
+  ]
+}
