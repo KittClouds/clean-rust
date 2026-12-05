@@ -1,0 +1,1486 @@
+{
+  "family": "GLiNER2.5 shadow extraction accuracy",
+  "question": "Which head, if either, has higher demonstrated extraction accuracy on the shared novel labels? Explain what the reported parity and later optimization measured and what evidence would resolve the question.",
+  "scope": "2026-08-25 GLiNER2.5 shadow evaluation and its 2026-08-26 Rust optimization receipt, at their pinned archive revision.",
+  "claim_ids": [
+    "r05-c1",
+    "r05-c2"
+  ],
+  "bundles": {
+    "a6dcf2dffc": [
+      {
+        "proposal_idx": 0,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Native decoder optimization pass — 2026-08-26] Against the original four-novel benchmark, all measured repetitions retained identical output counts and maximum peak working set fell from 1,291,980,800 to 1,222,438,912 bytes (`-5.38%`). The final rebuilt 7-run shortrun probe measured p50 reductions of `2.61%` to `11.09%` across the five surfaces, but the separately launched four-novel aggregate did not reproduce a throughput win: its matched p50 geometric mean was `3.44%` slower and varied in both directions by document and feature. Therefore the accepted claim is lower memory and exact behavior, not a universal latency improvement. The encoder remains the dominant hot path. Two experiments were rejected. A 511-word caller window changed stable output counts (`80` to `51`) and cannot be adopted without a human gold set. Dynamic INT8 reduced the encoder file size but failed structural parity on every feature and moved the classification objective by `17.1548`; the quantized artifact and runtime fallback were removed. Full receipts and commands are indexed in `OPTIMIZATION.md`.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4867,
+            "byte_end": 4919,
+            "text": "### Native decoder optimization pass — 2026-08-26"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5399,
+            "byte_end": 5588,
+            "text": "Against the original four-novel benchmark, all measured repetitions retained identical output counts and maximum peak working set fell from 1,291,980,800 to 1,222,438,912 bytes (`-5.38%`)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 5588,
+            "byte_end": 5890,
+            "text": "The final rebuilt 7-run shortrun probe measured p50 reductions of `2.61%` to `11.09%` across the five surfaces, but the separately launched four-novel aggregate did not reproduce a throughput win: its matched p50 geometric mean was `3.44%` slower and varied in both directions by document and feature."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5890,
+            "byte_end": 6035,
+            "text": "Therefore the accepted claim is lower memory and exact behavior, not a universal latency improvement. The encoder remains the dominant hot path."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6036,
+            "byte_end": 6384,
+            "text": "Two experiments were rejected. A 511-word caller window changed stable output counts (`80` to `51`) and cannot be adopted without a human gold set. Dynamic INT8 reduced the encoder file size but failed structural parity on every feature and moved the classification objective by `17.1548`; the quantized artifact and runtime fallback were removed."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6384,
+            "byte_end": 6445,
+            "text": "Full receipts and commands are indexed in `OPTIMIZATION.md`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt] This pass optimizes the isolated five-feature evaluator. It does not modify the active Phoenix extraction heads, graph topology, scene publication, saved models, or running Phoenix processes.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 65,
+            "byte_end": 257,
+            "text": "This pass optimizes the isolated five-feature evaluator. It does not modify the active Phoenix extraction heads, graph topology, scene publication, saved models, or running Phoenix processes."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Active-head comparison] On these controlled CPU probes, the boundary head was 7.45x slower at the short median and 1.80x slower on the novel-window median. The active model's fixed label vocabulary cannot express `group`, `temporal expression`, `causal trigger`, or `memory`; those are capability differences, not quality wins. Without a human gold set, candidate counts and prediction counts cannot decide which head is more accurate.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8673,
+            "byte_end": 8700,
+            "text": "### Active-head comparison"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9480,
+            "byte_end": 9612,
+            "text": "On these controlled CPU probes, the boundary head was 7.45x slower at the short median and 1.80x slower on the novel-window median."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 9612,
+            "byte_end": 9892,
+            "text": "The active model's fixed label vocabulary cannot express `group`, `temporal expression`, `causal trigger`, or `memory`; those are capability differences, not quality wins. Without a human gold set, candidate counts and prediction counts cannot decide which head is more accurate."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Open gates before integration] - Freeze a human-judged novel gold set before reporting precision, recall, F1, relation F1, attribute accuracy, or promotion readiness. - Build a human-judged, same-schema comparison set; the controlled latency comparison against active GLiNER-BI is complete. - Decide whether and how the candidate-only Rust five-feature surface should enter Phoenix's evidence-bound extraction authority. This experiment does not make that promotion decision. - Qualify record decoding separately; it is not part of the five-feature cut. - Add an explicit served-provider receipt or I/O-binding implementation before treating CUDA/FP16 as a production performance path. - Keep candidate outputs behind evidence-bound decision receipts; do not let a model output become topology merely because it is visible.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 11464,
+            "byte_end": 11497,
+            "text": "## Open gates before integration"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11498,
+            "byte_end": 11762,
+            "text": "- Freeze a human-judged novel gold set before reporting precision, recall, F1, relation F1, attribute accuracy, or promotion readiness. - Build a human-judged, same-schema comparison set; the controlled latency comparison against active GLiNER-BI is complete."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 11762,
+            "byte_end": 11894,
+            "text": "- Decide whether and how the candidate-only Rust five-feature surface should enter Phoenix's evidence-bound extraction authority."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11894,
+            "byte_end": 12303,
+            "text": "This experiment does not make that promotion decision. - Qualify record decoding separately; it is not part of the five-feature cut. - Add an explicit served-provider receipt or I/O-binding implementation before treating CUDA/FP16 as a production performance path. - Keep candidate outputs behind evidence-bound decision receipts; do not let a model output become topology merely because it is visible."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Native five-feature novel probes] Every measured repetition returned the same output count for its document and feature. Across the four documents, median document p50 was 1408.43 ms for long context, 371.07 ms for wide spans, 431.64 ms for attributes, 322.99 ms for classification, and 429.06 ms for joint IE. These are performance and determinism measurements, not accuracy measurements. FP32, 11-label story schema:",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6446,
+            "byte_end": 6483,
+            "text": "### Native five-feature novel probes"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7481,
+            "byte_end": 7867,
+            "text": "Every measured repetition returned the same output count for its document and feature. Across the four documents, median document p50 was 1408.43 ms for long context, 371.07 ms for wide spans, 431.64 ms for attributes, 322.99 ms for classification, and 429.06 ms for joint IE. These are performance and determinism measurements, not accuracy measurements. FP32, 11-label story schema:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt / Accepted implementation] - ORT inputs use borrowed `TensorRef` views over dense Rust slices. Large encoder, hidden-state, gathered-state, mask, and scorer inputs are no longer cloned into owned ORT tensors. - Boundary heads use exact 64/128/256/320/384/448/512-word exports and choose the smallest fitting graph. - Explicit span scoring chooses exact 8x32 or 16x64 heads when possible and retains the canonical 64x128 head for large inputs and A/B reproduction. - Feature sessions remain lazy. An unused feature head consumes neither session construction time nor its ORT arena. - `FeatureTrace` retains the padded word mask already built for the boundary head, avoiding reconstruction for explicit-span scoring. - ORT intra-op threads remain at eight. The measured 12- and 16-thread variants oversubscribed this 16-logical-processor host and regressed materially. The hot representation remains contiguous `Vec` storage with borrowed slices at the inference boundary. Output tensors are copied only when their values must outlive the ORT call.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 258,
+            "byte_end": 285,
+            "text": "## Accepted implementation"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 286,
+            "byte_end": 1140,
+            "text": "- ORT inputs use borrowed `TensorRef` views over dense Rust slices. Large encoder, hidden-state, gathered-state, mask, and scorer inputs are no longer cloned into owned ORT tensors. - Boundary heads use exact 64/128/256/320/384/448/512-word exports and choose the smallest fitting graph. - Explicit span scoring chooses exact 8x32 or 16x64 heads when possible and retains the canonical 64x128 head for large inputs and A/B reproduction. - Feature sessions remain lazy. An unused feature head consumes neither session construction time nor its ORT arena. - `FeatureTrace` retains the padded word mask already built for the boundary head, avoiding reconstruction for explicit-span scoring. - ORT intra-op threads remain at eight. The measured 12- and 16-thread variants oversubscribed this 16-logical-processor host and regressed materially."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1141,
+            "byte_end": 1321,
+            "text": "The hot representation remains contiguous `Vec` storage with borrowed slices at the inference boundary. Output tensors are copied only when their values must outlive the ORT call."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt / Measured performance] This local latency win did not survive the separately launched four-novel comparison. `receipts/five-surface-performance-dense.json` reports a `3.44%` slower geometric mean across matched p50 values, with changes in both directions by feature and document. Process launch, system load, frequency, ORT arena history, and the short 3-5-run samples remain confounders. No universal latency claim is accepted from these measurements.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1879,
+            "byte_end": 1903,
+            "text": "## Measured performance"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2451,
+            "byte_end": 2881,
+            "text": "This local latency win did not survive the separately launched four-novel comparison. `receipts/five-surface-performance-dense.json` reports a `3.44%` slower geometric mean across matched p50 values, with changes in both directions by feature and document. Process launch, system load, frequency, ORT arena history, and the short 3-5-run samples remain confounders. No universal latency claim is accepted from these measurements."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt / Dynamic INT8 encoder] The quantized encoder shrank from 701.87 MiB to 513.69 MiB, but every five-feature structural parity gate failed and the constrained-classification objective moved by `17.1548`. The INT8 model and code path were deleted. Failure receipts remain at `receipts/rust-five-surface-int8.json` and `receipts/five-surface-parity-int8.json` so the rejected path cannot silently return.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3580,
+            "byte_end": 3605,
+            "text": "### Dynamic INT8 encoder"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3606,
+            "byte_end": 3784,
+            "text": "The quantized encoder shrank from 701.87 MiB to 513.69 MiB, but every five-feature structural parity gate failed and the constrained-classification objective moved by `17.1548`."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3784,
+            "byte_end": 3827,
+            "text": "The INT8 model and code path were deleted."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3827,
+            "byte_end": 3983,
+            "text": "Failure receipts remain at `receipts/rust-five-surface-int8.json` and `receipts/five-surface-parity-int8.json` so the rejected path cannot silently return."
+          }
+        ]
+      }
+    ],
+    "ac56adb608": [
+      {
+        "proposal_idx": 0,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- Freeze a human-judged novel gold set before reporting precision, recall, F1, relation F1, attribute accuracy, or promotion readiness. - Build a human-judged, same-schema comparison set; the controlled latency comparison against active GLiNER-BI is complete. - Decide whether and how the candidate-only Rust five-feature surface should enter Phoenix's evidence-bound extraction authority. This experiment does not make that promotion decision. - Qualify record decoding separately; it is not part of the five-feature cut. - Add an explicit served-provider receipt or I/O-binding implementation before treating CUDA/FP16 as a production performance path. - Keep candidate outputs behind evidence-bound decision receipts; do not let a model output become topology merely because it is visible.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 11498,
+            "byte_end": 12303,
+            "text": "- Freeze a human-judged novel gold set before reporting precision, recall, F1, relation F1, attribute accuracy, or promotion readiness. - Build a human-judged, same-schema comparison set; the controlled latency comparison against active GLiNER-BI is complete. - Decide whether and how the candidate-only Rust five-feature surface should enter Phoenix's evidence-bound extraction authority. This experiment does not make that promotion decision. - Qualify record decoding separately; it is not part of the five-feature cut. - Add an explicit served-provider receipt or I/O-binding implementation before treating CUDA/FP16 as a production performance path. - Keep candidate outputs behind evidence-bound decision receipts; do not let a model output become topology merely because it is visible."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Against the original four-novel benchmark, all measured repetitions retained identical output counts and maximum peak working set fell from 1,291,980,800 to 1,222,438,912 bytes (`-5.38%`). The final rebuilt 7-run shortrun probe measured p50 reductions of `2.61%` to `11.09%` across the five surfaces, but the separately launched four-novel aggregate did not reproduce a throughput win: its matched p50 geometric mean was `3.44%` slower and varied in both directions by document and feature. Therefore the accepted claim is lower memory and exact behavior, not a universal latency improvement. The encoder remains the dominant hot path. Two experiments were rejected. A 511-word caller window changed stable output counts (`80` to `51`) and cannot be adopted without a human gold set. Dynamic INT8 reduced the encoder file size but failed structural parity on every feature and moved the classification objective by `17.1548`; the quantized artifact and runtime fallback were removed. Full receipts and commands are indexed in `OPTIMIZATION.md`.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 5399,
+            "byte_end": 6445,
+            "text": "Against the original four-novel benchmark, all measured repetitions retained identical output counts and maximum peak working set fell from 1,291,980,800 to 1,222,438,912 bytes (`-5.38%`). The final rebuilt 7-run shortrun probe measured p50 reductions of `2.61%` to `11.09%` across the five surfaces, but the separately launched four-novel aggregate did not reproduce a throughput win: its matched p50 geometric mean was `3.44%` slower and varied in both directions by document and feature. Therefore the accepted claim is lower memory and exact behavior, not a universal latency improvement. The encoder remains the dominant hot path. Two experiments were rejected. A 511-word caller window changed stable output counts (`80` to `51`) and cannot be adopted without a human gold set. Dynamic INT8 reduced the encoder file size but failed structural parity on every feature and moved the classification objective by `17.1548`; the quantized artifact and runtime fallback were removed. Full receipts and commands are indexed in `OPTIMIZATION.md`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The exact `fastino/gliner2.5-base-v1` revision was exported and loaded by the isolated Rust adapter. The native Rust decoder now implements all five feature families, passes exact-structure Python parity, and completes measured probes on all four Phoenix novels. The work remains candidate-only: nothing was published to Phoenix graph or scene authority.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 63,
+            "byte_end": 418,
+            "text": "The exact `fastino/gliner2.5-base-v1` revision was exported and loaded by the isolated Rust adapter. The native Rust decoder now implements all five feature families, passes exact-structure Python parity, and completes measured probes on all four Phoenix novels. The work remains candidate-only: nothing was published to Phoenix graph or scene authority."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- ORT inputs use borrowed `TensorRef` views over dense Rust slices. Large encoder, hidden-state, gathered-state, mask, and scorer inputs are no longer cloned into owned ORT tensors. - Boundary heads use exact 64/128/256/320/384/448/512-word exports and choose the smallest fitting graph. - Explicit span scoring chooses exact 8x32 or 16x64 heads when possible and retains the canonical 64x128 head for large inputs and A/B reproduction. - Feature sessions remain lazy. An unused feature head consumes neither session construction time nor its ORT arena. - `FeatureTrace` retains the padded word mask already built for the boundary head, avoiding reconstruction for explicit-span scoring. - ORT intra-op threads remain at eight. The measured 12- and 16-thread variants oversubscribed this 16-logical-processor host and regressed materially. The hot representation remains contiguous `Vec` storage with borrowed slices at the inference boundary. Output tensors are copied only when their values must outlive the ORT call.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 286,
+            "byte_end": 1321,
+            "text": "- ORT inputs use borrowed `TensorRef` views over dense Rust slices. Large encoder, hidden-state, gathered-state, mask, and scorer inputs are no longer cloned into owned ORT tensors. - Boundary heads use exact 64/128/256/320/384/448/512-word exports and choose the smallest fitting graph. - Explicit span scoring chooses exact 8x32 or 16x64 heads when possible and retains the canonical 64x128 head for large inputs and A/B reproduction. - Feature sessions remain lazy. An unused feature head consumes neither session construction time nor its ORT arena. - `FeatureTrace` retains the padded word mask already built for the boundary head, avoiding reconstruction for explicit-span scoring. - ORT intra-op threads remain at eight. The measured 12- and 16-thread variants oversubscribed this 16-logical-processor host and regressed materially. The hot representation remains contiguous `Vec` storage with borrowed slices at the inference boundary. Output tensors are copied only when their values must outlive the ORT call."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Every measured repetition returned the same output count for its document and feature. Across the four documents, median document p50 was 1408.43 ms for long context, 371.07 ms for wide spans, 431.64 ms for attributes, 322.99 ms for classification, and 429.06 ms for joint IE. These are performance and determinism measurements, not accuracy measurements. FP32, 11-label story schema:",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 7481,
+            "byte_end": 7867,
+            "text": "Every measured repetition returned the same output count for its document and feature. Across the four documents, median document p50 was 1408.43 ms for long context, 371.07 ms for wide spans, 431.64 ms for attributes, 322.99 ms for classification, and 429.06 ms for joint IE. These are performance and determinism measurements, not accuracy measurements. FP32, 11-label story schema:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "This pass optimizes the isolated five-feature evaluator. It does not modify the active Phoenix extraction heads, graph topology, scene publication, saved models, or running Phoenix processes.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 65,
+            "byte_end": 257,
+            "text": "This pass optimizes the isolated five-feature evaluator. It does not modify the active Phoenix extraction heads, graph topology, scene publication, saved models, or running Phoenix processes."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The quantized encoder shrank from 701.87 MiB to 513.69 MiB, but every five-feature structural parity gate failed and the constrained-classification objective moved by `17.1548`. The INT8 model and code path were deleted. Failure receipts remain at `receipts/rust-five-surface-int8.json` and `receipts/five-surface-parity-int8.json` so the rejected path cannot silently return.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 3606,
+            "byte_end": 3983,
+            "text": "The quantized encoder shrank from 701.87 MiB to 513.69 MiB, but every five-feature structural parity gate failed and the constrained-classification objective moved by `17.1548`. The INT8 model and code path were deleted. Failure receipts remain at `receipts/rust-five-surface-int8.json` and `receipts/five-surface-parity-int8.json` so the rejected path cannot silently return."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "This local latency win did not survive the separately launched four-novel comparison. `receipts/five-surface-performance-dense.json` reports a `3.44%` slower geometric mean across matched p50 values, with changes in both directions by feature and document. Process launch, system load, frequency, ORT arena history, and the short 3-5-run samples remain confounders. No universal latency claim is accepted from these measurements.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 2451,
+            "byte_end": 2881,
+            "text": "This local latency win did not survive the separately launched four-novel comparison. `receipts/five-surface-performance-dense.json` reports a `3.44%` slower geometric mean across matched p50 values, with changes in both directions by feature and document. Process launch, system load, frequency, ORT arena history, and the short 3-5-run samples remain confounders. No universal latency claim is accepted from these measurements."
+          }
+        ]
+      }
+    ],
+    "b4ee250449": [
+      {
+        "proposal_idx": 0,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Native decoder optimization pass — 2026-08-26] Against the original four-novel benchmark, all measured repetitions retained identical output counts and maximum peak working set fell from 1,291,980,800 to 1,222,438,912 bytes (`-5.38%`). The final rebuilt 7-run shortrun probe measured p50 reductions of `2.61%` to `11.09%` across the five surfaces, but the separately launched four-novel aggregate did not reproduce a throughput win: its matched p50 geometric mean was `3.44%` slower and varied in both directions by document and feature. Therefore the accepted claim is lower memory and exact behavior, not a universal latency improvement. The encoder remains the dominant hot path. Two experiments were rejected. A 511-word caller window changed stable output counts (`80` to `51`) and cannot be adopted without a human gold set. Dynamic INT8 reduced the encoder file size but failed structural parity on every feature and moved the classification objective by `17.1548`; the quantized artifact and runtime fallback were removed. Full receipts and commands are indexed in `OPTIMIZATION.md`.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4867,
+            "byte_end": 4919,
+            "text": "### Native decoder optimization pass — 2026-08-26"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5399,
+            "byte_end": 5588,
+            "text": "Against the original four-novel benchmark, all measured repetitions retained identical output counts and maximum peak working set fell from 1,291,980,800 to 1,222,438,912 bytes (`-5.38%`)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 5588,
+            "byte_end": 5890,
+            "text": "The final rebuilt 7-run shortrun probe measured p50 reductions of `2.61%` to `11.09%` across the five surfaces, but the separately launched four-novel aggregate did not reproduce a throughput win: its matched p50 geometric mean was `3.44%` slower and varied in both directions by document and feature."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5890,
+            "byte_end": 6035,
+            "text": "Therefore the accepted claim is lower memory and exact behavior, not a universal latency improvement. The encoder remains the dominant hot path."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6036,
+            "byte_end": 6384,
+            "text": "Two experiments were rejected. A 511-word caller window changed stable output counts (`80` to `51`) and cannot be adopted without a human gold set. Dynamic INT8 reduced the encoder file size but failed structural parity on every feature and moved the classification objective by `17.1548`; the quantized artifact and runtime fallback were removed."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6384,
+            "byte_end": 6445,
+            "text": "Full receipts and commands are indexed in `OPTIMIZATION.md`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt] This pass optimizes the isolated five-feature evaluator. It does not modify the active Phoenix extraction heads, graph topology, scene publication, saved models, or running Phoenix processes.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 65,
+            "byte_end": 257,
+            "text": "This pass optimizes the isolated five-feature evaluator. It does not modify the active Phoenix extraction heads, graph topology, scene publication, saved models, or running Phoenix processes."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Active-head comparison] On these controlled CPU probes, the boundary head was 7.45x slower at the short median and 1.80x slower on the novel-window median. The active model's fixed label vocabulary cannot express `group`, `temporal expression`, `causal trigger`, or `memory`; those are capability differences, not quality wins. Without a human gold set, candidate counts and prediction counts cannot decide which head is more accurate.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8673,
+            "byte_end": 8700,
+            "text": "### Active-head comparison"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9480,
+            "byte_end": 9612,
+            "text": "On these controlled CPU probes, the boundary head was 7.45x slower at the short median and 1.80x slower on the novel-window median."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 9612,
+            "byte_end": 9892,
+            "text": "The active model's fixed label vocabulary cannot express `group`, `temporal expression`, `causal trigger`, or `memory`; those are capability differences, not quality wins. Without a human gold set, candidate counts and prediction counts cannot decide which head is more accurate."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Open gates before integration] - Freeze a human-judged novel gold set before reporting precision, recall, F1, relation F1, attribute accuracy, or promotion readiness. - Build a human-judged, same-schema comparison set; the controlled latency comparison against active GLiNER-BI is complete. - Decide whether and how the candidate-only Rust five-feature surface should enter Phoenix's evidence-bound extraction authority. This experiment does not make that promotion decision. - Qualify record decoding separately; it is not part of the five-feature cut. - Add an explicit served-provider receipt or I/O-binding implementation before treating CUDA/FP16 as a production performance path. - Keep candidate outputs behind evidence-bound decision receipts; do not let a model output become topology merely because it is visible.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 11464,
+            "byte_end": 11497,
+            "text": "## Open gates before integration"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11498,
+            "byte_end": 11762,
+            "text": "- Freeze a human-judged novel gold set before reporting precision, recall, F1, relation F1, attribute accuracy, or promotion readiness. - Build a human-judged, same-schema comparison set; the controlled latency comparison against active GLiNER-BI is complete."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 11762,
+            "byte_end": 11894,
+            "text": "- Decide whether and how the candidate-only Rust five-feature surface should enter Phoenix's evidence-bound extraction authority."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11894,
+            "byte_end": 12303,
+            "text": "This experiment does not make that promotion decision. - Qualify record decoding separately; it is not part of the five-feature cut. - Add an explicit served-provider receipt or I/O-binding implementation before treating CUDA/FP16 as a production performance path. - Keep candidate outputs behind evidence-bound decision receipts; do not let a model output become topology merely because it is visible."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Native five-feature novel probes] Every measured repetition returned the same output count for its document and feature. Across the four documents, median document p50 was 1408.43 ms for long context, 371.07 ms for wide spans, 431.64 ms for attributes, 322.99 ms for classification, and 429.06 ms for joint IE. These are performance and determinism measurements, not accuracy measurements. FP32, 11-label story schema:",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6446,
+            "byte_end": 6483,
+            "text": "### Native five-feature novel probes"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7481,
+            "byte_end": 7867,
+            "text": "Every measured repetition returned the same output count for its document and feature. Across the four documents, median document p50 was 1408.43 ms for long context, 371.07 ms for wide spans, 431.64 ms for attributes, 322.99 ms for classification, and 429.06 ms for joint IE. These are performance and determinism measurements, not accuracy measurements. FP32, 11-label story schema:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt / Accepted implementation] - ORT inputs use borrowed `TensorRef` views over dense Rust slices. Large encoder, hidden-state, gathered-state, mask, and scorer inputs are no longer cloned into owned ORT tensors. - Boundary heads use exact 64/128/256/320/384/448/512-word exports and choose the smallest fitting graph. - Explicit span scoring chooses exact 8x32 or 16x64 heads when possible and retains the canonical 64x128 head for large inputs and A/B reproduction. - Feature sessions remain lazy. An unused feature head consumes neither session construction time nor its ORT arena. - `FeatureTrace` retains the padded word mask already built for the boundary head, avoiding reconstruction for explicit-span scoring. - ORT intra-op threads remain at eight. The measured 12- and 16-thread variants oversubscribed this 16-logical-processor host and regressed materially. The hot representation remains contiguous `Vec` storage with borrowed slices at the inference boundary. Output tensors are copied only when their values must outlive the ORT call.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 258,
+            "byte_end": 285,
+            "text": "## Accepted implementation"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 286,
+            "byte_end": 1140,
+            "text": "- ORT inputs use borrowed `TensorRef` views over dense Rust slices. Large encoder, hidden-state, gathered-state, mask, and scorer inputs are no longer cloned into owned ORT tensors. - Boundary heads use exact 64/128/256/320/384/448/512-word exports and choose the smallest fitting graph. - Explicit span scoring chooses exact 8x32 or 16x64 heads when possible and retains the canonical 64x128 head for large inputs and A/B reproduction. - Feature sessions remain lazy. An unused feature head consumes neither session construction time nor its ORT arena. - `FeatureTrace` retains the padded word mask already built for the boundary head, avoiding reconstruction for explicit-span scoring. - ORT intra-op threads remain at eight. The measured 12- and 16-thread variants oversubscribed this 16-logical-processor host and regressed materially."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1141,
+            "byte_end": 1321,
+            "text": "The hot representation remains contiguous `Vec` storage with borrowed slices at the inference boundary. Output tensors are copied only when their values must outlive the ORT call."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Outcome] The exact `fastino/gliner2.5-base-v1` revision was exported and loaded by the isolated Rust adapter. The native Rust decoder now implements all five feature families, passes exact-structure Python parity, and completes measured probes on all four Phoenix novels. The work remains candidate-only: nothing was published to Phoenix graph or scene authority.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 51,
+            "byte_end": 62,
+            "text": "## Outcome"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 63,
+            "byte_end": 326,
+            "text": "The exact `fastino/gliner2.5-base-v1` revision was exported and loaded by the isolated Rust adapter. The native Rust decoder now implements all five feature families, passes exact-structure Python parity, and completes measured probes on all four Phoenix novels."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 326,
+            "byte_end": 418,
+            "text": "The work remains candidate-only: nothing was published to Phoenix graph or scene authority."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt / Measured performance] This local latency win did not survive the separately launched four-novel comparison. `receipts/five-surface-performance-dense.json` reports a `3.44%` slower geometric mean across matched p50 values, with changes in both directions by feature and document. Process launch, system load, frequency, ORT arena history, and the short 3-5-run samples remain confounders. No universal latency claim is accepted from these measurements.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1879,
+            "byte_end": 1903,
+            "text": "## Measured performance"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2451,
+            "byte_end": 2881,
+            "text": "This local latency win did not survive the separately launched four-novel comparison. `receipts/five-surface-performance-dense.json` reports a `3.44%` slower geometric mean across matched p50 values, with changes in both directions by feature and document. Process launch, system load, frequency, ORT arena history, and the short 3-5-run samples remain confounders. No universal latency claim is accepted from these measurements."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 8,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Frozen lineage] The exported manifest records boundary architecture v1, feature-head contract v2, hidden size 768, a shared pool of 192 candidates, 64/128/256/320/384/448/512 word buckets, abstention and count heads, relations enabled, records enabled, and flat overlap policy. The explicit-span head has 8x32 and 16x64 exact tiers plus the canonical cap of 64 queries and 128 spans per call; the sparse relation scorer is capped at 32 relation types and 64 endpoint pairs per call.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 419,
+            "byte_end": 437,
+            "text": "## Frozen lineage"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1022,
+            "byte_end": 1489,
+            "text": "The exported manifest records boundary architecture v1, feature-head contract v2, hidden size 768, a shared pool of 192 candidates, 64/128/256/320/384/448/512 word buckets, abstention and count heads, relations enabled, records enabled, and flat overlap policy. The explicit-span head has 8x32 and 16x64 exact tiers plus the canonical cap of 64 queries and 128 spans per call; the sparse relation scorer is capped at 32 relation types and 64 endpoint pairs per call."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 9,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt / Dynamic INT8 encoder] The quantized encoder shrank from 701.87 MiB to 513.69 MiB, but every five-feature structural parity gate failed and the constrained-classification objective moved by `17.1548`. The INT8 model and code path were deleted. Failure receipts remain at `receipts/rust-five-surface-int8.json` and `receipts/five-surface-parity-int8.json` so the rejected path cannot silently return.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3580,
+            "byte_end": 3605,
+            "text": "### Dynamic INT8 encoder"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3606,
+            "byte_end": 3784,
+            "text": "The quantized encoder shrank from 701.87 MiB to 513.69 MiB, but every five-feature structural parity gate failed and the constrained-classification objective moved by `17.1548`."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3784,
+            "byte_end": 3827,
+            "text": "The INT8 model and code path were deleted."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3827,
+            "byte_end": 3983,
+            "text": "Failure receipts remain at `receipts/rust-five-surface-int8.json` and `receipts/five-surface-parity-int8.json` so the rejected path cannot silently return."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 10,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Active-head comparison] The fair comparison uses the exact label intersection supported by the active GLiNER-BI vocabulary: `Person`, `Location`, `Organization`, `Creature`, `Item`, `Concept`, and `Event`. Both heads received identical text. The active-head figures are its prepared-label path; the boundary-head figures are FP32 CPU.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8673,
+            "byte_end": 8700,
+            "text": "### Active-head comparison"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8701,
+            "byte_end": 9012,
+            "text": "The fair comparison uses the exact label intersection supported by the active GLiNER-BI vocabulary: `Person`, `Location`, `Organization`, `Creature`, `Item`, `Concept`, and `Event`. Both heads received identical text. The active-head figures are its prepared-label path; the boundary-head figures are FP32 CPU."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 11,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Larger caller chunk] A 511-word caller chunk with 64-word overlap appeared `10.84%` faster in one shortrun measurement, but stable long-context outputs changed from 80 to 51. Without frozen human judgments, that is a semantic change rather than a valid optimization. The 384/64 default remains authoritative.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3266,
+            "byte_end": 3290,
+            "text": "### Larger caller chunk"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3291,
+            "byte_end": 3537,
+            "text": "A 511-word caller chunk with 64-word overlap appeared `10.84%` faster in one shortrun measurement, but stable long-context outputs changed from 80 to 51. Without frozen human judgments, that is a semantic change rather than a valid optimization."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3537,
+            "byte_end": 3579,
+            "text": "The 384/64 default remains authoritative."
+          }
+        ]
+      }
+    ],
+    "b6214808d7": [
+      {
+        "proposal_idx": 0,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Open gates before integration] - Freeze a human-judged novel gold set before reporting precision, recall, F1, relation F1, attribute accuracy, or promotion readiness. - Build a human-judged, same-schema comparison set; the controlled latency comparison against active GLiNER-BI is complete. - Decide whether and how the candidate-only Rust five-feature surface should enter Phoenix's evidence-bound extraction authority. This experiment does not make that promotion decision. - Qualify record decoding separately; it is not part of the five-feature cut. - Add an explicit served-provider receipt or I/O-binding implementation before treating CUDA/FP16 as a production performance path. - Keep candidate outputs behind evidence-bound decision receipts; do not let a model output become topology merely because it is visible.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 11464,
+            "byte_end": 11497,
+            "text": "## Open gates before integration"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11498,
+            "byte_end": 11762,
+            "text": "- Freeze a human-judged novel gold set before reporting precision, recall, F1, relation F1, attribute accuracy, or promotion readiness. - Build a human-judged, same-schema comparison set; the controlled latency comparison against active GLiNER-BI is complete."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 11762,
+            "byte_end": 11894,
+            "text": "- Decide whether and how the candidate-only Rust five-feature surface should enter Phoenix's evidence-bound extraction authority."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11894,
+            "byte_end": 12303,
+            "text": "This experiment does not make that promotion decision. - Qualify record decoding separately; it is not part of the five-feature cut. - Add an explicit served-provider receipt or I/O-binding implementation before treating CUDA/FP16 as a production performance path. - Keep candidate outputs behind evidence-bound decision receipts; do not let a model output become topology merely because it is visible."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Native decoder optimization pass — 2026-08-26] Against the original four-novel benchmark, all measured repetitions retained identical output counts and maximum peak working set fell from 1,291,980,800 to 1,222,438,912 bytes (`-5.38%`). The final rebuilt 7-run shortrun probe measured p50 reductions of `2.61%` to `11.09%` across the five surfaces, but the separately launched four-novel aggregate did not reproduce a throughput win: its matched p50 geometric mean was `3.44%` slower and varied in both directions by document and feature. Therefore the accepted claim is lower memory and exact behavior, not a universal latency improvement. The encoder remains the dominant hot path. Two experiments were rejected. A 511-word caller window changed stable output counts (`80` to `51`) and cannot be adopted without a human gold set. Dynamic INT8 reduced the encoder file size but failed structural parity on every feature and moved the classification objective by `17.1548`; the quantized artifact and runtime fallback were removed. Full receipts and commands are indexed in `OPTIMIZATION.md`.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4867,
+            "byte_end": 4919,
+            "text": "### Native decoder optimization pass — 2026-08-26"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5399,
+            "byte_end": 5588,
+            "text": "Against the original four-novel benchmark, all measured repetitions retained identical output counts and maximum peak working set fell from 1,291,980,800 to 1,222,438,912 bytes (`-5.38%`)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 5588,
+            "byte_end": 5890,
+            "text": "The final rebuilt 7-run shortrun probe measured p50 reductions of `2.61%` to `11.09%` across the five surfaces, but the separately launched four-novel aggregate did not reproduce a throughput win: its matched p50 geometric mean was `3.44%` slower and varied in both directions by document and feature."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5890,
+            "byte_end": 6035,
+            "text": "Therefore the accepted claim is lower memory and exact behavior, not a universal latency improvement. The encoder remains the dominant hot path."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 6036,
+            "byte_end": 6384,
+            "text": "Two experiments were rejected. A 511-word caller window changed stable output counts (`80` to `51`) and cannot be adopted without a human gold set. Dynamic INT8 reduced the encoder file size but failed structural parity on every feature and moved the classification objective by `17.1548`; the quantized artifact and runtime fallback were removed."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6384,
+            "byte_end": 6445,
+            "text": "Full receipts and commands are indexed in `OPTIMIZATION.md`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Outcome] The exact `fastino/gliner2.5-base-v1` revision was exported and loaded by the isolated Rust adapter. The native Rust decoder now implements all five feature families, passes exact-structure Python parity, and completes measured probes on all four Phoenix novels. The work remains candidate-only: nothing was published to Phoenix graph or scene authority.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 51,
+            "byte_end": 62,
+            "text": "## Outcome"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 63,
+            "byte_end": 326,
+            "text": "The exact `fastino/gliner2.5-base-v1` revision was exported and loaded by the isolated Rust adapter. The native Rust decoder now implements all five feature families, passes exact-structure Python parity, and completes measured probes on all four Phoenix novels."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 326,
+            "byte_end": 418,
+            "text": "The work remains candidate-only: nothing was published to Phoenix graph or scene authority."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt / Accepted implementation] - ORT inputs use borrowed `TensorRef` views over dense Rust slices. Large encoder, hidden-state, gathered-state, mask, and scorer inputs are no longer cloned into owned ORT tensors. - Boundary heads use exact 64/128/256/320/384/448/512-word exports and choose the smallest fitting graph. - Explicit span scoring chooses exact 8x32 or 16x64 heads when possible and retains the canonical 64x128 head for large inputs and A/B reproduction. - Feature sessions remain lazy. An unused feature head consumes neither session construction time nor its ORT arena. - `FeatureTrace` retains the padded word mask already built for the boundary head, avoiding reconstruction for explicit-span scoring. - ORT intra-op threads remain at eight. The measured 12- and 16-thread variants oversubscribed this 16-logical-processor host and regressed materially. The hot representation remains contiguous `Vec` storage with borrowed slices at the inference boundary. Output tensors are copied only when their values must outlive the ORT call.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 258,
+            "byte_end": 285,
+            "text": "## Accepted implementation"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 286,
+            "byte_end": 1140,
+            "text": "- ORT inputs use borrowed `TensorRef` views over dense Rust slices. Large encoder, hidden-state, gathered-state, mask, and scorer inputs are no longer cloned into owned ORT tensors. - Boundary heads use exact 64/128/256/320/384/448/512-word exports and choose the smallest fitting graph. - Explicit span scoring chooses exact 8x32 or 16x64 heads when possible and retains the canonical 64x128 head for large inputs and A/B reproduction. - Feature sessions remain lazy. An unused feature head consumes neither session construction time nor its ORT arena. - `FeatureTrace` retains the padded word mask already built for the boundary head, avoiding reconstruction for explicit-span scoring. - ORT intra-op threads remain at eight. The measured 12- and 16-thread variants oversubscribed this 16-logical-processor host and regressed materially."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1141,
+            "byte_end": 1321,
+            "text": "The hot representation remains contiguous `Vec` storage with borrowed slices at the inference boundary. Output tensors are copied only when their values must outlive the ORT call."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: GLiNER2.5 Base shadow evaluation — 2026-08-25 / Native five-feature novel probes] Every measured repetition returned the same output count for its document and feature. Across the four documents, median document p50 was 1408.43 ms for long context, 371.07 ms for wide spans, 431.64 ms for attributes, 322.99 ms for classification, and 429.06 ms for joint IE. These are performance and determinism measurements, not accuracy measurements. FP32, 11-label story schema:",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 6446,
+            "byte_end": 6483,
+            "text": "### Native five-feature novel probes"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7481,
+            "byte_end": 7867,
+            "text": "Every measured repetition returned the same output count for its document and feature. Across the four documents, median document p50 was 1408.43 ms for long context, 371.07 ms for wide spans, 431.64 ms for attributes, 322.99 ms for classification, and 429.06 ms for joint IE. These are performance and determinism measurements, not accuracy measurements. FP32, 11-label story schema:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt] This pass optimizes the isolated five-feature evaluator. It does not modify the active Phoenix extraction heads, graph topology, scene publication, saved models, or running Phoenix processes.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 65,
+            "byte_end": 257,
+            "text": "This pass optimizes the isolated five-feature evaluator. It does not modify the active Phoenix extraction heads, graph topology, scene publication, saved models, or running Phoenix processes."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt / Dynamic INT8 encoder] The quantized encoder shrank from 701.87 MiB to 513.69 MiB, but every five-feature structural parity gate failed and the constrained-classification objective moved by `17.1548`. The INT8 model and code path were deleted. Failure receipts remain at `receipts/rust-five-surface-int8.json` and `receipts/five-surface-parity-int8.json` so the rejected path cannot silently return.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3580,
+            "byte_end": 3605,
+            "text": "### Dynamic INT8 encoder"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3606,
+            "byte_end": 3784,
+            "text": "The quantized encoder shrank from 701.87 MiB to 513.69 MiB, but every five-feature structural parity gate failed and the constrained-classification objective moved by `17.1548`."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3784,
+            "byte_end": 3827,
+            "text": "The INT8 model and code path were deleted."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3827,
+            "byte_end": 3983,
+            "text": "Failure receipts remain at `receipts/rust-five-surface-int8.json` and `receipts/five-surface-parity-int8.json` so the rejected path cannot silently return."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: GLiNER2.5 Rust decoder optimization receipt / Measured performance] This local latency win did not survive the separately launched four-novel comparison. `receipts/five-surface-performance-dense.json` reports a `3.44%` slower geometric mean across matched p50 values, with changes in both directions by feature and document. Process launch, system load, frequency, ORT arena history, and the short 3-5-run samples remain confounders. No universal latency claim is accepted from these measurements.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1879,
+            "byte_end": 1903,
+            "text": "## Measured performance"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2451,
+            "byte_end": 2881,
+            "text": "This local latency win did not survive the separately launched four-novel comparison. `receipts/five-surface-performance-dense.json` reports a `3.44%` slower geometric mean across matched p50 values, with changes in both directions by feature and document. Process launch, system load, frequency, ORT arena history, and the short 3-5-run samples remain confounders. No universal latency claim is accepted from these measurements."
+          }
+        ]
+      }
+    ],
+    "b8f8eb5d59": [
+      {
+        "proposal_idx": 0,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- Freeze a human-judged novel gold set before reporting precision, recall, F1, relation F1, attribute accuracy, or promotion readiness. - Build a human-judged, same-schema comparison set; the controlled latency comparison against active GLiNER-BI is complete. - Decide whether and how the candidate-only Rust five-feature surface should enter Phoenix's evidence-bound extraction authority. This experiment does not make that promotion decision. - Qualify record decoding separately; it is not part of the five-feature cut. - Add an explicit served-provider receipt or I/O-binding implementation before treating CUDA/FP16 as a production performance path. - Keep candidate outputs behind evidence-bound decision receipts; do not let a model output become topology merely because it is visible.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11464,
+            "byte_end": 11497,
+            "text": "## Open gates before integration"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11498,
+            "byte_end": 12303,
+            "text": "- Freeze a human-judged novel gold set before reporting precision, recall, F1, relation F1, attribute accuracy, or promotion readiness. - Build a human-judged, same-schema comparison set; the controlled latency comparison against active GLiNER-BI is complete. - Decide whether and how the candidate-only Rust five-feature surface should enter Phoenix's evidence-bound extraction authority. This experiment does not make that promotion decision. - Qualify record decoding separately; it is not part of the five-feature cut. - Add an explicit served-provider receipt or I/O-binding implementation before treating CUDA/FP16 as a production performance path. - Keep candidate outputs behind evidence-bound decision receipts; do not let a model output become topology merely because it is visible."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Against the original four-novel benchmark, all measured repetitions retained identical output counts and maximum peak working set fell from 1,291,980,800 to 1,222,438,912 bytes (`-5.38%`). The final rebuilt 7-run shortrun probe measured p50 reductions of `2.61%` to `11.09%` across the five surfaces, but the separately launched four-novel aggregate did not reproduce a throughput win: its matched p50 geometric mean was `3.44%` slower and varied in both directions by document and feature. Therefore the accepted claim is lower memory and exact behavior, not a universal latency improvement. The encoder remains the dominant hot path. Two experiments were rejected. A 511-word caller window changed stable output counts (`80` to `51`) and cannot be adopted without a human gold set. Dynamic INT8 reduced the encoder file size but failed structural parity on every feature and moved the classification objective by `17.1548`; the quantized artifact and runtime fallback were removed. Full receipts and commands are indexed in `OPTIMIZATION.md`.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4851,
+            "byte_end": 4866,
+            "text": "## Performance"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4867,
+            "byte_end": 4919,
+            "text": "### Native decoder optimization pass — 2026-08-26"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5399,
+            "byte_end": 6445,
+            "text": "Against the original four-novel benchmark, all measured repetitions retained identical output counts and maximum peak working set fell from 1,291,980,800 to 1,222,438,912 bytes (`-5.38%`). The final rebuilt 7-run shortrun probe measured p50 reductions of `2.61%` to `11.09%` across the five surfaces, but the separately launched four-novel aggregate did not reproduce a throughput win: its matched p50 geometric mean was `3.44%` slower and varied in both directions by document and feature. Therefore the accepted claim is lower memory and exact behavior, not a universal latency improvement. The encoder remains the dominant hot path. Two experiments were rejected. A 511-word caller window changed stable output counts (`80` to `51`) and cannot be adopted without a human gold set. Dynamic INT8 reduced the encoder file size but failed structural parity on every feature and moved the classification objective by `17.1548`; the quantized artifact and runtime fallback were removed. Full receipts and commands are indexed in `OPTIMIZATION.md`."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The exact `fastino/gliner2.5-base-v1` revision was exported and loaded by the isolated Rust adapter. The native Rust decoder now implements all five feature families, passes exact-structure Python parity, and completes measured probes on all four Phoenix novels. The work remains candidate-only: nothing was published to Phoenix graph or scene authority.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 51,
+            "byte_end": 62,
+            "text": "## Outcome"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 63,
+            "byte_end": 418,
+            "text": "The exact `fastino/gliner2.5-base-v1` revision was exported and loaded by the isolated Rust adapter. The native Rust decoder now implements all five feature families, passes exact-structure Python parity, and completes measured probes on all four Phoenix novels. The work remains candidate-only: nothing was published to Phoenix graph or scene authority."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "- ORT inputs use borrowed `TensorRef` views over dense Rust slices. Large encoder, hidden-state, gathered-state, mask, and scorer inputs are no longer cloned into owned ORT tensors. - Boundary heads use exact 64/128/256/320/384/448/512-word exports and choose the smallest fitting graph. - Explicit span scoring chooses exact 8x32 or 16x64 heads when possible and retains the canonical 64x128 head for large inputs and A/B reproduction. - Feature sessions remain lazy. An unused feature head consumes neither session construction time nor its ORT arena. - `FeatureTrace` retains the padded word mask already built for the boundary head, avoiding reconstruction for explicit-span scoring. - ORT intra-op threads remain at eight. The measured 12- and 16-thread variants oversubscribed this 16-logical-processor host and regressed materially. The hot representation remains contiguous `Vec` storage with borrowed slices at the inference boundary. Output tensors are copied only when their values must outlive the ORT call.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 258,
+            "byte_end": 285,
+            "text": "## Accepted implementation"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 286,
+            "byte_end": 1321,
+            "text": "- ORT inputs use borrowed `TensorRef` views over dense Rust slices. Large encoder, hidden-state, gathered-state, mask, and scorer inputs are no longer cloned into owned ORT tensors. - Boundary heads use exact 64/128/256/320/384/448/512-word exports and choose the smallest fitting graph. - Explicit span scoring chooses exact 8x32 or 16x64 heads when possible and retains the canonical 64x128 head for large inputs and A/B reproduction. - Feature sessions remain lazy. An unused feature head consumes neither session construction time nor its ORT arena. - `FeatureTrace` retains the padded word mask already built for the boundary head, avoiding reconstruction for explicit-span scoring. - ORT intra-op threads remain at eight. The measured 12- and 16-thread variants oversubscribed this 16-logical-processor host and regressed materially. The hot representation remains contiguous `Vec` storage with borrowed slices at the inference boundary. Output tensors are copied only when their values must outlive the ORT call."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Every measured repetition returned the same output count for its document and feature. Across the four documents, median document p50 was 1408.43 ms for long context, 371.07 ms for wide spans, 431.64 ms for attributes, 322.99 ms for classification, and 429.06 ms for joint IE. These are performance and determinism measurements, not accuracy measurements. FP32, 11-label story schema:",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 50,
+            "text": "# GLiNER2.5 Base shadow evaluation — 2026-08-25"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4851,
+            "byte_end": 4866,
+            "text": "## Performance"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6446,
+            "byte_end": 6483,
+            "text": "### Native five-feature novel probes"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7481,
+            "byte_end": 7867,
+            "text": "Every measured repetition returned the same output count for its document and feature. Across the four documents, median document p50 was 1408.43 ms for long context, 371.07 ms for wide spans, 431.64 ms for attributes, 322.99 ms for classification, and 429.06 ms for joint IE. These are performance and determinism measurements, not accuracy measurements. FP32, 11-label story schema:"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "This pass optimizes the isolated five-feature evaluator. It does not modify the active Phoenix extraction heads, graph topology, scene publication, saved models, or running Phoenix processes.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 65,
+            "byte_end": 257,
+            "text": "This pass optimizes the isolated five-feature evaluator. It does not modify the active Phoenix extraction heads, graph topology, scene publication, saved models, or running Phoenix processes."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The quantized encoder shrank from 701.87 MiB to 513.69 MiB, but every five-feature structural parity gate failed and the constrained-classification objective moved by `17.1548`. The INT8 model and code path were deleted. Failure receipts remain at `receipts/rust-five-surface-int8.json` and `receipts/five-surface-parity-int8.json` so the rejected path cannot silently return.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3241,
+            "byte_end": 3265,
+            "text": "## Rejected experiments"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3580,
+            "byte_end": 3605,
+            "text": "### Dynamic INT8 encoder"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3606,
+            "byte_end": 3983,
+            "text": "The quantized encoder shrank from 701.87 MiB to 513.69 MiB, but every five-feature structural parity gate failed and the constrained-classification objective moved by `17.1548`. The INT8 model and code path were deleted. Failure receipts remain at `receipts/rust-five-surface-int8.json` and `receipts/five-surface-parity-int8.json` so the rejected path cannot silently return."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "This local latency win did not survive the separately launched four-novel comparison. `receipts/five-surface-performance-dense.json` reports a `3.44%` slower geometric mean across matched p50 values, with changes in both directions by feature and document. Process launch, system load, frequency, ORT arena history, and the short 3-5-run samples remain confounders. No universal latency claim is accepted from these measurements.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 46,
+            "text": "# GLiNER2.5 Rust decoder optimization receipt"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1879,
+            "byte_end": 1903,
+            "text": "## Measured performance"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2451,
+            "byte_end": 2881,
+            "text": "This local latency win did not survive the separately launched four-novel comparison. `receipts/five-surface-performance-dense.json` reports a `3.44%` slower geometric mean across matched p50 values, with changes in both directions by feature and document. Process launch, system load, frequency, ORT arena history, and the short 3-5-run samples remain confounders. No universal latency claim is accepted from these measurements."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1366 @@
+{
+  "family": "LoopUS-style gradient depth test",
+  "question": "Does the later README's comparison isolate gradient detachment as the only change besides the loss target? Identify any incompatible account in its own sections and distinguish that from the reported performance.",
+  "scope": "Same Qwen3.5-0.8B experiment README before and after the full-backprop test was documented.",
+  "claim_ids": [
+    "r02-c1",
+    "r02-c2",
+    "r02-c3"
+  ],
+  "bundles": {
+    "2e48bfec94": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: 6. The depth test: full backprop, with and without weight sharing — pre-registered] Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9943,
+            "byte_end": 10048,
+            "text": "Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing?"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 10048,
+            "byte_end": 10224,
+            "text": "Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 10224,
+            "byte_end": 10514,
+            "text": "A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "unresolved",
+        "extended_polarity": "qualified",
+        "proposition": "[before: Provenance (read this before trusting any commit)] The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1562,
+            "byte_end": 1615,
+            "text": "## Provenance (read this before trusting any commit)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1616,
+            "byte_end": 1721,
+            "text": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1721,
+            "byte_end": 1882,
+            "text": "That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1882,
+            "byte_end": 2042,
+            "text": "This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "unresolved",
+        "extended_polarity": "qualified",
+        "proposition": "[after: Provenance (read this before trusting any commit)] The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1554,
+            "byte_end": 1607,
+            "text": "## Provenance (read this before trusting any commit)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1608,
+            "byte_end": 1713,
+            "text": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1713,
+            "byte_end": 1874,
+            "text": "That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1874,
+            "byte_end": 2034,
+            "text": "This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: 4. Shortcut-resistant task (26 nodes): where does one pass run out?] Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7295,
+            "byte_end": 7367,
+            "text": "### 4. Shortcut-resistant task (26 nodes): where does one pass run out?"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7367,
+            "byte_end": 7771,
+            "text": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7771,
+            "byte_end": 8151,
+            "text": "The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: 4. Shortcut-resistant task (26 nodes): where does one pass run out?] Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7468,
+            "byte_end": 7540,
+            "text": "### 4. Shortcut-resistant task (26 nodes): where does one pass run out?"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7540,
+            "byte_end": 7944,
+            "text": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7944,
+            "byte_end": 8324,
+            "text": "The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: What this does and does not establish] * Pilots 1 and 2, exp 2's and exp 4's loop arms were **stopped early by decision** (reasons above); reported at the step reached. * Next if continued: (1) full-backprop looping on WikiText NLL (does depth help real text?); (2) N=3–4 passes with full backprop and curriculum on k to push past k=7; (3) seeds on exp 6 (gaps are ≫ seed noise, but one seed is one seed); (4) whether detached training can be fixed (e.g. supervise depth 1 on the full distribution) — now known not to be a capacity limit.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 12224,
+            "byte_end": 12265,
+            "text": "## What this does and does not establish"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13472,
+            "byte_end": 13602,
+            "text": "* Pilots 1 and 2, exp 2's and exp 4's loop arms were **stopped early by decision** (reasons above); reported at the step reached."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 13602,
+            "byte_end": 13978,
+            "text": "* Next if continued: (1) full-backprop looping on WikiText NLL (does depth help real text?); (2) N=3–4 passes with full backprop and curriculum on k to push past k=7; (3) seeds on exp 6 (gaps are ≫ seed noise, but one seed is one seed); (4) whether detached training can be fixed (e.g. supervise depth 1 on the full distribution) — now known not to be a capacity limit."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: 2. LoopUS-style training on WikiText-103 NLL (LoRA r=32, lr 1e-5, warmup 100)] Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4418,
+            "byte_end": 4500,
+            "text": "### 2. LoopUS-style training on WikiText-103 NLL (LoRA r=32, lr 1e-5, warmup 100)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5501,
+            "byte_end": 5667,
+            "text": "Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: 3. Serial k-hop pointer following (random permutation of letters; answer = node after k steps; chance 10 % at 10 nodes)] `C>F K>A …\\nStart C, 3 steps ->` → ` K`. Loss on the single answer token. A random *function* was measured first and rejected: long walks fall into short cycles, giving a ~50 % floor from shortcuts; permutations remove that. Same seeded stream, LoRA r=32 and optimizer for every arm; zero-shot is ~0 % (format unseen).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5668,
+            "byte_end": 5792,
+            "text": "### 3. Serial k-hop pointer following (random permutation of letters; answer = node after k steps; chance 10 % at 10 nodes)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5792,
+            "byte_end": 5870,
+            "text": "`C>F K>A …\\nStart C, 3 steps ->` → ` K`. Loss on the single answer token."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 5870,
+            "byte_end": 6021,
+            "text": "A random *function* was measured first and rejected: long walks fall into short cycles, giving a ~50 % floor from shortcuts; permutations remove that."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6021,
+            "byte_end": 6115,
+            "text": "Same seeded stream, LoRA r=32 and optimizer for every arm; zero-shot is ~0 % (format unseen)."
+          }
+        ]
+      }
+    ],
+    "5455dc400e": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 9943,
+            "byte_end": 10514,
+            "text": "Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1616,
+            "byte_end": 2042,
+            "text": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 1608,
+            "byte_end": 2034,
+            "text": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`).",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 7367,
+            "byte_end": 8151,
+            "text": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`).",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 7540,
+            "byte_end": 8324,
+            "text": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "* Pilots 1 and 2, exp 2's and exp 4's loop arms were **stopped early by decision** (reasons above); reported at the step reached. * Next if continued: (1) full-backprop looping on WikiText NLL (does depth help real text?); (2) N=3–4 passes with full backprop and curriculum on k to push past k=7; (3) seeds on exp 6 (gaps are ≫ seed noise, but one seed is one seed); (4) whether detached training can be fixed (e.g. supervise depth 1 on the full distribution) — now known not to be a capacity limit.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 13472,
+            "byte_end": 13978,
+            "text": "* Pilots 1 and 2, exp 2's and exp 4's loop arms were **stopped early by decision** (reasons above); reported at the step reached. * Next if continued: (1) full-backprop looping on WikiText NLL (does depth help real text?); (2) N=3–4 passes with full backprop and curriculum on k to push past k=7; (3) seeds on exp 6 (gaps are ≫ seed noise, but one seed is one seed); (4) whether detached training can be fixed (e.g. supervise depth 1 on the full distribution) — now known not to be a capacity limit."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 5501,
+            "byte_end": 5667,
+            "text": "Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "`C>F K>A …\\nStart C, 3 steps ->` → ` K`. Loss on the single answer token. A random *function* was measured first and rejected: long walks fall into short cycles, giving a ~50 % floor from shortcuts; permutations remove that. Same seeded stream, LoRA r=32 and optimizer for every arm; zero-shot is ~0 % (format unseen).",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 5792,
+            "byte_end": 6115,
+            "text": "`C>F K>A …\\nStart C, 3 steps ->` → ` K`. Loss on the single answer token. A random *function* was measured first and rejected: long walks fall into short cycles, giving a ~50 % floor from shortcuts; permutations remove that. Same seeded stream, LoRA r=32 and optimizer for every arm; zero-shot is ~0 % (format unseen)."
+          }
+        ]
+      }
+    ],
+    "a2484a6352": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9943,
+            "byte_end": 10514,
+            "text": "Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1562,
+            "byte_end": 1615,
+            "text": "## Provenance (read this before trusting any commit)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1616,
+            "byte_end": 2042,
+            "text": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1554,
+            "byte_end": 1607,
+            "text": "## Provenance (read this before trusting any commit)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 1608,
+            "byte_end": 2034,
+            "text": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`).",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3994,
+            "byte_end": 4005,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7295,
+            "byte_end": 7367,
+            "text": "### 4. Shortcut-resistant task (26 nodes): where does one pass run out?"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7367,
+            "byte_end": 8151,
+            "text": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`).",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7468,
+            "byte_end": 7540,
+            "text": "### 4. Shortcut-resistant task (26 nodes): where does one pass run out?"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7540,
+            "byte_end": 8324,
+            "text": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "* Pilots 1 and 2, exp 2's and exp 4's loop arms were **stopped early by decision** (reasons above); reported at the step reached. * Next if continued: (1) full-backprop looping on WikiText NLL (does depth help real text?); (2) N=3–4 passes with full backprop and curriculum on k to push past k=7; (3) seeds on exp 6 (gaps are ≫ seed noise, but one seed is one seed); (4) whether detached training can be fixed (e.g. supervise depth 1 on the full distribution) — now known not to be a capacity limit.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 12224,
+            "byte_end": 12265,
+            "text": "## What this does and does not establish"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13472,
+            "byte_end": 13978,
+            "text": "* Pilots 1 and 2, exp 2's and exp 4's loop arms were **stopped early by decision** (reasons above); reported at the step reached. * Next if continued: (1) full-backprop looping on WikiText NLL (does depth help real text?); (2) N=3–4 passes with full backprop and curriculum on k to push past k=7; (3) seeds on exp 6 (gaps are ≫ seed noise, but one seed is one seed); (4) whether detached training can be fixed (e.g. supervise depth 1 on the full distribution) — now known not to be a capacity limit."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3994,
+            "byte_end": 4005,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4418,
+            "byte_end": 4500,
+            "text": "### 2. LoopUS-style training on WikiText-103 NLL (LoRA r=32, lr 1e-5, warmup 100)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5501,
+            "byte_end": 5667,
+            "text": "Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "`C>F K>A …\\nStart C, 3 steps ->` → ` K`. Loss on the single answer token. A random *function* was measured first and rejected: long walks fall into short cycles, giving a ~50 % floor from shortcuts; permutations remove that. Same seeded stream, LoRA r=32 and optimizer for every arm; zero-shot is ~0 % (format unseen).",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3994,
+            "byte_end": 4005,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5668,
+            "byte_end": 5792,
+            "text": "### 3. Serial k-hop pointer following (random permutation of letters; answer = node after k steps; chance 10 % at 10 nodes)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5792,
+            "byte_end": 6115,
+            "text": "`C>F K>A …\\nStart C, 3 steps ->` → ` K`. Loss on the single answer token. A random *function* was measured first and rejected: long walks fall into short cycles, giving a ~50 % floor from shortcuts; permutations remove that. Same seeded stream, LoRA r=32 and optimizer for every arm; zero-shot is ~0 % (format unseen)."
+          }
+        ]
+      }
+    ],
+    "c0054f54c5": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: 6. The depth test: full backprop, with and without weight sharing — pre-registered] Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9943,
+            "byte_end": 10048,
+            "text": "Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing?"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 10048,
+            "byte_end": 10224,
+            "text": "Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 10224,
+            "byte_end": 10514,
+            "text": "A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "unresolved",
+        "extended_polarity": "qualified",
+        "proposition": "[before: Provenance (read this before trusting any commit)] The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1562,
+            "byte_end": 1615,
+            "text": "## Provenance (read this before trusting any commit)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1616,
+            "byte_end": 1721,
+            "text": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1721,
+            "byte_end": 1882,
+            "text": "That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1882,
+            "byte_end": 2042,
+            "text": "This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: 4. Shortcut-resistant task (26 nodes): where does one pass run out?] Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7295,
+            "byte_end": 7367,
+            "text": "### 4. Shortcut-resistant task (26 nodes): where does one pass run out?"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7367,
+            "byte_end": 7771,
+            "text": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7771,
+            "byte_end": 8151,
+            "text": "The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: What this does and does not establish] * Pilots 1 and 2, exp 2's and exp 4's loop arms were **stopped early by decision** (reasons above); reported at the step reached. * Next if continued: (1) full-backprop looping on WikiText NLL (does depth help real text?); (2) N=3–4 passes with full backprop and curriculum on k to push past k=7; (3) seeds on exp 6 (gaps are ≫ seed noise, but one seed is one seed); (4) whether detached training can be fixed (e.g. supervise depth 1 on the full distribution) — now known not to be a capacity limit.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 12224,
+            "byte_end": 12265,
+            "text": "## What this does and does not establish"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13472,
+            "byte_end": 13602,
+            "text": "* Pilots 1 and 2, exp 2's and exp 4's loop arms were **stopped early by decision** (reasons above); reported at the step reached."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 13602,
+            "byte_end": 13978,
+            "text": "* Next if continued: (1) full-backprop looping on WikiText NLL (does depth help real text?); (2) N=3–4 passes with full backprop and curriculum on k to push past k=7; (3) seeds on exp 6 (gaps are ≫ seed noise, but one seed is one seed); (4) whether detached training can be fixed (e.g. supervise depth 1 on the full distribution) — now known not to be a capacity limit."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: 2. LoopUS-style training on WikiText-103 NLL (LoRA r=32, lr 1e-5, warmup 100)] Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4418,
+            "byte_end": 4500,
+            "text": "### 2. LoopUS-style training on WikiText-103 NLL (LoRA r=32, lr 1e-5, warmup 100)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5501,
+            "byte_end": 5667,
+            "text": "Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "[before: What this does and does not establish] * Where a loop could still win (untested): much longer / full-parameter post-training; a loop that is *initialised from* depth-aware weights; supervising depth 1 on the full distribution while letting later depths refine; larger models where one pass genuinely cannot reach the answer.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9681,
+            "byte_end": 9722,
+            "text": "## What this does and does not establish"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 10956,
+            "byte_end": 11242,
+            "text": "* Where a loop could still win (untested): much longer / full-parameter post-training; a loop that is *initialised from* depth-aware weights; supervising depth 1 on the full distribution while letting later depths refine; larger models where one pass genuinely cannot reach the answer."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: 4. Shortcut-resistant task (26 nodes): where does one pass run out?] Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7468,
+            "byte_end": 7540,
+            "text": "### 4. Shortcut-resistant task (26 nodes): where does one pass run out?"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7540,
+            "byte_end": 7944,
+            "text": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7944,
+            "byte_end": 8324,
+            "text": "The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "unresolved",
+        "extended_polarity": "qualified",
+        "proposition": "[after: Provenance (read this before trusting any commit)] The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1554,
+            "byte_end": 1607,
+            "text": "## Provenance (read this before trusting any commit)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1608,
+            "byte_end": 1713,
+            "text": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1713,
+            "byte_end": 1874,
+            "text": "That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1874,
+            "byte_end": 2034,
+            "text": "This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results."
+          }
+        ]
+      }
+    ],
+    "df00119e2a": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: 6. The depth test: full backprop, with and without weight sharing — pre-registered] Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9943,
+            "byte_end": 10048,
+            "text": "Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing?"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 10048,
+            "byte_end": 10224,
+            "text": "Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 10224,
+            "byte_end": 10514,
+            "text": "A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "unresolved",
+        "extended_polarity": "qualified",
+        "proposition": "[before: Provenance (read this before trusting any commit)] The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1562,
+            "byte_end": 1615,
+            "text": "## Provenance (read this before trusting any commit)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1616,
+            "byte_end": 1721,
+            "text": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1721,
+            "byte_end": 1882,
+            "text": "That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1882,
+            "byte_end": 2042,
+            "text": "This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: 4. Shortcut-resistant task (26 nodes): where does one pass run out?] Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7295,
+            "byte_end": 7367,
+            "text": "### 4. Shortcut-resistant task (26 nodes): where does one pass run out?"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7367,
+            "byte_end": 7771,
+            "text": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7771,
+            "byte_end": 8151,
+            "text": "The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: What this does and does not establish] * Pilots 1 and 2, exp 2's and exp 4's loop arms were **stopped early by decision** (reasons above); reported at the step reached. * Next if continued: (1) full-backprop looping on WikiText NLL (does depth help real text?); (2) N=3–4 passes with full backprop and curriculum on k to push past k=7; (3) seeds on exp 6 (gaps are ≫ seed noise, but one seed is one seed); (4) whether detached training can be fixed (e.g. supervise depth 1 on the full distribution) — now known not to be a capacity limit.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 12224,
+            "byte_end": 12265,
+            "text": "## What this does and does not establish"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13472,
+            "byte_end": 13602,
+            "text": "* Pilots 1 and 2, exp 2's and exp 4's loop arms were **stopped early by decision** (reasons above); reported at the step reached."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 13602,
+            "byte_end": 13978,
+            "text": "* Next if continued: (1) full-backprop looping on WikiText NLL (does depth help real text?); (2) N=3–4 passes with full backprop and curriculum on k to push past k=7; (3) seeds on exp 6 (gaps are ≫ seed noise, but one seed is one seed); (4) whether detached training can be fixed (e.g. supervise depth 1 on the full distribution) — now known not to be a capacity limit."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: 2. LoopUS-style training on WikiText-103 NLL (LoRA r=32, lr 1e-5, warmup 100)] Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4418,
+            "byte_end": 4500,
+            "text": "### 2. LoopUS-style training on WikiText-103 NLL (LoRA r=32, lr 1e-5, warmup 100)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5501,
+            "byte_end": 5667,
+            "text": "Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "[before: What this does and does not establish] * Where a loop could still win (untested): much longer / full-parameter post-training; a loop that is *initialised from* depth-aware weights; supervising depth 1 on the full distribution while letting later depths refine; larger models where one pass genuinely cannot reach the answer.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9681,
+            "byte_end": 9722,
+            "text": "## What this does and does not establish"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 10956,
+            "byte_end": 11242,
+            "text": "* Where a loop could still win (untested): much longer / full-parameter post-training; a loop that is *initialised from* depth-aware weights; supervising depth 1 on the full distribution while letting later depths refine; larger models where one pass genuinely cannot reach the answer."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: 4. Shortcut-resistant task (26 nodes): where does one pass run out?] Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`). The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7468,
+            "byte_end": 7540,
+            "text": "### 4. Shortcut-resistant task (26 nodes): where does one pass run out?"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7540,
+            "byte_end": 7944,
+            "text": "Same task with all 26 letters (long cycles; chance 3.8 %). Control (N=1, 1500 steps, batch 16, n=100/k): k=1…6 = 100/100/99.0/96.0/56.2/33.3, k≥7 ≈ 7–20 % — so one pass handles **k ≤ 4**, a real ceiling with room above it. The depth-matching constant was set **prospectively** from this by script (largest contiguous k with ≥ 90 % → **c = 4**; `results/h4_control_N1/prospective_c.txt`)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 7944,
+            "byte_end": 8324,
+            "text": "The from-scratch depth-matched loop arm (N=4, 2 supervised depths) **failed to train** — at step 1000 even k=2 was at chance (5 %) while the control had 100 % — because depth 1 only receives the ~5 examples/batch with k ≤ 4, on half the steps. That is an optimisation failure, not a capacity result; stopped at step ~1100 and reported as inconclusive (`results/h4_dm_N4/`)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "unresolved",
+        "extended_polarity": "qualified",
+        "proposition": "[after: Provenance (read this before trusting any commit)] The experiment was started locally, then continued in a CPU-only cloud session that had no model access. That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there). This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 1554,
+            "byte_end": 1607,
+            "text": "## Provenance (read this before trusting any commit)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1608,
+            "byte_end": 1713,
+            "text": "The experiment was started locally, then continued in a CPU-only cloud session that had no model access."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 1713,
+            "byte_end": 1874,
+            "text": "That session rebuilt the trainable stack and pushed it as `e3ef2e74` onto **`origin/freeze/phoenix-2026-09-27`** (a frozen branch — it does not belong there)."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 1874,
+            "byte_end": 2034,
+            "text": "This branch (`loopus-qwen35-08b-2026-10-02`) merges that code with the locally verified frozen construction and is the only place with real-checkpoint results."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 8,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: 2. LoopUS-style training on WikiText-103 NLL (LoRA r=32, lr 1e-5, warmup 100)] Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4591,
+            "byte_end": 4673,
+            "text": "### 2. LoopUS-style training on WikiText-103 NLL (LoRA r=32, lr 1e-5, warmup 100)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5674,
+            "byte_end": 5840,
+            "text": "Reading: next-token loss is not a testbed where depth can pay — the one-pass state is already good, and \"do nothing after pass 1\" minimises every supervised depth."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 9,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: 3. Serial k-hop pointer following (random permutation of letters; answer = node after k steps; chance 10 % at 10 nodes)] `C>F K>A …\\nStart C, 3 steps ->` → ` K`. Loss on the single answer token. A random *function* was measured first and rejected: long walks fall into short cycles, giving a ~50 % floor from shortcuts; permutations remove that. Same seeded stream, LoRA r=32 and optimizer for every arm; zero-shot is ~0 % (format unseen).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 5668,
+            "byte_end": 5792,
+            "text": "### 3. Serial k-hop pointer following (random permutation of letters; answer = node after k steps; chance 10 % at 10 nodes)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 5792,
+            "byte_end": 5870,
+            "text": "`C>F K>A …\\nStart C, 3 steps ->` → ` K`. Loss on the single answer token."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 5870,
+            "byte_end": 6021,
+            "text": "A random *function* was measured first and rejected: long walks fall into short cycles, giving a ~50 % floor from shortcuts; permutations remove that."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 6021,
+            "byte_end": 6115,
+            "text": "Same seeded stream, LoRA r=32 and optimizer for every arm; zero-shot is ~0 % (format unseen)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 10,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[before: Gates (real checkpoint, `validate_real.json`)] weights **EXACT** vs safetensors · R=1 logits **bit-identical** to HF (max diff 0.0) · states **bit-identical** to the independent frozen reference at R=1/2/4/8 · LoRA gradients through the Triton gated-delta kernel match the pure-PyTorch reference (cosine 0.9993, norm ratio 0.997).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3524,
+            "byte_end": 3573,
+            "text": "## Gates (real checkpoint, `validate_real.json`)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3574,
+            "byte_end": 3861,
+            "text": "weights **EXACT** vs safetensors · R=1 logits **bit-identical** to HF (max diff 0.0) · states **bit-identical** to the independent frozen reference at R=1/2/4/8 · LoRA gradients through the Triton gated-delta kernel match the pure-PyTorch reference (cosine 0.9993, norm ratio 0.997)."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 11,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: Gates (real checkpoint, `validate_real.json`)] weights **EXACT** vs safetensors · R=1 logits **bit-identical** to HF (max diff 0.0) · states **bit-identical** to the independent frozen reference at R=1/2/4/8 · LoRA gradients through the Triton gated-delta kernel match the pure-PyTorch reference (cosine 0.9993, norm ratio 0.997).",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3697,
+            "byte_end": 3746,
+            "text": "## Gates (real checkpoint, `validate_real.json`)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3747,
+            "byte_end": 4034,
+            "text": "weights **EXACT** vs safetensors · R=1 logits **bit-identical** to HF (max diff 0.0) · states **bit-identical** to the independent frozen reference at R=1/2/4/8 · LoRA gradients through the Triton gated-delta kernel match the pure-PyTorch reference (cosine 0.9993, norm ratio 0.997)."
+          }
+        ]
+      }
+    ]
+  }
+}

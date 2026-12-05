@@ -1,0 +1,274 @@
+{
+  "q01": {
+    "claims": [
+      {
+        "id": "q01-c1",
+        "proposition": "The earlier README stopped at Phase 3 complete (18/18 gates PASS), while the later revision reports Phase 4A-4D PASS and Phase 4E live cutover, with an open O(events) daemon memory finding (~1-1.7 KB/event, 1.7 GB at 1M events).",
+        "attribution": "kammi-ledger-rs README Phase 3 (7f40e131) and Phase 4 (cc7bf2d6)",
+        "polarity": "affirmed_as_reported",
+        "temporal": "Phase 3 complete vs post-4E cutover 2026-09-29",
+        "adverse": true
+      },
+      {
+        "id": "q01-c2",
+        "proposition": "Within revision cc7bf2d6, the Phase 4 section reports stress, live shadow, cutover, and rollback rehearsals as passed, whereas the Next section still schedules Phase 4 stress/soak, shadow-follow, cutover, and rehearsed export-v1 rollback as upcoming.",
+        "attribution": "kammi-ledger-rs README cc7bf2d6 Phase 4 vs Next",
+        "polarity": "conflicted",
+        "temporal": "Same revision cc7bf2d6 (2026-09-29)",
+        "adverse": true
+      },
+      {
+        "id": "q01-c3",
+        "proposition": "Because Python fixes memory vectors at 384 dimensions (1,536 bytes), a 768-d Phoenix runner rolls back to Python for custody only, while a 384-d embedder rolls back the memory journal too.",
+        "attribution": "kammi-ledger-rs README Rollback boundary",
+        "polarity": "qualified",
+        "temporal": "Current v1/v2 rollback contract",
+        "adverse": true
+      }
+    ]
+  },
+  "q02": {
+    "claims": [
+      {
+        "id": "q02-c1",
+        "proposition": "C-G0 passed its preregistered gate (+11.9/+14.5 pooled TEST gain), but T0 alone prunes 76% of non-edges at zero loss, held-renderer gain drops to +7.1/+9.3 (S9 +4.3/+5.2), and T1's DEV threshold loses 6.65% of edges on TEST (17% on S9).",
+        "attribution": "ff-s15-STATUS.md C-G0 residual edge-pruning census",
+        "polarity": "qualified",
+        "temporal": "2026-09-29 C-G0",
+        "adverse": true
+      },
+      {
+        "id": "q02-c2",
+        "proposition": "Revision ac2c640e contains an internal conflict on C-G1: the C-G0 section says C-G1 (contract) and later steps are not started, whereas the C-G1 section reports that C-G1 ran on 2026-09-29 and stopped with no transform advancing.",
+        "attribution": "ff-s15-STATUS.md ac2c640e C-G0 vs C-G1",
+        "polarity": "conflicted",
+        "temporal": "Same revision ac2c640e (2026-09-29/30)",
+        "adverse": true
+      },
+      {
+        "id": "q02-c3",
+        "proposition": "Scale sensitivity to a 1.2B or 2.6B backbone is unresolved and intentionally untested; it has not been run and is not planned.",
+        "attribution": "ff-s15-STATUS.md What the branch established",
+        "polarity": "unresolved",
+        "temporal": "2026-09-30 status",
+        "adverse": true
+      }
+    ]
+  },
+  "q03": {
+    "claims": [
+      {
+        "id": "q03-c1",
+        "proposition": "GOAL_2bit.md defines a win as HM > x1.01 with no cell regressing (plus bitwise parity, cargo test green, and <=3% nq/N sweep regression) and stops at 20 consecutive non-wins.",
+        "attribution": "turbovec benchmarks/hillclimb/GOAL_2bit.md",
+        "polarity": "affirmed",
+        "temporal": "Pre-climb goal specification",
+        "adverse": false
+      },
+      {
+        "id": "q03-c2",
+        "proposition": "LOG_2bit.md contains competing verdicts on the same capstone data (8-cell HM x1.0475, worst cell nq100_mt_x86 x0.9991): 'Capstone after H41' rules VERDICT: NOT A WIN and says the verdict stands, whereas 'Instrument correction' changes whm_2bit.py from worst >= 1.0 to CELL_FLOOR = 0.99 and declares VERDICT: WIN (Win 5 stands).",
+        "attribution": "turbovec LOG_2bit.md Capstone after H41 vs Instrument correction",
+        "polarity": "conflicted",
+        "temporal": "H41 capstone and post-hoc instrument correction",
+        "adverse": true
+      }
+    ]
+  },
+  "q04": {
+    "claims": [
+      {
+        "id": "q04-c1",
+        "proposition": "No Phoenix-native research task passes the launch gate; Canonical Episode Assignment is preferred but unsafe to open because live research-authority surfaces are unpopulated and episode continuity is candidate-only.",
+        "attribution": "Phoenix Native Decision Surface Audit v1 Verdict",
+        "polarity": "qualified",
+        "temporal": "2026-07-14 audit baseline",
+        "adverse": true
+      },
+      {
+        "id": "q04-c2",
+        "proposition": "The graph kernel defines active proposal statuses (generated, reviewed support, reviewed contradiction, deferred, rejected) and outcome states (uncommitted, active, superseded, retracted, reverted), treats uncommitted as censored rather than negative, and supplies no native labels today because the audited live store has zero receipts and zero commits.",
+        "attribution": "Phoenix Native Decision Surface Audit v1 Graph proposals and outcomes",
+        "polarity": "affirmed",
+        "temporal": "Current kernel specification at audit time",
+        "adverse": false
+      },
+      {
+        "id": "q04-c3",
+        "proposition": "The later follow-up adds the first end-to-end Canonical Episode Assignment producer for future task capture only; the frozen dataset gate still depends on a nonzero live census and certified chronological/leakage coverage.",
+        "attribution": "Phoenix Native Decision Surface Audit v1 Implementation follow-up (5f16b875)",
+        "polarity": "qualified",
+        "temporal": "2026-07-15 follow-up revision",
+        "adverse": true
+      }
+    ]
+  },
+  "q05": {
+    "claims": [
+      {
+        "id": "q05-c1",
+        "proposition": "In the 2026-08-04 baseline, Phase 5 was not verified with zero training-eligible pairs (all nine judgments were constitutional holdouts) and Phase 11 left the tree model disabled until all eligibility gates passed.",
+        "attribution": "QPS_V3_PROMOTION_LOOP.md 2026-08-04 Current verified boundary (92772044)",
+        "polarity": "affirmed_as_reported",
+        "temporal": "2026-08-04 baseline",
+        "adverse": true
+      },
+      {
+        "id": "q05-c2",
+        "proposition": "The 2026-08-08 revision revokes every artifact depending on curate-benchmark because it only checked structure without comparing document meaning, removes that command, and requires explicit apply-reviews decisions.",
+        "attribution": "QPS_V3_PROMOTION_LOOP.md Revoked review provenance (0263e388)",
+        "polarity": "withdrawn",
+        "temporal": "2026-08-08 revocation",
+        "adverse": true
+      },
+      {
+        "id": "q05-c3",
+        "proposition": "Phase 11 verifies a policy decision (phase_11_verified: true, tree_eligible: false, tree_model_enabled: false); the audit rejects corrupt, incompatible, or unverified Phase 5 receipts, while a valid failing Phase 8 receipt produces deferred_linear_unqualified with V2 remaining active.",
+        "attribution": "QPS_V3_PROMOTION_LOOP.md Tree eligibility decision (0263e388)",
+        "polarity": "affirmed",
+        "temporal": "Current Phase 11 policy",
+        "adverse": false
+      }
+    ]
+  },
+  "q06": {
+    "claims": [
+      {
+        "id": "q06-c1",
+        "proposition": "Northstar partitions five pages (Desk, Macro, Fund, Systems, Ledger) by authoritative snapshot and keeps six operational arming gates separate from downstream strategy/risk/policy permission so green health never reads as automatic trade permission.",
+        "attribution": "PAGE_BLUEPRINTS_V2 Navigation and Desk Right inspector",
+        "polarity": "affirmed",
+        "temporal": "V2 page blueprint",
+        "adverse": true
+      },
+      {
+        "id": "q06-c2",
+        "proposition": "Massive is a reference-index authority (never venue bid/ask authority): historical I:NDX aggregates are entitled while snapshots are not, and current individual terms are display-only so no production manifest, receipt retention, canonical replay, strategy use, or derived-bar activation is claimed.",
+        "attribution": "REAL_DATA_FRONTEND_AND_LEDGER_PLAN Massive external-contract findings",
+        "polarity": "qualified",
+        "temporal": "2026-08-10 Massive audit",
+        "adverse": true
+      },
+      {
+        "id": "q06-c3",
+        "proposition": "Presentation truth UI rules prohibit showing zero for unknown, keeping a stale value green, or replacing a failed real source with fixture data, and require marking preserved stale values with age and treating Not configured / Awaiting first receipt as finished states.",
+        "attribution": "REAL_DATA_FRONTEND_AND_LEDGER_PLAN Presentation truth contract UI rules",
+        "polarity": "affirmed",
+        "temporal": "Production UI contract",
+        "adverse": true
+      }
+    ]
+  },
+  "q07": {
+    "claims": [
+      {
+        "id": "q07-c1",
+        "proposition": "turbovec supports durable incremental saves via sync(path) persisting only changes since the last sync with one fsync per call, crash-safe at every byte.",
+        "attribution": "turbovec README.md",
+        "polarity": "affirmed",
+        "temporal": "Current v7 sync format",
+        "adverse": false
+      },
+      {
+        "id": "q07-c2",
+        "proposition": "Any mutation invalidates a TurboQuantIndex search mask even if len(idx) is unchanged: a swap_remove(i) plus add(...) pair restores length while placing a different vector in slot i, silently selecting the wrong vectors with no error.",
+        "attribution": "turbovec docs/api.md Filtering / mask invalidation",
+        "polarity": "qualified",
+        "temporal": "Current API semantics",
+        "adverse": true
+      },
+      {
+        "id": "q07-c3",
+        "proposition": "Header and value-level validation does not checksum payload integrity: across all 32,912 single-bit flips of a 4114-byte .tv file, only 1,460 (4%) were rejected while 31,452 (96%) loaded silently as a different index, including 0 of 24,576 code bits rejected.",
+        "attribution": "turbovec docs/api.md Versioning and limits",
+        "polarity": "qualified",
+        "temporal": "Current v6/v7 format limits",
+        "adverse": true
+      }
+    ]
+  },
+  "q08": {
+    "claims": [
+      {
+        "id": "q08-c1",
+        "proposition": "BANK-v2 constitution v0.5 pinned semantics without authorizing src/ code and required a versioned amendment before any code change altering §1-§9.",
+        "attribution": "BANK-V2-FREEZE.v0.5.md §0.5",
+        "polarity": "affirmed",
+        "temporal": "v0.5 pre-code constitution (2026-09-30)",
+        "adverse": true
+      },
+      {
+        "id": "q08-c2",
+        "proposition": "Under v0.7, code is authorized since v0.6 sealed (after closing O11) and records six builder-forced clarifications G1-G6 with no decision-taxonomy change and 18 gates, while altering §1-§9 semantics without a prior versioned amendment remains a defect.",
+        "attribution": "BANK-V2-FREEZE.md v0.7 Scope and §0.5",
+        "polarity": "qualified",
+        "temporal": "v0.7 constitution (2026-09-30)",
+        "adverse": true
+      },
+      {
+        "id": "q08-c3",
+        "proposition": "BANK-v2 supersedes BANK-v1 only as the active bank-generation program; it does not amend, repair, supersede evidence from, or reopen BANK-v1, which remains a valid historical instrument.",
+        "attribution": "BANK-V2-FREEZE.md §0.2 Lineage",
+        "polarity": "qualified",
+        "temporal": "Standing lineage rule",
+        "adverse": true
+      }
+    ]
+  },
+  "q09": {
+    "claims": [
+      {
+        "id": "q09-c1",
+        "proposition": "The v0.1 base draft grounded REACH-03 in both FLY-REACH-02 RUN1 and RUN2/v0.1b under the shared disposition SIGN_COUNTERFACTUAL_SUPPORTED_STABLE_MASK_NOT_EXPLANATORY.",
+        "attribution": "MATH-CONTRACT.md (v0.1 base draft)",
+        "polarity": "affirmed_as_reported",
+        "temporal": "v0.1 draft",
+        "adverse": false
+      },
+      {
+        "id": "q09-c2",
+        "proposition": "MATH-CONTRACT-v0.3-AUTHORITATIVE.md is sealed pre-code / no execution (authorizing no runner, classifier, or measured run), makes later v0.2/v0.3 clauses controlling over earlier sentences, and designates math-objects-v0.3.json as the controlling companion.",
+        "attribution": "MATH-CONTRACT-v0.3-AUTHORITATIVE.md header",
+        "polarity": "qualified",
+        "temporal": "v0.3 authoritative seal",
+        "adverse": true
+      },
+      {
+        "id": "q09-c3",
+        "proposition": "Under v0.3 §0, corrected v0.1b RUN2 is the only authoritative REACH-02 empirical anchor; RUN1 is non-promotable due to its zero-reference support defect and its endpoint numbers must not appear in REACH-03 anchors, tables, summaries, or interpretation text.",
+        "attribution": "MATH-CONTRACT-v0.3-AUTHORITATIVE.md §0 Evidence boundary",
+        "polarity": "withdrawn",
+        "temporal": "v0.2/v0.3 controlling amendment",
+        "adverse": true
+      }
+    ]
+  },
+  "q10": {
+    "claims": [
+      {
+        "id": "q10-c1",
+        "proposition": "Revision ebd1bdf4 adds singular-repository ownership of Northstar's operating runtime, MT5 authority surface, strategy-experiment runtime, and sealed research artifacts, while preserving the standalone GPUI operating surface where neither executable can transmit orders.",
+        "attribution": "northstar-singular-authority README.md (93b2fddd -> ebd1bdf4)",
+        "polarity": "affirmed",
+        "temporal": "2026-08-12 to 2026-08-15",
+        "adverse": false
+      },
+      {
+        "id": "q10-c2",
+        "proposition": "The MT5-to-Northstar parity bridge is isolated in research/auction-parity to verify the sealed RG2 corpus and MQL5 golden fixtures, and is deliberately not wired into the live office runtime yet.",
+        "attribution": "northstar-singular-authority README.md (ebd1bdf4)",
+        "polarity": "qualified",
+        "temporal": "2026-08-15 revision",
+        "adverse": true
+      },
+      {
+        "id": "q10-c3",
+        "proposition": "Live arming fails closed unless market data is fresh, TradeLocker is synced, NautilusTrader has reconciled, the clock is synced, unknown orders are absent, and cached contracts match TradeLocker; passing grants eligibility only (strategy/risk/execution retain vetoes) and arming does not persist across restarts.",
+        "attribution": "northstar-singular-authority README.md Safety contract",
+        "polarity": "qualified",
+        "temporal": "Standing safety contract",
+        "adverse": true
+      }
+    ]
+  }
+}
