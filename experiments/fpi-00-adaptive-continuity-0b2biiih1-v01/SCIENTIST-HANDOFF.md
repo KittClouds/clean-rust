@@ -1,0 +1,40 @@
+# Scientist Handoff · FPI-00 Stage 0B.2B-III-H1 (`The Memory of a Function`)
+
+**Run ID:** `FPI-00-0B2BIII-H1-CONTINUATION-V01` | **Authorization:** `BOUNDED_POST_TRANSPLANT_ADAPTIVE_CONTINUITY_ONLY`  
+**Qualification:** `HOLD` | **New Neural Fits:** `0` | **`DEV_CONFIRM` Sealed:** `54 / 54` | **Billed CPU:** `273.8906 s / 600.0 s` (`compliant: true`) | **Gate 20 Verifier:** `PASS` (`10 / 10` defects detected)
+
+---
+
+## Direct Answers to All Section 30 Scientific Questions (Evidence Class Explicitly Labeled)
+
+1. **Did the native mechanism learn from additional resolving evidence? (`CAUSAL INTERVENTION — YES`)**
+   - Uninterrupted `H00` / `H05` improves newly resolved accuracy from `~0.33` (`H0`) to **`0.6314 / 0.6529` (`20261204` `Pop_K / Pop_G`)** and **`0.5573 / 0.5471` (`20261205`)** under Resolving (`rank 4 -> 5`), vs `0.340–0.369` under Redundant (`rank 4` unchanged).
+2. **Did isolated `P` preserve the ability to continue learning? (`CAUSAL INTERVENTION — YES, ON SAME CHECKPOINT`)**
+   - Clean isolated `H01` matches/edges `H00` at **`0.6406 / 0.6441`** (`20261204`) and **`0.5642 / 0.5632`** (`20261205`), beating `H06` frozen by **`+22.65 to +31.54 pp`** (`+0.271 to +0.429` nats) and `H04` empty by **`+21.99 to +29.05 pp`**, clearing **Gate 12 `ADVANCE`** unanimously.
+3. **Did removing the reader-nullspace change subsequent adaptive behavior? (`CAUSAL INTERVENTION — NO LOSS IN ACCURACY, REAL LOSS IN CALIBRATION & DYNAMICS`)**
+   - Removing `N_A` (`H02_Visible_Only`) yields statistically indistinguishable **discrete accuracy** (`H01 - H02` = `0.0000` [`04 K`], `-0.0164` [`04 G`], `-0.0093` [`05 K`], `+0.0212` [`05 G`]), yet degrades **proper-loss calibration** consistently (`H01 - H02 unr_cll = -0.0275 nats` [`-0.0415,-0.0154`] on `04 K`, **`-0.0316 nats`** [`-0.0524,-0.0122`] on `04 G`, `-0.0190 nats` [`-0.0325,-0.0074`] on `05 K`) and slightly worsens determined-subset preservation, driven by immediate step-0 closed-loop divergence (`z_src_diff = 0.436–0.459`, `e_post_diff = 0.618–0.819`).
+4. **Which previously invisible dimensions became observable? (`MATHEMATICAL PROOF + SVD ANATOMY`)**
+   - Across `H=0..4` on single `TRAIN` histories, numerical observability rank (`tol=1e-8`) grows cleanly **`10 -> 20 -> 30 -> 40 -> 50`** (`40` newly visible nullspace dims at `H4`), capturing **`85.44%` (`04`) / `83.92%` (`05`)** of prefix squared Frobenius energy. Over `16` stacked `TRAIN` histories, `O_H4` spans all **`256 / 256` dims** (`tol=1e-8`) — though with **`eff_rank = 10.69 / 10.63`** (`25.59 / 29.11` for `O_stacked N_A`), concentrating influence in ~25–29 modes.
+5. **Which directions remained invisible under the declared finite `TRAIN` transition family? (`MATHEMATICAL CLOSURE`)**
+   - Exact Gate 04 row-space closure over `64` `TRAIN` transitions converges in 1 step to **`rowspace_dim = 256`, `common_nullity = 0`** at both `1e-10` and `1e-6` tolerances (`min_kept_sv = 0.000334 / 0.000203`). *(Does NOT guarantee uniform closed-loop observability.)*
+6. **Did retained nullspace outperform randomized norm-matched state? (`CAUSAL INTERVENTION — YES ON PROPER LOSS`)**
+   - Same host: `H01` beats `H03` on resolving `CLL` (`-0.0298 nats` [`04 K`], **`-0.0492 nats` [`04 G`]**, `-0.0183 nats` [`05 K`]). **Cross-seed:** `X02` (`G10` Hybrid) beats `X03` (`Reader + Rnd Null`) across **ALL 4 panels** by **`-0.1081 to -0.1122` nats `CLL` (95% CIs strictly `< 0`)** and up to `+6.25 pp` accuracy (`04->05 K`), confirming structured gauge nullspace is distinctly less destructive than random noise of equal norm.
+7. **Did `G09` preserve adaptive functionality across independently trained hosts? (`CAUSAL INTERVENTION — NO, COMPLETE COLLAPSE`)**
+   - **No (`Decision A Cross-Host` REFUTED, `Decision D` Interference):** `X01` plunges to **`0.2132–0.2544` resolving acc** (`1.365–1.426 CLL`), significantly **WORSE** than `X01_Frozen` (`0.323–0.353`) and `X00_Empty` (`0.322–0.362`), while `X06_Recip_Clean_P` reaches `0.563–0.644`. By contrast, `X04` (`G05` Gauge) reaches `0.4265–0.4559` acc (`~1.00–1.04 CLL`), revealing a **double dissociation** between H0 reader compatibility (`G09 >> G05`) and dynamic trajectory compatibility (`G05 >> G09` on suffix learning).
+8. **Did `G10` provide additional cross-host benefit? (`CAUSAL INTERVENTION — RELATIVE TO X01/X03 YES, ABSOLUTELY INSUFFICIENT FOR P4`)**
+   - Yes relative to `X01` (`-0.1248 to -0.1304` nats `CLL` across all 4 panels, CIs strictly `< 0`, `+6.6 pp` `acc` on `04->05 K`) and `X03` (`-0.1081 to -0.1122` nats), **yet `X02` remains at `0.2382–0.2917` acc**, strictly below `Frozen` (`0.323–0.353`) and `Empty` (`0.322–0.362`). Fails `Class P4`.
+9. **Did subsequent learning preserve previously determined functionality? (`CAUSAL MEASUREMENT`)**
+   - Same host (`H01`): `det_acc` stays `0.6609/0.6485` (`04`) and `0.5793/0.5529` (`05`), with minor `det_cll` drift `+0.0168 to +0.0228` nats (`<= 0.05`). Cross-seed (`X01`/`X02`): `det_cll` worsens by `+0.0342 to +0.0636` nats while `unr` collapses.
+10. **Did redundant evidence produce useful learning, interference, or drift? (`CAUSAL CONTROL`)**
+    - Produces **zero learning above chance** (`0.328–0.379` same-host, `0.282–0.379` cross-seed vs `0.333` Bayes expectation) and mild `det_cll` decay/exposure drift (`+0.0046 to +0.0228` nats same-host; `+0.0169 to +0.0719` cross-seed).
+11. **How much was explained by fixed-transition math, and where did state-dependent runtime break it? (`ANATOMICAL + NUMERICAL`)**
+    - Under fixed `(z, e, alpha)` without clipping, `P_{t+1} = P_t R_t + B_t` holds to `3.6e-15` (`I16 kron R^T` row-major). Yet actual runtime trajectories immediately break fixed-transition linearity at step `t=0`: state-dependent `infer_step` produces **`z_src_diff = 0.36–0.48`**, **`e_post_diff = 0.56–0.82`**, **`closed_loop_reader_disp = 1.65–2.00` (`3–4x` forced linear `0.40–0.59`)**, plus `24–102` matrix clip hits across cross-seed continuations.
+12. **Which representation provided strongest adaptive sufficiency? (`EXPERIMENTAL COMPARISON`)**
+    - **Same-checkpoint:** `H01` Clean Own `P` (`0.6406 / 0.6441` and `0.5642 / 0.5632`). **Cross-seed:** No neural arm passes native `X06`; `X04_G05` preserves best cross-seed adaptation (`0.427–0.456`), while `Exact GF(3)` (`30 B`) solves `1.0000`.
+13. **What did preserving that functionality cost? (`RESOURCE CENSUS`)**
+    - `273.8906 CPU-s` total (`54.4s` initial + `219.5s` full execution + Gate 20 verifier); persistent neural machinery = `193,088 B` core (`+ 10,280 B` donor reader + `2,048 B` gauge maps for cross-seed) vs `30 B` / `0.281 s` for exact `GF(3)`.
+14. **Which hypotheses failed?**
+    - Cross-seed H0 execution equivalence implies `Class P4` adaptive portability (`REFUTED`: `X01`/`X02` fail severely). Static linearized observability implies closed-loop predictability (`REFUTED` at step `t=0`). Randomized norm-matched nullspace mimics structured nullspace (`REFUTED`: `H01/X02` beat `H03/X03` on CLL).
+15. **Strongest defensible scientific conclusion:**
+    > In frozen PlasticCTM (`K_M11_u300`), **execution sufficiency does NOT guarantee cross-host adaptive continuity (`Class P4` fails under `G09` & `G10`)**: even though reader compilation (`G09`) preserves 100% of immediate `H0` behavior on the same output manifold, moving `P` off the recipient's dynamical `u_p = P z` closed-loop manifold corrupts subsequent plastic updates (`acc` drops below empty and frozen). Conversely, on the **same checkpoint (`Class P1`)**, isolated `P` alone supports full adaptive learning (`+22–32 pp`), and retaining structured gauge nullspace (`G10`) reliably cushions cross-host proper-loss damage (`-0.11 to -0.13 nats`) relative to both minimum-norm compilation and random norm-matched nullspace.
+16. **Next expedition (`DESIGN_ONLY`):** [`PROPOSED-NEXT-EXPEDITION.md`](file:///c:/code%20land/clean-rust/experiments/fpi-00-adaptive-continuity-0b2biiih1-v01/PROPOSED-NEXT-EXPEDITION.md) (joint core-coupled dynamical + reader-compatible alignment, or same-host `III-C` minimal adaptive compression).
