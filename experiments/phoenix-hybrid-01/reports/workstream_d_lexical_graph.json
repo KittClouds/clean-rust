@@ -1,0 +1,367 @@
+{
+  "index_records": [
+    {
+      "engine_id": "phoenix_qps_revc_adapter",
+      "build_ms": 502.0426,
+      "chunks_indexed": 507,
+      "vocab_terms": 5367,
+      "estimated_bytes": 1293162,
+      "k_lock_setting": 8,
+      "notes": "source_docs=507 chunked_docs=0 guard_index_bytes=365485"
+    },
+    {
+      "engine_id": "revc_unlocked_k0",
+      "build_ms": 14.474499999999999,
+      "chunks_indexed": 507,
+      "vocab_terms": 5367,
+      "estimated_bytes": 1293162,
+      "k_lock_setting": 0,
+      "notes": "Unconstrained experimental RevC (k_lock=0) allowing high-precision alternates into top-8."
+    },
+    {
+      "engine_id": "qps_v2_01_experiment",
+      "build_ms": 15.9447,
+      "chunks_indexed": 507,
+      "vocab_terms": 5367,
+      "estimated_bytes": 1446266,
+      "k_lock_setting": null,
+      "notes": "Standalone phoenix-qps-experiment V2.01 crate benchmarked on same 507 spans."
+    }
+  ],
+  "wild01_graph_stats": {
+    "passage_count": 507,
+    "edge_source_count": 314,
+    "total_directed_edges": 2308,
+    "code_clusters": 0,
+    "entity_clusters": 336,
+    "build_us": 5893.9
+  },
+  "wild02_graph_stats": {
+    "node_count": 507,
+    "all_edges_evaluated": 1428,
+    "accepted_edges": 308,
+    "rejected_edges": 1120,
+    "rejected_reasons": {
+      "domain_mismatch": 1106,
+      "unratified_or_draft": 164
+    },
+    "estimated_memory_bytes": 283592,
+    "build_us": 37164.1
+  },
+  "kammi_v3_authorized_edges": 13,
+  "overgraph_isolated_smoke_ok": true,
+  "method_summaries": [
+    {
+      "method_id": "qps_l0",
+      "category": "lexical_qps",
+      "query_count": 20,
+      "recall_at_5": 0.7525,
+      "recall_at_10": 0.825,
+      "recall_at_20": 0.875,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.8791666666666667,
+      "ndcg_at_10": 0.7600966977759922,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.9462,
+        "warm_mean_ms": 0.11276250000000002,
+        "warm_p50_ms": 0.0995,
+        "warm_p95_ms": 0.2686,
+        "warm_max_ms": 0.30860000000000004
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.6875,
+          "ndcg_at_10": 0.6960175523911949
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9177257852373251
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.767295548743763
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.755068525417801
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.8333333333333333,
+          "ndcg_at_10": 0.6643760770898759
+        }
+      },
+      "notes": "Production incumbent literal QPS V2.01 baseline via PhoenixQpsRevCAdapter."
+    },
+    {
+      "method_id": "qps_revc_frozen_k8",
+      "category": "lexical_qps",
+      "query_count": 20,
+      "recall_at_5": 0.7525,
+      "recall_at_10": 0.825,
+      "recall_at_20": 0.875,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.8791666666666667,
+      "ndcg_at_10": 0.7600966977759922,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 93.43310000000001,
+        "warm_mean_ms": 0.298045,
+        "warm_p50_ms": 0.2948,
+        "warm_p95_ms": 0.5571,
+        "warm_max_ms": 0.7605999999999999
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.6875,
+          "ndcg_at_10": 0.6960175523911949
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9177257852373251
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.767295548743763
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.755068525417801
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.8333333333333333,
+          "ndcg_at_10": 0.6643760770898759
+        }
+      },
+      "notes": "Frozen RevC adapter with k_lock=8 top-8 invariant preserved."
+    },
+    {
+      "method_id": "revc_unlocked_k0",
+      "category": "lexical_revc_unlocked",
+      "query_count": 20,
+      "recall_at_5": 0.7525,
+      "recall_at_10": 0.825,
+      "recall_at_20": 0.875,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.8875,
+      "ndcg_at_10": 0.7682110634144667,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.25970000000000004,
+        "warm_mean_ms": 0.27825500000000003,
+        "warm_p50_ms": 0.2647,
+        "warm_p95_ms": 0.5606,
+        "warm_max_ms": 0.731
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.6875,
+          "ndcg_at_10": 0.7246525819983232
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9095927811096174
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.767295548743763
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.755068525417801
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.684445879802829
+        }
+      },
+      "notes": "Experimental unlocked RevC (k_lock=0) using FastQueryGuardPlan + protected identifier coverage."
+    },
+    {
+      "method_id": "qps_v2_01_experiment",
+      "category": "lexical_qps_v201",
+      "query_count": 20,
+      "recall_at_5": 0.7525,
+      "recall_at_10": 0.825,
+      "recall_at_20": 0.875,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.8791666666666667,
+      "ndcg_at_10": 0.7584700969504505,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.0761,
+        "warm_mean_ms": 0.0654175,
+        "warm_p50_ms": 0.048,
+        "warm_p95_ms": 0.15589999999999998,
+        "warm_max_ms": 0.2434
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.6875,
+          "ndcg_at_10": 0.6960175523911949
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9095927811096174
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.767295548743763
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.755068525417801
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.8333333333333333,
+          "ndcg_at_10": 0.6643760770898759
+        }
+      },
+      "notes": "Isolated phoenix-qps-experiment V2.01 positional BM25F scorer."
+    },
+    {
+      "method_id": "wild01",
+      "category": "graph_wild01",
+      "query_count": 20,
+      "recall_at_5": 0.6991666666666666,
+      "recall_at_10": 0.8875,
+      "recall_at_20": 0.9416666666666667,
+      "doc_recall_at_10": 0.9583333333333333,
+      "mrr_at_10": 0.9016666666666666,
+      "ndcg_at_10": 0.8006594637178704,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 7.052700000000001,
+        "warm_mean_ms": 12.945273684210527,
+        "warm_p50_ms": 12.478299999999999,
+        "warm_p95_ms": 25.2551,
+        "warm_max_ms": 25.2551
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.875,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8351270505457915
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9113783549867973
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.8,
+          "ndcg_at_10": 0.734479848198123
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.8541666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7841302822886321
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.875,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.7381817825700087
+        }
+      },
+      "notes": "WILD-01 CSR passage-entity graph & symbolic obligation decomposition (inferred edges marked non-authoritative)."
+    },
+    {
+      "method_id": "wild02",
+      "category": "graph_wild02",
+      "query_count": 20,
+      "recall_at_5": 0.7049999999999998,
+      "recall_at_10": 0.825,
+      "recall_at_20": 0.8541666666666666,
+      "doc_recall_at_10": 0.9833333333333332,
+      "mrr_at_10": 0.9083333333333332,
+      "ndcg_at_10": 0.7816311923730859,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 7.052700000000001,
+        "warm_mean_ms": 12.945273684210527,
+        "warm_p50_ms": 12.478299999999999,
+        "warm_p95_ms": 25.2551,
+        "warm_max_ms": 25.2551
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7604193169871146
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.9542339020360096
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7954090439448379
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.7322749676416055
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.6658187312558622
+        }
+      },
+      "notes": "WILD-02 typed proof graph & discourse graph hunter (inferred edges strictly isolated from Kammi V3 authority)."
+    }
+  ]
+}
