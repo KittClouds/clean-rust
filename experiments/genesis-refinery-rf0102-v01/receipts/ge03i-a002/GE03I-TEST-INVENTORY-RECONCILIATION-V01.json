@@ -1,0 +1,478 @@
+{
+  "schema": "genesis.ge03i.test-inventory-reconciliation/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a002",
+  "status": "completed_current_inventory_historical_discrepancy_unresolved",
+  "inventory_command": "cargo test --locked --offline --workspace -j 1 -- --list",
+  "execution_command": "cargo test --locked --offline --workspace -j 1",
+  "targets": [
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 3,
+      "test_identities": [
+        "tests::rejects_mid_codepoint_byte_offsets",
+        "tests::rejects_reversed_and_out_of_range_spans",
+        "tests::verifies_exact_source_integrity_without_claiming_entailment"
+      ],
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "tests/composition_pipeline.rs",
+      "binary_or_crate": null,
+      "listed_tests": 2,
+      "test_identities": [
+        "inspected_witness_cannot_claim_a_different_source_binding",
+        "retrieval_structure_graph_witness_and_retraction_compose_without_cross_identity_inference"
+      ],
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "tests/ge03c_correspondence.rs",
+      "binary_or_crate": null,
+      "listed_tests": 11,
+      "test_identities": [
+        "authority_without_review_pages_is_explicitly_unavailable",
+        "budget_exhaustion_is_incomplete_and_resolved_visits_remain_valid",
+        "identical_text_in_distinct_documents_never_cross_links",
+        "missing_mapping_stays_unresolved",
+        "overlapping_chunks_without_region_id_remain_ambiguous",
+        "revoked_source_permission_blocks_reverse_resolution",
+        "same_span_paragraph_and_sentence_keep_distinct_typed_identity",
+        "valid_paired_fixture_round_trips_retrieval_graph_and_exact_source",
+        "wrong_graph_generation_is_rejected_on_reverse_resolution",
+        "wrong_namespace_is_rejected",
+        "wrong_revision_and_digest_are_rejected"
+      ],
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 5,
+      "test_identities": [
+        "tests::bounded_replay_never_retains_more_than_its_limit",
+        "tests::query_with_no_qps_tokens_produces_no_anchors",
+        "tests::replay_emits_exact_multibyte_byte_ranges_and_repeated_query_matches",
+        "tests::replay_rejects_wrong_revision_content_and_partial_binding",
+        "tests::transient_byte_sidecar_matches_direct_replay"
+      ],
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 50,
+      "test_identities": [
+        "acq_v01::tests::compound_identity_crosses_separators_but_preserves_segment_boundaries",
+        "acq_v01::tests::compound_spans_are_detected_before_tokenization",
+        "acq_v01::tests::inflection_key_is_symmetric_for_changed_and_unchanged_forms",
+        "acq_v01::tests::inflection_key_keeps_distinct_technical_nouns_apart",
+        "acq_v01::tests::inflection_key_rejects_short_numeric_and_identifier_tokens",
+        "acq_v01::tests::registered_composite_validates_and_parent_has_no_operator",
+        "acq_v01::tests::token_scan_matches_frozen_tokenizer_and_protects_source_identifiers",
+        "api_tests::artifact_is_immutable_and_corruption_fails_closed",
+        "api_tests::mapped_bundle_roundtrips_into_frozen_query_api",
+        "direct_runtime::w1_repr_tests::last_document_and_last_group_addressing_across_widths",
+        "entropy_math::tests::beta_matches_upstream_definition",
+        "entropy_math::tests::concentration_increases_j_at_fixed_support",
+        "entropy_math::tests::equal_rates_in_unequal_length_documents_have_zero_rate_pci",
+        "entropy_math::tests::historical_entropy_depends_on_document_frequency_not_specificity",
+        "entropy_math::tests::same_df_and_total_but_different_distribution_differ",
+        "entropy_math::tests::singleton_uniform_empty_and_small_corpus_are_neutral",
+        "index::tests::frozen_runtime_policy_is_explicit",
+        "osel::tests::empty_and_zero_cap",
+        "osel::tests::equal_scores_and_ties_across_boundary",
+        "osel::tests::randomized_oracle_both_branches",
+        "osel::tests::signed_zero_and_nan_are_total",
+        "osel::tests::single_and_boundary_sizes",
+        "osel::tests::tier_boundaries_dominate_score",
+        "pipeline::tests::bounded_trace_observes_all_three_pipeline_stages_without_changing_output",
+        "pipeline::tests::frozen_profiles_have_distinct_fixed_configurations",
+        "pipeline::tests::staged_acquisition_and_menu_match_compatibility_api",
+        "pipeline::tests::telemetry_does_not_change_results_and_delivery_is_grounded",
+        "pipeline::w1_contract_tests::observations_after_refused_queries_equal_a_fresh_workspace",
+        "pipeline::w1_contract_tests::oversized_request_is_bounded_by_the_query_stride",
+        "pos_store::tests::empty_span_round_trips",
+        "pos_store::tests::field_outside_domain_is_rejected_at_encode",
+        "pos_store::tests::malformed_streams_are_rejected",
+        "pos_store::tests::offsets_beyond_u32_are_refused",
+        "pos_store::tests::span_round_trip_preserves_order_multiplicity_fields_and_segments",
+        "pos_store::tests::varint_round_trip_and_malformed",
+        "pos_store::tests::zigzag_is_a_bijection_on_the_used_range",
+        "semantic_guard::tests::exercises_temporal_locative_and_agentive_boundaries",
+        "telemetry::tests::bounded_trace_counts_overflow_without_growing",
+        "telemetry::tests::measured_allocation_deltas_are_explicit_and_stage_attributed",
+        "telemetry::tests::telemetry_storage_is_compact_and_fixed_size",
+        "telemetry::tests::trace_sink_aggregates_and_writes_into_caller_storage",
+        "v3_math::flight03_tests::classify_unselected_order_is_deterministic",
+        "v3_math::flight03_tests::flight03_arms_validate",
+        "v3_math::flight03_tests::m013_replay_respects_override_and_capacity",
+        "v3_math::tests::coherence_bound_covers_frozen_gen_profile",
+        "v3_math::tests::continuous_factor_spans_gamma_to_one",
+        "v3_math::tests::cost_uses_only_measured_dimensions",
+        "v3_math::tests::coverage_and_marginal_coverage_are_consistent",
+        "v3_math::tests::matrix_arms_validate",
+        "v3_math::tests::weighted_jaccard_bounds_and_zero_union"
+      ],
+      "passed": 50,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/bin/genesis-golden.rs",
+      "binary_or_crate": null,
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 5,
+      "test_identities": [
+        "csr::tests::flat_csr_rejects_noncanonical_neighbors_at_open",
+        "csr::tests::flat_csr_view_decodes_without_owned_edge_conversion",
+        "csr::tests::owned_csr_rejects_duplicate_edge_keys",
+        "csr::tests::owned_csr_sorts_neighbors_canonically",
+        "csr::tests::unknown_relation_tags_remain_unknown"
+      ],
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "tests/independent_oracle.rs",
+      "binary_or_crate": null,
+      "listed_tests": 2,
+      "test_identities": [
+        "depth_budgets_match_exhaustive_reachability_at_each_small_limit",
+        "kernel_matches_exhaustive_oracle_on_cycles_parallel_and_reversed_edges"
+      ],
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "tests/traversal_contract.rs",
+      "binary_or_crate": null,
+      "listed_tests": 10,
+      "test_identities": [
+        "automaton_rejected_edges_are_still_charged_as_examined",
+        "edge_budget_cutoff_is_stable_under_input_edge_order",
+        "frontier_and_depth_budgets_are_explicit_incomplete_results",
+        "kernel_rejects_a_provider_that_breaks_canonical_order",
+        "non_breadth_first_policy_is_rejected_for_depth_dominance",
+        "provider_revision_change_fails_closed",
+        "provider_truncation_is_reported_as_incomplete_not_as_complete_exhaustion",
+        "result_carries_topology_and_authority_pinned_together",
+        "topology_change_during_a_query_invalidates_the_pinned_environment",
+        "visited_key_is_the_node_and_automaton_state_product"
+      ],
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/main.rs",
+      "binary_or_crate": null,
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "tests/cli_controls.rs",
+      "binary_or_crate": null,
+      "listed_tests": 12,
+      "test_identities": [
+        "ambiguity_missing_mapping_empty_search_and_budget_cutoff_are_explicit",
+        "cli_matches_direct_api_for_both_graph_providers_and_explicit_source_read",
+        "completed_receipt_can_be_written_with_create_new_semantics",
+        "distinct_documents_with_identical_content_keep_distinct_graph_identity",
+        "identity_and_parent_binding_mismatches_fail_closed",
+        "inspection_preserves_all_pinned_fixture_files_and_last_write_times",
+        "invalid_ranges_limits_operations_and_paths_have_typed_failures",
+        "malformed_manifest_and_corrupt_representation_are_rejected_by_the_cli",
+        "malformed_requests_produce_machine_readable_failure_receipts",
+        "permission_is_rechecked_before_source_bytes_are_returned",
+        "same_byte_range_paragraph_and_sentence_remain_typed",
+        "selected_document_outside_the_native_top_k_is_incomplete_not_empty"
+      ],
+      "passed": 12,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 5,
+      "test_identities": [
+        "pgg2::independent_decoder_tests::raw_structural_page_decoder_matches_wire_fields_without_phoenix_reader",
+        "pgg2::independent_decoder_tests::raw_structural_page_decoder_rejects_page_digest_mismatch",
+        "pgg2::sidecar::tests::sidecar_round_trip_is_mapped_bound_and_checksum_gated",
+        "source_map::tests::maps_exact_anchor_into_existing_sentence_paragraph_and_chapter",
+        "source_map::tests::rejects_wrong_source_and_non_utf8_anchor"
+      ],
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 2,
+      "test_identities": [
+        "experimental::tests::invalid_and_unresolved_witnesses_cannot_be_selected",
+        "experimental::tests::reservation_adds_binding_coverage_and_keeps_both_conflict_polarities"
+      ],
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 2,
+      "test_identities": [
+        "tests::coordinate_units_and_order_are_explicit",
+        "tests::local_node_numbers_are_namespaced_by_substrate"
+      ],
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 6,
+      "test_identities": [
+        "authority::tests::frozen_pypa_authority_agrees_with_the_pinned_normalizer",
+        "authority::tests::frozen_unicode_aliases_are_property_scoped_and_exact",
+        "authority::tests::frozen_uuid_contract_checks_shape_and_polarity",
+        "rob02a::tests::invalid_evidence_prevents_revision_conjunction",
+        "rob02a::tests::ordered_reverse_is_context_not_negation",
+        "rob02a::tests::revision_ambiguity_requires_scope_evidence_and_opposite_polarity"
+      ],
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "tests/rob02a_frozen_conformance.rs",
+      "binary_or_crate": null,
+      "listed_tests": 1,
+      "test_identities": [
+        "port_matches_all_frozen_dev_and_audit_decisions"
+      ],
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "unittests src/lib.rs",
+      "binary_or_crate": null,
+      "listed_tests": 5,
+      "test_identities": [
+        "tests::alternative_justification_survives_retraction_and_direct_input_artifact_is_dirty",
+        "tests::cycle_is_rejected_when_a_new_cited_claim_closes_the_dag",
+        "tests::dependencies_are_canonical_and_empty_justifications_are_rejected",
+        "tests::incremental_retractions_match_full_recomputation_for_all_input_masks",
+        "tests::opposite_live_justifications_surface_as_contested"
+      ],
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests genesis_binding",
+      "binary_or_crate": "genesis_binding",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests genesis_compose",
+      "binary_or_crate": "genesis_compose",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests genesis_coordinates",
+      "binary_or_crate": "genesis_coordinates",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests genesis_core",
+      "binary_or_crate": "genesis_core",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests genesis_graph",
+      "binary_or_crate": "genesis_graph",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests genesis_inspect",
+      "binary_or_crate": "genesis_inspect",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests genesis_phoenix_adapter",
+      "binary_or_crate": "genesis_phoenix_adapter",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests genesis_selection",
+      "binary_or_crate": "genesis_selection",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests genesis_types",
+      "binary_or_crate": "genesis_types",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests genesis_verify",
+      "binary_or_crate": "genesis_verify",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    },
+    {
+      "target": "Doc-tests living_tms",
+      "binary_or_crate": "living_tms",
+      "listed_tests": 0,
+      "test_identities": [],
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "benchmarks": 0
+    }
+  ],
+  "totals": {
+    "test_targets_including_doc_tests": 30,
+    "executable_test_targets": 19,
+    "doc_test_targets": 11,
+    "listed_test_identities": 121,
+    "passed_final": 121,
+    "failed_final": 0,
+    "ignored": 0,
+    "benchmarks": 0
+  },
+  "a002_delta": {
+    "new_inspector_control_tests": 12,
+    "inherited_tests_in_current_workspace": 109,
+    "basis": "121 current listed test identities minus 12 explicit Inspector CLI controls; parent source files verified byte-identical."
+  },
+  "historical_reconciliation": {
+    "genesis_ge03_v01_reported": 98,
+    "ge03c_a004_reported": 95,
+    "a002_current": 121,
+    "explanation": "Not established from available historical receipts. Different target/configuration or test consolidation is not inferred. Preserve 98 and 95 as reported; historical three-test difference remains unresolved."
+  },
+  "ignored_or_filtered": {
+    "ignored": 0,
+    "inventory_filter": "none",
+    "feature_configuration": "workspace defaults; --locked --offline; no package filter",
+    "note": "Final inventory and final execution used the same workspace/default feature selection."
+  },
+  "log_sha256": {
+    "inventory_stdout": "e38682cb2ed6ab95f3400c30885b796e7532dcbd4f9506342a92eb9645478eac",
+    "inventory_stderr": "0aff7b115ac3e85569b480a0ca5bee5a50218b3af5a259e1736a024de832f25e",
+    "execution_stdout": "7cd3fb3f5d5857defde2562cbbca1d4cdd67e50ff9c4aaa036bcd067138e1c41",
+    "execution_stderr": "2af376f09dd0de3f54557855f42551ee4e288b2de76d0b47b7c8967f90d9256f"
+  }
+}
