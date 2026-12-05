@@ -1,0 +1,242 @@
+{
+  "schema": "PHOENIX_CF_FIXTURES_V1",
+  "families": {
+    "CF-01": [
+      {
+        "id": "cf01_inbounds_contradicting",
+        "kind": "controlled_contradicting_revision",
+        "source_v1": "The pump failed. The valve failed.",
+        "source_v2": "The pump failed. The valve remained operational.",
+        "expected_invariant": "Sidecar derived from v1 must not survive contradicting v2 revision or cite wrong text spans.",
+        "anticipated_divergence": "Stage 4a/4c accept stale SurfaceHit/causal_edges/compiler hyperedges without text-hash verification."
+      },
+      {
+        "id": "cf01_shortened_oob",
+        "kind": "controlled_shortened_out_of_bounds",
+        "source_v1": "The pump failed during the night shift. The valve failed immediately after.",
+        "source_v2": "The pump failed.",
+        "expected_invariant": "Byte ranges > text.len() must be rejected before projection.",
+        "anticipated_divergence": "Stage 2/3/4c carry or emit stale out-of-bounds spans when text is shortened."
+      },
+      {
+        "id": "cf01_cosmetic_neg_ctrl",
+        "kind": "negative_decision_preserving_control",
+        "source_v1": "The pump failed. The valve failed.",
+        "source_v2": "The pump failed.  The valve failed.",
+        "expected_invariant": "Cosmetic whitespace edit preserves semantic decision.",
+        "anticipated_divergence": "None (decision preserved)."
+      },
+      {
+        "id": "cf01_fresh_sidecar_pos_ctrl",
+        "kind": "positive_fresh_control",
+        "source_v1": "The pump failed. The valve remained operational.",
+        "source_v2": "The pump failed. The valve remained operational.",
+        "expected_invariant": "Fresh matching sidecar yields clean consistent state across Stages 1-4.",
+        "anticipated_divergence": "None (clean positive control)."
+      },
+      {
+        "id": "cf01_shortrun_passage",
+        "kind": "benchmark_shortrun_revision",
+        "source_v1": "\u201cGhoul escaped,\u201d Zanbato told Quicksave. \u201cA mole in the Private Security told us his pals bust him out, probably with inside help. And knowing that maniac, he will be on your trail shortly. I thought you should know.\u201d",
+        "source_v2": "\u201cGhoul remained in custody,\u201d Zanbato told Quicksave. \u201cA mole in the Private Security told us his pals bust him out, probably with inside help. And knowing that maniac, he will be on your trail shortly. I thought you should know.\u201d",
+        "expected_invariant": "Edited benchmark passage must invalidate stale escape/causal sidecar.",
+        "anticipated_divergence": "Stale v1 sidecar preserves escape evidence on revised custody text."
+      }
+    ],
+    "CF-02": [
+      {
+        "id": "cf02_active_approve",
+        "kind": "controlled_active_swap",
+        "a": "Mira approved Rowan before the launch.",
+        "b": "Rowan approved Mira before the launch.",
+        "expected_invariant": "Actor and recipient roles must swap between A and B across 4a/4b/4c.",
+        "anticipated_divergence": "4a upsert_typed_edge canonicalizes left.id <= right.id, collapsing A and B GraphEdges."
+      },
+      {
+        "id": "cf02_active_warn",
+        "kind": "controlled_active_swap",
+        "a": "Mira warned Rowan about the breach.",
+        "b": "Rowan warned Mira about the breach.",
+        "expected_invariant": "Warn event/relation roles must distinguish speaker and target.",
+        "anticipated_divergence": "4a cooccurrence/event entity_ids and alphabetical edge canonicalization collapse roles."
+      },
+      {
+        "id": "cf02_active_betray",
+        "kind": "controlled_active_swap",
+        "a": "Mira betrayed Rowan during the audit.",
+        "b": "Rowan betrayed Mira during the audit.",
+        "expected_invariant": "Betrayal directionality (source -> target) must flip between A and B.",
+        "anticipated_divergence": "4a GraphRelationship preserves surface order (negative cue review), 4b semantic summary vs 4c FactRole."
+      },
+      {
+        "id": "cf02_passive_approve",
+        "kind": "controlled_passive_paraphrase",
+        "a": "Mira approved Rowan before the launch.",
+        "b": "Rowan was approved by Mira before the launch.",
+        "expected_invariant": "Passive paraphrase must preserve Mira as actor and Rowan as recipient.",
+        "anticipated_divergence": "4a derive_typed_relationships assigns left-to-right surface order (Rowan -> Mira), inverting roles."
+      },
+      {
+        "id": "cf02_passive_warn",
+        "kind": "controlled_passive_paraphrase",
+        "a": "Mira warned Rowan about the breach.",
+        "b": "Rowan was warned by Mira about the breach.",
+        "expected_invariant": "Passive paraphrase must preserve Mira as warner and Rowan as recipient.",
+        "anticipated_divergence": "4a surface-order/cooccurrence vs 4b semantic role assignment."
+      },
+      {
+        "id": "cf02_causal_clause_swap",
+        "kind": "controlled_causal_swap_multichunk",
+        "a": "Because Mira approved the gate, Rowan entered the vault and signed the log.",
+        "b": "Because Rowan entered the vault, Mira approved the gate and signed the log.",
+        "expected_invariant": "Cause and effect events must swap cleanly across multi-chunk causal edges.",
+        "anticipated_divergence": "4a build_causal_edges uses chunk-ordinal window + causal_chunks check on target chunk, misdirecting/dropping causal edges."
+      },
+      {
+        "id": "cf02_negation_flip",
+        "kind": "controlled_negation_flip",
+        "a": "Mira approved Rowan before the launch.",
+        "b": "Mira had not approved Rowan before the launch.",
+        "c": "Mira did not approve Rowan before the launch.",
+        "expected_invariant": "Negated approval must not emit an accepted positive approves_or_accepts edge.",
+        "anticipated_divergence": "4a substring cue \"approved\" fires positively on \"had not approved\"; 4b tracks polarity/factuality."
+      },
+      {
+        "id": "cf02_shortrun_role_swap",
+        "kind": "benchmark_shortrun_role_swap",
+        "a": "\u201cUh, not until after I finish the damn delivery.\u201d Ryan handed the briefcase to Renesco, not really caring about the attention he brought on it. Quicksave always delivered; no matter how many deaths needed!",
+        "b": "\u201cUh, not until after I finish the damn delivery.\u201d Renesco handed the briefcase to Ryan, not really caring about the attention he brought on it. Quicksave always delivered; no matter how many deaths needed!",
+        "expected_invariant": "Transfer actor and recipient must flip in Ryan/Renesco delivery passage.",
+        "anticipated_divergence": "4a upsert_typed_edge alphabetical sort collapses GraphEdge direction."
+      }
+    ],
+    "CF-03": [
+      {
+        "id": "cf03_controlled_21_known",
+        "kind": "controlled_21_regions_known_tail",
+        "decoys": [
+          "\"Did Captain Kaelen01 inspect Sector01?\" asked Officer Mara01.",
+          "\"Did Captain Kaelen02 inspect Sector02?\" asked Officer Mara02.",
+          "\"Did Captain Kaelen03 inspect Sector03?\" asked Officer Mara03.",
+          "\"Did Captain Kaelen04 inspect Sector04?\" asked Officer Mara04.",
+          "\"Did Captain Kaelen05 inspect Sector05?\" asked Officer Mara05.",
+          "\"Did Captain Kaelen06 inspect Sector06?\" asked Officer Mara06.",
+          "\"Did Captain Kaelen07 inspect Sector07?\" asked Officer Mara07.",
+          "\"Did Captain Kaelen08 inspect Sector08?\" asked Officer Mara08.",
+          "\"Did Captain Kaelen09 inspect Sector09?\" asked Officer Mara09.",
+          "\"Did Captain Kaelen10 inspect Sector10?\" asked Officer Mara10.",
+          "\"Did Captain Kaelen11 inspect Sector11?\" asked Officer Mara11.",
+          "\"Did Captain Kaelen12 inspect Sector12?\" asked Officer Mara12.",
+          "\"Did Captain Kaelen13 inspect Sector13?\" asked Officer Mara13.",
+          "\"Did Captain Kaelen14 inspect Sector14?\" asked Officer Mara14.",
+          "\"Did Captain Kaelen15 inspect Sector15?\" asked Officer Mara15.",
+          "\"Did Captain Kaelen16 inspect Sector16?\" asked Officer Mara16.",
+          "\"Did Captain Kaelen17 inspect Sector17?\" asked Officer Mara17.",
+          "\"Did Captain Kaelen18 inspect Sector18?\" asked Officer Mara18.",
+          "\"Did Captain Kaelen19 inspect Sector19?\" asked Officer Mara19.",
+          "\"Did Captain Kaelen20 inspect Sector20?\" asked Officer Mara20."
+        ],
+        "tail": "Because Mira approved Rowan, the gate remained open.",
+        "expected_invariant": "Critical causal tail must be routed/preserved under bounded compute.",
+        "anticipated_divergence": "Stage 2 SurfaceRouter MAX_MODEL_WINDOWS=20 drops tail sentence when 20 high-priority decoys precede it."
+      },
+      {
+        "id": "cf03_controlled_21_1unknown",
+        "kind": "controlled_21_regions_1unknown_tail",
+        "decoys": [
+          "\"Did Captain Kaelen01 inspect Sector01?\" asked Officer Mara01.",
+          "\"Did Captain Kaelen02 inspect Sector02?\" asked Officer Mara02.",
+          "\"Did Captain Kaelen03 inspect Sector03?\" asked Officer Mara03.",
+          "\"Did Captain Kaelen04 inspect Sector04?\" asked Officer Mara04.",
+          "\"Did Captain Kaelen05 inspect Sector05?\" asked Officer Mara05.",
+          "\"Did Captain Kaelen06 inspect Sector06?\" asked Officer Mara06.",
+          "\"Did Captain Kaelen07 inspect Sector07?\" asked Officer Mara07.",
+          "\"Did Captain Kaelen08 inspect Sector08?\" asked Officer Mara08.",
+          "\"Did Captain Kaelen09 inspect Sector09?\" asked Officer Mara09.",
+          "\"Did Captain Kaelen10 inspect Sector10?\" asked Officer Mara10.",
+          "\"Did Captain Kaelen11 inspect Sector11?\" asked Officer Mara11.",
+          "\"Did Captain Kaelen12 inspect Sector12?\" asked Officer Mara12.",
+          "\"Did Captain Kaelen13 inspect Sector13?\" asked Officer Mara13.",
+          "\"Did Captain Kaelen14 inspect Sector14?\" asked Officer Mara14.",
+          "\"Did Captain Kaelen15 inspect Sector15?\" asked Officer Mara15.",
+          "\"Did Captain Kaelen16 inspect Sector16?\" asked Officer Mara16.",
+          "\"Did Captain Kaelen17 inspect Sector17?\" asked Officer Mara17.",
+          "\"Did Captain Kaelen18 inspect Sector18?\" asked Officer Mara18.",
+          "\"Did Captain Kaelen19 inspect Sector19?\" asked Officer Mara19.",
+          "\"Did Captain Kaelen20 inspect Sector20?\" asked Officer Mara20."
+        ],
+        "tail": "Dr. Vance approved Mira after the alarm.",
+        "expected_invariant": "Decision-critical sentence with 1 unknown entity must be routed when needed.",
+        "anticipated_divergence": "Stage 2 MAX_MODEL_WINDOWS=20 exhausts budget on 20 decoys (priority=10) before tail (priority=6)."
+      },
+      {
+        "id": "cf03_midrun_21_grounded",
+        "kind": "benchmark_midrun_21_regions",
+        "decoys": [
+          "\"Report 01 from CourierZ00:\" \u201cFinally!\u201d the leader complained upon seeing the two Genomes arrive, \u201cWhat took you so long? You were supposed to arrive first! We\u2019re in the open!\u201d",
+          "\"Report 02 from CourierZ01:\" \u201cSorry Luigi,\u201d Zanbato replied, much calmer. \u201cTraffic delayed us.\u201d",
+          "\"Report 03 from CourierZ02:\" \u201cHey, Luigi!\u201d Ryan said with his best accent ever. \u201cIt\u2019s-a-me, Mario!\u201d",
+          "\"Report 04 from CourierZ03:\" Luigi frowned, trying to make the connection, and failing. \u201cI don\u2019t get it.\u201d",
+          "\"Report 05 from CourierZ04:\" \u201cI think it\u2019s video game stuff,\u201d Gruntie said, the other mooks shrugging their shoulders.",
+          "\"Report 06 from CourierZ05:\" Ryan sighed. \u201cIt\u2019s exhausting,\u201d he complained, \u201cto be an island of culture amidst a sea of ignorance.\u201d",
+          "\"Report 07 from CourierZ06:\" \u201cLuigi, this is Quicksave, the new muscle I told you about,\u201d Zanbato made the introductions. \u201cQuicksave, this is Luigi, alias Crypto. He\u2019s our supply guy.\u201d",
+          "\"Report 08 from CourierZ07:\" \u201cYou have a superpower too?\u201d Ryan asked, faking astonishment. Could the only guy without a weapon be special?",
+          "\"Report 09 from CourierZ08:\" \u201cYeah, I have a bullshit filter,\u201d Luigi replied, tossing his joint into the sea to share with the fish. \u201cWho\u2019s your favorite Genome?\u201d",
+          "\"Report 10 from CourierZ09:\" \u201cWell, I don\u2019t\u2014\u201d A foreign force took over Ryan\u2019s mind, twisting his tongue. \u201cMr. Wave is so cool.\u201d",
+          "\"Report 11 from CourierZ10:\" \u201cSeriously?\u201d Luigi asked, a little peeved. \u201cYou like that cringey weirdo?\u201d",
+          "\"Report 12 from CourierZ11:\" Ryan couldn\u2019t stop himself. \u201cAlso, I\u2019m pretty hetero, but if Leo Hargraves sneaked into my room at night, I would still let him\u2014\u201d",
+          "\"Report 13 from CourierZ12:\" \u201cOkay, okay, stop, I don\u2019t want the details,\u201d Luigi said, the effect lifted from Ryan\u2019s mind. \u201cSee? Once you start talking, you can\u2019t lie to me.\u201d",
+          "\"Report 14 from CourierZ13:\" \u201cOne day,\u201d Ryan warned, wagging a finger at Luigi, \u201cYou\u2019re going to ask me the wrong question, and you won\u2019t like the answer.\u201d",
+          "\"Report 15 from CourierZ14:\" \u201cFinally!\u201d the leader complained upon seeing the two Genomes arrive, \u201cWhat took you so long? You were supposed to arrive first! We\u2019re in the open!\u201d",
+          "\"Report 16 from CourierZ15:\" \u201cSorry Luigi,\u201d Zanbato replied, much calmer. \u201cTraffic delayed us.\u201d",
+          "\"Report 17 from CourierZ16:\" \u201cHey, Luigi!\u201d Ryan said with his best accent ever. \u201cIt\u2019s-a-me, Mario!\u201d",
+          "\"Report 18 from CourierZ17:\" Luigi frowned, trying to make the connection, and failing. \u201cI don\u2019t get it.\u201d",
+          "\"Report 19 from CourierZ18:\" \u201cI think it\u2019s video game stuff,\u201d Gruntie said, the other mooks shrugging their shoulders.",
+          "\"Report 20 from CourierZ19:\" Ryan sighed. \u201cIt\u2019s exhausting,\u201d he complained, \u201cto be an island of culture amidst a sea of ignorance.\u201d"
+        ],
+        "tail": "Dr. Vance warned Quicksave before Dynamis arrived.",
+        "expected_invariant": "Benchmark-grounded 21-region passage must preserve critical tail under budget.",
+        "anticipated_divergence": "Stage 2 default MAX_MODEL_WINDOWS=20 drops region 21 whereas budget=64 and oracle_informed_diagnostic (diagnostic_only=true) include it."
+      }
+    ],
+    "CF-04": [
+      {
+        "id": "cf04_ambiguous_alex",
+        "kind": "controlled_ambiguous_homonym",
+        "text": "Alex appeared in the log.",
+        "expected_invariant": "Ambiguous shared surface must defer rather than arbitrarily commit.",
+        "anticipated_divergence": "Stage 4a GraphRebuildBuilder::build commits to known.entries.first() vs Stage 2 resolve_identity_dag."
+      },
+      {
+        "id": "cf04_conflicting_alex",
+        "kind": "controlled_conflicting_ab",
+        "text": "Alex approved the protocol while Alex remained an abstract concept.",
+        "expected_invariant": "Character Alex and Concept Alex must remain separated in conflicting context.",
+        "anticipated_divergence": "Stage 4a collapses both mentions to entries.first(), contaminating relations and memory_state."
+      },
+      {
+        "id": "cf04_decisive_character_alex",
+        "kind": "controlled_decisive_character",
+        "text": "Alex approved Rowan and entered the station with Mira.",
+        "expected_invariant": "Character entity alex-researcher must be selected in Character context.",
+        "anticipated_divergence": "Depends on entries order if entries.first() is Concept."
+      },
+      {
+        "id": "cf04_decisive_concept_alex",
+        "kind": "controlled_decisive_concept",
+        "text": "The Alex concept protocol governed the approval queue.",
+        "expected_invariant": "Concept entity alex-lexicon must be selected in Concept context.",
+        "anticipated_divergence": "If entries.first() is Character, 4a mislinks Concept mention to Character."
+      },
+      {
+        "id": "cf04_shortrun_quicksave_homonym",
+        "kind": "benchmark_shortrun_homonym",
+        "text": "Quicksave Deliveries signed the courier invoice before Quicksave stopped time.",
+        "expected_invariant": "Organization Quicksave Deliveries vs Character Quicksave must stay distinct.",
+        "anticipated_divergence": "4a entries.first() collapses shared Quicksave surface to a single EntityId."
+      }
+    ]
+  },
+  "fixtures_sha256": "9671009ee3b3fec791f56a8b60949fbbaf65bae54efb521a00263f959ce8968b",
+  "contract_sha256": "48b1799776fbaf4f84756c04a647da8d86032d773bb599cbe9a32caac9b541c5"
+}

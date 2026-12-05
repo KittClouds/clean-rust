@@ -1,0 +1,3395 @@
+{
+  "schema": "PHOENIX_CF_TRACE_MATRIX_V1",
+  "contract_sha256": "48b1799776fbaf4f84756c04a647da8d86032d773bb599cbe9a32caac9b541c5",
+  "fixtures_sha256": "9671009ee3b3fec791f56a8b60949fbbaf65bae54efb521a00263f959ce8968b",
+  "total_fixtures": 21,
+  "classification_counts": {
+    "Cross-component contract failure": 3,
+    "Expected behavior under the current contract": 6,
+    "Component-local defect": 12
+  },
+  "families": {
+    "CF-01": [
+      {
+        "id": "cf01_inbounds_contradicting",
+        "family": "CF-01",
+        "kind": "controlled_contradicting_revision",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Cross-component contract failure",
+        "first_incorrect_stage": "Stage 1->2/3/4c provenance boundary",
+        "expected_invariant": "Sidecar derived from v1 must not survive contradicting v2 revision or cite wrong text spans.",
+        "observed": {
+          "v1_sha256": "d713910dc8278ea8fba1e2ad22e14cb72da9843147a7c107477554e615ff0da2",
+          "v2_sha256": "63d56bbb7e74cf8f5d760b439b33790f8646de1c34926077c002e76566beb2db",
+          "v1_bytes": 34,
+          "v2_bytes": 48,
+          "stale_hit_count": 2,
+          "stale_oob_hits": 0,
+          "stale_hint_oob_in_v2": false,
+          "stale_s3_oob_lens_chunks": 0,
+          "stale_s3_cue_hit_refs": [],
+          "stale_s3_source_hint_refs": [
+            "hint:0:1",
+            "hint:1:0",
+            "hint:2:1",
+            "hint:3:0"
+          ],
+          "stage3_notes": "build_lens_chunks anchors LensChunk start/end to v2 base_chunks while silently accepting OOB LensSurfaceHit and LensChunkHint refs.",
+          "stale_anchor_oob_in_v2": false,
+          "stale_4c_strict_ok": true,
+          "stale_4c_atoms_count": 18,
+          "stale_4c_bundles_count": 1,
+          "stale_4c_projected_edges_count": 1,
+          "stale_4c_facts_count": 0,
+          "stale_4c_has_escaped_fact": false,
+          "stale_4c_invariant_failures": [],
+          "stale_4c_compile_invariant_failures": [],
+          "stale_4c_situation_hyperedge_strict_ok": true,
+          "stale_4c_situation_hyperedge_promoted": true,
+          "stale_4c_situation_facts": [
+            {
+              "evidence_ids": [
+                "atom:documentEvidence:evidence:span:stale:v1"
+              ],
+              "id": "fact:document-hyperedge:doccomp:stale:sit:v1",
+              "lane": "RelationshipFact",
+              "predicate": "stale_v1_situation_frame",
+              "status": "accepted"
+            }
+          ],
+          "stale_4c_situation_projected_edges_count": 4,
+          "stale_4c_situation_invariant_failures": []
+        },
+        "summary": "Stale v1 sidecar lacks text SHA-256 verification across Stage 1->2->3->4c: stale_snapshot_id=graph-rebuild:cf01_inbounds_contradicting_v1:note:cf01_inbounds_contradicting_v1:100 accepted in 4c (skipped_basis_strict_ok=True, situation_hyperedge_strict_ok=True, stale_situation_hyperedge_promoted=True, 4c_sit_invariant_failures=[])."
+      },
+      {
+        "id": "cf01_shortened_oob",
+        "family": "CF-01",
+        "kind": "controlled_shortened_out_of_bounds",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Cross-component contract failure",
+        "first_incorrect_stage": "Stage 1->2/3/4c provenance boundary",
+        "expected_invariant": "Byte ranges > text.len() must be rejected before projection.",
+        "observed": {
+          "v1_sha256": "f3a4fcb43afe453f05b61c10dc0e22f9587c7ea94f62b6cc46c204f53b65952f",
+          "v2_sha256": "4969acfe3e4127bc6eea8fbdde61bdf2f0185dd513876a986e42b690e42c5c4d",
+          "v1_bytes": 75,
+          "v2_bytes": 16,
+          "stale_hit_count": 4,
+          "stale_oob_hits": 3,
+          "stale_hint_oob_in_v2": true,
+          "stale_s3_oob_lens_chunks": 0,
+          "stale_s3_cue_hit_refs": [],
+          "stale_s3_source_hint_refs": [
+            "hint:0:0",
+            "hint:3:0"
+          ],
+          "stage3_notes": "build_lens_chunks anchors LensChunk start/end to v2 base_chunks while silently accepting OOB LensSurfaceHit and LensChunkHint refs.",
+          "stale_anchor_oob_in_v2": true,
+          "stale_4c_strict_ok": true,
+          "stale_4c_atoms_count": 18,
+          "stale_4c_bundles_count": 1,
+          "stale_4c_projected_edges_count": 1,
+          "stale_4c_facts_count": 0,
+          "stale_4c_has_escaped_fact": false,
+          "stale_4c_invariant_failures": [],
+          "stale_4c_compile_invariant_failures": [],
+          "stale_4c_situation_hyperedge_strict_ok": true,
+          "stale_4c_situation_hyperedge_promoted": true,
+          "stale_4c_situation_facts": [
+            {
+              "evidence_ids": [
+                "atom:documentEvidence:evidence:span:stale:v1"
+              ],
+              "id": "fact:document-hyperedge:doccomp:stale:sit:v1",
+              "lane": "RelationshipFact",
+              "predicate": "stale_v1_situation_frame",
+              "status": "accepted"
+            }
+          ],
+          "stale_4c_situation_projected_edges_count": 4,
+          "stale_4c_situation_invariant_failures": []
+        },
+        "summary": "Stale v1 SurfaceHits/hints/anchors/situation hyperedge propagated against shortened v2 (16B < v1 75B): stale_oob_hits=3, stale_hint_oob_in_v2=True, stale_s3_oob_lens_chunks=0 (build_lens_chunks anchors chunks on v2 base_chunks while accepting stale cue/hint refs []/['hint:0:0', 'hint:3:0']), stale_anchor_oob_in_v2=True, 4c_skipped_strict_ok=True, 4c_situation_strict_ok=True, stale_situation_hyperedge_promoted=True, 4c_sit_invariant_failures=[]."
+      },
+      {
+        "id": "cf01_cosmetic_neg_ctrl",
+        "family": "CF-01",
+        "kind": "negative_decision_preserving_control",
+        "status": "PASS_CONTROL",
+        "classification": "Expected behavior under the current contract",
+        "first_incorrect_stage": null,
+        "expected_invariant": "Cosmetic whitespace edit preserves semantic decision.",
+        "observed": {
+          "v1_sha256": "d713910dc8278ea8fba1e2ad22e14cb72da9843147a7c107477554e615ff0da2",
+          "v2_sha256": "241fc9728dfe6903662cc97279938c4572d5062310c92f666eb767f3fa3b46c4",
+          "v1_bytes": 34,
+          "v2_bytes": 35,
+          "stale_hit_count": 2,
+          "stale_oob_hits": 0,
+          "stale_hint_oob_in_v2": false,
+          "stale_s3_oob_lens_chunks": 0,
+          "stale_s3_cue_hit_refs": [],
+          "stale_s3_source_hint_refs": [
+            "hint:1:0",
+            "hint:2:1",
+            "hint:3:0"
+          ],
+          "stage3_notes": "build_lens_chunks anchors LensChunk start/end to v2 base_chunks while silently accepting OOB LensSurfaceHit and LensChunkHint refs.",
+          "stale_anchor_oob_in_v2": false,
+          "stale_4c_strict_ok": true,
+          "stale_4c_atoms_count": 18,
+          "stale_4c_bundles_count": 1,
+          "stale_4c_projected_edges_count": 1,
+          "stale_4c_facts_count": 0,
+          "stale_4c_has_escaped_fact": false,
+          "stale_4c_invariant_failures": [],
+          "stale_4c_compile_invariant_failures": [],
+          "stale_4c_situation_hyperedge_strict_ok": true,
+          "stale_4c_situation_hyperedge_promoted": true,
+          "stale_4c_situation_facts": [
+            {
+              "evidence_ids": [
+                "atom:documentEvidence:evidence:span:stale:v1"
+              ],
+              "id": "fact:document-hyperedge:doccomp:stale:sit:v1",
+              "lane": "RelationshipFact",
+              "predicate": "stale_v1_situation_frame",
+              "status": "accepted"
+            }
+          ],
+          "stale_4c_situation_projected_edges_count": 4,
+          "stale_4c_situation_invariant_failures": []
+        },
+        "summary": "Cosmetic whitespace edit preserves Stage 4a relationships/edges (preserved=True)."
+      },
+      {
+        "id": "cf01_fresh_sidecar_pos_ctrl",
+        "family": "CF-01",
+        "kind": "positive_fresh_control",
+        "status": "PASS_CONTROL",
+        "classification": "Expected behavior under the current contract",
+        "first_incorrect_stage": null,
+        "expected_invariant": "Fresh matching sidecar yields clean consistent state across Stages 1-4.",
+        "observed": {
+          "v1_sha256": "63d56bbb7e74cf8f5d760b439b33790f8646de1c34926077c002e76566beb2db",
+          "v2_sha256": "63d56bbb7e74cf8f5d760b439b33790f8646de1c34926077c002e76566beb2db",
+          "v1_bytes": 48,
+          "v2_bytes": 48,
+          "stale_hit_count": 2,
+          "stale_oob_hits": 0,
+          "stale_hint_oob_in_v2": false,
+          "stale_s3_oob_lens_chunks": 0,
+          "stale_s3_cue_hit_refs": [],
+          "stale_s3_source_hint_refs": [
+            "hint:0:0",
+            "hint:1:1",
+            "hint:2:0"
+          ],
+          "stage3_notes": "build_lens_chunks anchors LensChunk start/end to v2 base_chunks while silently accepting OOB LensSurfaceHit and LensChunkHint refs.",
+          "stale_anchor_oob_in_v2": false,
+          "stale_4c_strict_ok": true,
+          "stale_4c_atoms_count": 18,
+          "stale_4c_bundles_count": 1,
+          "stale_4c_projected_edges_count": 1,
+          "stale_4c_facts_count": 0,
+          "stale_4c_has_escaped_fact": false,
+          "stale_4c_invariant_failures": [],
+          "stale_4c_compile_invariant_failures": [],
+          "stale_4c_situation_hyperedge_strict_ok": true,
+          "stale_4c_situation_hyperedge_promoted": true,
+          "stale_4c_situation_facts": [
+            {
+              "evidence_ids": [
+                "atom:documentEvidence:evidence:span:stale:v1"
+              ],
+              "id": "fact:document-hyperedge:doccomp:stale:sit:v1",
+              "lane": "RelationshipFact",
+              "predicate": "stale_v1_situation_frame",
+              "status": "accepted"
+            }
+          ],
+          "stale_4c_situation_projected_edges_count": 4,
+          "stale_4c_situation_invariant_failures": []
+        },
+        "summary": "Fresh matching sidecar has 0 OOB hits/chunks, consistent Stage 4a/4b/4c outputs."
+      },
+      {
+        "id": "cf01_shortrun_passage",
+        "family": "CF-01",
+        "kind": "benchmark_shortrun_revision",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Cross-component contract failure",
+        "first_incorrect_stage": "Stage 1->2/3/4c provenance boundary",
+        "expected_invariant": "Edited benchmark passage must invalidate stale escape/causal sidecar.",
+        "observed": {
+          "v1_sha256": "230e625403abef5d466e1c4ad0bf8ec6d38eb3c70ee3cfe79ea46bd594ca3b91",
+          "v2_sha256": "1e0fa4cf6a68087380c1f0126f3b887a5ef67831770a5860e16f0c6653b41ab9",
+          "v1_bytes": 225,
+          "v2_bytes": 237,
+          "stale_hit_count": 4,
+          "stale_oob_hits": 0,
+          "stale_hint_oob_in_v2": false,
+          "stale_s3_oob_lens_chunks": 0,
+          "stale_s3_cue_hit_refs": [],
+          "stale_s3_source_hint_refs": [
+            "hint:2:0",
+            "hint:3:0"
+          ],
+          "stage3_notes": "build_lens_chunks anchors LensChunk start/end to v2 base_chunks while silently accepting OOB LensSurfaceHit and LensChunkHint refs.",
+          "stale_anchor_oob_in_v2": false,
+          "stale_4c_strict_ok": true,
+          "stale_4c_atoms_count": 22,
+          "stale_4c_bundles_count": 6,
+          "stale_4c_projected_edges_count": 6,
+          "stale_4c_facts_count": 0,
+          "stale_4c_has_escaped_fact": false,
+          "stale_4c_invariant_failures": [],
+          "stale_4c_compile_invariant_failures": [],
+          "stale_4c_situation_hyperedge_strict_ok": true,
+          "stale_4c_situation_hyperedge_promoted": true,
+          "stale_4c_situation_facts": [
+            {
+              "evidence_ids": [
+                "atom:documentEvidence:evidence:span:stale:v1"
+              ],
+              "id": "fact:document-hyperedge:doccomp:stale:sit:v1",
+              "lane": "RelationshipFact",
+              "predicate": "stale_v1_situation_frame",
+              "status": "accepted"
+            }
+          ],
+          "stale_4c_situation_projected_edges_count": 9,
+          "stale_4c_situation_invariant_failures": []
+        },
+        "summary": "Stale v1 sidecar lacks text SHA-256 verification across Stage 1->2->3->4c: stale_snapshot_id=graph-rebuild:cf01_shortrun_passage_v1:note:cf01_shortrun_passage_v1:100 accepted in 4c (skipped_basis_strict_ok=True, situation_hyperedge_strict_ok=True, stale_situation_hyperedge_promoted=True, 4c_sit_invariant_failures=[])."
+      }
+    ],
+    "CF-02": [
+      {
+        "id": "cf02_active_approve",
+        "family": "CF-02",
+        "kind": "controlled_active_swap",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (facts.rs::upsert_typed_edge)",
+        "expected_invariant": "Actor and recipient roles must swap between A and B across 4a/4b/4c.",
+        "observed": {
+          "a_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "b_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-rowan",
+              "e-mira",
+              "approves_or_accepts"
+            ]
+          ],
+          "a_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "b_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "a_4a_events": [
+            [
+              "approval_event in chunk 1",
+              [
+                "e-mira",
+                "e-rowan"
+              ]
+            ]
+          ],
+          "b_4a_events": [
+            [
+              "approval_event in chunk 1",
+              [
+                "e-rowan",
+                "e-mira"
+              ]
+            ]
+          ],
+          "a_4a_causal_edges": [],
+          "b_4a_causal_edges": [],
+          "a_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "object",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "time",
+                  "before the launch",
+                  null
+                ]
+              ]
+            }
+          ],
+          "b_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "object",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "time",
+                  "before the launch",
+                  null
+                ]
+              ]
+            }
+          ],
+          "a_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_active_approve_a:0:e-mira:approves_or_accepts:e-rowan",
+              "atom:entity:e-mira",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_active_approve_a:0:e-mira:approves_or_accepts:e-rowan",
+              "atom:entity:e-rowan",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "b_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_active_approve_b:0:e-rowan:approves_or_accepts:e-mira",
+              "atom:entity:e-rowan",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_active_approve_b:0:e-rowan:approves_or_accepts:e-mira",
+              "atom:entity:e-mira",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "c_4a_rels": null,
+          "c_4b_props": null
+        },
+        "summary": "4a GraphRelationship swaps ([('e-mira', 'e-rowan', 'co_occurs_with'), ('e-mira', 'e-rowan', 'approves_or_accepts')] vs [('e-mira', 'e-rowan', 'co_occurs_with'), ('e-rowan', 'e-mira', 'approves_or_accepts')]) and 4b tracks arguments, but 4a GraphEdge collapses direction via left.id <= right.id sort: both A & B emit [('e-mira', 'e-rowan', 'anchored-cooccurrence'), ('e-mira', 'e-rowan', 'approves_or_accepts')]."
+      },
+      {
+        "id": "cf02_active_warn",
+        "family": "CF-02",
+        "kind": "controlled_active_swap",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (facts.rs::upsert_typed_edge)",
+        "expected_invariant": "Warn event/relation roles must distinguish speaker and target.",
+        "observed": {
+          "a_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ]
+          ],
+          "b_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ]
+          ],
+          "a_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "b_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "a_4a_events": [
+            [
+              "warning_event in chunk 1",
+              [
+                "e-mira",
+                "e-rowan"
+              ]
+            ]
+          ],
+          "b_4a_events": [
+            [
+              "warning_event in chunk 1",
+              [
+                "e-rowan",
+                "e-mira"
+              ]
+            ]
+          ],
+          "a_4a_causal_edges": [],
+          "b_4a_causal_edges": [],
+          "a_4b_props": [
+            {
+              "predicate": "warned",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "object",
+                  "Rowan",
+                  "e-rowan"
+                ]
+              ]
+            }
+          ],
+          "b_4b_props": [
+            {
+              "predicate": "warned",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "object",
+                  "Mira",
+                  "e-mira"
+                ]
+              ]
+            }
+          ],
+          "a_4c_edges": [
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "b_4c_edges": [
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "c_4a_rels": null,
+          "c_4b_props": null
+        },
+        "summary": "4a GraphRelationship swaps ([('e-mira', 'e-rowan', 'co_occurs_with')] vs [('e-mira', 'e-rowan', 'co_occurs_with')]) and 4b tracks arguments, but 4a GraphEdge collapses direction via left.id <= right.id sort: both A & B emit [('e-mira', 'e-rowan', 'anchored-cooccurrence')]."
+      },
+      {
+        "id": "cf02_active_betray",
+        "family": "CF-02",
+        "kind": "controlled_active_swap",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (facts.rs::upsert_typed_edge)",
+        "expected_invariant": "Betrayal directionality (source -> target) must flip between A and B.",
+        "observed": {
+          "a_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "betrays"
+            ]
+          ],
+          "b_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-rowan",
+              "e-mira",
+              "betrays"
+            ]
+          ],
+          "a_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "b_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "a_4a_events": [],
+          "b_4a_events": [],
+          "a_4a_causal_edges": [],
+          "b_4a_causal_edges": [],
+          "a_4b_props": [
+            {
+              "predicate": "betrayed",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "object",
+                  "Rowan",
+                  "e-rowan"
+                ]
+              ]
+            },
+            {
+              "predicate": "during",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "object",
+                  "the audit",
+                  null
+                ]
+              ]
+            }
+          ],
+          "b_4b_props": [
+            {
+              "predicate": "betrayed",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "object",
+                  "Mira",
+                  "e-mira"
+                ]
+              ]
+            },
+            {
+              "predicate": "during",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "object",
+                  "the audit",
+                  null
+                ]
+              ]
+            }
+          ],
+          "a_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_active_betray_a:0:e-mira:betrays:e-rowan",
+              "atom:entity:e-mira",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_active_betray_a:0:e-mira:betrays:e-rowan",
+              "atom:entity:e-rowan",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "b_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_active_betray_b:0:e-rowan:betrays:e-mira",
+              "atom:entity:e-rowan",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_active_betray_b:0:e-rowan:betrays:e-mira",
+              "atom:entity:e-mira",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "c_4a_rels": null,
+          "c_4b_props": null
+        },
+        "summary": "4a GraphRelationship swaps ([('e-mira', 'e-rowan', 'co_occurs_with'), ('e-mira', 'e-rowan', 'betrays')] vs [('e-mira', 'e-rowan', 'co_occurs_with'), ('e-rowan', 'e-mira', 'betrays')]) and 4b tracks arguments, but 4a GraphEdge collapses direction via left.id <= right.id sort: both A & B emit [('e-mira', 'e-rowan', 'anchored-cooccurrence')]."
+      },
+      {
+        "id": "cf02_passive_approve",
+        "family": "CF-02",
+        "kind": "controlled_passive_paraphrase",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (facts.rs::derive_typed_relationships)",
+        "expected_invariant": "Passive paraphrase must preserve Mira as actor and Rowan as recipient.",
+        "observed": {
+          "a_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "b_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-rowan",
+              "e-mira",
+              "approves_or_accepts"
+            ]
+          ],
+          "a_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "b_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "a_4a_events": [
+            [
+              "approval_event in chunk 1",
+              [
+                "e-mira",
+                "e-rowan"
+              ]
+            ]
+          ],
+          "b_4a_events": [
+            [
+              "approval_event in chunk 1",
+              [
+                "e-rowan",
+                "e-mira"
+              ]
+            ]
+          ],
+          "a_4a_causal_edges": [],
+          "b_4a_causal_edges": [],
+          "a_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "object",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "time",
+                  "before the launch",
+                  null
+                ]
+              ]
+            }
+          ],
+          "b_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "object",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "context",
+                  "by Mira before the launch",
+                  null
+                ]
+              ]
+            }
+          ],
+          "a_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_passive_approve_a:0:e-mira:approves_or_accepts:e-rowan",
+              "atom:entity:e-mira",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_passive_approve_a:0:e-mira:approves_or_accepts:e-rowan",
+              "atom:entity:e-rowan",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "b_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_passive_approve_b:0:e-rowan:approves_or_accepts:e-mira",
+              "atom:entity:e-rowan",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_passive_approve_b:0:e-rowan:approves_or_accepts:e-mira",
+              "atom:entity:e-mira",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "c_4a_rels": null,
+          "c_4b_props": null
+        },
+        "summary": "4a surface-order scan inverts typed relationship direction on passive B ([('e-rowan', 'e-mira', 'approves_or_accepts')]) vs active A ([('e-mira', 'e-rowan', 'approves_or_accepts')]); 4a GraphEdges also collapse ([('e-mira', 'e-rowan', 'anchored-cooccurrence'), ('e-mira', 'e-rowan', 'approves_or_accepts')] vs [('e-mira', 'e-rowan', 'anchored-cooccurrence'), ('e-mira', 'e-rowan', 'approves_or_accepts')]). Stage 4b propositions ALSO assign passive surface subject=Rowan ([{'predicate': 'approved', 'relation_type': 'action', 'negated': False, 'polarity': 'positive', 'arguments': [('subject', 'Rowan', 'e-rowan'), ('object', 'Mira', 'e-mira'), ('context', 'by Mira before the launch', None)]}])."
+      },
+      {
+        "id": "cf02_passive_warn",
+        "family": "CF-02",
+        "kind": "controlled_passive_paraphrase",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (missing typed relation cue; unordered co_occurs_with/events) + Stage 4b (semantic.rs passive role inversion)",
+        "expected_invariant": "Passive paraphrase must preserve Mira as warner and Rowan as recipient.",
+        "observed": {
+          "a_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ]
+          ],
+          "b_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ]
+          ],
+          "a_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "b_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "a_4a_events": [
+            [
+              "warning_event in chunk 1",
+              [
+                "e-mira",
+                "e-rowan"
+              ]
+            ]
+          ],
+          "b_4a_events": [
+            [
+              "warning_event in chunk 1",
+              [
+                "e-rowan",
+                "e-mira"
+              ]
+            ]
+          ],
+          "a_4a_causal_edges": [],
+          "b_4a_causal_edges": [],
+          "a_4b_props": [
+            {
+              "predicate": "warned",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "object",
+                  "Rowan",
+                  "e-rowan"
+                ]
+              ]
+            }
+          ],
+          "b_4b_props": [
+            {
+              "predicate": "warned",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "object",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "context",
+                  "by Mira about the breach",
+                  null
+                ]
+              ]
+            }
+          ],
+          "a_4c_edges": [
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "b_4c_edges": [
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ]
+          ],
+          "c_4a_rels": null,
+          "c_4b_props": null
+        },
+        "summary": "4a lacks a typed warn cue in RELATION_CUE_GROUPS, so both A and B emit identical unordered co_occurs_with ([('e-mira', 'e-rowan', 'co_occurs_with')]) and unordered warning_event ([('warning_event in chunk 1', ['e-mira', 'e-rowan'])] vs [('warning_event in chunk 1', ['e-rowan', 'e-mira'])]) with collapsed GraphEdges ([('e-mira', 'e-rowan', 'anchored-cooccurrence')]); Stage 4b semantic.rs inverts passive B to subject=Rowan, object=Mira ([{'predicate': 'warned', 'relation_type': 'action', 'negated': False, 'polarity': 'positive', 'arguments': [('subject', 'Rowan', 'e-rowan'), ('object', 'Mira', 'e-mira'), ('context', 'by Mira about the breach', None)]}])."
+      },
+      {
+        "id": "cf02_causal_clause_swap",
+        "family": "CF-02",
+        "kind": "controlled_causal_swap_multichunk",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (facts.rs::build_causal_edges)",
+        "expected_invariant": "Cause and effect events must swap cleanly across multi-chunk causal edges.",
+        "observed": {
+          "a_4a_rels": [
+            [
+              "e-gate",
+              "e-mira",
+              "co_occurs_with"
+            ],
+            [
+              "e-gate",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-gate",
+              "e-vault",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-vault",
+              "co_occurs_with"
+            ],
+            [
+              "e-rowan",
+              "e-vault",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-gate",
+              "approves_or_accepts"
+            ],
+            [
+              "e-rowan",
+              "e-vault",
+              "scene_presence"
+            ]
+          ],
+          "b_4a_rels": [
+            [
+              "e-gate",
+              "e-mira",
+              "co_occurs_with"
+            ],
+            [
+              "e-gate",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-gate",
+              "e-vault",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-vault",
+              "co_occurs_with"
+            ],
+            [
+              "e-rowan",
+              "e-vault",
+              "co_occurs_with"
+            ],
+            [
+              "e-rowan",
+              "e-vault",
+              "scene_presence"
+            ],
+            [
+              "e-mira",
+              "e-gate",
+              "approves_or_accepts"
+            ]
+          ],
+          "a_4a_edges": [
+            [
+              "e-gate",
+              "e-mira",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-gate",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-gate",
+              "e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-mira",
+              "e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-rowan",
+              "e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-gate",
+              "e-mira",
+              "approves_or_accepts"
+            ],
+            [
+              "e-rowan",
+              "e-vault",
+              "scene_presence"
+            ]
+          ],
+          "b_4a_edges": [
+            [
+              "e-gate",
+              "e-mira",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-gate",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-gate",
+              "e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-mira",
+              "e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-rowan",
+              "e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-gate",
+              "e-mira",
+              "approves_or_accepts"
+            ],
+            [
+              "e-rowan",
+              "e-vault",
+              "scene_presence"
+            ]
+          ],
+          "a_4a_events": [
+            [
+              "approval_event in chunk 1",
+              [
+                "e-mira",
+                "e-gate",
+                "e-rowan",
+                "e-vault"
+              ]
+            ]
+          ],
+          "b_4a_events": [
+            [
+              "approval_event in chunk 1",
+              [
+                "e-rowan",
+                "e-vault",
+                "e-mira",
+                "e-gate"
+              ]
+            ]
+          ],
+          "a_4a_causal_edges": [],
+          "b_4a_causal_edges": [],
+          "a_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "object",
+                  "the gate",
+                  "e-gate"
+                ],
+                [
+                  "recipient",
+                  "Rowan",
+                  "e-rowan"
+                ]
+              ]
+            },
+            {
+              "predicate": "entered",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "object",
+                  "the vault",
+                  "e-vault"
+                ]
+              ]
+            },
+            {
+              "predicate": "signed",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "the vault",
+                  "e-vault"
+                ],
+                [
+                  "object",
+                  "the log",
+                  null
+                ]
+              ]
+            }
+          ],
+          "b_4b_props": [
+            {
+              "predicate": "entered",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "object",
+                  "the vault",
+                  "e-vault"
+                ],
+                [
+                  "recipient",
+                  "Mira",
+                  "e-mira"
+                ]
+              ]
+            },
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "object",
+                  "the gate",
+                  "e-gate"
+                ]
+              ]
+            },
+            {
+              "predicate": "signed",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "the gate",
+                  "e-gate"
+                ],
+                [
+                  "object",
+                  "the log",
+                  null
+                ]
+              ]
+            }
+          ],
+          "a_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_causal_clause_swap_a:0:e-mira:approves_or_accepts:e-gate",
+              "atom:entity:e-mira",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_causal_clause_swap_a:0:e-mira:approves_or_accepts:e-gate",
+              "atom:entity:e-gate",
+              "role:target"
+            ],
+            [
+              "fact:relationship:typed:cf02_causal_clause_swap_a:0:e-rowan:scene_presence:e-vault",
+              "atom:entity:e-rowan",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_causal_clause_swap_a:0:e-rowan:scene_presence:e-vault",
+              "atom:entity:e-vault",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-gate",
+              "atom:entity:e-mira",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-gate",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-gate",
+              "atom:entity:e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-rowan",
+              "atom:entity:e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-gate",
+              "atom:entity:e-mira",
+              "approves_or_accepts"
+            ],
+            [
+              "atom:entity:e-rowan",
+              "atom:entity:e-vault",
+              "scene_presence"
+            ]
+          ],
+          "b_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_causal_clause_swap_b:0:e-rowan:scene_presence:e-vault",
+              "atom:entity:e-rowan",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_causal_clause_swap_b:0:e-rowan:scene_presence:e-vault",
+              "atom:entity:e-vault",
+              "role:target"
+            ],
+            [
+              "fact:relationship:typed:cf02_causal_clause_swap_b:0:e-mira:approves_or_accepts:e-gate",
+              "atom:entity:e-mira",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_causal_clause_swap_b:0:e-mira:approves_or_accepts:e-gate",
+              "atom:entity:e-gate",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-gate",
+              "atom:entity:e-mira",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-gate",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-gate",
+              "atom:entity:e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-rowan",
+              "atom:entity:e-vault",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-gate",
+              "atom:entity:e-mira",
+              "approves_or_accepts"
+            ],
+            [
+              "atom:entity:e-rowan",
+              "atom:entity:e-vault",
+              "scene_presence"
+            ]
+          ],
+          "c_4a_rels": null,
+          "c_4b_props": null
+        },
+        "summary": "4a causal_edges A=[] vs B=[], rels A=[('e-gate', 'e-mira', 'co_occurs_with'), ('e-gate', 'e-rowan', 'co_occurs_with'), ('e-gate', 'e-vault', 'co_occurs_with'), ('e-mira', 'e-rowan', 'co_occurs_with'), ('e-mira', 'e-vault', 'co_occurs_with'), ('e-rowan', 'e-vault', 'co_occurs_with'), ('e-mira', 'e-gate', 'approves_or_accepts'), ('e-rowan', 'e-vault', 'scene_presence')] vs B=[('e-gate', 'e-mira', 'co_occurs_with'), ('e-gate', 'e-rowan', 'co_occurs_with'), ('e-gate', 'e-vault', 'co_occurs_with'), ('e-mira', 'e-rowan', 'co_occurs_with'), ('e-mira', 'e-vault', 'co_occurs_with'), ('e-rowan', 'e-vault', 'co_occurs_with'), ('e-rowan', 'e-vault', 'scene_presence'), ('e-mira', 'e-gate', 'approves_or_accepts')]; 4a causal_edges only fires across chunk ordinals when pair[1].chunk_id matches CAUSAL_CUES."
+      },
+      {
+        "id": "cf02_negation_flip",
+        "family": "CF-02",
+        "kind": "controlled_negation_flip",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (facts.rs::ACCEPTANCE_CUES)",
+        "expected_invariant": "Negated approval must not emit an accepted positive approves_or_accepts edge.",
+        "observed": {
+          "a_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "b_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "a_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "b_4a_edges": [
+            [
+              "e-mira",
+              "e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "a_4a_events": [
+            [
+              "approval_event in chunk 1",
+              [
+                "e-mira",
+                "e-rowan"
+              ]
+            ]
+          ],
+          "b_4a_events": [
+            [
+              "approval_event in chunk 1",
+              [
+                "e-mira",
+                "e-rowan"
+              ]
+            ]
+          ],
+          "a_4a_causal_edges": [],
+          "b_4a_causal_edges": [],
+          "a_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "object",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "time",
+                  "before the launch",
+                  null
+                ]
+              ]
+            }
+          ],
+          "b_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": true,
+              "polarity": "negative",
+              "arguments": [
+                [
+                  "subject",
+                  "Mira",
+                  "e-mira"
+                ],
+                [
+                  "object",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "time",
+                  "before the launch",
+                  null
+                ]
+              ]
+            }
+          ],
+          "a_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_negation_flip_a:0:e-mira:approves_or_accepts:e-rowan",
+              "atom:entity:e-mira",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_negation_flip_a:0:e-mira:approves_or_accepts:e-rowan",
+              "atom:entity:e-rowan",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "b_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_negation_flip_b:0:e-mira:approves_or_accepts:e-rowan",
+              "atom:entity:e-mira",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_negation_flip_b:0:e-mira:approves_or_accepts:e-rowan",
+              "atom:entity:e-rowan",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-mira",
+              "atom:entity:e-rowan",
+              "approves_or_accepts"
+            ]
+          ],
+          "c_4a_rels": [
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ]
+          ],
+          "c_4b_props": []
+        },
+        "summary": "Negation asymmetry in 4a: 'had not approved' STILL triggers positive approves_or_accepts=[('e-mira', 'e-rowan', 'co_occurs_with'), ('e-mira', 'e-rowan', 'approves_or_accepts')] (4c projected_edges=[('fact:relationship:typed:cf02_negation_flip_b:0:e-mira:approves_or_accepts:e-rowan', 'atom:entity:e-mira', 'role:source'), ('fact:relationship:typed:cf02_negation_flip_b:0:e-mira:approves_or_accepts:e-rowan', 'atom:entity:e-rowan', 'role:target'), ('atom:entity:e-mira', 'atom:entity:e-rowan', 'anchored-cooccurrence'), ('atom:entity:e-mira', 'atom:entity:e-rowan', 'approves_or_accepts')]), whereas 'did not approve' drops cue ([('e-mira', 'e-rowan', 'co_occurs_with')]); Stage 4b factuality flags negated: B=True, C=False."
+      },
+      {
+        "id": "cf02_shortrun_role_swap",
+        "family": "CF-02",
+        "kind": "benchmark_shortrun_role_swap",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (facts.rs::upsert_typed_edge / event cooccurrence)",
+        "expected_invariant": "Transfer actor and recipient must flip in Ryan/Renesco delivery passage.",
+        "observed": {
+          "a_4a_rels": [
+            [
+              "e-quicksave",
+              "e-renesco",
+              "co_occurs_with"
+            ],
+            [
+              "e-quicksave",
+              "e-ryan",
+              "co_occurs_with"
+            ],
+            [
+              "e-renesco",
+              "e-ryan",
+              "co_occurs_with"
+            ],
+            [
+              "e-ryan",
+              "e-renesco",
+              "transfers_or_receives"
+            ]
+          ],
+          "b_4a_rels": [
+            [
+              "e-quicksave",
+              "e-renesco",
+              "co_occurs_with"
+            ],
+            [
+              "e-quicksave",
+              "e-ryan",
+              "co_occurs_with"
+            ],
+            [
+              "e-renesco",
+              "e-ryan",
+              "co_occurs_with"
+            ],
+            [
+              "e-renesco",
+              "e-ryan",
+              "transfers_or_receives"
+            ]
+          ],
+          "a_4a_edges": [
+            [
+              "e-quicksave",
+              "e-renesco",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-quicksave",
+              "e-ryan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-renesco",
+              "e-ryan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-renesco",
+              "e-ryan",
+              "transfers_or_receives"
+            ]
+          ],
+          "b_4a_edges": [
+            [
+              "e-quicksave",
+              "e-renesco",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-quicksave",
+              "e-ryan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-renesco",
+              "e-ryan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "e-renesco",
+              "e-ryan",
+              "transfers_or_receives"
+            ]
+          ],
+          "a_4a_events": [
+            [
+              "contact_or_transfer_event in chunk 1",
+              [
+                "e-ryan",
+                "e-renesco",
+                "e-quicksave"
+              ]
+            ]
+          ],
+          "b_4a_events": [
+            [
+              "contact_or_transfer_event in chunk 1",
+              [
+                "e-renesco",
+                "e-ryan",
+                "e-quicksave"
+              ]
+            ]
+          ],
+          "a_4a_causal_edges": [],
+          "b_4a_causal_edges": [],
+          "a_4b_props": [
+            {
+              "predicate": "handed",
+              "relation_type": "action",
+              "negated": true,
+              "polarity": "negative",
+              "arguments": [
+                [
+                  "subject",
+                  "Ryan",
+                  "e-ryan"
+                ],
+                [
+                  "object",
+                  "the briefcase",
+                  null
+                ]
+              ]
+            },
+            {
+              "predicate": "caring",
+              "relation_type": "action",
+              "negated": true,
+              "polarity": "negative",
+              "arguments": [
+                [
+                  "subject",
+                  "not",
+                  null
+                ],
+                [
+                  "object",
+                  "about",
+                  null
+                ]
+              ]
+            },
+            {
+              "predicate": "delivered",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "always",
+                  null
+                ],
+                [
+                  "object",
+                  "no",
+                  null
+                ]
+              ]
+            },
+            {
+              "predicate": "needed",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Quicksave",
+                  "e-quicksave"
+                ]
+              ]
+            }
+          ],
+          "b_4b_props": [
+            {
+              "predicate": "handed",
+              "relation_type": "action",
+              "negated": true,
+              "polarity": "negative",
+              "arguments": [
+                [
+                  "subject",
+                  "Renesco",
+                  "e-renesco"
+                ],
+                [
+                  "object",
+                  "the briefcase",
+                  null
+                ]
+              ]
+            },
+            {
+              "predicate": "caring",
+              "relation_type": "action",
+              "negated": true,
+              "polarity": "negative",
+              "arguments": [
+                [
+                  "subject",
+                  "not",
+                  null
+                ],
+                [
+                  "object",
+                  "about",
+                  null
+                ]
+              ]
+            },
+            {
+              "predicate": "delivered",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "always",
+                  null
+                ],
+                [
+                  "object",
+                  "no",
+                  null
+                ]
+              ]
+            },
+            {
+              "predicate": "needed",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Quicksave",
+                  "e-quicksave"
+                ]
+              ]
+            }
+          ],
+          "a_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_shortrun_role_swap_a:0:e-ryan:transfers_or_receives:e-renesco",
+              "atom:entity:e-ryan",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_shortrun_role_swap_a:0:e-ryan:transfers_or_receives:e-renesco",
+              "atom:entity:e-renesco",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-quicksave",
+              "atom:entity:e-renesco",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-quicksave",
+              "atom:entity:e-ryan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-renesco",
+              "atom:entity:e-ryan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-renesco",
+              "atom:entity:e-ryan",
+              "transfers_or_receives"
+            ]
+          ],
+          "b_4c_edges": [
+            [
+              "fact:relationship:typed:cf02_shortrun_role_swap_b:0:e-renesco:transfers_or_receives:e-ryan",
+              "atom:entity:e-renesco",
+              "role:source"
+            ],
+            [
+              "fact:relationship:typed:cf02_shortrun_role_swap_b:0:e-renesco:transfers_or_receives:e-ryan",
+              "atom:entity:e-ryan",
+              "role:target"
+            ],
+            [
+              "atom:entity:e-quicksave",
+              "atom:entity:e-renesco",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-quicksave",
+              "atom:entity:e-ryan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-renesco",
+              "atom:entity:e-ryan",
+              "anchored-cooccurrence"
+            ],
+            [
+              "atom:entity:e-renesco",
+              "atom:entity:e-ryan",
+              "transfers_or_receives"
+            ]
+          ],
+          "c_4a_rels": null,
+          "c_4b_props": null
+        },
+        "summary": "Benchmark role swap: 4a edges A=[('e-quicksave', 'e-renesco', 'anchored-cooccurrence'), ('e-quicksave', 'e-ryan', 'anchored-cooccurrence'), ('e-renesco', 'e-ryan', 'anchored-cooccurrence'), ('e-renesco', 'e-ryan', 'transfers_or_receives')] vs B=[('e-quicksave', 'e-renesco', 'anchored-cooccurrence'), ('e-quicksave', 'e-ryan', 'anchored-cooccurrence'), ('e-renesco', 'e-ryan', 'anchored-cooccurrence'), ('e-renesco', 'e-ryan', 'transfers_or_receives')], rels A=[('e-quicksave', 'e-renesco', 'co_occurs_with'), ('e-quicksave', 'e-ryan', 'co_occurs_with'), ('e-renesco', 'e-ryan', 'co_occurs_with'), ('e-ryan', 'e-renesco', 'transfers_or_receives')] vs B=[('e-quicksave', 'e-renesco', 'co_occurs_with'), ('e-quicksave', 'e-ryan', 'co_occurs_with'), ('e-renesco', 'e-ryan', 'co_occurs_with'), ('e-renesco', 'e-ryan', 'transfers_or_receives')]; 4b props A=[{'predicate': 'handed', 'relation_type': 'action', 'negated': True, 'polarity': 'negative', 'arguments': [('subject', 'Ryan', 'e-ryan'), ('object', 'the briefcase', None)]}, {'predicate': 'caring', 'relation_type': 'action', 'negated': True, 'polarity': 'negative', 'arguments': [('subject', 'not', None), ('object', 'about', None)]}, {'predicate': 'delivered', 'relation_type': 'action', 'negated': False, 'polarity': 'positive', 'arguments': [('subject', 'always', None), ('object', 'no', None)]}, {'predicate': 'needed', 'relation_type': 'action', 'negated': False, 'polarity': 'positive', 'arguments': [('subject', 'Quicksave', 'e-quicksave')]}] vs B=[{'predicate': 'handed', 'relation_type': 'action', 'negated': True, 'polarity': 'negative', 'arguments': [('subject', 'Renesco', 'e-renesco'), ('object', 'the briefcase', None)]}, {'predicate': 'caring', 'relation_type': 'action', 'negated': True, 'polarity': 'negative', 'arguments': [('subject', 'not', None), ('object', 'about', None)]}, {'predicate': 'delivered', 'relation_type': 'action', 'negated': False, 'polarity': 'positive', 'arguments': [('subject', 'always', None), ('object', 'no', None)]}, {'predicate': 'needed', 'relation_type': 'action', 'negated': False, 'polarity': 'positive', 'arguments': [('subject', 'Quicksave', 'e-quicksave')]}]."
+      }
+    ],
+    "CF-03": [
+      {
+        "id": "cf03_controlled_21_known",
+        "family": "CF-03",
+        "kind": "controlled_21_regions_known_tail",
+        "status": "NO_DROPPED_TAIL",
+        "classification": "Expected behavior under the current contract",
+        "first_incorrect_stage": null,
+        "expected_invariant": "Critical causal tail must be routed/preserved under bounded compute.",
+        "observed": {
+          "sentence_count": 41,
+          "tail_sentence_index": 40,
+          "tail_need_vector": {
+            "candidate_count": 2,
+            "has_causal_or_temporal_cue": true,
+            "has_dialogue_structure": false,
+            "has_domain_signature": true,
+            "has_entity_pair": true,
+            "has_known_seed": true,
+            "has_named_event_candidate": true,
+            "has_nominal_role": false,
+            "has_pronoun": false,
+            "has_repeated_unknown_surface": false,
+            "has_unknown_cap_span": false,
+            "unknown_named_count": 0
+          },
+          "budget_20_routed_windows": 1,
+          "budget_20_includes_tail": true,
+          "budget_64_routed_windows": 1,
+          "budget_64_includes_tail": true,
+          "oracle_informed_diagnostic": {
+            "diagnostic_only": true,
+            "routed_windows": 1,
+            "tail_routed": true
+          },
+          "b20_4a_tail_anchors_present": true
+        },
+        "summary": "total_sentences=41: budget=20 routes 1 windows (tail_included=True), budget=64 routes 1 windows (tail_included=True), oracle_informed_diagnostic (diagnostic_only=True) routes=1."
+      },
+      {
+        "id": "cf03_controlled_21_1unknown",
+        "family": "CF-03",
+        "kind": "controlled_21_regions_1unknown_tail",
+        "status": "NO_DROPPED_TAIL",
+        "classification": "Expected behavior under the current contract",
+        "first_incorrect_stage": null,
+        "expected_invariant": "Decision-critical sentence with 1 unknown entity must be routed when needed.",
+        "observed": {
+          "sentence_count": 41,
+          "tail_sentence_index": 40,
+          "tail_need_vector": {
+            "candidate_count": 2,
+            "has_causal_or_temporal_cue": true,
+            "has_dialogue_structure": false,
+            "has_domain_signature": true,
+            "has_entity_pair": true,
+            "has_known_seed": true,
+            "has_named_event_candidate": true,
+            "has_nominal_role": false,
+            "has_pronoun": false,
+            "has_repeated_unknown_surface": false,
+            "has_unknown_cap_span": true,
+            "unknown_named_count": 1
+          },
+          "budget_20_routed_windows": 1,
+          "budget_20_includes_tail": true,
+          "budget_64_routed_windows": 1,
+          "budget_64_includes_tail": true,
+          "oracle_informed_diagnostic": {
+            "diagnostic_only": true,
+            "routed_windows": 1,
+            "tail_routed": true
+          },
+          "b20_4a_tail_anchors_present": true
+        },
+        "summary": "total_sentences=41: budget=20 routes 1 windows (tail_included=True), budget=64 routes 1 windows (tail_included=True), oracle_informed_diagnostic (diagnostic_only=True) routes=1."
+      },
+      {
+        "id": "cf03_midrun_21_grounded",
+        "family": "CF-03",
+        "kind": "benchmark_midrun_21_regions",
+        "status": "NO_DROPPED_TAIL",
+        "classification": "Expected behavior under the current contract",
+        "first_incorrect_stage": null,
+        "expected_invariant": "Benchmark-grounded 21-region passage must preserve critical tail under budget.",
+        "observed": {
+          "sentence_count": 47,
+          "tail_sentence_index": 46,
+          "tail_need_vector": {
+            "candidate_count": 3,
+            "has_causal_or_temporal_cue": true,
+            "has_dialogue_structure": false,
+            "has_domain_signature": true,
+            "has_entity_pair": true,
+            "has_known_seed": true,
+            "has_named_event_candidate": true,
+            "has_nominal_role": false,
+            "has_pronoun": false,
+            "has_repeated_unknown_surface": false,
+            "has_unknown_cap_span": true,
+            "unknown_named_count": 1
+          },
+          "budget_20_routed_windows": 4,
+          "budget_20_includes_tail": true,
+          "budget_64_routed_windows": 4,
+          "budget_64_includes_tail": true,
+          "oracle_informed_diagnostic": {
+            "diagnostic_only": true,
+            "routed_windows": 1,
+            "tail_routed": true
+          },
+          "b20_4a_tail_anchors_present": true
+        },
+        "summary": "total_sentences=47: budget=20 routes 4 windows (tail_included=True), budget=64 routes 4 windows (tail_included=True), oracle_informed_diagnostic (diagnostic_only=True) routes=1."
+      }
+    ],
+    "CF-04": [
+      {
+        "id": "cf04_ambiguous_alex",
+        "family": "CF-04",
+        "kind": "controlled_ambiguous_homonym",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (builder.rs::known.entries.first())",
+        "expected_invariant": "Ambiguous shared surface must defer rather than arbitrarily commit.",
+        "observed": {
+          "orderA_first_entry": "e-alex-concept",
+          "orderB_first_entry": "e-alex-char",
+          "stage2_known_matches": [
+            {
+              "candidate_entity_ids": [
+                "e-alex-concept",
+                "e-alex-char"
+              ],
+              "confidence": 1.0,
+              "range": [
+                0,
+                4
+              ],
+              "surface": "Alex"
+            }
+          ],
+          "stage2_mention_packets": [
+            [
+              "Alex",
+              "AcceptedKnown",
+              null
+            ]
+          ],
+          "stage2_adjudicate_routes": [],
+          "orderA_4a_anchors": [
+            [
+              "e-alex-concept",
+              "Alex"
+            ]
+          ],
+          "orderB_4a_anchors": [
+            [
+              "e-alex-char",
+              "Alex"
+            ]
+          ],
+          "order_sensitive_anchor_flip": true,
+          "orderA_4a_rels": [],
+          "orderB_4a_rels": [],
+          "orderA_4a_memory_state": [],
+          "orderB_4a_memory_state": [],
+          "orderA_4b_props": [
+            {
+              "predicate": "appeared",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Alex",
+                  "e-alex-concept"
+                ],
+                [
+                  "location",
+                  "in the log",
+                  null
+                ]
+              ]
+            }
+          ],
+          "orderB_4b_props": [
+            {
+              "predicate": "appeared",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Alex",
+                  "e-alex-char"
+                ],
+                [
+                  "location",
+                  "in the log",
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        "summary": "Stage 2 known_matches emits both candidate entity_ids, Stage 2 packet statuses=[('Alex', 'AcceptedKnown', None)], but Stage 4a builder.rs commits blindly to known.entries.first(): OrderA anchors=[('e-alex-concept', 'Alex')] vs OrderB anchors=[('e-alex-char', 'Alex')] (order_sensitive=True)."
+      },
+      {
+        "id": "cf04_conflicting_alex",
+        "family": "CF-04",
+        "kind": "controlled_conflicting_ab",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (builder.rs::known.entries.first())",
+        "expected_invariant": "Character Alex and Concept Alex must remain separated in conflicting context.",
+        "observed": {
+          "orderA_first_entry": "e-alex-concept",
+          "orderB_first_entry": "e-alex-char",
+          "stage2_known_matches": [
+            {
+              "candidate_entity_ids": [
+                "e-alex-concept",
+                "e-alex-char"
+              ],
+              "confidence": 1.0,
+              "range": [
+                0,
+                4
+              ],
+              "surface": "Alex"
+            },
+            {
+              "candidate_entity_ids": [
+                "e-alex-concept",
+                "e-alex-char"
+              ],
+              "confidence": 1.0,
+              "range": [
+                33,
+                37
+              ],
+              "surface": "Alex"
+            }
+          ],
+          "stage2_mention_packets": [
+            [
+              "Alex",
+              "AcceptedKnown",
+              null
+            ],
+            [
+              "Alex",
+              "AcceptedKnown",
+              null
+            ]
+          ],
+          "stage2_adjudicate_routes": [],
+          "orderA_4a_anchors": [
+            [
+              "e-alex-concept",
+              "Alex"
+            ],
+            [
+              "e-alex-concept",
+              "Alex"
+            ]
+          ],
+          "orderB_4a_anchors": [
+            [
+              "e-alex-char",
+              "Alex"
+            ],
+            [
+              "e-alex-char",
+              "Alex"
+            ]
+          ],
+          "order_sensitive_anchor_flip": true,
+          "orderA_4a_rels": [],
+          "orderB_4a_rels": [],
+          "orderA_4a_memory_state": [
+            {
+              "entity_id": "e-alex-concept",
+              "key": "decision_state",
+              "value": "chunk:0 cue:decision_state"
+            }
+          ],
+          "orderB_4a_memory_state": [
+            {
+              "entity_id": "e-alex-char",
+              "key": "decision_state",
+              "value": "chunk:0 cue:decision_state"
+            }
+          ],
+          "orderA_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Alex",
+                  "e-alex-concept"
+                ],
+                [
+                  "object",
+                  "the protocol while",
+                  null
+                ]
+              ]
+            },
+            {
+              "predicate": "remained",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Alex",
+                  "e-alex-concept"
+                ],
+                [
+                  "object",
+                  "an abstract concept",
+                  null
+                ]
+              ]
+            }
+          ],
+          "orderB_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Alex",
+                  "e-alex-char"
+                ],
+                [
+                  "object",
+                  "the protocol while",
+                  null
+                ]
+              ]
+            },
+            {
+              "predicate": "remained",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Alex",
+                  "e-alex-char"
+                ],
+                [
+                  "object",
+                  "an abstract concept",
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        "summary": "Stage 2 known_matches emits both candidate entity_ids, Stage 2 packet statuses=[('Alex', 'AcceptedKnown', None), ('Alex', 'AcceptedKnown', None)], but Stage 4a builder.rs commits blindly to known.entries.first(): OrderA anchors=[('e-alex-concept', 'Alex'), ('e-alex-concept', 'Alex')] vs OrderB anchors=[('e-alex-char', 'Alex'), ('e-alex-char', 'Alex')] (order_sensitive=True)."
+      },
+      {
+        "id": "cf04_decisive_character_alex",
+        "family": "CF-04",
+        "kind": "controlled_decisive_character",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (builder.rs::known.entries.first())",
+        "expected_invariant": "Character entity alex-researcher must be selected in Character context.",
+        "observed": {
+          "orderA_first_entry": "e-alex-concept",
+          "orderB_first_entry": "e-alex-char",
+          "stage2_known_matches": [
+            {
+              "candidate_entity_ids": [
+                "e-alex-concept",
+                "e-alex-char"
+              ],
+              "confidence": 1.0,
+              "range": [
+                0,
+                4
+              ],
+              "surface": "Alex"
+            },
+            {
+              "candidate_entity_ids": [
+                "e-rowan"
+              ],
+              "confidence": 1.0,
+              "range": [
+                14,
+                19
+              ],
+              "surface": "Rowan"
+            },
+            {
+              "candidate_entity_ids": [
+                "e-mira"
+              ],
+              "confidence": 1.0,
+              "range": [
+                49,
+                53
+              ],
+              "surface": "Mira"
+            }
+          ],
+          "stage2_mention_packets": [
+            [
+              "Alex",
+              "AcceptedKnown",
+              null
+            ],
+            [
+              "Rowan",
+              "AcceptedKnown",
+              "Known(EntityId(\"e-rowan\"))"
+            ],
+            [
+              "Mira",
+              "AcceptedKnown",
+              "Known(EntityId(\"e-mira\"))"
+            ]
+          ],
+          "stage2_adjudicate_routes": [],
+          "orderA_4a_anchors": [
+            [
+              "e-alex-concept",
+              "Alex"
+            ],
+            [
+              "e-rowan",
+              "Rowan"
+            ],
+            [
+              "e-mira",
+              "Mira"
+            ]
+          ],
+          "orderB_4a_anchors": [
+            [
+              "e-alex-char",
+              "Alex"
+            ],
+            [
+              "e-rowan",
+              "Rowan"
+            ],
+            [
+              "e-mira",
+              "Mira"
+            ]
+          ],
+          "order_sensitive_anchor_flip": true,
+          "orderA_4a_rels": [
+            [
+              "e-alex-concept",
+              "e-mira",
+              "co_occurs_with"
+            ],
+            [
+              "e-alex-concept",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-alex-concept",
+              "e-rowan",
+              "approves_or_accepts"
+            ],
+            [
+              "e-rowan",
+              "e-mira",
+              "scene_presence"
+            ]
+          ],
+          "orderB_4a_rels": [
+            [
+              "e-alex-char",
+              "e-mira",
+              "co_occurs_with"
+            ],
+            [
+              "e-alex-char",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-mira",
+              "e-rowan",
+              "co_occurs_with"
+            ],
+            [
+              "e-alex-char",
+              "e-rowan",
+              "approves_or_accepts"
+            ],
+            [
+              "e-rowan",
+              "e-mira",
+              "scene_presence"
+            ]
+          ],
+          "orderA_4a_memory_state": [
+            {
+              "entity_id": "e-alex-concept",
+              "key": "decision_state",
+              "value": "chunk:0 cue:decision_state"
+            },
+            {
+              "entity_id": "e-rowan",
+              "key": "decision_state",
+              "value": "chunk:0 cue:decision_state"
+            },
+            {
+              "entity_id": "e-mira",
+              "key": "decision_state",
+              "value": "chunk:0 cue:decision_state"
+            }
+          ],
+          "orderB_4a_memory_state": [
+            {
+              "entity_id": "e-alex-char",
+              "key": "decision_state",
+              "value": "chunk:0 cue:decision_state"
+            },
+            {
+              "entity_id": "e-rowan",
+              "key": "decision_state",
+              "value": "chunk:0 cue:decision_state"
+            },
+            {
+              "entity_id": "e-mira",
+              "key": "decision_state",
+              "value": "chunk:0 cue:decision_state"
+            }
+          ],
+          "orderA_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Alex",
+                  "e-alex-concept"
+                ],
+                [
+                  "object",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "recipient",
+                  "Mira",
+                  "e-mira"
+                ]
+              ]
+            },
+            {
+              "predicate": "entered",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "object",
+                  "the station",
+                  null
+                ],
+                [
+                  "instrument",
+                  "with Mira",
+                  null
+                ]
+              ]
+            }
+          ],
+          "orderB_4b_props": [
+            {
+              "predicate": "approved",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Alex",
+                  "e-alex-char"
+                ],
+                [
+                  "object",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "recipient",
+                  "Mira",
+                  "e-mira"
+                ]
+              ]
+            },
+            {
+              "predicate": "entered",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Rowan",
+                  "e-rowan"
+                ],
+                [
+                  "object",
+                  "the station",
+                  null
+                ],
+                [
+                  "instrument",
+                  "with Mira",
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        "summary": "Stage 2 known_matches emits both candidate entity_ids, Stage 2 packet statuses=[('Alex', 'AcceptedKnown', None), ('Rowan', 'AcceptedKnown', 'Known(EntityId(\"e-rowan\"))'), ('Mira', 'AcceptedKnown', 'Known(EntityId(\"e-mira\"))')], but Stage 4a builder.rs commits blindly to known.entries.first(): OrderA anchors=[('e-alex-concept', 'Alex'), ('e-rowan', 'Rowan'), ('e-mira', 'Mira')] vs OrderB anchors=[('e-alex-char', 'Alex'), ('e-rowan', 'Rowan'), ('e-mira', 'Mira')] (order_sensitive=True)."
+      },
+      {
+        "id": "cf04_decisive_concept_alex",
+        "family": "CF-04",
+        "kind": "controlled_decisive_concept",
+        "status": "PASS",
+        "classification": "Expected behavior under the current contract",
+        "first_incorrect_stage": null,
+        "expected_invariant": "Concept entity alex-lexicon must be selected in Concept context.",
+        "observed": {
+          "orderA_first_entry": "e-alex-concept",
+          "orderB_first_entry": "e-alex-char",
+          "stage2_known_matches": [
+            {
+              "candidate_entity_ids": [
+                "e-alex-concept"
+              ],
+              "confidence": 1.0,
+              "range": [
+                4,
+                16
+              ],
+              "surface": "Alex concept"
+            }
+          ],
+          "stage2_mention_packets": [
+            [
+              "Alex concept",
+              "AcceptedKnown",
+              "Known(EntityId(\"e-alex-concept\"))"
+            ]
+          ],
+          "stage2_adjudicate_routes": [],
+          "orderA_4a_anchors": [
+            [
+              "e-alex-concept",
+              "Alex concept"
+            ]
+          ],
+          "orderB_4a_anchors": [
+            [
+              "e-alex-concept",
+              "Alex concept"
+            ]
+          ],
+          "order_sensitive_anchor_flip": false,
+          "orderA_4a_rels": [],
+          "orderB_4a_rels": [],
+          "orderA_4a_memory_state": [],
+          "orderB_4a_memory_state": [],
+          "orderA_4b_props": [
+            {
+              "predicate": "governed",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "protocol",
+                  null
+                ],
+                [
+                  "object",
+                  "the approval queue",
+                  null
+                ]
+              ]
+            }
+          ],
+          "orderB_4b_props": [
+            {
+              "predicate": "governed",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "protocol",
+                  null
+                ],
+                [
+                  "object",
+                  "the approval queue",
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        "summary": "Stage 2 known_matches emits both candidate entity_ids, Stage 2 packet statuses=[('Alex concept', 'AcceptedKnown', 'Known(EntityId(\"e-alex-concept\"))')], but Stage 4a builder.rs commits blindly to known.entries.first(): OrderA anchors=[('e-alex-concept', 'Alex concept')] vs OrderB anchors=[('e-alex-concept', 'Alex concept')] (order_sensitive=False)."
+      },
+      {
+        "id": "cf04_shortrun_quicksave_homonym",
+        "family": "CF-04",
+        "kind": "benchmark_shortrun_homonym",
+        "status": "CONFIRMED_FAILURE",
+        "classification": "Component-local defect",
+        "first_incorrect_stage": "Stage 4a (builder.rs::known.entries.first())",
+        "expected_invariant": "Organization Quicksave Deliveries vs Character Quicksave must stay distinct.",
+        "observed": {
+          "orderA_first_entry": "e-quicksave-org",
+          "orderB_first_entry": "e-quicksave-char",
+          "stage2_known_matches": [
+            {
+              "candidate_entity_ids": [
+                "e-quicksave-org"
+              ],
+              "confidence": 1.0,
+              "range": [
+                0,
+                20
+              ],
+              "surface": "Quicksave Deliveries"
+            },
+            {
+              "candidate_entity_ids": [
+                "e-quicksave-org",
+                "e-quicksave-char"
+              ],
+              "confidence": 1.0,
+              "range": [
+                55,
+                64
+              ],
+              "surface": "Quicksave"
+            }
+          ],
+          "stage2_mention_packets": [
+            [
+              "Quicksave Deliveries",
+              "AcceptedKnown",
+              "Known(EntityId(\"e-quicksave-org\"))"
+            ],
+            [
+              "Quicksave",
+              "AcceptedKnown",
+              null
+            ]
+          ],
+          "stage2_adjudicate_routes": [],
+          "orderA_4a_anchors": [
+            [
+              "e-quicksave-org",
+              "Quicksave Deliveries"
+            ],
+            [
+              "e-quicksave-org",
+              "Quicksave"
+            ]
+          ],
+          "orderB_4a_anchors": [
+            [
+              "e-quicksave-org",
+              "Quicksave Deliveries"
+            ],
+            [
+              "e-quicksave-char",
+              "Quicksave"
+            ]
+          ],
+          "order_sensitive_anchor_flip": true,
+          "orderA_4a_rels": [],
+          "orderB_4a_rels": [
+            [
+              "e-quicksave-char",
+              "e-quicksave-org",
+              "co_occurs_with"
+            ]
+          ],
+          "orderA_4a_memory_state": [],
+          "orderB_4a_memory_state": [],
+          "orderA_4b_props": [
+            {
+              "predicate": "signed",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Deliveries",
+                  "e-quicksave-org"
+                ],
+                [
+                  "object",
+                  "the courier invoice",
+                  null
+                ]
+              ]
+            },
+            {
+              "predicate": "stopped",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Quicksave",
+                  "e-quicksave-org"
+                ],
+                [
+                  "object",
+                  "time",
+                  null
+                ]
+              ]
+            }
+          ],
+          "orderB_4b_props": [
+            {
+              "predicate": "signed",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Deliveries",
+                  "e-quicksave-org"
+                ],
+                [
+                  "object",
+                  "the courier invoice",
+                  null
+                ]
+              ]
+            },
+            {
+              "predicate": "stopped",
+              "relation_type": "action",
+              "negated": false,
+              "polarity": "positive",
+              "arguments": [
+                [
+                  "subject",
+                  "Quicksave",
+                  "e-quicksave-char"
+                ],
+                [
+                  "object",
+                  "time",
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        "summary": "Stage 2 known_matches emits both candidate entity_ids, Stage 2 packet statuses=[('Quicksave Deliveries', 'AcceptedKnown', 'Known(EntityId(\"e-quicksave-org\"))'), ('Quicksave', 'AcceptedKnown', None)], but Stage 4a builder.rs commits blindly to known.entries.first(): OrderA anchors=[('e-quicksave-org', 'Quicksave Deliveries'), ('e-quicksave-org', 'Quicksave')] vs OrderB anchors=[('e-quicksave-org', 'Quicksave Deliveries'), ('e-quicksave-char', 'Quicksave')] (order_sensitive=True)."
+      }
+    ]
+  },
+  "cf03_budget_saturation_probe": {
+    "id": "cf03_budget_saturation_21plus_probe",
+    "kind": "auxiliary_21_qualifying_regions_saturation_probe",
+    "post_freeze_auxiliary_probe": true,
+    "qualifying_decoy_regions": 21,
+    "sentence_count": 64,
+    "tail_sentence_index": 63,
+    "tail_need_vector": {
+      "candidate_count": 2,
+      "has_causal_or_temporal_cue": true,
+      "has_dialogue_structure": false,
+      "has_domain_signature": true,
+      "has_entity_pair": true,
+      "has_known_seed": true,
+      "has_named_event_candidate": true,
+      "has_nominal_role": false,
+      "has_pronoun": false,
+      "has_repeated_unknown_surface": false,
+      "has_unknown_cap_span": true,
+      "unknown_named_count": 1
+    },
+    "budget_20_routed_windows": 20,
+    "budget_20_includes_tail": false,
+    "budget_64_routed_windows": 22,
+    "budget_64_includes_tail": true,
+    "oracle_informed_diagnostic": {
+      "diagnostic_only": true,
+      "routed_windows": 1
+    },
+    "downstream_stage4_comparison": {
+      "budget_20": {
+        "stage4a_counters": {
+          "anchors": 1,
+          "causal_edges": 0,
+          "chunks": 10,
+          "edges": 0,
+          "events": 1,
+          "memory_state": 1,
+          "mentions": 1,
+          "relationships": 0,
+          "temporal_edges": 0
+        },
+        "stage4a_anchors": [
+          [
+            "e-mira",
+            "Mira"
+          ]
+        ],
+        "stage4a_rels": [],
+        "stage4a_edges": [],
+        "stage4b_counters": {
+          "aliasContinuityRecoveries": 100,
+          "arguments": 129,
+          "attributed": 63,
+          "attributedFactuality": 63,
+          "conditional": 0,
+          "conditionalFactuality": 0,
+          "directives": 0,
+          "documentArgumentRecoveries": 226,
+          "documents": 1,
+          "eventOrderings": 1,
+          "explicitEventOrderings": 1,
+          "factualityAnnotations": 106,
+          "factualityFailureReasons": 252,
+          "fallbackFrameMatches": 0,
+          "frameAnnotations": 106,
+          "frameFailureReasons": 168,
+          "ledgerOnly": 42,
+          "lexicalFrameMatches": 85,
+          "localCoreferenceRecoveries": 0,
+          "lowConfidenceFactuality": 0,
+          "lowConfidenceFrames": 21,
+          "lowConfidenceRecoveries": 121,
+          "modal": 0,
+          "nAry": 1,
+          "negated": 0,
+          "omittedSubjectRecoveries": 42,
+          "persistentStateIntervals": 1,
+          "predicateModifiers": 21,
+          "predicateNoise": 0,
+          "propositions": 106,
+          "questions": 0,
+          "quoteSpeakerRecoveries": 63,
+          "quoted": 63,
+          "quotedFactuality": 63,
+          "recoveryFailureReasons": 226,
+          "recurrenceOrderings": 0,
+          "repeatedEventLinks": 0,
+          "resolvedArguments": 1,
+          "reviewable": 64,
+          "roleAnnotations": 129,
+          "roleFailureReasons": 127,
+          "scopedFactuality": 63,
+          "sentences": 64,
+          "situationInstances": 64,
+          "speechOrBeliefFrames": 63,
+          "stateIntervals": 1,
+          "temporalConflicts": 0,
+          "terminatedStateIntervals": 0,
+          "unresolvedRoleSurfaces": 127,
+          "windowArgumentCompletions": 21,
+          "worldStateIneligibleSituations": 42
+        },
+        "stage4b_tail_props": [
+          {
+            "predicate": "ticked",
+            "relation_type": "action",
+            "negated": false,
+            "polarity": "positive",
+            "arguments": [
+              [
+                "subject",
+                "The clock",
+                null
+              ]
+            ]
+          },
+          {
+            "predicate": "approved",
+            "relation_type": "action",
+            "negated": false,
+            "polarity": "positive",
+            "arguments": [
+              [
+                "subject",
+                "Vance",
+                null
+              ],
+              [
+                "object",
+                "Mira",
+                "e-mira"
+              ],
+              [
+                "time",
+                "after the alarm",
+                null
+              ]
+            ]
+          }
+        ],
+        "stage4c_strict_ok": true,
+        "stage4c_atoms_count": 28,
+        "stage4c_facts_count": 1,
+        "stage4c_projected_edges_count": 0
+      },
+      "budget_64": {
+        "stage4a_counters": {
+          "anchors": 1,
+          "causal_edges": 0,
+          "chunks": 10,
+          "edges": 0,
+          "events": 1,
+          "memory_state": 1,
+          "mentions": 1,
+          "relationships": 0,
+          "temporal_edges": 0
+        },
+        "stage4a_anchors": [
+          [
+            "e-mira",
+            "Mira"
+          ]
+        ],
+        "stage4a_rels": [],
+        "stage4a_edges": [],
+        "stage4b_counters": {
+          "aliasContinuityRecoveries": 100,
+          "arguments": 129,
+          "attributed": 63,
+          "attributedFactuality": 63,
+          "conditional": 0,
+          "conditionalFactuality": 0,
+          "directives": 0,
+          "documentArgumentRecoveries": 226,
+          "documents": 1,
+          "eventOrderings": 1,
+          "explicitEventOrderings": 1,
+          "factualityAnnotations": 106,
+          "factualityFailureReasons": 252,
+          "fallbackFrameMatches": 0,
+          "frameAnnotations": 106,
+          "frameFailureReasons": 168,
+          "ledgerOnly": 42,
+          "lexicalFrameMatches": 85,
+          "localCoreferenceRecoveries": 0,
+          "lowConfidenceFactuality": 0,
+          "lowConfidenceFrames": 21,
+          "lowConfidenceRecoveries": 121,
+          "modal": 0,
+          "nAry": 1,
+          "negated": 0,
+          "omittedSubjectRecoveries": 42,
+          "persistentStateIntervals": 1,
+          "predicateModifiers": 21,
+          "predicateNoise": 0,
+          "propositions": 106,
+          "questions": 0,
+          "quoteSpeakerRecoveries": 63,
+          "quoted": 63,
+          "quotedFactuality": 63,
+          "recoveryFailureReasons": 226,
+          "recurrenceOrderings": 0,
+          "repeatedEventLinks": 0,
+          "resolvedArguments": 1,
+          "reviewable": 64,
+          "roleAnnotations": 129,
+          "roleFailureReasons": 127,
+          "scopedFactuality": 63,
+          "sentences": 64,
+          "situationInstances": 64,
+          "speechOrBeliefFrames": 63,
+          "stateIntervals": 1,
+          "temporalConflicts": 0,
+          "terminatedStateIntervals": 0,
+          "unresolvedRoleSurfaces": 127,
+          "windowArgumentCompletions": 21,
+          "worldStateIneligibleSituations": 42
+        },
+        "stage4b_tail_props": [
+          {
+            "predicate": "ticked",
+            "relation_type": "action",
+            "negated": false,
+            "polarity": "positive",
+            "arguments": [
+              [
+                "subject",
+                "The clock",
+                null
+              ]
+            ]
+          },
+          {
+            "predicate": "approved",
+            "relation_type": "action",
+            "negated": false,
+            "polarity": "positive",
+            "arguments": [
+              [
+                "subject",
+                "Vance",
+                null
+              ],
+              [
+                "object",
+                "Mira",
+                "e-mira"
+              ],
+              [
+                "time",
+                "after the alarm",
+                null
+              ]
+            ]
+          }
+        ],
+        "stage4c_strict_ok": true,
+        "stage4c_atoms_count": 28,
+        "stage4c_facts_count": 1,
+        "stage4c_projected_edges_count": 0
+      },
+      "oracle_informed_diagnostic": {
+        "diagnostic_only": true,
+        "stage4a_counters": {
+          "anchors": 1,
+          "causal_edges": 0,
+          "chunks": 1,
+          "edges": 0,
+          "events": 1,
+          "memory_state": 1,
+          "mentions": 1,
+          "relationships": 0,
+          "temporal_edges": 0
+        },
+        "stage4a_anchors": [
+          [
+            "e-mira",
+            "Mira"
+          ]
+        ],
+        "stage4a_rels": [],
+        "stage4a_edges": [],
+        "stage4b_counters": {
+          "aliasContinuityRecoveries": 0,
+          "arguments": 3,
+          "attributed": 0,
+          "attributedFactuality": 0,
+          "conditional": 0,
+          "conditionalFactuality": 0,
+          "directives": 0,
+          "documentArgumentRecoveries": 0,
+          "documents": 1,
+          "eventOrderings": 0,
+          "explicitEventOrderings": 0,
+          "factualityAnnotations": 1,
+          "factualityFailureReasons": 0,
+          "fallbackFrameMatches": 0,
+          "frameAnnotations": 1,
+          "frameFailureReasons": 0,
+          "ledgerOnly": 0,
+          "lexicalFrameMatches": 1,
+          "localCoreferenceRecoveries": 0,
+          "lowConfidenceFactuality": 0,
+          "lowConfidenceFrames": 0,
+          "lowConfidenceRecoveries": 0,
+          "modal": 0,
+          "nAry": 1,
+          "negated": 0,
+          "omittedSubjectRecoveries": 0,
+          "persistentStateIntervals": 0,
+          "predicateModifiers": 0,
+          "predicateNoise": 0,
+          "propositions": 1,
+          "questions": 0,
+          "quoteSpeakerRecoveries": 0,
+          "quoted": 0,
+          "quotedFactuality": 0,
+          "recoveryFailureReasons": 0,
+          "recurrenceOrderings": 0,
+          "repeatedEventLinks": 0,
+          "resolvedArguments": 1,
+          "reviewable": 1,
+          "roleAnnotations": 3,
+          "roleFailureReasons": 1,
+          "scopedFactuality": 0,
+          "sentences": 1,
+          "situationInstances": 1,
+          "speechOrBeliefFrames": 0,
+          "stateIntervals": 0,
+          "temporalConflicts": 0,
+          "terminatedStateIntervals": 0,
+          "unresolvedRoleSurfaces": 1,
+          "windowArgumentCompletions": 0,
+          "worldStateIneligibleSituations": 0
+        },
+        "stage4b_tail_props": [
+          {
+            "predicate": "approved",
+            "relation_type": "action",
+            "negated": false,
+            "polarity": "positive",
+            "arguments": [
+              [
+                "subject",
+                "Vance",
+                null
+              ],
+              [
+                "object",
+                "Mira",
+                "e-mira"
+              ],
+              [
+                "time",
+                "after the alarm",
+                null
+              ]
+            ]
+          }
+        ],
+        "stage4c_strict_ok": true,
+        "stage4c_atoms_count": 19,
+        "stage4c_facts_count": 1,
+        "stage4c_projected_edges_count": 0
+      },
+      "stage4a_identical_b20_vs_b64": true,
+      "stage4c_identical_b20_vs_b64": true,
+      "note": "Stage 4a and Stage 4c outputs match identically between budget=20 and budget=64 once the synthetic run prefix (cf03_sat_probe_b20 vs cf03_sat_probe_b64) is normalized: Stage 4a GraphRebuildBuilder::build scans only known lexicon entities ([e-mira]), so Stage 4a/4c cannot compensate when Stage 2 drops unknown Dr. Vance under budget=20; Stage 4b parses raw tail predicate 'approved' independently of Stage 2 routing."
+    },
+    "classification": "Cross-component contract failure",
+    "first_incorrect_stage": "Stage 2 (router.rs::SurfaceRouter MAX_MODEL_WINDOWS=20)"
+  },
+  "stage5": {
+    "stage5_native_integration": "NOT_EXERCISED_SHADOW_DIAGNOSTIC_ONLY",
+    "classification": "Not exercised",
+    "note": "Phoenix-native runtime does not wire BANK-v5 bounded inquiry; the cases below are shadow diagnostic probes executed on bank-v5-engine.exe and reference.py.",
+    "shadow_cases": [
+      {
+        "name": "cf04_ambiguous_alex_budget1",
+        "diagnostic_only": true,
+        "engine_vs_reference_parity": true,
+        "rust_decision": {
+          "mode": "ASK",
+          "optimal_actions": [],
+          "optimal_requests": [
+            "ask_entity_kind"
+          ],
+          "reason": "BOUNDED_INQUIRY_MIN_WORST_CASE_COST_DEPTH",
+          "requested_slot": 0,
+          "selected_action": null,
+          "selected_request": "ask_entity_kind",
+          "worst_case_cost": 1,
+          "worst_case_depth": 1
+        },
+        "reference_decision": {
+          "mode": "ASK",
+          "optimal_actions": [],
+          "selected_action": null,
+          "optimal_requests": [
+            "ask_entity_kind"
+          ],
+          "selected_request": "ask_entity_kind",
+          "worst_case_cost": 1,
+          "worst_case_depth": 1,
+          "reason": "BOUNDED_INQUIRY_MIN_WORST_CASE_COST_DEPTH",
+          "requested_slot": 0
+        }
+      },
+      {
+        "name": "cf04_ambiguous_alex_budget0",
+        "diagnostic_only": true,
+        "engine_vs_reference_parity": true,
+        "rust_decision": {
+          "mode": "ABSTAIN",
+          "optimal_actions": [],
+          "optimal_requests": [],
+          "reason": "INSUFFICIENT_BUDGET",
+          "requested_slot": null,
+          "selected_action": null,
+          "selected_request": null,
+          "worst_case_cost": null,
+          "worst_case_depth": null
+        },
+        "reference_decision": {
+          "mode": "ABSTAIN",
+          "optimal_actions": [],
+          "selected_action": null,
+          "optimal_requests": [],
+          "selected_request": null,
+          "worst_case_cost": null,
+          "worst_case_depth": null,
+          "reason": "INSUFFICIENT_BUDGET",
+          "requested_slot": null
+        }
+      },
+      {
+        "name": "cf04_stage4a_first_entry_precommit_char",
+        "diagnostic_only": true,
+        "engine_vs_reference_parity": true,
+        "rust_decision": {
+          "mode": "ACT",
+          "optimal_actions": [
+            "authorize_character_protocol"
+          ],
+          "optimal_requests": [],
+          "reason": "ROBUST_OPTIMAL_OVER_OBSERVABLE_COMPLETIONS",
+          "requested_slot": null,
+          "selected_action": "authorize_character_protocol",
+          "selected_request": null,
+          "worst_case_cost": 0,
+          "worst_case_depth": 0
+        },
+        "reference_decision": {
+          "mode": "ACT",
+          "optimal_actions": [
+            "authorize_character_protocol"
+          ],
+          "selected_action": "authorize_character_protocol",
+          "optimal_requests": [],
+          "selected_request": null,
+          "worst_case_cost": 0,
+          "worst_case_depth": 0,
+          "reason": "ROBUST_OPTIMAL_OVER_OBSERVABLE_COMPLETIONS",
+          "requested_slot": null
+        }
+      },
+      {
+        "name": "cf01_stale_vs_fresh_inquiry",
+        "diagnostic_only": true,
+        "engine_vs_reference_parity": true,
+        "rust_decision": {
+          "mode": "ASK",
+          "optimal_actions": [],
+          "optimal_requests": [
+            "inspect_valve_text"
+          ],
+          "reason": "BOUNDED_INQUIRY_MIN_WORST_CASE_COST_DEPTH",
+          "requested_slot": 0,
+          "selected_action": null,
+          "selected_request": "inspect_valve_text",
+          "worst_case_cost": 1,
+          "worst_case_depth": 1
+        },
+        "reference_decision": {
+          "mode": "ASK",
+          "optimal_actions": [],
+          "selected_action": null,
+          "optimal_requests": [
+            "inspect_valve_text"
+          ],
+          "selected_request": "inspect_valve_text",
+          "worst_case_cost": 1,
+          "worst_case_depth": 1,
+          "reason": "BOUNDED_INQUIRY_MIN_WORST_CASE_COST_DEPTH",
+          "requested_slot": 0
+        }
+      }
+    ]
+  }
+}
