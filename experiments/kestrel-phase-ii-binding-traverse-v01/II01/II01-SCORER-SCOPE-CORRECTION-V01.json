@@ -1,0 +1,10 @@
+{
+  "schema": "kestrel.ii01.scorer-scope-correction.v1",
+  "corrects_artifact": "II01-IDENTITY-ATLAS-V02.json",
+  "status": "diagnostic_only_for_aligned_pair_geometry",
+  "finding": "V02 generated partition candidates only over exact-span-aligned gold-resolved mentions. The preregistered partition methods must instead run over every inference-time predicted-resolved occurrence, including unmatched predictions and occurrences that are gold-unresolved, then be evaluated by projection onto aligned gold-resolved mentions.",
+  "consequence": "V02 partition-comparison results are not treated as operational partition performance. Its pairwise logits, aligned gold pair labels, identity-status counts, and native partition projection remain descriptive. V03 corrects candidate-menu eligibility without changing predictions, thresholds, algorithms, labels, or population.",
+  "additional_scoring_note": "V02 reports per-family pairwise F1 as zero when both the gold and predicted same-identity pair supports are empty. V03 marks that metric undefined and reports its denominator. V02's unresolved-reference pair correct rate is retained only as a descriptive all-pairs rate; V03 also reports class-2 precision, recall, F1 and support from the confusion matrix.",
+  "prediction_manifest_sha256": "d38051873483e02b32c32eb545714f08ab79d4278e78397d876531b458dfc3d2",
+  "dev_target_sha256": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9"
+}
