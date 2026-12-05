@@ -1,0 +1,9 @@
+{
+  "status": "PRE_FREEZE_TEST_FAILURE_PRESERVED",
+  "failed_test": "test_public_input_and_family_controls",
+  "assertion": "np.array_equal(ids['mixed'][:800],oldids[:800])",
+  "cause": "The historical syntax hash used str(list of dicts). Reading sorted-key JSON changed dict key insertion order, so recomputing that hash changed TRAIN syntax assignments.",
+  "repair": "Reuse exact public TRAIN syntax assignments from the sealed UB34 rendered-text and feature-ID records;do not recompute them from reserialized dictionaries.",
+  "scientific_contact": "No fitting,new model inference or EVAL scoring occurred. No sealed ancestor was modified.",
+  "retained_source": "data.py"
+}
