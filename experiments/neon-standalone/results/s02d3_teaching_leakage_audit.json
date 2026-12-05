@@ -1,0 +1,127 @@
+{
+  "schema": "neon.standalone.s02d3_teaching_leakage_audit.v1",
+  "neon_queries_checked": 40,
+  "neon_docs_checked": 150,
+  "teaching_items_checked": 1980,
+  "exact_query_duplicates": 0,
+  "exact_doc_duplicates": 0,
+  "shared_5gram_query_hits": 0,
+  "shared_5gram_doc_hits": 0,
+  "forbidden_neon_entity_hits": 0,
+  "max_token_jaccard_vs_neon_queries": 0.2778,
+  "max_token_jaccard_vs_neon_docs": 0.2069,
+  "worlds_by_split": {
+    "train": [
+      "W1_Avionics",
+      "W2_Maritime",
+      "W3_PowerGrid",
+      "W4_ClinicalLab",
+      "W5_DatabaseRep",
+      "W6_CompilerPass"
+    ],
+    "dev_select": [
+      "W7_ClearingHouse",
+      "W8_Greenhouse"
+    ],
+    "internal_transfer_test": [
+      "W10_SatGround",
+      "W9_RailSignaling"
+    ]
+  },
+  "templates_by_split": {
+    "train": [
+      "T_train"
+    ],
+    "dev_select": [
+      "T_dev"
+    ],
+    "internal_transfer_test": [
+      "T_test"
+    ]
+  },
+  "strict_world_and_template_disjointness": true,
+  "leakage_audit_passed": true,
+  "split_counts": {
+    "train": 1188,
+    "dev_select": 396,
+    "internal_transfer_test": 396
+  },
+  "family_counts_by_split": {
+    "train": {
+      "F01_ActivePassiveEquivalence": 216,
+      "F02_SubjectObjectExchange": 72,
+      "F03_AffirmationNegation": 144,
+      "F04_ModalityMustMayMustNot": 108,
+      "F05_EpistemicTestedUntestedFailed": 108,
+      "F06_TemporalLifecycleScope": 108,
+      "F07_CorrectSubjectWrongOperation": 108,
+      "F08_PartialVsCompleteSufficiency": 144,
+      "F09_IdenticalEvidenceDifferentOperation": 72,
+      "F10_UnderdeterminedOpenDirection": 108
+    },
+    "dev_select": {
+      "F01_ActivePassiveEquivalence": 72,
+      "F02_SubjectObjectExchange": 24,
+      "F03_AffirmationNegation": 48,
+      "F04_ModalityMustMayMustNot": 36,
+      "F05_EpistemicTestedUntestedFailed": 36,
+      "F06_TemporalLifecycleScope": 36,
+      "F07_CorrectSubjectWrongOperation": 36,
+      "F08_PartialVsCompleteSufficiency": 48,
+      "F09_IdenticalEvidenceDifferentOperation": 24,
+      "F10_UnderdeterminedOpenDirection": 36
+    },
+    "internal_transfer_test": {
+      "F01_ActivePassiveEquivalence": 72,
+      "F02_SubjectObjectExchange": 24,
+      "F03_AffirmationNegation": 48,
+      "F04_ModalityMustMayMustNot": 36,
+      "F05_EpistemicTestedUntestedFailed": 36,
+      "F06_TemporalLifecycleScope": 36,
+      "F07_CorrectSubjectWrongOperation": 36,
+      "F08_PartialVsCompleteSufficiency": 48,
+      "F09_IdenticalEvidenceDifferentOperation": 24,
+      "F10_UnderdeterminedOpenDirection": 36
+    }
+  },
+  "compatibility_label_counts_by_split": {
+    "train": {
+      "compatible": 504,
+      "incompatible": 504,
+      "neutral_unrelated": 108,
+      "unresolved": 72
+    },
+    "dev_select": {
+      "compatible": 168,
+      "incompatible": 168,
+      "neutral_unrelated": 36,
+      "unresolved": 24
+    },
+    "internal_transfer_test": {
+      "compatible": 168,
+      "incompatible": 168,
+      "neutral_unrelated": 36,
+      "unresolved": 24
+    }
+  },
+  "sufficiency_label_counts_by_split": {
+    "train": {
+      "insufficient": 612,
+      "partial": 54,
+      "sufficient": 450,
+      "unresolved": 72
+    },
+    "dev_select": {
+      "insufficient": 204,
+      "partial": 18,
+      "sufficient": 150,
+      "unresolved": 24
+    },
+    "internal_transfer_test": {
+      "insufficient": 204,
+      "partial": 18,
+      "sufficient": 150,
+      "unresolved": 24
+    }
+  }
+}

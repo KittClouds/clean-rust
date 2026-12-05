@@ -1,0 +1,204 @@
+{
+  "schema": "neon.standalone.s02a2_representation_manifest.v1",
+  "instrument": "s01_exhaustive_150x40",
+  "zero_training_verified": true,
+  "exact_similarity_search": true,
+  "channels": [
+    {
+      "channel_id": "CharNgram_3_5_TFIDF",
+      "family": "inexpensive_subword_char_ngram",
+      "device": "cpu",
+      "vocab_size": 33921,
+      "dense_matrix_bytes": 20352600,
+      "index_storage_bytes": 1415143,
+      "offline_doc_encode_ms": 194.656,
+      "query_latency_ms": {
+        "count": 40,
+        "median_ms": 0.4952,
+        "p95_ms": 0.9007,
+        "p99_ms": 1.3789,
+        "mean_ms": 0.5572
+      },
+      "rss_before_mib": 0.0,
+      "rss_after_mib": 0.0,
+      "peak_cuda_allocated_mib": 0.0,
+      "peak_cuda_reserved_mib": 0.0
+    },
+    {
+      "channel_id": "UltraBERT_150M_Frozen",
+      "family": "frozen_bidirectional_encoder",
+      "model_dir": "C:\\phoenix-target-overgraph\\ff-ub-01-20261014-v01\\model",
+      "weights_sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44",
+      "config_sha256": "fa964fef36aad5866bcbb9393a26644a9ab9403aeec8a76b8cf0803be93c59dc",
+      "random_seed": null,
+      "dtype": "bfloat16",
+      "pooling": "final_layer_non_special_masked_mean_l2_norm",
+      "max_tokens": 1024,
+      "encoder_parameters": 151032576,
+      "embedding_dim": 768,
+      "index_storage_bytes": 460800,
+      "doc_truncated_count": 0,
+      "doc_max_seq_len": 489,
+      "model_load_ms": 1836.99,
+      "offline_doc_encode_ms": 756.31,
+      "query_latency_gpu_ms": {
+        "count": 40,
+        "median_ms": 58.8589,
+        "p95_ms": 87.1008,
+        "p99_ms": 120.1147,
+        "mean_ms": 63.3493
+      },
+      "query_latency_cpu_ms": {
+        "count": 40,
+        "median_ms": 58.5435,
+        "p95_ms": 77.0476,
+        "p99_ms": 104.5709,
+        "mean_ms": 60.9692
+      },
+      "rss_before_mib": 0.0,
+      "rss_after_mib": 0.0,
+      "peak_cuda_allocated_mib": 514.57,
+      "peak_cuda_reserved_mib": 560.0,
+      "nvidia_smi_before": {
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_used_mib": 5401,
+        "memory_free_mib": 6691,
+        "memory_total_mib": 12288
+      },
+      "nvidia_smi_after_cleanup": {
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_used_mib": 5637,
+        "memory_free_mib": 6455,
+        "memory_total_mib": 12288
+      }
+    },
+    {
+      "channel_id": "UltraBERT_150M_RandomInit",
+      "family": "matched_random_control",
+      "model_dir": "C:\\phoenix-target-overgraph\\ff-ub-01-20261014-v01\\model",
+      "weights_sha256": null,
+      "config_sha256": "fa964fef36aad5866bcbb9393a26644a9ab9403aeec8a76b8cf0803be93c59dc",
+      "random_seed": 20261124,
+      "dtype": "bfloat16",
+      "pooling": "final_layer_non_special_masked_mean_l2_norm",
+      "max_tokens": 1024,
+      "encoder_parameters": 151032576,
+      "embedding_dim": 768,
+      "index_storage_bytes": 460800,
+      "doc_truncated_count": 0,
+      "doc_max_seq_len": 489,
+      "model_load_ms": 2772.11,
+      "offline_doc_encode_ms": 845.52,
+      "query_latency_gpu_ms": {
+        "count": 40,
+        "median_ms": 52.8947,
+        "p95_ms": 66.338,
+        "p99_ms": 74.3964,
+        "mean_ms": 54.7495
+      },
+      "query_latency_cpu_ms": null,
+      "rss_before_mib": 0.0,
+      "rss_after_mib": 0.0,
+      "peak_cuda_allocated_mib": 513.94,
+      "peak_cuda_reserved_mib": 560.0,
+      "nvidia_smi_before": {
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_used_mib": 5633,
+        "memory_free_mib": 6459,
+        "memory_total_mib": 12288
+      },
+      "nvidia_smi_after_cleanup": {
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_used_mib": 5708,
+        "memory_free_mib": 6384,
+        "memory_total_mib": 12288
+      }
+    },
+    {
+      "channel_id": "LFM3_1.7B_Frozen",
+      "family": "frozen_hybrid_backbone",
+      "model_dir": "c:\\code land\\clean-rust\\experiments\\ff-lfm3-00\\model",
+      "weights_sha256": "61a3f541d65b03a2180d08964bf0d55e349463a2706032814d455ae046bc8b59",
+      "config_sha256": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "random_seed": null,
+      "dtype": "bfloat16",
+      "pooling": "dual_depth_L14_conv_L15_global_non_special_masked_mean_l2_concat",
+      "max_tokens": 1024,
+      "backbone_parameters": 1728801536,
+      "single_layer_dim": 2048,
+      "dual_depth_dim": 4096,
+      "index_storage_bytes_dual": 2457600,
+      "index_storage_bytes_single": 1228800,
+      "doc_truncated_count": 0,
+      "doc_max_seq_len": 360,
+      "model_load_ms": 8201.07,
+      "offline_doc_encode_ms": 2779.2,
+      "query_latency_gpu_ms": {
+        "count": 40,
+        "median_ms": 90.2971,
+        "p95_ms": 122.8843,
+        "p99_ms": 136.3365,
+        "mean_ms": 91.6398
+      },
+      "rss_before_mib": 0.0,
+      "rss_after_mib": 0.0,
+      "peak_cuda_allocated_mib": 3556.72,
+      "peak_cuda_reserved_mib": 3810.0,
+      "nvidia_smi_before": {
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_used_mib": 5636,
+        "memory_free_mib": 6456,
+        "memory_total_mib": 12288
+      },
+      "nvidia_smi_after_cleanup": {
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_used_mib": 5521,
+        "memory_free_mib": 6571,
+        "memory_total_mib": 12288
+      }
+    },
+    {
+      "channel_id": "LFM3_1.7B_RandomInit",
+      "family": "matched_random_control",
+      "model_dir": "c:\\code land\\clean-rust\\experiments\\ff-lfm3-00\\model",
+      "weights_sha256": null,
+      "config_sha256": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "random_seed": 20261124,
+      "dtype": "bfloat16",
+      "pooling": "dual_depth_L14_conv_L15_global_non_special_masked_mean_l2_concat",
+      "max_tokens": 1024,
+      "backbone_parameters": 1728801536,
+      "single_layer_dim": 2048,
+      "dual_depth_dim": 4096,
+      "index_storage_bytes_dual": 2457600,
+      "index_storage_bytes_single": 1228800,
+      "doc_truncated_count": 0,
+      "doc_max_seq_len": 360,
+      "model_load_ms": 152178.77,
+      "offline_doc_encode_ms": 2740.62,
+      "query_latency_gpu_ms": {
+        "count": 40,
+        "median_ms": 84.2786,
+        "p95_ms": 95.3646,
+        "p99_ms": 96.06,
+        "mean_ms": 83.3225
+      },
+      "rss_before_mib": 0.0,
+      "rss_after_mib": 0.0,
+      "peak_cuda_allocated_mib": 3556.72,
+      "peak_cuda_reserved_mib": 3810.0,
+      "nvidia_smi_before": {
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_used_mib": 5520,
+        "memory_free_mib": 6572,
+        "memory_total_mib": 12288
+      },
+      "nvidia_smi_after_cleanup": {
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_used_mib": 5532,
+        "memory_free_mib": 6560,
+        "memory_total_mib": 12288
+      }
+    }
+  ]
+}
