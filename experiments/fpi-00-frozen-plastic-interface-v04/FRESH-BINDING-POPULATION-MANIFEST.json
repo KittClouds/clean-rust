@@ -1,0 +1,156 @@
+{
+  "schema": "kammi.fpi00.v04.fresh_binding_population_manifest.v1",
+  "campaign": "fpi-00-frozen-plastic-interface-v04",
+  "timestamp_utc": "2026-12-02T09:21:03.655236+00:00",
+  "forward_pass_budget_lock": {
+    "hard_cap_total_forwards": 2400,
+    "unique_prompts": 1510,
+    "pilot_recheck_forwards": 16,
+    "planned_total_gpu_forwards": 1526,
+    "headroom": 874,
+    "batch_size": 1
+  },
+  "lexicon_disjointness_proof": {
+    "reserved_prior_words": 909,
+    "split_unique_word_counts": {
+      "DEV_B_TRAIN": 38,
+      "DEV_B_TUNE": 25,
+      "DEV_B_CONFIRM": 51
+    }
+  },
+  "r1_symbolic_comparator_tiers": {
+    "DEV_B_TRAIN": {
+      "core_cf_n": 480,
+      "R1_FullPublicGrammar_corr_3cls_acc": 1.0,
+      "R1_TrainOnlyParser_corr_3cls_acc": 1.0,
+      "R1_TrainOnlyParser_abstain_rate": 0.0
+    },
+    "DEV_B_TUNE": {
+      "core_cf_n": 240,
+      "R1_FullPublicGrammar_corr_3cls_acc": 1.0,
+      "R1_TrainOnlyParser_corr_3cls_acc": 0.5,
+      "R1_TrainOnlyParser_abstain_rate": 0.5
+    },
+    "DEV_B_CONFIRM": {
+      "core_cf_n": 480,
+      "R1_FullPublicGrammar_corr_3cls_acc": 1.0,
+      "R1_TrainOnlyParser_corr_3cls_acc": 0.5,
+      "R1_TrainOnlyParser_abstain_rate": 0.5
+    }
+  },
+  "split_summaries": {
+    "DEV_B_TRAIN": {
+      "total_prompts": 552,
+      "slices": {
+        "CORE_CF": 480,
+        "NO_OBS": 48,
+        "REPEATED_ID": 24
+      },
+      "clusters": {
+        "BT_C1": 92,
+        "BT_C2": 92,
+        "BT_C3": 92,
+        "BT_C4": 92,
+        "BT_C5": 92,
+        "BT_C6": 92
+      },
+      "syntax_tiers": {
+        "SEEN_SYNTAX": 552
+      },
+      "roles": {
+        "MATCH": 120,
+        "SWAP": 120,
+        "MISMATCH_CTX": 120,
+        "MISMATCH_ENT": 120,
+        "NO_OBS": 48,
+        "AMBIGUOUS_REPEATED": 24
+      },
+      "core_cf_bpe_multiset_verified": "120/120",
+      "address_pairs": 404
+    },
+    "DEV_B_TUNE": {
+      "total_prompts": 276,
+      "slices": {
+        "CORE_CF": 240,
+        "NO_OBS": 24,
+        "REPEATED_ID": 12
+      },
+      "clusters": {
+        "BU_C1": 69,
+        "BU_C2": 69,
+        "BU_C3": 69,
+        "BU_C4": 69
+      },
+      "syntax_tiers": {
+        "SEEN_SYNTAX_UNSEEN_LEX": 138,
+        "UNSEEN_SYNTAX": 138
+      },
+      "roles": {
+        "MATCH": 60,
+        "SWAP": 60,
+        "MISMATCH_CTX": 60,
+        "MISMATCH_ENT": 60,
+        "NO_OBS": 24,
+        "AMBIGUOUS_REPEATED": 12
+      },
+      "core_cf_bpe_multiset_verified": "60/60",
+      "address_pairs": 172
+    },
+    "DEV_B_CONFIRM": {
+      "total_prompts": 744,
+      "slices": {
+        "CORE_CF": 480,
+        "NO_OBS": 48,
+        "REPEATED_ID": 24,
+        "ROLE_DELETION_CTRL": 24,
+        "IDENTITY_EQUIV_CTRL": 24,
+        "STREAM_CONFIRM_SLICE": 144
+      },
+      "clusters": {
+        "BC_C1": 124,
+        "BC_C2": 76,
+        "BC_C3": 76,
+        "BC_C4": 76,
+        "BC_C5": 122,
+        "BC_C6": 74,
+        "BC_C7": 74,
+        "BC_C8": 122
+      },
+      "syntax_tiers": {
+        "SEEN_SYNTAX_UNSEEN_LEX": 340,
+        "UNSEEN_SYNTAX": 261,
+        "UNSEEN_CROSS_SYNTAX": 119,
+        "ROLE_DELETED": 24
+      },
+      "roles": {
+        "MATCH": 184,
+        "SWAP": 132,
+        "MISMATCH_CTX": 120,
+        "MISMATCH_ENT": 120,
+        "NO_OBS": 140,
+        "AMBIGUOUS_REPEATED": 24,
+        "ROLE_DELETED": 24
+      },
+      "core_cf_bpe_multiset_verified": "120/120",
+      "address_pairs": 600
+    }
+  },
+  "files": {
+    "dev_b_train": {
+      "path": "D:\\codex-runs\\fpi-00-frozen-plastic-interface-v04\\stage0a2r_corpus\\dev_b_train.jsonl",
+      "sha256": "e5e7785318ba2789d22256c3ca3e45625885082d0eddd7eb3e18025e80d3c181"
+    },
+    "dev_b_tune": {
+      "path": "D:\\codex-runs\\fpi-00-frozen-plastic-interface-v04\\stage0a2r_corpus\\dev_b_tune.jsonl",
+      "sha256": "49ebc1bb22164cbbcc8e3acceeef43b67786bb7f9730b968610249e570c11d0a"
+    },
+    "dev_b_confirm": {
+      "path": "D:\\codex-runs\\fpi-00-frozen-plastic-interface-v04\\stage0a2r_corpus\\dev_b_confirm.jsonl",
+      "sha256": "1985984a2c07f1bc6190e77d6018cc3a5d46a7fa3e9bb1dc61207e060c5b7677"
+    },
+    "unique_prompts": {
+      "path": "D:\\codex-runs\\fpi-00-frozen-plastic-interface-v04\\stage0a2r_corpus\\unique_prompts.jsonl",
+      "sha256": "1629577ff5557915c5b4fe6534decd16ceaf67e0d98a98844ff293cd1868259d"
+    }
+  }
+}
