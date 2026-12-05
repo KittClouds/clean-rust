@@ -1,0 +1,16 @@
+[package]
+name = "kammi-mcp-stdio-compat"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "kammi-mcp stdio bridge with MCP protocol-version negotiation for newer clients (V02 kammid unchanged)"
+
+[[bin]]
+name = "kammi-mcp-compat"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1.0"
+tokio = { version = "1.44", features = ["rt", "net", "io-util", "macros"] }
+
+[workspace]

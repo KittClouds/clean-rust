@@ -1,0 +1,39 @@
+{
+  "contract": "KAMMI_V3_RESEARCH_READER_GATEWAY_V01",
+  "status": "LOCAL_BUILD_AND_SYNTHETIC_BOUNDARY_SELF_TEST_PASS_NOT_DEPLOYED",
+  "observed_date": "2026-11-25",
+  "package_version": "0.1.0",
+  "target_directory": "D:\\cargo-targets\\kammi-v3-reader-gateway",
+  "target_note": "The execution host exposed C: and D: filesystem drives; G: was not present.",
+  "commands": [
+    "cargo test --manifest-path program-infrastructure/kammi-v3-reader-gateway/Cargo.toml --target-dir D:/cargo-targets/kammi-v3-reader-gateway",
+    "cargo clippy --manifest-path program-infrastructure/kammi-v3-reader-gateway/Cargo.toml --target-dir D:/cargo-targets/kammi-v3-reader-gateway --all-targets -- -D warnings",
+    "cargo build --release --manifest-path program-infrastructure/kammi-v3-reader-gateway/Cargo.toml --target-dir D:/cargo-targets/kammi-v3-reader-gateway"
+  ],
+  "results": {
+    "library_unit_tests_passed": 23,
+    "hostile_boundary_tests_passed": 14,
+    "total_tests_passed": 37,
+    "tests_failed": 0,
+    "clippy_warnings": 0,
+    "release_build_exit_code": 0
+  },
+  "release_binary": {
+    "path": "D:\\cargo-targets\\kammi-v3-reader-gateway\\release\\kammi-v3-reader-gateway.exe",
+    "bytes": 1886720,
+    "sha256": "44a11454be197b60c34c92558bbce89d09628a5628eb36f6f90584f370fd9208"
+  },
+  "cargo_lock_sha256": "ba1aa6b8c808113162c168f1cc29c98f95cf162347237c12b76d057bc3cb774e",
+  "source_bindings": {
+    "src/backend.rs": "sha256:265b54a6255e7283e474893747d47263ca0fc3e581283c0fadb5afc234348f4f",
+    "src/http.rs": "sha256:1abf26aab890f42cf9c54db5a848ece17c8ad6f16264ed3eabdc7dcdbd2765ab",
+    "src/reader.rs": "sha256:cc4a26a8df23e07e2c576e7b3e534a71864a4b72a5d754d2e5e0ee0a42f53277",
+    "src/server.rs": "sha256:4719bdabced8960b0cc1c4fb571a0453bb94dbc6889cebe659ad3ae3a7df1efd",
+    "tests/hostile_boundary.rs": "sha256:3fb710fbd0767dc6dfec857eead7d8ad2a2805a95a12622892e42e9614cf6d3c"
+  },
+  "live_library_credentials_used": false,
+  "live_v3_or_v1_daemon_contacted": false,
+  "external_provider_connection_tested": false,
+  "windows_identity_or_acl_qualified": false,
+  "independent_source_review_completed": false
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "kammi-gateway-memory-stage0-query-set/v1",
+  "description": "Frozen read-only hybrid retrieval baseline for Stage 0. Store only output digests and hit metadata; never persist returned artifact text.",
+  "request_defaults": {
+    "limit": 10,
+    "backend": "hybrid_rrf_3way_tq4_rerank64",
+    "packing_mode": "revised",
+    "fallback_fts5": false,
+    "shadow_verify": false
+  },
+  "queries": [
+    {"id":"q01-qps-closeout","query":"phoenix qps revc owner closeout Gate C"},
+    {"id":"q02-gateway-memory","query":"kammi gateway memory audit generation open WILD02"},
+    {"id":"q03-watcher-reconcile","query":"watcher reconciliation queue overflow missed events"},
+    {"id":"q04-embedding-rerank","query":"EmbeddingGemma TurboQuant TQ4 rerank retrieval"},
+    {"id":"q05-negative-lineage","query":"E012 research lineage historical negative result"}
+  ]
+}

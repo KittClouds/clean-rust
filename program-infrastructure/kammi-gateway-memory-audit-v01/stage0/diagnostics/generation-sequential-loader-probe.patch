@@ -1,0 +1,312 @@
+--- generation.rs.baseline
++++ generation.rs.stage0-diagnostic
+@@ -2,7 +2,7 @@
+ use std::fs;
+ use std::path::{Path, PathBuf};
+ use std::sync::Arc;
+-use std::time::Instant;
++use std::time::{Instant, SystemTime, UNIX_EPOCH};
+ 
+ use anyhow::{bail, Context, Result};
+ use chrono::Utc;
+@@ -23,9 +23,7 @@
+     PersistedWild02V1, Wild02RuntimeState, BIN_FORMAT_VERSION, CORPUS_BIN_FILE, MAGIC_CORPUS,
+     MAGIC_QPS_FEED, MAGIC_WILD02, QPS_FEED_BIN_FILE, WILD02_BIN_FILE,
+ };
+-use crate::corpus::{
+-    sha256_hex, AuthorizedCorpusSnapshot, ExclusionManifest, SnapshotSpan,
+-};
++use crate::corpus::{sha256_hex, AuthorizedCorpusSnapshot, ExclusionManifest, SnapshotSpan};
+ use crate::embed_lifecycle::{
+     blake3_file_hex, compute_generation_authority, materialize_phxe1_incremental,
+     EmbedLifecycleStats, EmbeddingContract, ReusePool,
+@@ -33,6 +31,19 @@
+ use crate::policy::{AccessPolicy, RevocationList};
+ 
+ pub const RUNTIME_VERSION: &str = env!("CARGO_PKG_VERSION");
++
++// Temporary Stage 0 instrumentation. It is inert unless the diagnostic probe
++// supplies an explicit marker path; this helper is removed after measurement.
++fn stage0_memory_phase(name: &str) {
++    let Some(path) = std::env::var_os("KAMMI_STAGE0_PHASE_MARKER") else {
++        return;
++    };
++    let elapsed_ms = SystemTime::now()
++        .duration_since(UNIX_EPOCH)
++        .unwrap_or_default()
++        .as_millis();
++    let _ = fs::write(path, format!("{elapsed_ms}\t{name}"));
++}
+ 
+ #[derive(Clone, Debug, Serialize, Deserialize)]
+ pub struct ComponentIdentities {
+@@ -205,7 +216,9 @@
+         .collect()
+ }
+ 
+-fn build_qps_from_snapshot(spans: &[SnapshotSpan]) -> Result<(QpsIndex, Vec<(u64, String, String)>, f64)> {
++fn build_qps_from_snapshot(
++    spans: &[SnapshotSpan],
++) -> Result<(QpsIndex, Vec<(u64, String, String)>, f64)> {
+     let docs = prepare_qps_feed(spans);
+     let (idx, ms) = build_qps_from_feed(&docs)?;
+     Ok((idx, docs, ms))
+@@ -226,12 +239,12 @@
+     let mut df: HashMap<String, usize> = HashMap::new();
+ 
+     for sp in spans {
+-        let mapped_src = if sp.authority_status == "verified" || sp.authority_status == "verified_doc"
+-        {
+-            format!("org-kammi/ledger/{}", sp.source_uri)
+-        } else {
+-            format!("org-kammi/agent/{}", sp.source_uri)
+-        };
++        let mapped_src =
++            if sp.authority_status == "verified" || sp.authority_status == "verified_doc" {
++                format!("org-kammi/ledger/{}", sp.source_uri)
++            } else {
++                format!("org-kammi/agent/{}", sp.source_uri)
++            };
+         let combined_text = format!("[{} | {}]\n{}", sp.namespace, sp.heading_path, sp.text);
+         let lower = combined_text.to_ascii_lowercase();
+         let uniq: HashSet<String> = tokenize_lower_wild(&lower).into_iter().collect();
+@@ -261,8 +274,10 @@
+ 
+     let t0 = Instant::now();
+     let graph = TypedGraphIndex::build(&passages);
+-    let discourse: HashMap<u64, DiscourseAnalysis> =
+-        passages.iter().map(|p| (p.id, analyze_discourse(p))).collect();
++    let discourse: HashMap<u64, DiscourseAnalysis> = passages
++        .iter()
++        .map(|p| (p.id, analyze_discourse(p)))
++        .collect();
+     let build_ms = t0.elapsed().as_secs_f64() * 1000.0;
+ 
+     Wild02Built {
+@@ -388,7 +403,9 @@
+         let t_total = Instant::now();
+         fs::create_dir_all(self.generations_dir())?;
+         let final_dir = self.generations_dir().join(generation_id);
+-        let staging_dir = self.generations_dir().join(format!("{generation_id}.staging"));
++        let staging_dir = self
++            .generations_dir()
++            .join(format!("{generation_id}.staging"));
+         if staging_dir.exists() {
+             fs::remove_dir_all(&staging_dir)?;
+         }
+@@ -447,14 +464,28 @@
+ 
+         let tq4_path = staging_dir.join("gemma300_q4.b4.phxq1");
+         let t_q4 = Instant::now();
+-        write_quantized_artifact_new(&tq4_path, tq_auth, &subj_ids, vectors_flat, contract.dims, 4)?;
++        write_quantized_artifact_new(
++            &tq4_path,
++            tq_auth,
++            &subj_ids,
++            vectors_flat,
++            contract.dims,
++            4,
++        )?;
+         let tq4_build_ms = t_q4.elapsed().as_secs_f64() * 1000.0;
+         let _ = VerifiedQuantizedIndex::open_expected(&tq4_path, Some(tq_auth))
+             .context("verify staging tq4 phxq1")?;
+ 
+         let tq2_path = staging_dir.join("gemma300_q4.b2.phxq1");
+         let t_q2 = Instant::now();
+-        write_quantized_artifact_new(&tq2_path, tq_auth, &subj_ids, vectors_flat, contract.dims, 2)?;
++        write_quantized_artifact_new(
++            &tq2_path,
++            tq_auth,
++            &subj_ids,
++            vectors_flat,
++            contract.dims,
++            2,
++        )?;
+         let tq2_build_ms = t_q2.elapsed().as_secs_f64() * 1000.0;
+         let _ = VerifiedQuantizedIndex::open_expected(&tq2_path, Some(tq_auth))
+             .context("verify staging tq2 phxq1")?;
+@@ -611,10 +642,10 @@
+         let t_open_all = Instant::now();
+         let gen_dir = self.generations_dir().join(generation_id);
+         let manifest_path = gen_dir.join("manifest.json");
+-        let manifest: HybridGenerationManifest =
+-            serde_json::from_slice(&fs::read(&manifest_path).with_context(|| {
+-                format!("read manifest for generation '{generation_id}'")
+-            })?)?;
++        let manifest: HybridGenerationManifest = serde_json::from_slice(
++            &fs::read(&manifest_path)
++                .with_context(|| format!("read manifest for generation '{generation_id}'"))?,
++        )?;
+         if manifest.generation_id != generation_id {
+             bail!(
+                 "Generation directory '{}' != manifest generation_id '{}'",
+@@ -647,6 +678,7 @@
+             serde_json::from_slice(&fs::read(gen_dir.join("corpus_snapshot.json"))?)?
+         };
+         let snapshot_load_ms = t_snap.elapsed().as_secs_f64() * 1000.0;
++        stage0_memory_phase("after_snapshot");
+ 
+         let snapshot_blake3 = decode_hex_32(&manifest.corpus_snapshot_blake3)?;
+         let span_auth = compute_generation_authority(snapshot_blake3, &manifest.embedding_contract);
+@@ -656,38 +688,100 @@
+             (qps_index, qps_load_ms),
+             (w2_state, wild02_load_ms),
+         ) = if has_binary_artifacts {
+-            std::thread::scope(|s| -> Result<_> {
+-                let h_emb = s.spawn(|| -> Result<_> {
+-                    let t0 = Instant::now();
+-                    let phxe1 = VerifiedEmbeddingPagesV1::open_expected(
+-                        &gen_dir.join("gemma300_q4.spans.phxe1"),
+-                        EmbeddingPageExpectation {
+-                            generation_hash: Some(span_auth.generation_hash),
+-                            source_set_hash: Some(span_auth.source_set_hash),
+-                            model_identity_hash: Some(span_auth.model_identity_hash),
+-                            config_hash: Some(span_auth.config_hash),
+-                        },
+-                    )?;
+-                    let source_hash = compute_artifact_hash(phxe1.header());
+-                    let tq_auth = ArtifactAuthority {
+-                        source_artifact_hash: source_hash,
+-                        generation_hash: span_auth.generation_hash,
+-                        source_set_hash: span_auth.source_set_hash,
+-                        model_identity_hash: span_auth.model_identity_hash,
+-                        model_asset_hash: span_auth.model_asset_hash,
+-                        embedding_config_hash: span_auth.config_hash,
+-                    };
+-                    let tq4 = VerifiedQuantizedIndex::open_expected(
+-                        &gen_dir.join("gemma300_q4.b4.phxq1"),
+-                        Some(tq_auth),
+-                    )?;
+-                    let tq2 = VerifiedQuantizedIndex::open_expected(
+-                        &gen_dir.join("gemma300_q4.b2.phxq1"),
+-                        Some(tq_auth),
+-                    )?;
+-                    Ok((phxe1, tq4, tq2, t0.elapsed().as_secs_f64() * 1000.0))
+-                });
+-                let h_qps = s.spawn(|| -> Result<_> {
++            if std::env::var_os("KAMMI_STAGE0_SEQUENTIAL_LOAD").is_some() {
++                stage0_memory_phase("sequential_before_embedding_tq");
++                let t0 = Instant::now();
++                let phxe1 = VerifiedEmbeddingPagesV1::open_expected(
++                    &gen_dir.join("gemma300_q4.spans.phxe1"),
++                    EmbeddingPageExpectation {
++                        generation_hash: Some(span_auth.generation_hash),
++                        source_set_hash: Some(span_auth.source_set_hash),
++                        model_identity_hash: Some(span_auth.model_identity_hash),
++                        config_hash: Some(span_auth.config_hash),
++                    },
++                )?;
++                let source_hash = compute_artifact_hash(phxe1.header());
++                let tq_auth = ArtifactAuthority {
++                    source_artifact_hash: source_hash,
++                    generation_hash: span_auth.generation_hash,
++                    source_set_hash: span_auth.source_set_hash,
++                    model_identity_hash: span_auth.model_identity_hash,
++                    model_asset_hash: span_auth.model_asset_hash,
++                    embedding_config_hash: span_auth.config_hash,
++                };
++                let tq4 = VerifiedQuantizedIndex::open_expected(
++                    &gen_dir.join("gemma300_q4.b4.phxq1"),
++                    Some(tq_auth),
++                )?;
++                let tq2 = VerifiedQuantizedIndex::open_expected(
++                    &gen_dir.join("gemma300_q4.b2.phxq1"),
++                    Some(tq_auth),
++                )?;
++                let emb = (phxe1, tq4, tq2, t0.elapsed().as_secs_f64() * 1000.0);
++                stage0_memory_phase("sequential_after_embedding_tq");
++
++                let t0 = Instant::now();
++                let feed: PersistedQpsFeedV1 = read_versioned_bin(
++                    &gen_dir.join(QPS_FEED_BIN_FILE),
++                    MAGIC_QPS_FEED,
++                    BIN_FORMAT_VERSION,
++                )?;
++                let (idx, _) = build_qps_from_feed(&feed.docs)?;
++                let st = idx.stats();
++                if st.documents != feed.expected_documents
++                    || st.terms != feed.expected_terms
++                    || st.estimated_bytes != feed.expected_estimated_bytes
++                {
++                    bail!(
++                        "QPS binary feed stats mismatch on '{generation_id}': ({},{},{}) vs expected ({},{},{})",
++                        st.documents,
++                        st.terms,
++                        st.estimated_bytes,
++                        feed.expected_documents,
++                        feed.expected_terms,
++                        feed.expected_estimated_bytes
++                    );
++                }
++                let qps = (idx, t0.elapsed().as_secs_f64() * 1000.0);
++                stage0_memory_phase("sequential_after_qps");
++
++                let w2 = load_wild02_binary(&gen_dir.join(WILD02_BIN_FILE))?;
++                stage0_memory_phase("sequential_after_wild02");
++                (emb, qps, w2)
++            } else {
++                stage0_memory_phase("concurrent_before_loaders");
++                let loaded = std::thread::scope(|s| -> Result<_> {
++                    let h_emb = s.spawn(|| -> Result<_> {
++                        let t0 = Instant::now();
++                        let phxe1 = VerifiedEmbeddingPagesV1::open_expected(
++                            &gen_dir.join("gemma300_q4.spans.phxe1"),
++                            EmbeddingPageExpectation {
++                                generation_hash: Some(span_auth.generation_hash),
++                                source_set_hash: Some(span_auth.source_set_hash),
++                                model_identity_hash: Some(span_auth.model_identity_hash),
++                                config_hash: Some(span_auth.config_hash),
++                            },
++                        )?;
++                        let source_hash = compute_artifact_hash(phxe1.header());
++                        let tq_auth = ArtifactAuthority {
++                            source_artifact_hash: source_hash,
++                            generation_hash: span_auth.generation_hash,
++                            source_set_hash: span_auth.source_set_hash,
++                            model_identity_hash: span_auth.model_identity_hash,
++                            model_asset_hash: span_auth.model_asset_hash,
++                            embedding_config_hash: span_auth.config_hash,
++                        };
++                        let tq4 = VerifiedQuantizedIndex::open_expected(
++                            &gen_dir.join("gemma300_q4.b4.phxq1"),
++                            Some(tq_auth),
++                        )?;
++                        let tq2 = VerifiedQuantizedIndex::open_expected(
++                            &gen_dir.join("gemma300_q4.b2.phxq1"),
++                            Some(tq_auth),
++                        )?;
++                        Ok((phxe1, tq4, tq2, t0.elapsed().as_secs_f64() * 1000.0))
++                    });
++                    let h_qps = s.spawn(|| -> Result<_> {
+                     let t0 = Instant::now();
+                     let feed: PersistedQpsFeedV1 = read_versioned_bin(
+                         &gen_dir.join(QPS_FEED_BIN_FILE),
+@@ -712,13 +806,21 @@
+                     }
+                     Ok((idx, t0.elapsed().as_secs_f64() * 1000.0))
+                 });
+-                let h_w2 = s.spawn(|| load_wild02_binary(&gen_dir.join(WILD02_BIN_FILE)));
+-                Ok((
+-                    h_emb.join().map_err(|_| anyhow::anyhow!("emb loader panic"))??,
+-                    h_qps.join().map_err(|_| anyhow::anyhow!("qps loader panic"))??,
+-                    h_w2.join().map_err(|_| anyhow::anyhow!("wild02 loader panic"))??,
+-                ))
+-            })?
++                    let h_w2 = s.spawn(|| load_wild02_binary(&gen_dir.join(WILD02_BIN_FILE)));
++                    Ok((
++                        h_emb
++                            .join()
++                            .map_err(|_| anyhow::anyhow!("emb loader panic"))??,
++                        h_qps
++                            .join()
++                            .map_err(|_| anyhow::anyhow!("qps loader panic"))??,
++                        h_w2.join()
++                            .map_err(|_| anyhow::anyhow!("wild02 loader panic"))??,
++                    ))
++                })?;
++                stage0_memory_phase("concurrent_after_loaders");
++                loaded
++            }
+         } else {
+             let t0 = Instant::now();
+             let phxe1 = VerifiedEmbeddingPagesV1::open_expected(

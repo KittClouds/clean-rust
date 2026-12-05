@@ -1,0 +1,26 @@
+[package]
+name = "kammi-v3-graph"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+ed25519-dalek.workspace = true
+kammi-v3-core = { path = "../kammi-v3-core" }
+mentedb-core.workspace = true
+mentedb-graph.workspace = true
+mentedb-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+zeroize = "1.8"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
