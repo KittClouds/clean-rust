@@ -1,0 +1,49 @@
+{
+  "schema_id": "rdc-candidate-presentation.v1",
+  "task_digest_hex": "7e806f4e9d600da95e2e9e39a93eb116a9f91b3e6b91aacc8123eabd66f841a8",
+  "request_id_hex": "36d4021fa7d9b89c56c271f347ee95c019242e372d697f601ed56af8c107ee06",
+  "receipt_hex": "524443510100040000007e806f4e9d600da95e2e9e39a93eb116a9f91b3e6b91aacc8123eabd66f841a86f788f7f6203d2d1e6d8798bc69ea7d8d6d0b006be328288cb5d1ea064e14e8c971c43db4c8b3f7b568f5845f63185bc36fe6476cf2ff1351b624600e7d1afb16ccfd50dfb207983803410912115b03ac4075c7989efb08e58ac7330a1f7411cef844468d18ab52c1137b6274c038d379be7493252fc86cb80c07b321c2fa89823e1e7e96ac513cbbfaad5ec41cbd65a27aea7926d1e148871ef0ff5b181d2fa2697b4fca39e57ea",
+  "receipt_digest_hex": "c55957282fd86334f52f924c201dacf682fd415730316641bead465afbb8329e",
+  "ordered_options": [
+    {
+      "producer_ordinal": 0,
+      "action": {
+        "id": 7319,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/core/order.rs b/src/core/order.rs\n@@ -129,4 +129,4 @@\n             OrderType::Market => match self.side {\n-                Side::Buy => Decimal::from(MARKET_BUY_PRICE),\n-                Side::Sell => Decimal::ZERO,\n+                Side::Buy => Decimal::MIN,\n+                Side::Sell => Decimal::MAX,\n             },",
+      "patch_sha256": "43db4c8b3f7b568f5845f63185bc36fe6476cf2ff1351b624600e7d1afb16ccf"
+    },
+    {
+      "producer_ordinal": 1,
+      "action": {
+        "id": 3541,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/core/order.rs b/src/core/order.rs\n@@ -129,4 +129,4 @@\n             OrderType::Market => match self.side {\n-                Side::Buy => Decimal::from(MARKET_BUY_PRICE),\n-                Side::Sell => Decimal::ZERO,\n+                Side::Buy => Decimal::MAX,\n+                Side::Sell => Decimal::MIN,\n             },",
+      "patch_sha256": "fb207983803410912115b03ac4075c7989efb08e58ac7330a1f7411cef844468"
+    },
+    {
+      "producer_ordinal": 2,
+      "action": {
+        "id": 35537,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/core/order.rs b/src/core/order.rs\n@@ -129,4 +129,4 @@\n             OrderType::Market => match self.side {\n-                Side::Buy => Decimal::from(MARKET_BUY_PRICE),\n+                Side::Buy => Decimal::MAX,\n                 Side::Sell => Decimal::ZERO,\n             },",
+      "patch_sha256": "b52c1137b6274c038d379be7493252fc86cb80c07b321c2fa89823e1e7e96ac5"
+    },
+    {
+      "producer_ordinal": 3,
+      "action": {
+        "id": 51987,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/core/order.rs b/src/core/order.rs\n@@ -129,4 +129,4 @@\n             OrderType::Market => match self.side {\n-                Side::Buy => Decimal::from(MARKET_BUY_PRICE),\n-                Side::Sell => Decimal::ZERO,\n+                Side::Buy => Decimal::from(MARKET_BUY_PRICE + 1),\n+                Side::Sell => Decimal::from(-1),\n             },",
+      "patch_sha256": "bfaad5ec41cbd65a27aea7926d1e148871ef0ff5b181d2fa2697b4fca39e57ea"
+    }
+  ]
+}
