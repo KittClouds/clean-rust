@@ -1,0 +1,209 @@
+{
+  "alias": "CA-2R",
+  "all_gates_pass": true,
+  "campaign": "sbp-15-ca02-acquired-geometry-v02",
+  "gates": {
+    "Gate_R_A_provenance_freeze_topology": {
+      "details": {
+        "freeze_drift": 0,
+        "gen_failures": 0,
+        "r0_pass": true
+      },
+      "pass": true
+    },
+    "Gate_R_B_operational_instrument_clean": {
+      "details": {
+        "clean_adj_exact": true,
+        "clean_cum_exact": true,
+        "neg_tests": "15/15"
+      },
+      "pass": true
+    },
+    "Gate_R_C_population_completeness": {
+      "details": {
+        "adj_primary": 12,
+        "adj_stress": 11,
+        "paired_cum": 12
+      },
+      "pass": true
+    },
+    "Gate_R_D_topological_validity": {
+      "details": {
+        "clean_cancel_diff": 1.4580028079366799e-12,
+        "first_link_diff": 0.0,
+        "gauge_witness_ok": true
+      },
+      "pass": true
+    },
+    "Gate_R_E_teaching_and_uncertainty_integrity": {
+      "details": {
+        "cal_and_misspec_cells": 7,
+        "det_violations": 0
+      },
+      "pass": true
+    },
+    "Gate_R_F_stateful_clones_and_retention": {
+      "details": {
+        "clone_hash_verified": 720,
+        "post_commit_donor_off_ok": 720,
+        "remove_rejected": 720,
+        "retention_ok_all_branches": 720,
+        "total_groups": 720,
+        "withheld_rejected": 720
+      },
+      "pass": true
+    },
+    "Gate_R_G_operational_integration_and_costs": {
+      "details": {
+        "direct_only_cells": 2,
+        "ipc_pid": 35080,
+        "worlds": 6
+      },
+      "pass": true
+    },
+    "Gate_R_H_reproducibility_and_resources": {
+      "details": {
+        "alloc_events": 68,
+        "priority_hex": "0x4000",
+        "tree_peak_mib": 119.027,
+        "unreleased_allocs": 0
+      },
+      "pass": true
+    }
+  },
+  "hypotheses": {
+    "CA2-H1": "supported",
+    "CA2-H2": "supported",
+    "CA2-H3": "supported",
+    "CA2-H4": "supported_with_conservatism_caveat",
+    "CA2-H5": "supported",
+    "CA2-H6": "supported",
+    "CA2-H7": "supported",
+    "CA2-H8": "inconclusive"
+  },
+  "parent_ca2_v01": "research:run:sbp-15-ca02-acquired-geometry-v01:firefly17-ca02-20261203t1416z:a001",
+  "qualification": "HOLD",
+  "resource_summary": {
+    "allocation_stats": {
+      "event_count": 68,
+      "max_concurrent_allocations": 1,
+      "peak_tracked_bytes": 737280,
+      "unreleased_ids": [],
+      "unreleased_live_bytes": 0
+    },
+    "child_processes": [
+      {
+        "label": "r0_ipc_worker",
+        "measurement_class": "os_process_high_water",
+        "os_peak_wss_bytes": 39071744,
+        "pid": 49508,
+        "wall_s": 0.314801
+      },
+      {
+        "label": "r4_ipc_integration",
+        "measurement_class": "os_process_high_water",
+        "os_peak_wss_bytes": 39014400,
+        "pid": 35080,
+        "wall_s": 54.028955
+      }
+    ],
+    "conservative_process_tree_peak_bytes": 124809216,
+    "conservative_process_tree_peak_mib": 119.027,
+    "host_end": {
+      "avail_ge_2gib": true,
+      "avail_phys_bytes": 10107715584,
+      "avail_phys_gib": 9.4135,
+      "ok": true,
+      "total_phys_bytes": 34239672320
+    },
+    "host_startup": {
+      "avail_ge_2gib": true,
+      "avail_phys_bytes": 9733582848,
+      "avail_phys_gib": 9.0651,
+      "ok": true,
+      "total_phys_bytes": 34239672320
+    },
+    "measurement_taxonomy": {
+      "allocation_stats": "tracked_algorithmic_allocation",
+      "child_processes": "os_process_high_water",
+      "conservative_process_tree_peak_bytes": "conservative_process_tree_bound",
+      "parent_os_peak_wss_bytes": "os_process_high_water",
+      "periodic_samples": "sampled_physical"
+    },
+    "parent_os_peak_wss_bytes": 46723072,
+    "priority_info": {
+      "env_thread_caps": {
+        "CUDA_VISIBLE_DEVICES": "-1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "platform": "windows",
+      "priority_class_hex": "0x4000",
+      "priority_verified": true,
+      "set_ok": true
+    },
+    "sample_count": 233,
+    "sample_interval_s": 0.5,
+    "sampled_rss_peak_bytes": 46723072,
+    "sampled_rss_peak_mib": 44.559,
+    "stages": [
+      {
+        "cpu_s": 0.125,
+        "details": {
+          "overall_r0": true
+        },
+        "os_peak_wss_bytes": 44503040,
+        "rss_bytes": 42573824,
+        "stage": "stage_r0",
+        "wall_s": 0.462018
+      },
+      {
+        "cpu_s": 31.546875,
+        "details": {
+          "cells": 23
+        },
+        "os_peak_wss_bytes": 46366720,
+        "rss_bytes": 46366720,
+        "stage": "stage_r1",
+        "wall_s": 32.614673
+      },
+      {
+        "cpu_s": 13.390625,
+        "details": {
+          "paired_worlds": 1440
+        },
+        "os_peak_wss_bytes": 46399488,
+        "rss_bytes": 46399488,
+        "stage": "stage_r2",
+        "wall_s": 13.690309
+      },
+      {
+        "cpu_s": 12.625,
+        "details": {
+          "cal_cells": 7
+        },
+        "os_peak_wss_bytes": 46460928,
+        "rss_bytes": 46399488,
+        "stage": "stage_r3",
+        "wall_s": 13.218239
+      },
+      {
+        "cpu_s": 30.703125,
+        "details": {
+          "fork_groups": 720,
+          "ipc_pid": 35080
+        },
+        "os_peak_wss_bytes": 46723072,
+        "rss_bytes": 46723072,
+        "stage": "stage_r4",
+        "wall_s": 58.072529
+      }
+    ],
+    "total_cpu_s": 88.390625,
+    "total_wall_s": 118.067695,
+    "tree_peak_under_2gib": true
+  },
+  "review": "ai_only"
+}
