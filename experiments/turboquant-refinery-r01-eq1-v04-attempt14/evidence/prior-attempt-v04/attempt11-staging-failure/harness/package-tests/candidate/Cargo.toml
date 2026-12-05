@@ -1,0 +1,25 @@
+[package]
+name = "tq-eq1-candidate-package-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+phoenix_turboquant = { package = "phoenix-turboquant-candidate", path = "../../../candidate/phoenix-turboquant-candidate" }
+
+[dev-dependencies]
+rayon = "1.11"
+tempfile = "3.20"
+
+[lib]
+path = "lib.rs"
+
+[[test]]
+name = "contracts"
+path = "../../../candidate/phoenix-turboquant-candidate/tests/contracts.rs"
+
+[[test]]
+name = "allocations"
+path = "../../../candidate/phoenix-turboquant-candidate/tests/allocations.rs"
+
+[workspace]

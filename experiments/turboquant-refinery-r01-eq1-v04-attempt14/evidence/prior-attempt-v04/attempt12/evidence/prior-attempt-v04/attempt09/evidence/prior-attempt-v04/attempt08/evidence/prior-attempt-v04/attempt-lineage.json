@@ -1,0 +1,91 @@
+{
+  "schema": "tq-eq1-prior-attempt-lineage/v3",
+  "identity": "tq-r01-eq1-v04-attempt-lineage-attempt08",
+  "current_attempt": "tq-r01-eq1-v04-attempt08",
+  "prior_attempts": [
+    {
+      "attempt_id": "tq-r01-eq1-v04-attempt01",
+      "classification": "ENGINEERING_BUILD_FAILURE_NO_MEASUREMENTS",
+      "freeze_a_sha256": "ad707a84ec4cdeebf95c96127ca17d0d2501536acb2344c5588718027340b9df",
+      "freeze_a_receipt_sha256": "e1637ff71065022f2e08885f57ba22a414f0c56a5eca70281397c5e81acc5d4a",
+      "failure": "MSVC linker absent from captured PATH; Cargo exit 101"
+    },
+    {
+      "attempt_id": "tq-r01-eq1-v04-attempt02",
+      "classification": "UNSEALED_PREPARATION_FAILURE_NO_BUILD_OR_MEASUREMENTS",
+      "archive_path": "evidence/prior-attempt-v04/attempt02",
+      "archived_file_count": 202,
+      "archived_bytes": 4092019,
+      "archive_tree_sha256": "c30662b4b7ef3f3c6b3d79bc2c2739bd4082ba31acf05c149ecd30726952301f",
+      "failure": "Staging used an incorrect predecessor directory identity; no Freeze A"
+    },
+    {
+      "attempt_id": "tq-r01-eq1-v04-attempt03",
+      "classification": "FREEZE_A_INVENTORY_FAILURE_NO_BUILD_OR_MEASUREMENTS",
+      "freeze_a_sha256": "42106fdf00656901e06fab9af8b85a103b9d42fa3b0df10f2824cca2df348e58",
+      "freeze_a_receipt_sha256": "6887b05c1e907c05d46fad6547cb092e788740e772f74d4acb706df9bb1aa771",
+      "failure": "Copied prior evidence was omitted from declared inventory scopes"
+    },
+    {
+      "attempt_id": "tq-r01-eq1-v04-attempt04",
+      "classification": "FROZEN_PREBUILD_GUARD_FAILURE_NO_CARGO_OR_MEASUREMENTS",
+      "freeze_a_sha256": "ddf4bc3e61b0c5cd2d0c12a415d0b6ef85d6f8cf2ceeaab40849fb8fc58c623d",
+      "freeze_a_receipt_sha256": "909f02ad63c3e41f95b27fd4871cc7048c5a81f9c32ff8bfdd99b02322c63aab",
+      "attempt_record": "evidence/prior-attempt-v04/attempt04-build-runner-v04-no-cargo.json",
+      "failure": "Frozen guard rejected nested PowerShell PATH before Cargo launch; receipt/log directories were absent"
+    },
+    {
+      "attempt_id": "tq-r01-eq1-v04-attempt05",
+      "classification": "UNSEALED_PREPARATION_FAILURE_NO_BUILD_OR_MEASUREMENTS",
+      "archive_path": "evidence/prior-attempt-v04/attempt05",
+      "file_count": 465,
+      "bytes": 11158420,
+      "tree_sha256": "8893db31842066fb94c380319376203ea0e57e3712179107a63ea45a274ae141",
+      "failure": "Six locked/offline metadata and six feature-tree inspections completed, then premeasurement binding stopped because the active guard-synthetic folder omitted four qualification receipts. No Freeze A, release build, or measurements."
+    }
+  ],
+  "evidence_copies": [
+    {
+      "path": "evidence/prior-attempt-v04/attempt04/evidence",
+      "source": "experiments/turboquant-refinery-r01-eq1-v04-attempt04/evidence",
+      "freeze_a_sha256": "ddf4bc3e61b0c5cd2d0c12a415d0b6ef85d6f8cf2ceeaab40849fb8fc58c623d"
+    },
+    {
+      "path": "evidence/prior-attempt-v04/attempt04-evidence",
+      "source": "attempt04 prior-attempt evidence subtree",
+      "purpose": "preserves attempt01 and attempt03 evidence as bound by attempt04"
+    },
+    {
+      "path": "evidence/prior-attempt-v04/attempt02",
+      "source": "experiments/turboquant-refinery-r01-eq1-v04-attempt02",
+      "file_count": 202,
+      "tree_sha256": "c30662b4b7ef3f3c6b3d79bc2c2739bd4082ba31acf05c149ecd30726952301f"
+    },
+    {
+      "path": "evidence/prior-attempt-v04/attempt05",
+      "source": "experiments/turboquant-refinery-r01-eq1-v04-attempt05",
+      "purpose": "complete immutable archive of unsealed preparation failure",
+      "file_count": 465,
+      "bytes": 11158420,
+      "tree_sha256": "8893db31842066fb94c380319376203ea0e57e3712179107a63ea45a274ae141"
+    }
+  ],
+  "scientific_data_generated": false,
+  "created_utc": "2026-12-05T08:01:41.956Z",
+  "staging_artifacts": [
+    {
+      "path": "experiments/turboquant-refinery-r01-eq1-v04-attempt06",
+      "status": "UNEXECUTED_STAGING_COPY_NOT_USED_AS_EVIDENCE",
+      "file_count": 948,
+      "tree_sha256": "e53e633046ee194bc4dede3a31d6f6c376f2d947fa4980eaab7b74b58a89b5b2",
+      "note": "No build or benchmark measurement ran in this staging copy."
+    },
+    {
+      "path": "experiments/turboquant-refinery-r01-eq1-v04-attempt07",
+      "status": "UNEXECUTED_STAGING_COPY_NOT_USED_AS_EVIDENCE",
+      "file_count": 903,
+      "tree_sha256": "4a24cca2e0102e9f1216f1b5567d8aab8df466cb08b29c3c6b8d4e46ef022b11",
+      "note": "No build or benchmark measurement ran in this staging copy."
+    }
+  ]
+}
