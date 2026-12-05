@@ -1,0 +1,574 @@
+//! Caller-oriented native API for building and reopening a pinned GEN/IDX-P1 generation.
+
+use std::path::Path;
+
+use genesis_types::{Blake3Digest, SourceBinding, SourceByteSpan};
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+
+use crate::compiled_format::{self, MappedCompiled};
+use crate::index::{Index, QueryWorkspace};
+use crate::pack_eval::PassageRecord;
+use crate::pipeline::GenEngine;
+use crate::{CompiledQuery, CoverageObservability, GenesisError, SearchBudget};
+
+pub const SUPPORTED_CONFIGURATION_ID: &str = crate::refinery_config::GEN_CONFIG_ID;
+const METADATA_SCHEMA: &str = "genesis.compiled-generation/v1";
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct GenerationSpec {
+    pub generation_id: String,
+    pub configuration_id: String,
+    pub multi_field: bool,
+}
+
+/// One immutable source revision supplied by the host. `text` is consumed during construction and
+/// is not retained in the compiled generation; the host remains responsible for later resolution.
+#[derive(Debug)]
+pub struct SourceRevisionInput {
+    pub namespace: String,
+    pub resource_id: String,
+    pub doc_id: u64,
+    pub revision_id: u64,
+    pub title: String,
+    pub text: String,
+    pub attachment_bytes: usize,
+    pub validity_from_ms: Option<i64>,
+    pub validity_to_ms: Option<i64>,
+    pub revision_group: Option<String>,
+    pub is_stale_revision: bool,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SourceIdentity {
+    pub namespace: String,
+    pub resource_id: String,
+    pub doc_id: u64,
+    pub revision_id: u64,
+    pub content_blake3: [u8; 32],
+    pub source_bytes: u32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct GenerationIdentity {
+    pub generation_id: String,
+    pub configuration_id: String,
+    /// Digest of the exact serialized identity manifest; it also keys query receipts.
+    pub generation_sha256: [u8; 32],
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Capabilities<'a> {
+    pub configuration_id: &'a str,
+    pub positional_profile: &'static str,
+    pub compiled_format_version: u32,
+    pub caller_owned_query_workspace: bool,
+    pub host_source_resolution: bool,
+    pub supported_multi_field: bool,
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PersistedMetadata {
+    schema: String,
+    generation_id: String,
+    configuration_id: String,
+    configuration_sha256: [u8; 32],
+    multi_field: bool,
+    sources: Vec<SourceIdentity>,
+}
+
+pub struct NativeIndex {
+    index: Index,
+    identity: GenerationIdentity,
+    sources: Vec<SourceIdentity>,
+    multi_field: bool,
+}
+
+pub struct NativeWorkspace {
+    query: QueryWorkspace,
+    hits: Vec<NativeHit>,
+}
+
+#[derive(Clone, Copy, Debug)]
+struct NativeHit {
+    source_index: u32,
+    binding: SourceBinding,
+    score_bits: u64,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct ResolvedNativeHit<'a> {
+    pub source: &'a SourceIdentity,
+    pub binding: SourceBinding,
+    /// Exact score bits emitted by the frozen kernel.
+    pub score_bits: u64,
+}
+
+pub struct NativeSearchResult<'a> {
+    pub generation_id: &'a str,
+    pub generation_sha256: [u8; 32],
+    pub coverage: CoverageObservability,
+    hits: &'a [NativeHit],
+    sources: &'a [SourceIdentity],
+}
+
+impl<'a> NativeSearchResult<'a> {
+    pub fn hits(&self) -> impl Iterator<Item = ResolvedNativeHit<'_>> + '_ {
+        self.hits.iter().map(|hit| ResolvedNativeHit {
+            source: &self.sources[hit.source_index as usize],
+            binding: hit.binding,
+            score_bits: hit.score_bits,
+        })
+    }
+}
+
+pub trait SourcePermissionGate {
+    fn may_read(&self, source: &SourceIdentity) -> bool;
+}
+
+pub trait SourceRevisionProvider {
+    fn read_revision(&self, source: &SourceIdentity) -> Result<Vec<u8>, String>;
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum SourceResolutionError {
+    UnknownDocument,
+    BindingMismatch,
+    PermissionDenied,
+    PermissionRevoked,
+    Provider(String),
+    RevisionContentMismatch,
+    InvalidRange,
+    InvalidUtf8Boundary,
+}
+
+impl NativeIndex {
+    pub fn build(
+        spec: GenerationSpec,
+        mut revisions: Vec<SourceRevisionInput>,
+    ) -> Result<Self, GenesisError> {
+        validate_spec(&spec)?;
+        revisions.sort_unstable_by_key(|source| source.doc_id);
+        for pair in revisions.windows(2) {
+            if pair[0].doc_id == pair[1].doc_id {
+                return Err(GenesisError::DuplicateDocumentId(pair[0].doc_id));
+            }
+        }
+        let mut identity_fields = Vec::with_capacity(revisions.len());
+        let mut passages = Vec::with_capacity(revisions.len());
+        for revision in revisions {
+            validate_source_key(&revision.namespace, &revision.resource_id)?;
+            if revision.text.len() > u32::MAX as usize {
+                return Err(GenesisError::SourceTooLarge {
+                    doc_id: revision.doc_id,
+                    bytes: revision.text.len(),
+                });
+            }
+            identity_fields.push((
+                revision.namespace,
+                revision.resource_id,
+                revision.doc_id,
+                revision.revision_id,
+                revision.text.len() as u32,
+            ));
+            passages.push((
+                PassageRecord {
+                    id: revision.doc_id,
+                    title: revision.title,
+                    text: revision.text,
+                    attachment_bytes: revision.attachment_bytes,
+                    validity_from_ms: revision.validity_from_ms,
+                    validity_to_ms: revision.validity_to_ms,
+                    revision_group: revision.revision_group,
+                    is_stale_revision: revision.is_stale_revision,
+                },
+                revision.revision_id,
+            ));
+        }
+
+        // The identity hash is filled after the builder computes content hashes. The temporary
+        // zero digest never escapes this synchronous construction call.
+        let mut index = Index::from_owned_passages(
+            passages,
+            spec.multi_field,
+            &spec.configuration_id,
+            [0; 32],
+        )?;
+        let mut sources = Vec::with_capacity(identity_fields.len());
+        for ((namespace, resource_id, doc_id, revision_id, source_bytes), binding) in
+            identity_fields.into_iter().zip(index.source_bindings())
+        {
+            if binding.doc_id != doc_id
+                || binding.revision_id != revision_id
+                || binding.span.end_byte != source_bytes
+            {
+                return Err(GenesisError::InvalidArtifact(
+                    "source builder returned a mismatched revision binding",
+                ));
+            }
+            sources.push(SourceIdentity {
+                namespace,
+                resource_id,
+                doc_id,
+                revision_id,
+                content_blake3: binding.content_blake3.0,
+                source_bytes,
+            });
+        }
+        let metadata = PersistedMetadata {
+            schema: METADATA_SCHEMA.to_owned(),
+            generation_id: spec.generation_id.clone(),
+            configuration_id: spec.configuration_id.clone(),
+            configuration_sha256: configuration_fingerprint(&spec.configuration_id)?,
+            multi_field: spec.multi_field,
+            sources: sources.clone(),
+        };
+        let metadata_bytes = serde_json::to_vec(&metadata)?;
+        let generation_sha256: [u8; 32] = Sha256::digest(&metadata_bytes).into();
+        index.set_generation_sha256(generation_sha256);
+        Ok(Self {
+            index,
+            identity: GenerationIdentity {
+                generation_id: spec.generation_id,
+                configuration_id: spec.configuration_id,
+                generation_sha256,
+            },
+            sources,
+            multi_field: spec.multi_field,
+        })
+    }
+
+    pub fn open_compiled(
+        path: &Path,
+        expected_generation_id: &str,
+        expected_configuration_id: &str,
+        expected_generation_sha256: [u8; 32],
+    ) -> Result<Self, GenesisError> {
+        let mapped = compiled_format::map_verified(path)?;
+        Self::restore_mapped(
+            mapped,
+            expected_generation_id,
+            expected_configuration_id,
+            expected_generation_sha256,
+        )
+    }
+
+    /// Opens a caller-pinned byte snapshot and verifies the expected digest of the complete
+    /// representation before parsing or materializing query state. The digest establishes byte
+    /// identity only; the host still owns authorization and publisher trust.
+    pub fn open_compiled_bytes(
+        bytes: &[u8],
+        expected_generation_id: &str,
+        expected_configuration_id: &str,
+        expected_generation_sha256: [u8; 32],
+        expected_artifact_sha256: [u8; 32],
+    ) -> Result<Self, GenesisError> {
+        let artifact_sha256: [u8; 32] = Sha256::digest(bytes).into();
+        if artifact_sha256 != expected_artifact_sha256 {
+            return Err(GenesisError::IntegrityMismatch("compiled artifact root"));
+        }
+        let layout = compiled_format::validate_bytes(bytes)?;
+        Self::restore_sections(
+            &bytes[layout.metadata],
+            &bytes[layout.state],
+            layout.metadata_sha256,
+            expected_generation_id,
+            expected_configuration_id,
+            expected_generation_sha256,
+        )
+    }
+
+    fn restore_mapped(
+        mapped: MappedCompiled,
+        expected_generation_id: &str,
+        expected_configuration_id: &str,
+        expected_generation_sha256: [u8; 32],
+    ) -> Result<Self, GenesisError> {
+        Self::restore_sections(
+            mapped.metadata_bytes(),
+            mapped.state_bytes(),
+            mapped.metadata_sha256(),
+            expected_generation_id,
+            expected_configuration_id,
+            expected_generation_sha256,
+        )
+    }
+
+    fn restore_sections(
+        metadata_bytes: &[u8],
+        state_bytes: &[u8],
+        metadata_sha256: [u8; 32],
+        expected_generation_id: &str,
+        expected_configuration_id: &str,
+        expected_generation_sha256: [u8; 32],
+    ) -> Result<Self, GenesisError> {
+        let metadata: PersistedMetadata = serde_json::from_slice(metadata_bytes)?;
+        if metadata.schema != METADATA_SCHEMA {
+            return Err(GenesisError::InvalidArtifact(
+                "unknown compiled metadata schema",
+            ));
+        }
+        if metadata.generation_id != expected_generation_id {
+            return Err(GenesisError::CompiledIdentityMismatch("generation id"));
+        }
+        if metadata.configuration_id != expected_configuration_id
+            || crate::refinery_config::resolve(&metadata.configuration_id).is_none()
+        {
+            return Err(GenesisError::CompiledIdentityMismatch("configuration id"));
+        }
+        validate_metadata(&metadata)?;
+        if metadata.configuration_sha256 != configuration_fingerprint(&metadata.configuration_id)? {
+            return Err(GenesisError::CompiledIdentityMismatch(
+                "configuration fingerprint",
+            ));
+        }
+        let generation_sha256 = metadata_sha256;
+        if generation_sha256 != expected_generation_sha256 {
+            return Err(GenesisError::CompiledIdentityMismatch(
+                "generation manifest digest",
+            ));
+        }
+        let bindings = source_bindings(&metadata.sources)?;
+        let index = Index::from_refinery_state(
+            state_bytes,
+            bindings,
+            generation_sha256,
+            &metadata.configuration_id,
+        )?;
+        Ok(Self {
+            index,
+            identity: GenerationIdentity {
+                generation_id: metadata.generation_id,
+                configuration_id: metadata.configuration_id,
+                generation_sha256,
+            },
+            sources: metadata.sources,
+            multi_field: metadata.multi_field,
+        })
+    }
+
+    pub fn write_compiled(&self, path: &Path) -> Result<(), GenesisError> {
+        let metadata = PersistedMetadata {
+            schema: METADATA_SCHEMA.to_owned(),
+            generation_id: self.identity.generation_id.clone(),
+            configuration_id: self.identity.configuration_id.clone(),
+            configuration_sha256: configuration_fingerprint(&self.identity.configuration_id)?,
+            multi_field: self.multi_field,
+            sources: self.sources.clone(),
+        };
+        let metadata_bytes = serde_json::to_vec(&metadata)?;
+        let metadata_sha: [u8; 32] = Sha256::digest(&metadata_bytes).into();
+        if metadata_sha != self.identity.generation_sha256 {
+            return Err(GenesisError::InvalidArtifact(
+                "in-memory generation identity no longer matches its source manifest",
+            ));
+        }
+        let state = self.index.refinery_state_bytes()?;
+        compiled_format::write_new(path, &metadata_bytes, &state)
+    }
+
+    pub fn identity(&self) -> &GenerationIdentity {
+        &self.identity
+    }
+
+    pub fn source_identities(&self) -> &[SourceIdentity] {
+        &self.sources
+    }
+
+    pub fn gen_engine(&self) -> &GenEngine {
+        self.index.engine()
+    }
+
+    pub fn source_index_build_count() -> u64 {
+        Index::source_build_count()
+    }
+
+    pub fn capabilities(&self) -> Capabilities<'_> {
+        Capabilities {
+            configuration_id: &self.identity.configuration_id,
+            positional_profile: "IDX-P1 span codec",
+            compiled_format_version: 1,
+            caller_owned_query_workspace: true,
+            host_source_resolution: true,
+            supported_multi_field: true,
+        }
+    }
+
+    pub fn workspace(&self) -> NativeWorkspace {
+        NativeWorkspace {
+            query: QueryWorkspace::new(&self.index),
+            hits: Vec::with_capacity(150),
+        }
+    }
+
+    pub fn search<'a>(
+        &'a self,
+        workspace: &'a mut NativeWorkspace,
+        query: &CompiledQuery,
+        budget: SearchBudget,
+    ) -> Result<NativeSearchResult<'a>, GenesisError> {
+        let coverage = self
+            .index
+            .query_into_workspace(&mut workspace.query, query, budget)?;
+        let scored = self.index.workspace_hits(&workspace.query);
+        workspace.hits.clear();
+        workspace.hits.reserve(scored.len());
+        for candidate in scored {
+            let source_index = self
+                .sources
+                .binary_search_by_key(&candidate.source.doc_id, |source| source.doc_id)
+                .map_err(|_| {
+                    GenesisError::InvalidArtifact("query result has no host source identity")
+                })?;
+            workspace.hits.push(NativeHit {
+                source_index: u32::try_from(source_index).map_err(|_| {
+                    GenesisError::InvalidArtifact("source table exceeds u32 indexing")
+                })?,
+                binding: candidate.source,
+                score_bits: candidate.score_bits,
+            });
+        }
+        Ok(NativeSearchResult {
+            generation_id: &self.identity.generation_id,
+            generation_sha256: self.identity.generation_sha256,
+            coverage,
+            hits: &workspace.hits,
+            sources: &self.sources,
+        })
+    }
+
+    /// Returns bytes only after exact source/revision/digest matching, UTF-8 range validation,
+    /// host access approval, and a second permission check immediately before delivery.
+    pub fn resolve_source_slice(
+        &self,
+        binding: SourceBinding,
+        requested: SourceByteSpan,
+        permission: &dyn SourcePermissionGate,
+        provider: &dyn SourceRevisionProvider,
+    ) -> Result<Vec<u8>, SourceResolutionError> {
+        let index = self
+            .sources
+            .binary_search_by_key(&binding.doc_id, |source| source.doc_id)
+            .map_err(|_| SourceResolutionError::UnknownDocument)?;
+        let identity = &self.sources[index];
+        if identity.revision_id != binding.revision_id
+            || identity.content_blake3 != binding.content_blake3.0
+            || binding.span.start_byte != 0
+            || binding.span.end_byte != identity.source_bytes
+        {
+            return Err(SourceResolutionError::BindingMismatch);
+        }
+        if requested.start_byte > requested.end_byte || requested.end_byte > identity.source_bytes {
+            return Err(SourceResolutionError::InvalidRange);
+        }
+        if !permission.may_read(identity) {
+            return Err(SourceResolutionError::PermissionDenied);
+        }
+        let bytes = provider
+            .read_revision(identity)
+            .map_err(SourceResolutionError::Provider)?;
+        if bytes.len() != identity.source_bytes as usize
+            || *blake3::hash(&bytes).as_bytes() != identity.content_blake3
+        {
+            return Err(SourceResolutionError::RevisionContentMismatch);
+        }
+        let text =
+            std::str::from_utf8(&bytes).map_err(|_| SourceResolutionError::InvalidUtf8Boundary)?;
+        let start = requested.start_byte as usize;
+        let end = requested.end_byte as usize;
+        if text.get(start..end).is_none() {
+            return Err(SourceResolutionError::InvalidUtf8Boundary);
+        }
+        if !permission.may_read(identity) {
+            return Err(SourceResolutionError::PermissionRevoked);
+        }
+        Ok(bytes[start..end].to_vec())
+    }
+}
+
+impl NativeWorkspace {
+    pub fn result_capacity(&self) -> usize {
+        self.hits.capacity()
+    }
+}
+
+fn validate_spec(spec: &GenerationSpec) -> Result<(), GenesisError> {
+    if spec.generation_id.trim().is_empty() || spec.generation_id.len() > 512 {
+        return Err(GenesisError::InvalidArtifact(
+            "generation id is empty or too long",
+        ));
+    }
+    if crate::refinery_config::resolve(&spec.configuration_id).is_none() {
+        return Err(GenesisError::CompiledIdentityMismatch(
+            "unsupported configuration",
+        ));
+    }
+    if cfg!(feature = "w1_e") {
+        return Err(GenesisError::CompiledIdentityMismatch(
+            "compiled generation candidate is W1-H; build without w1_e",
+        ));
+    }
+    Ok(())
+}
+
+fn validate_source_key(namespace: &str, resource_id: &str) -> Result<(), GenesisError> {
+    if namespace.is_empty()
+        || namespace.len() > 256
+        || resource_id.is_empty()
+        || resource_id.len() > 4096
+    {
+        return Err(GenesisError::InvalidArtifact(
+            "source namespace or resource id is empty or too long",
+        ));
+    }
+    Ok(())
+}
+
+fn configuration_fingerprint(configuration_id: &str) -> Result<[u8; 32], GenesisError> {
+    let config = crate::refinery_config::resolve(configuration_id).ok_or(
+        GenesisError::CompiledIdentityMismatch("unsupported configuration"),
+    )?;
+    Ok(crate::refinery_config::variant_fingerprint(
+        &config.variant(),
+    ))
+}
+
+fn validate_metadata(metadata: &PersistedMetadata) -> Result<(), GenesisError> {
+    validate_source_identities(&metadata.sources)
+}
+
+fn validate_source_identities(sources: &[SourceIdentity]) -> Result<(), GenesisError> {
+    if sources.len() > u32::MAX as usize {
+        return Err(GenesisError::InvalidArtifact(
+            "source identity table is too large",
+        ));
+    }
+    let mut previous = None;
+    for source in sources {
+        validate_source_key(&source.namespace, &source.resource_id)?;
+        if previous.is_some_and(|id| id >= source.doc_id) {
+            return Err(GenesisError::InvalidArtifact(
+                "source identities are duplicated or unordered",
+            ));
+        }
+        previous = Some(source.doc_id);
+    }
+    Ok(())
+}
+
+fn source_bindings(sources: &[SourceIdentity]) -> Result<Vec<SourceBinding>, GenesisError> {
+    sources
+        .iter()
+        .map(|source| {
+            Ok(SourceBinding {
+                doc_id: source.doc_id,
+                revision_id: source.revision_id,
+                content_blake3: Blake3Digest(source.content_blake3),
+                span: SourceByteSpan::new(0, source.source_bytes)
+                    .ok_or(GenesisError::InvalidArtifact("invalid source byte length"))?,
+            })
+        })
+        .collect()
+}
