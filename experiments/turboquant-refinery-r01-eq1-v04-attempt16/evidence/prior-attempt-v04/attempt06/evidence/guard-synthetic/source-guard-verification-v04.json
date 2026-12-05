@@ -1,0 +1,23 @@
+{
+  "schema": "tq-eq1-source-guard-verification/v1",
+  "identity": "tq-r01-eq1-source-guard-v04",
+  "status": "PASS",
+  "tested_utc": "2026-12-05T05:26:15.282Z",
+  "mechanism": "Windows file handle FileAccess.Read + FileShare.Read retained around operation",
+  "tests": {
+    "reader_succeeds": true,
+    "write_denied": true,
+    "truncate_denied": true,
+    "delete_denied": true,
+    "replace_denied": true,
+    "guard_release_write_succeeds": true,
+    "guard_release_truncate_succeeds": true,
+    "guard_release_replace_succeeds": true,
+    "guard_release_delete_succeeds": true
+  },
+  "limits": [
+    "file-level handles do not prevent creation of new paths",
+    "full path inventory reconciliation remains mandatory",
+    "no ACL changes made"
+  ]
+}
