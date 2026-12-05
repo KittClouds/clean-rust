@@ -1,0 +1,159 @@
+{
+  "baseline": {
+    "ner_fingerprint_blake3": "e243fc22d87dcc5bd3be9b13e6556b5d938db4dd29bd9329379a267b1be91e1e",
+    "receipt_sha256": "7d0b5aa33290cb84db7753ed176af6172dbd64685eea65e6984f4d33126ee645",
+    "runtime_specific_initial_count": 4423,
+    "runtime_specific_initial_ner_fingerprint_blake3": "36cab783165b2bde69efec15089385a2af1e4ff5374b39f71cd282fe4fa8dc31"
+  },
+  "benchmark_id": "PHOENIX_FORGE_ENOCH_F03_TRANSIENT_NER_CACHE",
+  "claim_scope": "in-memory chapter-local mention payload reuse on Complete Enoch; each changed revision compared with a clean full rebuild using the same runtime/provider",
+  "limits": [
+    "Same-runtime exact parity is cache correctness, not semantic qualification against B08 or human labels.",
+    "The cache and all parsed/mention payloads existed only in process memory and were dropped before the receipt was written.",
+    "No production runner or corpus was modified; the cache is experimental and transient."
+  ],
+  "model": {
+    "assets": {
+      "asset_bytes": 1124912579,
+      "asset_count": 75,
+      "asset_manifest_sha256": "dc7cc1e05603f8a5066f000c14245ec0759abf640c3887e54ed4473098b3cb4c",
+      "onnxruntime_cuda_provider_dll_sha256": "9b4e3abd26420845561c548d48adb80dde730e8d585b8f9c7a2d14cddc806eaa",
+      "onnxruntime_dll_sha256": "ed0de29f6579482eb2d54674a5e51b77761e195a5e0d70dbadc916ab925a9ec1",
+      "onnxruntime_providers_shared_dll_sha256": "7ee69db9b57ce7279fd0a3b2c2ecb262de2509faeaf48de65a73415f9a0ca6f9"
+    },
+    "gliner25_rs_revision": "a639bad1ee744a7884deea2bd01512fddd886b8d",
+    "intra_threads": 8,
+    "model_load_micros": 4579267,
+    "precision": "FP32",
+    "provider": "CUDAExecutionProvider (strict registration)",
+    "revision": "fastino/gliner2.5-base-v1@72ac19b486cd4557424c8d61114e7530c243e9b0",
+    "runtime": "1.30.0-nuget-windows-gpu-build4"
+  },
+  "protocol": {
+    "cache_key_components": [
+      "stable region index (slot)",
+      "chapter-local content SHA-256",
+      "model/runtime/provider/config dependency SHA-256"
+    ],
+    "cache_representation": "dense region-indexed Vec<Option<CachedChapter>>; fixed-width local offsets and label ID; replaces stale revision in each slot",
+    "cached_chapter_struct_bytes": 88,
+    "cached_payload": "u32 local character/word coordinates, u8 label index, u16 query ID, logits and scores; no mention surfaces or absolute source offsets",
+    "chunk_words": 384,
+    "dependency_fingerprint_sha256": "da914749504f7a2483fb6500392f7696c4629e36c9c3645662bbb5ed956c7202",
+    "dependency_invalidation": {
+      "cache_hits": 0,
+      "cache_misses": 26,
+      "changed_dependency": "confidence threshold 0.50 -> 0.51",
+      "clean_count": 4367,
+      "clean_fingerprint_blake3": "c03ef8853f9d0892de08de9559dfd45ef519e9e8f42e8545bed8c46b8ec3deb0",
+      "clean_full_rebuild_elapsed_micros": 7986517,
+      "coverage_pass": true,
+      "incremental_count": 4367,
+      "incremental_elapsed_micros": 8051055,
+      "incremental_fingerprint_blake3": "c03ef8853f9d0892de08de9559dfd45ef519e9e8f42e8545bed8c46b8ec3deb0",
+      "new_dependency_fingerprint_sha256": "3b06f4f4d9f0f91ddfae2619e63e876f2d9c3bdbf00c7349711bb655c60fa5d6",
+      "same_runtime_clean_rebuild_exact": true,
+      "windows_avoided": 0,
+      "windows_executed": 236
+    },
+    "full_source_windows": 236,
+    "initial_full_generation": {
+      "cache_hits": 0,
+      "cache_misses": 26,
+      "coverage_pass": true,
+      "elapsed_micros": 11280967,
+      "output_count": 4423,
+      "output_fingerprint_blake3": "36cab783165b2bde69efec15089385a2af1e4ff5374b39f71cd282fe4fa8dc31",
+      "windows_avoided": 0,
+      "windows_executed": 236
+    },
+    "local_mention_struct_bytes": 28,
+    "overlap_words": 64,
+    "region_count": 26,
+    "single_chapter_content_deletion": {
+      "cache_hits": 25,
+      "cache_misses": 1,
+      "clean_count": 4423,
+      "clean_fingerprint_blake3": "638e43042b209dcae51c963b01153baba1bec97c6a9ef827320c11012c2f9dc4",
+      "clean_full_rebuild_elapsed_micros": 8098450,
+      "coverage_pass": true,
+      "deleted_bytes": 4,
+      "incremental_count": 4423,
+      "incremental_elapsed_micros": 111982,
+      "incremental_fingerprint_blake3": "638e43042b209dcae51c963b01153baba1bec97c6a9ef827320c11012c2f9dc4",
+      "region_index": 18,
+      "same_runtime_clean_rebuild_exact": true,
+      "synthetic_revision_sha256": "1d82f302bb65ee499a07851b855ef033592dbd6e336417012a4100739ffde649",
+      "windows_avoided": 233,
+      "windows_executed": 3
+    },
+    "single_chapter_insertion": {
+      "cache_hits": 25,
+      "cache_misses": 1,
+      "clean_count": 4422,
+      "clean_fingerprint_blake3": "2628c05582e30a11aeb7615cda27a08eb66549f82943e4f99a94839325f65e52",
+      "clean_full_rebuild_elapsed_micros": 9272679,
+      "coverage_pass": true,
+      "downstream_coordinate_rebind": {
+        "cached_local_mention_found": true,
+        "char_coordinate_rebased": true,
+        "downstream_shift_bytes": 9,
+        "downstream_shift_words": 1,
+        "mention_surface_persisted": false,
+        "source_slice_matches": true,
+        "target_region_index": 13,
+        "verified": true,
+        "word_coordinate_rebased": true
+      },
+      "incremental_count": 4422,
+      "incremental_elapsed_micros": 102426,
+      "incremental_fingerprint_blake3": "2628c05582e30a11aeb7615cda27a08eb66549f82943e4f99a94839325f65e52",
+      "inserted_bytes": 9,
+      "region_index": 12,
+      "same_runtime_clean_rebuild_exact": true,
+      "synthetic_revision_sha256": "f9fa59170df23bdfeae709e2a65efcdc0e2db6730ba8943d4584062f17a739f5",
+      "windows_avoided": 234,
+      "windows_executed": 2
+    },
+    "threshold": 0.5,
+    "unchanged_revision": {
+      "cache_hits": 26,
+      "cache_misses": 0,
+      "coverage_pass": true,
+      "elapsed_micros": 583,
+      "output_fingerprint_blake3": "36cab783165b2bde69efec15089385a2af1e4ff5374b39f71cd282fe4fa8dc31",
+      "readback_exact": true,
+      "windows_avoided": 236,
+      "windows_executed": 0
+    }
+  },
+  "retention": {
+    "mention_surfaces_persisted": false,
+    "parsed_document_data_persisted": false,
+    "receipt_contains_only_counts_hashes_timings_and_boundary_metrics": true,
+    "source_text_persisted": false,
+    "synthetic_revision_text_persisted": false
+  },
+  "schema": "phoenix_forge_enoch_f03_transient_ner_cache_v02",
+  "source": {
+    "basename": "THE COMPLETE Enoch.txt",
+    "bytes": 329220,
+    "sha256": "1fc90eda440053332599a1c88b4f89fae3174a4ded2129b2a3524e59019e40df",
+    "source_text_persisted": false,
+    "synthetic_revision_text_persisted": false
+  },
+  "status": "PASS_INCREMENTAL_PARITY_WITHIN_RUNTIME",
+  "transient_cache": {
+    "current_cache_entry_count_at_drop": 26,
+    "current_cache_mentions_at_drop": 4367,
+    "current_cache_packed_payload_bytes_at_drop": 126852,
+    "deletion_fixture_cache_entry_count": 26,
+    "deletion_fixture_cache_mentions": 4423,
+    "dropped_before_receipt_write": true,
+    "mention_surfaces_persisted": false,
+    "packed_payload_estimate_excludes_allocator_metadata": true,
+    "parsed_document_data_persisted": false,
+    "peak_packed_payload_bytes_with_independent_deletion_fixture": 256812,
+    "temporary_indexes_persisted": false
+  }
+}
