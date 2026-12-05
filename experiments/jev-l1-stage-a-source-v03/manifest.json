@@ -1,0 +1,168 @@
+{
+  "schema": "jev-l1-stage-a-source-candidate-v03",
+  "status": "SOURCE_ONLY_UNEXECUTED_RUNTIME_BINDING_PENDING",
+  "protocols": [
+    {
+      "path": "docs/jev-l1-prospective-localization-v01.md",
+      "sha256": "6da9f90cc3ce3fe3c5e417146592afd8906f72360c4704830471844dfed515da"
+    },
+    {
+      "path": "docs/jev-l1-prospective-localization-v02-clarification.md",
+      "sha256": "44475c77d83f12c00162be2a443d2281cadc82e0032c6130cd2a0f26dc32f16c"
+    },
+    {
+      "path": "docs/jev-l1-freeze-readiness-and-development-request-v03.md",
+      "sha256": "99ed5b9e8369d986eefa576fc271b72a1c8b6b3305edd65f4879bc1a50e1d500"
+    }
+  ],
+  "sources": [
+    {
+      "path": "experiments/jev-l1-stage-a-source-v03/run_fixtures.py",
+      "sha256": "b51a211892b0a43d7ccc96545cc2e1f27b2d2301ae20bbfe15016dab35af09bd"
+    },
+    {
+      "path": "experiments/jev-l1-stage-a-source-v03/join_guard.py",
+      "sha256": "1673fa8051b0f5a8ee7bd1d0079a542045ac86a7a1b0c3cd58c00910e67047e9"
+    },
+    {
+      "path": "experiments/jev-l1-stage-a-source-v01/instrument.py",
+      "sha256": "72c0bc0574cd97e4acc1fa60b3f155f80eb4373bb4bfb59f1783b0d8cb585ea5"
+    },
+    {
+      "path": "experiments/jev-l1-stage-a-source-v01/reference.py",
+      "sha256": "6395db870217f48cfd709b5bc0d5860157164beff20ff59eba7f116da9256011"
+    },
+    {
+      "path": "experiments/jev-frozen-readout-v01/probe.py",
+      "sha256": "a3049d52e1183c806c84522a617a05646eb86fbcb69af72b5bb26f4808852cb1",
+      "scope": "AST CompatibilityHead only; no module import"
+    }
+  ],
+  "runtime_staging_requirements": {
+    "python": "3.13.15",
+    "pytorch": "2.11.0+cpu",
+    "numpy": "2.5.3",
+    "closure": "PENDING: bind exact CPU-only wheels, SHA-256 values, all transitive and native library identities and isolated interpreter before grant; local CUDA-enabled torch is excluded",
+    "execution": "Chief-approved isolated executor; external hard CPU-time, memory, scratch and zero-GPU controls; deny network and access to model, checkpoint, panel, development and held-out inputs",
+    "limits": {
+      "cpu_hours": 2,
+      "memory_gib": 4,
+      "scratch_gib": 1,
+      "gpu": 0
+    },
+    "warning": "CUDA visibility setting and CPU tensor checks are defense in depth and are not enforcement"
+  },
+  "entrypoint_template": "<bound-python> -I -B <bound-repo>/experiments/jev-l1-stage-a-source-v03/run_fixtures.py --output-dir <chief-approved-existing-scratch-parent>/<new-nonexistent-attempt>",
+  "fixtures": [
+    {
+      "id": "synthetic-matrix-v03",
+      "seed": 20261112,
+      "views": [
+        "anchor",
+        "fact"
+      ],
+      "neighborhoods": 1,
+      "candidates": 4,
+      "conditions_per_view": 14,
+      "head_vectors": 28
+    },
+    {
+      "id": "synthetic-independent-functional-parity-v03",
+      "seed": 20261112,
+      "head_vectors": 4
+    },
+    {
+      "id": "synthetic-original-class-parity-v03",
+      "seed": 20261112,
+      "head_vectors": 4
+    },
+    {
+      "id": "synthetic-candidate-permutation-v03",
+      "permutation": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "head_vectors": 2
+    },
+    {
+      "id": "synthetic-orthogonal-basis-mask-and-alignment-v03",
+      "random_mask_seeds": [
+        20261112,
+        20261113
+      ],
+      "head_vectors": 0
+    },
+    {
+      "id": "synthetic-affine-contrast-and-perturbation-v03",
+      "logit_atol": 0.00001,
+      "contrast_atol": 0.00004,
+      "head_vectors": 0
+    },
+    {
+      "id": "synthetic-invalid-join-shape-finite-mask-basis-v03",
+      "head_vectors": 0
+    },
+    {
+      "id": "synthetic-128-history-order-statistic-and-signed-gate-v03",
+      "head_vectors": 0
+    },
+    {
+      "id": "synthetic-nonzero-donor-permutation-through-guard-v03",
+      "permutation": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "head_vectors": 0
+    }
+  ],
+  "vector_accounting": {
+    "expected": 38,
+    "cap": 4096,
+    "unit": "one four-candidate score vector",
+    "separate_from_backbone_encodings": true
+  },
+  "create_only_outputs": [
+    {
+      "path": "<new-nonexistent-attempt>/fixture-results.json",
+      "writer": "fixture runner using exclusive x mode"
+    },
+    {
+      "path": "<chief-bound-new-path>/stdout.log",
+      "writer": "external executor exclusive create"
+    },
+    {
+      "path": "<chief-bound-new-path>/stderr.log",
+      "writer": "external executor exclusive create"
+    },
+    {
+      "path": "<chief-bound-new-path>/resource-and-exit-record",
+      "writer": "external executor"
+    }
+  ],
+  "split_exclusion": "first 64 hash-sorted R3 histories development, remaining 128 held out; all 192 excluded from Stage A",
+  "forbidden": [
+    "actual checkpoint tensors",
+    "backbone weights",
+    "real panels",
+    "development histories",
+    "held-out histories",
+    "feature caches",
+    "GPU",
+    "network"
+  ],
+  "stop": "missing binding, source drift, failed fixture, nonfinite output, vector cap, resource-limit breach or unexpected access; preserve failure and do not execute Stage B",
+  "output_schema": "jev-l1-stage-a-fixtures-v03",
+  "output_evidence": [
+    "full donor/recipient join keys",
+    "synthetic per-view raw logits",
+    "measured numeric check residuals and allowed tolerances",
+    "D W A_full B_full and absolute identity residual",
+    "nonzero donor permutation rejection",
+    "exact vector counters"
+  ]
+}
+
