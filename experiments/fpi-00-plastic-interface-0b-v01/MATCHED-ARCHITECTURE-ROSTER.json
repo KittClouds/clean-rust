@@ -1,0 +1,50 @@
+{
+  "schema": "kammi.fpi00.0b.matched_architecture_roster.v1",
+  "campaign": "fpi-00-plastic-interface-0b-v01",
+  "authorization": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "qualification": "HOLD",
+  "parameter_cap_all_arms": 50000,
+  "seeds_prospectively_assigned": [20261204, 20261205],
+  "training_limits": {
+    "max_epochs": 12,
+    "max_optimizer_steps": 1000,
+    "eval_freeze_invariant": "NC_07 checksum exact equality before & after DEV_TUNE and DEV_CONFIRM"
+  },
+  "tiers": {
+    "tier_0_frozen_stage_0a3t_references": [
+      {"id": "B2_LatestAuthFeedback", "type": "deterministic_reference", "params_fixed": 0, "params_mutable": 0},
+      {"id": "B3_DecayedEvidence_Tuned", "type": "deterministic_reference", "params_fixed": 0, "params_mutable": 0},
+      {"id": "B8_PublicBayesFilter", "type": "bayesian_reference", "params_fixed": 0, "params_mutable": 0},
+      {"id": "PublicHistorySolver_Diag", "type": "causal_upper_bound_diag", "params_fixed": 0, "params_mutable": 0},
+      {"id": "StaticClassifier", "type": "offline_mlp_baseline", "params_fixed": 6467, "params_mutable": 0},
+      {"id": "Exact_B6_Frozen_Control", "type": "lr0_parity_control", "params_fixed": 6491, "params_mutable": 0, "parity_target": "StaticClassifier <= 1e-5"},
+      {"id": "B6_OnlineReadout", "type": "online_sgd_readout", "params_fixed": 6272, "params_mutable": 219, "trace_mode": "source_trace vs recompute ablation"}
+    ],
+    "tier_1_plain_and_addressable_fixed_recurrence": [
+      {"id": "R0_Plain_GRU_W32", "width": 32, "T_within": 1, "has_M": false, "has_P": false, "params_fixed": 11715, "params_mutable": 0},
+      {"id": "R0_Plain_GRU_W64", "width": 64, "T_within": 1, "has_M": false, "has_P": false, "params_fixed": 35619, "params_mutable": 0},
+      {"id": "R1_Addressable_Fixed_GRU_W32", "width": 32, "T_within": 1, "has_M": "key_routed_slots", "has_P": false, "note": "Tests isolated key-routed per-slot GRU recurrence (no P, T=1) vs plain GRU", "params_fixed_est": 13200, "params_mutable": 0},
+      {"id": "R1_Addressable_Fixed_GRU_W64", "width": 64, "T_within": 1, "has_M": "key_routed_slots", "has_P": false, "params_fixed_est": 38900, "params_mutable": 0}
+    ],
+    "tier_2_ctm_inspired_within_event_recurrence": [
+      {"id": "CTM_Base_W32_T4", "width": 32, "T_within": 4, "has_M": false, "has_P": false, "params_fixed": 12227, "params_mutable": 0, "note": "Isolates within-event internal tick refinement tau=1..4 with zero external M and zero P"},
+      {"id": "CTM_Base_W64_T4", "width": 64, "T_within": 4, "has_M": false, "has_P": false, "params_fixed": 36643, "params_mutable": 0}
+    ],
+    "tier_3_cmm_inspired_addressable_memory_controls": [
+      {"id": "CMM_Ctrl_W32_T4", "width": 32, "T_within": 4, "has_M": true, "has_P": false, "params_fixed": 14193, "params_M_elements": 96, "params_mutable_P": 0},
+      {"id": "CMM_Ctrl_W64_T4", "width": 64, "T_within": 4, "has_M": true, "has_P": false, "params_fixed": 43452, "params_M_elements": 96, "params_mutable_P": 0},
+      {"id": "CMM_MatchedFixedP_W64_T4", "width": 64, "T_within": 4, "has_M": true, "has_P": "frozen_static_P_trained_offline", "params_fixed": 46941, "params_M_elements": 96, "params_mutable_P": 0, "note": "Matched total parameter count control (CI-06) ruling out raw capacity as PlasticCTM gain"}
+    ],
+    "tier_4_plastic_ctm_fast_weight_candidates": [
+      {"id": "PlasticCTM_FastP_W32_T4", "width": 32, "T_within": 4, "has_M": true, "has_P": true, "params_fixed": 15677, "params_M_elements": 96, "params_mutable_P": 512, "total_accounted_elements": 16285},
+      {"id": "PlasticCTM_FastP_W64_T4", "width": 64, "T_within": 4, "has_M": true, "has_P": true, "params_fixed": 46429, "params_M_elements": 96, "params_mutable_P": 512, "total_accounted_elements": 47037}
+    ]
+  },
+  "explicit_matched_contrasts": [
+    "CTM_Base_T4 vs R0_Plain_GRU_T1 (isolates within-event thinking ticks tau=1..4)",
+    "CMM_Ctrl_T4 vs CTM_Base_T4 (isolates keyed content memory M_t)",
+    "CMM_Ctrl_T4 vs R1_Addressable_Fixed_GRU (isolates within-event ticks + structured M_read vs fixed key-routed recurrence)",
+    "PlasticCTM_FastP_T4 vs CMM_Ctrl_T4 and CMM_MatchedFixedP_T4 (isolates runtime experience-dependent transformation P_t beyond M_t and capacity)"
+  ]
+}
