@@ -1,0 +1,64 @@
+{
+  "schema": "phoenix.contextual_retrieval_03.heldout_preregistration/v1",
+  "preregistered_at_utc": "2026-11-23T09:28:10.375956+00:00",
+  "authorization": "Single-shot HELD_OUT confirmation of frozen It3_RevC_FastLazy_StrictRevC_T4IdfCov085",
+  "held_out_opened_at_preregistration": false,
+  "arms": {
+    "incumbent": "L0_literal (unchanged phoenix-lexical-qps V2.01)",
+    "primary": "It3_RevC_FastLazy_StrictRevC_T4IdfCov085",
+    "diagnostic_non_selectable": "T0_Ref_It2_RevB_Raw30.522 (validated Iteration 2 RevB-Strict, fixed and non-selectable)"
+  },
+  "frozen_configuration": {
+    "generator": "A123_Combined_CPU (gen_a123_combined_rev_b)",
+    "trigger": "l0_len < 10 || top1_idf_cov < 0.85",
+    "trigger_property": "Invariant to positive multiplicative BM25F score rescaling (s -> c*s); NOT claimed corpus-independent",
+    "merge": "M1_LockTopP, k_lock=8, scale=0.50, output_k=100 (merge_m1_indexed_bounded_lazy)",
+    "safety": "Frozen RevC compound protection (rev_c_safety.rs) + OrigCovMode::RewriteCredit"
+  },
+  "primary_scientific_question": "Question A: Does RevC reproduce the previously validated short-query retrieval improvement while preserving exact guarded merge behavior and eliminating the long-document Stage 3 performance regression?",
+  "preregistered_qualification_criteria": {
+    "C1": "Positive pooled net relevant @10 versus L0 (net@10 > 0).",
+    "C2": "Positive pooled net relevant @100 versus L0 (net@100 > 0).",
+    "C3": "Positive pooled Hit@10 improvement versus L0 (dHit@10 > 0).",
+    "C4": "Non-negative combined net relevant @10 and @100 across ArguAna, TREC-COVID, and SciDocs (nq_net@10 >= 0 && nq_net@100 >= 0); report each corpus independently with exact query counts and small-sample uncertainty.",
+    "C5": "Zero fast-versus-naive RevC ranking mismatches on HELD_OUT, and Stage 3 Lazy100 median < 100 us for each corpus with triggered queries (zero-trigger corpora reported as N/A for Stage 3).",
+    "C6": "Zero regressions on the pinned 20-case RevC, 48-case It3, and 36-case It0 safety regression suites (which do not establish unseen semantic safety)."
+  },
+  "claim_ceiling": {
+    "may_establish": "Bounded HELD_OUT replication of the QPS CPU retrieval composition under Question A.",
+    "does_not_establish": [
+      "Improved long-paragraph ArguAna retrieval",
+      "Corpus-independent triggering",
+      "Document-level role or polarity entailment",
+      "Complete semantic relevance or factual support",
+      "Production reliability under all corpus sizes",
+      "Authorization to change phoenix-native/"
+    ]
+  },
+  "hard_stop_commitments": {
+    "single_shot_only": true,
+    "no_post_heldout_tuning_or_selection": true,
+    "mark_beir_heldout_permanently_consumed": true,
+    "preserve_phoenix_native_and_prior_frozen_candidates": true
+  },
+  "frozen_sha256_hashes": {
+    "revc_candidate_manifest_json": "07eb9a2310bfe9ca4a36c81e3c09c28554516ca076790fd8f6183efa41520a1b",
+    "revc_cargo_toml": "5386a1cf0db5b43ce8867bf5be73c9c3a21d3d81a43596bbc3755ac1f51cdff3",
+    "revc_cargo_lock": "2d7d03747f677b89f023a2c1305a4f39ea837c4dfd2f786097411c26584842d3",
+    "revc_lib_rs": "d98663f6c1e847ad82abca1965059873a9e69870c154759f0ae8cfb2fc79f158",
+    "revc_safety_rs": "f5b10780a458dbe36f35e6042ef582dbcbdab71502be9273da617f5a987e449e",
+    "heldout_eval_bin_rs": "d982f1f799edfbfcc1e6ecc2cceb4ae74cf3364e8e23fa70cdb6514c0c5463a0",
+    "heldout_eval_compiled_release_exe": "47280ddfe81cb5b0a2d55133917490974332cb6bb337f30165995563ef746529",
+    "materialize_heldout_cohort_py": "5fd4528052e1f5062f4af7c7498a327c9ed3ce8c421a96042e094c8f8880150a",
+    "frozen_corpus_lexicon_json": "fbc5250ea8a9051ed816731f456842dc46eac08712cfc6e453f1dcc3334de9cc",
+    "frozen_partition_manifest_json": "2c5449319005a809f7c9138e6ed00200e05101be687d74c525144e0c3bd77f44",
+    "frozen_it3_t8_manifest_json": "3dcb84fe31d5965e75f566dc71e69cdae2c4d83a8217a1916ea70798b7139829",
+    "frozen_it2_revb_manifest_json": "372564b51074dd0b7c493bea6bcebbb383a66021113e5314e104298b1c0d67b7",
+    "frozen_qps_alt_eval_lib_rs": "e99b9dbb60df89ef3736f307c6713a77d2c9b540b81b27347f7de942d80f7653",
+    "frozen_rev_b_safety_rs": "a91974fc0d2db4c4417f43d8d63b1932163388312755ddddc93354addf7bcc4e",
+    "frozen_phoenix_qps_cargo_toml": "2171b2fc344569c052a91c50906ead78309039c2596bf812c064980a70cf3aaf",
+    "frozen_phoenix_qps_lib_rs": "a4a1b151e2e83c631ff4076d13dd492e2e8a1f3fe6a10b666cad577f118fb37a",
+    "sealed_48case_it3_safety_suite_jsonl": "dfffac9818c8a2977afae6884714d897f65ba92c6e74baa231e3e3accc126677",
+    "pinned_36case_it0_safety_suite_jsonl": "47bc364339e674b434ad488e2136497477b50e1fdf2157ee162dec2f5b089733"
+  }
+}
