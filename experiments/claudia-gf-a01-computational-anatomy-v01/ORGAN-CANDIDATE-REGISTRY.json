@@ -1,0 +1,51 @@
+{
+  "schema": "claudia_gf_a01.organ_candidate_registry.v1",
+  "generated_utc": "2026-12-02T01:26:01.162229+00:00",
+  "candidates": [
+    {
+      "organ_id": "ORG-01",
+      "name": "TP Transitive & Unbinding Front-End",
+      "source_model": "e1_tp_to_rgcn",
+      "params": 4901,
+      "extraction_status": "EXTRACTED_EXACT",
+      "evidence_level": "LEVEL_4_NATIVE_EXTRACTION",
+      "roundtrip_max_logit_diff": 0.0,
+      "zero_ablation_root_drop_dev_in": 0.6338,
+      "zero_ablation_root_drop_depth": 0.293
+    },
+    {
+      "organ_id": "ORG-02",
+      "name": "Epistemic Recurrent R-GCN Reasoning Core",
+      "source_model": "e1_tp_to_rgcn",
+      "params": 407489,
+      "extraction_status": "EXTRACTED_EXACT",
+      "evidence_level": "LEVEL_4_NATIVE_EXTRACTION",
+      "causal_control_b4_flip": 1.0,
+      "nullspace_orthogonal_fraction_mean": 0.9406
+    },
+    {
+      "organ_id": "ORG-03",
+      "name": "Cross-Role Attention & Epistemic Query Readout Heads",
+      "source_model": "e1_tp_to_rgcn",
+      "params": 666957,
+      "extraction_status": "EXTRACTED_EXACT",
+      "evidence_level": "LEVEL_4_NATIVE_EXTRACTION"
+    },
+    {
+      "organ_id": "ORG-04",
+      "name": "TPv3 Standalone Bilinear Transitive Engine",
+      "source_model": "tp_v3",
+      "extraction_status": "SEPARABLE_IN_SOURCE",
+      "evidence_level": "LEVEL_3_SEPARABLE_TRAJECTORY_VERIFIED",
+      "notes": "Self-contained algebraic composer achieving 1.0000 DEPTH, 1.0000 SIZE, and 1.0000 R=6->8 stability."
+    },
+    {
+      "organ_id": "ORG-05",
+      "name": "E4 Bidirectional Coupled Step Core",
+      "source_model": "e4_coupled_recurrent",
+      "extraction_status": "LIMITED_TIGHTLY_COUPLED_NEGATIVE",
+      "evidence_level": "COUNTEREXAMPLE_BLOCKED_SEPARATION",
+      "notes": "q_tp has 0.9783 probe accuracy yet 0.0000 causal control; R=2 seam intervention washes out 1.0000 -> 0.6884 by R=6 due to w0 re-anchoring."
+    }
+  ]
+}
