@@ -1,0 +1,149 @@
+use std::{
+    fs::File,
+    io::Read,
+    path::Path,
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+use anyhow::{Context, Result};
+use serde::Serialize;
+use sha2::{Digest, Sha256};
+
+#[derive(Clone, Debug, Serialize)]
+pub struct ToolEvent {
+    pub tool: String,
+    pub argument_sha256: String,
+    pub result_sha256: Option<String>,
+    pub result_bytes: usize,
+    pub elapsed_ms: u128,
+    pub status: String,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct RunReceipt {
+    pub schema: &'static str,
+    pub run_id: String,
+    pub started_unix_ms: u128,
+    pub question_sha256: String,
+    pub strategy: String,
+    pub model_id: String,
+    pub model_sha256: String,
+    pub runtime_version: String,
+    pub runtime_exe_sha256: String,
+    pub runtime_pid: Option<u32>,
+    pub cpu_threads: usize,
+    pub gpu_layers: usize,
+    pub max_steps: usize,
+    pub model_calls: u32,
+    pub prompt_tokens: u64,
+    pub completion_tokens: u64,
+    pub model_elapsed_ms: u128,
+    pub generation_tokens_per_second: f64,
+    pub reader_tool_names: Vec<String>,
+    pub tool_events: Vec<ToolEvent>,
+    pub evidence_handles: Vec<(String, String)>,
+    pub final_answer_sha256: Option<String>,
+    pub total_elapsed_ms: u128,
+    pub status: String,
+}
+
+impl RunReceipt {
+    pub fn now_ms() -> u128 {
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_millis()
+    }
+
+    pub fn new(
+        question: &str,
+        strategy: &str,
+        model_sha256: String,
+        runtime_version: String,
+        runtime_exe_sha256: String,
+        cpu_threads: usize,
+        max_steps: usize,
+    ) -> Self {
+        let now = Self::now_ms();
+        Self {
+            schema: "lamplight-run-metadata-v1",
+            run_id: format!("lamp-{now}-{}", std::process::id()),
+            started_unix_ms: now,
+            question_sha256: sha256_bytes(question.as_bytes()),
+            strategy: strategy.to_owned(),
+            model_id: "LiquidAI/LFM3-1.7B-Q4_K_M".to_owned(),
+            model_sha256,
+            runtime_version,
+            runtime_exe_sha256,
+            runtime_pid: None,
+            cpu_threads,
+            gpu_layers: 0,
+            max_steps,
+            model_calls: 0,
+            prompt_tokens: 0,
+            completion_tokens: 0,
+            model_elapsed_ms: 0,
+            generation_tokens_per_second: 0.0,
+            reader_tool_names: Vec::new(),
+            tool_events: Vec::new(),
+            evidence_handles: Vec::new(),
+            final_answer_sha256: None,
+            total_elapsed_ms: 0,
+            status: "in_progress".to_owned(),
+        }
+    }
+}
+
+pub fn sha256_bytes(bytes: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(bytes))
+}
+
+pub fn sha256_file(path: &Path) -> Result<String> {
+    let mut file = File::open(path).with_context(|| format!("open {}", path.display()))?;
+    let mut hasher = Sha256::new();
+    // Keep streaming I/O off the small Windows main-thread stack.
+    let mut buffer = [0u8; 64 * 1024];
+    loop {
+        let n = file.read(&mut buffer)?;
+        if n == 0 {
+            break;
+        }
+        hasher.update(&buffer[..n]);
+    }
+    Ok(format!("{:x}", hasher.finalize()))
+}
+
+pub fn save_metadata_only(dir: &Path, receipt: &RunReceipt) -> Result<std::path::PathBuf> {
+    std::fs::create_dir_all(dir)
+        .with_context(|| format!("create receipt dir {}", dir.display()))?;
+    let path = dir.join(format!("{}.json", receipt.run_id));
+    let tmp = dir.join(format!("{}.json.tmp", receipt.run_id));
+    let bytes = serde_json::to_vec_pretty(receipt)?;
+    std::fs::write(&tmp, bytes)?;
+    std::fs::rename(&tmp, &path).context("atomically publish metadata-only receipt")?;
+    Ok(path)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn query_is_hashed_and_never_present_as_a_receipt_field() {
+        let receipt = RunReceipt::new(
+            "private question text",
+            "agent",
+            "model".into(),
+            "runtime".into(),
+            "exe".into(),
+            6,
+            8,
+        );
+        assert_eq!(
+            receipt.question_sha256,
+            sha256_bytes(b"private question text")
+        );
+        let encoded = serde_json::to_string(&receipt).unwrap();
+        assert!(!encoded.contains("private question text"));
+    }
+}
