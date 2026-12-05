@@ -1,0 +1,77 @@
+{
+  "schema": "PHOENIX_CF_REMEDIATION_PHASE1_CF01_V1",
+  "issue_id": "CF-01",
+  "status": "VERIFIED_UNIT_PASS",
+  "contract_change": {
+    "schema_version": "phoenix-source-binding/v1",
+    "shared_gate": "phoenix_types::admit_source_bound_evidence",
+    "properties": [
+      "Document ID match required against SourceRevisionAuthority",
+      "SHA-256 content digest verified via pure-Rust FIPS 180-4 sha256_hex",
+      "Byte-range bounds strictly enforced without clamping (removed clamp_to_document in phoenix-chunker/src/lens.rs)",
+      "Span slice text verification against expected surface",
+      "Strict mode rejects unbound (source_binding: None) artifacts and preserves historical artifacts rather than silent promotion",
+      "Graph compiler verify_graph_compile_output retains rejected_evidence receipts and asserts zero rejected artifacts promoted as facts"
+    ]
+  },
+  "modified_files_in_worktree": [
+    "rust-native/phoenix/crates/phoenix-types/src/source_binding.rs",
+    "rust-native/phoenix/crates/phoenix-types/src/lib.rs",
+    "rust-native/phoenix/crates/phoenix-alex/src/api.rs",
+    "rust-native/phoenix/crates/phoenix-alex/src/lib.rs",
+    "rust-native/phoenix/crates/phoenix-alex/src/surface.rs",
+    "rust-native/phoenix/crates/phoenix-dynamic-ner/src/engine.rs",
+    "rust-native/phoenix/crates/phoenix-dynamic-ner/src/hints.rs",
+    "rust-native/phoenix/crates/phoenix-dynamic-ner/src/router.rs",
+    "rust-native/phoenix/crates/phoenix-chunker/src/lens.rs",
+    "rust-native/phoenix/crates/phoenix-chunker/src/lib.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/types.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/builder.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/lib.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/compiler/mod.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/compiler/types.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/compiler/build.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/compiler/dual_write.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/compiler/prepared.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/compiler/verify.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/tests.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/memory_governance_tests.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/atlas_packet/tests.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/chunk_semantic_bridge/tests.rs",
+    "rust-native/phoenix/crates/phoenix-api/src/bin/phoenix-phase123-smoke.rs",
+    "rust-native/phoenix/crates/phoenix-api/src/bin/phoenix-dynamic-chunking-bench.rs",
+    "rust-native/phoenix/crates/phoenix-graph-research/src/tests.rs"
+  ],
+  "verification_commands": [
+    {
+      "command": "cargo test --manifest-path \"C:/code land/clean-rust-remediation-r1/rust-native/phoenix/Cargo.toml\" --locked --no-fail-fast -p phoenix-types -p phoenix-alex -p phoenix-dynamic-ner -p phoenix-chunker -p phoenix-graph-rebuild --lib --tests --target-dir D:/cargo-targets/phoenix-remediation-r1-native",
+      "exit_code": 0,
+      "counts": {
+        "phoenix-types": { "passed": 32, "failed": 0, "ignored": 0 },
+        "phoenix-alex": { "passed": 15, "failed": 0, "ignored": 0 },
+        "phoenix-chunker": { "passed": 39, "failed": 0, "ignored": 0 },
+        "phoenix-dynamic-ner": { "passed": 109, "failed": 0, "ignored": 0 },
+        "phoenix-graph-rebuild": { "passed": 84, "failed": 0, "ignored": 0 },
+        "total_passed": 279,
+        "total_failed": 0
+      },
+      "key_tests": [
+        "phoenix_types::source_binding::tests::sha256_matches_nist_vectors",
+        "phoenix_types::source_binding::tests::admission_gate_rejects_unbound_stale_oob_and_span_mismatch",
+        "phoenix_dynamic_ner::engine::tests::stage2_admission_gates_fresh_vs_stale_oob_and_unbound_surface_hits",
+        "phoenix_chunker_native::lens::tests::stage3_admission_rejects_oob_stale_and_unbound_sidecars_without_clamping",
+        "phoenix_graph_rebuild::tests::cf01_source_admission_enforces_fresh_cosmetic_stale_oob_hyperedge_and_unbound"
+      ],
+      "worktree_observation": "memory_governance::tests::shortrun_golden_fixture_matches_rust_governance reported ok in worktree; divergence from primary repo baseline will be analyzed in Phase 5 BASE-02 without altering sealed golden."
+    },
+    {
+      "command": "cargo check --manifest-path \"C:/code land/clean-rust-remediation-r1/rust-native/phoenix/Cargo.toml\" --locked -p phoenix-graph-research --lib --tests --target-dir D:/cargo-targets/phoenix-remediation-r1-native",
+      "exit_code": 0
+    },
+    {
+      "command": "cargo check --manifest-path \"C:/code land/clean-rust-remediation-r1/rust-native/phoenix/Cargo.toml\" --locked -p phoenix-api --lib --bin phoenix-phase123-smoke --bin phoenix-dynamic-chunking-bench --target-dir D:/cargo-targets/phoenix-remediation-r1-native",
+      "exit_code": 0,
+      "note": "Selecting --bins/--tests across all phoenix-api binaries fails on preexisting helper module src/bin/canonical_graph_truth_reconstruction_support.rs (use super::EPISODE_ASSIGNMENT_POLICY)."
+    }
+  ]
+}

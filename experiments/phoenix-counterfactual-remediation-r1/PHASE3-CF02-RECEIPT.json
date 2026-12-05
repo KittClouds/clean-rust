@@ -1,0 +1,60 @@
+{
+  "schema": "PHOENIX_CF_REMEDIATION_PHASE3_CF02_V1",
+  "issue_ids": ["CF-02A", "CF-02B", "CF-02C", "CF-02D"],
+  "status": "VERIFIED_UNIT_PASS_WITH_DOCUMENTED_GOLDEN_SEMANTIC_SHIFT",
+  "contract_changes": {
+    "CF-02A": "Added pub fn is_symmetric_relation(relation_type) in facts.rs; upsert_typed_edge, compiler/ids.rs::edge_key, and compiler/relationship.rs::relationship_group_key only sort endpoints for symmetric relations (co_occurs_with, anchored-cooccurrence, family_or_house_tie, intimate_or_close_contact, discusses_release_terms, scene_presence). Directed relations (approves_or_accepts, warns, opposes, threatens, betrays, rejects, observes, transfers_or_receives, command_or_service_tie) preserve source -> target. Added WARNING_CUES -> warns.",
+    "CF-02B": "Stage 4a facts.rs detects passive auxiliary + participle + 'by <agent>' to swap (actor, recipient) = (right, left) and keeps truncated passives without 'by' in 'review' status (0 GraphEdge). Stage 4b phoenix-machine/src/structure_syntax.rs binds passive 'by' NP as subject (actor), surface subject as object (patient), and leaves subject=None for truncated passives.",
+    "CF-02C": "Stage 4a facts.rs enforces clause-local negation, speculation/modal, and reported-quotation guards on typed relations, approval_event, and decision_state without fabricating inverse relations or bleeding across sentences (preserving shortrun Ryan->Renesco sentence after negated quote and negative_relation_tests review rows). Stage 4b phoenix-machine/src/syntax.rs enforces negation adverbs (not/never/...) post-rustling and retags bare verbs after do/does/did/modal (+adverb) to PosTag::Verb. Compiler skips rejected/negated/speculative relationships and non-asserted hyperedges.",
+    "CF-02D": "facts.rs builds intra-chunk cause -> effect events & causal_edges for single-sentence non-quoted forward/backward causal clauses (including cf02_causal_clause_swap and '<effect> because <cause>') and directional cross-chunk causal edges, rejecting mere adjacency and hypotheticals while preserving parity-smoke multi-sentence eventCount=1."
+  },
+  "modified_files_in_worktree": [
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/facts.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/compiler/ids.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/compiler/relationship.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/compiler/build.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/tests.rs",
+    "rust-native/phoenix/crates/phoenix-machine/src/lib.rs",
+    "rust-native/phoenix/crates/phoenix-machine/src/syntax.rs",
+    "rust-native/phoenix/crates/phoenix-machine/src/structure_syntax.rs"
+  ],
+  "verification_command": {
+    "command": "cargo test --manifest-path \"C:/code land/clean-rust-remediation-r1/rust-native/phoenix/Cargo.toml\" --locked --no-fail-fast -p phoenix-machine -p phoenix-proposition -p phoenix-graph-rebuild --lib --tests --target-dir D:/cargo-targets/phoenix-remediation-r1-native",
+    "exit_code": 1,
+    "counts": {
+      "phoenix-machine": { "passed": 11, "failed": 0, "ignored": 0 },
+      "phoenix-proposition": { "passed": 4, "failed": 0, "ignored": 0 },
+      "phoenix-graph-rebuild": { "passed": 85, "failed": 1, "ignored": 0 },
+      "total_passed": 100,
+      "total_failed": 1
+    },
+    "key_passing_tests": [
+      "phoenix_machine::tests::cf02_passive_and_negated_bare_verb_roles_align_with_active",
+      "phoenix_graph_rebuild::tests::cf02_preserves_direction_passive_polarity_and_causal_order",
+      "phoenix_graph_rebuild::tests::matches_shared_frontend_structural_parity_fixture",
+      "phoenix_graph_rebuild::semantic::tests::keeps_participle_modifiers_ledger_only_but_reviews_finite_frames",
+      "phoenix_graph_rebuild::negative_relation_tests::emits_negative_relation_cues_as_review_only_candidates",
+      "phoenix_graph_rebuild::fact_extraction_tests::emits_memory_state_and_graph_fact_targets"
+    ],
+    "sole_failure": {
+      "test": "phoenix_graph_rebuild::memory_governance::tests::shortrun_golden_fixture_matches_rust_governance",
+      "observed_worktree_crlf_delta": {
+        "total_delta": 0,
+        "by_action_delta": {
+          "attenuate": -1,
+          "compress": 0,
+          "quarantine": 0,
+          "retain": 1
+        },
+        "golden_sample_ids_seen": 6,
+        "golden_sample_ids_missing": [],
+        "golden_sample_mismatches": [
+          "memory_governance:episode:compress:episode:shortrun:8",
+          "memory_governance:chunk:retain:shortrun:chunk:113",
+          "memory_governance:chunk:retain:shortrun:chunk:210"
+        ]
+      },
+      "disposition": "Expected 1-chunk semantic shift from legitimate CF-02 fixes (warns relation, directed edges, causal/negation guards) on shortrun.md; sealed golden fixture intentionally NOT regenerated."
+    }
+  }
+}

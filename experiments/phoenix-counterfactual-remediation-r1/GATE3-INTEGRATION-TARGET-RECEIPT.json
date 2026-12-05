@@ -1,0 +1,110 @@
+{
+  "schema": "PHOENIX_CF_REMEDIATION_R1_GATE3_INTEGRATION_TARGET_V1",
+  "action_taken": "READ_ONLY_ANALYSIS_NO_REBASE_MERGE_OR_SHARED_BRANCH_MODIFICATION",
+  "finding_summary": "The running Gate 5 native desktop app (phoenix-shell.exe) and the R1 remediation live in TWO DISTINCT GIT REPOSITORIES connected at runtime by the external --producer subprocess (phoenix-analysis-bridge.exe). Merging R1 into clean-rust has ZERO file intersection with the active phoenix-native workspace-ownership/portable-recovery worktree, but updating the live Gate 5 product requires coordinating across both repos/artifacts.",
+  "repositories": {
+    "repo_a_clean_rust": {
+      "path": "c:\\code land\\clean-rust",
+      "r1_worktree": "C:\\code land\\clean-rust-remediation-r1",
+      "r1_branch": "phoenix-cf-remediation-r1",
+      "r1_base_commit": "5954cb8604af44b94ac88e2e59035679e22ee4b4",
+      "live_producer_bridge_worktree": "D:\\clean-rust-phoenix-bridge-20260923",
+      "live_producer_bridge_branch": "codex/phoenix-product-gliner25-bridge-20260923",
+      "live_producer_bridge_commit": "b50d3c78",
+      "live_producer_binary": "C:\\phoenix-bin\\gliner25-bridge-nvme-20260930\\phoenix-analysis-bridge.exe",
+      "diff_b50d3c78_to_5954cb86_under_phoenix_src": "ZERO files changed across rust-native/phoenix, rust/phoenix, src-tauri, and src/app/graph-rebuild (100% bitwise identical Phoenix source between b50d3c78 and 5954cb86).",
+      "other_clean_rust_candidates": [
+        {
+          "branch": "blackrootWorks-2026-10-03",
+          "commit": "8d0c063f89c1560d66097d128afdcbf00f31f78c",
+          "notes": "Identical .rs/.toml crate source under rust-native/phoenix to 5954cb86 (only deleted 20 binary test_shard_radius_*.bin files)."
+        },
+        {
+          "branch": "main",
+          "commit": "e5a84994",
+          "notes": "OLDER than b50d3c78/5954cb86 by 77 files (+22,140 lines across phoenix-graph-rebuild, phoenix-chunker, phoenix-dynamic-ner); NOT a valid integration target."
+        }
+      ]
+    },
+    "repo_b_phoenix_native": {
+      "remote": "https://github.com/KittClouds/phoenix-native.git",
+      "active_worktree": "D:\\phoenix-story-gate0-20261114",
+      "running_gate5_release": {
+        "receipt_path": "C:\\phoenix-bin\\phoenix-story-gate5-20261118\\release-stage.json",
+        "staged_executable": "C:\\phoenix-bin\\phoenix-story-gate5-20261118\\phoenix-shell.exe",
+        "executable_sha256": "3EB218BA54CA9EF277DAB5A3B1A424F393CE37EC6DA9E8B4A14DB87EC10F404B",
+        "source_root": "D:\\phoenix-story-gate0-20261114",
+        "source_branch": "codex/phoenix-story-gate5-20261118",
+        "source_head": "07cc883c7a8c737cc29acc007f031239607724a7",
+        "source_dirty": false,
+        "staged_utc": "2026-11-18T19:00:35.7639871Z",
+        "staged_capabilities": [
+          "Gate 0-5 Story pipeline (550344a9 -> f52ed183 -> a1eb2bf4 -> f1ecc34c -> 7652d0a5 -> 07cc883c)",
+          "Early Reader startup with 20% synthesis headroom (86d98798 -> 12abf42f)",
+          "Story voices and portraits linked to registry identities (07cc883c)"
+        ]
+      },
+      "staged_workspace_search_release": {
+        "receipt_path": "C:\\phoenix-bin\\phoenix-workspace-search-20261118\\release-stage.json",
+        "staged_executable": "C:\\phoenix-bin\\phoenix-workspace-search-20261118\\phoenix-shell.exe",
+        "executable_sha256": "9AC256AD592E1D4E3C3C49070A90F1B65665AE6DE4BF032BF171564C09DB0AE3",
+        "source_root": "D:\\phoenix-story-gate0-20261114",
+        "source_branch": "codex/phoenix-workspace-search-20261118",
+        "source_head": "07cc883c7a8c737cc29acc007f031239607724a7",
+        "source_dirty": true,
+        "staged_utc": "2026-11-18T20:07:10.0334946Z",
+        "uncommitted_files_in_stage_receipt": [
+          "Cargo.lock",
+          "apps/phoenix-shell-proof/src/shell.rs",
+          "apps/phoenix-shell-proof/src/shell/footer.rs",
+          "apps/phoenix-shell-proof/src/shell/view.rs",
+          "apps/phoenix-shell-proof/src/shell/workspace_search.rs",
+          "crates/phoenix-app-core/Cargo.toml",
+          "crates/phoenix-app-core/src/lib.rs",
+          "crates/phoenix-app-core/src/workspace_search.rs",
+          "crates/phoenix-app-core/src/workspace_search/",
+          "crates/phoenix-app-core/examples/workspace_search_eval.rs"
+        ],
+        "lineage_warning": "Workspace Search was staged from uncommitted dirty working-tree edits on top of 07cc883c; codex/phoenix-workspace-search-20261118 still points to 07cc883c."
+      },
+      "active_workspace_ownership_portable_recovery_worktree": {
+        "worktree_path": "D:\\phoenix-story-gate0-20261114",
+        "checked_out_branch": "codex/phoenix-workspace-recovery-20261118",
+        "base_commit": "07cc883c7a8c737cc29acc007f031239607724a7",
+        "working_tree_state": "DIRTY (carries BOTH uncommitted Workspace Search edits AND uncommitted Workspace Ownership / Portable Recovery edits across apps/phoenix-shell-proof, apps/phoenixctl, crates/phoenix-app-core, crates/phoenix-workspace, crates/phoenix-memory-coordinator, crates/phoenix-reader-session)",
+        "plan_doc": "D:\\phoenix-story-gate0-20261114\\docs\\PHOENIX_WORKSPACE_OWNERSHIP_AND_RECOVERY_PLAN_2026-11-18.md",
+        "audit_doc": "D:\\phoenix-story-gate0-20261114\\docs\\PHOENIX_WORKSPACE_MEMORY_STORAGE_AUDIT_2026-11-18.md"
+      }
+    }
+  },
+  "file_intersection_with_r1": {
+    "r1_modified_paths_in_clean_rust": [
+      "rust-native/phoenix/crates/phoenix-types/src/{lib.rs, source_binding.rs}",
+      "rust-native/phoenix/crates/phoenix-alex/src/{api.rs, lib.rs, surface.rs}",
+      "rust-native/phoenix/crates/phoenix-chunker/src/{api.rs, lens.rs, lib.rs}",
+      "rust-native/phoenix/crates/phoenix-dynamic-ner/{examples/pipeline_parity.rs, src/{engine.rs, hints.rs, identity_resolution_tests.rs, router.rs}}",
+      "rust-native/phoenix/crates/phoenix-machine/src/{lib.rs, structure_syntax.rs, syntax.rs}",
+      "rust-native/phoenix/crates/phoenix-graph-rebuild/src/{builder.rs, facts.rs, identity_disambiguation.rs, lib.rs, semantic.rs, tests.rs, types.rs, compiler/*}",
+      "rust-native/phoenix/crates/phoenix-analysis-bridge/src/ner.rs",
+      "rust-native/phoenix/crates/phoenix-ingest-overgraph/src/lib.rs",
+      "rust-native/phoenix/crates/phoenix-graph-research/src/tests.rs",
+      "rust-native/phoenix/crates/phoenix-api/src/bin/{phoenix-dynamic-chunking-bench.rs, phoenix-phase123-smoke.rs}",
+      "rust/phoenix/crates/phoenix-types/src/lib.rs",
+      "rust/phoenix/crates/phoenix-alex/src/{lib.rs, surface.rs}",
+      "rust/phoenix/crates/phoenix-rel-post/src/lib.rs",
+      "rust/phoenix/crates/phoenix-runtime/src/lib.rs",
+      "src-tauri/src/phoenix_rpc.rs",
+      "src/app/graph-rebuild/{graph-rebuild-snapshot.ts, graph-rebuild.service.ts}"
+    ],
+    "intersection_with_phoenix_native_workspace_search_and_recovery": "NONE (0 overlapping files; distinct repositories)",
+    "runtime_interface_boundary": "phoenix-shell.exe invokes clean-rust's phoenix-analysis-bridge.exe via --producer (binary interface: PhoenixAnalysisRequestV1 / PhoenixDocumentAnalysisV1 in phoenix-analysis-contract, which R1 did NOT alter). Note that phoenix-native also has its own independent crates (crates/phoenix-alex, crates/phoenix-graph-generation-v2, crates/phoenix-semantic-lens, crates/phoenix-entity-producer) that are NOT automatically updated by merging R1 into clean-rust."
+  },
+  "integration_recommendation": {
+    "status": "STOP_AT_INTEGRATION_GATE_PENDING_OWNER_CHOICE",
+    "recommended_sequence": [
+      "1. In phoenix-native (D:\\phoenix-story-gate0-20261114): let the workspace agent commit Workspace Search cleanly first (so staged Search has a real commit beyond 07cc883c) and complete/commit codex/phoenix-workspace-recovery-20261118 without interference.",
+      "2. In clean-rust: choose between integrating phoenix-cf-remediation-r1 onto codex/phoenix-product-gliner25-bridge-20260923 (b50d3c78, which has 0 diff under Phoenix source vs 5954cb86 and directly builds the live --producer phoenix-analysis-bridge.exe) OR onto loopus-qwen35-08b-2026-10-02 (5954cb86) / blackrootWorks-2026-10-03 (8d0c063f) — then stage a new versioned phoenix-analysis-bridge.exe release binary after Gate 2 golden disposition closes.",
+      "3. Separately decide whether phoenix-native's own in-repo crates (crates/phoenix-alex, crates/phoenix-graph-generation-v2, crates/phoenix-semantic-lens) need an equivalent R2 port of CF-01/CF-02/CF-04 invariants on top of the committed Search + Recovery base."
+    ]
+  }
+}

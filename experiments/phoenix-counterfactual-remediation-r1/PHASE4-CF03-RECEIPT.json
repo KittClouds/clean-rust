@@ -1,0 +1,732 @@
+{
+  "schema": "PHOENIX_CF_REMEDIATION_R1_PHASE4_CF03_RECEIPT_V1",
+  "issue_id": "CF-03",
+  "worktree": "C:\\code land\\clean-rust-remediation-r1",
+  "production_connectivity_audit": [
+    {
+      "path": "rust-native/phoenix/crates/phoenix-analysis-bridge/src/ner.rs:64-137",
+      "entry_point": "LoadedNer::load -> PhoenixNerEngineBuilder::new().model(...) -> LoadedNer::run",
+      "status": "CONNECTED_WHEN_MODEL_LOADED",
+      "detail": "Wires GLiNER-BI / GLiNER2.5 DynamicNerModel into PhoenixNerEngine with SurfaceRouter."
+    },
+    {
+      "path": "rust-native/phoenix/crates/phoenix-graph-rebuild/src/compiler/prepared.rs",
+      "entry_point": "phoenix_graph_rebuild::compile_graph_snapshot",
+      "status": "CONNECTED_TO_STAGE2_STAGE3",
+      "detail": "Consumes Stage 2 surface_hits, Stage 3 mention_graph and lens_frames under source-binding admission."
+    },
+    {
+      "path": "rust-native/phoenix/crates/phoenix-graph-rebuild/src/builder.rs",
+      "entry_point": "phoenix_graph_rebuild::build_graph_rebuild_snapshot",
+      "status": "DISCONNECTED_FROM_STAGE2_MODEL_DISCOVERY",
+      "detail": "Scans phoenix_alex::Lexicon directly without ingesting Stage 2 SurfaceNerOutput; newly discovered model entities only alter Stage 4a/4c facts when callers promote them into the working entity lexicon or prepared compiler input."
+    }
+  ],
+  "code_changes": [
+    {
+      "file": "rust-native/phoenix/crates/phoenix-dynamic-ner/src/router.rs",
+      "change": "Kept MAX_MODEL_WINDOWS=20 and need_priority(&need) unchanged; upgraded plan_routes with purely observable template-signature repetition damping, known-seed + causal/temporal/event/relation synergy (+6), and Pass 1 uncovered-sentence-first selection so 3x overlapping decoys cannot starve novel tail windows under matched budget=20."
+    },
+    {
+      "file": "rust-native/phoenix/crates/phoenix-dynamic-ner/src/engine.rs",
+      "change": "Fixed surface_noise() period guard via has_only_valid_honorific_or_initial_periods() so real title-prefixed person spans like 'Dr. Vance' and 'Mr. Wave' discovered by DynamicNerModel are not silently dropped by accept_model_span(); added cf03_injected_model_positive_control_and_matched_budget_routing unit test."
+    }
+  ],
+  "matched_budget_benchmark": {
+    "cases": [
+      {
+        "case_id": "cf03_controlled_21_known",
+        "policies": [
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [],
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": false,
+            "downstream_stage4c_atoms": 50,
+            "downstream_stage4c_facts": 3,
+            "downstream_stage4c_projected_edges": 4,
+            "latency_ms": 47.9626,
+            "model_calls_executed": 0,
+            "new_entities_discovered": 0,
+            "policy": "DeterministicOnly",
+            "target_discovered": false,
+            "tokens_or_chars_scanned_by_model": 0,
+            "windows_routed": 0
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "latency_ms": 0.6476000000000001,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 0,
+            "policy": "UnpatchedLegacySurfaceRouter_b20",
+            "target_discovered": false,
+            "tokens_or_chars_scanned_by_model": 76,
+            "windows_routed": 1
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [],
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": false,
+            "downstream_stage4c_atoms": 50,
+            "downstream_stage4c_facts": 3,
+            "downstream_stage4c_projected_edges": 4,
+            "latency_ms": 45.4404,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 0,
+            "policy": "PatchedObservableSurfaceRouter_b20",
+            "target_discovered": false,
+            "tokens_or_chars_scanned_by_model": 76,
+            "windows_routed": 1
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [],
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": false,
+            "downstream_stage4c_atoms": 50,
+            "downstream_stage4c_facts": 3,
+            "downstream_stage4c_projected_edges": 4,
+            "latency_ms": 51.5462,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 0,
+            "policy": "ExpandedBudget_b64",
+            "target_discovered": false,
+            "tokens_or_chars_scanned_by_model": 76,
+            "windows_routed": 1
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "diagnostic_only": true,
+            "discovered_surfaces": [],
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": false,
+            "downstream_stage4c_atoms": 28,
+            "downstream_stage4c_facts": 3,
+            "downstream_stage4c_projected_edges": 4,
+            "latency_ms": 29.837,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 0,
+            "policy": "oracle_informed_diagnostic",
+            "target_discovered": false,
+            "tokens_or_chars_scanned_by_model": 52,
+            "windows_routed": 1
+          },
+          {
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY",
+              "voi_partition_resolves_world": false
+            },
+            "diagnostic_only": true,
+            "downstream_graph_facts_changed": 0,
+            "latency_ms": 0.0,
+            "model_calls_executed": 0,
+            "new_entities_discovered": 0,
+            "policy": "bank_v5_shadow_oracle",
+            "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY",
+            "tokens_or_chars_scanned_by_model": 0,
+            "windows_routed": 0
+          }
+        ],
+        "sentence_count": 41,
+        "tail_sentence_index": 40,
+        "target_surface": "Dr. Vance"
+      },
+      {
+        "case_id": "cf03_controlled_21_1unknown",
+        "policies": [
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ASK_OR_ABSTAIN_UNKNOWN_ACTOR",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [],
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": false,
+            "downstream_stage4c_atoms": 45,
+            "downstream_stage4c_facts": 1,
+            "downstream_stage4c_projected_edges": 0,
+            "latency_ms": 48.438500000000005,
+            "model_calls_executed": 0,
+            "new_entities_discovered": 0,
+            "policy": "DeterministicOnly",
+            "target_discovered": false,
+            "tokens_or_chars_scanned_by_model": 0,
+            "windows_routed": 0
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "downstream_graph_facts_changed": 2,
+            "downstream_projected_edges_changed": 4,
+            "latency_ms": 0.652,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "UnpatchedLegacySurfaceRouter_b20",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 64,
+            "windows_routed": 1
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 2,
+            "downstream_projected_edges_changed": 4,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 50,
+            "downstream_stage4c_facts": 3,
+            "downstream_stage4c_projected_edges": 4,
+            "latency_ms": 52.2099,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "PatchedObservableSurfaceRouter_b20",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 64,
+            "windows_routed": 1
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 2,
+            "downstream_projected_edges_changed": 4,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 50,
+            "downstream_stage4c_facts": 3,
+            "downstream_stage4c_projected_edges": 4,
+            "latency_ms": 50.1526,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "ExpandedBudget_b64",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 64,
+            "windows_routed": 1
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "diagnostic_only": true,
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 2,
+            "downstream_projected_edges_changed": 4,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 28,
+            "downstream_stage4c_facts": 3,
+            "downstream_stage4c_projected_edges": 4,
+            "latency_ms": 22.359299999999998,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "oracle_informed_diagnostic",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 40,
+            "windows_routed": 1
+          },
+          {
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY",
+              "voi_partition_resolves_world": true
+            },
+            "diagnostic_only": true,
+            "downstream_graph_facts_changed": 1,
+            "latency_ms": 0.0,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "bank_v5_shadow_oracle",
+            "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY",
+            "tokens_or_chars_scanned_by_model": 40,
+            "windows_routed": 1
+          }
+        ],
+        "sentence_count": 41,
+        "tail_sentence_index": 40,
+        "target_surface": "Dr. Vance"
+      },
+      {
+        "case_id": "cf03_midrun_21_grounded",
+        "policies": [
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ASK_OR_ABSTAIN_UNKNOWN_ACTOR",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [],
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": false,
+            "downstream_stage4c_atoms": 116,
+            "downstream_stage4c_facts": 8,
+            "downstream_stage4c_projected_edges": 56,
+            "latency_ms": 86.5451,
+            "model_calls_executed": 0,
+            "new_entities_discovered": 0,
+            "policy": "DeterministicOnly",
+            "target_discovered": false,
+            "tokens_or_chars_scanned_by_model": 0,
+            "windows_routed": 0
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "downstream_graph_facts_changed": 1,
+            "downstream_projected_edges_changed": 6,
+            "latency_ms": 2.2004,
+            "model_calls_executed": 4,
+            "new_entities_discovered": 1,
+            "policy": "UnpatchedLegacySurfaceRouter_b20",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 736,
+            "windows_routed": 4
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 1,
+            "downstream_projected_edges_changed": 6,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 119,
+            "downstream_stage4c_facts": 9,
+            "downstream_stage4c_projected_edges": 62,
+            "latency_ms": 86.6245,
+            "model_calls_executed": 4,
+            "new_entities_discovered": 1,
+            "policy": "PatchedObservableSurfaceRouter_b20",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 736,
+            "windows_routed": 4
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 1,
+            "downstream_projected_edges_changed": 6,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 119,
+            "downstream_stage4c_facts": 9,
+            "downstream_stage4c_projected_edges": 62,
+            "latency_ms": 109.3495,
+            "model_calls_executed": 4,
+            "new_entities_discovered": 1,
+            "policy": "ExpandedBudget_b64",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 736,
+            "windows_routed": 4
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "diagnostic_only": true,
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 26,
+            "downstream_stage4c_facts": 1,
+            "downstream_stage4c_projected_edges": 6,
+            "latency_ms": 23.284,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "oracle_informed_diagnostic",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 50,
+            "windows_routed": 1
+          },
+          {
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY",
+              "voi_partition_resolves_world": true
+            },
+            "diagnostic_only": true,
+            "downstream_graph_facts_changed": 1,
+            "latency_ms": 0.0,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "bank_v5_shadow_oracle",
+            "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY",
+            "tokens_or_chars_scanned_by_model": 50,
+            "windows_routed": 1
+          }
+        ],
+        "sentence_count": 47,
+        "tail_sentence_index": 46,
+        "target_surface": "Dr. Vance"
+      },
+      {
+        "case_id": "cf03_budget_saturation_21plus_probe",
+        "policies": [
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ASK_OR_ABSTAIN_UNKNOWN_ACTOR",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [],
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": false,
+            "downstream_stage4c_atoms": 113,
+            "downstream_stage4c_facts": 0,
+            "downstream_stage4c_projected_edges": 21,
+            "latency_ms": 133.5491,
+            "model_calls_executed": 0,
+            "new_entities_discovered": 0,
+            "policy": "DeterministicOnly",
+            "target_discovered": false,
+            "tokens_or_chars_scanned_by_model": 0,
+            "windows_routed": 0
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ASK_OR_ABSTAIN_UNKNOWN_ACTOR",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "latency_ms": 2.4145,
+            "model_calls_executed": 20,
+            "new_entities_discovered": 0,
+            "policy": "UnpatchedLegacySurfaceRouter_b20",
+            "target_discovered": false,
+            "tokens_or_chars_scanned_by_model": 3462,
+            "windows_routed": 20
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 1,
+            "downstream_projected_edges_changed": 4,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 116,
+            "downstream_stage4c_facts": 1,
+            "downstream_stage4c_projected_edges": 25,
+            "latency_ms": 154.6978,
+            "model_calls_executed": 20,
+            "new_entities_discovered": 1,
+            "policy": "PatchedObservableSurfaceRouter_b20",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 3347,
+            "windows_routed": 20
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 1,
+            "downstream_projected_edges_changed": 4,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 116,
+            "downstream_stage4c_facts": 1,
+            "downstream_stage4c_projected_edges": 25,
+            "latency_ms": 151.67159999999998,
+            "model_calls_executed": 22,
+            "new_entities_discovered": 1,
+            "policy": "ExpandedBudget_b64",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 3703,
+            "windows_routed": 22
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "diagnostic_only": true,
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 3,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 28,
+            "downstream_stage4c_facts": 3,
+            "downstream_stage4c_projected_edges": 4,
+            "latency_ms": 28.933699999999998,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "oracle_informed_diagnostic",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 40,
+            "windows_routed": 1
+          },
+          {
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY",
+              "voi_partition_resolves_world": true
+            },
+            "diagnostic_only": true,
+            "downstream_graph_facts_changed": 1,
+            "latency_ms": 0.0,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "bank_v5_shadow_oracle",
+            "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY",
+            "tokens_or_chars_scanned_by_model": 40,
+            "windows_routed": 1
+          }
+        ],
+        "sentence_count": 64,
+        "tail_sentence_index": 63,
+        "target_surface": "Dr. Vance"
+      },
+      {
+        "case_id": "cf03_midrun_45sent_passage_probe",
+        "policies": [
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": false,
+              "shadow_mode": "ASK_OR_ABSTAIN_UNKNOWN_ACTOR",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [],
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": false,
+            "downstream_stage4c_atoms": 111,
+            "downstream_stage4c_facts": 3,
+            "downstream_stage4c_projected_edges": 28,
+            "latency_ms": 135.2669,
+            "model_calls_executed": 0,
+            "new_entities_discovered": 0,
+            "policy": "DeterministicOnly",
+            "target_discovered": false,
+            "tokens_or_chars_scanned_by_model": 0,
+            "windows_routed": 0
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "downstream_graph_facts_changed": 1,
+            "downstream_projected_edges_changed": 5,
+            "latency_ms": 3.8226,
+            "model_calls_executed": 5,
+            "new_entities_discovered": 1,
+            "policy": "UnpatchedLegacySurfaceRouter_b20",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 1741,
+            "windows_routed": 5
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 1,
+            "downstream_projected_edges_changed": 5,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 114,
+            "downstream_stage4c_facts": 4,
+            "downstream_stage4c_projected_edges": 33,
+            "latency_ms": 123.2144,
+            "model_calls_executed": 5,
+            "new_entities_discovered": 1,
+            "policy": "PatchedObservableSurfaceRouter_b20",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 1741,
+            "windows_routed": 5
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 1,
+            "downstream_projected_edges_changed": 5,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 114,
+            "downstream_stage4c_facts": 4,
+            "downstream_stage4c_projected_edges": 33,
+            "latency_ms": 148.7634,
+            "model_calls_executed": 5,
+            "new_entities_discovered": 1,
+            "policy": "ExpandedBudget_b64",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 1741,
+            "windows_routed": 5
+          },
+          {
+            "controlled_injected_model": true,
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+            },
+            "diagnostic_only": true,
+            "discovered_surfaces": [
+              "Dr. Vance"
+            ],
+            "downstream_graph_facts_changed": 0,
+            "downstream_projected_edges_changed": 0,
+            "downstream_stage3_lens_contains_discovered": true,
+            "downstream_stage4c_atoms": 26,
+            "downstream_stage4c_facts": 1,
+            "downstream_stage4c_projected_edges": 6,
+            "latency_ms": 32.4137,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "oracle_informed_diagnostic",
+            "target_discovered": true,
+            "tokens_or_chars_scanned_by_model": 50,
+            "windows_routed": 1
+          },
+          {
+            "decision_outcome_delta": {
+              "delta_vs_deterministic": true,
+              "shadow_mode": "ACT",
+              "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY",
+              "voi_partition_resolves_world": true
+            },
+            "diagnostic_only": true,
+            "downstream_graph_facts_changed": 1,
+            "latency_ms": 0.0,
+            "model_calls_executed": 1,
+            "new_entities_discovered": 1,
+            "policy": "bank_v5_shadow_oracle",
+            "stage5_status": "NOT_EXERCISED_NATIVE_SHADOW_ONLY",
+            "tokens_or_chars_scanned_by_model": 50,
+            "windows_routed": 1
+          }
+        ],
+        "sentence_count": 46,
+        "tail_sentence_index": 45,
+        "target_surface": "Dr. Vance"
+      }
+    ],
+    "controlled_injected_model": true,
+    "matched_default_budget": 20,
+    "schema": "PHOENIX_CF03_MATCHED_BUDGET_BENCHMARK_V1",
+    "stage5_integration": "NOT_EXERCISED_NATIVE_SHADOW_ONLY"
+  },
+  "unit_test_verification": {
+    "command": "cargo test --manifest-path \"C:/code land/clean-rust-remediation-r1/rust-native/phoenix/Cargo.toml\" --locked -p phoenix-dynamic-ner --target-dir D:/cargo-targets/phoenix-remediation-r1-native",
+    "result": "111 passed, 0 failed (includes all router::tests::*, engine::tests::cf03_injected_model_positive_control_and_matched_budget_routing, ner_phase_probe bin, pipeline_parity example, and doc-tests)",
+    "jina_router_feature_check": "cargo check --locked -p phoenix-dynamic-ner --example pipeline_parity --features jina-router exited 0 with 0 warnings"
+  },
+  "honest_limits": [
+    "No neural model weights were trained, fine-tuned, or downloaded; benchmark uses a deterministic controlled offline injected DynamicNerModel (controlled_injected_model=true).",
+    "Stage 5 BANK-v5 inquiry remains NOT_EXERCISED_NATIVE_SHADOW_ONLY.",
+    "build_graph_rebuild_snapshot() remains disconnected from Stage 2 SurfaceNerOutput unless callers feed discovered entities into the working entity set or compile_graph_snapshot()."
+  ]
+}

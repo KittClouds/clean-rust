@@ -1,0 +1,168 @@
+{
+  "schema": "PHOENIX_CF_REMEDIATION_R1_PHASE5_BASELINE_DRIFT_RECEIPT_V1",
+  "base01": {
+    "issue_id": "BASE-01",
+    "file": "rust-native/phoenix/crates/phoenix-dynamic-ner/examples/pipeline_parity.rs",
+    "root_cause": "Example imported phoenix_dynamic_ner::JinaSemanticLabelRouter unconditionally while JinaSemanticLabelRouter is gated behind #[cfg(all(feature = \"jina-router\", not(target_arch = \"wasm32\")))], breaking default `cargo test` compilation of examples.",
+    "fix": "Feature-gated JinaSemanticLabelRouter import, PathBuf, jina_model_root(), and the jina router branch behind #[cfg(feature = \"jina-router\")].",
+    "verification": {
+      "default_cargo_test_dynamic_ner": "PASS (111 passed, 0 failed; 0 warnings; no --lib --tests workaround)",
+      "default_cargo_test_7_crates": "ALL 7 crates + all examples/bins/doc-tests compiled cleanly without --lib --tests (297 passed, 1 failed; sole failure is BASE-02 shortrun_golden)",
+      "jina_router_feature_check": "PASS (exit 0, 0 warnings)"
+    }
+  },
+  "base02": {
+    "issue_id": "BASE-02",
+    "test": "phoenix_graph_rebuild::memory_governance::tests::shortrun_golden_fixture_matches_rust_governance",
+    "sealed_golden_path": "src/app/graph-rebuild/fixtures/memory-governance-shortrun-golden.json",
+    "sealed_golden_modified": false,
+    "docs_shortrun_modified": false,
+    "root_cause_findings": {
+      "primary_cause_pre_repair": "Line-ending byte-length drift (LF vs CRLF). The sealed golden was frozen at commit 43960b9d on Windows with git core.autocrlf=true against CRLF docs/shortrun.md (161,490 bytes, 2,092 CRLF). The primary repo working copy holds LF docs/shortrun.md (159,398 bytes, 0 CRLF) \u2014 2,092 fewer bytes, which shifts phoenix-chunker's byte-length sliding window (chunk_size=500, overlap=100) and causes baseline total_delta=-4 (attenuate=-6, compress=-1, retain=+3 before R1; attenuate=-7, compress=-1, retain=+4 after R1).",
+      "worktree_crlf_confirmation": "Fresh git worktree checkout inherited core.autocrlf=true -> CRLF docs/shortrun.md (161,490 bytes). Under CRLF, shortrun_golden_fixture_matches_rust_governance PASSED 100% (0 delta across all 410 candidates) after Phase 1 (task-1090) and Phase 2 (task-1228).",
+      "post_phase3_semantic_shift": "After Phase 3 (CF-02 directed edges, WARNING_CUES->warns, passive role parity, clause-local negation/speculation/quote guards, and intra-chunk causal edges), CRLF shortrun shifted by exactly 1 chunk: total_delta=0 (410 vs 410), attenuate=-1 (23 vs 24), compress=0 (12 vs 12), quarantine=0 (35 vs 35), retain=+1 (340 vs 339), golden_sample_ids_missing=[]. This reflects legitimate CF-02 semantic extraction changes rather than a regression.",
+      "relevant_history_43960b9d_to_head": [
+        "43960b9d Freeze governance and atlas control worktree (froze memory-governance-shortrun-golden.json)",
+        "c5599050 Add adversarial memory governance fixtures",
+        "ffaef72e Add protected memory pin contract",
+        "023fd302 Add compression dominance retrieval policy",
+        "bbbc4720 Persist full retrieval proof summary",
+        "efc2cc2d Freeze graph lifecycle and GPU acceleration lanes",
+        "92772044 Complete Phoenix native graph and QPS V3 substrate"
+      ]
+    },
+    "in_memory_lf_vs_crlf_diagnostic": {
+      "docs_shortrun_modified": false,
+      "primary_lf_shortrun": {
+        "byte_len": 159398,
+        "comparison": {
+          "byActionDelta": {
+            "attenuate": -7,
+            "compress": -1,
+            "quarantine": 0,
+            "retain": 4
+          },
+          "byTargetActionDelta": {
+            "chunk:attenuate": -7,
+            "chunk:quarantine": 0,
+            "chunk:retain": 3,
+            "episode:compress": -1,
+            "episode:retain": 1
+          },
+          "compressConfidenceMatches": false,
+          "exactCountsMatch": false,
+          "goldenSampleIdsMissing": [
+            "memory_governance:episode:compress:episode:shortrun:11",
+            "memory_governance:chunk:quarantine:shortrun:chunk:135",
+            "memory_governance:chunk:attenuate:shortrun:chunk:118"
+          ],
+          "goldenSampleIdsSeen": 3,
+          "goldenSampleMismatches": [
+            "memory_governance:episode:compress:episode:shortrun:8",
+            "memory_governance:chunk:retain:shortrun:chunk:113",
+            "memory_governance:chunk:retain:shortrun:chunk:210"
+          ],
+          "performanceBudgetPassed": true,
+          "totalDelta": -4
+        },
+        "crlf_count": 0,
+        "fixture": {
+          "byAction": {
+            "attenuate": 24,
+            "compress": 12,
+            "quarantine": 35,
+            "retain": 339
+          },
+          "byTargetAction": {
+            "chunk:attenuate": 24,
+            "chunk:quarantine": 35,
+            "chunk:retain": 339,
+            "episode:compress": 12
+          },
+          "total": 410
+        },
+        "label": "primary_repo_lf",
+        "lf_count": 2092,
+        "rust": {
+          "byAction": {
+            "attenuate": 17,
+            "compress": 11,
+            "quarantine": 35,
+            "retain": 343
+          },
+          "byTargetAction": {
+            "chunk:attenuate": 17,
+            "chunk:quarantine": 35,
+            "chunk:retain": 342,
+            "episode:compress": 11,
+            "episode:retain": 1
+          },
+          "total": 406
+        }
+      },
+      "sealed_golden_modified": false,
+      "worktree_crlf_shortrun": {
+        "byte_len": 161490,
+        "comparison": {
+          "byActionDelta": {
+            "attenuate": -1,
+            "compress": 0,
+            "quarantine": 0,
+            "retain": 1
+          },
+          "byTargetActionDelta": {
+            "chunk:attenuate": -1,
+            "chunk:quarantine": 0,
+            "chunk:retain": 1,
+            "episode:compress": 0
+          },
+          "compressConfidenceMatches": false,
+          "exactCountsMatch": false,
+          "goldenSampleIdsMissing": [],
+          "goldenSampleIdsSeen": 6,
+          "goldenSampleMismatches": [
+            "memory_governance:episode:compress:episode:shortrun:8",
+            "memory_governance:chunk:retain:shortrun:chunk:113",
+            "memory_governance:chunk:retain:shortrun:chunk:210"
+          ],
+          "performanceBudgetPassed": true,
+          "totalDelta": 0
+        },
+        "crlf_count": 2092,
+        "fixture": {
+          "byAction": {
+            "attenuate": 24,
+            "compress": 12,
+            "quarantine": 35,
+            "retain": 339
+          },
+          "byTargetAction": {
+            "chunk:attenuate": 24,
+            "chunk:quarantine": 35,
+            "chunk:retain": 339,
+            "episode:compress": 12
+          },
+          "total": 410
+        },
+        "label": "worktree_crlf",
+        "lf_count": 2092,
+        "rust": {
+          "byAction": {
+            "attenuate": 23,
+            "compress": 12,
+            "quarantine": 35,
+            "retain": 340
+          },
+          "byTargetAction": {
+            "chunk:attenuate": 23,
+            "chunk:quarantine": 35,
+            "chunk:retain": 340,
+            "episode:compress": 12
+          },
+          "total": 410
+        }
+      }
+    },
+    "recommendation": "Do NOT silently regenerate the sealed golden inside R1. In a separate explicit fixture-governance change: (1) normalize CRLF->LF before byte-length chunking (or pin .gitattributes eol=lf for docs/shortrun.md) and (2) explicitly review and ratify the 1-chunk CF-02 semantic delta before cutting a v2 golden."
+  }
+}
