@@ -1,0 +1,22 @@
+[package]
+name = "discovery-virus-dv00a"
+version = "0.1.0"
+edition = "2021"
+description = "Discovery Virus DV-00A.0/.1: native recognition floor (standalone, CPU-only, zero pretrained dependencies)"
+publish = false
+
+[lib]
+name = "dv00a"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dv00a"
+path = "src/bin/dv00a.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+[dependencies]
