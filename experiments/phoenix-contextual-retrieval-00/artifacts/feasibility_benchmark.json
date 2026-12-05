@@ -1,0 +1,475 @@
+{
+  "fabrique_runtime_00_readout": {
+    "note": "Readout-only latency over pre-extracted L14+L15 features; end-to-end raw-text execution adds LFM3 extraction latency above.",
+    "readout_only_cpu_benchmarks": {
+      "hybrid_checked": {
+        "premises_benchmarked": 2790,
+        "python_cpu_ms_per_premise": 2.478776,
+        "rust_cpu_ms_per_premise": 1.658587
+      },
+      "hybrid_full": {
+        "premises_benchmarked": 2790,
+        "python_cpu_ms_per_premise": 2.397826,
+        "rust_cpu_ms_per_premise": 1.640032
+      },
+      "voice": {
+        "premises_benchmarked": 2790,
+        "python_cpu_ms_per_premise": 1.812278,
+        "rust_cpu_ms_per_premise": 1.167954
+      }
+    },
+    "release_exe_path": "c:\\code land\\clean-rust\\experiments\\fabrique-runtime-00\\target\\release\\fabrique-runtime-00.exe",
+    "release_exe_present": true,
+    "source_report": "c:\\code land\\clean-rust\\experiments\\fabrique-runtime-00\\artifacts\\twin_parity_report.json"
+  },
+  "generated_at_utc": "2026-11-22T12:54:57Z",
+  "lanes": {
+    "lfm3_cpu_bf16": {
+      "backbone_parameters": 1728801536,
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "end_to_end": {
+            "max_ms": 5064.547,
+            "median_ms": 4979.798,
+            "min_ms": 4976.955,
+            "n_reps": 3,
+            "p95_ms": 5064.547
+          },
+          "forward_and_pool_only": {
+            "max_ms": 5062.651,
+            "median_ms": 4979.339,
+            "min_ms": 4976.442,
+            "n_reps": 3,
+            "p95_ms": 5062.651
+          },
+          "guarded_single_call_exceeded_10s": false,
+          "padded_seq_len": 47
+        }
+      },
+      "device": "cpu",
+      "dtype": "bf16",
+      "load_seconds": 6.307,
+      "model": "LiquidAI/LFM3-1.7B-Base (dual-depth L14_conv + L15_global)",
+      "nvidia_smi_before_subprocess": {
+        "driver_version": "610.88",
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_free_mib": 6874,
+        "memory_total_mib": 12288,
+        "memory_used_mib": 5218
+      },
+      "prompt_token_lengths": {
+        "max": 51,
+        "mean": 46,
+        "min": 41
+      }
+    },
+    "lfm3_gpu_bf16": {
+      "backbone_parameters": 1728801536,
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "end_to_end": {
+            "max_ms": 114.613,
+            "median_ms": 91.613,
+            "min_ms": 67.488,
+            "n_reps": 10,
+            "p95_ms": 114.613
+          },
+          "forward_and_pool_only": {
+            "max_ms": 113.892,
+            "median_ms": 90.931,
+            "min_ms": 66.382,
+            "n_reps": 10,
+            "p95_ms": 113.892
+          },
+          "ms_per_candidate_e2e_median": 91.613,
+          "ms_per_candidate_e2e_p95": 114.613,
+          "ms_per_candidate_fwd_median": 90.931,
+          "padded_seq_len": 47,
+          "peak_cuda_allocated_mib": 3309.22,
+          "peak_cuda_reserved_mib": 3338.0
+        },
+        "4": {
+          "batch_size": 4,
+          "end_to_end": {
+            "max_ms": 126.631,
+            "median_ms": 80.445,
+            "min_ms": 65.907,
+            "n_reps": 10,
+            "p95_ms": 126.631
+          },
+          "forward_and_pool_only": {
+            "max_ms": 125.698,
+            "median_ms": 79.434,
+            "min_ms": 64.617,
+            "n_reps": 10,
+            "p95_ms": 125.698
+          },
+          "ms_per_candidate_e2e_median": 20.111,
+          "ms_per_candidate_e2e_p95": 31.658,
+          "ms_per_candidate_fwd_median": 19.858,
+          "padded_seq_len": 51,
+          "peak_cuda_allocated_mib": 3320.27,
+          "peak_cuda_reserved_mib": 3344.0
+        },
+        "8": {
+          "batch_size": 8,
+          "end_to_end": {
+            "max_ms": 95.787,
+            "median_ms": 76.177,
+            "min_ms": 60.522,
+            "n_reps": 10,
+            "p95_ms": 95.787
+          },
+          "forward_and_pool_only": {
+            "max_ms": 94.351,
+            "median_ms": 75.01,
+            "min_ms": 59.331,
+            "n_reps": 10,
+            "p95_ms": 94.351
+          },
+          "ms_per_candidate_e2e_median": 9.522,
+          "ms_per_candidate_e2e_p95": 11.973,
+          "ms_per_candidate_fwd_median": 9.376,
+          "padded_seq_len": 51,
+          "peak_cuda_allocated_mib": 3335.46,
+          "peak_cuda_reserved_mib": 3364.0
+        }
+      },
+      "device": "cuda",
+      "dtype": "bf16",
+      "load_seconds": 8.668,
+      "model": "LiquidAI/LFM3-1.7B-Base (dual-depth L14_conv + L15_global)",
+      "nvidia_smi_before_subprocess": {
+        "driver_version": "610.88",
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_free_mib": 6755,
+        "memory_total_mib": 12288,
+        "memory_used_mib": 5337
+      },
+      "prompt_token_lengths": {
+        "max": 51,
+        "mean": 46,
+        "min": 41
+      }
+    },
+    "ultrabert_cpu_fp32": {
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "end_to_end": {
+            "max_ms": 114.325,
+            "median_ms": 102.277,
+            "min_ms": 98.782,
+            "n_reps": 10,
+            "p95_ms": 114.325
+          },
+          "forward_and_pool_only": {
+            "max_ms": 113.693,
+            "median_ms": 101.841,
+            "min_ms": 98.358,
+            "n_reps": 10,
+            "p95_ms": 113.693
+          },
+          "ms_per_candidate_e2e_median": 102.277,
+          "ms_per_candidate_e2e_p95": 114.325,
+          "ms_per_candidate_fwd_median": 101.841,
+          "padded_seq_len": 47,
+          "peak_cuda_allocated_mib": 0.0,
+          "peak_cuda_reserved_mib": 0.0
+        },
+        "4": {
+          "batch_size": 4,
+          "end_to_end": {
+            "max_ms": 276.674,
+            "median_ms": 244.448,
+            "min_ms": 233.825,
+            "n_reps": 10,
+            "p95_ms": 276.674
+          },
+          "forward_and_pool_only": {
+            "max_ms": 275.575,
+            "median_ms": 243.519,
+            "min_ms": 233.144,
+            "n_reps": 10,
+            "p95_ms": 275.575
+          },
+          "ms_per_candidate_e2e_median": 61.112,
+          "ms_per_candidate_e2e_p95": 69.168,
+          "ms_per_candidate_fwd_median": 60.88,
+          "padded_seq_len": 51,
+          "peak_cuda_allocated_mib": 0.0,
+          "peak_cuda_reserved_mib": 0.0
+        },
+        "8": {
+          "batch_size": 8,
+          "end_to_end": {
+            "max_ms": 443.598,
+            "median_ms": 409.886,
+            "min_ms": 397.217,
+            "n_reps": 10,
+            "p95_ms": 443.598
+          },
+          "forward_and_pool_only": {
+            "max_ms": 442.329,
+            "median_ms": 408.784,
+            "min_ms": 396.228,
+            "n_reps": 10,
+            "p95_ms": 442.329
+          },
+          "ms_per_candidate_e2e_median": 51.236,
+          "ms_per_candidate_e2e_p95": 55.45,
+          "ms_per_candidate_fwd_median": 51.098,
+          "padded_seq_len": 51,
+          "peak_cuda_allocated_mib": 0.0,
+          "peak_cuda_reserved_mib": 0.0
+        }
+      },
+      "device": "cpu",
+      "dtype": "fp32",
+      "encoder_parameters": 151032576,
+      "load_seconds": 1.434,
+      "model": "dmis-lab/UltraBERT-150M",
+      "nvidia_smi_before_subprocess": {
+        "driver_version": "610.88",
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_free_mib": 6750,
+        "memory_total_mib": 12288,
+        "memory_used_mib": 5342
+      },
+      "prompt_token_lengths": {
+        "max": 52,
+        "mean": 46.62,
+        "min": 42
+      }
+    },
+    "ultrabert_gpu_bf16": {
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "end_to_end": {
+            "max_ms": 98.337,
+            "median_ms": 69.253,
+            "min_ms": 57.855,
+            "n_reps": 10,
+            "p95_ms": 98.337
+          },
+          "forward_and_pool_only": {
+            "max_ms": 97.617,
+            "median_ms": 68.601,
+            "min_ms": 57.117,
+            "n_reps": 10,
+            "p95_ms": 97.617
+          },
+          "ms_per_candidate_e2e_median": 69.253,
+          "ms_per_candidate_e2e_p95": 98.337,
+          "ms_per_candidate_fwd_median": 68.601,
+          "padded_seq_len": 47,
+          "peak_cuda_allocated_mib": 305.52,
+          "peak_cuda_reserved_mib": 314.0
+        },
+        "16": {
+          "batch_size": 16,
+          "end_to_end": {
+            "max_ms": 69.076,
+            "median_ms": 54.97,
+            "min_ms": 45.133,
+            "n_reps": 10,
+            "p95_ms": 69.076
+          },
+          "forward_and_pool_only": {
+            "max_ms": 67.531,
+            "median_ms": 52.934,
+            "min_ms": 43.473,
+            "n_reps": 10,
+            "p95_ms": 67.531
+          },
+          "ms_per_candidate_e2e_median": 3.436,
+          "ms_per_candidate_e2e_p95": 4.317,
+          "ms_per_candidate_fwd_median": 3.308,
+          "padded_seq_len": 52,
+          "peak_cuda_allocated_mib": 318.49,
+          "peak_cuda_reserved_mib": 340.0
+        },
+        "4": {
+          "batch_size": 4,
+          "end_to_end": {
+            "max_ms": 95.02,
+            "median_ms": 52.113,
+            "min_ms": 40.721,
+            "n_reps": 10,
+            "p95_ms": 95.02
+          },
+          "forward_and_pool_only": {
+            "max_ms": 93.748,
+            "median_ms": 50.893,
+            "min_ms": 39.85,
+            "n_reps": 10,
+            "p95_ms": 93.748
+          },
+          "ms_per_candidate_e2e_median": 13.028,
+          "ms_per_candidate_e2e_p95": 23.755,
+          "ms_per_candidate_fwd_median": 12.723,
+          "padded_seq_len": 51,
+          "peak_cuda_allocated_mib": 308.1,
+          "peak_cuda_reserved_mib": 316.0
+        },
+        "8": {
+          "batch_size": 8,
+          "end_to_end": {
+            "max_ms": 79.286,
+            "median_ms": 55.407,
+            "min_ms": 41.349,
+            "n_reps": 10,
+            "p95_ms": 79.286
+          },
+          "forward_and_pool_only": {
+            "max_ms": 77.504,
+            "median_ms": 53.765,
+            "min_ms": 40.119,
+            "n_reps": 10,
+            "p95_ms": 77.504
+          },
+          "ms_per_candidate_e2e_median": 6.926,
+          "ms_per_candidate_e2e_p95": 9.911,
+          "ms_per_candidate_fwd_median": 6.721,
+          "padded_seq_len": 51,
+          "peak_cuda_allocated_mib": 311.46,
+          "peak_cuda_reserved_mib": 320.0
+        }
+      },
+      "device": "cuda",
+      "dtype": "bf16",
+      "encoder_parameters": 151032576,
+      "load_seconds": 1.753,
+      "model": "dmis-lab/UltraBERT-150M",
+      "nvidia_smi_before_subprocess": {
+        "driver_version": "610.88",
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_free_mib": 6764,
+        "memory_total_mib": 12288,
+        "memory_used_mib": 5328
+      },
+      "prompt_token_lengths": {
+        "max": 52,
+        "mean": 46.62,
+        "min": 42
+      }
+    },
+    "ultrabert_gpu_fp32": {
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "end_to_end": {
+            "max_ms": 69.817,
+            "median_ms": 54.455,
+            "min_ms": 45.264,
+            "n_reps": 10,
+            "p95_ms": 69.817
+          },
+          "forward_and_pool_only": {
+            "max_ms": 68.524,
+            "median_ms": 53.772,
+            "min_ms": 44.02,
+            "n_reps": 10,
+            "p95_ms": 68.524
+          },
+          "ms_per_candidate_e2e_median": 54.455,
+          "ms_per_candidate_e2e_p95": 69.817,
+          "ms_per_candidate_fwd_median": 53.772,
+          "padded_seq_len": 47,
+          "peak_cuda_allocated_mib": 585.9,
+          "peak_cuda_reserved_mib": 646.0
+        },
+        "16": {
+          "batch_size": 16,
+          "end_to_end": {
+            "max_ms": 63.658,
+            "median_ms": 52.464,
+            "min_ms": 45.727,
+            "n_reps": 10,
+            "p95_ms": 63.658
+          },
+          "forward_and_pool_only": {
+            "max_ms": 61.349,
+            "median_ms": 50.333,
+            "min_ms": 43.486,
+            "n_reps": 10,
+            "p95_ms": 61.349
+          },
+          "ms_per_candidate_e2e_median": 3.279,
+          "ms_per_candidate_e2e_p95": 3.979,
+          "ms_per_candidate_fwd_median": 3.146,
+          "padded_seq_len": 52,
+          "peak_cuda_allocated_mib": 611.62,
+          "peak_cuda_reserved_mib": 672.0
+        },
+        "4": {
+          "batch_size": 4,
+          "end_to_end": {
+            "max_ms": 75.669,
+            "median_ms": 54.78,
+            "min_ms": 47.317,
+            "n_reps": 10,
+            "p95_ms": 75.669
+          },
+          "forward_and_pool_only": {
+            "max_ms": 74.006,
+            "median_ms": 53.507,
+            "min_ms": 46.308,
+            "n_reps": 10,
+            "p95_ms": 74.006
+          },
+          "ms_per_candidate_e2e_median": 13.695,
+          "ms_per_candidate_e2e_p95": 18.917,
+          "ms_per_candidate_fwd_median": 13.377,
+          "padded_seq_len": 51,
+          "peak_cuda_allocated_mib": 591.05,
+          "peak_cuda_reserved_mib": 652.0
+        },
+        "8": {
+          "batch_size": 8,
+          "end_to_end": {
+            "max_ms": 58.985,
+            "median_ms": 40.788,
+            "min_ms": 38.308,
+            "n_reps": 10,
+            "p95_ms": 58.985
+          },
+          "forward_and_pool_only": {
+            "max_ms": 57.731,
+            "median_ms": 39.59,
+            "min_ms": 36.91,
+            "n_reps": 10,
+            "p95_ms": 57.731
+          },
+          "ms_per_candidate_e2e_median": 5.098,
+          "ms_per_candidate_e2e_p95": 7.373,
+          "ms_per_candidate_fwd_median": 4.949,
+          "padded_seq_len": 51,
+          "peak_cuda_allocated_mib": 606.58,
+          "peak_cuda_reserved_mib": 652.0
+        }
+      },
+      "device": "cuda",
+      "dtype": "fp32",
+      "encoder_parameters": 151032576,
+      "load_seconds": 2.796,
+      "model": "dmis-lab/UltraBERT-150M",
+      "nvidia_smi_before_subprocess": {
+        "driver_version": "610.88",
+        "gpu_name": "NVIDIA GeForce RTX 3080",
+        "memory_free_mib": 6751,
+        "memory_total_mib": 12288,
+        "memory_used_mib": 5341
+      },
+      "prompt_token_lengths": {
+        "max": 52,
+        "mean": 46.62,
+        "min": 42
+      }
+    }
+  },
+  "schema": "phoenix.contextual_retrieval.feasibility_benchmark/v1"
+}
