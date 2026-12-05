@@ -1,0 +1,153 @@
+{
+  "artifact": "BC1-03-ADMISSION-AND-AUTHORIZATION-RECEIPT",
+  "candidate": "BC1-03-RELEASE-QUALIFICATION-v04",
+  "status": "PASS_WITH_SCOPED_LIMITATIONS",
+  "authority_model": {
+    "default_policy": "read_only",
+    "writer_policy": "explicit launch-bound local policy, scope id, operation class, resource prefix, and expected-head read set",
+    "hostile_local_os_principal_isolation": "not qualified",
+    "production_or_custody_credentials": "not used"
+  },
+  "controls": [
+    {
+      "control": "read-only mutation refusal before payload decoding",
+      "status": "PASS",
+      "evidence": "tests/gateway_native.rs; invalid hex mutation returned ACCESS_DENIED and resource remained absent"
+    },
+    {
+      "control": "authorized scoped mutation",
+      "status": "PASS",
+      "evidence": "tests/gateway_native.rs; explicit writer fixture scope and expected creation head"
+    },
+    {
+      "control": "exact idempotent retry",
+      "status": "PASS",
+      "evidence": "tests/gateway_native.rs and results/bc1-03-release-v04-boundary-receipts.json"
+    },
+    {
+      "control": "conflicting idempotency-key reuse",
+      "status": "PASS",
+      "evidence": "tests/gateway_native.rs; IDEMPOTENCY_CONFLICT"
+    },
+    {
+      "control": "wrong scope and out-of-prefix resources",
+      "status": "PASS",
+      "evidence": "tests/gateway_native.rs; ACCESS_DENIED"
+    },
+    {
+      "control": "stale expected revision and atomic state checks",
+      "status": "PASS",
+      "evidence": "tests/persistence_contract.rs; tests/correspondence.rs"
+    },
+    {
+      "control": "duplicate JSON keys and malformed JSON",
+      "status": "PASS",
+      "evidence": "6 unit tests and each v04 independent stdio run"
+    },
+    {
+      "control": "oversized input frame",
+      "status": "PASS",
+      "evidence": "1 MiB + 1 refused; bounded reader regression test"
+    },
+    {
+      "control": "oversized mutation decode",
+      "status": "PASS",
+      "evidence": "256 KiB + 1 decoded payload refused before publication"
+    },
+    {
+      "control": "relationship and coordinate bounds",
+      "status": "PASS",
+      "evidence": "129 relationships and 65 coordinates refused; limits 128 and 64"
+    },
+    {
+      "control": "range overflow and missing revision",
+      "status": "PASS",
+      "evidence": "typed BAD_RANGE and NOT_FOUND"
+    },
+    {
+      "control": "missing payload row",
+      "status": "PASS_WITH_DIAGNOSTIC_LIMITATION",
+      "evidence": "results/missing-payload-refusal.json; refused with NOT_FOUND, but current message says revision does not exist although revision metadata was retained"
+    },
+    {
+      "control": "corrupt representation and wrong generation",
+      "status": "PASS",
+      "evidence": "INVALID classification and wrong-generation refusal in v04 boundary receipts"
+    },
+    {
+      "control": "internal generation-entry and source-byte limits",
+      "status": "PASS",
+      "evidence": "256 entries and 16 MiB admitted; over-limit entries/source validation returned LIMIT_EXCEEDED"
+    },
+    {
+      "control": "current versus historical generation",
+      "status": "PASS",
+      "evidence": "after source-head advance current_only returned STALE; historical_explicit resolved the pinned earlier generation"
+    },
+    {
+      "control": "slow-reader backpressure",
+      "status": "PASS",
+      "evidence": "one 256 KiB response stalled for 0.5 s; five ordered responses drained; queue remained 0"
+    },
+    {
+      "control": "interruption before and after commit",
+      "status": "PASS",
+      "evidence": "boundary receipts; pre-commit rolled back then retry committed; post-commit retry replayed original receipt"
+    },
+    {
+      "control": "backup restoration via external MCP",
+      "status": "PASS",
+      "evidence": "restored resource, coordinate and exact UTF-8/CRLF bytes resolved through fresh process"
+    },
+    {
+      "control": "missing-payload startup/refusal behavior",
+      "status": "PASS",
+      "evidence": "results/missing-payload-refusal.json; process exited cleanly"
+    }
+  ],
+  "wire_bounds": {
+    "frame_bytes": 1048576,
+    "response_bytes": 1048576,
+    "payload_output_bytes": 131072,
+    "coordinate_batch": 64,
+    "relation_rows": 128,
+    "mutation_payload_bytes": 262144,
+    "mutation_items": 64,
+    "active_operations": 1,
+    "pending_requests": 0,
+    "generation_entries": 256,
+    "generation_source_bytes": 16777216
+  },
+  "interruption": {
+    "restore_and_corruption": {
+      "supported_backup_receipt": {
+        "backup": "complete"
+      },
+      "backup_bytes": 18280448,
+      "restored_database_sha256": "d37d5c55209083037f4b1bb13b91ce74db13a795f1fe0fa08fdcbcc06651115e",
+      "restored_mcp_resource_coordinate_payload": "PASS",
+      "corrupt_representation": {
+        "expected": "INVALID",
+        "observed": "INVALID",
+        "result": "PASS"
+      },
+      "wrong_generation_identity": "REFUSED",
+      "corrupt_fixture_sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285"
+    },
+    "interruption_before_commit": {
+      "stage": "before-commit",
+      "child_exit_code_nonzero": 3221226505,
+      "gateway_retry_replayed": false,
+      "external_state_and_payload": "PASS",
+      "database_sha256_after_recovery": "da9e022ba0afa181f8b2763520de4a9a2c64a4f339d06df6b51dc45ed54dd5fc"
+    },
+    "interruption_after_commit_before_ack": {
+      "stage": "after-commit-before-ack",
+      "child_exit_code_nonzero": 3221226505,
+      "gateway_retry_replayed": true,
+      "external_state_and_payload": "PASS",
+      "database_sha256_after_recovery": "a5086dd2533c2705f09568837a0c3b733844b783cf8e7372bf62bb26cf4507a8"
+    }
+  },
+  "scope_note": "The named controls were exercised on synthetic local fixtures. This is not multi-user authorization, production custody, external HTTP, or hostile operating-system principal qualification."
+}
