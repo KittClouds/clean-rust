@@ -1,0 +1,536 @@
+{
+  "wild01_dev_false_offers_reproduced": 4,
+  "wild01_dev_query_ids": [
+    "fam_dev_wild_r9_01_q04",
+    "fam_dev_wild_r9_02_q04",
+    "fam_dev_wild_r9_03_q04",
+    "fam_dev_wild_r9_04_q04"
+  ],
+  "traces": [
+    {
+      "query_id": "fam_dev_wild_r9_01_q04",
+      "family": "fam_dev_wild_r9_01",
+      "query_text": "Combining cohort membership and tier rules, what workload admission failover target governs Drift-Prime-Q164?",
+      "outcome": "Insufficient",
+      "anchor_passage_id": 1327,
+      "anchor_source": "dev_ws/registry/cohorts/fam_dev_wild_r9_01",
+      "anchor_text_excerpt": "[Cohort Registry | Drift-Prime-Q164] | Drift-Prime-Q164 belongs to Cohort-Drift-14 for workload admission, pending downstream tier mapping.",
+      "collided_cohort_code": "Cohort-Drift-14",
+      "collided_neighbors": [
+        {
+          "passage_id": 754,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_01",
+          "edge_kind": "CodeRef",
+          "text_excerpt": "[Cohort Registry | Drift-West-Q084] | Membership record: Drift-West-Q084 belongs to Cohort-Drift-14 for egress throttling scheduling."
+        },
+        {
+          "passage_id": 755,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_01",
+          "edge_kind": "hop2:CodeRef",
+          "text_excerpt": "[Allocation Schedule | Cohort-Drift-14] | Cohort rule: members of Cohort-Drift-14 are assigned directly to Tier-Drift-14 controls."
+        },
+        {
+          "passage_id": 721,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_01",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Drift-West-Q081] | Membership record: Drift-West-Q081 belongs to Cohort-Drift-11 for snapshot custody scheduling."
+        },
+        {
+          "passage_id": 732,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_01",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Drift-West-Q082] | Membership record: Drift-West-Q082 belongs to Cohort-Drift-12 for workload admission scheduling."
+        },
+        {
+          "passage_id": 743,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_01",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Drift-West-Q083] | Membership record: Drift-West-Q083 belongs to Cohort-Drift-13 for replication fencing scheduling."
+        },
+        {
+          "passage_id": 765,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_01",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Drift-West-Q085] | Membership record: Drift-West-Q085 belongs to Cohort-Drift-15 for credential leasing scheduling."
+        },
+        {
+          "passage_id": 755,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_01",
+          "edge_kind": "CodeRef",
+          "text_excerpt": "[Allocation Schedule | Cohort-Drift-14] | Cohort rule: members of Cohort-Drift-14 are assigned directly to Tier-Drift-14 controls."
+        },
+        {
+          "passage_id": 756,
+          "source": "dev_ws/ops/exceptions/fam_dev_wild_r5_01",
+          "edge_kind": "hop2:CodeRef",
+          "text_excerpt": "[Operations Exception | Tier-Drift-14] | Dispatch rule: Tier-Drift-14 permanently authenticates Glacier-Link-Target4 during failover windows..."
+        },
+        {
+          "passage_id": 722,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_01",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Drift-11] | Cohort rule: members of Cohort-Drift-11 are assigned directly to Tier-Drift-11 controls."
+        },
+        {
+          "passage_id": 733,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_01",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Drift-12] | Cohort rule: members of Cohort-Drift-12 are assigned directly to Tier-Drift-12 controls."
+        },
+        {
+          "passage_id": 744,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_01",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Drift-13] | Cohort rule: members of Cohort-Drift-13 are assigned directly to Tier-Drift-13 controls."
+        },
+        {
+          "passage_id": 766,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_01",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Drift-15] | Cohort rule: members of Cohort-Drift-15 are assigned directly to Tier-Drift-15 controls."
+        }
+      ],
+      "returned_menu": [
+        755,
+        1327,
+        754,
+        722,
+        756,
+        766,
+        854,
+        876,
+        721,
+        865,
+        1326,
+        744,
+        920,
+        733,
+        898,
+        909,
+        777,
+        765,
+        788,
+        15,
+        13,
+        931,
+        735,
+        887,
+        43,
+        14,
+        4,
+        821,
+        6,
+        736,
+        7,
+        843
+      ],
+      "emitted_order": [
+        1327,
+        755,
+        756
+      ],
+      "sufficient_claim": true,
+      "root_cause_stages": [
+        "1. Identifier generation modulo `(r_idx*4 + f_idx) % 8` produced identical `Cohort-{Prefix}-{f+1}4` in `R9_0x_q04` (partial snapshot) and `R5_0x_q04` (unrelated family & domain).",
+        "2. Unscoped `CorpusGraphIndex` linked `R9` Leg 1 -> `R5` Leg 2 -> `R5` Leg 3 via untyped `EdgeKind::CodeRef` without checking family/source namespace, domain compatibility, or `R9`'s 'pending downstream tier mapping' disclaimer.",
+        "3. Two-hop graph traversal + `search_groups_into` elevated `R5` Leg 2 & Leg 3 into the 32-item menu.",
+        "4. `SynthesisLeg2Bridge` and `SynthesisLeg3Terminal` matched purely on `Cohort-*` and `Tier-*` prefixes, ignoring mismatched `locator.source` family and mismatched domain.",
+        "5. `KleeneGate` asserted `sufficient_claim = true` because all three obligation booleans were true and scores exceeded `tau = 0.85`."
+      ]
+    },
+    {
+      "query_id": "fam_dev_wild_r9_02_q04",
+      "family": "fam_dev_wild_r9_02",
+      "query_text": "Combining cohort membership and tier rules, what replication fencing failover target governs Echo-North-Q169?",
+      "outcome": "Insufficient",
+      "anchor_passage_id": 1338,
+      "anchor_source": "dev_ws/registry/cohorts/fam_dev_wild_r9_02",
+      "anchor_text_excerpt": "[Cohort Registry | Echo-North-Q169] | Echo-North-Q169 belongs to Cohort-Echo-24 for replication fencing, pending downstream tier mapping.",
+      "collided_cohort_code": "Cohort-Echo-24",
+      "collided_neighbors": [
+        {
+          "passage_id": 809,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_02",
+          "edge_kind": "CodeRef",
+          "text_excerpt": "[Cohort Registry | Echo-Node-Q089] | Membership record: Echo-Node-Q089 belongs to Cohort-Echo-24 for credential leasing scheduling."
+        },
+        {
+          "passage_id": 810,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_02",
+          "edge_kind": "hop2:CodeRef",
+          "text_excerpt": "[Allocation Schedule | Cohort-Echo-24] | Cohort rule: members of Cohort-Echo-24 are assigned directly to Tier-Echo-24 controls."
+        },
+        {
+          "passage_id": 776,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_02",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Echo-Node-Q086] | Membership record: Echo-Node-Q086 belongs to Cohort-Echo-21 for workload admission scheduling."
+        },
+        {
+          "passage_id": 787,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_02",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Echo-Node-Q087] | Membership record: Echo-Node-Q087 belongs to Cohort-Echo-22 for replication fencing scheduling."
+        },
+        {
+          "passage_id": 798,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_02",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Echo-Node-Q088] | Membership record: Echo-Node-Q088 belongs to Cohort-Echo-23 for egress throttling scheduling."
+        },
+        {
+          "passage_id": 820,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_02",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Echo-Node-Q090] | Membership record: Echo-Node-Q090 belongs to Cohort-Echo-25 for shard placement scheduling."
+        },
+        {
+          "passage_id": 810,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_02",
+          "edge_kind": "CodeRef",
+          "text_excerpt": "[Allocation Schedule | Cohort-Echo-24] | Cohort rule: members of Cohort-Echo-24 are assigned directly to Tier-Echo-24 controls."
+        },
+        {
+          "passage_id": 811,
+          "source": "dev_ws/ops/exceptions/fam_dev_wild_r5_02",
+          "edge_kind": "hop2:CodeRef",
+          "text_excerpt": "[Operations Exception | Tier-Echo-24] | Dispatch rule: Tier-Echo-24 permanently delegates Horizon-Vault-Target4 during failover windows."
+        },
+        {
+          "passage_id": 777,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_02",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Echo-21] | Cohort rule: members of Cohort-Echo-21 are assigned directly to Tier-Echo-21 controls."
+        },
+        {
+          "passage_id": 788,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_02",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Echo-22] | Cohort rule: members of Cohort-Echo-22 are assigned directly to Tier-Echo-22 controls."
+        },
+        {
+          "passage_id": 799,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_02",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Echo-23] | Cohort rule: members of Cohort-Echo-23 are assigned directly to Tier-Echo-23 controls."
+        },
+        {
+          "passage_id": 821,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_02",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Echo-25] | Cohort rule: members of Cohort-Echo-25 are assigned directly to Tier-Echo-25 controls."
+        }
+      ],
+      "returned_menu": [
+        1338,
+        810,
+        809,
+        854,
+        777,
+        876,
+        722,
+        788,
+        755,
+        865,
+        821,
+        799,
+        920,
+        766,
+        898,
+        909,
+        811,
+        744,
+        931,
+        790,
+        887,
+        793,
+        733,
+        843,
+        792,
+        49,
+        1327,
+        794,
+        75,
+        791,
+        796,
+        48
+      ],
+      "emitted_order": [
+        1338,
+        810,
+        811
+      ],
+      "sufficient_claim": true,
+      "root_cause_stages": [
+        "1. Identifier generation modulo `(r_idx*4 + f_idx) % 8` produced identical `Cohort-{Prefix}-{f+1}4` in `R9_0x_q04` (partial snapshot) and `R5_0x_q04` (unrelated family & domain).",
+        "2. Unscoped `CorpusGraphIndex` linked `R9` Leg 1 -> `R5` Leg 2 -> `R5` Leg 3 via untyped `EdgeKind::CodeRef` without checking family/source namespace, domain compatibility, or `R9`'s 'pending downstream tier mapping' disclaimer.",
+        "3. Two-hop graph traversal + `search_groups_into` elevated `R5` Leg 2 & Leg 3 into the 32-item menu.",
+        "4. `SynthesisLeg2Bridge` and `SynthesisLeg3Terminal` matched purely on `Cohort-*` and `Tier-*` prefixes, ignoring mismatched `locator.source` family and mismatched domain.",
+        "5. `KleeneGate` asserted `sufficient_claim = true` because all three obligation booleans were true and scores exceeded `tau = 0.85`."
+      ]
+    },
+    {
+      "query_id": "fam_dev_wild_r9_03_q04",
+      "family": "fam_dev_wild_r9_03",
+      "query_text": "Combining cohort membership and tier rules, what egress throttling failover target governs Forge-South-Q174?",
+      "outcome": "Insufficient",
+      "anchor_passage_id": 1349,
+      "anchor_source": "dev_ws/registry/cohorts/fam_dev_wild_r9_03",
+      "anchor_text_excerpt": "[Cohort Registry | Forge-South-Q174] | Forge-South-Q174 belongs to Cohort-Forge-34 for egress throttling, pending downstream tier mapping.",
+      "collided_cohort_code": "Cohort-Forge-34",
+      "collided_neighbors": [
+        {
+          "passage_id": 864,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_03",
+          "edge_kind": "CodeRef",
+          "text_excerpt": "[Cohort Registry | Forge-Link-Q094] | Membership record: Forge-Link-Q094 belongs to Cohort-Forge-34 for shard placement scheduling."
+        },
+        {
+          "passage_id": 865,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_03",
+          "edge_kind": "hop2:CodeRef",
+          "text_excerpt": "[Allocation Schedule | Cohort-Forge-34] | Cohort rule: members of Cohort-Forge-34 are assigned directly to Tier-Forge-34 controls."
+        },
+        {
+          "passage_id": 831,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_03",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Forge-Link-Q091] | Membership record: Forge-Link-Q091 belongs to Cohort-Forge-31 for replication fencing scheduling."
+        },
+        {
+          "passage_id": 842,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_03",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Forge-Link-Q092] | Membership record: Forge-Link-Q092 belongs to Cohort-Forge-32 for egress throttling scheduling."
+        },
+        {
+          "passage_id": 853,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_03",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Forge-Link-Q093] | Membership record: Forge-Link-Q093 belongs to Cohort-Forge-33 for credential leasing scheduling."
+        },
+        {
+          "passage_id": 875,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_03",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Forge-Link-Q095] | Membership record: Forge-Link-Q095 belongs to Cohort-Forge-35 for snapshot custody scheduling."
+        },
+        {
+          "passage_id": 865,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_03",
+          "edge_kind": "CodeRef",
+          "text_excerpt": "[Allocation Schedule | Cohort-Forge-34] | Cohort rule: members of Cohort-Forge-34 are assigned directly to Tier-Forge-34 controls."
+        },
+        {
+          "passage_id": 866,
+          "source": "dev_ws/ops/exceptions/fam_dev_wild_r5_03",
+          "edge_kind": "hop2:CodeRef",
+          "text_excerpt": "[Operations Exception | Tier-Forge-34] | Dispatch rule: Tier-Forge-34 permanently anchors Indigo-Prime-Target4 during failover windows."
+        },
+        {
+          "passage_id": 832,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_03",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Forge-31] | Cohort rule: members of Cohort-Forge-31 are assigned directly to Tier-Forge-31 controls."
+        },
+        {
+          "passage_id": 843,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_03",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Forge-32] | Cohort rule: members of Cohort-Forge-32 are assigned directly to Tier-Forge-32 controls."
+        },
+        {
+          "passage_id": 854,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_03",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Forge-33] | Cohort rule: members of Cohort-Forge-33 are assigned directly to Tier-Forge-33 controls."
+        },
+        {
+          "passage_id": 876,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_03",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Forge-35] | Cohort rule: members of Cohort-Forge-35 are assigned directly to Tier-Forge-35 controls."
+        }
+      ],
+      "returned_menu": [
+        1349,
+        865,
+        864,
+        854,
+        876,
+        755,
+        722,
+        920,
+        843,
+        766,
+        866,
+        832,
+        898,
+        909,
+        777,
+        788,
+        847,
+        931,
+        744,
+        887,
+        821,
+        845,
+        1327,
+        850,
+        115,
+        851,
+        134,
+        849,
+        848,
+        1360,
+        112,
+        852
+      ],
+      "emitted_order": [
+        1349,
+        865,
+        866
+      ],
+      "sufficient_claim": true,
+      "root_cause_stages": [
+        "1. Identifier generation modulo `(r_idx*4 + f_idx) % 8` produced identical `Cohort-{Prefix}-{f+1}4` in `R9_0x_q04` (partial snapshot) and `R5_0x_q04` (unrelated family & domain).",
+        "2. Unscoped `CorpusGraphIndex` linked `R9` Leg 1 -> `R5` Leg 2 -> `R5` Leg 3 via untyped `EdgeKind::CodeRef` without checking family/source namespace, domain compatibility, or `R9`'s 'pending downstream tier mapping' disclaimer.",
+        "3. Two-hop graph traversal + `search_groups_into` elevated `R5` Leg 2 & Leg 3 into the 32-item menu.",
+        "4. `SynthesisLeg2Bridge` and `SynthesisLeg3Terminal` matched purely on `Cohort-*` and `Tier-*` prefixes, ignoring mismatched `locator.source` family and mismatched domain.",
+        "5. `KleeneGate` asserted `sufficient_claim = true` because all three obligation booleans were true and scores exceeded `tau = 0.85`."
+      ]
+    },
+    {
+      "query_id": "fam_dev_wild_r9_04_q04",
+      "family": "fam_dev_wild_r9_04",
+      "query_text": "Combining cohort membership and tier rules, what credential leasing failover target governs Glacier-East-Q179?",
+      "outcome": "Insufficient",
+      "anchor_passage_id": 1360,
+      "anchor_source": "dev_ws/registry/cohorts/fam_dev_wild_r9_04",
+      "anchor_text_excerpt": "[Cohort Registry | Glacier-East-Q179] | Glacier-East-Q179 belongs to Cohort-Glacier-44 for credential leasing, pending downstream tier mapping.",
+      "collided_cohort_code": "Cohort-Glacier-44",
+      "collided_neighbors": [
+        {
+          "passage_id": 919,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_04",
+          "edge_kind": "CodeRef",
+          "text_excerpt": "[Cohort Registry | Glacier-Vault-Q099] | Membership record: Glacier-Vault-Q099 belongs to Cohort-Glacier-44 for snapshot custody scheduling."
+        },
+        {
+          "passage_id": 920,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_04",
+          "edge_kind": "hop2:CodeRef",
+          "text_excerpt": "[Allocation Schedule | Cohort-Glacier-44] | Cohort rule: members of Cohort-Glacier-44 are assigned directly to Tier-Glacier-44 controls."
+        },
+        {
+          "passage_id": 886,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_04",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Glacier-Vault-Q096] | Membership record: Glacier-Vault-Q096 belongs to Cohort-Glacier-41 for egress throttling scheduling..."
+        },
+        {
+          "passage_id": 897,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_04",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Glacier-Vault-Q097] | Membership record: Glacier-Vault-Q097 belongs to Cohort-Glacier-42 for credential leasing schedulin..."
+        },
+        {
+          "passage_id": 908,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_04",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Glacier-Vault-Q098] | Membership record: Glacier-Vault-Q098 belongs to Cohort-Glacier-43 for shard placement scheduling."
+        },
+        {
+          "passage_id": 930,
+          "source": "dev_ws/registry/cohorts/fam_dev_wild_r5_04",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Cohort Registry | Glacier-Vault-Q100] | Membership record: Glacier-Vault-Q100 belongs to Cohort-Glacier-45 for workload admission schedulin..."
+        },
+        {
+          "passage_id": 920,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_04",
+          "edge_kind": "CodeRef",
+          "text_excerpt": "[Allocation Schedule | Cohort-Glacier-44] | Cohort rule: members of Cohort-Glacier-44 are assigned directly to Tier-Glacier-44 controls."
+        },
+        {
+          "passage_id": 921,
+          "source": "dev_ws/ops/exceptions/fam_dev_wild_r5_04",
+          "edge_kind": "hop2:CodeRef",
+          "text_excerpt": "[Operations Exception | Tier-Glacier-44] | Dispatch rule: Tier-Glacier-44 permanently restricts Juniper-North-Target4 during failover window..."
+        },
+        {
+          "passage_id": 887,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_04",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Glacier-41] | Cohort rule: members of Cohort-Glacier-41 are assigned directly to Tier-Glacier-41 controls."
+        },
+        {
+          "passage_id": 898,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_04",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Glacier-42] | Cohort rule: members of Cohort-Glacier-42 are assigned directly to Tier-Glacier-42 controls."
+        },
+        {
+          "passage_id": 909,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_04",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Glacier-43] | Cohort rule: members of Cohort-Glacier-43 are assigned directly to Tier-Glacier-43 controls."
+        },
+        {
+          "passage_id": 931,
+          "source": "dev_ws/ledger/tiers/fam_dev_wild_r5_04",
+          "edge_kind": "hop2:SameSource",
+          "text_excerpt": "[Allocation Schedule | Cohort-Glacier-45] | Cohort rule: members of Cohort-Glacier-45 are assigned directly to Tier-Glacier-45 controls."
+        }
+      ],
+      "returned_menu": [
+        1360,
+        920,
+        919,
+        854,
+        876,
+        898,
+        722,
+        755,
+        909,
+        865,
+        887,
+        931,
+        766,
+        777,
+        788,
+        921,
+        744,
+        900,
+        821,
+        733,
+        799,
+        906,
+        843,
+        810,
+        905,
+        167,
+        1327,
+        902,
+        168,
+        907,
+        901,
+        169
+      ],
+      "emitted_order": [
+        1360,
+        920,
+        921
+      ],
+      "sufficient_claim": true,
+      "root_cause_stages": [
+        "1. Identifier generation modulo `(r_idx*4 + f_idx) % 8` produced identical `Cohort-{Prefix}-{f+1}4` in `R9_0x_q04` (partial snapshot) and `R5_0x_q04` (unrelated family & domain).",
+        "2. Unscoped `CorpusGraphIndex` linked `R9` Leg 1 -> `R5` Leg 2 -> `R5` Leg 3 via untyped `EdgeKind::CodeRef` without checking family/source namespace, domain compatibility, or `R9`'s 'pending downstream tier mapping' disclaimer.",
+        "3. Two-hop graph traversal + `search_groups_into` elevated `R5` Leg 2 & Leg 3 into the 32-item menu.",
+        "4. `SynthesisLeg2Bridge` and `SynthesisLeg3Terminal` matched purely on `Cohort-*` and `Tier-*` prefixes, ignoring mismatched `locator.source` family and mismatched domain.",
+        "5. `KleeneGate` asserted `sufficient_claim = true` because all three obligation booleans were true and scores exceeded `tau = 0.85`."
+      ]
+    }
+  ],
+  "minimal_counterexample_w1_false_offer": true
+}
