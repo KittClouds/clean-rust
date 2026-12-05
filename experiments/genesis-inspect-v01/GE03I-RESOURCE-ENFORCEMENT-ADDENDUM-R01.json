@@ -1,0 +1,27 @@
+{
+  "schema": "genesis.ge03i.resource-enforcement-addendum/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a001",
+  "append_only": true,
+  "supersedes_assessment_in": "GE03I-RESOURCE-ENFORCEMENT-RECEIPT-V01.json",
+  "status": "small_scale_commit_limit_control_exercised; full_resource_envelope_unqualified",
+  "control_receipt": "receipts/ge03i-a001/supervisor-smoke/GE03I-SUPERVISOR-MEMORY-CHUNK-CONTROL-R04.json",
+  "measurement": {
+    "configured_job_commit_limit_bytes": 134217728,
+    "configuration_readback_matches": true,
+    "chunk_bytes": 4194304,
+    "maximum_allocation_requested_bytes": 268435456,
+    "successfully_allocated_and_touched_bytes": 71303168,
+    "peak_job_memory_accounting_bytes": 134856704,
+    "accounting_excess_over_configured_limit_bytes": 638976,
+    "child_outcome": "OutOfMemoryException_after_bounded_chunks",
+    "resource_limit_reached": true
+  },
+  "interpretation": "The chunked positive control stopped allocation near the configured job limit; it did not complete the 256 MiB request. Peak job accounting exceeded the configured limit by 638,976 bytes. This is evidence that the small-scale limit path is exercised, with a measured accounting overshoot; it is not evidence of exact zero-overshoot accounting or of a 3.5 GiB run.",
+  "superseded_interpretation": "The earlier single-bulk-allocation peak above the cap was treated as proof that the cap failed. The bounded chunk control shows that peak accounting alone is insufficient to make that inference when the allocation request itself fails.",
+  "still_blocked": [
+    "G: remains below the 4 GiB first-build gate and 1 GiB reserve.",
+    "No Cargo build, CLI execution, tests, Clippy, or goldens have run.",
+    "The configured 3.5 GiB build job limit and complete 4 GiB experiment envelope have not been exercised at scale."
+  ],
+  "no_cleanup_or_other_attempt_storage_changes": true
+}

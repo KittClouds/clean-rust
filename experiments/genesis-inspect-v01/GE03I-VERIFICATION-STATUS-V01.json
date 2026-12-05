@@ -1,0 +1,73 @@
+{
+  "schema": "genesis.ge03i.verification-status/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a001",
+  "disposition": "partial_blocked",
+  "results": {
+    "inheritance_and_frozen_source": {
+      "status": "source_identity_check_available",
+      "detail": "Final 42-file parent-copy and 13-module frozen verification is recorded in the reference verification receipt; source checks do not substitute for compiled qualification."
+    },
+    "test_inventory_reconciliation": {
+      "status": "partial_historical_difference_unresolved",
+      "detail": "Static source inventory captured; actual Cargo harness listing and execution are blocked. Historical 98-versus-95 difference remains unexplained."
+    },
+    "dependency_closure": {
+      "status": "audited",
+      "detail": "Locked cargo-tree captures show the Inspector normal/build closure and no reachable SQLite, ONNX Runtime, WGPU, Naga or Ash dependency. Inherited Phoenix producer/structural crates remain reachable."
+    },
+    "rust_source_format": {
+      "status": "passed",
+      "method": "rustfmt --edition 2021 --check on Inspector Rust source and CLI control target"
+    },
+    "powerShell_supervisor_parse": {
+      "status": "passed",
+      "method": "PowerShell AST parser on both supervisor scripts"
+    },
+    "csharp_supervisor_compile": {
+      "status": "passed_after_one_compile_repair",
+      "limitation": "This is helper compilation only, not a Cargo build."
+    },
+    "supervisor_timeout_control": {
+      "status": "passed"
+    },
+    "supervisor_commit_limit_control": {
+      "status": "failed",
+      "detail": "Configured 128 MiB job cap read back correctly, but a 256 MiB allocation control reported a 325,513,216-byte peak before OutOfMemoryException. Hard containment is not established."
+    },
+    "inspector_compile_and_help": {
+      "status": "not_run_capacity_gate"
+    },
+    "workspace_tests_and_cli_controls": {
+      "status": "not_run_capacity_gate",
+      "inspector_controls_authored": 12
+    },
+    "scoped_clippy": {
+      "status": "not_run_capacity_gate"
+    },
+    "standalone_goldens": {
+      "status": "preflight_only_not_run",
+      "checks_expected": 14240,
+      "suites_expected": 2
+    },
+    "connected_cli_vertical_slice": {
+      "status": "not_run_no_binary"
+    },
+    "direct_api_parity": {
+      "status": "not_run_no_binary"
+    },
+    "Inspector_provider_parity": {
+      "status": "not_run_no_binary"
+    },
+    "read_only_integrity_controls": {
+      "status": "authored_not_run"
+    },
+    "Library_registration_and_readback": {
+      "status": "pending"
+    }
+  },
+  "non_inherited_claims": [
+    "GE-02 R02 graph-provider parity and topology decoder cross-check remain inherited engineering evidence only.",
+    "GE-03C R04 remains a synthetic structural correspondence demonstration only.",
+    "Neither parent qualification is an Inspector executable result."
+  ]
+}

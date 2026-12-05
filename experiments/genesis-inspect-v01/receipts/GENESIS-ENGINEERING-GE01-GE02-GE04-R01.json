@@ -1,0 +1,124 @@
+{
+  "schema": "genesis.engineering-closeout/1",
+  "run_id": "genesis-standalone-ge01-ge02-ge04-r01",
+  "recorded_utc": "2026-12-04T01:20:52Z",
+  "status": "succeeded",
+  "scope": "GE-01 deterministic coordinate foundry, GE-02 Phoenix graph foundry, and GE-04 living evidence prototype",
+  "tracks": {
+    "GE-01": {
+      "status": "implemented",
+      "crate": "genesis-coordinates",
+      "behavior": [
+        "Replays the frozen QPS tokenizer boundary scanner only over surviving documents.",
+        "Requires matching document, revision, full-source length, and BLAKE3 content binding before emitting UTF-8 byte spans.",
+        "Maps retrieval anchors to existing Phoenix structural sentence, paragraph, and chapter regions.",
+        "Keeps token-to-byte sidecar as transient differential work; no persistent token coordinate index is introduced."
+      ],
+      "unit_tests": 4,
+      "limits": [
+        "A retrieval anchor identifies a literal token occurrence; it does not establish score causality, semantic entailment, or source completeness.",
+        "No Phoenix production retrieval path was changed."
+      ]
+    },
+    "GE-02": {
+      "status": "implemented_and_compared",
+      "fixture_path": "C:\\phoenix-data\\phoenix-library-shell-integrated-20261203-r05\\graph-authority-v2\\generations\\0000000000000007-r1-rr2-g2-3b481353738b15c8-a1-n2-entity-v2.pgg2",
+      "fixture_sha256": "7a20f66d38de186dd37a9a2e210428189d71e2cbf207069d9495ec8b9a3d6b6b",
+      "generation_hash": "b36c5c8c4d393a9b3302961f9366a51f0916ef2646d977b77916d47af999dde5",
+      "node_mapping_sha256": "82290f09a2bcbfe868102f2876153266861c75f4166ca18ff899c1d2d16d32a0",
+      "review_authority_snapshot_blake3": "f5ea5fd17ee96822e203e7575021a1e12377e7430f534b8b76c084db29e09dce",
+      "fixture_bytes": 642880,
+      "node_count": 6689,
+      "structural_edge_count": 3790,
+      "representations": [
+        "canonical global edge-list scan",
+        "transient compact CSR",
+        "GENCSR01 v1 immutable mmap sidecar bound to parent graph, node map, review authority, and revisions"
+      ],
+      "sidecar": {
+        "retained": false,
+        "bytes": 183040,
+        "sha256": "c6cfaee957f4a29179b9d4c3f577d85ee83889ddbb0c1c3ae67daf0011fe23e3"
+      },
+      "parity_cases": [
+        {
+          "case": "full",
+          "status": "Exhausted",
+          "edges_examined": 3790,
+          "states_discovered": 3791,
+          "parity": "exact across all three representations"
+        },
+        {
+          "case": "max_edges_examined",
+          "status": "Incomplete(EdgeBudget)",
+          "edges_examined": 0,
+          "states_discovered": 1,
+          "parity": "exact across all three representations"
+        },
+        {
+          "case": "max_frontier",
+          "status": "Incomplete(FrontierBudget)",
+          "edges_examined": 5,
+          "states_discovered": 4,
+          "parity": "exact across all three representations"
+        }
+      ],
+      "release_benchmark": {
+        "method": "5 warmups; 75 alternating rounds; median full traversal",
+        "global_scan_us": 10887,
+        "transient_csr_us": 2036,
+        "mmap_sidecar_us": 2195,
+        "interpretation": "One fixture and one release run; directional measurement only, not production performance qualification."
+      },
+      "limits": [
+        "The adapter compares the structural-edge page only; semantic relationship traversal and production authority behavior are not qualified.",
+        "The generated sidecar was verified and removed after the run; only its metadata and digest are retained."
+      ]
+    },
+    "GE-04": {
+      "status": "implemented_and_differentially_checked",
+      "crate": "living-tms",
+      "behavior": [
+        "Rejects cycles before adding a justification; the initial model is DAG-only.",
+        "Stores Supports or Defeats polarity and separates direct input versions from cited claim versions.",
+        "Surfaces simultaneous live support and defeat as Contested.",
+        "Incremental retraction closure matches full recomputation for all 8 input masks.",
+        "For X = (A AND B) OR C, retracting B leaves X supported through C while a downstream artifact that directly consumed B is marked NeedsRefresh."
+      ],
+      "unit_tests": 5,
+      "limits": [
+        "This is a deterministic development model, not a truth oracle, authority service, persistent production schema, or Phoenix integration."
+      ]
+    }
+  },
+  "verification": {
+    "workspace_tests": {
+      "command": "cargo test --workspace --offline -- --quiet",
+      "passed": 93,
+      "failed": 0
+    },
+    "frozen_goldens": {
+      "source_modules_byte_identical": "13/13",
+      "profiles": [
+        { "profile": "W1-H / IDX-P1", "checked": 7120, "mismatches": 0 },
+        { "profile": "W1-E / IDX-P1", "checked": 7120, "mismatches": 0 }
+      ]
+    },
+    "clippy": {
+      "command": "cargo clippy -p genesis-coordinates -p genesis-phoenix-adapter -p living-tms --all-targets --no-deps --offline -- -D warnings",
+      "result": "passed"
+    },
+    "build_target": "D:\\phoenix-target-overgraph\\genesis-standalone-v01"
+  },
+  "retention": {
+    "class": "metadata_only",
+    "source_text_or_parsed_documents_retained": false,
+    "pgg2_payload_copied": false,
+    "generated_sidecar_retained": false,
+    "model_output_retained": false
+  },
+  "boundaries": [
+    "Development implementation only; no production retrieval switch, graph publication, authority promotion, or operational Phoenix change.",
+    "genesis-core frozen source remains byte-identical; existing W1-H and W1-E golden gates remain unchanged."
+  ]
+}
