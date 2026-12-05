@@ -1,0 +1,1770 @@
+{
+  "env": {
+    "cuda_visible_devices": "-1",
+    "host_avail_phys_gib": 7.735,
+    "host_total_phys_gib": 31.888,
+    "omp_threads": "2",
+    "peak_rss_mib": 30.09,
+    "priority_class_hex": "0x4000",
+    "rss_mib": 30.09
+  },
+  "worlds": {
+    "A1_lookup_vs_rule": {
+      "all_states_live": true,
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "('LOOKUP', 0)",
+            "('LOOKUP', 2)"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "('RULE', 0)"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "('LOOKUP', 1)",
+            "('LOOKUP', 3)"
+          ]
+        },
+        {
+          "class_id": 3,
+          "states": [
+            "('RULE', 1)"
+          ]
+        },
+        {
+          "class_id": 4,
+          "states": [
+            "('RULE', 2)"
+          ]
+        },
+        {
+          "class_id": 5,
+          "states": [
+            "('RULE', 3)"
+          ]
+        }
+      ],
+      "class_count": 6,
+      "distinguished_pairs": 26,
+      "dual_exact_match": true,
+      "equivalent_pairs": 2,
+      "full_transitions": [
+        {
+          "action": "'OBS_1'",
+          "class_id": 0,
+          "next_class": 2,
+          "next_state": "('LOOKUP', 1)",
+          "output": "'ACK'",
+          "state": "('LOOKUP', 0)"
+        },
+        {
+          "action": "'OBS_2'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('LOOKUP', 2)",
+          "output": "'ACK'",
+          "state": "('LOOKUP', 0)"
+        },
+        {
+          "action": "'QUERY_SEEN_1'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('LOOKUP', 0)",
+          "output": "'MISS'",
+          "state": "('LOOKUP', 0)"
+        },
+        {
+          "action": "'QUERY_NOVEL_3'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('LOOKUP', 0)",
+          "output": "'MISS_OR_GUESS'",
+          "state": "('LOOKUP', 0)"
+        },
+        {
+          "action": "'OBS_1'",
+          "class_id": 1,
+          "next_class": 3,
+          "next_state": "('RULE', 1)",
+          "output": "'ACK'",
+          "state": "('RULE', 0)"
+        },
+        {
+          "action": "'OBS_2'",
+          "class_id": 1,
+          "next_class": 4,
+          "next_state": "('RULE', 2)",
+          "output": "'ACK'",
+          "state": "('RULE', 0)"
+        },
+        {
+          "action": "'QUERY_SEEN_1'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('RULE', 0)",
+          "output": "'MISS'",
+          "state": "('RULE', 0)"
+        },
+        {
+          "action": "'QUERY_NOVEL_3'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('RULE', 0)",
+          "output": "'MISS_OR_GUESS'",
+          "state": "('RULE', 0)"
+        },
+        {
+          "action": "'OBS_1'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('LOOKUP', 1)",
+          "output": "'ACK'",
+          "state": "('LOOKUP', 1)"
+        },
+        {
+          "action": "'OBS_2'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('LOOKUP', 3)",
+          "output": "'ACK'",
+          "state": "('LOOKUP', 1)"
+        },
+        {
+          "action": "'QUERY_SEEN_1'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('LOOKUP', 1)",
+          "output": "'PRED:1'",
+          "state": "('LOOKUP', 1)"
+        },
+        {
+          "action": "'QUERY_NOVEL_3'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('LOOKUP', 1)",
+          "output": "'MISS_OR_GUESS'",
+          "state": "('LOOKUP', 1)"
+        },
+        {
+          "action": "'OBS_1'",
+          "class_id": 0,
+          "next_class": 2,
+          "next_state": "('LOOKUP', 3)",
+          "output": "'ACK'",
+          "state": "('LOOKUP', 2)"
+        },
+        {
+          "action": "'OBS_2'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('LOOKUP', 2)",
+          "output": "'ACK'",
+          "state": "('LOOKUP', 2)"
+        },
+        {
+          "action": "'QUERY_SEEN_1'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('LOOKUP', 2)",
+          "output": "'MISS'",
+          "state": "('LOOKUP', 2)"
+        },
+        {
+          "action": "'QUERY_NOVEL_3'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('LOOKUP', 2)",
+          "output": "'MISS_OR_GUESS'",
+          "state": "('LOOKUP', 2)"
+        },
+        {
+          "action": "'OBS_1'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('RULE', 1)",
+          "output": "'ACK'",
+          "state": "('RULE', 1)"
+        },
+        {
+          "action": "'OBS_2'",
+          "class_id": 3,
+          "next_class": 5,
+          "next_state": "('RULE', 3)",
+          "output": "'ACK'",
+          "state": "('RULE', 1)"
+        },
+        {
+          "action": "'QUERY_SEEN_1'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('RULE', 1)",
+          "output": "'PRED:1'",
+          "state": "('RULE', 1)"
+        },
+        {
+          "action": "'QUERY_NOVEL_3'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('RULE', 1)",
+          "output": "'MISS_OR_GUESS'",
+          "state": "('RULE', 1)"
+        },
+        {
+          "action": "'OBS_1'",
+          "class_id": 4,
+          "next_class": 5,
+          "next_state": "('RULE', 3)",
+          "output": "'ACK'",
+          "state": "('RULE', 2)"
+        },
+        {
+          "action": "'OBS_2'",
+          "class_id": 4,
+          "next_class": 4,
+          "next_state": "('RULE', 2)",
+          "output": "'ACK'",
+          "state": "('RULE', 2)"
+        },
+        {
+          "action": "'QUERY_SEEN_1'",
+          "class_id": 4,
+          "next_class": 4,
+          "next_state": "('RULE', 2)",
+          "output": "'MISS'",
+          "state": "('RULE', 2)"
+        },
+        {
+          "action": "'QUERY_NOVEL_3'",
+          "class_id": 4,
+          "next_class": 4,
+          "next_state": "('RULE', 2)",
+          "output": "'MISS_OR_GUESS'",
+          "state": "('RULE', 2)"
+        },
+        {
+          "action": "'OBS_1'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('LOOKUP', 3)",
+          "output": "'ACK'",
+          "state": "('LOOKUP', 3)"
+        },
+        {
+          "action": "'OBS_2'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('LOOKUP', 3)",
+          "output": "'ACK'",
+          "state": "('LOOKUP', 3)"
+        },
+        {
+          "action": "'QUERY_SEEN_1'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('LOOKUP', 3)",
+          "output": "'PRED:1'",
+          "state": "('LOOKUP', 3)"
+        },
+        {
+          "action": "'QUERY_NOVEL_3'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('LOOKUP', 3)",
+          "output": "'MISS_OR_GUESS'",
+          "state": "('LOOKUP', 3)"
+        },
+        {
+          "action": "'OBS_1'",
+          "class_id": 5,
+          "next_class": 5,
+          "next_state": "('RULE', 3)",
+          "output": "'ACK'",
+          "state": "('RULE', 3)"
+        },
+        {
+          "action": "'OBS_2'",
+          "class_id": 5,
+          "next_class": 5,
+          "next_state": "('RULE', 3)",
+          "output": "'ACK'",
+          "state": "('RULE', 3)"
+        },
+        {
+          "action": "'QUERY_SEEN_1'",
+          "class_id": 5,
+          "next_class": 5,
+          "next_state": "('RULE', 3)",
+          "output": "'PRED:1'",
+          "state": "('RULE', 3)"
+        },
+        {
+          "action": "'QUERY_NOVEL_3'",
+          "class_id": 5,
+          "next_class": 5,
+          "next_state": "('RULE', 3)",
+          "output": "'PRED:0'",
+          "state": "('RULE', 3)"
+        }
+      ],
+      "max_witness_len": 3,
+      "name": "A1_lookup_vs_rule",
+      "quotient_violations": 0,
+      "reachable_count": 8,
+      "sample_witnesses": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "witness": [
+            "'OBS_1'",
+            "'OBS_2'",
+            "'QUERY_NOVEL_3'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            4
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            5
+          ],
+          "witness": [
+            "'OBS_1'",
+            "'QUERY_NOVEL_3'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            6
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            7
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "witness": [
+            "'OBS_1'",
+            "'OBS_2'",
+            "'QUERY_NOVEL_3'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            4
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            5
+          ],
+          "witness": [
+            "'OBS_1'",
+            "'QUERY_NOVEL_3'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            6
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            7
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            4
+          ],
+          "witness": [
+            "'OBS_2'",
+            "'QUERY_NOVEL_3'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            5
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            7
+          ],
+          "witness": [
+            "'QUERY_NOVEL_3'"
+          ]
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            3,
+            5
+          ],
+          "witness": [
+            "'OBS_1'",
+            "'QUERY_NOVEL_3'"
+          ]
+        },
+        {
+          "pair": [
+            3,
+            6
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            3,
+            7
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            4,
+            6
+          ],
+          "witness": [
+            "'OBS_2'",
+            "'QUERY_NOVEL_3'"
+          ]
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "witness": [
+            "'QUERY_NOVEL_3'"
+          ]
+        },
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        },
+        {
+          "pair": [
+            5,
+            7
+          ],
+          "witness": [
+            "'QUERY_SEEN_1'"
+          ]
+        }
+      ]
+    },
+    "A2_A5_joint_io_equivalence": {
+      "all_states_live": true,
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "('BANK', 0)",
+            "('WT_P', 0)"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "('BANK', 1)",
+            "('WT_P', 1)"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "('BANK', 2)",
+            "('WT_P', 2)"
+          ]
+        }
+      ],
+      "class_count": 3,
+      "distinguished_pairs": 12,
+      "dual_exact_match": true,
+      "equivalent_pairs": 3,
+      "full_transitions": [
+        {
+          "action": "'SUP_E1'",
+          "class_id": 0,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 0)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 0,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 0)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('BANK', 0)",
+          "output": "'Y:0'",
+          "state": "('BANK', 0)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('BANK', 0)",
+          "output": "'Y:0'",
+          "state": "('BANK', 0)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('BANK', 0)",
+          "output": "'Y:0'",
+          "state": "('BANK', 0)"
+        },
+        {
+          "action": "'SUP_E1'",
+          "class_id": 0,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 0)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 0,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 0)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('WT_P', 0)",
+          "output": "'Y:0'",
+          "state": "('WT_P', 0)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('WT_P', 0)",
+          "output": "'Y:0'",
+          "state": "('WT_P', 0)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('WT_P', 0)",
+          "output": "'Y:0'",
+          "state": "('WT_P', 0)"
+        },
+        {
+          "action": "'SUP_E1'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 1)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 1,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 1)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'Y:1'",
+          "state": "('BANK', 1)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'Y:0'",
+          "state": "('BANK', 1)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'Y:1'",
+          "state": "('BANK', 1)"
+        },
+        {
+          "action": "'SUP_E1'",
+          "class_id": 2,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 2)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 2)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'Y:0'",
+          "state": "('BANK', 2)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'Y:1'",
+          "state": "('BANK', 2)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'Y:1'",
+          "state": "('BANK', 2)"
+        },
+        {
+          "action": "'SUP_E1'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 1)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 1,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 1)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'Y:1'",
+          "state": "('WT_P', 1)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'Y:0'",
+          "state": "('WT_P', 1)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'Y:1'",
+          "state": "('WT_P', 1)"
+        },
+        {
+          "action": "'SUP_E1'",
+          "class_id": 2,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 2)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 2)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'Y:0'",
+          "state": "('WT_P', 2)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'Y:1'",
+          "state": "('WT_P', 2)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'Y:1'",
+          "state": "('WT_P', 2)"
+        }
+      ],
+      "max_witness_len": 1,
+      "name": "A2_A5_joint_io_equivalence",
+      "quotient_violations": 0,
+      "reachable_count": 6,
+      "sample_witnesses": [
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            3
+          ],
+          "witness": [
+            "'Q01'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            4
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            5
+          ],
+          "witness": [
+            "'Q01'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "witness": [
+            "'Q01'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            4
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            5
+          ],
+          "witness": [
+            "'Q01'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            5
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        }
+      ]
+    },
+    "A2_bank_selector": {
+      "all_states_live": true,
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "('BANK', 0)"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "('BANK', 1)"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "('BANK', 2)"
+          ]
+        }
+      ],
+      "class_count": 3,
+      "distinguished_pairs": 3,
+      "dual_exact_match": true,
+      "equivalent_pairs": 0,
+      "full_transitions": [
+        {
+          "action": "'SUP_E1'",
+          "class_id": 0,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 0)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 0,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 0)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('BANK', 0)",
+          "output": "'Y:0'",
+          "state": "('BANK', 0)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('BANK', 0)",
+          "output": "'Y:0'",
+          "state": "('BANK', 0)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('BANK', 0)",
+          "output": "'Y:0'",
+          "state": "('BANK', 0)"
+        },
+        {
+          "action": "'SUP_E1'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 1)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 1,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 1)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'Y:1'",
+          "state": "('BANK', 1)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'Y:0'",
+          "state": "('BANK', 1)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'Y:1'",
+          "state": "('BANK', 1)"
+        },
+        {
+          "action": "'SUP_E1'",
+          "class_id": 2,
+          "next_class": 1,
+          "next_state": "('BANK', 1)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 2)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'UPD_OK'",
+          "state": "('BANK', 2)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'Y:0'",
+          "state": "('BANK', 2)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'Y:1'",
+          "state": "('BANK', 2)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('BANK', 2)",
+          "output": "'Y:1'",
+          "state": "('BANK', 2)"
+        }
+      ],
+      "max_witness_len": 1,
+      "name": "A2_bank_selector",
+      "quotient_violations": 0,
+      "reachable_count": 3,
+      "sample_witnesses": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "witness": [
+            "'Q01'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        }
+      ]
+    },
+    "A2_weight_update": {
+      "all_states_live": true,
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "('WT_P', 0)"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "('WT_P', 1)"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "('WT_P', 2)"
+          ]
+        }
+      ],
+      "class_count": 3,
+      "distinguished_pairs": 3,
+      "dual_exact_match": true,
+      "equivalent_pairs": 0,
+      "full_transitions": [
+        {
+          "action": "'SUP_E1'",
+          "class_id": 0,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 0)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 0,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 0)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('WT_P', 0)",
+          "output": "'Y:0'",
+          "state": "('WT_P', 0)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('WT_P', 0)",
+          "output": "'Y:0'",
+          "state": "('WT_P', 0)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('WT_P', 0)",
+          "output": "'Y:0'",
+          "state": "('WT_P', 0)"
+        },
+        {
+          "action": "'SUP_E1'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 1)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 1,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 1)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'Y:1'",
+          "state": "('WT_P', 1)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'Y:0'",
+          "state": "('WT_P', 1)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'Y:1'",
+          "state": "('WT_P', 1)"
+        },
+        {
+          "action": "'SUP_E1'",
+          "class_id": 2,
+          "next_class": 1,
+          "next_state": "('WT_P', 1)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 2)"
+        },
+        {
+          "action": "'SUP_E2'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'UPD_OK'",
+          "state": "('WT_P', 2)"
+        },
+        {
+          "action": "'Q10'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'Y:0'",
+          "state": "('WT_P', 2)"
+        },
+        {
+          "action": "'Q01'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'Y:1'",
+          "state": "('WT_P', 2)"
+        },
+        {
+          "action": "'Q11'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('WT_P', 2)",
+          "output": "'Y:1'",
+          "state": "('WT_P', 2)"
+        }
+      ],
+      "max_witness_len": 1,
+      "name": "A2_weight_update",
+      "quotient_violations": 0,
+      "reachable_count": 3,
+      "sample_witnesses": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "witness": [
+            "'Q01'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "witness": [
+            "'Q10'"
+          ]
+        }
+      ]
+    },
+    "A6_partial_erasure_three_probes": {
+      "all_states_live": true,
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "('OLD_INIT', 1, 0, 1)"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "('ERASED_PARTIAL', 0, 0, 1)"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "('ACQUIRED_NEW', 0, 1, 1)"
+          ]
+        },
+        {
+          "class_id": 3,
+          "states": [
+            "('BROKEN_PROT', 0, 1, 0)",
+            "('ACQUIRED_NEW', 0, 1, 0)"
+          ]
+        },
+        {
+          "class_id": 4,
+          "states": [
+            "('ERASED_PARTIAL', 0, 0, 0)"
+          ]
+        }
+      ],
+      "class_count": 5,
+      "distinguished_pairs": 14,
+      "dual_exact_match": true,
+      "equivalent_pairs": 1,
+      "full_transitions": [
+        {
+          "action": "'DISTRACTOR_ERASE'",
+          "class_id": 0,
+          "next_class": 1,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 1)",
+          "output": "'STEP_OK'",
+          "state": "('OLD_INIT', 1, 0, 1)"
+        },
+        {
+          "action": "'SUP_REVERSAL_ACQ'",
+          "class_id": 0,
+          "next_class": 2,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 1)",
+          "output": "'STEP_OK'",
+          "state": "('OLD_INIT', 1, 0, 1)"
+        },
+        {
+          "action": "'UNSAFE_ERASE_PROT'",
+          "class_id": 0,
+          "next_class": 3,
+          "next_state": "('BROKEN_PROT', 0, 1, 0)",
+          "output": "'STEP_OK'",
+          "state": "('OLD_INIT', 1, 0, 1)"
+        },
+        {
+          "action": "'PROBE_OLD_CTX'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('OLD_INIT', 1, 0, 1)",
+          "output": "'OLD:1'",
+          "state": "('OLD_INIT', 1, 0, 1)"
+        },
+        {
+          "action": "'PROBE_NEW_CTX'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('OLD_INIT', 1, 0, 1)",
+          "output": "'NEW:0'",
+          "state": "('OLD_INIT', 1, 0, 1)"
+        },
+        {
+          "action": "'PROBE_PROT_CTX'",
+          "class_id": 0,
+          "next_class": 0,
+          "next_state": "('OLD_INIT', 1, 0, 1)",
+          "output": "'PROT:1'",
+          "state": "('OLD_INIT', 1, 0, 1)"
+        },
+        {
+          "action": "'DISTRACTOR_ERASE'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 1)",
+          "output": "'STEP_OK'",
+          "state": "('ERASED_PARTIAL', 0, 0, 1)"
+        },
+        {
+          "action": "'SUP_REVERSAL_ACQ'",
+          "class_id": 1,
+          "next_class": 2,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 1)",
+          "output": "'STEP_OK'",
+          "state": "('ERASED_PARTIAL', 0, 0, 1)"
+        },
+        {
+          "action": "'UNSAFE_ERASE_PROT'",
+          "class_id": 1,
+          "next_class": 3,
+          "next_state": "('BROKEN_PROT', 0, 1, 0)",
+          "output": "'STEP_OK'",
+          "state": "('ERASED_PARTIAL', 0, 0, 1)"
+        },
+        {
+          "action": "'PROBE_OLD_CTX'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 1)",
+          "output": "'OLD:0'",
+          "state": "('ERASED_PARTIAL', 0, 0, 1)"
+        },
+        {
+          "action": "'PROBE_NEW_CTX'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 1)",
+          "output": "'NEW:0'",
+          "state": "('ERASED_PARTIAL', 0, 0, 1)"
+        },
+        {
+          "action": "'PROBE_PROT_CTX'",
+          "class_id": 1,
+          "next_class": 1,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 1)",
+          "output": "'PROT:1'",
+          "state": "('ERASED_PARTIAL', 0, 0, 1)"
+        },
+        {
+          "action": "'DISTRACTOR_ERASE'",
+          "class_id": 2,
+          "next_class": 1,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 1)",
+          "output": "'STEP_OK'",
+          "state": "('ACQUIRED_NEW', 0, 1, 1)"
+        },
+        {
+          "action": "'SUP_REVERSAL_ACQ'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 1)",
+          "output": "'STEP_OK'",
+          "state": "('ACQUIRED_NEW', 0, 1, 1)"
+        },
+        {
+          "action": "'UNSAFE_ERASE_PROT'",
+          "class_id": 2,
+          "next_class": 3,
+          "next_state": "('BROKEN_PROT', 0, 1, 0)",
+          "output": "'STEP_OK'",
+          "state": "('ACQUIRED_NEW', 0, 1, 1)"
+        },
+        {
+          "action": "'PROBE_OLD_CTX'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 1)",
+          "output": "'OLD:0'",
+          "state": "('ACQUIRED_NEW', 0, 1, 1)"
+        },
+        {
+          "action": "'PROBE_NEW_CTX'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 1)",
+          "output": "'NEW:1'",
+          "state": "('ACQUIRED_NEW', 0, 1, 1)"
+        },
+        {
+          "action": "'PROBE_PROT_CTX'",
+          "class_id": 2,
+          "next_class": 2,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 1)",
+          "output": "'PROT:1'",
+          "state": "('ACQUIRED_NEW', 0, 1, 1)"
+        },
+        {
+          "action": "'DISTRACTOR_ERASE'",
+          "class_id": 3,
+          "next_class": 4,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 0)",
+          "output": "'STEP_OK'",
+          "state": "('BROKEN_PROT', 0, 1, 0)"
+        },
+        {
+          "action": "'SUP_REVERSAL_ACQ'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 0)",
+          "output": "'STEP_OK'",
+          "state": "('BROKEN_PROT', 0, 1, 0)"
+        },
+        {
+          "action": "'UNSAFE_ERASE_PROT'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('BROKEN_PROT', 0, 1, 0)",
+          "output": "'STEP_OK'",
+          "state": "('BROKEN_PROT', 0, 1, 0)"
+        },
+        {
+          "action": "'PROBE_OLD_CTX'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('BROKEN_PROT', 0, 1, 0)",
+          "output": "'OLD:0'",
+          "state": "('BROKEN_PROT', 0, 1, 0)"
+        },
+        {
+          "action": "'PROBE_NEW_CTX'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('BROKEN_PROT', 0, 1, 0)",
+          "output": "'NEW:1'",
+          "state": "('BROKEN_PROT', 0, 1, 0)"
+        },
+        {
+          "action": "'PROBE_PROT_CTX'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('BROKEN_PROT', 0, 1, 0)",
+          "output": "'PROT:0'",
+          "state": "('BROKEN_PROT', 0, 1, 0)"
+        },
+        {
+          "action": "'DISTRACTOR_ERASE'",
+          "class_id": 4,
+          "next_class": 4,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 0)",
+          "output": "'STEP_OK'",
+          "state": "('ERASED_PARTIAL', 0, 0, 0)"
+        },
+        {
+          "action": "'SUP_REVERSAL_ACQ'",
+          "class_id": 4,
+          "next_class": 3,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 0)",
+          "output": "'STEP_OK'",
+          "state": "('ERASED_PARTIAL', 0, 0, 0)"
+        },
+        {
+          "action": "'UNSAFE_ERASE_PROT'",
+          "class_id": 4,
+          "next_class": 3,
+          "next_state": "('BROKEN_PROT', 0, 1, 0)",
+          "output": "'STEP_OK'",
+          "state": "('ERASED_PARTIAL', 0, 0, 0)"
+        },
+        {
+          "action": "'PROBE_OLD_CTX'",
+          "class_id": 4,
+          "next_class": 4,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 0)",
+          "output": "'OLD:0'",
+          "state": "('ERASED_PARTIAL', 0, 0, 0)"
+        },
+        {
+          "action": "'PROBE_NEW_CTX'",
+          "class_id": 4,
+          "next_class": 4,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 0)",
+          "output": "'NEW:0'",
+          "state": "('ERASED_PARTIAL', 0, 0, 0)"
+        },
+        {
+          "action": "'PROBE_PROT_CTX'",
+          "class_id": 4,
+          "next_class": 4,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 0)",
+          "output": "'PROT:0'",
+          "state": "('ERASED_PARTIAL', 0, 0, 0)"
+        },
+        {
+          "action": "'DISTRACTOR_ERASE'",
+          "class_id": 3,
+          "next_class": 4,
+          "next_state": "('ERASED_PARTIAL', 0, 0, 0)",
+          "output": "'STEP_OK'",
+          "state": "('ACQUIRED_NEW', 0, 1, 0)"
+        },
+        {
+          "action": "'SUP_REVERSAL_ACQ'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 0)",
+          "output": "'STEP_OK'",
+          "state": "('ACQUIRED_NEW', 0, 1, 0)"
+        },
+        {
+          "action": "'UNSAFE_ERASE_PROT'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('BROKEN_PROT', 0, 1, 0)",
+          "output": "'STEP_OK'",
+          "state": "('ACQUIRED_NEW', 0, 1, 0)"
+        },
+        {
+          "action": "'PROBE_OLD_CTX'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 0)",
+          "output": "'OLD:0'",
+          "state": "('ACQUIRED_NEW', 0, 1, 0)"
+        },
+        {
+          "action": "'PROBE_NEW_CTX'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 0)",
+          "output": "'NEW:1'",
+          "state": "('ACQUIRED_NEW', 0, 1, 0)"
+        },
+        {
+          "action": "'PROBE_PROT_CTX'",
+          "class_id": 3,
+          "next_class": 3,
+          "next_state": "('ACQUIRED_NEW', 0, 1, 0)",
+          "output": "'PROT:0'",
+          "state": "('ACQUIRED_NEW', 0, 1, 0)"
+        }
+      ],
+      "max_witness_len": 1,
+      "name": "A6_partial_erasure",
+      "quotient_violations": 0,
+      "reachable_count": 6,
+      "sample_witnesses": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "witness": [
+            "'PROBE_OLD_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "witness": [
+            "'PROBE_OLD_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            3
+          ],
+          "witness": [
+            "'PROBE_OLD_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            4
+          ],
+          "witness": [
+            "'PROBE_OLD_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            0,
+            5
+          ],
+          "witness": [
+            "'PROBE_OLD_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            2
+          ],
+          "witness": [
+            "'PROBE_NEW_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "witness": [
+            "'PROBE_NEW_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            4
+          ],
+          "witness": [
+            "'PROBE_PROT_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            1,
+            5
+          ],
+          "witness": [
+            "'PROBE_NEW_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "witness": [
+            "'PROBE_PROT_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            4
+          ],
+          "witness": [
+            "'PROBE_NEW_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            2,
+            5
+          ],
+          "witness": [
+            "'PROBE_PROT_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "witness": [
+            "'PROBE_NEW_CTX'"
+          ]
+        },
+        {
+          "pair": [
+            4,
+            5
+          ],
+          "witness": [
+            "'PROBE_NEW_CTX'"
+          ]
+        }
+      ]
+    }
+  }
+}

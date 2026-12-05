@@ -1,0 +1,74 @@
+{
+  "acceptance_thresholds": {
+    "Gate_A": "Zero partition/transition disagreement on exact finite worlds",
+    "Gate_B": "Primary E2 BA >= 0.80 AND >= +0.05 vs frozen-p reference AND positive df=4 family 95% CI",
+    "Gate_C": "Reset/disable drop >= 0.05 AND restore within 0.02 AND sham degradation <= 0.02",
+    "Gate_D": "BA gain >= 0.05 vs strongest matched ordinary comparator with positive family 95% CI (exact solver tie noted honestly)",
+    "Gate_E": "Protected/retained/coverage loss <= 0.02 one-sided upper AND clean E2 protected/coverage >= 0.95",
+    "Gate_F": "Zero known-stale/dup/unauthorized/resurrection/protected/noop/cap violations",
+    "Gate_G": "Stationary extra error <= 0.02 and zero no-op state mutation"
+  },
+  "campaign": "sbp-11-anatomy-of-plasticity-v01",
+  "dev_episodes_per_seed": 8,
+  "dev_seeds": [
+    1101,
+    1202,
+    1303
+  ],
+  "eval_episodes_per_family": 24,
+  "eval_families": [
+    {
+      "family": "F1",
+      "seed": 17101
+    },
+    {
+      "family": "F2",
+      "seed": 18202
+    },
+    {
+      "family": "F3",
+      "seed": 19303
+    },
+    {
+      "family": "F4",
+      "seed": 20404
+    },
+    {
+      "family": "F5",
+      "seed": 21505
+    }
+  ],
+  "evaluation_exposure_status": "UNEXPOSED_PRE_EVAL",
+  "frozen_utc": "2026-12-02T12:35:56Z",
+  "numerical_supplement_note": "note_e5db9a58b00b4a2f@1",
+  "numerical_supplement_sha256": "90d2b8ef2eeba6440a672be4e3efdac29a1de4fdec39fb8d1ab8bd581befb7eb",
+  "pre_eval_source_hashes": {
+    "calibrate_and_freeze.py": "5d890ef0f69aeebcb16fd8ded9d6827d99778d1cfcc6230af4125e3a82c92071",
+    "sbp11_common.py": "f17702fa8298b1c1dd17149f6c5fae33d25bd541a15722cd7d96336a5f6fa6a3",
+    "stage0_sbp11.py": "7478c2e849467c56ff3507cc449997ea54e3252073b85c1b278fb02a1c6f695b"
+  },
+  "resource_caps": {
+    "peak_bytes": 32768,
+    "persist_bytes": 16384,
+    "secondary_tight_peak": 8192,
+    "secondary_tight_persist": 4096
+  },
+  "selected_dev_configs": {
+    "binary_parity": {
+      "normalized_lms": "eta=1.0",
+      "ordinary_sgd": "eta=0.1",
+      "rls_ridge": "alpha=0.01",
+      "signed_fast_weights": "lambda=0.5,eta=0.25"
+    },
+    "linear_regression": {
+      "normalized_lms": "eta=1.00",
+      "ordinary_sgd": "eta=0.100",
+      "rls_ridge": "alpha=0.01",
+      "signed_fast_weights": "lam=1.00,eta=0.25"
+    },
+    "stage_d_correlation": {
+      "best_corr_dev": "lam=0.00,beta=0.25",
+      "primary_factorial_beta": "1.00 (locked by Supplement Section 3.6)"
+    }
+  }
+}
