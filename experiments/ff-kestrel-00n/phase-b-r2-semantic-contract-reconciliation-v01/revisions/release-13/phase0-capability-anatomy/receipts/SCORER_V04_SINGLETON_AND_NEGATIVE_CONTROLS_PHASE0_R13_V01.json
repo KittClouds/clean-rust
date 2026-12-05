@@ -1,0 +1,213 @@
+{
+ "all_controls_as_expected": true,
+ "definitions": {
+  "conditional_singleton": "correct / gold singletons whose span is matched and resolved in both gold and prediction",
+  "overall_singleton_recovery": "correct / ALL gold singletons (unmatched counted as misses)"
+ },
+ "development_only": true,
+ "negative_controls": {
+  "identity_only_rename_must_not_change": {
+   "applicable_documents": 640,
+   "expected": "identical to oracle",
+   "identical_to_oracle": true,
+   "metrics": {
+    "boundary_precision": 1.0,
+    "boundary_recall": 1.0,
+    "complete_document_exact": 640,
+    "complete_record_f1": 1.0,
+    "coref_pairwise_precision": 1.0,
+    "coref_pairwise_recall": 1.0,
+    "false_merge_count": 0,
+    "singleton_correct": 1420,
+    "singleton_gold": 1420
+   }
+  },
+  "incorrect_merge_expected_false_merges_up_partition_down": {
+   "applicable_documents": 640,
+   "direction_as_expected": true,
+   "expected_direction": {
+    "complete_document_exact": "down",
+    "coref_pairwise_precision": "down",
+    "false_merge_count": "up"
+   },
+   "metrics": {
+    "boundary_precision": 1.0,
+    "boundary_recall": 1.0,
+    "complete_document_exact": 0,
+    "complete_record_f1": 0.06666666666666667,
+    "coref_pairwise_precision": 0.4607329842931937,
+    "coref_pairwise_recall": 1.0,
+    "false_merge_count": 2060,
+    "singleton_correct": 660,
+    "singleton_gold": 1420
+   }
+  },
+  "incorrect_split_expected_coref_recall_down_no_false_merges": {
+   "applicable_documents": 480,
+   "direction_as_expected": true,
+   "expected_direction": {
+    "complete_document_exact": "down",
+    "coref_pairwise_recall": "down",
+    "false_merge_count": "unchanged 0"
+   },
+   "metrics": {
+    "boundary_precision": 1.0,
+    "boundary_recall": 1.0,
+    "complete_document_exact": 0,
+    "complete_record_f1": 0.1346153846153846,
+    "coref_pairwise_precision": 1.0,
+    "coref_pairwise_recall": 0.5454545454545454,
+    "false_merge_count": 0,
+    "singleton_correct": 1000,
+    "singleton_gold": 1000
+   }
+  },
+  "oracle_gold_as_prediction": {
+   "applicable_documents": 640,
+   "metrics": {
+    "boundary_precision": 1.0,
+    "boundary_recall": 1.0,
+    "complete_document_exact": 640,
+    "complete_record_f1": 1.0,
+    "coref_pairwise_precision": 1.0,
+    "coref_pairwise_recall": 1.0,
+    "false_merge_count": 0,
+    "singleton_correct": 1420,
+    "singleton_gold": 1420
+   }
+  },
+  "unmatched_extra_mention_expected_boundary_precision_down": {
+   "applicable_documents": 640,
+   "direction_as_expected": true,
+   "expected_direction": {
+    "boundary_precision": "down",
+    "boundary_recall": "unchanged",
+    "complete_document_exact": "down"
+   },
+   "metrics": {
+    "boundary_precision": 0.8497652582159625,
+    "boundary_recall": 1.0,
+    "complete_document_exact": 0,
+    "complete_record_f1": 1.0,
+    "coref_pairwise_precision": 1.0,
+    "coref_pairwise_recall": 1.0,
+    "false_merge_count": 0,
+    "singleton_correct": 1420,
+    "singleton_gold": 1420
+   }
+  }
+ },
+ "protected_access": false,
+ "qual_access": false,
+ "schema": "ff-kestrel-00n.r13-phase0-scorer-v04-singleton-and-controls.v1",
+ "scorer": {
+  "path": "phase0-capability-anatomy/score_r13_v04_phase0.py",
+  "sha256": "5bab47d85f4d99e85b962ba15181c8b9bddc4331e6e4a17fd78a987d50cd45b9"
+ },
+ "singleton_by_lock": {
+  "K0_LEX/101": {
+   "conditional_correct": 0,
+   "conditional_denominator": 0,
+   "conditional_singleton_correctness": null,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 0,
+   "overall_singleton_recovery": 0.0
+  },
+  "K0_LEX/202": {
+   "conditional_correct": 41,
+   "conditional_denominator": 72,
+   "conditional_singleton_correctness": 0.5694444444444444,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 41,
+   "overall_singleton_recovery": 0.028873239436619718
+  },
+  "K0_LEX/303": {
+   "conditional_correct": 41,
+   "conditional_denominator": 60,
+   "conditional_singleton_correctness": 0.6833333333333333,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 41,
+   "overall_singleton_recovery": 0.028873239436619718
+  },
+  "K0_PRIOR/101": {
+   "conditional_correct": 0,
+   "conditional_denominator": 0,
+   "conditional_singleton_correctness": null,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 0,
+   "overall_singleton_recovery": 0.0
+  },
+  "K1_RANDOM/101": {
+   "conditional_correct": 30,
+   "conditional_denominator": 30,
+   "conditional_singleton_correctness": 1.0,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 30,
+   "overall_singleton_recovery": 0.02112676056338028
+  },
+  "K1_RANDOM/202": {
+   "conditional_correct": 1,
+   "conditional_denominator": 1,
+   "conditional_singleton_correctness": 1.0,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 1,
+   "overall_singleton_recovery": 0.0007042253521126761
+  },
+  "K1_RANDOM/303": {
+   "conditional_correct": 25,
+   "conditional_denominator": 25,
+   "conditional_singleton_correctness": 1.0,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 25,
+   "overall_singleton_recovery": 0.017605633802816902
+  },
+  "K2_PRETRAINED/101": {
+   "conditional_correct": 697,
+   "conditional_denominator": 736,
+   "conditional_singleton_correctness": 0.9470108695652174,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 697,
+   "overall_singleton_recovery": 0.4908450704225352
+  },
+  "K2_PRETRAINED/202": {
+   "conditional_correct": 732,
+   "conditional_denominator": 766,
+   "conditional_singleton_correctness": 0.9556135770234987,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 732,
+   "overall_singleton_recovery": 0.5154929577464789
+  },
+  "K2_PRETRAINED/303": {
+   "conditional_correct": 681,
+   "conditional_denominator": 762,
+   "conditional_singleton_correctness": 0.8937007874015748,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 681,
+   "overall_singleton_recovery": 0.4795774647887324
+  },
+  "K3_LAYER_MIX/101": {
+   "conditional_correct": 636,
+   "conditional_denominator": 755,
+   "conditional_singleton_correctness": 0.8423841059602649,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 636,
+   "overall_singleton_recovery": 0.447887323943662
+  },
+  "K3_LAYER_MIX/202": {
+   "conditional_correct": 691,
+   "conditional_denominator": 843,
+   "conditional_singleton_correctness": 0.8196915776986952,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 691,
+   "overall_singleton_recovery": 0.4866197183098592
+  },
+  "K3_LAYER_MIX/303": {
+   "conditional_correct": 683,
+   "conditional_denominator": 798,
+   "conditional_singleton_correctness": 0.8558897243107769,
+   "overall_denominator_all_gold_singletons": 1420,
+   "overall_recovered": 683,
+   "overall_singleton_recovery": 0.48098591549295777
+  }
+ }
+}
