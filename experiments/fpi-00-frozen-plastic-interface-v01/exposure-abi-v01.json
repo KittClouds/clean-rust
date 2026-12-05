@@ -1,0 +1,45 @@
+{
+  "contract_id": "FPI00_EXPOSURE_ABI_V01",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "step_lifecycle": [
+    "1. exposure: construct public event x_t and extract/lookup frozen feature h_t",
+    "2. observe: arm executes U_obs(S_{t-1}, input_t) -> S_t^{pre}",
+    "3. predict: arm executes R_phi(S_t^{pre}, input_t) -> p_t in canonical [safe, risky, idle] order",
+    "4. log: validate simplex & finiteness, record pre-prediction/post-prediction state hashes and p_t",
+    "5. reveal_due_feedback: release feedback entries whose due_step == step",
+    "6. update: arm executes U_fb(S_t^{pre}, F_t) -> S_t^{post} and logs post_update_state_hash",
+    "7. advance: step <- step + 1"
+  ],
+  "observation_tiers": {
+    "E0_FROZEN_FEATURE_ONLY": {
+      "permitted_inputs_to_observe_predict": ["event_id", "step", "feature_vector", "feature_sha256", "canonical_candidate_order"],
+      "forbidden_inputs": ["key_id", "context_id", "entity_id", "relation_id", "observed_answer_index", "template_id", "raw_text_strings", "world_state", "regime_identity", "exact_target"],
+      "role": "Primary neural mechanism comparison (A0, A0b, ONLINE_READOUT, EPISODIC, HYBRID, A1, A2, A3, A4)."
+    },
+    "E1_FEATURE_PLUS_TYPED_ADDRESSING": {
+      "permitted_inputs_to_observe_predict": ["event_id", "step", "feature_vector", "feature_sha256", "key_id", "context_id", "entity_id", "relation_id", "canonical_candidate_order"],
+      "forbidden_inputs": ["observed_answer_index", "world_state", "regime_identity", "exact_target"],
+      "role": "Diagnostic binding control separating addressing/binding bottlenecks from adaptive memory/plasticity limits."
+    },
+    "E2_RAW_TYPED_PUBLIC_EVENT": {
+      "permitted_inputs_to_observe_predict": ["event_id", "step", "key_id", "context_id", "entity_id", "relation_id", "observation", "observed_answer_index", "query", "candidates", "template_id"],
+      "forbidden_inputs": ["world_state", "regime_identity", "exact_target", "feedback_due_step"],
+      "role": "Deterministic operational floor (LAST_OBSERVATION, COUNTER, LATEST_AUTHORITATIVE_FEEDBACK)."
+    }
+  },
+  "delayed_feedback_budget_firewall": {
+    "audit_fix": "Overrides FAS-00 interface.rs FeedbackRecord, which re-supplied exposure and feature: Vec<f32> at due_step.",
+    "rule": "At step t + 8, reveal_due_feedback delivers ONLY {source_event_id, source_step, due_step, target_index} (plus typed key_id under E1/E2). It NEVER re-supplies h_{t-8} or old public text for free.",
+    "consequence": "Any E0 arm that associates delayed target_index with past feature h_{t-8} must retain its own bounded (event_id, h) or state trace inside its declared B_C / B_M budget, charged byte-for-byte in resource-contract-v01.json."
+  },
+  "update_channel_separation": {
+    "U_obs": "Observation-driven recurrence / dual-store attention / fast-weight forward dynamics executed prior to prediction.",
+    "U_fb": "Supervision-driven updates executed strictly after prediction and logging.",
+    "prohibition": "Plastic CTM (A3) must never receive hidden supervised gradient steps under U_fb and attribute the resulting performance to forward synaptic plasticity; hybrid U_obs + U_fb variants require a separate registered arm identity."
+  },
+  "privileged_scorer_ceilings": {
+    "SNAPSHOT_ORACLE_REGIME_ID": "Receives hidden regime_identity prior to prediction; logged as privileged ceiling only.",
+    "ORACLE_CURRENT_STATE": "Receives exact_target; scorer-side ceiling only."
+  }
+}

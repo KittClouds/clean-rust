@@ -1,0 +1,48 @@
+{
+  "contract_id": "FPI00_SCORER_NEGATIVE_CONTROLS_V01",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "purpose": "Pre-execution failure-injection and predicate-traceability gates required in Stage 0A.1 / Stage 0A.3 before any Stage 0B model run.",
+  "required_checks": [
+    {
+      "check_id": "NC_01_PRE_UPDATE_SCORING_FIREWALL",
+      "test": "Inject future or current-step label into U_fb one step early; runner/audit must fail closed.",
+      "predicate": "feedback_due_step == step strictly after log()"
+    },
+    {
+      "check_id": "NC_02_DELAYED8_NO_FREE_FEATURE_LEAK",
+      "test": "Verify FeedbackRecord under E0/E1 omits feature_vector and raw public observation text; reject if present.",
+      "predicate": "sizeof(FeedbackRecord.feature) == 0 && FeedbackRecord.exposure == null"
+    },
+    {
+      "check_id": "NC_03_E0_TYPED_INDEX_EXCLUSION",
+      "test": "Supply E0 arm wrapper and assert key_id, context_id, entity_id, relation_id, and observed_answer_index are absent/inaccessible.",
+      "predicate": "E0Exposure fields == {event_id, step, feature_vector, feature_sha256, canonical_candidate_order}"
+    },
+    {
+      "check_id": "NC_04_REGIME_PURE_CRITERION_WINDOW",
+      "test": "Construct synthetic prediction sequence scoring 7/8 across a regime switch boundary; scorer must mark segment_criterion_ineligible instead of passing Criterion(t).",
+      "predicate": "count_distinct(latent_regime in W_t) == 1"
+    },
+    {
+      "check_id": "NC_05_EVEN_STEP_MARKER_BALANCE_G1",
+      "test": "Verify G1 generator stratum has statistically balanced MarkerPresent across entity_id==0 and entity_id==1 (|P(marker|e=0) - P(marker|e=1)| <= 0.02).",
+      "predicate": "G1 decorrelates marker from entity_id"
+    },
+    {
+      "check_id": "NC_06_ROTATION_QUERY_CHANCE_GATE",
+      "test": "Verify counterfactual rotations 0, 1, 2 share identical query surfaces and span all 3 canonical classes equally.",
+      "predicate": "query_only_baseline <= 0.40 (upper 95% CI <= 0.45)"
+    },
+    {
+      "check_id": "NC_07_WIDTH_CONTROL_REGULARIZATION_PARITY",
+      "test": "Evaluate Control_MM and Control_FF with scaled L2 / norm against Sensor_M and Sensor_F on fixed linear probe; verify accuracy and weights match within solver tolerance.",
+      "predicate": "max_abs_prob_diff(Control_MM_scaled, Sensor_M) <= 1e-4"
+    },
+    {
+      "check_id": "NC_08_PLASTICITY_SHAM_P_T_ZERO_IDENTITY",
+      "test": "Evaluate A3 with learning/plasticity rate eta_p = 0 against A1 (non-plastic CTM) on identical initialization and seed; outputs must match within FP tolerance.",
+      "predicate": "max_abs_logit_diff(A3(eta_p=0), A1) <= 1e-5"
+    }
+  ]
+}
