@@ -1,0 +1,11 @@
+C:\code land\clean-rust\experiments\genesis-refinery-rf04-rf05-v01\test-target-link\debug\deps\arrayvec-3b0197837c69d724.d: C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\lib.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\arrayvec_impl.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\arrayvec.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\array_string.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\char.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\errors.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\utils.rs
+
+C:\code land\clean-rust\experiments\genesis-refinery-rf04-rf05-v01\test-target-link\debug\deps\libarrayvec-3b0197837c69d724.rmeta: C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\lib.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\arrayvec_impl.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\arrayvec.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\array_string.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\char.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\errors.rs C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\utils.rs
+
+C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\lib.rs:
+C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\arrayvec_impl.rs:
+C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\arrayvec.rs:
+C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\array_string.rs:
+C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\char.rs:
+C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\errors.rs:
+C:\Users\shuga\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\arrayvec-0.7.9\src\utils.rs:
