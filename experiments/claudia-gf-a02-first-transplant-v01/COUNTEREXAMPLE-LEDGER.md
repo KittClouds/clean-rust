@@ -1,0 +1,6 @@
+# COUNTEREXAMPLE-LEDGER · `CLAUDIA-GF-A02 / A02-CS`
+
+- **CE-01 (`T6_local` In-Distribution Success vs OOD `DEV_FRESH` Collapse):** Retraining `E1.node_in/edge_in` (`17,040` params) makes even a random donor appear near-native on `DEV_IN` (`0.9912`) and yields `0.9834`/`0.9844` on `TPv2`/`TPv3`, **yet collapses on untouched `DEV_FRESH`** (`TPV2_T6: 0.5078`, `-12.50 pp`, `B2 = 0.0952`; `TPV3_T6: 0.5898`, `-4.30 pp`), directly falsifying recipient input fine-tuning as a safe default over frozen-recipient seam bridging (`T4_ridge`/`T5_mlp = 0.6367`).
+- **CE-02 (Dynamical Commutator Non-Zero Despite High Behavioral Fidelity):** `TPv2` and `TPv3` carry `22%–52%` step commutator residuals (`eps_dyn`) across all 6 recurrence rounds against `E1._TPCore`, refuting any assumption that `eps_dyn -> 0` is necessary for functional compatibility (`98.7%–100%`).
+- **CE-03 (`S4` Gaussian Noise Falsification):** Magnitude-matched Gaussian noise matching `S0` variance destroys frozen `E1` (`S4a: 0.1885`, `S4b: 0.2861`), performing worse than zero seam (`0.3584`) despite identical activation norms.
+- **CE-04 (`TPv3_R6` `T3_unconstrained` CPU Latency Outlier):** `T3_unconstrained` (`0.9893 IN`) exhibited `59.63 ms/root` vs `8.41 ms/root` (`T2`), retained honestly as a CPU contention / runtime outlier in `cs03_cs04_results.json`.

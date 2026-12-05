@@ -1,0 +1,90 @@
+schema: claudia_gf_a02_cs.organ_interface_signatures.v2
+status: EXECUTED_PROPOSED_EVIDENCE
+execution_authorized: true
+qualification_status: HOLD
+note: "Populated from Gate CS-00 & CS-01..CS-06 measurements (7,107.78 CPU s total; zero canonical promotion, zero runtime compiler)."
+
+organ_signatures:
+  - organ_id: E1_NATIVE_ORG01_TP_CORE
+    source_identity:
+      file: experiments/claudia-gf-v01/src/models/hybrid_lineage.py
+      sha256: d41db67bb2f0a6efb07aab17fe2a4a5dfea60ad69a8f2ebc1b6f1eb5a9f4865f
+      class_symbol: _TPCore + E1_TPToRGCN._unbind_tp_onto_graph
+      param_count_total: 4901
+      param_count_active_composer: 4537
+      param_count_unused_gate_summary: 364
+    checkpoint_identity:
+      file: D:/codex-runs/claudia-gf-v01/runs/hybrid_lineage/e1_tp_to_rgcn/full/e1_tp_to_rgcn_model.pt
+      sha256: f995f456def7b5c1a2537ec2243a7c50757f53e5b7e9d0435091468a49410610
+    computation:
+      operation_family: TPv2_style_epistemic_bilinear_composer
+      state_space: "T_reach [B, 4, 64, 64], T_cont [B, 4, 64, 64], M1_up [B, 12, 64] over ephemeral U [B, N, 64]"
+      semantic_inputs: "gf_abi public tokens b + ephemeral ids [B, MAX_ENT, 64]"
+      semantic_outputs: "tp_node [B, N, 67], tp_edge [B, N, N, 26]"
+      recurrence_contract: "n_rounds=2 (1x logits; cap_step=0.5+sp, cap_total=1.0+sp)"
+    interface:
+      explicit_semantic_channels: "tp_node[0:39] deterministic public; tp_node[39:59] upstream semantic; tp_edge[24:26] channel-max sat"
+      latent_channel_groups: "reach_c0..3: tp_node[59:63], tp_edge[0:4, 8:12, 12:16]; cont_c0..3: tp_node[63:67], tp_edge[4:8, 16:20, 20:24]"
+      verified_symmetry_group: "EXACT_SYMMETRY_VERIFIED: S4_reach x S4_cont (576) under gather W_new=W[:,perm] (non-maximal disclaimer)"
+      permissible_transformations: "Separate S4 reach/cont gather permutations (verified 3/4-cycles <= 4.77e-6) + O(D_ID) conjugation"
+      dependent_feature_constraints: "O(4) mixing (5.49 logit diff) and positive scaling (9.81 diff) experimentally confirmed NOT_A_SYMMETRY"
+    correspondence:
+      centered_sv_s_r: [250.107, 11.705, 5.219, 1.100]
+      centered_sv_s_c: [252.417, 9.678, 2.398, 0.928]
+      functional_fidelity: "0.000000 max logit diff vs parent; DEV_IN=0.9922, D=1.0000, S=1.0000, DEV_FRESH=0.6328"
+    resources:
+      parameter_bytes: 18148
+      temporary_state_carried: "134,144 B (131.0 KiB/root); 4,292,608 B (4,192.0 KiB = 4.09 MiB at B=32, float32)"
+      ms_per_root_cpu_2t: 7.61
+    evidence:
+      disposition: NATIVE_EXACT
+
+  - organ_id: DONOR_TPV2_COMPOSER
+    source_identity:
+      file: experiments/claudia-gf-v01/src/models/tp_lineage.py
+      sha256: e96d75629965510b5743bf1254690f068408834d256ad666a8f5b4b0df0c0ac5
+      class_symbol: TPv2 (4,537 active composer weights; exact schema match to E1)
+    checkpoint_identity:
+      file: D:/codex-runs/claudia-gf-v01/runs/tp_lineage/tp_v2/tp_v2_model.pt
+      sha256: ea18b6e340bca24cde654af844e6a6751a383c0c6ca5f43e443a6b30adeeccac
+    computation:
+      operation_family: TPv2_epistemic_bilinear_composer
+      recurrence_contract: "eval_rounds=6 (tested R=2,6,8; 1x logits; cap_step=0.5+sp, cap_total=1.0+sp)"
+    correspondence:
+      train_best_perm_reach: [1, 2, 3, 0]
+      train_best_perm_cont: [0, 3, 2, 1]
+      bootstrap_stability: "1.00 / 1.00"
+      centered_sv_s_r: [248.812, 18.811, 2.658, 0.254]
+      centered_sv_s_c: [252.242, 4.668, 0.854, 0.309]
+      dynamical_commutator_T1_r: "0.3623 .. 0.3683"
+      functional_fidelity: "T0: 0.9893 IN / 1.000 D / 1.000 S / 0.6250 FRESH; T1: 0.6328 FRESH; T4_ridge/T5: 0.6367 FRESH"
+    developmental_inheritance:
+      compositional_gain: "+19.14 pp on DEV_FRESH over standalone TPv2 (0.4453 -> 0.6367)"
+      negative_counterexample: "T6_local overfits (0.5078 on DEV_FRESH, -12.50 pp)"
+    evidence:
+      disposition: "DIRECT_FROZEN (T0) / LEARNED_BRIDGE (T4_ridge/T5 best)"
+
+  - organ_id: DONOR_TPV3_COMPOSER
+    source_identity:
+      file: experiments/claudia-gf-v01/src/models/tp_lineage.py
+      sha256: e96d75629965510b5743bf1254690f068408834d256ad666a8f5b4b0df0c0ac5
+      class_symbol: TPv3 (4,537 active composer; native 2x logits and raised caps preserved)
+    checkpoint_identity:
+      file: D:/codex-runs/claudia-gf-v01/runs/tp_lineage/tp_v3/tp_v3_model.pt
+      sha256: 64b15fdc21d997f103affb60183c507717162b51d9d8d91040dfc7262907187e
+    computation:
+      operation_family: TPv3_sharp_high_headroom_bilinear_composer
+      recurrence_contract: "eval_rounds=6 (tested R=2,6,8; 2x logits; cap_step=1.5+sp, cap_total=4.0+sp)"
+    correspondence:
+      train_best_perm_reach: [1, 2, 0, 3]
+      train_best_perm_cont: [0, 3, 1, 2]
+      bootstrap_stability: "0.80 / 1.00"
+      centered_sv_s_r: [249.281, 7.665, 3.971, 2.250]
+      centered_sv_s_c: [252.185, 7.292, 1.169, 0.695]
+      dynamical_commutator_T1_r: "0.2210 .. 0.2284"
+      functional_fidelity: "T0_R6: 0.9863 IN / 0.9961 D / 0.9922 S / 0.6172 FRESH; T2_R6: 1.000 D,S; T4_ridge/T5: 0.6367 FRESH"
+    developmental_inheritance:
+      preserved: "8.9x higher minor-channel singular energy (sv4=2.25 vs 0.25); 31% lower +4 distractor logit diff under T2 (0.125 vs 0.180 native)"
+      host_bound: "Standalone fq advantage (0.8902 vs 0.8039 on DEV_FRESH) resides in private FiLM/pair readout"
+    evidence:
+      disposition: "DETERMINISTIC_BRIDGE (T2) / LEARNED_BRIDGE (T4_ridge/T5 best)"
