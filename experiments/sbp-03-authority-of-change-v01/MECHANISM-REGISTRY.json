@@ -1,0 +1,79 @@
+{
+  "campaign": "sbp-03-authority-of-change-v01",
+  "mechanisms": [
+    {
+      "id": "V02_packet_freshness",
+      "stage": "A",
+      "scope": "ordinary",
+      "rule": "arrival_order + packet valid_hi"
+    },
+    {
+      "id": "V05_field_with_bounded_id_anchor",
+      "stage": "A",
+      "scope": "ordinary",
+      "rule": "field checks + unrevoked anchor fallback (fails reassignment)"
+    },
+    {
+      "id": "V06_explicit_version_and_authority",
+      "stage": "A",
+      "scope": "ordinary",
+      "rule": "field validity + retract-aware anchor + conflict defer + version check"
+    },
+    {
+      "id": "E06_source_collapse",
+      "stage": "B",
+      "scope": "ordinary",
+      "rule": "max-1 vote per source_id"
+    },
+    {
+      "id": "E07_public_dep_graph",
+      "stage": "B",
+      "scope": "ordinary",
+      "rule": "DAG parent ref dedup (fragile under missing lineage)"
+    },
+    {
+      "id": "E09_calibrated_chain",
+      "stage": "B",
+      "scope": "ordinary",
+      "rule": "provenance dedup + pairwise corr discount + late defeater retract"
+    },
+    {
+      "id": "E10_lightweight_learned",
+      "stage": "B",
+      "scope": "ordinary_learned",
+      "rule": "10-feature logistic scorer fit on seeds [511, 522]"
+    },
+    {
+      "id": "C5_unified_calibrated",
+      "stage": "C",
+      "scope": "ordinary_learned",
+      "rule": "10-feature bilinear logistic unified p >= C/(B+C)"
+    },
+    {
+      "id": "C8_indep_IVF_feasibility",
+      "stage": "C",
+      "scope": "ordinary",
+      "rule": "separated deterministic I, V, F threshold gates"
+    },
+    {
+      "id": "C9_bounded_evidence_req",
+      "stage": "C",
+      "scope": "ordinary",
+      "rule": "observable margin < 0.12 triggers extra finite probe (cost q=0.08)"
+    },
+    {
+      "id": "S3_wb_eviction_flush",
+      "stage": "D",
+      "scope": "ordinary",
+      "bytes": 376,
+      "rule": "write-back LRU flush without version watermark/tombstone"
+    },
+    {
+      "id": "S5_wb_tombstone_unknown",
+      "stage": "D",
+      "scope": "ordinary",
+      "bytes": 628,
+      "rule": "write-back + monotonic watermark + tombstone + UNKNOWN_SUPERSEDED"
+    }
+  ]
+}
