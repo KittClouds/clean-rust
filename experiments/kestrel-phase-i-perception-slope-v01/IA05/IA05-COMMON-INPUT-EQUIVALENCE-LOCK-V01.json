@@ -1,0 +1,48 @@
+{
+  "schema": "kestrel.ia05.common-input-equivalence-lock.v1",
+  "status": "FROZEN_BEFORE_COMMON_INPUT_DIAGNOSTIC",
+  "purpose": "Test whether the matched P2 and IA04 V2 downstream computation is identical when given the same gold mention, type, resolved-entity, and unresolved-candidate inputs.",
+  "population": {
+    "source": "Original Phase 0 family-balanced continuity subset",
+    "documents": 64,
+    "source_roots": 16,
+    "seed": 101,
+    "selection_lock": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/diagnostics/K2_PRETRAINED_seed101_subset16/PHASE0_DIAGNOSTIC_LOCK.json",
+    "selection_lock_sha256": "19ec41be7b811fa4bed7e502530b2b9fa316de5d7b7fab07bdf51307b5132915"
+  },
+  "common_input": {
+    "mention_boundaries": "gold",
+    "entity_types": "gold",
+    "resolved_entity_partition": "gold",
+    "unresolved_candidate_sets": "gold",
+    "mention_kind": "learned from matched P2 parent",
+    "record_targets": "not read or supplied",
+    "state_features": "existing frozen UltraBERT feature cache only",
+    "candidate_order": "same source order and deterministic decoder order"
+  },
+  "comparisons": [
+    "shared P2 parent tensor equality",
+    "mention representation equality",
+    "entity-node representation and ordering equality",
+    "per-call downstream module output shape and bitwise-hash trace equality",
+    "uncapped candidate count, record-cap count, and assembled semantic-record equality"
+  ],
+  "execution": {
+    "device": "deterministic FP32; TF32 disabled",
+    "encoder_forward_passes": 0,
+    "optimizer_updates": 0,
+    "qualification_or_protected_data": false,
+    "score_against_gold_records": false
+  },
+  "frozen_artifacts": {
+    "contract_sha256": "9553675694d40c3d7457ff364e6e6e89dc738eddc1ae253815a3652e4951e6f2",
+    "diagnostic_script": "experiments/kestrel-phase-i-perception-slope-v01/IA05/src/common_input_equivalence.py",
+    "diagnostic_script_sha256": "9f8b12915c73ceda8c761e148cba34b9a3a52b482cd6b309cbda909522e21a99",
+    "D1_D3_input_builder_sha256": "be0342e3a259bf6deee2b850f5e1bf92d57a6d79aba0b2de4d053ae8a3150554",
+    "accepted_decoder_sha256": "2f203784775b2c40d80c30b4393da8f275fea73b1ce83483ce2c1d151245497d",
+    "R13_model_sha256": "ba905d4069c3b10bf116e05a8348d6eedcf13dece8123c610d871608aa2c3e08",
+    "IA03_inference_builder_sha256": "9c712248763975c0bff44b0a6d1a828c4b1e3e7b87a414314b804f38ffd7ac60",
+    "IA04_inference_builder_sha256": "98f1bc0bade154d3bd032ac39dbdce42fef87a1dd1987807dcbc8f65126086b9"
+  },
+  "interpretation_limit": "This is a conditional common-input equivalence diagnostic on 64 previously inspected documents. It does not estimate native end-to-end accuracy or establish independently qualified performance."
+}

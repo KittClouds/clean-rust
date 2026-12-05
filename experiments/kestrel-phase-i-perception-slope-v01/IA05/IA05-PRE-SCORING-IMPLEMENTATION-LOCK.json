@@ -1,0 +1,18 @@
+{
+  "schema": "kestrel.ia05.pre-scoring-implementation-lock.v1",
+  "status": "FROZEN_BEFORE_ORACLE_LABEL_READ",
+  "freeze_date": "2026-12-03",
+  "execution_contract_sha256": "9553675694d40c3d7457ff364e6e6e89dc738eddc1ae253815a3652e4951e6f2",
+  "files": [
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/IA05/src/replay_native_subset.py",
+      "sha256": "0b00749e0564d0e67d4dd01d49e44c735c9cbd588c3cf72c19ac0dbe46f41d74",
+      "role": "replay selected 64 DEV documents through the original P2 and IA04 inference functions using cached final-layer states; compare to locked predictions"
+    }
+  ],
+  "model_facing_inputs": ["document text", "cached final-layer token features", "pinned model/checkpoint weights"],
+  "selection_only_metadata": ["frozen Phase 0 source-root selection lock", "source-map document-to-root mapping"],
+  "prohibited_inputs_absent": ["semantic targets", "predicate labels", "record roles", "gold evidence", "protected data"],
+  "output": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA05/native-parity",
+  "runtime": {"precision": "FP32", "TF32": false, "deterministic_algorithms": true, "encoder_forwards": 0, "optimizer_updates": 0}
+}

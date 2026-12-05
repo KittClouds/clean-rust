@@ -1,0 +1,13 @@
+{
+  "schema": "kestrel.ia05.evidence-rank-scoring-attempt.v1",
+  "attempt": "R01",
+  "status": "FAILED_IMPLEMENTATION_BEFORE_RESULT_WRITE",
+  "scorer_script": "IA05/src/score_evidence_rank.py",
+  "scorer_script_sha256": "4285c6d9c43ee69546c0c403b2c11c87bbb30f362805fb9973120a1b13cccb68",
+  "candidate_manifest_sha256": "320ba0f1dab6d15cecddf3ad70daeff55b8d229caf6a309798533d0043ec3d21",
+  "failure": "The scorer read root and family from the enclosing document row, while the generator stores them on each record row.",
+  "observed_exception": "KeyError: 'root'",
+  "scientific_scores_written": false,
+  "partial_score_file_written": false,
+  "repair": "Create versioned score_evidence_rank_v02.py and read root/family from the matched candidate record row. Candidate-score artifact and intervention lock remain unchanged."
+}

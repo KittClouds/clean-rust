@@ -1,0 +1,63 @@
+{
+  "schema": "kestrel.ia05.evidence-rank-intervention-lock.v1",
+  "status": "FROZEN_BEFORE_EVIDENCE_RANK_PROBE",
+  "developmental_only": true,
+  "purpose": "Measure evidence-candidate enumeration and ranking under a controlled gold record anchor on an already exposed continuity panel.",
+  "population": {
+    "documents": 64,
+    "source_roots": 16,
+    "selection": "existing Phase 0 family-balanced continuity roots",
+    "seed": 101,
+    "qualification": false
+  },
+  "substrate": {
+    "checkpoint": "P2 seed 101 from IA03",
+    "encoder_forwards": 0,
+    "optimizer_updates": 0,
+    "feature_source": "pinned Phase A pretrained cached features"
+  },
+  "intervention": {
+    "name": "D4E_GOLD_UNORDERED_RECORD_ANCHOR_AND_SLOT",
+    "supplied": [
+      "gold resolved participant node set, canonicalized by the frozen node order",
+      "gold predicate identity",
+      "gold record slot ordinal within the same participant-set/predicate anchor, ordered by the minimum accepted evidence start byte"
+    ],
+    "learned_and_scored": [
+      "evidence candidate scoring",
+      "evidence count prediction"
+    ],
+    "withheld_from_model_inputs": [
+      "gold evidence span coordinates and text",
+      "all other gold record attributes"
+    ],
+    "unresolved_participant_records": "not assigned a resolved anchor; counted as unmapped and excluded from conditional ranking"
+  },
+  "candidate_contract": {
+    "generator": "accepted R13 predict_r13.evidence_keys with the original evidence width and trim options",
+    "ordering": "descending score, then start token, end token, trim flag; equivalent output spans are deduplicated by maximum score",
+    "rank_unit": "distinct output evidence span signature (start byte, end byte, text)",
+    "top_k": [1, 3, 5, 10],
+    "accepted_gold_matching": "accepted R13 v04 exact alternative matching, with the scorer's separate period-normalized alternative"
+  },
+  "reporting": {
+    "required_denominators": [
+      "total gold records",
+      "resolved anchorable records",
+      "unmapped unresolved-participant records",
+      "candidate inventories with each acceptable evidence alternative fully enumerated",
+      "candidate rank rows"
+    ],
+    "limitations": [
+      "panel was already exposed during developmental work",
+      "gold anchor and slot are additional oracle information",
+      "conditional evidence ranking does not establish native end-to-end evidence selection"
+    ]
+  },
+  "scoring": {
+    "freeze_before_scoring": true,
+    "no_threshold_search": true,
+    "no_candidate_range_search": true,
+    "no_model_updates": true
+  }
+}

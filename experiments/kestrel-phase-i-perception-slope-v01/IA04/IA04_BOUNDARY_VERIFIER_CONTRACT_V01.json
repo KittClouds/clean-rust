@@ -1,0 +1,122 @@
+{
+  "schema": "kestrel.ia04.boundary-verifier-contract.v1",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "parent": "IA03 factorized perception comparison",
+  "status": "FROZEN_BEFORE_IA04_FITTING",
+  "developmental_only": true,
+  "question": "Can a small candidate-level verifier over the frozen P2 span representation and label-blind local score contrasts improve candidate admission and native mention extraction without changing the encoder, P2 parent, candidate generator, or downstream heads?",
+  "scope": {
+    "route": "IA04-A local boundary verification",
+    "encoder_forwards": 0,
+    "backbone_updates": 0,
+    "protected_or_qual_access": false,
+    "dev_training_or_threshold_selection": false,
+    "production_integration": false,
+    "canonical_promotion": false,
+    "external_teacher_or_sibling_lab": false
+  },
+  "parents": {
+    "ia03_contract_sha256": "d605d2b533aa4a919abc07e5cc8e995c6a6bb296607d847245085ef28f2fe28a",
+    "ia03_aggregate_sha256": "eb6b1bb211d1e648854f5e4d904ad17bdd0ba7ac7397a16219dc0cb8c872200d",
+    "ia03_route_selection_sha256": "7574ff89bb35a10a61a403ff49f3c0e48baaccd19561aa4db07a4c7e32714560",
+    "frozen_feature_cache_sha256": "719cb7e4a76deecb6eff2044eb2f50ec1edbbbfa05a49ff813aa04e7beb409d8",
+    "p2_checkpoints": {
+      "101": "690bb83fbbdc7bcd09aeef0e79ad90d334ee1b405dea21633ec86b4ed6eb248a",
+      "202": "5260a4119cd0094caad39a8228b4744f026fcb89654b3e3970db9eee67d1101f",
+      "303": "bb9a437dfa1d563519918f2b20f8cf0eaa6c90dd78e0f7917f81c8fb88216d15"
+    }
+  },
+  "population": {
+    "train_fit": {
+      "documents": 1957,
+      "roots": 563,
+      "source": "pinned IA03 TRAIN fit split"
+    },
+    "train_validation": {
+      "documents": 417,
+      "roots": 119,
+      "source": "pinned IA03 TRAIN validation split; diagnostic only"
+    },
+    "dev": {
+      "documents": 640,
+      "roots": 160,
+      "families": 8,
+      "source": "same inspected IA03 developmental DEV; repeated use is not independent qualification"
+    },
+    "counterfactual_siblings_remain_grouped": true
+  },
+  "feature_construction": {
+    "base": "Frozen seed-matched IA03 P2 span projection output z (256D), P2 existence logit, and seven P2 conditional type logits.",
+    "local_competition": "For each candidate, compute maximum P2 existence logit among other valid spans with the same start and among other valid spans with the same end; include score differences from the candidate and availability indicators. Features use no target labels.",
+    "width": "Candidate token width divided by the existing 32-token maximum.",
+    "dimension": 269,
+    "candidate_space": "All valid spans of width 1..32 from the pinned tokenizer offsets; same all-span inventory as IA03 inference.",
+    "supervision_menu": "For TRAIN fit only, exact positive spans plus the existing deterministic SHA256-ranked 128 negatives per document, using the same seed as the matched P2 parent. Local score features are computed over the full all-span inventory before selecting supervised rows.",
+    "identity_or_label_features": false
+  },
+  "architecture": {
+    "name": "V1 local boundary verifier",
+    "input": "269D candidate feature described above",
+    "network": "Linear(269,64) + GELU + Linear(64,1)",
+    "trainable_parameters": 17281,
+    "frozen": "P2 encoder-side projection and all P2 heads; downstream coreference, relation, event, attribution, and evidence heads; UltraBERT weights",
+    "admission": "verifier logit >= 0; conditional entity type remains the matched frozen P2 conditional-type argmax; preserve original 20-mention cap and native decoder",
+    "tie_break": "existing stable byte-span ordering and downstream decoder behavior"
+  },
+  "optimization": {
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "updates_per_seed": 600,
+    "maximum_total_updates": 1800,
+    "remaining_authorized_updates_after_plan": 500,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "document_batch_size": 8,
+    "loss": "mean per-document binary cross entropy over the declared sampled candidate menu, then mean over the 8 documents",
+    "gradient_clip_norm": 1.0,
+    "dropout": 0.0,
+    "early_stopping": false,
+    "checkpoint": "final update 600 only",
+    "paired_parent": "Each IA04 seed uses the P2 checkpoint with the same seed; no cross-seed parent substitution."
+  },
+  "evaluation": {
+    "primary_population": "same committed 640-document DEV panel, developmental repeated measurement only",
+    "candidate_metrics": [
+      "existence average precision",
+      "top-1/top-10 candidate coverage",
+      "local boundary rank 1",
+      "exact typed-span precision/recall/F1",
+      "false admissions",
+      "missed mentions",
+      "nested mention recall"
+    ],
+    "native_pipeline_metrics": [
+      "coreference B3 and pairwise",
+      "false merges",
+      "directed/symmetric/reciprocal relation F1",
+      "event F1 and role accuracy",
+      "polarity/modality/attribution/temporal metrics",
+      "unresolved mention and participant recovery",
+      "complete-record F1",
+      "exact complete documents",
+      "strict four-variant counterfactual-root exactness"
+    ],
+    "comparisons": "IA04 V1 seed versus matched P2 parent seed, and descriptive comparison to P0/P1; preserve all seed results.",
+    "threshold_selection": "none; fixed verifier logit >= 0",
+    "prediction_lock": "Commit complete predictions and score-vector hashes before DEV target scoring.",
+    "gold_upstream": false,
+    "no_automatic_promotion": true
+  },
+  "resources": {
+    "authorized_remaining_updates_before": 2300,
+    "planned_updates": 1800,
+    "remaining_updates_after": 500,
+    "gpu_policy": "RTX 3080 jobs serialized; no start while another GPU-heavy job is active.",
+    "new_encoder_forwards": 0,
+    "training_feature_source": "existing pinned final-layer feature cache; no new extraction"
+  }
+}

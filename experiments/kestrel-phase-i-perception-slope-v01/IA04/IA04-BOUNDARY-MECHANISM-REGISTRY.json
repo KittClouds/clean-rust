@@ -1,0 +1,61 @@
+{
+  "candidates": [
+    {
+      "id": "V0-P2",
+      "name": "Frozen seed-matched P2 factorized parent",
+      "new_parameters": 0,
+      "status": "matched incumbent for this route",
+      "trained_parameters_parent": 1609082
+    },
+    {
+      "decision": {
+        "entity_type": "frozen P2 conditional argmax",
+        "native_20_mention_cap": "unchanged",
+        "verifier_logit_threshold": 0
+      },
+      "id": "V1",
+      "input_components": [
+        "frozen 256D P2 span projection",
+        "P2 existence logit",
+        "seven P2 conditional-type logits",
+        "width/32",
+        "same-start best-score contrast and availability",
+        "same-end best-score contrast and availability"
+      ],
+      "name": "P2-conditioned local boundary verifier",
+      "network": "269 -> 64 GELU -> 1",
+      "new_parameters": 17345,
+      "status": "retained developmental candidate; no callable promotion",
+      "training": {
+        "batch_documents": 8,
+        "lr": 0.0002,
+        "new_encoder_forwards": 0,
+        "optimizer": "AdamW",
+        "seeds": [
+          101,
+          202,
+          303
+        ],
+        "updates_per_seed": 600,
+        "weight_decay": 0.01
+      }
+    }
+  ],
+  "developmental_only": true,
+  "qualification": "not qualified; no independent evaluation, substrate attribution, or operational comparison to a symbolic/cheap baseline.",
+  "schema": "kestrel.ia04.boundary-mechanism-registry.v1",
+  "selected_route": "A_LOCAL_BOUNDARY_VERIFICATION",
+  "unchanged_components": [
+    "UltraBERT weights",
+    "P2 span projection and P2 mention scores",
+    "conditional type head",
+    "coreference, relation, event, attribution, temporal, evidence heads",
+    "candidate span inventory",
+    "tokenizer and source alignment",
+    "native decoder"
+  ],
+  "unselected_routes": {
+    "B": "Not first: exact-boundary type accuracy and local ranking were comparatively strong; this does not establish all representation information is accessible.",
+    "C": "Downstream weakness remains; this run did not isolate a downstream-only effect and did not run gold-upstream inputs."
+  }
+}

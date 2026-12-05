@@ -1,0 +1,25 @@
+{
+  "schema": "kestrel.ia05.d4-d6-intervention-lock.v1",
+  "status": "FROZEN_BEFORE_D4_D6_ORACLE_GENERATION",
+  "freeze_date": "2026-12-03",
+  "execution_contract_sha256": "9553675694d40c3d7457ff364e6e6e89dc738eddc1ae253815a3652e4951e6f2",
+  "implementation": {"path": "experiments/kestrel-phase-i-perception-slope-v01/IA05/src/generate_d4_d6_subset.py", "sha256": "bbc6a81bea368fe4dfe901d1c742afe374b8da0c4cfa63c9440ca7cdd819e38d"},
+  "population": {"documents": 64, "source_roots": 16, "family_balanced": true, "seed": 101},
+  "upstream": "D3U committed predictions regenerated through cached features; exact prediction-object parity is checked before the D4 interventions run.",
+  "D4": {
+    "intervention": "Inject a gold unordered resolved-participant node set and its gold predicate when that key is missing from the native D3U menu.",
+    "compound_fields": ["participant node set", "predicate identity/presence"],
+    "retained_learned_fields": ["record kind", "record multiplicity", "participant roles", "directionality", "polarity", "modality", "temporal state/scope", "attribution", "evidence"],
+    "cap_rule": "Keep all native D3U outputs and false candidates. Injected gold anchors survive the candidate-record cap and are flagged; this makes D4 a compound anchor-and-cap diagnostic, not isolated natural predicate accuracy.",
+    "unresolved_participants": "Not used as gold resolved anchors; report as unmapped/unsupported.",
+    "threshold": "No threshold calibration; original predicate score retained as confidence and logged relative to original 0.5 admission boundary."
+  },
+  "D5": {"intervention": "For one-to-one record-anchor-compatible predictions, substitute gold participant roles only; unmatched rows remain unchanged."},
+  "D6": {
+    "base": "D5 output",
+    "independent_variants": ["polarity", "modality", "temporal_state", "temporal_scope", "attribution", "evidence"],
+    "rule": "Each variant substitutes only its named field on one-to-one compatible record anchors; all other fields and unmatched outputs remain unchanged. Evidence uses the first frozen acceptable gold alternative."
+  },
+  "scoring": "No scoring during prediction generation. Commit all 8 condition files and manifest before loading them into the independent score pass.",
+  "authority": {"encoder_forwards": 0, "optimizer_updates": 0, "protected_access": false, "qual_access": false}
+}
