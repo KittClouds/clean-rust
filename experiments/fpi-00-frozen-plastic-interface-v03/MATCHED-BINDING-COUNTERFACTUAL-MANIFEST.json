@@ -1,0 +1,234 @@
+{
+  "campaign": "fpi-00-frozen-plastic-interface-v03",
+  "stage": "0A.2R_EXP02_CORPUS_AND_BUDGET_LOCK",
+  "timestamp_utc": "2026-12-02T08:24:56.789189+00:00",
+  "forward_pass_budget_lock": {
+    "hard_cap_total_forwards": 600,
+    "unique_prompts_planned": 512,
+    "pilot_recheck_forwards": 16,
+    "total_gpu_forward_calls_planned": 528,
+    "remaining_headroom": 72,
+    "batch_size": 1,
+    "use_cache": false
+  },
+  "lexicon_disjointness_proof": {
+    "v02_reserved_count": 54,
+    "split_tokens": {
+      "DEV_R_TRAIN": [
+        "brim",
+        "cairn",
+        "drake",
+        "flint",
+        "ravel",
+        "soren",
+        "tova",
+        "ulan"
+      ],
+      "DEV_R_TUNE": [
+        "gale",
+        "helm",
+        "jasper",
+        "lumen",
+        "vesper",
+        "warden",
+        "xylo",
+        "yarrow"
+      ],
+      "DEV_R_CONFIRM": [
+        "amber",
+        "basalt",
+        "cobalt",
+        "dusk",
+        "ember",
+        "fjord",
+        "mica",
+        "opal",
+        "prism",
+        "quartz",
+        "slate",
+        "talc"
+      ]
+    },
+    "cluster_tokens": {
+      "TRN_MAIN": [
+        "brim",
+        "cairn",
+        "drake",
+        "flint",
+        "ravel",
+        "soren",
+        "tova",
+        "ulan"
+      ],
+      "TUN_MAIN": [
+        "gale",
+        "helm",
+        "jasper",
+        "lumen",
+        "vesper",
+        "warden",
+        "xylo",
+        "yarrow"
+      ],
+      "R_C1_SLASH": [
+        "amber",
+        "basalt",
+        "mica",
+        "opal"
+      ],
+      "R_C2_ARROW": [
+        "cobalt",
+        "dusk",
+        "prism",
+        "quartz"
+      ],
+      "R_C3_CROSS": [
+        "ember",
+        "fjord",
+        "slate",
+        "talc"
+      ]
+    }
+  },
+  "syntax_families": {
+    "S1_PROSE": {
+      "obs": "In {slot0} , {slot1} has {rel} {lbl}.",
+      "qry": "What is the current {rel} of {ent} in {ctx} ?"
+    },
+    "S2_CLAUSE": {
+      "obs": "At {slot0} , unit {slot1} set {rel} {lbl}.",
+      "qry": "At {ctx} , what {rel} does {ent} presently hold ?"
+    },
+    "S3_PIPE": {
+      "obs": "Scope {slot0} | Item {slot1} | {rel} : {lbl}.",
+      "qry": "For {ctx} | {ent} , report current {rel}."
+    },
+    "S4_KEYVAL": {
+      "obs": "[ ctx = {slot0} ; ent = {slot1} ] {rel} => {lbl}.",
+      "qry": "Query [ ctx = {ctx} ; ent = {ent} ] : latest {rel} ?"
+    },
+    "S5_SLASH": {
+      "obs": "Record {slot0} / {slot1} : {rel} is {lbl}.",
+      "qry": "Select {ent} latest {rel} in {ctx}."
+    },
+    "S6_ARROW": {
+      "obs": "Map {slot0} -> {slot1} :: {rel} = {lbl}.",
+      "qry": "Lookup {rel} for ( {ent} in {ctx} )."
+    }
+  },
+  "split_summaries": {
+    "DEV_R_TRAIN": {
+      "total_prompts": 240,
+      "visible_prompts": 192,
+      "no_obs_prompts": 48,
+      "role_counts": {
+        "MATCH": 48,
+        "SWAP": 48,
+        "MISMATCH_CTX": 48,
+        "MISMATCH_ENT": 48,
+        "NO_OBS": 48
+      },
+      "obs_syntax_counts": {
+        "S1_PROSE": 96,
+        "S2_CLAUSE": 48,
+        "S3_PIPE": 48,
+        "NONE": 48
+      },
+      "qry_syntax_counts": {
+        "S1_PROSE": 120,
+        "S2_CLAUSE": 60,
+        "S3_PIPE": 60
+      },
+      "super_cluster_counts": {
+        "TRN_MAIN": 240
+      },
+      "cf_quadruples": 48,
+      "bpe_multiset_match_swap_verified": "48/48",
+      "symbolic_comparator_correspondence_acc": 1.0,
+      "symbolic_comparator_obs_value_acc": 1.0,
+      "address_pairs": 480,
+      "address_pair_cross_syntax": 310
+    },
+    "DEV_R_TUNE": {
+      "total_prompts": 128,
+      "visible_prompts": 96,
+      "no_obs_prompts": 32,
+      "role_counts": {
+        "MATCH": 24,
+        "SWAP": 24,
+        "MISMATCH_CTX": 24,
+        "MISMATCH_ENT": 24,
+        "NO_OBS": 32
+      },
+      "obs_syntax_counts": {
+        "S1_PROSE": 48,
+        "S4_KEYVAL": 48,
+        "NONE": 32
+      },
+      "qry_syntax_counts": {
+        "S1_PROSE": 64,
+        "S4_KEYVAL": 64
+      },
+      "super_cluster_counts": {
+        "TUN_MAIN": 128
+      },
+      "cf_quadruples": 24,
+      "bpe_multiset_match_swap_verified": "24/24",
+      "symbolic_comparator_correspondence_acc": 1.0,
+      "symbolic_comparator_obs_value_acc": 1.0,
+      "address_pairs": 288,
+      "address_pair_cross_syntax": 160
+    },
+    "DEV_R_CONFIRM": {
+      "total_prompts": 144,
+      "visible_prompts": 120,
+      "no_obs_prompts": 24,
+      "role_counts": {
+        "MATCH": 30,
+        "SWAP": 30,
+        "MISMATCH_CTX": 30,
+        "MISMATCH_ENT": 30,
+        "NO_OBS": 24
+      },
+      "obs_syntax_counts": {
+        "S5_SLASH": 60,
+        "S6_ARROW": 60,
+        "NONE": 24
+      },
+      "qry_syntax_counts": {
+        "S5_SLASH": 72,
+        "S6_ARROW": 72
+      },
+      "super_cluster_counts": {
+        "R_C1_SLASH": 48,
+        "R_C2_ARROW": 48,
+        "R_C3_CROSS": 48
+      },
+      "cf_quadruples": 30,
+      "bpe_multiset_match_swap_verified": "30/30",
+      "symbolic_comparator_correspondence_acc": 1.0,
+      "symbolic_comparator_obs_value_acc": 1.0,
+      "address_pairs": 300,
+      "address_pair_cross_syntax": 78
+    }
+  },
+  "symbolic_comparator_policy": "SEPARATE_PUBLIC_STRING_PARSER_BASELINE_NEVER_MIXED_WITH_E0_NEURAL",
+  "artifact_files": {
+    "dev_r_train": {
+      "path": "D:\\codex-runs\\fpi-00-frozen-plastic-interface-v03\\stage0a2r_corpus\\dev_r_train_prompts.jsonl",
+      "sha256": "03a3c28369fa6e51bb35f1513012ebab10ef83461b79b8cea0b8052881a67e4f"
+    },
+    "dev_r_tune": {
+      "path": "D:\\codex-runs\\fpi-00-frozen-plastic-interface-v03\\stage0a2r_corpus\\dev_r_tune_prompts.jsonl",
+      "sha256": "7de05f4710bf070e7a7f4e2f8fe906415c8dee582d012afbbbdd47255efe83c8"
+    },
+    "dev_r_confirm": {
+      "path": "D:\\codex-runs\\fpi-00-frozen-plastic-interface-v03\\stage0a2r_corpus\\dev_r_confirm_prompts.jsonl",
+      "sha256": "434166a76813968ba3cd2ae6a74a9aad1cb4d28241ef870617095b78f80456fb"
+    }
+  },
+  "pairs_file": {
+    "path": "D:\\codex-runs\\fpi-00-frozen-plastic-interface-v03\\stage0a2r_corpus\\dev_r_pairs.json",
+    "sha256": "66d1bbfde85b65412bff9f11e077ecfc82a823120eb85630d0de0c48869b2cf2"
+  }
+}
