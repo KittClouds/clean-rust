@@ -1,0 +1,35 @@
+{
+  "schema": "genesis.refinery.slipstream.scale-horizon/v1",
+  "attempt": "genesis-refinery-polish-ii-slipstream-20261205-v01:a001",
+  "status": "completed_with_limits",
+  "population": {
+    "id": "slipstream-synthetic-1000000-v1",
+    "documents": 1000000,
+    "postings": 5000063,
+    "generator_population_sha256": "59ba37e573686b7160bc8f9d17a7788abcef8436eabd31e3ebb505bd00cebe2f",
+    "index_build_interval_ns": 6532538300,
+    "index_build_interval_scope": "reported benchmark interval; not a persistent artifact activation measure"
+  },
+  "workspace_allocator_bytes": {
+    "dense": {"retained": 74794920, "setup_peak": 74795078},
+    "window_256": {"retained": 25044840, "setup_peak": 43022280},
+    "window_2048": {"retained": 25085032, "setup_peak": 43029448},
+    "window_16384": {"retained": 25414760, "setup_peak": 43086792}
+  },
+  "exact_query_parity": "true for measured fixed query schedule; digest comparison against dense reference",
+  "execution_profile": "raw exact W1-H / IDX-P1; feature-gated windowed execution",
+  "not_measured": [
+    "persistent artifact size or compiled reopen",
+    "fresh-process or cold-storage activation",
+    "simultaneous reader query throughput",
+    "hardware cache counters",
+    "long-prose corpus",
+    "generalization beyond deterministic synthetic populations"
+  ],
+  "primary_measurements": [
+    "measurements/slipstream-synthetic-1m-v02.json",
+    "measurements/slipstream-synthetic-1m-timing-v02.json",
+    "measurements/slipstream-synthetic-1m-inventory-v02.json",
+    "measurements/slipstream-synthetic-1m-inventory-timing-v02.json"
+  ]
+}
