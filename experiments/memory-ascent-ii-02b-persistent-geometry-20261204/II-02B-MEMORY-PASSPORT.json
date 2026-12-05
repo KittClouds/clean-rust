@@ -1,0 +1,46 @@
+{
+  "schema": "memory-ascent-ii-02b-memory-passport/v1",
+  "identity": "II-02B-DEV-V05",
+  "scope": "4096 x 768 deterministic vectors; two quantization widths; model-free; one local SQLite database",
+  "persistent": {
+    "sqlite_authoritative_bytes": 18157568,
+    "backup_bytes": 18157568,
+    "exact_page_bytes": 12976512,
+    "exact_numeric_f32_bytes": 12582912,
+    "quantized_2bit_bytes": 836096,
+    "quantized_4bit_bytes": 1622528,
+    "mapping_entries_per_generation": 4096,
+    "database_payloads_after_publication": 9,
+    "additional_persistent_index_or_cache": false
+  },
+  "dormant": {
+    "model_or_service_resident": false,
+    "vector_activation_before_run": false,
+    "standalone_dormant_process_memory": "not separately measured"
+  },
+  "construction": {
+    "fixture_generation_us": 118482,
+    "source_and_population_ingestion_us": 20485,
+    "initial_backup_us": 9205,
+    "full_exact_vector_fixture_retained_after_construction": false,
+    "retained_exact_fixture_oracle": "32-byte SHA-256 plus element count"
+  },
+  "activation_and_execution": {
+    "p0": "Validated file mappings; activation 14905-16906 us for the two width runs.",
+    "p1": "SQLite full exact payload verification/materialization and f32 decode; full exact slab 12582912 bytes, plus aligned owned quantized bytes (836096 or 1622528). Activation 28850-34748 us.",
+    "p2": "Owned quantized index plus 393600 bytes of exact-page metadata; full exact owners dropped before entry. A maximum candidate-local exact numeric batch is 196608 bytes; returned total over 16 queries is 3145728 bytes. Metadata activation 19398-25297 us; verified exact batch p50 19039.9-20917.8 us.",
+    "p2_integrity_work": "17 full exact-payload hashes per width, totaling 220600704 logical bytes hashed. This is verification work, not physical I/O."
+  },
+  "whole_process_observation": {
+    "sampled_peak_working_set_bytes": 81870848,
+    "sample_interval_ms": 5,
+    "includes": "fixture and publication lifecycle; main executable only",
+    "not_measured": ["heap-only peak", "private committed bytes", "allocations/copy volume via allocator profiler", "aggregate child process memory"]
+  },
+  "retirement_and_reactivation": {
+    "active_generation_retirement": "writes an explicit retired active-pointer revision; no historical payload deletion",
+    "historical_read": "available only with explicit historical mode after supersession/retirement",
+    "backup_restore": "4-bit active generation reopens; ordinal correspondence and exact payload digest pass"
+  },
+  "economic_conclusion": "P1 is the simple, correct persistent reference. P2 reduces exact numeric materialization by 75% but full-BLOB verification on every batch makes it slow in this fixture; no default promotion or optimization project is justified here."
+}
