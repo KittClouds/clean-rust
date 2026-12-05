@@ -1,0 +1,83 @@
+{
+  "study": "THE MEMORY ASCENT · BC1-01 · IDENTITY AND PERSISTENCE",
+  "status": "DEVELOPMENT MEASUREMENT; GATES ARE REPORTED SEPARATELY",
+  "run_id": "bc1-final-g-b2ef7ea6280c4d1da0b8b8fff303eb8e",
+  "machine": {
+    "os": "windows",
+    "arch": "x86_64",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "logical_threads": 16,
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD"
+  },
+  "database_settings": {
+    "journal_mode": "wal",
+    "foreign_keys": true,
+    "synchronous": 2,
+    "busy_timeout_ms": 2000
+  },
+  "corpus": {
+    "families": 64,
+    "resources": 69,
+    "history_revisions_before_final_cutover": 261,
+    "relations_before_final_cutover": 255,
+    "history_payload_bytes_before_final_cutover": 1063337,
+    "payload_rows_after_history_ingest": 260,
+    "history_commit_transactions": 5,
+    "synthetic_payload_sha256": "17c27e1fa64c8dcba69d4d87134419e6bccef9270b2c7264224467477ec5be73"
+  },
+  "counts": {
+    "resources": 69,
+    "revisions": 262,
+    "payloads": 261,
+    "relations": 256,
+    "commits": 6
+  },
+  "timings": {
+    "open_ms": 13.263,
+    "full_history_ingest_ms": 36.3042,
+    "idempotent_replay_ms": 0.0991,
+    "resource_lookup_p50_us": 6.7,
+    "resource_lookup_p95_us": 7.0,
+    "revision_lookup_p50_us": 16.0,
+    "revision_lookup_p95_us": 31.900000000000002,
+    "payload_range_4k_p50_us": 266.3,
+    "payload_range_4k_p95_us": 461.7,
+    "forward_relation_lookup_p50_us": 15.9,
+    "reverse_relation_lookup_p50_us": 14.399999999999999,
+    "atomic_publication_ms": 1.3446,
+    "close_reopen_ms": 8.4145,
+    "sqlite_backup_ms": 11.796100000000001,
+    "restore_open_integrity_ms": 7.7408,
+    "integrity_check_ms": 3.2163999999999997,
+    "full_checkpoint_ms": 0.0148
+  },
+  "footprint_before_checkpoint": {
+    "database_bytes": 4096,
+    "wal_bytes": 1928192,
+    "shared_memory_bytes": 32768,
+    "database_and_wal_bytes": 1932288
+  },
+  "footprint_after_checkpoint": {
+    "database_bytes": 1347584,
+    "wal_bytes": 0,
+    "shared_memory_bytes": 32768,
+    "database_and_wal_bytes": 1347584
+  },
+  "peak_process_memory": {
+    "current_working_set_bytes": 10055680,
+    "peak_working_set_bytes": 12161024,
+    "peak_pagefile_bytes": 6848512
+  },
+  "integrity": {
+    "source_ok": true,
+    "restored_ok": true,
+    "restore_counts_match": true,
+    "restored_large_payload_matches": true
+  },
+  "boundaries": [
+    "Single generated workload and one execution; timings are descriptive, not a statistical comparison.",
+    "UTF-8/text and binary fixtures are local synthetic data; no legacy corpus was ingested.",
+    "Peak process working set is OS process high-water and includes harness/runtime overhead.",
+    "No power-loss claim, production authorization, external MCP, or retrieval qualification."
+  ]
+}

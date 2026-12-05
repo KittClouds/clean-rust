@@ -1,0 +1,37 @@
+[package]
+name = "memory-ascent-bc1-01"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+
+[lib]
+name = "memory_ascent_bc1"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bc1-economics"
+path = "src/main.rs"
+
+[[bin]]
+name = "bc1-interruption-child"
+path = "src/bin/interruption_child.rs"
+required-features = ["test-fault-injection"]
+
+[features]
+default = []
+test-fault-injection = []
+
+[dependencies]
+rusqlite = { version = "=0.43.0", features = ["bundled", "backup"] }
+sha2 = "=0.10.9"
+thiserror = "=2.0.21"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+
+[dev-dependencies]
+tempfile = "=3.24.0"
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16
