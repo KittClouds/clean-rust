@@ -1,0 +1,273 @@
+{
+  "schema": "genesis_gen.scientist_pre_execution_predictions/v1",
+  "lock_id": "GEN-02-PREDICTIONS-V01",
+  "status": "FROZEN_BEFORE_PHASE_1_EXECUTION",
+  "epistemic_classification": "DEVELOPMENTAL_WHITE_WHALE_II_PREDICTIONS_ON_EXPOSED_GEN00_V02_NOT_CONFIRMATORY",
+  "baseline_reference": {
+    "key": "research:genesis-gen-00-tier1-calibration-v02",
+    "observable_n": 416,
+    "qps_v201_comp": 0.6731,
+    "qps_v201_ndcg10": 0.6981,
+    "qps_v201_g3_comp": 0.0,
+    "qps_v201_g3_ndcg10": 0.0543,
+    "qps_v201_g5_comp": 0.2857,
+    "qps_v201_g5_ndcg10": 0.6421,
+    "qps_v201_passive_both_top1": 0.0,
+    "qps_v201_g6_stale_excl": 0.0,
+    "qps_v201_p95_us": 29.6
+  },
+  "predictions": [
+    {
+      "transformation_id": "M01.1_GREEDY_SET_COVERAGE_MENU",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": "+0.60 to +1.00", "G4": 0.0, "G5": "+0.10 to +0.29", "G6": 0.0},
+        "mechanism_endpoint": "G3 menu_cset@24 from 0/40 to >=24/40 (if stale drafts do not saturate all groups first)",
+        "regression_risk": "Medium-High if lambda>=0.50 promotes 4-group stale drafts over single witnesses on G3/noisy queries; may drop precision on G2_MULTI if foils cover 2/3 groups",
+        "latency_delta_us_p95": "+2 to +6 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium",
+        "falsification": "G3 menu_cset@24 stays <=4/40 OR wrong-witness saturation cancels delivery gain"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": "+0.20 to +0.70", "G4": 0.0, "G5": "0.0 to +0.15", "G6": 0.0},
+        "mechanism_endpoint": "Partial gain on G3 menu_cset@24, limited because 4 stale G3 drafts already match 4/5 query groups and saturate normalized group mass",
+        "regression_risk": "High sensitivity to wrong-witness high-coverage saturation (`R2/P3`) and lambda tuning",
+        "latency_delta_us_p95": "+3 to +8 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium_low",
+        "falsification": "Stale drafts saturate all 4 observable groups so remaining un-covered group fails to admit true pair into k=24"
+      }
+    },
+    {
+      "transformation_id": "M01.2_COVERAGE_DENSITY_PACKING",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": "+0.118 (16/16 G2_MULTI rescued)", "G3": 0.0, "G4": 0.0, "G5": "+0.429 (24/24 G5_FLOOD rescued)", "G6": 0.0},
+        "mechanism_endpoint": "Resolves all 40/40 P5PackingFailure cases (`G2_MULTI` 16 + cleanroom `G5_FLOOD` 24) while preserving G5_LEN 16/16 via menu nDCG@10 stability",
+        "regression_risk": "Low on G5_LEN if alpha>=0.10 keeps concise witness ahead of decoys inside 1500-tok budget",
+        "latency_delta_us_p95": "+1 to +3 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "high",
+        "falsification": "P5 failures drop by <32/40 OR G5_LEN Comp@B falls below 1.0"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": "+0.10 to +0.118", "G3": 0.0, "G4": 0.0, "G5": "+0.35 to +0.429", "G6": 0.0},
+        "mechanism_endpoint": "Strong P5 packing recovery (cf_pack_rescue already proven 40/40 oracle-feasible), conditional on CostNorm beta not preferring small short partial foils in G5_LEN",
+        "regression_risk": "Moderate risk on G5_BOILERPLATE_LENGTH_SHIFT if short decoys pack first and crowd out 730-tok witness in token_budget=1500",
+        "latency_delta_us_p95": "+1 to +4 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "high",
+        "falsification": "Any G5_LEN family drops below Comp@B=1.0 when alpha=0.10, beta=0.50"
+      }
+    },
+    {
+      "transformation_id": "M01.3_COMBINED_SET_MENU_AND_PACK",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": "+0.118", "G3": "+0.60 to +1.00", "G4": 0.0, "G5": "+0.429 to +0.714", "G6": 0.0},
+        "mechanism_endpoint": "Additive composition over M01.1 (menu) + M01.2 (pack) without damping; unlocks joint delivery where G3/G5 need BOTH menu promotion and pack starvation protection",
+        "regression_risk": "Compounds M01.1 stale-saturation sensitivity with M01.2 cost scaling",
+        "latency_delta_us_p95": "+3 to +9 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium",
+        "falsification": "Combined Comp@B is strictly worse than max(M01.1, M01.2) or misses causal additivity check"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": "+0.118", "G3": "+0.20 to +0.70", "G4": 0.0, "G5": "+0.35 to +0.57", "G6": 0.0},
+        "mechanism_endpoint": "Delivers full P5 rescue from M01.2 plus whatever G3 menu headroom M01.1 opens without redundancy damping",
+        "regression_risk": "Negative interaction if M01.1 fills top-24 menu with many short 1-term foils that score well under M01.2 CostNorm",
+        "latency_delta_us_p95": "+4 to +10 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium",
+        "falsification": "Pure composition degrades G5 or G2 below M01.2 alone"
+      }
+    },
+    {
+      "transformation_id": "M02.1_RARITY_WEIGHTED_GROUP_COVERAGE",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": "0.0 to +0.09", "G2": 0.0, "G3": 0.0, "G4": 0.0, "G5": "+0.14 to +0.286 (16 flood P3)", "G6": 0.0},
+        "mechanism_endpoint": "Rescues 16/16 G5_FEASIBLE_FLOOD_PRESSURE (`fam_v2_g5_flood_tx`) P3 cutoffs by upweighting rare `v2_rare_tx` IDF mass above common flood terms",
+        "regression_risk": "Negative delta risk on G2 negation_scope if high-IDF entity overrides common 'not' token during partial queries (here witnesses match all 6 terms so full-cov holds)",
+        "latency_delta_us_p95": "+0.5 to +1.5 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium_high",
+        "falsification": "G5_FEASIBLE_FLOOD_PRESSURE (28-foil flood) P3 fails to improve, OR any G2 negation pair drops below 1.0"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": 0.0, "G4": 0.0, "G5": "+0.14 to +0.286", "G6": 0.0},
+        "mechanism_endpoint": "Primarily moves `G5_FEASIBLE_FLOOD_PRESSURE` TX families (2/7 G5 fams) into top-24 menu; zero help on cleanroom duplicates where foil already holds rare ID",
+        "regression_risk": "Low on full-coverage G2; moderate risk on heterogeneous natural G-F if common relational constraints carry low IDF",
+        "latency_delta_us_p95": "+0.5 to +2 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium",
+        "falsification": "Fails to promote `v2_rare_tx` witness past 28 common-term flood docs into top 24"
+      }
+    },
+    {
+      "transformation_id": "M02.2_SOFT_EXPONENT_OR_FLOOR_RELAX",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": "0.0 to +0.20", "G4": 0.0, "G5": "-0.14 to 0.0", "G6": 0.0},
+        "mechanism_endpoint": "Minimal isolated Comp@B improvement because G3 `40/40` witness sets ALREADY pass pool cap (`cov>=0.2`); p=0.5 narrows stale lead only modestly (`0.8/0.4 -> 1.41x`)",
+        "regression_risk": "High G5_BOILERPLATE_LENGTH_SHIFT nDCG@10 degradation at p<=0.5 as short single-term decoys surge in rank",
+        "latency_delta_us_p95": "0 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "high",
+        "falsification": "Alone rescues >20% of G3 without M01.1 while holding G5_LEN nDCG@10 >= 0.90"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": 0.0, "G4": 0.0, "G5": "-0.28 to 0.0", "G6": 0.0},
+        "mechanism_endpoint": "G3 witness `qps=1.98` vs foil `15.03` remains inverted even at p=0.5 (`lex 7.28*0.63=4.6` vs `14.56*0.89=13.0`), so 0 G3 gains alone while risking G5_LEN",
+        "regression_risk": "Likely regresses G5_LEN nDCG@10 at p=0.5",
+        "latency_delta_us_p95": "0 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "high",
+        "falsification": "Achieves >0 G3 menu@24 rescue on its own"
+      }
+    },
+    {
+      "transformation_id": "M03.1_FIELD_NORM_SATURATION_CAP",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": 0.0, "G4": 0.0, "G5": "+0.20 to +0.429", "G6": 0.0},
+        "mechanism_endpoint": "Global doc-length damping alpha in {0.25, 0.50} suppresses `1,055`-tok duplicate echoes in cleanroom G5_FLOOD while title_weight=1.5 retains G5_LEN Comp@B=1.0",
+        "regression_risk": "Narrow feasibility margin balancing `405` vs `1055` against `728` vs `9` in `G5_LEN`",
+        "latency_delta_us_p95": "+0.2 to +1 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium",
+        "falsification": "No `(title_weight, alpha)` grid point improves cleanroom G5_FLOOD (`>=16/24`) while holding G5_LEN (`16/16`)"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": 0.0, "G4": 0.0, "G5": "0.0 to +0.429", "G6": 0.0},
+        "mechanism_endpoint": "Tension trade-off: strong alpha (0.5) rescues cleanroom flood (`1055` vs `405`) yet hurts `G5_LEN` (`728` vs `9`) nDCG@10!",
+        "regression_risk": "High Pareto tension against G5_BOILERPLATE_LENGTH_SHIFT ancestor floor",
+        "latency_delta_us_p95": "+0.2 to +1 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium_high",
+        "falsification": "Simultaneously passes G5_LEN floor AND resolves 24/24 cleanroom flood"
+      }
+    },
+    {
+      "transformation_id": "M04.1_WHOLE_IDENTIFIER_CANONICAL_ALIAS",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": "+0.1818 (16/16 pure P2a + up to +24 morph+comp)", "G2": 0.0, "G3": "+0.0 to +0.2 (cov boost via bridge alias)", "G4": 0.0, "G5": 0.0, "G6": 0.0},
+        "mechanism_endpoint": "Eliminates all 16/16 pure P2a separator failures (`mesh_relay_z0` <-> `mesh-relay-z0`, `subsea_cable_r0` <-> `subsea-cable-r0`) while preserving exact numeric suffix specificity",
+        "regression_risk": "IndexBytes growth ~1.25x-1.60x (strictly bounded below 2.0x); zero false suffix collisions under boundary-delimited ordered signature",
+        "latency_delta_us_p95": "+1 to +4 us",
+        "index_bytes_ratio": "1.25 to 1.65",
+        "confidence": "high",
+        "falsification": "Fails any pure P2a sentinel/query, confuses `z0` vs `z90`, or exceeds 2.0x IndexBytes"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": "+0.1818 to +0.4545", "G2": 0.0, "G3": 0.0, "G4": 0.0, "G5": 0.0, "G6": 0.0},
+        "mechanism_endpoint": "Fixes 16/16 pure P2a unconditionally AND enables exact rare compound ID match (`BridgeGateV2F1N0`) on 24 G1_MORPH queries (`1.0` group hit jumps witness above 12 verb distractors!)",
+        "regression_risk": "Minimal if ordered boundary key (`id:p0|p1|...`) blocks concatenation ambiguity (`a_bc` vs `ab_c`)",
+        "latency_delta_us_p95": "+1 to +5 us",
+        "index_bytes_ratio": "1.30 to 1.75",
+        "confidence": "high",
+        "falsification": "G1_COMPOUND_IDENTIFIERS (`ORD` 16/16) drops below 1.00 OR any suffix/boundary collision occurs"
+      }
+    },
+    {
+      "transformation_id": "M04.2_DETERMINISTIC_RULE_MORPH_SUFFIX",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": "+0.15 to +0.273 (24 morph queries)", "G2": 0.0, "G3": 0.0, "G4": 0.0, "G5": 0.0, "G6": 0.0},
+        "mechanism_endpoint": "Bridges `synchronizing<->synchronized`, `authenticating<->authenticated`, `stabilizing<->stabilized`, `encrypting<->encrypted`; without M04.1 still competes with exact-verb distractors sharing `q=1.0` vs stem `q=0.7`",
+        "regression_risk": "Low risk on G2 if closed-class polarity/auxiliary tokens excluded from stemming",
+        "latency_delta_us_p95": "+1 to +3 us",
+        "index_bytes_ratio": "1.15 to 1.40",
+        "confidence": "medium",
+        "falsification": "Stemming quality `0.7` still loses to 12 distractors matching literal `synchronizing` (`1.0`), needing M04.1 compound ID to break tie"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": "0.0 to +0.18", "G2": 0.0, "G3": 0.0, "G4": 0.0, "G5": 0.0, "G6": 0.0},
+        "mechanism_endpoint": "Predicted small standalone delta on G1_MORPH_BRIDGE because distractors hold literal `synchronizing` (`q=1.0`) while target gets stem `q=0.70` and still misses `BridgeGateV2F1N0` without M04.1!",
+        "regression_risk": "Over-stemming risk on short technical tokens if length floor `<5` omitted",
+        "latency_delta_us_p95": "+1 to +3 us",
+        "index_bytes_ratio": "1.15 to 1.45",
+        "confidence": "high",
+        "falsification": "Standalone M04.2 rescues >=16/24 G1_MORPH queries without M04.1"
+      }
+    },
+    {
+      "transformation_id": "M05.1_SEGMENT_LOCAL_ORDER",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": "0.0 Comp; +0.00 to +0.02 nDCG", "G3": 0.0, "G4": 0.0, "G5": 0.0, "G6": 0.0},
+        "mechanism_endpoint": "Preserves 32/32 non-passive G2 pairs (including cross-clause if segments stay merged or paired with clause rule); isolates cross-sentence noise in multi-segment docs",
+        "regression_risk": "Danger on `clause_separated_conditional` (`When sig trips, act pauses. After that rec flushes.`) because period splits `sig/act` from `rec`, dropping single-segment fraction to 2/3 if cross-segment pairs ignored",
+        "latency_delta_us_p95": "0 to +1 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium_high",
+        "falsification": "Clause_cond (`4/4`) drops below 1.0 under segment-only scope"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": 0.0, "G4": 0.0, "G5": 0.0, "G6": 0.0},
+        "mechanism_endpoint": "Does NOT rescue any of the 8 passive-voice inversions; neutral or slight positive on multi-paragraph G-F",
+        "regression_risk": "Regresses `clause_separated_conditional` if segment cutoff prevents credit across period boundary",
+        "latency_delta_us_p95": "0 to +1 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "high",
+        "falsification": "Fixes any passive-voice pair (impossible cleanly since passive clause lies in 1 segment!)"
+      }
+    },
+    {
+      "transformation_id": "M05.2_PASSIVE_AUXILIARY_VOICE_CORRESPONDENCE",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": "0.0 Comp; +0.022 nDCG (both_top1 0.80->1.00)", "G3": 0.0, "G4": 0.0, "G5": 0.0, "G6": 0.0},
+        "mechanism_endpoint": "Flips all 8/8 passive-voice strict inversions (`0/8 -> 8/8`, G2 `true_bag_identical` sensitivity `32/40 -> 40/40 = 1.000`)",
+        "regression_risk": "Low if strictly gated on closed-class copula + `by` inside segment",
+        "latency_delta_us_p95": "+2 to +6 us",
+        "index_bytes_ratio": "1.00 to 1.12",
+        "confidence": "high",
+        "falsification": "Passive both_top1 < 6/8 OR regresses >=1/32 active/nonadj/cond/neg G2 pairs"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": "0.0 Comp; +0.0218 nDCG", "G3": 0.0, "G4": 0.0, "G5": 0.0, "G6": 0.0},
+        "mechanism_endpoint": "Directly cures passive-voice order inversion (`order_witness` restored 0.5 -> 1.0, `nDCG` on passive 0.6309 -> 1.0000); must be tested on held-out independent passive phrasings (`was/were/been`) in prospective eval!",
+        "regression_risk": "Low on synthetic G2; watch locative `'by'` false positives on G-F natural prose",
+        "latency_delta_us_p95": "+2 to +7 us",
+        "index_bytes_ratio": "1.02 to 1.15",
+        "confidence": "high",
+        "falsification": "Any active-voice G2 regression or failure to generalize beyond `is <V> by`"
+      }
+    },
+    {
+      "transformation_id": "M06.1_EXPLICIT_METADATA_VALIDITY_PRECEDENCE",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": "0.0 standalone (needs M01); stale_excl -> 1.0", "G4": 0.0, "G5": 0.0, "G6": "Comp=0; StaleExcl +1.000; nDCG +0.214 (G6_IMP 0.5->1.0)"},
+        "mechanism_endpoint": "Within OBSERVABILITY_EXTENSION bracket: raises G6 `stale_evidence_exclusion_rate` `0.000 -> 1.000`, `G6_IMPLICIT` `nDCG@10` `0.500 -> 1.000`, and suppresses all G3 stale foils (`30314..` removed, letting G3 pairs emerge even before M01!)",
+        "regression_risk": "Must never be compared unfairly against metadata-blind arms; risk on historical queries if `as_of` parser fails",
+        "latency_delta_us_p95": "+0.5 to +1.5 us",
+        "index_bytes_ratio": "1.00 to 1.03",
+        "confidence": "high",
+        "falsification": "Drops explicit historical `as_of_3000` Comp@B below 1.0 or leaves stale_exclusion < 0.95"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": "+0.50 to +1.00 (removing stale drafts frees menu@24!)", "G4": 0.0, "G5": 0.0, "G6": "StaleExcl +1.000; G6 nDCG 0.7857->1.000"},
+        "mechanism_endpoint": "Strong dual effect in metadata bracket: clears 32 stale foils in G3 AND raises G6 stale exclusion 0.000->1.000 + G6_IMPLICIT nDCG 0.5->1.0",
+        "regression_risk": "Zero epistemic validity outside metadata-enabled deployments; strictly separate bracket",
+        "latency_delta_us_p95": "+0.5 to +2 us",
+        "index_bytes_ratio": "1.01 to 1.04",
+        "confidence": "high",
+        "falsification": "Any G6 explicit `as_of` loss or failure to exclude invalid intervals"
+      }
+    },
+    {
+      "transformation_id": "M06.2_TEXTUAL_PROVENANCE_STALE_DEMOTION",
+      "scientist_1": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": "+0.0 to +0.50", "G4": 0.0, "G5": 0.0, "G6": "StaleExcl +0.0 to +0.43 (G6_IMP nDCG 0.5->1.0)"},
+        "mechanism_endpoint": "Attenuates self-marked `Superseded draft ...` headers in `G6_IMPLICIT` (`nDCG 0.5 -> 1.0`) and `G3`, while standing down strictly on `G6_EXPLICIT` (`revision_1/2`, `as_of_3000`)",
+        "regression_risk": "Cannot detect unmarked stale timestamps (`valid t=1000..2000` without draft header); must verify stand-down on comparative/historical queries",
+        "latency_delta_us_p95": "+1 to +3 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium",
+        "falsification": "Breaks explicit historical/version/comparative queries OR fails to stand down on supersession-policy queries"
+      },
+      "scientist_2": {
+        "delta_by_axis_comp": {"G1": 0.0, "G2": 0.0, "G3": "+0.0 to +0.50", "G4": 0.0, "G5": 0.0, "G6": "StaleExcl +0.0 to +0.43 (still <1.0 on G6_EXPLICIT v1 without metadata)"},
+        "mechanism_endpoint": "Recovers `G6_IMPLICIT` ranking #1 when drafts self-label 'Superseded', leaves `stale_exclusion = 0.0` whenever valid+stale both pack (`budget=24`) unless soft-filtered",
+        "regression_risk": "False demotion on natural prose citing `'draft'` or `'superseded'` constructively",
+        "latency_delta_us_p95": "+1 to +3 us",
+        "index_bytes_ratio": 1.0,
+        "confidence": "medium",
+        "falsification": "Degrades `G6_EXPLICIT` OR fails on natural unmarked superseded facts"
+      }
+    }
+  ]
+}
