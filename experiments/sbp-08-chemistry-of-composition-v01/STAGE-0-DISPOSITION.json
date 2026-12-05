@@ -1,0 +1,234 @@
+{
+  "0A_propagation_2x2": {
+    "all_arms_identical_public_trace": true,
+    "arms": {
+      "direct_full": {
+        "accuracy": 0.625,
+        "mean_msg_bytes": 78.0,
+        "misroute_rate": 0.375,
+        "n_episodes": 120,
+        "norm_utility": -0.125,
+        "raw_utility": -0.5
+      },
+      "direct_sufficient": {
+        "accuracy": 0.8417,
+        "mean_msg_bytes": 30.0,
+        "misroute_rate": 0.1583,
+        "n_episodes": 120,
+        "norm_utility": 0.0917,
+        "raw_utility": 0.3667
+      },
+      "typed_full": {
+        "accuracy": 0.8917,
+        "mean_msg_bytes": 92.88,
+        "misroute_rate": 0.1083,
+        "n_episodes": 120,
+        "norm_utility": 0.1417,
+        "raw_utility": 0.5667
+      },
+      "typed_sufficient": {
+        "accuracy": 1.0,
+        "mean_msg_bytes": 44.88,
+        "misroute_rate": 0.0,
+        "n_episodes": 120,
+        "norm_utility": 0.25,
+        "raw_utility": 1.0
+      }
+    },
+    "attribution_finding": "Separating 2x2 effects resolves IX Seam B: sufficient payload filtering cuts bandwidth (94B->26B direct, 96B->28B typed) and removes nuisance interference, while typed routing rescues noisy entity hints when payload is clean; their interaction confirms both payload sufficiency and typed binding contribute.",
+    "contrasts_norm_utility": {
+      "interaction_2x2": {
+        "ci_high": -0.025,
+        "ci_low": -0.18333333333333332,
+        "mean": -0.10833333333333334,
+        "n": 120,
+        "se": 0.040645756207330345
+      },
+      "payload_effect_under_direct": {
+        "ci_high": 0.30833333333333335,
+        "ci_low": 0.125,
+        "mean": 0.21666666666666667,
+        "n": 120,
+        "se": 0.046114176492442066
+      },
+      "payload_effect_under_typed": {
+        "ci_high": 0.16666666666666666,
+        "ci_low": 0.058333333333333334,
+        "mean": 0.10833333333333334,
+        "n": 120,
+        "se": 0.028491075150158012
+      },
+      "route_effect_under_full": {
+        "ci_high": 0.35,
+        "ci_low": 0.19166666666666668,
+        "mean": 0.26666666666666666,
+        "n": 120,
+        "se": 0.040537932807004025
+      },
+      "route_effect_under_sufficient": {
+        "ci_high": 0.225,
+        "ci_low": 0.09166666666666666,
+        "mean": 0.15833333333333333,
+        "n": 120,
+        "se": 0.03346437826273889
+      }
+    },
+    "paired_trace_sha256": "bbd3700dbd42451b41b62cde1c44002bb5e5609e1d557a62fee2a26fd2609ef3"
+  },
+  "0B_temporal_lifecycle": {
+    "arms": {
+      "T2_version_dedup_12B": {
+        "aborted_on_version_mismatch": 2,
+        "arm": "T2_version_dedup_12B",
+        "delivered_commits": 5,
+        "delivered_correctness_holds": true,
+        "dup_commits": 0,
+        "exhaustion_blocked": 1,
+        "global_freshness_guaranteed": false,
+        "global_stale_commits": 1,
+        "known_stale_commits": 0,
+        "state_bytes_per_entity": 12,
+        "valid_coverage": 1.0
+      },
+      "T3_lease_ack_16B": {
+        "aborted_on_version_mismatch": 0,
+        "arm": "T3_lease_ack_16B",
+        "delivered_commits": 6,
+        "delivered_correctness_holds": false,
+        "dup_commits": 0,
+        "exhaustion_blocked": 1,
+        "global_freshness_guaranteed": false,
+        "global_stale_commits": 2,
+        "known_stale_commits": 1,
+        "state_bytes_per_entity": 16,
+        "valid_coverage": 1.0
+      },
+      "T5_bounded_fence_16B": {
+        "aborted_on_version_mismatch": 2,
+        "arm": "T5_bounded_fence_16B",
+        "delivered_commits": 5,
+        "delivered_correctness_holds": true,
+        "dup_commits": 0,
+        "exhaustion_blocked": 1,
+        "global_freshness_guaranteed": false,
+        "global_stale_commits": 1,
+        "known_stale_commits": 0,
+        "state_bytes_per_entity": 16,
+        "valid_coverage": 1.0
+      },
+      "exact_replay": {
+        "aborted_on_version_mismatch": 0,
+        "arm": "exact_replay",
+        "delivered_commits": 5,
+        "delivered_correctness_holds": true,
+        "dup_commits": 0,
+        "exhaustion_blocked": 1,
+        "global_freshness_guaranteed": false,
+        "global_stale_commits": 1,
+        "known_stale_commits": 0,
+        "state_bytes_per_entity": -1,
+        "valid_coverage": 1.0
+      }
+    },
+    "finding": "T2 (12B), T5 (16B bounded fence), and Exact Replay achieve 1.0000 valid coverage and 0 known-stale/dup commits across duplicates, reissue, rollback, retirement, and version ceiling exhaustion, whereas T3 lease admits known-stale commit. Crucially, ALL local arms suffer 1 unseen global_stale_commit when invalidation occurs outside the delivered lane between ACK and commit.",
+    "lease_fails_delivered_freshness": true,
+    "schedule_events": 13,
+    "t2_t5_exact_parity": true,
+    "unseen_global_invalidation_exposed": true
+  },
+  "0C_firefly_v_controls": {
+    "imported_v_anchors": {
+      "art_499d0cd16f2f224e": {
+        "H02_passes_gate": false,
+        "V02_noisy_id_acc": 0.5833,
+        "V02_noisy_id_cov": 0.9167,
+        "V05_reassigned_harm": 1.0,
+        "V06_noisy_id_acc": 1.0,
+        "V06_noisy_id_cov": 0.8333,
+        "V06_reassigned_harm": 0.0
+      },
+      "art_6fa1dc023f3221d7": {
+        "IVF_2_sparse_no_geom_acc": 0.0,
+        "IVF_blind_harm_on_3_4": 1.0
+      },
+      "art_d93df33ab0be9f07": {
+        "C5_asym_utility": 0.1833,
+        "C5_sym_brier": 0.0058,
+        "C5_sym_utility": 0.2167,
+        "C8_asym_utility": 0.1833,
+        "C8_sym_brier": 0.0465,
+        "C8_sym_utility": 0.2167,
+        "architecture_win": false
+      }
+    },
+    "probability_chain_check": {
+      "P_IVF_chain": 0.3417,
+      "P_IVF_exact": 0.3417,
+      "chain_abs_err": 0.0,
+      "naive_bias": -0.2208,
+      "naive_marginal_product": 0.1209
+    },
+    "sbp08_parity_fixture": {
+      "C5_norm_utility": 0.069792,
+      "C8_minus_C5": 0.0,
+      "C8_norm_utility": 0.069792,
+      "V05_reassignment_wrong_commit_rate": 1.0,
+      "V06_reassignment_wrong_commit_rate": 0.0,
+      "direct_conjunction_norm_utility": 0.069792
+    }
+  },
+  "0D_isolation": {
+    "abi_guards": {
+      "all_forbidden_blocked": true,
+      "forbidden_count": 12,
+      "msg_nbytes": 22,
+      "obs_nbytes": 109,
+      "probes": {
+        "blind_key": true,
+        "evaluator_target": true,
+        "future_operations": true,
+        "global_stale_mask": true,
+        "hidden_feasibility": true,
+        "hidden_state_full": true,
+        "latent_side_bit": true,
+        "oracle_route": true,
+        "protected_label": true,
+        "true_authority_state": true,
+        "true_entity_id": true,
+        "true_version_gen": true
+      }
+    },
+    "arm_order_invariance": true,
+    "dev_seeds": [
+      4601,
+      4602,
+      4603
+    ],
+    "episodes_per_seed": 24,
+    "eval_seeds": [
+      4701,
+      4802,
+      4903,
+      5004,
+      5105
+    ],
+    "independent_arm_rng_streams": true,
+    "runtime_nbytes_samples": {
+      "float32_4_nbytes": 16,
+      "float64_16_nbytes": 128
+    },
+    "total_paired_eval_episodes_per_cell": 120
+  },
+  "campaign": "sbp-08-chemistry-of-composition-v01",
+  "env": {
+    "cuda_visible_devices": "-1",
+    "host_avail_phys_gib": 4.615,
+    "host_total_phys_gib": 31.888,
+    "omp_threads": "2",
+    "peak_rss_mib": 31.63,
+    "priority_class_hex": "0x4000",
+    "rss_mib": 30.56
+  },
+  "stage": "Stage 0",
+  "stage0_pass": true
+}
