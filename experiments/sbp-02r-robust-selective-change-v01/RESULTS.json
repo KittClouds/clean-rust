@@ -1,0 +1,61 @@
+{
+  "campaign": "sbp-02r-robust-selective-change-v01",
+  "disposition": "INDEPENDENT_EXPLORATORY_RESEARCH",
+  "qualification": "HOLD",
+  "generated_at_utc": "2026-12-02T00:06:24Z",
+  "runtime": {
+    "python_version": "3.13.15",
+    "numpy_version": "2.5.3",
+    "float_dtype_reference": "float64",
+    "cuda_visible_devices": "-1",
+    "omp_num_threads": "2",
+    "priority_below_normal": true,
+    "priority_class_hex": "0x4000",
+    "pid": 29852,
+    "rss_mib": 28.32,
+    "peak_rss_mib": 28.32,
+    "host_free_ram_gib": 6.354,
+    "torch_imported": false,
+    "cuda_available": false,
+    "num_threads_cap": 2
+  },
+  "parent_immutability_verified": true,
+  "parent_files_verified": 9,
+  "stage_a_summary": {
+    "g08_d4_repro_drift": 0.47546,
+    "g08_isolated_clean_drift": 0.0,
+    "cap_1024B_bugged": 0.35,
+    "cap_1024B_repaired": 0.3,
+    "cap_8192B_repaired": 1.0,
+    "ce09_corr_cos": 0.989949,
+    "ce09_orth_cos": 0.707107
+  },
+  "stage_b_summary": {
+    "sherman_morrison_max_diff": 3.3846259128722522e-12,
+    "b2_all_bounds_valid": true,
+    "b4_known_bound_viol_rate": 0.0,
+    "b4_under_04x_viol_rate": 0.15,
+    "joint_candidate_gate_passes_count": 0,
+    "joint_candidate_gate_total_conditions": 6
+  },
+  "stage_c_summary": {
+    "uncorr_scaling_alpha": 0.823,
+    "bias_scaling_alpha": 0.8985,
+    "closed_loop_scaling_alpha": 0.2145,
+    "evict_no_flush_err": 1.67523,
+    "repaired_flush_err": 0.56019,
+    "anchoring_unanchored_prot_drift": 0.177349,
+    "anchoring_selective_prot_drift": 0.104587,
+    "anchoring_selective_tgt2_err": 0.142977,
+    "h06r_1024B_dense": 0.650417,
+    "h06r_1024B_sparse": 0.3,
+    "h06r_1024B_hybrid_strict_992B": 0.504583
+  },
+  "hypothesis_dispositions": {
+    "C2-01_H01.3R_robust_updates": "FALSIFIED_UNIVERSAL_IMPROVEMENT_BOUNDARY_ESTABLISHED",
+    "C2-02_H04R_noop_and_small_revisions": "PARTIALLY_SUPPORTED_CALIBRATED_GATE_PLUS_FLUSH_REQUIRED",
+    "C2-03_H04_trajectory_history_anchoring": "SUPPORTED_WITHIN_TESTED_HORIZON_A4_BEATS_BLIND_RESET_AND_EMA",
+    "C2-04_H06R_strict_budget_crossover": "SUPPORTED_REFINED_HYBRID_LEADS_1024_2048B_SPARSE_REACHES_1.0_AT_4096B",
+    "C2-05_H07_link_identifiability_vs_feasibility": "CONFIRMED_SEPARATE_CONSTRUCTS_FUTURE_EXPEDITION_REQUIRED"
+  }
+}

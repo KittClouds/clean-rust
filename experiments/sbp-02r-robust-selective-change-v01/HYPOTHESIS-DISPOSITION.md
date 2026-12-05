@@ -1,0 +1,9 @@
+# Hypothesis Disposition (`C2-01` through `C2-05`)
+
+| Hypothesis | Statement Summary | Measured Verdict | Evidence Anchor |
+|---|---|---|---|
+| `C2-01` (`H01.3R`) | Robust explicit constraints / directional penalties improve Pareto frontier over exact/ridge/normalized ridge at matched effort & coverage | **FALSIFIED as general dominance (`0/6` passed joint candidate gate); valid only for strict worst-case soundness under small bounded `eta`** | `ROBUST-UPDATE-COMPARISON.json`, `UNCERTAINTY-CALIBRATION-REPORT.md` |
+| `C2-02` (`H04R`) | Semantic no-op & uncertainty-aware commit gates cut drift without suppressing small legitimate revisions | **PARTIALLY SUPPORTED: calibrated `1.5*sigma` gate eliminates `0.15` misses (`1.0 -> 0.0`) & cuts no-op drift, while cache requires flush-on-evict (`1.675 -> 0.560`)** | `NOOP-AND-SMALL-REVISION-REPORT.md`, `ITER2-ABLATION-REPORT.md` |
+| `C2-03` (`H04 traj`) | History-aware public anchors mitigate persistent drift at matched compute/bytes vs reset/EMA/oracle | **SUPPORTED (with explicit `+2,176 B` byte premium): `A4` cuts protected drift `41.0%` (`0.1773 -> 0.1046`) without `A1`/`A2` target corruption (`0.1430` vs `0.549/0.929`)** | `HISTORY-AWARE-PROTECTION-REPORT.md` |
+| `C2-04` (`H06R`) | Full-byte matched dense/sparse crossover survives repaired indexing & complete budgets (`1024..8192 B`) | **SUPPORTED WITH SHIFTED BOUNDARY: `1,024 B` strict (`992 B`) hybrid drops to `0.5046 < 0.6504` dense; hybrid wins at `2,048 B` (`0.8083`) and sparse hits `1.0000` at `4,096/8,192 B`** | `CAPACITY-AND-RESOURCE-RECONCILIATION.md`, `TEMPORAL-INTEGRITY-ATLAS.md` |
+| `C2-05` (`H07 link`) | Mechanism choice separates public identifiability from robust feasibility | **CONFIRMED AS STRUCTURAL SEPARATION: twins (`CE-09` `TV=0`) require defer even when ball feasible, while overlapping balls (`CE2R-03`) are infeasible despite separable `K_clean`** | `STAGE-A-DISPOSITION.json`, `GEOMETRIC-COUNTEREXAMPLES.md` |
