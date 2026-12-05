@@ -1,0 +1,375 @@
+{
+  "identity": "SSA-D09-PATH-B-DESIGN-SENSITIVITY-v01",
+  "status": "HYPOTHETICAL_DESIGN_SENSITIVITY_ONLY",
+  "corpus_or_model_inputs_read": false,
+  "evaluation_or_reference_inputs_read": false,
+  "inferential_target": "A fixed, prospectively adjudicated operation suite; no superpopulation claim over unseen grammatical operations.",
+  "candidate_rule": {
+    "equal_operation_weighted_effect_at_least_pp": 15,
+    "both_fixed_seed_effects_positive": true,
+    "positive_operation_breadth": "ceil(75% of fixed held-out operation count)",
+    "positive_name_panels_required": 3,
+    "positive_world_panels_required": 3,
+    "confidence_interval_gate": false,
+    "note": "The finite-suite effect is directly enumerated. These criteria are illustrative candidates, not an approved policy."
+  },
+  "assumptions": {
+    "baseline_operation_accuracy": "Beta(6,12), mean 1/3",
+    "crossed_world_and_name_pair_logit_approximated_by_additive_probability_shifts_sd": 0.04,
+    "per_seed_operation_effect_sd": 0.025,
+    "distributed_operation_effect_sd": 0.07,
+    "matched_case_outcome_sharing_probability": 0.75,
+    "worlds_per_operation": 8,
+    "name_pairs_per_operation": 4,
+    "world_panels": "Four disjoint panels of two worlds, each crossed with all name pairs",
+    "name_panels": "Four individual name-pair panels, each crossed with all worlds",
+    "interpretation": "Operating-characteristic sensitivity under invented outcome distributions, not empirical power, a significance test, or an estimate of real model performance."
+  },
+  "simulation": {
+    "seed": 20261019,
+    "replicates_per_condition": 5000
+  },
+  "results": [
+    {
+      "scenario": "null",
+      "heldout_operations": 2,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 2/2 operations positive",
+      "simulated_mean_effect_pp": 0.021562499925494194,
+      "simulated_seed_effect_pp": [
+        0.006562499795109034,
+        0.03656249865889549
+      ],
+      "candidate_gate_pass_rate": 0.0,
+      "monte_carlo_se_pass_rate": 0.0,
+      "name_panel_positive_fraction_mean": 0.3988,
+      "world_panel_positive_fraction_mean": 0.3986
+    },
+    {
+      "scenario": "distributed_15pp",
+      "heldout_operations": 2,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 2/2 operations positive",
+      "simulated_mean_effect_pp": 15.063905715942383,
+      "simulated_seed_effect_pp": [
+        14.99781322479248,
+        15.130000114440918
+      ],
+      "candidate_gate_pass_rate": 0.4708,
+      "monte_carlo_se_pass_rate": 0.007058999362515909,
+      "name_panel_positive_fraction_mean": 0.93165,
+      "world_panel_positive_fraction_mean": 0.93185
+    },
+    {
+      "scenario": "distributed_20pp",
+      "heldout_operations": 2,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 2/2 operations positive",
+      "simulated_mean_effect_pp": 19.954530715942383,
+      "simulated_seed_effect_pp": [
+        19.864686965942383,
+        20.044374465942383
+      ],
+      "candidate_gate_pass_rate": 0.7668,
+      "monte_carlo_se_pass_rate": 0.005980263539343396,
+      "name_panel_positive_fraction_mean": 0.9759,
+      "world_panel_positive_fraction_mean": 0.9748
+    },
+    {
+      "scenario": "single_operation_40pp",
+      "heldout_operations": 2,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 2/2 operations positive",
+      "simulated_mean_effect_pp": 19.955156326293945,
+      "simulated_seed_effect_pp": [
+        19.8309383392334,
+        20.079374313354492
+      ],
+      "candidate_gate_pass_rate": 0.4166,
+      "monte_carlo_se_pass_rate": 0.006972007458401059,
+      "name_panel_positive_fraction_mean": 0.98955,
+      "world_panel_positive_fraction_mean": 0.9907
+    },
+    {
+      "scenario": "null",
+      "heldout_operations": 3,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 3/3 operations positive",
+      "simulated_mean_effect_pp": -0.027395837008953094,
+      "simulated_seed_effect_pp": [
+        -0.056666672229766846,
+        0.0018748755101114511
+      ],
+      "candidate_gate_pass_rate": 0.0,
+      "monte_carlo_se_pass_rate": 0.0,
+      "name_panel_positive_fraction_mean": 0.41705,
+      "world_panel_positive_fraction_mean": 0.41025
+    },
+    {
+      "scenario": "distributed_15pp",
+      "heldout_operations": 3,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 3/3 operations positive",
+      "simulated_mean_effect_pp": 14.986771583557129,
+      "simulated_seed_effect_pp": [
+        15.007506370544434,
+        14.966050148010254
+      ],
+      "candidate_gate_pass_rate": 0.4948,
+      "monte_carlo_se_pass_rate": 0.007070685398177464,
+      "name_panel_positive_fraction_mean": 0.9714,
+      "world_panel_positive_fraction_mean": 0.9704
+    },
+    {
+      "scenario": "distributed_20pp",
+      "heldout_operations": 3,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 3/3 operations positive",
+      "simulated_mean_effect_pp": 19.96968650817871,
+      "simulated_seed_effect_pp": [
+        20.02356719970703,
+        19.915842056274414
+      ],
+      "candidate_gate_pass_rate": 0.8086,
+      "monte_carlo_se_pass_rate": 0.005563560730323702,
+      "name_panel_positive_fraction_mean": 0.9932,
+      "world_panel_positive_fraction_mean": 0.99405
+    },
+    {
+      "scenario": "single_operation_40pp",
+      "heldout_operations": 3,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 3/3 operations positive",
+      "simulated_mean_effect_pp": 13.23062515258789,
+      "simulated_seed_effect_pp": [
+        13.273737907409668,
+        13.187521934509277
+      ],
+      "candidate_gate_pass_rate": 0.1208,
+      "monte_carlo_se_pass_rate": 0.004608847144351828,
+      "name_panel_positive_fraction_mean": 0.97905,
+      "world_panel_positive_fraction_mean": 0.98025
+    },
+    {
+      "scenario": "null",
+      "heldout_operations": 4,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 3/4 operations positive",
+      "simulated_mean_effect_pp": -0.08187500387430191,
+      "simulated_seed_effect_pp": [
+        -0.014375000260770321,
+        -0.14937500655651093
+      ],
+      "candidate_gate_pass_rate": 0.0,
+      "monte_carlo_se_pass_rate": 0.0,
+      "name_panel_positive_fraction_mean": 0.41905,
+      "world_panel_positive_fraction_mean": 0.4158
+    },
+    {
+      "scenario": "distributed_15pp",
+      "heldout_operations": 4,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 3/4 operations positive",
+      "simulated_mean_effect_pp": 15.021328926086426,
+      "simulated_seed_effect_pp": [
+        15.037812232971191,
+        15.004843711853027
+      ],
+      "candidate_gate_pass_rate": 0.485,
+      "monte_carlo_se_pass_rate": 0.007067885115082163,
+      "name_panel_positive_fraction_mean": 0.98745,
+      "world_panel_positive_fraction_mean": 0.9882
+    },
+    {
+      "scenario": "distributed_20pp",
+      "heldout_operations": 4,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 3/4 operations positive",
+      "simulated_mean_effect_pp": 20.016407012939453,
+      "simulated_seed_effect_pp": [
+        20.048280715942383,
+        19.98453140258789
+      ],
+      "candidate_gate_pass_rate": 0.8534,
+      "monte_carlo_se_pass_rate": 0.005002168329834572,
+      "name_panel_positive_fraction_mean": 0.9984,
+      "world_panel_positive_fraction_mean": 0.99805
+    },
+    {
+      "scenario": "single_operation_40pp",
+      "heldout_operations": 4,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 3/4 operations positive",
+      "simulated_mean_effect_pp": 9.978515625,
+      "simulated_seed_effect_pp": [
+        10.024374961853027,
+        9.932656288146973
+      ],
+      "candidate_gate_pass_rate": 0.0256,
+      "monte_carlo_se_pass_rate": 0.002233590830926739,
+      "name_panel_positive_fraction_mean": 0.9664,
+      "world_panel_positive_fraction_mean": 0.9671
+    },
+    {
+      "scenario": "null",
+      "heldout_operations": 6,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 5/6 operations positive",
+      "simulated_mean_effect_pp": 0.0067187463864684105,
+      "simulated_seed_effect_pp": [
+        0.024791687726974487,
+        -0.01135416142642498
+      ],
+      "candidate_gate_pass_rate": 0.0,
+      "monte_carlo_se_pass_rate": 0.0,
+      "name_panel_positive_fraction_mean": 0.44025,
+      "world_panel_positive_fraction_mean": 0.4416
+    },
+    {
+      "scenario": "distributed_15pp",
+      "heldout_operations": 6,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 5/6 operations positive",
+      "simulated_mean_effect_pp": 14.951874732971191,
+      "simulated_seed_effect_pp": [
+        14.92604923248291,
+        14.977702140808105
+      ],
+      "candidate_gate_pass_rate": 0.4904,
+      "monte_carlo_se_pass_rate": 0.007069764352508505,
+      "name_panel_positive_fraction_mean": 0.99745,
+      "world_panel_positive_fraction_mean": 0.99735
+    },
+    {
+      "scenario": "distributed_20pp",
+      "heldout_operations": 6,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 5/6 operations positive",
+      "simulated_mean_effect_pp": 19.935625076293945,
+      "simulated_seed_effect_pp": [
+        19.903972625732422,
+        19.96731185913086
+      ],
+      "candidate_gate_pass_rate": 0.9044,
+      "monte_carlo_se_pass_rate": 0.004158380453974841,
+      "name_panel_positive_fraction_mean": 0.99995,
+      "world_panel_positive_fraction_mean": 1.0
+    },
+    {
+      "scenario": "single_operation_40pp",
+      "heldout_operations": 6,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 5/6 operations positive",
+      "simulated_mean_effect_pp": 6.672082901000977,
+      "simulated_seed_effect_pp": [
+        6.618858337402344,
+        6.725300312042236
+      ],
+      "candidate_gate_pass_rate": 0.0,
+      "monte_carlo_se_pass_rate": 0.0,
+      "name_panel_positive_fraction_mean": 0.94135,
+      "world_panel_positive_fraction_mean": 0.9425
+    },
+    {
+      "scenario": "null",
+      "heldout_operations": 8,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 6/8 operations positive",
+      "simulated_mean_effect_pp": -0.01210937462747097,
+      "simulated_seed_effect_pp": [
+        -0.02445312589406967,
+        0.00023437500931322575
+      ],
+      "candidate_gate_pass_rate": 0.0,
+      "monte_carlo_se_pass_rate": 0.0,
+      "name_panel_positive_fraction_mean": 0.4479,
+      "world_panel_positive_fraction_mean": 0.4461
+    },
+    {
+      "scenario": "distributed_15pp",
+      "heldout_operations": 8,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 6/8 operations positive",
+      "simulated_mean_effect_pp": 15.073243141174316,
+      "simulated_seed_effect_pp": [
+        15.070000648498535,
+        15.076483726501465
+      ],
+      "candidate_gate_pass_rate": 0.5168,
+      "monte_carlo_se_pass_rate": 0.00706707520831638,
+      "name_panel_positive_fraction_mean": 0.99935,
+      "world_panel_positive_fraction_mean": 0.99955
+    },
+    {
+      "scenario": "distributed_20pp",
+      "heldout_operations": 8,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 6/8 operations positive",
+      "simulated_mean_effect_pp": 20.075273513793945,
+      "simulated_seed_effect_pp": [
+        20.027109146118164,
+        20.123437881469727
+      ],
+      "candidate_gate_pass_rate": 0.9422,
+      "monte_carlo_se_pass_rate": 0.0033002775640845715,
+      "name_panel_positive_fraction_mean": 1.0,
+      "world_panel_positive_fraction_mean": 1.0
+    },
+    {
+      "scenario": "single_operation_40pp",
+      "heldout_operations": 8,
+      "worlds_per_operation": 8,
+      "name_pairs_per_operation": 4,
+      "squares_per_operation": 32,
+      "breadth_rule": ">= 6/8 operations positive",
+      "simulated_mean_effect_pp": 4.983945369720459,
+      "simulated_seed_effect_pp": [
+        5.054922103881836,
+        4.912968635559082
+      ],
+      "candidate_gate_pass_rate": 0.0,
+      "monte_carlo_se_pass_rate": 0.0,
+      "name_panel_positive_fraction_mean": 0.9151,
+      "world_panel_positive_fraction_mean": 0.9153
+    }
+  ],
+  "script_sha256": "768e2bdd122a05aaa013b21575e6ae51f7b622b4731883f46dee851275a164bc"
+}

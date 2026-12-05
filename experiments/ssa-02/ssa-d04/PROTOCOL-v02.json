@@ -1,0 +1,70 @@
+{
+  "identity": "SSA-D04-ROLE-ACCESSIBILITY-v02",
+  "name": "Representation and Role Accessibility",
+  "status": "FROZEN_DEVELOPMENT_DIAGNOSTIC_PREINFERENCE",
+  "scope": "128 locally authored synthetic TRUSTS assertions; no SSA-02 qualification or protected material",
+  "protocol_ancestry": {
+    "supersedes": "PROTOCOL-v01.json",
+    "reason": "Pre-inference audit found exact anonymized-template overlap between v01 frames and D02 TRAIN_FIT / D03. v01 is retained unchanged as the failed panel draft; this version fixes the panel before model inference."
+  },
+  "question": "Where, if anywhere, do frozen token, gold-span-local, entity-pair, or pooled/node readouts support voice-invariant and reversal-sensitive two-role binding?",
+  "primary_endpoint": "complete commuting-square exactness: the predicted typed TRUSTS proposition is correct in all four active/passive by original/reversed cells for one construction family and name pair",
+  "interpretation_rule": "Descriptive only; demonstrate accessibility on this panel only if a frozen-feature readout exceeds both first/last-mention controls and the D02-TRAIN_FIT surface-pair control on square exactness. No numerical cutoff, promotion, or causal claim is specified.",
+  "panel": {
+    "relation": "TRUSTS",
+    "construction_families": 4,
+    "name_pairs": 8,
+    "cells_per_square": 4,
+    "sentences": 128,
+    "commuting_squares": 32,
+    "role_reversal_pairs": 64,
+    "active_passive_equivalence_pairs": 64,
+    "name_pairs_fixed": [
+      ["Avenor", "Belqis"], ["Cireth", "Dalmor"], ["Eshka", "Fyrven"], ["Gorali", "Hesketh"],
+      ["Iverna", "Jorvik"], ["Kelmor", "Luthai"], ["Mavren", "Noreth"], ["Othira", "Pelvek"]
+    ],
+    "frames_fixed": [
+      {"family": "trust_active_confidence", "voice": "active", "text": "{agent} places confidence in {recipient}."},
+      {"family": "trust_active_regard", "voice": "active", "text": "{agent} regards {recipient} as dependable."},
+      {"family": "trust_active_count", "voice": "active", "text": "{agent} can count on {recipient}."},
+      {"family": "trust_active_deem", "voice": "active", "text": "{agent} deems {recipient} trustworthy."},
+      {"family": "trust_passive_confidence", "voice": "passive", "text": "Confidence is placed in {recipient} by {agent}."},
+      {"family": "trust_passive_regard", "voice": "passive", "text": "{recipient} is regarded as dependable by {agent}."},
+      {"family": "trust_passive_count", "voice": "passive", "text": "{recipient} can be counted on by {agent}."},
+      {"family": "trust_passive_deem", "voice": "passive", "text": "{recipient} is deemed trustworthy by {agent}."}
+    ],
+    "assertion_status": "direct positive PRESENT only; no source, time, negation, or epistemic operator",
+    "semantics": "All four cells of each family/name square have the same predeclared TRUSTS relation; participant reversal swaps agent and recipient. Lexical equivalence is synthetic and not independently adjudicated."
+  },
+  "frozen_sources": {
+    "encoder_and_heads": "same D02 frozen LFM2.5 encoder and R1/R2 seed-211 heads as D03; hashes verified from D02 receipts",
+    "training_population": "opened D02 TRAIN_FIT only; no D04 case used for fitting, representation selection, or threshold selection",
+    "construction_holdout": "D02 preselected per-relation template holdout excluded from fitting; exact anonymized templates are asserted disjoint from D02 TRAIN_FIT and the D03 panel before inference",
+    "name_holdout": "all D04 names are asserted disjoint from D02 and D03 names before inference",
+    "probe_recipes": "fixed alpha=1 deterministic ridge; role-wise dimensions 64 and 128, D02 projection seed 140231; no D04 adaptation",
+    "pair_readout": "For every D02 TRAIN_FIT TRUSTS sample outside the fixed template holdout, fit one positive ordered pair and its reversed negative. Project context and mention means to d=64/128 with seeds 140245/140261; feature is [context, agent, recipient, agent*recipient, agent-recipient]. Entity-pair-only replaces context with zeros. Fit scalar ridge alpha=1; choose the higher score among the two valid D04 ordered pairs. No threshold or D04 fitting.",
+    "surface_control": "candidate-pair-marked hashed 1-3gram ridge of width 4096, trained on the same eligible D02 TRAIN_FIT propositions and template holdout; positive ordered pair versus reversed negative",
+    "positional_controls": ["first mentioned entity", "last mentioned entity"]
+  },
+  "representation_conditions": [
+    "token contextual: frozen encoder token features pooled over the gold assertion span and candidate entity mentions",
+    "gold-span local: frozen R1/R2 local readout features pooled over gold assertion and candidate mention spans",
+    "pooled/node: frozen R1/R2 node embeddings from the gold assertion span paired with local candidate features",
+    "entity-pair: jointly scored ordered candidate mention pair with fixed pair interaction features and a zero context block; raw mention vectors, same 5*d feature width as other pair readouts"
+  ],
+  "controls": {
+    "gold_span": "diagnostic only; gold assertion span is supplied to representation extraction, not to the input-only head path",
+    "input_only": "frozen heads decode from public text/entities without reference spans or target fields",
+    "surface": "D02 TRAIN_FIT-only pair-marked lexical ridge control; no D04 fit",
+    "position": "first/last mention controls"
+  },
+  "prohibitions": [
+    "no D04-trained probe or threshold",
+    "no head or encoder update, LoRA, new backbone, TP, R-GCN, or architecture search",
+    "no ADVISES conclusion from inadequate post-holdout support; predicate transfer is deferred",
+    "no SSA-02 qualification inputs, references, predictions, grants, or evaluators",
+    "no protected evaluation access",
+    "no operational promotion or qualification claim"
+  ],
+  "decision_boundary": "This small synthetic diagnostic can locate a candidate accessibility/readout boundary on the tested frames; it cannot prove general transfer, absence of information in the backbone, or causal use by a frozen SSA head."
+}

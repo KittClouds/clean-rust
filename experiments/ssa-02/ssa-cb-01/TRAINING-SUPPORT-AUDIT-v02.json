@@ -1,0 +1,102 @@
+{
+  "identity": "SSA-CB-01-TRAINING-SUPPORT-AUDIT-v02",
+  "status": "READ_ONLY_TRAINING_SOURCE_AUDIT",
+  "evaluation_inputs_or_predictions_opened": false,
+  "read_allowlist": [
+    "D07/FINAL-RECEIPT.json (hash manifest only)",
+    "D07/TRAINING-EXAMPLES.jsonl",
+    "D07/TRAINING-INPUTS.jsonl",
+    "D07/PROTOCOL.json",
+    "D08B/TRAIN-INPUTS.jsonl",
+    "D08B/TRAIN-SPANS.jsonl",
+    "D08B/TRAIN-TARGETS.jsonl"
+  ],
+  "source_identities": {
+    "D07": {
+      "final_receipt_sha256": "f1d11c84b9bf0155e5668ef07e55a3fd881dcba2d36dd4110c182365b382540e",
+      "training_examples_sha256": "0db5e359302954f93857f58042da6e3e4ba3889772092ac0e6665f9c437a4f71",
+      "training_inputs_sha256": "f99e5abb0e83c93d7e762f000da8fb881074d6335452f2a7de50cbbc47eacc55"
+    },
+    "D08B": {
+      "train_inputs_sha256": "98e1e11ceb37d150f08d80d25e7397abac48c90edc9c99a3bd31c0cbf3fcd2e8",
+      "train_spans_sha256": "1bcd514a7e6ec0bd9d62d5e0abe718f0d5ab987ab35410cd291b5dbb83b97f01",
+      "train_targets_sha256": "7d165b835a31c1b4dc2cc74e3bf9af747ffc2c03ac2502677934ec53764fcfc2"
+    }
+  },
+  "D07_high_diversity": {
+    "rows": 64,
+    "construction_family_count": 16,
+    "semantic_world_count": 16,
+    "family_world_combinations": 16,
+    "rows_per_family": [
+      4
+    ],
+    "worlds_per_family": [
+      1
+    ],
+    "cells_per_family": 4,
+    "active_passive_and_forward_reverse_cells_balanced": true,
+    "predicate_lexical_forms_observed": [
+      "trust",
+      "trusted",
+      "trusts"
+    ],
+    "distinct_entity_names": 32,
+    "construction_family_boundary": "Exact active/passive template-pair family as declared in the frozen D07 protocol; not independently audited as 16 broad or independent grammatical transformations.",
+    "family_world_counts": {
+      "canonical": 1,
+      "directed_trust": 1,
+      "emphatic": 1,
+      "fact_clause": 1,
+      "fact_tail": 1,
+      "for_topic": 1,
+      "gerund_nominal": 1,
+      "it_is_true": 1,
+      "object_cleft": 1,
+      "predicate_focus": 1,
+      "preposed_frame": 1,
+      "present_account": 1,
+      "recipient_topic": 1,
+      "reporting_free": 1,
+      "subject_cleft": 1,
+      "trust_nominal": 1
+    }
+  },
+  "D08B_training": {
+    "rows": 64,
+    "same_ids_and_text_as_D07_high_diversity": true,
+    "TRAIN_only_files_read": true
+  },
+  "proposed_floor_comparison": {
+    "required_family_world_combinations": 192,
+    "available_high_diversity_family_world_combinations": 16,
+    "support_ratio": 0.083333,
+    "deficit": "The prior 64-row source does not satisfy the proposed 24-family x 8-world teaching support. A new training-only teaching corpus is required before any future fit."
+  },
+  "D07_protocol": {
+    "sha256": "784f497b2a3b2a298ad553a65e17bb2d94a0009f41d2dd9ca6b77290f675f625",
+    "identity": "SSA-D07-TWO-AXIS-BINDING-v01",
+    "high_diversity_family_count": 16,
+    "high_diversity_family_ids": [
+      "canonical",
+      "it_is_true",
+      "emphatic",
+      "fact_clause",
+      "subject_cleft",
+      "object_cleft",
+      "recipient_topic",
+      "gerund_nominal",
+      "trust_nominal",
+      "fact_tail",
+      "for_topic",
+      "preposed_frame",
+      "directed_trust",
+      "reporting_free",
+      "present_account",
+      "predicate_focus"
+    ],
+    "declared_family_boundary": "A frame family is the exact active/passive sentence-template pair in this finite protocol. This is not a claim that the 16 authored frames span natural-language construction diversity."
+  },
+  "audit_v02_script_sha256": "f1035ce54abec39995482daf87b6b91ca1d6f52cbedc94fb847e54742348959b",
+  "audit_v01_module_sha256": "8331ff7c2af9c6d1fdb449524a671666cc372538c2f7289a6fb09c55626730b8"
+}

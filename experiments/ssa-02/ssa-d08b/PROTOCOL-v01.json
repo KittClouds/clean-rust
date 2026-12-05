@@ -1,0 +1,74 @@
+{
+  "identity": "SSA-D08B-PREDICATE-ANCHORED-BINDING-v03",
+  "status": "FROZEN_DEVELOPMENT_DIAGNOSTIC",
+  "question": "Does a predicate-conditioned directional interaction improve voice- and role-sensitive TRUSTS binding over the frozen D07 scorer and a matched predicate-context control?",
+  "scope": "Bounded local development diagnostic only. No SSA-02 qualification, Chief material, protected evaluation, operational authority, backbone update, or architecture search.",
+  "predecessor": {
+    "identity": "SSA-D07-TWO-AXIS-BINDING-v01",
+    "final_receipt_sha256": "f1d11c84b9bf0155e5668ef07e55a3fd881dcba2d36dd4110c182365b382540e",
+    "feature_cache_sha256": "fb8829163c383f39592baf09bc1daa61441ffea86282f08cc4096c3621902fa5",
+    "encoder_revision": "0b649ad0c684378b03d4d8304f7577a662ab89bc",
+    "encoder_weights_sha256": "e2365f4805d311697d46c9aa326e50862466dab0b62c94b67c22b61aa779e45d"
+  },
+  "arms": {
+    "d07_frozen": "Replay both existing D07 high-diversity endpoint checkpoints using the unchanged D07 full-context ordered-pair feature ABI.",
+    "role_neutral": "New matched readout with [predicate, candidate-A, candidate-B, A*B, predicate*(A+B)] features. Predicate contributions are candidate-symmetric and cancel from the shared scorer's role margin.",
+    "predicate_anchored": "New matched readout with [predicate, candidate-A, candidate-B, A*B, predicate*(A-B)] features. The final block couples predicate context to ordered candidate roles and changes sign on candidate exchange."
+  },
+  "feature_contract": {
+    "encoder": "Frozen LFM2.5-Encoder-230M, existing D02 revision and weights; CPU inference only.",
+    "input_spans": "Oracle character spans for one predicate and the two entity mentions. Span sidecar contains only row id, predicate interval, and neutral entity ids e0/e1 with intervals; it contains no role, direction, class, family, or target fields.",
+    "entity_order": "Candidate order is the public row entity order e0,e1; target roles are separate scorer-side records.",
+    "dimension": 128,
+    "projection_seeds": {"context": 140245, "entity": 140261},
+    "feature_width": 640,
+    "readout": "Shared affine scalar score over both ordered candidates; 641 trainable parameters for each learned arm.",
+    "baseline": "D07 unchanged text-context/entity projections and high-diversity endpoint checkpoints."
+  },
+  "training": {
+    "source": "The exact 64 high-diversity TRAIN rows and labels from sealed D07; no D07 evaluation targets are used for fitting.",
+    "arms": ["role_neutral", "predicate_anchored"],
+    "seeds": [101, 211],
+    "optimizer": {"name": "Adam", "learning_rate": 0.02, "weight_decay": 0.0001, "updates": 64, "batching": "full-batch", "device": "cpu"},
+    "objective": "Two-class cross-entropy over the two ordered candidate scores.",
+    "endpoint": "Fixed update 64; no validation checkpoint selection or threshold tuning. Checkpoints every four updates are retained; only update 64 is scored as endpoint."
+  },
+  "evaluation": {
+    "population": "Locally authored and stipulated synthetic TRUSTS statements. Development-only; not independently adjudicated and not fresh qualification.",
+    "construction_matrix": {
+      "familiar_controls": ["canonical", "it_is_true"],
+      "new_families": ["that_clause", "relative_role", "interrogative_echo", "recipient_cleft", "nominal_source", "trust_direction", "relative_nominal", "fronted_topic"],
+      "family_unit": "A template-pair family with active/passive realizations; all cells of a commuting square share one family and one abstract ordered pair.",
+      "overlap_rule": "New active/passive templates must be exact-string distinct from every D07 training and held-out template pair after whitespace/case normalization."
+    },
+    "name_matrix": {
+      "familiar": "D07 TRAIN names, re-paired on matching edges absent from D07 train and evaluation pairings.",
+      "new": "32 deterministic pronounceable names filtered against all predecessor development names and D07 names; four panels of eight.",
+      "pairs_per_panel": 4,
+      "pairing_edges": [[0, 3], [1, 2], [4, 7], [5, 6]],
+      "world_count_per_construction_and_name_status": 16
+    },
+    "commuting_cells": ["active_forward", "active_reversed", "passive_forward", "passive_reversed"],
+    "rows": 1280,
+    "primary": ["complete four-cell square exactness on new-family x new-name cells", "active/passive meaning agreement", "role-reversal correctness", "paired name-renaming agreement"],
+    "secondary": ["typed-row accuracy", "family/name-panel results", "candidate-order exchange check", "predicate-zero ablation", "fixed row-permuted-predicate ablation"],
+    "ablation": {"zero_predicate": "Set projected predicate vector to zero for every evaluation row.", "permuted_predicate": "Apply a fixed seed-20261018 row permutation to projected predicate vectors, independent of targets and grouping."},
+    "paired_unit": "The four cells within a square and the same abstract pair across name panels are repeated measures, not independent samples."
+  },
+  "pre_fit_gates": [
+    "All D07 sealed members and both selected D07 checkpoints verify against the predecessor receipt.",
+    "Input and span interfaces exclude role labels, direction, construction family, and target metadata.",
+    "Changing scorer-side targets cannot change model features.",
+    "Predicate and entity spans align to nonempty encoder token sets with exact source offsets.",
+    "Role-neutral predicate terms are candidate-symmetric; the anchored interaction changes with candidate order and is not algebraically equivalent to the role-neutral control or D07 feature map.",
+    "New template pairs are disjoint by exact normalized template text from all D07 frame pairs.",
+    "Matched new arms have identical 641-parameter readouts, seeds, training examples, optimizer, update count, and endpoint rule."
+  ],
+  "prohibitions": [
+    "No backbone extraction training, LoRA, TP/R-GCN, wider model, extra architecture, threshold search, or additional training support.",
+    "No reference/target fields in feature extraction or model input.",
+    "No model prediction may alter panel, target, split, dose, or scoring.",
+    "No SSA-02 qualification or protected evaluation access."
+  ],
+  "interpretation_boundary": "This tests a predicate-anchored directional feature on one fixed frozen encoder, one synthetic TRUSTS curriculum, two seeds, and locally stipulated construction families. A gain does not establish natural-language qualification; a null result does not prove the backbone lacks role information."
+}
