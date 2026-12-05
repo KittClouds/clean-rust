@@ -1,0 +1,215 @@
+{
+  "schema": "genesis_gen.gen04_prospective_qualification_design/v2",
+  "design_id": "GEN_04_PROSPECTIVE_QUALIFICATION_DESIGN_V02",
+  "authority_status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "requires_dual_scientist_concurrence": true,
+  "requires_explicit_owner_go": true,
+  "supersedes_design": "GEN_04_PROSPECTIVE_HANDOFF_FREEZE_V01.json (reconciles +META DoF 7/9, restores OPT-DEV-ORD+META ancestor, locks w=6 b=0.85 M05.2, corrects 34-family tail-mass 6.8 citation, integrates dev-only power & isolated budget calibrations, incorporates Track 1 N1-N3 / Track 2 G-F / EXP-4C..4E / GEN-05 forecast separation)",
+  "governance_and_custody": {
+    "canonical_qps_v201_commit": "4daf48d04c9930255f2df05139f97343cc0c0f04",
+    "canonical_qps_clean": true,
+    "prospective_consumed": false,
+    "existing_sealed_material_preserved": true,
+    "if_existing_sealed_insufficient": "Preserve untouched; commission separately versioned independent set under external custody (never rewrite an existing holdout).",
+    "forbidden_external_leak_sources": ["clean-rust/phoenix internal", "fob01-p4", "fob01-operational", "H1-QUAL-v04", "BEIR", "WITNESS", "FF-UB", "128-JEV", "Custody V02"],
+    "no_tuning_from_prospective": true,
+    "no_adaptive_routing_or_diagnosis_in_arms": true,
+    "no_operational_phoenix_or_kammi_library_modification": true,
+    "no_production_promotion": true
+  },
+  "reconciled_identities_and_historical_errata": {
+    "m052_original_vs_replay": {
+      "locked_opt_gen_m052": { "passive_window_max_tokens": 6, "voice_order_bonus": 0.85 },
+      "reason": "Both GEN-02 Round 4 preference and GEN-03 EXP-3B Round 4 accepted M05.2(w=6, b=0.85) cleanly (74.20 us in EXP-3B R4); Round 5 replay evaluated M05.2(w=8, b=0.85) with delta_J=0.0000 and retained the w=6, b=0.85 parent.",
+      "w8_variant_segregated": true
+    },
+    "metadata_bracket_complexity_and_ancestor": {
+      "ord_meta_verified_history": "Accepted M06.1(HardFilter) in GEN-02 Round 1, stopped Round 2 (J=0.898162). Restored explicitly as +META bracket ancestor.",
+      "dof_formula_verified_from_policy_rs": "M01.3=3 + M04.1=2 + M06.1(MetaValidity)=2 + M05.2=2 (M06.2(TextStale)=1).",
+      "reconciled_dofs": {
+        "OPT-DEV-ORD+META": 2,
+        "OPT-DEV-POOLED+META": 7,
+        "OPT-GEN+META": 9
+      },
+      "reconciliation_note": "Corrects previous v01 handoff draft which misstated OPT-DEV-POOLED+META as 6 DoF and OPT-GEN+META as 8 DoF (matching EXP-3C META_04 active_dof=9)."
+    },
+    "family_count_and_tail_mass_reconciliation": {
+      "ord_families": 16,
+      "tx_families": 18,
+      "ord_u_tx_total_families": 34,
+      "ord_u_tx_cvar20_tail_mass_m": 6.8,
+      "ge_families": 18,
+      "ge_cvar20_tail_mass_m": 3.6,
+      "erratum_note": "Corrects field label `all_28_ord_tx_families` (m=5.6) in gen03_scientific_reconciliation_v01.json whose array actually holds all 34 ORD U TX families (m=6.8)."
+    },
+    "forecast_provenance_reconciliation": {
+      "reference": "results/gen03_exp3e_scientist_authored_forecast_addendum_v01.json",
+      "rule_for_gen05": "Verbatim scientist-authored forecasts and sealed computational predictors MUST be registered directly before prospective access; no implementation agent synthesis allowed."
+    }
+  },
+  "frozen_contenders": {
+    "primary_bracket": {
+      "bracket": "NAKED_LEXICAL_POS",
+      "arms": [
+        {
+          "arm_id": "ARM_ANCESTOR_OPT_DEV_ORD",
+          "descriptor": "M00_IDENTITY_INCUMBENT",
+          "active_dof": 0,
+          "config_blake3": "21259249298dbe6b7cad054569d06243f1ea0e7727c58383e5de8f7da5272e20",
+          "det_blake3_ord": "eecb9af3db1af0d930f6a37d41bb29e242716bb97ad65ab85db3ff8fbcbff15f"
+        },
+        {
+          "arm_id": "ARM_GEN03_OPT_DEV_POOLED",
+          "descriptor": "M01.3(l=0.25,a=0.25,b=0.25)+M04.1(q=0.85)+M06.2(f=0.10)",
+          "active_dof": 6,
+          "config_blake3": "cd850caf13fe53fb3d43d825e496f9b0c4fe0090d4159d231714c0b375152d45",
+          "det_blake3_ord": "f07f4cd8c02f8a8836248e5158faf2da6e6dcf6d0fefb7097fd88b145cde0a24"
+        },
+        {
+          "arm_id": "ARM_GEN03_OPT_GEN",
+          "descriptor": "M01.3(l=0.25,a=0.10,b=0.25)+M04.1(q=0.85)+M05.2(w=6,b=0.85)+M06.2(f=0.10)",
+          "active_dof": 8,
+          "config_blake3": "4e93ce8c128982cb0a29fe3d9b4e1d4a82ff06c13ec8cf3046ca8e5da2411311",
+          "det_blake3_ord": "f07f4cd8c02f8a8836248e5158faf2da6e6dcf6d0fefb7097fd88b145cde0a24"
+        }
+      ]
+    },
+    "isolated_metadata_bracket": {
+      "bracket": "OBSERVABILITY_BOUNDARY_EXTENSION_TEMPORAL_META",
+      "strict_isolation_rule": "Separate bracket ONLY; never pooled or ranked as equal-information peer of NAKED_LEXICAL_POS.",
+      "arms": [
+        {
+          "arm_id": "ARM_META_ANCESTOR_ORD",
+          "descriptor": "M06.1(HardFilter)",
+          "active_dof": 2,
+          "config_blake3": "4260a656555a007d94eba1bad3efe4a5e1f7ae222b585ae26d0097d949f46be2",
+          "dev_gen02_j_score": 0.898162,
+          "dev_exp3c_direct_p95_us": 40.3,
+          "dev_index_bytes": { "ord": 283340, "tx": 693888, "ge": 1137519 }
+        },
+        {
+          "arm_id": "ARM_META_DEV_POOLED",
+          "descriptor": "M01.3(l=0.25,a=0.25,b=0.50)+M04.1(q=0.85)+M06.1(HardFilter)",
+          "active_dof": 7,
+          "config_blake3": "e6cf2eea0d717d4874c5a31edf45f1bbafe09e845be6cb0e1c72af1aaedd2fdf",
+          "det_blake3_ord": "436ea6af2b3b213df667fde752f20986a9b32ad38b0ab80328df96571f2bed7f"
+        },
+        {
+          "arm_id": "ARM_META_GEN",
+          "descriptor": "M01.3(l=0.25,a=0.25,b=0.25)+M04.1(q=0.85)+M05.2(w=6,b=0.85)+M06.1(HardFilter)",
+          "active_dof": 9,
+          "config_blake3": "5084db045e32bdd970d4b97344e94f5992a604179eed7463e555814072afd414",
+          "det_blake3_ord": "436ea6af2b3b213df667fde752f20986a9b32ad38b0ab80328df96571f2bed7f"
+        }
+      ]
+    },
+    "segregated_developmental_probe": {
+      "probe_id": "PROBE_M03_1_PLUS_M01_2",
+      "descriptor": "M03.1(tw=1.25,da=0.50)+M01.2(a=0.10,b=0.25)",
+      "active_dof": 4,
+      "config_blake3": "22746544cf7a95c201dd5fa5710afb93ce7b3e33b383da59d3bb30aa89a5cf84",
+      "classification": "DEVELOPMENTAL_ATLAS_PROBE_ONLY_NEVER_UNDECLARED_REPLACEMENT"
+    }
+  },
+  "execution_and_resource_contract": {
+    "common_execution_engine": "DirectDenseScratch applied identically across all arms and brackets.",
+    "warmup_invariant": "Full-split Sweep 0 warmup before capturing allocation snapshots or latency timings; 0 warm DenseScratch capacity growth events required across Sweeps 1..=11.",
+    "packing_allocation_invariant": "0 heap allocations inside pack_direct_into.",
+    "complete_op_allocation_telemetry": "Measure and disclose full-query GlobalAlloc calls, reallocs, deallocs, bytes per query.",
+    "latency_metrology": "11 cyclic-rotated sweeps under BOTH per-query interleaving and sweep-level interleaving; primary summary = per-query median p95.",
+    "latency_gates": {
+      "absolute_ceiling_us": 88.8,
+      "scale_relative_ceiling_ratio": 3.0,
+      "reporting_rule": "Always report BOTH absolute 88.8 us pass/fail AND ratio to matched same-corpus ancestor (<= 3.0x); never silently substitute scale-relative for absolute on existing scales."
+    },
+    "memory_ceiling": "Total dense index footprint (including auxiliary helper indices) <= 2.0x matched same-corpus ancestor."
+  },
+  "tracks_and_work_packages": {
+    "EXP_4A_independent_procedural_worlds": {
+      "axes": ["G1_Representation", "G2_Structure", "G3_Composition", "G4_Domain", "G5_Distribution", "G6_Temporal"],
+      "novelty_strata": ["N1_InstanceNovelty", "N2_CompositionalNovelty", "N3_MechanismBoundaryNovelty"],
+      "required_phenomena": [
+        "Unseen passives (was/were/been/non-agentive by) and active/locative 'by' decoys",
+        "Marked and unmarked temporal validity + explicit as_of/historical intent",
+        "Alias collisions, boundary ambiguity, and numeric identity traps",
+        "Cross-axis evidence obligations with required attachment/payload dependencies",
+        "Lexical unobservability negative controls"
+      ],
+      "inference_unit": "Independent generator world cluster (~8 queries per world; paired structural variants kept intact inside world cluster; repeated seeds of same template prohibited as independent units).",
+      "sample_size_calibration_from_dev_only_sim": {
+        "provisional_scientist_proposal": { "worlds": 72, "per_axis": 12, "approx_queries": 576 },
+        "dev_power_findings_ref": "results/gen04_dev_power_and_budget_calibration_v01.json",
+        "h1_power_at_72_worlds_ord_tx": 0.8613,
+        "h2_power_at_72_worlds": {
+          "ord_tx_emp_0p0228_vs_0p03": 0.0,
+          "ge_emp_0p0442_vs_0": 0.5925,
+          "ge_emp_0p0442_vs_0p03": 0.1325,
+          "passive_regime_shift_0p0942_vs_0p03": 1.0
+        },
+        "design_recommendation_before_seal": "Keep 72 clusters as minimum if targeting large passive regime effect (+0.094 -> 100% power); upgrade Track 1 to 96 clusters (16/axis, ~768q) or 120 clusters (20/axis, ~960q) BEFORE sealing if desiring >=76%..90% power for subtle GE-scale CVaR_0.20 superiority (>0)."
+      }
+    },
+    "EXP_4B_natural_prose_qualification": {
+      "corpus_asset": "Independent 60-slot Tier-2 natural-prose G-F track (6 families x 10 queries; strictly disjoint from GEN-00 diagnostic Tier-2 and statistically separate from Track 1).",
+      "judgment_pool_diversity": ["Frozen lexical contenders (ORD/POOLED/OPT-GEN/+META)", "Independent Dense Retriever (pool discovery instrument ONLY, not primary contender)", "Source discovery"],
+      "blinding_and_adjudication": "Conceal retriever identity and rank position; dual human annotators judge minimal sufficient witness sets, required attachments, temporal validity, and outcome_insufficient; compute kappa/IoU; retain disagreements and incomplete gaps.",
+      "secondary_unjudged_reporting": "bpref + explicit pessimistic (unjudged=0) and optimistic (unjudged=2) bounds; zero post-results pool selection."
+    },
+    "EXP_4C_competence_envelopes": {
+      "primary_nominal_budget": { "item_budget": 24, "byte_budget": 32768, "token_budget": 1500 },
+      "dev_calibrated_diagnostic_regimes": [
+        { "regime_id": "LOOSE_COUPLED_V1", "items": 32, "bytes": 65536, "tokens": 3000, "dev_finding": "Resolves all 8/8 nominal attachment-starved G-E queries on dev (93.99% complete, 0 starved)." },
+        { "regime_id": "TIGHT_COUPLED_V1", "items": 8, "bytes": 8192, "tokens": 600, "dev_finding": "Induces 17.31% A4 infeasibility and 6.49% acquired-but-starved on dev." },
+        { "regime_id": "ISO_BYTES_16K", "items": 24, "bytes": 16384, "tokens": 1500, "dev_finding": "Pure payload/byte-pressure probe: 0% A4 loss on dev while doubling acquired-but-starved (1.92% -> 4.09%)." },
+        { "regime_id": "ISO_TOKENS_600", "items": 24, "bytes": 32768, "tokens": 600, "dev_finding": "Pure witness token-length probe: isolates 17.31% A4 token infeasibility." },
+        { "regime_id": "ISO_ITEMS_6", "items": 6, "bytes": 32768, "tokens": 1500, "dev_finding": "Pure slot-count packing probe: 0% A4 loss while driving M01.2 packing competition (1.92% -> 9.86% incomplete)." }
+      ],
+      "mandatory_4way_partition_per_budget": [
+        "1_oracle_feasible_acquired_and_completely_delivered_with_required_payloads",
+        "2_oracle_feasible_acquired_but_incomplete_delivery",
+        "3_oracle_feasible_not_acquired",
+        "4_physically_infeasible_a2_or_a4"
+      ]
+    },
+    "EXP_4D_comparative_inference": {
+      "track_separation": "Track 1 (Procedural) = Confirmatory; Track 2 (Natural Prose G-F) = Separate Replication/Ecological Validity. NO pooling across tracks.",
+      "primary_hypotheses": [
+        {
+          "id": "H1",
+          "contrast": "ARM_GEN03_OPT_DEV_POOLED - ARM_ANCESTOR_OPT_DEV_ORD",
+          "endpoint": "family_macro_complete_delivery",
+          "proposed_min_meaningful_effect": 0.05
+        },
+        {
+          "id": "H2",
+          "contrast": "ARM_GEN03_OPT_GEN - ARM_GEN03_OPT_DEV_POOLED",
+          "endpoint": "fractional_family_cvar_0p20_utility_same_active_weights",
+          "proposed_min_meaningful_effect": 0.03,
+          "statistical_vs_practical_note": "Dev calibration shows H2 > +0.03 requires strong passive-regime prevalence (as in GE + passive shift); design lock must decide before unsealing whether primary pass requires > 0 + > +0.03 or > 0 with +0.03 benchmark."
+        },
+        {
+          "id": "H3",
+          "contrast": "Resource qualification assessment per arm",
+          "gates": ["p95 <= 88.8 us (and <= 3x matched ancestor scale ratio)", "index <= 2.0x matched ancestor", "warm_scratch_growth == 0", "pack_alloc == 0"]
+        }
+      ],
+      "resampling_and_multiplicity": "Paired family-cluster permutation & stratified family-cluster bootstrap (recomputing CVaR_0.20 inside every draw; intact sensitivity pairs). Holm-Bonferroni across H1 and H2 on Track 1; explicit distinction among Superiority, Equivalence (requires predeclared equivalence margin), Inconclusive, and Adverse Transfer.",
+      "secondary_and_preservation": "Non-inferiority/preservation floors on existing invariance/G-A/G4/G5/G6 strata (ancestor exempt from novel target gains); integrity gates on all arms."
+    },
+    "EXP_4E_residual_failure_atlas": {
+      "timing": "Strictly post-freeze of primary outcomes; zero feedback to evaluated arms.",
+      "taxonomy": [
+        "1_Known_Regime (consistent with documented structural law / defeater, e.g., attachment starvation, P1 unobservability)",
+        "2_Unresolved_Regime (non-empty hypothesis space H_o spans conflicting action/decision regions)",
+        "3_Inconsistent_Regime (H_o == empty; observed trace contradicts explanatory model — empty version space fails containment, NOT proof of novelty)",
+        "4_Observability_Boundary (required state inaccessible in current bracket, e.g., unmarked temporal validity in NAKED bracket)"
+      ],
+      "epistemic_safeguard": "Retains Scientist 2 non-empty consistent hypothesis space check (H_o != empty AND exists tau: H_o subset R_tau) plus OOD mimicry caveat (non-empty H_o does not certify model completeness)."
+    },
+    "GEN_05_pre_execution_forecast_registration": {
+      "requirement": "Both scientists author verbatim predictions (intervals, confidence, exposure, falsification) AND computational predictors freeze directly into GEN-05 custody BEFORE prospective access.",
+      "no_agent_synthesis": true
+    }
+  }
+}

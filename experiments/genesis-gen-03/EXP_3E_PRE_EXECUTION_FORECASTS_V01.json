@@ -1,0 +1,423 @@
+{
+  "schema": "genesis_gen.gen03_exp3e_pre_execution_forecasts/v1",
+  "lock_id": "GEN-03-EXP-3E-FORECASTS-V01",
+  "status": "FROZEN_BEFORE_GEN03_EXECUTION",
+  "recorded_local_time": "2026-11-28T03:45:00-05:00",
+  "provenance_and_epistemics": {
+    "blinded_independence_claimed": false,
+    "prior_evidence_exposure": "EXPOSED_TO_GEN00_V02_GEN01_GEN02_PHASE1_PHASE2_AND_GEN02B_METROLOGY",
+    "historical_inputs_only": [
+      "experiments/genesis-gen-02/GEN_02_SCIENTIST_PREDICTIONS_V01.json",
+      "experiments/genesis-gen-02/GEN_02_SCIENTIST_PREDICTIONS_ADDENDUM_V02.json",
+      "experiments/genesis-gen-02/GEN_02B_SCIENTIST1_CLOSEOUT_V01.md",
+      "experiments/genesis-gen-02/results/gen02_phase2_transition_ledger_v01.json",
+      "experiments/genesis-gen-02/results/gen02b_matched_e2e_metrology_v01.json"
+    ],
+    "authorship_note": "No separate standalone GEN-03 forecast JSON was supplied prior to this turn; therefore these forecasts were authored and frozen BEFORE compiling/running any GEN-03 code, faithful to Scientist 1's documented GEN-02b closeout hypotheses and Scientist 2's GEN-02 closeout / erratum hypotheses without claiming blinded independence."
+  },
+  "scientist_position_forecasts": {
+    "scientist_1_documented_position": {
+      "author_basis": "Scientist 1 GEN-02b Closeout Disposition (SCIENTIST_1_GEN_02B_ACCEPTED__NULL_TERMINAL_SEPARATION_PRESERVED)",
+      "predictions": {
+        "EXP-3A_direct_packing_gen_primary_parent_e2e_p95_us": {
+          "interval": [
+            65.0,
+            84.0
+          ],
+          "point": 75.5,
+          "falsification": "DirectDenseScratch paired E2E p95 >= 88.8 us OR any mismatch across 488 queries"
+        },
+        "EXP-3A_direct_packing_gen_primary_plus_m052_e2e_p95_us": {
+          "interval": [
+            84.0,
+            102.0
+          ],
+          "point": 93.0,
+          "falsification": "Falls cleanly outside [84, 102] us"
+        },
+        "EXP-3B_r4_m052_admission_under_direct_packing": {
+          "prediction": "CONDITIONAL_ON_88P8_FLOOR",
+          "expected_opt_gen_r4_m052_passes_floor": false,
+          "rationale": "With M01.3 search (~71 us) + M05.2 passive helper scan (~17 us) still totaling ~88-96 us, M05.2 likely hovers near/above 88.8 us even after removing HashMap pool materialization; if below 88.8 us, OPT-GEN accepts while OPT-DEV-POOLED rejects."
+        },
+        "EXP-3C_mobius_strongest_comp_synergy": {
+          "pair_or_triple": "M04.1+M01.3 and M06.2+M01.3",
+          "min_positive_interaction_comp": 0.02,
+          "falsification": "All multi-factor Mobius comp interactions < 0.01"
+        },
+        "EXP-3D_9_ge_failures_first_boundary": {
+          "predicted_primary_boundary": "MENU_SELECTION_EVICTION_OR_POOL_RANK_CAP",
+          "predicted_a2_count": 0,
+          "predicted_a4_count": 0,
+          "rationale": "All 9 misses remain inside G3 composition families even when +META eliminates stale passages, ruling out physical infeasibility and stale saturation alone."
+        }
+      }
+    },
+    "scientist_2_documented_position": {
+      "author_basis": "Scientist 2 Phase 2 Forensic Review (G3 composition / M03.1+M01.2 / M05.2 tail gap)",
+      "predictions": {
+        "EXP-3A_direct_packing_gen_primary_parent_e2e_p95_us": {
+          "interval": [
+            70.0,
+            87.5
+          ],
+          "point": 79.0,
+          "falsification": "Exceeds 88.8 us ceiling"
+        },
+        "EXP-3A_direct_packing_gen_primary_plus_m052_e2e_p95_us": {
+          "interval": [
+            89.0,
+            108.0
+          ],
+          "point": 98.0,
+          "falsification": "Passes <= 88.8 us ceiling consistently across all 11 sweeps"
+        },
+        "EXP-3C_m031_da0p50_plus_m012_cures_g5len_foil_spike": {
+          "predicted_g5_len_slot_foil_rate_max": 0.8,
+          "predicted_eligible": true,
+          "rationale": "da=0.50 length damping suppresses short 6-token G5_LEN decoys enough for M01.2 cost-normalized density packing to remain <= 0.8000."
+        },
+        "EXP-3D_9_ge_failures_m061_zero_recovery": {
+          "predicted_recovery_by_m061": 0,
+          "predicted_failure_families": [
+            "G3_composition_1 (1 miss)",
+            "G3_composition_2 (8 misses)"
+          ],
+          "rationale": "All 9 remaining misses require multi-hop acquisition/representation bridging across un-linked spans rather than stale filtering."
+        }
+      }
+    }
+  },
+  "computational_predictors_summary": {
+    "baseline_singletons_from_gen02_r1": {
+      "A0": {
+        "ord_tx_comp": 0.735294,
+        "gen02b_mat_p95_us": 53.9
+      },
+      "M04.1(0.85)": {
+        "delta_comp": 0.088235,
+        "r1_p95_us": 40.9
+      },
+      "M06.2(0.10)": {
+        "delta_comp": 0.029412,
+        "r1_p95_us": 37.1
+      },
+      "M01.3(0.25,0.10,0.25)": {
+        "delta_comp": 0.058824,
+        "r1_p95_us": 80.3
+      },
+      "M05.2(w=6,b=0.85)": {
+        "delta_comp": 0.0,
+        "r1_p95_us": 55.8
+      }
+    },
+    "additive_latency_model_formula": "L_p95(A0) + sum_{i in S} delta_R1(i) [- 18.0 us if DirectDenseScratch & M01.3 in S]",
+    "stage_coupled_latency_model_formula": "L_base(exec) + M04.1 + M06.2 + I[M01.3]*(search + extract_pack(exec)*pool_scale) + I[M05.2]*helper*pool_scale, where pool_scale = 1 + 0.15*I[M04.1]"
+  },
+  "per_config_quantitative_predictions": [
+    {
+      "config_key": "F16_00",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 0,
+      "descriptor": "M00_IDENTITY_INCUMBENT",
+      "params": {
+        "m04_1": false,
+        "m06_2": false,
+        "m01_3": false,
+        "m05_2": false
+      },
+      "pred_ord_tx_comp_additive": 0.735294,
+      "pred_ord_tx_comp_stage_coupled": 0.735294,
+      "pred_mat_e2e_p95_us_additive": 53.9,
+      "pred_mat_e2e_p95_us_stage_coupled": 53.9,
+      "pred_direct_e2e_p95_us_additive": 53.9,
+      "pred_direct_e2e_p95_us_stage_coupled": 44.5
+    },
+    {
+      "config_key": "F16_01",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 1,
+      "descriptor": "M04.1",
+      "params": {
+        "m04_1": true,
+        "m06_2": false,
+        "m01_3": false,
+        "m05_2": false
+      },
+      "pred_ord_tx_comp_additive": 0.823529,
+      "pred_ord_tx_comp_stage_coupled": 0.823529,
+      "pred_mat_e2e_p95_us_additive": 68.8,
+      "pred_mat_e2e_p95_us_stage_coupled": 60.4,
+      "pred_direct_e2e_p95_us_additive": 68.8,
+      "pred_direct_e2e_p95_us_stage_coupled": 50.0
+    },
+    {
+      "config_key": "F16_02",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 2,
+      "descriptor": "M06.2",
+      "params": {
+        "m04_1": false,
+        "m06_2": true,
+        "m01_3": false,
+        "m05_2": false
+      },
+      "pred_ord_tx_comp_additive": 0.764706,
+      "pred_ord_tx_comp_stage_coupled": 0.764706,
+      "pred_mat_e2e_p95_us_additive": 65.0,
+      "pred_mat_e2e_p95_us_stage_coupled": 55.9,
+      "pred_direct_e2e_p95_us_additive": 65.0,
+      "pred_direct_e2e_p95_us_stage_coupled": 46.0
+    },
+    {
+      "config_key": "F16_03",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 3,
+      "descriptor": "M04.1+M06.2",
+      "params": {
+        "m04_1": true,
+        "m06_2": true,
+        "m01_3": false,
+        "m05_2": false
+      },
+      "pred_ord_tx_comp_additive": 0.852941,
+      "pred_ord_tx_comp_stage_coupled": 0.852941,
+      "pred_mat_e2e_p95_us_additive": 79.9,
+      "pred_mat_e2e_p95_us_stage_coupled": 62.4,
+      "pred_direct_e2e_p95_us_additive": 79.9,
+      "pred_direct_e2e_p95_us_stage_coupled": 51.5
+    },
+    {
+      "config_key": "F16_04",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 4,
+      "descriptor": "M01.3",
+      "params": {
+        "m04_1": false,
+        "m06_2": false,
+        "m01_3": true,
+        "m05_2": false
+      },
+      "pred_ord_tx_comp_additive": 0.794118,
+      "pred_ord_tx_comp_stage_coupled": 0.794118,
+      "pred_mat_e2e_p95_us_additive": 108.2,
+      "pred_mat_e2e_p95_us_stage_coupled": 93.9,
+      "pred_direct_e2e_p95_us_additive": 90.2,
+      "pred_direct_e2e_p95_us_stage_coupled": 71.0
+    },
+    {
+      "config_key": "F16_05",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 5,
+      "descriptor": "M04.1+M01.3",
+      "params": {
+        "m04_1": true,
+        "m06_2": false,
+        "m01_3": true,
+        "m05_2": false
+      },
+      "pred_ord_tx_comp_additive": 0.882353,
+      "pred_ord_tx_comp_stage_coupled": 0.907353,
+      "pred_mat_e2e_p95_us_additive": 123.1,
+      "pred_mat_e2e_p95_us_stage_coupled": 102.5,
+      "pred_direct_e2e_p95_us_additive": 105.1,
+      "pred_direct_e2e_p95_us_stage_coupled": 76.88
+    },
+    {
+      "config_key": "F16_06",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 6,
+      "descriptor": "M06.2+M01.3",
+      "params": {
+        "m04_1": false,
+        "m06_2": true,
+        "m01_3": true,
+        "m05_2": false
+      },
+      "pred_ord_tx_comp_additive": 0.82353,
+      "pred_ord_tx_comp_stage_coupled": 0.83153,
+      "pred_mat_e2e_p95_us_additive": 119.3,
+      "pred_mat_e2e_p95_us_stage_coupled": 95.9,
+      "pred_direct_e2e_p95_us_additive": 101.3,
+      "pred_direct_e2e_p95_us_stage_coupled": 72.5
+    },
+    {
+      "config_key": "F16_07",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 7,
+      "descriptor": "M04.1+M06.2+M01.3",
+      "params": {
+        "m04_1": true,
+        "m06_2": true,
+        "m01_3": true,
+        "m05_2": false
+      },
+      "pred_ord_tx_comp_additive": 0.911765,
+      "pred_ord_tx_comp_stage_coupled": 0.944765,
+      "pred_mat_e2e_p95_us_additive": 134.2,
+      "pred_mat_e2e_p95_us_stage_coupled": 104.5,
+      "pred_direct_e2e_p95_us_additive": 116.2,
+      "pred_direct_e2e_p95_us_stage_coupled": 78.38
+    },
+    {
+      "config_key": "F16_08",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 8,
+      "descriptor": "M05.2",
+      "params": {
+        "m04_1": false,
+        "m06_2": false,
+        "m01_3": false,
+        "m05_2": true
+      },
+      "pred_ord_tx_comp_additive": 0.735294,
+      "pred_ord_tx_comp_stage_coupled": 0.735294,
+      "pred_mat_e2e_p95_us_additive": 83.7,
+      "pred_mat_e2e_p95_us_stage_coupled": 71.9,
+      "pred_direct_e2e_p95_us_additive": 83.7,
+      "pred_direct_e2e_p95_us_stage_coupled": 62.0
+    },
+    {
+      "config_key": "F16_09",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 9,
+      "descriptor": "M04.1+M05.2",
+      "params": {
+        "m04_1": true,
+        "m06_2": false,
+        "m01_3": false,
+        "m05_2": true
+      },
+      "pred_ord_tx_comp_additive": 0.823529,
+      "pred_ord_tx_comp_stage_coupled": 0.823529,
+      "pred_mat_e2e_p95_us_additive": 98.6,
+      "pred_mat_e2e_p95_us_stage_coupled": 81.1,
+      "pred_direct_e2e_p95_us_additive": 98.6,
+      "pred_direct_e2e_p95_us_stage_coupled": 70.12
+    },
+    {
+      "config_key": "F16_10",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 10,
+      "descriptor": "M06.2+M05.2",
+      "params": {
+        "m04_1": false,
+        "m06_2": true,
+        "m01_3": false,
+        "m05_2": true
+      },
+      "pred_ord_tx_comp_additive": 0.764706,
+      "pred_ord_tx_comp_stage_coupled": 0.764706,
+      "pred_mat_e2e_p95_us_additive": 94.8,
+      "pred_mat_e2e_p95_us_stage_coupled": 73.9,
+      "pred_direct_e2e_p95_us_additive": 94.8,
+      "pred_direct_e2e_p95_us_stage_coupled": 63.5
+    },
+    {
+      "config_key": "F16_11",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 11,
+      "descriptor": "M04.1+M06.2+M05.2",
+      "params": {
+        "m04_1": true,
+        "m06_2": true,
+        "m01_3": false,
+        "m05_2": true
+      },
+      "pred_ord_tx_comp_additive": 0.852941,
+      "pred_ord_tx_comp_stage_coupled": 0.852941,
+      "pred_mat_e2e_p95_us_additive": 109.7,
+      "pred_mat_e2e_p95_us_stage_coupled": 83.1,
+      "pred_direct_e2e_p95_us_additive": 109.7,
+      "pred_direct_e2e_p95_us_stage_coupled": 71.62
+    },
+    {
+      "config_key": "F16_12",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 12,
+      "descriptor": "M01.3+M05.2",
+      "params": {
+        "m04_1": false,
+        "m06_2": false,
+        "m01_3": true,
+        "m05_2": true
+      },
+      "pred_ord_tx_comp_additive": 0.794118,
+      "pred_ord_tx_comp_stage_coupled": 0.794118,
+      "pred_mat_e2e_p95_us_additive": 138.0,
+      "pred_mat_e2e_p95_us_stage_coupled": 111.9,
+      "pred_direct_e2e_p95_us_additive": 120.0,
+      "pred_direct_e2e_p95_us_stage_coupled": 88.5
+    },
+    {
+      "config_key": "F16_13",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 13,
+      "descriptor": "M04.1+M01.3+M05.2",
+      "params": {
+        "m04_1": true,
+        "m06_2": false,
+        "m01_3": true,
+        "m05_2": true
+      },
+      "pred_ord_tx_comp_additive": 0.882353,
+      "pred_ord_tx_comp_stage_coupled": 0.907353,
+      "pred_mat_e2e_p95_us_additive": 152.9,
+      "pred_mat_e2e_p95_us_stage_coupled": 123.2,
+      "pred_direct_e2e_p95_us_additive": 134.9,
+      "pred_direct_e2e_p95_us_stage_coupled": 97.0
+    },
+    {
+      "config_key": "F16_14",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 14,
+      "descriptor": "M06.2+M01.3+M05.2",
+      "params": {
+        "m04_1": false,
+        "m06_2": true,
+        "m01_3": true,
+        "m05_2": true
+      },
+      "pred_ord_tx_comp_additive": 0.82353,
+      "pred_ord_tx_comp_stage_coupled": 0.83153,
+      "pred_mat_e2e_p95_us_additive": 149.1,
+      "pred_mat_e2e_p95_us_stage_coupled": 113.9,
+      "pred_direct_e2e_p95_us_additive": 131.1,
+      "pred_direct_e2e_p95_us_stage_coupled": 90.0
+    },
+    {
+      "config_key": "F16_15",
+      "group": "core_factorial_2x2x2x2",
+      "bracket": "NAKED_LEXICAL_POS",
+      "mask": 15,
+      "descriptor": "M04.1+M06.2+M01.3+M05.2",
+      "params": {
+        "m04_1": true,
+        "m06_2": true,
+        "m01_3": true,
+        "m05_2": true
+      },
+      "pred_ord_tx_comp_additive": 0.911765,
+      "pred_ord_tx_comp_stage_coupled": 0.944765,
+      "pred_mat_e2e_p95_us_additive": 164.0,
+      "pred_mat_e2e_p95_us_stage_coupled": 125.2,
+      "pred_direct_e2e_p95_us_additive": 146.0,
+      "pred_direct_e2e_p95_us_stage_coupled": 98.5
+    }
+  ]
+}
