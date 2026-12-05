@@ -1,0 +1,74 @@
+{
+  "expedition": "SBP-02-00",
+  "runtime": {
+    "python_version": "3.13.15",
+    "numpy_version": "2.5.3",
+    "float_dtype_reference": "float64",
+    "cuda_visible_devices": "-1",
+    "omp_num_threads": "2",
+    "priority_below_normal": true,
+    "priority_class_hex": "0x4000",
+    "pid": 47388,
+    "rss_mib": 29.285,
+    "host_free_ram_gib": 5.051,
+    "torch_imported": true,
+    "cuda_available": false,
+    "torch_num_threads": 2,
+    "torch_version": "2.11.0+cu128"
+  },
+  "parent_immutability": {
+    "sbp00": {
+      "checked_files": 27,
+      "mismatches": [],
+      "intact": true
+    },
+    "sbp01": {
+      "checked_files": 36,
+      "mismatches": [],
+      "intact": true
+    }
+  },
+  "reconciliation": {
+    "reconciliation_A_dict_preservation": {
+      "reported_art_61b55ff60165e386": 0.0798,
+      "denominator_queries": 840,
+      "numerator_hits_67_of_840": 0.0798,
+      "numerator_hits_66_of_840_prenotes": 0.0786,
+      "bug_detected": "In SBP-01 exp_c_addressing.py L330 slots.pop(lru_idx), integer list indices stored in exact_dict were NOT re-indexed after pop, shifting subsequent writes into wrong slots (wrong_address_write_rate=0.3889).",
+      "repaired_stable_id_dict_fixed6_preservation": 0.4286,
+      "repaired_stable_id_dict_fixed6_hits": "360/840",
+      "repaired_stable_id_dict_wrong_writes": 0
+    },
+    "reconciliation_B_role_perm": {
+      "DEV_STANDARD_7_8": {
+        "retrieval": 0.9917,
+        "preservation": 1.0
+      },
+      "DEV_ROLE_PERM_7_8": {
+        "retrieval": 0.9883,
+        "preservation": 0.9933
+      },
+      "disposition": "SBP-01 CAPABILITY-REPORT overgeneralized DEV_STANDARD (0.9917/1.0000) across DEV_ROLE_PERM (0.9883/0.9933)."
+    },
+    "reconciliation_C_dense_info_access": {
+      "reported_dense_retrieval": 1.0,
+      "reported_dense_preservation": 0.8,
+      "fixed6_dense_preservation": 0.7536,
+      "code_audit_finding": "At write time (exp_c_addressing.py L242-255), 4_dense_tensor_binding blindly executed M += outer(joint_key, val) and incremented ok_ret/ok_alloc without performing address selection. At query time (L385-390), it received public query (q_id, q_ro) directly and decoded M^T qk against the 32-item codebook (measuring value reconstruction from supplied query keys, NOT address discovery).",
+      "omitted_codebook_bytes_per_episode": 2048
+    },
+    "reproduction_sbp01_exp_e_3seed": {
+      "seeds": [
+        42,
+        1042,
+        2042
+      ],
+      "p4_stored": 0.84,
+      "p4_fresh_replay": 0.84,
+      "p4_abs_diff": 0.0,
+      "p5_stored": 0.8317,
+      "p5_fresh_replay": 0.8317,
+      "p5_abs_diff": 0.0
+    }
+  }
+}

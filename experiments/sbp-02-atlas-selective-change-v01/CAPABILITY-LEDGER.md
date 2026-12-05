@@ -1,0 +1,7 @@
+# CAPABILITY LEDGER · `SBP-02`
+
+- **Exact `float64` Dual Parity (`World A` & `World B`):** Matched theory $\|u^*\|_2 = 1/\|r_j\|_2$ within $10^{-10}$ (`E_target <= 4.6e-16`, `L_max <= 3.7e-16`) across feasible two-address cosines up to $\rho=0.99$, orthogonal $K=8,d=16$ (`2.1e-16` residual), and tiny-residual `r=0.05` (`2.98e-14`).
+- **3-Seed Matched Imperfect-Coordinate Recovery (`World C`):** `G07_sparse_collision_residual`, `G08_noisy_sparse_storage`, and `G09_lightweight_hybrid` sustained `0.0000` `E_target` and `0.0000` `L_mean` across $\sigma \in [0.0, 0.20]$ (`rho=0.88`, sufficient slots).
+- **100-Step Temporal Stability (`World D`):** `G08_noisy_sparse_storage` maintained `0.0000` protected drift and `0.0000` no-op error across 100 consecutive unrelated (`D5`) and alternating correlated (`D2`) updates.
+- **Double Memory-Budget Crossover (`World D`):** Verified under full byte accounting (`K=20, d=16`): `hybrid_cache_plus_dense` (`0.7633` at `1024 B`, `0.7958` at `2048 B`) outperformed both sparse LRU (`0.3500`, `0.6500`) and dense alone (`0.6450`, `0.6542`), while unconstrained sparse (`4096 B`) achieved `1.0000`.
+- **Bounded Hillclimbing (`Iter-0 -> Iter-2`):** Diverting ill-conditioned targets (`r_j < 0.50`) + deadband no-op guard (`Iter2_HybridResCache_Deadband`) reduced `E_target` `0.0906 -> 0.0000`, `L_collinear` `0.0921 -> 0.0000`, and `noop_drift` `0.1041 -> 0.0000` at $\rho=0.95, \sigma=0.08$.
