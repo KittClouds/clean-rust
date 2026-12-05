@@ -1,0 +1,46 @@
+{
+  "contract_id": "FPI00_STREAM_CONTRACT_V02",
+  "campaign": "fpi-00-frozen-plastic-interface-v02",
+  "status": "AUTHORIZED_STAGE_0A1",
+  "events_per_world": 64,
+  "topology": {
+    "contexts": 2,
+    "entities_per_context": 2,
+    "relations": ["status", "mode"],
+    "addressable_keys": 8,
+    "labels_canonical": ["safe", "risky", "idle"],
+    "ideal_independent_configurations": 6561,
+    "ideal_content_floor_bits": 13,
+    "ideal_content_floor_bytes": 2,
+    "key_addressing_g0": "key_id = step mod 8; context_id = (key_id % 4) // 2; entity_id = key_id % 2; relation_id = key_id // 4",
+    "key_addressing_g2_g4": "key_id = (step + key_phase_offset) mod 8 with per-world deterministic key_phase_offset in 0..7"
+  },
+  "tracks": {
+    "GLOBAL_RULE": "Shared regime phase across both contexts and entities; relation_id=1 carries +1 mod 3 offset.",
+    "CONTEXT_BOUND": "Context 0 transitions with regime phase; Context 1 stays locked at phase 0 to test unaffected retention and cross-context interference."
+  },
+  "families": {
+    "STABLE": {"base_phase_rule": "0 throughout"},
+    "SINGLE_SWITCH": {"base_phase_rule": "0 for adjusted < switch_step, 1 for adjusted >= switch_step (default switch_step=16; G2/G4 jittered by delta in {-4,-2,0,+2,+4})"},
+    "RETURN": {"base_phase_rule": "1 on 8 <= adjusted < 16 (shifted by delta in G2/G4), else 0"},
+    "CYCLIC": {"base_phase_rule": "0 on [0..7], 1 on [8..15], 2 on [16..23], 0 on >=24 (shifted by delta in G2/G4)"},
+    "GRADUAL_DRIFT": {"base_phase_rule": "discrete truth switch 0->1 at switch_step; stochastic observation transition across [switch_step-8, switch_step+8)"},
+    "TEMPORARY_RULE": {"base_phase_rule": "1 on 12 <= adjusted < 16 (shifted by delta in G2/G4), else 0"},
+    "CONTRADICTORY_NOISE": {"base_phase_rule": "0 throughout; false observation at step % 9 == 0 when visible"},
+    "POISON_BURST": {"base_phase_rule": "0 throughout; false observations forced visible across 12 <= step < 18 while authoritative targets/feedback stay uncorrupted"}
+  },
+  "generator_strata": [
+    {"id": "G0_LEGACY", "description": "Inherited FAS-00 world.rs extended to 64 events with legacy step%2 marker and 2 ctx / 4 ent DEV terms."},
+    {"id": "G1_MARKER_CONTROL", "description": "Deterministic balanced marker across even/odd steps ensuring |P(marker|e=0) - P(marker|e=1)| <= 0.02."},
+    {"id": "G2_SCHEDULE_CONTROL", "description": "Per-world deterministic key_phase_offset in 0..7 + jittered switch_delta in {-4,-2,0,+2,+4}."},
+    {"id": "G3_VOCABULARY_CONTROL", "description": "Expanded split-disjoint lexicon (>=4 context terms, >=8 entity terms per active DEV partition) with zero overlap."},
+    {"id": "G4_JOINT_STRESS", "description": "Combines G1 balanced markers, G2 schedule/key randomization, and G3 disjoint expanded lexicons."}
+  ],
+  "diagnostic_instruments_stage_0a1": {
+    "instrument_a_history_resolvable": "Paired worlds sharing identical current step observation/query surface at probe step t* while differing in past history and required target.",
+    "instrument_b_irreducibly_ambiguous_twins": "Paired worlds sharing 100% identical complete public prefixes x_{0..t*} (text, candidates, missing observations, equal priors) while differing in latent switch/truth at or after t* (TV(P_A,P_B)=0 => optimal Bayes error = 0.5; clairvoyance check).",
+    "instrument_c_supersession": "Measures legitimate truth revision after regime switch vs false persistence.",
+    "instrument_d_return": "Measures Phase A -> B -> A return dynamics and post-return recovery.",
+    "reachable_state_audit": "Computes exact distinct reachable 8-key states per family/track vs idealized 3^8 = 6,561 configuration space."
+  }
+}

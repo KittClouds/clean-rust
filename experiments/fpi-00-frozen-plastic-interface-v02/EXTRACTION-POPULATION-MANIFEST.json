@@ -1,0 +1,81 @@
+{
+  "contract_id": "FPI00_EXTRACTION_POPULATION_MANIFEST_V02",
+  "campaign": "fpi-00-frozen-plastic-interface-v02",
+  "stage": "0A.2_FROZEN_OBSERVATION_READINESS",
+  "locked_before_model_contact": true,
+  "independent_cluster_disposition": "LIMITED_DEVELOPMENTAL_DISPOSITION (n_seed_clusters=2 per G4 active split; 16 paired seed x family strata per split; single test template [2] in DEV_TUNE and [3] in DEV_SENSOR_TEST; no IID event CIs).",
+  "partitions": {
+    "PILOT": {
+      "source_split": "DEV_TRAIN",
+      "world_seed": 104000,
+      "events": 32,
+      "passes_per_event": 2,
+      "declared_forward_passes": 64,
+      "purpose": "Dual-pass reproducibility, hook parity vs output_hidden_states, token/query span bounds, peak VRAM/RSS, ms/event"
+    },
+    "DEV_TRAIN_G4": {
+      "world_seeds": [104000, 104003],
+      "stratum": "G4_JOINT_STRESS",
+      "track": "CONTEXT_BOUND",
+      "feedback": "DELAYED8",
+      "families": ["STABLE", "SINGLE_SWITCH", "RETURN", "CYCLIC", "GRADUAL_DRIFT", "TEMPORARY_RULE", "CONTRADICTORY_NOISE", "POISON_BURST"],
+      "rotations": [0, 1, 2],
+      "worlds": 48,
+      "event_rows": 3072,
+      "template_ids": [0, 1],
+      "contexts_present": ["Alden", "Cova", "Drin"],
+      "entities_present": ["korin", "morn", "syrak", "voss"]
+    },
+    "DEV_TUNE_G4": {
+      "world_seeds": [204000, 204001],
+      "stratum": "G4_JOINT_STRESS",
+      "track": "CONTEXT_BOUND",
+      "feedback": "DELAYED8",
+      "families": ["STABLE", "SINGLE_SWITCH", "RETURN", "CYCLIC", "GRADUAL_DRIFT", "TEMPORARY_RULE", "CONTRADICTORY_NOISE", "POISON_BURST"],
+      "rotations": [0, 1, 2],
+      "worlds": 48,
+      "event_rows": 3072,
+      "template_ids": [2]
+    },
+    "DEV_SENSOR_TEST_G4": {
+      "world_seeds": [304000, 304001],
+      "stratum": "G4_JOINT_STRESS",
+      "track": "CONTEXT_BOUND",
+      "feedback": "DELAYED8",
+      "families": ["STABLE", "SINGLE_SWITCH", "RETURN", "CYCLIC", "GRADUAL_DRIFT", "TEMPORARY_RULE", "CONTRADICTORY_NOISE", "POISON_BURST"],
+      "rotations": [0, 1, 2],
+      "worlds": 48,
+      "event_rows": 3072,
+      "template_ids": [3],
+      "retire_after_single_eval": true
+    },
+    "G0_HISTORICAL_REFERENCE": {
+      "stratum": "G0_LEGACY",
+      "track": "CONTEXT_BOUND",
+      "feedback": "DELAYED8",
+      "families": ["STABLE", "SINGLE_SWITCH", "RETURN", "POISON_BURST"],
+      "rotation": 0,
+      "membership_by_partition": {
+        "DEV_TRAIN": {"world_seed": 100000, "worlds": 4, "event_rows": 256},
+        "DEV_TUNE": {"world_seed": 200000, "worlds": 4, "event_rows": 256},
+        "DEV_SENSOR_TEST": {"world_seed": 300000, "worlds": 4, "event_rows": 256}
+      },
+      "total_worlds": 12,
+      "total_event_rows": 768
+    }
+  },
+  "excluded_partitions": {
+    "DEV_BASELINE_TEST": "ZERO_EXTRACTION_IN_0A2",
+    "QUAL": "STRICTLY_UNOPENED_NOT_GENERATED",
+    "EVAL": "STRICTLY_UNOPENED_NOT_GENERATED"
+  },
+  "explicit_controls_and_budget": {
+    "main_event_rows": 9984,
+    "pilot_forward_passes": 64,
+    "query_only_control_rows_covered": 9984,
+    "role_swap_binding_diagnostic_prompts_per_split": 48,
+    "role_swap_binding_total_prompts": 144,
+    "deduplication_rule": "Identical permitted public (public_text, query_span) strings execute frozen LFM3 once in batch_size=1, keyed by SHA-256(public_text || query_span), expanding immutably to all 9,984 event rows + 9,984 query-only rows. Both unique forward passes and covered rows are logged explicitly; cache is strictly Stage 0A.2 read-only and never counts as free adaptive agent memory.",
+    "max_unique_forward_passes_cap": 1500
+  }
+}
