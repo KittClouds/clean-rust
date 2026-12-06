@@ -1,0 +1,81 @@
+{
+  "schema": "pulse-protected-source-receipt/v01",
+  "campaign": "LEXICON-CHRYSALIS-PULSE-V01",
+  "recorded_on": "2026-12-05",
+  "branch": "lexicon-chrysalis-pulse-v01",
+  "starting_commit": "f0009cca8660cd22a20e7cf375cc9ad6ae1662f2",
+  "protected_predecessors": [
+    { "label": "Incremental FST V01", "commit": "aeb19021", "exists": true },
+    { "label": "Chrysalis V02 N1 fix pass (bulk-finish semantics per call)", "commit": "f53ee8e3", "exists": true },
+    { "label": "Chrysalis V02 N9 failed-call rollback repair", "commit": "041f2933", "exists": true },
+    { "label": "Chrysalis V02 evidence-hygiene corrections N2-N8", "commit": "65be0632", "exists": true },
+    { "label": "Chrysalis V02 reproducibility evidence and admission record", "commit": "8a19297d", "exists": true },
+    { "label": "Chrysalis V02 closeout corrections (reconciliation section 12, items 7 and 8)", "commit": "f0009cca", "exists": true }
+  ],
+  "toolchain": {
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "host": "x86_64-pc-windows-msvc",
+    "rust_toolchain_pin": "none"
+  },
+  "protected_docs_blob_at_starting_commit": {
+    "experiments/chrysalis-v02-20261205/v02/CHRYSALIS-V02-CLOSEOUT.md": "b94fa93d39ce341335afd7ba9b1f21460a51ca01",
+    "experiments/chrysalis-v02-20261205/v02/GATE-MATRIX-AND-LEDGER-CURRENT-V01.md": "4140aaabd0bfd18d42a6caec121005e58f4a0675"
+  },
+  "crate_blobs_at_starting_commit": {
+    "rust/incremental-fst/Cargo.toml": "0bca44163319bb65936ad4940beb611d59de024f",
+    "rust/incremental-fst/src/core.rs": "fa2a7dcadade7c9f56506408b8e91efb4e011490",
+    "rust/incremental-fst/src/types.rs": "9cab1114a6d35564dda9225608f1fabd54c2f612",
+    "rust/incremental-fst/src/lib.rs": "9a316fb1388d9e03436b4c310fedf638d1324e7b",
+    "rust/incremental-fst/src/set/arena.rs": "7627168b4a1d30849d5b3f98d06f14d9e0b19cf3",
+    "rust/incremental-fst/src/map/arena.rs": "b460406f352e5f244331474cc935c13b76e9f3cd",
+    "rust/incremental-fst/src/set/mod.rs": "1313b907e02ff0df0f96f528464a304d4d86fa66",
+    "rust/incremental-fst/src/map/mod.rs": "1cfbd0bfbd57405d9cfacb4629f163a36661cafe"
+  },
+  "campaign_changes_to_crate": {
+    "note": "Changes are confined to the pulse cargo feature (off by default) except the refactor of the compaction predicate and the adds threshold, which are behaviour-preserving under the production rule (see PULSE-TRIGGER-SEMANTICS-V01.md section 6).",
+    "diff_stat_vs_starting_commit": { "files_modified": 8, "insertions": 218, "deletions": 25 },
+    "files_added": [ "rust/incremental-fst/src/pulse.rs" ],
+    "working_tree_sha256_as_on_disk": {
+      "rust/incremental-fst/Cargo.toml": "1fb886eb47fdcddf5b2a80e497df15f7c7d341adfdf91436f21c0bc52f595669",
+      "rust/incremental-fst/src/core.rs": "45308834ab4310db833ad2cd5ff24abe4d7afa280d4d7af179759a2b39890e83",
+      "rust/incremental-fst/src/types.rs": "6582af90430db989f3a72c1cdf3b2bc43b45aef31af41903194abab2af59172b",
+      "rust/incremental-fst/src/lib.rs": "28de98c1b6475377851ac984a3d2ba28777d077a7aa674f1863e757b8d82a45c",
+      "rust/incremental-fst/src/set/arena.rs": "3d7584ad35b9239b8f20a1e237bc44384b6bcae5749c1431313e560d3f5ea47d",
+      "rust/incremental-fst/src/map/arena.rs": "846213a1271e251ffac94838606d1d546990413701fafee30f4161c10eabc776",
+      "rust/incremental-fst/src/set/mod.rs": "4e2c21e9d49ede6d56630875db606c860dccd0d444af1df4904b1e0d9d71e77c",
+      "rust/incremental-fst/src/map/mod.rs": "adfe585c203401a7e4e053ed67874763cc2dcf751984aa025d9012041588e981",
+      "rust/incremental-fst/src/pulse.rs": "ad0d7e73300e75f95c597d423241cfd3f231fa7667c441177e12081d0a0ab664"
+    }
+  },
+  "n9_source_manifest": {
+    "path": "experiments/chrysalis-v02-20261205/receipts/v02-n9-arena-fix-source-manifest.sha256.txt",
+    "entries": 23,
+    "verified_against_starting_commit_blobs": { "match": 22, "mismatch": 1 },
+    "mismatch_detail": {
+      "path": "rust/incremental-fst/tests/v02_differential.rs",
+      "reason": "The manifest hash is of the on-disk bytes, which are CRLF. The index blob is LF (core.autocrlf is true). Same content, different line endings. Not a campaign change."
+    },
+    "verified_against_working_tree_as_on_disk": { "ok": 15, "failed": 8 },
+    "working_tree_failures_are": [
+      "rust/incremental-fst/Cargo.toml",
+      "rust/incremental-fst/src/core.rs",
+      "rust/incremental-fst/src/lib.rs",
+      "rust/incremental-fst/src/map/arena.rs",
+      "rust/incremental-fst/src/map/mod.rs",
+      "rust/incremental-fst/src/set/arena.rs",
+      "rust/incremental-fst/src/set/mod.rs",
+      "rust/incremental-fst/src/types.rs"
+    ],
+    "working_tree_failures_explained": "Exactly the eight files the campaign instrumented. Expected. The N9 manifest pins the committed N9 candidate, which the starting commit reproduces."
+  },
+  "unchanged_by_campaign": [
+    "rust/incremental-fst/tests/",
+    "rust/incremental-fst/examples/",
+    "experiments/chrysalis-v02-20261205/",
+    "experiments/incremental-fst-standalone-20261205/",
+    "predecessor commits and their history (no rewrites, no force-push)"
+  ],
+  "not_recorded_here": "The twelve original V02 evidence files and the six sanitised JSON receipts are governed by the V02 retention step and are not reproduced in this receipt.",
+  "publication": "No push, no remote branch, no ignore-rule change."
+}

@@ -86,8 +86,14 @@ mod metrics;
 mod set;
 mod types;
 
+#[cfg(feature = "pulse")]
+#[doc(hidden)]
+pub mod pulse;
+
 #[cfg(test)]
 mod arena_failure_tests;
+#[cfg(test)]
+mod predicate_differential_tests;
 #[cfg(test)]
 mod rollback_tests;
 

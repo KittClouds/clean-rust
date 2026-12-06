@@ -1,0 +1,74 @@
+{
+  "schema": "pulse-terminal-disposition/v01",
+  "campaign": "LEXICON-CHRYSALIS-PULSE-V01",
+  "work_package": "PU-06",
+  "date": "2026-12-06",
+  "status": "ai-only, exploratory. Not human-adjudicated. Not a production approval.",
+  "disposition": "PULSE_PARTIAL",
+  "disposition_options": [
+    "PULSE_INHERITED_QUALIFIED",
+    "PULSE_FIXED_POLICY_QUALIFIED",
+    "PULSE_PROPORTIONAL_QUALIFIED",
+    "PULSE_ADAPTIVE_QUALIFIED",
+    "PULSE_PARTIAL",
+    "PULSE_ENVELOPE_NOT_MET"
+  ],
+  "disposition_reason": "The retained policy is the inherited P0, and no alternative is promoted. The evidence is incomplete for the operational guarantees the directive requires: bulk-operation boundaries, failure and rollback cases beyond injected rebuild failure, long-key pressure, alternating phases and sustained operation were not run (gate matrix sections 2 and 3). Concurrency and persistence are outside the campaign.",
+  "alternative_considered": {
+    "disposition": "PULSE_INHERITED_QUALIFIED",
+    "meaning_in_directive": "Existing policy meets requirements",
+    "not_claimed_because": "Requires the section 45 and 46 items above, which were not run."
+  },
+  "retained_policy": {
+    "id": "P0",
+    "description": "Inherited: fixed buffer threshold of 10,000 adds; deletes ratio 0.30; production compaction (floor 4,096 bytes; dead strictly more than half)"
+  },
+  "promoted_policy": null,
+  "selection_rule": "Amendment A-03: eligible policies pass the responsiveness gate (median over seeds, at most 1.5 x P0 per cell). Eligible set on confirmation seeds: P0 only. Selected: P0.",
+  "selection_basis": "Directive section 44 priority order. Latency (criterion 4) precedes total work (criterion 6). P1 is lowest-regret on work and fails the latency gate.",
+  "confirmation": {
+    "seeds": [101, 102, 103],
+    "cells_per_policy": 36,
+    "verify_ok_p0_p3": "144 of 144",
+    "faults": 0,
+    "failed_rebuilds": 0,
+    "max_regret": {"P0": 4.248394, "P1": 1.0, "P2": 7.874631, "P3": 6.839371},
+    "screening_bound_unrounded": 4.2636343969785377,
+    "p0_within_screening_bound": true,
+    "responsiveness_failures": [
+      {"policy": "P1", "cell": "W4 base 50000", "ratio": 287.255},
+      {"policy": "P2", "cell": "W1 base 200000", "ratio": 1.838},
+      {"policy": "P3", "cell": "W4 base 50000", "ratio": 312.388}
+    ],
+    "sensitivity_p1_dels015": {"cells": 36, "verify_ok": "36 of 36", "max_regret_vs_selection_set": 1.0, "selectable": false}
+  },
+  "p5_adaptive": "P5_NOT_REQUIRED",
+  "production_approved": false,
+  "adoption_decision": "Owner. This record recommends P0 for scientific review and does not adopt it.",
+  "residuals": [
+    {"id": "R-01", "item": "Bulk operations (bulk_insert, finish_bulk_operations_and_rebuild_if_needed) not exercised by the Pulse harness", "carried_to": "First Flight FFQ"},
+    {"id": "R-02", "item": "Concurrency and lock behaviour not measured", "carried_to": "First Flight FFQ"},
+    {"id": "R-03", "item": "Failure and rollback cases beyond injected rebuild failure (section 46) not run per policy", "carried_to": "First Flight FFQ"},
+    {"id": "R-04", "item": "Long-key pressure, alternating phases, sustained soak not run", "carried_to": "open"},
+    {"id": "R-05", "item": "W5 pending tombstone residue at ratio 0.30 (about 80,000 at base 200,000) not bounded; not monotone in the ratio", "carried_to": "open (N-04, N-12)"},
+    {"id": "R-06", "item": "W2 base-50,000 ratio-0.15 compaction identity unexplained; byte totals provisional", "carried_to": "open (N-05; PULSE-W1-W2-COMPACTION-INVESTIGATION-V01.md section 5)"},
+    {"id": "R-07", "item": "Retained data capacity after rebuild (up to about 16 times live length at ratio 0.45)", "carried_to": "open (N-11)"},
+    {"id": "R-08", "item": "Median single-operation maxima of 345 to 1,131 ms for P0 at base 200,000 in five of six workloads, with similar magnitudes for P1 to P3 (up to 1,158 ms); no absolute limit set", "carried_to": "open (CN-06)"},
+    {"id": "R-09", "item": "Responsiveness results are single-machine, single-run per seed; sub-millisecond differences drive some gate failures", "carried_to": "open (N-13, CN-03)"},
+    {"id": "R-10", "item": "Compaction wall-clock cost not measured", "carried_to": "open"},
+    {"id": "R-11", "item": "Map container replication not run; set container only", "carried_to": "open"},
+    {"id": "R-12", "item": "Persistence, checkpoint and restore under the policy not in scope", "carried_to": "First Flight FFQ"},
+    {"id": "R-13", "item": "f32 deletes-ratio test exact only below 2^24 keys", "carried_to": "envelope limit (PULSE-TRIGGER-SEMANTICS-V01.md section 8)"},
+    {"id": "R-14", "item": "No toolchain pin in the repository at the time of the campaign", "carried_to": "First Flight FFQ"}
+  ],
+  "documents": [
+    "PULSE-POLICY-SELECTION-V01.md",
+    "PULSE-PARETO-FRONTIER-V01.md",
+    "PULSE-OPERATING-ENVELOPE-QUALIFIED-V01.md",
+    "PULSE-GATE-MATRIX-V01.md",
+    "PULSE-HYPOTHESIS-LEDGER-V01.md",
+    "PULSE-NEGATIVE-DATA-LEDGER-V01.md",
+    "PULSE-CONFIRMATION-SUMMARY-V01.json",
+    "PULSE-SCIENTIST-HANDOFF-V01.md"
+  ]
+}

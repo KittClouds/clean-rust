@@ -1,7 +1,7 @@
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
-use crate::core::{admit_append, arena_limit, MutationBuffer, ARENA_LIMIT, COMPACT_MIN_BYTES};
+use crate::core::{admit_append, arena_limit, CompactionRule, MutationBuffer, ARENA_LIMIT};
 use crate::error::{ArenaLimit, IncrementalFstError};
 
 use fst::raw::Builder;
@@ -304,13 +304,12 @@ impl CompactArenaMap {
         self.referenced -= span.len as usize;
     }
 
-    /// Rewrites the arena without dead bytes once they are at least half of it.
-    fn compact_if_sparse(&mut self) -> bool {
+    /// Rewrites the arena without dead bytes once `rule` says they dominate. Production uses
+    /// [`CompactionRule::PRODUCTION`]: the arena is at least 4 KiB and dead bytes are strictly
+    /// more than half of it.
+    fn compact_if_sparse(&mut self, rule: &CompactionRule) -> bool {
         let dead = self.data.len().saturating_sub(self.referenced);
-        if self.data.len() < COMPACT_MIN_BYTES
-            || dead.saturating_mul(2) <= self.data.len()
-            || self.referenced > ARENA_LIMIT
-        {
+        if !rule.is_due(self.data.len(), dead) || self.referenced > ARENA_LIMIT {
             return false;
         }
         let mut fresh = Vec::with_capacity(self.referenced);
@@ -376,8 +375,19 @@ impl MutationBuffer for CompactArenaMap {
         self.undo_status(key, prior)
     }
 
-    fn compact(&mut self) -> bool {
-        self.compact_if_sparse()
+    fn compact(&mut self, rule: &CompactionRule) -> bool {
+        self.compact_if_sparse(rule)
+    }
+
+    #[cfg(feature = "pulse")]
+    fn pulse_arena(&self) -> crate::pulse::ArenaProbe {
+        crate::pulse::ArenaProbe {
+            len: self.data.len(),
+            referenced: self.referenced,
+            data_capacity: self.data.capacity(),
+            span_count: self.spans.len(),
+            span_capacity: self.spans.capacity(),
+        }
     }
 }
 

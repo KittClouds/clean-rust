@@ -291,6 +291,20 @@ impl IncrementalFstMap {
         Ok(core::read_lock(&self.state).metrics())
     }
 
+    /// Experiment-only structural probe. Read-locks, copies scalars, and returns.
+    #[cfg(feature = "pulse")]
+    #[doc(hidden)]
+    pub fn pulse_stats(&self) -> crate::pulse::PulseStats {
+        core::read_lock(&self.state).pulse_stats()
+    }
+
+    /// Experiment-only cumulative counters.
+    #[cfg(feature = "pulse")]
+    #[doc(hidden)]
+    pub fn pulse_counters(&self) -> crate::pulse::PulseCounters {
+        core::read_lock(&self.state).pulse_counters()
+    }
+
     /// Read-locks the engine state for white-box tests.
     #[cfg(test)]
     pub(crate) fn core_for_test(&self) -> std::sync::RwLockReadGuard<'_, Core<CompactArenaMap>> {

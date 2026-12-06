@@ -47,6 +47,30 @@ pub(crate) const ARENA_LIMIT: usize = u32::MAX as usize;
 /// Dead arena bytes are reclaimed only once the arena is at least this long.
 pub(crate) const COMPACT_MIN_BYTES: usize = 4096;
 
+/// When dead arena bytes are reclaimed. The engine uses [`CompactionRule::PRODUCTION`]; the
+/// `pulse` feature can substitute another rule for experiments.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct CompactionRule {
+    /// The arena must be at least this many bytes long.
+    pub(crate) min_bytes: usize,
+    /// Dead bytes must satisfy `dead * dead_den > len * dead_num`.
+    pub(crate) dead_num: usize,
+    pub(crate) dead_den: usize,
+}
+
+impl CompactionRule {
+    pub(crate) const PRODUCTION: Self = Self {
+        min_bytes: COMPACT_MIN_BYTES,
+        dead_num: 1,
+        dead_den: 2,
+    };
+
+    pub(crate) fn is_due(&self, len: usize, dead: usize) -> bool {
+        len >= self.min_bytes
+            && dead.saturating_mul(self.dead_den) > len.saturating_mul(self.dead_num)
+    }
+}
+
 /// The arena length the next append must stay within.
 ///
 /// Production always answers [`ARENA_LIMIT`]. A test can lower the answer on its own thread, so
@@ -145,8 +169,12 @@ pub(crate) trait MutationBuffer: Default + Clone + Send + Sync + 'static {
     /// Restores the entry recorded by [`apply`](Self::apply). Never allocates.
     fn undo(&mut self, key: &[u8], prior: Self::Prior);
 
-    /// Reclaims dead arena bytes when they dominate. Returns `true` if it did.
-    fn compact(&mut self) -> bool;
+    /// Reclaims dead arena bytes when `rule` says they dominate. Returns `true` if it did.
+    fn compact(&mut self, rule: &CompactionRule) -> bool;
+
+    /// Read-only structural probe of the arena. Experiment-only.
+    #[cfg(feature = "pulse")]
+    fn pulse_arena(&self) -> crate::pulse::ArenaProbe;
 }
 
 /// Rebuild thresholds, with the defaults already filled in.
@@ -154,6 +182,23 @@ pub(crate) struct RebuildPolicy {
     pub(crate) adds_count: usize,
     pub(crate) dels_ratio: f32,
     pub(crate) min_interval: Option<Duration>,
+    pub(crate) compaction: CompactionRule,
+    #[cfg(feature = "pulse")]
+    pub(crate) proportional_adds: Option<crate::pulse::ProportionalAdds>,
+}
+
+impl RebuildPolicy {
+    /// The live-entry count at which additions are due, given the persisted key count.
+    pub(crate) fn adds_threshold(&self, persisted_keys: usize) -> usize {
+        #[cfg(feature = "pulse")]
+        {
+            if let Some(proportional) = self.proportional_adds {
+                return proportional.threshold(persisted_keys);
+            }
+        }
+        let _ = persisted_keys;
+        self.adds_count
+    }
 }
 
 /// What an attempted rebuild decided to do.
@@ -209,12 +254,27 @@ pub(crate) fn resolve_options(
             .rebuild_threshold_dels_ratio
             .unwrap_or(FstConfigOptions::DEFAULT_REBUILD_DELS_RATIO),
         min_interval: options.min_rebuild_interval_ms.map(Duration::from_millis),
+        compaction: policy_compaction(&options),
+        #[cfg(feature = "pulse")]
+        proportional_adds: options.pulse_proportional_adds,
     };
     (
         policy,
         options.initial_mutation_buffer,
         options.initial_map_mutation_buffer,
     )
+}
+
+/// The compaction rule for these options: production unless the `pulse` feature overrides it.
+fn policy_compaction(options: &FstConfigOptions) -> CompactionRule {
+    #[cfg(feature = "pulse")]
+    {
+        if let Some(rule) = options.pulse_compaction {
+            return rule;
+        }
+    }
+    let _ = options;
+    CompactionRule::PRODUCTION
 }
 
 /// Builds the canonical empty FST. `fst::SetBuilder` and `fst::MapBuilder` both write
@@ -456,6 +516,9 @@ pub(crate) struct Core<B: MutationBuffer> {
     pub(crate) generation: u64,
     /// Strictly increases with every change to the buffer or the persisted FST.
     pub(crate) revision: u64,
+    /// Experiment-only counters. See the `pulse` feature.
+    #[cfg(feature = "pulse")]
+    pub(crate) pulse: crate::pulse::PulseCounters,
 }
 
 impl<B: MutationBuffer> Core<B> {
@@ -471,6 +534,8 @@ impl<B: MutationBuffer> Core<B> {
             buffer_touched,
             generation: 0,
             revision: 0,
+            #[cfg(feature = "pulse")]
+            pulse: crate::pulse::PulseCounters::default(),
         }
     }
 
@@ -589,7 +654,7 @@ impl<B: MutationBuffer> Core<B> {
         match self.rebuild_if_due(false) {
             Ok(outcome) => {
                 self.note_committed(1, usize::from(target.is_none()));
-                if self.buffer.compact() {
+                if self.compact_buffer() {
                     self.metrics.counters.compactions += 1;
                 }
                 Ok(match outcome {
@@ -640,10 +705,25 @@ impl<B: MutationBuffer> Core<B> {
         }
         let changed = undo_log.len();
         self.note_committed(changed, cancelled);
-        if self.buffer.compact() {
+        if self.compact_buffer() {
             self.metrics.counters.compactions += 1;
         }
         Ok(true)
+    }
+
+    /// Compacts the arena under the policy's rule. Records the compaction when the `pulse`
+    /// instrument is compiled in.
+    fn compact_buffer(&mut self) -> bool {
+        #[cfg(feature = "pulse")]
+        let before = self.buffer.pulse_arena();
+        let compacted = self.buffer.compact(&self.policy.compaction);
+        #[cfg(feature = "pulse")]
+        {
+            if compacted {
+                self.pulse.record_compaction(before);
+            }
+        }
+        compacted
     }
 
     fn rollback(&mut self, undo_log: Vec<(Vec<u8>, B::Prior)>) {
@@ -669,7 +749,7 @@ impl<B: MutationBuffer> Core<B> {
         let live = self.buffer.live_len();
         let tombstones = self.buffer.raw_len() - live;
 
-        let adds_due = live >= self.policy.adds_count;
+        let adds_due = live >= self.policy.adds_threshold(persisted_len);
         let deletes_due = persisted_len > 0
             && tombstones > 0
             && (tombstones as f32 / persisted_len as f32) >= self.policy.dels_ratio;
@@ -687,10 +767,31 @@ impl<B: MutationBuffer> Core<B> {
             }
         }
 
+        #[cfg(feature = "pulse")]
+        {
+            let trigger = crate::pulse::RebuildTrigger {
+                forced: force,
+                adds: adds_due,
+                deletes: deletes_due,
+                overdue: self.rebuild_overdue,
+            };
+            self.pulse.record_attempt(
+                trigger,
+                persisted_len,
+                self.persisted.as_bytes().len(),
+                live,
+                tombstones,
+                self.buffer.pulse_arena(),
+            );
+        }
         let started = Instant::now();
         match self.rebuild() {
             Ok(()) => {
                 self.rebuild_overdue = false;
+                #[cfg(feature = "pulse")]
+                {
+                    self.pulse.record_outcome(true, self.persisted.as_bytes().len());
+                }
                 let micros = started.elapsed().as_micros() as u64;
                 self.metrics
                     .record_rebuild(persisted_len, live, tombstones, micros);
@@ -699,6 +800,10 @@ impl<B: MutationBuffer> Core<B> {
             }
             Err(err) => {
                 self.rebuild_overdue = true;
+                #[cfg(feature = "pulse")]
+                {
+                    self.pulse.record_outcome(false, self.persisted.as_bytes().len());
+                }
                 self.metrics.counters.failed_rebuilds += 1;
                 Err(err)
             }
@@ -728,7 +833,7 @@ impl<B: MutationBuffer> Core<B> {
     }
 }
 
-#[cfg(test)]
+#[cfg(any(test, feature = "pulse"))]
 thread_local! {
     /// Number of upcoming rebuilds to fail, for rollback tests. Thread-local so parallel
     /// tests cannot affect each other.
@@ -744,7 +849,7 @@ thread_local! {
 
 /// Fails the current rebuild when a test has asked for one.
 fn injected_failure() -> Result<()> {
-    #[cfg(test)]
+    #[cfg(any(test, feature = "pulse"))]
     {
         let fail = FAIL_REBUILDS.with(|cell| {
             let remaining = cell.get();
