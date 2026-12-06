@@ -2,7 +2,8 @@
 //!
 //! R1 and four R2 dense-prefix variants (including cut-mid-level prefixes) are checked against:
 //! 1. the independent oracle, on every behavioural fixture and on 10,000 seeded random inventories;
-//! 2. at scale, the R0 kernel and the pinned Daachorse 0.4.1 reference, on W0 to W5 texts of 1 MiB
+//! 2. at scale, the production kernel (`dragonfly-aho`, R2 since commit e67264ae) and the pinned
+//!    Daachorse 0.4.1 reference, on W0 to W5 texts of 1 MiB
 //!    over inventories of 1,000 and 25,000 patterns, and on W0 and W2 at 200,000 patterns.
 //!
 //! Writes `../receipts/DRAGONFLY-DA03-TREATMENT-PARITY-V01.json` and exits non-zero on any mismatch.
@@ -167,7 +168,7 @@ fn check_small(t: &mut Tally, label: &str, patterns: &[OPattern], text: &[u8]) {
     }
 }
 
-/// Large inventories: every variant against the R0 kernel and against Daachorse 0.4.1.
+/// Large inventories: every variant against the production kernel and against Daachorse 0.4.1.
 fn check_large(t: &mut Tally, label: &str, inv: &[Vec<u8>], text: &[u8]) {
     let kp: Vec<KPattern> = inv
         .iter()
@@ -307,7 +308,7 @@ fn main() {
         "large_inventories": { "text_bytes": TEXT_BYTES, "rows": large_rows, "tally": large_t.json() },
         "references": {
             "small": "independent oracle (dragonfly-oracle), with Daachorse 0.4.1 self-checks",
-            "large": "R0 kernel (dragonfly-aho) and pinned Daachorse 0.4.1",
+            "large": "production kernel (dragonfly-aho, R2 since e67264ae) and pinned Daachorse 0.4.1",
             "daachorse_04": "=0.4.1",
         },
         "pass": pass,

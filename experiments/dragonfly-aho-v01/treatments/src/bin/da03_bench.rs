@@ -12,6 +12,10 @@
 //!
 //! The counting allocator below is a measurement instrument. It exists only in this binary. The
 //! Dragonfly crates are not affected.
+//!
+//! The engine label `R0_kernel` names the production kernel as it stood at commit 5fd02834 (the
+//! sparse R0 reference). The chain in `benchmarks/DA03-BENCH-*-V01.json` was measured with it. The
+//! ported R2 kernel is measured by `da03_prod`, which writes `benchmarks/DA03-PROD-KERNEL-*`.
 
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::path::PathBuf;
