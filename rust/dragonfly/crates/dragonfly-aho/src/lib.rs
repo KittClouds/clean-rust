@@ -818,8 +818,32 @@ impl Automaton {
     /// - dictionary link = longest proper suffix that is terminal;
     /// - head = longest terminal suffix, including the state itself;
     /// - every dense row equals the sparse transition it stores.
-    pub fn verify_structure(&self, patterns: &[Pattern<'_>]) -> Result<(), String> {
+    pub fn verify_structure_exhaustive(&self, patterns: &[Pattern<'_>]) -> Result<(), String> {
         use std::collections::HashMap;
+        use std::hash::{BuildHasherDefault, Hasher};
+
+        /// FNV-1a over the key bytes. Verification tables are keyed by the automaton's own
+        /// patterns and states, so a fast non-cryptographic hash is enough: collisions cost time,
+        /// never correctness, because every probe is compared for equality.
+        struct Fnv(u64);
+        impl Default for Fnv {
+            fn default() -> Self {
+                Fnv(0xcbf2_9ce4_8422_2325)
+            }
+        }
+        impl Hasher for Fnv {
+            fn finish(&self) -> u64 {
+                self.0
+            }
+            fn write(&mut self, bytes: &[u8]) {
+                for &byte in bytes {
+                    self.0 ^= u64::from(byte);
+                    self.0 = self.0.wrapping_mul(0x0000_0100_0000_01b3);
+                }
+            }
+        }
+        type FnvMap<K, V> = HashMap<K, V, BuildHasherDefault<Fnv>>;
+
         let n = self.num_states();
         if n == 0 || n >= NONE as usize {
             return Err(format!("state count {n} outside the checked index width"));
@@ -850,12 +874,12 @@ impl Automaton {
         if seen.iter().any(|reached| !reached) {
             return Err("unreachable state".to_string());
         }
-        let index_of: HashMap<&[u8], usize> = strings
+        let index_of: FnvMap<&[u8], usize> = strings
             .iter()
             .enumerate()
             .map(|(i, s)| (s.as_slice(), i))
             .collect();
-        let expected_ids: HashMap<&[u8], u32> = patterns.iter().map(|p| (p.bytes, p.id)).collect();
+        let expected_ids: FnvMap<&[u8], u32> = patterns.iter().map(|p| (p.bytes, p.id)).collect();
 
         let mut previous_depth = 0u16;
         for (i, s) in strings.iter().enumerate() {
@@ -959,11 +983,198 @@ impl Automaton {
         }
         Ok(())
     }
+
+    /// Checks the automaton against its patterns in time linear in the states and the pattern
+    /// bytes. Each state is checked against the defining recurrence of the construction, using
+    /// only states already verified: the failure link is `goto` applied to the failure link of the
+    /// parent; the dictionary link is the failure target if that is terminal, else its dictionary
+    /// link; the head is the state itself if terminal, else the failure target's head. Terminal
+    /// identifiers come from walking each pattern through the trie. The exhaustive reference
+    /// (`verify_structure_exhaustive`) checks the same properties by definition.
+    pub fn verify_structure(&self, patterns: &[Pattern<'_>]) -> Result<(), String> {
+        let n = self.num_states();
+        if n == 0 || n >= NONE as usize {
+            return Err(format!("state count {n} outside the checked index width"));
+        }
+        if self.records[0].info.depth != 0
+            || self.records[0].fail != ROOT
+            || self.dict[0] != NONE
+            || self.records[0].info.head_len != 0
+        {
+            return Err("root links, depth or head are not root/none/empty".to_string());
+        }
+
+        // Tree shape: one parent per state, children after their parents, labels increasing,
+        // depth one more than the parent's, and identifiers in breadth-first order.
+        let mut parent: Vec<(usize, u8)> = vec![(usize::MAX, 0); n];
+        for node in 0..n {
+            let start = self.records[node].edge_start as usize;
+            let end = self.records[node + 1].edge_start as usize;
+            if self.edge_label[start..end]
+                .windows(2)
+                .any(|pair| pair[0] >= pair[1])
+            {
+                return Err(format!(
+                    "state {node}: edge labels are not strictly increasing"
+                ));
+            }
+            for edge in start..end {
+                let child = self.edge_target[edge] as usize;
+                if child <= node || child >= n {
+                    return Err(format!(
+                        "edge {node} -> {child} is out of range or not forward"
+                    ));
+                }
+                if parent[child].0 != usize::MAX {
+                    return Err(format!("state {child} has more than one parent"));
+                }
+                if self.records[child].info.depth != self.records[node].info.depth + 1 {
+                    return Err(format!(
+                        "state {child}: depth is not its parent's depth plus one"
+                    ));
+                }
+                parent[child] = (node, self.edge_label[edge]);
+            }
+        }
+        if let Some(orphan) = (1..n).find(|&state| parent[state].0 == usize::MAX) {
+            return Err(format!("state {orphan}: unreachable"));
+        }
+        if let Some(state) = (1..n)
+            .find(|&state| self.records[state].info.depth < self.records[state - 1].info.depth)
+        {
+            return Err(format!("state {state}: breadth-first order violated"));
+        }
+
+        // Terminal identifiers, from the patterns alone.
+        let mut terminal = vec![NONE; n];
+        for pattern in patterns {
+            let mut state = ROOT;
+            for &byte in pattern.bytes {
+                match self.goto(state, byte) {
+                    Some(next) => state = next,
+                    None => {
+                        return Err(format!("pattern {} is not a path in the trie", pattern.id))
+                    }
+                }
+            }
+            let index = state as usize;
+            if state == ROOT || terminal[index] != NONE {
+                return Err(format!("pattern {} has no state of its own", pattern.id));
+            }
+            terminal[index] = pattern.id;
+        }
+        for (state, &expected) in terminal.iter().enumerate() {
+            let stored = own_id(self.records[state].info);
+            if stored != expected {
+                return Err(format!(
+                    "state {state}: terminal {stored} != expected {expected}"
+                ));
+            }
+        }
+
+        // Failure, dictionary and head links, in breadth-first order. Every state consulted here
+        // has a smaller identifier than the state being checked, so it has already been verified.
+        for state in 1..n {
+            let info = self.records[state].info;
+            let (node, byte) = parent[state];
+            let expected_fail = if node == ROOT as usize {
+                ROOT
+            } else {
+                self.step_sparse(self.records[node].fail, byte)
+            };
+            let stored_fail = self.records[state].fail;
+            if stored_fail != expected_fail {
+                return Err(format!(
+                    "state {state}: fail {stored_fail} != expected {expected_fail}"
+                ));
+            }
+            let target = expected_fail as usize;
+            if self.records[target].info.depth >= info.depth {
+                return Err(format!("state {state}: fail is not shallower"));
+            }
+            let expected_dict = if terminal[target] != NONE {
+                expected_fail
+            } else {
+                self.dict[target]
+            };
+            if self.dict[state] != expected_dict {
+                return Err(format!(
+                    "state {state}: dict {} != expected {expected_dict}",
+                    self.dict[state]
+                ));
+            }
+            let (expected_len, expected_id) = if terminal[state] != NONE {
+                (info.depth, terminal[state])
+            } else {
+                let head = self.records[target].info;
+                (head.head_len, head.head_id)
+            };
+            if info.head_len != expected_len || (expected_len != 0 && info.head_id != expected_id) {
+                return Err(format!(
+                    "state {state}: head ({}, {}) != expected ({expected_len}, {expected_id})",
+                    info.head_len, info.head_id
+                ));
+            }
+        }
+
+        for state in 0..self.dense_states as usize {
+            for byte in 0..=255u8 {
+                let expected = self.step_sparse(state as u32, byte);
+                let stored = self.dense[state * 256 + byte as usize];
+                if stored != expected {
+                    return Err(format!(
+                        "dense row {state} byte {byte}: stored {stored} != expected {expected}"
+                    ));
+                }
+            }
+        }
+        Ok(())
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_recurrence_verifier_agrees_with_the_exhaustive_reference_and_rejects_damage() {
+        let mut state = 0x2545_F491_4F6C_DD1Du64;
+        let mut next = move |bound: u64| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            state % bound
+        };
+        let alphabet = [b'a', b'b', b'c'];
+        for _ in 0..300 {
+            let count = 1 + next(8) as usize;
+            let mut owned: Vec<Vec<u8>> = Vec::new();
+            for _ in 0..count {
+                let len = 1 + next(6) as usize;
+                owned.push((0..len).map(|_| alphabet[next(3) as usize]).collect());
+            }
+            owned.sort();
+            owned.dedup();
+            let patterns: Vec<Pattern<'_>> = owned
+                .iter()
+                .enumerate()
+                .map(|(index, bytes)| p(bytes, index as u32 + 1))
+                .collect();
+
+            let automaton = build(&patterns);
+            assert_eq!(automaton.verify_structure(&patterns), Ok(()));
+            assert_eq!(automaton.verify_structure_exhaustive(&patterns), Ok(()));
+
+            // Damage one failure link that is not already the root: both verifiers must refuse.
+            let damage = (1..automaton.num_states()).find(|&i| automaton.records[i].fail != ROOT);
+            if let Some(index) = damage {
+                let mut damaged = build(&patterns);
+                damaged.records[index].fail = ROOT;
+                assert!(damaged.verify_structure(&patterns).is_err());
+                assert!(damaged.verify_structure_exhaustive(&patterns).is_err());
+            }
+        }
+    }
 
     fn p(bytes: &[u8], id: u32) -> Pattern<'_> {
         Pattern { bytes, id }
