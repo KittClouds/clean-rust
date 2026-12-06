@@ -10,7 +10,7 @@
 use std::path::PathBuf;
 
 use dragonfly_aho::{Automaton, Budget, Control, Limits, Pattern as KPattern, Scratch as KScratch};
-use dragonfly_da03_treatments::packed::{build, Dense, Match, Packed, Scratch};
+use dragonfly_da03_treatments::packed::{build, Dense, Match, Packed};
 use dragonfly_da03_treatments::workload::{inventory, workload_text, Workload};
 use dragonfly_oracle::{
     daachorse_04_leftmost, daachorse_04_overlapping, fixtures, leftmost_longest, overlapping,
@@ -68,8 +68,7 @@ fn occ_tuples(v: &[Occ]) -> Vec<Tuple> {
 fn packed_run(p: &Packed, text: &[u8], leftmost: bool) -> Vec<Tuple> {
     let mut out = Vec::new();
     if leftmost {
-        let mut sc = Scratch::default();
-        p.leftmost_longest(text, &mut sc, |m| out.push(tup(m)));
+        p.leftmost_longest(text, |m| out.push(tup(m)));
     } else {
         p.overlapping(text, |m| out.push(tup(m)));
     }

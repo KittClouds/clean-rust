@@ -9,9 +9,19 @@
 //!
 //! The kernel has no external dependencies and forbids `unsafe` code.
 //!
-//! Representation (treatment R0, the sparse reference): every state owns a sorted list of
-//! `(byte, target)` edges. Each state carries a failure link, a dictionary link to the nearest
-//! proper suffix that is terminal, the terminal identifier if any, and its depth.
+//! Representation (treatment R2, selected in DA-03; see
+//! `experiments/dragonfly-aho-v01/reports/DRAGONFLY-TREATMENT-SELECTION-V01.md`):
+//! - states are numbered breadth-first, so a failure target always has a smaller identifier and
+//!   the states of depth at most two form a prefix of the identifier space;
+//! - each state is one 16-byte record: depth, head (the longest terminal among the state and its
+//!   suffixes), failure target, and the start of its outgoing edges;
+//! - outgoing edges are flat, sorted label and target arrays;
+//! - the breadth-first prefix of depth at most two carries fully resolved 256-entry transition rows;
+//! - a dictionary link per state gives the nearest terminal proper suffix, for overlapping delivery.
+//!
+//! A state is terminal exactly when its head is itself, so no separate terminal array is kept.
+//! Leftmost-longest arbitration reads one head per byte and finalizes a candidate once no occurrence
+//! that starts at or before it can still end later.
 
 #![forbid(unsafe_code)]
 
@@ -23,6 +33,15 @@ const ROOT: u32 = 0;
 
 /// Largest input accepted by one scan. Offsets are `u32` with checked arithmetic.
 pub const MAX_INPUT_BYTES: usize = 1 << 30;
+
+/// Largest pattern the kernel accepts whatever the caller's limits say. Depths and heads are
+/// stored as `u16`.
+pub const MAX_PATTERN_BYTES: usize = u16::MAX as usize;
+
+/// Breadth-first states of depth at most this value carry dense transition rows.
+const DENSE_MAX_DEPTH: u16 = 2;
+/// At most this many dense transition rows are stored.
+const DENSE_CAP_STATES: usize = 16_384;
 
 /// Construction limits. Every limit returns a typed error when exceeded.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -151,69 +170,75 @@ pub struct Stats {
     pub retained_bytes: usize,
 }
 
-#[derive(Clone, Debug)]
-struct State {
-    edges: Vec<(u8, u32)>,
-    fail: u32,
-    dict: u32,
-    term: u32,
-    depth: u32,
-}
-
-impl State {
-    fn new(depth: u32) -> Self {
-        State {
-            edges: Vec::new(),
-            fail: ROOT,
-            dict: NONE,
-            term: NONE,
-            depth,
-        }
-    }
-}
-
-#[derive(Clone, Copy, Debug)]
-struct Slot {
-    start: u32,
-    end: u32,
-    id: u32,
-}
-
-const EMPTY_SLOT: Slot = Slot {
-    start: NONE,
-    end: NONE,
-    id: NONE,
-};
-
-/// Reusable scratch storage for leftmost-longest scans. Keep one per thread and reuse it:
-/// after the first scan of a given automaton size, scans allocate nothing.
+/// Scratch storage for leftmost-longest scans. Retained for interface stability: the arbitration
+/// keeps only a head and a restart point, so scans need no storage and allocate nothing.
 #[derive(Debug, Default)]
-pub struct Scratch {
-    slots: Vec<Slot>,
-}
+pub struct Scratch;
 
 impl Scratch {
     pub fn new() -> Self {
-        Self::default()
+        Self
     }
+}
+
+/// Depth and head of a state. The head is the longest terminal among the state and its suffixes.
+#[derive(Clone, Copy, Debug, Default)]
+#[repr(C)]
+struct Info {
+    depth: u16,
+    head_len: u16,
+    head_id: u32,
+}
+
+/// Terminal identifier of a state when the state itself is terminal, else `NONE`. A state is
+/// terminal exactly when its head is itself: the head length equals the depth (the root has depth
+/// zero and is never terminal).
+#[inline]
+fn own_id(info: Info) -> u32 {
+    if info.depth != 0 && info.head_len == info.depth {
+        info.head_id
+    } else {
+        NONE
+    }
+}
+
+/// One record per state, read together on each visit. The record at index `n` is a sentinel whose
+/// `edge_start` closes the outgoing edges of the last state.
+#[derive(Clone, Copy, Debug, Default)]
+#[repr(C)]
+struct Record {
+    info: Info,
+    fail: u32,
+    edge_start: u32,
+}
+
+/// Construction-time trie node. Discarded after the automaton is packed.
+struct TrieNode {
+    edges: Vec<(u8, u32)>,
+    term: u32,
+    depth: u16,
+}
+
+fn trie_goto(nodes: &[TrieNode], state: u32, byte: u8) -> Option<u32> {
+    let edges = &nodes[state as usize].edges;
+    edges
+        .binary_search_by_key(&byte, |edge| edge.0)
+        .ok()
+        .map(|index| edges[index].1)
 }
 
 /// An immutable compiled automaton. It is `Send + Sync` and may be shared across threads.
 #[derive(Debug)]
 pub struct Automaton {
-    states: Vec<State>,
+    records: Vec<Record>,
+    dict: Vec<u32>,
+    edge_label: Vec<u8>,
+    edge_target: Vec<u32>,
+    dense: Vec<u32>,
+    dense_states: u32,
     max_pattern_len: usize,
     outputs: usize,
     transitions: usize,
-}
-
-#[inline]
-fn goto(states: &[State], state: u32, byte: u8) -> Option<u32> {
-    let edges = &states[state as usize].edges;
-    edges
-        .binary_search_by_key(&byte, |edge| edge.0)
-        .ok()
-        .map(|index| edges[index].1)
 }
 
 fn check_len(haystack: &[u8]) -> Result<(), ScanError> {
@@ -274,17 +299,18 @@ impl Automaton {
                 max: limits.max_patterns,
             });
         }
+        let pattern_cap = limits.max_pattern_bytes.min(MAX_PATTERN_BYTES);
         let mut total = 0usize;
         let mut max_pattern_len = 0usize;
         for (index, pattern) in patterns.iter().enumerate() {
             if pattern.bytes.is_empty() {
                 return Err(BuildError::EmptyPattern { index });
             }
-            if pattern.bytes.len() > limits.max_pattern_bytes {
+            if pattern.bytes.len() > pattern_cap {
                 return Err(BuildError::PatternTooLong {
                     index,
                     len: pattern.bytes.len(),
-                    max: limits.max_pattern_bytes,
+                    max: pattern_cap,
                 });
             }
             if pattern.id == NONE {
@@ -302,12 +328,16 @@ impl Automaton {
 
         // State indices must stay below NONE, so the effective cap is strictly below u32::MAX.
         let state_cap = limits.max_states.min(NONE as usize - 1);
-        let mut states = vec![State::new(0)];
+        let mut nodes = vec![TrieNode {
+            edges: Vec::new(),
+            term: NONE,
+            depth: 0,
+        }];
         let mut first_index: Vec<usize> = vec![usize::MAX];
         for (index, pattern) in patterns.iter().enumerate() {
             let mut current = ROOT as usize;
             for &byte in pattern.bytes {
-                let existing = states[current]
+                let existing = nodes[current]
                     .edges
                     .iter()
                     .find(|edge| edge.0 == byte)
@@ -315,116 +345,274 @@ impl Automaton {
                 current = match existing {
                     Some(target) => target as usize,
                     None => {
-                        if states.len() >= state_cap {
+                        if nodes.len() >= state_cap {
                             return Err(BuildError::StateLimitExceeded { max: state_cap });
                         }
-                        let depth = states[current].depth + 1;
-                        states.push(State::new(depth));
+                        let depth = nodes[current].depth + 1;
+                        nodes.push(TrieNode {
+                            edges: Vec::new(),
+                            term: NONE,
+                            depth,
+                        });
                         first_index.push(usize::MAX);
-                        let target = states.len() - 1;
-                        states[current].edges.push((byte, target as u32));
+                        let target = nodes.len() - 1;
+                        nodes[current].edges.push((byte, target as u32));
                         target
                     }
                 };
             }
-            if states[current].term != NONE {
+            if nodes[current].term != NONE {
                 return Err(BuildError::DuplicatePattern {
                     index,
                     first: first_index[current],
                 });
             }
-            states[current].term = pattern.id;
+            nodes[current].term = pattern.id;
             first_index[current] = index;
         }
 
-        for state in &mut states {
-            state.edges.sort_unstable_by_key(|edge| edge.0);
+        for node in &mut nodes {
+            node.edges.sort_unstable_by_key(|edge| edge.0);
         }
-        let transitions: usize = states.iter().map(|state| state.edges.len()).sum();
-        let outputs = states.iter().filter(|state| state.term != NONE).count();
+        let n = nodes.len();
+        let transitions: usize = nodes.iter().map(|node| node.edges.len()).sum();
+        let outputs = nodes.iter().filter(|node| node.term != NONE).count();
 
-        // Breadth-first order guarantees that a parent is processed before its children, and
-        // that every failure target (a shallower state) has already been completed.
-        let mut order = Vec::with_capacity(states.len());
+        // Breadth-first order: identifiers are positions in this order, so depth never decreases
+        // along identifiers and every failure target (strictly shallower) has a smaller identifier.
+        let mut order: Vec<u32> = Vec::with_capacity(n);
         let mut queue = VecDeque::new();
         queue.push_back(ROOT);
         while let Some(node) = queue.pop_front() {
             order.push(node);
-            for &(_, child) in &states[node as usize].edges {
+            for &(_, child) in &nodes[node as usize].edges {
                 queue.push_back(child);
             }
         }
+        let mut new_id = vec![0u32; n];
+        for (position, &node) in order.iter().enumerate() {
+            new_id[node as usize] = position as u32;
+        }
+
+        // Failure and dictionary links, computed in breadth-first order over the trie.
+        let mut fail_old = vec![ROOT; n];
+        let mut dict_old = vec![NONE; n];
         for &node in &order {
-            let edges = states[node as usize].edges.clone();
-            for (byte, child) in edges {
+            for &(byte, child) in &nodes[node as usize].edges {
                 let fail = if node == ROOT {
                     ROOT
                 } else {
-                    let mut candidate = states[node as usize].fail;
+                    let mut candidate = fail_old[node as usize];
                     loop {
-                        if let Some(target) = goto(&states, candidate, byte) {
+                        if let Some(target) = trie_goto(&nodes, candidate, byte) {
                             break target;
                         }
                         if candidate == ROOT {
                             break ROOT;
                         }
-                        candidate = states[candidate as usize].fail;
+                        candidate = fail_old[candidate as usize];
                     }
                 };
-                let dict = if states[fail as usize].term != NONE {
+                fail_old[child as usize] = fail;
+                dict_old[child as usize] = if nodes[fail as usize].term != NONE {
                     fail
                 } else {
-                    states[fail as usize].dict
+                    dict_old[fail as usize]
                 };
-                let child_state = &mut states[child as usize];
-                child_state.fail = fail;
-                child_state.dict = dict;
             }
         }
 
-        #[cfg(feature = "fault-injection")]
-        if fault_mode() == 1 {
-            for state in &mut states {
-                state.fail = ROOT;
+        // Pack in breadth-first order. The terminal identifiers are kept only long enough to
+        // compute the heads.
+        let mut records = Vec::with_capacity(n + 1);
+        let mut dict = Vec::with_capacity(n);
+        let mut edge_label = Vec::with_capacity(transitions);
+        let mut edge_target = Vec::with_capacity(transitions);
+        let mut terminals = Vec::with_capacity(n);
+        for &old in &order {
+            let node = &nodes[old as usize];
+            records.push(Record {
+                info: Info {
+                    depth: node.depth,
+                    head_len: 0,
+                    head_id: 0,
+                },
+                fail: new_id[fail_old[old as usize] as usize],
+                edge_start: edge_label.len() as u32,
+            });
+            let dict_link = dict_old[old as usize];
+            dict.push(if dict_link == NONE {
+                NONE
+            } else {
+                new_id[dict_link as usize]
+            });
+            terminals.push(node.term);
+            for &(byte, child) in &node.edges {
+                edge_label.push(byte);
+                edge_target.push(new_id[child as usize]);
             }
         }
+        records.push(Record {
+            info: Info::default(),
+            fail: 0,
+            edge_start: edge_label.len() as u32,
+        });
+        drop(nodes);
 
-        Ok(Automaton {
-            states,
+        let mut automaton = Automaton {
+            records,
+            dict,
+            edge_label,
+            edge_target,
+            dense: Vec::new(),
+            dense_states: 0,
             max_pattern_len,
             outputs,
             transitions,
-        })
+        };
+
+        // Fault 1 (verification only): every failure link points to the root, before the dense
+        // rows and heads are derived from them, so the fault is visible on every path.
+        #[cfg(feature = "fault-injection")]
+        {
+            if fault_mode() == 1 {
+                for record in &mut automaton.records[..n] {
+                    record.fail = ROOT;
+                }
+            }
+        }
+
+        automaton.fill_dense();
+        automaton.fill_heads(&terminals);
+        Ok(automaton)
+    }
+
+    /// Number of automaton states. The sentinel record is not a state.
+    fn num_states(&self) -> usize {
+        self.records.len() - 1
+    }
+
+    /// Fully resolved transition rows for the breadth-first prefix of depth at most
+    /// `DENSE_MAX_DEPTH`. A dense state's failure target is a smaller identifier and also dense, so
+    /// its row is built from that row.
+    fn fill_dense(&mut self) {
+        let n = self.num_states();
+        let want = self.records[..n]
+            .iter()
+            .take_while(|record| record.info.depth <= DENSE_MAX_DEPTH)
+            .count()
+            .min(DENSE_CAP_STATES);
+        if want == 0 {
+            return;
+        }
+        let mut table = vec![ROOT; want * 256];
+        for state in 0..want {
+            for byte in 0..=255u8 {
+                let target = match self.goto(state as u32, byte) {
+                    Some(target) => target,
+                    None if state == 0 => ROOT,
+                    None => table[self.records[state].fail as usize * 256 + byte as usize],
+                };
+                table[state * 256 + byte as usize] = target;
+            }
+        }
+        self.dense = table;
+        self.dense_states = want as u32;
+    }
+
+    /// Heads: the longest terminal among each state and its suffixes. Fail links point to smaller
+    /// identifiers, so one forward pass fills every record.
+    fn fill_heads(&mut self, terminals: &[u32]) {
+        for (state, &terminal) in terminals.iter().enumerate().skip(1) {
+            if terminal != NONE {
+                let depth = self.records[state].info.depth;
+                self.records[state].info.head_len = depth;
+                self.records[state].info.head_id = terminal;
+            } else {
+                let fail = self.records[state].fail as usize;
+                let inherited = self.records[fail].info;
+                self.records[state].info.head_len = inherited.head_len;
+                self.records[state].info.head_id = inherited.head_id;
+            }
+        }
     }
 
     /// Structural statistics. `retained_bytes` counts the capacities of the owned vectors.
     pub fn stats(&self) -> Stats {
-        let state_bytes = self.states.capacity() * std::mem::size_of::<State>();
-        let edge_bytes: usize = self
-            .states
-            .iter()
-            .map(|state| state.edges.capacity() * std::mem::size_of::<(u8, u32)>())
-            .sum();
         Stats {
-            states: self.states.len(),
+            states: self.num_states(),
             transitions: self.transitions,
             outputs: self.outputs,
             max_pattern_len: self.max_pattern_len,
-            retained_bytes: std::mem::size_of::<Self>() + state_bytes + edge_bytes,
+            retained_bytes: std::mem::size_of::<Self>()
+                + self.records.capacity() * std::mem::size_of::<Record>()
+                + self.dict.capacity() * std::mem::size_of::<u32>()
+                + self.edge_label.capacity()
+                + self.edge_target.capacity() * std::mem::size_of::<u32>()
+                + self.dense.capacity() * std::mem::size_of::<u32>(),
         }
     }
 
-    /// Automaton transition with failure fallback.
+    /// Sparse transition of a state: the stored edge for `byte`, if any.
     #[inline]
-    fn step(&self, mut state: u32, byte: u8) -> u32 {
+    fn goto(&self, state: u32, byte: u8) -> Option<u32> {
+        let start = self.records[state as usize].edge_start as usize;
+        let end = self.records[state as usize + 1].edge_start as usize;
+        self.edge_label[start..end]
+            .binary_search(&byte)
+            .ok()
+            .map(|index| self.edge_target[start + index])
+    }
+
+    /// Transition with failure resolution, without the dense rows. Used to verify them.
+    fn step_sparse(&self, mut state: u32, byte: u8) -> u32 {
         loop {
-            if let Some(target) = goto(&self.states, state, byte) {
+            if let Some(target) = self.goto(state, byte) {
                 return target;
             }
             if state == ROOT {
                 return ROOT;
             }
-            state = self.states[state as usize].fail;
+            state = self.records[state as usize].fail;
+        }
+    }
+
+    /// Automaton transition with failure fallback. Dense rows serve the breadth-first prefix.
+    #[inline]
+    fn step(&self, mut state: u32, byte: u8) -> u32 {
+        loop {
+            if state < self.dense_states {
+                return self.dense[state as usize * 256 + byte as usize];
+            }
+            if let Some(target) = self.goto(state, byte) {
+                return target;
+            }
+            if state == ROOT {
+                return ROOT;
+            }
+            state = self.records[state as usize].fail;
+        }
+    }
+
+    /// Head of a state as a scan sees it. Under the fault modes, the head is adjusted the way the
+    /// overlapping path adjusts outputs: fault 2 drops the state's own output (the head then comes
+    /// from its failure target), and fault 3 keeps only the state's own output.
+    #[inline]
+    fn scan_head(&self, state: u32, info: Info, fault: u8) -> (u16, u32) {
+        match fault {
+            2 if own_id(info) != NONE => {
+                let fail = self.records[state as usize].fail as usize;
+                let inherited = self.records[fail].info;
+                (inherited.head_len, inherited.head_id)
+            }
+            3 => {
+                if own_id(info) != NONE {
+                    (info.depth, info.head_id)
+                } else {
+                    (0, NONE)
+                }
+            }
+            _ => (info.head_len, info.head_id),
         }
     }
 
@@ -450,9 +638,10 @@ impl Automaton {
             let mut node = state;
             let mut first = true;
             while node != NONE {
-                let current = &self.states[node as usize];
+                let info = self.records[node as usize].info;
+                let id = own_id(info);
                 let suppressed = (first && fault == 2) || (!first && fault == 3);
-                if current.term != NONE && !suppressed {
+                if id != NONE && !suppressed {
                     if matches >= budget.max_matches {
                         return Ok(ScanReport {
                             matches,
@@ -461,9 +650,9 @@ impl Automaton {
                     }
                     let m = adjust(
                         Match {
-                            start: end - current.depth,
+                            start: end - info.depth as u32,
                             end,
-                            id: current.term,
+                            id,
                         },
                         fault,
                     );
@@ -476,7 +665,7 @@ impl Automaton {
                     }
                 }
                 first = false;
-                node = current.dict;
+                node = self.dict[node as usize];
             }
         }
         Ok(ScanReport {
@@ -487,14 +676,18 @@ impl Automaton {
 
     /// Leftmost-longest, non-overlapping recognition (the Alex contract, section 5).
     ///
-    /// Bounded arbitration: a candidate at start `s` is final once `s + max_pattern_len` is no
-    /// greater than the current end, because no later occurrence can then start at or before `s`.
-    /// Candidates live in a ring of `max_pattern_len + 1` slots, indexed by start, so the working
-    /// set is fixed by the longest pattern and does not grow with the input.
+    /// Head-restart arbitration. Each pass starts at a restart point with the root state, so
+    /// every occurrence it sees starts at or after that point. At each end the state's head is the
+    /// longest terminal suffix, which has the smallest start among the occurrences ending there.
+    /// The best candidate (smallest start, then its longest end) is final once
+    /// `position - depth(state) > start`: an occurrence still open at `position` has its consumed
+    /// part as a trie prefix, which the state's depth bounds, so no open occurrence starts at or
+    /// before `start`. The candidate is delivered and the next pass restarts at its exclusive end.
+    /// No pass enumerates every output at a position, and scans need no storage.
     pub fn leftmost_longest<F>(
         &self,
         haystack: &[u8],
-        scratch: &mut Scratch,
+        _scratch: &mut Scratch,
         budget: Budget,
         mut on_match: F,
     ) -> Result<ScanReport, ScanError>
@@ -503,61 +696,94 @@ impl Automaton {
     {
         check_len(haystack)?;
         let fault = fault_mode();
-        let l = self.max_pattern_len;
-        if l == 0 {
+        if self.max_pattern_len == 0 {
             return Ok(ScanReport {
                 matches: 0,
                 completion: Completion::Complete,
             });
         }
-        let w = l + 1;
-        if scratch.slots.len() < w {
-            scratch.slots.resize(w, EMPTY_SLOT);
-        }
-        for slot in &mut scratch.slots[..w] {
-            *slot = EMPTY_SLOT;
-        }
-        let mut arbiter = Arbiter {
-            slots: &mut scratch.slots[..w],
-            w,
-            l,
-            pending: None,
-            resume: 0,
-            matches: 0,
-            budget,
-            fault,
-        };
-        let mut state = ROOT;
-        let mut end: u32 = 0;
-        for &byte in haystack {
-            state = self.step(state, byte);
-            end += 1;
-            let mut node = state;
-            let mut first = true;
-            while node != NONE {
-                let current = &self.states[node as usize];
-                let suppressed = (first && fault == 2) || (!first && fault == 3);
-                if current.term != NONE && !suppressed {
-                    arbiter.record(end - current.depth, end, current.term);
+        let n = haystack.len();
+        let mut matches = 0u64;
+        let mut restart = 0usize;
+        while restart < n {
+            let mut state = ROOT;
+            let mut best: Option<Match> = None;
+            let mut position = restart;
+            let mut emitted = false;
+            while position < n {
+                state = self.step(state, haystack[position]);
+                position += 1;
+                let info = self.records[state as usize].info;
+                let (head_len, head_id) = self.scan_head(state, info, fault);
+                if head_len != 0 {
+                    let start = (position - head_len as usize) as u32;
+                    match best {
+                        Some(b) if start > b.start => {}
+                        Some(b) if start == b.start => {
+                            // Fault 7 keeps the shorter candidate for the same start.
+                            if fault != 7 {
+                                best = Some(Match {
+                                    start,
+                                    end: position as u32,
+                                    id: head_id,
+                                });
+                            }
+                        }
+                        _ => {
+                            best = Some(Match {
+                                start,
+                                end: position as u32,
+                                id: head_id,
+                            });
+                        }
+                    }
                 }
-                first = false;
-                node = current.dict;
+                if let Some(b) = best {
+                    if position - info.depth as usize > b.start as usize {
+                        if matches >= budget.max_matches {
+                            return Ok(ScanReport {
+                                matches,
+                                completion: Completion::Incomplete(StopReason::MatchBudget),
+                            });
+                        }
+                        matches += 1;
+                        if on_match(adjust(b, fault)) == Control::Stop {
+                            return Ok(ScanReport {
+                                matches,
+                                completion: Completion::Incomplete(StopReason::Cancelled),
+                            });
+                        }
+                        restart = b.end as usize;
+                        emitted = true;
+                        break;
+                    }
+                }
             }
-            if let Some(stop) = arbiter.drain(end, false, &mut on_match) {
-                return Ok(ScanReport {
-                    matches: arbiter.matches,
-                    completion: Completion::Incomplete(stop),
-                });
+            if !emitted {
+                // End of input: every pending candidate is final.
+                match best {
+                    Some(b) => {
+                        if matches >= budget.max_matches {
+                            return Ok(ScanReport {
+                                matches,
+                                completion: Completion::Incomplete(StopReason::MatchBudget),
+                            });
+                        }
+                        matches += 1;
+                        if on_match(adjust(b, fault)) == Control::Stop {
+                            return Ok(ScanReport {
+                                matches,
+                                completion: Completion::Incomplete(StopReason::Cancelled),
+                            });
+                        }
+                        restart = b.end as usize;
+                    }
+                    None => break,
+                }
             }
-        }
-        if let Some(stop) = arbiter.drain(end, true, &mut on_match) {
-            return Ok(ScanReport {
-                matches: arbiter.matches,
-                completion: Completion::Incomplete(stop),
-            });
         }
         Ok(ScanReport {
-            matches: arbiter.matches,
+            matches,
             completion: Completion::Complete,
         })
     }
@@ -583,37 +809,41 @@ impl Automaton {
         Ok(out)
     }
 
-    /// Verifies the construction invariants (directive §22) against the original inventory.
-    /// This is a verification instrument. It rebuilds each state's string from the trie and
-    /// checks the automaton's links against their definitions:
-    /// - root and transition validity; strictly increasing edge labels;
-    /// - prefix-path correspondence (depth equals string length);
+    /// Verifies the construction invariants (directive §22) against the original inventory. This
+    /// is a verification instrument. It rebuilds each state's string from the edges and checks:
+    /// - the root, edge labels strictly increasing per state, each state reached from one parent;
+    /// - breadth-first order (depth never decreases along identifiers);
+    /// - depth equals string length, and terminal identifier equals the pattern of that string;
     /// - failure link = longest proper suffix that is a trie state (and therefore shorter);
     /// - dictionary link = longest proper suffix that is terminal;
-    /// - terminal identifier = the identifier of the pattern equal to the state's string.
+    /// - head = longest terminal suffix, including the state itself;
+    /// - every dense row equals the sparse transition it stores.
     pub fn verify_structure(&self, patterns: &[Pattern<'_>]) -> Result<(), String> {
         use std::collections::HashMap;
-        let n = self.states.len();
+        let n = self.num_states();
         if n == 0 || n >= NONE as usize {
             return Err(format!("state count {n} outside the checked index width"));
         }
         let mut strings: Vec<Vec<u8>> = vec![Vec::new(); n];
         let mut seen = vec![false; n];
         seen[0] = true;
-        let mut stack = vec![ROOT];
+        let mut stack: Vec<usize> = vec![0];
         while let Some(node) = stack.pop() {
-            for &(byte, child) in &self.states[node as usize].edges {
-                let ci = child as usize;
-                if ci >= n {
+            let start = self.records[node].edge_start as usize;
+            let end = self.records[node + 1].edge_start as usize;
+            for edge in start..end {
+                let byte = self.edge_label[edge];
+                let child = self.edge_target[edge] as usize;
+                if child >= n {
                     return Err(format!("edge {node} -{byte}-> {child} is out of range"));
                 }
-                if seen[ci] {
+                if seen[child] {
                     return Err(format!("state {child} has more than one parent"));
                 }
-                seen[ci] = true;
-                let mut s = strings[node as usize].clone();
-                s.push(byte);
-                strings[ci] = s;
+                seen[child] = true;
+                let mut string = strings[node].clone();
+                string.push(byte);
+                strings[child] = string;
                 stack.push(child);
             }
         }
@@ -627,38 +857,62 @@ impl Automaton {
             .collect();
         let expected_ids: HashMap<&[u8], u32> = patterns.iter().map(|p| (p.bytes, p.id)).collect();
 
-        for (i, state) in self.states.iter().enumerate() {
-            if state.edges.windows(2).any(|pair| pair[0].0 >= pair[1].0) {
+        let mut previous_depth = 0u16;
+        for (i, s) in strings.iter().enumerate() {
+            let record = self.records[i];
+            let info = record.info;
+            if info.depth < previous_depth {
+                return Err(format!("state {i}: breadth-first order violated"));
+            }
+            previous_depth = info.depth;
+            let start = record.edge_start as usize;
+            let end = self.records[i + 1].edge_start as usize;
+            if self.edge_label[start..end]
+                .windows(2)
+                .any(|pair| pair[0] >= pair[1])
+            {
                 return Err(format!(
                     "state {i}: edge labels are not strictly increasing"
                 ));
             }
-            if state.depth as usize != strings[i].len() {
+            if info.depth as usize != s.len() {
                 return Err(format!(
                     "state {i}: depth {} != string length {}",
-                    state.depth,
-                    strings[i].len()
+                    info.depth,
+                    s.len()
                 ));
             }
-            let expected_term = expected_ids
-                .get(strings[i].as_slice())
-                .copied()
-                .unwrap_or(NONE);
-            if state.term != expected_term {
+            let expected_term = expected_ids.get(s.as_slice()).copied().unwrap_or(NONE);
+            if own_id(info) != expected_term {
                 return Err(format!(
                     "state {i}: terminal {} != expected {expected_term}",
-                    state.term
+                    own_id(info)
+                ));
+            }
+            // Head: the longest terminal suffix, including the state itself.
+            let mut expected_head: Option<(u16, u32)> = None;
+            for cut in 0..s.len() {
+                if let Some(&id) = expected_ids.get(&s[cut..]) {
+                    expected_head = Some(((s.len() - cut) as u16, id));
+                    break;
+                }
+            }
+            let (expected_head_len, expected_head_id) = expected_head.unwrap_or((0, NONE));
+            if info.head_len != expected_head_len
+                || (expected_head_len != 0 && info.head_id != expected_head_id)
+            {
+                return Err(format!(
+                    "state {i}: head ({}, {}) != expected ({expected_head_len}, {expected_head_id})",
+                    info.head_len, info.head_id
                 ));
             }
             if i == 0 {
-                if state.fail != ROOT || state.dict != NONE {
-                    return Err("root links are not root/none".to_string());
+                if record.fail != ROOT || self.dict[0] != NONE || info.head_len != 0 {
+                    return Err("root links or head are not root/none/empty".to_string());
                 }
                 continue;
             }
-            // Proper suffixes, longest first. The empty suffix (the root) always exists, so the
-            // failure search always finds a state.
-            let s = &strings[i];
+            // Proper suffixes, longest first. The empty suffix (the root) always exists.
             let mut expected_fail: Option<u32> = None;
             let mut expected_dict: Option<u32> = None;
             for cut in 1..=s.len() {
@@ -666,7 +920,7 @@ impl Automaton {
                     if expected_fail.is_none() {
                         expected_fail = Some(j as u32);
                     }
-                    if expected_dict.is_none() && self.states[j].term != NONE {
+                    if expected_dict.is_none() && expected_ids.contains_key(&s[cut..]) {
                         expected_dict = Some(j as u32);
                     }
                     if expected_fail.is_some() && expected_dict.is_some() {
@@ -676,89 +930,34 @@ impl Automaton {
             }
             let expected_fail = expected_fail.unwrap_or(ROOT);
             let expected_dict = expected_dict.unwrap_or(NONE);
-            if state.fail != expected_fail {
+            if record.fail != expected_fail {
                 return Err(format!(
                     "state {i}: fail {} != expected {expected_fail}",
-                    state.fail
+                    record.fail
                 ));
             }
-            if state.dict != expected_dict {
+            if self.dict[i] != expected_dict {
                 return Err(format!(
                     "state {i}: dict {} != expected {expected_dict}",
-                    state.dict
+                    self.dict[i]
                 ));
             }
-            if self.states[state.fail as usize].depth >= state.depth {
+            if self.records[record.fail as usize].info.depth >= info.depth {
                 return Err(format!("state {i}: fail is not shallower"));
             }
         }
+        for state in 0..self.dense_states as usize {
+            for byte in 0..=255u8 {
+                let expected = self.step_sparse(state as u32, byte);
+                let stored = self.dense[state * 256 + byte as usize];
+                if stored != expected {
+                    return Err(format!(
+                        "dense row {state} byte {byte}: stored {stored} != expected {expected}"
+                    ));
+                }
+            }
+        }
         Ok(())
-    }
-}
-
-/// Bounded leftmost-longest arbitration over the ring of candidate slots.
-struct Arbiter<'a> {
-    slots: &'a mut [Slot],
-    w: usize,
-    l: usize,
-    pending: Option<u32>,
-    resume: u32,
-    matches: u64,
-    budget: Budget,
-    fault: u8,
-}
-
-impl Arbiter<'_> {
-    /// Records one occurrence `[start, end)` with identifier `id`. Occurrences that start before
-    /// the resume point are discarded: they overlap a match already delivered.
-    fn record(&mut self, start: u32, end: u32, id: u32) {
-        if start < self.resume {
-            return;
-        }
-        let index = start as usize % self.w;
-        let slot = &mut self.slots[index];
-        let keep_existing = self.fault == 7 && slot.start == start;
-        if !keep_existing {
-            *slot = Slot { start, end, id };
-        }
-        self.pending = Some(self.pending.map_or(start, |p| p.min(start)));
-    }
-
-    /// Delivers candidates that are final. With `forced`, every pending candidate is final,
-    /// which is the end of input. Otherwise a candidate at `s` is final once `s + l <= end`.
-    fn drain<F>(&mut self, end: u32, forced: bool, on_match: &mut F) -> Option<StopReason>
-    where
-        F: FnMut(Match) -> Control,
-    {
-        while let Some(start) = self.pending {
-            if !forced && (start as usize) + self.l > end as usize {
-                break;
-            }
-            if self.matches >= self.budget.max_matches {
-                return Some(StopReason::MatchBudget);
-            }
-            let slot = self.slots[start as usize % self.w];
-            debug_assert_eq!(slot.start, start);
-            self.slots[start as usize % self.w].start = NONE;
-            self.matches += 1;
-            self.resume = slot.end;
-            let m = adjust(
-                Match {
-                    start,
-                    end: slot.end,
-                    id: slot.id,
-                },
-                self.fault,
-            );
-            if on_match(m) == Control::Stop {
-                return Some(StopReason::Cancelled);
-            }
-            // Every pending candidate lies in [end - l, end] (proved by the drain invariant), so
-            // the scan for the next candidate never needs to look further back than that.
-            let from = self.resume.max(end.saturating_sub(self.l as u32));
-            self.pending = (from..=end).find(|&s| self.slots[s as usize % self.w].start == s);
-        }
-        None
     }
 }
 
@@ -852,6 +1051,36 @@ mod tests {
     }
 
     #[test]
+    fn dense_prefix_and_heads_verify_on_a_two_level_trie() {
+        let patterns = [
+            p(b"ab", 1),
+            p(b"abc", 2),
+            p(b"b", 3),
+            p(b"bc", 4),
+            p(b"ca", 5),
+        ];
+        let a = build(&patterns);
+        a.verify_structure(&patterns).expect("structure");
+        // Hand-derived: from 0 the smallest start is 1 (ab, abc), longest abc [1,4); from 4 the
+        // smallest start is 4 (ab, abc), longest abc [4,7); "ca" at [6,8) overlaps and is skipped.
+        assert_eq!(
+            a.collect_leftmost(b"xabcabca").unwrap(),
+            vec![
+                Match {
+                    start: 1,
+                    end: 4,
+                    id: 2
+                },
+                Match {
+                    start: 4,
+                    end: 7,
+                    id: 2
+                }
+            ]
+        );
+    }
+
+    #[test]
     fn empty_inventory_and_empty_input() {
         let a = Automaton::build(&[], Limits::ENVELOPE).unwrap();
         assert_eq!(a.collect_overlapping(b"anything").unwrap(), vec![]);
@@ -890,6 +1119,30 @@ mod tests {
                 index: 0,
                 len: 257,
                 max: 256
+            }
+        );
+    }
+
+    #[test]
+    fn kernel_depth_cap_refuses_patterns_longer_than_u16() {
+        let unlimited = Limits {
+            max_pattern_bytes: usize::MAX,
+            ..Limits::ENVELOPE
+        };
+        let long = vec![b'a'; MAX_PATTERN_BYTES + 1];
+        assert_eq!(
+            Automaton::build(
+                &[Pattern {
+                    bytes: &long,
+                    id: 1
+                }],
+                unlimited
+            )
+            .unwrap_err(),
+            BuildError::PatternTooLong {
+                index: 0,
+                len: MAX_PATTERN_BYTES + 1,
+                max: MAX_PATTERN_BYTES
             }
         );
     }

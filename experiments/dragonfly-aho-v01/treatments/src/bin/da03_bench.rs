@@ -21,7 +21,7 @@ use std::time::Instant;
 use dragonfly_aho::{
     Automaton, Budget, Control, Limits, Match as KMatch, Pattern as KPattern, Scratch as KScratch,
 };
-use dragonfly_da03_treatments::packed::{build, Dense, Match, Scratch};
+use dragonfly_da03_treatments::packed::{build, Dense, Match};
 use dragonfly_da03_treatments::workload::{inventory, workload_text, Family, Workload};
 use daachorse_04::{
     DoubleArrayAhoCorasick as A04, DoubleArrayAhoCorasickBuilder as B04, MatchKind as MK04,
@@ -277,8 +277,6 @@ fn main() {
 
             // ---- leftmost-longest (matched Alex semantics) ----
             let mut sc0 = KScratch::new();
-            let mut sc1 = Scratch::default();
-            let mut sc2 = Scratch::default();
 
             let (t0, (c0, h0)) = time_scan(|| {
                 let (mut c, mut h) = (0u64, 0u64);
@@ -297,23 +295,23 @@ fn main() {
 
             let (t1, (c1, h1)) = time_scan(|| {
                 let (mut c, mut h) = (0u64, 0u64);
-                p1.leftmost_longest(&text, &mut sc1, |m: Match| {
+                p1.leftmost_longest(&text, |m: Match| {
                     c += 1;
                     h = h.wrapping_add(mix(m.start, m.end, m.id));
                 });
                 (c, h)
             });
-            let (_, a1_allocs) = alloc_calls(|| p1.leftmost_longest(&text, &mut sc1, |_| {}));
+            let (_, a1_allocs) = alloc_calls(|| p1.leftmost_longest(&text, |_| {}));
 
             let (t2, (c2, h2)) = time_scan(|| {
                 let (mut c, mut h) = (0u64, 0u64);
-                p2.leftmost_longest(&text, &mut sc2, |m: Match| {
+                p2.leftmost_longest(&text, |m: Match| {
                     c += 1;
                     h = h.wrapping_add(mix(m.start, m.end, m.id));
                 });
                 (c, h)
             });
-            let (_, a2_allocs) = alloc_calls(|| p2.leftmost_longest(&text, &mut sc2, |_| {}));
+            let (_, a2_allocs) = alloc_calls(|| p2.leftmost_longest(&text, |_| {}));
 
             let (t4, (c4, h4)) = time_scan(|| {
                 d04.leftmost_find_iter(&text).fold((0u64, 0u64), |(c, h), m| {
@@ -370,7 +368,7 @@ fn main() {
             let mut buf2: Vec<Match> = Vec::new();
             let (tm2, (mc2, _)) = time_scan(|| {
                 buf2.clear();
-                p2.leftmost_longest(&text, &mut sc2, |m| buf2.push(m));
+                p2.leftmost_longest(&text, |m| buf2.push(m));
                 (buf2.len() as u64, 0)
             });
             let mut buf4: Vec<(u32, u32, u32)> = Vec::new();
