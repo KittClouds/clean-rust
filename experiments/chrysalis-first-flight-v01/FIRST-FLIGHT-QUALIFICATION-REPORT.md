@@ -2,15 +2,15 @@
 
 Campaign: `LEXICON-CHRYSALIS-FIRST-FLIGHT-V01` · Work package: FFQ-07 · Date: 2026-12-06
 Branch: `lexicon-chrysalis-first-flight-v01` · Candidate: `e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3` (`incremental-fst` 0.1.0)
-Terminal disposition: **CHRYSALIS_PRODUCTION_BLOCKED** (one blocker: approval A-1, the cargo-audit advisory check).
+Terminal disposition: **CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED**, within the restricted contract. The earlier BLOCKED record (commit `29a141b3`, tag `chrysalis-first-flight-v01`) is superseded by section 10.
 
 This report is the narrative record. The machine-readable record is in `FIRST-FLIGHT-GATE-MATRIX.json`, `FIRST-FLIGHT-VERIFICATION-RECEIPTS.json`, `FIRST-FLIGHT-RELEASE-MANIFEST.json` and `FIRST-FLIGHT-TERMINAL-DISPOSITION.json`. The owner handoff is `FIRST-FLIGHT-OWNER-HANDOFF.md`.
 
 ## 1. Result
 
 - The crate is qualified for a **restricted contract**: Windows x86-64, Rust 1.96.0, default features (`serde`), the 200,000-key envelope, and the exclusions in `CHRYSALIS-PRODUCTION-CONTRACT.md` section 8.
-- 18 of 19 gates are PASS or PASS_SCOPED. FF-G13 (dependency and unsafe-code integrity) is PARTIAL, because the RustSec advisory check has not been run. No gate is FAIL.
-- The disposition is BLOCKED rather than SCOPED, because FF-G13 is a required responsibility that has not been demonstrated. Running it needs `cargo-audit`, which is a download, and the session's rules require the owner's permission for that. The disposition becomes `CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED` if the audit finds no unresolved advisory.
+- All 19 gates are PASS or PASS_SCOPED: 8 PASS and 11 PASS_SCOPED. No gate is PARTIAL or FAIL. FF-G13 (dependency and unsafe-code integrity) was PARTIAL until the RustSec advisory check ran under the owner's approval A-1 (section 10).
+- The disposition is QUALIFIED_SCOPED, not unrestricted. The contract restricts the platform, compiler, features and envelope (contract sections 1 and 8).
 - Nothing has been published, pushed or deployed downstream. Adoption is the owner's decision.
 
 ## 2. Commission and work packages
@@ -51,7 +51,7 @@ These are engineering decisions within the commission. Each is recorded so it ca
 
 ## 5. Gate results
 
-Counts: 8 PASS, 10 PASS_SCOPED, 1 PARTIAL, 0 FAIL, 0 NOT_APPLICABLE.
+Counts: 8 PASS, 11 PASS_SCOPED, 0 PARTIAL, 0 FAIL, 0 NOT_APPLICABLE.
 
 | Gate | Status | Basis |
 |---|---|---|
@@ -68,7 +68,7 @@ Counts: 8 PASS, 10 PASS_SCOPED, 1 PARTIAL, 0 FAIL, 0 NOT_APPLICABLE.
 | FF-G10 Resource and capacity | PASS_SCOPED | Peak live heap 55.7 MiB against 2 GiB. Working set not measured (G-WS). |
 | FF-G11 Absolute performance | PASS_SCOPED | Every pre-registered target passes (section 6). One host, one run each (G-HOST). |
 | FF-G12 Sustained stability | PASS_SCOPED | 30 minutes, 0 errors, live ratio 1.000, late throughput +3.3%. FFQ-04 decline not reproduced (D-5). |
-| FF-G13 Dependency and unsafe code | **PARTIAL** | Unsafe confined to `mmap`. 0 advisories from the GitHub lookup. **cargo-audit not run (A-1).** |
+| FF-G13 Dependency and unsafe code | PASS_SCOPED | Unsafe confined to `mmap`. cargo-audit 0.23.0: 0 vulnerabilities, 0 warnings, 0 yanked crates (section 10). |
 | FF-G14 Toolchain and clean checkout | PASS_SCOPED | Pin 1.96.0. Clean export test 98 of 98, clippy 0. Windows x86-64 only. |
 | FF-G15 Feature and build | PASS_SCOPED | Six configurations and clippy pass. `cargo fmt --check` shows 23 baseline hunks (D-7). |
 | FF-G16 Consumer smoke | PASS | Re-run at `e19c5d36`: 7 of 7. |
@@ -101,14 +101,26 @@ The bulk-then-finish arm (the contract's recommended pattern) has a maximum of 1
 
 ## 8. Evidence location and what is not committed
 
-- Committed: contract, guide, changelog, ledger, atlas, source manifest, gate matrix, verification index, release manifest, disposition, this report, the owner handoff, FFQ-07 receipts, the advisory lookup receipt, FFQ-07 Library manifests, and the release package.
+- Committed: contract, guide, changelog, ledger, atlas, source manifest, gate matrix, verification index, release manifest, disposition, this report, the owner handoff, FFQ-07 receipts, the two advisory receipts (cargo-audit and the GitHub lookup), FFQ-07 Library manifests, and the release package.
 - Not committed by policy: logs, CSV files, the scratchpad, Library request sidecars (`*.kammi-request.json`), Library read-back output, the output of `kammi library doctor` (which carries connection identifiers), and the unrelated working-tree changes elsewhere in the repository.
 - Not committed in this release, by scope: the FFQ-00 to FFQ-06 Library manifests (`library/chrysalis-ff00-*` to `chrysalis-ff06-*.manifest.json`). Their runs are registered and read back as `succeeded`. They were left out so that this commit covers FFQ-07 only. They can be committed in a follow-up.
 - Logs are referenced by SHA-256 in the receipts that cite them.
 
 ## 9. Open items
 
-- **A-1.** Install `cargo-audit` and run the advisory check. Blocker. See `FIRST-FLIGHT-TERMINAL-DISPOSITION.json`.
+- **A-1.** Closed (section 10).
 - **D-1 to D-7.** Owner decisions on bulk finish, writer model, search blocking, pause figure, sustained-run acceptance, residue bound and formatting. See `FIRST-FLIGHT-RESIDUAL-LEDGER.md` section A.
 - **R-MSRV.** Closed as declared. Versions below 1.96.0 are not verified and are out of contract.
 - **Successor research** in directive section 49 is not part of this release.
+
+## 10. Advisory check (A-1), completed
+
+Approval: given in chat on 2026-12-06 ("Yes, install it").
+
+- Installed `cargo-audit` 0.23.0 with `cargo install cargo-audit --locked`, under rustc 1.96.0.
+- Ran `cargo audit -f Cargo.lock` against `rust/incremental-fst/Cargo.lock`. The file's blob hash is `ab5377e0`, the candidate lockfile. Advisory database: RustSec at commit `7720381b` (2026-12-05), 1,617 advisories. Scanned 15 packages, 14 of them external.
+- Results: exit 0 for the plain run, for `--deny warnings` and for `--deny yanked`. 0 vulnerabilities, 0 warnings, 0 yanked crates.
+- Positive control: a scratch crate locked to `time` 0.2.22 is reported for RUSTSEC-2020-0071 with exit 1. The tool and database work on this machine, so the empty result is a real result.
+- Receipt: `receipts/ff07-advisory-cargo-audit-v01.json`.
+- Effect: FF-G13 moves to PASS_SCOPED. The disposition moves from BLOCKED to QUALIFIED_SCOPED. The crate source, the package hash and the candidate commit are unchanged.
+- Limits: the result holds for that database snapshot and that lockfile. Re-run it after any lockfile change, and before adoption.

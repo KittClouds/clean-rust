@@ -3,37 +3,36 @@
   "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
   "as_of": "2026-12-06",
   "release_candidate_commit": "e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3",
-  "disposition": "CHRYSALIS_PRODUCTION_BLOCKED",
-  "definition_used": "One or more material requirements remain unmet after reasonable authorized engineering corrections. Identify the exact blocker, affected capabilities and minimum remaining work. Do not describe an incomplete release as production-qualified.",
-  "why_not_qualified_scoped": "FF-G13 is PARTIAL. QUALIFIED_SCOPED requires every required responsibility within the restricted contract to be demonstrated. The dependency advisory check is a required responsibility and has not been run with its standard tool.",
-  "why_not_qualified": "The restricted contract is in force: Windows x86-64, Rust 1.96.0, default features only, the declared envelope, and the exclusions in contract section 8. Qualified without a restriction would be wrong.",
-  "blockers": [
+  "disposition": "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED",
+  "definition_used": "All required responsibilities within an explicitly restricted but practically usable production contract have been demonstrated. Excluded capabilities are documented. The release is ready for owner adoption within that contract.",
+  "history": [
     {
-      "id": "A-1",
-      "residual_ledger_id": "R-ADV",
-      "gate": "FF-G13 Dependency and unsafe-code integrity",
-      "exact_blocker": "The RustSec advisory check (cargo-audit) has not been run against rust/incremental-fst/Cargo.lock. cargo-audit is not installed. Installing it is a download, and the session's rules require the owner's explicit permission in chat before a download.",
-      "affected_capability": "Assurance that the 14 external crates in Cargo.lock carry no known advisories, and that none is yanked. This is the dependency part of the production contract.",
-      "partial_evidence": "receipts/ff07-advisory-github-db-v01.json: a GitHub Advisory Database lookup returned 0 advisories for each of the 14 locked crates. The lookup returns advisories for a control crate, so the empty result is not a query fault. This supports the expected outcome, but it is not cargo-audit and does not clear the gate.",
-      "minimum_remaining_work": [
-        "With the owner's permission, install cargo-audit (for example with cargo install cargo-audit --locked, under the pinned 1.96.0 toolchain).",
-        "Run cargo audit --deny warnings in rust/incremental-fst (or a clean export of e19c5d36) and keep the full output in a receipt, with its SHA-256.",
-        "Triage any finding. A finding that affects a locked crate needs a fix, an upgrade or an owner-accepted exception. Each of these is an engineering correction that opens a new candidate, and its evidence is re-run in full.",
-        "Record the result in receipts/ff07-advisory-cargo-audit-v01.json and update FF-G13 and this disposition."
-      ]
+      "disposition": "CHRYSALIS_PRODUCTION_BLOCKED",
+      "recorded_at": "29a141b3fd4149a97fac5d169634ffe0f6eea882 (tag chrysalis-first-flight-v01)",
+      "blocker": "A-1: the cargo-audit advisory check (FF-G13) had not been run, because installing cargo-audit needed the owner's permission.",
+      "status": "superseded by the entry below. The tag and commit remain on record and are not moved."
+    },
+    {
+      "disposition": "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED",
+      "recorded_at": "the commit that adds receipts/ff07-advisory-cargo-audit-v01.json (tag chrysalis-first-flight-v01-scoped)",
+      "basis": "Owner approval A-1 was given in chat (\"Yes, install it\"). cargo-audit 0.23.0 ran against Cargo.lock at e19c5d36 with 0 vulnerabilities, 0 warnings and 0 yanked crates. A positive control confirmed the tool reports a known advisory on this machine.",
+      "status": "current"
     }
   ],
-  "re_disposition_on_success": {
-    "if": "cargo-audit reports no unresolved advisory for the locked set and FF-G13 becomes PASS_SCOPED",
-    "then": "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED, because every other gate is PASS or PASS_SCOPED, and the contract's exclusions and open owner decisions are recorded.",
-    "not_then": "CHRYSALIS_PRODUCTION_QUALIFIED. The restricted contract applies, so the scoped disposition is the accurate one."
+  "contract_restriction": {
+    "platform": "Windows x86-64 only",
+    "compiler": "Rust 1.96.0 only (rust-toolchain.toml; rust-version 1.96.0)",
+    "features": "default (serde) only. mmap and pulse are outside the contract.",
+    "envelope": "Up to 200,000 base and logical keys. Keys up to 256 bytes. Bulk calls up to 4,096 keys, each followed by the finish call.",
+    "excluded": "Contract section 8: mmap and its unsafe constructors; pulse; external FST files; other platforms and compilers; working set, page-file, cold start and multi-host behaviour; the full 2^32 arena limit; the advisory result after any change to the lockfile."
   },
   "gate_summary": {
     "PASS": ["FF-G0", "FF-G1", "FF-G2", "FF-G3", "FF-G4", "FF-G16", "FF-G17", "FF-G18"],
-    "PASS_SCOPED": ["FF-G5", "FF-G6", "FF-G7", "FF-G8", "FF-G9", "FF-G10", "FF-G11", "FF-G12", "FF-G14", "FF-G15"],
-    "PARTIAL": ["FF-G13"],
+    "PASS_SCOPED": ["FF-G5", "FF-G6", "FF-G7", "FF-G8", "FF-G9", "FF-G10", "FF-G11", "FF-G12", "FF-G13", "FF-G14", "FF-G15"],
+    "PARTIAL": [],
     "FAIL": []
   },
+  "blockers": [],
   "owner_decisions_open": [
     {"id": "D-1", "decision": "Require finish_bulk_operations_and_rebuild_if_needed after each bulk batch, or accept the no-finish arm."},
     {"id": "D-2", "decision": "Accept 'one writer' as a recommendation, or require the consumer to enforce it."},
@@ -41,12 +40,17 @@
     {"id": "D-4", "decision": "Accept a rebuild pause of up to about 1.3 s as the operating figure."},
     {"id": "D-5", "decision": "Accept the sustained run as passing, or require a repeat run with host-load capture."},
     {"id": "D-6", "decision": "Accept the 3/7 tombstone residue bound as the qualified limit."},
-    {"id": "D-7", "decision": "Accept the 23 pre-existing formatting hunks, or require a formatting commit."}
+    {"id": "D-7", "decision": "Accept the 23 baseline formatting hunks, or require a formatting commit."}
+  ],
+  "conditions_on_adoption": [
+    "Any change to rust/incremental-fst/Cargo.lock, or any new dependency, requires re-running cargo audit and recording a new receipt before the release is used.",
+    "The advisory result is true for the RustSec database at commit 7720381b, dated 2026-12-05. Re-run before adoption to cover later advisories.",
+    "The owner decisions D-1 to D-7 are recorded in the production contract before the release is used outside the test environment."
   ],
   "not_blockers": [
     "The exploratory items listed in directive section 49 (CH-G7 ablation, compact descriptors, search optimisation, borrowed streams, adaptive consolidation, immutable tiers, metabolism, general concurrent writers, million-key and 4 GiB experiments). They are successor research, not production blockers.",
     "Owner decisions D-1 to D-7. They are open decisions, not unmet engineering requirements. Each changes only the contract wording or its limits."
   ],
   "library_note": "research:run:...:chrysalis-ff07-candidate-release-v01:a001 remains planned. It was rejected during validation and is kept on record. It does not affect this disposition.",
-  "review": {"kind": "ai_only", "reviewers": [], "note": "AI-only disposition. It has not been independently reviewed."}
+  "review": {"kind": "ai_only", "reviewers": [], "note": "AI-only disposition. Tool output, not independently reviewed by a human."}
 }

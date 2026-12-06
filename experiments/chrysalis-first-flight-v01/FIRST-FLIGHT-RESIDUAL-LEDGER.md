@@ -19,7 +19,7 @@ Every item below is either carried forward from an earlier FFQ work package or f
 
 | ID | Residual | Why it is blocked | What it would close |
 |---|---|---|---|
-| R-ADV | No cargo-audit run. | `cargo-audit` is not installed. Installing it downloads a tool, which needs the owner's permission. A supplementary GitHub advisory lookup returned no advisories for the 14 locked crates (`receipts/ff07-advisory-github-db-v01.json`). It is not a substitute. | FF-G13 advisory check (approval A-1). |
+| — | None outstanding. R-ADV was closed by the cargo-audit run (section F). | — | — |
 
 ## C. Scope limits stated in the contract (not defects)
 
@@ -64,3 +64,4 @@ Every item below is either carried forward from an earlier FFQ work package or f
 | README link | "created at release". | Crate README now points to the contract path (commit f3736728). |
 | R-MSRV (declared minimum compiler) | `rust-version = "1.85"` was declared but never verified. | `rust-version` set to 1.96.0, the verified compiler (commit e19c5d36). Versions below 1.96.0 are out of contract (contract §1). |
 | FF-G16 consumer smoke | Last run at 9be14d2a, before the bulk correction. | Re-run at e19c5d36: 1 unit and 6 integration tests pass, `cargo test --locked --offline`. |
+| R-ADV advisory check (approval A-1) | cargo-audit not installed; the advisory check had not run. | Owner approval in chat, then `cargo install cargo-audit --locked` (0.23.0). `cargo audit -f Cargo.lock` against e19c5d36 gave 0 vulnerabilities, 0 warnings and 0 yanked crates for 15 packages, advisory DB 7720381b. Positive control reports RUSTSEC-2020-0071 for time 0.2.22. (`receipts/ff07-advisory-cargo-audit-v01.json`) |

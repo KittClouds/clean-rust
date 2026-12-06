@@ -1,7 +1,7 @@
 # incremental-fst · Production contract (CHRYSALIS first flight, v0.1.0)
 
 Campaign: `LEXICON-CHRYSALIS-FIRST-FLIGHT-V01` · Work package: FFQ-07 · Date: 2026-12-06
-Status: release candidate. Terminal disposition: CHRYSALIS_PRODUCTION_BLOCKED, pending approval A-1 (`FIRST-FLIGHT-TERMINAL-DISPOSITION.json`). Adoption is the owner's decision. The decisions in §9 are not yet recorded.
+Status: release candidate. Terminal disposition: CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED, within the restriction in §1 (`FIRST-FLIGHT-TERMINAL-DISPOSITION.json`). Adoption is the owner's decision. The decisions in §9 are not yet recorded.
 Identities, package locations and hashes: `FIRST-FLIGHT-RELEASE-MANIFEST.json`. Evidence: `FIRST-FLIGHT-VERIFICATION-RECEIPTS.json`, `receipts/`.
 
 This contract replaces the FFQ-06 draft (`FFQ-06-OPERATING-CONTRACT-V01.md`) for release. That draft stays on record unchanged.
@@ -14,7 +14,7 @@ This contract replaces the FFQ-06 draft (`FFQ-06-OPERATING-CONTRACT-V01.md`) for
 | Platform | Windows x86-64. This is the only tested platform |
 | Compiler | Rust 1.96.0, pinned in `rust-toolchain.toml`. The crate declares `rust-version = "1.96.0"`. Older compilers are out of contract |
 | Feature set | `default` (`serde`). `mmap` and `pulse` are outside the contract (§8) |
-| Dependencies | `fst` 0.4 (required); `serde` 1 with derives (default feature, for the buffer types); `memmap2` 0.9 (`mmap` only). `serde_json` is a dev-dependency used by the tests. The consumer chooses its own serialiser for saved buffers. The lockfile pins all of them. An advisory check is open (§9, approval A-1) |
+| Dependencies | `fst` 0.4 (required); `serde` 1 with derives (default feature, for the buffer types); `memmap2` 0.9 (`mmap` only). `serde_json` is a dev-dependency used by the tests. The consumer chooses its own serialiser for saved buffers. The lockfile pins all of them. The RustSec advisory check is clean (`receipts/ff07-advisory-cargo-audit-v01.json`) |
 
 ## 2. Cardinality and size
 
@@ -100,8 +100,8 @@ Owner decisions (recorded in the handoff, not here):
 - **D-6** Accept the 3/7 residue bound as the qualified limit.
 - **D-7** Accept the 23 baseline formatting hunks, or require a formatting commit.
 
-Approvals needed outside this repository:
+Approvals:
 
-- **A-1** Install `cargo-audit` (a download) and run the advisory check (FF-G13). A supplementary GitHub advisory lookup returned no advisories for the 14 locked crates (`receipts/ff07-advisory-github-db-v01.json`). It does not replace A-1.
+- **A-1** Closed. With the owner's permission, cargo-audit 0.23.0 ran against `Cargo.lock`: 0 vulnerabilities, 0 warnings, 0 yanked crates (`receipts/ff07-advisory-cargo-audit-v01.json`). Re-run when the lockfile changes or before adoption. The earlier GitHub advisory lookup (`receipts/ff07-advisory-github-db-v01.json`) is supplementary.
 
 Closed in this release: the declared minimum compiler (see §1), T-BULK, and the sustained throughput margin.

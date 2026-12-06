@@ -6,9 +6,13 @@
   "release_candidate_commit": "e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3",
   "status_vocabulary": ["PASS", "PASS_SCOPED", "FAIL", "PARTIAL", "NOT_APPLICABLE"],
   "supersedes": "FF-GATE-MATRIX-V01.json, which used the earlier lowercase vocabulary and was written before FFQ-07. That file stays on record unchanged.",
-  "terminal_disposition": "CHRYSALIS_PRODUCTION_BLOCKED",
+  "terminal_disposition": "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED",
+  "terminal_disposition_history": [
+    "CHRYSALIS_PRODUCTION_BLOCKED, recorded at commit 29a141b3 and tag chrysalis-first-flight-v01, before the advisory check. Blocker: approval A-1.",
+    "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED, recorded after the cargo-audit run (receipts/ff07-advisory-cargo-audit-v01.json). FF-G13 moved from PARTIAL to PASS_SCOPED. No other gate changed."
+  ],
   "terminal_disposition_file": "FIRST-FLIGHT-TERMINAL-DISPOSITION.json",
-  "counts": {"PASS": 8, "PASS_SCOPED": 10, "PARTIAL": 1, "FAIL": 0, "NOT_APPLICABLE": 0},
+  "counts": {"PASS": 8, "PASS_SCOPED": 11, "PARTIAL": 0, "FAIL": 0, "NOT_APPLICABLE": 0},
   "gates": [
     {
       "id": "FF-G0",
@@ -104,9 +108,9 @@
     {
       "id": "FF-G13",
       "name": "Dependency and unsafe-code integrity",
-      "status": "PARTIAL",
-      "evidence": "Unsafe code is confined to the opt-in mmap feature: persisted_from_mmap, and from_persisted_mmap in set and map. Without mmap, forbid(unsafe_code) applies. Locked dependencies are recorded (14 external crates). receipts/ff07-advisory-github-db-v01.json: a GitHub Advisory Database lookup returned 0 advisories for all 14 crates. The lookup was checked against a control crate that does return advisories.",
-      "scope_or_note": "BLOCKER. The FF-G13 advisory check is cargo-audit (RustSec), and it has not been run. cargo-audit is not installed, and installing it is a download that needs the owner's permission (approval A-1). The GitHub lookup is supplementary and does not replace it. Transitive dependencies were not reviewed line by line."
+      "status": "PASS_SCOPED",
+      "evidence": "Unsafe code is confined to the opt-in mmap feature: persisted_from_mmap, and from_persisted_mmap in set and map. Without mmap, forbid(unsafe_code) applies. Locked dependencies are recorded (14 external crates). receipts/ff07-advisory-github-db-v01.json: a GitHub Advisory Database lookup returned 0 advisories for all 14 crates. The lookup was checked against a control crate that does return advisories. receipts/ff07-advisory-cargo-audit-v01.json (the authoritative check): cargo-audit 0.23.0 against the RustSec advisory database at commit 7720381b (1,617 advisories). Result: 0 vulnerabilities, 0 warnings, 0 yanked crates across the 15 packages in Cargo.lock (exit 0 for plain, --deny warnings and --deny yanked). Positive control: the same tool reports RUSTSEC-2020-0071 for time 0.2.22.",
+      "scope_or_note": "Closed under approval A-1 (installing cargo-audit, with the owner's permission). The result holds for the advisory database dated 2026-12-05 and this lockfile only, so re-run the audit when the lockfile changes or before adoption. Transitive dependencies were checked by the advisory tool, not reviewed line by line. The proc-macro crates (serde_derive, syn, quote, proc-macro2, unicode-ident) are used at build time only."
     },
     {
       "id": "FF-G14",

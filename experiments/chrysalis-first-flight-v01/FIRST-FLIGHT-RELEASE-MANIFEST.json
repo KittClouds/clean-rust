@@ -2,7 +2,7 @@
   "schema": "ff-release-manifest/v01",
   "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
   "as_of": "2026-12-06",
-  "status": "local release package. Not published, not deployed. Terminal disposition CHRYSALIS_PRODUCTION_BLOCKED (see FIRST-FLIGHT-TERMINAL-DISPOSITION.json).",
+  "status": "local release package. Not published, not deployed. Terminal disposition CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED, within the restricted contract (see FIRST-FLIGHT-TERMINAL-DISPOSITION.json). The earlier CHRYSALIS_PRODUCTION_BLOCKED record at 29a141b3 is kept, not moved.",
   "crate": {
     "name": "incremental-fst",
     "version": "0.1.0",
@@ -14,8 +14,9 @@
     "release_candidate_commit": "e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3",
     "candidate_crate_tree": "e3b5bd3fecba8e971a09fd8816357b1e911f1ebc",
     "candidate_src_tree": "5cd86e4e0f069fc92f02d87c1a47cee86a7695af",
-    "release_commit": "The commit that adds this manifest and the other FIRST-FLIGHT release documents. It cannot name its own hash here. Its hash is the target of the annotated tag below, and it is reported in the owner handoff.",
-    "release_tag": "chrysalis-first-flight-v01 (annotated; local only; not pushed)"
+    "release_commit": "The final release commit, tagged chrysalis-first-flight-v01-scoped. It cannot name its own hash here. Its hash is reported in the owner handoff and by git rev-parse. The earlier BLOCKED record is 29a141b3fd4149a97fac5d169634ffe0f6eea882.",
+    "release_tag": "chrysalis-first-flight-v01-scoped (annotated; local only; not pushed). It marks the final release commit, which adds the cargo-audit receipt and this disposition.",
+    "earlier_blocked_record": "Tag chrysalis-first-flight-v01 marks 29a141b3fd4149a97fac5d169634ffe0f6eea882, the commit at which the disposition was CHRYSALIS_PRODUCTION_BLOCKED. It is kept unchanged."
   },
   "package": {
     "path": "experiments/chrysalis-first-flight-v01/release/incremental-fst-0.1.0.crate",
@@ -66,5 +67,12 @@
     "from_package_file": "Unpack the .crate (gzip tar) into a directory of your choice, then depend on that directory by path. Cargo cannot add a .crate file directly, and nothing is published to a registry.",
     "not_done": ["No registry publication.", "No push to any remote.", "No deployment into a downstream system.", "No adoption decision recorded. The owner retains it."]
   },
-  "approvals_pending": ["A-1: install cargo-audit (a download) and run the FF-G13 advisory check. This is the only blocker for the terminal disposition."]
+  "advisory_check": {
+    "approval": "A-1, given by the owner in chat (\"Yes, install it\")",
+    "receipt": "experiments/chrysalis-first-flight-v01/receipts/ff07-advisory-cargo-audit-v01.json",
+    "tool": "cargo-audit 0.23.0",
+    "advisory_database_commit": "7720381ba9643c278c87f0a39c94c5e129d1522d (2026-12-05)",
+    "result": "0 vulnerabilities, 0 warnings, 0 yanked crates across the 15 packages in Cargo.lock"
+  },
+  "approvals_pending": []
 }

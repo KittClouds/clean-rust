@@ -2,19 +2,19 @@
 
 Campaign: `LEXICON-CHRYSALIS-FIRST-FLIGHT-V01` · Date: 2026-12-06
 Crate: `incremental-fst` 0.1.0 · Candidate commit: `e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3` · Branch: `lexicon-chrysalis-first-flight-v01`
-Release commit: the commit tagged `chrysalis-first-flight-v01` (local annotated tag, not pushed). It carries these documents. Its hash is given in the chat reply, and `git rev-parse chrysalis-first-flight-v01` returns it.
+Release commit: the commit tagged `chrysalis-first-flight-v01-scoped` (local annotated tag, not pushed). It adds the cargo-audit receipt and this final disposition. Its hash is given in the chat reply, and `git rev-parse chrysalis-first-flight-v01-scoped` returns it. The earlier BLOCKED record is tag `chrysalis-first-flight-v01`, at `29a141b3`, and is not moved.
 
-## Disposition: CHRYSALIS_PRODUCTION_BLOCKED
+## Disposition: CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED
 
-One material requirement is unmet. Everything else is PASS or PASS_SCOPED. No gate has failed.
+Every gate is PASS or PASS_SCOPED. No gate is PARTIAL or FAIL. The release is ready for your adoption decision within the restricted contract below.
 
-- **Blocker (A-1).** The advisory check, FF-G13, has not been run. It is `cargo-audit` against `rust/incremental-fst/Cargo.lock`. The tool is not installed. Installing it, and the advisory database it reads, means downloading files. I need your permission before I do that.
-- **Partial evidence.** A GitHub Advisory Database lookup for the 14 locked crates returned 0 advisories. The lookup returns advisories for a control crate, so the empty result is real. This supports the expected outcome but does not clear the gate (`receipts/ff07-advisory-github-db-v01.json`).
-- **If you approve.** I will run the audit. If it finds no unresolved advisory, the disposition becomes `CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED`. Any finding becomes an engineering correction that opens a new candidate.
+- **Advisory check (A-1), done.** You approved it in chat. `cargo-audit` 0.23.0 ran against `rust/incremental-fst/Cargo.lock` at `e19c5d36`, using the RustSec database at commit `7720381b` (1,617 advisories). Result: 0 vulnerabilities, 0 warnings, 0 yanked crates. A positive control confirmed the tool reports a known advisory on this machine (`receipts/ff07-advisory-cargo-audit-v01.json`).
+- **Conditions.** Re-run the audit if `Cargo.lock` changes, and before adoption, since advisories are published over time.
+- **Open.** Owner decisions D-1 to D-7, listed below. They change the contract's limits and wording. They are not unmet requirements.
 
 ## 1. Is Chrysalis ready for production?
 
-Not yet. The crate is ready for a restricted use within the contract below, once the advisory check is done. Until then, do not describe it as production-qualified.
+Yes, within a restricted contract. The disposition is CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED. Use the crate only within the contract in questions 3 to 5. Do not describe it as unrestricted production-qualified.
 
 ## 2. Which exact version is qualified?
 
@@ -22,7 +22,8 @@ Not yet. The crate is ready for a restricted use within the contract below, once
 - Candidate commit `e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3`. Crate tree `e3b5bd3fecba8e971a09fd8816357b1e911f1ebc`. Source tree `5cd86e4e0f069fc92f02d87c1a47cee86a7695af`.
 - Package `experiments/chrysalis-first-flight-v01/release/incremental-fst-0.1.0.crate`. 73,370 bytes, 35 files, SHA-256 `d6e0d2b79e4097737b24ac719ab5e22a682a513207930a2440b22c06464396ea`. Two packaging passes gave identical bytes.
 - Toolchain Rust 1.96.0 (`rustc 1.96.0 (ac68faa20 2026-05-25)`), pinned in `rust/incremental-fst/rust-toolchain.toml`.
-- Release tag `chrysalis-first-flight-v01` on the release commit.
+- Final release tag `chrysalis-first-flight-v01-scoped` on the release commit that adds the cargo-audit receipt. The earlier BLOCKED record is tag `chrysalis-first-flight-v01` at `29a141b3`.
+- Advisory check: cargo-audit 0.23.0, 0 vulnerabilities, 0 warnings, 0 yanked crates (`receipts/ff07-advisory-cargo-audit-v01.json`).
 
 ## 3. What can the owner safely use it for?
 
@@ -87,7 +88,7 @@ The crate writes nothing. The consumer does the saving.
 
 ## 10. Which limitations remain outside the qualified scope?
 
-- The advisory check (A-1). This is the blocker.
+- Advisory results for any later change to `Cargo.lock`, and for advisories published after 2026-12-05. Re-run the audit before adoption.
 - Platforms other than Windows x86-64, and compilers other than 1.96.0.
 - `mmap` and `pulse`.
 - External FST files, and damaged bodies that `from_data` admits (R-F14).
