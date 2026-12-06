@@ -19,7 +19,9 @@
 //! # Guarantees
 //!
 //! - **Atomic mutations.** A mutating call either takes full effect or returns an error with
-//!   no change, including when a triggered rebuild fails.
+//!   no change, including when a triggered rebuild fails. This covers returned errors. A panic
+//!   inside a mutation is outside it: a damaged base can cause one, and then a buffer change can
+//!   remain in place.
 //! - **Coherent persistence.** [`IncrementalFstSet::checkpoint`] and
 //!   [`IncrementalFstMap::checkpoint`] capture the base, buffer and revision together.
 //! - **Checked restore.** A buffer restored from serialised form is validated before use. A

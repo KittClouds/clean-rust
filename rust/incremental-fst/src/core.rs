@@ -891,8 +891,9 @@ fn injected_failure() -> Result<()> {
     Ok(())
 }
 
-/// Reads a lock without panicking on poisoning. Mutations are atomic, so a panic cannot
-/// leave the state half-changed through this crate's own paths.
+/// Reads a lock without panicking on poisoning. A panic inside a mutation can leave a buffer
+/// change in place. The no-change guarantee covers returned errors only (FFQ-03: reproduced
+/// with damaged bases, which decision D-03 excludes from qualified use).
 pub(crate) fn read_lock<T>(lock: &std::sync::RwLock<T>) -> std::sync::RwLockReadGuard<'_, T> {
     lock.read().unwrap_or_else(|poisoned| poisoned.into_inner())
 }

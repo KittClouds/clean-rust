@@ -1,0 +1,73 @@
+{
+  "schema": "ff-test-receipt/v01",
+  "work_package": "FFQ-03",
+  "as_of": "2026-12-06",
+  "base_commit": "50850ad6",
+  "decision_record": "experiments/chrysalis-first-flight-v01/FFQ-03-CONCURRENCY-V01.md",
+  "changes": [
+    "lib.rs and core.rs comments corrected: the no-change guarantee covers returned errors, not panics (R-PANIC)",
+    "tests/ff03_concurrency.rs added (8 tests)"
+  ],
+  "test_file": "rust/incremental-fst/tests/ff03_concurrency.rs",
+  "test_file_sha256": "42D538AF14811B5D61BBBCEEAABDF3F6C1A5D3C33D4E5D549CE97361099BA499",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "commands": [
+    {
+      "command": "cargo test --test ff03_concurrency -- --nocapture",
+      "profile": "debug",
+      "features": "default (serde)",
+      "result": "pass",
+      "passed": 8,
+      "failed": 0,
+      "log_sha256": "0E2FA921B55AE6529092F379D34023A5B688670C28AB912C852B803409BCA7E2",
+      "log_lines": 25
+    },
+    {
+      "command": "cargo test --release --test ff03_concurrency -- --nocapture",
+      "profile": "release",
+      "features": "default (serde)",
+      "result": "pass",
+      "passed": 8,
+      "failed": 0,
+      "log_sha256": "671A8D0B6D1F4064B575748695871E7538F4DD5397350AB6C924612AAC4FF03B",
+      "log_lines": 25
+    },
+    {
+      "command": "cargo test --test ff02_malformed_and_persistence",
+      "profile": "debug",
+      "features": "default (serde)",
+      "result": "pass",
+      "passed": 9,
+      "failed": 0,
+      "note": "re-run after the comment-only changes in lib.rs and core.rs"
+    }
+  ],
+  "measurements": {
+    "prefix_snapshots_during_1500_inserts": { "debug": 337, "release": 4384, "readers": 4 },
+    "checkpoints_restored_during_1000_inserts": { "debug": 300, "release": 149 },
+    "contention_writes_per_second": {
+      "debug": { "alone": 225739, "with_4_spinning_readers": 24540 },
+      "release": { "alone": 774036, "with_4_spinning_readers": 44647 },
+      "caveat": "one sample per profile; spinning readers are a worst case, not a model of real load"
+    }
+  },
+  "rebuild_stage_scan": {
+    "candidates": 126,
+    "probe_keys_per_candidate": 3,
+    "inserts": 378,
+    "outcomes": {
+      "header_rejected": 117,
+      "no_panic": 48,
+      "panic_during_planning_no_change": 180,
+      "panic_after_buffer_change": 33
+    },
+    "source_line": "FFQ-03 rebuild-stage scan: 378 inserts (debug log, this receipt)"
+  },
+  "not_covered": [
+    "search duration and its effect on writers (FFQ-04)",
+    "memory per retained stream (FFQ-04)",
+    "writer fairness on Windows SRWLock beyond one run (FFQ-04 sustained test)",
+    "lock behaviour with more than four readers, which the envelope does not require"
+  ],
+  "review": "automated test result; contention numbers are single samples, not statistics"
+}
