@@ -120,7 +120,7 @@ let set = IncrementalFstSet::from_data(
 Use only bytes this crate produced under the digest rule. `from_data` checks only the FST
 header, so a damaged body can panic when it is read. `persisted_fst_as_bytes()` is a
 diagnostic accessor and is not a persistence path. The operating contract is in
-`experiments/chrysalis-first-flight-v01/CHRYSALIS-PRODUCTION-CONTRACT.md` (created at release).
+`experiments/chrysalis-first-flight-v01/CHRYSALIS-PRODUCTION-CONTRACT.md`.
 
 ## Tests and demo
 
