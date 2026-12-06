@@ -12,7 +12,8 @@ name = "incremental_fst"
 path = "src/lib.rs"
 
 [features]
-default = ["serde", "mmap"]
+# mmap is opt-in. Its constructors are unsafe and outside the qualified configuration (FFQ D-04).
+default = ["serde"]
 serde = ["dep:serde"]
 mmap = ["dep:memmap2"]
 # Experiment-only probes and policy knobs for the Chrysalis Pulse campaign. Off by default.

@@ -238,14 +238,17 @@ pub(crate) fn change_type(applied: Applied) -> FstChangeType {
 }
 
 /// Splits the caller's options into a policy and the two kinds of initial buffer.
+///
+/// Rejects values that cannot describe a rebuild policy, so no container is created with them.
 pub(crate) fn resolve_options(
     options: Option<FstConfigOptions>,
-) -> (
+) -> Result<(
     RebuildPolicy,
     Option<CompactArenaSet>,
     Option<CompactArenaMap>,
-) {
+)> {
     let options = options.unwrap_or_default();
+    validate_options(&options)?;
     let policy = RebuildPolicy {
         adds_count: options
             .rebuild_threshold_adds_count
@@ -258,11 +261,30 @@ pub(crate) fn resolve_options(
         #[cfg(feature = "pulse")]
         proportional_adds: options.pulse_proportional_adds,
     };
-    (
+    Ok((
         policy,
         options.initial_mutation_buffer,
         options.initial_map_mutation_buffer,
-    )
+    ))
+}
+
+/// A deletion ratio must be finite and non-negative. A value above 1 is allowed: it makes the
+/// deletion trigger unreachable, which callers use to disable it. An additions threshold of
+/// zero would rebuild on every change, so it must be at least 1.
+fn validate_options(options: &FstConfigOptions) -> Result<()> {
+    if let Some(ratio) = options.rebuild_threshold_dels_ratio {
+        if !ratio.is_finite() || ratio < 0.0 {
+            return Err(crate::error::IncrementalFstError::InvalidConfig(
+                "rebuild_dels_ratio must be finite and non-negative",
+            ));
+        }
+    }
+    if options.rebuild_threshold_adds_count == Some(0) {
+        return Err(crate::error::IncrementalFstError::InvalidConfig(
+            "rebuild_adds_count must be at least 1",
+        ));
+    }
+    Ok(())
 }
 
 /// The compaction rule for these options: production unless the `pulse` feature overrides it.

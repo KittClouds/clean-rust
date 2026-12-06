@@ -34,7 +34,7 @@ impl IncrementalFstMap {
     fn options_into_parts(
         options: Option<FstConfigOptions>,
     ) -> Result<(RebuildPolicy, CompactArenaMap)> {
-        let (policy, set_buffer, map_buffer) = core::resolve_options(options);
+        let (policy, set_buffer, map_buffer) = core::resolve_options(options)?;
         if set_buffer.is_some() {
             return Err(IncrementalFstError::WrongBufferKind);
         }
@@ -74,7 +74,7 @@ impl IncrementalFstMap {
         checkpoint: MapCheckpoint,
         options: Option<FstConfigOptions>,
     ) -> Result<Self> {
-        let (policy, set_buffer, map_buffer) = core::resolve_options(options);
+        let (policy, set_buffer, map_buffer) = core::resolve_options(options)?;
         if set_buffer.is_some() || map_buffer.is_some() {
             return Err(IncrementalFstError::MalformedBuffer(
                 "a checkpoint carries its own buffer; options must not supply one",

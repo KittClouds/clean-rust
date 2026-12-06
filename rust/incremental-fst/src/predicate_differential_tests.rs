@@ -61,9 +61,9 @@ fn production_compaction_rule_matches_pre_campaign_gate_at_extremes() {
 
 #[test]
 fn default_options_resolve_to_production_compaction() {
-    let (policy, _, _) = resolve_options(None);
+    let (policy, _, _) = resolve_options(None).unwrap();
     assert_eq!(policy.compaction, CompactionRule::PRODUCTION);
-    let (policy, _, _) = resolve_options(Some(FstConfigOptions::default()));
+    let (policy, _, _) = resolve_options(Some(FstConfigOptions::default())).unwrap();
     assert_eq!(policy.compaction, CompactionRule::PRODUCTION);
 }
 
@@ -71,7 +71,7 @@ fn default_options_resolve_to_production_compaction() {
 fn fixed_adds_threshold_matches_pre_campaign_trigger() {
     for adds in [1usize, 2, 10, 2_500, 10_000] {
         let options = FstConfigOptions::new().with_rebuild_adds_count(adds);
-        let (policy, _, _) = resolve_options(Some(options));
+        let (policy, _, _) = resolve_options(Some(options)).unwrap();
         // The threshold must not depend on the persisted key count when no pulse policy is set.
         for persisted in [0usize, 1, 10, 1_000, 1_000_000, usize::MAX] {
             let threshold = policy.adds_threshold(persisted);

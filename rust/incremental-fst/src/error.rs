@@ -24,6 +24,9 @@ pub enum IncrementalFstError {
         /// The largest arena length the representation supports.
         limit: usize,
     },
+    /// A configuration value cannot describe a rebuild policy. The reason is a fixed
+    /// description. The container is not created.
+    InvalidConfig(&'static str),
 }
 
 impl fmt::Display for IncrementalFstError {
@@ -41,6 +44,9 @@ impl fmt::Display for IncrementalFstError {
                 f,
                 "arena would need {requested} bytes, above the {limit}-byte u32 addressing limit"
             ),
+            IncrementalFstError::InvalidConfig(reason) => {
+                write!(f, "invalid configuration: {reason}")
+            }
         }
     }
 }
@@ -52,7 +58,8 @@ impl std::error::Error for IncrementalFstError {
             IncrementalFstError::Io(e) => Some(e),
             IncrementalFstError::WrongBufferKind
             | IncrementalFstError::MalformedBuffer(_)
-            | IncrementalFstError::ArenaLimitExceeded { .. } => None,
+            | IncrementalFstError::ArenaLimitExceeded { .. }
+            | IncrementalFstError::InvalidConfig(_) => None,
         }
     }
 }

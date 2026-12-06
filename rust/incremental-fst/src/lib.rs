@@ -73,7 +73,8 @@
 //!
 //! - `serde` (default): derives `Serialize` for the arena types, and `Deserialize` through
 //!   validation, so pending mutations can be stored in a format of your choosing.
-//! - `mmap` (default): enables the `unsafe` constructors `from_persisted_mmap`. Prefer
+//! - `mmap` (opt-in, not a default feature): enables the `unsafe` constructors
+//!   `from_persisted_mmap`. Prefer
 //!   `from_persisted_file`, which copies the file and needs no such contract.
 
 pub use fst;
