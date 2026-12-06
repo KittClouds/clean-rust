@@ -1,0 +1,139 @@
+{
+  "schema": "ff-receipt/v01",
+  "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
+  "work_package": "FFQ-07",
+  "receipt": "ff07-performance-v01",
+  "status": "measured",
+  "measured_commit": "5a24e3df",
+  "measured_src_tree": "5cd86e4e0f069fc92f02d87c1a47cee86a7695af",
+  "measured_src_tree_note": "rust/incremental-fst/src tree is identical at 5a24e3df and at 6a178115, the later test-only commit. Cargo.toml, Cargo.lock and examples/ are also unchanged.",
+  "supersedes": "receipts/ff04-performance-v01.json for T-BULK and sustained figures. That receipt was measured before the bulk correction (commit 72972a17). Its numbers stay on record as pre-correction evidence and are not overwritten.",
+  "profile": "release",
+  "measurement_binaries": [
+    "rust/incremental-fst/examples/ff04_qualification.rs",
+    "rust/incremental-fst/examples/ff04_search_stream.rs"
+  ],
+  "toolchain": {
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "host": "Windows 11 Pro 10.0.26300, x86-64, one process per measurement, run sequentially",
+  "order": "build (release examples), then pauses, bulk, workloads, search, stream, sustained (30 minutes). No cargo build ran during the sustained run.",
+  "targets": "experiments/chrysalis-first-flight-v01/FFQ-04-TARGETS-V01.md, committed before the first FFQ-04 measurement and not amended",
+  "results": {
+    "T-MEM": {
+      "threshold": "peak live heap during each workload at base 200,000 is at most 2 GiB",
+      "measured_peak_mib": {"W0": 55.7, "W1": 14.9, "W2": 12.9, "W3": 23.5, "W4": 33.9, "W5": 39.3, "pauses": 45.9, "bulk": 32.9, "sustained": 27.86},
+      "max_peak_mib": 55.7,
+      "verdict": "PASS"
+    },
+    "T-LAT": {
+      "threshold": "p99 of a non-rebuild mutation at base 200,000 is at most 1 ms",
+      "non_rebuild_mutations": 319983,
+      "p50_us": 2.0,
+      "p99_us": 24.8,
+      "max_us": 356.7,
+      "verdict": "PASS"
+    },
+    "T-PAUSE": {
+      "threshold": "maximum latency of a rebuild-triggering mutation at base 200,000 is at most 2.0 s",
+      "rebuild_mutations": 17,
+      "min_ms": 627.5,
+      "p50_ms": 835.1,
+      "max_ms": 1077.4,
+      "margin_factor": 1.86,
+      "verdict": "PASS"
+    },
+    "T-BULK": {
+      "threshold": "median at most 50 ms and maximum at most 100 ms for bulk_insert of 4,096 keys at base 200,000",
+      "calls": 40,
+      "keys_per_call": 4096,
+      "p50_ms": 8.36,
+      "max_ms": 14.28,
+      "rebuilds_reported_during_bulk_insert": 0,
+      "final_len": 363840,
+      "peak_mib": 32.9,
+      "verdict": "PASS",
+      "superseded_pre_correction_values": {"p50_ms": 66.01, "max_ms": 122.50, "receipt": "receipts/ff04-performance-v01.json"}
+    },
+    "bulk_finish_arm_reported_not_gated": {
+      "description": "bulk_insert of 4,096 keys followed by finish_bulk_operations_and_rebuild_if_needed. Reported only; T-BULK covers bulk_insert alone.",
+      "calls": 40,
+      "p50_ms": 4.22,
+      "max_ms": 1336.23,
+      "rebuilds_on_finish": 13
+    },
+    "T-WL": {
+      "threshold": "reported, no threshold",
+      "workloads": {
+        "W0": {"ops": 400000, "seconds": 56.36, "ops_per_s": 7097, "rebuilds": 40, "errors": 0, "final_len": 600000},
+        "W1": {"ops": 400000, "seconds": 0.75, "ops_per_s": 531611, "rebuilds": 0, "errors": 0, "final_len": 180094},
+        "W2": {"ops": 799161, "seconds": 0.52, "ops_per_s": 1531010, "rebuilds": 0, "errors": 0, "final_len": 200839},
+        "W3": {"ops": 400000, "seconds": 14.58, "ops_per_s": 27430, "rebuilds": 20, "errors": 0, "final_len": 200000},
+        "W4": {"ops": 400000, "seconds": 3.23, "ops_per_s": 123728, "rebuilds": 4, "errors": 0, "final_len": 240201},
+        "W5": {"ops": 400000, "seconds": 23.18, "ops_per_s": 17256, "rebuilds": 21, "errors": 0, "final_len": 200000}
+      }
+    },
+    "T-SUST": {
+      "threshold": "30-minute mixed run at base 200,000: zero errors; live heap at the end at most 1.10 x live heap at minute 5; end-minute throughput at least 0.80 x minute 5",
+      "run_length": "30 minutes by the harness loop condition. The 29 full minutes are printed with their own elapsed time. Reporting between minutes (about 0.3 s per minute) is outside every minute's measured interval, and the final minute 30 is printed as partial.",
+      "errors": 0,
+      "ops_total": 48540000,
+      "live_mib_minute5": 17.87,
+      "live_mib_end": 17.87,
+      "live_ratio_end_over_minute5": 1.000,
+      "peak_mib_range": [27.85, 27.86],
+      "ops_per_s_minute5": 24976,
+      "ops_per_s_minute29": 24116,
+      "ops_per_s_minute30_partial": 25277,
+      "end_ratio_last_full_minute_over_minute5": 0.966,
+      "end_ratio_partial_minute_over_minute5": 1.012,
+      "mean_ops_per_s_minutes_1_to_11": 26471,
+      "mean_ops_per_s_minutes_12_to_29": 27350,
+      "late_over_early_percent": 3.3,
+      "rebuilds_per_minute_range": [65, 97],
+      "verdict": "PASS",
+      "note": "The FFQ-04 receipt reported a late decline of about 11% against early minutes. That decline is not reproduced here, with host load recorded. The earlier cause is not established."
+    }
+  },
+  "supplementary_measurements": {
+    "search_full_range_blocks_writers": {
+      "description": "search matching every key at base 200,000, run concurrently with one writer, five repetitions",
+      "search_ms": [216.36, 215.14, 217.69, 212.08, 210.89],
+      "writer_wait_ms": [204.85, 202.73, 204.95, 198.73, 199.38],
+      "note": "Reported under owner decision 5 (full-range search holds the shared lock). Not a target."
+    },
+    "search_prefix_latency_ms": "0.206 to 0.387 across five repetitions with 302 hits. Not a target.",
+    "stream_held_bytes_per_buffered_entry": {"additions_9999": 31.9, "tombstones_9999": 32.1},
+    "solo_insert_us": {"p50": 0.3, "max": 3.8, "n": 200}
+  },
+  "host_load": {
+    "sampler": "scratchpad/ffq07-host-load.ps1, started before the release build and stopped after the sustained run. Sampled about every 7 seconds.",
+    "rows": 290,
+    "cpu_total_pct": {"mean": 34.6, "max": 93.9},
+    "available_mb": {"min": 4709, "max": 9895, "mean": 8336},
+    "process_count": {"min": 413, "max": 442},
+    "sampler_defect": "The available_mb value was written with thousands separators (format N0), so five fields appear where four were intended. The rows were parsed by joining the two fields. The raw CSV is kept as written. Fixed in the sampler for any later run.",
+    "phase_attribution": "The CSV carries no phase markers, so host load is reported for the whole sampling window, not per measurement.",
+    "prior_csv": "none"
+  },
+  "evidence_hashes_sha256": {
+    "ffq07-clean-pauses.log": "cd1322fd724a53cd63502e650c915a170614babecd6bca4975c60ae33fe4600a",
+    "ffq07-clean-bulk.log": "365888bd91a7d51552ca9bb33641baa566b5dbead86840d51c3347fbff1c435c",
+    "ffq07-clean-workloads.log": "b597d9c9867193703ca004e6eb43b3102f403e13d695d0750130496e6636e28e",
+    "ffq07-clean-search.log": "de51b28cc640604a50e09dc1ff232da6ff58ca8dfe38210a0b4fe3e9384a67a8",
+    "ffq07-clean-stream.log": "07b31afae966b137b7736a0c1e5470ac24bd7d076543c68baf1238ced6f885a0",
+    "ffq07-clean-sustained.log": "5ece2eb39e3cbb9369fd2c8877493cb95c9a9907e9fd655de62ce75f4df9a7d1",
+    "ffq07-host-load.csv": "9fa988bd85d6a065bb4b1dbaacd81ada4025cf15fbc1c5d0956ce4a9b0ac9a84",
+    "ffq07-perf-clean-status.txt": "8fa88a193bfb7cee465f5e02f521f6179201513457012e0ce20ea3c39ddaef60",
+    "ffq07-clean-build-examples.log": "c663462ee6e8bd687c13f4f43386d516f3f0bb8fc1cb3522d98b83bf3664d8fd"
+  },
+  "evidence_location": "Logs and the CSV are in the session scratchpad and are not committed (policy: no *.log or *.txt in the commit). This receipt and its hashes are the record.",
+  "review": {"kind": "ai_only", "reviewers": []},
+  "limits": [
+    "Windows x86-64 only, one host, one run of each measurement. No repeat runs were taken.",
+    "Heap is measured by the counting allocator, not process working set or page-file use.",
+    "Throughput figures are for this host and may not transfer to other hardware.",
+    "The T-BULK no-finish arm grows the buffer by 163,840 pending additions and never rebuilds during the run. The rebuild cost is paid at the next finish call, which is the BULK_FINISH arm (max 1,336.23 ms)."
+  ]
+}
