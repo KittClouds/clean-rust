@@ -1,0 +1,26 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da05-recognition-reuse-attempt-01-failed",
+  "title": "DRAGONFLY-I DA-05 attempt 01: benchmark run failed at 200,000 surfaces (KeyLimit in the cancellation case)",
+  "summary": "Failed attempt, kept as evidence. The first DA-05 harness run completed the 25,000 and 100,000 scales and panicked at 200,000 when the cancellation case added a surface to a full population: KeyLimit { keys: 200001, max: 200000 }. The store refused the change as designed. The harness was corrected to reserve one slot (population scale minus one). No result from this attempt is used. AI-only engineering review; no human review.",
+  "status": "failed",
+  "config_sha256": {},
+  "source_sha256": {
+    "experiments/dragonfly-aho-v01/chrysalis-harness/src/bin/recognition_reuse.rs": "95f85489c90571a3e176e613e0eff92b910596d38ae20560e270f1d0fe22f3c6"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "chrysalis", "dragonfly-i", "da-05", "benchmark", "failed-attempt", "keylimit"],
+  "artifacts": [
+    {"path": "../benchmarks/DA05-RECOGNITION-REUSE-ATTEMPT-01-FAILED.stderr.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DA05-RECOGNITION-REUSE-ATTEMPT-01-FAILED.stderr.txt"}
+  ]
+}

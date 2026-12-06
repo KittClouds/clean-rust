@@ -1,6 +1,6 @@
 # DRAGONFLY-GENERATION-ABI-V01
 
-Status: DA-04 interface contract for generation bundles and publication. AI-only engineering review.
+Status: DA-04 interface contract for generation bundles and publication, amended in DA-05 (recognition fingerprint, reuse fast path, sections 1 and 1a, and section 5). AI-only engineering review.
 
 Implementation: `rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs`. Automaton: `dragonfly-aho`. Inventory: `dragonfly-alex`.
 
@@ -18,14 +18,32 @@ Implementation: `rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs`. A
 | `surface_count` | Number of surfaces (equal to `inventory.surfaces.len()`). |
 | `inventory_digest` | 32-byte BLAKE3 digest, section 3. |
 | `bundle_digest` | 32-byte BLAKE3 digest, section 4. |
-| `automaton_reused` | True when the automaton was reused from the predecessor. |
+| `recognition_fingerprint` | `u128` fingerprint of the snapshot the generation was built from, section 1a. |
+| `automaton_reused` | True when the automaton was reused from the predecessor. On the fast path (section 1a) the inventory is shared too. |
 | `automaton` | `Arc<Automaton>`, the kernel automaton. |
 | `inventory` | `Arc<Inventory>`, the Alex inventory the automaton was compiled from. |
 
 Build entry points:
 
 - `Generation::build(&Snapshot, BuildLimits)`: full build.
-- `Generation::build_reusing(&Snapshot, BuildLimits, &Generation)`: reuses the predecessor's automaton when the predecessor's inventory digest and kernel limits equal the candidate's. Otherwise it builds fully and sets `automaton_reused = false`.
+- `Generation::build_reusing(&Snapshot, BuildLimits, &Generation)`: reuses the predecessor's work by one of the two paths in section 1a.
+
+## 1a. Reuse paths and the recognition fingerprint
+
+`build_reusing` takes the fast path when all four hold: the predecessor's profile equals `PROFILE`; its kernel limits equal the candidate's; its recognition fingerprint equals the snapshot's; and its surface count does not exceed `max_surfaces`. The candidate then shares the predecessor's automaton and inventory (`Arc::ptr_eq`), copies its digests, and sets `automaton_reused = true`. Nothing is derived. The fast path does not run `Snapshot::surface_records()`, so it does not re-check map against catalog. `Snapshot::check_coherence()` does that check in O(surfaces). The store maintains the fingerprint under the same writer lock and the same mutation as the map.
+
+Otherwise the candidate derives its surface records, its inventory and both digests. It reuses the predecessor's automaton only when the inventory digest, the profile and the kernel limits all equal the predecessor's. Otherwise it compiles the automaton and sets `automaton_reused = false`.
+
+The recognition fingerprint is a `u128` that the store keeps exact by XOR of contributions:
+
+- surface contribution, for each surface with at least one reference: the truncated BLAKE3 of the domain `dragonfly-recognition-surface-v1`, the surface identifier, the pattern, the phrase key and the lowest-rank source (`Canonical` 0, `Alias` 1, `AutoAlias` 2). A surface with no references contributes nothing;
+- member contribution, for each pair (phrase key, entry) that at least one surface of that phrase key carries: the truncated BLAKE3 of the domain `dragonfly-recognition-member-v1`, the phrase key, the entity identifier and the scope. A member is counted once however many of its surface's references carry it.
+
+These are exactly the fields that sections 3 and 4 read. Therefore equal fingerprints mean equal digests, and equal digests mean equal fingerprints, both up to a 128-bit collision. The fingerprint does not depend on labels, the lexical revision, the map generation or the physical layout of the map. Casing changes, cancelled changes and physical reconstruction therefore leave it unchanged.
+
+Maintenance: each reference added or removed moves the fingerprint by the change in its surface's contribution, and by the member contribution when the surface's membership of an entry starts or stops. A change set's net effect is the XOR of these moves.
+
+A full build records the ledger's fingerprint in the generation; it does not re-derive it from the surfaces. `Snapshot::check_coherence()` derives the fingerprint and the member multiplicities from the surfaces, compares them with the ledger, and also checks the map against the catalog. It is linear in the surfaces and references, and it is not on the build or publication path.
 
 ## 2. Limits and failures
 
@@ -74,6 +92,10 @@ The implementation collects this stream in memory and hashes it once. The byte s
 2. Recomputed inventory digest equals the stored one. Reason: "inventory digest does not verify".
 3. Recomputed bundle digest equals the stored one. Reason: "bundle digest does not verify".
 4. `Automaton::verify_structure(patterns)` accepts the automaton against the inventory's patterns. Reason prefix: "automaton does not match its inventory".
+
+Shared objects are verified once. A candidate whose inventory and automaton are the same `Arc`s as the serving generation's, and whose digests, profile and kernel limits equal the serving generation's, skips steps 2 to 4. Those objects were verified when the serving generation was published, and they are immutable. Step 1 still runs. The publication cost of a shared candidate is therefore a comparison, not a recomputation (`metadata_only.publish_redundant_ms` in the DA-05 benchmark).
+
+A candidate that only claims to share those objects, with altered digests, takes the full path and is refused (test `a_shared_candidate_with_an_altered_digest_is_still_refused`).
 
 `verify_structure` checks, in time linear in the states and the pattern bytes, the defining recurrences of the construction: the failure link of each state is `goto` applied to its parent's failure link; the dictionary link and the head follow from the failure link and the terminal states; terminal identifiers come from walking each pattern through the trie. `verify_structure_exhaustive` checks the same properties by definition, from each state's string, and is the reference. The two agree on 300 seeded random automata, and both reject a damaged failure link (unit test in `dragonfly-aho`).
 

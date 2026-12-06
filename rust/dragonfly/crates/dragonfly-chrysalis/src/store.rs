@@ -13,12 +13,20 @@
 //! `bulk_insert`, and then calls `finish`. A failed `finish` leaves the batch committed and
 //! visible, and records a deferred rebuild in the report (directive section 8, Chrysalis
 //! contract: entries committed by `bulk_insert` stay committed).
+//!
+//! Recognition fingerprint: a 128-bit ledger, maintained by every mutation, of exactly what the
+//! inventory and bundle digests read. It is the XOR of a contribution per surface (identifier,
+//! pattern, phrase key, lowest-rank source) and a contribution per phrase-key bucket member (a
+//! phrase key with an entry that some surface of that key carries). Equal fingerprints mean equal
+//! digests; the converse also holds up to hash collision.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use dragonfly_alex::{plan_entry, LexiconInput, Ref, Refused, ScopeKey, SurfaceRecord};
+use dragonfly_alex::{
+    plan_entry, LexiconInput, Ref, Refused, ScopeKey, SurfaceRecord, SurfaceSource,
+};
 use incremental_fst::{
     FstChangeType, FstConfigOptions, FstMetricsSnapshot, IncrementalFstMap, MapCheckpoint,
 };
@@ -58,6 +66,13 @@ struct Catalog {
     next_id: u64,
     surfaces: BTreeMap<Vec<u8>, SurfaceEntry>,
     entries: BTreeMap<EntryKey, LexiconInput>,
+    /// For each bucket member, the number of surfaces of its phrase key that carry its entry. A member
+    /// is keyed by its contribution value, so the ledger owns no strings and clones cheaply. It is a
+    /// bucket member while the count is positive.
+    members: BTreeMap<u128, u32>,
+    /// The recognition fingerprint. Maintained by the mutations; equal to the value
+    /// `derive_projection` computes from the same surfaces.
+    fingerprint: u128,
 }
 
 impl Catalog {
@@ -66,7 +81,66 @@ impl Catalog {
             next_id: 1,
             surfaces: BTreeMap::new(),
             entries: BTreeMap::new(),
+            members: BTreeMap::new(),
+            fingerprint: 0,
         }
+    }
+
+    /// Adds `reference` to the surface at `pattern`, creating the surface when it is absent.
+    /// Returns the fingerprint change.
+    fn add_reference(&mut self, pattern: &[u8], phrase_key: &str, reference: Ref) -> u128 {
+        let Catalog {
+            next_id,
+            surfaces,
+            members,
+            ..
+        } = self;
+        let surface = surfaces.entry(pattern.to_vec()).or_insert_with(|| {
+            let id = *next_id;
+            *next_id += 1;
+            SurfaceEntry {
+                id,
+                phrase_key: phrase_key.to_owned(),
+                refs: BTreeSet::new(),
+            }
+        });
+        let before = surface_contribution(pattern, surface);
+        let carried = surface
+            .refs
+            .iter()
+            .any(|other| other.entity_id == reference.entity_id && other.scope == reference.scope);
+        let mut delta = 0u128;
+        if !carried {
+            delta ^= bucket_add(
+                members,
+                &surface.phrase_key,
+                &reference.entity_id,
+                &reference.scope,
+            );
+        }
+        surface.refs.insert(reference);
+        delta ^ before ^ surface_contribution(pattern, surface)
+    }
+
+    /// Removes every reference that `key` holds on the surface at `pattern`. Returns the
+    /// fingerprint change.
+    fn remove_references(&mut self, pattern: &[u8], key: &EntryKey) -> u128 {
+        let Catalog {
+            surfaces, members, ..
+        } = self;
+        let Some(surface) = surfaces.get_mut(pattern) else {
+            return 0;
+        };
+        let before = surface_contribution(pattern, surface);
+        let matches = |other: &Ref| other.entity_id == key.entity_id && other.scope == key.scope;
+        let carried = surface.refs.iter().any(matches);
+        surface.refs.retain(|other| !matches(other));
+        let after = surface_contribution(pattern, surface);
+        let mut delta = before ^ after;
+        if carried {
+            delta ^= bucket_remove(members, &surface.phrase_key, &key.entity_id, &key.scope);
+        }
+        delta
     }
 }
 
@@ -81,7 +155,138 @@ enum Change {
     Remove(EntryKey),
 }
 
-/// Applies one change to a working catalog. Returns whether the catalog changed.
+fn put(stream: &mut Vec<u8>, bytes: &[u8]) {
+    stream.extend_from_slice(&(bytes.len() as u64).to_le_bytes());
+    stream.extend_from_slice(bytes);
+}
+
+fn put_scope(stream: &mut Vec<u8>, scope: &ScopeKey) {
+    for field in [
+        &scope.world_id,
+        &scope.narrative_id,
+        &scope.folder_id,
+        &scope.folder_path,
+    ] {
+        match field {
+            None => stream.push(0),
+            Some(value) => {
+                stream.push(1);
+                put(stream, value.as_bytes());
+            }
+        }
+    }
+}
+
+fn source_rank(source: SurfaceSource) -> u8 {
+    match source {
+        SurfaceSource::Canonical => 0,
+        SurfaceSource::Alias => 1,
+        SurfaceSource::AutoAlias => 2,
+    }
+}
+
+/// Truncated blake3 of a domain-separated byte stream.
+fn fold(stream: &[u8]) -> u128 {
+    let digest = blake3::hash(stream);
+    let mut truncated = [0u8; 16];
+    truncated.copy_from_slice(&digest.as_bytes()[..16]);
+    u128::from_le_bytes(truncated)
+}
+
+/// Contribution of a surface: its identifier, pattern, phrase key and lowest-rank source. These are
+/// exactly the surface fields the inventory and bundle digests read. A surface without references
+/// contributes nothing, since it is not in the inventory.
+fn surface_contribution(pattern: &[u8], surface: &SurfaceEntry) -> u128 {
+    let Some(source) = surface.refs.iter().map(|reference| reference.source).min() else {
+        return 0;
+    };
+    let mut stream = b"dragonfly-recognition-surface-v1".to_vec();
+    stream.extend_from_slice(&surface.id.to_le_bytes());
+    put(&mut stream, pattern);
+    put(&mut stream, surface.phrase_key.as_bytes());
+    stream.push(source_rank(source));
+    fold(&stream)
+}
+
+/// Contribution of one bucket member: an entry that some surface of a phrase key carries. The same
+/// value is the member's key in the ledger.
+fn bucket_contribution(phrase_key: &str, entity_id: &str, scope: &ScopeKey) -> u128 {
+    let mut stream = b"dragonfly-recognition-member-v1".to_vec();
+    put(&mut stream, phrase_key.as_bytes());
+    put(&mut stream, entity_id.as_bytes());
+    put_scope(&mut stream, scope);
+    fold(&stream)
+}
+
+/// Records that one more surface of `phrase_key` carries `key`. Returns the fingerprint change,
+/// which is non-zero only when `key` enters the bucket.
+fn bucket_add(
+    members: &mut BTreeMap<u128, u32>,
+    phrase_key: &str,
+    entity_id: &str,
+    scope: &ScopeKey,
+) -> u128 {
+    let member = bucket_contribution(phrase_key, entity_id, scope);
+    let count = members.entry(member).or_insert(0);
+    *count += 1;
+    if *count == 1 {
+        member
+    } else {
+        0
+    }
+}
+
+/// Records that one surface of `phrase_key` no longer carries `key`. Returns the fingerprint
+/// change, which is non-zero only when `key` leaves the bucket.
+fn bucket_remove(
+    members: &mut BTreeMap<u128, u32>,
+    phrase_key: &str,
+    entity_id: &str,
+    scope: &ScopeKey,
+) -> u128 {
+    let member = bucket_contribution(phrase_key, entity_id, scope);
+    match members.get_mut(&member) {
+        Some(count) if *count > 1 => {
+            *count -= 1;
+            0
+        }
+        Some(_) => {
+            members.remove(&member);
+            member
+        }
+        // A missing member means the ledger is out of step. The coherence check reports it.
+        None => 0,
+    }
+}
+
+/// Recomputes the fingerprint and the bucket members from the surfaces alone.
+/// O(surfaces + references); used by coherence checks.
+fn derive_projection(surfaces: &BTreeMap<Vec<u8>, SurfaceEntry>) -> (u128, BTreeMap<u128, u32>) {
+    let mut fingerprint = 0u128;
+    let mut members: BTreeMap<u128, u32> = BTreeMap::new();
+    for (pattern, surface) in surfaces {
+        fingerprint ^= surface_contribution(pattern, surface);
+        // Several references of one surface can carry the same entry (for example Canonical and
+        // Alias); the member counts the surface once.
+        let carried: BTreeSet<u128> = surface
+            .refs
+            .iter()
+            .map(|reference| {
+                bucket_contribution(&surface.phrase_key, &reference.entity_id, &reference.scope)
+            })
+            .collect();
+        for member in carried {
+            *members.entry(member).or_insert(0) += 1;
+        }
+    }
+    for member in members.keys() {
+        fingerprint ^= *member;
+    }
+    (fingerprint, members)
+}
+
+/// Applies one change to a working catalog. Returns whether the catalog changed. The
+/// fingerprint moves by exactly the contributions that the change alters.
 fn apply(
     working: &mut Catalog,
     change: &Change,
@@ -96,40 +301,29 @@ fn apply(
             if working.entries.get(&key) == Some(input) {
                 return Ok(false);
             }
-            let old_patterns: Vec<Vec<u8>> = match working.entries.get(&key) {
-                Some(old) => plan_entry(old).0.into_iter().map(|p| p.pattern).collect(),
+            let old_planned = match working.entries.get(&key) {
+                Some(old) => plan_entry(old).0,
                 None => Vec::new(),
             };
-            for pattern in &old_patterns {
-                if let Some(surface) = working.surfaces.get_mut(pattern) {
-                    surface
-                        .refs
-                        .retain(|r| !(r.entity_id == key.entity_id && r.scope == key.scope));
-                }
+            let mut delta = 0u128;
+            for planned in &old_planned {
+                delta ^= working.remove_references(&planned.pattern, &key);
             }
             let (planned, rejected) = plan_entry(input);
             refused.extend(rejected);
             for surface_plan in planned {
-                if !working.surfaces.contains_key(&surface_plan.pattern) {
-                    let id = working.next_id;
-                    working.next_id += 1;
-                    working.surfaces.insert(
-                        surface_plan.pattern.clone(),
-                        SurfaceEntry {
-                            id,
-                            phrase_key: surface_plan.phrase_key.clone(),
-                            refs: BTreeSet::new(),
-                        },
-                    );
-                }
-                if let Some(surface) = working.surfaces.get_mut(&surface_plan.pattern) {
-                    surface.refs.insert(Ref {
-                        entity_id: key.entity_id.clone(),
-                        scope: key.scope.clone(),
-                        source: surface_plan.source,
-                    });
-                }
+                let reference = Ref {
+                    entity_id: key.entity_id.clone(),
+                    scope: key.scope.clone(),
+                    source: surface_plan.source,
+                };
+                delta ^= working.add_reference(
+                    &surface_plan.pattern,
+                    &surface_plan.phrase_key,
+                    reference,
+                );
             }
+            working.fingerprint ^= delta;
             working.entries.insert(key, input.clone());
             Ok(true)
         }
@@ -137,13 +331,11 @@ fn apply(
             let Some(old) = working.entries.remove(key) else {
                 return Ok(false);
             };
-            for surface_plan in plan_entry(&old).0 {
-                if let Some(surface) = working.surfaces.get_mut(&surface_plan.pattern) {
-                    surface
-                        .refs
-                        .retain(|r| !(r.entity_id == key.entity_id && r.scope == key.scope));
-                }
+            let mut delta = 0u128;
+            for planned in plan_entry(&old).0 {
+                delta ^= working.remove_references(&planned.pattern, key);
             }
+            working.fingerprint ^= delta;
             Ok(true)
         }
     }
@@ -350,6 +542,28 @@ impl Snapshot {
         self.revision
     }
 
+    /// The recognition fingerprint of this snapshot: a 128-bit function of exactly what the
+    /// inventory and bundle digests read. Mutations that cancel out, metadata-only changes and
+    /// physical reconstruction leave it unchanged, and so does any change that leaves the digests
+    /// unchanged.
+    pub fn recognition_fingerprint(&self) -> u128 {
+        self.catalog.fingerprint
+    }
+
+    /// Verifies that the map, the references, the bucket membership and the fingerprint agree. It
+    /// derives the fingerprint and the membership from the surfaces, which the build path does not
+    /// do. O(surfaces + references).
+    pub fn check_coherence(&self) -> Result<(), StoreError> {
+        self.surface_records()?;
+        let (fingerprint, members) = derive_projection(&self.catalog.surfaces);
+        if fingerprint != self.catalog.fingerprint || members != self.catalog.members {
+            return Err(StoreError::Incoherent(
+                "recognition fingerprint disagrees with the references".to_owned(),
+            ));
+        }
+        Ok(())
+    }
+
     /// The Chrysalis map generation captured in the checkpoint.
     pub fn map_generation(&self) -> u64 {
         self.checkpoint.generation()
@@ -369,7 +583,8 @@ impl Snapshot {
     ///
     /// The map is restored from the checkpoint and streamed; every key must be in the catalog
     /// with the same surface id, every catalog surface must be in the map, and every surface
-    /// must have at least one reference. Any disagreement is reported as `Incoherent`.
+    /// must have at least one reference. The fingerprint and the bucket membership must equal
+    /// those derived from the surfaces. Any disagreement is reported as `Incoherent`.
     pub fn surface_records(&self) -> Result<Vec<SurfaceRecord>, StoreError> {
         let map =
             IncrementalFstMap::from_checkpoint(self.checkpoint.clone(), None).map_err(map_err)?;

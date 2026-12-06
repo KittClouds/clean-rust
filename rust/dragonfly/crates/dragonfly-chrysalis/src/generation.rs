@@ -77,6 +77,8 @@ pub struct Generation {
     pub surface_count: usize,
     pub inventory_digest: [u8; 32],
     pub bundle_digest: [u8; 32],
+    /// The recognition fingerprint of the snapshot this generation was built from.
+    pub recognition_fingerprint: u128,
     /// True when this generation reuses the automaton of its predecessor.
     pub automaton_reused: bool,
     pub automaton: Arc<Automaton>,
@@ -104,6 +106,31 @@ fn assemble(
     limits: BuildLimits,
     previous: Option<&Generation>,
 ) -> Result<Generation, BuildFailure> {
+    // Fast path. The recognition fingerprint is the writer's ledger of the effective contract. An
+    // equal fingerprint, with the same profile and kernel limits, means the inventory, the
+    // automaton and both digests are the predecessor's, so nothing is derived again.
+    if let Some(prior) = previous {
+        if prior.profile == PROFILE
+            && prior.kernel_limits == limits.kernel
+            && prior.recognition_fingerprint == snapshot.recognition_fingerprint()
+            && prior.surface_count <= limits.max_surfaces
+        {
+            return Ok(Generation {
+                publication_id: 0,
+                lexical_revision: snapshot.revision(),
+                map_generation: snapshot.map_generation(),
+                profile: PROFILE,
+                kernel_limits: limits.kernel,
+                surface_count: prior.surface_count,
+                inventory_digest: prior.inventory_digest,
+                bundle_digest: prior.bundle_digest,
+                recognition_fingerprint: prior.recognition_fingerprint,
+                automaton_reused: true,
+                automaton: Arc::clone(&prior.automaton),
+                inventory: Arc::clone(&prior.inventory),
+            });
+        }
+    }
     let records = snapshot.surface_records()?;
     if records.len() > limits.max_surfaces {
         return Err(BuildFailure::ResourceRefused {
@@ -116,6 +143,7 @@ fn assemble(
     let (automaton, automaton_reused) = match previous {
         Some(prior)
             if prior.inventory_digest == inventory_digest
+                && prior.profile == PROFILE
                 && prior.kernel_limits == limits.kernel =>
         {
             (Arc::clone(&prior.automaton), true)
@@ -135,6 +163,7 @@ fn assemble(
         surface_count: inventory.surfaces.len(),
         inventory_digest,
         bundle_digest,
+        recognition_fingerprint: snapshot.recognition_fingerprint(),
         automaton_reused,
         automaton,
         inventory: Arc::new(inventory),
@@ -328,7 +357,8 @@ impl Publisher {
     /// one. `expected` is the publication identifier the candidate was built against, or `None`
     /// when nothing had been published then.
     pub fn publish(&self, mut candidate: Generation, expected: Option<u64>) -> PublishDecision {
-        if let Err(reason) = validate(&candidate) {
+        let serving = self.current();
+        if let Err(reason) = validate(&candidate, serving.as_deref()) {
             return PublishDecision::Invalid(reason);
         }
         let mut slot = self
@@ -363,9 +393,24 @@ impl Publisher {
 }
 
 /// Validation before publication: counts, both digests, and the automaton against its inventory.
-fn validate(candidate: &Generation) -> Result<(), String> {
+///
+/// A candidate that shares the serving generation's automaton and inventory (the same `Arc`s),
+/// with the same digests, profile and limits, has nothing new to verify. Those objects were verified
+/// when the serving generation was published, and they are immutable. Only the count is checked.
+fn validate(candidate: &Generation, serving: Option<&Generation>) -> Result<(), String> {
     if candidate.surface_count != candidate.inventory.surfaces.len() {
         return Err("surface count disagrees with the inventory".to_owned());
+    }
+    if let Some(serving) = serving {
+        if Arc::ptr_eq(&candidate.inventory, &serving.inventory)
+            && Arc::ptr_eq(&candidate.automaton, &serving.automaton)
+            && candidate.inventory_digest == serving.inventory_digest
+            && candidate.bundle_digest == serving.bundle_digest
+            && candidate.profile == serving.profile
+            && candidate.kernel_limits == serving.kernel_limits
+        {
+            return Ok(());
+        }
     }
     if inventory_digest(&candidate.inventory) != candidate.inventory_digest {
         return Err("inventory digest does not verify".to_owned());
