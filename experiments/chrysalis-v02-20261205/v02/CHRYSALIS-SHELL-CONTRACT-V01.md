@@ -24,11 +24,11 @@ Reads (`contains`, `get`, `len`, `is_empty`, `stream`, `search`) reflect the log
 
 | ID | Guarantee | Evidence |
 |---|---|---|
-| S1 | A mutating call takes full effect or returns an error with no change. For `bulk_insert` and `finish`, the guarantee is per call: a committed `bulk_insert` is not undone by a failed `finish` (mutation-outcome contract, Bulk insert). | `rollback_tests` (7 tests, including `failed_finish_keeps_committed_bulk_keys_and_retries` and `failed_map_finish_keeps_committed_bulk_entries_and_retries`) |
+| S1 | A mutating call takes full effect or returns an error with no change. For `bulk_insert` and `finish`, the guarantee is per call: a committed `bulk_insert` is not undone by a failed `finish` (mutation-outcome contract, Bulk insert). | `rollback_tests` (7 tests, including `failed_finish_keeps_committed_bulk_keys_and_retries` and `failed_map_finish_keeps_committed_bulk_entries_and_retries`); `arena_failure_tests` (18 tests: a failed call leaves the arena length, logical state, base and pending entries as they were) |
 | S2 | A redundant mutation reports `NoChange`, writes nothing, and triggers no rebuild. | `nc4_*`, `restore...` in `v02_contracts`; differential tests |
 | S3 | `checkpoint()` captures base, buffer, generation and revision under one lock. | `nc1_checkpoint_keeps_a_mutation_across_a_rebuild` |
 | S4 | A buffer restored from serialised form is validated before any field is read. | `restore_rejects_*`, `restore_accepts_*` |
-| S5 | Arena offsets never exceed `u32` addressing; exhaustion is an error, not wraparound. | code path in `append_key`; see residual R3 |
+| S5 | Arena offsets never exceed `u32` addressing; exhaustion is an error, not wraparound. | `admit_append` checked arithmetic and refusals at configured limits (`arena_failure_tests`: boundary, overflow, u32 limit); see residual R3 |
 | S6 | A stream is a snapshot at creation, holds no lock, and does not block writers. | `live_stream_does_not_block_writers` (witness with timeout), `stream_is_a_snapshot_of_its_creation_time` |
 | S7 | `len`/`is_empty` agree with the stream count without walking the FST. | `len_agrees_with_the_stream_without_walking_it`; differential tests |
 | S8 | Owned activation (`from_persisted_file`) is available and copies the file. | `from_persisted_file_copies_the_file` |
@@ -63,8 +63,10 @@ Container methods always return the error.
 - R1. The base FST is checked by header only (`fst::raw::Fst::new`). Malformed base bytes are not
   detected. Treat base bytes with the trust level of the file that holds them.
 - R2. `search` still materialises results and scans the whole buffer; no prefix narrowing (CH-10).
-- R3. The arena bound is exercised only through code inspection. Reaching 4 GiB in a test was not
-  practical. The bulk-insert rollback path on `ArenaLimitExceeded` is implemented but not exercised.
+- R3. The arena bound is exercised at configured small limits, and its arithmetic is checked at the
+  `u32` limit. Reaching 4 GiB in a test was not practical, so the real boundary is not exercised
+  at scale. The bulk-insert rollback on `ArenaLimitExceeded` is exercised at a small limit
+  (`arena_failure_tests`).
 - R4. Span layout is unchanged (`Span` 12 B, `MapSpan` 24 B). The compact-layout target (CH-07) was not done.
 - R5. Streams still allocate an owned `Vec<u8>` per key. Stream creation copies the buffer.
 - R6. `insert` still copies a new key into the arena. The borrowed-key change removes only the

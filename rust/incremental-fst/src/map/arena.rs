@@ -1,7 +1,7 @@
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
-use crate::core::{MutationBuffer, ARENA_LIMIT, COMPACT_MIN_BYTES};
+use crate::core::{admit_append, arena_limit, MutationBuffer, ARENA_LIMIT, COMPACT_MIN_BYTES};
 use crate::error::{ArenaLimit, IncrementalFstError};
 
 use fst::raw::Builder;
@@ -177,6 +177,12 @@ impl CompactArenaMap {
         self.data.len() + self.spans.capacity() * std::mem::size_of::<MapSpan>()
     }
 
+    /// Arena bytes, live or dead. White-box tests compare this across failed calls.
+    #[cfg(test)]
+    pub(crate) fn arena_bytes(&self) -> usize {
+        self.data.len()
+    }
+
     fn key_of(&self, span: &MapSpan) -> &[u8] {
         let start = span.start as usize;
         &self.data[start..start + span.len as usize]
@@ -237,8 +243,9 @@ impl CompactArenaMap {
         }
     }
 
-    /// Restores a record returned by [`apply_status`](Self::apply_status). Never appends
-    /// key bytes.
+    /// Restores a record returned by [`apply_status`](Self::apply_status). It never appends
+    /// key bytes. An undone append gives its bytes back through
+    /// [`release_tail`](Self::release_tail).
     fn undo_status(&mut self, key: &[u8], prior: Option<MapSpan>) {
         match (self.search(key), prior) {
             (Ok(idx), Some(prior)) => {
@@ -250,6 +257,7 @@ impl CompactArenaMap {
             (Ok(idx), None) => {
                 let current = self.spans.remove(idx);
                 self.account_remove(current);
+                self.release_tail(current);
             }
             (Err(idx), Some(prior)) => {
                 self.spans.insert(idx, prior);
@@ -259,18 +267,27 @@ impl CompactArenaMap {
         }
     }
 
-    /// Appends `key` to the arena, checking that its offset stays addressable.
+    /// Appends `key` to the arena, checking that the arena stays within its limit.
     fn append_key(&mut self, key: &[u8]) -> std::result::Result<u32, ArenaLimit> {
         let start = self.data.len();
-        let end = start
-            .checked_add(key.len())
-            .filter(|end| *end <= ARENA_LIMIT)
-            .ok_or(ArenaLimit {
-                requested: start.saturating_add(key.len()),
-            })?;
-        debug_assert!(end <= ARENA_LIMIT);
+        admit_append(start, key.len(), arena_limit())?;
+        debug_assert!(start <= ARENA_LIMIT);
         self.data.extend_from_slice(key);
         Ok(start as u32)
+    }
+
+    /// Gives back the bytes of `span`, the span an undone apply appended.
+    ///
+    /// Undo runs in reverse order of apply, and compaction does not run inside a call, so the
+    /// span's bytes are the tail of the arena. Truncating restores the arena's length exactly.
+    fn release_tail(&mut self, span: MapSpan) {
+        let start = span.start as usize;
+        debug_assert_eq!(
+            self.data.len(),
+            start + span.len as usize,
+            "undo must unwind appends in reverse order"
+        );
+        self.data.truncate(start);
     }
 
     fn account_add(&mut self, span: MapSpan) {

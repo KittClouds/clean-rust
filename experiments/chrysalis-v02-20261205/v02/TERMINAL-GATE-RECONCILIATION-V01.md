@@ -354,3 +354,15 @@ This addendum supersedes the N1 statements in sections 3, 3.1, 4, 8 (RL-11) and 
 - **Status changes.** CH-G5 sub-responsibility "bulk finish `Err` leaves no change for the call": FAIL becomes PASS_SCOPED. CH-G5 remains PARTIAL, because the arena-limit path and the bulk undo on a key-level failure are untested. CH-04 and CH-08 remain PARTIAL for the same reasons. RL-11 is closed. N8 is closed.
 - **Open decision.** Whether a bulk sequence should be all-or-nothing across calls. This needs a staged-visibility change, which is a V01-visible behaviour change, and is not made here.
 - **Disposition unchanged:** `CHRYSALIS_PARTIAL`. CH-G3 (F14), CH-G7, CH-G9 and CH-G13 remain as stated in section 3.
+
+---
+
+## 15. Addendum: N9, arena bytes left by failed calls
+
+This addendum adds to section 14. It does not rewrite it. Where it differs from sections 3, 3.1, 4, 8 and 9 as reviewed, this section governs. Section 14, and the N1 withdrawal in it, stand.
+
+- **N9 (new).** A failed call left the bytes it had appended to the arena. `undo` restored the span record and did not reclaim the bytes. The logical state, base and pending entries were correct. Probe before the fix: arena 1 to 3 (set insert), 1 to 3 (map insert), and 1 to 2 (set tombstone of a base key). N9 was found by the per-call probe, not by the reconciliation.
+- **Fixed.** Undo of a span that the apply created truncates the arena back to that span's start. Admission goes through `admit_append`, and a test can lower the limit. Details and evidence are in [N9-ARENA-FIX-PASS-V01.md](N9-ARENA-FIX-PASS-V01.md).
+- **Per-call controls (owner decision).** Refusal at the arena limit, a bulk key-admission failure after earlier keys of the same call were applied, overrides, tombstones and cancellations, previously committed calls, the state comparison, and the retry are covered for set and map (`arena_failure_tests`, 18 tests). The limit is configured small. The 4 GiB boundary is not run at scale.
+- **Status changes (proposed, for independent review).** CH-G5: single mutation PASS_SCOPED; bulk key-level undo PARTIAL to PASS_SCOPED; bulk finish PASS_SCOPED (N1 unchanged). CH-04 and CH-08: PARTIAL to PASS_SCOPED. RL-08 closed at small limits. RL-07 (4 GiB boundary at scale) stays open. Section 3 row CH-G5, and sections 3.1 and 4 rows CH-04 and CH-08, say "arena-limit untested". That is superseded by this section.
+- **Disposition unchanged:** `CHRYSALIS_PARTIAL`. CH-G3 (F14), CH-G7, CH-G9 and CH-G13 remain as stated in section 3.

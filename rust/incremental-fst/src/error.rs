@@ -69,17 +69,19 @@ impl From<std::io::Error> for IncrementalFstError {
     }
 }
 
-/// Internal signal from an arena that cannot grow without exceeding `u32` addressing.
+/// Internal signal from an arena that cannot grow past its limit. In production the limit is
+/// the `u32` addressing limit.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct ArenaLimit {
     pub(crate) requested: usize,
+    pub(crate) limit: usize,
 }
 
 impl From<ArenaLimit> for IncrementalFstError {
     fn from(value: ArenaLimit) -> Self {
         IncrementalFstError::ArenaLimitExceeded {
             requested: value.requested,
-            limit: crate::core::ARENA_LIMIT,
+            limit: value.limit,
         }
     }
 }

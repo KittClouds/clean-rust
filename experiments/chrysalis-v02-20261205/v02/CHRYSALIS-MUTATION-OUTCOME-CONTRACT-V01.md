@@ -23,13 +23,13 @@ buffer change is undone before returning).
 3. Check the rebuild threshold. If a rebuild runs and fails, undo step 2 and return the error.
 4. On success, commit: update counters and the revision, then reclaim arena bytes if they dominate.
 
-Undo restores a span record and never allocates, so it cannot fail. A rebuild that fails leaves the
+Undo restores a span record and gives back any arena bytes the apply appended. It never allocates, so it cannot fail. A rebuild that fails leaves the
 rebuild marked overdue, so the next mutation retries it.
 
 ## Bulk insert
 
 `bulk_insert` plans and applies each key without rebuilding. If any key fails within the call, the
-earlier keys of that call are undone in reverse order, so the call is all-or-nothing. A call that
+earlier keys of that call are undone in reverse order, along with their arena bytes, so the call is all-or-nothing. A call that
 returns `Ok` is committed: its keys are visible at once, as in V01.
 
 `finish_bulk_operations_and_rebuild_if_needed` then rebuilds if anything is pending, as in V01. If
@@ -60,6 +60,10 @@ has no all-or-nothing guarantee across calls. This is unchanged from V01. It is 
 | `failed_rebuild_restores_a_map_value` | a failed update leaves the previous value |
 | `failed_remove_rolls_back_to_the_live_entry` | a failed remove leaves the key live |
 | `deferred_rebuild_is_not_an_error` | a deferred rebuild reports `BuffersModified`, not an error |
+| `arena_failure_tests` (18) | Refusal at a configured small arena limit changes nothing, for insert and remove, set and map; an override is admitted at the limit; a bulk call refused after earlier keys were applied is undone, arena included, and the retry succeeds; a failed rebuild after an insert, remove, override, cancellation or resurrection leaves the logical state, base, pending entries and arena length as they were |
+
+The arena limit is exercised at configured small limits. The 4 GiB boundary is not run.
+
 
 ## Behaviour changes to note
 

@@ -290,4 +290,10 @@ impl IncrementalFstMap {
     pub fn get_metrics(&self) -> Result<FstMetricsSnapshot> {
         Ok(core::read_lock(&self.state).metrics())
     }
+
+    /// Read-locks the engine state for white-box tests.
+    #[cfg(test)]
+    pub(crate) fn core_for_test(&self) -> std::sync::RwLockReadGuard<'_, Core<CompactArenaMap>> {
+        core::read_lock(&self.state)
+    }
 }

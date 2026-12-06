@@ -1,0 +1,117 @@
+{
+  "campaign": "lexicon-chrysalis-v02",
+  "run_slug": "chrysalis-v02-n9-arena-fix-20261205t235819z",
+  "title": "Chrysalis V02 N9 fix: failed calls leave the arena as they found it; per-call arena-limit and bulk admission controls",
+  "summary": "Fix on V02 candidate (base f53ee8e3). N9: a failed call left the bytes it had appended to the arena, found by the per-call probe; the logical state was already correct. Undo now truncates the arena back to the span start for an append it reverses. Admission goes through admit_append, with a cfg(test) limit override. 18 new tests (arena_failure_tests) cover set and map: refusal at a small limit, a bulk call refused after earlier keys were applied, overrides, tombstones and cancellations, committed earlier calls, the state comparison and retry. Mutation check: with the rewind disabled, 6 of 18 fail; that is the failed attempt, registered separately. Tests: all-features release 70 passed; no-default release 61 passed; all-features debug 70 passed; clippy -D warnings clean in both feature sets. The 4 GiB boundary is not run; benchmarks are not re-run; no cross-call all-or-nothing (owner decision). Proposed gate statuses (reconciliation section 15) are for independent review. AI-only review; metadata-only.",
+  "status": "succeeded",
+  "config_sha256": {
+    "Cargo.toml": "cb8155565ea4188df6f096d5c7f219a4389e83c716b43b36c22feb8d1d1d4da6",
+    "Cargo.lock": "ab5377e035c4ba553690683ff088d66fde0ba458fa60682999097092e9740e93"
+  },
+  "source_sha256": {
+    "examples/bench_trace.rs": "3614dbfbf85784d6707f92e8db42de47a1db75de8d7822efbcfd4a7550a2b92a",
+    "examples/demo.rs": "4822b88bf0095247c5f96430081d2c27b6fd8e02d30e1ef55ebb1da587afdca7",
+    "src/arena_failure_tests.rs": "372e4edc5b37b5901bde10a510a2a7f2d2d431b26ea667d02ae5b88a2cbb8510",
+    "src/checkpoint.rs": "7f1497e548f1018a9f6f8a6c1e112f3dad941485e1f759165b2af899b187efcc",
+    "src/core.rs": "6254a361224a8b9aaa5cd074340d42afa56afdfc5ab190dd21669091a7ba286f",
+    "src/error.rs": "40b1ae8ae6e9edf0b150c2fe823e88d6efd86f537848a2eb39fe54e95e42307c",
+    "src/lib.rs": "6bb09cd7a951578c0bd00d7ba7ea9f0e7694668f76a7c4711feadfda82ff62fd",
+    "src/map/arena.rs": "0c54fb05578acda148d5abd5bd8d9838fa744ddb10ab23c5328249c055226b5d",
+    "src/map/mod.rs": "71e716b335c085d273079e64e151d93618b0c54d87420aa4f20f4d66cd768e15",
+    "src/map/snapshot.rs": "2e314fe38d9bbaa5363f487c27f50620033bcb041a9f6739acf04b05ee707ecc",
+    "src/map/stream.rs": "1db6f449858a4491711ed3607d2d57c2443b9722c0852357173e364054c6439c",
+    "src/metrics.rs": "6c1eec7f18d75d1f0d5d8520e333472a948b3d82c3ea4bcf1d875f07ce0e8fbe",
+    "src/rollback_tests.rs": "153d84926a047210f5350b15c0b754c39f9a5f748ab32178ef116e86742cc7be",
+    "src/set/arena.rs": "c7e48884cf66cc67f3f05c8f5db558d556f89a91c5a39fb123c43c470eba7711",
+    "src/set/mod.rs": "c1d638c6e818c8077936a51fc9b31c7b299bdac9de266ae8171e1749902e06d0",
+    "src/set/snapshot.rs": "53b19c415e5fbb4aed0c407759fa2bdabdcf08c990fdd3b6de56288a72bb0148",
+    "src/set/stream.rs": "10d4017380ffe7a0505f5f552d37322483ffd52ad47d3ce056a4b863c19bd055",
+    "src/types.rs": "54e9dbdf5842d6455f18b53a039d71f4973e3772fb6471dfedc2fdb9a4782fb1",
+    "tests/e2e.rs": "a25e043b2c15bfd0a2ece30dc942963933a66b26498f5a7d94200c8471fdf9aa",
+    "tests/v02_contracts.rs": "5f815b0450f11c671061a649b4175844eed464faf9d38e73da8314a68181d2ab",
+    "tests/v02_differential.rs": "4f5d1aa497517c141c90a52189024f89c99c856adbf24f0679ed177d0f45c857"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), Chrysalis V02 builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "rust",
+    "incremental-fst",
+    "chrysalis",
+    "v02",
+    "verification",
+    "n9-fix",
+    "arena",
+    "per-call"
+  ],
+  "artifacts": [
+    {
+      "path": "./receipts/n9-fix-test-all-features-release.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "cargo test --all-features --release (70 passed)"
+    },
+    {
+      "path": "./receipts/n9-fix-test-no-default-features-release.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "cargo test --no-default-features --release (61 passed)"
+    },
+    {
+      "path": "./receipts/n9-fix-test-all-features-debug.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "cargo test --all-features debug, overflow checks and debug assertions on (70 passed)"
+    },
+    {
+      "path": "./receipts/n9-fix-clippy-all-features.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "clippy --all-targets --all-features -D warnings (exit 0)"
+    },
+    {
+      "path": "./receipts/n9-fix-clippy-no-default-features.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "clippy --all-targets --no-default-features -D warnings (exit 0)"
+    },
+    {
+      "path": "./receipts/v02-n9-arena-fix-source-manifest.sha256.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "sha256 manifest of V02 N9-fix crate sources (23 entries)"
+    },
+    {
+      "path": "./v02/N9-ARENA-FIX-PASS-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "N9 fix pass: finding, fix, per-call tests, mutation check, verification, proposed status effects"
+    },
+    {
+      "path": "./v02/CHRYSALIS-MUTATION-OUTCOME-CONTRACT-V01.md",
+      "artifact_class": "design",
+      "media_type": "text/markdown",
+      "label": "mutation outcome contract: undo returns arena bytes; arena_failure_tests evidence"
+    },
+    {
+      "path": "./v02/CHRYSALIS-SHELL-CONTRACT-V01.md",
+      "artifact_class": "design",
+      "media_type": "text/markdown",
+      "label": "shell contract: S1 and S5 evidence, R3 scope"
+    },
+    {
+      "path": "./v02/TERMINAL-GATE-RECONCILIATION-V01.md",
+      "artifact_class": "design",
+      "media_type": "text/markdown",
+      "label": "terminal gate reconciliation with section 15 addendum on N9 (appended after section 14)"
+    }
+  ]
+}

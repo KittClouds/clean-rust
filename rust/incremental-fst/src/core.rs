@@ -21,7 +21,8 @@
 //!
 //! A mutation takes full effect or none of it does. The buffer change is applied first, then
 //! the rebuild threshold is checked. If the rebuild fails, the buffer change is undone. Undo
-//! restores the previous span record and never allocates, so it cannot fail.
+//! restores the previous span record and gives back any arena bytes the apply appended. Undo
+//! never allocates, so it cannot fail.
 
 use crate::checkpoint::Checkpoint;
 use crate::error::{ArenaLimit, Result};
@@ -45,6 +46,38 @@ pub(crate) const ARENA_LIMIT: usize = u32::MAX as usize;
 
 /// Dead arena bytes are reclaimed only once the arena is at least this long.
 pub(crate) const COMPACT_MIN_BYTES: usize = 4096;
+
+/// The arena length the next append must stay within.
+///
+/// Production always answers [`ARENA_LIMIT`]. A test can lower the answer on its own thread, so
+/// the refusal path is reachable with a small arena.
+pub(crate) fn arena_limit() -> usize {
+    #[cfg(test)]
+    {
+        if let Some(limit) = ARENA_LIMIT_OVERRIDE.with(|cell| cell.get()) {
+            return limit;
+        }
+    }
+    ARENA_LIMIT
+}
+
+/// Checks that an arena of `start` bytes can take `len` more, and returns the new length.
+///
+/// Checked arithmetic means no input wraps. A refusal reports the length it would have needed,
+/// saturated at `usize::MAX`, together with the limit it was checked against.
+pub(crate) fn admit_append(
+    start: usize,
+    len: usize,
+    limit: usize,
+) -> std::result::Result<usize, ArenaLimit> {
+    start
+        .checked_add(len)
+        .filter(|end| *end <= limit)
+        .ok_or(ArenaLimit {
+            requested: start.saturating_add(len),
+            limit,
+        })
+}
 
 /// The bytes an FST was parsed from.
 ///
@@ -420,9 +453,9 @@ pub(crate) struct Core<B: MutationBuffer> {
     /// The buffer changed since the last rebuild, even if its net contents did not grow.
     pub(crate) buffer_touched: bool,
     /// Increments on every successful rebuild.
-    generation: u64,
+    pub(crate) generation: u64,
     /// Strictly increases with every change to the buffer or the persisted FST.
-    revision: u64,
+    pub(crate) revision: u64,
 }
 
 impl<B: MutationBuffer> Core<B> {
@@ -700,6 +733,13 @@ thread_local! {
     /// Number of upcoming rebuilds to fail, for rollback tests. Thread-local so parallel
     /// tests cannot affect each other.
     pub(crate) static FAIL_REBUILDS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+#[cfg(test)]
+thread_local! {
+    /// Arena length limit for tests, or `None` for the production limit. Thread-local, as
+    /// [`FAIL_REBUILDS`] is.
+    pub(crate) static ARENA_LIMIT_OVERRIDE: std::cell::Cell<Option<usize>> = const { std::cell::Cell::new(None) };
 }
 
 /// Fails the current rebuild when a test has asked for one.

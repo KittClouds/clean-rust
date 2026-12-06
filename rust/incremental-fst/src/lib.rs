@@ -87,6 +87,8 @@ mod set;
 mod types;
 
 #[cfg(test)]
+mod arena_failure_tests;
+#[cfg(test)]
 mod rollback_tests;
 
 pub use checkpoint::{Checkpoint, MapCheckpoint, SetCheckpoint};
