@@ -77,7 +77,9 @@ fn random_key(rng: &mut XorShift) -> Vec<u8> {
         3 => UTF8_SAMPLES[rng.below(UTF8_SAMPLES.len() as u64) as usize]
             .as_bytes()
             .to_vec(),
-        4 | 5 => (0..1 + rng.below(4)).map(|_| b'a' + rng.below(3) as u8).collect(),
+        4 | 5 => (0..1 + rng.below(4))
+            .map(|_| b'a' + rng.below(3) as u8)
+            .collect(),
         _ => (0..1 + rng.below(MAX_KEY as u64))
             .map(|_| rng.below(256) as u8)
             .collect(),
@@ -182,7 +184,11 @@ fn set_matches_btreeset_over_the_admitted_domain() {
                 model.contains(&probe),
                 "seed {seed} step {step}: contains"
             );
-            assert_eq!(set.len().unwrap(), model.len(), "seed {seed} step {step}: len");
+            assert_eq!(
+                set.len().unwrap(),
+                model.len(),
+                "seed {seed} step {step}: len"
+            );
             if step % 250 == 0 {
                 let got: Vec<Vec<u8>> = set.stream().unwrap().collect();
                 let want: Vec<Vec<u8>> = model.iter().cloned().collect();
@@ -266,10 +272,15 @@ fn map_matches_btreemap_over_the_full_u64_value_range() {
                 model.get(&probe).copied(),
                 "seed {seed} step {step}: get"
             );
-            assert_eq!(map.len().unwrap(), model.len(), "seed {seed} step {step}: len");
+            assert_eq!(
+                map.len().unwrap(),
+                model.len(),
+                "seed {seed} step {step}: len"
+            );
             if step % 250 == 0 {
                 let got: Vec<(Vec<u8>, u64)> = map.stream().unwrap().collect();
-                let want: Vec<(Vec<u8>, u64)> = model.iter().map(|(k, v)| (k.clone(), *v)).collect();
+                let want: Vec<(Vec<u8>, u64)> =
+                    model.iter().map(|(k, v)| (k.clone(), *v)).collect();
                 assert_eq!(got, want, "seed {seed} step {step}: enumeration");
             }
         }
@@ -303,8 +314,16 @@ fn bulk_ingestion_at_the_4096_operation_cap_matches_the_model() {
             .unwrap();
         model_map.extend(entries);
 
-        assert_eq!(set.len().unwrap(), model_set.len(), "round {round}: set len");
-        assert_eq!(map.len().unwrap(), model_map.len(), "round {round}: map len");
+        assert_eq!(
+            set.len().unwrap(),
+            model_set.len(),
+            "round {round}: set len"
+        );
+        assert_eq!(
+            map.len().unwrap(),
+            model_map.len(),
+            "round {round}: map len"
+        );
         let got: Vec<Vec<u8>> = set.stream().unwrap().collect();
         let want: Vec<Vec<u8>> = model_set.iter().cloned().collect();
         assert_eq!(got, want, "round {round}: set enumeration");

@@ -133,7 +133,10 @@ fn mode_pauses() {
     }
 
     let after_a = set.get_metrics().unwrap().num_rebuilds;
-    println!("PAUSE after_phase_a num_rebuilds={after_a} persisted_estimate={}", BASE + 160_000 - removed);
+    println!(
+        "PAUSE after_phase_a num_rebuilds={after_a} persisted_estimate={}",
+        BASE + 160_000 - removed
+    );
 
     // Phase B: remove 120,000 more base keys. After phase A the persisted FST holds about 320,000
     // keys, so a 0.3 deletion ratio needs about 96,000 tombstones to trigger a rebuild.
@@ -168,13 +171,21 @@ fn mode_pauses() {
         "PAUSE after_phase_b num_rebuilds={after_b} (phase B rebuilds={})",
         after_b - after_a
     );
-    println!("PAUSE final_len={} peak_mib={:.1}", set.len().unwrap(), peak_mib());
+    println!(
+        "PAUSE final_len={} peak_mib={:.1}",
+        set.len().unwrap(),
+        peak_mib()
+    );
 }
 
 fn mode_bulk() {
     let mut rng = Rng(2);
     let (set, _base) = build_base(&mut rng);
-    println!("BULK base_len={} live_mib={:.1}", set.len().unwrap(), live_mib());
+    println!(
+        "BULK base_len={} live_mib={:.1}",
+        set.len().unwrap(),
+        live_mib()
+    );
 
     let mut times: Vec<Duration> = Vec::new();
     let mut rebuilds_reported = 0usize;
@@ -194,7 +205,11 @@ fn mode_bulk() {
         micros(percentile(&times, 0.50)) / 1e3,
         micros(percentile(&times, 1.0)) / 1e3,
     );
-    println!("BULK final_len={} peak_mib={:.1}", set.len().unwrap(), peak_mib());
+    println!(
+        "BULK final_len={} peak_mib={:.1}",
+        set.len().unwrap(),
+        peak_mib()
+    );
 
     // Second arm, the intended pattern: each bulk call is followed by finish, which consolidates
     // the buffer. Reported separately. It does not replace the pre-registered arm above.
@@ -255,7 +270,12 @@ fn insert_sorted(queue: &mut VecDeque<(u64, Vec<u8>)>, item: (u64, Vec<u8>)) {
     queue.insert(pos, item);
 }
 
-fn run_workload(name: &str, set: &IncrementalFstSet, base_keys: &[Vec<u8>], rng: &mut Rng) -> Stats {
+fn run_workload(
+    name: &str,
+    set: &IncrementalFstSet,
+    base_keys: &[Vec<u8>],
+    rng: &mut Rng,
+) -> Stats {
     let mut stats = Stats::default();
     match name {
         "W0" => {

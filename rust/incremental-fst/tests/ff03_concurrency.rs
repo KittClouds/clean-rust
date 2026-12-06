@@ -40,7 +40,11 @@ fn key(i: u32) -> Vec<u8> {
 /// Asserts that `keys` is exactly the first `keys.len()` keys of the writer's sequence.
 fn assert_prefix_of_inserts(keys: &[Vec<u8>]) {
     for (idx, got) in keys.iter().enumerate() {
-        assert_eq!(got, &key(idx as u32), "snapshot is not a prefix of the inserts");
+        assert_eq!(
+            got,
+            &key(idx as u32),
+            "snapshot is not a prefix of the inserts"
+        );
     }
 }
 
@@ -129,8 +133,14 @@ fn checkpoints_taken_during_writes_restore_to_a_prefix_state() {
     loop {
         let finished = done.load(Ordering::Acquire);
         let checkpoint = set.checkpoint();
-        assert!(checkpoint.revision() >= last_revision, "revision went backwards");
-        assert!(checkpoint.generation() >= last_generation, "generation went backwards");
+        assert!(
+            checkpoint.revision() >= last_revision,
+            "revision went backwards"
+        );
+        assert!(
+            checkpoint.generation() >= last_generation,
+            "generation went backwards"
+        );
         last_revision = checkpoint.revision();
         last_generation = checkpoint.generation();
 
@@ -230,14 +240,17 @@ fn find_base_that_panics_on_read(image: &[u8]) -> Option<Vec<u8>> {
         }))
         .is_err()
     };
-    let candidates = (0..image.len())
-        .map(|cut| image[..cut].to_vec())
-        .chain((0..image.len()).step_by(3).map(|index| {
-            let mut flipped = image.to_vec();
-            flipped[index] ^= 0xff;
-            flipped
-        }));
-    candidates.into_iter().find(|bytes| panics_on_read(bytes.clone()))
+    let candidates =
+        (0..image.len())
+            .map(|cut| image[..cut].to_vec())
+            .chain((0..image.len()).step_by(3).map(|index| {
+                let mut flipped = image.to_vec();
+                flipped[index] ^= 0xff;
+                flipped
+            }));
+    candidates
+        .into_iter()
+        .find(|bytes| panics_on_read(bytes.clone()))
 }
 
 /// Characterisation: a mutation on a set whose base is damaged panics while it plans, before it
@@ -292,9 +305,7 @@ fn a_panic_while_planning_a_mutation_leaves_no_change() {
 
 /// Every truncation of `image`, and every third byte inverted.
 fn damaged_candidates(image: &[u8]) -> Vec<Vec<u8>> {
-    let mut candidates: Vec<Vec<u8>> = (0..image.len())
-        .map(|cut| image[..cut].to_vec())
-        .collect();
+    let mut candidates: Vec<Vec<u8>> = (0..image.len()).map(|cut| image[..cut].to_vec()).collect();
     for index in (0..image.len()).step_by(3) {
         let mut flipped = image.to_vec();
         flipped[index] ^= 0xff;
@@ -364,8 +375,10 @@ fn contention_profile_one_writer_alone_and_with_four_readers() {
     const OPS: u32 = 20_000;
     let run = |readers: usize| -> (f64, f64) {
         let set = Arc::new(
-            IncrementalFstSet::new(Some(FstConfigOptions::new().with_rebuild_adds_count(10_000)))
-                .unwrap(),
+            IncrementalFstSet::new(Some(
+                FstConfigOptions::new().with_rebuild_adds_count(10_000),
+            ))
+            .unwrap(),
         );
         let done = Arc::new(AtomicBool::new(false));
         let reader_handles: Vec<_> = (0..readers)

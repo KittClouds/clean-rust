@@ -144,7 +144,11 @@ impl Automaton for Everything {
 /// Runs `search` on a worker thread and starts one writer while it runs. Returns the search
 /// duration, the writer's wait, the number of hits, and whether the writer really overlapped
 /// the search.
-fn measure_search_with_writer<A>(set: &Arc<IncrementalFstSet>, aut: A, writer_key: &[u8]) -> (f64, f64, usize, bool)
+fn measure_search_with_writer<A>(
+    set: &Arc<IncrementalFstSet>,
+    aut: A,
+    writer_key: &[u8],
+) -> (f64, f64, usize, bool)
 where
     A: Automaton + Clone + Send + 'static,
 {

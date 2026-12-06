@@ -1,3 +1,7 @@
+// The qualified configuration (default features, no mmap) contains no unsafe code. The mmap
+// constructors are the only unsafe sites, and they exist only when the opt-in feature is enabled.
+#![cfg_attr(not(feature = "mmap"), forbid(unsafe_code))]
+
 //! An updatable finite state set and map.
 //!
 //! [`fst::Set`] and [`fst::Map`] are compact and fast to query, but immutable once built.

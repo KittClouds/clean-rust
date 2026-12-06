@@ -168,8 +168,8 @@ fn consumer_route_restores_a_map_with_full_range_values_overrides_and_removals()
 
 #[test]
 fn a_checkpoint_restores_the_state_at_the_moment_it_was_taken() {
-    let set = IncrementalFstSet::new(Some(FstConfigOptions::new().with_rebuild_adds_count(4)))
-        .unwrap();
+    let set =
+        IncrementalFstSet::new(Some(FstConfigOptions::new().with_rebuild_adds_count(4))).unwrap();
     for key in ["ant", "bee", "cat", "dog", "eel", "fox"] {
         set.insert(key.as_bytes()).unwrap();
     }
@@ -337,7 +337,14 @@ fn every_buffer_the_validator_accepts_gives_an_internally_consistent_set() {
         .map(|cut| buffer[..cut].to_vec())
         .collect();
     for index in 0..buffer.len() {
-        for byte in [0x00u8, 0x7f, 0x80, 0xff, buffer[index] ^ 0x01, buffer[index] ^ 0x20] {
+        for byte in [
+            0x00u8,
+            0x7f,
+            0x80,
+            0xff,
+            buffer[index] ^ 0x01,
+            buffer[index] ^ 0x20,
+        ] {
             let mut candidate = buffer.clone();
             candidate[index] = byte;
             candidates.push(candidate);
@@ -349,14 +356,12 @@ fn every_buffer_the_validator_accepts_gives_an_internally_consistent_set() {
     for candidate in &candidates {
         let base = base.clone();
         let candidate = candidate.clone();
-        let outcome = catch_unwind(AssertUnwindSafe(move || {
-            match load_set(base, &candidate) {
-                Err(_) => Verdict::Rejected,
-                Ok(restored) => match set_is_consistent(&restored) {
-                    Ok(()) => Verdict::Consistent,
-                    Err(reason) => Verdict::Inconsistent(reason),
-                },
-            }
+        let outcome = catch_unwind(AssertUnwindSafe(move || match load_set(base, &candidate) {
+            Err(_) => Verdict::Rejected,
+            Ok(restored) => match set_is_consistent(&restored) {
+                Ok(()) => Verdict::Consistent,
+                Err(reason) => Verdict::Inconsistent(reason),
+            },
         }));
         match outcome {
             Err(_) => failures.push("panicked".to_string()),
@@ -376,13 +381,21 @@ fn every_buffer_the_validator_accepts_gives_an_internally_consistent_set() {
         failures.len(),
         failures.first()
     );
-    assert!(rejected > 0 && accepted > 0, "rejected {rejected}, accepted {accepted}");
+    assert!(
+        rejected > 0 && accepted > 0,
+        "rejected {rejected}, accepted {accepted}"
+    );
 }
 
 #[test]
 fn every_buffer_the_validator_accepts_gives_an_internally_consistent_map() {
     let map = IncrementalFstMap::new(Some(keep_buffer())).unwrap();
-    for (key, value) in [("alpha", 1u64), ("beta", u64::MAX), ("delta", 1 << 63), ("gamma", 0)] {
+    for (key, value) in [
+        ("alpha", 1u64),
+        ("beta", u64::MAX),
+        ("delta", 1 << 63),
+        ("gamma", 0),
+    ] {
         map.insert(key.as_bytes(), value).unwrap();
     }
     map.force_rebuild().unwrap();
@@ -395,7 +408,14 @@ fn every_buffer_the_validator_accepts_gives_an_internally_consistent_map() {
         .map(|cut| buffer[..cut].to_vec())
         .collect();
     for index in 0..buffer.len() {
-        for byte in [0x00u8, 0x7f, 0x80, 0xff, buffer[index] ^ 0x01, buffer[index] ^ 0x20] {
+        for byte in [
+            0x00u8,
+            0x7f,
+            0x80,
+            0xff,
+            buffer[index] ^ 0x01,
+            buffer[index] ^ 0x20,
+        ] {
             let mut candidate = buffer.clone();
             candidate[index] = byte;
             candidates.push(candidate);
@@ -407,14 +427,12 @@ fn every_buffer_the_validator_accepts_gives_an_internally_consistent_map() {
     for candidate in &candidates {
         let base = base.clone();
         let candidate = candidate.clone();
-        let outcome = catch_unwind(AssertUnwindSafe(move || {
-            match load_map(base, &candidate) {
-                Err(_) => Verdict::Rejected,
-                Ok(restored) => match map_is_consistent(&restored) {
-                    Ok(()) => Verdict::Consistent,
-                    Err(reason) => Verdict::Inconsistent(reason),
-                },
-            }
+        let outcome = catch_unwind(AssertUnwindSafe(move || match load_map(base, &candidate) {
+            Err(_) => Verdict::Rejected,
+            Ok(restored) => match map_is_consistent(&restored) {
+                Ok(()) => Verdict::Consistent,
+                Err(reason) => Verdict::Inconsistent(reason),
+            },
         }));
         match outcome {
             Err(_) => failures.push("panicked".to_string()),
@@ -434,7 +452,10 @@ fn every_buffer_the_validator_accepts_gives_an_internally_consistent_map() {
         failures.len(),
         failures.first()
     );
-    assert!(rejected > 0 && accepted > 0, "rejected {rejected}, accepted {accepted}");
+    assert!(
+        rejected > 0 && accepted > 0,
+        "rejected {rejected}, accepted {accepted}"
+    );
 }
 
 /// Stops a corrupt base from running forever when it is read.
@@ -483,9 +504,7 @@ fn damaged_base_images_are_classified() {
     set.force_rebuild().unwrap();
     let image = set.checkpoint().base_bytes().to_vec();
 
-    let mut candidates: Vec<Vec<u8>> = (0..image.len())
-        .map(|cut| image[..cut].to_vec())
-        .collect();
+    let mut candidates: Vec<Vec<u8>> = (0..image.len()).map(|cut| image[..cut].to_vec()).collect();
     for index in (0..image.len()).step_by(3) {
         let mut flipped = image.clone();
         flipped[index] ^= 0xff;
@@ -512,5 +531,9 @@ fn damaged_base_images_are_classified() {
         image.len(),
         original.len()
     );
-    assert_eq!(total, candidates.len(), "every candidate must be classified");
+    assert_eq!(
+        total,
+        candidates.len(),
+        "every candidate must be classified"
+    );
 }
