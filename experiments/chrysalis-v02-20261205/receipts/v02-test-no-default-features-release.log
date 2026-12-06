@@ -1,0 +1,74 @@
+   Compiling incremental-fst v0.1.0 (C:\code land\clean-rust\rust\incremental-fst)
+    Finished `release` profile [optimized] target(s) in 1.66s
+     Running unittests src\lib.rs (target\release\deps\incremental_fst-a692e763562da8d0.exe)
+
+running 5 tests
+test rollback_tests::failed_rebuild_restores_a_map_value ... ok
+test rollback_tests::failed_rebuild_restores_a_cancelled_tombstone ... ok
+test rollback_tests::deferred_rebuild_is_not_an_error ... ok
+test rollback_tests::failed_rebuild_rolls_back_an_insert ... ok
+test rollback_tests::failed_remove_rolls_back_to_the_live_entry ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\e2e.rs (target\release\deps\e2e-3d4e4fcef76c0eeb.exe)
+
+running 16 tests
+test constructors_reject_the_other_buffer_kind ... ok
+test from_data_rejects_invalid_fst_bytes ... ok
+test map_search_merges_and_filters ... ok
+test set_search_sees_persisted_and_buffered_keys_and_hides_tombstones ... ok
+test bulk_insert_never_rebuilds_until_finished ... ok
+test empty_key_round_trips_through_buffer_and_fst ... ok
+test set_delete_ratio_triggers_rebuild ... ok
+test set_stream_merges_persisted_and_buffered_keys_in_order ... ok
+test map_persistence_round_trip_with_pending_buffer ... ok
+test map_insert_update_remove_and_rebuild ... ok
+test set_insert_contains_remove_and_rebuild ... ok
+test set_persistence_round_trip_with_pending_buffer ... ok
+test set_tombstone_shadows_persisted_key_until_rebuild ... ok
+test randomized_set_matches_btreeset ... ok
+test randomized_map_matches_btreemap ... ok
+test minimum_rebuild_interval_defers_then_allows ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\v02_contracts.rs (target\release\deps\v02_contracts-3b19d86ba431b87f.exe)
+
+running 15 tests
+test empty_checkpoint_round_trips ... ok
+test bulk_insert_reports_change_and_skips_redundant_keys ... ok
+test checkpoint_base_bytes_load_as_a_plain_fst ... ok
+test stream_is_a_snapshot_of_its_creation_time ... ok
+test live_stream_does_not_block_writers ... ok
+test nc1_checkpoint_keeps_a_mutation_across_a_rebuild ... ok
+test nc4_redundant_operations_report_no_change_and_write_nothing ... ok
+test checkpoint_identifies_its_generation_and_revision ... ok
+test restore_from_checkpoint_refuses_an_initial_buffer_in_options ... ok
+test nc4_map_redundant_insert_reports_no_change ... ok
+test restoring_the_base_cancels_the_pending_entry ... ok
+test len_agrees_with_the_stream_without_walking_it ... ok
+test from_persisted_file_copies_the_file ... ok
+test compaction_bounds_arena_growth_under_churn ... ok
+test nc3_absent_key_churn_leaves_no_residue ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\v02_differential.rs (target\release\deps\v02_differential-636b5b3349c5a9d3.exe)
+
+running 3 tests
+test metrics_account_for_every_mutation ... ok
+test set_matches_btreeset_through_mutations_rebuilds_and_restores ... ok
+test map_matches_btreemap_through_mutations_rebuilds_and_restores ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+
+   Doc-tests incremental_fst
+
+running 2 tests
+test src\lib.rs - (line 60) ... ok
+test src\lib.rs - (line 35) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+
+EXIT=0
