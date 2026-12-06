@@ -125,9 +125,9 @@
     {
       "id": "V-15",
       "check": "Clean-checkout reproduction",
-      "command": "git archive of the release tag (rust/dragonfly and rust/incremental-fst) into a scratch directory; cargo test --workspace --locked with a separate target directory",
+      "command": "git archive of the release tag (rust/dragonfly and rust/incremental-fst) into a scratch directory; cargo test --workspace --locked --no-fail-fast with a separate target directory",
       "exit_code": null,
-      "result": "NOT_EXECUTED at the time of writing; recorded in the release steps",
+      "result": "Attempt 01 on the first candidate commit f4b3574c failed: core.autocrlf=true made git archive write the consumer transcripts with CRLF, so the byte comparison failed. Fixed by rust/dragonfly/.gitattributes (text eol=lf on the transcript fixtures). Attempt 02 on the release commit: recorded in DRAGONFLY-I-RELEASE-MANIFEST.json.",
       "log": "recorded in DRAGONFLY-I-RELEASE-MANIFEST.json after the tag; this committed file predates that run"
     }
   ]
