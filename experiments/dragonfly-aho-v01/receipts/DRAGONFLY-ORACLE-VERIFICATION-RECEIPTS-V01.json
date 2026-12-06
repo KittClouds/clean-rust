@@ -1,0 +1,565 @@
+{
+  "directive": "DRAGONFLY-I-DA-01-V01",
+  "fixture_comparisons": 80,
+  "fixture_failures": 0,
+  "fixtures": {
+    "fixture_count": 21,
+    "fixture_digest_blake3": "36c1b38f82d2d5d385fb7930a17a607ea46ab07f55c37bd202d571c01ce3135a",
+    "rows": [
+      {
+        "family": "empty-input",
+        "kind": "behaviour",
+        "name": "no-input-bytes",
+        "pass": true,
+        "patterns": 2,
+        "texts": 1,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 0,
+            "oracle_overlapping": 0,
+            "text_bytes": 0
+          }
+        ]
+      },
+      {
+        "family": "empty-inventory",
+        "kind": "behaviour",
+        "name": "no-patterns",
+        "pass": true,
+        "patterns": 0,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": "empty inventory: no daachorse matcher built; both sides return no matches",
+            "oracle_leftmost": 0,
+            "oracle_overlapping": 0,
+            "text_bytes": 15
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": "empty inventory: no daachorse matcher built; both sides return no matches",
+            "oracle_leftmost": 0,
+            "oracle_overlapping": 0,
+            "text_bytes": 0
+          }
+        ]
+      },
+      {
+        "family": "single-pattern",
+        "kind": "behaviour",
+        "name": "single",
+        "pass": true,
+        "patterns": 1,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 1,
+            "text_bytes": 22
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 1,
+            "text_bytes": 6
+          }
+        ]
+      },
+      {
+        "family": "exact-match",
+        "kind": "behaviour",
+        "name": "whole-text",
+        "pass": true,
+        "patterns": 1,
+        "texts": 3,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 1,
+            "text_bytes": 5
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 1,
+            "text_bytes": 7
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 1,
+            "text_bytes": 9
+          }
+        ]
+      },
+      {
+        "family": "absent",
+        "kind": "behaviour",
+        "name": "no-occurrence",
+        "pass": true,
+        "patterns": 1,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 0,
+            "oracle_overlapping": 0,
+            "text_bytes": 17
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 0,
+            "oracle_overlapping": 0,
+            "text_bytes": 4
+          }
+        ]
+      },
+      {
+        "family": "prefix-suffix",
+        "kind": "behaviour",
+        "name": "historical a/aa/aaa/aaaa",
+        "pass": true,
+        "patterns": 4,
+        "texts": 3,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 2,
+            "oracle_overlapping": 22,
+            "text_bytes": 7
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 6,
+            "text_bytes": 3
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 3,
+            "text_bytes": 4
+          }
+        ]
+      },
+      {
+        "family": "prefix-suffix",
+        "kind": "behaviour",
+        "name": "historical abc/bc/c",
+        "pass": true,
+        "patterns": 3,
+        "texts": 3,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 3,
+            "text_bytes": 3
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 3,
+            "text_bytes": 5
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 2,
+            "oracle_overlapping": 3,
+            "text_bytes": 3
+          }
+        ]
+      },
+      {
+        "family": "shared-interior",
+        "kind": "behaviour",
+        "name": "historical foo/foobar/bar",
+        "pass": true,
+        "patterns": 3,
+        "texts": 3,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 3,
+            "text_bytes": 6
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 2,
+            "oracle_overlapping": 2,
+            "text_bytes": 6
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 2,
+            "oracle_overlapping": 4,
+            "text_bytes": 9
+          }
+        ]
+      },
+      {
+        "family": "multiple-outputs-at-endpoint",
+        "kind": "behaviour",
+        "name": "historical he/she/his/hers",
+        "pass": true,
+        "patterns": 4,
+        "texts": 3,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 3,
+            "text_bytes": 6
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 3,
+            "oracle_overlapping": 5,
+            "text_bytes": 18
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 2,
+            "oracle_overlapping": 3,
+            "text_bytes": 5
+          }
+        ]
+      },
+      {
+        "family": "repeated-occurrences",
+        "kind": "behaviour",
+        "name": "repeats",
+        "pass": true,
+        "patterns": 1,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 5,
+            "oracle_overlapping": 5,
+            "text_bytes": 10
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 2,
+            "oracle_overlapping": 2,
+            "text_bytes": 7
+          }
+        ]
+      },
+      {
+        "family": "overlapping",
+        "kind": "behaviour",
+        "name": "aba in ababa",
+        "pass": true,
+        "patterns": 2,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 3,
+            "text_bytes": 5
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 2,
+            "oracle_overlapping": 5,
+            "text_bytes": 7
+          }
+        ]
+      },
+      {
+        "family": "embedded-null",
+        "kind": "behaviour",
+        "name": "nul bytes",
+        "pass": true,
+        "patterns": 2,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 4,
+            "oracle_overlapping": 4,
+            "text_bytes": 14
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 0,
+            "oracle_overlapping": 0,
+            "text_bytes": 1
+          }
+        ]
+      },
+      {
+        "family": "non-utf8",
+        "kind": "behaviour",
+        "name": "arbitrary bytes",
+        "pass": true,
+        "patterns": 3,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 3,
+            "oracle_overlapping": 3,
+            "text_bytes": 6
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 1,
+            "text_bytes": 2
+          }
+        ]
+      },
+      {
+        "family": "multilingual",
+        "kind": "behaviour",
+        "name": "utf-8 surfaces",
+        "pass": true,
+        "patterns": 4,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 3,
+            "oracle_overlapping": 4,
+            "text_bytes": 40
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 2,
+            "oracle_overlapping": 2,
+            "text_bytes": 12
+          }
+        ]
+      },
+      {
+        "family": "long-pattern",
+        "kind": "behaviour",
+        "name": "256 bytes",
+        "pass": true,
+        "patterns": 2,
+        "texts": 1,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 3,
+            "oracle_overlapping": 3,
+            "text_bytes": 514
+          }
+        ]
+      },
+      {
+        "family": "dense-repeat",
+        "kind": "behaviour",
+        "name": "a^256 and a^300",
+        "pass": true,
+        "patterns": 2,
+        "texts": 1,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 23,
+            "oracle_overlapping": 344,
+            "text_bytes": 300
+          }
+        ]
+      },
+      {
+        "family": "equal-length",
+        "kind": "behaviour",
+        "name": "same length at one start",
+        "pass": true,
+        "patterns": 2,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 2,
+            "oracle_overlapping": 2,
+            "text_bytes": 4
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 2,
+            "oracle_overlapping": 2,
+            "text_bytes": 4
+          }
+        ]
+      },
+      {
+        "family": "boundary-adjacent",
+        "kind": "behaviour",
+        "name": "first and last byte",
+        "pass": true,
+        "patterns": 2,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 3,
+            "oracle_overlapping": 3,
+            "text_bytes": 11
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 1,
+            "text_bytes": 3
+          }
+        ]
+      },
+      {
+        "family": "final-byte",
+        "kind": "behaviour",
+        "name": "match ends at last byte",
+        "pass": true,
+        "patterns": 2,
+        "texts": 2,
+        "texts_report": [
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 2,
+            "text_bytes": 5
+          },
+          {
+            "daachorse04_leftmost_agrees": true,
+            "daachorse04_overlapping_agrees": true,
+            "detail": null,
+            "oracle_leftmost": 1,
+            "oracle_overlapping": 1,
+            "text_bytes": 1
+          }
+        ]
+      },
+      {
+        "expected": "duplicate",
+        "family": "duplicate-surface-policy",
+        "kind": "refusal",
+        "name": "duplicate byte strings refused",
+        "oracle_result": "Err(DuplicatePattern { index: 1, first: 0 })",
+        "pass": true
+      },
+      {
+        "expected": "empty",
+        "family": "empty-pattern-policy",
+        "kind": "refusal",
+        "name": "empty pattern refused",
+        "oracle_result": "Err(EmptyPattern { index: 1 })",
+        "pass": true
+      }
+    ]
+  },
+  "oracle": "experiments/dragonfly-aho-v01/oracle (dragonfly-oracle 0.1.0; no shared code with the kernel)",
+  "pass": true,
+  "references": {
+    "daachorse_additional": "5.1.0 (LeftmostLongest leftmost_find_iter; informative only)",
+    "daachorse_alex_pin": "0.4.1 (LeftmostLongest leftmost_find_iter; Standard find_overlapping_iter)"
+  },
+  "schema": "dragonfly-oracle-verification-receipts/v01",
+  "suite": {
+    "alphabets": {
+      "ab": 2498,
+      "abc": 2501,
+      "binary-edge": 2500,
+      "lower-space": 2501
+    },
+    "case_digest_blake3": "691e4e1740fa23a28fe0e92b79c016cc8efccde1cd233cc92fa3932c91ddd71d",
+    "cases": 10000,
+    "daachorse04_mismatch_cases": 0,
+    "daachorse050_disagreement_cases_informative": 0,
+    "first_failures": [],
+    "oracle_leftmost_matches_total": 68544,
+    "oracle_overlapping_occurrences_total": 120792,
+    "seed_range": [
+      1,
+      10000
+    ]
+  },
+  "suite_mismatch_cases": 0,
+  "toolchain": "rustc 1.96.0"
+}
