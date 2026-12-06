@@ -109,7 +109,7 @@ The bulk-then-finish arm (the contract's recommended pattern) has a maximum of 1
 ## 9. Open items
 
 - **A-1.** Closed (section 10).
-- **D-1 to D-7.** Owner decisions on bulk finish, writer model, search blocking, pause figure, sustained-run acceptance, residue bound and formatting. See `FIRST-FLIGHT-RESIDUAL-LEDGER.md` section A.
+- **D-1 to D-7.** Resolved by owner acceptance on 2026-12-06. See `FIRST-FLIGHT-OWNER-ACCEPTANCE.md`, and section 11 below.
 - **R-MSRV.** Closed as declared. Versions below 1.96.0 are not verified and are out of contract.
 - **Successor research** in directive section 49 is not part of this release.
 
@@ -124,3 +124,13 @@ Approval: given in chat on 2026-12-06 ("Yes, install it").
 - Receipt: `receipts/ff07-advisory-cargo-audit-v01.json`.
 - Effect: FF-G13 moves to PASS_SCOPED. The disposition moves from BLOCKED to QUALIFIED_SCOPED. The crate source, the package hash and the candidate commit are unchanged.
 - Limits: the result holds for that database snapshot and that lockfile. Re-run it after any lockfile change, and before adoption.
+
+## 11. Owner acceptance and closeout (2026-12-06)
+
+The owner accepted `CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED`, resolved D-1 to D-7, and approved adoption within the production contract, subject to the advisory recheck before adoption. The full text is in `FIRST-FLIGHT-OWNER-ACCEPTANCE.md`.
+
+- **Decisions.** D-1 finish call required; D-2 serialised mutation ownership required at the consumer boundary; D-3 search blocking accepted and documented; D-4 pauses accepted within the contract, not as guarantees; D-5 sustained run accepted, no repeat; D-6 residue accepted subject to consolidation checks (read as FF-G9, see the acceptance record, section 3); D-7 formatting accepted, source not modified.
+- **Recheck.** The advisory recheck before adoption was run on 2026-12-06 against `Cargo.lock` at `e19c5d36`, with RustSec commit `7720381b`. The result was clean: 0 vulnerabilities, 0 warnings, 0 yanked crates. The recheck must be repeated before any later adoption, and after any lockfile change.
+- **Closeout.** One documentary commit records the decisions. It also retains the FFQ-00 to FFQ-06 Library manifests (`library/chrysalis-ff00-*` to `chrysalis-ff06-*.manifest.json`) by explicit path. Request sidecars, logs and the scratchpad are not committed.
+- **Preserved.** The crate source, the package (`d6e0d2b7…`), the tag `chrysalis-first-flight-v01-scoped` and the BLOCKED record (tag `chrysalis-first-flight-v01`) are unchanged. The FFQ-00 to FFQ-06 documents and receipts are unchanged.
+- **Not done.** No remote push, no publication, no downstream deployment. No further qualification experiments were run.

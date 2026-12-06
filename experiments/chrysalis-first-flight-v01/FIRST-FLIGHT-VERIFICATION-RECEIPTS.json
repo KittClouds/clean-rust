@@ -62,5 +62,15 @@
     {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff07-superseded-matrix-v01:a001", "status": "succeeded", "note": "Superseded matrix kept on record."}
   ],
   "library_not_registered": ["receipts/ff07-advisory-github-db-v01.json", "FIRST-FLIGHT-GATE-MATRIX.json", "FIRST-FLIGHT-VERIFICATION-RECEIPTS.json", "FIRST-FLIGHT-RELEASE-MANIFEST.json", "FIRST-FLIGHT-TERMINAL-DISPOSITION.json", "FIRST-FLIGHT-QUALIFICATION-REPORT.md", "FIRST-FLIGHT-OWNER-HANDOFF.md"],
-  "review": {"kind": "ai_only", "reviewers": [], "note": "No human review has occurred. Labels are AI-only, not independently verified."}
+  "advisory_recheck_before_adoption": {
+    "date": "2026-12-06",
+    "tool": "cargo-audit 0.23.0",
+    "lockfile_blob_sha256": "ab5377e035c4ba553690683ff088d66fde0ba458fa60682999097092e9740e93",
+    "advisory_database_commit": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+    "commands": ["cargo audit -f Cargo.lock (exit 0)", "cargo audit -f Cargo.lock --deny warnings (exit 0)"],
+    "result": "0 vulnerabilities, 0 warnings, 0 yanked crates for 15 packages",
+    "logs": "Session scratchpad, not committed. The output of both runs is the same three-line summary."
+  },
+  "owner_acceptance": "FIRST-FLIGHT-OWNER-ACCEPTANCE.md (2026-12-06)",
+  "review": {"kind": "ai_only", "reviewers": [], "note": "No human review has occurred. Labels are AI-only, not independently verified. The owner's acceptance is a human decision, recorded separately."}
 }

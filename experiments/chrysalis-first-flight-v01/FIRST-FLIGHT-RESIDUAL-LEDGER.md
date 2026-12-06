@@ -15,6 +15,20 @@ Every item below is either carried forward from an earlier FFQ work package or f
 | D-6 | W5 residue bound. Pending tombstones are bounded at 3/7 of the live count under deletion ratio 0.3 (about 85,714 at 200,000 keys). W5 reached 80,000. | `FFQ-06-OPERATING-CONTRACT-V01.md` §5; FFQ-07 workload table | Accept the proportional bound as the qualified limit. |
 | D-7 | R-FMT. 23 pre-FFQ formatting hunks remain in the protected baseline lines. | `cargo fmt --check` in the final verification | A separate formatting commit, or accept the baseline. |
 
+## A2. Owner resolutions (2026-12-06)
+
+The owner accepted `CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED` and resolved each item in section A. The full record is `FIRST-FLIGHT-OWNER-ACCEPTANCE.md`.
+
+| ID | Resolution |
+|---|---|
+| D-1 | Finish call required after each completed bulk batch (contract §4). |
+| D-2 | Serialised mutation ownership required at the consumer boundary (contract §3). |
+| D-3 | Full-range search blocking accepted and documented (contract §3). |
+| D-4 | Observed synchronous rebuild and bulk-finish pauses accepted within the contract. Not universal latency guarantees (contract §4). |
+| D-5 | Sustained-operation qualification accepted. No repeat run (contract §4). |
+| D-6 | Tombstone residue under retained P0 accepted, subject to successful consolidation checks (contract §5). The checks are read as FF-G9; their record is the candidate's 98-of-98 run and the e2e rebuild-threshold tests. |
+| D-7 | Inherited formatting discrepancies accepted. Qualified source is not modified (contract §8). |
+
 ## B. Needs your approval outside this repository
 
 | ID | Residual | Why it is blocked | What it would close |
