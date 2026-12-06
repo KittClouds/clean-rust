@@ -5,7 +5,7 @@ use std::sync::Arc;
 use common::*;
 use dragonfly_alex::EntityKind;
 use dragonfly_chrysalis::{
-    BuildFailure, BuildLimits, Generation, LexiconStore, PublishDecision, Publisher,
+    BuildFailure, BuildLimits, Currency, Generation, LexiconStore, PublishDecision, Publisher,
 };
 
 #[test]
@@ -42,7 +42,7 @@ fn out_of_order_completion_is_refused_and_the_newer_generation_is_kept() {
         PublishDecision::Published { publication_id: 1 }
     );
     let kept = publisher.current().unwrap();
-    assert_eq!(kept.lexical_revision, late.revision());
+    assert_eq!(kept.lexical_revision(), late.revision());
 
     // The earlier builder still names "nothing published", which is no longer true.
     assert_eq!(
@@ -96,7 +96,7 @@ fn a_stale_candidate_with_a_matching_expectation_is_refused() {
         }
     );
     assert_eq!(
-        publisher.current().unwrap().lexical_revision,
+        publisher.current().unwrap().lexical_revision(),
         late.revision()
     );
 }
@@ -142,107 +142,7 @@ fn a_candidate_with_the_same_bundle_is_redundant_and_publishes_nothing() {
             current_publication_id: 1,
         }
     );
-    assert_eq!(publisher.current().unwrap().publication_id, 1);
-}
-
-#[test]
-fn a_candidate_whose_inventory_was_tampered_with_is_invalid_and_the_current_is_kept() {
-    let store = LexiconStore::new().unwrap();
-    store
-        .upsert(input(
-            "e1",
-            "Ann Smith",
-            &[],
-            Some(EntityKind::Character),
-            None,
-        ))
-        .unwrap();
-    let publisher = Publisher::new();
-    let good = Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
-    assert!(matches!(
-        publisher.publish(good, None),
-        PublishDecision::Published { publication_id: 1 }
-    ));
-    let before = publisher.current().unwrap();
-
-    store
-        .upsert(input(
-            "e2",
-            "Ember Gate",
-            &[],
-            Some(EntityKind::Location),
-            None,
-        ))
-        .unwrap();
-    let mut tampered =
-        Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
-    let mut inventory = (*tampered.inventory).clone();
-    inventory.buckets[0].entries.clear();
-    tampered.inventory = Arc::new(inventory);
-
-    match publisher.publish(tampered, Some(1)) {
-        PublishDecision::Invalid(reason) => assert!(reason.contains("does not verify")),
-        other => panic!("expected Invalid, got {other:?}"),
-    }
-    assert!(Arc::ptr_eq(&before, &publisher.current().unwrap()));
-}
-
-#[test]
-fn a_candidate_whose_automaton_belongs_to_another_inventory_is_invalid() {
-    let store = LexiconStore::new().unwrap();
-    store
-        .upsert(input(
-            "e1",
-            "Ann Smith",
-            &[],
-            Some(EntityKind::Character),
-            None,
-        ))
-        .unwrap();
-    let publisher = Publisher::new();
-    let current = Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
-    assert!(matches!(
-        publisher.publish(current, None),
-        PublishDecision::Published { publication_id: 1 }
-    ));
-
-    store
-        .upsert(input(
-            "e2",
-            "Ember Gate",
-            &[],
-            Some(EntityKind::Location),
-            None,
-        ))
-        .unwrap();
-    let mut candidate =
-        Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
-    // Swap in the automaton of the first, smaller inventory. The digests still verify, because
-    // they cover the inventory and not the automaton, so only the structural check can refuse it.
-    let smaller = Generation::build(
-        &{
-            let fresh = LexiconStore::new().unwrap();
-            fresh
-                .upsert(input(
-                    "e9",
-                    "Ann Smith",
-                    &[],
-                    Some(EntityKind::Character),
-                    None,
-                ))
-                .unwrap();
-            fresh.snapshot().unwrap()
-        },
-        BuildLimits::CONSUMER,
-    )
-    .unwrap();
-    candidate.automaton = Arc::clone(&smaller.automaton);
-
-    match publisher.publish(candidate, Some(1)) {
-        PublishDecision::Invalid(reason) => assert!(reason.contains("automaton")),
-        other => panic!("expected Invalid, got {other:?}"),
-    }
-    assert_eq!(publisher.current().unwrap().publication_id, 1);
+    assert_eq!(publisher.current().unwrap().publication_id(), 1);
 }
 
 #[test]
@@ -326,31 +226,57 @@ fn a_failed_automaton_construction_leaves_the_published_generation_serving() {
         Ok(_) => panic!("a starved kernel must not build"),
     }
     assert!(Arc::ptr_eq(&serving, &publisher.current().unwrap()));
-    assert_eq!(serving.publication_id, 1);
+    assert_eq!(serving.publication_id(), 1);
 }
 
 #[test]
-fn a_serving_generation_reports_how_far_it_lags_the_live_dictionary() {
+fn currency_separates_lexical_lag_from_recognition_staleness() {
     let store = LexiconStore::new().unwrap();
     store
         .upsert(input(
             "e1",
             "Ann Smith",
-            &[],
+            &["ann"],
             Some(EntityKind::Character),
             None,
         ))
         .unwrap();
     let publisher = Publisher::new();
-    assert!(publisher.status(store.revision().unwrap()).is_none());
+    assert!(publisher.status(&store.snapshot().unwrap()).is_none());
 
     let generation = Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
-    publisher.publish(generation, None);
-    let status = publisher.status(store.revision().unwrap()).unwrap();
-    assert!(status.is_current());
-    assert_eq!(status.behind_by(), 0);
+    assert!(matches!(
+        publisher.publish(generation, None),
+        PublishDecision::Published { publication_id: 1 }
+    ));
+    let status = publisher.status(&store.snapshot().unwrap()).unwrap();
+    assert_eq!(status.currency(), Currency::Current);
+    assert_eq!(status.lexical_behind_by(), 0);
 
-    // Two live changes the publisher has not yet seen: the serving generation is stale, and says so.
+    // Casing changes the label only. The revision advances; the recognition does not, so the serving
+    // generation is recognition-current even though it is one revision behind.
+    store
+        .upsert(input(
+            "e1",
+            "ANN SMITH",
+            &["ann"],
+            Some(EntityKind::Character),
+            None,
+        ))
+        .unwrap();
+    let lagging = publisher.status(&store.snapshot().unwrap()).unwrap();
+    assert_eq!(lagging.lexical_behind_by(), 1);
+    assert_eq!(lagging.currency(), Currency::RecognitionCurrent);
+    let candidate = Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
+    assert_eq!(
+        publisher.publish(candidate, Some(1)),
+        PublishDecision::Redundant {
+            current_publication_id: 1
+        }
+    );
+    assert_eq!(publisher.current().unwrap().publication_id(), 1);
+
+    // Two live changes that alter the recognition: the serving generation is stale, and says so.
     store
         .upsert(input(
             "e2",
@@ -363,9 +289,10 @@ fn a_serving_generation_reports_how_far_it_lags_the_live_dictionary() {
     store
         .upsert(input("e3", "Iron Dawn Guard", &[], None, None))
         .unwrap();
-    let stale = publisher.status(store.revision().unwrap()).unwrap();
-    assert!(!stale.is_current());
-    assert_eq!(stale.behind_by(), 2);
+    let stale = publisher.status(&store.snapshot().unwrap()).unwrap();
+    assert_eq!(stale.currency(), Currency::RecognitionStale);
+    assert!(!stale.recognition_current());
+    assert_eq!(stale.lexical_behind_by(), 3);
     assert_eq!(stale.lexical_revision, status.lexical_revision);
     assert_eq!(stale.publication_id, 1);
 }

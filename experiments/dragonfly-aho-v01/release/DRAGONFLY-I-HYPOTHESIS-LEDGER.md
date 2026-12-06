@@ -1,0 +1,27 @@
+# DRAGONFLY-I-HYPOTHESIS-LEDGER
+
+Campaign: dragonfly-aho-v01 · Directive §56 (DF-AH01 to DF-AH10) · Disposition at DA-06, 2026-12-06.
+Vocabulary: `SUPPORTED`, `SUPPORTED_SCOPED`, `NOT_SUPPORTED`, `INCONCLUSIVE`, `NOT_REQUIRED`, `DEFERRED`.
+
+A scientific hypothesis and a production responsibility are separate. Scientific hypotheses need not all be supported
+for production qualification to succeed (directive §56). Each row cites the evidence it rests on. Negative results
+are kept (see `reports/DRAGONFLY-NEGATIVE-DATA-LEDGER-V01.md`, entries N-01 to N-13).
+
+| ID | Hypothesis | Disposition | Evidence and reasoning |
+|---|---|---|---|
+| DF-AH01 | Specialization around the required recognition contract can reduce unnecessary machinery | `SUPPORTED_SCOPED` | The generic sparse reference (R0) retains 15.1 MB at 25,000 patterns, 6.99× Daachorse 0.4.1, and fails T-MEM. The specialized packed layout (R2) retains 4.17 MB, 1.93×. The terminal array was removed because terminality follows from the head length (N-05). Scope: representation. The arbitration semantics are unchanged. Source: `DRAGONFLY-REPRESENTATION-ECONOMICS-V01.md`, `DRAGONFLY-TREATMENT-SELECTION-V01.md`. |
+| DF-AH02 | Contiguous storage can reduce representation and traversal overhead | `SUPPORTED` | The packed CSR layout (R1) is smaller than R0 (4.05 MB against 15.1 MB at 25,000) and faster on every leftmost workload. R2 is the fastest packed treatment on every workload at both measured scales. Source: `DRAGONFLY-TREATMENT-SELECTION-V01.md` §3. |
+| DF-AH03 | A bounded hot-state population can benefit from heterogeneous transitions | `SUPPORTED_SCOPED` | Dense 256-entry rows for depth at most two (109 states at both measured scales) make R2 faster than R1: W0 1.61×, W1 6.2×, W2 1.22×, W3 2.7×, W4 1.42×, W5 1.01×, at 111,616 bytes extra (+2.75%) at 25,000. Depth at most three was analysed and not admitted: 2.77× Daachorse (N-07). Scope: depth at most two. |
+| DF-AH04 | Shared output relationships can reduce retained representation without unacceptable scan cost | `SUPPORTED_SCOPED` | Dictionary links give overlapping output through a bounded chain. Removing the terminal array saves 648,564 bytes at 25,000 (N-05). Retained memory at 200,000 is 1.88×. Overlapping delivery is 1.7× to 2.1× Daachorse `Standard` on W0 and W2, which is recorded and not gated (R-02). Walking the full failure chain instead of dictionary links was rejected on analysis (N-08). |
+| DF-AH05 | Selective prefiltering benefits some input distributions but not necessarily all | `DEFERRED` | No prefilter was built or measured. The scan gap on W2 is per-step cost, not avoidable work (`DRAGONFLY-SCAN-FRONTIER-V01.md` §3). The owner decided that no further prefilter experiments take place in DA-06. |
+| DF-AH06 | Recognition-relevant revision tracking can avoid unnecessary recompilation | `SUPPORTED` | An unchanged snapshot, a metadata-only change, a redundant mutation and a cancelled pair publish with no automaton compiled. Asserted in the harness (82 builds) and in 13 renewal tests. A casing-only change keeps `RecognitionCurrent`. Redundant publication costs 0.0013 ms at 200,000 surfaces against an 866 ms build. Source: `receipts/DRAGONFLY-RECOGNITION-REUSE-RECEIPTS-V01.json`. |
+| DF-AH07 | Net cancellation before publication can eliminate recognition renewal | `SUPPORTED_SCOPED` | A mutation pair that returns an entity to its recognized state publishes as redundant. Where the cancelled change removes and re-admits a surface across a committed change set, the identifier may be reallocated and renewal occurs. The owner decided identifier retention as Option A (D-01). Source: `reports/DRAGONFLY-CANCELLATION-HORIZON-V01.md` §2 and §3. |
+| DF-AH08 | Coherent Chrysalis integration can preserve recognition correctness without per-byte dictionary consultation | `SUPPORTED` | The scan API takes an automaton and an inventory only. Chrysalis is consulted at snapshot and build time, never during a scan. The integrated transcript and the 60-second run cross-check each held generation against its ledger record, recompute its digests, and compare its scans with an independent compile. |
+| DF-AH09 | Base-relative recognition may reduce renewal costs where full recompilation becomes expensive | `NOT_REQUIRED` | Full recompilation met T-LIFE with about two times margin at 200,000 (0.97 s in DA-05; 1.02 s and 1.10 s in DA-06). The delta treatment would require global arbitration (directive §49) that no measurement needs. Reopen conditions are recorded in `reports/DRAGONFLY-DELTA-DISPOSITION-V01.md`. Owner decision D-05. |
+| DF-AH10 | A specialized engine can offer competitive lifecycle economics even where upstream static scanning remains superior | `SUPPORTED_SCOPED` | Construction at 200,000 is faster than Daachorse 0.4.1 (0.66 s against 0.91 s median of five). Retained memory is 1.88× (within the 2.0× bound). Publication from capture to publish is 1.02 s initial and 1.10 s renewal. Static scanning remains superior on W0 (1.64×) and W2 (3.10×) leftmost, and on the W2 overlapping workload (2.12×). Scope: this release, consumer size, this host. |
+
+## Summary
+
+Seven hypotheses are supported in whole or in scope. One is `NOT_REQUIRED` and one is `DEFERRED`. None is
+`NOT_SUPPORTED` at the level of the production responsibilities. The one scan result that the owner did not accept as a
+performance claim is recorded in the residual ledger (R-01), not in this ledger.

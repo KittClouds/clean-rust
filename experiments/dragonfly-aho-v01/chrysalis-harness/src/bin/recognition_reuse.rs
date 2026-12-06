@@ -160,7 +160,7 @@ fn measure(scale: usize) -> Value {
     let current = publisher.current().expect("published generation");
 
     let text = haystack(loaded, 50_000);
-    let (scan_before_ms, matches_before) = scan_median(&current.automaton, &text);
+    let (scan_before_ms, matches_before) = scan_median(&current.automaton(), &text);
 
     // Unchanged: snapshot acquisition and the fingerprint comparison, median of 5.
     let mut unchanged = Vec::new();
@@ -170,8 +170,8 @@ fn measure(scale: usize) -> Value {
         let next = Generation::build_reusing(&snapshot, BuildLimits::CONSUMER, &current)
             .expect("reuse");
         unchanged.push(millis(started));
-        assert!(next.automaton_reused, "an unchanged fingerprint must reuse");
-        assert_eq!(next.bundle_digest, current.bundle_digest);
+        assert!(next.automaton_reused(), "an unchanged fingerprint must reuse");
+        assert_eq!(next.bundle_digest(), current.bundle_digest());
     }
     let snapshot = store.snapshot().expect("snapshot");
     let before = live();
@@ -192,12 +192,12 @@ fn measure(scale: usize) -> Value {
     let metadata = Generation::build_reusing(&snapshot, BuildLimits::CONSUMER, &current)
         .expect("metadata build");
     let metadata_build_ms = millis(started);
-    assert!(metadata.automaton_reused, "a casing change must reuse");
-    assert_eq!(metadata.bundle_digest, current.bundle_digest);
+    assert!(metadata.automaton_reused(), "a casing change must reuse");
+    assert_eq!(metadata.bundle_digest(), current.bundle_digest());
     // Correctness of reuse: the reused automaton recognizes exactly what a fresh compile does.
     let fresh = Generation::build(&snapshot, BuildLimits::CONSUMER).expect("fresh build");
-    assert_eq!(fresh.bundle_digest, metadata.bundle_digest);
-    let reuse_equals_fresh = collect(&metadata.automaton, &text) == collect(&fresh.automaton, &text);
+    assert_eq!(fresh.bundle_digest(), metadata.bundle_digest());
+    let reuse_equals_fresh = collect(&metadata.automaton(), &text) == collect(&fresh.automaton(), &text);
     assert!(reuse_equals_fresh, "reused automaton disagrees with a fresh compile");
     drop(fresh);
     drop(snapshot);
@@ -223,7 +223,7 @@ fn measure(scale: usize) -> Value {
     let cancelled = Generation::build_reusing(&snapshot, BuildLimits::CONSUMER, &current)
         .expect("cancellation build");
     let cancellation_build_ms = millis(started);
-    assert!(cancelled.automaton_reused, "a cancelled change must reuse");
+    assert!(cancelled.automaton_reused(), "a cancelled change must reuse");
     drop(snapshot);
     let started = Instant::now();
     let decision = publisher.publish(cancelled, Some(1));
@@ -254,9 +254,9 @@ fn measure(scale: usize) -> Value {
         .expect("renewal build");
     let renewal_build_ms = millis(started);
     let renewal_retained_bytes = live().saturating_sub(before);
-    assert!(!renewed.automaton_reused, "a changed pattern must rebuild");
+    assert!(!renewed.automaton_reused(), "a changed pattern must rebuild");
     drop(snapshot);
-    let (scan_after_ms, matches_after) = scan_median(&renewed.automaton, &text);
+    let (scan_after_ms, matches_after) = scan_median(&renewed.automaton(), &text);
     let started = Instant::now();
     let decision = publisher.publish(renewed, Some(1));
     let renewal_publish_ms = millis(started);

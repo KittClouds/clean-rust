@@ -79,12 +79,16 @@ Mutations do copy: see the report, R-DA04-01.
 
 The scope rule (H-5: an out-of-scope match consumes its span) and source ranks (Canonical < Alias < AutoAlias, minimum over occurrences) are unchanged.
 
-## 9. Owner decisions and open items
+## 9. Owner decisions (accepted in DA-06)
 
-1. Authority split (section 3): keep the reference set beside the map, or move it into the Chrysalis value. Recommendation: keep as built, document as a judgment, revisit only if the store is reused outside this crate.
-2. Surface-id stability across reconstruction: ids are carried by the catalog, so reconstruction keeps them. Confirm this is the intended identity for consumers.
-3. Digest share at 200,000 (report, R-DA04-03) is borderline against the T-REUSE bound. Decide whether the bound is to be read on the bundle digest alone.
-4. Mutation and bulk-load cost (report, R-DA04-01 and R-DA04-02). These do not violate a listed gate. They bear on the DA-05 delta decision.
+The owner accepted the following in the DA-06 acceptance record (`DRAGONFLY-OWNER-ACCEPTANCE-DA06-V01`, starting checkpoint `49fa32e0`). These are recorded here as decisions, not as open questions.
+
+- D-04, authority split (section 3): accepted. Chrysalis is authoritative for normalized surface membership and allocated surface identifiers. The catalog is authoritative for reference sets, entries, scopes and related metadata. Coherent mutation, snapshot construction and failure handling are preserved across both. The Chrysalis value representation is not modified.
+- D-01, identifier retention: Option A is accepted. A surface identifier is stable while its surface is referenced. Removal and re-admission within one change set preserves it. Removal and re-admission across committed change sets may allocate a new identifier and require recognition renewal. Retired identifiers are not recycled within a store lifetime. Retired-identifier retention is not introduced. These identifiers are not yet durable cross-store entity identities.
+- D-02, catalog copy-on-write: accepted for the initial release. The measured mutation cost is recorded: about 518 ms for a recognition-relevant upsert and about 640 ms for a metadata-only upsert at 200,000 surfaces. Batch mutation is recommended for large populations. A catalog redesign is a future computational-economy investigation, not a release item.
+- Identifier stability across reconstruction (former item 2): not decided separately. It follows from D-01, because reconstruction keeps the surface identifiers that the catalog carries.
+- T-REUSE digest-share reading (former item 3): not decided by the owner. The reported share is recorded in the DA-06 reuse accounting and remains an open residual (R-DA04-03).
+- Mutation and bulk-load cost (former item 4): recorded under D-02 for mutation cost. Bulk-load superlinearity (R-DA04-02) stays an open residual, not gated by the release.
 
 ## 10. Not in scope of this contract
 

@@ -64,28 +64,87 @@ impl From<StoreError> for BuildFailure {
 }
 
 /// A compiled recognition bundle derived from one snapshot.
+///
+/// The fields are private. A generation exists only as the product of the build entry points or of
+/// publication, so every claim it makes (its revision, fingerprint and digests) is the crate's own.
+/// External code reads them through the accessors below, and cannot construct or alter one to pass
+/// publication.
 pub struct Generation {
-    /// Zero until the generation is published; then the publication identifier.
-    pub publication_id: u64,
-    /// Logical snapshot identity.
-    pub lexical_revision: u64,
-    pub map_generation: u64,
-    /// Normalization and admission profile the inventory was admitted under.
-    pub profile: &'static str,
-    /// Kernel limits the automaton was built under.
-    pub kernel_limits: Limits,
-    pub surface_count: usize,
-    pub inventory_digest: [u8; 32],
-    pub bundle_digest: [u8; 32],
-    /// The recognition fingerprint of the snapshot this generation was built from.
-    pub recognition_fingerprint: u128,
-    /// True when this generation reuses the automaton of its predecessor.
-    pub automaton_reused: bool,
-    pub automaton: Arc<Automaton>,
-    pub inventory: Arc<Inventory>,
+    publication_id: u64,
+    lexical_revision: u64,
+    map_generation: u64,
+    profile: &'static str,
+    kernel_limits: Limits,
+    surface_count: usize,
+    inventory_digest: [u8; 32],
+    bundle_digest: [u8; 32],
+    recognition_fingerprint: u128,
+    automaton_reused: bool,
+    automaton: Arc<Automaton>,
+    inventory: Arc<Inventory>,
 }
 
 impl Generation {
+    /// Zero until the generation is published; then the publication identifier.
+    pub fn publication_id(&self) -> u64 {
+        self.publication_id
+    }
+
+    /// The lexical revision of the snapshot this generation was built from.
+    pub fn lexical_revision(&self) -> u64 {
+        self.lexical_revision
+    }
+
+    /// The Chrysalis map generation of that snapshot.
+    pub fn map_generation(&self) -> u64 {
+        self.map_generation
+    }
+
+    /// The normalization and admission profile the inventory was admitted under.
+    pub fn profile(&self) -> &'static str {
+        self.profile
+    }
+
+    /// The kernel limits the automaton was built under.
+    pub fn kernel_limits(&self) -> Limits {
+        self.kernel_limits
+    }
+
+    /// Number of surfaces; equal to the inventory length.
+    pub fn surface_count(&self) -> usize {
+        self.surface_count
+    }
+
+    /// The inventory digest (automaton identity).
+    pub fn inventory_digest(&self) -> [u8; 32] {
+        self.inventory_digest
+    }
+
+    /// The bundle digest (everything a scan reads).
+    pub fn bundle_digest(&self) -> [u8; 32] {
+        self.bundle_digest
+    }
+
+    /// The recognition fingerprint of the snapshot this generation was built from.
+    pub fn recognition_fingerprint(&self) -> u128 {
+        self.recognition_fingerprint
+    }
+
+    /// True when this generation reuses the automaton of its predecessor.
+    pub fn automaton_reused(&self) -> bool {
+        self.automaton_reused
+    }
+
+    /// The kernel automaton.
+    pub fn automaton(&self) -> &Arc<Automaton> {
+        &self.automaton
+    }
+
+    /// The Alex inventory the automaton was compiled from.
+    pub fn inventory(&self) -> &Arc<Inventory> {
+        &self.inventory
+    }
+
     /// Builds a generation from a snapshot.
     pub fn build(snapshot: &Snapshot, limits: BuildLimits) -> Result<Generation, BuildFailure> {
         assemble(snapshot, limits, None)
@@ -170,21 +229,36 @@ fn assemble(
     })
 }
 
-/// Digest input collected in memory and hashed once. It is the same byte stream the incremental
-/// hasher would consume, so digests are unchanged, but it avoids a hashing call per field.
-struct Stream(Vec<u8>);
+/// Digest input staged in a fixed block and hashed incrementally, one block at a time. The byte stream
+/// is exactly the one the one-shot hasher would consume, so digests are unchanged. Staging keeps the
+/// hashing calls to one per block instead of one per field, and the digest never holds the whole
+/// stream in memory.
+struct Stream {
+    hasher: blake3::Hasher,
+    block: Vec<u8>,
+}
+
+const STREAM_BLOCK: usize = 1 << 16;
 
 impl Stream {
     fn new() -> Self {
-        Stream(Vec::with_capacity(1 << 16))
+        Stream {
+            hasher: blake3::Hasher::new(),
+            block: Vec::with_capacity(STREAM_BLOCK + 64),
+        }
     }
 
     fn update(&mut self, bytes: &[u8]) {
-        self.0.extend_from_slice(bytes);
+        self.block.extend_from_slice(bytes);
+        if self.block.len() >= STREAM_BLOCK {
+            self.hasher.update(&self.block);
+            self.block.clear();
+        }
     }
 
-    fn finish(self) -> [u8; 32] {
-        *blake3::hash(&self.0).as_bytes()
+    fn finish(mut self) -> [u8; 32] {
+        self.hasher.update(&self.block);
+        *self.hasher.finalize().as_bytes()
     }
 }
 
@@ -293,24 +367,55 @@ pub enum PublishDecision {
     Invalid(String),
 }
 
-/// Which generation is serving, and how far it lags the live dictionary. A stale generation is
-/// reported as stale, never as current.
+/// The relationship of the serving generation to the live store, as one question with one answer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Currency {
+    /// The serving generation was built at the live lexical revision.
+    Current,
+    /// The live dictionary has moved on, but the recognition inventory has not. The serving
+    /// automaton answers every query exactly as one built now would (up to fingerprint collision).
+    RecognitionCurrent,
+    /// The recognition inventory differs from the live dictionary. The serving generation answers
+    /// with the old recognition and must not be presented as current.
+    RecognitionStale,
+}
+
+/// The serving generation's identity, measured against one coherent live snapshot. It separates two
+/// facts that a revision number alone conflates: how far the lexical revision has moved, and whether
+/// the recognition the serving automaton represents still equals the live recognition.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct GenerationStatus {
     pub publication_id: u64,
+    /// Lexical revision the serving generation was built from.
     pub lexical_revision: u64,
+    /// Lexical revision of the live snapshot the status was taken against.
     pub live_revision: u64,
+    /// Recognition fingerprint of the serving generation.
+    pub serving_fingerprint: u128,
+    /// Recognition fingerprint of the live snapshot.
+    pub live_fingerprint: u128,
 }
 
 impl GenerationStatus {
-    /// Lexical revisions the serving generation lags behind the live dictionary.
-    pub fn behind_by(&self) -> u64 {
+    /// Lexical revisions the serving generation lags behind the live dictionary. Zero does not imply
+    /// recognition currency, and a non-zero lag does not imply recognition staleness; use
+    /// [`GenerationStatus::currency`] for the recognition answer.
+    pub fn lexical_behind_by(&self) -> u64 {
         self.live_revision.saturating_sub(self.lexical_revision)
     }
 
-    /// True only when the serving generation reflects the live dictionary exactly.
-    pub fn is_current(&self) -> bool {
-        self.behind_by() == 0
+    /// True when the serving recognition equals the live recognition (up to fingerprint collision).
+    pub fn recognition_current(&self) -> bool {
+        self.serving_fingerprint == self.live_fingerprint
+    }
+
+    /// The combined answer.
+    pub fn currency(&self) -> Currency {
+        match (self.recognition_current(), self.lexical_behind_by() == 0) {
+            (false, _) => Currency::RecognitionStale,
+            (true, true) => Currency::Current,
+            (true, false) => Currency::RecognitionCurrent,
+        }
     }
 }
 
@@ -343,12 +448,15 @@ impl Publisher {
             .clone()
     }
 
-    /// The serving generation's identity and freshness against the live store revision.
-    pub fn status(&self, live_revision: u64) -> Option<GenerationStatus> {
+    /// The serving generation's identity measured against one coherent live snapshot. The revision and
+    /// the fingerprint come from the same snapshot, so the answer cannot mix two store states.
+    pub fn status(&self, live: &Snapshot) -> Option<GenerationStatus> {
         self.current().map(|generation| GenerationStatus {
             publication_id: generation.publication_id,
             lexical_revision: generation.lexical_revision,
-            live_revision,
+            live_revision: live.revision(),
+            serving_fingerprint: generation.recognition_fingerprint,
+            live_fingerprint: live.recognition_fingerprint(),
         })
     }
 
@@ -438,4 +546,152 @@ fn validate(candidate: &Generation, serving: Option<&Generation>) -> Result<(), 
         .automaton
         .verify_structure(&patterns)
         .map_err(|reason| format!("automaton does not match its inventory: {reason}"))
+}
+
+/// Refusal of candidates that do not verify. These tests alter private fields, which only this module
+/// can do: an external candidate cannot be made to carry a false claim.
+#[cfg(test)]
+mod stream_tests {
+    use super::*;
+
+    /// Staging the digest input in blocks must hash the same bytes as one shot. The input here spans
+    /// several blocks and ends with a partial block, with fields of every size.
+    #[test]
+    fn staged_stream_equals_the_one_shot_hash() {
+        let mut bytes = Vec::new();
+        let mut stream = Stream::new();
+        let mut seed = 0x9E37_79B9_7F4A_7C15u64;
+        for step in 0..20_000usize {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            let len = (seed % 97) as usize + (step % 3);
+            let field: Vec<u8> = (0..len)
+                .map(|i| (seed.wrapping_add(i as u64) >> 3) as u8)
+                .collect();
+            stream.update(&field);
+            bytes.extend_from_slice(&field);
+        }
+        assert!(
+            bytes.len() > 3 * STREAM_BLOCK,
+            "the input must span several blocks"
+        );
+        assert_eq!(stream.finish(), *blake3::hash(&bytes).as_bytes());
+    }
+
+    #[test]
+    fn an_empty_stream_equals_the_empty_one_shot_hash() {
+        assert_eq!(Stream::new().finish(), *blake3::hash(&[]).as_bytes());
+    }
+}
+
+#[cfg(test)]
+mod tamper_tests {
+    use super::*;
+    use crate::store::LexiconStore;
+    use dragonfly_alex::{EntityKind, LexiconInput, ScopeKey};
+
+    fn input(entity: &str, label: &str) -> LexiconInput {
+        LexiconInput {
+            entity_id: entity.to_owned(),
+            label: label.to_owned(),
+            aliases: Vec::new(),
+            kind: Some(EntityKind::Character),
+            scope: ScopeKey::default(),
+        }
+    }
+
+    #[test]
+    fn a_candidate_whose_inventory_was_tampered_with_is_invalid_and_the_current_is_kept() {
+        let store = LexiconStore::new().unwrap();
+        store.upsert(input("e1", "Ann Smith")).unwrap();
+        let publisher = Publisher::new();
+        let good = Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
+        assert!(matches!(
+            publisher.publish(good, None),
+            PublishDecision::Published { publication_id: 1 }
+        ));
+        let before = publisher.current().unwrap();
+
+        store.upsert(input("e2", "Ember Gate")).unwrap();
+        let mut tampered =
+            Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
+        let mut inventory = (*tampered.inventory).clone();
+        inventory.buckets[0].entries.clear();
+        tampered.inventory = Arc::new(inventory);
+
+        match publisher.publish(tampered, Some(1)) {
+            PublishDecision::Invalid(reason) => assert!(reason.contains("does not verify")),
+            other => panic!("expected Invalid, got {other:?}"),
+        }
+        assert!(Arc::ptr_eq(&before, &publisher.current().unwrap()));
+    }
+
+    #[test]
+    fn a_shared_candidate_with_an_altered_digest_is_still_refused() {
+        let store = LexiconStore::new().unwrap();
+        store.upsert(input("e1", "Ann Smith")).unwrap();
+        let publisher = Publisher::new();
+        let first = Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
+        assert!(matches!(
+            publisher.publish(first, None),
+            PublishDecision::Published { publication_id: 1 }
+        ));
+        let serving = publisher.current().unwrap();
+        // A metadata-only change: the candidate shares the serving automaton and inventory, so the
+        // shared-object path applies, and only the altered digest can refuse it.
+        store.upsert(input("e1", "ANN SMITH")).unwrap();
+        let mut tampered =
+            Generation::build_reusing(&store.snapshot().unwrap(), BuildLimits::CONSUMER, &serving)
+                .unwrap();
+        assert!(Arc::ptr_eq(&tampered.inventory, &serving.inventory));
+        tampered.bundle_digest[0] ^= 1;
+        match publisher.publish(tampered, Some(1)) {
+            PublishDecision::Invalid(reason) => assert!(reason.contains("bundle digest")),
+            other => panic!("an altered digest must be refused, got {other:?}"),
+        }
+        assert_eq!(publisher.current().unwrap().publication_id, 1);
+    }
+
+    #[test]
+    fn a_predecessor_with_another_profile_refuses_reuse() {
+        let store = LexiconStore::new().unwrap();
+        store.upsert(input("e1", "Ann Smith")).unwrap();
+        let snapshot = store.snapshot().unwrap();
+        let current = Generation::build(&snapshot, BuildLimits::CONSUMER).unwrap();
+        let mut foreign = Generation::build(&snapshot, BuildLimits::CONSUMER).unwrap();
+        foreign.profile = "alex-surface-v0";
+        let by_profile =
+            Generation::build_reusing(&snapshot, BuildLimits::CONSUMER, &foreign).unwrap();
+        assert!(!by_profile.automaton_reused);
+        assert_eq!(by_profile.inventory_digest, current.inventory_digest);
+    }
+
+    #[test]
+    fn a_candidate_whose_automaton_belongs_to_another_inventory_is_invalid() {
+        let store = LexiconStore::new().unwrap();
+        store.upsert(input("e1", "Ann Smith")).unwrap();
+        let publisher = Publisher::new();
+        let current = Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
+        assert!(matches!(
+            publisher.publish(current, None),
+            PublishDecision::Published { publication_id: 1 }
+        ));
+
+        store.upsert(input("e2", "Ember Gate")).unwrap();
+        let mut candidate =
+            Generation::build(&store.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
+        // Swap in the automaton of a smaller inventory. The digests still verify, because they cover
+        // the inventory and not the automaton, so only the structural check can refuse it.
+        let fresh = LexiconStore::new().unwrap();
+        fresh.upsert(input("e9", "Ann Smith")).unwrap();
+        let smaller = Generation::build(&fresh.snapshot().unwrap(), BuildLimits::CONSUMER).unwrap();
+        candidate.automaton = Arc::clone(&smaller.automaton);
+
+        match publisher.publish(candidate, Some(1)) {
+            PublishDecision::Invalid(reason) => assert!(reason.contains("automaton")),
+            other => panic!("expected Invalid, got {other:?}"),
+        }
+        assert_eq!(publisher.current().unwrap().publication_id, 1);
+    }
 }

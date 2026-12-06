@@ -9,6 +9,27 @@
 //!
 //! The kernel has no external dependencies and forbids `unsafe` code.
 //!
+//! # Example
+//!
+//! ```
+//! use dragonfly_aho::{Automaton, Limits, Pattern};
+//!
+//! let patterns = [
+//!     Pattern { bytes: b"ann", id: 1 },
+//!     Pattern { bytes: b"ann smith", id: 2 },
+//! ];
+//! let automaton = Automaton::build(&patterns, Limits::ENVELOPE).expect("within the envelope");
+//!
+//! // Every occurrence, in contract order.
+//! let every = automaton.collect_overlapping(b"ann smith").expect("scan");
+//! assert_eq!(every.len(), 2);
+//!
+//! // Leftmost-longest, non-overlapping: one match over the whole phrase.
+//! let leftmost = automaton.collect_leftmost(b"ann smith").expect("scan");
+//! assert_eq!(leftmost.len(), 1);
+//! assert_eq!((leftmost[0].start, leftmost[0].end, leftmost[0].id), (0, 9, 2));
+//! ```
+//!
 //! Representation (treatment R2, selected in DA-03; see
 //! `experiments/dragonfly-aho-v01/reports/DRAGONFLY-TREATMENT-SELECTION-V01.md`):
 //! - states are numbered breadth-first, so a failure target always has a smaller identifier and

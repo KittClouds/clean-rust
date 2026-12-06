@@ -136,7 +136,7 @@ fn measure(scale: usize) -> Value {
         let again = Generation::build_reusing(&snapshot, BuildLimits::CONSUMER, &generation)
             .expect("reuse");
         reused.push(millis(started));
-        assert!(again.automaton_reused, "an unchanged inventory must reuse");
+        assert!(again.automaton_reused(), "an unchanged inventory must reuse");
         drop(again);
     }
     // Dropped before the mutation, so the mutation does not copy the catalog for this snapshot.
@@ -158,33 +158,33 @@ fn measure(scale: usize) -> Value {
     let renewed = Generation::build_reusing(&renewed_snapshot, BuildLimits::CONSUMER, &generation)
         .expect("renewal build");
     let renewal_build_ms = millis(started);
-    assert!(!renewed.automaton_reused, "a changed inventory must rebuild");
-    let surfaces = renewed.surface_count;
+    assert!(!renewed.automaton_reused(), "a changed inventory must rebuild");
+    let surfaces = renewed.surface_count();
 
     // Publication validation is the sum of these three parts: both digests and the structural check.
     let mut inventory_digest_ms = Vec::new();
     let mut bundle_digest_ms = Vec::new();
     for _ in 0..3 {
         let started = Instant::now();
-        let digest = inventory_digest(&renewed.inventory);
+        let digest = inventory_digest(&renewed.inventory());
         inventory_digest_ms.push(millis(started));
-        assert_eq!(digest, renewed.inventory_digest);
+        assert_eq!(digest, renewed.inventory_digest());
 
         let started = Instant::now();
         let bundle = bundle_digest(
-            &renewed.inventory,
+            &renewed.inventory(),
             &digest,
-            renewed.profile,
-            renewed.kernel_limits,
+            renewed.profile(),
+            renewed.kernel_limits(),
         );
         bundle_digest_ms.push(millis(started));
-        assert_eq!(bundle, renewed.bundle_digest);
+        assert_eq!(bundle, renewed.bundle_digest());
     }
     let mut verify_structure_ms = Vec::new();
     let exhaustive_ms;
     {
         let patterns: Vec<Pattern<'_>> = renewed
-            .inventory
+            .inventory()
             .surfaces
             .iter()
             .enumerate()
@@ -196,14 +196,14 @@ fn measure(scale: usize) -> Value {
         for _ in 0..3 {
             let started = Instant::now();
             renewed
-                .automaton
+                .automaton()
                 .verify_structure(&patterns)
                 .expect("structure verifies");
             verify_structure_ms.push(millis(started));
         }
         let started = Instant::now();
         renewed
-            .automaton
+            .automaton()
             .verify_structure_exhaustive(&patterns)
             .expect("exhaustive structure verifies");
         exhaustive_ms = millis(started);

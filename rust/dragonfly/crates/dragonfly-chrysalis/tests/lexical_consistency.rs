@@ -168,10 +168,11 @@ fn replace_with_a_scope_change_keeps_ids_and_lets_the_automaton_be_reused() {
     let after = store.snapshot().unwrap();
     assert_matches_reference(&after);
     let second = Generation::build_reusing(&after, BuildLimits::CONSUMER, &first).unwrap();
-    assert!(second.automaton_reused);
-    assert_eq!(second.inventory_digest, first.inventory_digest);
+    assert!(second.automaton_reused());
+    assert_eq!(second.inventory_digest(), first.inventory_digest());
     assert_ne!(
-        second.bundle_digest, first.bundle_digest,
+        second.bundle_digest(),
+        first.bundle_digest(),
         "scope is part of the bundle"
     );
 }
@@ -205,8 +206,8 @@ fn label_casing_change_applies_but_leaves_the_bundle_unchanged() {
     let second =
         Generation::build_reusing(&store.snapshot().unwrap(), BuildLimits::CONSUMER, &first)
             .unwrap();
-    assert!(second.automaton_reused);
-    assert_eq!(second.bundle_digest, first.bundle_digest);
+    assert!(second.automaton_reused());
+    assert_eq!(second.bundle_digest(), first.bundle_digest());
 }
 
 #[test]
@@ -385,8 +386,8 @@ fn a_snapshot_compiled_during_evolution_is_the_one_it_was_taken_from() {
     let late = store.snapshot().unwrap();
 
     let generation = Generation::build(&early, BuildLimits::CONSUMER).unwrap();
-    assert_eq!(generation.lexical_revision, early.revision());
-    assert_eq!(generation.surface_count, 2);
+    assert_eq!(generation.lexical_revision(), early.revision());
+    assert_eq!(generation.surface_count(), 2);
     assert_matches_reference(&early);
     assert_matches_reference(&late);
     assert!(early.revision() < late.revision());

@@ -68,3 +68,25 @@ Seconds to minutes for development checks; minutes for targeted verification; up
 ## 6. Change control for this envelope
 
 Changes after the date above are dated revisions in this file. Each revision lists the reason and the target affected.
+
+### Revision 2026-12-06 · DA-06 terminal measurements
+
+**Reason.** DA-06 measured every frozen target in section 3 on the host in the header, against the final kernel, adapter and store code. The measurements are in `../benchmarks/DA06-*` and `../receipts/DA06-*`. The summary is in `../release/DRAGONFLY-I-PERFORMANCE-ATLAS.md`. No threshold was changed and no target was lowered (directive §68).
+
+| Target | Result | Disposition |
+|---|---|---|
+| T-COR | Oracle and Daachorse 0.4.1 parity from DA-01 to DA-03 (0 mismatches). The DA-06 suite passes in debug and release (86 tests, 0 failed, 1 ignored and run separately). | PASS |
+| T-ORD | Stream order, stable identifiers and spans verified in DA-02 and DA-04. The DA-06 suite passes. | PASS |
+| T-BUILD | 0.663 s median of five at 200,000 surfaces. | PASS |
+| T-MEM | Retained bytes 31,593,254 against Daachorse 0.4.1 16,784,904: 1.882×. | PASS |
+| T-SCAN | W0 leftmost 1.645× (pass). W2 leftmost 3.105× misses the 2.0× bound. | PARTIAL. The W2 miss is accepted by the owner as a scoped limitation (R-01). It is not relabelled PASS. |
+| T-ALLOC | 0 allocations per steady-state W0 leftmost scan. | PASS |
+| T-REF | Typed refusal tests for the kernel (build, input and depth limits), the Alex admission and plan refusals, and the Chrysalis store and build limits (eight tests). The `KeyLimit` refusal at 200,000 keys was observed after renewals. | PASS |
+| T-CONC | 60.03 s with 8 readers, 1 writer and 1 publisher. 0 panics. 5,631,958 reader scans, each cross-checked. | PASS |
+| T-REUSE | 0 recompilations for no-change and redundant batches (asserted in the harness). Digest share 4.59% (ratio of medians over four runs; 4.44 to 4.92%). Per-round maximum 5.53%. | PASS_SCOPED. The reading of the 5% bound is open (R-DA04-03). |
+| T-LIFE | 1.020 s initial and 1.104 s renewal, medians of five. | PASS |
+| T-CONSUMER | The standalone and integrated consumer transcripts equal their expected transcripts. | PASS |
+
+**Sustained operation** is not a frozen target in section 3. It is reported in the qualification report: 1,132 s with 8 readers, 0 panics, 0 stalled windows, growth ratios 0.994 to 1.001, final currency `Current` and equal to the from-scratch derivation.
+
+**Open items recorded against this envelope:** R-DA04-03 (the digest reading under T-REUSE); R-DA06-MEM-01 (the construction-memory measure, since the process working set after renewals is 1.66 GiB against the 1.5 GiB reading in section 2); R-01 (the W2 scan).

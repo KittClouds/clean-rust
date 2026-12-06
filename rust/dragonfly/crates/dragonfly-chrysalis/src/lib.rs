@@ -19,9 +19,11 @@ pub mod generation;
 pub mod store;
 
 pub use generation::{
-    BuildFailure, BuildLimits, Generation, GenerationStatus, PublishDecision, Publisher,
+    BuildFailure, BuildLimits, Currency, Generation, GenerationStatus, PublishDecision, Publisher,
 };
-pub use store::{EntryKey, LexiconStore, MutationReport, Outcome, Snapshot, StoreError};
+pub use store::{
+    EntryKey, LexiconStore, MutationReport, Outcome, Snapshot, StoreError, StoreLimits,
+};
 
 /// Consumer obligation: at most 200,000 base and logical keys (directive section 8).
 pub const MAX_LIVE_KEYS: usize = 200_000;

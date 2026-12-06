@@ -36,6 +36,24 @@ mod tests;
 
 use crate::{MAX_BULK_KEYS, MAX_LIVE_KEYS};
 
+/// Resource limits of one store. Production uses [`StoreLimits::CONSUMER`]. Tests may use smaller limits
+/// to exercise the refusals without building physically large populations (directive section 60).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct StoreLimits {
+    /// Most surfaces the store may hold after any change set.
+    pub max_live_keys: usize,
+    /// Most inserted surfaces one bulk batch may carry.
+    pub max_bulk_keys: usize,
+}
+
+impl StoreLimits {
+    /// The consumer obligation: 200,000 live keys and 4,096 keys per bulk batch.
+    pub const CONSUMER: StoreLimits = StoreLimits {
+        max_live_keys: MAX_LIVE_KEYS,
+        max_bulk_keys: MAX_BULK_KEYS,
+    };
+}
+
 /// Identity of an entry: the entity and its scope.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct EntryKey {
@@ -371,6 +389,7 @@ struct Writer {
     revision: u64,
     poisoned: bool,
     deferred_rebuild: Option<String>,
+    limits: StoreLimits,
 }
 
 /// Outcome of one mutation call.
@@ -638,6 +657,15 @@ impl LexiconStore {
     /// Creates a store whose map uses the given Chrysalis configuration. Production uses `None`
     /// (the qualified defaults); tests pass thresholds to force rebuilds deterministically.
     pub fn with_map_options(options: Option<FstConfigOptions>) -> Result<Self, StoreError> {
+        Self::with_limits(options, StoreLimits::CONSUMER)
+    }
+
+    /// Creates a store with explicit resource limits. Production uses [`StoreLimits::CONSUMER`]; a
+    /// smaller limit lets a test reach a refusal without a physically large population.
+    pub fn with_limits(
+        options: Option<FstConfigOptions>,
+        limits: StoreLimits,
+    ) -> Result<Self, StoreError> {
         let map = IncrementalFstMap::new(options).map_err(map_err)?;
         Ok(Self {
             writer: Mutex::new(Writer {
@@ -646,8 +674,14 @@ impl LexiconStore {
                 revision: 0,
                 poisoned: false,
                 deferred_rebuild: None,
+                limits,
             }),
         })
+    }
+
+    /// The resource limits this store enforces.
+    pub fn limits(&self) -> Result<StoreLimits, StoreError> {
+        Ok(self.lock()?.limits)
     }
 
     fn lock(&self) -> Result<MutexGuard<'_, Writer>, StoreError> {
@@ -757,16 +791,18 @@ impl LexiconStore {
             .filter(|op| matches!(op, MapOp::Insert { .. }))
             .count();
         let removed = ops.len() - inserted;
-        if bulk && inserted > MAX_BULK_KEYS {
+        // Both refusals come before any write, so a refused change leaves the store as it was.
+        let limits = writer.limits;
+        if bulk && inserted > limits.max_bulk_keys {
             return Err(StoreError::BatchTooLarge {
                 keys: inserted,
-                max: MAX_BULK_KEYS,
+                max: limits.max_bulk_keys,
             });
         }
-        if working.surfaces.len() > MAX_LIVE_KEYS {
+        if working.surfaces.len() > limits.max_live_keys {
             return Err(StoreError::KeyLimit {
                 keys: working.surfaces.len(),
-                max: MAX_LIVE_KEYS,
+                max: limits.max_live_keys,
             });
         }
 
