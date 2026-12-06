@@ -9,11 +9,13 @@ Protected predecessor: Incremental FST V01
 |---|---|
 | V01 commit | `aeb19021` (pushed to `origin/incremental-fst-2026-12-05`) |
 | V01 tree `rust/incremental-fst` | `249bce45e808be2433b1d6df861324ed5e8590c4` |
-| Pristine export used for baseline | `git archive aeb19021 rust/incremental-fst` (outside the repo) |
+| Pristine export used for baseline | `git archive aeb19021 rust/incremental-fst` (outside the repo). The benchmark copy is not byte-identical to this export; see Correction N5 below the table. |
 | Resolved `fst` | 0.4.7 (from `Cargo.lock`) |
 | Toolchain | rustc / cargo 1.96.0 (`x86_64-pc-windows-msvc`) |
 | OS | Windows 11 Pro 10.0.26300 |
 | Verification receipt (V01 file hashes) | `experiments/incremental-fst-standalone-20261205/receipts/verification-receipt.json` |
+
+> **Correction N5 (2026-12-05).** The V01 scratch copy used to build the V01 benchmark is not identical to `aeb19021`. It differs in two files, `src/set/arena.rs` and `src/map/arena.rs`. Each has an appended `#[cfg(test)]` module that prints layout sizes. Release examples do not compile these modules, so the benchmark numbers are not affected. An earlier note that the copy matched `aeb19021` ignoring CRLF was wrong. This note qualifies the baseline row above.
 
 Source files: 18 files, 1,377 lines in `src/`, 722 lines in `tests/e2e.rs`, 138 lines in `examples/demo.rs`.
 
@@ -50,7 +52,7 @@ Each finding names its source location and the evidence that reproduces it.
 | F7 | Safe public constructor wraps `unsafe { Mmap::map }` over a file the crate does not control | `core.rs` `persisted_from_mmap`; `set/mod.rs`, `map/mod.rs` `from_persisted_mmap` | Code inspection | §11 CH-03 |
 | F8 | Failed rebuild skews metrics: `begin_rebuild` adds sums before the rebuild; `num_rebuilds` is incremented only on success | `core.rs` `rebuild_if_due`; `metrics.rs` | Code inspection | §12.2, §32.3 |
 | F9 | Mutation applied before the fallible rebuild; an error leaves the mutation in place and the caller cannot tell | `set/mod.rs` insert/remove; `map/mod.rs` insert/remove | Code inspection | §12.2 CH-04 |
-| F10 | Stream holds a read lock for its lifetime; a write on the same thread while a stream lives deadlocks; the docs say only "writers wait" | `set/stream.rs`, `map/stream.rs`; `set/mod.rs` `stream` | Code inspection; deadlock test not yet written | §25 CH-13 |
+| F10 | Stream holds a read lock for its lifetime; a write on the same thread while a stream lives deadlocks; the docs say only "writers wait" | `set/stream.rs`, `map/stream.rs`; `set/mod.rs` `stream` | Code inspection; deadlock test not yet written. Correction N7 (2026-12-05): `live_stream_does_not_block_writers` now exists as a single-thread witness with a timeout. F10 is resolved for that case only; no concurrent-writer evidence exists (RL-06) | §25 CH-13 |
 | F11 | `len` and `is_empty` walk the whole merged stream with an allocation per key | `set/mod.rs` `len`; `map/mod.rs` `len` | Code inspection | §14, §21 |
 | F12 | Automaton search scans the whole buffer and materialises results; no prefix narrowing | `set/mod.rs` `search`; `map/mod.rs` `search` | Code inspection | §20 CH-10 |
 | F13 | `insert(Vec<u8>)` forces an owned key allocation even for a no-op | `set/mod.rs`, `map/mod.rs` | Code inspection | §16 CH-06 |

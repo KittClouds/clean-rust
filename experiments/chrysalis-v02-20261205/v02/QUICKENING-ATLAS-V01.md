@@ -32,7 +32,7 @@ Machine noise is visible: ranges overlap in some scenarios. Medians are the figu
 | redundant: 200k ops, half re-insert present, half remove absent | 313.60 (233.6–468.0) | 59.28 (54.2–80.3) | 5.3× |
 | churn: 200k insert-then-remove of fresh keys | 127.75 (120.5–245.0) | 69.55 (58.2–78.6) | 1.8× |
 | lookup: 2M `contains` on a 200k base | 862.02 (645.6–1038.6) | 859.55 (635.4–972.2) | parity |
-| len: 200 calls on a 100k base with 500 pending | 4704.55 (4505.9–5138.2) | 10.77 (7.8–11.9) | ~437× |
+| len: 200 calls on a 100k base after 500 random inserts (about 315 pending entries; the original text said "500 pending", corrected per finding N4) | 4704.55 (4505.9–5138.2) | 10.77 (7.8–11.9) | ~437× |
 
 Buffer state at the end of run 0:
 
@@ -50,7 +50,8 @@ Result agreement: final lengths match in every scenario. Checksums (membership h
 - The large gains are where V01 did redundant work: `len` (a design change, O(N) to O(B)), churn
   (residue), and redundant operations.
 - Mixed workloads improve only modestly. Each mutation now makes one base probe, which costs about what
-  the smaller buffer saves. The buffer memory saving (about 4×) is larger than the time saving.
+  the smaller buffer saves. The buffer memory saving (3.4× as the ratio of seven-run medians; run 0 alone gives 3.9×) is larger than the time saving.
+  Correction N3 (2026-12-05): the earlier text said "about 4×", which is the run 0 figure alone. The summary statistic is the ratio of the seven-run medians, 424,256 / 123,952 = 3.42. Paired per-run ratios are less stable: they range from 0.08× to 4.2×, with a median of 3.31×. `buffer_bytes` is read after the timed loop, so it depends on when the last rebuild ran.
 - Lookup is unchanged, as expected: the read path is the same code.
 - Single-run figures in an earlier pass disagreed with these. A machine-load effect explains the
   spread, so only the 7-run medians are reported here.

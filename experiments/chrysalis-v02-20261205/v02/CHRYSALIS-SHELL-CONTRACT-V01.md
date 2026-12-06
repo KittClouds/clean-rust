@@ -32,7 +32,7 @@ Reads (`contains`, `get`, `len`, `is_empty`, `stream`, `search`) reflect the log
 | S6 | A stream is a snapshot at creation, holds no lock, and does not block writers. | `live_stream_does_not_block_writers` (witness with timeout), `stream_is_a_snapshot_of_its_creation_time` |
 | S7 | `len`/`is_empty` agree with the stream count without walking the FST. | `len_agrees_with_the_stream_without_walking_it`; differential tests |
 | S8 | Owned activation (`from_persisted_file`) is available and copies the file. | `from_persisted_file_copies_the_file` |
-| S9 | Engine results equal `BTreeSet`/`BTreeMap` on fixed-seed traces, including rebuilds, bulk loads and checkpoint round trips. | `v02_differential` (6 seeds, 3000 steps each) |
+| S9 | Engine results equal `BTreeSet`/`BTreeMap` on fixed-seed traces, including rebuilds, bulk loads and checkpoint round trips. | `v02_differential` (5 seeds per container type, 3,000 steps each, 10 runs in total; corrected from "6 seeds", finding N2) |
 
 ## 3. Error contract
 

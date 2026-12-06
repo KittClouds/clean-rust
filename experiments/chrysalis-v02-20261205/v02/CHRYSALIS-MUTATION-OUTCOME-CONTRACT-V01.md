@@ -16,6 +16,8 @@ operations reported and buffered). Directive sections: CH-04, CH-05, §12.
 `Err` covers two cases: `ArenaLimitExceeded` (raised before any change) and a failed rebuild (the
 buffer change is undone before returning).
 
+> **Note (2026-12-05, RL-24).** In the table above, "exactly as before" means the logical state and the arena length. Allocated capacity is not restored by undo. After a failed call, `size_in_bytes()` can be larger than before the call, because `Vec` truncation does not release capacity. See `N9-ARENA-FIX-PASS-V01.md`, clarification.
+
 ## Single mutation
 
 1. Plan the change against the logical state (`plan_insert`, `plan_remove`). A no-op stops here.

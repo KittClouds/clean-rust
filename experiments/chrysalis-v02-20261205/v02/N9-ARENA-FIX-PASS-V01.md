@@ -82,3 +82,12 @@ Source identity: `receipts/v02-n9-arena-fix-source-manifest.sha256.txt` (23 entr
 - **CH-G3** stays PARTIAL, for F14 (base validation). The bounded-admission sub-part now has tests, but F14 is still open.
 - **Disposition** stays `CHRYSALIS_PARTIAL`. CH-G3 (F14), CH-G7 (no ablation), CH-G9 (NOT_EXECUTED), CH-G13 (clean clone and toolchain pin), CH-07 and CH-10 (deferred), the concurrency and million-key evidence, and V02-C (not started) remain as stated in sections 3, 7 and 8 of the reconciliation.
 - **N2–N8 corrections** are still not applied. They are a separate batch (reconciliation RL-23).
+
+## Clarification (appended 2026-12-05, evidence-hygiene pass)
+
+This clarification is appended. It does not change the record above. It applies the owner's decision on the mutation check and the arena measures.
+
+1. **The rewind-disabled run is a failed control, and a proxy for the defect.** `receipts/n9-probe-rewind-disabled-FAILED.log` (12 passed, 6 failed) is a run on the post-fix code with the rewind removed. It shows that the four rebuild-failure tests that append, and the two bulk tests, depend on the rewind. It is a proxy for the original N9 defect. It is not the original pre-fix probe execution receipt. That probe ran before the fix and its output was not saved to a file. Where this document calls the log "the saved receipt for that failure mode", read it as a proxy receipt.
+2. **Arena length is restored. Allocated capacity is not.** The guarantee in this document covers the arena length (`data.len()`), the logical state, the base identity, the pending entries and the rebuild flags. It does not cover allocated capacity. `size_in_bytes()` in `set/arena.rs` and `map/arena.rs` counts `data.len()` plus `spans.capacity()` times the record size. `Vec::truncate` and `Vec::remove` do not release capacity. After a failed call, `size_in_bytes()` can therefore be larger than before the call. Where this document says "exactly as it was" or "exactly as before", it means the arena length and the logical state. It does not mean capacity. Tracked as RL-24 in `GATE-MATRIX-AND-LEDGER-CURRENT-V01.md`.
+3. **No performance claim.** The success path now calls `admit_append`. The matched benchmarks were not rerun after that change, so no measured non-regression is claimed from source inspection. Tracked as RL-25.
+4. **Status text.** The sentence above that says the N2 to N8 corrections "are still not applied" was true when it was written. Those corrections were applied in the evidence-hygiene pass. See `EVIDENCE-CORRECTIONS-V01.md`.
