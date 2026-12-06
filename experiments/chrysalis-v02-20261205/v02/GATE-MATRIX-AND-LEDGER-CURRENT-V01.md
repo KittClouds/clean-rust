@@ -103,3 +103,21 @@ This file (`v02/GATE-MATRIX-AND-LEDGER-CURRENT-V01.md`) is new and is not in the
 - The rewind-disabled log (`receipts/n9-probe-rewind-disabled-FAILED.log`) is a proxy. See the N9 clarification.
 - Identifier and credential scans, and the originals' hashes, are recorded in `REPRODUCIBILITY-ALLOWLIST-V01.md` section 0 and `EVIDENCE-CORRECTIONS-V01.md` section 5.
 - No ignore rule was changed. No force-add was made. Nothing was pushed.
+
+## 8. Residual update, 2026-12-05 (closeout corrections)
+
+Append-only. Sections 1 to 7 are kept as written. This section records the closeout corrections for reconciliation section 12, items 7 and 8. Section 5 describes RL-15 as not yet corrected in the closeout; that is now done. The gate statuses in section 2 are unchanged.
+
+| ID | Status (section 5) | Status now | Change |
+|---|---|---|---|
+| RL-14 | OPEN | OPEN, narrowed | 27 of the 32 ignored, identifier-free candidates are tracked (`8a19297d`). The five excluded sanitised text derivatives, the six sanitised JSON receipts and the twelve originals stay untracked. A clean-checkout hash check of those is not possible. The tracking choice is the owner's and is still open |
+| RL-15 | OPEN | OPEN, narrowed | `rustc` and `cargo` 1.96.0 are recorded in the closeout (section 7). No `rust-toolchain` pin exists. The logs do not record the toolchain. Not closed |
+| RL-16 | NOT_EXECUTED | NOT_EXECUTED | No change. No clean-clone build has been run |
+| RL-01 | OPEN | OPEN | No change. F14 remains; CH-G3 stays PARTIAL |
+| RL-07 | OPEN | OPEN | No change. The 4 GiB boundary is not run |
+| RL-08, RL-11, RL-23 | CLOSED | CLOSED | No change |
+| RL-24, RL-25, RL-26 | OPEN, OPEN, DOCUMENTED | unchanged | No change |
+| CH-G13 | PARTIAL | PARTIAL | No change. Not closed |
+
+Disposition unchanged: `CHRYSALIS_PARTIAL`. This is documentary provenance only. The 2026-12-05 pass is not a computational experiment and is not registered as one. HEAD SHA-256 of the closeout before this correction: `e70b26f9314f0b0c437d74ea25c338e2c771b324ade628cc8f3b4e8f74632975`.
+
