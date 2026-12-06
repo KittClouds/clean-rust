@@ -33,7 +33,7 @@ use crate::types::{FstChangeType, FstConfigOptions};
 use fst::raw::{Builder, Fst};
 use fst::{Automaton, IntoStreamer, Streamer};
 use std::cmp::Ordering;
-use std::collections::VecDeque;
+use std::collections::{BTreeMap, VecDeque};
 use std::io::Write;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -145,6 +145,9 @@ pub(crate) trait MutationBuffer: Default + Clone + Send + Sync + 'static {
     /// Number of entries including tombstones.
     fn raw_len(&self) -> usize;
 
+    /// Bytes in the arena, live or dead. A bulk call uses it to predict where its appends land.
+    fn arena_len(&self) -> usize;
+
     /// Drops every entry and reclaims the backing storage.
     fn clear(&mut self);
 
@@ -168,6 +171,13 @@ pub(crate) trait MutationBuffer: Default + Clone + Send + Sync + 'static {
 
     /// Restores the entry recorded by [`apply`](Self::apply). Never allocates.
     fn undo(&mut self, key: &[u8], prior: Self::Prior);
+
+    /// Appends an entry after every entry pushed so far, for building a buffer in key order.
+    ///
+    /// Keys must arrive in strictly increasing byte order. `state` is `Some(value)` for a live
+    /// entry and `None` for a tombstone. Fails only if the arena would pass `u32` addressing.
+    fn push_entry(&mut self, key: &[u8], state: Option<u64>)
+        -> std::result::Result<(), ArenaLimit>;
 
     /// Reclaims dead arena bytes when `rule` says they dominate. Returns `true` if it did.
     fn compact(&mut self, rule: &CompactionRule) -> bool;
@@ -199,6 +209,46 @@ impl RebuildPolicy {
         let _ = persisted_keys;
         self.adds_count
     }
+}
+
+/// The buffer that results from applying `changes` to `buffer`, built in one pass over both.
+///
+/// `changes` holds the target each key takes, as [`MutationBuffer::apply`] would set it. The
+/// result is a new buffer, so `buffer` is untouched when this returns an error.
+fn merged_buffer<B: MutationBuffer>(
+    buffer: &B,
+    changes: &BTreeMap<Vec<u8>, Option<Option<u64>>>,
+) -> std::result::Result<B, ArenaLimit> {
+    let pending: Vec<(&[u8], Option<Option<u64>>)> = changes
+        .iter()
+        .map(|(key, target)| (key.as_slice(), *target))
+        .collect();
+    let mut merged = B::default();
+    let mut next = 0;
+    let mut idx = 0;
+    while let Some((key, state)) = buffer.entry_at(idx) {
+        idx += 1;
+        while next < pending.len() && pending[next].0 < key {
+            if let Some(target) = pending[next].1 {
+                merged.push_entry(pending[next].0, target)?;
+            }
+            next += 1;
+        }
+        if next < pending.len() && pending[next].0 == key {
+            if let Some(target) = pending[next].1 {
+                merged.push_entry(key, target)?;
+            }
+            next += 1;
+        } else {
+            merged.push_entry(key, state)?;
+        }
+    }
+    for &(key, target) in &pending[next..] {
+        if let Some(target) = target {
+            merged.push_entry(key, target)?;
+        }
+    }
+    Ok(merged)
 }
 
 /// What an attempted rebuild decided to do.
@@ -622,6 +672,12 @@ impl<B: MutationBuffer> Core<B> {
     /// Plans an insert of `key` with `value`.
     pub(crate) fn plan_insert(&mut self, key: &[u8], value: u64) -> Plan {
         let buffered = self.buffer.status(key);
+        self.plan_insert_from(key, value, buffered)
+    }
+
+    /// Plans an insert of `key` with `value`, given the buffer status the key has at this point
+    /// of the call. Bulk calls pass their pending status; single mutations pass the buffer's.
+    fn plan_insert_from(&mut self, key: &[u8], value: u64, buffered: Option<Option<u64>>) -> Plan {
         if buffered == Some(Some(value)) {
             return Plan::NoChange;
         }
@@ -693,40 +749,57 @@ impl<B: MutationBuffer> Core<B> {
 
     /// Applies many inserts under one caller-held lock, without rebuilding.
     ///
-    /// All of them take effect or none do: a failure part-way undoes the earlier ones in
-    /// reverse order. Returns whether the buffer changed.
+    /// All of them take effect or none do. Every key is planned first, against the buffer as
+    /// this call has changed it so far, and the buffer is rewritten once at the end, so a
+    /// refusal leaves it untouched. Returns whether the buffer changed.
     pub(crate) fn bulk_insert<K, I>(&mut self, entries: I) -> Result<bool>
     where
         K: AsRef<[u8]>,
         I: IntoIterator<Item = (K, u64)>,
     {
-        let mut undo_log: Vec<(Vec<u8>, B::Prior)> = Vec::new();
+        // This call's changes, in the form `MutationBuffer::apply` takes. Planning reads the
+        // buffer through this map, so a later key sees an earlier one exactly as sequential
+        // application would. Shifting each change into the sorted buffer one at a time costs
+        // time proportional to the buffer's length for every key, so the buffer is instead
+        // rewritten once, here.
+        let mut changes: BTreeMap<Vec<u8>, Option<Option<u64>>> = BTreeMap::new();
+        let arena_start = self.buffer.arena_len();
+        let mut appended = 0usize;
         let mut noops = 0usize;
+        let mut applied = 0usize;
         let mut cancelled = 0usize;
 
         for (key, value) in entries {
             let key: &[u8] = key.as_ref();
-            match self.plan_insert(key, value) {
+            let buffered = match changes.get(key) {
+                Some(target) => *target,
+                None => self.buffer.status(key),
+            };
+            match self.plan_insert_from(key, value, buffered) {
                 Plan::NoChange => noops += 1,
-                Plan::Apply(target) => match self.buffer.apply(key, target) {
-                    Ok(prior) => {
-                        cancelled += usize::from(target.is_none());
-                        undo_log.push((key.to_vec(), prior));
+                Plan::Apply(target) => {
+                    // A per-key insert appends the key's bytes when the buffer does not yet hold
+                    // the key. Replaying those appends here refuses at the same key, with the same
+                    // error, before any change is made.
+                    if buffered.is_none() && target.is_some() {
+                        admit_append(arena_start + appended, key.len(), arena_limit())?;
+                        appended += key.len();
                     }
-                    Err(err) => {
-                        self.rollback(undo_log);
-                        return Err(err.into());
-                    }
-                },
+                    applied += 1;
+                    cancelled += usize::from(target.is_none());
+                    changes.insert(key.to_vec(), target);
+                }
             }
         }
 
-        self.metrics.counters.noop_mutations += noops;
-        if undo_log.is_empty() {
+        if applied == 0 {
+            self.metrics.counters.noop_mutations += noops;
             return Ok(false);
         }
-        let changed = undo_log.len();
-        self.note_committed(changed, cancelled);
+        let merged = merged_buffer(&self.buffer, &changes)?;
+        self.metrics.counters.noop_mutations += noops;
+        self.buffer = merged;
+        self.note_committed(applied, cancelled);
         if self.compact_buffer() {
             self.metrics.counters.compactions += 1;
         }
@@ -746,12 +819,6 @@ impl<B: MutationBuffer> Core<B> {
             }
         }
         compacted
-    }
-
-    fn rollback(&mut self, undo_log: Vec<(Vec<u8>, B::Prior)>) {
-        for (key, prior) in undo_log.into_iter().rev() {
-            self.buffer.undo(&key, prior);
-        }
     }
 
     fn note_committed(&mut self, changed: usize, cancelled: usize) {

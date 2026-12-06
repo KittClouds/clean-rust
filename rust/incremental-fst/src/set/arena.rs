@@ -332,6 +332,10 @@ impl MutationBuffer for CompactArenaSet {
         self.len_raw()
     }
 
+    fn arena_len(&self) -> usize {
+        self.data.len()
+    }
+
     fn clear(&mut self) {
         CompactArenaSet::clear(self)
     }
@@ -356,6 +360,26 @@ impl MutationBuffer for CompactArenaSet {
 
     fn undo(&mut self, key: &[u8], prior: Option<Span>) {
         self.undo_status(key, prior)
+    }
+
+    fn push_entry(
+        &mut self,
+        key: &[u8],
+        state: Option<u64>,
+    ) -> std::result::Result<(), ArenaLimit> {
+        debug_assert!(
+            self.spans.last().is_none_or(|span| self.key_of(span) < key),
+            "entries are pushed in strictly increasing key order"
+        );
+        let start = self.append_key(key)?;
+        let span = Span {
+            start,
+            len: key.len() as u32,
+            tombstone: state.is_none(),
+        };
+        self.spans.push(span);
+        self.account_add(span);
+        Ok(())
     }
 
     fn compact(&mut self, rule: &CompactionRule) -> bool {

@@ -432,6 +432,23 @@ fn mode_sustained(minutes: u64) {
             reset_peak();
         }
     }
+    if stats.ops > 0 {
+        // The run ends at `total`, usually part-way through a minute. Report that final minute
+        // with its own elapsed time, so every minute of the run is printed.
+        let secs = minute_start.elapsed().as_secs_f64();
+        println!(
+            "SUST minute={minute} partial=true ops={} ops_per_s={:.0} rebuilds={} errors={} live_mib={:.2} \
+             peak_mib={:.2} len={}",
+            stats.ops,
+            stats.ops as f64 / secs,
+            stats.rebuilds,
+            stats.errors,
+            live_mib(),
+            peak_mib(),
+            set.len().unwrap(),
+        );
+        minute += 1;
+    }
     println!(
         "SUST done total_minutes={} live_mib={:.2} len={}",
         minute - 1,
