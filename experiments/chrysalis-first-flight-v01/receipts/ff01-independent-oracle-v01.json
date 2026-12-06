@@ -8,7 +8,7 @@
   "test_file_sha256": "0A9F94320A49D6DC21740CF2ACC947598CD8D590B7572B06C2EBCCC985248CD9",
   "command": "cargo test --test ff01_independent_oracle",
   "profile": "debug",
-  "features": "default (serde, mmap), as declared in Cargo.toml",
+  "features": "default (serde, mmap) at base commit 6f60aff9. mmap is no longer a default feature after FFQ-02",
   "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
   "result": "pass",
   "exit_code": 0,
@@ -53,8 +53,7 @@
   ],
   "value_domain_exercised": ["0", "u64::MAX", "1 << 63", "1 << 32 plus 0 to 3", "random u64"],
   "not_covered": [
-    "rollback after an injected rebuild failure (pulse feature only; not run here)",
-    "bulk error and partial-application behaviour (the test never submits a call expected to fail)",
+    "rollback after an injected rebuild failure, and bulk partial application: not run by this receipt. Covered by cfg(test) unit tests in src/rollback_tests.rs and src/arena_failure_tests.rs (FF-G3)",
     "u32 arena exhaustion and the f32 deletes-ratio boundary (FFQ-02, FF-G5)",
     "concurrency and snapshot behaviour (FFQ-03)",
     "feature sets other than the default (FFQ-05)"
