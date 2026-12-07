@@ -1,0 +1,189 @@
+{
+  "schema": "dragonfly-double-wing-budget-ledger/v01",
+  "directive": "DRAGONFLY-I-DW-01-V01",
+  "allowances_seconds": {
+    "total": 900,
+    "screen": 120,
+    "diagnostic_and_correction": 300,
+    "final_confirmation": 180,
+    "reserve": 300
+  },
+  "rows": [
+    {
+      "row": 1,
+      "run": "DW-SMOKE-01",
+      "class": "screen",
+      "patterns": 25000,
+      "workloads": ["W0", "W2"],
+      "code_state": "first-fit placement with a stalled probe window; eager pattern id",
+      "process_wall_seconds": 16.9931639,
+      "authoritative": false,
+      "status": "succeeded",
+      "receipt": "receipts/smoke/DW-SMOKE-25000-W0W2.json"
+    },
+    {
+      "row": 2,
+      "run": "DW-SMOKE-02",
+      "class": "screen",
+      "patterns": 25000,
+      "workloads": ["W0", "W2"],
+      "code_state": "mask placement with a rotating window of 16 open blocks; eager pattern id",
+      "process_wall_seconds": 6.7210878,
+      "authoritative": false,
+      "status": "succeeded",
+      "receipt": "receipts/smoke/DW-SMOKE-25000-W0W2-v2.json"
+    },
+    {
+      "row": 3,
+      "run": "DW-SCREEN-01",
+      "class": "screen",
+      "patterns": 25000,
+      "workloads": ["W0", "W1", "W2"],
+      "code_state": "mask placement; eager pattern id; before C1 and C2",
+      "process_wall_seconds": 21.5796465,
+      "authoritative": true,
+      "status": "succeeded",
+      "receipt": "receipts/DW-SCREEN-01-25000-V01.json"
+    },
+    {
+      "row": 4,
+      "run": "DW-DIAG-01",
+      "class": "diagnostic",
+      "patterns": 25000,
+      "workloads": ["W0", "W1", "W2"],
+      "code_state": "eager pattern id; before C1 and C2",
+      "process_wall_seconds": null,
+      "process_wall_note": "not recorded by the diagnostic receipt",
+      "authoritative": false,
+      "status": "succeeded",
+      "receipt": "receipts/DW-DIAG-01-25000-V01.json"
+    },
+    {
+      "row": 5,
+      "run": "DW-DIAG-02",
+      "class": "diagnostic",
+      "patterns": 2500,
+      "workloads": ["W0", "W1", "W2"],
+      "code_state": "eager pattern id; before C1 and C2",
+      "process_wall_seconds": null,
+      "process_wall_note": "not recorded by the diagnostic receipt",
+      "authoritative": false,
+      "status": "succeeded",
+      "receipt": "receipts/DW-DIAG-02-2500-V01.json"
+    },
+    {
+      "row": 6,
+      "run": "DW-SCREEN-02",
+      "class": "screen",
+      "patterns": 25000,
+      "workloads": ["W0", "W1", "W2"],
+      "code_state": "C1 lazy pattern-id arbitration; before C2",
+      "process_wall_seconds": 19.5921904,
+      "authoritative": false,
+      "status": "succeeded",
+      "receipt": "receipts/DW-SCREEN-02-25000-LAZYID-V01.json"
+    },
+    {
+      "row": 7,
+      "run": "DW-CONFIRM-200K-ATTEMPT-01",
+      "class": "final_confirmation",
+      "patterns": 200000,
+      "workloads": ["W0", "W2"],
+      "code_state": "C1; before C2",
+      "process_wall_seconds": 5.263,
+      "authoritative": false,
+      "status": "failed",
+      "error": "PackingExhausted { blocks: 524290, max_blocks: 524289 }",
+      "receipt": "receipts/DW-CONFIRM-200K-ATTEMPT-01-FAILED.json"
+    },
+    {
+      "row": 8,
+      "run": "DW-CONFIRM-200K-ATTEMPT-02",
+      "class": "final_confirmation",
+      "patterns": 200000,
+      "workloads": ["W0", "W2"],
+      "code_state": "C1 plus a no-op close rule, reverted",
+      "process_wall_seconds": null,
+      "process_wall_note": "not recorded; refused in construction",
+      "authoritative": false,
+      "status": "failed",
+      "error": "PackingExhausted { blocks: 524290, max_blocks: 524289 }",
+      "receipt": "receipts/DW-CONFIRM-200K-ATTEMPT-02-FAILED.json"
+    },
+    {
+      "row": 9,
+      "run": "DW-SIZE-PROBE-PRE-C2",
+      "class": "construction_probe",
+      "patterns": "25000 to 90000 and 100000 to 200000",
+      "code_state": "C1; before C2",
+      "process_wall_seconds": null,
+      "process_wall_note": "console output only; values recorded in the qualification report section 6",
+      "authoritative": false,
+      "status": "succeeded",
+      "receipt": null
+    },
+    {
+      "row": 10,
+      "run": "DW-SIZE-PROBE-POST-C2",
+      "class": "construction_probe",
+      "patterns": "25000, 50000, 100000, 150000, 200000",
+      "code_state": "C1 and C2",
+      "process_wall_seconds": null,
+      "process_wall_note": "not recorded; build times 0.079, 0.175, 0.411, 0.774 and 0.771 s",
+      "authoritative": false,
+      "status": "succeeded",
+      "receipt": "receipts/DW-SIZE-SWEEP-V01.txt"
+    },
+    {
+      "row": 11,
+      "run": "DW-SCREEN-03",
+      "class": "screen",
+      "patterns": 25000,
+      "workloads": ["W0", "W1", "W2"],
+      "code_state": "C1 and C2",
+      "process_wall_seconds": 20.4857761,
+      "authoritative": true,
+      "status": "succeeded",
+      "receipt": "receipts/DW-SCREEN-03-25000-V01.json"
+    },
+    {
+      "row": 12,
+      "run": "DW-CONFIRM-200K-V01",
+      "class": "final_confirmation",
+      "patterns": 200000,
+      "workloads": ["W0", "W2"],
+      "code_state": "C1 and C2",
+      "process_wall_seconds": 56.6693076,
+      "authoritative": false,
+      "status": "superseded",
+      "supersession_reason": "the DA-06 reproduction check was applied at 200,000 patterns, where its references do not exist, so all_engines_agree was false. Engine agreement itself was true.",
+      "receipt": "receipts/DW-CONFIRM-200K-V01-SUPERSEDED-REPRO-CHECK.json"
+    },
+    {
+      "row": 13,
+      "run": "DW-CONFIRM-200K-V02",
+      "class": "final_confirmation",
+      "patterns": 200000,
+      "workloads": ["W0", "W2"],
+      "code_state": "C1 and C2; reproduction check limited to 25,000 patterns",
+      "process_wall_seconds": 65.6695607,
+      "authoritative": true,
+      "status": "succeeded",
+      "receipt": "receipts/DW-CONFIRM-200K-V02.json"
+    }
+  ],
+  "totals": {
+    "recorded_process_seconds": 212.974,
+    "by_class_recorded_seconds": {
+      "screen_rows_1_3_6_11": 85.372,
+      "final_confirmation_rows_7_12_13": 127.602,
+      "diagnostic_rows_4_5": "not recorded"
+    },
+    "allowance_check": {
+      "screen_within_120": true,
+      "final_confirmation_within_180_excluding_unrecorded_row_8": true,
+      "total_within_900": true
+    },
+    "note": "Rows without a process wall time are not counted in the recorded totals. Each such row is named explicitly rather than estimated."
+  }
+}
