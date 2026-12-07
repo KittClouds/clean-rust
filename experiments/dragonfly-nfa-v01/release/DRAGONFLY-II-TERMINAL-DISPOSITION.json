@@ -1,0 +1,91 @@
+{
+  "schema": "dragonfly-ii-terminal-disposition/v01",
+  "campaign": "dragonfly-nfa-v01",
+  "directive": "DRAGONFLY-II-DN-01-V01",
+  "phase": "DN-02 terminal qualification",
+  "date": "2026-12-06",
+  "disposition": "DRAGONFLY_II_PRODUCTION_QUALIFIED_SCOPED",
+  "basis": "Every required responsibility inside the declared scope is demonstrated on the frozen contract, with PF-1 to PF-4 passing in the authoritative screen A2. PF-5 (comparison with the Discovery Virus matcher) was not exercised and is disclosed as not comparable and not claimed. Two wording departures from the frozen contract (oracle location and per-buffer match tags) carry no semantic change and await owner decision.",
+  "scope": {
+    "components": ["dragonfly-nfa 0.1.0 (packed tagged Thompson NFA)"],
+    "consumer_limits": "256 rules; 16,384 instructions; 64 match tokens; repetition and gap <= 64; depth 64; 8 capture ids; 64 class ids; 1,000,000 input tokens; 65,536 active configurations; 2,000,000,000 work; 1,000,000 matches",
+    "host": "single Windows x86-64 MSVC host, release build, single thread",
+    "toolchain": "as pinned by rust-toolchain.toml in the tagged tree"
+  },
+  "conditions": [
+    "W1 screen A2: PF-3 6.20 M tokens/s and PF-4 5.47 M tokens/s against the 2.0 M floor, on one host and one authoritative run.",
+    "PF-5 comparison with the Discovery Virus matcher not exercised. Relative speed not claimed.",
+    "Common-anchor workloads (W2 diagnostic) run at about 0.47 M tokens/s, because dispatch cannot prune rules that share a frequent first token.",
+    "The independent oracle is test-only, in src/oracle.rs under cfg(test), not in a tests/ directory as the frozen contract wording said.",
+    "Match tags (normalization and generation) are recorded on the result buffer rather than on each match.",
+    "Clean-export reproduction requires the tracked sibling rust/incremental-fst and an LF checkout (core.autocrlf=false).",
+    "A Dragonfly I Chrysalis 60-second concurrency test marked #[ignore] was not executed in the workspace run."
+  ],
+  "release_identity": {
+    "commit": "9139f07e7082830b24757995ac8dc0bf0237a4d5",
+    "tag": "dragonfly-ii-v0.1.0",
+    "tag_object": "9f98b4e17e8f1764d8fff1ec8877c23031a839d9",
+    "contract_commit": "bb9021c9",
+    "release_manifest": "release/DRAGONFLY-II-RELEASE-MANIFEST.json",
+    "source_manifest_sha256": "b01658df4bc841bd89706fc922f4651dc8db93bec96031ffd8568dbd6539cb4f",
+    "dragonfly_nfa_crate_sha256": "3e27c7a06e436a921c09b321c6f13301342130eb5abc74703f34c0ec232a7fdf",
+    "source_archive_sha256": "b471dec663659d1b6a0a289efbd15cf34bd853e95b4d88132145eb5eda0401bb",
+    "rust_dragonfly_cargo_lock_sha256": "0e93973509245a4bec131533a0344b5aaa66fc3f644d0d4e5b3489522aa04583"
+  },
+  "gates": {
+    "final_counts": {
+      "PASS": 8,
+      "PASS_SCOPED": 4,
+      "PARTIAL": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "total": 12
+    },
+    "by_gate": {
+      "DN-G00": "PASS",
+      "DN-G01": "PASS_SCOPED",
+      "DN-G02": "PASS",
+      "DN-G03": "PASS",
+      "DN-G04": "PASS",
+      "DN-G05": "PASS",
+      "DN-G06": "PASS",
+      "DN-G07": "PASS",
+      "DN-G08": "PASS_SCOPED",
+      "DN-G09": "PASS",
+      "DN-G10": "PASS_SCOPED",
+      "DN-G11": "PASS_SCOPED"
+    },
+    "performance_criteria": {
+      "PF-1": "PASS (0 allocations)",
+      "PF-2": "PASS (0.922 ms median, 256 rules)",
+      "PF-3": "PASS (6.20 M tokens/s)",
+      "PF-4": "PASS (5.47 M tokens/s over 10.01 s, 0 allocations during the run)",
+      "PF-5": "NOT EXERCISED (disclosed; not comparable and not claimed)"
+    }
+  },
+  "experimental_budget": {
+    "limit_seconds": 900,
+    "measured_seconds": 27.72,
+    "runs": ["screen A1 (15.35 s, failed attempt)", "screen A2 (12.37 s, authoritative)"]
+  },
+  "open_owner_decisions": [
+    "Accept or reject the oracle location departure (src/oracle.rs under cfg(test), not tests/).",
+    "Accept or reject the per-buffer match tags departure (normalization and generation on Matches, not on each match).",
+    "Decide whether PF-5 (Discovery Virus comparison) is wanted before adoption. Currently not claimed.",
+    "Accept the common-anchor limitation (W2 about 0.47 M tokens/s) for consumers whose rules share a frequent first token."
+  ],
+  "not_done": [
+    "No remote push. The tag is local only.",
+    "No public crate publication.",
+    "No downstream deployment.",
+    "No change to Dragonfly I, Chrysalis, Alex, Discovery Virus or rust/incremental-fst.",
+    "No Double Wing work. It is deferred until all three eyes are complete."
+  ],
+  "review": {
+    "kind": "ai_only",
+    "reviewers": [],
+    "human_review": false,
+    "label": "Exploratory AI-only qualification. No human adjudication or independent verification is claimed."
+  },
+  "owner_decision_pending": "Acceptance of this disposition and any adoption or deployment decision. Retained by the owner."
+}
