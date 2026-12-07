@@ -1,0 +1,55 @@
+{
+  "schema": "dragonfly-ii-release-manifest/v01",
+  "campaign": "dragonfly-nfa-v01",
+  "crate": {
+    "name": "dragonfly-nfa",
+    "version": "0.1.0",
+    "path": "rust/dragonfly/crates/dragonfly-nfa",
+    "publish": false,
+    "unsafe_code": "forbidden (#![forbid(unsafe_code)])",
+    "runtime_dependencies": []
+  },
+  "release": {
+    "commit": "9139f07e7082830b24757995ac8dc0bf0237a4d5",
+    "tag": "dragonfly-ii-v0.1.0",
+    "tag_type": "annotated",
+    "tag_object": "9f98b4e17e8f1764d8fff1ec8877c23031a839d9",
+    "tag_scope": "local only; no remote push",
+    "contract_commit": "bb9021c9",
+    "records_commit": "the commit that adds this file; it is not part of the tagged tree"
+  },
+  "identities": {
+    "source_manifest": {
+      "path": "release/DRAGONFLY-II-SOURCE-MANIFEST.sha256",
+      "files": 19,
+      "sha256": "b01658df4bc841bd89706fc922f4651dc8db93bec96031ffd8568dbd6539cb4f"
+    },
+    "crate_package": {
+      "path": "release/packages/dragonfly-nfa-0.1.0.crate",
+      "files": 15,
+      "bytes": 23108,
+      "sha256": "3e27c7a06e436a921c09b321c6f13301342130eb5abc74703f34c0ec232a7fdf"
+    },
+    "source_archive_of_record": {
+      "path": "release/packages/dragonfly-ii-v0.1.0-source.tar",
+      "contents": ["rust/dragonfly", "rust/incremental-fst"],
+      "bytes": 788480,
+      "sha256": "b471dec663659d1b6a0a289efbd15cf34bd853e95b4d88132145eb5eda0401bb",
+      "produced_by": "git archive of the tag with core.autocrlf=false"
+    },
+    "rust_dragonfly_cargo_lock": {
+      "path": "rust/dragonfly/Cargo.lock",
+      "sha256": "0e93973509245a4bec131533a0344b5aaa66fc3f644d0d4e5b3489522aa04583"
+    }
+  },
+  "reproduction": {
+    "clean_export_attempt_01": "failed: export omitted rust/incremental-fst (export error, not a product failure)",
+    "clean_export_attempt_02": "passed: fmt, clippy -D warnings, crate tests (27 + 1 doc), workspace tests (one ignored Dragonfly I Chrysalis test not run), both examples, cargo package (15 files)"
+  },
+  "disposition": "DRAGONFLY_II_PRODUCTION_QUALIFIED_SCOPED (proposed; pending owner acceptance)",
+  "review": {
+    "kind": "ai_only",
+    "human_review": false,
+    "reviewers": []
+  }
+}

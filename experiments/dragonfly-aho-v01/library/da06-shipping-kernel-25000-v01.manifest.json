@@ -1,0 +1,27 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da06-shipping-kernel-25000-v01",
+  "title": "DRAGONFLY-I DA-06: shipping kernel scan performance at 25,000 patterns",
+  "summary": "Median of seven scans of 8 MiB text against the production kernel and Daachorse 0.4.1 (leftmost-longest) and 5.1.0 or Standard (overlapping). Leftmost W0 ordinary lexical 1.645x (T-SCAN pass). Leftmost W2 dense output 3.105x (misses the 2.0x bound; owner accepted as a scoped limitation, not relabelled PASS). T-ALLOC 0 allocations per steady-state W0 leftmost scan (pass). Overlapping W0 1.72x and W2 2.12x recorded, not gated. All engines agree by match count and digest. AI-only engineering measurement; exploratory.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "experiments/dragonfly-aho-v01/treatments/src/bin/da06_shipping.rs": "c3a9eb68ce763c396307357e397595169dd006b204d1af6e3117c2e1838e9192",
+    "rust/dragonfly/crates/dragonfly-aho/src/lib.rs": "161ddb46f93a798cab6bdc0604f8d76bb167593fc8e8406bf59c6a2fdd5e652c"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "dragonfly-aho", "dragonfly-i", "da-06", "benchmark", "scan", "t-scan", "daachorse"],
+  "artifacts": [
+    {"path": "../benchmarks/DA06-SHIPPING-KERNEL-25000-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DA06-SHIPPING-KERNEL-25000-V01.json"}
+  ]
+}

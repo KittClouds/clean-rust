@@ -1,0 +1,22 @@
+[package]
+name = "dragonfly-chrysalis"
+description = "Dragonfly I: Chrysalis-backed lexicon store, generation compiler and publisher (DA-04)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+dragonfly-aho = { path = "../dragonfly-aho", version = "0.1.0" }
+dragonfly-alex = { path = "../dragonfly-alex", version = "0.1.0" }
+# Chrysalis is consumed exactly as qualified: default features only, no mmap, no pulse.
+incremental-fst = { path = "../../../incremental-fst", version = "0.1.0" }
+blake3 = "=1.8.9"
+
+[dev-dependencies]
+# Test-only: failure injection for rebuilds. Production builds do not enable `pulse`.
+incremental-fst = { path = "../../../incremental-fst", version = "0.1.0", features = ["pulse"] }

@@ -1,0 +1,181 @@
+{
+  "counters": {
+    "automata_built": 10040,
+    "budget_checks": 9306,
+    "budget_failures": 0,
+    "cancellation_checks": 9306,
+    "cancellation_failures": 0,
+    "first_mismatches": [],
+    "leftmost_matches_compared": 68627,
+    "leftmost_scans": 10040,
+    "overlapping_occurrences_compared": 121244,
+    "overlapping_scans": 10040,
+    "refusal_checks": 3,
+    "refusal_failures": 0,
+    "stream_mismatches": 0,
+    "structure_checks": 10040,
+    "structure_failures": 0
+  },
+  "directive": "DRAGONFLY-I-DA-01-V01",
+  "empty_inventory_ok": true,
+  "failures_total": 0,
+  "fixture_rows": [
+    {
+      "family": "empty-input",
+      "kind": "behaviour",
+      "name": "no-input-bytes",
+      "pass": true,
+      "texts": 1
+    },
+    {
+      "family": "empty-inventory",
+      "kind": "behaviour",
+      "name": "no-patterns",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "single-pattern",
+      "kind": "behaviour",
+      "name": "single",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "exact-match",
+      "kind": "behaviour",
+      "name": "whole-text",
+      "pass": true,
+      "texts": 3
+    },
+    {
+      "family": "absent",
+      "kind": "behaviour",
+      "name": "no-occurrence",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "prefix-suffix",
+      "kind": "behaviour",
+      "name": "historical a/aa/aaa/aaaa",
+      "pass": true,
+      "texts": 3
+    },
+    {
+      "family": "prefix-suffix",
+      "kind": "behaviour",
+      "name": "historical abc/bc/c",
+      "pass": true,
+      "texts": 3
+    },
+    {
+      "family": "shared-interior",
+      "kind": "behaviour",
+      "name": "historical foo/foobar/bar",
+      "pass": true,
+      "texts": 3
+    },
+    {
+      "family": "multiple-outputs-at-endpoint",
+      "kind": "behaviour",
+      "name": "historical he/she/his/hers",
+      "pass": true,
+      "texts": 3
+    },
+    {
+      "family": "repeated-occurrences",
+      "kind": "behaviour",
+      "name": "repeats",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "overlapping",
+      "kind": "behaviour",
+      "name": "aba in ababa",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "embedded-null",
+      "kind": "behaviour",
+      "name": "nul bytes",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "non-utf8",
+      "kind": "behaviour",
+      "name": "arbitrary bytes",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "multilingual",
+      "kind": "behaviour",
+      "name": "utf-8 surfaces",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "long-pattern",
+      "kind": "behaviour",
+      "name": "256 bytes",
+      "pass": true,
+      "texts": 1
+    },
+    {
+      "family": "dense-repeat",
+      "kind": "behaviour",
+      "name": "a^256 and a^300",
+      "pass": true,
+      "texts": 1
+    },
+    {
+      "family": "equal-length",
+      "kind": "behaviour",
+      "name": "same length at one start",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "boundary-adjacent",
+      "kind": "behaviour",
+      "name": "first and last byte",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "final-byte",
+      "kind": "behaviour",
+      "name": "match ends at last byte",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "duplicate-surface-policy",
+      "kernel": "Err(DuplicatePattern { index: 1, first: 0 })",
+      "kind": "refusal",
+      "name": "duplicate byte strings refused",
+      "pass": true
+    },
+    {
+      "family": "empty-pattern-policy",
+      "kernel": "Err(EmptyPattern { index: 1 })",
+      "kind": "refusal",
+      "name": "empty pattern refused",
+      "pass": true
+    }
+  ],
+  "kernel": "dragonfly-aho 0.1.0 (rust/dragonfly/crates/dragonfly-aho), production build, no fault features",
+  "pass": true,
+  "phase": "DA-02",
+  "reference": "dragonfly-oracle (experiments/dragonfly-aho-v01/oracle), independent of the kernel",
+  "schema": "dragonfly-semantic-parity-receipts/v01",
+  "suite_seeds": [
+    1,
+    10000
+  ],
+  "toolchain": "rustc 1.96.0"
+}

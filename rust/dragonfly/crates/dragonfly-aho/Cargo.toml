@@ -1,0 +1,18 @@
+[package]
+name = "dragonfly-aho"
+description = "Dragonfly I: independent Aho-Corasick literal recognition kernel (dependency-free, safe Rust)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Verification only. Enables the controlled-fault hooks used by the DA-02 sensitivity harness.
+# Production builds never enable this feature.
+fault-injection = []
+
+[dependencies]

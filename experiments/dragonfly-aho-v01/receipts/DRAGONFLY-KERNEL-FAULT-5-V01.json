@@ -1,0 +1,189 @@
+{
+  "build": "dragonfly-aho with feature fault-injection (verification only)",
+  "counters": {
+    "automata_built": 10040,
+    "budget_checks": 9306,
+    "budget_failures": 0,
+    "cancellation_checks": 9306,
+    "cancellation_failures": 0,
+    "first_mismatches": [
+      "single: overlapping index 0: expected Some(Match { start: 2, end: 8, id: 7 }) observed Some(Match { start: 2, end: 9, id: 7 })",
+      "single: leftmost index 0: expected Some(Match { start: 2, end: 8, id: 7 }) observed Some(Match { start: 2, end: 9, id: 7 })",
+      "single: overlapping index 0: expected Some(Match { start: 0, end: 6, id: 7 }) observed Some(Match { start: 0, end: 7, id: 7 })",
+      "single: leftmost index 0: expected Some(Match { start: 0, end: 6, id: 7 }) observed Some(Match { start: 0, end: 7, id: 7 })",
+      "whole-text: overlapping index 0: expected Some(Match { start: 0, end: 5, id: 9 }) observed Some(Match { start: 0, end: 6, id: 9 })",
+      "whole-text: leftmost index 0: expected Some(Match { start: 0, end: 5, id: 9 }) observed Some(Match { start: 0, end: 6, id: 9 })",
+      "whole-text: overlapping index 0: expected Some(Match { start: 0, end: 5, id: 9 }) observed Some(Match { start: 0, end: 6, id: 9 })",
+      "whole-text: leftmost index 0: expected Some(Match { start: 0, end: 5, id: 9 }) observed Some(Match { start: 0, end: 6, id: 9 })"
+    ],
+    "leftmost_matches_compared": 68627,
+    "leftmost_scans": 10040,
+    "overlapping_occurrences_compared": 121244,
+    "overlapping_scans": 10040,
+    "refusal_checks": 3,
+    "refusal_failures": 0,
+    "stream_mismatches": 18612,
+    "structure_checks": 10040,
+    "structure_failures": 0
+  },
+  "detected": true,
+  "empty_inventory_ok": true,
+  "failures_total": 18612,
+  "fault": "incorrect-exclusive-end (+1)",
+  "fault_mode": 5,
+  "fixture_rows": [
+    {
+      "family": "empty-input",
+      "kind": "behaviour",
+      "name": "no-input-bytes",
+      "pass": true,
+      "texts": 1
+    },
+    {
+      "family": "empty-inventory",
+      "kind": "behaviour",
+      "name": "no-patterns",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "single-pattern",
+      "kind": "behaviour",
+      "name": "single",
+      "pass": false,
+      "texts": 2
+    },
+    {
+      "family": "exact-match",
+      "kind": "behaviour",
+      "name": "whole-text",
+      "pass": false,
+      "texts": 3
+    },
+    {
+      "family": "absent",
+      "kind": "behaviour",
+      "name": "no-occurrence",
+      "pass": true,
+      "texts": 2
+    },
+    {
+      "family": "prefix-suffix",
+      "kind": "behaviour",
+      "name": "historical a/aa/aaa/aaaa",
+      "pass": false,
+      "texts": 3
+    },
+    {
+      "family": "prefix-suffix",
+      "kind": "behaviour",
+      "name": "historical abc/bc/c",
+      "pass": false,
+      "texts": 3
+    },
+    {
+      "family": "shared-interior",
+      "kind": "behaviour",
+      "name": "historical foo/foobar/bar",
+      "pass": false,
+      "texts": 3
+    },
+    {
+      "family": "multiple-outputs-at-endpoint",
+      "kind": "behaviour",
+      "name": "historical he/she/his/hers",
+      "pass": false,
+      "texts": 3
+    },
+    {
+      "family": "repeated-occurrences",
+      "kind": "behaviour",
+      "name": "repeats",
+      "pass": false,
+      "texts": 2
+    },
+    {
+      "family": "overlapping",
+      "kind": "behaviour",
+      "name": "aba in ababa",
+      "pass": false,
+      "texts": 2
+    },
+    {
+      "family": "embedded-null",
+      "kind": "behaviour",
+      "name": "nul bytes",
+      "pass": false,
+      "texts": 2
+    },
+    {
+      "family": "non-utf8",
+      "kind": "behaviour",
+      "name": "arbitrary bytes",
+      "pass": false,
+      "texts": 2
+    },
+    {
+      "family": "multilingual",
+      "kind": "behaviour",
+      "name": "utf-8 surfaces",
+      "pass": false,
+      "texts": 2
+    },
+    {
+      "family": "long-pattern",
+      "kind": "behaviour",
+      "name": "256 bytes",
+      "pass": false,
+      "texts": 1
+    },
+    {
+      "family": "dense-repeat",
+      "kind": "behaviour",
+      "name": "a^256 and a^300",
+      "pass": false,
+      "texts": 1
+    },
+    {
+      "family": "equal-length",
+      "kind": "behaviour",
+      "name": "same length at one start",
+      "pass": false,
+      "texts": 2
+    },
+    {
+      "family": "boundary-adjacent",
+      "kind": "behaviour",
+      "name": "first and last byte",
+      "pass": false,
+      "texts": 2
+    },
+    {
+      "family": "final-byte",
+      "kind": "behaviour",
+      "name": "match ends at last byte",
+      "pass": false,
+      "texts": 2
+    },
+    {
+      "family": "duplicate-surface-policy",
+      "kernel": "Err(DuplicatePattern { index: 1, first: 0 })",
+      "kind": "refusal",
+      "name": "duplicate byte strings refused",
+      "pass": true
+    },
+    {
+      "family": "empty-pattern-policy",
+      "kernel": "Err(EmptyPattern { index: 1 })",
+      "kind": "refusal",
+      "name": "empty pattern refused",
+      "pass": true
+    }
+  ],
+  "phase": "DA-02",
+  "schema": "dragonfly-kernel-fault/v01",
+  "suite_seeds": [
+    1,
+    10000
+  ]
+}

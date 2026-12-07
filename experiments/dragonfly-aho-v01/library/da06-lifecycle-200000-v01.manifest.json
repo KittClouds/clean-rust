@@ -1,0 +1,28 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da06-lifecycle-200000-v01",
+  "title": "DRAGONFLY-I DA-06: publication lifecycle at 200,000 surfaces, consumer limits",
+  "summary": "Capture, compile and publish timed separately at 200,000 surfaces, median of five, for the initial publication and for a recognition-changing renewal (label replacement, live keys unchanged). Initial total median 1.020 s; renewal total median 1.104 s (T-LIFE pass, bound 2.0 s). Bulk load 18.4 s (untimed). After the renewals the store refused a 200,001st key with KeyLimit { keys: 200001, max: 200000 }. This is the corrected second attempt; attempt 01 is registered separately as failed. AI-only engineering measurement; exploratory.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "experiments/dragonfly-aho-v01/chrysalis-harness/src/bin/da06_lifecycle.rs": "d84ac7982422761691a99b71a4ec8e3275db85864992835e185b32b4f58ace1d",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs": "4468c13379435471ae8f1dfae18fd2011e19dde7686de380768ef9c327d9d36c",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/store.rs": "9d064b87d6cc931516613e24556770674a10626c832a88cdce2a83ef41db77f2"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "dragonfly-chrysalis", "dragonfly-i", "da-06", "benchmark", "lifecycle", "renewal", "key-limit"],
+  "artifacts": [
+    {"path": "../benchmarks/DA06-LIFECYCLE-200000-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DA06-LIFECYCLE-200000-V01.json"}
+  ]
+}

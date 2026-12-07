@@ -1,0 +1,28 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da05-recognition-reuse-bench-v01",
+  "title": "DRAGONFLY-I DA-05: recognition reuse, renewal and cancellation economics at 25k, 100k and 200k surfaces",
+  "summary": "Release measurements of the DA-05 recognition fingerprint, reuse paths and publication, with a counting allocator. At 200,000 surfaces: full build median 864 ms; unchanged decision 0.0001 ms with 0 retained bytes; metadata-only and cancelled publications redundant at about 0.001 ms without compilation; renewal upsert 518 ms, renewal build 866 ms, validated publication 107 ms; 147 MB retained per generation and 294 MB coexisting during renewal publication; scan 50 ms before and 30 ms after renewal, within host noise. Reused automaton equals a fresh compile on scan at all three scales. Delta disposition DELTA_NOT_REQUIRED. Workload is synthetic and Alex-shaped. Ratios are within-run only. AI-only engineering review; no human review.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "experiments/dragonfly-aho-v01/chrysalis-harness/src/bin/recognition_reuse.rs": "95f85489c90571a3e176e613e0eff92b910596d38ae20560e270f1d0fe22f3c6",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/store.rs": "a32ee279f46ce9d7ce6fb42514acfd91273e0f89db27875d62af3d038e9ba185",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs": "a290a7a76e243ca6f9603d36db85e4a60c4da18b3b213b582b26e23708f3c7b3"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "chrysalis", "dragonfly-i", "da-05", "benchmark", "renewal", "reuse", "cancellation", "economics"],
+  "artifacts": [
+    {"path": "../benchmarks/DA05-RECOGNITION-REUSE-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DA05-RECOGNITION-REUSE-V01.json"}
+  ]
+}

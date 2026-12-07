@@ -1,0 +1,144 @@
+{
+  "cases": {
+    "cancellation": "one surface added and removed before publication; fingerprint equal; redundant publication",
+    "metadata_only": "casing change of entity-0's label; fingerprint equal; redundant publication; scan output equal to a fresh compile",
+    "renewal": "entity-0's label changes its pattern; fingerprint differs; automaton rebuilt; published",
+    "unchanged": "no mutation; fingerprint equal"
+  },
+  "experiment": "dragonfly-aho-v01 DA-05 recognition reuse, renewal and cancellation measurements",
+  "host": {
+    "cpu": "AMD Ryzen 7 5800X3D",
+    "os": "Windows 11 Pro 10.0.26300",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "profile": "release",
+  "repetitions": {
+    "coherence": 3,
+    "generation_full": 3,
+    "other_cases": 1,
+    "scan": 7,
+    "unchanged": 5
+  },
+  "runs": [
+    {
+      "bulk_load_ms": 561.7793,
+      "cancellation": {
+        "add_and_remove_ms": 103.60210000000001,
+        "publish_redundant_ms": 0.0005,
+        "reuse_build_ms": 0.0005
+      },
+      "coherence_check_ms_median": 48.6686,
+      "generation_build_ms_median": 66.3645,
+      "generation_retained_bytes": 18616873,
+      "live_keys_after_cases": 24999,
+      "metadata_only": {
+        "publish_redundant_ms": 0.0009,
+        "reuse_build_ms": 0.0007,
+        "reuse_equals_fresh_compile_on_scan": true,
+        "upsert_ms": 56.3582
+      },
+      "renewal": {
+        "build_ms": 59.4737,
+        "coexisting_bytes_during_publication": 37233962,
+        "publish_validated_ms": 10.081299999999999,
+        "retained_bytes": 18617089,
+        "upsert_ms": 48.095
+      },
+      "scale_entries": 25000,
+      "scan": {
+        "after_renewal_ms_median": 18.4508,
+        "before_renewal_ms_median": 16.968,
+        "haystack_bytes": 770988,
+        "matches_after_renewal": 49997,
+        "matches_before_renewal": 50000
+      },
+      "store_rebuilds": 3,
+      "unchanged": {
+        "reused_generation_retained_bytes": 0,
+        "snapshot_and_reuse_ms_median": 0.00009999999999999999
+      }
+    },
+    {
+      "bulk_load_ms": 5068.1033,
+      "cancellation": {
+        "add_and_remove_ms": 559.4725999999999,
+        "publish_redundant_ms": 0.0005,
+        "reuse_build_ms": 0.0007999999999999999
+      },
+      "coherence_check_ms_median": 302.52099999999996,
+      "generation_build_ms_median": 420.7761,
+      "generation_retained_bytes": 73439984,
+      "live_keys_after_cases": 99999,
+      "metadata_only": {
+        "publish_redundant_ms": 0.0014,
+        "reuse_build_ms": 0.0009,
+        "reuse_equals_fresh_compile_on_scan": true,
+        "upsert_ms": 300.5638
+      },
+      "renewal": {
+        "build_ms": 411.0972,
+        "coexisting_bytes_during_publication": 146880184,
+        "publish_validated_ms": 50.883900000000004,
+        "retained_bytes": 73440200,
+        "upsert_ms": 283.796
+      },
+      "scale_entries": 100000,
+      "scan": {
+        "after_renewal_ms_median": 24.1494,
+        "before_renewal_ms_median": 24.7668,
+        "haystack_bytes": 788022,
+        "matches_after_renewal": 49999,
+        "matches_before_renewal": 50000
+      },
+      "store_rebuilds": 9,
+      "unchanged": {
+        "reused_generation_retained_bytes": 0,
+        "snapshot_and_reuse_ms_median": 0.00009999999999999999
+      }
+    },
+    {
+      "bulk_load_ms": 17794.8384,
+      "cancellation": {
+        "add_and_remove_ms": 883.5226,
+        "publish_redundant_ms": 0.0005,
+        "reuse_build_ms": 0.0007999999999999999
+      },
+      "coherence_check_ms_median": 529.8457,
+      "generation_build_ms_median": 864.0314,
+      "generation_retained_bytes": 146885625,
+      "live_keys_after_cases": 199999,
+      "metadata_only": {
+        "publish_redundant_ms": 0.0013,
+        "reuse_build_ms": 0.001,
+        "reuse_equals_fresh_compile_on_scan": true,
+        "upsert_ms": 639.5948
+      },
+      "renewal": {
+        "build_ms": 866.1243,
+        "coexisting_bytes_during_publication": 293771466,
+        "publish_validated_ms": 107.21940000000001,
+        "retained_bytes": 146885841,
+        "upsert_ms": 517.6669
+      },
+      "scale_entries": 200000,
+      "scan": {
+        "after_renewal_ms_median": 29.7134,
+        "before_renewal_ms_median": 50.4191,
+        "haystack_bytes": 816028,
+        "matches_after_renewal": 49999,
+        "matches_before_renewal": 50000
+      },
+      "store_rebuilds": 17,
+      "unchanged": {
+        "reused_generation_retained_bytes": 0,
+        "snapshot_and_reuse_ms_median": 0.00009999999999999999
+      }
+    }
+  ],
+  "units": {
+    "memory": "bytes of net live heap",
+    "time": "milliseconds"
+  },
+  "workload": "synthetic Alex-shaped entries: three-token labels, one surface per entry, no aliases or kinds; bulk loads of 4096; population scale-1 plus one reserved slot for the cancellation"
+}

@@ -1,0 +1,28 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da06-clean-checkout-attempt-01-failed",
+  "title": "DRAGONFLY-I DA-06: clean-checkout reproduction attempt 01 on candidate f4b3574c (FAILED)",
+  "summary": "Clean-checkout reproduction of candidate f4b3574c: git archive of the tag into a scratch directory with core.autocrlf=true, then cargo test --workspace --locked --no-fail-fast. Exit 101, with one failure: consumer_transcript test the_standalone_transcript_equals_the_expected_transcript, because the exported transcript had CRLF line endings. The test was not weakened. The fix is rust/dragonfly/.gitattributes (text eol=lf on the transcript fixtures) in commit 4906b5a. The successful attempt on 4906b5a is da06-clean-checkout-v01. This failed run is kept, not replaced. AI-only; exploratory.",
+  "status": "failed",
+  "config_sha256": {},
+  "source_sha256": {
+    "rust/dragonfly/crates/dragonfly-aho/tests/consumer_transcript.rs": "2ab1f3ec285b53d6a43342d1006083b2de9ca9bd0e3e17224444dede8ca89fee",
+    "rust/dragonfly/crates/dragonfly-aho/tests/transcripts/standalone_consumer.transcript": "cc8e75bd136c47a3fee624e010fb45184ad4a4641c07a6c00a8ff6fc784285d8",
+    "rust/dragonfly/crates/dragonfly-chrysalis/tests/consumer_transcript.rs": "b5092f5d7aa0b0281c1f044c86cd29f1e0272bbd50f6141673b2f25a254a2fdd"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "dragonfly-i", "da-06", "clean-checkout", "failed"],
+  "artifacts": [
+    {"path": "../receipts/DA06-CLEAN-CHECKOUT-ATTEMPT-01-FAILED.log.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DA06-CLEAN-CHECKOUT-ATTEMPT-01-FAILED.log.txt"}
+  ]
+}

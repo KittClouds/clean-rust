@@ -1,0 +1,70 @@
+{
+  "schema": "dragonfly-execution-manifest/v01",
+  "directive": "DRAGONFLY-I-DA-01-V01",
+  "campaign": "dragonfly-aho-v01",
+  "program": "DRAGONFLY · THE THREE EYES",
+  "as_of": "2026-12-06",
+  "branch": "dragonfly-aho-v01",
+  "base_commit": "2c672ccd46668b1818ad04df1baa52550e6ba417",
+  "predecessor_release": {
+    "crate": "incremental-fst",
+    "version": "0.1.0",
+    "tag": "chrysalis-first-flight-v01-scoped",
+    "disposition": "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED"
+  },
+  "host": {
+    "cpu": "AMD Ryzen 7 5800X3D, 8 cores, 16 logical processors",
+    "memory_gib": 31.9,
+    "os": "Windows 11 Pro 10.0.26300",
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "toolchain": {
+    "channel": "1.96.0",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)"
+  },
+  "reference_dependencies": {
+    "alex_pin": { "crate": "daachorse", "version": "=0.4.1", "checksum": "96cc885f4286070f147ac1359bcd6d21eabe792074cfea05886744e57c81a82f", "role": "primary behavioural and benchmark reference; oracle and benchmark workspaces only" },
+    "additional": { "crate": "daachorse", "version": "=5.1.0", "upstream_commit": "7e94aa16917fd97c19f77f5791117bd1ba4018f4", "role": "additional benchmark reference; oracle and benchmark workspaces only" }
+  },
+  "limits": {
+    "cpu_allowance": "Authoritative timing runs execute one measurement process at a time, with no concurrent cargo builds or other workloads during timing. Functional checks may use up to 4 concurrent processes.",
+    "memory_ceiling_gib_per_process": 12,
+    "disk_ceiling_gib_for_build_artifacts": 40,
+    "max_retained_artifact_footprint_mib": 200,
+    "max_authoritative_duration_minutes": 45,
+    "max_sustained_test_minutes": 15,
+    "concurrent_process_allowance": { "functional": 4, "authoritative_timing": 1 }
+  },
+  "repetitions": {
+    "functional_oracle_and_parity": 1,
+    "random_cases_per_suite": 10000,
+    "build_timing": 5,
+    "scan_timing": 7,
+    "concurrency_run_seconds": 60
+  },
+  "workloads": {
+    "families": ["W0", "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"],
+    "scales_patterns": [1000, 25000, 200000],
+    "selective": "Not every treatment runs against every workload and scale. Scales are measurement points, not a full matrix."
+  },
+  "stop_conditions": [
+    "A correctness mismatch against the oracle that cannot be resolved within the contract: stop the affected treatment, preserve its evidence, and record a FAIL for the affected responsibility.",
+    "A limit or arithmetic violation that is not refused with a typed error.",
+    "Any use of Daachorse source, or any write to Chrysalis or Alex production source: stop and record a provenance break.",
+    "A required external resource (toolchain, crate, host capability) that cannot be obtained within the commission: record the blocker with the exact missing item.",
+    "The qualified Chrysalis release would need a production-source modification: escalate to the owner (directive §6)."
+  ],
+  "budgets_planning": {
+    "development_checks": "seconds to minutes",
+    "targeted_verification": "minutes",
+    "authoritative_comparisons": "up to 45 minutes",
+    "initial_sustained_test": "15 minutes",
+    "total_active_qualification": "approximately 2 hours"
+  },
+  "exclusions": [
+    "Thompson NFA", "Levenshtein automaton", "general normalization infrastructure", "FST and AC structural fusion", "unrestricted mutable automaton research", "modification of Chrysalis production source", "modification of Alex production source", "remote Git push", "public crate publication", "automatic downstream deployment"
+  ],
+  "budget_deviations": [],
+  "approvals_pending": []
+}

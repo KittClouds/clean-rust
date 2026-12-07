@@ -1,0 +1,16 @@
+compiled: patterns=4 states=10 transitions=9 outputs=4 max_pattern_len=4
+overlapping ushers: 3 match(es)
+  [1, 4) id=2
+  [2, 4) id=1
+  [2, 6) id=4
+leftmost-longest ushers: 1 match(es)
+  [1, 4) id=2
+reverse-order build reports the same matches: true
+match budget of 1: delivered=1 incomplete: match budget
+cancelled after the first match: delivered=1 incomplete: cancelled
+empty pattern: refused with EmptyPattern { index: 0 }
+duplicate pattern: refused with DuplicatePattern { index: 1, first: 0 }
+reserved identifier: refused with IdentifierReserved { index: 0 }
+pattern count above the limit: refused with TooManyPatterns { count: 4, max: 3 }
+pattern length above the limit: refused with PatternTooLong { index: 3, len: 4, max: 3 }
+state count above the limit: refused with StateLimitExceeded { max: 3 }

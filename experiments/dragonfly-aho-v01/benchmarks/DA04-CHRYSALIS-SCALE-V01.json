@@ -1,0 +1,92 @@
+{
+  "experiment": "dragonfly-aho-v01 DA-04 Chrysalis integration measurements",
+  "host": {
+    "cpu": "AMD Ryzen 7 5800X3D",
+    "os": "Windows 11 Pro 10.0.26300",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "profile": "release",
+  "repetitions": {
+    "generation_full": 3,
+    "generation_reuse": 3,
+    "renewal": 1,
+    "snapshot": 41
+  },
+  "runs": [
+    {
+      "bulk_load_ms": 433.8223,
+      "generation_build_ms_median": 71.5238,
+      "generation_retained_bytes": 18617535,
+      "generation_reuse_build_ms_median": 42.4949,
+      "live_keys": 25000,
+      "persisted_base_bytes": 238995,
+      "publish_validate_ms": 8.732800000000001,
+      "reconstruct_ms": 22.314799999999998,
+      "renewal_build_ms": 61.6159,
+      "renewal_upsert_ms": 49.034,
+      "scale_entries": 25000,
+      "snapshot_acquire_ms_median": 0.00009999999999999999,
+      "snapshot_retained_bytes": 0,
+      "store_rebuilds": 3,
+      "surfaces_after_renewal": 25000,
+      "validation_parts_ms_median": {
+        "bundle_digest": 1.8992,
+        "inventory_digest": 0.7277,
+        "verify_structure": 5.4586,
+        "verify_structure_exhaustive_reference_single_run": 66.43509999999999
+      }
+    },
+    {
+      "bulk_load_ms": 4163.9761,
+      "generation_build_ms_median": 397.6793,
+      "generation_retained_bytes": 73440644,
+      "generation_reuse_build_ms_median": 280.4584,
+      "live_keys": 100000,
+      "persisted_base_bytes": 568083,
+      "publish_validate_ms": 55.440400000000004,
+      "reconstruct_ms": 107.4717,
+      "renewal_build_ms": 604.168,
+      "renewal_upsert_ms": 290.7299,
+      "scale_entries": 100000,
+      "snapshot_acquire_ms_median": 0.00009999999999999999,
+      "snapshot_retained_bytes": 0,
+      "store_rebuilds": 9,
+      "surfaces_after_renewal": 100000,
+      "validation_parts_ms_median": {
+        "bundle_digest": 17.5674,
+        "inventory_digest": 6.1516,
+        "verify_structure": 29.1348,
+        "verify_structure_exhaustive_reference_single_run": 642.6857
+      }
+    },
+    {
+      "bulk_load_ms": 18742.6021,
+      "generation_build_ms_median": 744.1833,
+      "generation_retained_bytes": 146886290,
+      "generation_reuse_build_ms_median": 483.8415,
+      "live_keys": 200000,
+      "persisted_base_bytes": 1097020,
+      "publish_validate_ms": 102.98519999999999,
+      "reconstruct_ms": 220.5895,
+      "renewal_build_ms": 757.9211,
+      "renewal_upsert_ms": 487.67949999999996,
+      "scale_entries": 200000,
+      "snapshot_acquire_ms_median": 0.00009999999999999999,
+      "snapshot_retained_bytes": 0,
+      "store_rebuilds": 17,
+      "surfaces_after_renewal": 200000,
+      "validation_parts_ms_median": {
+        "bundle_digest": 32.3276,
+        "inventory_digest": 9.2207,
+        "verify_structure": 58.198899999999995,
+        "verify_structure_exhaustive_reference_single_run": 1082.8708
+      }
+    }
+  ],
+  "units": {
+    "memory": "bytes of net live heap",
+    "time": "milliseconds"
+  },
+  "workload": "synthetic Alex-shaped entries: three-token labels, one surface per entry, no aliases or kinds, bulk loads of 4096"
+}

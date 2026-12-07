@@ -1,0 +1,161 @@
+{
+  "all_engines_agree": true,
+  "build_profile": "release",
+  "construction": {
+    "daachorse_0_4_1": {
+      "median_build_seconds": 0.0769167
+    },
+    "daachorse_5_1_0": {
+      "median_build_seconds": 0.0491043
+    },
+    "double_wing": {
+      "median_build_seconds": 0.0491114
+    },
+    "r2_incumbent": {
+      "median_build_seconds": 0.0401088
+    }
+  },
+  "directive": "DRAGONFLY-I-DW-02-V01",
+  "double_wing_stats": {
+    "blocks": 673,
+    "cold_bytes": 1055264,
+    "dense_bytes": 112706,
+    "dense_states": 109,
+    "hot_bytes": 1378304,
+    "retained_bytes": 2796570,
+    "slots": 172288,
+    "states": 162141
+  },
+  "host": "AMD Ryzen 7 5800X3D, 8 cores / 16 logical, 31.9 GiB, Windows 11 Pro, x86_64-pc-windows-msvc",
+  "inventory": "labelled synthetic lexical family (Alex-shaped; DA-03 generator, reused by path)",
+  "label": "dw02-c4-w1-25k",
+  "observations": 7,
+  "patterns": 25000,
+  "process_wall_seconds": 2.9625668,
+  "ratios": {
+    "W1": {
+      "daachorse_0_4_1_over_5_1_0": 7.589222040030191,
+      "double_wing_over_daachorse_0_4_1": 0.4394954481618599,
+      "double_wing_over_daachorse_5_1_0": 3.3354285416829335,
+      "double_wing_over_r2": 1.0838122301580255,
+      "r2_over_daachorse_0_4_1": 0.4055088473192254
+    }
+  },
+  "reference_dependencies": {
+    "daachorse_04": "=0.4.1",
+    "daachorse_50": "=5.1.0"
+  },
+  "retained_bytes": {
+    "daachorse_0_4_1": 2159944,
+    "daachorse_5_1_0": 2325472,
+    "double_wing": 2796570,
+    "r2_incumbent": 4165304
+  },
+  "schema": "dragonfly-double-wing-measurement/v02",
+  "seed": 20261206,
+  "steady_scan_allocation_calls": {
+    "W1:daachorse_0_4_1": 0,
+    "W1:daachorse_5_1_0": 0,
+    "W1:double_wing": 0,
+    "W1:r2_incumbent": 0
+  },
+  "text_bytes": 8388608,
+  "timing": [
+    {
+      "engine": "r2_incumbent",
+      "max_seconds": 0.0277234,
+      "median_seconds": 0.0236481,
+      "min_seconds": 0.0214936,
+      "observations_seconds": [
+        0.0214936,
+        0.0236481,
+        0.0272152,
+        0.0240205,
+        0.0277234,
+        0.021991,
+        0.0217295
+      ],
+      "workload": "W1"
+    },
+    {
+      "engine": "double_wing",
+      "max_seconds": 0.0294154,
+      "median_seconds": 0.0256301,
+      "min_seconds": 0.0227901,
+      "observations_seconds": [
+        0.0228227,
+        0.0242547,
+        0.0271926,
+        0.0294154,
+        0.0257799,
+        0.0256301,
+        0.0227901
+      ],
+      "workload": "W1"
+    },
+    {
+      "engine": "daachorse_0_4_1",
+      "max_seconds": 0.0613171,
+      "median_seconds": 0.0583171,
+      "min_seconds": 0.0553599,
+      "observations_seconds": [
+        0.0553599,
+        0.0586979,
+        0.0583171,
+        0.0609754,
+        0.0613171,
+        0.0572332,
+        0.0571738
+      ],
+      "workload": "W1"
+    },
+    {
+      "engine": "daachorse_5_1_0",
+      "max_seconds": 0.0087083,
+      "median_seconds": 0.0076842,
+      "min_seconds": 0.007353,
+      "observations_seconds": [
+        0.0074128,
+        0.0075126,
+        0.0086297,
+        0.0087083,
+        0.0076842,
+        0.007353,
+        0.0078661
+      ],
+      "workload": "W1"
+    }
+  ],
+  "toolchain": "rustc 1.96.0",
+  "verification": [
+    {
+      "agrees_with_r2": true,
+      "digest": 6991374377830682738,
+      "engine": "r2_incumbent",
+      "matches": 1718,
+      "workload": "W1"
+    },
+    {
+      "agrees_with_r2": true,
+      "digest": 6991374377830682738,
+      "engine": "double_wing",
+      "matches": 1718,
+      "workload": "W1"
+    },
+    {
+      "agrees_with_r2": true,
+      "digest": 6991374377830682738,
+      "engine": "daachorse_0_4_1",
+      "matches": 1718,
+      "workload": "W1"
+    },
+    {
+      "agrees_with_r2": true,
+      "digest": 6991374377830682738,
+      "engine": "daachorse_5_1_0",
+      "matches": 1718,
+      "workload": "W1"
+    }
+  ],
+  "warmups": 3
+}

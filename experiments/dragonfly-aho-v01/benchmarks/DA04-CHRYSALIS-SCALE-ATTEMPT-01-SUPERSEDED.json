@@ -1,0 +1,56 @@
+{
+  "experiment": "dragonfly-aho-v01 DA-04 Chrysalis integration measurements: superseded attempts",
+  "status": "superseded",
+  "note": "These attempts were measured with the same harness workload before the final verifier and digest changes. Their JSON files were overwritten by the next run, so the values below are transcribed from the release-run console output of this session. The final run is benchmarks/DA04-CHRYSALIS-SCALE-V01.json.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "changes": "Exhaustive structure verifier with SipHash tables; digests hashed incrementally per field. No validation breakdown.",
+      "scale_entries": 200000,
+      "bulk_load_ms": 17563.814,
+      "reconstruct_ms": 211.2012,
+      "generation_build_ms_median": 959.284,
+      "generation_reuse_build_ms_median": 525.4072,
+      "renewal_upsert_ms": 532.0344,
+      "renewal_build_ms": 843.6287,
+      "publish_validate_ms": 1564.9571,
+      "generation_retained_bytes": 146886290,
+      "persisted_base_bytes": 1097020,
+      "store_rebuilds": 17,
+      "gate_note": "T-LIFE (capture, compile, publish at 200,000 <= 2.0 s): 0.0001 + 959.3 + 1565.0 ms = about 2.52 s. Not met."
+    },
+    {
+      "attempt": 2,
+      "changes": "Same code as attempt 1, with a validation breakdown added to the harness.",
+      "scale_entries": 200000,
+      "generation_build_ms_median": 887.0326,
+      "generation_reuse_build_ms_median": 603.5288,
+      "renewal_upsert_ms": 550.8646,
+      "renewal_build_ms": 923.555,
+      "publish_validate_ms": 1698.024,
+      "validation_parts_ms": {
+        "bundle_digest": 86.4872,
+        "inventory_digest": 28.1173,
+        "verify_structure_exhaustive": 1606.3412
+      },
+      "gate_note": "Exhaustive structural verification is most of publication validation. T-LIFE not met."
+    },
+    {
+      "attempt": 3,
+      "changes": "Exhaustive structure verifier with FNV tables; digests collected in memory and hashed once. Same results.",
+      "scale_entries": 200000,
+      "generation_build_ms_median": 795.6796,
+      "generation_reuse_build_ms_median": 531.0,
+      "renewal_upsert_ms": 570.2126,
+      "renewal_build_ms": 864.9706,
+      "publish_validate_ms": 1069.3946,
+      "validation_parts_ms": {
+        "bundle_digest": 34.4208,
+        "inventory_digest": 11.5514,
+        "verify_structure_exhaustive": 1167.8644
+      },
+      "gate_note": "A hash change alone cut verification by about 27 percent. The exhaustive verifier does quadratic suffix work per state. T-LIFE not met (about 1.87 s total)."
+    }
+  ],
+  "superseded_by": "Recurrence-based verify_structure (linear in states and pattern bytes). The exhaustive verifier is kept as reference. See benchmarks/DA04-CHRYSALIS-SCALE-V01.json."
+}

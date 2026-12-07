@@ -1,0 +1,119 @@
+{
+  "experiment": "dragonfly-aho-v01",
+  "phase": "DA-04",
+  "title": "Chrysalis integration: lexical consistency, generation publication, and economics",
+  "review": {"kind": "ai_only", "human_review": false},
+  "code": {
+    "crates": [
+      "rust/dragonfly/crates/dragonfly-aho",
+      "rust/dragonfly/crates/dragonfly-alex",
+      "rust/dragonfly/crates/dragonfly-chrysalis"
+    ],
+    "protected_read_only": ["rust/incremental-fst", "rust/phoenix"],
+    "chrysalis_dependency": "incremental-fst 0.1.0 (default features; pulse only as a dev-dependency of dragonfly-chrysalis)",
+    "profile": "alex-surface-v1",
+    "toolchain": "rustc 1.96.0 (x86_64-pc-windows-msvc)"
+  },
+  "verification": {
+    "commands": [
+      "cargo test -p dragonfly-aho -p dragonfly-alex -p dragonfly-chrysalis",
+      "cargo test -p dragonfly-chrysalis --release --test concurrency -- --ignored --nocapture",
+      "cargo clippy -p dragonfly-aho -p dragonfly-alex -p dragonfly-chrysalis --all-targets -- -D warnings",
+      "cargo fmt -p dragonfly-aho -p dragonfly-alex -p dragonfly-chrysalis -- --check"
+    ],
+    "suites": [
+      {"crate": "dragonfly-aho", "target": "lib unit tests", "passed": 14, "failed": 0},
+      {"crate": "dragonfly-alex", "target": "lib unit tests", "passed": 11, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "lib unit tests (store poisoning, incoherence)", "passed": 4, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/arena_and_metrics.rs", "passed": 1, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/bulk_finish_failure.rs", "passed": 1, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/cancelled_mutation.rs", "passed": 1, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/concurrency.rs (3 s run; 60 s run ignored by default)", "passed": 1, "failed": 0, "ignored": 1},
+      {"crate": "dragonfly-chrysalis", "target": "tests/lexical_consistency.rs", "passed": 14, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/publication.rs", "passed": 9, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/random_sequences.rs (store vs reference; frozen-snapshot recognition)", "passed": 2, "failed": 0}
+    ],
+    "total_passed": 58,
+    "total_failed": 0,
+    "clippy": "clean, -D warnings, all targets, three crates",
+    "fmt": "clean, three crates",
+    "acceptance_60s": {
+      "command": "cargo test -p dragonfly-chrysalis --release --test concurrency -- --ignored --nocapture",
+      "duration_s": 60.04,
+      "readers": 8,
+      "writers": 1,
+      "publishers": 1,
+      "mutations": 1484320,
+      "publisher_rounds": 13498,
+      "publications": 12834,
+      "reader_scans": 60733877,
+      "final_revision": 1187034,
+      "result": "pass",
+      "not_implemented": "generation-digest cross-check of reader results (directive T-CONC wording)"
+    },
+    "independent_recognition": {
+      "checked": "kernel scan equals a naive leftmost-longest recognizer over the same snapshot, including scope rule and sorted entity identifiers",
+      "seeds": 3,
+      "captures_per_seed": 25,
+      "probe_texts_per_capture": 8,
+      "scopes_per_text": 3,
+      "comparisons": 1800,
+      "mismatches_after_fix": 0,
+      "defect_found_and_fixed": "entity identifiers were in bucket order; contract H-9 requires sorted"
+    }
+  },
+  "failure_injection": {
+    "cancelled_mutation": "injected rebuild failure on the second map insert: applied first insert rolled back; revision unchanged; retry succeeds",
+    "failed_bulk_finish": "deferred_rebuild reported; batch committed and visible; reconstruct clears it",
+    "failed_snapshot_capture": "poisoned store refuses snapshot, revision, upsert",
+    "failed_automaton_construction": "kernel state limit one; previous generation keeps serving",
+    "resource_refusal": "max_surfaces 3 refused before any inventory work; nothing published",
+    "failed_generation_validation": "tampered inventory and foreign automaton both Invalid; current kept",
+    "out_of_order_completion": "later generation kept; earlier expectation refused",
+    "stale_candidate": "Stale; nothing installed",
+    "redundant_candidate": "Redundant; nothing installed",
+    "interrupted_publication": "modelled by single-assignment installation under lock; not injected"
+  },
+  "benchmark": {
+    "final_receipt": "benchmarks/DA04-CHRYSALIS-SCALE-V01.json",
+    "superseded_receipt": "benchmarks/DA04-CHRYSALIS-SCALE-ATTEMPT-01-SUPERSEDED.json",
+    "scales_entries": [25000, 100000, 200000],
+    "workload": "Alex-shaped synthetic, one surface per entry, three-token labels, bulk loads of 4096"
+  },
+  "gates": [
+    {"gate": "T-BUILD", "bound": "200,000 surfaces, construction <= 2.0 s", "measured": "744 ms final; 672 ms earlier run", "outcome": "pass"},
+    {"gate": "T-LIFE", "bound": "capture, compile, publish at 200,000 <= 2.0 s", "measured": "about 0.85 s (0.0001 + 744 + 103 ms)", "outcome": "pass", "history": "failed at about 2.5 s before the recurrence verifier; see superseded receipt"},
+    {"gate": "T-REUSE recompilation", "bound": "0 recompilations for no-change batches", "measured": "reuse asserted in harness, publication and lexical tests", "outcome": "pass"},
+    {"gate": "T-REUSE digest", "bound": "digest <= 5 percent of build", "measured": "5.6 percent final (41.5 ms / 744 ms); 4.9 percent earlier run (33 ms / 672 ms)", "outcome": "not cleanly met (borderline)"},
+    {"gate": "T-CONC", "bound": "8 readers, 1 publisher, 60 s, 0 panics, 0 inconsistent reads, digest cross-check", "measured": "60 s pass; digest cross-check not implemented", "outcome": "partial"},
+    {"gate": "T-REF", "bound": "typed error per limit", "measured": "KeyLimit untested", "outcome": "partial"},
+    {"gate": "T-ORD", "bound": "stream order, stable identifiers, source spans", "measured": "stable identifiers pass; source spans compared by recognizer", "outcome": "pass for DA-04 scope"},
+    {"gate": "T-MEM", "bound": "retained memory <= 2.0 x Daachorse 0.4.1", "measured": "not assessed at this layer", "outcome": "deferred to DA-06"},
+    {"gate": "T-CONSUMER", "bound": "examples match transcript", "measured": "not built", "outcome": "pending DA-06"}
+  ],
+  "residuals": [
+    {"id": "R-DA04-01", "summary": "single relabel upsert is linear in live surfaces: 49, 291, 488 ms at 25k, 100k, 200k"},
+    {"id": "R-DA04-02", "summary": "bulk load superlinear: 0.43 s, 4.2 s, 18.7 s at 25k, 100k, 200k; whole-catalog copy per change set (inferred, not profiled)"},
+    {"id": "R-DA04-03", "summary": "digest share at 200k borderline against the 5 percent bound"},
+    {"id": "R-DA04-04", "summary": "retained generation 735 bytes per surface at 200k; not split between automaton and inventory"},
+    {"id": "R-DA04-05", "summary": "KeyLimit refusal untested"},
+    {"id": "R-DA04-06", "summary": "interrupted publication modelled, not injected"},
+    {"id": "R-DA04-07", "summary": "authority split between map and catalog is a judgment for owner review"}
+  ],
+  "library": {
+    "registration_route": "local Kammi Library CLI (kammi library register --manifest); readback with kammi library receipt",
+    "runs": [
+      {"run_key": "research:run:dragonfly-aho-v01:da04-chrysalis-verification-v01:a002", "status": "succeeded", "artifacts": 4, "manifest": "library/da04-chrysalis-verification-v01.manifest.json"},
+      {"run_key": "research:run:dragonfly-aho-v01:da04-chrysalis-verification-v01:a001", "status": "planned", "artifacts": 2, "note": "incomplete first registration: artifact-class validation stopped it after two artifacts were linked; kept as the record of that attempt; a002 is its retry"},
+      {"run_key": "research:run:dragonfly-aho-v01:da04-chrysalis-scale-bench-v01:a001", "status": "succeeded", "artifacts": 1, "manifest": "library/da04-chrysalis-scale-bench-v01.manifest.json"},
+      {"run_key": "research:run:dragonfly-aho-v01:da04-chrysalis-scale-attempt-01-superseded:a001", "status": "failed", "artifacts": 1, "manifest": "library/da04-chrysalis-scale-attempt-01-superseded.manifest.json"}
+    ],
+    "review": "ai_only; metadata_only retention; no source text, parsed payloads or credentials registered"
+  },
+  "open_owner_decisions": [
+    "authority split: reference set beside the map (as built) or inside the Chrysalis value",
+    "stable surface ids across reconstruction (carried by catalog)",
+    "whether the digest bound is read on the bundle digest alone",
+    "whether R-DA04-01 and R-DA04-02 gate the DA-05 delta decision"
+  ]
+}

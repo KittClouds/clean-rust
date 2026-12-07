@@ -1,0 +1,55 @@
+{
+  "build_profile": "release",
+  "bulk_load_seconds_untimed_for_t_life": 18.4287318,
+  "directive": "DRAGONFLY-I-DA-01-V01",
+  "host": "AMD Ryzen 7 5800X3D, 8 cores / 16 logical, 31.9 GiB, Windows 11 Pro, x86_64-pc-windows-msvc",
+  "initial_publication": {
+    "capture_median_seconds": 0.0001447,
+    "compile_median_seconds": 0.9104276,
+    "publish_median_seconds": 0.1091736,
+    "repetitions": 5,
+    "total_max_seconds": 1.0985861,
+    "total_median_seconds": 1.0197063,
+    "total_runs_seconds": [
+      1.0985861,
+      1.0220462,
+      1.0197063,
+      1.0077923,
+      1.0123805
+    ]
+  },
+  "inventory": "labelled synthetic, Alex-shaped three-token labels (same generator as the DA-04 to DA-06 harnesses)",
+  "key_limit_refusal_after_renewals": "KeyLimit { keys: 200001, max: 200000 }",
+  "limits": {
+    "build": "BuildLimits::CONSUMER (max_surfaces 200000, kernel Limits::ENVELOPE)",
+    "store": "StoreLimits::CONSUMER (max_live_keys 200000, max_bulk_keys 4096)"
+  },
+  "live_keys": 200000,
+  "phase": "DA-06",
+  "renewal_mutations": "label replacement of existing entities (live keys unchanged)",
+  "renewal_publication": {
+    "capture_median_seconds": 0.0000996,
+    "compile_median_seconds": 0.9988128,
+    "publish_median_seconds": 0.105002,
+    "repetitions": 5,
+    "total_max_seconds": 1.1225481,
+    "total_median_seconds": 1.1039709,
+    "total_runs_seconds": [
+      1.1039709,
+      1.0150541,
+      0.94049,
+      1.1225481,
+      1.1083248
+    ]
+  },
+  "schema": "dragonfly-da06-lifecycle-benchmark/v01",
+  "subject": "dragonfly-chrysalis LexiconStore -> Generation -> Publisher, consumer limits",
+  "surfaces": 200000,
+  "t_life": {
+    "initial_median_pass": true,
+    "pass": true,
+    "renewal_median_pass": true,
+    "threshold_seconds": 2.0
+  },
+  "toolchain": "rustc 1.96.0"
+}

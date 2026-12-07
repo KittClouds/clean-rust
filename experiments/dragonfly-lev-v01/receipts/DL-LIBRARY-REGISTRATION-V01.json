@@ -1,0 +1,118 @@
+{
+  "directive": "DRAGONFLY-III-DL-01-V01",
+  "campaign": "dragonfly-lev-v01",
+  "recorded_on": "2026-12-06",
+  "route": {
+    "channel": "local V03 CLI, kammi.exe library register and library receipt",
+    "identity": "local-owner, authenticated Windows sign-in",
+    "authority": "proposed_research_only",
+    "scopes": ["research:read", "research:write"]
+  },
+  "retention": "metadata_only",
+  "review": {
+    "kind": "ai_only",
+    "statement": "Exploratory engineering evidence reviewed by one AI reviewer (Claude Code, Haiku 5.5). No human adjudication. No independent verification. Owner acceptance is pending."
+  },
+  "runs": [
+    {
+      "run_key": "research:run:dragonfly-lev-v01:dragonfly-lev-v01-calibration-01:a001",
+      "manifest": "DL-LIBRARY-CALIBRATION-01-MANIFEST.json",
+      "status": "succeeded",
+      "status_history": ["planned", "succeeded"],
+      "attempts_in_series": 1,
+      "retry_of": [],
+      "retried_by": [],
+      "superseded_by_library_edge": null,
+      "supersession_note": "Superseded by calibration 02 in the run summary only. No supersession edge was written to the Library.",
+      "artifacts": [
+        {
+          "artifact_class": "receipt",
+          "label": "receipts\\DL-CALIBRATION-01.json",
+          "sha256": "c9cdb4e0c50ab51ab555606173a356f5880958fc9bfe767c57fe95036d5e1a0d"
+        }
+      ]
+    },
+    {
+      "run_key": "research:run:dragonfly-lev-v01:dragonfly-lev-v01-calibration-02:a001",
+      "manifest": "DL-LIBRARY-CALIBRATION-02-MANIFEST.json",
+      "status": "succeeded",
+      "status_history": ["planned", "succeeded"],
+      "attempts_in_series": 1,
+      "retry_of": [],
+      "retried_by": [],
+      "superseded_by_library_edge": null,
+      "artifacts": [
+        {
+          "artifact_class": "receipt",
+          "label": "receipts\\DL-CALIBRATION-02.json",
+          "sha256": "213d71eef8db363fac67595e5cbe86776d7cc5213a3269b35a0f02d93f4f7aa1"
+        },
+        {
+          "artifact_class": "design",
+          "label": "contracts\\DL-00-AMENDMENT-A1-V01.md",
+          "sha256": "d1088a776a58e3daf4f224cacedde326291ab473da2a0b56acb0254de06e2705"
+        }
+      ]
+    },
+    {
+      "run_key": "research:run:dragonfly-lev-v01:dragonfly-lev-v01-screen-01:a001",
+      "manifest": "DL-LIBRARY-SCREEN-01-MANIFEST.json",
+      "status": "succeeded",
+      "status_history": ["planned", "succeeded"],
+      "screen_disposition": "ALL GATES PASS",
+      "attempts_in_series": 1,
+      "retry_of": [],
+      "retried_by": [],
+      "superseded_by_library_edge": null,
+      "artifacts": [
+        {
+          "artifact_class": "receipt",
+          "label": "receipts\\DL-SCREEN-01.json",
+          "sha256": "27b82010ab29f74b9be6e17f91e63a8caa5ee462972b5f60fd89a1c713099d75"
+        },
+        {
+          "artifact_class": "receipt",
+          "label": "receipts\\DL-BUDGET-LEDGER-V01.json",
+          "sha256": "509cdb51256f59ff6c5189c260d93bb16a87470db8bb1cc69e53adc583164b06"
+        },
+        {
+          "artifact_class": "receipt",
+          "label": "receipts\\DL-RELEASE-MANIFEST-V01.sha256",
+          "sha256": "65607c18d4f0c357e24892c1be3086b7b40735cbf36e5dcb572acee257700030"
+        },
+        {
+          "artifact_class": "summary",
+          "label": "QUALIFICATION-REPORT-V01.md",
+          "sha256": "815c7ced771634d6d788b73c7bae73cb21d7cbc796f7e208674d1493e906bafa"
+        },
+        {
+          "artifact_class": "design",
+          "label": "contracts\\DL-00-CLARIFICATION-V01.md",
+          "sha256": "827779fca359c7bcb82824403c128ab9c2e638006fcb930019dc714d726acc71"
+        },
+        {
+          "artifact_class": "design",
+          "label": "contracts\\DL-00-AMENDMENT-A1-V01.md",
+          "sha256": "d1088a776a58e3daf4f224cacedde326291ab473da2a0b56acb0254de06e2705"
+        },
+        {
+          "artifact_class": "artifact",
+          "label": "harness\\src\\main.rs",
+          "sha256": "d17a74aaf8dfc4113bbefce1a9433f2f7e316199bac0db83ec220cebf815bca8"
+        }
+      ]
+    }
+  ],
+  "failed_attempts_registered": [],
+  "failed_attempts_note": "No measured run failed. Development-time defects are listed in QUALIFICATION-REPORT-V01.md section 9 and are not Library runs.",
+  "readback": {
+    "method": "library receipt <run-key>, read only",
+    "graph_revision_at_readback": 10796,
+    "all_artifact_hashes_match_committed_files": true
+  },
+  "credentials": "None read, printed, stored or requested.",
+  "custody_and_phoenix_writes": "None attempted. No custody grant, authority promotion or Phoenix write was made.",
+  "not_run": "The Worker-level ACCESS_DENIED acceptance check of AGENTS.md was not run in this session. It applies to the managed Worker route, not to this local CLI registration.",
+  "request_sidecars": "DL-LIBRARY-*-MANIFEST.json.kammi-request.json files were produced by the CLI and are deliberately not committed.",
+  "report_section_11_note": "QUALIFICATION-REPORT-V01.md section 11 says registration is pending. It was written before registration, and it was not edited afterwards, so its committed hash stays identical to the Library artifact hash."
+}

@@ -1,0 +1,28 @@
+{
+  "campaign": "dragonfly-nfa-v01",
+  "run_slug": "dn02-screen-a2-v01",
+  "title": "DRAGONFLY-II DN-02 screen A2 (authoritative, release commit 9139f07e): PF-1 to PF-4 pass",
+  "summary": "Single authoritative screen after the exact first-token dispatch correction, on release commit 9139f07e. Results: PF-1 0 steady-state allocations (pass); PF-2 compile 0.922 ms median of 7 for 256 rules and 14,848 instructions (pass); PF-3 W1 6.20 M tokens/s, median 32.3 ms per 200,000 tokens (pass, floor 2.0 M); PF-4 sustained 5.47 M tokens/s over 10.01 s, 274 scans, 0 allocations during the run (pass). W1 gave 3,093 matches per scan with status Complete, the same count as A1. Diagnostic W2 common-anchor 0.47 M tokens/s, 63,803 matches, Complete. PF-5 not exercised. Timed budget 12.37 s. Review: AI-only, exploratory; no human adjudication.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "release/DRAGONFLY-II-SOURCE-MANIFEST.sha256": "b01658df4bc841bd89706fc922f4651dc8db93bec96031ffd8568dbd6539cb4f",
+    "release/packages/dragonfly-nfa-0.1.0.crate": "3e27c7a06e436a921c09b321c6f13301342130eb5abc74703f34c0ec232a7fdf",
+    "release/packages/dragonfly-ii-v0.1.0-source.tar": "b471dec663659d1b6a0a289efbd15cf34bd853e95b4d88132145eb5eda0401bb"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-II builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "dragonfly-ii", "dn-02", "screen", "performance", "authoritative"],
+  "artifacts": [
+    {"path": "../receipts/DN-PERF-SCREEN-A2-V01.log.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DN-PERF-SCREEN-A2-V01.log.txt"}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "pass": false,
+  "result": {
+    "control": "canonicalize(src[offsets[s]..offsets[e]]) must equal canonical[s..e] for every leftmost-longest match",
+    "failed_examples": [
+      {
+        "end": 5,
+        "source": "—·ß-# &end  —",
+        "start": 2
+      },
+      {
+        "end": 2,
+        "source": "·日 本x&xend-",
+        "start": 1
+      },
+      {
+        "end": 2,
+        "source": ".·x#’/Bob’smith's",
+        "start": 1
+      },
+      {
+        "end": 8,
+        "source": ".·x#’/Bob’smith's",
+        "start": 2
+      },
+      {
+        "end": 7,
+        "source": " ·&’x_yBob本",
+        "start": 1
+      }
+    ],
+    "patterns_tested": 1449,
+    "sources": 408,
+    "span_checks": 770,
+    "span_failures": 31
+  },
+  "schema": "dragonfly-offset-controls/v01",
+  "span_checks": 770,
+  "span_failures": 31
+}

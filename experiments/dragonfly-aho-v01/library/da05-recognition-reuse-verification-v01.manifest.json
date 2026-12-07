@@ -1,0 +1,34 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da05-recognition-reuse-verification-v01",
+  "title": "DRAGONFLY-I DA-05: recognition conservation, renewal tracking, reuse controls, cancellation horizon and delta disposition",
+  "summary": "Verification of the DA-05 recognition contract. 72 tests pass across dragonfly-aho, dragonfly-alex and dragonfly-chrysalis, including 14 renewal tests that show each reuse and renewal rule, and a random-sequence check that equal fingerprints mean equal digests in both directions. The 60-second, eight-reader concurrency run passes. Clippy with -D warnings and fmt are clean. The generation-digest cross-check of reader results is not implemented (T-CONC partial). The delta disposition is DELTA_NOT_REQUIRED, with reopen conditions. AI-only engineering review; no human review.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/store.rs": "a32ee279f46ce9d7ce6fb42514acfd91273e0f89db27875d62af3d038e9ba185",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs": "a290a7a76e243ca6f9603d36db85e4a60c4da18b3b213b582b26e23708f3c7b3",
+    "rust/dragonfly/crates/dragonfly-chrysalis/tests/recognition_renewal.rs": "1114a16fc10cfb1208b15cdbf4e459eb17aa47eee003a25e19123452efb7c10e"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "chrysalis", "dragonfly-i", "da-05", "verification", "renewal", "reuse", "cancellation", "delta-disposition"],
+  "artifacts": [
+    {"path": "../receipts/DRAGONFLY-RECOGNITION-REUSE-RECEIPTS-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-RECOGNITION-REUSE-RECEIPTS-V01.json"},
+    {"path": "../receipts/DA05-CONCURRENCY-60S-V01.log.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DA05-CONCURRENCY-60S-V01.log.txt"},
+    {"path": "../contracts/DRAGONFLY-RECOGNITION-REVISION-CONTRACT-V01.md", "artifact_class": "design", "media_type": "text/markdown", "label": "DRAGONFLY-RECOGNITION-REVISION-CONTRACT-V01.md"},
+    {"path": "../contracts/DRAGONFLY-GENERATION-ABI-V01.md", "artifact_class": "design", "media_type": "text/markdown", "label": "DRAGONFLY-GENERATION-ABI-V01.md"},
+    {"path": "../reports/DRAGONFLY-RENEWAL-ECONOMICS-V01.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "DRAGONFLY-RENEWAL-ECONOMICS-V01.md"},
+    {"path": "../reports/DRAGONFLY-CANCELLATION-HORIZON-V01.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "DRAGONFLY-CANCELLATION-HORIZON-V01.md"},
+    {"path": "../reports/DRAGONFLY-DELTA-DISPOSITION-V01.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "DRAGONFLY-DELTA-DISPOSITION-V01.md"}
+  ]
+}

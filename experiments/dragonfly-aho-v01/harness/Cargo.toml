@@ -1,0 +1,28 @@
+[package]
+name = "dragonfly-da02-harness"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.96.0"
+publish = false
+
+# Standalone verification workspace. Not a member of the Dragonfly production workspace.
+[workspace]
+
+[dependencies]
+dragonfly-aho = { path = "../../../rust/dragonfly/crates/dragonfly-aho" }
+dragonfly-oracle = { path = "../oracle" }
+serde_json = "1"
+blake3 = "1"
+
+[features]
+# Enables the kernel's controlled-fault hooks. Only the fault binary requires it.
+faults = ["dragonfly-aho/fault-injection"]
+
+[[bin]]
+name = "da02_parity"
+path = "src/bin/da02_parity.rs"
+
+[[bin]]
+name = "da02_fault"
+path = "src/bin/da02_fault.rs"
+required-features = ["faults"]

@@ -1,0 +1,26 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da05-recognition-reuse-attempt-02-superseded",
+  "title": "DRAGONFLY-I DA-05 attempt 02: completed run superseded after a build regression was found",
+  "summary": "Completed run, superseded. Its harness and store completed at 25,000, 100,000 and 200,000 surfaces, with reuse equal to a fresh compile. It is not the result of record. The fingerprint derivation ran on every full build (build 1,389 ms at 200,000 against 744 ms in DA-04), and the bucket-member ledger was keyed by owned strings, which made every catalog copy slower (renewal upsert 947 ms against 488 ms in DA-04). The store was corrected: the derivation moved to check_coherence, and the ledger is keyed by 128-bit contribution values. The corrected run is registered as da05-recognition-reuse-bench-v01. AI-only engineering review; no human review.",
+  "status": "null",
+  "config_sha256": {},
+  "source_sha256": {
+    "experiments/dragonfly-aho-v01/chrysalis-harness/src/bin/recognition_reuse.rs": "95f85489c90571a3e176e613e0eff92b910596d38ae20560e270f1d0fe22f3c6"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "chrysalis", "dragonfly-i", "da-05", "benchmark", "superseded", "regression"],
+  "artifacts": [
+    {"path": "../benchmarks/DA05-RECOGNITION-REUSE-ATTEMPT-02-SUPERSEDED.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DA05-RECOGNITION-REUSE-ATTEMPT-02-SUPERSEDED.json"}
+  ]
+}
