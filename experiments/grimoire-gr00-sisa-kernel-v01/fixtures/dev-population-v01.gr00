@@ -1,0 +1,2077 @@
+FIXTURE f00
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+PRED p2 3
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e0 e1 e2
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB positive flag
+ASSERT ctxB negative flag
+ASSERT ctxB negative flag
+ASSERT ctxA negative p3 e0 e3 e0
+ASSERT ctxA negative flag
+ASSERT ctxB positive p1 e1
+ASSERT ctxB positive p3 e2 e3 e2
+ASSERT ctxB positive flag
+ASSERT ctxB positive p2 e0 e0
+ASSERT ctxB positive p3 e0 e0 e0
+QUERY r00 ctxB (forall $x dSome (not (forall $x dNone (eq $x e2))))
+QUERY r01 ctxB true
+QUERY r02 ctxA (or (and (not (apply p1 e0)) (exists $y dNone (apply p1 e0))) (exists $x dNone (exists $y dAll (apply p2 $x $x))))
+QUERY r03 ctxB (apply p1 e3)
+QUERY r04 ctxB false
+QUERY r05 ctxA (apply p1 e3)
+QUERY r06 ctxB false
+QUERY r07 ctxA (and (not (and (apply p3 e1 e3 e3) (apply flag))) (not (forall $y dAll (apply flag))))
+QUERY r08 ctxB (not (apply p3 e2 e0 e3))
+QUERY r09 ctxA (apply p2 e0 e0)
+QUERY r10 ctxA true
+QUERY r11 ctxA false
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f01
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e0 e1
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA positive p1 e1
+ASSERT ctxB positive p3 e3 e0 e1
+ASSERT ctxB positive flag
+ASSERT ctxA negative p2 e0 e3
+ASSERT ctxB negative p1 e1
+ASSERT ctxB positive p1 e2
+ASSERT ctxB positive p2 e0 e0
+ASSERT ctxB negative p3 e1 e3 e0
+ASSERT ctxA negative p3 e1 e0 e1
+ASSERT ctxB positive flag
+ASSERT ctxA positive p3 e0 e2 e2
+ASSERT ctxA positive p2 e2 e0
+ASSERT ctxA positive p3 e0 e2 e1
+QUERY r00 ctxA true
+QUERY r01 ctxA (or (not false) (exists $z dNoneInc false))
+QUERY r02 ctxB (not (forall $y dSome false))
+QUERY r03 ctxA (forall $y dNone (apply p3 e1 e2 e0))
+QUERY r04 ctxA (apply p3 e0 e0 e3)
+QUERY r05 ctxB (apply p1 $y)
+QUERY r06 ctxA (exists $z dNoneInc (not (not (apply p1 e0))))
+QUERY r07 ctxB true
+QUERY r08 ctxA (and (forall $y dNoneInc (not (eq $y $y))) (not (or (apply flag) (apply flag))))
+QUERY r09 ctxA (exists $y dNoneInc (apply p1 e2))
+QUERY r10 ctxA (and (apply p3 $z e3 e3) (exists $z dNone (forall $x dNone (apply flag))))
+QUERY r11 ctxB (or (forall $x dNoneInc (eq e0 e0)) (apply p3 $z e0 e1))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f02
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2
+DOMAIN dSome incomplete e0 e1 e2
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB positive p3 e0 e0 e2
+ASSERT ctxB negative p2 e1 e1
+ASSERT ctxA negative p2 e0 e2
+ASSERT ctxB negative p1 e1
+ASSERT ctxA negative p1 e0
+ASSERT ctxB negative p3 e1 e1 e1
+ASSERT ctxA positive p1 e2
+ASSERT ctxA positive flag
+ASSERT ctxB positive p1 e1
+ASSERT ctxA negative p3 e2 e0 e1
+ASSERT ctxB positive p3 e2 e2 e0
+DOMAIN dAll complete e0
+ASSERT bad!ctx positive p1 e0
+QUERY r00 ctxA (or (and (not false) (forall $z dAll (apply p1 $z))) (apply p2 e0 e0))
+QUERY r01 ctxA (and (or (exists $x dNone (apply p2 $z e0)) (forall $x dNone true)) (not (not (apply flag))))
+QUERY r02 ctxA false
+QUERY r03 ctxA (forall $x dNone (eq e0 e2))
+QUERY r04 ctxA (apply p1 e2)
+QUERY r05 ctxB (not (or (apply p1 e0) (exists $y dNoneInc true)))
+QUERY r06 ctxA (or (apply flag) (apply flag))
+QUERY r07 ctxB (not (forall $z dNoneInc (eq $x $z)))
+QUERY r08 ctxB false
+QUERY r09 ctxA (exists $x dSome (exists $x dSome (apply p2 $x e0)))
+QUERY r10 ctxB (apply p1 e2)
+QUERY r11 ctxB (forall $y dNoneInc (not (forall $x dNone false)))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f03
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e0 e2 e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative flag
+ASSERT ctxB positive p2 e2 e3
+ASSERT ctxB positive p1 e1
+ASSERT ctxB positive flag
+ASSERT ctxA negative p3 e1 e2 e3
+ASSERT ctxB negative p1 e3
+ASSERT ctxA positive p1 e2
+ASSERT ctxA positive p1 e2
+ASSERT ctxA negative p2 e1 e1
+ASSERT bad!ctx positive p1 e0
+QUERY r00 ctxB (or (exists $y dNone (exists $y dSome (apply p1 e0))) (forall $x dNone (apply p3 $x $x $x)))
+QUERY r01 ctxA (exists $y dNoneInc (forall $y dSome (apply p3 e3 $y e1)))
+QUERY r02 ctxB (eq e3 e2)
+QUERY r03 ctxA (forall $z dAll (forall $y dNoneInc (exists $x dNone (apply p3 e2 $x e0))))
+QUERY r04 ctxA (eq e1 e0)
+QUERY r05 ctxA (apply flag)
+QUERY r06 ctxA (and (apply p2 e1 e2) (not (apply p1 e1)))
+QUERY r07 ctxB (exists $z dNoneInc (apply p2 e2 $z))
+QUERY r08 ctxB (apply p1 e1)
+QUERY r09 ctxA (exists $x dNoneInc (apply p1 $y))
+QUERY r10 ctxA (or (or (apply p1 e3) (eq e0 $x)) (apply flag))
+QUERY r11 ctxB (or (exists $z dSome (eq $z e3)) (apply p1 e0))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f04
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e0
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative p3 e0 e3 e2
+ASSERT ctxB negative p3 e4 e3 e4
+ASSERT ctxA negative flag
+ASSERT ctxA negative p3 e1 e1 e0
+ASSERT ctxB positive p2 e2 e2
+ASSERT ctxA negative p3 e0 e2 e4
+ASSERT ctxA negative p3 e3 e2 e4
+ASSERT ctxA positive p3 e4 e3 e4
+QUERY r00 ctxB (apply p3 e3 e3 $y)
+QUERY r01 ctxB (apply p1 $y)
+QUERY r02 ctxB true
+QUERY r03 ctxA (forall $z dAll (not (not (apply flag))))
+QUERY r04 ctxA (apply p1 e1)
+QUERY r05 ctxB (forall $z dSome true)
+QUERY r06 ctxA false
+QUERY r07 ctxB (exists $x dAll (exists $x dNone (apply p1 $x)))
+QUERY r08 ctxB (or (not (apply p2 e1 e3)) (or (apply p1 e4) (or (eq e4 e4) (apply flag))))
+QUERY r09 ctxB (apply p3 e1 e0 e1)
+QUERY r10 ctxA (or true (exists $x dAll (apply p2 $x $x)))
+QUERY r11 ctxA (apply p2 e1 e0)
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f05
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+PRED p2 3
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p3 e1 e1 e1
+ASSERT ctxA negative p3 e1 e4 e2
+ASSERT ctxB positive p2 e1 e0
+ASSERT ctxA positive p1 e4
+ASSERT ctxB negative p3 e0 e1 e0
+ASSERT ctxA negative p1 e1
+ASSERT ctxB negative p3 e1 e2 e0
+ASSERT ctxA positive p2 e0
+DOMAIN dAll complete e0
+QUERY r00 ctxB (or (forall $z dNone (apply p2 $y $x)) (forall $y dNoneInc (or true (apply flag))))
+QUERY r01 ctxB (exists $z dNone (and (apply p1 e1) (apply p1 e3)))
+QUERY r02 ctxA (apply p3 e3 e4 e1)
+QUERY r03 ctxB (forall $y dSome false)
+QUERY r04 ctxB (and (forall $x dAll false) (exists $z dSome (forall $z dNoneInc false)))
+QUERY r05 ctxB (exists $y dSome (forall $z dNoneInc (forall $y dNoneInc false)))
+QUERY r06 ctxB (and (exists $x dSome (or (apply p1 e4) false)) (forall $z dNoneInc (exists $y dNoneInc (apply p2 $z e1))))
+QUERY r07 ctxA (eq e2 e4)
+QUERY r08 ctxA (exists $z dSome (not (or (eq $z $z) (apply p3 $z e3 e3))))
+QUERY r09 ctxB (and (forall $y dSome (apply p2 $y e3)) true)
+QUERY r10 ctxA (not (apply p1 $x))
+QUERY r11 ctxB (apply p1 e1)
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f06
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e1 e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA positive p3 e3 e3 e2
+ASSERT ctxA positive flag
+ASSERT ctxB positive p3 e1 e0 e2
+ASSERT ctxA positive p2 e0 e3
+ASSERT ctxA positive flag
+ASSERT ctxA positive p2 e3 e2
+ASSERT ctxB negative p1 e1
+ASSERT ctxA positive p1 e2
+ASSERT ctxA negative flag
+ASSERT ctxB positive p2 e1 e1
+ASSERT ctxA negative p2 e1 e2
+QUERY r00 ctxB (or (not (exists $z dAll (apply p1 $z))) (apply flag))
+QUERY r01 ctxB (or true (forall $y dSome false))
+QUERY r02 ctxA (forall $z dSome (exists $y dNoneInc (exists $x dAll (apply p3 e0 e1 e3))))
+QUERY r03 ctxA (forall $z dNoneInc (forall $y dAll (eq $z $y)))
+QUERY r04 ctxA (forall $y dNone (forall $y dSome (not (apply flag))))
+QUERY r05 ctxA (or (or (not (apply p3 e1 e0 $x)) false) (and (not (apply p2 e3 $x)) (exists $y dNone (eq e2 $y))))
+QUERY r06 ctxA true
+QUERY r07 ctxB (or (exists $x dNone (eq $x $x)) (forall $y dNoneInc (and (apply p3 e3 e1 e3) (apply flag))))
+QUERY r08 ctxA (apply flag)
+QUERY r09 ctxA (and (and (eq e2 e2) (apply flag)) (exists $x dSome (not (apply flag))))
+QUERY r10 ctxA (eq e3 e1)
+QUERY r11 ctxB (forall $y dNoneInc false)
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f07
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e0 e1 e2 e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB positive p3 e2 e1 e0
+ASSERT ctxA positive p3 e1 e0 e1
+ASSERT ctxB negative p2 e0 e2
+ASSERT ctxB negative flag
+ASSERT ctxB negative p2 e1 e3
+ASSERT ctxA negative p3 e1 e0 e1
+ASSERT ctxB negative flag
+ASSERT ctxA positive p1 e0
+ASSERT ctxB negative p1 e1
+ASSERT ctxA negative p3 e1 e1 e2
+ASSERT ctxA positive p1 e3
+ASSERT ctxA positive p2 e1 e2
+ASSERT ctxB negative p3 e1 e3 e3
+ASSERT ctxB negative p1 e2
+ASSERT ctxA negative p2 e3 e3
+ASSERT ctxA positive p2 e0
+QUERY r00 ctxA (forall $x dNoneInc (not (apply flag)))
+QUERY r01 ctxA (exists $x dNone (eq e0 $x))
+QUERY r02 ctxA (forall $y dSome (exists $z dNone (apply flag)))
+QUERY r03 ctxA (and (or (or (eq e0 e2) (apply p1 e1)) (and (apply p1 e3) (apply p3 e2 e3 e0))) false)
+QUERY r04 ctxB (apply p1 e1)
+QUERY r05 ctxA (or (and (not (eq e1 e3)) (eq e1 e3)) (forall $x dNoneInc (apply p1 e3)))
+QUERY r06 ctxB (and (apply flag) (or false false))
+QUERY r07 ctxB (exists $x dNoneInc (apply p1 e3))
+QUERY r08 ctxB (forall $y dSome true)
+QUERY r09 ctxB (eq e1 e0)
+QUERY r10 ctxA (apply p1 e3)
+QUERY r11 ctxB (exists $y dNoneInc (forall $x dAll (and true true)))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f08
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2
+DOMAIN dSome incomplete e0 e1 e2
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA positive p1 e1
+ASSERT ctxA positive flag
+ASSERT ctxA positive p2 e2 e0
+ASSERT ctxB positive p2 e1 e0
+ASSERT ctxA negative flag
+ASSERT ctxB positive flag
+ASSERT ctxA negative p1 e2
+QUERY r00 ctxA false
+QUERY r01 ctxB (apply p1 e1)
+QUERY r02 ctxB (or (forall $z dSome (forall $z dSome (apply p2 $z $y))) (or (and (eq e2 e0) (apply p1 e2)) (eq $y e1)))
+QUERY r03 ctxA true
+QUERY r04 ctxB (or (forall $x dSome (exists $y dSome (apply p3 $x $z $x))) (apply p1 e0))
+QUERY r05 ctxA (forall $y dNoneInc (and (and (apply p2 $x $y) (apply p1 e1)) (forall $x dSome (apply p1 e0))))
+QUERY r06 ctxA (not (forall $y dNone (apply p1 e1)))
+QUERY r07 ctxB (not (exists $x dNone (not (apply p3 $x $x $x))))
+QUERY r08 ctxA (and (and (exists $z dSome (apply p1 e2)) (or (eq e0 e0) false)) (or (apply p3 e0 $y e1) (apply p1 e0)))
+QUERY r09 ctxA (not (not (apply flag)))
+QUERY r10 ctxB (forall $z dAll (or (eq e1 e0) (exists $z dNoneInc true)))
+QUERY r11 ctxB (and (and (forall $y dNone true) (or (apply flag) (apply p1 e0))) (apply p3 e1 e2 e1))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f09
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e3 e4
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p2 e1 e1
+ASSERT ctxA positive p2 e2 e3
+ASSERT ctxA positive p2 e4 e4
+ASSERT ctxB positive p1 e3
+ASSERT ctxA negative flag
+ASSERT ctxA negative p2 e3 e3
+ASSERT ctxA negative p2 e4 e4
+ASSERT ctxB negative p2 e2 e1
+ASSERT ctxB positive p1 e4
+ASSERT ctxB positive p3 e3 e4 e3
+ASSERT ctxA negative flag
+ASSERT ctxA positive p2 e2 e3
+ASSERT ctxA positive p2 e0
+QUERY r00 ctxA (and false (exists $y dAll (not (apply p1 e2))))
+QUERY r01 ctxA (exists $y dNone (eq e2 $y))
+QUERY r02 ctxB (not false)
+QUERY r03 ctxB (exists $y dAll (exists $y dNone (or (apply flag) false)))
+QUERY r04 ctxB (or (apply p2 $x e3) (apply p1 $x))
+QUERY r05 ctxB (and (and (forall $z dSome (eq $y e3)) (forall $y dNoneInc true)) (or (apply p1 e2) (apply p2 e4 e3)))
+QUERY r06 ctxA (forall $z dNone (apply p1 $z))
+QUERY r07 ctxA (apply flag)
+QUERY r08 ctxA (apply flag)
+QUERY r09 ctxB (or (apply p1 e3) (exists $y dNoneInc (exists $y dAll true)))
+QUERY r10 ctxB true
+QUERY r11 ctxB false
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f10
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4 e5
+DOMAIN dSome incomplete e1 e2 e4
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative flag
+ASSERT ctxB negative flag
+ASSERT ctxB negative p3 e2 e5 e5
+ASSERT ctxB negative flag
+ASSERT ctxA positive p1 e1
+ASSERT ctxB negative flag
+ASSERT ctxA negative p1 e1
+ASSERT ctxA negative flag
+ASSERT ctxB positive p2 e3 e2
+ASSERT ctxA positive p2 e2 e3
+ASSERT ctxB positive p1 e1
+ASSERT ctxA negative p1 e4
+ASSERT ctxB negative p3 e1 e1 e2
+ASSERT ctxB negative p3 e2 e1 e1
+ASSERT ctxA positive p1 e5
+ASSERT ctxA positive p2 e0
+ASSERT ctxA negative nope e0
+QUERY r00 ctxA true
+QUERY r01 ctxB (exists $x dNoneInc true)
+QUERY r02 ctxB (apply p1 e1)
+QUERY r03 ctxB (apply p2 e2 e1)
+QUERY r04 ctxA (exists $x dNoneInc true)
+QUERY r05 ctxB (or false (not (or (apply p2 $y e5) true)))
+QUERY r06 ctxA (apply p2 e3 e0)
+QUERY r07 ctxA (or (exists $x dAll (forall $y dNoneInc (apply p3 e2 $x e4))) (or (or (eq e5 e5) false) (and true (apply p2 $y e5))))
+QUERY r08 ctxB (forall $y dAll (forall $z dAll (exists $y dAll (apply p3 e1 $y $z))))
+QUERY r09 ctxA true
+QUERY r10 ctxA (forall $y dSome (exists $y dNone (and (apply p2 $y $y) false)))
+QUERY r11 ctxB (or (or (not false) (apply flag)) (not (forall $y dAll (apply flag))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f11
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4 e5
+DOMAIN dSome incomplete e1 e2 e3 e4
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB positive p2 e4 e1
+ASSERT ctxA positive flag
+ASSERT ctxA negative p3 e2 e5 e1
+ASSERT ctxA positive flag
+ASSERT ctxA positive flag
+ASSERT ctxB negative p2 e2 e0
+ASSERT ctxA positive p3 e1 e1 e2
+ASSERT ctxA negative flag
+ASSERT ctxA positive p2 e1 e0
+ASSERT ctxA negative p2 e3 e1
+ASSERT ctxB positive flag
+ASSERT ctxB positive p1 e3
+ASSERT ctxA positive p1 e5
+ASSERT ctxB positive p1 e1
+ASSERT ctxA positive p2 e0
+QUERY r00 ctxA (exists $x dSome (apply p2 $x $x))
+QUERY r01 ctxB (apply p3 $y $y e2)
+QUERY r02 ctxA (apply p1 e0)
+QUERY r03 ctxB (exists $x dAll (apply flag))
+QUERY r04 ctxA (and (or (not true) (exists $y dSome (apply p3 e2 e1 e3))) (or (apply p1 e5) (exists $z dSome (apply p3 $z e4 $y))))
+QUERY r05 ctxA (not (or (apply p3 e5 e1 e0) (and (eq $z e3) false)))
+QUERY r06 ctxB (or (and (or (apply p3 $y e2 e3) (apply flag)) (exists $y dSome (apply flag))) (not (exists $z dSome (apply p2 $z $z))))
+QUERY r07 ctxA (forall $x dAll (or (forall $y dAll (apply p3 e0 $y e1)) (apply p2 $x e3)))
+QUERY r08 ctxA (apply flag)
+QUERY r09 ctxA false
+QUERY r10 ctxB (and (forall $y dNone (or true (apply p1 e0))) (exists $x dNone (or (apply p2 $x e1) true)))
+QUERY r11 ctxA (and (apply p1 e5) (forall $z dAll (apply p1 e1)))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f12
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+PRED p2 3
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e0
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA positive flag
+ASSERT ctxB positive p1 e1
+ASSERT ctxB positive p1 e2
+ASSERT ctxB negative p1 e1
+ASSERT ctxB negative p3 e1 e2 e3
+ASSERT ctxA positive p3 e1 e1 e1
+ASSERT ctxB negative flag
+ASSERT ctxA negative p1 e2
+ASSERT ctxB positive p3 e4 e4 e3
+ASSERT ctxA positive p1 e0
+DOMAIN dAll complete e0
+ASSERT bad!ctx positive p1 e0
+QUERY r00 ctxB (and (exists $x dNoneInc (not true)) false)
+QUERY r01 ctxB (not (exists $x dSome (apply p3 e2 e4 e0)))
+QUERY r02 ctxB (forall $x dSome (or (and (apply p1 $x) false) (and (apply p1 $x) false)))
+QUERY r03 ctxB (apply p3 $x e0 e0)
+QUERY r04 ctxB (exists $y dNoneInc (or (apply p1 e2) (exists $y dNone (apply p1 $y))))
+QUERY r05 ctxA (and (apply flag) (apply p2 e1 e3))
+QUERY r06 ctxB (and (eq e4 $z) (forall $x dNone (or (apply p2 $x e2) (apply p2 e3 e3))))
+QUERY r07 ctxA (apply p2 e2 $z)
+QUERY r08 ctxB (exists $x dNone (not (apply p3 e4 $x $y)))
+QUERY r09 ctxB (forall $x dSome (not (forall $x dAll (apply flag))))
+QUERY r10 ctxB (and (and (not (apply p1 e1)) (not (apply p2 e4 e3))) (exists $y dNone (forall $x dNoneInc false)))
+QUERY r11 ctxB (forall $z dAll (exists $y dNone (eq e4 e2)))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f13
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+PRED p2 3
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative p3 e0 e1 e3
+ASSERT ctxB positive flag
+ASSERT ctxB positive p1 e2
+ASSERT ctxB negative flag
+ASSERT ctxA negative p1 e1
+ASSERT ctxB negative p2 e3 e3
+ASSERT ctxA positive flag
+ASSERT ctxA negative p2 e0 e1
+ASSERT ctxA negative p1 e3
+ASSERT ctxA positive flag
+ASSERT ctxA positive p3 e2 e2 e1
+ASSERT ctxB negative p1 e3
+DOMAIN dAll complete e0
+QUERY r00 ctxB (forall $y dSome (forall $x dNoneInc (apply p1 e1)))
+QUERY r01 ctxA (or (forall $x dNone (forall $x dNone (apply p1 e0))) (forall $y dSome (or false (apply p1 $y))))
+QUERY r02 ctxB (not (eq e0 $z))
+QUERY r03 ctxA (eq $z e3)
+QUERY r04 ctxA (exists $x dSome (and (forall $z dNone (apply p1 $z)) (apply p3 e1 $x $x)))
+QUERY r05 ctxA (exists $y dSome (forall $z dNone false))
+QUERY r06 ctxB (exists $z dSome (apply p2 e1 $z))
+QUERY r07 ctxA (forall $y dNoneInc (exists $y dNoneInc (forall $z dAll (apply p3 e0 $y e3))))
+QUERY r08 ctxA (exists $x dAll (or (apply p2 e0 e1) (eq e0 e2)))
+QUERY r09 ctxB true
+QUERY r10 ctxB (exists $y dNoneInc (apply p3 $y $y $y))
+QUERY r11 ctxA (apply flag)
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f14
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4 e5
+DOMAIN dSome incomplete e1 e2 e3 e5
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA positive flag
+ASSERT ctxB positive p3 e2 e1 e0
+ASSERT ctxA negative p1 e3
+ASSERT ctxA negative p2 e1 e2
+ASSERT ctxB positive p1 e5
+ASSERT ctxB positive p2 e3 e1
+ASSERT bad!ctx positive p1 e0
+QUERY r00 ctxB true
+QUERY r01 ctxA (apply flag)
+QUERY r02 ctxA (eq e3 e2)
+QUERY r03 ctxB (or (forall $y dNoneInc (not true)) (eq $x e1))
+QUERY r04 ctxB (and (apply p2 e4 $z) (exists $y dAll (and (apply flag) (apply p2 e2 $y))))
+QUERY r05 ctxA (apply p2 e3 e0)
+QUERY r06 ctxB (or (apply p2 e4 e4) (exists $x dNone (and (eq e0 $x) (apply p1 e2))))
+QUERY r07 ctxA (exists $y dNone (exists $z dNone (not (apply p1 e5))))
+QUERY r08 ctxB (and (or true (apply p1 e3)) (and (forall $z dNoneInc (apply p1 e5)) (exists $y dSome (apply p1 e3))))
+QUERY r09 ctxB (or (forall $z dNone false) (apply flag))
+QUERY r10 ctxA (or (and (forall $x dNoneInc (apply flag)) (and (apply p1 e3) true)) (forall $y dAll (or (apply flag) (apply p1 $y))))
+QUERY r11 ctxA (or (and (apply flag) (and (apply flag) (apply p3 e4 e2 e0))) (forall $z dNone (not (apply flag))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f15
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2
+DOMAIN dSome incomplete
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA positive p1 e1
+ASSERT ctxA negative p3 e0 e2 e1
+ASSERT ctxA positive flag
+ASSERT ctxA negative flag
+ASSERT ctxB negative flag
+ASSERT ctxA positive p1 e2
+ASSERT ctxA positive p3 e2 e0 e0
+ASSERT ctxA negative p1 e0
+ASSERT ctxA positive p1 e0
+ASSERT ctxB negative p2 e1 e0
+ASSERT ctxA negative p1 e0
+ASSERT ctxB positive p2 e2 e0
+ASSERT ctxB negative flag
+QUERY r00 ctxA (not (apply p1 e2))
+QUERY r01 ctxB (exists $z dAll (apply p3 e2 $z $z))
+QUERY r02 ctxA (and (apply p1 e0) (apply p2 e1 e0))
+QUERY r03 ctxA false
+QUERY r04 ctxB (forall $x dSome (exists $x dNoneInc (apply p2 $x $z)))
+QUERY r05 ctxB false
+QUERY r06 ctxA (forall $y dSome (not (forall $x dAll (apply p2 $y $x))))
+QUERY r07 ctxB (forall $x dSome (apply p2 $x e2))
+QUERY r08 ctxA (and (eq e0 e1) (and (forall $z dSome (apply p1 e1)) (forall $z dNoneInc (apply p2 e1 $z))))
+QUERY r09 ctxB (apply p1 e0)
+QUERY r10 ctxB false
+QUERY r11 ctxB false
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f16
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e3 e4
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative flag
+ASSERT ctxB positive p1 e4
+ASSERT ctxA positive p1 e2
+ASSERT ctxA positive p2 e3 e1
+ASSERT ctxB negative flag
+ASSERT ctxB negative p2 e1 e2
+ASSERT ctxB negative p2 e4 e1
+ASSERT ctxA positive p1 e3
+ASSERT ctxA negative p2 e2 e2
+ASSERT ctxA negative p2 e3 e1
+ASSERT ctxA negative flag
+ASSERT ctxB positive p2 e3 e2
+QUERY r00 ctxA (and (eq e0 e1) (exists $y dAll false))
+QUERY r01 ctxA (exists $x dSome (apply flag))
+QUERY r02 ctxB (or (forall $x dAll (forall $y dNone (eq e1 $x))) (forall $z dSome (and (apply p2 $z $z) (apply p3 $z e3 $z))))
+QUERY r03 ctxA (and (and (forall $y dAll (apply p1 e4)) (and (apply p3 e0 e0 e3) (apply p1 e1))) (not (forall $y dSome (apply p1 $y))))
+QUERY r04 ctxA false
+QUERY r05 ctxB (or (apply p1 $x) (eq e0 e3))
+QUERY r06 ctxA (exists $y dNoneInc (or (apply p2 e2 $y) (exists $z dNone true)))
+QUERY r07 ctxA (forall $x dNoneInc (exists $z dAll (apply p2 $x $z)))
+QUERY r08 ctxA (apply p1 $y)
+QUERY r09 ctxA (exists $x dAll (and (exists $y dAll (apply p1 $x)) (forall $x dAll (apply p1 e4))))
+QUERY r10 ctxB (apply flag)
+QUERY r11 ctxB (or (forall $x dAll (forall $z dNoneInc (apply p3 $z e1 $z))) (exists $x dNone (exists $x dNone (apply p2 e4 $x))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f17
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2
+DOMAIN dSome incomplete e0 e1
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p3 e0 e1 e2
+ASSERT ctxA positive flag
+ASSERT ctxA positive flag
+ASSERT ctxB negative flag
+ASSERT ctxA positive flag
+ASSERT ctxB positive flag
+ASSERT ctxB positive flag
+ASSERT ctxB positive p1 e0
+ASSERT ctxA positive p1 e2
+ASSERT ctxA positive p3 e1 e2 e0
+ASSERT ctxA negative p3 e1 e0 e0
+ASSERT ctxB negative p1 e0
+ASSERT ctxB negative p3 e1 e1 e2
+ASSERT ctxA positive p2 e0 e1
+ASSERT ctxA negative p3 e0 e1 e2
+QUERY r00 ctxA (forall $z dNone (exists $y dAll (and true (eq $y e0))))
+QUERY r01 ctxB (apply p1 e2)
+QUERY r02 ctxA (exists $x dNoneInc (or (apply p1 $x) (apply p2 e0 $x)))
+QUERY r03 ctxB (exists $x dNone (or (forall $z dAll false) (and false false)))
+QUERY r04 ctxA (apply p2 e1 $y)
+QUERY r05 ctxB (apply p2 $y e1)
+QUERY r06 ctxB (forall $y dNone (exists $x dAll (exists $y dSome (apply p3 $y $y $y))))
+QUERY r07 ctxB (and (or (exists $y dNoneInc false) (exists $z dNone (apply flag))) (not (apply p2 e0 e2)))
+QUERY r08 ctxB (exists $z dSome (or (or false (apply p2 $z e1)) (apply p2 e2 $z)))
+QUERY r09 ctxB (forall $z dAll (or (apply p2 e1 $z) (forall $y dNoneInc (eq $y $y))))
+QUERY r10 ctxB (apply p2 e2 e2)
+QUERY r11 ctxB false
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f18
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e0
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA positive flag
+ASSERT ctxB negative flag
+ASSERT ctxA negative p2 e0 e0
+ASSERT ctxA negative p1 e2
+ASSERT ctxB negative p2 e3 e2
+ASSERT ctxA negative p3 e0 e0 e0
+QUERY r00 ctxA (exists $x dAll (exists $x dAll (forall $z dAll (apply p1 $y))))
+QUERY r01 ctxA (forall $y dSome (and true true))
+QUERY r02 ctxB (forall $x dNoneInc (or (apply flag) (apply p1 $x)))
+QUERY r03 ctxB (forall $y dNoneInc (forall $z dNone (exists $y dAll true)))
+QUERY r04 ctxA (apply p2 e2 e0)
+QUERY r05 ctxB (not (forall $y dSome (apply p1 $y)))
+QUERY r06 ctxB (not true)
+QUERY r07 ctxB (forall $x dAll (apply p2 $x e3))
+QUERY r08 ctxB (not (and (and (apply p1 e3) (apply flag)) (or (apply p2 e3 e0) (apply flag))))
+QUERY r09 ctxA (forall $y dSome (apply p2 $y e3))
+QUERY r10 ctxB (and (apply p2 $x e2) (or (forall $x dNoneInc true) (exists $x dNone (apply p3 $x e1 e1))))
+QUERY r11 ctxA (not (exists $z dNone (exists $y dNoneInc (apply p2 $y e0))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f19
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e1 e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p1 e0
+ASSERT ctxB positive p2 e2 e2
+ASSERT ctxB positive p3 e3 e0 e0
+ASSERT ctxA positive p2 e2 e2
+ASSERT ctxA negative flag
+ASSERT ctxB negative flag
+ASSERT ctxA negative p3 e3 e1 e3
+ASSERT ctxA positive flag
+ASSERT ctxB negative p3 e3 e3 e1
+ASSERT ctxA positive p1 e3
+ASSERT ctxB positive p3 e2 e2 e3
+ASSERT ctxA negative nope e0
+QUERY r00 ctxB (or (apply p1 $y) (apply p1 e1))
+QUERY r01 ctxB (apply p2 $x e2)
+QUERY r02 ctxB false
+QUERY r03 ctxB (not (forall $z dSome (forall $z dAll false)))
+QUERY r04 ctxA (apply flag)
+QUERY r05 ctxB (apply p3 e2 e0 e0)
+QUERY r06 ctxA (exists $y dNone (apply p3 e2 $y $x))
+QUERY r07 ctxB (or (apply p3 e1 e1 e3) (eq e3 e1))
+QUERY r08 ctxA (or (exists $z dAll (exists $y dNoneInc (apply p1 e3))) (or (and (apply p1 e1) (apply p3 e0 e0 e1)) (or (apply p1 e2) (eq e0 e0))))
+QUERY r09 ctxA true
+QUERY r10 ctxA (exists $z dAll (exists $x dAll (not (eq $x e0))))
+QUERY r11 ctxA (or (or (exists $y dNone (apply p2 $y $y)) (apply p1 e0)) (exists $z dSome (forall $z dSome false)))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f20
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e0 e1 e2
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative p2 e0 e3
+ASSERT ctxB positive p2 e3 e3
+ASSERT ctxB negative flag
+ASSERT ctxA negative p1 e3
+ASSERT ctxB negative p1 e3
+ASSERT ctxA negative p3 e0 e1 e3
+ASSERT ctxB positive flag
+ASSERT ctxA negative p2 e1 e2
+ASSERT ctxA negative p1 e2
+ASSERT ctxB negative flag
+ASSERT ctxB negative p2 e2 e2
+ASSERT ctxB positive p3 e1 e0 e0
+ASSERT ctxA positive p1 e2
+ASSERT ctxB negative p2 e2 e2
+ASSERT ctxA negative p2 e0 e2
+ASSERT ctxA negative p3 e3 e2 e3
+QUERY r00 ctxA (or (forall $x dSome (and (apply flag) (apply p2 $x $x))) (not (forall $z dNone (apply p1 $z))))
+QUERY r01 ctxA (forall $z dNone (forall $z dSome (apply p1 e3)))
+QUERY r02 ctxB (forall $x dNone (not (apply p1 e2)))
+QUERY r03 ctxA (not (not (apply p3 e0 e0 e0)))
+QUERY r04 ctxA (apply p2 e3 e2)
+QUERY r05 ctxB (forall $x dAll (exists $x dNoneInc (exists $y dNoneInc (eq $y $x))))
+QUERY r06 ctxA (apply p1 e2)
+QUERY r07 ctxA true
+QUERY r08 ctxB false
+QUERY r09 ctxB (or false (exists $y dSome (exists $z dAll false)))
+QUERY r10 ctxA (exists $z dNone true)
+QUERY r11 ctxB (not (exists $y dSome (exists $y dNone (apply p3 $y e1 $y))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f21
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e0 e1 e2
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative p3 e3 e0 e0
+ASSERT ctxB positive p1 e2
+ASSERT ctxB positive p2 e2 e2
+ASSERT ctxA negative p2 e2 e2
+ASSERT ctxB positive p2 e2 e1
+ASSERT ctxB positive p1 e1
+ASSERT ctxA positive p2 e0 e2
+ASSERT ctxB positive p1 e1
+ASSERT ctxA positive p1 e1
+ASSERT ctxA negative p1 e2
+ASSERT ctxB negative p1 e1
+ASSERT ctxA positive flag
+ASSERT ctxB negative p2 e1 e1
+ASSERT ctxB negative p3 e1 e3 e0
+ASSERT ctxA negative p3 e3 e3 e2
+ASSERT ctxB negative flag
+ASSERT ctxA positive p2 e0
+QUERY r00 ctxA (apply p1 e1)
+QUERY r01 ctxA (forall $z dAll false)
+QUERY r02 ctxB (or (or (and (apply p2 e3 e0) (apply p2 e2 $x)) (eq $z $z)) (forall $y dNone (exists $z dNoneInc (apply p1 $y))))
+QUERY r03 ctxB (and (forall $y dAll (and false (apply p1 $y))) (exists $z dAll (not (apply p3 e2 e1 $z))))
+QUERY r04 ctxA (not (exists $z dAll (apply p2 e0 e0)))
+QUERY r05 ctxB (and (forall $x dSome (not (apply p3 $x e2 e2))) (forall $z dSome (forall $z dNone true)))
+QUERY r06 ctxB (apply p1 e1)
+QUERY r07 ctxA (exists $x dNoneInc (apply p3 e1 e0 e0))
+QUERY r08 ctxB (eq e0 e1)
+QUERY r09 ctxB (apply p1 e1)
+QUERY r10 ctxB (and (exists $y dAll (apply p3 e3 $y $y)) (or (forall $y dAll (apply p2 $y e1)) true))
+QUERY r11 ctxB (not (apply flag))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f22
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4 e5
+DOMAIN dSome incomplete e0 e2 e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA positive p3 e0 e5 e2
+ASSERT ctxA negative p2 e1 e2
+ASSERT ctxA positive flag
+ASSERT ctxA negative flag
+ASSERT ctxA negative p3 e5 e0 e0
+ASSERT ctxA negative p1 e3
+ASSERT ctxB negative p3 e3 e0 e5
+ASSERT ctxA negative p3 e0 e4 e0
+ASSERT ctxB negative p2 e4 e4
+DOMAIN dAll complete e0
+QUERY r00 ctxB (exists $z dNone (forall $z dNoneInc (and (eq $z $z) (eq $z $z))))
+QUERY r01 ctxB (apply p1 e1)
+QUERY r02 ctxA (apply p3 e4 e3 e1)
+QUERY r03 ctxA (or (eq e3 e3) (forall $x dAll (forall $y dAll (apply p1 e3))))
+QUERY r04 ctxB (apply flag)
+QUERY r05 ctxA (apply p3 e0 $z e1)
+QUERY r06 ctxB (exists $x dNoneInc (eq $y e2))
+QUERY r07 ctxA (and (or (apply p1 e0) (eq e0 e0)) (and (apply p1 e1) (and (apply p3 e3 e5 e1) true)))
+QUERY r08 ctxB (forall $z dNoneInc (apply p1 $z))
+QUERY r09 ctxB (apply p1 e5)
+QUERY r10 ctxA (forall $x dAll (and (apply flag) (apply p1 e2)))
+QUERY r11 ctxB (eq e2 e2)
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f23
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e0
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB positive flag
+ASSERT ctxB positive p1 e1
+ASSERT ctxB negative flag
+ASSERT ctxA positive p2 e0 e1
+ASSERT ctxB negative flag
+ASSERT ctxB negative p3 e2 e1 e3
+ASSERT ctxA positive p2 e2 e1
+ASSERT ctxA positive p1 e1
+ASSERT ctxB positive p1 e2
+ASSERT ctxA positive p2 e0 e0
+ASSERT ctxB negative p1 e3
+ASSERT ctxB negative flag
+ASSERT ctxA positive p2 e0 e0
+ASSERT ctxA negative p2 e1 e0
+QUERY r00 ctxB (apply flag)
+QUERY r01 ctxA (or (apply p2 e0 e0) (apply p1 e2))
+QUERY r02 ctxB (and (apply flag) (exists $x dNone (and (apply p3 e0 $z e1) false)))
+QUERY r03 ctxA (or (not (apply p3 e3 e2 e0)) (apply p2 e2 e3))
+QUERY r04 ctxA (not (apply p3 e3 e1 e2))
+QUERY r05 ctxA (not true)
+QUERY r06 ctxA (not (apply flag))
+QUERY r07 ctxA (and (exists $x dNone (forall $x dSome false)) (and (or (apply p1 $z) (apply p2 $x e3)) (forall $x dSome true)))
+QUERY r08 ctxB (forall $y dSome (not true))
+QUERY r09 ctxA (apply p3 e0 e3 e0)
+QUERY r10 ctxB (exists $z dNoneInc (exists $z dSome (and (apply p3 e3 $z e1) (eq $z e0))))
+QUERY r11 ctxB (apply p1 e3)
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f24
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+PRED p2 3
+DOMAIN dAll complete e0 e1 e2 e3 e4 e5
+DOMAIN dSome incomplete e0 e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB positive p3 e4 e2 e5
+ASSERT ctxA positive p3 e2 e0 e5
+ASSERT ctxA positive p2 e1 e4
+ASSERT ctxB negative p2 e0 e5
+ASSERT ctxB negative flag
+ASSERT ctxB positive p1 e5
+ASSERT ctxA negative p2 e4 e2
+ASSERT ctxA negative flag
+ASSERT ctxB negative flag
+ASSERT ctxA positive flag
+ASSERT ctxA positive flag
+QUERY r00 ctxA (apply flag)
+QUERY r01 ctxA (or (forall $y dAll (or true false)) (eq e3 e2))
+QUERY r02 ctxB (exists $y dSome true)
+QUERY r03 ctxA (apply p3 e1 e3 e5)
+QUERY r04 ctxB (exists $z dAll (or (forall $y dSome (apply flag)) (and (apply p1 $z) true)))
+QUERY r05 ctxA (forall $x dAll (apply p1 $x))
+QUERY r06 ctxA (apply p3 e1 e3 e1)
+QUERY r07 ctxA (eq e1 e3)
+QUERY r08 ctxA (forall $z dAll (and (not (apply p1 $y)) (apply p2 e2 $z)))
+QUERY r09 ctxB (forall $y dNoneInc (apply p2 e3 $y))
+QUERY r10 ctxB (forall $y dNoneInc (apply p2 e0 e2))
+QUERY r11 ctxA (exists $z dAll (or (apply p1 $z) (and (apply p1 e0) (apply flag))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f25
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e0 e4
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative p1 e0
+ASSERT ctxB positive flag
+ASSERT ctxB negative p2 e3 e1
+ASSERT ctxB negative p1 e1
+ASSERT ctxB positive p3 e1 e0 e1
+ASSERT ctxB positive p2 e0 e1
+ASSERT ctxA positive p3 e1 e0 e2
+ASSERT ctxB negative p1 e2
+ASSERT ctxB positive flag
+QUERY r00 ctxB (forall $y dNoneInc (exists $z dNone (or true (apply p1 $y))))
+QUERY r01 ctxB false
+QUERY r02 ctxA (exists $z dSome (not (forall $z dNoneInc (apply p1 e3))))
+QUERY r03 ctxB (or (forall $z dNoneInc true) (exists $x dNone (and true false)))
+QUERY r04 ctxA (or (exists $y dNoneInc (not (eq $y $y))) (forall $z dAll false))
+QUERY r05 ctxB (and false (forall $y dAll (not (apply p1 $y))))
+QUERY r06 ctxB (forall $y dSome (exists $x dNoneInc (exists $y dNoneInc (apply p3 e1 $x $y))))
+QUERY r07 ctxA (apply flag)
+QUERY r08 ctxB (or false (apply p3 e3 e4 e3))
+QUERY r09 ctxA (apply p3 e1 e1 e4)
+QUERY r10 ctxB (or (exists $y dAll (exists $x dAll (eq $z e1))) (not (not (eq e2 $y))))
+QUERY r11 ctxA (not (apply p2 e1 e3))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f26
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e1 e2
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p3 e3 e0 e0
+ASSERT ctxB negative p2 e3 e0
+ASSERT ctxB positive p2 e0 e3
+ASSERT ctxB negative p2 e1 e0
+ASSERT ctxA negative p3 e1 e0 e1
+ASSERT ctxA positive p3 e2 e2 e1
+ASSERT ctxA negative p3 e2 e1 e0
+ASSERT ctxA negative p1 e2
+ASSERT ctxB positive p3 e0 e3 e1
+ASSERT ctxA positive p3 e1 e1 e3
+ASSERT ctxB negative p3 e0 e3 e3
+QUERY r00 ctxA (apply p1 e1)
+QUERY r01 ctxB (forall $x dNoneInc (not false))
+QUERY r02 ctxA (forall $z dAll (not (apply p1 $z)))
+QUERY r03 ctxB (apply flag)
+QUERY r04 ctxA (and (and (and true (apply p1 e3)) (forall $y dNone false)) (or (apply p3 e2 e1 e2) (and (apply p1 e1) (apply p3 e3 $x e1))))
+QUERY r05 ctxB false
+QUERY r06 ctxA false
+QUERY r07 ctxB (exists $x dSome (exists $y dSome (exists $y dNoneInc (apply p3 $x $z $x))))
+QUERY r08 ctxB (or (or (exists $y dNoneInc (apply p1 $y)) (forall $y dNone (apply p1 $y))) (not (and false (eq e1 e3))))
+QUERY r09 ctxB (and (and (not false) (not false)) (exists $z dAll (apply p3 $z $z $x)))
+QUERY r10 ctxB (not (or (exists $x dNoneInc true) (forall $z dNone (eq $z e2))))
+QUERY r11 ctxB (exists $z dAll (or (forall $z dNoneInc (apply p1 $z)) (exists $x dSome (apply p3 e1 $x e3))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f27
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e0 e1 e2 e3 e4
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p1 e1
+ASSERT ctxB negative flag
+ASSERT ctxA positive p2 e3 e2
+ASSERT ctxA negative flag
+ASSERT ctxA negative p2 e2 e2
+ASSERT ctxA positive flag
+ASSERT ctxB positive p2 e2 e3
+ASSERT ctxB positive p3 e1 e0 e4
+ASSERT ctxB positive flag
+ASSERT ctxB negative p3 e4 e2 e1
+ASSERT ctxA negative p1 e1
+ASSERT ctxA positive p1 e0
+ASSERT ctxA positive p2 e3 e1
+ASSERT ctxB positive p3 e4 e1 e2
+ASSERT ctxB positive p2 e1 e4
+ASSERT ctxA negative p1 e4
+ASSERT ctxB positive flag
+ASSERT ctxA positive p2 e0
+DOMAIN dAll complete e0
+QUERY r00 ctxB (forall $x dSome (eq $y e0))
+QUERY r01 ctxA (or (apply flag) (and (or (apply p2 e4 e1) (eq e2 e1)) (forall $x dNoneInc (apply p1 e2))))
+QUERY r02 ctxA (exists $z dNone true)
+QUERY r03 ctxA (eq e3 e0)
+QUERY r04 ctxB (forall $z dNoneInc (or (and (apply p1 $x) false) (not true)))
+QUERY r05 ctxB (and (eq e0 e1) (apply p1 e2))
+QUERY r06 ctxB false
+QUERY r07 ctxA (forall $z dSome (apply flag))
+QUERY r08 ctxA (exists $y dNone (apply p1 $y))
+QUERY r09 ctxB (not (and (forall $y dNone (apply p1 e0)) (apply p2 $x $z)))
+QUERY r10 ctxA (apply p3 e4 $y e3)
+QUERY r11 ctxA (and (apply flag) (apply p1 e4))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f28
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative flag
+ASSERT ctxB negative p2 e0 e4
+ASSERT ctxA positive p3 e4 e1 e3
+ASSERT ctxA negative p1 e4
+ASSERT ctxB positive p1 e2
+ASSERT ctxB negative p2 e3 e3
+ASSERT ctxA positive p1 e3
+QUERY r00 ctxB (apply p2 e2 $z)
+QUERY r01 ctxA (apply p2 e4 e2)
+QUERY r02 ctxA (eq e4 e4)
+QUERY r03 ctxB (or (apply p1 e3) (or (apply p1 e4) (exists $x dNone (apply p3 $x $z $x))))
+QUERY r04 ctxA (not (or (forall $y dNone (apply flag)) (or (apply flag) (apply p1 e4))))
+QUERY r05 ctxB (forall $x dSome (exists $x dNoneInc (forall $y dNoneInc (apply p1 $x))))
+QUERY r06 ctxB (exists $y dSome true)
+QUERY r07 ctxA true
+QUERY r08 ctxB (forall $z dNone (apply p2 $y $z))
+QUERY r09 ctxB (exists $y dAll (forall $x dNoneInc true))
+QUERY r10 ctxA (and (forall $z dAll (apply p1 e3)) (or (apply flag) (eq e1 e3)))
+QUERY r11 ctxA (exists $x dAll (exists $z dNoneInc (and (apply p1 $z) (eq $z $x))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f29
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4 e5
+DOMAIN dSome incomplete e0
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p2 e2 e5
+ASSERT ctxA negative p3 e2 e0 e1
+ASSERT ctxB positive p1 e1
+ASSERT ctxA positive p3 e4 e5 e1
+ASSERT ctxB positive p3 e1 e0 e3
+ASSERT ctxB positive p3 e2 e3 e0
+ASSERT ctxA negative flag
+ASSERT ctxA positive p1 e2
+ASSERT ctxA positive p3 e1 e1 e2
+ASSERT ctxA negative nope e0
+QUERY r00 ctxA (forall $x dNone (eq e2 $x))
+QUERY r01 ctxB (forall $z dAll (apply p1 $z))
+QUERY r02 ctxB (forall $y dSome (not (eq $y $y)))
+QUERY r03 ctxA (and (eq e3 e1) (apply flag))
+QUERY r04 ctxA (forall $y dNone (apply p1 $y))
+QUERY r05 ctxB (not (exists $z dNone (apply p3 $z $y e1)))
+QUERY r06 ctxB true
+QUERY r07 ctxB (and (apply p1 e4) (or (and (apply flag) (apply flag)) (apply p1 e4)))
+QUERY r08 ctxA true
+QUERY r09 ctxA (apply p1 e1)
+QUERY r10 ctxB (not true)
+QUERY r11 ctxA (forall $x dAll (and (and (eq e3 $x) (eq e0 $x)) (not (apply flag))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f30
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e0 e1 e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative p1 e0
+ASSERT ctxA negative p3 e2 e2 e0
+ASSERT ctxB negative p3 e4 e1 e4
+ASSERT ctxA negative p2 e2 e4
+ASSERT ctxB negative p2 e2 e2
+ASSERT ctxB negative p1 e1
+ASSERT ctxA negative flag
+ASSERT ctxA negative p1 e2
+ASSERT ctxB positive flag
+ASSERT ctxB positive p1 e0
+ASSERT ctxA positive p1 e2
+ASSERT ctxB positive flag
+ASSERT ctxA negative p2 e1 e4
+ASSERT ctxA negative p2 e4 e2
+QUERY r00 ctxA (or false (exists $x dNone (or false (eq e3 $y))))
+QUERY r01 ctxB (apply p1 $z)
+QUERY r02 ctxA (forall $x dAll (apply p3 e0 e0 e4))
+QUERY r03 ctxB (or (or (and true (apply p1 e0)) (or (apply p1 e3) (eq e1 e2))) (or (and (eq e1 e0) (apply p1 e0)) (and (eq e2 e3) (apply p2 e1 e0))))
+QUERY r04 ctxA true
+QUERY r05 ctxB false
+QUERY r06 ctxB (or (apply flag) (and (not true) (forall $y dSome true)))
+QUERY r07 ctxA (forall $z dSome (apply p2 $z e2))
+QUERY r08 ctxA (exists $x dNoneInc (forall $y dNoneInc (exists $y dSome (eq $z e2))))
+QUERY r09 ctxB true
+QUERY r10 ctxB (and (not (exists $x dAll true)) (apply p1 e2))
+QUERY r11 ctxA (or (forall $x dNoneInc (exists $z dSome (apply flag))) (apply p3 e1 e4 e4))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f31
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4 e5
+DOMAIN dSome incomplete e0 e1 e2 e4 e5
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative flag
+ASSERT ctxA positive p1 e2
+ASSERT ctxB positive p1 e2
+ASSERT ctxB negative p1 e5
+ASSERT ctxA positive p1 e3
+ASSERT ctxB positive p2 e5 e3
+ASSERT ctxB negative p1 e5
+ASSERT ctxA negative flag
+ASSERT ctxA positive p1 e2
+ASSERT ctxB positive p3 e3 e2 e5
+QUERY r00 ctxB (and (apply p3 e2 e4 e0) (exists $x dAll (not false)))
+QUERY r01 ctxA (forall $x dSome (or (not (apply p3 e0 $x $x)) (not (apply flag))))
+QUERY r02 ctxB (apply p1 $y)
+QUERY r03 ctxB (forall $x dAll (exists $z dSome (and (apply p1 $x) (apply p1 $x))))
+QUERY r04 ctxA (forall $y dNoneInc (not (apply p1 $y)))
+QUERY r05 ctxA (exists $z dSome (exists $y dAll (apply p3 $y e4 e0)))
+QUERY r06 ctxA (not (or (forall $y dSome true) (and true (apply p2 e4 e3))))
+QUERY r07 ctxA (and (or (exists $x dNoneInc (apply flag)) (forall $z dNoneInc true)) (forall $y dNoneInc (and (eq e1 e3) true)))
+QUERY r08 ctxB (or (forall $y dNone false) (not (forall $y dNoneInc (apply p1 e5))))
+QUERY r09 ctxA (apply p2 e5 e4)
+QUERY r10 ctxA (forall $y dNone (and (not (apply p3 $y $y $y)) (eq $y $y)))
+QUERY r11 ctxA (and (exists $x dNone (forall $x dAll true)) (not (apply p1 e5)))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f32
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e0 e1 e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative p2 e2 e0
+ASSERT ctxB positive p2 e4 e0
+ASSERT ctxA positive flag
+ASSERT ctxB negative flag
+ASSERT ctxB positive flag
+ASSERT ctxB positive p2 e2 e3
+ASSERT ctxA positive p1 e0
+ASSERT ctxA positive p2 e1 e1
+ASSERT ctxA positive flag
+ASSERT ctxA positive p2 e0
+QUERY r00 ctxB (apply p1 e0)
+QUERY r01 ctxB (exists $y dNone (apply p2 e4 $y))
+QUERY r02 ctxA (and (or (not (apply p3 $x e0 e0)) (apply p1 e0)) (not (forall $x dAll (apply p1 $x))))
+QUERY r03 ctxA true
+QUERY r04 ctxB (or (apply p1 e2) (apply p2 e3 e1))
+QUERY r05 ctxB (apply p2 e2 e0)
+QUERY r06 ctxA (or (forall $y dSome (apply p3 $y $y $x)) (exists $y dAll (not false)))
+QUERY r07 ctxB (not (apply p1 e3))
+QUERY r08 ctxA (and (apply p1 $z) (and (forall $y dAll false) false))
+QUERY r09 ctxB (apply p1 e3)
+QUERY r10 ctxB (or (apply p2 e0 e0) (exists $z dNone true))
+QUERY r11 ctxB (exists $y dSome (exists $x dSome (or (apply p3 $x $x $z) true)))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f33
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4 e5
+DOMAIN dSome incomplete e0 e2 e3 e4 e5
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p2 e5 e2
+ASSERT ctxB positive p1 e2
+ASSERT ctxA positive p2 e4 e3
+ASSERT ctxB negative p1 e1
+ASSERT ctxA negative p1 e3
+ASSERT ctxB negative p1 e4
+ASSERT ctxB negative p2 e0 e2
+ASSERT ctxA negative p1 e2
+ASSERT ctxB positive p1 e4
+ASSERT ctxB negative p1 e3
+ASSERT ctxB positive p3 e2 e5 e0
+ASSERT ctxB negative p2 e0 e5
+ASSERT ctxB negative p3 e1 e0 e1
+QUERY r00 ctxB (apply p1 e2)
+QUERY r01 ctxB false
+QUERY r02 ctxA (and (or (and false (eq e5 e5)) (forall $z dNone (apply p2 $x $z))) (apply flag))
+QUERY r03 ctxB (exists $z dNone (apply p2 e3 $z))
+QUERY r04 ctxA (apply flag)
+QUERY r05 ctxB (forall $x dAll (apply flag))
+QUERY r06 ctxA (and (not (exists $x dNone (apply p1 $y))) (exists $y dNone (or (eq e0 $y) false)))
+QUERY r07 ctxA (or (exists $z dNoneInc (forall $z dNoneInc (apply flag))) (not (apply flag)))
+QUERY r08 ctxB (and (not (or (apply flag) (eq e5 e4))) true)
+QUERY r09 ctxB (exists $y dSome (exists $z dAll (exists $z dNoneInc (apply p1 e0))))
+QUERY r10 ctxB (and (apply p2 e2 $y) (apply p2 e3 e3))
+QUERY r11 ctxB (forall $x dNoneInc (not (forall $x dAll true)))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f34
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e1 e2 e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p3 e1 e0 e2
+ASSERT ctxA positive flag
+ASSERT ctxA negative p3 e0 e3 e1
+ASSERT ctxA negative flag
+ASSERT ctxB positive p2 e3 e2
+ASSERT ctxA negative flag
+ASSERT ctxA positive p3 e3 e0 e0
+ASSERT ctxA negative p3 e1 e1 e0
+ASSERT ctxA positive flag
+ASSERT ctxB positive p1 e3
+ASSERT ctxB negative p1 e0
+ASSERT ctxB positive p1 e3
+ASSERT ctxB positive p2 e1 e1
+ASSERT ctxB negative p3 e2 e1 e2
+ASSERT ctxB negative p2 e2 e1
+ASSERT ctxA positive p2 e0
+ASSERT bad!ctx positive p1 e0
+QUERY r00 ctxB (or (or (apply p2 e0 e2) (not (apply p2 e3 $x))) (and (eq e0 e2) (eq e3 e0)))
+QUERY r01 ctxB (apply flag)
+QUERY r02 ctxB (apply p1 e3)
+QUERY r03 ctxB (and (exists $z dNone (apply flag)) (exists $x dNone (forall $y dNoneInc (apply p3 $x e0 $x))))
+QUERY r04 ctxA (exists $z dNoneInc (forall $z dAll (forall $x dSome (apply p3 $z e1 $z))))
+QUERY r05 ctxA (eq $x e0)
+QUERY r06 ctxB false
+QUERY r07 ctxB (and (and (and (apply p2 e3 e0) false) (not false)) (apply p2 e2 e3))
+QUERY r08 ctxA (exists $y dNoneInc (forall $x dSome (exists $x dNoneInc (apply flag))))
+QUERY r09 ctxA true
+QUERY r10 ctxB (apply p1 $x)
+QUERY r11 ctxB (forall $x dAll (eq e0 e1))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f35
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e1 e2
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA positive p1 e1
+ASSERT ctxA positive flag
+ASSERT ctxB positive flag
+ASSERT ctxB positive p1 e2
+ASSERT ctxA negative p2 e0 e3
+ASSERT ctxB negative flag
+ASSERT ctxA positive flag
+ASSERT ctxA negative p1 e2
+ASSERT ctxA positive p2 e3 e1
+ASSERT ctxB positive p1 e2
+ASSERT ctxB positive p1 e3
+ASSERT ctxA positive flag
+ASSERT ctxB positive p2 e2 e2
+ASSERT ctxA positive p1 e3
+ASSERT ctxA positive p3 e1 e1 e3
+ASSERT ctxA positive flag
+ASSERT bad!ctx positive p1 e0
+QUERY r00 ctxA (exists $z dNone (apply flag))
+QUERY r01 ctxA (apply p1 e1)
+QUERY r02 ctxB (not (apply flag))
+QUERY r03 ctxB (apply flag)
+QUERY r04 ctxA (and (or (forall $x dSome true) (exists $x dAll (apply p1 $x))) (not (and (apply flag) (apply p1 e2))))
+QUERY r05 ctxA (and (and (apply p1 $y) (apply p3 e0 e1 e3)) (not (apply flag)))
+QUERY r06 ctxA (apply p1 e3)
+QUERY r07 ctxA (or false (apply p2 e1 $y))
+QUERY r08 ctxA (forall $z dSome (or (forall $x dNone false) false))
+QUERY r09 ctxB (apply p1 e1)
+QUERY r10 ctxA true
+QUERY r11 ctxB (not (exists $z dAll true))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f36
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4 e5
+DOMAIN dSome incomplete e0 e1 e2 e3 e4 e5
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxB negative p3 e4 e5 e5
+ASSERT ctxA negative flag
+ASSERT ctxB negative p2 e2 e3
+ASSERT ctxB positive p1 e1
+ASSERT ctxA negative flag
+ASSERT ctxA positive p2 e1 e0
+ASSERT ctxA positive flag
+ASSERT ctxA negative flag
+QUERY r00 ctxB (exists $y dNoneInc (apply p1 $y))
+QUERY r01 ctxB (and (exists $x dSome false) (and (apply p3 e0 e5 e3) (exists $z dSome (apply p2 $z $x))))
+QUERY r02 ctxA (exists $x dAll (apply p1 $x))
+QUERY r03 ctxB (not (and (apply p1 e4) (eq e1 e2)))
+QUERY r04 ctxA (apply p3 e2 e2 e3)
+QUERY r05 ctxA (exists $y dAll (or (apply p2 $x e1) (exists $x dSome (apply p3 e2 e4 e5))))
+QUERY r06 ctxB (exists $z dAll (eq e5 e2))
+QUERY r07 ctxB (forall $x dAll (not false))
+QUERY r08 ctxA (or (apply p1 e0) (forall $x dSome (or true (eq e0 e1))))
+QUERY r09 ctxA (forall $y dNone (exists $z dNoneInc (exists $z dSome (apply p3 $y $y $y))))
+QUERY r10 ctxA (not (or (forall $z dAll (apply p2 e1 e1)) (exists $y dSome (apply flag))))
+QUERY r11 ctxA (or true (exists $z dNoneInc (or (apply p3 $z $z e5) (apply p3 $z $z $z))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f37
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3
+DOMAIN dSome incomplete e0 e1
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p2 e2 e1
+ASSERT ctxB positive p2 e2 e1
+ASSERT ctxB positive p2 e3 e0
+ASSERT ctxA positive flag
+ASSERT ctxA positive flag
+ASSERT ctxB negative p1 e3
+ASSERT ctxB negative p1 e2
+ASSERT ctxA positive p2 e0
+QUERY r00 ctxA (apply flag)
+QUERY r01 ctxA (or (exists $y dNone (or (apply p2 e2 $y) (apply p2 $y $y))) (exists $x dSome (eq e1 e3)))
+QUERY r02 ctxA (eq e3 e3)
+QUERY r03 ctxB (apply p3 $y e1 e3)
+QUERY r04 ctxB (apply p2 $y $x)
+QUERY r05 ctxB (eq e2 e2)
+QUERY r06 ctxA (apply flag)
+QUERY r07 ctxA (forall $z dNoneInc (and (and (apply flag) (apply flag)) (or (apply p1 $z) (eq e2 e3))))
+QUERY r08 ctxA (apply p1 e3)
+QUERY r09 ctxA (forall $y dAll (apply p1 $y))
+QUERY r10 ctxA false
+QUERY r11 ctxA (and (or false (not false)) (eq e3 e1))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f38
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4 e5
+DOMAIN dSome incomplete e1 e4
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p2 e2 e4
+ASSERT ctxA negative flag
+ASSERT ctxB negative flag
+ASSERT ctxA positive flag
+ASSERT ctxA negative flag
+ASSERT ctxB negative p3 e1 e4 e3
+ASSERT ctxA positive p3 e5 e0 e1
+ASSERT ctxA negative p2 e0 e4
+ASSERT ctxA negative p2 e2 e4
+QUERY r00 ctxA (or (apply p3 e2 $y e2) (apply p3 e3 e3 e3))
+QUERY r01 ctxA (not (forall $y dNone false))
+QUERY r02 ctxB (apply flag)
+QUERY r03 ctxB (apply p3 e3 e0 e4)
+QUERY r04 ctxA (not (forall $x dAll (exists $z dAll true)))
+QUERY r05 ctxA (apply p3 e0 e0 e5)
+QUERY r06 ctxB (or (forall $z dSome (apply p1 $z)) (not (not true)))
+QUERY r07 ctxA (forall $z dNoneInc true)
+QUERY r08 ctxA false
+QUERY r09 ctxB (exists $y dAll true)
+QUERY r10 ctxB (exists $x dNoneInc (not (apply p2 $x $x)))
+QUERY r11 ctxA (and (or (or (apply p1 e3) (apply p1 $z)) (exists $y dNoneInc false)) (apply p1 e3))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
+FIXTURE f39
+PRED p1 1
+PRED p2 2
+PRED p3 3
+PRED flag 0
+DOMAIN dAll complete e0 e1 e2 e3 e4
+DOMAIN dSome incomplete e0 e2 e3
+DOMAIN dNone complete
+DOMAIN dNoneInc incomplete
+ASSERT ctxA negative p1 e0
+ASSERT ctxA negative flag
+ASSERT ctxA positive p2 e0 e1
+ASSERT ctxB negative p3 e2 e4 e3
+ASSERT ctxB positive p3 e4 e1 e2
+ASSERT ctxA positive flag
+ASSERT ctxA positive p2 e2 e0
+ASSERT ctxA negative p1 e2
+ASSERT ctxB positive p3 e2 e4 e4
+ASSERT ctxA positive p1 e3
+QUERY r00 ctxA (exists $y dNone (apply flag))
+QUERY r01 ctxB (eq e3 e1)
+QUERY r02 ctxB (forall $y dNoneInc (or (apply p2 $y e2) (or false (apply p3 e4 $y e0))))
+QUERY r03 ctxB (not (apply flag))
+QUERY r04 ctxB (and true true)
+QUERY r05 ctxA (apply p3 $y e4 e3)
+QUERY r06 ctxB (forall $y dNoneInc (not (apply p1 e4)))
+QUERY r07 ctxA false
+QUERY r08 ctxA (eq e2 e1)
+QUERY r09 ctxB (not (or (apply p2 e0 e2) (or (apply p3 e4 e3 e3) (apply p1 e2))))
+QUERY r10 ctxB (apply flag)
+QUERY r11 ctxB (not (not (exists $y dSome (apply p1 e4))))
+QUERY mdn1 ctxA (apply p1 e0)
+QUERY mdn2 ctxA (not (not (apply p1 e0)))
+QUERY mdm1 ctxA (not (and (apply p1 e0) (apply p2 e0 e1)))
+QUERY mdm2 ctxA (or (not (apply p1 e0)) (not (apply p2 e0 e1)))
+QUERY mdq1 ctxA (not (exists $x dAll (apply p1 $x)))
+QUERY mdq2 ctxA (forall $x dAll (not (apply p1 $x)))
+QUERY qe01 ctxA (apply p1 $x)
+QUERY qe02 ctxA (exists $x dNope true)
+QUERY qe03 ctxA (and true)
+QUERY qe04 ctxA (apply p1 $)
+QUERY qe05 ctxA (apply nope e0)
+QUERY qe06 ctxA (apply p2 e0)
+QUERY qe07 bad!ctx true
+QUERY qe08 ctxA (exists $x dNone (apply p1 $y))
+QUERY qe09 ctxA (exists $x dNoneInc (apply p1 $x))
+QUERY qe10 ctxA (eq e0 e1)
+QUERY qe11 ctxA (eq e0 e0)
+QUERY qe12 ctxA (apply p1 e0) extra
+QUERY qe13 ctxA (exists x dAll true)
