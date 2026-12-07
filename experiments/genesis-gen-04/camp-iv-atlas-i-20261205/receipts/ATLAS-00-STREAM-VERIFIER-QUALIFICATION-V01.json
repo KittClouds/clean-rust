@@ -1,0 +1,156 @@
+{
+  "schema": "genesis.atlas.stream-verifier-qualification/v1",
+  "stage": "ATLAS-00",
+  "verifier_path": "scripts/atlas_stream_verify.py",
+  "verifier_sha256": "a18ea5fd7def645ad89ae755e80dab234b6dd89036dd5a5a0746664f48a1cbe9",
+  "synthetic_only": true,
+  "tests_total": 16,
+  "tests_passed": 16,
+  "all_passed": true,
+  "results": [
+    {
+      "test": "S1 synthetic round trip verifies (count, digest, size, kind, source)",
+      "passed": true,
+      "observed": {
+        "complete_flag_is_1": true,
+        "kind_matches": true,
+        "source_matches": true,
+        "header_count_matches_scan": true,
+        "header_digest_matches_scan": true,
+        "file_size_matches_scan": true,
+        "expected_count_matches": true,
+        "expected_digest_matches": true
+      }
+    },
+    {
+      "test": "S2 identical streams compare identical with zero mismatches",
+      "passed": true,
+      "observed": {
+        "mode": "compare",
+        "a": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\work-stream\\good.bin",
+        "b": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\work-stream\\other.bin",
+        "kind": "postings",
+        "records_compared": 5,
+        "mismatch_count": 0,
+        "first_mismatch_index": null,
+        "witnesses_retained": 0,
+        "witnesses": [],
+        "a_scanned_records_sha256": "43744f7f2d3fc30a145c0789e1788837761497a3eb3ab4e931b2e096b05b4c7a",
+        "b_scanned_records_sha256": "43744f7f2d3fc30a145c0789e1788837761497a3eb3ab4e931b2e096b05b4c7a",
+        "a_header_count": 5,
+        "b_header_count": 5,
+        "a_header_records_sha256": "43744f7f2d3fc30a145c0789e1788837761497a3eb3ab4e931b2e096b05b4c7a",
+        "b_header_records_sha256": "43744f7f2d3fc30a145c0789e1788837761497a3eb3ab4e931b2e096b05b4c7a",
+        "identical": true,
+        "seconds": 0.0
+      }
+    },
+    {
+      "test": "S3 one changed record is found at the right index with metadata-only witness",
+      "passed": true,
+      "observed": [
+        {
+          "index": 2,
+          "a_offset": 127,
+          "b_offset": 127,
+          "a_length": 301,
+          "b_length": 301,
+          "a_record_sha256": "3f97967a673409cc8f46ca89d39cc8a46438b5f62a9fd51a2d4046d672151c7b",
+          "b_record_sha256": "9c99f0cc725381f0a6cfc3681e8c992372c47796b898cac561e8e4d30ffeeb50"
+        }
+      ]
+    },
+    {
+      "test": "S4 extra trailing record in B is reported as a count difference",
+      "passed": true,
+      "observed": [
+        {
+          "index": 5,
+          "reason": "record_count_differs",
+          "a_present": false,
+          "b_present": true
+        }
+      ]
+    },
+    {
+      "test": "S5 header count tampered is caught by scan comparison",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "test": "S6 header digest tampered is caught by scan comparison",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "test": "S7 incomplete stream (flag 0) is reported",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "test": "S8 bad magic rejected before any scan",
+      "passed": true,
+      "observed": {
+        "error": "bad magic"
+      }
+    },
+    {
+      "test": "S9 truncated final record rejected",
+      "passed": true,
+      "observed": {
+        "error": "truncated record 4 at offset 440: 254 of 256 bytes"
+      }
+    },
+    {
+      "test": "S10 trailing partial length prefix rejected",
+      "passed": true,
+      "observed": {
+        "error": "truncated length prefix at record 5, offset 700"
+      }
+    },
+    {
+      "test": "S11 record length above cap rejected before allocation",
+      "passed": true,
+      "observed": {
+        "error": "record 0 at offset 115 declares 67108865 bytes, above cap"
+      }
+    },
+    {
+      "test": "S12 wrong kind expectation is reported",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "test": "S13 wrong source expectation is reported",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "test": "S14 expected digest mismatch is reported",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "test": "S15 non-hex source digest rejected",
+      "passed": true,
+      "observed": {
+        "error": "source digest is not 64 lowercase hex"
+      }
+    },
+    {
+      "test": "S16 zero-record stream verifies",
+      "passed": true,
+      "observed": {
+        "complete_flag_is_1": true,
+        "kind_matches": true,
+        "source_matches": true,
+        "header_count_matches_scan": true,
+        "header_digest_matches_scan": true,
+        "file_size_matches_scan": true,
+        "expected_count_matches": true,
+        "expected_digest_matches": true
+      }
+    }
+  ],
+  "generated_utc": "2026-12-06T00:35:34+00:00"
+}

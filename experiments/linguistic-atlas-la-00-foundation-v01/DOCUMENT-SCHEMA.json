@@ -1,0 +1,46 @@
+{
+  "contract": "linguistic-atlas.document-schema/v1",
+  "description": "Canonical document representation in THE LINGUISTIC ATLAS using half-open UTF-8 byte coordinates.",
+  "fields": {
+    "document_id": { "type": "string", "pattern": "^atlas:document:[a-z0-9-]+:.+$" },
+    "source_id": { "type": "string" },
+    "source_revision": { "type": "string" },
+    "source_document_id": { "type": "string" },
+    "source_split": { "type": "string" },
+    "text": { "type": "string", "encoding": "utf-8" },
+    "byte_length": { "type": "integer", "minimum": 1 },
+    "text_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "norm_text_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "language": { "type": "string", "const": "en" },
+    "genre": { "type": "string" },
+    "license": { "type": "string" },
+    "offset_encoding": { "type": "string", "const": "utf8_bytes" },
+    "coordinate_origin": {
+      "type": "string",
+      "enum": [
+        "ORIGINAL_SOURCE_BYTES",
+        "RECONSTRUCTED_TOKEN_BYTES",
+        "SOURCE_CHARACTER_COORDINATES",
+        "SOURCE_TOKEN_COORDINATES",
+        "DISCONTINUOUS_SOURCE_COORDINATES",
+        "UNRESOLVED_COORDINATE_MAPPING"
+      ]
+    },
+    "annotation_contract_id": { "type": "string" },
+    "duplicate_family_id": { "type": "string" },
+    "root_id": { "type": "string" },
+    "sentence_count": { "type": "integer", "minimum": 1 },
+    "token_count": { "type": "integer", "minimum": 1 },
+    "has_nested_policy": { "type": "boolean" },
+    "coverage_status": {
+      "type": "string",
+      "enum": [
+        "COMPLETE_WITHIN_DECLARED_SCOPE",
+        "PARTIALLY_ANNOTATED",
+        "POSITIVE_ONLY",
+        "UNKNOWN_COVERAGE",
+        "EXPLICITLY_EXCLUDED"
+      ]
+    }
+  }
+}

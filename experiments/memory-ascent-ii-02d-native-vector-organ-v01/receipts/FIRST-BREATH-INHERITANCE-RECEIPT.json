@@ -1,0 +1,65 @@
+{
+  "receipt": "FIRST-BREATH-INHERITANCE-RECEIPT",
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01",
+  "directive": "MEMORY-ASCENT-II-02D-V01 · THE FIRST BREATH",
+  "gate": ["FB-G0"],
+  "disposition": "PASS_SCOPED",
+  "predecessor_evidence_manifests": [
+    {"path": "experiments/memory-ascent-ii-02a-vector-anatomy-20261204/II-02A-EVIDENCE-MANIFEST.json", "sha256": "1844488578205bdccbac2281fe5f67c7d44c441cd76278dfdaf1b007feef8aa3", "matches_directive_pin": true},
+    {"path": "experiments/memory-ascent-ii-02b-persistent-geometry-20261204/II-02B-EVIDENCE-MANIFEST.json", "sha256": "6933035bb546a8fd6ee79630bf73fb6b558f480d2aeccc9af51e04e01358d84f", "matches_directive_pin": true},
+    {"path": "experiments/memory-ascent-ii-02c-precision-economy-20261204/II-02C-EVIDENCE-MANIFEST.json", "sha256": "42e30a59d310f821d536651c3270149167a66a9ce8faa0216be6c2e847090b83", "matches_directive_pin": true}
+  ],
+  "inherited_numerical_engine": {
+    "crate": "phoenix-turboquant-owned",
+    "formats": ["application/vnd.phoenix.turboquant.phxtq001"],
+    "workspace_copy": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/phoenix-turboquant-owned",
+    "vendor_copy": "experiments/memory-ascent-ii-02b-persistent-geometry-20261204/vendor/phoenix-turboquant-owned",
+    "source_tree": {
+      "files": 12,
+      "identical": true,
+      "workspace_manifest": "receipts/engine-src-workspace-sha256.txt",
+      "vendor_manifest": "receipts/engine-src-vendor-sha256.txt"
+    },
+    "manifest_difference": {
+      "file": "Cargo.toml",
+      "difference": "path to phoenix-memory-embeddings is five parent steps in the workspace copy and four in the vendor copy, because the workspace sits one level deeper"
+    }
+  },
+  "shared_format_crate": {
+    "crate": "phoenix-memory-embeddings",
+    "use": "PHXEM001 exact page writer and reader",
+    "modified": false
+  },
+  "source_adaptations": [
+    "workspace path depth for phoenix-memory-embeddings (five parent steps)",
+    "workspace rust-version declared as 1.85 (was 1.89 during setup; no receipt records the reason, see the ledger F-08)",
+    "memory-ascent-vector crate added as the native organ; the engine is used through its public verified-open and search API only"
+  ],
+  "test_provenance_open_items": [
+    {"file": "workspace/crates/phoenix-turboquant-owned/tests/inherited_allocations.rs", "status": "present in the workspace copy only; absent from the vendor copy and from every other copy in the repository; provenance not traceable"},
+    {"file": "workspace/crates/phoenix-turboquant-owned/tests/inherited_contracts.rs", "status": "present in the workspace copy only; absent from the vendor copy and from every other copy in the repository; provenance not traceable"}
+  ],
+  "baseline_D0": {
+    "workspace_debug_default_stack": {
+      "result": "STATUS_STACK_OVERFLOW (0xc00000fd) in inherited_allocations; cargo exit 101",
+      "evidence": ["receipts/d0-inheritance/baseline-workspace-debug-no-fail-fast.log", "receipts/d0-inheritance/baseline-workspace-test.log"]
+    },
+    "characterization": {
+      "file": "receipts/d0-inheritance/INHERITED-ALLOCATIONS-STACK-CHARACTERIZATION.json",
+      "default_stack_debug_failures": "7 of 20",
+      "rust_min_stack_16_mib_debug": "20 of 20 passed",
+      "release": "20 of 20 passed",
+      "test_modified": false,
+      "disposition": "inherited, debug-only, intermittent"
+    },
+    "owned_release_suite": {"evidence": "receipts/d0-inheritance/baseline-owned-release-test.log", "result": "all passed"}
+  },
+  "toolchain": {"rustc": "1.96.0", "cargo": "1.96.0", "clippy": "0.1.96", "rustfmt": "1.9.0", "resolver": "3"},
+  "lockfile": {"path": "workspace/Cargo.lock", "sha256": "35aa83d464a3aab6652245c5d9a510c34219ba84fb8647ad3b177ac7139cfbee", "unchanged_during_verification": true},
+  "protected_workspaces": {
+    "checked": ["experiments/memory-ascent-bc1-02-20261204", "experiments/memory-ascent-bc1-03-20261204", "experiments/memory-ascent-ii-02b-persistent-geometry-20261204", "experiments/memory-ascent-ii-02c-precision-economy-20261204"],
+    "tracked_modifications": 0,
+    "untracked_artifacts": "present, dated 2026-12-04, before this workspace was created on 2026-12-06; not created by this work"
+  },
+  "scope_note": "Source correspondence and targeted regression evidence are established. A digest-level comparison against a predecessor fixture is not (ledger R-04). The inherited debug stack condition is preserved, not repaired (ledger F-01, R-16)."
+}

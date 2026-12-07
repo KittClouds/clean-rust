@@ -1,0 +1,44 @@
+{
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01",
+  "run_slug": "ii02d-clippy-deny-warnings-blocked-by-inherited",
+  "title": "II-02D clippy with deny warnings: blocked by inherited genesis-core lints",
+  "summary": "cargo clippy with -D warnings stopped with exit 101 while compiling the inherited genesis-core crate, which reports 31 pre-existing lints. The run did not reach the organ or first-breath crates under deny. The same crates without deny report zero findings in their own code (separate successful run). Preserved as a failed attempt; ledger F-11.",
+  "status": "failed",
+  "config_sha256": {
+    "cargo_lock": "35aa83d464a3aab6652245c5d9a510c34219ba84fb8647ad3b177ac7139cfbee",
+    "workspace_manifest": "32f23bbe0d3496a9e980ab74de402cf8dea22f78bc396954699bc81facc1a340"
+  },
+  "source_sha256": {},
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "ii-02d",
+    "first-breath",
+    "clippy",
+    "failure-preserved",
+    "inherited-lints"
+  ],
+  "artifacts": [
+    {
+      "path": "../receipts/build-logs/clippy-final-04.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Clippy with -D warnings, final source (exit 101)"
+    },
+    {
+      "path": "../receipts/build-logs/clippy-and-locked-01.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Clippy with -D warnings and locked check, earlier run (exit 101)"
+    }
+  ]
+}

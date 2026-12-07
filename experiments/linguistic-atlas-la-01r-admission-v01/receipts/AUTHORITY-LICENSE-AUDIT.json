@@ -1,0 +1,63 @@
+{
+  "contract": "la01r.authority-and-license-audit/v1",
+  "authority_tiers": {
+    "H1": [
+      "atlas:source:gum:v12.2.0",
+      "atlas:source:litbank:v1",
+      "atlas:source:wnut17:v1"
+    ],
+    "H2": [
+      "atlas:source:few-nerd:v1",
+      "atlas:source:crossner:v1"
+    ],
+    "K1": [
+      "atlas:source:multiconer-v2:en:v1 (quarantined from strict primary per EMNLP 2023 Findings App B.1-B.6)"
+    ],
+    "D1": [
+      "gum_grounded_non_entities.parquet (3500 rows)",
+      "exact_vs_partial_boundary teaching contrasts"
+    ],
+    "U1": [
+      "428 unresolved_mention observations masked out of supervision"
+    ],
+    "M1": [
+      "0 admitted; fail-closed rejected"
+    ]
+  },
+  "observation_scope_reclassification": {
+    "KNOWN_OUT_OF_TASK_NATIVE_NOMINAL": 41200,
+    "SUPPORTED_ENTITY_TYPED": 386062,
+    "SUPPORTED_ENTITY_OUT_OF_ONTOLOGY": 68187,
+    "KNOWN_OUT_OF_TASK_NATIVE_PRONOMINAL": 16246,
+    "UNRESOLVED_NATIVE_MENTION_MASKED": 428,
+    "NATIVE_MISC_CATCHALL_NOT_EPISTEMIC_UNKNOWN": 1441
+  },
+  "documents_by_authority_partition_excluded": {
+    "H1|acquisition|excl=False": 3122,
+    "H1|acquisition|excl=True": 17,
+    "H1|calibration|excl=False": 542,
+    "H1|developmental_evaluation|excl=False": 1049,
+    "H2|acquisition|excl=False": 110209,
+    "H2|acquisition|excl=True": 849,
+    "H2|calibration|excl=False": 19303,
+    "H2|calibration|excl=True": 109,
+    "H2|developmental_evaluation|excl=False": 22942,
+    "K1|acquisition|excl=False": 13859,
+    "K1|acquisition|excl=True": 311,
+    "K1|calibration|excl=False": 2552,
+    "K1|calibration|excl=True": 40,
+    "K1|developmental_evaluation|excl=False": 887
+  },
+  "documents_by_license_tier_source": {
+    "INTERNAL_RESTRICTED_NO_REDIST|atlas:source:wnut17:v1": 4403,
+    "NONCOMMERCIAL_RESEARCH_ONLY|atlas:source:gum:v12.2.0": 87,
+    "PERMISSIVE_OPEN|atlas:source:gum:v12.2.0": 106,
+    "PERMISSIVE_OPEN|atlas:source:litbank:v1": 100,
+    "SHAREALIKE_KB_WEAK_LANE|atlas:source:multiconer-v2:en:v1": 17649,
+    "SHAREALIKE_OPEN|atlas:source:crossner:v1": 2821,
+    "SHAREALIKE_OPEN|atlas:source:few-nerd:v1": 150591,
+    "SHAREALIKE_OPEN|atlas:source:gum:v12.2.0": 34
+  },
+  "crossner_misc_disposition": "Reclassified from ENTITY_TYPE_UNKNOWN to NATIVE_MISC_CATCHALL_NOT_EPISTEMIC_UNKNOWN (entity_supervision_available=true, type_supervision_available=false).",
+  "multiconer_v2_license_reconciliation": "Reconciled conservatively to CC-BY-SA-4.0 (EMNLP 2023 paper) over HF card CC-BY-4.0."
+}

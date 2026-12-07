@@ -1,0 +1,48 @@
+{
+  "receipt": "BC1-03-NUMERICAL-SUCCESSOR-LIBRARY-REGISTRATION",
+  "route": "local V03 CLI: kammi.exe library register --manifest <path>; read-back: kammi.exe library receipt <run-key>. Doctor passed (exit 0).",
+  "identity": {
+    "agent_id": "local-owner",
+    "authority": "proposed_research_only",
+    "permitted_scopes": ["research:read", "research:write"],
+    "observed_app": "claude_code",
+    "confidence": "inferred_name_only"
+  },
+  "credentials": "No credential was requested, read, printed, logged or stored. The Custody namespace was not written. The read-only Phoenix route was not used for writes.",
+  "retention": "metadata_only for every manifest (identifiers, paths, sizes, hashes, status, provenance). No source text or parsed payload was uploaded.",
+  "review": "ai_only for every run. Exploratory evidence. No run is human-adjudicated or independently verified. Registration does not verify, promote or authorize production use.",
+  "campaign": "memory-ascent-bc1-03-numerical-successor-v01-20261206",
+  "manifests_dir": "registrations/",
+  "runs": [
+    {"run_slug": "bc1n-v02-release-build", "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-release-build:a001", "status": "succeeded", "readback": "ok"},
+    {"run_slug": "bc1n-v02-job-self-test", "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-job-self-test:a001", "status": "succeeded", "readback": "ok"},
+    {"run_slug": "bc1n-v02-gateway-and-port-tests", "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-gateway-and-port-tests:a001", "status": "succeeded", "readback": "ok"},
+    {"run_slug": "bc1n-v02-organ-g2-1-controls", "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-organ-g2-1-controls:a001", "status": "succeeded", "readback": "ok"},
+    {"run_slug": "bc1n-v02-fmt-workspace-attempt", "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-fmt-workspace-attempt:a001", "status": "failed", "readback": "ok", "note": "Kept as a failed attempt: cargo fmt --all over the successor workspace, os error 206."},
+    {"run_slug": "bc1n-v02-phase-probe-baseline-run1", "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-phase-probe-baseline-run1:a001", "status": "succeeded", "readback": "ok"},
+    {"run_slug": "bc1n-v02-phase-probe-baseline-run2", "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-phase-probe-baseline-run2:a001", "status": "succeeded", "readback": "ok"},
+    {"run_slug": "bc1n-v02-phase-probe-trial-optimization", "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-phase-probe-trial-optimization:a001", "status": "null", "readback": "ok", "note": "Null result: trial change not material, withdrawn."},
+    {"run_slug": "bc1n-v02-r11-provenance", "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-r11-provenance:a001", "status": "succeeded", "readback": "ok"},
+    {"run_slug": "bc1n-v02-release-candidate", "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-release-candidate:a002", "status": "succeeded", "readback": "ok", "note": "Attempt a002. See orphan_attempt for a001."}
+  ],
+  "orphan_attempt": {
+    "run_key": "research:run:memory-ascent-bc1-03-numerical-successor-v01-20261206:bc1n-v02-release-candidate:a001",
+    "status": "planned",
+    "why": "The first submission of the release-candidate manifest was refused by the CLI with INVALID_ARGUMENT (artifact class 'document' not accepted) after three receipts had been linked to the run. The run never finished. Its submission record still holds the refused README entry under class 'document'.",
+    "attempted_fix": "Marking it failed through the Worker status route was refused: ACCESS_DENIED, authority boundary violation, the run was written by local-owner and the Worker writer cannot change it or attach artifacts to it. The CLI has no status command.",
+    "disposition": "Left as recorded. It is a planned orphan, not a result. Its three linked receipts have the same hashes as the successful a002. The owner can mark it failed with the route that wrote it, or accept the planned state as a record of the refused submission."
+  },
+  "rejected_submissions": [
+    {"when": "release-candidate, first and second submission", "error": "INVALID_ARGUMENT: unknown variant 'document', expected one of receipt, log, design, summary, artifact", "fix": "README artifact class changed to 'summary'."},
+    {"when": "release-candidate, third submission", "error": "CONFLICT: request_id already used with different normalized input", "fix": "The local request sidecar written by the rejected submission was moved aside to the scratchpad (local bookkeeping only; no server record touched). The next submission was accepted as attempt a002."}
+  ],
+  "discovered_constraints": [
+    "Artifact classes accepted by the CLI: receipt, log, design, summary, artifact.",
+    "Artifacts are hashed server-side only under the experiments allowlist. Logs kept in the scratchpad were copied into receipts/build-logs before registration."
+  ],
+  "not_done": [
+    "No status change was made to a run written by another identity.",
+    "No Custody write, no grant, no authority promotion.",
+    "No push, no remote publication."
+  ]
+}

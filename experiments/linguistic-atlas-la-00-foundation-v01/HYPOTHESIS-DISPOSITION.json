@@ -1,0 +1,67 @@
+{
+  "contract": "linguistic-atlas.hypothesis-disposition/v1",
+  "campaign": "linguistic-atlas-la-00-foundation-v01",
+  "note": "No model training or recognizer accuracy adjudication was performed in this commission.",
+  "hypotheses": [
+    {
+      "hypothesis_id": "LA-H01",
+      "statement": "Public grounded corpora provide linguistic territories absent from existing synthetic banks",
+      "disposition": "SUPPORTED",
+      "evidence": "Admitted 175,791 natural docs across 24 genres/domains with 27,268 lowercase typed entities, 27,044 nested inner mentions, 2,794 ordinary-word entities, 68,406 out-of-ontology entities, and 22,767 entity-free docs absent from DEV_ORIGINAL/R5/AR_FRESH."
+    },
+    {
+      "hypothesis_id": "LA-H02",
+      "statement": "Multiple corpora provide complementary annotation information",
+      "disposition": "SUPPORTED",
+      "evidence": "GUM supplies 92.1% of nested mentions & 100% of grounded NonEntity complement; MultiCoNER V2 EN supplies 88.7% of lowercase ENTITY_TYPED; WNUT17 supplies 57.8% no-entity UGC; CrossNER supplies AI/Science technical terms & 1,441 ENTITY_TYPE_UNKNOWN; Few-NERD supplies 332,635 typed Wikipedia entities."
+    },
+    {
+      "hypothesis_id": "LA-H03",
+      "statement": "Annotation-contract conflicts can be represented without destructive ontology flattening",
+      "disposition": "SUPPORTED",
+      "evidence": "154 native labels, mention_kind, coverage_status, and 7-state dv_disposition preserved orthogonally in observations.parquet (41,200 common nominals & 16,246 pronouns preserved UNANNOTATED; 68,406 ENTITY_OUT_OF_ONTOLOGY)."
+    },
+    {
+      "hypothesis_id": "LA-H04",
+      "statement": "Existing DV failure territories possess measurable natural-language supervision",
+      "disposition": "SUPPORTED_WITH_GAPS",
+      "evidence": "Measured substantial supervision for lowercase (27,268), nesting (27,044), out-of-ontology (68,406), long >6 (4,959), and partial boundaries (3,000 contrasts), while noting lowercase bias toward MultiCoNER formatting and sparse uncapitalized ordinary-word proper names."
+    },
+    {
+      "hypothesis_id": "LA-H05",
+      "statement": "Structured contrastive records can be derived from grounded observations without a neural teacher",
+      "disposition": "SUPPORTED",
+      "evidence": "Atlas-B built 9,500 teaching records (4,000 valid_nested_pair, 3,000 exact_vs_partial_boundary, 1,500 conflicting_type_contrast, 1,000 entity_vs_common_nominal_same_surface) + 3,500 GUM non-entities with 0 LLM labels."
+    },
+    {
+      "hypothesis_id": "LA-H06",
+      "statement": "Task-specific linguistic views can share immutable source data",
+      "disposition": "SUPPORTED",
+      "evidence": "views/discovery-virus occupies 1.43 MiB (2.23% of normalized Parquet) referencing immutable document_id/observation_id keys with zero corpus duplication."
+    },
+    {
+      "hypothesis_id": "LA-H07",
+      "statement": "Reproducible supervision budgets can be constructed without evaluation leakage",
+      "disposition": "SUPPORTED",
+      "evidence": "S8 (40), S32 (160), S128 (640), S512 (2,560) constructed with 0 shortfalls and 0 norm_text_sha256 overlap across acquisition/calibration/dev_eval (test splits never downloaded)."
+    },
+    {
+      "hypothesis_id": "LA-H08",
+      "statement": "Rich linguistic annotation layers can be retained without requiring them as runtime oracle features",
+      "disposition": "SUPPORTED",
+      "evidence": "GUM POS/UD/coref/RST/Wiki metadata preserved in structural_layers.parquet (1.62 MiB) separate from DV recognition input text."
+    },
+    {
+      "hypothesis_id": "LA-H09",
+      "statement": "Atlas storage and access can remain economically bounded",
+      "disposition": "SUPPORTED",
+      "evidence": "Total Drive D footprint 142.96 MiB (6.98% of 2 GiB ceiling); full sequential obs read 58.4 ms (8.79M obs/s); S512 materialization 40.7 ms."
+    },
+    {
+      "hypothesis_id": "LA-H10",
+      "statement": "A reusable linguistic acquisition resource can support multiple independent research programs",
+      "disposition": "DESIGN_SUPPORTED_PROSPECTIVE",
+      "evidence": "Shared schema and D11 view specifications defined for 9 organs (DV operational; 8 prospective design-only without mandatory runtime coupling)."
+    }
+  ]
+}

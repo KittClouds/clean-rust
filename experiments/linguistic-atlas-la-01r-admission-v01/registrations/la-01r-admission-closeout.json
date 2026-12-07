@@ -1,0 +1,122 @@
+{
+  "campaign": "linguistic-atlas-la-01r-admission",
+  "run_slug": "la-01r-admission-v01-1",
+  "title": "The Linguistic Atlas \u2014 LA-01R (The Anatomy of Supervision \u00b7 Admission Overlay V01.1)",
+  "summary": "Completed bounded LA-01R supervision admission overlay V01.1 on Drive D: (89.51 MiB append-only overlay, 0 V01 mutations across 11 SHA-256 pinned files, 0 corpus bytes copied to Drive C:, 20/20 controls PASS, 9/9 gates PASS). Terminal disposition: LA01R_ADMISSION_OVERLAY_VERIFIED__RENDEZVOUS_READY (Qualification: HOLD, proposed). Key remediations over V01: (1) Separated 6 authority tiers H1/H2/K1/D1/U1/M1, quarantining MultiCoNER v2 (17,649 docs, 26,745 obs) into K1 weak lane and reconciling its license conservatively to CC-BY-SA-4.0; (2) Attached per-document license tiers (WNUT17 internal non-redist, 87 GUM NC docs); (3) Remediated 622 cross-partition 6-gram near-duplicate clusters by excluding 1,326 docs (888 dev-eval, 438 cal; 0 residual cross-partition leaks; 157,167 strict primary + 17,298 K1 + 1,326 excluded = 175,791); (4) Closed Atlas-B teaching records (9,500 -> 6,511 admitted after removing 2,538 non-acq + 407 K1 + 44 near-dup) and audited 10,443 corpus named-in-named pairs (3,315/4,000 V01 pairs named-in-named); (5) Reclassified 41,200 common nominals, 16,246 pronouns, 1,441 CrossNER:misc catchall, and 428 U1 unresolved mentions; (6) Emitted 5-seed strictly nested S8..S512 strict primary budgets (0 K1, 0 leaks vs V01 3/9/43/163 K1 & 0/3/8/26 near-dup) and validated 8,897 emitted dv-acquisition-v1 records (143,278 obs, 0 errors) plus views/discovery-virus/LA-01R-ADMISSION-OVERLAY.json.",
+  "status": "succeeded",
+  "config_sha256": {
+    "la01r_admission_overlay": "a7043827d4ac3708f53c0e33d316e85cfef96483fcddb8770e336ef8e3b172c1"
+  },
+  "source_sha256": {
+    "build_la01r_overlay_py": "8d4b0f7a22dc1d4955f0f8bef1490036bec57a034e2fc0229e0bc0587906445c",
+    "verify_la01r_controls_py": "9472d13d20e1a554a965bb812a3e6451deb478dd62da77bcb78b21a604c3a2bd"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Antigravity",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": [
+      "Antigravity"
+    ]
+  },
+  "tags": [
+    "linguistic-atlas",
+    "la-01r",
+    "admission-overlay",
+    "v01-1",
+    "dv-acquisition-v1",
+    "rendezvous-ready",
+    "proposed"
+  ],
+  "artifacts": [
+    {
+      "path": "../README.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "LA-01R overlay README and verification summary"
+    },
+    {
+      "path": "../AUTHORITY-AND-LICENSE-AUDIT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Six-tier authority, MultiCoNER K1 quarantine & license audit"
+    },
+    {
+      "path": "../PARTITION-AND-ATLAS-B-CLOSURE.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Partition near-dup closure, Atlas-B & named-in-named audit"
+    },
+    {
+      "path": "../SUPERVISION-BUDGET-ANATOMY.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "V01 contamination audit & V01.1 5-seed nested budget anatomy"
+    },
+    {
+      "path": "../DV-ACQUISITION-V1-HANDOFF-CONTRACT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "dv-acquisition-v1 stream contract & validation summary"
+    },
+    {
+      "path": "../SCIENTIST-HANDOFF.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "LA-01R Scientist Handoff resolving all note_ab68aa20b2fa466a items"
+    },
+    {
+      "path": "../LA-01R-ADMISSION-OVERLAY.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Master LA-01R V01.1 admission overlay manifest"
+    },
+    {
+      "path": "../receipts/PARTITION-CLOSURE-AUDIT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Partition & near-duplicate 6-gram closure audit receipt"
+    },
+    {
+      "path": "../receipts/ATLAS-B-CLOSURE-AUDIT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Atlas-B 9500->6511 closure, GUM D1 & named-in-named audit receipt"
+    },
+    {
+      "path": "../receipts/AUTHORITY-LICENSE-AUDIT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Authority tiers H1/H2/K1/D1/U1/M1 & license tier audit receipt"
+    },
+    {
+      "path": "../receipts/V01-VS-V01.1-BUDGET-AUDIT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "V01 defects vs V01.1 5-seed nested strict-primary budget audit"
+    },
+    {
+      "path": "../receipts/V01-IMMUTABILITY-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Immutable V01 11-file pre/post SHA-256 verification receipt"
+    },
+    {
+      "path": "../receipts/LA01R-NEGATIVE-CONTROL-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "20/20 LA-01R integrity controls & 8,897 dv-acquisition-v1 record validation receipt"
+    },
+    {
+      "path": "../receipts/LA01R-GATE-DISPOSITION.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "9/9 LA-01R gate and LA01R_ADMISSION_OVERLAY_VERIFIED__RENDEZVOUS_READY disposition"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "receipt": "CONFLUENCE-HOST-EXACTNESS-RECEIPT-V01",
+  "directive": "GENESIS-CONFLUENCE-PHYSICAL-V01",
+  "flight": "CF-06 · The Host Trial",
+  "milestone": "GENESIS-PHYSICAL-RELEASE-CANDIDATE-V01",
+  "status": "PASS",
+  "parity_summary": "All four matched host workloads achieved identical canonical `(doc_id, f64::to_bits(score))` SHA-256 digests across Frozen GENESIS (genesis-standalone-v01), Confluence P0 · VELOCITY (Memory Ascent SQLite GNRF v2), and Confluence P1 · SLIPSTREAM W=2048 (Memory Ascent SQLite GNRF v2).",
+  "workloads": [
+    {
+      "workload": "longprose",
+      "documents": 101,
+      "timed_queries": 108,
+      "frozen_sha256": "acc11a5f40bc32491f34b1072aa0f65052aa3a6036d1b4dc10f281afddaa32c7",
+      "confluence_p0_sha256": "acc11a5f40bc32491f34b1072aa0f65052aa3a6036d1b4dc10f281afddaa32c7",
+      "confluence_p1_w2048_sha256": "acc11a5f40bc32491f34b1072aa0f65052aa3a6036d1b4dc10f281afddaa32c7",
+      "source_builds_during_activate": 0,
+      "equal": true
+    },
+    {
+      "workload": "scale4k",
+      "documents": 4096,
+      "timed_queries": 192,
+      "frozen_sha256": "a431e153d462d92e80064948b8d1a15589bd553f9e413ffadc674ba6bda417cb",
+      "confluence_p0_sha256": "a431e153d462d92e80064948b8d1a15589bd553f9e413ffadc674ba6bda417cb",
+      "confluence_p1_w2048_sha256": "a431e153d462d92e80064948b8d1a15589bd553f9e413ffadc674ba6bda417cb",
+      "source_builds_during_activate": 0,
+      "equal": true
+    },
+    {
+      "workload": "scale10k",
+      "documents": 10000,
+      "timed_queries": 192,
+      "frozen_sha256": "6c1137a7084593cf4443f3a10f20d0b078fa5214136606de9d1a8a25290d3a7e",
+      "confluence_p0_sha256": "6c1137a7084593cf4443f3a10f20d0b078fa5214136606de9d1a8a25290d3a7e",
+      "confluence_p1_w2048_sha256": "6c1137a7084593cf4443f3a10f20d0b078fa5214136606de9d1a8a25290d3a7e",
+      "source_builds_during_activate": 0,
+      "equal": true
+    },
+    {
+      "workload": "scale100k",
+      "documents": 100000,
+      "timed_queries": 192,
+      "frozen_sha256": "47b5f2ce2fac9eeef700c4f8e39f2be941e7860ce959f7c752ab3e6e482f4772",
+      "confluence_p0_sha256": "47b5f2ce2fac9eeef700c4f8e39f2be941e7860ce959f7c752ab3e6e482f4772",
+      "confluence_p1_w2048_sha256": "47b5f2ce2fac9eeef700c4f8e39f2be941e7860ce959f7c752ab3e6e482f4772",
+      "source_builds_during_activate": 0,
+      "equal": true
+    }
+  ]
+}

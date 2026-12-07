@@ -1,0 +1,99 @@
+{
+  "contract": "linguistic-atlas.public-corpus-inventory/v1",
+  "campaign": "linguistic-atlas-la-00-foundation-v01",
+  "candidates": [
+    {
+      "corpus_key": "few-nerd",
+      "name": "Few-NERD",
+      "priority_tier": "PRIMARY",
+      "official_url": "https://huggingface.co/datasets/DFKI-SLT/few-nerd",
+      "pinned_revision": "205f3e9c9f3577ea2561d43f2f62dc249ab92d5b",
+      "splits_available": ["supervised/train", "supervised/validation", "supervised/test", "inter/*", "intra/*"],
+      "splits_acquired": ["supervised/train", "supervised/validation"],
+      "splits_excluded": ["supervised/test", "inter/*", "intra/*"],
+      "primary_responsibility": "Foundational named-entity supervision (8 coarse, 66 fine types, Wikipedia)",
+      "disposition": "ADMIT_PRIMARY"
+    },
+    {
+      "corpus_key": "gum",
+      "name": "Georgetown University Multilayer Corpus (GUM)",
+      "priority_tier": "PRIMARY",
+      "official_url": "https://github.com/amir-zeldes/gum",
+      "pinned_revision": "1d999e5a0327ecb83015007774f6a9be23ecbc41",
+      "release_tag": "V12.2.0",
+      "splits_available": ["train", "dev", "test", "test2"],
+      "splits_acquired": ["train (non-reddit)", "dev (non-reddit)"],
+      "splits_excluded": ["test", "test2 (GENTLE)", "train/dev reddit subcorpus"],
+      "primary_responsibility": "Multilayer document-level linguistic annotation (15 genres, nested entities, syntax, coref, RST discourse)",
+      "disposition": "ADMIT_PRIMARY"
+    },
+    {
+      "corpus_key": "wnut17",
+      "name": "WNUT 2017 Emerging Entities",
+      "priority_tier": "PRIMARY",
+      "official_url": "https://github.com/leondz/emerging_entities_17",
+      "pinned_revision": "e52a2d2a71ac1a051ca2d532eef28653c5c02603",
+      "splits_available": ["wnut17train.conll", "emerging.dev.conll", "emerging.test.conll", "emerging.test.annotated"],
+      "splits_acquired": ["wnut17train.conll", "emerging.dev.conll"],
+      "splits_excluded": ["emerging.test*"],
+      "primary_responsibility": "Emerging entities and noisy UGC language (Twitter, Reddit, YouTube, StackOverflow)",
+      "disposition": "ADMIT_RESTRICTED"
+    },
+    {
+      "corpus_key": "litbank",
+      "name": "LitBank",
+      "priority_tier": "SECONDARY",
+      "official_url": "https://github.com/dbamman/litbank",
+      "pinned_revision": "3e50db0ffc033d7ccbb94f4d88f6b99210328ed8",
+      "splits_available": ["100 fiction extracts (10-fold CV convention)"],
+      "splits_acquired": ["entities/brat + entities/tsv (100 docs, deterministic 70/15/15 Atlas split)"],
+      "splits_excluded": [],
+      "primary_responsibility": "Narrative fiction and nested named + common entities (6 ACE categories)",
+      "disposition": "ADMIT_SECONDARY"
+    },
+    {
+      "corpus_key": "crossner",
+      "name": "CrossNER",
+      "priority_tier": "SECONDARY",
+      "official_url": "https://github.com/zliucr/CrossNER",
+      "pinned_revision": "2e7ba2a7798c961e3f29fbc51252c5a8d40224bf",
+      "splits_available": ["ai", "science", "music", "literature", "politics", "conll2003"],
+      "splits_acquired": ["ai/train+dev", "science/train+dev", "music/train+dev", "literature/train+dev", "politics/train+dev"],
+      "splits_excluded": ["*/test.txt", "ner_data/conll2003/* (Reuters RCV1 license)"],
+      "primary_responsibility": "Cross-domain linguistic transfer (AI & natural science terminology)",
+      "disposition": "ADMIT_SECONDARY"
+    },
+    {
+      "corpus_key": "multiconer-v2",
+      "name": "MultiCoNER V2 (English Subset)",
+      "priority_tier": "SECONDARY",
+      "official_url": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2",
+      "pinned_revision": "4be2d62c912977ee26ed14d2553a4fe17ca3d980",
+      "splits_available": ["12 languages x train/dev/test"],
+      "splits_acquired": ["EN-English/en_train.conll", "EN-English/en_dev.conll"],
+      "splits_excluded": ["EN-English/en_test.conll", "all non-English subsets"],
+      "primary_responsibility": "Complex fine-grained (33 types), lowercase, and noisy entity recognition",
+      "disposition": "ADMIT_SECONDARY"
+    },
+    {
+      "corpus_key": "gliclass-v3-logic",
+      "name": "Knowledgator GLiClass V3 Logic Dataset",
+      "priority_tier": "METHODOLOGICAL",
+      "official_url": "https://huggingface.co/datasets/knowledgator/gliclass-v3-logic-dataset",
+      "pinned_revision": "ee8e07d42c1f95a4421ae78498eec23aec74f1d7",
+      "splits_acquired": [],
+      "primary_responsibility": "Competing-label multi-hypothesis teaching schema inspiration",
+      "disposition": "METHODOLOGICAL_REFERENCE_ONLY"
+    },
+    {
+      "corpus_key": "gliner-multitask-synthetic",
+      "name": "Knowledgator GLiNER Multi-task Synthetic Data",
+      "priority_tier": "METHODOLOGICAL",
+      "official_url": "https://huggingface.co/datasets/knowledgator/GLINER-multi-task-synthetic-data",
+      "pinned_revision": "6744a82af78793c99fe2509054d66c451faaf030",
+      "splits_acquired": [],
+      "primary_responsibility": "Excluded due to Llama 3 8B pre-annotation (violates Section 3.4 No Hidden Teacher)",
+      "disposition": "REJECT_WITHIN_SCOPE"
+    }
+  ]
+}

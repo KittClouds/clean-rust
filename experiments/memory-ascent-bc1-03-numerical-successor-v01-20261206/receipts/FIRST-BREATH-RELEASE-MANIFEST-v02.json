@@ -1,0 +1,100 @@
+{
+  "receipt": "FIRST-BREATH-RELEASE-MANIFEST",
+  "version": "v02",
+  "supersedes": "memory-ascent-ii-02d-native-vector-organ-v01/receipts/FIRST-BREATH-RELEASE-MANIFEST.json (v01, sha256 d758d46b225b8d7f98b07b782fad27b1ff8827026f9d4f73f0fd9b2e33bf14e2, kept unchanged as history)",
+  "campaign": "memory-ascent-bc1-03-numerical-successor-v01-20261206",
+  "directive": "MEMORY-ASCENT-II-02D-V01 · THE FIRST BREATH; owner GO: integrate the numerical MCP surface into a successor of BC1-03",
+  "base": {
+    "ii_02d_release_tag": "memory-ascent-ii-02d-first-breath-v01",
+    "ii_02d_release_commit": "b421e1f45c9faf5da2aafa2f0baaa1e5906b625b",
+    "repository_head_at_verification": "9be14d2ad466cb20c4b69f492c64b8f8db1e603f",
+    "branch": "lexicon-chrysalis-first-flight-v01",
+    "note": "The II-02D and successor folders are untracked on this branch. The hashes below are the authority for what was built, not commit membership."
+  },
+  "toolchain": {
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "resolver": "3"
+  },
+  "host": {
+    "os": "Windows 11 Pro build 26300",
+    "cpu": "AMD Ryzen 7 5800X3D (8 cores, 16 threads)",
+    "shared": "yes, other processes share the host"
+  },
+  "build": {
+    "command": "cargo build --locked --release -p memory-ascent-bc1-03-numerical-gateway --bins --jobs 1",
+    "cargo_target_dir": "D:/memory-ascent-bc1-03-numerical-successor-target",
+    "note": "--locked passed for all verification commands; see TEST-SUMMARY-v02.json"
+  },
+  "lockfiles": [
+    {
+      "path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/Cargo.lock",
+      "sha256": "e2c7bda383bbd81d42cd74e5ecd6d6f37442e8b225b68f61d3c0779f66b240fe",
+      "v01_sha256": "35aa83d464a3aab6652245c5d9a510c34219ba84fb8647ad3b177ac7139cfbee",
+      "disclosure": "Changed only by one added rusqlite line in memory-ascent-vector dev-dependencies, needed by the G2-1 controls. Same version and features as memory-ascent-bc1-02."
+    },
+    {
+      "path": "experiments/memory-ascent-bc1-03-numerical-successor-v01-20261206/workspace/Cargo.lock",
+      "sha256": "a3a22fb5dbc8f7cdf52c0f2a05792350d334331d9bcc513fbeceda3a6b3fd421",
+      "disclosure": "New in this successor. Seeded from the II-02D lockfile and extended by cargo."
+    }
+  ],
+  "executables": [
+    {
+      "name": "bc1-03-numerical-gateway.exe",
+      "location": "D:/memory-ascent-bc1-03-numerical-successor-target/release/bc1-03-numerical-gateway.exe",
+      "bytes": 3578368,
+      "sha256": "47251990cea469efa43b5d5321440f710ee2f55a94395694cbf0f25ec5bef189",
+      "role": "integrated gateway: inherited BC1-03 tools and numerical tools, Job-object ceiling"
+    },
+    {
+      "name": "numerical_phase_probe.exe",
+      "location": "D:/memory-ascent-bc1-03-numerical-successor-target/release/numerical_phase_probe.exe",
+      "bytes": 3145216,
+      "sha256": "26e0c1e61c9eff7ee3ded664aa3aae5d8fc2502d3c13b9a065a56ce8de8be4ff",
+      "role": "phase measurement harness; writes the PHASE-PROBE receipts"
+    }
+  ],
+  "probe_binaries_for_receipts": [
+    {"name": "probe-baseline (builds the before-optimization receipts)", "sha256": "6dd27995fe032e97fce0b81f5c892487d4b46641a767ae824cd2a1190df8f387", "note": "Semantically identical to the final tree. The only later change to the tree is a formatting-only change to organ.rs."},
+    {"name": "probe-after (trial change, withdrawn)", "sha256": "f6337c413d12aec271614167b451169a336bdca50e1ba4f2e1454c8c3147dc47"}
+  ],
+  "ii_02d_source_files_changed_since_v01_tag": [
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/FIRST-BREATH-SCIENTIST-HANDOFF.md", "sha256": "220aabf6bafe4b425c5bddf479c70d6d06f68371b3df0a7a1a7bde438dddad4f", "change": "append-only clarification of the comparison receipt hash"},
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/Cargo.toml", "sha256": "f583c87d4ce9d521fa9d0779e77740df980b9fea0a07a4deec4a7b207a7ca564", "change": "rust-version 1.85 -> 1.89 (declaration; F-08)"},
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-vector/Cargo.toml", "sha256": "d82c5e7b94719f916c8c5bdd6ed5c05df13760068523dbdfc0301c59eff3e80d", "change": "rusqlite dev-dependency for G2-1 controls"},
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-vector/src/admission.rs", "sha256": "47f90f975d32a15fcd1dcb4dd6a13e747041c5805c70e853a204fceb7bfaa04e", "change": "is_multiple_of (clippy fix; equivalent)"},
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-vector/src/inspect.rs", "sha256": "b044cac96a6810815a70c56ab508e99e28d251e28da00d8af4ecb10e3028d8ed", "change": "inspect_marked: metadata-finished mark for the phase instrumentation; no verdict change"},
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-vector/src/lib.rs", "sha256": "89ecaa85d9138b9a9c061d7fe428a6b5476cee5e2b96fc49ab9c56b7a484846f", "change": "re-export AcquisitionPhases"},
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-vector/src/organ.rs", "sha256": "f10fbf81fcc3bb65b820b3cddbf136a34f96f33e1d5af3dcac83e5536f4da38a", "change": "acquire_measured with four phases; same answer path; formatting applied"},
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-vector/src/tests.rs", "sha256": "06c1c67b2486a934c339e07ad78532259a9a435323e2f2b1bdce9c8ce28f3801", "change": "strengthened interrupted-publication control; G2-1 controls; measured-equality test"}
+  ],
+  "ii_02d_source_files_verified_unchanged_since_v01_tag": [
+    "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-vector/src/passport.rs (sha256 eaf87645a6bb7f5d54417690c58484bcde89cfe26a1d098778c8e28f06554de3, identical to b421e1f4; trial change withdrawn)",
+    "all other 268 tracked files at b421e1f4 under the II-02D folder (checked by git hash-object against the tag)"
+  ],
+  "receipts": [
+    {"path": "receipts/JOB-SELF-TEST.json", "sha256": "f0737f442a080d0173d63cdd91099ce71c3a34617f374c38b12b4571edaad65a"},
+    {"path": "receipts/PHASE-PROBE-before-optimization.json", "sha256": "ee39dbbf2596a0d9dd53eecd0f0d6bf19102152ac83cae8996266fef8891fe11"},
+    {"path": "receipts/PHASE-PROBE-before-optimization-rerun.json", "sha256": "1838555aead7533c97e8a906614d5115b6e04bb7af40c369e70b92d455c47f25"},
+    {"path": "receipts/PHASE-PROBE-after-optimization.json", "sha256": "ab30e59672ca7364d01ab3d916325f077c5230b28933b8e19c59707da65df577"},
+    {"path": "receipts/PHASE-OPTIMIZATION-DECISION.json", "sha256": "848fc16263bcdb899f6afd4649ccf0112b26bf96e1ff606978a6cf34769f129b"},
+    {"path": "receipts/CONTROLS-G2-1-AND-INTERRUPTION.json", "sha256": "626c7d2081155971e7fdbe5db30246bb1ad9a945e0944eac73585d5ec1335160"},
+    {"path": "receipts/R-11-PROVENANCE.json", "sha256": "954aa3a16d4aa48c1719cb0b5352d5ed352bbe405fa3dbc01c3a6467a06ce601"},
+    {"path": "receipts/PORT-DELTA-src.diff", "sha256": "a0f0caa6165daf030c5911087a2c1f8fc7c15b33138fc4dda80da72d5380f458"},
+    {"path": "receipts/PORT-DELTA-tests.diff", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "note": "empty: no differences after name normalization"},
+    {"path": "receipts/TEST-SUMMARY-v02.json", "sha256": "20d5aa76380fd1d602b2060d505344b5756e9ad4a870020165160d074c1dadd4"},
+    {"path": "receipts/FIRST-BREATH-GATE-MATRIX-v02.json", "sha256": "39edbe9c8a7b6967ae3964891a13f851e56b2200b599f2e88b2135f98cb7690b"},
+    {"path": "receipts/FIRST-BREATH-TERMINAL-DISPOSITION-v02.json", "sha256": "cdf4e57509bd8be6caf07a87532115f1c0420cb7e6aa491c2dc55fc4c3a27b0b"}
+  ],
+  "evidence_references_in_ii_02d": [
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/receipts/FIRST-BREATH-RELEASE-MANIFEST.json", "sha256": "d758d46b225b8d7f98b07b782fad27b1ff8827026f9d4f73f0fd9b2e33bf14e2", "status": "v01, history"},
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/receipts/FIRST-BREATH-GATE-MATRIX.json", "sha256": "c8238a32ea005ebf5b866c74fc92bfe53ae33b9ad17e3dd5c9453ef6f65cae6a", "status": "v01, history"},
+    {"path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/receipts/FIRST-BREATH-TERMINAL-DISPOSITION.json", "sha256": "480f0a896f4320611baa378715c08bdbc2f0e1722a802a9efad60382159fb245", "status": "v01, history"}
+  ],
+  "limits": [
+    "No clean-checkout rebuild was performed. Reproducibility is a locked build with recorded hashes.",
+    "Single-host timings are not benchmarks and make no universal latency claim."
+  ],
+  "promotion": "None. Registration of these runs as proposed research evidence is handled separately in receipts/LIBRARY-REGISTRATION.json when written; registration does not verify, promote or authorize production use."
+}

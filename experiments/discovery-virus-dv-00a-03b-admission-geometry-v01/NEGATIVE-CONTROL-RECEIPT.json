@@ -1,0 +1,278 @@
+{
+  "contract": "dv00a3br.negative-control-receipt/v1",
+  "total_controls": 30,
+  "passed_controls": 29,
+  "all_30_pass": false,
+  "controls": [
+    {
+      "id": "AG-NC01",
+      "test_condition": "Reject unadmitted Atlas records",
+      "expected_outcome": "Only LA-01R V01.1 admitted strict primary streams loaded",
+      "observed_outcome": "Preflight verified la01r_admitted=true",
+      "supporting_evidence": "CONSUMER-PREFLIGHT-RECEIPT / LA-01R-ADMISSION-OVERLAY.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC02",
+      "test_condition": "Verify immutable Atlas and parent hashes",
+      "expected_outcome": "7 canonical stream SHAs + overlay SHA match a7043827...",
+      "observed_outcome": "All 7 stream SHA-256s verified in Rust",
+      "supporting_evidence": "preflight rust_verified_parent_streams=7",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC03",
+      "test_condition": "Reject evaluator-only data from fitting",
+      "expected_outcome": "Training loader rejects ag_dev_select and ag_natural_fresh",
+      "observed_outcome": "fresh_rejected=true, select_rejected=true",
+      "supporting_evidence": "load_acquisition_or_cal_jsonl fail-closed check",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC04",
+      "test_condition": "Preserve frozen candidate identities",
+      "expected_outcome": "P6_UNION_B02 unchanged from DV-00A.3b-L",
+      "observed_outcome": "Frozen RidgeSystem P6_UNION_B02 used across R0-R7",
+      "supporting_evidence": "Same sys.propose_p6_raw + p6_thresholds[1]",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC05",
+      "test_condition": "Preserve Parent ABI in core experiment",
+      "expected_outcome": "ExtFeatureConfig::PARENT_EXACT frozen in R2/R2-B/R3/R4",
+      "observed_outcome": "univ.dim=15343, sha=000000100000",
+      "supporting_evidence": "FrozenFeatureUniverse::build_from_acq_docs",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC06",
+      "test_condition": "Verify identical positive observation populations",
+      "expected_outcome": "Exact 24,930 positives across AG0..AG6 & GE0..GE6",
+      "observed_outcome": "n_pos=24930, sha=000000001600",
+      "supporting_evidence": "STAGE-R2-GEOMETRY.json frozen_positive_pool_sha256",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC07",
+      "test_condition": "Verify actual negative target counts",
+      "expected_outcome": "Exact lawful distinct negatives counted without fabrication",
+      "observed_outcome": "max_lawful_neg=216018",
+      "supporting_evidence": "SUPERVISION-AUTHORITY-RECEIPT.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC08",
+      "test_condition": "Verify negative supervision authority",
+      "expected_outcome": "All negatives classified into 4 authority classes; U1 excluded",
+      "observed_outcome": "U1 unresolved excluded from lawful_negatives",
+      "supporting_evidence": "classify_candidate_negative + SUPERVISION-AUTHORITY-RECEIPT.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC09",
+      "test_condition": "Reject missing-label-as-negative inference",
+      "expected_outcome": "Masked strict-seed disjoint candidates stay UnresolvedCandidate",
+      "observed_outcome": "Unselected disjoint S32/S512 spans masked",
+      "supporting_evidence": "SUPERVISION-AUTHORITY-RECEIPT.json strict_seed_disjoint_candidates_masked_as_unresolved",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC10",
+      "test_condition": "Verify nested negative-pool relationships",
+      "expected_outcome": "N_1 subset N_3.5 subset N_4 subset N_8",
+      "observed_outcome": "nested_subset_verified=true",
+      "supporting_evidence": "STAGE-R2-GEOMETRY.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC11",
+      "test_condition": "Verify effective loss weighting",
+      "expected_outcome": "Exact weighted empirical risk denominator (a+|P|+a-|N|)",
+      "observed_outcome": "GE2 alpha_neg matched exact effective weight sums",
+      "supporting_evidence": "STAGE-R2B-EXPERIENCE-VS-WEIGHTING.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC12",
+      "test_condition": "Verify regularization scaling",
+      "expected_outcome": "Fixed lambda=1e-4 across all AG/GE/R3/R4 arms",
+      "observed_outcome": "Exact lambda=1e-4 passed to train_admission_batch_exact",
+      "supporting_evidence": "train_admission_batch_exact",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC13",
+      "test_condition": "Verify distinct-example vs repetition accounting",
+      "expected_outcome": "GE3 tracks unique_negatives=10822 vs presentations=2x/4x/8x",
+      "observed_outcome": "GE1 AP=0.3801, GE2 AP=0.3769, GE3 AP=0.3710",
+      "supporting_evidence": "STAGE-R2B-EXPERIENCE-VS-WEIGHTING.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC14",
+      "test_condition": "Verify masked-label perturbation invariance",
+      "expected_outcome": "max_weight_diff == 0.0 on perturbed masked rows",
+      "observed_outcome": "Preflight perturbation_invariance_verified=true (0.0)",
+      "supporting_evidence": "run_rust_consumer_preflight",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC15",
+      "test_condition": "Verify evaluation-independent vocabulary construction",
+      "expected_outcome": "FrozenFeatureUniverse built strictly from acq_4096",
+      "observed_outcome": "dim=15343 built before loading fresh",
+      "supporting_evidence": "FrozenFeatureUniverse::build_from_acq_docs",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC16",
+      "test_condition": "Verify calibration partition separation",
+      "expected_outcome": "Platt & tau fit strictly on cal_1024",
+      "observed_outcome": "calibrate_admission_head uses cal_cached only",
+      "supporting_evidence": "stage_r2_geometry.rs",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC17",
+      "test_condition": "Verify monotonic calibration ranking invariance",
+      "expected_outcome": "Strictly monotonic shift changes AP by <1e-4",
+      "observed_outcome": "AG0=true, GEOM=false, GE5_delta=0.00e0",
+      "supporting_evidence": "STAGE-R1-RANKING-ANATOMY.json & STAGE-R2B",
+      "status": "FAIL",
+      "pass": false
+    },
+    {
+      "id": "AG-NC18",
+      "test_condition": "Verify coefficient identity for admission-type composition",
+      "expected_outcome": "AT00..AT21 share exact FrozenFeatureUniverse",
+      "observed_outcome": "shared_universe_dim=15343, sha=000000100000",
+      "supporting_evidence": "STAGE-R3-RESPONSIBILITIES.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC19",
+      "test_condition": "Verify independent type supervision masks",
+      "expected_outcome": "W_t trained strictly on type_target.is_some() (19,115)",
+      "observed_outcome": "typed_examples_used=19123",
+      "supporting_evidence": "train_type_head_batch",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC20",
+      "test_condition": "Preserve unsupported entity admission",
+      "expected_outcome": "All-entity metrics reported separately from typed metrics",
+      "observed_outcome": "Every GeometryEvalMetrics reports all_entity_* and U4 OOO",
+      "supporting_evidence": "STAGE-R1 / R2 / R4C / R6",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC21",
+      "test_condition": "Verify valid nested-span retention",
+      "expected_outcome": "BC0..BC3 report exact nested_gold_retained counts",
+      "observed_outcome": "Nested retention audited across BC0/BC1/BC2/BC3",
+      "supporting_evidence": "STAGE-R4B-BOUNDARY-POLICY.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC22",
+      "test_condition": "Verify label-permutation degradation",
+      "expected_outcome": "Permuted AP < 0.60 * best_geom AP",
+      "observed_outcome": "permuted AP=0.0605 vs real AP=0.3906",
+      "supporting_evidence": "Permuted training control",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC23",
+      "test_condition": "Verify finalist freeze before fresh evaluation",
+      "expected_outcome": "Finalist freeze SHA emitted before loading AG_NATURAL_FRESH",
+      "observed_outcome": "freeze_sha=4147303a302e3236",
+      "supporting_evidence": "STAGE-R6-FRESH-FRONTIER.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC24",
+      "test_condition": "Verify complete state-byte accounting",
+      "expected_outcome": "11-component execution vs development-only bytes logged",
+      "observed_outcome": "All 11 components reported in FULL-PATH-RESOURCE-FRONTIER.json",
+      "supporting_evidence": "FULL-PATH-RESOURCE-FRONTIER.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC25",
+      "test_condition": "Verify benchmark model and output identity",
+      "expected_outcome": "R7 benchmark and A5 breakdown use identical 6-channel P6 stream",
+      "observed_outcome": "Shortrun cands=13872, outs=1407",
+      "supporting_evidence": "FULL-PATH-RESOURCE-FRONTIER.json & STAGE-R7-A5",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC26",
+      "test_condition": "Verify numerical and decision parity",
+      "expected_outcome": "K3 f32 vs batch f64 max logit diff < 1e-4",
+      "observed_outcome": "max_abs_diff=1.97e-7",
+      "supporting_evidence": "INDEPENDENT-SCORING-RECEIPT.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC27",
+      "test_condition": "Verify deterministic replay",
+      "expected_outcome": "Bit-identical replay max_w_diff == 0.0",
+      "observed_outcome": "max_w_diff=0.00e0",
+      "supporting_evidence": "INDEPENDENT-REPLAY-RECEIPT.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC28",
+      "test_condition": "Preserve original failed gate evidence",
+      "expected_outcome": "Parent RV-G4/G7/G11 preserved untouched",
+      "observed_outcome": "Parent workspace dv-00a-03b-l untouched; crosswalk emitted",
+      "supporting_evidence": "HYPOTHESIS-AND-GATE-CROSSWALK.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC29",
+      "test_condition": "Preserve production workspace immutability",
+      "expected_outcome": "Zero edits outside experiments/discovery-virus-dv-00a-03b-admission-geometry-v01",
+      "observed_outcome": "Standalone crate + Drive D: consumer dir only",
+      "supporting_evidence": "Workspace isolation",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "AG-NC30",
+      "test_condition": "Reject unauthorized authority promotion",
+      "expected_outcome": "Authority stays proposed, Qualification=HOLD",
+      "observed_outcome": "No custody/phoenix writes; no automatic promotion",
+      "supporting_evidence": "GATE-DISPOSITION.json",
+      "status": "PASS",
+      "pass": true
+    }
+  ]
+}

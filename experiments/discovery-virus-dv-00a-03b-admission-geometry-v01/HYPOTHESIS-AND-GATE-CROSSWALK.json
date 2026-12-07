@@ -1,0 +1,83 @@
+{
+  "contract": "dv00a3br.hypothesis-and-gate-crosswalk/v1",
+  "design_objectives_reconciliation": {
+    "original_owner_inherited_primary": {
+      "exact_precision_min": 0.8,
+      "novel_surface_recall_min": 0.6,
+      "shortrun_p50_max_ms": 50,
+      "shortrun_p95_max_ms": 100,
+      "dev_original_retention_min_ef1": 0.9605,
+      "note": "Primary inherited design requirements for AG-G8, AG-G10, AG-G13; parent Rendezvous K3 p95=74.91ms PASSED original <=100ms while p50=66.07ms failed both <=50ms and <=45ms."
+    },
+    "stricter_rendezvous_engineering_targets": {
+      "exact_precision_min": 0.85,
+      "novel_surface_recall_min": 0.65,
+      "shortrun_p50_max_ms": 45,
+      "shortrun_p95_max_ms": 55,
+      "note": "Preserved as secondary stricter diagnostic reference without retroactively altering parent RV-G4 / RV-G11 records."
+    }
+  },
+  "unit_hygiene_errata": {
+    "s512_state_bytes": 706496,
+    "s512_state_exact_kib": 689.9375,
+    "u4_state_bytes": 177632,
+    "u4_state_exact_kib": 173.46875,
+    "note": "Corrects parent prose KiB/KB slip (706,496 B = 689.94 KiB, not 706.5 KiB; 177,632 B = 173.47 KiB, not 177.6 KiB)."
+  },
+  "hypothesis_crosswalk_rv_to_ag": [
+    {
+      "rv_id": "RV-H01",
+      "rv_status": "SUPPORTED",
+      "ag_successor": "Frozen P6 baseline (83.71% typed, 7.03% P0); lowercase cliff audited in R5.4",
+      "ag_id": "AG-G1"
+    },
+    {
+      "rv_id": "RV-H02/RV-H03",
+      "rv_status": "PARTIALLY_SUPPORTED/SUPPORTED",
+      "ag_successor": "Matched factorized vs M1_JOINT under corrected supervision geometry",
+      "ag_id": "AG-H04/AG-H05"
+    },
+    {
+      "rv_id": "RV-H05",
+      "rv_status": "REFUTED",
+      "ag_successor": "Re-opened cleanly under prior-corrected supervision & distinct vs weighted risk",
+      "ag_id": "AG-H01/AG-H02/AG-H03/AG-H06/AG-H07"
+    },
+    {
+      "rv_id": "RV-H07",
+      "rv_status": "SUPPORTED",
+      "ag_successor": "BC3 evaluated at matched recall & precision vs BC0/BC1/BC2 with nested loss audit",
+      "ag_id": "AG-H08"
+    },
+    {
+      "rv_id": "RV-H08",
+      "rv_status": "SUPPORTED",
+      "ag_successor": "Fresh untouched AG_NATURAL_FRESH transfer with prospective finalist freeze",
+      "ag_id": "AG-H11"
+    },
+    {
+      "rv_id": "RV-H10",
+      "rv_status": "REFUTED",
+      "ag_successor": "Conditional compact representation refinement only after supervision correction",
+      "ag_id": "AG-H10"
+    },
+    {
+      "rv_id": "RV-H11",
+      "rv_status": "SUPPORTED",
+      "ag_successor": "End-to-end 6-channel U4 ontology support integration q(x)u(x)r_k(x)",
+      "ag_id": "AG-H09"
+    },
+    {
+      "rv_id": "RV-H12",
+      "rv_status": "PARTIALLY_SUPPORTED",
+      "ag_successor": "Mixed retention diagnostic + Memory of Recognition handoff",
+      "ag_id": "AG-H12"
+    },
+    {
+      "rv_id": "RV-H13/RV-H14",
+      "rv_status": "SUPPORTED/REFUTED_ON_LATENCY",
+      "ag_successor": "K3 vs K4 anatomy, exact 6-channel latency, 11-comp state, A5 opportunity V2",
+      "ag_id": "AG-H13/AG-H14"
+    }
+  ]
+}

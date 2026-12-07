@@ -1,0 +1,184 @@
+{
+  "all_passed": true,
+  "behaviours": [
+    {
+      "behaviour": "construction_and_publication",
+      "evidence": {
+        "dimension": 16,
+        "generation_state": "Current",
+        "occurrences": 12,
+        "retention": "compressed_only"
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "compact_activation",
+      "evidence": {
+        "estimated_bytes": 480,
+        "profile": "compact"
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "approximate_acquisition",
+      "evidence": {
+        "completeness": "ApproximateFullPopulation",
+        "currentness": "Current",
+        "returned": 3
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "source_resolution_compact",
+      "evidence": {
+        "items": [
+          {
+            "evidence_sha256": "5151bf68f2de09e2e96fd07eeb2ef9fd2e5079577271fd6fbc6584eebbb32904",
+            "matches_stored_source_text": true,
+            "occurrence_id": "consumer-occ-02",
+            "ordinal": 2,
+            "source": "consumer:source-0"
+          },
+          {
+            "evidence_sha256": "5151bf68f2de09e2e96fd07eeb2ef9fd2e5079577271fd6fbc6584eebbb32904",
+            "matches_stored_source_text": true,
+            "occurrence_id": "consumer-occ-05",
+            "ordinal": 5,
+            "source": "consumer:source-1"
+          },
+          {
+            "evidence_sha256": "bade0c8a2f7be1782889832736e35402209c4d5ea75d984cf3731f9ddef68e0f",
+            "matches_stored_source_text": true,
+            "occurrence_id": "consumer-occ-01",
+            "ordinal": 1,
+            "source": "consumer:source-0"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "typed_refusal_without_exact_backing",
+      "evidence": {
+        "active_generation_unchanged": true,
+        "refused_as": "EXACT_BACKING_UNAVAILABLE"
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "refinement_refused_without_refined_activation",
+      "evidence": {
+        "refused_as": "REFINEMENT_NOT_ACTIVATED"
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "explicit_release",
+      "evidence": {
+        "database_changed": false,
+        "released": true,
+        "residency": "dormant"
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "generation_inspection_and_supersession",
+      "evidence": {
+        "exact_generation_state": "Current",
+        "superseded_compressed_generation_state": "Stale"
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "exact_backed_activation",
+      "evidence": {
+        "estimated_bytes": 2016,
+        "exact_backing_resident": true,
+        "profile": "refined"
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "shortlist_refinement",
+      "evidence": {
+        "completeness": "RefinedGlobalShortlist { depth: 8 }",
+        "max_abs_score_error_vs_brute_force": 2.9802322387695312e-8,
+        "returned": 3,
+        "tolerance": 9.999999747378752e-6
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "source_resolution_exact",
+      "evidence": {
+        "items": [
+          {
+            "evidence_sha256": "5151bf68f2de09e2e96fd07eeb2ef9fd2e5079577271fd6fbc6584eebbb32904",
+            "matches_stored_source_text": true,
+            "occurrence_id": "consumer-occ-02",
+            "ordinal": 2,
+            "source": "consumer:source-0"
+          },
+          {
+            "evidence_sha256": "5151bf68f2de09e2e96fd07eeb2ef9fd2e5079577271fd6fbc6584eebbb32904",
+            "matches_stored_source_text": true,
+            "occurrence_id": "consumer-occ-05",
+            "ordinal": 5,
+            "source": "consumer:source-1"
+          },
+          {
+            "evidence_sha256": "bade0c8a2f7be1782889832736e35402209c4d5ea75d984cf3731f9ddef68e0f",
+            "matches_stored_source_text": true,
+            "occurrence_id": "consumer-occ-01",
+            "ordinal": 1,
+            "source": "consumer:source-0"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "behaviour": "restoration",
+      "evidence": {
+        "bitwise_identical_hits": true,
+        "hits_compared": 3,
+        "restored_generation_state": "Current",
+        "restored_release_database_changed": false
+      },
+      "passed": true
+    }
+  ],
+  "consumer": "first-breath-standalone-consumer",
+  "contract": "II-02D First Breath standalone consumer v01",
+  "limitations": [
+    "synthetic population of 12 occurrences over 4 sources; no semantic claim",
+    "the consumer restores from a SQLite backup in the same process; no cross-machine restore is claimed",
+    "the consumer exposes no lexical or structural acquisition; see the three-organ exercise for cooperation"
+  ],
+  "population": {
+    "bits": 4,
+    "dimension": 16,
+    "occurrences": 12,
+    "shortlist_depth": 8,
+    "sources": 4,
+    "top_k": 3
+  },
+  "section_38_mapping": {
+    "approximate_acquisition": "approximate_acquisition",
+    "compact_activation": "compact_activation",
+    "construction_or_import": "construction_and_publication",
+    "exact_backed_activation": "exact_backed_activation",
+    "explicit_release": "explicit_release",
+    "generation_inspection": "generation_inspection_and_supersession",
+    "publication": "construction_and_publication",
+    "restoration": "restoration",
+    "shortlist_refinement": "shortlist_refinement",
+    "source_resolution": [
+      "source_resolution_compact",
+      "source_resolution_exact"
+    ],
+    "typed_refusal_without_exact_backing": "typed_refusal_without_exact_backing"
+  },
+  "space_id": "f3da293e921e0e901eab8b171ac4201db9fceeb9246188be805c1c6a0dd76e21",
+  "store": "consumer.sqlite (SQLite, one store)"
+}

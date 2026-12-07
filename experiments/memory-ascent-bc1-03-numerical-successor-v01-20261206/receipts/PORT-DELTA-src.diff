@@ -1,0 +1,50 @@
+diff -ru "C:/code land/clean-rust/experiments/memory-ascent-bc1-03-20261204/src/lib.rs" /c/Users/shuga/AppData/Local/Temp/claude/s/153594449708/scratchpad/port-norm/src/lib.rs
+--- "C:/code land/clean-rust/experiments/memory-ascent-bc1-03-20261204/src/lib.rs"	2026-12-04 08:02:43.468445300 -0500
++++ /c/Users/shuga/AppData/Local/Temp/claude/s/153594449708/scratchpad/port-norm/src/lib.rs	2026-12-06 05:10:25.574130800 -0500
+@@ -18,7 +18,7 @@
+     resolve_coordinate, resolve_coordinates, serialize_population, serialize_representation_values,
+     validate_population,
+ };
+-pub use mcp::{McpServer, run_stdio};
++pub use mcp::{Frame, McpServer, parse_strict_json, read_bounded_frame, run_stdio};
+ pub use operations::{
+     AuthorizationPolicy, NativeError, NativeOperation, NativeResponse, OperationLimits,
+     PayloadReadMode, RequestedRange, ResolutionMode, WriteScope, dispatch_native, response_to_json,
+diff -ru "C:/code land/clean-rust/experiments/memory-ascent-bc1-03-20261204/src/mcp.rs" /c/Users/shuga/AppData/Local/Temp/claude/s/153594449708/scratchpad/port-norm/src/mcp.rs
+--- "C:/code land/clean-rust/experiments/memory-ascent-bc1-03-20261204/src/mcp.rs"	2026-12-04 09:03:38.548555600 -0500
++++ /c/Users/shuga/AppData/Local/Temp/claude/s/153594449708/scratchpad/port-norm/src/mcp.rs	2026-12-06 05:10:25.592457400 -0500
+@@ -75,7 +75,7 @@
+         }
+     }
+ 
+-    fn process_frame(&mut self, frame: &[u8]) -> Option<Vec<u8>> {
++    pub fn process_frame(&mut self, frame: &[u8]) -> Option<Vec<u8>> {
+         if frame.len() > MAX_FRAME_BYTES || nesting_depth(frame).is_err() {
+             return Some(error_response(
+                 Value::Null,
+@@ -376,14 +376,14 @@
+     output.flush()
+ }
+ 
+-enum Frame {
++pub enum Frame {
+     Eof,
+     Message,
+     Oversized,
+     Unterminated,
+ }
+ 
+-fn read_bounded_frame(reader: &mut impl BufRead, buffer: &mut Vec<u8>) -> io::Result<Frame> {
++pub fn read_bounded_frame(reader: &mut impl BufRead, buffer: &mut Vec<u8>) -> io::Result<Frame> {
+     buffer.clear();
+     let mut oversized = false;
+     let mut saw_bytes = false;
+@@ -567,7 +567,7 @@
+     Ok(())
+ }
+ 
+-fn parse_strict_json(bytes: &[u8]) -> Result<Value, String> {
++pub fn parse_strict_json(bytes: &[u8]) -> Result<Value, String> {
+     let mut deserializer = serde_json::Deserializer::from_slice(bytes);
+     let strict = StrictValue::deserialize(&mut deserializer)
+         .map_err(|error| bounded_text(&error.to_string(), 512))?;

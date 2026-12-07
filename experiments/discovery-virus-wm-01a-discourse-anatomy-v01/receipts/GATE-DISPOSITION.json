@@ -1,0 +1,99 @@
+{
+  "contract": "wm01a.gate-disposition/v1",
+  "terminal_disposition": "FOUNDATION_RENDEZVOUS_HOLD",
+  "qualification": "HOLD",
+  "foundation_gate_passed": false,
+  "blocking_gate": "WA-G1",
+  "gates": [
+    {
+      "id": "WA-G0",
+      "requirement": "Owner authority and execution scope",
+      "status": "PASS",
+      "evidence": "OWNER:GO WM-01A bound cleanly; Qualification: HOLD."
+    },
+    {
+      "id": "WA-G1",
+      "requirement": "Deterministic recognition generation bound (DV VII + DV-EK-01)",
+      "status": "FAIL_BLOCKER",
+      "evidence": "Neither DV VII nor DV-EK-01 exists on disk or in Kammi V3/Library. Stopped fail-closed at W0."
+    },
+    {
+      "id": "WA-G2",
+      "requirement": "Physical bank integrity",
+      "status": "PASS",
+      "evidence": "39/39 DV-BANKV2-00 files verified (51,887,434 B, 0 hash mismatches); LA-02 manifest verified."
+    },
+    {
+      "id": "WA-G3",
+      "requirement": "Cross-version exposure closure",
+      "status": "PASS",
+      "evidence": "Exact 969 shared Re-DocRED/CRAFT audit completed; 19 V2-FRESH & 14 LA02-FRESH conflicts + 6 component-tainted isolated via immutable CROSS-BANK-CONSUMER-OVERLAY.json."
+    },
+    {
+      "id": "WA-G4",
+      "requirement": "Semantic and annotation authority",
+      "status": "PASS",
+      "evidence": "CRAFT bio concepts (PR/SO/CHEBI/NCBITaxon/CL) separated from K=4 named entities; Re-DocRED partial & TIME/NUM masks preserved."
+    },
+    {
+      "id": "WA-G5",
+      "requirement": "Fresh population isolation",
+      "status": "PASS",
+      "evidence": "DA-FRESH (150 LA-02 / 431 cleared Bank V2) strictly unaccessed & unscored."
+    },
+    {
+      "id": "WA-G6",
+      "requirement": "Complete occurrence-level residual accounting",
+      "status": "NOT_RUN_BLOCKED_AT_W0",
+      "evidence": "Gated behind WA-G1 (DV VII & DV-EK-01 foundation prerequisite)."
+    },
+    {
+      "id": "WA-G7",
+      "requirement": "Witness relationship integrity",
+      "status": "NOT_RUN_BLOCKED_AT_W0",
+      "evidence": "Gated behind WA-G1 (DV VII & DV-EK-01 foundation prerequisite)."
+    },
+    {
+      "id": "WA-G8",
+      "requirement": "Controlled identifiability verification",
+      "status": "NOT_RUN_BLOCKED_AT_W0",
+      "evidence": "Gated behind WA-G1 (DV VII & DV-EK-01 foundation prerequisite)."
+    },
+    {
+      "id": "WA-G9",
+      "requirement": "Oracle sufficiency accounting",
+      "status": "NOT_RUN_BLOCKED_AT_W0",
+      "evidence": "Gated behind WA-G1 (DV VII & DV-EK-01 foundation prerequisite)."
+    },
+    {
+      "id": "WA-G10",
+      "requirement": "Operational anchor frontier",
+      "status": "NOT_RUN_BLOCKED_AT_W0",
+      "evidence": "Gated behind WA-G1 (DV VII & DV-EK-01 foundation prerequisite)."
+    },
+    {
+      "id": "WA-G11",
+      "requirement": "Entity versus regime opportunity separation",
+      "status": "NOT_RUN_BLOCKED_AT_W0",
+      "evidence": "Gated behind WA-G1 (DV VII & DV-EK-01 foundation prerequisite)."
+    },
+    {
+      "id": "WA-G12",
+      "requirement": "Minimum-witness diagnostic",
+      "status": "NOT_RUN_BLOCKED_AT_W0",
+      "evidence": "Gated behind WA-G1 (DV VII & DV-EK-01 foundation prerequisite)."
+    },
+    {
+      "id": "WA-G13",
+      "requirement": "Independent verification",
+      "status": "NOT_RUN_BLOCKED_AT_W0",
+      "evidence": "Gated behind WA-G1 (DV VII & DV-EK-01 foundation prerequisite)."
+    },
+    {
+      "id": "WA-G14",
+      "requirement": "Complete registration and scientific handoff",
+      "status": "EXECUTING_W0_HOLD_CLOSEOUT",
+      "evidence": "Registering FOUNDATION_RENDEZVOUS_HOLD preflight in Kammi V3 & Scientist Notebook."
+    }
+  ]
+}

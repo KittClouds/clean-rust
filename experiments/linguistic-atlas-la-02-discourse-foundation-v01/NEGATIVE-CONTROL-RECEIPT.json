@@ -1,0 +1,127 @@
+{
+  "contract": "la02.negative-control-receipt/v1",
+  "passed": 20,
+  "total": 20,
+  "controls": [
+    {
+      "id": "LA2-NC01",
+      "description": "Reject unknown source revisions",
+      "pass": true,
+      "evidence": "All docs pinned to exact Git/HF SHAs."
+    },
+    {
+      "id": "LA2-NC02",
+      "description": "Reject missing license authority",
+      "pass": true,
+      "evidence": "Every document carries verified open license."
+    },
+    {
+      "id": "LA2-NC03",
+      "description": "Preserve LA-01R immutability",
+      "pass": true,
+      "evidence": "LA-01R overlay SHA-256 unchanged: a7043827d4ac3708f53c0e33d316e85cfef96483fcddb8770e336ef8e3b172c1"
+    },
+    {
+      "id": "LA2-NC04",
+      "description": "Reject previously exposed fresh roots",
+      "pass": true,
+      "evidence": "0 exposed GUM/LitBank IDs in fresh partitions."
+    },
+    {
+      "id": "LA2-NC05",
+      "description": "Detect cross-source document duplicates",
+      "pass": true,
+      "evidence": "Excluded 10 GUM title + 2248 6gram overlaps."
+    },
+    {
+      "id": "LA2-NC06",
+      "description": "Detect contained prior sentence extracts",
+      "pass": true,
+      "evidence": "Caught and excluded 41 sentence-contained Re-DocRED docs."
+    },
+    {
+      "id": "LA2-NC07",
+      "description": "Reject invalid byte intervals",
+      "pass": true,
+      "evidence": "Verified 229239/229239 exact UTF-8 half-open intervals."
+    },
+    {
+      "id": "LA2-NC08",
+      "description": "Detect annotation-coordinate drift",
+      "pass": true,
+      "evidence": "Quarantined 1 discont LitBank rel & 6938 discont CRAFT spans."
+    },
+    {
+      "id": "LA2-NC09",
+      "description": "Preserve identity versus containment",
+      "pass": true,
+      "evidence": "CONTAINMENT edges strictly separate from IDENTITY edges across all partitions."
+    },
+    {
+      "id": "LA2-NC10",
+      "description": "Preserve distinct same-surface identities",
+      "pass": true,
+      "evidence": "Detected 213 distinct same-surface bindings in DA-FRESH preserved unmerged."
+    },
+    {
+      "id": "LA2-NC11",
+      "description": "Preserve legitimate nested mentions",
+      "pass": true,
+      "evidence": "Preserved 64728 nested occurrences across LA-02."
+    },
+    {
+      "id": "LA2-NC12",
+      "description": "Reject missing-label-as-negative inference",
+      "pass": true,
+      "evidence": "Re-DocRED strictly PARTIALLY_ANNOTATED; TIME/NUM and coref-only nominals never treated as negative."
+    },
+    {
+      "id": "LA2-NC13",
+      "description": "Separate human and generated supervision",
+      "pass": true,
+      "evidence": "Zero M1/AMALGUM/distant labels admitted; 100% H1/H2/D1."
+    },
+    {
+      "id": "LA2-NC14",
+      "description": "Reject designated official test material",
+      "pass": true,
+      "evidence": "Excluded CRAFT test (30), Re-DocRED test_revised, DocRED test/distant, and GENTLE."
+    },
+    {
+      "id": "LA2-NC15",
+      "description": "Prevent evaluator-label exposure",
+      "pass": true,
+      "evidence": "0 gold/evaluator keys in da_fresh_operational.jsonl."
+    },
+    {
+      "id": "LA2-NC16",
+      "description": "Verify annotation perturbation invariance",
+      "pass": true,
+      "evidence": "Exact byte invariance under evaluator label perturbation (SHA-256=4410a9fc606fb40e...)."
+    },
+    {
+      "id": "LA2-NC17",
+      "description": "Reject artificial natural-document concatenation",
+      "pass": true,
+      "evidence": "Zero concatenated sentence mosaics; Re-DocRED native Wikipedia lead sequences explicitly labeled reconstructed_sentence_sequence."
+    },
+    {
+      "id": "LA2-NC18",
+      "description": "Verify population hash and deterministic materialization",
+      "pass": true,
+      "evidence": "Deterministic blake2b/sha256 component closure & exact file hashes recorded."
+    },
+    {
+      "id": "LA2-NC19",
+      "description": "Preserve resource-bound stops",
+      "pass": true,
+      "evidence": "Total Drive D extension = 337.12 MiB <= 512.00 MiB ceiling."
+    },
+    {
+      "id": "LA2-NC20",
+      "description": "Verify zero production modification",
+      "pass": true,
+      "evidence": "Zero edits to production crates, Alex, Phoenix, GENESIS, Firefly, FPI, or Kestrel."
+    }
+  ]
+}

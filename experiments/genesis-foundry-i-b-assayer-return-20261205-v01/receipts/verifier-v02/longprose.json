@@ -1,0 +1,420 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "canonical_computational_state_equal": true,
+    "canonical_metadata_equal": true,
+    "dictionary_term_counts_equal": true,
+    "document_counts_equal": true,
+    "logical_generation_identity_equal": true,
+    "posting_incidence_counts_equal": true,
+    "v1_logical_valid": true,
+    "v1_metadata_blake3": true,
+    "v1_metadata_sha256": true,
+    "v1_state_blake3": true,
+    "v1_state_sha256": true,
+    "v2_pinned_whole_artifact_sha256": true,
+    "v2_structure_and_logical_valid": true
+  },
+  "decoder": "Python standard library GNRF v2 decoder (inherited) + independent v1 checks (inherited, linear positional rule)",
+  "details": {
+    "canonical": {
+      "canonical_computational_state_sha256_v1": "dc315a532f83b85bbc8cc34805258c250993671b824317874e47a5a87e36cc70",
+      "canonical_computational_state_sha256_v2": "dc315a532f83b85bbc8cc34805258c250993671b824317874e47a5a87e36cc70",
+      "canonical_metadata_sha256_v1": "527cdf724e4e48e50861024a5afd145cc21996674d86ba93cd9a26b2cbc2e525",
+      "canonical_metadata_sha256_v2": "527cdf724e4e48e50861024a5afd145cc21996674d86ba93cd9a26b2cbc2e525"
+    },
+    "population": {
+      "dictionary_terms": 4478,
+      "documents": 101,
+      "posting_incidences": 27081
+    },
+    "v1": {
+      "bytes": 1726229,
+      "meta_bytes": 26248,
+      "path": "C:\\code land\\clean-rust\\experiments\\genesis-foundry-i-casting-20261205-v01\\measurements\\longprose-v1.gnr",
+      "sha256": "7b2fba767d64f73b6054bae8f9e59d628341d3748e7bccfa50457477b50ee55d",
+      "state_bytes": 1699825
+    },
+    "v2": {
+      "bytes": 967744,
+      "path": "C:\\code land\\clean-rust\\experiments\\genesis-foundry-i-casting-20261205-v01\\measurements\\longprose-v2.gnrf",
+      "sections": {
+        "directory_records": [
+          101,
+          101
+        ],
+        "metadata_bytes": 10400,
+        "padding": 0,
+        "state_bytes": 957160
+      },
+      "sha256": "c9bdbacac3c5f3f91bd198bd1b38ae52db395daea2fc462e161787bdb09ea268"
+    }
+  },
+  "negative_controls": {
+    "controls_passed": 32,
+    "controls_total": 32,
+    "families": {
+      "byte": 15,
+      "logical": 17
+    },
+    "outcomes": {
+      "altered_document_identifier": {
+        "actual": "detected",
+        "expected": "detected",
+        "family": "logical",
+        "ok": true,
+        "reason": "altered identifier is ordered and consistent; canonical comparison differs"
+      },
+      "altered_source_identity": {
+        "actual": "detected",
+        "expected": "detected",
+        "family": "logical",
+        "ok": true,
+        "reason": "accepted by logic; canonical comparison differs"
+      },
+      "changed_configuration": {
+        "actual": "detected",
+        "expected": "detected",
+        "family": "logical",
+        "ok": true,
+        "reason": "accepted by logic; canonical comparison differs"
+      },
+      "changed_exact_impact_bits": {
+        "actual": "detected",
+        "expected": "detected",
+        "family": "logical",
+        "ok": true,
+        "reason": "finite impact with one mantissa bit changed; canonical comparison differs"
+      },
+      "changed_metadata_identity_detected": {
+        "actual": "detected",
+        "expected": "detected",
+        "family": "byte",
+        "ok": true,
+        "reason": "canonical metadata differs"
+      },
+      "directory_record_count_zeroed": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: directory record counts do not equal document_count"
+      },
+      "directory_records_above_document_count": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: directory record counts do not equal document_count"
+      },
+      "directory_records_below_document_count": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: directory record counts do not equal document_count"
+      },
+      "duplicate_required_section": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: unknown or duplicate required section"
+      },
+      "duplicated_document_record": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: source identities are duplicated or unordered"
+      },
+      "excessive_record_count": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: section record count exceeds independent verifier bound"
+      },
+      "helper_record_out_of_domain": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: helper record outside supported domain"
+      },
+      "invalid_document_ordinal": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: lit_postings: document ids are invalid"
+      },
+      "invalid_positional_reference": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: invalid positional directory record"
+      },
+      "invalid_string_length": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: section SHA-256 mismatch"
+      },
+      "invalid_term_identifier": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: lit_dict: term ids are not contiguous"
+      },
+      "invalid_utf8": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: section SHA-256 mismatch"
+      },
+      "missing_document_record": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: lit_postings: document ids are invalid"
+      },
+      "non_finite_impact": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: lit_postings: non-finite impact"
+      },
+      "original_root_rejects_rehashed_change": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "whole-artifact root differs from the pinned value"
+      },
+      "original_root_rejects_rehashed_metadata": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "whole-artifact root differs from the pinned value"
+      },
+      "out_of_range_reference": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: section range is invalid or overflowing"
+      },
+      "overflowing_offset": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: section range is invalid or overflowing"
+      },
+      "overlapping_ranges": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: section SHA-256 mismatch"
+      },
+      "positional_span_count_mismatch": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: span count does not match directory"
+      },
+      "rehashed_impact_change_detected": {
+        "actual": "detected",
+        "expected": "detected",
+        "family": "byte",
+        "ok": true,
+        "reason": "canonical computational state differs"
+      },
+      "reordered_document_records": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: source identities are duplicated or unordered"
+      },
+      "temporal_value_changed": {
+        "actual": "detected",
+        "expected": "detected",
+        "family": "logical",
+        "ok": true,
+        "reason": "temporal value changed within domain; canonical comparison differs"
+      },
+      "truncated_artifact": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: unsupported or malformed GNRF v2 header"
+      },
+      "unaccounted_trailing_data": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: unsupported or malformed GNRF v2 header"
+      },
+      "unsorted_posting_documents": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "logical",
+        "ok": true,
+        "reason": "ValueError: lit_postings: document ids are invalid"
+      },
+      "unsupported_version": {
+        "actual": "rejected",
+        "expected": "rejected",
+        "family": "byte",
+        "ok": true,
+        "reason": "ValueError: unsupported or malformed GNRF v2 header"
+      }
+    },
+    "status": "pass"
+  },
+  "phases": [
+    {
+      "bytes": 1726229,
+      "cpu_s": 0.0,
+      "peak_working_set_mib": 21.8,
+      "phase": "v1_read",
+      "private_mib": 14.0,
+      "wall_s": 0.001,
+      "working_set_mib": 21.8
+    },
+    {
+      "bytes": 1726229,
+      "cpu_s": 0.0,
+      "peak_working_set_mib": 21.8,
+      "phase": "v1_whole_sha256",
+      "private_mib": 14.0,
+      "wall_s": 0.001,
+      "working_set_mib": 21.8
+    },
+    {
+      "cpu_s": 0.0,
+      "peak_working_set_mib": 21.8,
+      "phase": "v1_section_sha256",
+      "private_mib": 14.0,
+      "wall_s": 0.001,
+      "working_set_mib": 21.8
+    },
+    {
+      "bytes": 26248,
+      "cpu_s": 0.047,
+      "peak_working_set_mib": 22.0,
+      "phase": "v1_metadata_blake3",
+      "private_mib": 14.0,
+      "wall_s": 0.047,
+      "working_set_mib": 22.0
+    },
+    {
+      "bytes": 1699825,
+      "cpu_s": 0.312,
+      "peak_working_set_mib": 24.5,
+      "phase": "v1_state_blake3_parallel",
+      "private_mib": 15.5,
+      "wall_s": 4.41,
+      "workers": 2,
+      "working_set_mib": 24.5
+    },
+    {
+      "cpu_s": 0.0,
+      "meta_bytes": 26248,
+      "peak_working_set_mib": 26.2,
+      "phase": "v1_json_parsed",
+      "private_mib": 17.1,
+      "state_bytes": 1699825,
+      "wall_s": 0.001,
+      "working_set_mib": 26.2
+    },
+    {
+      "cpu_s": 0.047,
+      "peak_working_set_mib": 41.6,
+      "phase": "v1_state_json_parsed",
+      "private_mib": 27.0,
+      "wall_s": 0.075,
+      "working_set_mib": 35.3
+    },
+    {
+      "cpu_s": 0.188,
+      "decoded_occurrences": 78161,
+      "directory_records": 27081,
+      "encoded_position_bytes": 248105,
+      "peak_working_set_mib": 41.6,
+      "phase": "v1_logical_validated",
+      "private_mib": 27.8,
+      "wall_s": 0.183,
+      "working_set_mib": 35.6
+    },
+    {
+      "cpu_s": 0.062,
+      "peak_working_set_mib": 41.6,
+      "phase": "v1_canonical_hashed",
+      "private_mib": 27.1,
+      "wall_s": 0.06,
+      "working_set_mib": 35.4
+    },
+    {
+      "cpu_s": 0.016,
+      "peak_working_set_mib": 41.6,
+      "phase": "v1_state_released",
+      "private_mib": 16.7,
+      "wall_s": 0.01,
+      "working_set_mib": 25.1
+    },
+    {
+      "bytes": 967744,
+      "cpu_s": 0.0,
+      "peak_working_set_mib": 41.6,
+      "phase": "v2_read",
+      "private_mib": 18.0,
+      "wall_s": 0.001,
+      "working_set_mib": 26.0
+    },
+    {
+      "bytes": 967744,
+      "cpu_s": 0.312,
+      "peak_working_set_mib": 41.6,
+      "phase": "v2_decoded_validated",
+      "private_mib": 26.8,
+      "wall_s": 0.317,
+      "working_set_mib": 35.6
+    },
+    {
+      "cpu_s": 0.047,
+      "peak_working_set_mib": 41.6,
+      "phase": "v2_canonical_hashed",
+      "private_mib": 28.0,
+      "wall_s": 0.06,
+      "working_set_mib": 36.7
+    },
+    {
+      "controls": 32,
+      "cpu_s": 7.5,
+      "peak_working_set_mib": 72.2,
+      "phase": "controls_run",
+      "private_mib": 40.8,
+      "wall_s": 7.664,
+      "working_set_mib": 49.5
+    }
+  ],
+  "result": "pass",
+  "schema": "genesis.foundry.assayer.independent-comparison/v2",
+  "verifier_version": "assayer-v02",
+  "wall_seconds": 12.831,
+  "workers": 2
+}

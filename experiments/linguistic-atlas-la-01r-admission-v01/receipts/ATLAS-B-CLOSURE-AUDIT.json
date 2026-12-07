@@ -1,0 +1,78 @@
+{
+  "contract": "la01r.atlas-b-closure-and-nesting-audit/v1",
+  "v01_manifest_arithmetic_reconciliation": {
+    "teaching_records_jsonl_rows": 9500,
+    "gum_grounded_non_entities_parquet_rows": 3500,
+    "combined_distinct_rows": 13000,
+    "clarification": "V01 ATLAS-B-MANIFEST reported total_teaching_records=9500 while listing 3500 gum_grounded_non_entity alongside the 9500 teaching families (13000 rows total across two separate files)."
+  },
+  "teaching_records_audit": {
+    "total_v01_rows": 9500,
+    "excluded_non_acquisition_endpoints": 2538,
+    "excluded_k1_or_u1_contaminated": 407,
+    "excluded_near_dup_docs": 44,
+    "admitted_v01_1_rows": 6511,
+    "admitted_by_family": {
+      "valid_nested_pair": 3379,
+      "exact_vs_partial_boundary": 1952,
+      "entity_vs_common_nominal_same_surface": 464,
+      "conflicting_type_contrast": 716
+    },
+    "v01_valid_nested_pair_named_in_named_count": 3315,
+    "v01_valid_nested_pair_non_named_count": 685,
+    "admitted_jsonl_sha256": "bfe2de3e317954973884ff690b13f2eda3b2432950e473983deb1b6f73895bf2"
+  },
+  "gum_d1_complement_audit": {
+    "total_rows": 3500,
+    "authority_reclassified": "D1",
+    "rows_by_partition": {
+      "acquisition": 2801,
+      "calibration": 699
+    },
+    "unique_gum_docs_by_partition": {
+      "acquisition": 40,
+      "calibration": 9,
+      "developmental_evaluation": 0
+    },
+    "admitted_acquisition_d1_rows": 2751,
+    "source_confounding_warning": "100% of D1 complement negatives come from GUM (227 total docs); primary training must compare source-balanced negative sampling (N2/N4) and entity-only 4-class splits."
+  },
+  "full_corpus_nested_pairs_by_source_partition_kind": {
+    "atlas:source:gum:v12.2.0|acquisition|common_nominal->common_nominal": 10454,
+    "atlas:source:gum:v12.2.0|acquisition|common_nominal->named_entity": 416,
+    "atlas:source:gum:v12.2.0|acquisition|common_nominal->pronominal_mention": 4004,
+    "atlas:source:gum:v12.2.0|acquisition|common_nominal->unresolved_mention": 57,
+    "atlas:source:gum:v12.2.0|acquisition|named_entity->common_nominal": 2392,
+    "atlas:source:gum:v12.2.0|acquisition|named_entity->named_entity": 6717,
+    "atlas:source:gum:v12.2.0|acquisition|named_entity->pronominal_mention": 804,
+    "atlas:source:gum:v12.2.0|acquisition|named_entity->unresolved_mention": 24,
+    "atlas:source:gum:v12.2.0|acquisition|unresolved_mention->named_entity": 4,
+    "atlas:source:gum:v12.2.0|acquisition|unresolved_mention->unresolved_mention": 10,
+    "atlas:source:gum:v12.2.0|calibration|common_nominal->common_nominal": 2171,
+    "atlas:source:gum:v12.2.0|calibration|common_nominal->named_entity": 68,
+    "atlas:source:gum:v12.2.0|calibration|common_nominal->pronominal_mention": 935,
+    "atlas:source:gum:v12.2.0|calibration|common_nominal->unresolved_mention": 16,
+    "atlas:source:gum:v12.2.0|calibration|named_entity->common_nominal": 393,
+    "atlas:source:gum:v12.2.0|calibration|named_entity->named_entity": 1218,
+    "atlas:source:gum:v12.2.0|calibration|named_entity->pronominal_mention": 87,
+    "atlas:source:gum:v12.2.0|calibration|named_entity->unresolved_mention": 7,
+    "atlas:source:gum:v12.2.0|developmental_evaluation|common_nominal->common_nominal": 1713,
+    "atlas:source:gum:v12.2.0|developmental_evaluation|common_nominal->named_entity": 101,
+    "atlas:source:gum:v12.2.0|developmental_evaluation|common_nominal->pronominal_mention": 723,
+    "atlas:source:gum:v12.2.0|developmental_evaluation|common_nominal->unresolved_mention": 9,
+    "atlas:source:gum:v12.2.0|developmental_evaluation|named_entity->common_nominal": 338,
+    "atlas:source:gum:v12.2.0|developmental_evaluation|named_entity->named_entity": 993,
+    "atlas:source:gum:v12.2.0|developmental_evaluation|named_entity->pronominal_mention": 143,
+    "atlas:source:gum:v12.2.0|developmental_evaluation|named_entity->unresolved_mention": 8,
+    "atlas:source:gum:v12.2.0|developmental_evaluation|unresolved_mention->unresolved_mention": 4,
+    "atlas:source:litbank:v1|acquisition|common_nominal->common_nominal": 465,
+    "atlas:source:litbank:v1|acquisition|named_entity->common_nominal": 122,
+    "atlas:source:litbank:v1|acquisition|named_entity->named_entity": 1109,
+    "atlas:source:litbank:v1|calibration|common_nominal->common_nominal": 165,
+    "atlas:source:litbank:v1|calibration|named_entity->common_nominal": 35,
+    "atlas:source:litbank:v1|calibration|named_entity->named_entity": 300,
+    "atlas:source:litbank:v1|developmental_evaluation|common_nominal->common_nominal": 59,
+    "atlas:source:litbank:v1|developmental_evaluation|named_entity->common_nominal": 10,
+    "atlas:source:litbank:v1|developmental_evaluation|named_entity->named_entity": 106
+  }
+}

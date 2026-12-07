@@ -1,0 +1,117 @@
+{
+  "run_id": "FPI-SEAM-02-DEV-PRES-V01",
+  "dev_confirm_54_unmaterialized_untouched": true,
+  "frozen_f16_specimens": {
+    "F-P_s20261204_u600": {
+      "sha256": "77b4a236b6b99efb95948b368a06c652238a860b090ed85358becf2b3c4f76ec",
+      "trainable_params": 48459
+    },
+    "F-P_s20261205_u600": {
+      "sha256": "ac1d90fd06edae9398d2ac5289c51be7494bbbd28692d603acc8462921449c76",
+      "trainable_params": 48459
+    },
+    "F-KP_s20261204_u600": {
+      "sha256": "e968fbd50b90b1c3c89b89eb32d4fe9e2650d99de8fa07e0288e061af23b816a",
+      "trainable_params": 48459
+    },
+    "F-KP_s20261205_u600": {
+      "sha256": "3dff923a6e45b52123cef8da74f13d56600526f91ad30210a5e8f97418867a05",
+      "trainable_params": 48459
+    }
+  },
+  "train_calibrated_near_e_thresholds": {
+    "F-P_s20261204_u600": {
+      "train_P1_De_p25": 1.5751,
+      "train_P1_De_median": 2.0963,
+      "train_P1_De_p75": 2.6159,
+      "train_P1_DQ_median": 0.1391,
+      "frozen_near_e_tau_De": 2.0963,
+      "frozen_near_e_tau_DQ": 0.02
+    },
+    "F-P_s20261205_u600": {
+      "train_P1_De_p25": 1.3029,
+      "train_P1_De_median": 1.7653,
+      "train_P1_De_p75": 2.2561,
+      "train_P1_DQ_median": 0.1082,
+      "frozen_near_e_tau_De": 1.7653,
+      "frozen_near_e_tau_DQ": 0.02
+    },
+    "F-KP_s20261204_u600": {
+      "train_P1_De_p25": 2.3929,
+      "train_P1_De_median": 2.7211,
+      "train_P1_De_p75": 3.279,
+      "train_P1_DQ_median": 0.0622,
+      "frozen_near_e_tau_De": 2.7211,
+      "frozen_near_e_tau_DQ": 0.02
+    },
+    "F-KP_s20261205_u600": {
+      "train_P1_De_p25": 2.4799,
+      "train_P1_De_median": 2.7963,
+      "train_P1_De_p75": 3.0556,
+      "train_P1_DQ_median": 0.0651,
+      "frozen_near_e_tau_De": 2.7963,
+      "frozen_near_e_tau_DQ": 0.02
+    }
+  },
+  "locked_tune_groups_count": 108,
+  "tune_rules_covered": 27,
+  "pairs_verified_exact_omega": [
+    "P0_clone",
+    "P1_order",
+    "P2_diff_red_ood6",
+    "P3_perm_red_ood6",
+    "P1_r5_order8",
+    "P2_r5_diff_red8"
+  ],
+  "cross_posterior_verified_distinct": "P4_cross_post",
+  "endurance_horizons": [
+    0,
+    1,
+    3,
+    8,
+    16,
+    32
+  ],
+  "preflight_4_f0_fits_proj_cpu_s": 155.0,
+  "single_jacobian_cpu_s": 0.0,
+  "secondary_gates15_16_feasible": true,
+  "ledger_entry": {
+    "stage": "Gates00_09_Prep_Calibration_Preflight",
+    "status": "succeeded",
+    "error": null,
+    "prior_cum_cpu_s": 4.7188,
+    "attempt_cpu_s": 3.4062,
+    "cum_cpu_s": 8.125,
+    "attempt_wall_s": 2.7043,
+    "eff_threads_est": 1.26,
+    "max_inc_rss_mib": 135.9297,
+    "min_avail_ram_mib": 5085.58,
+    "samples": 11,
+    "threadpools": {
+      "torch_num_threads": 2,
+      "torch_num_interop_threads": 1,
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "-1",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "BLIS_NUM_THREADS": "2"
+      },
+      "native_dll_pools": {
+        "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll": {
+          "scipy_openblas_get_num_threads64_": 2,
+          "openblas_get_num_threads": 2
+        },
+        "cudnn_engines_precompiled64_9.dll": {},
+        "cudnn_engines_runtime_compiled64_9.dll": {},
+        "libiomp5md.dll": {
+          "omp_get_max_threads": 2
+        },
+        "libiompstubs5md.dll": {
+          "omp_get_max_threads": 1
+        }
+      }
+    },
+    "compliant": true
+  }
+}

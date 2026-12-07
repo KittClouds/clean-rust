@@ -1,0 +1,117 @@
+{
+  "contract": "dv00a.tokenization-telemetry/v1",
+  "token_span_layout": {
+    "size_bytes": 20,
+    "align_bytes": 4,
+    "sentence_id_bits": 32,
+    "max_sentence_id_shortrun": 2203,
+    "max_sentence_id_fixtures": 8
+  },
+  "shortrun_summary": {
+    "raw_bytes": 159398,
+    "canonical_bytes": 148454,
+    "whitespace_words": 26182,
+    "tokens": 26179,
+    "sentences": 2204,
+    "r05_structural_sentences": 2361,
+    "base_vocab_len": 4862,
+    "empty_base_interned_vocab_len": 4862
+  },
+  "a0_instrumented_stages": {
+    "warmups": 5,
+    "measured": 30,
+    "canonicalize_alone_p50_ns": 1190900,
+    "canonicalize_alone_p95_ns": 1627400,
+    "full_scan_p50_ns": 2433500,
+    "full_scan_p95_ns": 3101500,
+    "lexicon_compiled_bytes": 90785
+  },
+  "a1_instrumented_stages": [
+    {
+      "inventory": "P16",
+      "warmups": 5,
+      "measured": 30,
+      "post_scan_vocab_len": 4862,
+      "fork_p50_ns": 100,
+      "tokenize_p50_ns": 3520000,
+      "tokenize_p95_ns": 5117900,
+      "match_and_materialize_p50_ns": 209400,
+      "match_and_materialize_p95_ns": 348000,
+      "total_p50_ns": 3745700,
+      "total_p95_ns": 5333200,
+      "tokenize_allocations": 14,
+      "tokenize_allocated_bytes": 1456618,
+      "match_allocations": 12,
+      "match_allocated_bytes": 32896
+    },
+    {
+      "inventory": "P64",
+      "warmups": 5,
+      "measured": 30,
+      "post_scan_vocab_len": 4862,
+      "fork_p50_ns": 100,
+      "tokenize_p50_ns": 3642000,
+      "tokenize_p95_ns": 4294800,
+      "match_and_materialize_p50_ns": 606000,
+      "match_and_materialize_p95_ns": 822500,
+      "total_p50_ns": 4293100,
+      "total_p95_ns": 5000500,
+      "tokenize_allocations": 14,
+      "tokenize_allocated_bytes": 1456618,
+      "match_allocations": 13,
+      "match_allocated_bytes": 65856
+    },
+    {
+      "inventory": "P256",
+      "warmups": 5,
+      "measured": 30,
+      "post_scan_vocab_len": 4862,
+      "fork_p50_ns": 0,
+      "tokenize_p50_ns": 3497300,
+      "tokenize_p95_ns": 4177200,
+      "match_and_materialize_p50_ns": 1618300,
+      "match_and_materialize_p95_ns": 2166700,
+      "total_p50_ns": 5201600,
+      "total_p95_ns": 5890300,
+      "tokenize_allocations": 14,
+      "tokenize_allocated_bytes": 1456618,
+      "match_allocations": 15,
+      "match_allocated_bytes": 263232
+    }
+  ],
+  "a1_combined_instrumented_stages": [
+    {
+      "inventory": "P16",
+      "warmups": 5,
+      "measured": 30,
+      "canonicalize_p50_ns": 1092200,
+      "a0_lexical_p50_ns": 1171500,
+      "tokenize_only_p50_ns": 2190600,
+      "match_and_reconcile_p50_ns": 276200,
+      "total_p50_ns": 4821800,
+      "total_p95_ns": 5771500
+    },
+    {
+      "inventory": "P64",
+      "warmups": 5,
+      "measured": 30,
+      "canonicalize_p50_ns": 1220100,
+      "a0_lexical_p50_ns": 1218900,
+      "tokenize_only_p50_ns": 2367600,
+      "match_and_reconcile_p50_ns": 716900,
+      "total_p50_ns": 5642700,
+      "total_p95_ns": 6722000
+    },
+    {
+      "inventory": "P256",
+      "warmups": 5,
+      "measured": 30,
+      "canonicalize_p50_ns": 1094000,
+      "a0_lexical_p50_ns": 1215200,
+      "tokenize_only_p50_ns": 2229600,
+      "match_and_reconcile_p50_ns": 1898500,
+      "total_p50_ns": 6482700,
+      "total_p95_ns": 7699700
+    }
+  ]
+}

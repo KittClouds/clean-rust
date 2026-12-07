@@ -1,0 +1,131 @@
+{
+  "contract": "dv00a.negative-controls/v1",
+  "all_scored_kinds_pass": true,
+  "cases": [
+    {
+      "kind": "NC1_embedded_surfaces",
+      "documents": 86,
+      "positive_control_verified": true,
+      "a0_positive_control_hits": 86,
+      "a0_hits": 0,
+      "a1_positive_control_candidates": {
+        "P16": 16,
+        "P64": 20,
+        "P256": 22
+      },
+      "a1_candidates": {
+        "P16": 0,
+        "P64": 0,
+        "P256": 0
+      },
+      "a1_matched_positive_detail": "12 paired patterns across rare/concentrated/common groups; every unglued pair verified >0 before gluing",
+      "expectation": "positive control emits (>0); glued/embedded surfaces emit zero (A0 and A1)",
+      "pass": true,
+      "violation_examples": []
+    },
+    {
+      "kind": "NC2_lowercase_proper_names",
+      "documents": 67,
+      "positive_control_verified": true,
+      "a0_positive_control_hits": 67,
+      "a0_hits": 0,
+      "a1_positive_control_candidates": {
+        "P16": 6,
+        "P64": 8,
+        "P256": 8
+      },
+      "a1_candidates": {
+        "P16": 0,
+        "P64": 0,
+        "P256": 0
+      },
+      "a1_matched_positive_detail": "lowercase surfaces inside active A1 pattern slots emit >0 (no capitalization admission gate)",
+      "expectation": "A0 capitalized positive >0 & lowercase 0; A1 lowercase slot positive >0",
+      "pass": true,
+      "violation_examples": []
+    },
+    {
+      "kind": "NC3_out_of_vocabulary",
+      "documents": 2,
+      "positive_control_verified": true,
+      "a0_positive_control_hits": 0,
+      "a0_hits": 0,
+      "a1_positive_control_candidates": {
+        "P16": 6,
+        "P64": 8,
+        "P256": 8
+      },
+      "a1_candidates": {
+        "P16": 0,
+        "P64": 0,
+        "P256": 0
+      },
+      "a1_matched_positive_detail": "OOV tokens inside active A1 pattern slots emit >0 (scan-local Vocab overlay), while missing-anchor OOV sentences emit 0",
+      "expectation": "A1 OOV-slot positive >0; missing-anchor OOV negative zero (A0 and A1)",
+      "pass": true,
+      "violation_examples": []
+    }
+  ],
+  "proposed_failure_mode_families": [
+    {
+      "family": "FM01_novel_names",
+      "status": "OUT_OF_SCOPE",
+      "note": "Requires corpus-native discovery/typing (A2-A4); covered structurally by A1 slot-grammar fixtures F05/F07."
+    },
+    {
+      "family": "FM02_polysemy",
+      "status": "OUT_OF_SCOPE",
+      "note": "Requires contextual sense induction (A2-A5); deferred beyond DV-00A.1."
+    },
+    {
+      "family": "FM03_homonyms_ambiguous_aliases",
+      "status": "EXERCISED_PARTIAL",
+      "note": "Ambiguous registry surfaces exercised in F08 and A0 Shortrun; contextual resolution deferred."
+    },
+    {
+      "family": "FM04_mixed_domain",
+      "status": "OUT_OF_SCOPE",
+      "note": "Requires cross-domain contextual signatures (A3-A5); deferred beyond DV-00A.1."
+    },
+    {
+      "family": "FM05_case_variation",
+      "status": "EXERCISED",
+      "note": "Exercised in F07_lowercase_surfaces and NC2_lowercase_proper_names."
+    },
+    {
+      "family": "FM06_boundaries_and_offsets",
+      "status": "EXERCISED",
+      "note": "Exercised in F01_unicode_decoding, F02_source_byte_offsets, F04_sentence_boundaries, and NC1_embedded_surfaces."
+    },
+    {
+      "family": "FM07_singleton_entities",
+      "status": "OUT_OF_SCOPE",
+      "note": "Requires statistical/contextual singleton abstention (A2-A5); deferred beyond DV-00A.1."
+    },
+    {
+      "family": "FM08_ordinary_slot_fillers",
+      "status": "EXERCISED_PARTIAL",
+      "note": "Slot-filler acquisition mechanics exercised in F10-F12; nonentity discrimination deferred to A2-A5."
+    },
+    {
+      "family": "FM09_wrong_seed",
+      "status": "OUT_OF_SCOPE",
+      "note": "Requires provenance-tracked seed invalidation/retraction (DV-00B/00C); not run."
+    },
+    {
+      "family": "FM10_duplicate_and_cycles",
+      "status": "OUT_OF_SCOPE",
+      "note": "Requires evidence DAG cycle/duplicate deduplication (DV-00C); duplicate equal-authority lexicon entries exercised in F08."
+    },
+    {
+      "family": "FM11_context_shift",
+      "status": "OUT_OF_SCOPE",
+      "note": "Requires contextual prototype drift handling (A3-A5); not run."
+    },
+    {
+      "family": "FM12_revision_and_order",
+      "status": "EXERCISED_PARTIAL",
+      "note": "Scan-order determinism exercised in F09_deterministic_ordering; mutable-ledger revision/retraction deferred to DV-00C."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "campaign": "genesis-standalone",
+  "run_slug": "casting-assayer-return-v01-failed-default-build-cfg",
+  "title": "Failed attempt: default build broken by dangling cfg attribute (CR-03B / CR-03C)",
+  "summary": "A cfg(feature = refinery_diagnostics) attribute was left attached to the import line after the atomic counter import was removed. The default build failed with 65 errors (cannot find type HashMap). The first clippy run (cr03c-clippy-lib) exited 101 on the same error. The diagnostics build had not caught it. Fixed by deleting the dangling attribute; the rerun cr03c-clippy-lib-2 passed (30 pre-existing warnings, no errors). This failed attempt is retained. AI-only review.",
+  "status": "failed",
+  "config_sha256": {
+    "release_manifest": "74226f21248dbeb7f51f9366b6c60300edf8e0b824c199d237ea79cf256846d2"
+  },
+  "source_sha256": {
+    "parent_release_manifest": "7cb07ee4e334bddfc738efc1aae3663995e76241d6091bb339cb0b0e30912ca2"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Code (Haiku 5.5)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": [
+      "Claude Code (Haiku 5.5)"
+    ]
+  },
+  "tags": [
+    "genesis",
+    "refinery",
+    "assayer-return",
+    "failed-attempt",
+    "build-breakage",
+    "metadata-only"
+  ],
+  "artifacts": [
+    {
+      "label": "receipts/resource/logs/20261205T230635524Z-cr03c-clippy-lib.stderr.log",
+      "path": "receipts/resource/logs/20261205T230635524Z-cr03c-clippy-lib.stderr.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/resource/logs/20261205T230635524Z-cr03c-clippy-lib.stdout.log",
+      "path": "receipts/resource/logs/20261205T230635524Z-cr03c-clippy-lib.stdout.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/resource/execution-ledger.jsonl",
+      "path": "receipts/resource/execution-ledger.jsonl",
+      "artifact_class": "log",
+      "media_type": "application/x-ndjson"
+    }
+  ]
+}

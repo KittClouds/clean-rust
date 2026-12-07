@@ -1,0 +1,100 @@
+{
+  "contract": "wm01a.semantic-authority-receipt/v1",
+  "generated_at_utc": "2026-12-06T12:36:52Z",
+  "craft_67_articles_breakdown": {
+    "CHEBI": 7734,
+    "CL": 6043,
+    "NCBITaxon": 7308,
+    "NON_ENTITY_OR_IDENTITY_ONLY::common_nominal": 53540,
+    "NON_ENTITY_OR_IDENTITY_ONLY::discourse_referent": 3133,
+    "NON_ENTITY_OR_IDENTITY_ONLY::pronominal_mention": 3555,
+    "PR": 20168,
+    "SO": 9442
+  },
+  "craft_samples": {
+    "PR": [
+      "BRCA2",
+      "BRCA2",
+      "BRCA2",
+      "BRCA2",
+      "BRCA2"
+    ],
+    "SO": [
+      "gene",
+      "genetic",
+      "gene",
+      "genetically",
+      "chromosomal"
+    ],
+    "CHEBI": [
+      "DNA",
+      "DNA",
+      "amino acids",
+      "DNA",
+      "DNA"
+    ],
+    "NCBITaxon": [
+      "eukaryotic",
+      "mammalian",
+      "human",
+      "human",
+      "mouse"
+    ],
+    "CL": [
+      "Cells",
+      "cells",
+      "Cell",
+      "cell",
+      "Cells"
+    ]
+  },
+  "ontology_to_responsibility_mapping": {
+    "NCBITaxon": {
+      "category": "Grounded biological concept / organism",
+      "dv_k4_named_entity": false,
+      "permitted_use": "Separate concept-recognition & identity/OOO diagnostics (not DV named-entity primary supervision)"
+    },
+    "PR": {
+      "category": "Grounded gene/protein concept",
+      "dv_k4_named_entity": false,
+      "permitted_use": "Biomedical concept OOO + identity"
+    },
+    "CHEBI": {
+      "category": "Grounded chemical/molecular concept",
+      "dv_k4_named_entity": false,
+      "permitted_use": "Biomedical concept OOO + identity"
+    },
+    "MONDO": {
+      "category": "Grounded disease concept",
+      "dv_k4_named_entity": false,
+      "permitted_use": "Biomedical concept OOO + identity"
+    },
+    "CL": {
+      "category": "Grounded nominal cell-type concept (e.g., neurons, astrocytes)",
+      "dv_k4_named_entity": false,
+      "permitted_use": "Concept recognition & containment/identity ONLY; strictly excluded from named-entity positive admission"
+    },
+    "UBERON": {
+      "category": "Grounded nominal anatomical concept (e.g., brain, striatum)",
+      "dv_k4_named_entity": false,
+      "permitted_use": "Concept recognition & containment/identity ONLY; strictly excluded from named-entity positive admission"
+    },
+    "SO": {
+      "category": "Grounded nominal sequence feature (e.g., allele, gene, exon)",
+      "dv_k4_named_entity": false,
+      "permitted_use": "Concept recognition & containment/identity ONLY; strictly excluded from named-entity positive admission"
+    }
+  },
+  "redocred_authority_policy": {
+    "PER/ORG/LOC": "SUPPORTED_NAMED_ENTITY (K=4 Person/Organization/Place; H2 PARTIALLY_ANNOTATED)",
+    "MISC": "UNSUPPORTED_NAMED_ENTITY (ENTITY_OUT_OF_ONTOLOGY; entity_sup=true, type_sup=false)",
+    "TIME/NUM": "KNOWN_OUT_OF_TASK_VALUE (entity_sup=false, type_sup=false)"
+  },
+  "uner_authority_policy": {
+    "PER/ORG/LOC": "SUPPORTED_NAMED_ENTITY (H1 UD EWT short-doc non-regression only; 0 coref)"
+  },
+  "fantasycoref_authority_policy": {
+    "identity_only": "IDENTITY_ONLY_LITERARY (entity_sup=false, type_sup=false; OMNISCIENT_WRITER_GOLD vs causal_lexical_support preserved)"
+  },
+  "wa_g4_passed": true
+}

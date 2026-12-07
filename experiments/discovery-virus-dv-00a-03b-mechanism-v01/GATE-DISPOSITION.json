@@ -1,0 +1,78 @@
+{
+  "terminal_disposition": "MECHANISM_SUPPORTED__COMPUTATIONAL_ECONOMY_UNRESOLVED",
+  "timing_isolation_classification": "PROVISIONAL_PARTIAL_ISOLATION",
+  "gates": [
+    {
+      "gate": "GA-G0",
+      "pass": true,
+      "requirement": "Zero integrity violations, prohibited deps, or leakage",
+      "measured": "25/25 controls, fw=true"
+    },
+    {
+      "gate": "GA-G1",
+      "pass": true,
+      "requirement": "Exact frozen P6_B02 candidate-population parity",
+      "measured": "ar_fresh=12726 (true)"
+    },
+    {
+      "gate": "GA-G2",
+      "pass": true,
+      "requirement": "Fresh precision >= 80% & novel recall >= 60% at single frozen cal point",
+      "measured": "P=0.9078, novel_R=0.8563"
+    },
+    {
+      "gate": "GA-G3",
+      "pass": true,
+      "requirement": "Improved joint typed F1 over matched M1_JOINT",
+      "measured": "M4 jF1=0.6998 vs M1=0.5551"
+    },
+    {
+      "gate": "GA-G4",
+      "pass": true,
+      "requirement": "Conditional typing >= 60% on identifiable gold-oracle spans",
+      "measured": "ident_type_acc=0.9412"
+    },
+    {
+      "gate": "GA-G5",
+      "pass": true,
+      "requirement": "At least 40% correct admission on accessible lowercase & nested separately",
+      "measured": "lower=0.7500, nested=1.0000"
+    },
+    {
+      "gate": "GA-G6",
+      "pass": true,
+      "requirement": "Separate admission, typing, ambiguity & abstention measurements",
+      "measured": "All 4 reported in M1-M9 receipt"
+    },
+    {
+      "gate": "GA-G7",
+      "pass": false,
+      "requirement": "<= 0.02 absolute eF1 regression on DEV_ORIGINAL vs 0.9805",
+      "measured": "DEV_ORIGINAL eF1=0.9405"
+    },
+    {
+      "gate": "GA-G8",
+      "pass": true,
+      "requirement": "Complete supervision, masked-label & selection-cost accounting",
+      "measured": "SUPERVISION-LEDGER.json verified"
+    },
+    {
+      "gate": "GA-G9",
+      "pass": false,
+      "requirement": "Full combined Shortrun p50 <= 50ms & p95 <= 100ms",
+      "measured": "BC3=69.90/79.61ms (M2_K4=61.79ms)"
+    },
+    {
+      "gate": "GA-G10",
+      "pass": true,
+      "requirement": "Independent math (FD < 1e-7, masked zero-grad) & K0..K4 parity",
+      "measured": "fd=3.26e-11, max_diff=7.02e-7"
+    },
+    {
+      "gate": "GA-G11",
+      "pass": true,
+      "requirement": "Verified fail-closed dv-acquisition-v1 Atlas adapter",
+      "measured": "12/12 positive & negative fixtures pass"
+    }
+  ]
+}
