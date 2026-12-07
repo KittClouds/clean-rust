@@ -1,0 +1,430 @@
+//! Fixture runner for the GR-00 v02 fixture notation (contract section 17).
+//!
+//! Format errors (unknown statement, wrong shape, bad token) stop the run: nothing is returned
+//! and the caller exits with status 2. Operation outcomes are recorded as output lines:
+//! `<fixture>\t<op>\tOP_ERROR\t<Class>\t<code>` for a recorded error, and a result line otherwise.
+//! `<op>` is the query or receipt identifier, or `line:<n>` for statements without one.
+
+use crate::canon::Identities;
+use crate::error::Error;
+use crate::eval::{self, Completion, FindCompletion};
+use crate::registry::{Member, Registry};
+use crate::signature::Signature;
+use crate::store::{Admission, AdmitRequest, Store};
+use crate::types::{Literal, Type};
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FormatError {
+    pub line: usize,
+    pub reason: String,
+}
+
+enum Failure {
+    Format(String),
+    Op { op: String, error: Error },
+}
+
+fn fmt_err(line: usize, reason: &str) -> FormatError {
+    FormatError {
+        line,
+        reason: reason.to_string(),
+    }
+}
+
+struct Session {
+    id: String,
+    registry: Registry,
+    store: Store,
+}
+
+/// Splits off the first whitespace-delimited token. Returns (token, rest with leading space removed).
+fn next_token(s: &str) -> (&str, &str) {
+    let s = s.trim_start();
+    match s.find(char::is_whitespace) {
+        Some(i) => (&s[..i], s[i..].trim_start()),
+        None => (s, ""),
+    }
+}
+
+fn need<'a>(s: &'a str, what: &str) -> Result<(&'a str, &'a str), Failure> {
+    let (tok, rest) = next_token(s);
+    if tok.is_empty() {
+        return Err(Failure::Format(format!("missing {what}")));
+    }
+    Ok((tok, rest))
+}
+
+fn expect_end(rest: &str) -> Result<(), Failure> {
+    if rest.trim().is_empty() {
+        Ok(())
+    } else {
+        Err(Failure::Format("unexpected trailing tokens".to_string()))
+    }
+}
+
+fn parse_generation(tok: &str) -> Result<u64, Failure> {
+    let digits = tok
+        .strip_prefix('@')
+        .ok_or_else(|| Failure::Format("generation must be @<digits>".to_string()))?;
+    if !crate::ident::canonical_unsigned(digits) {
+        return Err(Failure::Format("generation must be @<digits>".to_string()));
+    }
+    digits
+        .parse::<u64>()
+        .map_err(|_| Failure::Format("generation out of range".to_string()))
+}
+
+fn parse_budget(tok: &str) -> Result<u64, Failure> {
+    let digits = tok.strip_prefix("budget=").unwrap_or("");
+    if !crate::ident::canonical_unsigned(digits) {
+        return Err(Failure::Format(
+            "budget must be budget=<digits>".to_string(),
+        ));
+    }
+    digits
+        .parse::<u64>()
+        .map_err(|_| Failure::Format("budget out of range".to_string()))
+}
+
+/// Optional `budget=N` token, then the rest of the line.
+fn optional_budget(rest: &str) -> Result<(u64, &str), Failure> {
+    let (tok, after) = next_token(rest);
+    if tok.starts_with("budget=") {
+        Ok((parse_budget(tok)?, after))
+    } else {
+        Ok((crate::ident::DEFAULT_BUDGET, rest))
+    }
+}
+
+fn op_err(op: &str, error: Error) -> Failure {
+    Failure::Op {
+        op: op.to_string(),
+        error,
+    }
+}
+
+fn parse_member(kind: Type, token: &str) -> Result<Member, Failure> {
+    if kind == Type::Entity {
+        return Ok(Member::Entity(token.to_string()));
+    }
+    let (name, value) = token
+        .split_once(':')
+        .ok_or_else(|| Failure::Format("member must be <type>:<value>".to_string()))?;
+    if name != kind.name() {
+        return Err(Failure::Format(
+            "member type does not match domain".to_string(),
+        ));
+    }
+    Literal::parse(name, value).map(Member::Lit).map_err(|e| {
+        if e.class() == crate::error::Class::ResourceLimit {
+            Failure::Op {
+                op: "domain".to_string(),
+                error: e,
+            }
+        } else {
+            Failure::Op {
+                op: "domain".to_string(),
+                error: Error::new(crate::error::Class::RegistryRejected, "BAD_MEMBER"),
+            }
+        }
+    })
+}
+
+fn statement(
+    session: &mut Session,
+    kw: &str,
+    rest: &str,
+    line: usize,
+    provenance: &str,
+) -> Result<Option<String>, Failure> {
+    let lineop = format!("line:{line}");
+    match kw {
+        "ENTITY" => {
+            let (id, rest) = need(rest, "entity identifier")?;
+            expect_end(rest)?;
+            session
+                .registry
+                .declare_entity(id)
+                .map_err(|e| op_err(&lineop, e))?;
+            Ok(None)
+        }
+        "CONCEPT" => {
+            let (id, rest) = need(rest, "concept identifier")?;
+            expect_end(rest)?;
+            session
+                .registry
+                .declare_concept(id)
+                .map_err(|e| op_err(&lineop, e))?;
+            Ok(None)
+        }
+        "PREDICATE" => {
+            let (id, rest) = need(rest, "predicate identifier")?;
+            let (ver, mut rest) = need(rest, "predicate version")?;
+            let version: u32 = if crate::ident::canonical_unsigned(ver) {
+                ver.parse()
+                    .map_err(|_| Failure::Format("version out of range".to_string()))?
+            } else {
+                return Err(Failure::Format(
+                    "version must be a canonical unsigned decimal".to_string(),
+                ));
+            };
+            let mut roles = Vec::new();
+            while !rest.is_empty() {
+                let (tok, after) = next_token(rest);
+                let (role, ty) = tok
+                    .rsplit_once(':')
+                    .ok_or_else(|| Failure::Format("role must be <role>:<type>".to_string()))?;
+                let ty =
+                    Type::parse(ty).ok_or_else(|| Failure::Format("unknown type".to_string()))?;
+                roles.push((role.to_string(), ty));
+                rest = after;
+            }
+            let sig = Signature::new(id, version, roles).map_err(|e| op_err(&lineop, e))?;
+            session
+                .registry
+                .declare_predicate(sig)
+                .map_err(|e| op_err(&lineop, e))?;
+            Ok(None)
+        }
+        "DOMAIN" => {
+            let (ctx, rest) = need(rest, "context")?;
+            let (id, rest) = need(rest, "domain identifier")?;
+            let (ty, rest) = need(rest, "member type")?;
+            let member_type = Type::parse(ty)
+                .ok_or_else(|| Failure::Format("unknown member type".to_string()))?;
+            let (comp, rest) = need(rest, "completeness")?;
+            let complete = match comp {
+                "complete" => true,
+                "incomplete" => false,
+                _ => {
+                    return Err(Failure::Format(
+                        "completeness must be complete or incomplete".to_string(),
+                    ))
+                }
+            };
+            let mut members = Vec::new();
+            let mut cursor = rest;
+            loop {
+                let (tok, after) = next_token(cursor);
+                if tok.is_empty() {
+                    break;
+                }
+                members.push(parse_member(member_type, tok)?);
+                cursor = after;
+            }
+            session
+                .registry
+                .declare_domain(ctx, id, member_type, complete, members)
+                .map_err(|e| op_err(&lineop, e))?;
+            Ok(None)
+        }
+        "PUBLISH" => {
+            expect_end(rest)?;
+            session.registry.publish().map_err(|e| op_err(&lineop, e))?;
+            Ok(None)
+        }
+        "ASSERT" => {
+            let (ctx, prop) = need(rest, "context")?;
+            let prop = prop.trim();
+            let cp = Store::prepare_assertion(&session.registry, ctx, prop)
+                .map_err(|e| op_err(&lineop, e))?;
+            let id = session.store.record_assertion(&cp, provenance);
+            Ok(Some(format!("ASSERT\tRECORDED\t{id}")))
+        }
+        "ADMIT" => {
+            let (ctx, rest) = need(rest, "context")?;
+            let (receipt, rest) = need(rest, "receipt identifier")?;
+            let (pol, rest) = need(rest, "polarity")?;
+            let positive = match pol {
+                "positive" => true,
+                "negative" => false,
+                _ => {
+                    return Err(Failure::Format(
+                        "polarity must be positive or negative".to_string(),
+                    ))
+                }
+            };
+            let body = rest.trim();
+            let (atom, source) = body.rsplit_once(char::is_whitespace).ok_or_else(|| {
+                Failure::Format("ADMIT needs a proposition and a source".to_string())
+            })?;
+            let generation = session.registry.latest();
+            let outcome = session
+                .store
+                .admit(
+                    &session.registry,
+                    &AdmitRequest {
+                        context: ctx,
+                        receipt,
+                        positive,
+                        atom: atom.trim(),
+                        generation,
+                        source,
+                    },
+                )
+                .map_err(|e| op_err(receipt, e))?;
+            Ok(Some(match outcome {
+                Admission::Accepted { sequence } => format!("ADMIT\tACCEPTED\t{sequence}"),
+                Admission::Replayed { sequence } => format!("ADMIT\tREPLAYED\t{sequence}"),
+            }))
+        }
+        "ASK" | "FIND" => {
+            let (qid, rest) = need(rest, "query identifier")?;
+            let (ctx, rest) = need(rest, "context")?;
+            let (gtok, rest) = need(rest, "generation")?;
+            let generation = parse_generation(gtok)?;
+            let (budget, text) = optional_budget(rest)?;
+            let text = text.trim();
+            if text.is_empty() {
+                return Err(Failure::Format("missing expression".to_string()));
+            }
+            if kw == "ASK" {
+                let r = eval::ask(
+                    &session.registry,
+                    &session.store,
+                    ctx,
+                    generation,
+                    budget,
+                    text,
+                    provenance,
+                )
+                .map_err(|e| op_err(qid, e))?;
+                let snap = &r.snapshot;
+                let snapshot = format!(
+                    "snapshot=ctx:{};registry:{};evidence:{};domain:{}",
+                    snap.context,
+                    snap.registry_generation,
+                    snap.evidence_generation,
+                    snap.domain_generation
+                );
+                Ok(Some(match r.completion {
+                    Completion::Complete(s) => format!(
+                        "ASK\tCOMPLETE\t{}\tsteps={}\t{}\t{}",
+                        s.label(),
+                        r.steps,
+                        snapshot,
+                        identity_fields(&r.identities)
+                    ),
+                    Completion::Incomplete(_) => {
+                        format!("ASK\tINCOMPLETE\tBUDGET_EXHAUSTED\tsteps={}", r.steps)
+                    }
+                }))
+            } else {
+                let r = eval::find(
+                    &session.registry,
+                    &session.store,
+                    ctx,
+                    generation,
+                    budget,
+                    text,
+                )
+                .map_err(|e| op_err(qid, e))?;
+                let classes = r
+                    .classes
+                    .iter()
+                    .map(|(m, s)| format!("{m}={}", s.label()))
+                    .collect::<Vec<_>>()
+                    .join(",");
+                let domain = if r.domain_complete {
+                    "complete"
+                } else {
+                    "incomplete"
+                };
+                let snap = &r.snapshot;
+                let snapshot = format!(
+                    "snapshot=ctx:{};registry:{};evidence:{};domain:{}",
+                    snap.context,
+                    snap.registry_generation,
+                    snap.evidence_generation,
+                    snap.domain_generation
+                );
+                Ok(Some(match &r.completion {
+                    FindCompletion::Complete => format!(
+                        "FIND\tCOMPLETE\tdomain={domain}\tsteps={}\t{snapshot}\tsource={}\tclasses={classes}",
+                        r.steps, r.source
+                    ),
+                    FindCompletion::Incomplete { next, .. } => format!(
+                        "FIND\tINCOMPLETE\tBUDGET_EXHAUSTED\tdomain={domain}\tsteps={}\t{snapshot}\tsource={}\tclasses={classes}\tnext={next}",
+                        r.steps, r.source
+                    ),
+                }))
+            }
+        }
+        _ => Err(Failure::Format(format!("unknown statement {kw}"))),
+    }
+}
+
+fn identity_fields(ids: &Identities) -> String {
+    format!(
+        "source={}\tsemantic={}\tinstance={}",
+        ids.source, ids.semantic, ids.instance
+    )
+}
+
+/// Runs a fixture text. Returns output lines, or the first format error.
+pub fn run_text(text: &str) -> Result<Vec<String>, FormatError> {
+    let mut out = Vec::new();
+    let mut session: Option<Session> = None;
+    for (idx, raw) in text.lines().enumerate() {
+        let line_no = idx + 1;
+        let line = raw.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let (kw, rest) = next_token(line);
+        if kw == "FIXTURE" {
+            let (id, rest) = match need(rest, "fixture identifier") {
+                Ok(v) => v,
+                Err(Failure::Format(r)) => return Err(fmt_err(line_no, &r)),
+                Err(Failure::Op { .. }) => unreachable!("need never returns an operation failure"),
+            };
+            if let Err(Failure::Format(r)) = expect_end(rest) {
+                return Err(fmt_err(line_no, &r));
+            }
+            session = Some(Session {
+                id: id.to_string(),
+                registry: Registry::new(),
+                store: Store::default(),
+            });
+            continue;
+        }
+        let Some(s) = session.as_mut() else {
+            return Err(fmt_err(line_no, "statement before FIXTURE"));
+        };
+        let provenance = format!("fixture:{}:line:{}", s.id, line_no);
+        let fid = s.id.clone();
+        match statement(s, kw, rest, line_no, &provenance) {
+            Ok(None) => {}
+            Ok(Some(body)) => {
+                let opid = op_of(kw, rest, line_no);
+                out.push(format!("{fid}\t{opid}\t{body}"));
+            }
+            Err(Failure::Format(r)) => return Err(fmt_err(line_no, &r)),
+            Err(Failure::Op { op, error }) => {
+                let op = if op.starts_with("line:") || op == "domain" {
+                    format!("line:{line_no}")
+                } else {
+                    op
+                };
+                out.push(format!(
+                    "{fid}\t{op}\tOP_ERROR\t{}\t{}",
+                    error.class().name(),
+                    error.code()
+                ));
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// Operation identifier for output lines: query id or receipt id where present, else the line.
+fn op_of(kw: &str, rest: &str, line: usize) -> String {
+    match kw {
+        "ASK" | "FIND" => next_token(rest).0.to_string(),
+        "ADMIT" => {
+            let (_ctx, after) = next_token(rest);
+            next_token(after).0.to_string()
+        }
+        _ => format!("line:{line}"),
+    }
+}
