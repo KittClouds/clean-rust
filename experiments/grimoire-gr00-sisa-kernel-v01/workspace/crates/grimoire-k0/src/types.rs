@@ -40,7 +40,8 @@ pub enum Literal {
     Bool(bool),
     I64(i64),
     U64(u64),
-    /// UTF-8 text. Non-empty, at most `MAX_LITERAL_BYTES` bytes (decision R-28, see contract addendum).
+    /// UTF-8 text, possibly empty, at most `MAX_LITERAL_BYTES` bytes. The empty string is a valid
+    /// value (GR-00 hardening amendment 02, section 1: canonical payload `empty`).
     Str(String),
 }
 
@@ -60,17 +61,17 @@ impl Literal {
             Literal::Bool(b) => format!("(value bool {})", if *b { "true" } else { "false" }),
             Literal::I64(n) => format!("(value i64 {n})"),
             Literal::U64(n) => format!("(value u64 {n})"),
-            Literal::Str(s) => format!("(value str {})", hex_encode(s.as_bytes())),
+            Literal::Str(s) => format!("(value str {})", str_payload(s)),
         }
     }
 
-    /// Fixture member token form: `bool:true`, `i64:-5`, `u64:7`, `str:<hex>`.
+    /// Fixture member token form: `bool:true`, `i64:-5`, `u64:7`, `str:<hex>` or `str:empty`.
     pub fn token(&self) -> String {
         match self {
             Literal::Bool(b) => format!("bool:{}", if *b { "true" } else { "false" }),
             Literal::I64(n) => format!("i64:{n}"),
             Literal::U64(n) => format!("u64:{n}"),
-            Literal::Str(s) => format!("str:{}", hex_encode(s.as_bytes())),
+            Literal::Str(s) => format!("str:{}", str_payload(s)),
         }
     }
 
@@ -97,16 +98,16 @@ impl Literal {
                 text.parse::<u64>().map(Literal::U64).map_err(|_| bad())
             }
             "str" => {
-                let bytes = hex_decode(text).ok_or_else(bad)?;
-                if bytes.is_empty() {
-                    return Err(bad());
+                if text == EMPTY_STR_PAYLOAD {
+                    return Ok(Literal::Str(String::new()));
                 }
+                let bytes = hex_decode(text).ok_or_else(bad)?;
                 if bytes.len() > MAX_LITERAL_BYTES {
                     return Err(Error::new(Class::ResourceLimit, "LITERAL"));
                 }
                 String::from_utf8(bytes)
                     .map(Literal::Str)
-                    .map_err(|_| bad())
+                    .map_err(|_| Error::new(Class::InvalidExpression, "BAD_UTF8"))
             }
             _ => Err(bad()),
         }
@@ -119,6 +120,19 @@ fn canonical_signed(text: &str) -> bool {
     match text.strip_prefix('-') {
         Some(mag) => canonical_unsigned(mag) && mag != "0",
         None => canonical_unsigned(text),
+    }
+}
+
+/// Canonical payload for the empty string (grammar `grimoire.canonical.v3`). It is not hexadecimal,
+/// so it cannot collide with any non-empty string's payload.
+pub const EMPTY_STR_PAYLOAD: &str = "empty";
+
+/// Payload of a `str` literal: `empty` for the zero-byte string, otherwise lowercase hex.
+fn str_payload(s: &str) -> String {
+    if s.is_empty() {
+        EMPTY_STR_PAYLOAD.to_string()
+    } else {
+        hex_encode(s.as_bytes())
     }
 }
 

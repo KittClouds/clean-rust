@@ -51,13 +51,46 @@ impl ClosedProposition {
     }
 }
 
-/// A validated `(find $x DOMAIN BODY)`. The body is open, with `$x` as its only binder.
+/// A validated closed FIND query `(find $x DOMAIN BODY)` (amendment 02, section 3).
+///
+/// The variable `$x` is bound by the query, so the body has no free variables. Constructed only by
+/// `validate_find`. Its canonical form is `(find D P*)`, with the normalized body and `$x` as index 0.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct OpenFind {
-    pub variable: String,
-    pub domain: String,
-    pub member_type: Type,
-    pub body: Prop,
+pub struct ClosedQuery {
+    variable: String,
+    domain: String,
+    member_type: Type,
+    body: Prop,
+    canonical: String,
+    source: String,
+}
+
+impl ClosedQuery {
+    /// The bound variable name. It is not part of the canonical form.
+    pub fn variable(&self) -> &str {
+        &self.variable
+    }
+
+    pub fn domain(&self) -> &str {
+        &self.domain
+    }
+
+    pub fn member_type(&self) -> Type {
+        self.member_type
+    }
+
+    pub fn body(&self) -> &Prop {
+        &self.body
+    }
+
+    pub fn canonical(&self) -> &str {
+        &self.canonical
+    }
+
+    /// The query text, trimmed of ASCII whitespace. Basis of the query source identity.
+    pub fn source(&self) -> &str {
+        &self.source
+    }
 }
 
 /// Validates a closed proposition against one registry snapshot and one context.
@@ -77,7 +110,7 @@ pub fn validate_closed(src: &str, snap: &Snapshot, ctx: &str) -> Result<ClosedPr
 }
 
 /// Validates `(find $x DOMAIN BODY)` against one snapshot and context.
-pub fn validate_find(src: &str, snap: &Snapshot, ctx: &str) -> Result<OpenFind, Error> {
+pub fn validate_find(src: &str, snap: &Snapshot, ctx: &str) -> Result<ClosedQuery, Error> {
     check_identifier(ctx)?;
     let (variable, domain, raw) = syntax::parse_find(src)?;
     let member_type = snap
@@ -86,11 +119,14 @@ pub fn validate_find(src: &str, snap: &Snapshot, ctx: &str) -> Result<OpenFind, 
         .member_type;
     let mut scope = vec![(variable.clone(), member_type)];
     let body = Checker { snap, ctx }.check(&raw, &mut scope)?;
-    Ok(OpenFind {
+    let canonical = canon::query_canonical(&domain, &body)?;
+    Ok(ClosedQuery {
         variable,
         domain,
         member_type,
         body,
+        canonical,
+        source: trim_ascii(src).to_string(),
     })
 }
 

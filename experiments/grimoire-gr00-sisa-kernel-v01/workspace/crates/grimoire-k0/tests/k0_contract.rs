@@ -8,9 +8,9 @@ use grimoire_k0::canon;
 use grimoire_k0::eval::{self, Cause, Completion, FindCompletion};
 use grimoire_k0::ident::DEFAULT_BUDGET;
 use grimoire_k0::registry::Member;
-use grimoire_k0::store::{Admission, AdmitRequest};
+use grimoire_k0::store::{Admission, AdmitRequest, TrustedHarness};
 use grimoire_k0::validate::{validate_closed, validate_find};
-use grimoire_k0::{Class, Registry, Signature, Store, Type};
+use grimoire_k0::{Class, Literal, Registry, Signature, Store, Type};
 use sha2::{Digest, Sha256};
 
 // ---------- fixtures shared by the tests ----------
@@ -95,7 +95,9 @@ fn admit(
     atom: &str,
     source: &str,
 ) -> Result<Admission, grimoire_k0::Error> {
+    // The test harness is the trusted caller for admission (amendment 02, section 4).
     store.admit(
+        &TrustedHarness::acquire("test-harness"),
         reg,
         &AdmitRequest {
             context: "ctx",
@@ -400,7 +402,36 @@ fn literal_rules_are_exact() {
     );
     assert_eq!(
         err_of(&reg, "(equal (value str ff) (value str 61))"),
-        "InvalidExpression(BAD_LITERAL)"
+        "InvalidExpression(BAD_UTF8)"
+    );
+}
+
+#[test]
+fn empty_string_is_a_valid_str_value() {
+    let reg = base();
+    // Amendment 02 section 1: `(value str empty)` is a valid str literal, equal only to itself.
+    let empty = Literal::Str(String::new());
+    assert_eq!(empty.canonical(), "(value str empty)");
+    assert_eq!(empty.token(), "str:empty");
+    assert_eq!(Literal::parse("str", "empty").unwrap(), empty);
+    // Non-empty strings never collide with the empty payload.
+    assert_eq!(Literal::Str("e".into()).canonical(), "(value str 65)");
+    assert_ne!(
+        Literal::Str(String::new()).canonical(),
+        Literal::Str("e".into()).canonical()
+    );
+    // The empty payload must not be hex: `""` and `emptyX` are rejected.
+    assert!(Literal::parse("str", "").is_err());
+    assert!(Literal::parse("str", "emptyX").is_err());
+    // Equality of two empty strings is TRUE; empty vs non-empty is FALSE.
+    let store = Store::default();
+    assert_eq!(
+        status(&reg, &store, "(equal (value str empty) (value str empty))"),
+        Status::SUPPORTED
+    );
+    assert_eq!(
+        status(&reg, &store, "(equal (value str empty) (value str 61))"),
+        Status::REFUTED
     );
 }
 
@@ -996,6 +1027,7 @@ fn find_classifies_each_candidate() {
         1,
         DEFAULT_BUDGET,
         "(find $x people (rel OWNS@1 (owner $x) (property (ref key))))",
+        "test:prov",
     )
     .unwrap();
     assert_eq!(r.completion, FindCompletion::Complete);
@@ -1022,6 +1054,7 @@ fn find_reports_contradictions_as_both() {
         1,
         DEFAULT_BUDGET,
         "(find $x people (rel OWNS@1 (owner $x) (property (ref key))))",
+        "test:prov",
     )
     .unwrap();
     assert_eq!(r.bucket(Status::BOTH), vec!["alice"]);
@@ -1039,6 +1072,7 @@ fn find_interrupted_by_budget_lists_next_candidate() {
         1,
         2,
         "(find $x people (rel OWNS@1 (owner $x) (property (ref key))))",
+        "test:prov",
     )
     .unwrap();
     assert_eq!(r.classes.len(), 1);
@@ -1064,6 +1098,7 @@ fn find_is_read_only() {
         1,
         DEFAULT_BUDGET,
         "(find $x people (rel OWNS@1 (owner $x) (property (ref key))))",
+        "test:prov",
     );
     let _ = eval::ask(&reg, &store, "ctx", 1, DEFAULT_BUDGET, OWNS_AK, "t");
     assert_eq!(

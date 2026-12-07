@@ -8,9 +8,9 @@
 use crate::canon::Identities;
 use crate::error::Error;
 use crate::eval::{self, Completion, FindCompletion};
-use crate::registry::{Member, Registry};
+use crate::registry::{snapshot_digest, Member, Registry};
 use crate::signature::Signature;
-use crate::store::{Admission, AdmitRequest, Store};
+use crate::store::{Admission, AdmitRequest, Store, TrustedHarness};
 use crate::types::{Literal, Type};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -35,6 +35,9 @@ struct Session {
     id: String,
     registry: Registry,
     store: Store,
+    /// The only holder of admission authority in a fixture run: ADMIT is the sole evidence-writing
+    /// statement, and it is the fixture harness that acquires the capability (amendment 02, section 4).
+    harness: TrustedHarness,
 }
 
 /// Splits off the first whitespace-delimited token. Returns (token, rest with leading space removed).
@@ -252,6 +255,7 @@ fn statement(
             let outcome = session
                 .store
                 .admit(
+                    &session.harness,
                     &session.registry,
                     &AdmitRequest {
                         context: ctx,
@@ -317,6 +321,7 @@ fn statement(
                     generation,
                     budget,
                     text,
+                    provenance,
                 )
                 .map_err(|e| op_err(qid, e))?;
                 let classes = r
@@ -338,20 +343,56 @@ fn statement(
                     snap.evidence_generation,
                     snap.domain_generation
                 );
+                let ids = identity_fields(&r.identities);
                 Ok(Some(match &r.completion {
                     FindCompletion::Complete => format!(
-                        "FIND\tCOMPLETE\tdomain={domain}\tsteps={}\t{snapshot}\tsource={}\tclasses={classes}",
-                        r.steps, r.source
+                        "FIND\tCOMPLETE\tdomain={domain}\tsteps={}\t{snapshot}\t{ids}\tclasses={classes}",
+                        r.steps
                     ),
                     FindCompletion::Incomplete { next, .. } => format!(
-                        "FIND\tINCOMPLETE\tBUDGET_EXHAUSTED\tdomain={domain}\tsteps={}\t{snapshot}\tsource={}\tclasses={classes}\tnext={next}",
-                        r.steps, r.source
+                        "FIND\tINCOMPLETE\tBUDGET_EXHAUSTED\tdomain={domain}\tsteps={}\t{snapshot}\t{ids}\tclasses={classes}\tnext={next}",
+                        r.steps
                     ),
                 }))
             }
         }
+        "STATE" => {
+            // Harness inspection statement, not one of the sixteen instructions (amendment 02, section 7).
+            let (ctx, rest) = need(rest, "context")?;
+            expect_end(rest)?;
+            Ok(Some(state_line(ctx, &session.registry, &session.store)))
+        }
         _ => Err(Failure::Format(format!("unknown statement {kw}"))),
     }
+}
+
+/// Deterministic digest of one context and the registry, for rejection-atomicity checks.
+fn state_line(ctx: &str, reg: &Registry, store: &Store) -> String {
+    let latest = reg.latest();
+    let registry_digest = snapshot_digest(
+        reg.snapshot(latest)
+            .expect("the latest generation is always published"),
+    );
+    let (ids, admitted, evidence, receipts) = match store.context(ctx) {
+        Some(s) => (
+            s.assertions()
+                .iter()
+                .map(|a| a.id.clone())
+                .collect::<Vec<_>>()
+                .join(","),
+            s.admitted().len(),
+            s.evidence_generation(),
+            s.receipts()
+                .iter()
+                .map(|(k, d)| format!("{k}={d}"))
+                .collect::<Vec<_>>()
+                .join(","),
+        ),
+        None => (String::new(), 0, 0, String::new()),
+    };
+    format!(
+        "STATE\t{ctx}\tregistry:{latest}\tregistry_digest={registry_digest}\tassertions={ids}\tadmitted={admitted}\tevidence={evidence}\treceipts={receipts}"
+    )
 }
 
 fn identity_fields(ids: &Identities) -> String {
@@ -385,6 +426,7 @@ pub fn run_text(text: &str) -> Result<Vec<String>, FormatError> {
                 id: id.to_string(),
                 registry: Registry::new(),
                 store: Store::default(),
+                harness: TrustedHarness::acquire("fixture-runner"),
             });
             continue;
         }

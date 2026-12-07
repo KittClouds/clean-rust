@@ -60,6 +60,14 @@ impl ContextState {
         &self.admitted
     }
 
+    /// Receipt keys with their content digests, in key order. Inspection only.
+    pub fn receipts(&self) -> Vec<(&str, &str)> {
+        self.receipts
+            .iter()
+            .map(|(k, r)| (k.as_str(), r.digest.as_str()))
+            .collect()
+    }
+
     /// Status of one ground key using only records with sequence at most `at`.
     pub fn status(&self, key: &str, at: u64) -> Status {
         let mut s = Status::UNKNOWN;
@@ -94,6 +102,40 @@ pub struct AdmitRequest<'a> {
 pub enum Admission {
     Accepted { sequence: u64 },
     Replayed { sequence: u64 },
+}
+
+/// Trusted harness capability (GR-00 hardening amendment 02, section 4). `Store::admit` requires one.
+///
+/// It is obtained only through [`TrustedHarness::acquire`], the documented trust root of the K0
+/// harness. It is a type-level boundary, not a credential and not authentication: the crate cannot
+/// authenticate its caller. The `owner:<label>` source text is recorded in receipts as a label only.
+/// Ordinary `prepare_assertion`, `record_assertion`, `ask` and `find` never take a capability.
+///
+/// ```compile_fail,E0061
+/// use grimoire_k0::{Registry, Store};
+/// use grimoire_k0::store::AdmitRequest;
+/// let reg = Registry::new();
+/// let mut store = Store::default();
+/// // Admission without a TrustedHarness does not type-check.
+/// let _ = store.admit(&reg, &AdmitRequest { context: "c", receipt: "r", positive: true,
+///     atom: "(true)", generation: 0, source: "owner:x" });
+/// ```
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TrustedHarness {
+    label: String,
+}
+
+impl TrustedHarness {
+    /// Acquires the capability for one harness run. The label is recorded for audit only.
+    pub fn acquire(label: &str) -> TrustedHarness {
+        TrustedHarness {
+            label: label.to_string(),
+        }
+    }
+
+    pub fn label(&self) -> &str {
+        &self.label
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -171,8 +213,13 @@ impl Store {
     /// `owner:<label>` or `assertion:<id>`. An assertion source must exist in the same context, with
     /// the same registry generation and the same canonical proposition (`SOURCE_MISMATCH`).
     /// A receipt key already seen with the same content digest is `REPLAYED`. With a different
-    /// digest it is `RECEIPT_CONFLICT`.
-    pub fn admit(&mut self, reg: &Registry, req: &AdmitRequest<'_>) -> Result<Admission, Error> {
+    /// digest it is `RECEIPT_CONFLICT`. Requires a [`TrustedHarness`] (amendment 02, section 4).
+    pub fn admit(
+        &mut self,
+        _harness: &TrustedHarness,
+        reg: &Registry,
+        req: &AdmitRequest<'_>,
+    ) -> Result<Admission, Error> {
         let AdmitRequest {
             context: ctx,
             receipt,

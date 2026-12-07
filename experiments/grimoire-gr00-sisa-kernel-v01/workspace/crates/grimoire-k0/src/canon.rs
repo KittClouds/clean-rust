@@ -1,8 +1,11 @@
-//! Canonicalization and the three identity classes (contract sections 5, 6, 7).
+//! Canonicalization and the identity classes (contract sections 5, 6, 7; amendment 02 sections 1, 2, 3).
 //!
 //! Transformations are the declared normalizer only: de Bruijn binders, flattening and
 //! commutative sorting and deduplication of AND/OR, single-operand collapse, role ordering.
 //! Negation, quantifier order and other equivalences are NOT canonicalized (contract section 5).
+//!
+//! Propositions carry the `grimoire.*.v2` identity tags. Closed FIND queries carry the
+//! `grimoire.query.*.v3` tags, which are disjoint from every proposition tag (amendment 02, section 3.2).
 
 use std::collections::BTreeSet;
 
@@ -13,7 +16,10 @@ use crate::ident::MAX_CANONICAL_BYTES;
 use crate::ir::{Prop, Term};
 use crate::registry::Snapshot;
 use crate::signature::Signature;
-use crate::validate::ClosedProposition;
+use crate::validate::{ClosedProposition, ClosedQuery};
+
+/// Canonical grammar version (amendment 02, section 1.5). The identity tags carry their own versions.
+pub const GRAMMAR_VERSION: &str = "grimoire.canonical.v3";
 
 pub fn sha256_hex(data: &[u8]) -> String {
     let digest = Sha256::digest(data);
@@ -135,6 +141,16 @@ pub fn canonical(p: &Prop) -> Result<String, Error> {
     Ok(s)
 }
 
+/// Canonical form of a closed FIND query `(find D P*)` (amendment 02, section 3.1). The body is
+/// normalized and encoded with `$x` as de Bruijn index 0. The variable name is not part of the form.
+pub fn query_canonical(domain: &str, body: &Prop) -> Result<String, Error> {
+    let s = format!("(find {} {})", domain, encode(&normalize(body)));
+    if s.len() > MAX_CANONICAL_BYTES {
+        return Err(Error::new(Class::ResourceLimit, "CANONICAL"));
+    }
+    Ok(s)
+}
+
 /// Predicate keys `PRED@V` referenced anywhere in the proposition.
 pub fn referenced_predicates(p: &Prop) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
@@ -161,7 +177,7 @@ fn collect_predicates(p: &Prop, out: &mut BTreeSet<String>) {
     }
 }
 
-/// Source identity: the expression text exactly as written, trimmed (contract section 7).
+/// Source identity of a proposition: the expression text exactly as written, trimmed (contract section 7).
 pub fn source_identity(src: &str) -> String {
     tagged("grimoire.source.v2", src)
 }
@@ -171,21 +187,53 @@ pub fn signature_identity(sig: &Signature) -> String {
     tagged("grimoire.signature.v2", &sig.canonical())
 }
 
-/// Semantic identity over the canonical encoding and the referenced predicate signatures.
-pub fn semantic_identity(
-    canonical: &str,
-    snap: &Snapshot,
-    referenced: &BTreeSet<String>,
-) -> String {
+/// Body shared by proposition and query semantic identities: the canonical form, then one
+/// `sig <PRED@V> <digest>` line per referenced predicate that the snapshot declares.
+fn semantic_body(canonical: &str, snap: &Snapshot, referenced: &BTreeSet<String>) -> String {
     let mut lines = Vec::new();
     for key in referenced {
         if let Some(sig) = snap.predicate(key) {
             lines.push(format!("sig {} {}", key, signature_identity(sig)));
         }
     }
+    format!("{}\n{}", canonical, lines.join("\n"))
+}
+
+/// Semantic identity of a proposition over its canonical encoding and referenced signatures.
+pub fn semantic_identity(
+    canonical: &str,
+    snap: &Snapshot,
+    referenced: &BTreeSet<String>,
+) -> String {
     tagged(
         "grimoire.semantic.v2",
-        &format!("{}\n{}", canonical, lines.join("\n")),
+        &semantic_body(canonical, snap, referenced),
+    )
+}
+
+/// Semantic identity of a closed FIND query (amendment 02, section 3.2).
+pub fn query_semantic_identity(
+    canonical: &str,
+    snap: &Snapshot,
+    referenced: &BTreeSet<String>,
+) -> String {
+    tagged(
+        "grimoire.query.semantic.v3",
+        &semantic_body(canonical, snap, referenced),
+    )
+}
+
+/// Body shared by proposition and query instance identities.
+fn instance_body(
+    semantic: &str,
+    context: &str,
+    registry_generation: u64,
+    evidence_generation: u64,
+    domain_generation: u64,
+    provenance: &str,
+) -> String {
+    format!(
+        "{semantic}\ncontext {context}\nregistry {registry_generation}\nevidence {evidence_generation}\ndomain {domain_generation}\nprovenance {provenance}"
     )
 }
 
@@ -200,8 +248,35 @@ pub fn instance_identity(
 ) -> String {
     tagged(
         "grimoire.instance.v2",
-        &format!(
-            "{semantic}\ncontext {context}\nregistry {registry_generation}\nevidence {evidence_generation}\ndomain {domain_generation}\nprovenance {provenance}"
+        &instance_body(
+            semantic,
+            context,
+            registry_generation,
+            evidence_generation,
+            domain_generation,
+            provenance,
+        ),
+    )
+}
+
+/// Instance identity of a closed FIND query (amendment 02, section 3.2).
+pub fn query_instance_identity(
+    semantic: &str,
+    context: &str,
+    registry_generation: u64,
+    evidence_generation: u64,
+    domain_generation: u64,
+    provenance: &str,
+) -> String {
+    tagged(
+        "grimoire.query.instance.v3",
+        &instance_body(
+            semantic,
+            context,
+            registry_generation,
+            evidence_generation,
+            domain_generation,
+            provenance,
         ),
     )
 }
@@ -232,6 +307,32 @@ pub fn identities(
     );
     Identities {
         source: source_identity(cp.source()),
+        semantic,
+        instance,
+    }
+}
+
+/// The three identity classes for one closed FIND query. The domain generation equals the registry
+/// generation of the snapshot in which the query is evaluated (contract section 9; amendment 02, section 5).
+pub fn query_identities(
+    query: &ClosedQuery,
+    snap: &Snapshot,
+    context: &str,
+    provenance: &str,
+    evidence_generation: u64,
+) -> Identities {
+    let referenced = referenced_predicates(query.body());
+    let semantic = query_semantic_identity(query.canonical(), snap, &referenced);
+    let instance = query_instance_identity(
+        &semantic,
+        context,
+        snap.generation,
+        evidence_generation,
+        snap.generation,
+        provenance,
+    );
+    Identities {
+        source: tagged("grimoire.query.source.v3", query.source()),
         semantic,
         instance,
     }

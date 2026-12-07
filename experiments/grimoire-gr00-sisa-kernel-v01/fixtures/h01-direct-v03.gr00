@@ -1,0 +1,30 @@
+# GR-00 hardening H01 direct fixture (amendment 02, sections 1 to 3). Hand-derived expectations:
+#   e1 SUPPORTED   empty equals empty
+#   e2 REFUTED     empty is not "a"
+#   e3 BAD_UTF8    hex ff is not UTF-8
+#   e5 BAD_LITERAL odd-length hex
+#   e6 SUPPORTED   admitted empty-string evidence
+#   e7 SUPPORTED   duplicated and reordered operands (canonical execution)
+#   e8 COMPLETE SUPPORTED in exactly 3 steps: budget 3 is enough on the canonical form
+#   f1 classes str:empty=SUPPORTED and str:61=REFUTED
+#   f2 alice UNKNOWN (no OWNS evidence for alice in this fixture)
+FIXTURE h01-direct
+ENTITY alice
+ENTITY key
+CONCEPT Owner
+PREDICATE OWNS 1 owner:entity property:entity
+PREDICATE NOTE 1 text:str
+DOMAIN ctx people entity complete alice
+DOMAIN ctx strings str complete str:empty str:61
+PUBLISH
+ASK e1 ctx @1 (equal (value str empty) (value str empty))
+ASK e2 ctx @1 (equal (value str empty) (value str 61))
+ASK e3 ctx @1 (equal (value str ff) (value str 61))
+ASK e5 ctx @1 (equal (value str 6) (value str 61))
+ASSERT ctx (rel NOTE@1 (text (value str empty)))
+ADMIT ctx n1 positive (rel NOTE@1 (text (value str empty))) owner:curator
+ASK e6 ctx @1 (rel NOTE@1 (text (value str empty)))
+ASK e7 ctx @1 (and (rel NOTE@1 (text (value str empty))) (rel NOTE@1 (text (value str empty))) true)
+ASK e8 ctx @1 budget=3 (and (rel NOTE@1 (text (value str empty))) true (rel NOTE@1 (text (value str empty))))
+FIND f1 ctx @1 (find $s strings (equal $s (value str empty)))
+FIND f2 ctx @1 (find $x people (rel OWNS@1 (owner $x) (property (ref key))))

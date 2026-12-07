@@ -58,7 +58,8 @@ pub struct FindReport {
     pub domain_complete: bool,
     pub steps: u64,
     pub snapshot: ContextSnapshot,
-    pub source: String,
+    /// Source, semantic and instance identities of the closed query (amendment 02, section 3.2).
+    pub identities: Identities,
 }
 
 impl FindReport {
@@ -69,6 +70,13 @@ impl FindReport {
             .filter(|(_, s)| *s == class)
             .map(|(m, _)| m.as_str())
             .collect()
+    }
+
+    /// Convenience view for consumers that want only the candidates with positive support and no
+    /// contradiction (status exactly SUPPORTED). Equivalent to `bucket(Status::SUPPORTED)`.
+    /// BOTH, REFUTED and UNKNOWN candidates are not included.
+    pub fn supported(&self) -> Vec<&str> {
+        self.bucket(Status::SUPPORTED)
     }
 }
 
@@ -284,9 +292,12 @@ pub fn ask(
         state,
         at,
     };
+    // Canonical execution (amendment 02, section 2): the normalized form is evaluated, so steps are
+    // counted on the canonical form. Normalization preserves every four-valued status.
+    let executed = canon::normalize(cp.prop());
     let mut m = Meter::new(budget);
     let mut env = Vec::new();
-    let completion = match ev.eval(cp.prop(), &mut env, &mut m) {
+    let completion = match ev.eval(&executed, &mut env, &mut m) {
         Ok(s) => Completion::Complete(s),
         Err(Exhausted) => Completion::Incomplete(Cause::BudgetExhausted),
     };
@@ -303,7 +314,9 @@ pub fn ask(
     })
 }
 
-/// FIND: evaluates an open body for each member of a domain, in sorted member order.
+/// FIND: evaluates a closed query's body for each member of its domain, in sorted member order.
+///
+/// `provenance` is recorded in the instance identity. It is a label and is not authenticated.
 pub fn find(
     reg: &Registry,
     store: &Store,
@@ -311,17 +324,21 @@ pub fn find(
     generation: u64,
     budget: u64,
     src: &str,
+    provenance: &str,
 ) -> Result<FindReport, Error> {
     check_budget(budget)?;
     let snap = reg.snapshot(generation)?;
-    let open = validate_find(src, snap, ctx)?;
+    let query = validate_find(src, snap, ctx)?;
     let dom = snap
-        .domain(ctx, &open.domain)
+        .domain(ctx, query.domain())
         .expect("domain was validated against this snapshot");
     if dom.members.len() > MAX_RESULTS {
         return Err(Error::new(Class::ResourceLimit, "RESULTS"));
     }
     let (state, at) = evidence_at(store, ctx);
+    let identities = canon::query_identities(&query, snap, ctx, provenance, at);
+    // Canonical execution (amendment 02, section 2): the normalized body is evaluated.
+    let executed = canon::normalize(query.body());
     let ev = Evaluator {
         snap,
         context: ctx,
@@ -335,7 +352,7 @@ pub fn find(
         let name = member.token();
         let mut env = vec![val_of(member)];
         let step = match m.spend(1) {
-            Ok(()) => ev.eval(&open.body, &mut env, &mut m),
+            Ok(()) => ev.eval(&executed, &mut env, &mut m),
             Err(e) => Err(e),
         };
         match step {
@@ -364,6 +381,6 @@ pub fn find(
             evidence_generation: at,
             domain_generation: generation,
         },
-        source: canon::source_identity(crate::ident::trim_ascii(src)),
+        identities,
     })
 }

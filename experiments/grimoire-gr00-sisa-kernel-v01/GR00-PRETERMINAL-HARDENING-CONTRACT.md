@@ -289,3 +289,40 @@ The sixteen instructions are REF, VAR, VALUE, TYPE, REL, EQUAL, TRUE, FALSE, NOT
 ## 14. Disposition
 
 This amendment does not change the disposition. The disposition remains `GR00_SISA_K0_HOLD` until the readiness gate (phase H09) is met. Readiness requires the verifications in section 9 to pass against the locked candidate, and the original gates in the owner's qualification record to remain untouched.
+
+---
+
+## 15. Clarifications recorded during implementation (no expectation changed silently)
+
+### A02-C1 · Row 9 of section 10 (unreferenced predicate)
+
+Row 9 marks the instance identity as "preserved". That holds only within one registry generation.
+Declaring a predicate requires publishing a new generation, and the instance identity includes the
+registry generation (row 11). So an unreferenced predicate changes the instance identity through the
+generation, and the semantic and source identities are preserved. The H02 tests check exactly this.
+Row 9 is not otherwise altered.
+
+### A02-C2 · Failed publication leaves the pending builder in place (residual, not a defect)
+
+Contract section 9 (`PUBLISH`) says that on any failure nothing is installed and the pending builder is
+unchanged. The implementation complies. Consequence: a rejected pending batch stays queued and later
+publishes fail until the pending declarations are corrected. K0 has no operation that discards pending
+declarations. This is recorded as a residual limit for the readiness gate (H09). It is not weakened.
+
+### A02-C3 · Canonical execution can move a budget boundary (observed in the regression run)
+
+Section 2.3 said canonical execution changes step counts. It did not say that a budget-limited result can
+change completion. Because steps are counted on the canonical form, a query whose canonical form fits the
+budget completes even when the v02 AST form did not. Observed on the v02 development population against
+the committed v02 tree (`c4e86049`):
+
+- `dev-005 q286` (`budget=12`): v02 `INCOMPLETE BUDGET_EXHAUSTED steps=12`; v03 `COMPLETE UNKNOWN steps=12`.
+  The status is UNKNOWN, the same status the v02 engine gives this proposition when it has budget to finish.
+  The result is not a new truth value. It is a budget boundary that the canonical cost now meets.
+- `dev-013 f708` (FIND, `budget=20`, incomplete domain): the candidate `e3` is now classified (UNKNOWN)
+  within the same budget, so `next` moves from `e3` to `e4`. Every class in the v02 output is preserved.
+
+All other v02 population lines match: 1,021 COMPLETE ASK lines have equal status and identities, 205 FIND lines
+keep their baseline classes as a prefix, and 74 of 75 INCOMPLETE ASK lines remain INCOMPLETE. These changes are
+recorded here and in the regression receipt. The budget rule is unchanged: `Incomplete(BUDGET_EXHAUSTED)` never
+carries a status, and budgets above 1,000,000 are still refused.
