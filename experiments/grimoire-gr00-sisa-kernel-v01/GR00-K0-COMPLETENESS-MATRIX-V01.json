@@ -1,0 +1,2649 @@
+{
+  "schema": "grimoire.gr00.k0-completeness-matrix.v01",
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "authorization": "OWNER_GO__GRIMOIRE__GR00__K0_CONTRACT_COMPLETION",
+  "baseline": "v01 implementation at commit f90fa784 (development checkpoint)",
+  "status_vocabulary": [
+    "IMPLEMENTED",
+    "PARTIAL",
+    "DEFERRED",
+    "NONCONFORMING",
+    "UNVERIFIED"
+  ],
+  "definitions": {
+    "IMPLEMENTED": "Implemented and supported by a test or a named check.",
+    "PARTIAL": "Some of the requirement is implemented; the remainder is missing.",
+    "DEFERRED": "Not implemented; deferred by the v01 contract. Still mandatory under the Owner GO, so it stays open.",
+    "NONCONFORMING": "The requirement is absent or contradicted by the v01 implementation or contract.",
+    "UNVERIFIED": "Claimed or implied, but no test or check establishes it."
+  },
+  "summary_v01_baseline": {
+    "IMPLEMENTED": 68,
+    "PARTIAL": 52,
+    "DEFERRED": 14,
+    "NONCONFORMING": 133,
+    "UNVERIFIED": 24
+  },
+  "total_rows": 291,
+  "rows": [
+    {
+      "id": "OG-02.1",
+      "owner_go_section": "2",
+      "requirement": "Own Cargo workspace",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "workspace/Cargo.toml",
+      "supporting_evidence": "cargo test --offline (10 passed)",
+      "note": ""
+    },
+    {
+      "id": "OG-02.2",
+      "owner_go_section": "2",
+      "requirement": "Own architecture, mathematical, registry, canonicalization, authority and conformance contracts",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "contracts/",
+      "supporting_evidence": "documents",
+      "note": "v01 contracts; superseded in part by the v02 decisions in the reconciliation"
+    },
+    {
+      "id": "OG-02.3",
+      "owner_go_section": "2",
+      "requirement": "Own source manifest",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "manifests/SOURCE-MANIFEST-V01.sha256",
+      "supporting_evidence": "sha256sum -c (25 entries)",
+      "note": "required name GR00-SOURCE-MANIFEST-V01.sha256 not used"
+    },
+    {
+      "id": "OG-02.4",
+      "owner_go_section": "2",
+      "requirement": "Own fixture populations",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "fixtures/dev-population-v01.gr00",
+      "supporting_evidence": "differential run",
+      "note": "development only; v01 syntax and v01 semantics"
+    },
+    {
+      "id": "OG-02.5",
+      "owner_go_section": "2",
+      "requirement": "Own independent reference evaluator",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "reference/gr00_reference.py",
+      "supporting_evidence": "differential run (v01)",
+      "note": "covers v01 semantics only"
+    },
+    {
+      "id": "OG-02.6",
+      "owner_go_section": "2",
+      "requirement": "Own implementation",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "workspace/crates/grimoire-kernel",
+      "supporting_evidence": "10 kernel tests",
+      "note": "v01 scope only"
+    },
+    {
+      "id": "OG-02.7",
+      "owner_go_section": "2",
+      "requirement": "Own verification harness",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "scripts/compare.py",
+      "supporting_evidence": "differential receipt",
+      "note": "no defect-injection or replay harness"
+    },
+    {
+      "id": "OG-02.8",
+      "owner_go_section": "2",
+      "requirement": "Own benchmark harness",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "A5 not started; deferred in v01 contract"
+    },
+    {
+      "id": "OG-02.9",
+      "owner_go_section": "2",
+      "requirement": "Own receipts",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "receipts/, artifacts/",
+      "supporting_evidence": "receipt files with explicit exit codes",
+      "note": ""
+    },
+    {
+      "id": "OG-02.10",
+      "owner_go_section": "2",
+      "requirement": "Own exposure ledger",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "GR00-EXPOSURE-LEDGER-V01.json not produced"
+    },
+    {
+      "id": "OG-02.11",
+      "owner_go_section": "2",
+      "requirement": "Own terminal disposition",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "GR00-CLOSEOUT-V01.md",
+      "supporting_evidence": "document",
+      "note": "GR00_SISA_K0_HOLD"
+    },
+    {
+      "id": "OG-02.12",
+      "owner_go_section": "2",
+      "requirement": "No modification of other projects",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "git history",
+      "supporting_evidence": "path-limited commits only",
+      "note": ""
+    },
+    {
+      "id": "OG-02.13",
+      "owner_go_section": "2",
+      "requirement": "No runtime dependency on other projects",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "workspace/Cargo.toml",
+      "supporting_evidence": "-",
+      "note": "dependency manifest not produced; only sha2 declared"
+    },
+    {
+      "id": "OG-02.14",
+      "owner_go_section": "2",
+      "requirement": "#![forbid(unsafe_code)] in every GRIMOIRE crate",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "crates/grimoire-kernel/src/lib.rs",
+      "supporting_evidence": "cargo build",
+      "note": ""
+    },
+    {
+      "id": "OG-02.15",
+      "owner_go_section": "2",
+      "requirement": "No GPU, pretrained model or neural component",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "workspace/",
+      "supporting_evidence": "inspection; no such dependency",
+      "note": ""
+    },
+    {
+      "id": "OG-03.1",
+      "owner_go_section": "3",
+      "requirement": "Constitutional distinctions enforced by distinct types and interfaces",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "ledger.rs, algebra.rs, eval.rs",
+      "supporting_evidence": "tests",
+      "note": "assertions and admitted evidence share one store (see OG-11)"
+    },
+    {
+      "id": "OG-04.1",
+      "owner_go_section": "4",
+      "requirement": "A0 contracts resolve ambiguities prospectively and record decisions before evaluation",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "contracts/",
+      "supporting_evidence": "documents",
+      "note": "roles, literal types, identities, scope and budgets were unresolved in v01"
+    },
+    {
+      "id": "OG-04.2",
+      "owner_go_section": "4",
+      "requirement": "Stop and report fundamental ambiguity instead of substituting logic",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "GR00-CONTRACT-RECONCILIATION-V01.md",
+      "supporting_evidence": "document",
+      "note": ""
+    },
+    {
+      "id": "OG-05.1",
+      "owner_go_section": "5",
+      "requirement": "Atom = APPLY(Signature, Bindings) with role-labelled bindings",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "crates/grimoire-kernel/src/atom.rs",
+      "supporting_evidence": "tests",
+      "note": "bindings are positional; no role identities"
+    },
+    {
+      "id": "OG-05.2",
+      "owner_go_section": "5",
+      "requirement": "PredicateSignature {predicate_id, version, role_definitions, result_type}",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "atom.rs Signature",
+      "supporting_evidence": "-",
+      "note": "no version, role definitions or result type"
+    },
+    {
+      "id": "OG-05.3",
+      "owner_go_section": "5",
+      "requirement": "RoleDefinition {role_id, required_type, cardinality}",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-05.4",
+      "owner_go_section": "5",
+      "requirement": "K0: exactly one filler per required role",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "cardinality absent"
+    },
+    {
+      "id": "OG-05.5",
+      "owner_go_section": "5",
+      "requirement": "Reject unknown predicate identity",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "atom.rs Registry::apply",
+      "supporting_evidence": "error_codes_are_stable",
+      "note": ""
+    },
+    {
+      "id": "OG-05.6",
+      "owner_go_section": "5",
+      "requirement": "Reject missing required roles",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "arity check only"
+    },
+    {
+      "id": "OG-05.7",
+      "owner_go_section": "5",
+      "requirement": "Reject duplicate role assignments",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no roles"
+    },
+    {
+      "id": "OG-05.8",
+      "owner_go_section": "5",
+      "requirement": "Reject undeclared roles",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no roles"
+    },
+    {
+      "id": "OG-05.9",
+      "owner_go_section": "5",
+      "requirement": "Reject invalid filler types",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no types; relevant to D06"
+    },
+    {
+      "id": "OG-05.10",
+      "owner_go_section": "5",
+      "requirement": "Reject invalid registry-generation references",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no generations referenced"
+    },
+    {
+      "id": "OG-05.11",
+      "owner_go_section": "5",
+      "requirement": "Reject unbound variables in closed programs",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "eval.rs resolve",
+      "supporting_evidence": "-",
+      "note": "detected only when the variable is evaluated (reachability-dependent)"
+    },
+    {
+      "id": "OG-05.12",
+      "owner_go_section": "5",
+      "requirement": "Arbitrary finite arity within declared limits",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "atom.rs",
+      "supporting_evidence": "-",
+      "note": "arity unbounded; no declared limit; no test with arity above 2"
+    },
+    {
+      "id": "OG-05.13",
+      "owner_go_section": "5",
+      "requirement": "Not hardcoded as subject-predicate-object triple",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "atom.rs",
+      "supporting_evidence": "code inspection",
+      "note": ""
+    },
+    {
+      "id": "OG-06.1",
+      "owner_go_section": "6",
+      "requirement": "Fixed computational types (Entity, Concept, Value, Relation, Proposition, Variable<T>, Domain<T>, Context, Query<T>, Act, Evidence)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no type system"
+    },
+    {
+      "id": "OG-06.2",
+      "owner_go_section": "6",
+      "requirement": "Reserved extension boundaries (Event, Time, Action, Effect)",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "reserved; no executable semantics in K0"
+    },
+    {
+      "id": "OG-06.3",
+      "owner_go_section": "6",
+      "requirement": "Concepts are registry objects",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no concept registry"
+    },
+    {
+      "id": "OG-06.4",
+      "owner_go_section": "6",
+      "requirement": "Predicates are registered typed signatures",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "atom.rs Registry",
+      "supporting_evidence": "tests",
+      "note": "registered by name and arity only"
+    },
+    {
+      "id": "OG-06.5",
+      "owner_go_section": "6",
+      "requirement": "New predicate requires no evaluator change",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "code inspection",
+      "note": "not tested explicitly"
+    },
+    {
+      "id": "OG-06.6",
+      "owner_go_section": "6",
+      "requirement": "Predicate declaration does not establish symmetry, transitivity or inference",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no property declarations exist; no test"
+    },
+    {
+      "id": "OG-06.7",
+      "owner_go_section": "6",
+      "requirement": "Literals: Boolean, SignedInteger, UnsignedInteger, Utf8String",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent; VALUE deferred in v01 contract"
+    },
+    {
+      "id": "OG-06.8",
+      "owner_go_section": "6",
+      "requirement": "Exact typed equality",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "eval.rs Formula::Equal",
+      "supporting_evidence": "tests",
+      "note": "distinct names evaluate to UNKNOWN; contradicts the continuation rule"
+    },
+    {
+      "id": "OG-06.9",
+      "owner_go_section": "6",
+      "requirement": "No implicit coercions",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no typed values to coerce; no test"
+    },
+    {
+      "id": "OG-07.1",
+      "owner_go_section": "7",
+      "requirement": "REF: EntityId -> Entity",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "formula.rs term()",
+      "supporting_evidence": "tests",
+      "note": "entity names are not checked against a registry"
+    },
+    {
+      "id": "OG-07.2",
+      "owner_go_section": "7",
+      "requirement": "VAR: scoped binder -> typed term",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "formula.rs",
+      "supporting_evidence": "tests",
+      "note": "named and untyped; no de Bruijn coordinates"
+    },
+    {
+      "id": "OG-07.3",
+      "owner_go_section": "7",
+      "requirement": "VALUE: Literal -> Value",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "deferred in v01 contract; mandatory under the Owner GO"
+    },
+    {
+      "id": "OG-07.4",
+      "owner_go_section": "7",
+      "requirement": "TYPE: Entity x Concept -> Proposition",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "deferred in v01 contract; mandatory under the Owner GO"
+    },
+    {
+      "id": "OG-07.5",
+      "owner_go_section": "7",
+      "requirement": "REL: Predicate x Bindings -> Proposition",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "formula.rs apply, eval.rs",
+      "supporting_evidence": "tests",
+      "note": "positional bindings"
+    },
+    {
+      "id": "OG-07.6",
+      "owner_go_section": "7",
+      "requirement": "EQUAL: compatible terms -> Proposition",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "eval.rs Formula::Equal",
+      "supporting_evidence": "-",
+      "note": "see OG-06.8"
+    },
+    {
+      "id": "OG-07.7",
+      "owner_go_section": "7",
+      "requirement": "TRUE",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "fixture_small_known_answers",
+      "note": ""
+    },
+    {
+      "id": "OG-07.8",
+      "owner_go_section": "7",
+      "requirement": "FALSE",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "fixture_small_known_answers",
+      "note": ""
+    },
+    {
+      "id": "OG-07.9",
+      "owner_go_section": "7",
+      "requirement": "NOT",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "algebra_laws",
+      "note": ""
+    },
+    {
+      "id": "OG-07.10",
+      "owner_go_section": "7",
+      "requirement": "AND (binary accepted; n-ary convenience optional)",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "algebra_laws",
+      "note": ""
+    },
+    {
+      "id": "OG-07.11",
+      "owner_go_section": "7",
+      "requirement": "OR (binary accepted; n-ary convenience optional)",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "algebra_laws",
+      "note": ""
+    },
+    {
+      "id": "OG-07.12",
+      "owner_go_section": "7",
+      "requirement": "EXISTS over complete and incomplete domains",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "eval.rs quantify",
+      "supporting_evidence": "empty_domain_identities, incomplete_never_claims_absence",
+      "note": "no budget; scope not validated"
+    },
+    {
+      "id": "OG-07.13",
+      "owner_go_section": "7",
+      "requirement": "FOR_ALL over complete and incomplete domains",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "eval.rs quantify",
+      "supporting_evidence": "empty_domain_identities, incomplete_never_claims_absence",
+      "note": "no budget; scope not validated"
+    },
+    {
+      "id": "OG-07.14",
+      "owner_go_section": "7",
+      "requirement": "ASSERT constructs an attributed assertion without admitting evidence",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "fixture ASSERT operation (fixture.rs)",
+      "supporting_evidence": "-",
+      "note": "the operation writes admitted evidence directly"
+    },
+    {
+      "id": "OG-07.15",
+      "owner_go_section": "7",
+      "requirement": "ASK evaluates a proposition",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "eval.rs ask",
+      "supporting_evidence": "fixture_small_known_answers",
+      "note": "result lacks completeness, context and generation fields"
+    },
+    {
+      "id": "OG-07.16",
+      "owner_go_section": "7",
+      "requirement": "FIND retrieves classified variable bindings",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "deferred in v01 contract; mandatory under the Owner GO"
+    },
+    {
+      "id": "OG-07.17",
+      "owner_go_section": "7",
+      "requirement": "No executable instructions beyond the sixteen",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs, formula.rs",
+      "supporting_evidence": "code inspection",
+      "note": ""
+    },
+    {
+      "id": "OG-08.1",
+      "owner_go_section": "8",
+      "requirement": "Reserved and unsupported instructions explicitly rejected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "fixture.rs",
+      "supporting_evidence": "-",
+      "note": "unknown keywords are format errors, not UnsupportedInstruction outcomes"
+    },
+    {
+      "id": "OG-08.2",
+      "owner_go_section": "8",
+      "requirement": "No placeholder behaviour for reserved instructions",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "formula.rs",
+      "supporting_evidence": "code inspection",
+      "note": ""
+    },
+    {
+      "id": "OG-09.1",
+      "owner_go_section": "9",
+      "requirement": "GIR is a typed immutable AST",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "formula.rs Formula",
+      "supporting_evidence": "tests",
+      "note": "immutable; untyped"
+    },
+    {
+      "id": "OG-09.2",
+      "owner_go_section": "9",
+      "requirement": "Separate UnvalidatedExpression, ValidatedExpression, ClosedExpression types",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "single Formula type"
+    },
+    {
+      "id": "OG-09.3",
+      "owner_go_section": "9",
+      "requirement": "Invalid expressions cannot enter closed evaluator",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "eval.rs evaluate(&Formula)",
+      "supporting_evidence": "-",
+      "note": "evaluator accepts any parsed formula"
+    },
+    {
+      "id": "OG-09.4",
+      "owner_go_section": "9",
+      "requirement": "S-expression fixture notation for testing",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "formula.rs",
+      "supporting_evidence": "tests",
+      "note": ""
+    },
+    {
+      "id": "OG-09.5",
+      "owner_go_section": "9",
+      "requirement": "No natural-language parser",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "workspace/",
+      "supporting_evidence": "code inspection",
+      "note": ""
+    },
+    {
+      "id": "OG-10.1",
+      "owner_go_section": "10",
+      "requirement": "Four-valued evidence algebra",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "algebra_laws",
+      "note": ""
+    },
+    {
+      "id": "OG-10.2",
+      "owner_go_section": "10",
+      "requirement": "All four negation cases tested explicitly",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "tests/kernel.rs",
+      "supporting_evidence": "algebra_laws (checked via laws, not a table)",
+      "note": ""
+    },
+    {
+      "id": "OG-10.3",
+      "owner_go_section": "10",
+      "requirement": "All sixteen conjunction and sixteen disjunction cases tested explicitly",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "tests/kernel.rs",
+      "supporting_evidence": "algebra_laws (checked via laws, not a table)",
+      "note": ""
+    },
+    {
+      "id": "OG-10.4",
+      "owner_go_section": "10",
+      "requirement": "Double negation",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "algebra_laws",
+      "note": ""
+    },
+    {
+      "id": "OG-10.5",
+      "owner_go_section": "10",
+      "requirement": "Commutativity",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "algebra_laws",
+      "note": ""
+    },
+    {
+      "id": "OG-10.6",
+      "owner_go_section": "10",
+      "requirement": "Associativity",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "algebra_laws",
+      "note": ""
+    },
+    {
+      "id": "OG-10.7",
+      "owner_go_section": "10",
+      "requirement": "Idempotence",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "-",
+      "note": "no test"
+    },
+    {
+      "id": "OG-10.8",
+      "owner_go_section": "10",
+      "requirement": "De Morgan duality",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "algebra_laws",
+      "note": ""
+    },
+    {
+      "id": "OG-10.9",
+      "owner_go_section": "10",
+      "requirement": "Absorption",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "-",
+      "note": "no test"
+    },
+    {
+      "id": "OG-10.10",
+      "owner_go_section": "10",
+      "requirement": "Logical identity elements",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "algebra_laws",
+      "note": ""
+    },
+    {
+      "id": "OG-10.11",
+      "owner_go_section": "10",
+      "requirement": "Monotonicity under the information order",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "algebra.rs",
+      "supporting_evidence": "-",
+      "note": "information order not defined in v01 contract; no test"
+    },
+    {
+      "id": "OG-10.12",
+      "owner_go_section": "10",
+      "requirement": "P AND NOT(P) does not establish unrelated Q",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no test"
+    },
+    {
+      "id": "OG-11.1",
+      "owner_go_section": "11",
+      "requirement": "AssertionRecord {assertion_id, source, proposition, context, provenance, registry_generation, ledger_sequence}",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-11.2",
+      "owner_go_section": "11",
+      "requirement": "Assertion ledger independent of admitted-evidence store",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "ledger.rs",
+      "supporting_evidence": "-",
+      "note": "the ledger is the evidence store"
+    },
+    {
+      "id": "OG-11.3",
+      "owner_go_section": "11",
+      "requirement": "Composite assertions representable and recordable",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-11.4",
+      "owner_go_section": "11",
+      "requirement": "Composite assertion does not admit its components",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no composite assertions exist"
+    },
+    {
+      "id": "OG-11.5",
+      "owner_go_section": "11",
+      "requirement": "AdmittedEvidence {evidence_id, source, ground_atom, polarity, context, admission_receipt}",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-11.6",
+      "owner_go_section": "11",
+      "requirement": "Guarded evidence-admission interface separate from ASSERT",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-11.7",
+      "owner_go_section": "11",
+      "requirement": "Duplicate receipt replay is idempotent",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no receipts exist"
+    },
+    {
+      "id": "OG-11.8",
+      "owner_go_section": "11",
+      "requirement": "Conflicting evidence coexists",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "ledger.rs",
+      "supporting_evidence": "context_isolation_and_history",
+      "note": ""
+    },
+    {
+      "id": "OG-11.9",
+      "owner_go_section": "11",
+      "requirement": "Atomic proposition with positive and negative evidence evaluates to BOTH",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "ledger.rs, eval.rs",
+      "supporting_evidence": "context_isolation_and_history",
+      "note": ""
+    },
+    {
+      "id": "OG-11.10",
+      "owner_go_section": "11",
+      "requirement": "No closed-world assumption: missing proposition is UNKNOWN",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "absent_is_unknown_not_refuted",
+      "note": ""
+    },
+    {
+      "id": "OG-11.11",
+      "owner_go_section": "11",
+      "requirement": "Missing negative evidence does not establish positive support (and vice versa)",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "absent_is_unknown_not_refuted",
+      "note": ""
+    },
+    {
+      "id": "OG-12.1",
+      "owner_go_section": "12",
+      "requirement": "ContextSnapshot {context_id, registry_generation, evidence_generation, domain_generation}",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-12.2",
+      "owner_go_section": "12",
+      "requirement": "Evaluation against an explicit immutable context snapshot",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "evaluation takes a bare context string"
+    },
+    {
+      "id": "OG-12.3",
+      "owner_go_section": "12",
+      "requirement": "K0 contexts are isolated namespaces",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "ledger.rs",
+      "supporting_evidence": "context_isolation_and_history",
+      "note": ""
+    },
+    {
+      "id": "OG-12.4",
+      "owner_go_section": "12",
+      "requirement": "No automatic inheritance or cross-context inference",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "ledger.rs",
+      "supporting_evidence": "context_isolation_and_history",
+      "note": ""
+    },
+    {
+      "id": "OG-12.5",
+      "owner_go_section": "12",
+      "requirement": "Same proposition may differ by context",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "ledger.rs",
+      "supporting_evidence": "context_isolation_and_history",
+      "note": ""
+    },
+    {
+      "id": "OG-13.1",
+      "owner_go_section": "13",
+      "requirement": "Variables lexically scoped and typed",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "eval.rs env, formula.rs",
+      "supporting_evidence": "tests",
+      "note": "lexically scoped; untyped"
+    },
+    {
+      "id": "OG-13.2",
+      "owner_go_section": "13",
+      "requirement": "Nested binders",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "-",
+      "note": "no explicit test"
+    },
+    {
+      "id": "OG-13.3",
+      "owner_go_section": "13",
+      "requirement": "Binder shadowing",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "-",
+      "note": "no explicit test"
+    },
+    {
+      "id": "OG-13.4",
+      "owner_go_section": "13",
+      "requirement": "Capture-free substitution",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "environment-based evaluation; no substitution; no test"
+    },
+    {
+      "id": "OG-13.5",
+      "owner_go_section": "13",
+      "requirement": "Alpha-equivalent renaming gives canonical equivalence",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "formula.rs canonical()",
+      "supporting_evidence": "-",
+      "note": "binder names are kept in canonical form"
+    },
+    {
+      "id": "OG-13.6",
+      "owner_go_section": "13",
+      "requirement": "Free variables rejected in closed evaluation",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "eval.rs resolve",
+      "supporting_evidence": "-",
+      "note": "raised only when reached"
+    },
+    {
+      "id": "OG-13.7",
+      "owner_go_section": "13",
+      "requirement": "DomainSnapshot {domain_id, member_type, members, completeness, context_id, generation}",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "model.rs Domain",
+      "supporting_evidence": "tests",
+      "note": "no member_type, context_id or generation"
+    },
+    {
+      "id": "OG-13.8",
+      "owner_go_section": "13",
+      "requirement": "Explicit Complete / Incomplete completeness",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "model.rs",
+      "supporting_evidence": "tests",
+      "note": ""
+    },
+    {
+      "id": "OG-13.9",
+      "owner_go_section": "13",
+      "requirement": "Completeness not inferred from observed member count",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "model.rs",
+      "supporting_evidence": "incomplete_never_claims_absence",
+      "note": ""
+    },
+    {
+      "id": "OG-13.10",
+      "owner_go_section": "13",
+      "requirement": "Complete-domain EXISTS and FOR_ALL folds",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "duality_complete_domain_exhaustive, fixture_small_known_answers",
+      "note": ""
+    },
+    {
+      "id": "OG-13.11",
+      "owner_go_section": "13",
+      "requirement": "Empty-domain identities",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "empty_domain_identities",
+      "note": ""
+    },
+    {
+      "id": "OG-13.12",
+      "owner_go_section": "13",
+      "requirement": "Incomplete-domain conservative policy",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "incomplete_never_claims_absence",
+      "note": ""
+    },
+    {
+      "id": "OG-13.13",
+      "owner_go_section": "13",
+      "requirement": "Computation completeness distinct from domain completeness",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no budget or completeness outcome exists"
+    },
+    {
+      "id": "OG-14.1",
+      "owner_go_section": "14",
+      "requirement": "ASK result: evidence_status, execution_completeness, context_identity, registry_generation, evidence_generation, evaluation_receipt",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "eval.rs Answer",
+      "supporting_evidence": "tests",
+      "note": "only evidence and identity strings are returned"
+    },
+    {
+      "id": "OG-14.2",
+      "owner_go_section": "14",
+      "requirement": "FIND classifies candidate bindings by evidence status",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "deferred in v01 contract; mandatory under the Owner GO"
+    },
+    {
+      "id": "OG-14.3",
+      "owner_go_section": "14",
+      "requirement": "Default positive view exposes SUPPORTED-only bindings",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "depends on FIND"
+    },
+    {
+      "id": "OG-14.4",
+      "owner_go_section": "14",
+      "requirement": "Contradictory bindings retained",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "depends on FIND"
+    },
+    {
+      "id": "OG-14.5",
+      "owner_go_section": "14",
+      "requirement": "Queries are read-only",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "-",
+      "note": "no test asserting no mutation"
+    },
+    {
+      "id": "OG-15.1",
+      "owner_go_section": "15",
+      "requirement": "Predicate role ordering by canonical role identity",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no roles"
+    },
+    {
+      "id": "OG-15.2",
+      "owner_go_section": "15",
+      "requirement": "Alpha-equivalent variable renaming",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "formula.rs",
+      "supporting_evidence": "-",
+      "note": "see OG-13.5"
+    },
+    {
+      "id": "OG-15.3",
+      "owner_go_section": "15",
+      "requirement": "Deterministic literal encoding",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no literals"
+    },
+    {
+      "id": "OG-15.4",
+      "owner_go_section": "15",
+      "requirement": "Deterministic identifier encoding",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "formula.rs",
+      "supporting_evidence": "canonical_fixed_point",
+      "note": "identifiers printed as text"
+    },
+    {
+      "id": "OG-15.5",
+      "owner_go_section": "15",
+      "requirement": "Associative flattening of pure conjunction and disjunction",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-15.6",
+      "owner_go_section": "15",
+      "requirement": "Commutative ordering of pure conjunction and disjunction",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-15.7",
+      "owner_go_section": "15",
+      "requirement": "Idempotent duplicate elimination",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-15.8",
+      "owner_go_section": "15",
+      "requirement": "Canonicalization contract states transformations and their order",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "contracts/GR00-CANONICALIZATION-CONTRACT-V01.md",
+      "supporting_evidence": "document",
+      "note": "v01 declares no transformations other than printing"
+    },
+    {
+      "id": "OG-15.9",
+      "owner_go_section": "15",
+      "requirement": "Original construction order and source provenance preserved separately",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-15.10",
+      "owner_go_section": "15",
+      "requirement": "Forbidden normalizations avoided",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "formula.rs",
+      "supporting_evidence": "code inspection",
+      "note": "no rewrites applied"
+    },
+    {
+      "id": "OG-15.11",
+      "owner_go_section": "15",
+      "requirement": "SourceIdentity binds original representation",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-15.12",
+      "owner_go_section": "15",
+      "requirement": "SemanticIdentity binds canonical expression, encoding version and referenced signature identities",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "formula.rs, canon.rs",
+      "supporting_evidence": "canonical_fixed_point",
+      "note": "digest of canonical string only; no signature identities"
+    },
+    {
+      "id": "OG-15.13",
+      "owner_go_section": "15",
+      "requirement": "InstanceIdentity binds context, generations and provenance",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-15.14",
+      "owner_go_section": "15",
+      "requirement": "SHA-256 for custody and replay receipts",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "canon.rs",
+      "supporting_evidence": "receipts",
+      "note": ""
+    },
+    {
+      "id": "OG-15.15",
+      "owner_go_section": "15",
+      "requirement": "Explicitly versioned deterministic serialization",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "canon.rs FORMULA_DOMAIN",
+      "supporting_evidence": "tests",
+      "note": "v1 prefix only; no identity-class versions"
+    },
+    {
+      "id": "OG-15.16",
+      "owner_go_section": "15",
+      "requirement": "Canonical object digests distinct from on-disk file digests",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "manifests/, canon.rs",
+      "supporting_evidence": "manifest verification",
+      "note": ""
+    },
+    {
+      "id": "OG-15.17",
+      "owner_go_section": "15",
+      "requirement": "Semantic hash is not evidence of universal logical equivalence",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "contracts/GR00-CANONICALIZATION-CONTRACT-V01.md",
+      "supporting_evidence": "document",
+      "note": ""
+    },
+    {
+      "id": "OG-16.1",
+      "owner_go_section": "16",
+      "requirement": "Entity registry",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-16.2",
+      "owner_go_section": "16",
+      "requirement": "Concept registry",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-16.3",
+      "owner_go_section": "16",
+      "requirement": "Predicate registry",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "atom.rs Registry",
+      "supporting_evidence": "tests",
+      "note": "name and arity only"
+    },
+    {
+      "id": "OG-16.4",
+      "owner_go_section": "16",
+      "requirement": "Role registry",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-16.5",
+      "owner_go_section": "16",
+      "requirement": "Domain registry",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "model.rs",
+      "supporting_evidence": "tests",
+      "note": "no generations"
+    },
+    {
+      "id": "OG-16.6",
+      "owner_go_section": "16",
+      "requirement": "Deterministic registration",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "atom.rs, model.rs",
+      "supporting_evidence": "tests",
+      "note": ""
+    },
+    {
+      "id": "OG-16.7",
+      "owner_go_section": "16",
+      "requirement": "Immutable generation snapshots",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "a counter, not snapshots"
+    },
+    {
+      "id": "OG-16.8",
+      "owner_go_section": "16",
+      "requirement": "Signature validation",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "atom.rs",
+      "supporting_evidence": "tests",
+      "note": "identifier and arity only"
+    },
+    {
+      "id": "OG-16.9",
+      "owner_go_section": "16",
+      "requirement": "Stable identities",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "atom.rs",
+      "supporting_evidence": "-",
+      "note": "names only; no version"
+    },
+    {
+      "id": "OG-16.10",
+      "owner_go_section": "16",
+      "requirement": "Duplicate detection",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "atom.rs, model.rs",
+      "supporting_evidence": "DUPLICATE_DOMAIN test",
+      "note": "predicate re-registration with same arity is silently accepted"
+    },
+    {
+      "id": "OG-16.11",
+      "owner_go_section": "16",
+      "requirement": "Conflicting-definition rejection",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "atom.rs",
+      "supporting_evidence": "ARITY_CONFLICT test",
+      "note": "arity only; no role or result definitions"
+    },
+    {
+      "id": "OG-16.12",
+      "owner_go_section": "16",
+      "requirement": "Atomic generation publication",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-16.13",
+      "owner_go_section": "16",
+      "requirement": "Historical-generation access",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-16.14",
+      "owner_go_section": "16",
+      "requirement": "Generation mismatch rejection",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-16.15",
+      "owner_go_section": "16",
+      "requirement": "Predicate redefinition does not reinterpret sealed expressions",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "atom.rs",
+      "supporting_evidence": "ARITY_CONFLICT test",
+      "note": "no versions; conflicting redefinition rejected"
+    },
+    {
+      "id": "OG-16.16",
+      "owner_go_section": "16",
+      "requirement": "No automatic registry learning",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "workspace/",
+      "supporting_evidence": "code inspection",
+      "note": ""
+    },
+    {
+      "id": "OG-17.1",
+      "owner_go_section": "17",
+      "requirement": "validate(expression, registry)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "parsing does not validate types, roles, scope or generation"
+    },
+    {
+      "id": "OG-17.2",
+      "owner_go_section": "17",
+      "requirement": "canonicalize(validated_expression)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "canonicalize takes unvalidated input"
+    },
+    {
+      "id": "OG-17.3",
+      "owner_go_section": "17",
+      "requirement": "evaluate(closed_expression, context, budget)",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "eval.rs evaluate",
+      "supporting_evidence": "tests",
+      "note": "no closed type; no budget"
+    },
+    {
+      "id": "OG-17.4",
+      "owner_go_section": "17",
+      "requirement": "query(validated_query, context, budget)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-17.5",
+      "owner_go_section": "17",
+      "requirement": "prepare_assertion(validated_act, provenance)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-17.6",
+      "owner_go_section": "17",
+      "requirement": "Assertion preparation does not modify admitted-evidence store",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "fixture.rs ASSERT",
+      "supporting_evidence": "-",
+      "note": "see OG-07.14"
+    },
+    {
+      "id": "OG-17.7",
+      "owner_go_section": "17",
+      "requirement": "Evidence admission is a separate guarded operation",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-17.8",
+      "owner_go_section": "17",
+      "requirement": "Explicit outcomes: Complete, Incomplete, InvalidExpression, TypeMismatch, ScopeViolation, GenerationMismatch, UnsupportedInstruction, ResourceLimit",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no outcome taxonomy"
+    },
+    {
+      "id": "OG-17.9",
+      "owner_go_section": "17",
+      "requirement": "Errors and incomplete execution never collapsed into UNKNOWN",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "fixture.rs",
+      "supporting_evidence": "tests",
+      "note": "errors are separate lines; incomplete execution does not exist"
+    },
+    {
+      "id": "OG-18.1",
+      "owner_go_section": "18",
+      "requirement": "Declared limits for nodes, depth, arity, identifier size, literal size, domain cardinality, binder depth, steps, results, canonical size",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "none declared"
+    },
+    {
+      "id": "OG-18.2",
+      "owner_go_section": "18",
+      "requirement": "Deterministic computational counters as the budget",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-18.3",
+      "owner_go_section": "18",
+      "requirement": "Resource-limit violations produce explicit outcomes",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-18.4",
+      "owner_go_section": "18",
+      "requirement": "No silent truncation",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no truncation exists; no test"
+    },
+    {
+      "id": "OG-18.5",
+      "owner_go_section": "18",
+      "requirement": "No partial mutation on rejection",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "fixture.rs",
+      "supporting_evidence": "-",
+      "note": "operations validate before insert; no test"
+    },
+    {
+      "id": "OG-18.6",
+      "owner_go_section": "18",
+      "requirement": "No stack overflow on adversarially deep input",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "formula.rs read()",
+      "supporting_evidence": "-",
+      "note": "recursive parser with no depth limit; no test"
+    },
+    {
+      "id": "OG-18.7",
+      "owner_go_section": "18",
+      "requirement": "Peak memory and execution cost recorded",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-20.1",
+      "owner_go_section": "20",
+      "requirement": "Reference evaluates ground atomic propositions",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "reference/gr00_reference.py",
+      "supporting_evidence": "differential run (v01)",
+      "note": ""
+    },
+    {
+      "id": "OG-20.2",
+      "owner_go_section": "20",
+      "requirement": "Reference evaluates exact equality",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "reference/gr00_reference.py",
+      "supporting_evidence": "differential run (v01)",
+      "note": "implements the v01 equality, which is non-conforming"
+    },
+    {
+      "id": "OG-20.3",
+      "owner_go_section": "20",
+      "requirement": "Reference evaluates four-valued composition",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "reference/gr00_reference.py",
+      "supporting_evidence": "differential run (v01)",
+      "note": ""
+    },
+    {
+      "id": "OG-20.4",
+      "owner_go_section": "20",
+      "requirement": "Reference evaluates nested finite quantification",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "reference/gr00_reference.py",
+      "supporting_evidence": "differential run (v01)",
+      "note": ""
+    },
+    {
+      "id": "OG-20.5",
+      "owner_go_section": "20",
+      "requirement": "Reference evaluates complete and incomplete domains",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "reference/gr00_reference.py",
+      "supporting_evidence": "differential run (v01)",
+      "note": ""
+    },
+    {
+      "id": "OG-20.6",
+      "owner_go_section": "20",
+      "requirement": "Reference evaluates context isolation",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "reference/gr00_reference.py",
+      "supporting_evidence": "differential run (v01)",
+      "note": ""
+    },
+    {
+      "id": "OG-20.7",
+      "owner_go_section": "20",
+      "requirement": "Reference does not call the Rust VM",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "reference/gr00_reference.py",
+      "supporting_evidence": "code inspection",
+      "note": ""
+    },
+    {
+      "id": "OG-20.8",
+      "owner_go_section": "20",
+      "requirement": "Reference and fixture-generation contract frozen before terminal conformance",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "reference/, scripts/gen_population.py",
+      "supporting_evidence": "-",
+      "note": "not frozen against a terminal contract"
+    },
+    {
+      "id": "OG-20.9",
+      "owner_go_section": "20",
+      "requirement": "Differential testing reference vs Rust VM",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "scripts/compare.py",
+      "supporting_evidence": "differential receipt",
+      "note": "v01 only; no other reference inputs"
+    },
+    {
+      "id": "OG-21.1",
+      "owner_go_section": "21",
+      "requirement": "Demo: register new concepts without changing the evaluator",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no concept registry"
+    },
+    {
+      "id": "OG-21.2",
+      "owner_go_section": "21",
+      "requirement": "Demo: register new predicates without changing the evaluator",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "atom.rs",
+      "supporting_evidence": "tests",
+      "note": "name and arity only"
+    },
+    {
+      "id": "OG-21.3",
+      "owner_go_section": "21",
+      "requirement": "Demo: binary, ternary and higher-arity atoms",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "atom.rs",
+      "supporting_evidence": "-",
+      "note": "no explicit test"
+    },
+    {
+      "id": "OG-21.4",
+      "owner_go_section": "21",
+      "requirement": "Demo: reject missing, duplicate, undeclared and mistyped bindings",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-21.5",
+      "owner_go_section": "21",
+      "requirement": "Demo: roles preserved independently of input order",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no roles"
+    },
+    {
+      "id": "OG-21.6",
+      "owner_go_section": "21",
+      "requirement": "Demo: alpha-equivalent binder normalization",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "see OG-13.5"
+    },
+    {
+      "id": "OG-21.7",
+      "owner_go_section": "21",
+      "requirement": "Demo: non-equivalence under role reversal",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no roles"
+    },
+    {
+      "id": "OG-21.8",
+      "owner_go_section": "21",
+      "requirement": "Demo: publish and replay immutable registry generations",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-21.9",
+      "owner_go_section": "21",
+      "requirement": "Demo: reject mismatched generations",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-21.10",
+      "owner_go_section": "21",
+      "requirement": "Demo: preserve original expression provenance",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-22.1",
+      "owner_go_section": "22",
+      "requirement": "ASSERT(P) without admission leaves P unsupported",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "fixture.rs ASSERT",
+      "supporting_evidence": "-",
+      "note": "the ASSERT operation admits evidence directly"
+    },
+    {
+      "id": "OG-22.2",
+      "owner_go_section": "22",
+      "requirement": "Admit positive evidence: P -> SUPPORTED",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "fixture.rs ASSERT, eval.rs",
+      "supporting_evidence": "fixture_small_known_answers",
+      "note": "reached through the non-conforming ASSERT path"
+    },
+    {
+      "id": "OG-22.3",
+      "owner_go_section": "22",
+      "requirement": "Admit negative evidence: P -> BOTH when positive also admitted",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "ledger.rs",
+      "supporting_evidence": "context_isolation_and_history",
+      "note": "reached through the non-conforming ASSERT path"
+    },
+    {
+      "id": "OG-22.4",
+      "owner_go_section": "22",
+      "requirement": "Unrelated absent proposition: Q -> UNKNOWN",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "absent_is_unknown_not_refuted",
+      "note": ""
+    },
+    {
+      "id": "OG-22.5",
+      "owner_go_section": "22",
+      "requirement": "NOT(P) under four-valued semantics",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "algebra_laws, duality_complete_domain_exhaustive",
+      "note": ""
+    },
+    {
+      "id": "OG-22.6",
+      "owner_go_section": "22",
+      "requirement": "Contradictions do not cause arbitrary inference",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no test of P AND NOT(P) against unrelated Q"
+    },
+    {
+      "id": "OG-23.1",
+      "owner_go_section": "23",
+      "requirement": "Lexical variable binding",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "tests",
+      "note": "see OG-13.1"
+    },
+    {
+      "id": "OG-23.2",
+      "owner_go_section": "23",
+      "requirement": "Capture-free substitution",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "see OG-13.4"
+    },
+    {
+      "id": "OG-23.3",
+      "owner_go_section": "23",
+      "requirement": "Complete finite domains",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "tests",
+      "note": ""
+    },
+    {
+      "id": "OG-23.4",
+      "owner_go_section": "23",
+      "requirement": "Incomplete finite domains",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "tests",
+      "note": ""
+    },
+    {
+      "id": "OG-23.5",
+      "owner_go_section": "23",
+      "requirement": "EXISTS",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "tests",
+      "note": ""
+    },
+    {
+      "id": "OG-23.6",
+      "owner_go_section": "23",
+      "requirement": "FOR_ALL",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "tests",
+      "note": ""
+    },
+    {
+      "id": "OG-23.7",
+      "owner_go_section": "23",
+      "requirement": "ASK",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "tests",
+      "note": "see OG-14.1"
+    },
+    {
+      "id": "OG-23.8",
+      "owner_go_section": "23",
+      "requirement": "FIND",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "deferred in v01 contract; mandatory under the Owner GO"
+    },
+    {
+      "id": "OG-23.9",
+      "owner_go_section": "23",
+      "requirement": "Explicit execution completeness",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-23.10",
+      "owner_go_section": "23",
+      "requirement": "Demo: known existential witnesses",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "incomplete_never_claims_absence",
+      "note": ""
+    },
+    {
+      "id": "OG-23.11",
+      "owner_go_section": "23",
+      "requirement": "Demo: complete-domain existential refutation",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "empty_domain_identities",
+      "note": ""
+    },
+    {
+      "id": "OG-23.12",
+      "owner_go_section": "23",
+      "requirement": "Demo: known universal counterexamples",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "-",
+      "note": "incomplete_never_claims_absence covers the incomplete case only"
+    },
+    {
+      "id": "OG-23.13",
+      "owner_go_section": "23",
+      "requirement": "Demo: complete-domain universal support",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "-",
+      "note": "no test reaches SUPPORTED for FOR_ALL"
+    },
+    {
+      "id": "OG-23.14",
+      "owner_go_section": "23",
+      "requirement": "Demo: empty-domain identities",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "empty_domain_identities",
+      "note": ""
+    },
+    {
+      "id": "OG-23.15",
+      "owner_go_section": "23",
+      "requirement": "Demo: incomplete-domain conservative outcomes",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "incomplete_never_claims_absence",
+      "note": ""
+    },
+    {
+      "id": "OG-23.16",
+      "owner_go_section": "23",
+      "requirement": "Demo: nested quantification",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "dev population only",
+      "note": "no explicit test"
+    },
+    {
+      "id": "OG-23.17",
+      "owner_go_section": "23",
+      "requirement": "Demo: binder shadowing",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "-",
+      "note": "no explicit test"
+    },
+    {
+      "id": "OG-23.18",
+      "owner_go_section": "23",
+      "requirement": "Demo: contradictory member evidence",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "-",
+      "note": "no explicit test"
+    },
+    {
+      "id": "OG-23.19",
+      "owner_go_section": "23",
+      "requirement": "Demo: budget interruption during quantification",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no budget"
+    },
+    {
+      "id": "OG-23.20",
+      "owner_go_section": "23",
+      "requirement": "Demo: query completeness and result classification",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-24.1",
+      "owner_go_section": "24",
+      "requirement": "Distinct development and terminal populations",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "fixtures/",
+      "supporting_evidence": "-",
+      "note": "development population only"
+    },
+    {
+      "id": "OG-24.2",
+      "owner_go_section": "24",
+      "requirement": "Handcrafted semantic boundary cases",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "tests/kernel.rs",
+      "supporting_evidence": "fixture_small_known_answers",
+      "note": "small set"
+    },
+    {
+      "id": "OG-24.3",
+      "owner_go_section": "24",
+      "requirement": "Generated typed programs",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "scripts/gen_population.py",
+      "supporting_evidence": "differential run",
+      "note": "untyped programs"
+    },
+    {
+      "id": "OG-24.4",
+      "owner_go_section": "24",
+      "requirement": "Terminal population prospectively generated and sealed",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "not produced"
+    },
+    {
+      "id": "OG-24.5",
+      "owner_go_section": "24",
+      "requirement": "Terminal coverage floors (10,000 valid, 2,000 invalid, 2,000 metamorphic pairs)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "not produced"
+    },
+    {
+      "id": "OG-24.6",
+      "owner_go_section": "24",
+      "requirement": "Seeds, generation rules, population manifests and SHA-256 recorded",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "scripts/gen_population.py, receipts/",
+      "supporting_evidence": "development population only",
+      "note": ""
+    },
+    {
+      "id": "OG-25.1",
+      "owner_go_section": "25",
+      "requirement": "REL role-order invariance",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no roles"
+    },
+    {
+      "id": "OG-25.2",
+      "owner_go_section": "25",
+      "requirement": "EXISTS renaming invariance (canonical identity)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "see OG-13.5"
+    },
+    {
+      "id": "OG-25.3",
+      "owner_go_section": "25",
+      "requirement": "AND commutativity (canonical identity)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no normalization"
+    },
+    {
+      "id": "OG-25.4",
+      "owner_go_section": "25",
+      "requirement": "NOT(NOT(P)) logical equivalence (evaluation agreement)",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "reference/, scripts/compare.py",
+      "supporting_evidence": "metamorphic pairs mdn1/mdn2 (120 pairs checked)",
+      "note": ""
+    },
+    {
+      "id": "OG-25.5",
+      "owner_go_section": "25",
+      "requirement": "Deliberately non-equivalent pair: role reversal",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no roles"
+    },
+    {
+      "id": "OG-25.6",
+      "owner_go_section": "25",
+      "requirement": "Deliberately non-equivalent pair: ASSERT(P) != ASK(P)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "ASSERT admits evidence in v01"
+    },
+    {
+      "id": "OG-25.7",
+      "owner_go_section": "25",
+      "requirement": "Deliberately non-equivalent pair: P in Context A != P in Context B",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "ledger.rs",
+      "supporting_evidence": "context_isolation_and_history",
+      "note": ""
+    },
+    {
+      "id": "OG-25.8",
+      "owner_go_section": "25",
+      "requirement": "Distinguish structural non-equivalence, semantic identity and instance identity",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "instance identity absent"
+    },
+    {
+      "id": "OG-26.D01",
+      "owner_go_section": "26",
+      "requirement": "Defect D01: Swap semantic roles is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D02",
+      "owner_go_section": "26",
+      "requirement": "Defect D02: Treat UNKNOWN as REFUTED is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D03",
+      "owner_go_section": "26",
+      "requirement": "Defect D03: Collapse BOTH to SUPPORTED is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D04",
+      "owner_go_section": "26",
+      "requirement": "Defect D04: Implement negation incorrectly is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D05",
+      "owner_go_section": "26",
+      "requirement": "Defect D05: Export evidence across contexts is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D06",
+      "owner_go_section": "26",
+      "requirement": "Defect D06: Ignore predicate type violations is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D07",
+      "owner_go_section": "26",
+      "requirement": "Defect D07: Permit an unbound variable is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D08",
+      "owner_go_section": "26",
+      "requirement": "Defect D08: Treat incomplete domains as complete is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D09",
+      "owner_go_section": "26",
+      "requirement": "Defect D09: Convert ASSERT directly into admitted evidence is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D10",
+      "owner_go_section": "26",
+      "requirement": "Defect D10: Treat budget exhaustion as completed UNKNOWN is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D11",
+      "owner_go_section": "26",
+      "requirement": "Defect D11: Accept a registry-generation mismatch is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-26.D12",
+      "owner_go_section": "26",
+      "requirement": "Defect D12: Collapse distinct semantic expressions during canonicalization is injected and detected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no injected variant or detection test exists"
+    },
+    {
+      "id": "OG-27.1",
+      "owner_go_section": "27",
+      "requirement": "Engineering benchmark after correctness qualification",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "A5 not started"
+    },
+    {
+      "id": "OG-28.A",
+      "owner_go_section": "28",
+      "requirement": "Gate A: semantic foundation",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "generations, roles, identities absent"
+    },
+    {
+      "id": "OG-28.B",
+      "owner_go_section": "28",
+      "requirement": "Gate B: evidence semantics (exhaustive truth tables, contradiction preserved, zero cross-context leakage)",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "tests/kernel.rs",
+      "supporting_evidence": "algebra_laws, context_isolation_and_history",
+      "note": "truth tables implicit; no admission guard"
+    },
+    {
+      "id": "OG-28.C",
+      "owner_go_section": "28",
+      "requirement": "Gate C: computational semantics (quantification, variable scope, query classification, resource outcomes)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "variable scope, query classification and resource outcomes absent"
+    },
+    {
+      "id": "OG-28.D",
+      "owner_go_section": "28",
+      "requirement": "Gate D: independent terminal conformance",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "terminal population not produced"
+    },
+    {
+      "id": "OG-28.E",
+      "owner_go_section": "28",
+      "requirement": "Gate E: cargo fmt --check, clippy -D warnings, test --workspace",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "receipts/GR00-*-r2.txt",
+      "supporting_evidence": "exit 0 for v01",
+      "note": "v01 only"
+    },
+    {
+      "id": "OG-28.E2",
+      "owner_go_section": "28",
+      "requirement": "Gate E: source manifest reconciliation",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "manifests/",
+      "supporting_evidence": "sha256sum -c",
+      "note": "dependency and fixture manifests missing"
+    },
+    {
+      "id": "OG-28.E3",
+      "owner_go_section": "28",
+      "requirement": "Gate E: terminal fixture custody verification",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no terminal fixtures"
+    },
+    {
+      "id": "OG-28.E4",
+      "owner_go_section": "28",
+      "requirement": "Gate E: deterministic replay verification",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "not run"
+    },
+    {
+      "id": "OG-28.E5",
+      "owner_go_section": "28",
+      "requirement": "Gate E: benchmark completion",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "A5 not started"
+    },
+    {
+      "id": "OG-28.E6",
+      "owner_go_section": "28",
+      "requirement": "Gate E: explicit dependency inventory",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "GR00-DEPENDENCY-MANIFEST-V01.json not produced"
+    },
+    {
+      "id": "OG-28.E7",
+      "owner_go_section": "28",
+      "requirement": "Gate E: zero writes outside authorized locations",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "not audited"
+    },
+    {
+      "id": "OG-28.E8",
+      "owner_go_section": "28",
+      "requirement": "Gate E: zero unauthorized effects",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "not audited"
+    },
+    {
+      "id": "OG-28.E9",
+      "owner_go_section": "28",
+      "requirement": "Gate E: offline verification where dependencies permit",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "workspace/",
+      "supporting_evidence": "cargo --offline",
+      "note": ""
+    },
+    {
+      "id": "OG-30.1",
+      "owner_go_section": "30",
+      "requirement": "Six A0 contract documents",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "contracts/",
+      "supporting_evidence": "documents",
+      "note": "v01 versions"
+    },
+    {
+      "id": "OG-30.2",
+      "owner_go_section": "30",
+      "requirement": "GR00-SOURCE-MANIFEST-V01.sha256",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "manifests/SOURCE-MANIFEST-V01.sha256",
+      "supporting_evidence": "sha256sum -c",
+      "note": "filename differs"
+    },
+    {
+      "id": "OG-30.3",
+      "owner_go_section": "30",
+      "requirement": "GR00-DEPENDENCY-MANIFEST-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.4",
+      "owner_go_section": "30",
+      "requirement": "GR00-FIXTURE-MANIFEST-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.5",
+      "owner_go_section": "30",
+      "requirement": "GR00-EXPOSURE-LEDGER-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.6",
+      "owner_go_section": "30",
+      "requirement": "GR00-REFERENCE-RECONCILIATION-V01.json",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "receipts/DEV-DIFFERENTIAL-RECEIPT-V01.json",
+      "supporting_evidence": "receipt",
+      "note": "v01 content; filename differs"
+    },
+    {
+      "id": "OG-30.7",
+      "owner_go_section": "30",
+      "requirement": "GR00-CANONICALIZATION-RECEIPT-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.8",
+      "owner_go_section": "30",
+      "requirement": "GR00-LOGIC-CONFORMANCE-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.9",
+      "owner_go_section": "30",
+      "requirement": "GR00-QUANTIFICATION-CONFORMANCE-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.10",
+      "owner_go_section": "30",
+      "requirement": "GR00-DEFECT-INJECTION-RECEIPT-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.11",
+      "owner_go_section": "30",
+      "requirement": "GR00-RESOURCE-CONFORMANCE-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.12",
+      "owner_go_section": "30",
+      "requirement": "GR00-PERFORMANCE-RECEIPT-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent (A5)"
+    },
+    {
+      "id": "OG-30.13",
+      "owner_go_section": "30",
+      "requirement": "GR00-INTEGRITY-RECEIPT-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.14",
+      "owner_go_section": "30",
+      "requirement": "GR00-NATIVE-CONSUMER-GUIDE-V01.md with runnable demonstration",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.15",
+      "owner_go_section": "30",
+      "requirement": "GR00-SEMANTIC-EXAMPLES-V01.md",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.16",
+      "owner_go_section": "30",
+      "requirement": "RESULTS.md",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "absent"
+    },
+    {
+      "id": "OG-30.17",
+      "owner_go_section": "30",
+      "requirement": "GR00-TERMINAL-RECEIPT-V01.json",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "terminal not reached"
+    },
+    {
+      "id": "OG-31.1",
+      "owner_go_section": "31",
+      "requirement": "Terminal disposition vocabulary recorded (HOLD while unqualified)",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "GR00-CLOSEOUT-V01.md",
+      "supporting_evidence": "document",
+      "note": ""
+    },
+    {
+      "id": "OG-32.1",
+      "owner_go_section": "32",
+      "requirement": "Explicit exclusions respected (NL parsing, Pharos, Reality, Zipper, neural, learning, actions)",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "workspace/",
+      "supporting_evidence": "code inspection",
+      "note": ""
+    },
+    {
+      "id": "CT-01",
+      "owner_go_section": "continuation-1",
+      "requirement": "Development checkpoint commit with explicit paths",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "git",
+      "supporting_evidence": "fe81798d, f90fa784, b2961479",
+      "note": ""
+    },
+    {
+      "id": "CT-02",
+      "owner_go_section": "continuation-2",
+      "requirement": "Preserve current v01 result and failed attempts",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "receipts/",
+      "supporting_evidence": "DEV-DIFFERENTIAL-RECEIPT-V01-attempt1-crlf-FAIL.json, GR00-FMT-CHECK-r1.txt",
+      "note": ""
+    },
+    {
+      "id": "CT-03",
+      "owner_go_section": "continuation-3",
+      "requirement": "Contract reconciliation artifacts before semantic change",
+      "status_v01_baseline": "IMPLEMENTED",
+      "implementation_location": "GR00-CONTRACT-RECONCILIATION-V01.md, this matrix",
+      "supporting_evidence": "document",
+      "note": ""
+    },
+    {
+      "id": "CT-04",
+      "owner_go_section": "continuation-4",
+      "requirement": "Exact typed equality: REF identities and VALUE equality; explicit type rejection; no coercion",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "eval.rs",
+      "supporting_evidence": "-",
+      "note": "see OG-06.8"
+    },
+    {
+      "id": "CT-05a",
+      "owner_go_section": "continuation-5",
+      "requirement": "Static validation: free variable at expression root rejected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "runtime only"
+    },
+    {
+      "id": "CT-05b",
+      "owner_go_section": "continuation-5",
+      "requirement": "Static validation: free variable inside empty-domain quantifier rejected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "not rejected when the body is not evaluated"
+    },
+    {
+      "id": "CT-05c",
+      "owner_go_section": "continuation-5",
+      "requirement": "Static validation: free variable inside potentially short-circuited branch rejected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no short-circuit in v01; still runtime only"
+    },
+    {
+      "id": "CT-05d",
+      "owner_go_section": "continuation-5",
+      "requirement": "Static validation: free variable inside nested quantification rejected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "runtime only"
+    },
+    {
+      "id": "CT-05e",
+      "owner_go_section": "continuation-5",
+      "requirement": "Static validation: variable escaping its binder scope rejected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no scope check"
+    },
+    {
+      "id": "CT-05f",
+      "owner_go_section": "continuation-5",
+      "requirement": "Static validation: invalid operand type inside unevaluated branch rejected",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "no types"
+    },
+    {
+      "id": "CT-05g",
+      "owner_go_section": "continuation-5",
+      "requirement": "Positive fixtures: empty-domain existential and universal; nested binders; shadowing; alpha-renaming; capture-free substitution",
+      "status_v01_baseline": "PARTIAL",
+      "implementation_location": "tests/kernel.rs",
+      "supporting_evidence": "empty_domain_identities",
+      "note": "only empty-domain identities covered"
+    },
+    {
+      "id": "CT-06a",
+      "owner_go_section": "continuation-6",
+      "requirement": "TYPE: membership evidence separate from structural validity",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-06b",
+      "owner_go_section": "continuation-6",
+      "requirement": "VALUE: Boolean, SignedInteger, UnsignedInteger, Utf8String with deterministic exact equality",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-06c",
+      "owner_go_section": "continuation-6",
+      "requirement": "FIND: four-status classification with completeness, read-only",
+      "status_v01_baseline": "DEFERRED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-07a",
+      "owner_go_section": "continuation-7",
+      "requirement": "Canonicalization: associative flattening, commutative ordering, idempotent elimination, alpha normalization, role ordering, literal encoding",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-07b",
+      "owner_go_section": "continuation-7",
+      "requirement": "SourceIdentity, SemanticIdentity, InstanceIdentity as versioned deterministic encodings",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "only a formula digest exists"
+    },
+    {
+      "id": "CT-08a",
+      "owner_go_section": "continuation-8",
+      "requirement": "Immutable historical registry access",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-08b",
+      "owner_go_section": "continuation-8",
+      "requirement": "Generation mismatch rejection",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-08c",
+      "owner_go_section": "continuation-8",
+      "requirement": "Scoped evidence admission",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-08d",
+      "owner_go_section": "continuation-8",
+      "requirement": "Assertion and evidence separation",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-08e",
+      "owner_go_section": "continuation-8",
+      "requirement": "Receipt replay idempotence",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-08f",
+      "owner_go_section": "continuation-8",
+      "requirement": "Explicit incomplete outcomes",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-08g",
+      "owner_go_section": "continuation-8",
+      "requirement": "Deterministic evaluation budgets",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-08h",
+      "owner_go_section": "continuation-8",
+      "requirement": "Adversarial depth and size limits",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-08i",
+      "owner_go_section": "continuation-8",
+      "requirement": "Zero partial mutations on rejection",
+      "status_v01_baseline": "UNVERIFIED",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open"
+    },
+    {
+      "id": "CT-09",
+      "owner_go_section": "continuation-9",
+      "requirement": "Renewed development qualification (ten steps)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "not yet run for v02"
+    },
+    {
+      "id": "CT-10",
+      "owner_go_section": "continuation-10",
+      "requirement": "Terminal gate: all prerequisites satisfied",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "not met"
+    },
+    {
+      "id": "CT-11",
+      "owner_go_section": "continuation-11",
+      "requirement": "Continuation artifacts (seven named)",
+      "status_v01_baseline": "NONCONFORMING",
+      "implementation_location": "-",
+      "supporting_evidence": "-",
+      "note": "open; reconciliation and matrix produced by this step"
+    }
+  ]
+}
