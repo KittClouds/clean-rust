@@ -7,8 +7,12 @@
 //! limits, typed refusal, budgets and cancellation, and immutable automata.
 //!
 //! - Transitions: `t = base(s) ^ c`, accepted when slot `t` is a child labelled `c`. No edge search.
-//! - Records: one 16-byte slot per state. Vacant slots are represented in the same array.
-//! - Outputs: each state carries the head of its output chain; a pattern table links the chain.
+//! - Records (DW-02 C3): one packed 8-byte hot word per slot (BASE, FAIL, CHECK). Vacant slots are
+//!   represented in the same array by a reserved FAIL value. Output metadata is stored separately.
+//! - Shallow rows (DW-02 C4): every state of depth `<= DENSE_DEPTH` also has a fully resolved row of 256
+//!   next states. Scan states are tagged: `SLOT_LIMIT + dense id` for a shallow state, a slot address
+//!   otherwise. The double array keeps every state; rows only accelerate it.
+//! - Outputs: each state's cold metadata holds the head of its output chain; a pattern table links it.
 //! - Construction: deterministic breadth-first placement. The temporary trie is discarded.
 //!
 //! The crate has no dependencies and forbids `unsafe` code.
@@ -209,7 +213,15 @@ pub struct Stats {
     /// Occupied slots: the root and every child.
     pub occupied: usize,
     pub max_pattern_len: usize,
-    /// Capacity of every owned array, plus the header.
+    /// Hot transition words (8 bytes per slot).
+    pub hot_bytes: usize,
+    /// Cold output and arbitration metadata (head, depth, has-output bitset).
+    pub cold_bytes: usize,
+    /// States with a dense shallow row (C4), including the root.
+    pub dense_states: usize,
+    /// Dense rows plus their per-row metadata (head, depth, slot).
+    pub dense_bytes: usize,
+    /// Capacity of every owned array (hot, cold, dense, pattern table), plus the header.
     pub retained_bytes: usize,
 }
 
@@ -224,36 +236,91 @@ impl Scratch {
     }
 }
 
+/// Largest number of logical states (the envelope, 2^26). Larger limits are refused with
+/// `StateLimitExceeded` naming this bound (amendment A1, section 2).
+pub const MAX_STATES: usize = 1 << 26;
+
 /// Root slot index. Block 0 is reserved: its slot 0 is the root and its other slots are never children.
 pub(crate) const ROOT: u32 = 0;
 
-/// Flag bit: the slot holds a non-root state, and `check` labels its incoming edge.
-pub(crate) const CHILD: u8 = 1;
+/// Physical block capacity of the envelope: `(2 * MAX_STATES) / BLOCK_SLOTS + 1`.
+pub(crate) const MAX_BLOCKS: usize = (2 * MAX_STATES) / BLOCK_SLOTS + 1;
 
-/// One physical slot, which is also one state. 16 bytes.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-#[repr(C)]
-pub(crate) struct Slot {
-    /// XOR base of this state's children (0 for leaves and vacant slots).
-    pub(crate) base: u32,
-    /// Slot of the failure state.
-    pub(crate) fail: u32,
-    /// Pattern index of the longest terminal among this state and its suffixes, or `NONE`.
-    pub(crate) head: u32,
-    /// Depth of this state.
-    pub(crate) depth: u16,
-    /// Byte labelling the incoming edge. Meaningful only when `CHILD` is set.
-    pub(crate) check: u8,
-    /// `CHILD` when the slot is a non-root state.
-    pub(crate) flags: u8,
+/// Physical slot-address capacity, `2^27 + 256`. Every slot address is below it.
+pub(crate) const SLOT_LIMIT: u32 = (MAX_BLOCKS * BLOCK_SLOTS) as u32;
+
+/// Width of the BASE and FAIL fields.
+pub(crate) const FIELD_BITS: u32 = 28;
+pub(crate) const FIELD_MASK: u64 = (1 << FIELD_BITS) - 1;
+
+/// Reserved FAIL value of a vacant slot. Never a slot address and never a dense tag.
+pub(crate) const VACANT: u32 = (1 << FIELD_BITS) - 1;
+
+/// The hot word of a vacant slot: BASE 0, FAIL `VACANT`, CHECK 0.
+pub(crate) const VACANT_WORD: u64 = (VACANT as u64) << 8;
+
+/// CHECK of the root word. Only a leaf probe on byte 0 reaches slot 0, so a non-zero CHECK keeps the root from
+/// ever being accepted as a child.
+pub(crate) const ROOT_CHECK: u8 = 1;
+
+/// Depth bound of the dense shallow population (C4, amendment A1 section 4).
+pub(crate) const DENSE_DEPTH: u16 = 2;
+
+/// The tagged scan state of the root: dense id 0.
+pub(crate) const START: u32 = SLOT_LIMIT;
+
+const _: () = assert!(SLOT_LIMIT as u64 <= FIELD_MASK);
+const _: () = assert!((VACANT as u64) >= SLOT_LIMIT as u64);
+// Every dense tag (`SLOT_LIMIT + id`, id < MAX_STATES) fits the FAIL field below the vacant value.
+const _: () = assert!((SLOT_LIMIT as u64) + (MAX_STATES as u64) < VACANT as u64);
+
+/// Packs a hot word: CHECK in bits 0–7, FAIL in bits 8–35, BASE in bits 36–63.
+#[inline(always)]
+pub(crate) fn pack(base: u32, fail: u32, check: u8) -> u64 {
+    debug_assert!(u64::from(base) <= FIELD_MASK && u64::from(fail) <= FIELD_MASK);
+    (u64::from(base) << 36) | (u64::from(fail) << 8) | u64::from(check)
 }
 
-const _: () = assert!(std::mem::size_of::<Slot>() == 16);
+#[inline(always)]
+pub(crate) fn base_of(word: u64) -> u32 {
+    (word >> 36) as u32
+}
+
+#[inline(always)]
+pub(crate) fn fail_of(word: u64) -> u32 {
+    ((word >> 8) & FIELD_MASK) as u32
+}
+
+#[inline(always)]
+pub(crate) fn check_of(word: u64) -> u8 {
+    word as u8
+}
+
+/// True when `word` is an occupied child slot labelled `c`.
+#[inline(always)]
+pub(crate) fn is_child(word: u64, c: u8) -> bool {
+    check_of(word) == c && fail_of(word) != VACANT
+}
 
 /// An immutable compiled automaton. It is `Send + Sync` and may be shared across threads.
 #[derive(Debug)]
 pub struct Automaton {
-    pub(crate) slots: Vec<Slot>,
+    /// Hot transition words, one per physical slot.
+    pub(crate) hot: Vec<u64>,
+    /// Cold: output-chain head per slot, or `NONE`.
+    pub(crate) head: Vec<u32>,
+    /// Cold: depth per slot.
+    pub(crate) depth: Vec<u16>,
+    /// Cold: bit `s` is set when slot `s` has an output head.
+    pub(crate) outbits: Vec<u64>,
+    /// Dense rows: 256 tagged next states per shallow state, indexed `id * 256 + byte`.
+    pub(crate) rows: Vec<u32>,
+    /// Output head per dense id, or `NONE`.
+    pub(crate) dhead: Vec<u32>,
+    /// Depth per dense id.
+    pub(crate) ddepth: Vec<u16>,
+    /// Slot of each dense id in the double array.
+    pub(crate) dslot: Vec<u32>,
     /// Pattern length per pattern index.
     pub(crate) plen: Vec<u16>,
     /// Caller identifier per pattern index.
@@ -291,12 +358,22 @@ impl Automaton {
             states: self.states,
             transitions: self.transitions,
             outputs: self.pid.len(),
-            slots: self.slots.len(),
+            slots: self.hot.len(),
             blocks: self.blocks,
             occupied,
             max_pattern_len: self.max_pattern_len,
+            hot_bytes: self.hot.capacity() * 8,
+            cold_bytes: self.head.capacity() * 4
+                + self.depth.capacity() * 2
+                + self.outbits.capacity() * 8,
+            dense_states: self.dslot.len(),
+            dense_bytes: self.dense_bytes(),
             retained_bytes: std::mem::size_of::<Self>()
-                + self.slots.capacity() * std::mem::size_of::<Slot>()
+                + self.hot.capacity() * 8
+                + self.head.capacity() * 4
+                + self.depth.capacity() * 2
+                + self.outbits.capacity() * 8
+                + self.dense_bytes()
                 + self.plen.capacity() * std::mem::size_of::<u16>()
                 + self.pid.capacity() * std::mem::size_of::<u32>()
                 + self.pnext.capacity() * std::mem::size_of::<u32>(),
@@ -318,11 +395,11 @@ impl Automaton {
         check_len(haystack)?;
         let fault = fault::mode();
         let mut matches = 0u64;
-        let mut state = ROOT;
+        let mut state = START;
         for (index, &byte) in haystack.iter().enumerate() {
             state = self.step(state, byte);
             let end = (index + 1) as u32;
-            let mut p = self.slots[state as usize].head;
+            let mut p = self.out_head(state);
             while p != NONE {
                 if matches >= budget.max_matches {
                     return Ok(ScanReport {
@@ -386,6 +463,53 @@ impl Automaton {
             Control::Continue
         })?;
         Ok(out)
+    }
+
+    /// Output head of slot `s`, or `NONE`. The bitset answers most bytes without touching the head array.
+    #[inline(always)]
+    pub(crate) fn head_at(&self, s: usize) -> u32 {
+        if (self.outbits[s >> 6] >> (s & 63)) & 1 == 0 {
+            NONE
+        } else {
+            self.head[s]
+        }
+    }
+
+    fn dense_bytes(&self) -> usize {
+        self.rows.capacity() * 4
+            + self.dhead.capacity() * 4
+            + self.ddepth.capacity() * 2
+            + self.dslot.capacity() * 4
+    }
+
+    /// Output head of a tagged scan state, or `NONE`.
+    #[inline(always)]
+    pub(crate) fn out_head(&self, state: u32) -> u32 {
+        if state >= SLOT_LIMIT {
+            self.dhead[(state - SLOT_LIMIT) as usize]
+        } else {
+            self.head_at(state as usize)
+        }
+    }
+
+    /// Depth of a tagged scan state.
+    #[inline(always)]
+    pub(crate) fn depth_of(&self, state: u32) -> u16 {
+        if state >= SLOT_LIMIT {
+            self.ddepth[(state - SLOT_LIMIT) as usize]
+        } else {
+            self.depth[state as usize]
+        }
+    }
+
+    /// Slot address of a tagged scan state (verification and diagnostics).
+    #[allow(dead_code)]
+    pub(crate) fn slot_of(&self, state: u32) -> u32 {
+        if state >= SLOT_LIMIT {
+            self.dslot[(state - SLOT_LIMIT) as usize]
+        } else {
+            state
+        }
     }
 
     /// Transition with failure resolution: the production transition path.

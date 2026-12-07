@@ -145,6 +145,8 @@ fn main() {
                 "probes": walk.probes,
                 "failure_hops": walk.failure_hops,
                 "head_hits": walk.head_hits,
+                "row_hits": walk.row_hits,
+                "row_hits_per_byte": walk.row_hits as f64 / text.len() as f64,
                 "probes_per_byte": steps_per_byte,
                 "failure_hops_per_byte": fail_per_byte,
             },
@@ -157,8 +159,8 @@ fn main() {
         }));
     }
     let out = json!({
-        "schema": "dragonfly-double-wing-diagnostic/v01",
-        "directive": "DRAGONFLY-I-DW-01-V01",
+        "schema": "dragonfly-double-wing-diagnostic/v02",
+        "directive": std::env::var("DW_DIRECTIVE").unwrap_or_else(|_| "DRAGONFLY-I-DW-01-V01".into()),
         "patterns": scale,
         "text_bytes": text_bytes,
         "repetitions": reps,

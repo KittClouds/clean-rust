@@ -344,9 +344,28 @@ fn main() {
         );
     }
 
+    // Double Wing representation accounting (A1: hot, cold and total reported separately).
+    let dw_stats = match &engines[1] {
+        Engine::Dw(a) => {
+            let s = a.stats();
+            json!({
+                "states": s.states,
+                "slots": s.slots,
+                "blocks": s.blocks,
+                "hot_bytes": s.hot_bytes,
+                "cold_bytes": s.cold_bytes,
+                "dense_states": s.dense_states,
+                "dense_bytes": s.dense_bytes,
+                "retained_bytes": s.retained_bytes,
+            })
+        }
+        _ => Value::Null,
+    };
+
     let out = json!({
-        "schema": "dragonfly-double-wing-measurement/v01",
-        "directive": "DRAGONFLY-I-DW-01-V01",
+        "schema": "dragonfly-double-wing-measurement/v02",
+        "directive": std::env::var("DW_DIRECTIVE").unwrap_or_else(|_| "DRAGONFLY-I-DW-01-V01".into()),
+        "double_wing_stats": dw_stats,
         "label": label,
         "patterns": scale,
         "inventory": "labelled synthetic lexical family (Alex-shaped; DA-03 generator, reused by path)",

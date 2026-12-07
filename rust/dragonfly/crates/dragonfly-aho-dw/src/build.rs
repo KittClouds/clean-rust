@@ -12,7 +12,8 @@
 
 use crate::fault;
 use crate::{
-    Automaton, BuildError, Limits, Pattern, Slot, BLOCK_SLOTS, CHILD, MAX_PATTERN_BYTES, NONE, ROOT,
+    pack, Automaton, BuildError, Limits, Pattern, BLOCK_SLOTS, DENSE_DEPTH, MAX_BLOCKS,
+    MAX_PATTERN_BYTES, MAX_STATES, NONE, ROOT, ROOT_CHECK, SLOT_LIMIT, START, VACANT_WORD,
 };
 
 /// Open blocks examined per placement before a new block is opened.
@@ -224,8 +225,8 @@ pub(crate) fn build(patterns: &[Pattern<'_>], limits: Limits) -> Result<Automato
         max_pattern_len = max_pattern_len.max(pattern.bytes.len());
     }
 
-    // Trie. State indices stay below NONE.
-    let state_cap = limits.max_states.min(NONE as usize - 1);
+    // Trie. The state bound is the caller's limit, capped at the envelope (amendment A1, section 2).
+    let state_cap = limits.max_states.min(MAX_STATES);
     let mut nodes = vec![Node {
         edges: Vec::new(),
         term: NONE,
@@ -326,7 +327,8 @@ pub(crate) fn build(patterns: &[Pattern<'_>], limits: Limits) -> Result<Automato
     }
 
     // Deterministic placement. Each state's children are placed when the state is processed.
-    let max_blocks = (2 * limits.max_states) / BLOCK_SLOTS + 1;
+    // Packing bound: the caller's bound, never beyond the encodable slot-address capacity.
+    let max_blocks = ((2 * state_cap) / BLOCK_SLOTS + 1).min(MAX_BLOCKS);
     let mut placer = Placer::new(max_blocks);
     let mut slot_of = vec![NONE; n];
     let mut base_of = vec![0u32; n];
@@ -347,35 +349,84 @@ pub(crate) fn build(patterns: &[Pattern<'_>], limits: Limits) -> Result<Automato
         }
     }
 
-    // Packing. Every state is one slot. Vacant slots keep the default record.
-    let blocks = placer.occ.len();
-    let mut slots = vec![Slot::default(); blocks * BLOCK_SLOTS];
-    slots[ROOT as usize] = Slot {
-        base: base_of[ROOT as usize],
-        fail: ROOT,
-        head: NONE,
-        depth: 0,
-        check: 0,
-        flags: 0,
+    // Mode 4 (verification only) sends every transition failure link to the root, in the rows and in the
+    // packed words alike. Output chains keep the true links.
+    let scan_fail = |node: usize| -> usize {
+        if fault == 4 {
+            ROOT as usize
+        } else {
+            fail[node] as usize
+        }
     };
+    // Mode 6 (verification only) drops suffix outputs: each state keeps only its own terminal.
+    let out_head = |node: usize| -> u32 {
+        if fault == 6 {
+            nodes[node].term
+        } else {
+            head[node]
+        }
+    };
+
+    // Dense shallow population (C4): every state of depth <= DENSE_DEPTH, in breadth-first order, so the
+    // root is dense id 0 and every failure target precedes its state.
+    let mut dense_id = vec![NONE; n];
+    let mut dense_nodes: Vec<u32> = Vec::new();
+    for &u in &order {
+        if nodes[u as usize].depth <= DENSE_DEPTH {
+            dense_id[u as usize] = dense_nodes.len() as u32;
+            dense_nodes.push(u);
+        }
+    }
+    // Tagged encoding of a state: `SLOT_LIMIT + dense id` when shallow, its slot address otherwise.
+    let enc = |node: usize| -> u32 {
+        if dense_id[node] != NONE {
+            SLOT_LIMIT + dense_id[node]
+        } else {
+            slot_of[node]
+        }
+    };
+    // Rows: delta(q, c) = goto(q, c) when it exists, else delta(fail(q), c); the root's misses stay at the
+    // root. Breadth-first order makes delta(fail(q), .) available before q.
+    let nd = dense_nodes.len();
+    let mut delta = vec![0u32; nd * 256]; // node indices
+    for (id, &q) in dense_nodes.iter().enumerate() {
+        let q = q as usize;
+        for c in 0..=255u8 {
+            delta[id * 256 + usize::from(c)] = match goto(&nodes, q as u32, c) {
+                Some(v) => v,
+                None if q == ROOT as usize => ROOT,
+                None => delta[dense_id[scan_fail(q)] as usize * 256 + usize::from(c)],
+            };
+        }
+    }
+    let rows: Vec<u32> = delta.iter().map(|&v| enc(v as usize)).collect();
+    drop(delta);
+    let dhead: Vec<u32> = dense_nodes.iter().map(|&q| out_head(q as usize)).collect();
+    let ddepth: Vec<u16> = dense_nodes
+        .iter()
+        .map(|&q| nodes[q as usize].depth)
+        .collect();
+    let dslot: Vec<u32> = dense_nodes.iter().map(|&q| slot_of[q as usize]).collect();
+
+    // Packing. Every state is one slot: a hot word, plus cold head and depth. Vacant slots keep the
+    // reserved vacant word. FAIL holds the tagged failure target.
+    let blocks = placer.occ.len();
+    let nslots = blocks * BLOCK_SLOTS;
+    let mut hot = vec![VACANT_WORD; nslots];
+    let mut cold_head = vec![NONE; nslots];
+    let mut cold_depth = vec![0u16; nslots];
+    hot[ROOT as usize] = pack(base_of[ROOT as usize], START, ROOT_CHECK);
     for node in 1..n {
         let slot = slot_of[node] as usize;
-        slots[slot] = Slot {
-            base: base_of[node],
-            fail: if fault == 4 {
-                ROOT
-            } else {
-                slot_of[fail[node] as usize]
-            },
-            head: if fault == 6 {
-                nodes[node].term
-            } else {
-                head[node]
-            },
-            depth: nodes[node].depth,
-            check: nodes[node].label,
-            flags: CHILD,
-        };
+        hot[slot] = pack(base_of[node], enc(scan_fail(node)), nodes[node].label);
+        cold_head[slot] = out_head(node);
+        cold_depth[slot] = nodes[node].depth;
+    }
+    let mut outbits = vec![0u64; nslots.div_ceil(64)];
+    for (slot, &h) in cold_head.iter().enumerate() {
+        if h != NONE {
+            outbits[slot >> 6] |= 1u64 << (slot & 63);
+        }
     }
 
     // Pattern table.
@@ -395,7 +446,14 @@ pub(crate) fn build(patterns: &[Pattern<'_>], limits: Limits) -> Result<Automato
     }
 
     Ok(Automaton {
-        slots,
+        hot,
+        head: cold_head,
+        depth: cold_depth,
+        outbits,
+        rows,
+        dhead,
+        ddepth,
+        dslot,
         plen,
         pid,
         pnext,

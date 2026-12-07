@@ -1,13 +1,16 @@
 //! Scan paths: the production transition, overlapping delivery and leftmost-longest arbitration.
 
+use crate::{base_of, fail_of, is_child, VACANT};
 use crate::{
     fault, Automaton, Budget, Completion, Control, Match, ScanError, ScanReport, StopReason,
 };
-use crate::{CHILD, NONE, ROOT};
+use crate::{NONE, SLOT_LIMIT, START};
 
-/// The production transition. From state `s` on byte `c`: probe `base(s) ^ c`, accept when that slot is a
-/// child labelled `c`, otherwise follow failure links. Leaves have `base = 0`, and block 0 holds no children,
-/// so their probe fails without a branch.
+/// The production transition over tagged states. A shallow state (`s >= SLOT_LIMIT`) answers from its dense
+/// row. A deep state probes `base(s) ^ c` and accepts when that slot is a child labelled `c`; otherwise it
+/// follows its failure link, which reaches a shallow state's row at the latest. Children of deep states are
+/// deep, so an accepted probe is always a slot address. Leaves have `base = 0`, and block 0 holds no
+/// children (the root's CHECK is non-zero), so their probe fails.
 #[inline(always)]
 pub(crate) fn step(a: &Automaton, mut s: u32, c: u8, fault: u8) -> u32 {
     // Verification builds bound the failure walk: a corrupted record can form a cycle, and the fault
@@ -18,25 +21,25 @@ pub(crate) fn step(a: &Automaton, mut s: u32, c: u8, fault: u8) -> u32 {
         #[cfg(feature = "fault-injection")]
         {
             hops += 1;
-            if hops > a.slots.len() + 2 {
+            if hops > a.hot.len() + 2 {
                 panic!("failure walk exceeded the slot count");
             }
         }
-        let rec = a.slots[s as usize];
-        let t = rec.base ^ u32::from(c);
-        let cand = a.slots[t as usize];
+        if s >= SLOT_LIMIT {
+            return a.rows[(((s - SLOT_LIMIT) as usize) << 8) | usize::from(c)];
+        }
+        let word = a.hot[s as usize];
+        let t = base_of(word) ^ u32::from(c);
+        let cand = a.hot[t as usize];
         let hit = if fault == 2 {
-            cand.flags == CHILD
+            fail_of(cand) != VACANT
         } else {
-            cand.flags == CHILD && cand.check == c
+            is_child(cand, c)
         };
         if hit {
             return t;
         }
-        if s == ROOT {
-            return ROOT;
-        }
-        s = rec.fail;
+        s = fail_of(word);
     }
 }
 
@@ -109,16 +112,15 @@ where
     let mut matches = 0u64;
     let mut restart = 0usize;
     while restart < n {
-        let mut state = ROOT;
+        let mut state = START;
         let mut best: Option<Cand> = None;
         let mut position = restart;
         let mut emitted = false;
         while position < n {
             state = step(a, state, haystack[position], fault);
             position += 1;
-            let rec = a.slots[state as usize];
-            if rec.head != NONE {
-                let p = rec.head;
+            let p = a.out_head(state);
+            if p != NONE {
                 let start = (position - usize::from(a.plen[p as usize])) as u32;
                 let candidate = Cand {
                     start,
@@ -137,7 +139,7 @@ where
                 }
             }
             if let Some(b) = best {
-                if position - usize::from(rec.depth) > b.start as usize {
+                if position - usize::from(a.depth_of(state)) > b.start as usize {
                     if matches >= budget.max_matches {
                         return Ok(ScanReport {
                             matches,
