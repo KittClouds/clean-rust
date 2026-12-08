@@ -1,0 +1,32 @@
+{
+  "schema": "grimoire.gr00.cleanroom.offline-author-inventory.v02",
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "phase": "H11",
+  "date": "2026-12-07",
+  "method": "Read-only inventory. No download, no install, no model load, no inference, no model-selection campaign. Paths are given relative to the user profile as placeholders.",
+  "local_inference_tools": {
+    "ollama": "not installed (no program on PATH, no profile data directory)",
+    "llama.cpp (llama-cli, llama-server)": "not installed",
+    "LM Studio": "not installed",
+    "vllm, koboldcpp": "not installed"
+  },
+  "python_packages": {
+    "torch": "2.11.0 with CUDA build; CUDA available on the GPU below",
+    "transformers": "5.17.0"
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3080 (driver reports a 32-bit VRAM field; the card is a 10 GB or 12 GB variant)",
+    "system_memory_bytes": 34239672320
+  },
+  "huggingface_cache": {
+    "location": "%USERPROFILE%\\.cache\\huggingface\\hub",
+    "repositories": [
+      {"name": "dmis-lab/UltraBERT-150M", "weights": "model.safetensors, 759,869,312 bytes", "kind": "encoder (BERT-family biomedical), not a generative model", "suitable_as_spec_author": false},
+      {"name": "LiquidAI/LFM3-1.7B-Base", "weights": "none (reference file only, 40 bytes)", "suitable_as_spec_author": false},
+      {"name": "Qwen/Qwen3.5-0.8B-Base", "weights": "none (reference file only, 40 bytes)", "suitable_as_spec_author": false},
+      {"name": "Supertone/supertonic-3", "weights": "none (reference file only, 40 bytes)", "kind": "speech model", "suitable_as_spec_author": false}
+    ],
+    "other": "two dataset repositories (not models)"
+  },
+  "result": "No locally present generative model with weights suitable for authoring an independent SISA-K0 evaluator. The only weight files are an encoder that cannot generate code, and the three generative entries have no weights. Any suitable model would require a download, which needs owner authorization."
+}
