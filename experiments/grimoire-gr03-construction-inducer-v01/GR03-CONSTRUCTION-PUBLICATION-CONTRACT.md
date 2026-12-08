@@ -11,6 +11,6 @@ If the fixed set cannot meet these, the result is `QUALIFICATION_INSUFFICIENT`. 
 
 ## Publication
 
-Needs a harness-issued authorization the learner cannot construct. The record holds the fields of directive 16.4. A new GR-01 construction generation is created; earlier ones are immutable. A failed publication changes nothing.
+Needs a harness-issued authorization the learner cannot construct. The record holds the fields of directive 16.4, and the acquisition receipt marks the condition (P0, P1, P2) and the result category as supplied. A new GR-01 construction generation is created; earlier ones are immutable. A failed publication changes nothing.
 
 **Id collision** with an existing construction is rejected. **Overlap** is not rejected: the new object is added with no priority. Before and after publication, the prior-expression regression bank is run and each changed outcome is classified as new ambiguity, unintended new interpretation, replaced interpretation or newly supported expression. Replacement should be impossible under GR-01's no-priority rule; any instance is a defect.

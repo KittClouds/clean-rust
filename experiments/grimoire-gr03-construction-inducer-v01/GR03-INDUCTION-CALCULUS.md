@@ -24,7 +24,7 @@ A participant that is identical in all demonstrations (same entity each time) st
 
 ## 3. Restriction
 
-`Compatible(C, o)` is `COMPATIBLE`, `INCOMPATIBLE` or `UNRESOLVED`, computed by registering `C` alone on top of the current generation in a scratch registry, transducing, and (in denotational supervision) evaluating in K0. Only `INCOMPATIBLE` eliminates. A transduction with several programs is `UNRESOLVED`, recorded as interference.
+`Compatible(C, o)` is `COMPATIBLE`, `INCOMPATIBLE` or `UNRESOLVED`, computed by registering `C` alone on top of the current generation in a scratch registry, transducing, and (in denotational supervision) evaluating in K0. Only `INCOMPATIBLE` eliminates. If an observation supplies a meaning and a **complete** transduction yields no program for the candidate, that is `INCOMPATIBLE`; an incomplete one is `UNRESOLVED`. A transduction with several programs is `UNRESOLVED`, recorded as interference.
 
 The survivors are the intersection of per-observation compatible sets, so observation order cannot change them.
 
@@ -38,7 +38,9 @@ One four-valued answer carries at most 2 bits. A procedure that must be able to 
 
 ## 5. Candidates that data cannot separate
 
-Some pairs emit identical programs for every direct instance: a closed clause against the verb-phrase form of the same words (they differ only in composition). If both are generated, no direct observation can leave one survivor, and the directive forbids publication with unresolved alternatives. Without a declared bias (architecture, section 4) the principal stratum would end `UNDERDETERMINED` throughout.
+Some pairs emit identical programs for every direct instance: a closed clause against the verb-phrase form of the same words (they differ only in composition). If both are generated, no direct observation can leave one survivor, and the directive forbids publication with unresolved alternatives. P0 and P1 avoid this by fixing the category (architecture, section 4). P2 keeps both and ends `UNDERDETERMINED` on direct observations.
+
+In P2 only, additional **composed acquisition observations** (for example a negated instance) may then separate them. They restrict candidates but take no part in anti-unification. An identification reached this way is recorded separately from one reached on direct observations. Qualification and transfer cases are never used for this, and a composed sentence used in acquisition is excluded from both.
 
 Any other such pair found during development is added to this section with its resolution before the freeze.
 

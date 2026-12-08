@@ -1,0 +1,49 @@
+diff --git b/experiments/grimoire-gr02-correspondence-learner-v01/GR02-ACQUISITION-CALCULUS.md a/experiments/grimoire-gr02-correspondence-learner-v01/GR02-ACQUISITION-CALCULUS.md
+index 53145c65..73914574 100644
+--- b/experiments/grimoire-gr02-correspondence-learner-v01/GR02-ACQUISITION-CALCULUS.md
++++ a/experiments/grimoire-gr02-correspondence-learner-v01/GR02-ACQUISITION-CALCULUS.md
+@@ -37,7 +37,7 @@ These are implementation obligations to test, not experimental discoveries.
+ 
+ ## 4. Information per observation
+ 
+-One observation has four possible answers, so it splits `H` into at most four classes and carries at most 2 bits. Isolating one of `n` candidates needs at least `ceil(log4 n)` observations: at least 2 for `n = 16`. With `U(H) = log2 |H|`, the realised reduction is `U(H(t)) - U(H(t+1))`; it is 0 for a redundant observation. Exhaustion is reported as such and `U` is not computed.
++One observation has four possible answers, so it splits `H` into at most four classes and carries at most 2 bits. A procedure that must be able to isolate **any** of `n` candidates needs at least `ceil(log4 n)` observations in the worst case: 2 for `n = 16`. A particular target can be isolated by one observation, if its answer is unique to it (for example partition sizes 1, 7, 5, 3). With `U(H) = log2 |H|`, the realised reduction is `U(H(t)) - U(H(t+1))`; it is 0 for a redundant observation. Exhaustion is reported as such and `U` is not computed.
+ 
+ ## 5. States and outcomes
+ 
+diff --git b/experiments/grimoire-gr02-correspondence-learner-v01/GR02-EXPERIMENTAL-CONTRACT.md a/experiments/grimoire-gr02-correspondence-learner-v01/GR02-EXPERIMENTAL-CONTRACT.md
+index 959ed7f4..7de4949f 100644
+--- b/experiments/grimoire-gr02-correspondence-learner-v01/GR02-EXPERIMENTAL-CONTRACT.md
++++ a/experiments/grimoire-gr02-correspondence-learner-v01/GR02-EXPERIMENTAL-CONTRACT.md
+@@ -31,7 +31,7 @@ Results will be reported in that order of interest.
+ | Inconsistent supervision | 24 | Same-key conflicting answers |
+ | Resource-limited | 24 | Prediction or total budget forced low |
+ 
+-The mimic half is split by qualification size (4, 8, 16 observations) and by how often the mimicked and true meanings differ in the world generator's distribution, which is declared. A false-publication rate is only meaningful relative to that distribution.
++The mimic half is split by qualification size (4, 8, 16 observations) and by how often the mimicked and true meanings differ in the world generator's distribution, which is declared. A false-publication rate is only meaningful relative to that distribution. There are only 16 mimic trials, split across three qualification sizes and the distribution conditions, so these results are **exploratory**: report raw counts with exact binomial intervals and draw no comparison the intervals do not support.
+ 
+ Strata are produced by the oracle and verified by an independent checker that does not call the learner. Development and terminal use different seeds, lemmas and worlds.
+ 
+diff --git b/experiments/grimoire-gr02-correspondence-learner-v01/manifests/library/LIBRARY-MANIFEST-A0-AMEND-01.json a/experiments/grimoire-gr02-correspondence-learner-v01/manifests/library/LIBRARY-MANIFEST-A0-AMEND-01.json
+new file mode 100644
+index 00000000..8a56a678
+--- /dev/null
++++ a/experiments/grimoire-gr02-correspondence-learner-v01/manifests/library/LIBRARY-MANIFEST-A0-AMEND-01.json
+@@ -0,0 +1,17 @@
++{
++  "campaign": "grimoire-gr02-correspondence-learner-v01",
++  "run_slug": "gr02-a0-amendment-bound-and-sample",
++  "title": "GR-02 A0 corrections: observation lower bound is worst-case; mimic results exploratory",
++  "summary": "Corrects the stated ceil(log4 n) bound to a worst-case bound and marks the 16 mimic trials as exploratory. Both raised in material the owner supplied. Design only. Review ai_only.",
++  "status": "succeeded",
++  "provenance": {
++    "produced_by": { "label": "claude_code", "basis": "manifest_declared" },
++    "retention": "metadata_only"
++  },
++  "review": { "kind": "ai_only", "reviewers": [] },
++  "tags": ["grimoire", "gr-02", "a0", "amendment", "exploratory"],
++  "artifacts": [
++    { "path": "C:\\code land\\clean-rust\\experiments\\grimoire-gr02-correspondence-learner-v01\\GR02-ACQUISITION-CALCULUS.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "Corrected acquisition calculus" },
++    { "path": "C:\\code land\\clean-rust\\experiments\\grimoire-gr02-correspondence-learner-v01\\GR02-EXPERIMENTAL-CONTRACT.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "Corrected experimental contract" }
++  ]
++}

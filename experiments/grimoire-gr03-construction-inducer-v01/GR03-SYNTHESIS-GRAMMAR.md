@@ -2,9 +2,11 @@
 
 ```text
 pattern  ::= item{2..7}                    contiguous; at least one lex
+                                           (P0: after the subject participant, which the
+                                            Property interface takes; it is still capture 1)
 item     ::= lex(lemma, form) | slot(entity) | sub(Subject)
 captures ::= 2 (initial) or 3 (only if a qualified ternary signature exists)
-result   ::= Proposition | Property        (Property per the declared bias)
+result   ::= Property (P0) | Proposition (P1) | either (P2)    supplied, not induced
 template ::= Rel(p@v, {role: capture})
            | Not(Rel) | And(Rel, Rel) | Or(Rel, Rel)      shallow, at most 2 atoms
 binding  ::= every type-compatible bijection of captures onto roles

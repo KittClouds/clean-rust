@@ -4,13 +4,16 @@ Prospective. Fixed at the terminal freeze.
 
 ## 1. What can and cannot be discovered
 
-With exhaustive enumeration, an expressible target is generated and, if the observations isolate it, survives. So on trials the oracle certifies as **expressible and identifiable**, anything below 100% is a defect, and the 90% and 95% targets cannot distinguish a good idea from a bad one. The open quantities are:
+With exhaustive enumeration, an expressible target is generated and, if the observations isolate it, survives. So on trials the oracle certifies as **expressible and identifiable**, anything below 100% is a defect, and the 90% and 95% targets cannot distinguish a good idea from a bad one. The principal empirical findings (owner decision, 2026-12-08) are:
 
-1. which of the designed construction families are expressible at all;
-2. how the candidate space and cost grow with predicates, anchors and template shapes;
-3. how often passive observation sequences identify the target, and how many observations that takes;
-4. spurious survivors and false publication, especially in GR03-D;
-5. whether published objects compose and what they disturb in the registry.
+1. expressible construction-family coverage;
+2. observation efficiency;
+3. structural underdetermination;
+4. out-of-space false identification and publication;
+5. applicability generalization;
+6. compositional transfer;
+7. registry interference;
+8. acquisition and application cost.
 
 Twelve families written by the same author as the grammar test the mechanism, not natural grammar.
 
@@ -30,6 +33,10 @@ Twelve families written by the same author as the grammar test the mechanism, no
 About twelve hidden families, of which at least four are **absent from development** and are the only support for an unseen-family claim. Claims are reported separately for unseen expression, lexical manifestation, binding, construction instance and family. Out-of-space and per-family cells are small; report counts with exact binomial intervals as exploratory.
 
 The oracle decides eligibility (expressible, identifiable) **before** the learner runs, with a checker that does not call the learner. Joint accuracy is also reported over all joint trials, including inexpressible ones.
+
+### Conditions
+
+The 256 trials run under **P0**. **P1** replays the 64 joint trials. **P2** replays a 16-trial subset of them, chosen by seed before execution; it adds no population. Direct-observation and composed-observation identifications are reported apart. Applicability observations are counted in their own column everywhere.
 
 ## 3. Baselines
 
@@ -69,7 +76,7 @@ Transfer is only required where the induced result category permits the composit
 | D14 | Near-miss accepted silently | applicability cases |
 | D15 | Provenance misassigned | two demonstrations sharing an entity |
 
-Ablations: no anti-unification (fixed bank), no binding search, no restriction, single survivor, no qualification, memorisation instead of publication, closed-clause instead of `Property` bias.
+Ablations: no anti-unification (fixed bank), no binding search, no restriction, single survivor, no qualification, memorisation instead of publication. The interface comparison is the P1 and P2 conditions.
 
 ## 6. Measurements and custody
 

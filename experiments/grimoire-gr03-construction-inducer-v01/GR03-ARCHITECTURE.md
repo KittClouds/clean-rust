@@ -38,13 +38,17 @@ The initial schema can hold an induced construction: `lex` and `slot`/`sub` item
 
 Demonstrations of simple assertions cannot tell the two forms apart: they yield the same program on every one. See the calculus, section 5, and the open decision in section 4 below.
 
-## 4. Open decision for the owner
+## 4. Open-property compositional bias (owner decision, 2026-12-08)
 
-**Which result category should be induced when a demonstrated pattern begins with the subject participant?**
+The hypothesis grammar supplies the result category. It is a design bias of this experiment, not a rule of English or of language, and is reported as supplied knowledge. Pattern, typed captures, role assignment and emission template are induced.
 
-Recommended: a declared bias, *generalise as a `Property`* (verb phrase) whenever one participant stands first and the rest of the pattern follows it. It is recorded as supplied knowledge, not as something learned, and the closed-clause form is run as an ablation. Patterns that do not fit this shape stay closed clauses and are reported as not eligible for those transfer strata.
+| Condition | Result categories | Role |
+|---|---|---|
+| P0 | `Property` only | primary mechanism |
+| P1 | `Proposition` only | compositional-transfer ablation |
+| P2 | both | diagnostic of structural underdetermination |
 
-The alternative, showing composed demonstrations so the data decides, spends the compositions that transfer is supposed to test.
+In P0 the induced pattern is what follows the subject participant. A family whose demonstrations do not put one participant first with the rest after it is **not expressible in P0** and is counted so.
 
 ## 5. Consequences for GR-02 and GR-03 boundaries
 
