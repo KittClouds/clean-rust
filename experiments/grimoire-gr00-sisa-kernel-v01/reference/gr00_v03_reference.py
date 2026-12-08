@@ -1020,19 +1020,14 @@ def optional_budget(rest):
 
 
 def member_of(kind, token):
+    # Packet sections 1.2, 2.1 and 6.3: a bad member is an operation error, never a format error.
     if kind == "entity":
+        check_ident_expr(token)
         return ("entity", token)
-    if ":" not in token:
-        raise FormatErr("member must be <type>:<value>")
-    name, value = token.split(":", 1)
-    if name != kind:
-        raise FormatErr("member type does not match domain")
-    try:
-        return ("lit", lit_parse(name, value))
-    except Err as e:
-        if e.cls == "ResourceLimit":
-            raise OpFail("line", e)
-        raise OpFail("line", Err("RegistryRejected", "BAD_MEMBER"))
+    name, sep, value = token.partition(":")
+    if not sep or name != kind:
+        raise Err("RegistryRejected", "MEMBER_TYPE")
+    return ("lit", lit_parse(name, value))
 
 
 class OpFail(Exception):
@@ -1112,7 +1107,10 @@ def statement(sess, kw, rest, line, prov):
                 tok, after = next_token(cursor)
                 if tok == "":
                     break
-                members.append(member_of(ty, tok))
+                try:
+                    members.append(member_of(ty, tok))
+                except Err as e:
+                    raise OpFail(lineop, e)
                 cursor = after
             try:
                 reg.declare_domain(ctx, dom_id, ty, comp == "complete", members)
@@ -1218,6 +1216,10 @@ def statement(sess, kw, rest, line, prov):
             # Harness inspection statement (amendment 02, section 7); not one of the sixteen instructions.
             ctx, r1 = need(rest, "context")
             expect_end(r1)
+            try:
+                check_ident_expr(ctx)
+            except Err as e:
+                raise OpFail("line:%d" % line, e)
             return state_line(ctx, reg, store)
         raise FormatErr("unknown statement " + kw)
     except OpFail:
@@ -1236,6 +1238,7 @@ def op_of(kw, rest, line):
 def run_text(text):
     out = []
     sess = None
+    fixtures = set()
     for idx, raw in enumerate(text.split("\n")):
         line_no = idx + 1
         line = raw.strip(" \t\r\n\f\v")
@@ -1245,6 +1248,9 @@ def run_text(text):
         if kw == "FIXTURE":
             fid, r2 = need(rest, "fixture identifier")
             expect_end(r2)
+            if fid in fixtures:  # amendment 04: unique within one file
+                raise FormatErr("duplicate fixture identifier")
+            fixtures.add(fid)
             sess = {"id": fid, "reg": Registry(), "store": Store()}
             continue
         if sess is None:

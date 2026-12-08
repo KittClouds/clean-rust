@@ -106,31 +106,20 @@ fn op_err(op: &str, error: Error) -> Failure {
     }
 }
 
-fn parse_member(kind: Type, token: &str) -> Result<Member, Failure> {
+/// Domain member token (packet sections 1.2, 2.1 and 6.3). A bad member is an operation
+/// error on the statement, never a format error.
+fn parse_member(kind: Type, token: &str) -> Result<Member, Error> {
     if kind == Type::Entity {
+        crate::ident::check_identifier(token)?;
         return Ok(Member::Entity(token.to_string()));
     }
-    let (name, value) = token
-        .split_once(':')
-        .ok_or_else(|| Failure::Format("member must be <type>:<value>".to_string()))?;
-    if name != kind.name() {
-        return Err(Failure::Format(
-            "member type does not match domain".to_string(),
-        ));
+    match token.split_once(':') {
+        Some((name, value)) if name == kind.name() => Literal::parse(name, value).map(Member::Lit),
+        _ => Err(Error::new(
+            crate::error::Class::RegistryRejected,
+            "MEMBER_TYPE",
+        )),
     }
-    Literal::parse(name, value).map(Member::Lit).map_err(|e| {
-        if e.class() == crate::error::Class::ResourceLimit {
-            Failure::Op {
-                op: "domain".to_string(),
-                error: e,
-            }
-        } else {
-            Failure::Op {
-                op: "domain".to_string(),
-                error: Error::new(crate::error::Class::RegistryRejected, "BAD_MEMBER"),
-            }
-        }
-    })
 }
 
 fn statement(
@@ -212,7 +201,7 @@ fn statement(
                 if tok.is_empty() {
                     break;
                 }
-                members.push(parse_member(member_type, tok)?);
+                members.push(parse_member(member_type, tok).map_err(|e| op_err(&lineop, e))?);
                 cursor = after;
             }
             session
@@ -360,6 +349,7 @@ fn statement(
             // Harness inspection statement, not one of the sixteen instructions (amendment 02, section 7).
             let (ctx, rest) = need(rest, "context")?;
             expect_end(rest)?;
+            crate::ident::check_identifier(ctx).map_err(|e| op_err(&lineop, e))?;
             Ok(Some(state_line(ctx, &session.registry, &session.store)))
         }
         _ => Err(Failure::Format(format!("unknown statement {kw}"))),
@@ -406,6 +396,7 @@ fn identity_fields(ids: &Identities) -> String {
 pub fn run_text(text: &str) -> Result<Vec<String>, FormatError> {
     let mut out = Vec::new();
     let mut session: Option<Session> = None;
+    let mut fixtures = std::collections::BTreeSet::new();
     for (idx, raw) in text.lines().enumerate() {
         let line_no = idx + 1;
         let line = raw.trim();
@@ -421,6 +412,10 @@ pub fn run_text(text: &str) -> Result<Vec<String>, FormatError> {
             };
             if let Err(Failure::Format(r)) = expect_end(rest) {
                 return Err(fmt_err(line_no, &r));
+            }
+            // Amendment 04: identifiers are unique within one file.
+            if !fixtures.insert(id.to_string()) {
+                return Err(fmt_err(line_no, "duplicate fixture identifier"));
             }
             session = Some(Session {
                 id: id.to_string(),
