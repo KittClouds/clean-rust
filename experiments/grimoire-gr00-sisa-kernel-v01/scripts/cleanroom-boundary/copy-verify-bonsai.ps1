@@ -15,8 +15,9 @@ $ErrorActionPreference = 'Stop'
 
 $rtSrc = 'D:\phoenix-runtimes\prism-llama.cpp\prism-b10685-7dffb15\win-cuda-12.4\runtime'
 $packSrc = 'D:\phoenix-models\candidates\ternary-bonsai-2-27b\6ed5e12bf84b7a63069882c91dd9e9218647d17b\Ternary-Bonsai-2-27B-PTQ1_0.gguf'
-# Documented in the qualification as 63 hex characters (malformed). Compared by prefix; see receipt.
-$expectPackPrefix = '53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee'
+# Publisher LFS hash for revision 6ed5e12bf84b7a63069882c91dd9e9218647d17b (Hugging Face X-Linked-ETag).
+# The qualification record drops the last character (63 hex characters); see receipt.
+$expectPackSha = '53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3'
 $expectPackBytes = 5946648928
 $expectExe = 'e0ea4fd53e6f0c741cbd28093b427f333ada0eb03b83073e1f99c483793ea976'
 
@@ -48,7 +49,7 @@ $packRow = $rows | Where-Object { $_.file -like 'model/*' }
 $exeRow = $rows | Where-Object { $_.file -eq 'llama-server.exe' }
 $checks = [ordered]@{
   all_files_equal = (@($rows | Where-Object { -not $_.equal }).Count -eq 0)
-  pack_hash_prefix_matches_documented = ($packRow.sha256_copy.StartsWith($expectPackPrefix))
+  pack_sha256_matches_publisher_lfs_hash = ($packRow.sha256_copy -eq $expectPackSha)
   pack_size_matches_documented = ($packRow.bytes -eq $expectPackBytes)
   server_matches_recorded_hash = ($exeRow.sha256_copy -eq $expectExe)
   file_count = $rows.Count
@@ -66,7 +67,7 @@ $receiptObj = [ordered]@{
   source_locations_are_not_copied_into_repo = $true
   checks = $checks
   files = $rows
-  status = $(if ($checks.all_files_equal -and $checks.pack_hash_prefix_matches_documented -and $checks.pack_size_matches_documented -and $checks.server_matches_recorded_hash) { 'COPY VERIFIED; PACK IDENTITY NOT CONFIRMED (documented hash malformed)' } else { 'VERIFICATION FAILED' })
+  status = $(if ($checks.all_files_equal -and $checks.pack_sha256_matches_publisher_lfs_hash -and $checks.pack_size_matches_documented -and $checks.server_matches_recorded_hash) { 'COPY VERIFIED; PACK IDENTITY CONFIRMED against publisher LFS hash' } else { 'VERIFICATION FAILED' })
 }
 $receiptObj | ConvertTo-Json -Depth 6 | Set-Content -Path $Receipt -Encoding utf8
 "receipt=$Receipt"

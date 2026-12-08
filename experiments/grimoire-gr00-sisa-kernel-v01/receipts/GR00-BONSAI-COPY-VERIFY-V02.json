@@ -13,10 +13,8 @@
   "checks": {
     "all_files_equal_source_to_copy": true,
     "server_executable_matches_documented_sha256": true,
-    "pack_size_matches_documented_bytes_5946648928": true,
-    "pack_hash_prefix_matches_documented_63_chars": true,
-    "pack_hash_full_match_to_documented_value": false,
-    "documented_pack_hash_length_in_qualification_doc": 63,
+    "pack_size_matches_publisher_bytes_5946648928": true,
+    "pack_sha256_matches_publisher_lfs_hash_for_revision": true,
     "file_count": 72
   },
   "files": [
@@ -525,11 +523,12 @@
       "equal": true
     }
   ],
-  "status": "COPY VERIFIED; PACK IDENTITY NOT CONFIRMED (documented hash malformed)",
+  "status": "COPY VERIFIED; PACK IDENTITY CONFIRMED against publisher LFS hash for revision 6ed5e12bf84b7a63069882c91dd9e9218647d17b",
   "pack_identity": {
-    "status": "NOT CONFIRMED",
-    "reason": "The qualification document records the pack SHA-256 as 63 hex characters (a SHA-256 has 64). The file on D: matches that value on all 63 characters and matches its documented size exactly. The missing character cannot be recovered from the document. The authoritative value must come from the publisher revision or from the qualification record.",
-    "documented_as_written": "53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee",
-    "computed_sha256": "53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3"
+    "status": "CONFIRMED against publisher LFS hash (weaker than a signed attestation; see note)",
+    "publisher_source": "Hugging Face hub HEAD for prism-ml/Ternary-Bonsai-2-27B-gguf at revision 6ed5e12bf84b7a63069882c91dd9e9218647d17b, file Ternary-Bonsai-2-27B-PTQ1_0.gguf: X-Repo-Commit 6ed5e12bf84b7a63069882c91dd9e9218647d17b, X-Linked-Size 5946648928, X-Linked-ETag 53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3",
+    "computed_sha256_local_copy": "53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3",
+    "qualification_record_as_written": "53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee (63 hex characters; the last character was dropped). The publisher hash confirms the missing character is 3.",
+    "note": "The hub returns this hash in a header; it is not a signature. The owner may still want the qualification record corrected in phoenix-native docs (not edited here, different project)."
   }
 }

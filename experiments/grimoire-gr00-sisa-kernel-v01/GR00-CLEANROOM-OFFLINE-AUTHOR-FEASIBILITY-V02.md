@@ -15,7 +15,7 @@ Recorded in `receipts/GR00-OFFLINE-AUTHOR-INVENTORY-V02.json`.
 
 - A local generative candidate: Ternary-Bonsai-2-27B, PTQ1_0 GGUF, 5,946,648,928 bytes, at `D:\phoenix-models\candidates\ternary-bonsai-2-27b\6ed5e12bf84b7a63069882c91dd9e9218647d17b\`. It needs the Prism llama.cpp runtime (`prism-b10685-7dffb15`, win-cuda-12.4). Stock llama.cpp is not assumed to work.
 - A second candidate, Swift-Bonsai-2-27B PQ2_0 (7.2 GB, `C:\phoenix-models\...`). It is recorded as frozen and unprobed, and it is not to be used.
-- The Ternary pack's identity is **not confirmed**. The qualification record gives its SHA-256 as 63 hex characters, which is not a valid SHA-256. The local file matches that value on all 63 characters and matches the documented size, but the full value is unknown. The owner or the publisher's revision must supply the full hash before the pack's identity can be called confirmed.
+- The Ternary pack's identity is **confirmed** against the publisher's LFS hash for revision `6ed5e12bf84b7a63069882c91dd9e9218647d17b`: `53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3`. The qualification record drops the last character (63 hex characters). The hub value is an HTTP header, not a signed attestation.
 - The runtime executable matches its documented hash (`e0ea4fd5…`).
 - A sandbox copy exists at `%USERPROFILE%\cleanroom-gr00\model-runtime\`. All 72 copied files equal their sources. Its verification receipt is `receipts/GR00-BONSAI-COPY-VERIFY-V02.json`.
 - The search for other Bonsai sizes is incomplete. Only the Ternary and Swift packs have been found.
@@ -32,7 +32,7 @@ Even with a working model, a 27B model is not guaranteed to produce a correct ev
 
 | Option | What it needs | Information boundary | Status |
 |---|---|---|---|
-| A. Local Ternary Bonsai 2 27B via the Prism runtime (copied into the sandbox) | Owner approval of the cross-project copy (given: "Yes, copy and verify"), owner approval of an author run, and a context-fit measurement. The pack identity must be confirmed. | Fully local. The copy removes the runtime dependency on other folders. Model inputs are limited to the packet. | Copy verified. Pack identity NOT CONFIRMED. Author run not authorized. |
+| A. Local Ternary Bonsai 2 27B via the Prism runtime (copied into the sandbox) | Owner approval of the cross-project copy (given: "Yes, copy and verify"), owner approval of an author run, and a context-fit measurement. | Fully local. The copy removes the runtime dependency on other folders. Model inputs are limited to the packet. | Copy verified. Pack identity confirmed against the publisher hash. Author run not authorized. |
 | B. Other local model, downloaded | Owner authorization for the download and a model-selection step | Fully local | Blocked on authorization |
 | C. Human independent implementer | Owner assignment | Human, with its own isolated workspace | Acceptable per owner directive section 3. Not yet assigned. |
 | D. Contingent host-side inference broker (section 5) | Owner approval for the broker design. Owner approval for any external model. | Credentials stay outside the AppContainer. Model inputs are limited to the packet and the broker's own work. | Proposal only. Not implemented. |
@@ -68,7 +68,7 @@ No general-purpose sandbox, agent framework or inference platform is built. The 
 ## 6. Recommendation
 
 1. Freeze the packet (done, see custody receipt). Owner confirms the ten drafter decisions in packet section 14 before any author starts.
-2. Owner supplies the full SHA-256 of the Ternary Bonsai 2 27B pack, from the publisher revision or the qualification record. Until then the pack's identity is unconfirmed, and any run must say so.
+2. (Done) Pack identity confirmed against the publisher hash for the pinned revision. The qualification record should be corrected to the full value in the phoenix-native docs (another project; not edited here).
 3. Measure the packet plus expected output against the 8k context with the server's tokenizer, once the owner approves starting the copied server. Do not start it before approval.
 4. Choose between option A (the local Ternary pack, the recommended route, since it needs no download) and option C (a human independent implementer). Option A needs a bounded test that the model can pass the author's own tests before its output is trusted.
 5. Keep option D as the fallback if the owner wants a model that is not local to this machine.
