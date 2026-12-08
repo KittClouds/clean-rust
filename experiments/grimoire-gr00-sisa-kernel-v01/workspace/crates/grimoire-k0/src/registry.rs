@@ -223,6 +223,23 @@ impl Registry {
         Ok(())
     }
 
+    /// True while the pending builder holds declarations that have not been published.
+    pub fn has_pending(&self) -> bool {
+        !(self.pending.entities.is_empty()
+            && self.pending.concepts.is_empty()
+            && self.pending.predicates.is_empty()
+            && self.pending.domains.is_empty())
+    }
+
+    /// Discards the entire unpublished declaration batch (amendment 03, A03-C3).
+    ///
+    /// Administrative recovery only. Published generations, the generation counter, assertions,
+    /// admitted evidence and historical snapshots are not touched. Idempotent on an empty builder.
+    /// Not a SISA instruction.
+    pub fn discard_pending(&mut self) {
+        self.pending = Pending::default();
+    }
+
     /// Atomically publishes the pending declarations as the next generation.
     pub fn publish(&mut self) -> Result<u64, Error> {
         let base = self.published();

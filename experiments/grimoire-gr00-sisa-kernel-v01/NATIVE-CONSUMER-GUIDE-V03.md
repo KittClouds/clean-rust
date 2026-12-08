@@ -12,6 +12,7 @@ Runnable example: `workspace/crates/grimoire-k0/examples/native_consumer.rs`
 |---|---|---|
 | Declare | `Registry::declare_entity`, `declare_concept`, `declare_predicate`, `declare_domain` | Pending until published. Identical redeclaration is a no-op; a different definition is `CONFLICTING_DEFINITION`. |
 | Publish | `Registry::publish` | Creates generation `G+1` atomically. On failure nothing is installed and the pending builder is unchanged (contract section 9). |
+| Discard | `Registry::discard_pending`, `Registry::has_pending` | Administrative recovery (amendment 03, A03-C3). Discards the entire unpublished batch. Never changes a published generation, the generation counter, assertions, admitted evidence or historical snapshots. Idempotent on an empty builder. Not a SISA instruction. |
 | Assert | `Store::prepare_assertion`, then `Store::record_assertion` | Records an assertion. Admits no evidence. |
 | Admit | `Store::admit(&TrustedHarness, &Registry, &AdmitRequest)` | Guarded evidence. Requires a `TrustedHarness`, obtained only through `TrustedHarness::acquire(label)`. See section 3. |
 | Ask | `eval::ask(&Registry, &Store, ctx, generation, budget, src, provenance)` | One closed proposition. Returns `AskReport { completion, steps, snapshot, identities }`. |
@@ -82,5 +83,21 @@ Boundary tests for each limit are in `workspace/crates/grimoire-k0/tests/limits_
 
 - No natural-language transduction, learning, production integration or cross-project runtime dependency.
 - No predicate result types other than four-valued propositions. Reserved extension types are rejected as unsupported.
-- No discard operation for pending declarations after a failed publish (amendment 02, A02-C2).
+- Discard of a pending batch is administrative only. It is not a sixteenth instruction and it has no fixture statement; it is verified directly by `tests/hardening_a03.rs` (amendment 03, A03-C3).
 - No benchmark results. Benchmarks follow correctness qualification.
+
+## 9. Recovery sequence after a failed publish (amendment 03)
+
+```rust
+// Publication fails atomically: generation and pending batch are unchanged.
+assert!(reg.publish().is_err());
+assert!(reg.has_pending());
+// Administrative recovery: discard the whole unpublished batch. Published state is untouched.
+reg.discard_pending();
+reg.discard_pending(); // idempotent
+// A new valid batch publishes as the next generation.
+reg.declare_entity("carol").unwrap();
+let generation = reg.publish().unwrap();
+```
+
+Verified by `tests/hardening_a03.rs::pending_discard_conformance_sequence` (ten steps, amendment 03 section 3).
