@@ -384,3 +384,60 @@ fn transducer_source_cannot_admit_evidence() {
         }
     }
 }
+
+#[test]
+fn every_search_limit_reports_incomplete() {
+    let set = ConstructionSet::from_json(BANK).unwrap();
+    let e = envelope("A Key is owned by every Courier .");
+    let d = Limits::default();
+    for (limits, name) in [
+        (Limits { depth: 1, ..d }, "depth"),
+        (Limits { chart: 2, ..d }, "chart"),
+        (Limits { finals: 1, ..d }, "finals"),
+        (
+            Limits {
+                program_nodes: 2,
+                ..d
+            },
+            "program_nodes",
+        ),
+    ] {
+        let r = run_with(&e, &set, limits);
+        assert_eq!((r.outcome, r.limit), (Outcome::Incomplete, Some(name)));
+    }
+}
+
+#[test]
+fn evidence_world_separates_the_two_scopes() {
+    use grimoire_k0::store::{AdmitRequest, Store, TrustedHarness};
+    let reg = world();
+    let mut store = Store::default();
+    let harness = TrustedHarness::acquire("gr01-conformance");
+    // Each courier owns a different key, and no key is owned by both.
+    for (i, (who, what)) in [("alice", "key1"), ("bob", "box1")].iter().enumerate() {
+        let atom = format!("(rel OWNS@1 (owner (ref {who})) (property (ref {what})))");
+        let receipt = format!("r{i}");
+        let request = AdmitRequest {
+            context: "w",
+            receipt: &receipt,
+            positive: true,
+            atom: &atom,
+            generation: 1,
+            source: "owner:fixture",
+        };
+        store.admit(&harness, &reg, &request).unwrap();
+    }
+    let before = store.context("w").unwrap().evidence_generation();
+    let ask = |text: &str| {
+        let r = run(text);
+        let program = r.candidates[0].program.clone().unwrap();
+        let report =
+            grimoire_k0::eval::ask(&reg, &store, "w", 1, 1_000_000, &program, "gr01").unwrap();
+        format!("{:?}", report.completion)
+    };
+    let narrow = ask("Every Courier owns a Key .");
+    let wide = ask("There is a Key that every Courier owns .");
+    assert_eq!(narrow, "Complete(Status { pos: true, neg: false })");
+    assert_ne!(wide, narrow);
+    assert_eq!(store.context("w").unwrap().evidence_generation(), before);
+}
