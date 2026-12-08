@@ -288,3 +288,23 @@ fn nested_binder_fixture_matches_hand_derived_expectations() {
     assert_eq!(field(&f1, "semantic="), field(&f7, "semantic="));
     assert_ne!(field(&f1, "source="), field(&f7, "source="));
 }
+
+/// A04-C1 case R4 in term position: a reserved head is unsupported wherever a term is expected.
+#[test]
+fn reserved_head_in_term_position_is_unsupported() {
+    use grimoire_k0::validate::validate_closed;
+    let r = published_base();
+    let snap = r.snapshot(1).unwrap();
+    for (src, head) in [
+        (
+            "(rel OWNS@1 (owner (property (ref key))) (property (ref key)))",
+            "property",
+        ),
+        ("(equal (event e) (ref key))", "event"),
+        ("(type (believes alice) Owner)", "believes"),
+    ] {
+        let err = validate_closed(src, snap, CTX).unwrap_err();
+        assert_eq!(err.class().name(), "UnsupportedInstruction", "{src}");
+        assert_eq!(err.code(), head, "{src}");
+    }
+}

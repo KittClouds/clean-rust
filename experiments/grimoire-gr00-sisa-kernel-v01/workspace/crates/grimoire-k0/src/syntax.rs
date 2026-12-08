@@ -189,6 +189,14 @@ fn pred_ref(s: &Sexp) -> Result<(String, u32), Error> {
 }
 
 fn term(s: &Sexp) -> Result<RawTerm, Error> {
+    // A04-C1: a parenthesized form in term position is an instruction head candidate.
+    if let Sexp::List(items) = s {
+        if let Some(Sexp::Atom(h)) = items.first() {
+            if reserved(h) {
+                return Err(unsupported(h));
+            }
+        }
+    }
     match s {
         Sexp::Atom(a) if a.starts_with('$') => Ok(RawTerm::Var(ident(&a[1..])?)),
         Sexp::List(items) => match items.as_slice() {

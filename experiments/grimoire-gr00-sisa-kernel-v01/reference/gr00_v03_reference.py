@@ -278,6 +278,9 @@ def t_term(node):
         return ("var", t_var(node))
     if node[0] == "list":
         items = node[1]
+        # A04-C1: a parenthesized form in term position is an instruction head candidate.
+        if items and items[0][0] == "atom" and items[0][1] in RESERVED:
+            raise Err("UnsupportedInstruction", items[0][1])
         if len(items) == 2 and items[0] == ("atom", "ref") and items[1][0] == "atom":
             return ("ref", t_ident(items[1]))
         if (
