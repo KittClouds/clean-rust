@@ -45,6 +45,9 @@ pub enum Item {
     Sub {
         name: String,
         category: Category,
+        /// Required verb form of a property.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        form: Option<String>,
     },
     Alt(Vec<Vec<Item>>),
     /// An optional sequence with no semantic effect. It may not capture.
@@ -131,6 +134,15 @@ impl Template {
     }
 }
 
+/// The verb form of the property a construction builds. An unknown form fits any requirement.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+pub enum FormRule {
+    Fixed(String),
+    /// The common form of these captures. Captures with different forms do not match.
+    Of(Vec<String>),
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Construction {
@@ -139,6 +151,8 @@ pub struct Construction {
     pub family: String,
     pub pattern: Vec<Item>,
     pub template: Template,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub form: Option<FormRule>,
     /// Applicability guards: `role_type`, `concept_exists`.
     #[serde(default)]
     pub guards: Vec<String>,
@@ -279,7 +293,7 @@ fn check(c: &Construction) -> Result<(), String> {
                     slots += 1;
                     (name, *category)
                 }
-                Item::Sub { name, category } => {
+                Item::Sub { name, category, .. } => {
                     if category.is_lexical() || *category == Category::Act {
                         return Err(format!("sub {name} needs a composable category"));
                     }
@@ -298,6 +312,11 @@ fn check(c: &Construction) -> Result<(), String> {
             return Err("pattern could recurse without consuming input".into());
         }
         check_template(&c.template, &captures)?;
+        if let Some(FormRule::Of(names)) = &c.form {
+            if let Some(n) = names.iter().find(|n| !captures.contains_key(n.as_str())) {
+                return Err(format!("form rule names unknown capture {n}"));
+            }
+        }
     }
     Ok(())
 }

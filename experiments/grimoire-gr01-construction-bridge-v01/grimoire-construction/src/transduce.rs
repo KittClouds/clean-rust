@@ -4,7 +4,7 @@
 //! reference candidates in id and list order.
 
 use crate::envelope::{Envelope, Occurrence};
-use crate::registry::{Category, ConstructionSet, Item, Template};
+use crate::registry::{Category, ConstructionSet, FormRule, Item, Template};
 use crate::semantic::{size, Builder, Prop, Renderer, RoleMap, Term, Value};
 use grimoire_k0::registry::Snapshot;
 use grimoire_k0::types::Type;
@@ -132,6 +132,7 @@ struct Entry {
     from: usize,
     to: usize,
     sem: Sem,
+    form: Option<String>,
     unresolved: Vec<String>,
     rejections: Vec<String>,
     depth: usize,
@@ -141,6 +142,8 @@ struct Entry {
 #[derive(Clone, Default)]
 struct Partial {
     captures: BTreeMap<String, Value>,
+    /// Verb form of each capture that has one.
+    forms: BTreeMap<String, String>,
     spans: Vec<Capture>,
     children: Vec<Rc<Derivation>>,
     unresolved: Vec<String>,
@@ -270,6 +273,9 @@ impl<'a> Search<'a> {
                         }
                         let mut next = p.clone();
                         next.captures.insert(name.clone(), v);
+                        if let Some(f) = o.anchor.as_ref().and_then(|a| a.form.clone()) {
+                            next.forms.insert(name.clone(), f);
+                        }
                         next.spans.push(span.clone());
                         if missing {
                             next.unresolved.push(format!("{wanted} at {}", o.id));
@@ -278,7 +284,11 @@ impl<'a> Search<'a> {
                     }
                 }
             }
-            Item::Sub { name, category } => {
+            Item::Sub {
+                name,
+                category,
+                form,
+            } => {
                 let found: Vec<usize> = self.starts[at]
                     .iter()
                     .copied()
@@ -290,8 +300,14 @@ impl<'a> Search<'a> {
                     }
                     let e = &self.chart[i];
                     let Sem::Value(v) = &e.sem else { continue };
+                    if form.is_some() && e.form.is_some() && &e.form != form {
+                        continue;
+                    }
                     let mut next = p.clone();
                     next.captures.insert(name.clone(), v.clone());
+                    if let Some(f) = &e.form {
+                        next.forms.insert(name.clone(), f.clone());
+                    }
                     next.children.push(e.derivation.clone());
                     next.unresolved.extend(e.unresolved.iter().cloned());
                     next.rejections.extend(e.rejections.iter().cloned());
@@ -368,6 +384,18 @@ impl<'a> Search<'a> {
                         self.sequence(pattern, from, end, Partial::default(), &mut matches);
                         let c = set.get(key).expect("flat patterns come from the set");
                         for p in matches {
+                            let form = match &c.form {
+                                Some(FormRule::Fixed(f)) => Some(f.clone()),
+                                Some(FormRule::Of(names)) => {
+                                    let mut found = names.iter().filter_map(|n| p.forms.get(n));
+                                    let first = found.next();
+                                    if found.any(|f| Some(f) != first) {
+                                        continue;
+                                    }
+                                    first.cloned()
+                                }
+                                None => None,
+                            };
                             if p.depth + 1 > self.limits.depth {
                                 self.limit.get_or_insert("depth");
                                 return;
@@ -408,6 +436,7 @@ impl<'a> Search<'a> {
                                 from,
                                 to: end,
                                 sem,
+                                form,
                                 unresolved,
                                 rejections,
                                 depth: p.depth + 1,

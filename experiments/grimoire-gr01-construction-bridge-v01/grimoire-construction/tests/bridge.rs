@@ -97,10 +97,10 @@ fn envelope(text: &str) -> Envelope {
             "owns" | "own" | "owned" => {
                 content("predicate");
                 o.predicates = vec!["OWNS@1".into()];
-                let form = if lower == "owned" {
-                    "participle"
-                } else {
-                    "finite"
+                let form = match lower.as_str() {
+                    "owned" => "participle",
+                    "own" => "base",
+                    _ => "finite",
                 };
                 o.anchor = Some(anchor("own", Some(form), None));
             }
@@ -351,6 +351,7 @@ fn registration_is_data_only_and_versions_are_immutable() {
     possesses.pattern = vec![Item::Sub {
         name: "S".into(),
         category: grimoire_construction::registry::Category::Proposition,
+        form: None,
     }];
     assert!(
         more.publish(vec![possesses]).is_err(),
@@ -440,4 +441,22 @@ fn evidence_world_separates_the_two_scopes() {
     assert_eq!(narrow, "Complete(Status { pos: true, neg: false })");
     assert_ne!(wide, narrow);
     assert_eq!(store.context("w").unwrap().evidence_generation(), before);
+}
+
+#[test]
+fn verb_form_decides_what_negation_covers() {
+    let not_ak = format!("(not {AK})");
+    assert_eq!(
+        one("Alice does not own Key and owns Box .").1,
+        gold(&format!("(and {not_ak} {AB})"))
+    );
+    assert_eq!(
+        one("Alice does not own Key and own Box .").1,
+        gold(&format!("(not (and {AK} {AB}))"))
+    );
+    assert_eq!(
+        run("Does Alice owns Key ?").outcome,
+        Outcome::UnknownConstruction
+    );
+    assert_eq!(run("Alice own Key .").outcome, Outcome::UnknownConstruction);
 }

@@ -1,7 +1,7 @@
 [
  {
   "construction_id": "vp.active",
-  "version": 1,
+  "version": 2,
   "family": "relational",
   "pattern": [
    {
@@ -44,11 +44,16 @@
   ],
   "support": [
    "Alice owns Key ."
-  ]
+  ],
+  "form": {
+   "of": [
+    "R"
+   ]
+  }
  },
  {
   "construction_id": "vp.passive",
-  "version": 1,
+  "version": 2,
   "family": "passive",
   "pattern": [
    {
@@ -102,11 +107,14 @@
   ],
   "support": [
    "Key is owned by Alice ."
-  ]
+  ],
+  "form": {
+   "fixed": "finite"
+  }
  },
  {
   "construction_id": "vp.category",
-  "version": 1,
+  "version": 2,
   "family": "category",
   "pattern": [
    {
@@ -144,11 +152,14 @@
   ],
   "support": [
    "Alice is a Courier ."
-  ]
+  ],
+  "form": {
+   "fixed": "finite"
+  }
  },
  {
   "construction_id": "vp.neg",
-  "version": 1,
+  "version": 2,
   "family": "negation",
   "pattern": [
    {
@@ -164,7 +175,8 @@
    {
     "sub": {
      "name": "P",
-     "category": "property"
+     "category": "property",
+     "form": "base"
     }
    }
   ],
@@ -186,11 +198,14 @@
   "guards": [],
   "support": [
    "Alice does not own Key ."
-  ]
+  ],
+  "form": {
+   "fixed": "finite"
+  }
  },
  {
   "construction_id": "vp.neg.be",
-  "version": 1,
+  "version": 2,
   "family": "negation",
   "pattern": [
    {
@@ -235,11 +250,14 @@
   ],
   "support": [
    "Alice is not a Courier ."
-  ]
+  ],
+  "form": {
+   "fixed": "finite"
+  }
  },
  {
   "construction_id": "vp.and",
-  "version": 1,
+  "version": 2,
   "family": "composition",
   "pattern": [
    {
@@ -288,7 +306,13 @@
   "guards": [],
   "support": [
    "Alice owns Key and owns Box ."
-  ]
+  ],
+  "form": {
+   "of": [
+    "P",
+    "Q"
+   ]
+  }
  },
  {
   "construction_id": "obj.and",
@@ -385,7 +409,7 @@
  },
  {
   "construction_id": "vp.or",
-  "version": 1,
+  "version": 2,
   "family": "composition",
   "pattern": [
    {
@@ -434,7 +458,13 @@
   "guards": [],
   "support": [
    "Alice owns Key or owns Box ."
-  ]
+  ],
+  "form": {
+   "of": [
+    "P",
+    "Q"
+   ]
+  }
  },
  {
   "construction_id": "obj.or",
@@ -649,7 +679,7 @@
  },
  {
   "construction_id": "s.clause",
-  "version": 1,
+  "version": 2,
   "family": "relational",
   "pattern": [
    {
@@ -661,7 +691,8 @@
    {
     "sub": {
      "name": "P",
-     "category": "property"
+     "category": "property",
+     "form": "finite"
     }
    }
   ],
@@ -825,7 +856,7 @@
  },
  {
   "construction_id": "s.wide-exists",
-  "version": 1,
+  "version": 2,
   "family": "quantification",
   "pattern": [
    {
@@ -863,7 +894,8 @@
    {
     "slot": {
      "name": "R",
-     "category": "predicate"
+     "category": "predicate",
+     "form": "finite"
     }
    }
   ],
@@ -930,7 +962,7 @@
  },
  {
   "construction_id": "act.ask.yn",
-  "version": 1,
+  "version": 2,
   "family": "interrogative",
   "pattern": [
    {
@@ -947,7 +979,8 @@
    {
     "sub": {
      "name": "P",
-     "category": "property"
+     "category": "property",
+     "form": "base"
     }
    },
    {
@@ -979,7 +1012,7 @@
  },
  {
   "construction_id": "act.find.who",
-  "version": 1,
+  "version": 2,
   "family": "interrogative",
   "pattern": [
    {
@@ -990,7 +1023,8 @@
    {
     "sub": {
      "name": "P",
-     "category": "property"
+     "category": "property",
+     "form": "finite"
     }
    },
    {
