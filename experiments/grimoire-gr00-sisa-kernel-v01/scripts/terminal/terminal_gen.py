@@ -479,17 +479,29 @@ def make_invalid(rng):
         total += 1
 
     # Declaration-level faults: one per block, because a rejected batch stays pending.
-    decl = [("ENTITY a\nPREDICATE P 1 r:entity\nPUBLISH\nPREDICATE P 1 r:u64\nPUBLISH", "RegistryRejected", "CONFLICTING_DEFINITION"),
-            ("PREDICATE P 1 r:entity r:u64\nPUBLISH", "RegistryRejected", "DUPLICATE_ROLE"),
-            ("ENTITY a\nDOMAIN c D entity complete a a\nPUBLISH", "RegistryRejected", "DUPLICATE_MEMBER"),
-            ("DOMAIN c D u64 complete i64:1\nPUBLISH", "RegistryRejected", "MEMBER_TYPE"),
-            ("DOMAIN c D entity complete ghost\nPUBLISH", "RegistryRejected", "UNKNOWN_ENTITY"),
-            ("PREDICATE P 1" + "".join(f" r{i}:entity" for i in range(33)) + "\nPUBLISH", "ResourceLimit", "ARITY")]
-    for i in range(120):
-        body, cls, code = decl[i % len(decl)]
+    # Each entry: body, class, code, reporting statement (owner decisions V05-1 to V05-3).
+    def declaration(kind, i):
+        p, a = f"P{i}", f"a{i}"
+        return [
+            (f"ENTITY {a}\nPREDICATE {p} 1 r:entity\nPUBLISH\nPREDICATE {p} 1 r:u64\nPUBLISH", "RegistryRejected", "CONFLICTING_DEFINITION", "PUBLISH"),
+            (f"PREDICATE {p} 1 r:entity r:u64\nPUBLISH", "RegistryRejected", "DUPLICATE_ROLE", "PUBLISH"),
+            (f"ENTITY {a}\nDOMAIN c D entity complete {a} {a}\nPUBLISH", "RegistryRejected", "DUPLICATE_MEMBER", "PUBLISH"),
+            (f"DOMAIN c D{i} u64 complete i64:{i}\nPUBLISH", "RegistryRejected", "MEMBER_TYPE", "PUBLISH"),
+            (f"DOMAIN c D entity complete ghost{i}\nPUBLISH", "RegistryRejected", "UNKNOWN_ENTITY", "PUBLISH"),
+            (f"DOMAIN c D{i} u64 complete u64:0{i}\nPUBLISH", "InvalidExpression", "BAD_LITERAL", "PUBLISH"),
+            (f"PREDICATE {p} 1" + "".join(f" r{j}:entity" for j in range(33)) + "\nPUBLISH", "ResourceLimit", "ARITY", "PREDICATE"),
+            (f"ENTITY b!{i}\nPUBLISH", "InvalidExpression", "BAD_IDENTIFIER", "ENTITY"),
+            (f"CONCEPT b!{i}\nPUBLISH", "InvalidExpression", "BAD_IDENTIFIER", "CONCEPT"),
+            (f"PREDICATE {p} 0{i} r:entity\nPUBLISH", "InvalidExpression", "BAD_IDENTIFIER", "PREDICATE"),
+            (f"PREDICATE {p} 1 b!{i}:entity\nPUBLISH", "InvalidExpression", "BAD_IDENTIFIER", "PREDICATE"),
+            (f"DOMAIN c d!{i} entity complete\nPUBLISH", "InvalidExpression", "BAD_IDENTIFIER", "DOMAIN"),
+        ][kind]
+
+    for i in range(1, 181):
+        body, cls, code, at = declaration(i % 12, i)
         fid = f"d{i}"
-        files.append(f"FIXTURE {fid}\n" + body.replace(" a", f" a{i}").replace(" ghost", f" ghost{i}"))
-        expects[f"{fid}\t*"] = {"op": "OP_ERROR", "class": cls, "code": code}
+        files.append(f"FIXTURE {fid}\n" + body)
+        expects[f"{fid}\t*"] = {"op": "OP_ERROR", "class": cls, "code": code, "at": at}
         counts["declaration"] = counts.get("declaration", 0) + 1
         total += 1
 
@@ -526,10 +538,11 @@ def make_invalid(rng):
                 ("b!", f"ADMIT c0 {{op}} positive {atom} owner:gen", "AdmissionRejected", "BAD_RECEIPT"),
                 ("n", f"ASK {{op}} c0 @{9 + block} true", "GenerationMismatch", ""),
                 ("n", f"ASK {{op}} c0 @1 budget={1_000_001 + block} true", "ResourceLimit", "STEPS"),
-                ("n", "ASK {op} c0 @1 " + "(not " * (129 + block % 20) + "true" + ")" * (129 + block % 20), "ResourceLimit", "DEPTH"),
-                ("n", "ASK {op} c0 @1 " + "".join(f"(exists $b{i} all " for i in range(33)) + "true" + ")" * 33, "ResourceLimit", "BINDER_DEPTH"),
-                ("n", "ASK {op} c0 @1 (and" + " true" * (4096 + block % 20) + ")", "ResourceLimit", "NODES"),
-                ("n", "ASK {op} c0 @1 true true", "InvalidExpression", "SYNTAX"),
+                ("q!", f"ASK {{op}} c0 @1 (equal (ref {e[0]}) (ref {e[0]}))", "InvalidExpression", "BAD_IDENTIFIER"),
+                ("n", "ASK {op} c0 @1 " + "(not " * (129 + block % 20) + atom + ")" * (129 + block % 20), "ResourceLimit", "DEPTH"),
+                ("n", "ASK {op} c0 @1 " + "".join(f"(exists $b{i} all " for i in range(33)) + atom + ")" * 33, "ResourceLimit", "BINDER_DEPTH"),
+                ("n", "ASK {op} c0 @1 (and " + atom + " true" * (4096 + block % 20) + ")", "ResourceLimit", "NODES"),
+                ("n", "ASK {op} c0 @1 " + atom + " true", "InvalidExpression", "SYNTAX"),
                 ("n", f"ASK {{op}} c0 @1 (and true (equal (ref {e[0]}) (ref {e[0]}))", "InvalidExpression", "SYNTAX"),
             ]
             for prefix, template, cls, code in statements:
@@ -547,12 +560,14 @@ def make_invalid(rng):
 
     formats = ["PRED x 1", "PREDICATE P 1 r:Event", "PREDICATE P x r:entity", "DOMAIN c D Time complete",
                "DOMAIN c D entity partial", "ASK q c 1 true", "ASK q c @x true", "ASK q c @1", "FIND q c @1",
-               "STATE", "PUBLISH now", "ADMIT c r maybe true owner:a", "event x", "ENTITY", "CONCEPT"]
+               "STATE", "PUBLISH now", "ADMIT c r maybe true owner:a", "event x", "ENTITY", "CONCEPT", "PREDICATE P 1 :entity"]
     bad = {}
     for i in range(FORMAT_FILES):
         line = formats[i % len(formats)]
         lead = f"FIXTURE ok{i}\nASK q c @0 true\nFIXTURE bad{i}\nENTITY x{i}\n"
-        if i % 15 == 14:
+        if i % 16 == 11:
+            body = f"FIXTURE bad!{i}\nPUBLISH\n"
+        elif i % 15 == 14:
             body = f"ENTITY early{i}\nFIXTURE f{i}\n"
         elif i % 15 == 13:
             body = f"FIXTURE same{i}\nPUBLISH\nFIXTURE same{i}\n"
@@ -560,6 +575,23 @@ def make_invalid(rng):
             body = lead + line + "\n"
         bad[f"format-{i:02d}.gr00"] = body
     counts["format_files"] = len(bad)
+    # Declared uniqueness: no two counted invalid programs have the same text.
+    programs = []
+    for chunk in files:
+        lines = chunk.split("\n")
+        fid = lines[0].split()[1]
+        if fid.startswith("d"):
+            programs.append("\n".join(lines[1:]))
+            continue
+        for line in lines[1:]:
+            parts = line.split(" ", 2)
+            if parts[0] == "ASK" and f"{fid}\t{parts[1]}" in expects:
+                programs.append(parts[2])
+            elif parts[0] == "ADMIT":
+                bits = line.split(" ", 3)
+                if f"{fid}\t{bits[2]}" in expects or f"{fid}\t{bits[2]}\tERR" in expects and " negative " in line:
+                    programs.append(line)
+    assert len(programs) == total == len(set(programs)), (len(programs), total, len(set(programs)))
     return "\n".join(files) + "\n", expects, counts, bad, total
 
 

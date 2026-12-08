@@ -28,7 +28,7 @@ pub enum Prop {
     /// Role-labelled atom. Bindings are sorted by role identifier.
     Rel {
         predicate: String,
-        version: u32,
+        version: String,
         bindings: Vec<(String, Term)>,
     },
     Type {

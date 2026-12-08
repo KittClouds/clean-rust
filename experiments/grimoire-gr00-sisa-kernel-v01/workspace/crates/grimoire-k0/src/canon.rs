@@ -46,7 +46,7 @@ pub fn normalize(p: &Prop) -> Prop {
             b.sort_by(|x, y| x.0.as_bytes().cmp(y.0.as_bytes()));
             Prop::Rel {
                 predicate: predicate.clone(),
-                version: *version,
+                version: version.clone(),
                 bindings: b,
             }
         }

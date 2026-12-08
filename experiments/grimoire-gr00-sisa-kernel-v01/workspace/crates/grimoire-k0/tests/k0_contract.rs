@@ -1189,8 +1189,9 @@ fn conflicting_redeclaration_is_refused_and_identical_is_a_no_op() {
     .unwrap();
     reg.declare_predicate(same).unwrap();
     let different = Signature::new("OWNS", 1, vec![("owner".into(), Type::Entity)]).unwrap();
+    reg.declare_predicate(different).unwrap();
     assert_eq!(
-        reg.declare_predicate(different).unwrap_err().to_string(),
+        reg.publish().unwrap_err().to_string(),
         "RegistryRejected(CONFLICTING_DEFINITION)"
     );
 }
@@ -1223,24 +1224,21 @@ fn failed_publish_installs_nothing_and_keeps_pending() {
 #[test]
 fn duplicate_domain_members_and_wrong_member_type_are_refused() {
     let mut reg = Registry::new();
+    let twice = vec![Member::Entity("a".into()), Member::Entity("a".into())];
+    reg.declare_domain("c", "d", Type::Entity, true, twice)
+        .unwrap();
     assert_eq!(
-        reg.declare_domain(
-            "c",
-            "d",
-            Type::Entity,
-            true,
-            vec![Member::Entity("a".into()), Member::Entity("a".into())]
-        )
-        .unwrap_err()
-        .to_string(),
+        reg.publish().unwrap_err().to_string(),
         "RegistryRejected(DUPLICATE_MEMBER)"
     );
+    reg.discard_pending();
+    reg.declare_domain("c", "d", Type::Bool, true, vec![Member::Entity("a".into())])
+        .unwrap();
     assert_eq!(
-        reg.declare_domain("c", "d", Type::Bool, true, vec![Member::Entity("a".into())])
-            .unwrap_err()
-            .to_string(),
+        reg.publish().unwrap_err().to_string(),
         "RegistryRejected(MEMBER_TYPE)"
     );
+    assert_eq!(reg.latest(), 0);
 }
 
 #[test]

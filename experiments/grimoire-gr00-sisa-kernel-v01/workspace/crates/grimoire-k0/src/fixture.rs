@@ -65,28 +65,25 @@ fn expect_end(rest: &str) -> Result<(), Failure> {
     }
 }
 
-fn parse_generation(tok: &str) -> Result<u64, Failure> {
-    let digits = tok
-        .strip_prefix('@')
-        .ok_or_else(|| Failure::Format("generation must be @<digits>".to_string()))?;
-    if !crate::ident::canonical_unsigned(digits) {
-        return Err(Failure::Format("generation must be @<digits>".to_string()));
+/// Unsigned decimal digits (packet 11.3). A value beyond u64 saturates, so it still reports
+/// the operation error for an unpublished generation or an excessive budget.
+fn digits(text: &str) -> Option<u64> {
+    if text.is_empty() || !text.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
     }
-    digits
-        .parse::<u64>()
-        .map_err(|_| Failure::Format("generation out of range".to_string()))
+    Some(text.parse().unwrap_or(u64::MAX))
+}
+
+fn parse_generation(tok: &str) -> Result<u64, Failure> {
+    tok.strip_prefix('@')
+        .and_then(digits)
+        .ok_or_else(|| Failure::Format("generation must be @<digits>".to_string()))
 }
 
 fn parse_budget(tok: &str) -> Result<u64, Failure> {
-    let digits = tok.strip_prefix("budget=").unwrap_or("");
-    if !crate::ident::canonical_unsigned(digits) {
-        return Err(Failure::Format(
-            "budget must be budget=<digits>".to_string(),
-        ));
-    }
-    digits
-        .parse::<u64>()
-        .map_err(|_| Failure::Format("budget out of range".to_string()))
+    tok.strip_prefix("budget=")
+        .and_then(digits)
+        .ok_or_else(|| Failure::Format("budget must be budget=<digits>".to_string()))
 }
 
 /// Optional `budget=N` token, then the rest of the line.
@@ -152,30 +149,35 @@ fn statement(
         "PREDICATE" => {
             let (id, rest) = need(rest, "predicate identifier")?;
             let (ver, mut rest) = need(rest, "predicate version")?;
-            let version: u32 = if crate::ident::canonical_unsigned(ver) {
-                ver.parse()
-                    .map_err(|_| Failure::Format("version out of range".to_string()))?
-            } else {
-                return Err(Failure::Format(
-                    "version must be a canonical unsigned decimal".to_string(),
-                ));
-            };
+            if ver.is_empty() || !ver.bytes().all(|b| b.is_ascii_digit()) {
+                return Err(Failure::Format("version must be a decimal".to_string()));
+            }
             let mut roles = Vec::new();
             while !rest.is_empty() {
                 let (tok, after) = next_token(rest);
                 let (role, ty) = tok
                     .rsplit_once(':')
+                    .filter(|(role, _)| !role.is_empty())
                     .ok_or_else(|| Failure::Format("role must be <role>:<type>".to_string()))?;
                 let ty =
                     Type::parse(ty).ok_or_else(|| Failure::Format("unknown type".to_string()))?;
                 roles.push((role.to_string(), ty));
                 rest = after;
             }
-            let sig = Signature::new(id, version, roles).map_err(|e| op_err(&lineop, e))?;
-            session
-                .registry
-                .declare_predicate(sig)
-                .map_err(|e| op_err(&lineop, e))?;
+            crate::ident::check_identifier(id).map_err(|e| op_err(&lineop, e))?;
+            if !crate::ident::canonical_unsigned(ver) {
+                let error = Error::new(crate::error::Class::InvalidExpression, "BAD_IDENTIFIER");
+                return Err(op_err(&lineop, error));
+            }
+            match Signature::new(id, ver, roles) {
+                Ok(sig) => session
+                    .registry
+                    .declare_predicate(sig)
+                    .map_err(|e| op_err(&lineop, e))?,
+                // Decision V05-1: rejections are reported at publication.
+                Err(e) if e.code() == "DUPLICATE_ROLE" => session.registry.declare_rejected(e),
+                Err(e) => return Err(op_err(&lineop, e)),
+            }
             Ok(None)
         }
         "DOMAIN" => {
@@ -201,13 +203,22 @@ fn statement(
                 if tok.is_empty() {
                     break;
                 }
-                members.push(parse_member(member_type, tok).map_err(|e| op_err(&lineop, e))?);
+                members.push(parse_member(member_type, tok));
                 cursor = after;
             }
-            session
-                .registry
-                .declare_domain(ctx, id, member_type, complete, members)
-                .map_err(|e| op_err(&lineop, e))?;
+            crate::ident::check_identifier(ctx).map_err(|e| op_err(&lineop, e))?;
+            crate::ident::check_identifier(id).map_err(|e| op_err(&lineop, e))?;
+            if members.len() > crate::ident::MAX_DOMAIN {
+                let error = Error::new(crate::error::Class::ResourceLimit, "DOMAIN");
+                return Err(op_err(&lineop, error));
+            }
+            match members.into_iter().collect::<Result<Vec<_>, _>>() {
+                Ok(members) => session
+                    .registry
+                    .declare_domain(ctx, id, member_type, complete, members)
+                    .map_err(|e| op_err(&lineop, e))?,
+                Err(e) => session.registry.declare_rejected(e),
+            }
             Ok(None)
         }
         "PUBLISH" => {
@@ -271,6 +282,7 @@ fn statement(
             if text.is_empty() {
                 return Err(Failure::Format("missing expression".to_string()));
             }
+            crate::ident::check_identifier(qid).map_err(|e| op_err(qid, e))?;
             if kw == "ASK" {
                 let r = eval::ask(
                     &session.registry,
@@ -413,6 +425,9 @@ pub fn run_text(text: &str) -> Result<Vec<String>, FormatError> {
             if let Err(Failure::Format(r)) = expect_end(rest) {
                 return Err(fmt_err(line_no, &r));
             }
+            if crate::ident::check_identifier(id).is_err() {
+                return Err(fmt_err(line_no, "invalid fixture identifier"));
+            }
             // Amendment 04: identifiers are unique within one file.
             if !fixtures.insert(id.to_string()) {
                 return Err(fmt_err(line_no, "duplicate fixture identifier"));
@@ -450,6 +465,9 @@ pub fn run_text(text: &str) -> Result<Vec<String>, FormatError> {
                 ));
             }
         }
+    }
+    if session.is_none() {
+        return Err(fmt_err(0, "no FIXTURE block"));
     }
     Ok(out)
 }

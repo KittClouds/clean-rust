@@ -24,7 +24,7 @@ pub enum RawProp {
     False,
     Rel {
         predicate: String,
-        version: u32,
+        version: String,
         bindings: Vec<(String, RawTerm)>,
     },
     Type {
@@ -177,8 +177,8 @@ fn var_name(s: &Sexp) -> Result<String, Error> {
     }
 }
 
-/// `PRED@V`, split at the last `@`. `V` is a canonical unsigned decimal that fits in u32.
-fn pred_ref(s: &Sexp) -> Result<(String, u32), Error> {
+/// `PRED@V`, split at the last `@`. `V` is a canonical unsigned decimal of any length.
+fn pred_ref(s: &Sexp) -> Result<(String, String), Error> {
     let a = match s {
         Sexp::Atom(a) => a,
         Sexp::List(_) => return Err(syntax()),
@@ -188,8 +188,7 @@ fn pred_ref(s: &Sexp) -> Result<(String, u32), Error> {
     if !canonical_unsigned(ver) {
         return Err(syntax());
     }
-    let version = ver.parse::<u32>().map_err(|_| syntax())?;
-    Ok((name, version))
+    Ok((name, ver.to_string()))
 }
 
 fn term(s: &Sexp) -> Result<RawTerm, Error> {

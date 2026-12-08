@@ -83,10 +83,14 @@ def check_ident_expr(s):
 def registry_ident(s):
     p = ident_problem(s)
     if p == "malformed":
-        return Err("RegistryRejected", "BAD_IDENTIFIER")
+        return Err("InvalidExpression", "BAD_IDENTIFIER")
     if p == "too_long":
         return Err("ResourceLimit", "IDENTIFIER")
     return None
+
+
+def plain_digits(text):
+    return bool(text) and all("0" <= c <= "9" for c in text)
 
 
 def canon_unsigned(text):
@@ -268,8 +272,6 @@ def t_pred(node):
     if not canon_unsigned(ver):
         raise syntax()
     v = int(ver)
-    if v > 2**32 - 1:
-        raise syntax()
     return name, v
 
 
@@ -403,6 +405,11 @@ class Registry:
         self.pending_concs = set()
         self.pending_preds = {}
         self.pending_doms = {}
+        self.rejected = None
+
+    def declare_rejected(self, err):
+        if self.rejected is None:
+            self.rejected = err
 
     def latest(self):
         return len(self.hist) - 1
@@ -428,9 +435,9 @@ class Registry:
         key = "%s@%d" % (sig["pred"], sig["ver"])
         cur = self.hist[-1].preds.get(key, self.pending_preds.get(key))
         if cur is not None:
-            if cur == sig:
-                return
-            raise Err("RegistryRejected", "CONFLICTING_DEFINITION")
+            if cur != sig:
+                self.declare_rejected(Err("RegistryRejected", "CONFLICTING_DEFINITION"))
+            return
         self.pending_preds[key] = sig
 
     def declare_domain(self, ctx, dom_id, mtype, complete, members):
@@ -441,25 +448,29 @@ class Registry:
         if len(members) > MAX_DOMAIN:
             raise Err("ResourceLimit", "DOMAIN")
         if any(member_type_of(m) != mtype for m in members):
-            raise Err("RegistryRejected", "MEMBER_TYPE")
+            self.declare_rejected(Err("RegistryRejected", "MEMBER_TYPE"))
+            return
         if mtype == "entity":
             ordered = sorted(members, key=lambda m: m[1].encode("utf-8"))
         else:
             ordered = sorted(members, key=lambda m: lit_sort_key(m[1]))
         for a, b in zip(ordered, ordered[1:]):
             if a == b:
-                raise Err("RegistryRejected", "DUPLICATE_MEMBER")
+                self.declare_rejected(Err("RegistryRejected", "DUPLICATE_MEMBER"))
+                return
         decl = {"mtype": mtype, "complete": complete, "members": ordered}
         cur = self.hist[-1].doms.get(ctx, {}).get(dom_id)
         if cur is None:
             cur = self.pending_doms.get(ctx, {}).get(dom_id)
         if cur is not None:
-            if cur == decl:
-                return
-            raise Err("RegistryRejected", "CONFLICTING_DEFINITION")
+            if cur != decl:
+                self.declare_rejected(Err("RegistryRejected", "CONFLICTING_DEFINITION"))
+            return
         self.pending_doms.setdefault(ctx, {})[dom_id] = decl
 
     def publish(self):
+        if self.rejected is not None:
+            raise self.rejected
         base = self.hist[-1]
         nxt = copy_snapshot(base)
         nxt.generation = base.generation + 1
@@ -1000,14 +1011,14 @@ def expect_end(rest):
 
 
 def parse_generation(tok):
-    if not tok.startswith("@") or not canon_unsigned(tok[1:]):
+    if not tok.startswith("@") or not plain_digits(tok[1:]):
         raise FormatErr("generation must be @<digits>")
     return int(tok[1:])
 
 
 def parse_budget(tok):
     digits = tok[len("budget="):] if tok.startswith("budget=") else ""
-    if not canon_unsigned(digits):
+    if not plain_digits(digits):
         raise FormatErr("budget must be budget=<digits>")
     return int(digits)
 
@@ -1059,13 +1070,13 @@ def statement(sess, kw, rest, line, prov):
         if kw == "PREDICATE":
             ident, r1 = need(rest, "predicate identifier")
             ver, r2 = need(r1, "predicate version")
-            if not canon_unsigned(ver):
-                raise FormatErr("version must be a canonical unsigned decimal")
+            if not (ver and all(c in "0123456789" for c in ver)):
+                raise FormatErr("version must be a decimal")
             roles = []
             cursor = r2
             while cursor:
                 tok, after = next_token(cursor)
-                if ":" not in tok:
+                if ":" not in tok or not tok.rsplit(":", 1)[0]:
                     raise FormatErr("role must be <role>:<type>")
                 role, ty = tok.rsplit(":", 1)
                 if ty not in TYPE_NAMES:
@@ -1076,8 +1087,8 @@ def statement(sess, kw, rest, line, prov):
                 ident_err = registry_ident(ident)
                 if ident_err:
                     raise ident_err
-                if int(ver) > 2**32 - 1:
-                    raise FormatErr("version out of range")
+                if not canon_unsigned(ver):
+                    raise Err("InvalidExpression", "BAD_IDENTIFIER")
                 if len(roles) > MAX_ARITY:
                     raise Err("ResourceLimit", "ARITY")
                 for role, _ in roles:
@@ -1087,7 +1098,8 @@ def statement(sess, kw, rest, line, prov):
                 ordered = sorted(roles, key=lambda r: r[0].encode("utf-8"))
                 for a, b in zip(ordered, ordered[1:]):
                     if a[0] == b[0]:
-                        raise Err("RegistryRejected", "DUPLICATE_ROLE")
+                        reg.declare_rejected(Err("RegistryRejected", "DUPLICATE_ROLE"))
+                        return None
                 reg.declare_predicate({"pred": ident, "ver": int(ver), "roles": ordered})
             except Err as e:
                 raise OpFail(lineop, e)
@@ -1110,10 +1122,18 @@ def statement(sess, kw, rest, line, prov):
                 try:
                     members.append(member_of(ty, tok))
                 except Err as e:
-                    raise OpFail(lineop, e)
+                    members.append(e)
                 cursor = after
             try:
-                reg.declare_domain(ctx, dom_id, ty, comp == "complete", members)
+                for ident in (ctx, dom_id):
+                    check_ident_expr(ident)
+                if len(members) > MAX_DOMAIN:
+                    raise Err("ResourceLimit", "DOMAIN")
+                bad = next((m for m in members if isinstance(m, Err)), None)
+                if bad is not None:
+                    reg.declare_rejected(bad)  # decision V05-1: reported at publication
+                else:
+                    reg.declare_domain(ctx, dom_id, ty, comp == "complete", members)
             except Err as e:
                 raise OpFail(lineop, e)
             return None
@@ -1158,6 +1178,11 @@ def statement(sess, kw, rest, line, prov):
             text = text.strip()
             if text == "":
                 raise FormatErr("missing expression")
+            if ident_problem(qid):
+                try:
+                    check_ident_expr(qid)
+                except Err as e:
+                    raise OpFail(qid, e)
             if kw == "ASK":
                 try:
                     check_budget(budget)
@@ -1248,6 +1273,8 @@ def run_text(text):
         if kw == "FIXTURE":
             fid, r2 = need(rest, "fixture identifier")
             expect_end(r2)
+            if ident_problem(fid):
+                raise FormatErr("invalid fixture identifier")
             if fid in fixtures:  # amendment 04: unique within one file
                 raise FormatErr("duplicate fixture identifier")
             fixtures.add(fid)
@@ -1266,6 +1293,8 @@ def run_text(text):
             out.append("%s\t%s\tOP_ERROR\t%s\t%s" % (fid, op, f.err.cls, f.err.code))
         except Err as e:
             out.append("%s\tline:%d\tOP_ERROR\t%s\t%s" % (fid, line_no, e.cls, e.code))
+    if sess is None:
+        raise FormatErr("no FIXTURE block")
     return out
 
 

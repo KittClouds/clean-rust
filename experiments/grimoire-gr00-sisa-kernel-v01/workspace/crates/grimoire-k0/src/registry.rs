@@ -95,6 +95,8 @@ struct Pending {
     concepts: BTreeSet<String>,
     predicates: BTreeMap<String, Signature>,
     domains: BTreeMap<String, BTreeMap<String, Domain>>,
+    /// First declaration in the batch that publication must reject.
+    rejected: Option<Error>,
 }
 
 #[derive(Debug, Clone)]
@@ -164,11 +166,10 @@ impl Registry {
             .get(&key)
             .or_else(|| self.pending.predicates.get(&key))
         {
-            return if *existing == sig {
-                Ok(())
-            } else {
-                Err(conflict())
-            };
+            if *existing != sig {
+                self.declare_rejected(conflict());
+            }
+            return Ok(());
         }
         self.pending.predicates.insert(key, sig);
         Ok(())
@@ -191,11 +192,13 @@ impl Registry {
             return Err(Error::new(Class::ResourceLimit, "DOMAIN"));
         }
         if members.iter().any(|m| m.ty() != member_type) {
-            return Err(Error::new(Class::RegistryRejected, "MEMBER_TYPE"));
+            self.declare_rejected(Error::new(Class::RegistryRejected, "MEMBER_TYPE"));
+            return Ok(());
         }
         members.sort();
         if members.windows(2).any(|w| w[0] == w[1]) {
-            return Err(Error::new(Class::RegistryRejected, "DUPLICATE_MEMBER"));
+            self.declare_rejected(Error::new(Class::RegistryRejected, "DUPLICATE_MEMBER"));
+            return Ok(());
         }
         let decl = Domain {
             member_type,
@@ -209,11 +212,10 @@ impl Registry {
             .and_then(|m| m.get(id))
             .or_else(|| self.pending.domains.get(context).and_then(|m| m.get(id)));
         if let Some(existing) = existing {
-            return if *existing == decl {
-                Ok(())
-            } else {
-                Err(conflict())
-            };
+            if *existing != decl {
+                self.declare_rejected(conflict());
+            }
+            return Ok(());
         }
         self.pending
             .domains
@@ -223,12 +225,19 @@ impl Registry {
         Ok(())
     }
 
+    /// Records a declaration that the next publication must reject (owner decision V05-1).
+    /// The batch stays pending until `discard_pending`, as for any failed publication.
+    pub fn declare_rejected(&mut self, error: Error) {
+        self.pending.rejected.get_or_insert(error);
+    }
+
     /// True while the pending builder holds declarations that have not been published.
     pub fn has_pending(&self) -> bool {
         !(self.pending.entities.is_empty()
             && self.pending.concepts.is_empty()
             && self.pending.predicates.is_empty()
-            && self.pending.domains.is_empty())
+            && self.pending.domains.is_empty()
+            && self.pending.rejected.is_none())
     }
 
     /// Discards the entire unpublished declaration batch (amendment 03, A03-C3).
@@ -242,6 +251,9 @@ impl Registry {
 
     /// Atomically publishes the pending declarations as the next generation.
     pub fn publish(&mut self) -> Result<u64, Error> {
+        if let Some(error) = &self.pending.rejected {
+            return Err(error.clone());
+        }
         let base = self.published();
         let generation = base.generation + 1;
         let mut next = base.clone();

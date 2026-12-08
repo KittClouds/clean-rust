@@ -149,7 +149,7 @@ impl Checker<'_> {
                 predicate,
                 version,
                 bindings,
-            } => self.check_rel(predicate, *version, bindings, scope),
+            } => self.check_rel(predicate, version, bindings, scope),
             RawProp::Type { term, concept } => {
                 let t = self.term(term, scope)?;
                 if t.ty() != Type::Entity {
@@ -216,7 +216,7 @@ impl Checker<'_> {
     fn check_rel(
         &self,
         predicate: &str,
-        version: u32,
+        version: &str,
         bindings: &[(String, RawTerm)],
         scope: &mut Vec<(String, Type)>,
     ) -> Result<Prop, Error> {
@@ -248,7 +248,7 @@ impl Checker<'_> {
         out.sort_by(|a, b| a.0.as_bytes().cmp(b.0.as_bytes()));
         Ok(Prop::Rel {
             predicate: predicate.to_string(),
-            version,
+            version: version.to_string(),
             bindings: out,
         })
     }

@@ -498,13 +498,15 @@ fn conflicting_redeclaration_is_refused_without_changing_the_registry() {
     let mut reg = base();
     let g = reg.latest();
     let digest = snapshot_digest(reg.snapshot(g).unwrap());
-    let conflict = reg
-        .declare_predicate(Signature::new("OWNS", 1, vec![("owner".into(), Type::Entity)]).unwrap())
-        .unwrap_err();
+    // Owner decision V05-1: the conflict is raised at publication and the batch stays pending.
+    reg.declare_predicate(Signature::new("OWNS", 1, vec![("owner".into(), Type::Entity)]).unwrap())
+        .unwrap();
     assert_eq!(
-        conflict.to_string(),
+        reg.publish().unwrap_err().to_string(),
         "RegistryRejected(CONFLICTING_DEFINITION)"
     );
+    assert_eq!(reg.latest(), g);
+    reg.discard_pending();
     // Identical redeclaration is a no-op.
     reg.declare_predicate(
         Signature::new(

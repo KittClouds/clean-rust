@@ -76,6 +76,8 @@ for name in ("valid", "invalid", "meta", "directed"):
             if diff or len(a) != len(b):
                 fail("differential", f"{name} A-{k}: {len(diff)} lines differ; first {diff[:1]}")
     rows_by_set[name] = {k: parse(results[k][1]) for k in cmds}
+    if run("A", pop / f"{name}.gr00")[1] != results["A"][1]:
+        fail("replay", f"{name}: candidate output differs on replay")
 
 for k in cmds:
     for name in ("valid", "meta"):
@@ -101,6 +103,16 @@ for k in cmds:
         expected_error_lines += 1
         if len(found) != 1 or found[0][1] != exp["class"] or found[0][2] != exp["code"]:
             fail(f"invalid:{k}", f"{key}: expected {exp['class']}:{exp['code']} got {found[:3]}")
+    source = (pop / "invalid.gr00").read_text(encoding="ascii").split("\n")
+    for key, exp in expect["invalid"].items():
+        if "at" not in exp:
+            continue
+        fid = key.split("\t")[0]
+        for rk, v in rows.items():
+            if rk.split("\t")[0] == fid and v[0][0] == "OP_ERROR":
+                line = source[int(rk.split(":")[1]) - 1]
+                if not line.startswith(exp["at"]):
+                    fail(f"invalid-line:{k}", f"{fid}: reported on {line[:40]!r}, expected {exp['at']}")
     total_errors = sum(1 for v in rows.values() for f in v if f[0] == "OP_ERROR")
     if total_errors != expected_error_lines:
         fail(f"invalid:{k}", f"{total_errors} error lines for {expected_error_lines} faults")
@@ -141,6 +153,8 @@ semantic = [kv(v[0])["semantic"] for key, v in rows_by_set["valid"]["A"].items()
             if key.split("\t")[1][0] in "qf" and "semantic" in kv(v[0])]
 summary["distinct_semantic_identities_among_completed_valid"] = len(set(semantic))
 summary["completed_valid_with_identity"] = len(semantic)
+if len(set(semantic)) != len(semantic):
+    fail("uniqueness", "two counted valid programs share a semantic identity")
 summary["format_files"] = len(bad)
 summary["counts"] = manifest["counts"]
 summary["failures_total"] = len(failures)

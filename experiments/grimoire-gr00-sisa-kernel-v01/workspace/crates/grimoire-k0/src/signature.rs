@@ -14,7 +14,7 @@ pub struct Role {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Signature {
     pub predicate: String,
-    pub version: u32,
+    pub version: String,
     pub roles: Vec<Role>,
 }
 
@@ -22,7 +22,7 @@ pub struct Signature {
 /// too long is `ResourceLimit(IDENTIFIER)`.
 pub fn registry_identifier_error(p: IdentProblem) -> Error {
     match p {
-        IdentProblem::Malformed => Error::new(Class::RegistryRejected, "BAD_IDENTIFIER"),
+        IdentProblem::Malformed => Error::new(Class::InvalidExpression, "BAD_IDENTIFIER"),
         IdentProblem::TooLong => Error::new(Class::ResourceLimit, "IDENTIFIER"),
     }
 }
@@ -30,7 +30,7 @@ pub fn registry_identifier_error(p: IdentProblem) -> Error {
 impl Signature {
     pub fn new(
         predicate: &str,
-        version: u32,
+        version: impl ToString,
         roles: Vec<(String, Type)>,
     ) -> Result<Signature, Error> {
         if let Some(p) = identifier_problem(predicate) {
@@ -52,7 +52,7 @@ impl Signature {
         }
         Ok(Signature {
             predicate: predicate.to_string(),
-            version,
+            version: version.to_string(),
             roles: out,
         })
     }

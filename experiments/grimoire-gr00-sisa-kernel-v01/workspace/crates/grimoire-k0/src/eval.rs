@@ -161,7 +161,7 @@ impl Evaluator<'_> {
                     .collect();
                 let key = canon::encode(&Prop::Rel {
                     predicate: predicate.clone(),
-                    version: *version,
+                    version: version.clone(),
                     bindings: ground,
                 });
                 Ok(self.lookup(&key))
