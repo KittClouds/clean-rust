@@ -227,9 +227,9 @@ impl<'a> Search<'a> {
                     if o.from != at || o.to > end || o.category.as_deref() != Some(wanted) {
                         continue;
                     }
-                    if form.is_some()
-                        && o.anchor.as_ref().and_then(|a| a.form.as_ref()) != form.as_ref()
-                    {
+                    // Amendment 01: an unknown form fits any requirement.
+                    let actual = o.anchor.as_ref().and_then(|a| a.form.as_ref());
+                    if form.is_some() && actual.is_some() && actual != form.as_ref() {
                         continue;
                     }
                     let mut values: Vec<Value> = match category {

@@ -460,3 +460,28 @@ fn verb_form_decides_what_negation_covers() {
     );
     assert_eq!(run("Alice own Key .").outcome, Outcome::UnknownConstruction);
 }
+
+#[test]
+fn an_unknown_verb_form_fits_any_requirement() {
+    let set = ConstructionSet::from_json(BANK).unwrap();
+    let without_form = |text: &str| {
+        let mut e = envelope(text);
+        for o in e.occurrences.iter_mut().filter(|o| o.category.is_some()) {
+            o.anchor = None;
+        }
+        run_with(&e, &set, Limits::default())
+    };
+    for text in [
+        "Key is owned by Alice .",
+        "There is a Key that every Courier owns .",
+    ] {
+        assert_eq!(
+            without_form(text).programs(),
+            run(text).programs(),
+            "{text}"
+        );
+    }
+    // The information that decided the negation scope is gone.
+    let r = without_form("Alice does not own Key and owns Box .");
+    assert_eq!((r.outcome, r.programs().len()), (Outcome::Ambiguous, 2));
+}
