@@ -37,7 +37,7 @@ These are implementation obligations to test, not experimental discoveries.
 
 ## 4. Information per observation
 
-One observation has four possible answers, so it splits `H` into at most four classes and carries at most 2 bits. Isolating one of `n` candidates needs at least `ceil(log4 n)` observations: at least 2 for `n = 16`. With `U(H) = log2 |H|`, the realised reduction is `U(H(t)) - U(H(t+1))`; it is 0 for a redundant observation. Exhaustion is reported as such and `U` is not computed.
+One observation has four possible answers, so it splits `H` into at most four classes and carries at most 2 bits. A procedure that must be able to isolate **any** of `n` candidates needs at least `ceil(log4 n)` observations in the worst case: 2 for `n = 16`. A particular target can be isolated by one observation, if its answer is unique to it (for example partition sizes 1, 7, 5, 3). With `U(H) = log2 |H|`, the realised reduction is `U(H(t)) - U(H(t+1))`; it is 0 for a redundant observation. Exhaustion is reported as such and `U` is not computed.
 
 ## 5. States and outcomes
 

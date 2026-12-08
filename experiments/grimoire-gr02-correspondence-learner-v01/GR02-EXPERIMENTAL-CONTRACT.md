@@ -31,7 +31,7 @@ Results will be reported in that order of interest.
 | Inconsistent supervision | 24 | Same-key conflicting answers |
 | Resource-limited | 24 | Prediction or total budget forced low |
 
-The mimic half is split by qualification size (4, 8, 16 observations) and by how often the mimicked and true meanings differ in the world generator's distribution, which is declared. A false-publication rate is only meaningful relative to that distribution.
+The mimic half is split by qualification size (4, 8, 16 observations) and by how often the mimicked and true meanings differ in the world generator's distribution, which is declared. A false-publication rate is only meaningful relative to that distribution. There are only 16 mimic trials, split across three qualification sizes and the distribution conditions, so these results are **exploratory**: report raw counts with exact binomial intervals and draw no comparison the intervals do not support.
 
 Strata are produced by the oracle and verified by an independent checker that does not call the learner. Development and terminal use different seeds, lemmas and worlds.
 
