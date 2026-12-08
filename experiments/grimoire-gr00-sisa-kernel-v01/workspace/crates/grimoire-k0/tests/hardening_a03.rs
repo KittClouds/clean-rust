@@ -308,3 +308,22 @@ fn reserved_head_in_term_position_is_unsupported() {
         assert_eq!(err.code(), head, "{src}");
     }
 }
+
+/// Owner decisions B2 and B3 (2026-12-08): term form in proposition position, and bare reserved word.
+#[test]
+fn position_errors_follow_owner_decisions() {
+    use grimoire_k0::validate::validate_closed;
+    let r = published_base();
+    let snap = r.snapshot(1).unwrap();
+    for (src, class, code) in [
+        ("(not (ref alice))", "TypeMismatch", "TYPE_TERM"),
+        ("(and true (value u64 1))", "TypeMismatch", "TYPE_TERM"),
+        ("(ref alice)", "TypeMismatch", "TYPE_TERM"),
+        ("(not event)", "InvalidExpression", "SYNTAX"),
+        ("property", "InvalidExpression", "SYNTAX"),
+        ("(not (event e))", "UnsupportedInstruction", "event"),
+    ] {
+        let err = validate_closed(src, snap, CTX).unwrap_err();
+        assert_eq!((err.class().name(), err.code()), (class, code), "{src}");
+    }
+}

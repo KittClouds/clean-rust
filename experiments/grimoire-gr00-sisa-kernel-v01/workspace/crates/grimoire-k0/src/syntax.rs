@@ -215,7 +215,7 @@ fn prop(s: &Sexp) -> Result<RawProp, Error> {
         Sexp::Atom(a) => match a.as_str() {
             "true" => Ok(RawProp::True),
             "false" => Ok(RawProp::False),
-            h if reserved(h) => Err(unsupported(h)),
+            // A bare word is not an instruction head, even when its spelling is reserved.
             _ => Err(syntax()),
         },
         Sexp::List(items) => {
@@ -228,6 +228,8 @@ fn prop(s: &Sexp) -> Result<RawProp, Error> {
             }
             let args = &items[1..];
             match head {
+                // A term form where a proposition belongs.
+                "ref" | "value" => Err(Error::new(Class::TypeMismatch, "TYPE_TERM")),
                 "not" => {
                     if args.len() != 1 {
                         return Err(syntax());

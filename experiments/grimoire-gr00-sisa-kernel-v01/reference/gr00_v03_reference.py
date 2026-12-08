@@ -299,8 +299,6 @@ def t_prop(node):
             return ("true",)
         if node[1] == "false":
             return ("false",)
-        if node[1] in RESERVED:
-            raise Err("UnsupportedInstruction", node[1])
         raise syntax()
     items = node[1]
     if not items or items[0][0] != "atom":
@@ -308,6 +306,8 @@ def t_prop(node):
     head = items[0][1]
     if head in RESERVED:
         raise Err("UnsupportedInstruction", head)
+    if head in ("ref", "value"):
+        raise Err("TypeMismatch", "TYPE_TERM")
     args = items[1:]
     if head == "not":
         if len(args) != 1:
