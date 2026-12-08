@@ -290,6 +290,11 @@ def t_term(node):
             and items[2][0] == "atom"
         ):
             return ("lit", lit_parse(items[1][1], items[2][1]))
+        # A proposition form where a term belongs.
+        if items and items[0][0] == "atom" and items[0][1] in (
+            "true", "false", "rel", "type", "equal", "not", "and", "or", "exists", "forall",
+        ):
+            raise Err("TypeMismatch", "TYPE_TERM")
     raise syntax()
 
 

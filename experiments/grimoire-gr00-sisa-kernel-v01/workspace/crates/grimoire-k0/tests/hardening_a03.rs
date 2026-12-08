@@ -322,6 +322,13 @@ fn position_errors_follow_owner_decisions() {
         ("(not event)", "InvalidExpression", "SYNTAX"),
         ("property", "InvalidExpression", "SYNTAX"),
         ("(not (event e))", "UnsupportedInstruction", "event"),
+        (
+            "(equal (not true) (ref alice))",
+            "TypeMismatch",
+            "TYPE_TERM",
+        ),
+        ("(type (and true true) Owner)", "TypeMismatch", "TYPE_TERM"),
+        ("(type alice Owner)", "InvalidExpression", "SYNTAX"),
     ] {
         let err = validate_closed(src, snap, CTX).unwrap_err();
         assert_eq!((err.class().name(), err.code()), (class, code), "{src}");

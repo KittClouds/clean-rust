@@ -60,6 +60,10 @@ enum Sexp {
     List(Vec<Sexp>),
 }
 
+const PROPOSITION_HEADS: &[&str] = &[
+    "true", "false", "rel", "type", "equal", "not", "and", "or", "exists", "forall",
+];
+
 fn syntax() -> Error {
     Error::new(Class::InvalidExpression, "SYNTAX")
 }
@@ -203,6 +207,10 @@ fn term(s: &Sexp) -> Result<RawTerm, Error> {
             [Sexp::Atom(h), Sexp::Atom(e)] if h == "ref" => Ok(RawTerm::Ref(ident(e)?)),
             [Sexp::Atom(h), Sexp::Atom(kind), Sexp::Atom(text)] if h == "value" => {
                 Ok(RawTerm::Lit(Literal::parse(kind, text)?))
+            }
+            // A proposition form where a term belongs.
+            [Sexp::Atom(h), ..] if PROPOSITION_HEADS.contains(&h.as_str()) => {
+                Err(Error::new(Class::TypeMismatch, "TYPE_TERM"))
             }
             _ => Err(syntax()),
         },
