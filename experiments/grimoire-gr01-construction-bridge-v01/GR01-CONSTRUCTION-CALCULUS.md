@@ -31,7 +31,7 @@ None of these extends the K0 type system. Only a closed `Proposition`, or a clos
 | Item | Meaning |
 |---|---|
 | `lex(lemma, form?)` | Exact lexical anchor, matched on lemma and optional form tag. |
-| `slot(name, category)` | One occurrence offering a candidate of that category. |
+| `slot(name, category)` | One occurrence of that `category`, with or without candidates. With none, the match proceeds structurally and records an unresolved reference; guards that need the referent are deferred and no program is rendered. |
 | `sub(name, category)` | A subordinate construction match producing that category. |
 | `alt([seq, ...])` | Explicit alternatives. Each alternative must bind the same capture names. |
 | `opt(seq, effect)` | Optional part. `effect` is `none` or a named template switch, and must be declared. |

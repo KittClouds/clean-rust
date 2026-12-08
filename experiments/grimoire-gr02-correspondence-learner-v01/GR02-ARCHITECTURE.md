@@ -20,7 +20,7 @@ A1 and later may not start.
 
 GR-02 begins where a construction matches but its predicate word has no meaning yet. The GR-01 A0 contracts cannot express that. A pattern slot matches an occurrence that "offers a candidate of that category", so a word with an empty predicate list offers nothing, no construction matches, and the outcome is `UNKNOWN_CONSTRUCTION`. The envelope text says an empty list means "recognised but unresolved", but nothing records *what kind* of word it is.
 
-**Proposed amendment to GR-01 (not applied):** each content occurrence carries `category` (`predicate`, `entity`, `concept`, `literal`), independent of its candidate lists. Slots match on `category`; an empty candidate list then yields `UNRESOLVED_REFERENCE`, which is the acquisition request. GR-01 A1 has not started, so nothing built is affected. The change needs the owner's approval because GR-02 may not expand GR-01 on its own.
+**Amendment to GR-01 (approved by the owner and applied to its A0 contracts on 2026-12-08):** each content occurrence carries `category` (`predicate`, `entity`, `concept`, `literal`), independent of its candidate lists. Slots match on `category`; an empty candidate list then yields `UNRESOLVED_REFERENCE`, which is the acquisition request. GR-01 A1 has not started, so nothing built is affected.
 
 The recognition of "this unknown word behaves like a predicate" is supplied knowledge. GR-02 gets no credit for it.
 

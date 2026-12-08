@@ -11,7 +11,7 @@ Status: prospective specification. Schema tag `grimoire.gr01.envelope.v1`. Encod
   "tokens": [{"i": 0, "start": 0, "end": 5}],
   "occurrences": [
     {"id": "o1", "from": 0, "to": 1,
-     "anchor": null,
+     "anchor": null, "category": "entity",
      "entities": ["alice"], "concepts": [], "predicates": [], "literals": [],
      "provenance": "synthetic:r0"}
   ],
@@ -23,7 +23,8 @@ Status: prospective specification. Schema tag `grimoire.gr01.envelope.v1`. Encod
 - `start` and `end` are byte offsets into `source.text`.
 - An occurrence covers tokens `[from, to)`. Overlapping occurrences are alternative segmentations; matching follows contiguous paths. This is the only structural relationship in V1.
 - `anchor` is `{lemma, form?, class?}` for lexical anchors. `class: "unsupported-marker"` flags words whose meaning K0 lacks.
-- Reference candidates are lists. An empty list for a content word means recognised but unresolved.
+- Every content occurrence has a `category`: `entity`, `concept`, `predicate` or `literal`. Lexical anchors have `null`. Candidate lists of other categories must be empty; the loader rejects a mismatch.
+- Reference candidates are lists. An empty list for a content occurrence means recognised as that kind but unresolved. (`category` added 2026-12-08 with owner approval.)
 - Two occurrences naming one entity stay two occurrences.
 
 The interpretation environment is supplied separately: context id, K0 registry generation, construction generation, the concept-to-domain map, the predicate subject/object role map, and `who_domain`. It is shared by all cases of one world and holds nothing case-specific.
