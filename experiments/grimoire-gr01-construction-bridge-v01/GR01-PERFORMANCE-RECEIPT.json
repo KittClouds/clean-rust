@@ -1,0 +1,75 @@
+{
+ "host": "AMD Ryzen 7 5800X3D, 32 GB, rustc 1.96.0, release build, one run, machine not isolated",
+ "input": "1210 terminal envelopes, 3 timed rounds after 1 warm-up round",
+ "table": [
+  {
+   "stage_ns_unless_named": "registry_load_and_publish",
+   "samples": "1000",
+   "p50": "194300",
+   "p95": "289200",
+   "p99": "360500",
+   "max": "483700"
+  },
+  {
+   "stage_ns_unless_named": "envelope_decode_and_check",
+   "samples": "3630",
+   "p50": "17200",
+   "p95": "30000",
+   "p99": "110800",
+   "max": "398900"
+  },
+  {
+   "stage_ns_unless_named": "transduce_search_completed",
+   "samples": "3570",
+   "p50": "129400",
+   "p95": "387400",
+   "p99": "709400",
+   "max": "1089900"
+  },
+  {
+   "stage_ns_unless_named": "transduce_search_limit_hit",
+   "samples": "60",
+   "p50": "219258600",
+   "p95": "257809600",
+   "p99": "-",
+   "max": "322207600"
+  },
+  {
+   "stage_ns_unless_named": "k0_validation_per_program",
+   "samples": "4182",
+   "p50": "8400",
+   "p95": "24000",
+   "p99": "27900",
+   "max": "321100"
+  },
+  {
+   "stage_ns_unless_named": "search_work_count",
+   "samples": "3630",
+   "p50": "61",
+   "p95": "249",
+   "p99": "75533",
+   "max": "80432"
+  },
+  {
+   "stage_ns_unless_named": "chart_entries_count",
+   "samples": "3630",
+   "p50": "7",
+   "p95": "17",
+   "p99": "4096",
+   "max": "4096"
+  },
+  {
+   "stage_ns_unless_named": "candidates_count",
+   "samples": "3630",
+   "p50": "1",
+   "p95": "2",
+   "p99": "4",
+   "max": "4"
+  }
+ ],
+ "sampled_peak_working_set_bytes": 18395136,
+ "constructions": 21,
+ "registry_json_bytes": 13519,
+ "not_measured": "construction retrieval, pattern matching, binding and composition are interleaved in one chart pass and were not instrumented separately",
+ "k0_evaluation": "not part of transduction; not timed here"
+}
