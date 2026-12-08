@@ -11,25 +11,29 @@ Can an independent author, separate from the candidate and the regression refere
 
 Recorded in `receipts/GR00-OFFLINE-AUTHOR-INVENTORY-V02.json`.
 
-- No local inference runtime is installed: no Ollama, llama.cpp, LM Studio, vLLM or KoboldCpp.
-- The only weight file in the local model cache is UltraBERT-150M, an encoder. It cannot generate a program.
-- Three generative entries (LFM3-1.7B-Base, Qwen3.5-0.8B-Base, supertonic-3) hold only reference files, with no weights.
-- The GPU and PyTorch CUDA build are present. Hardware alone does not supply a usable generative model.
+**Correction.** The first inventory concluded that no suitable local generative model existed. That was wrong. It searched only the Hugging Face cache and PATH tools and missed the Phoenix model and runtime folders. The corrected inventory finds:
 
-**Result: no suitable offline generative author is present.** Making one available would mean downloading a model, which needs owner authorization. Section 3 says why a download decision is not made here.
+- A local generative candidate: Ternary-Bonsai-2-27B, PTQ1_0 GGUF, 5,946,648,928 bytes, at `D:\phoenix-models\candidates\ternary-bonsai-2-27b\6ed5e12bf84b7a63069882c91dd9e9218647d17b\`. It needs the Prism llama.cpp runtime (`prism-b10685-7dffb15`, win-cuda-12.4). Stock llama.cpp is not assumed to work.
+- A second candidate, Swift-Bonsai-2-27B PQ2_0 (7.2 GB, `C:\phoenix-models\...`). It is recorded as frozen and unprobed, and it is not to be used.
+- The Ternary pack's identity is **not confirmed**. The qualification record gives its SHA-256 as 63 hex characters, which is not a valid SHA-256. The local file matches that value on all 63 characters and matches the documented size, but the full value is unknown. The owner or the publisher's revision must supply the full hash before the pack's identity can be called confirmed.
+- The runtime executable matches its documented hash (`e0ea4fd5…`).
+- A sandbox copy exists at `%USERPROFILE%\cleanroom-gr00\model-runtime\`. All 72 copied files equal their sources. Its verification receipt is `receipts/GR00-BONSAI-COPY-VERIFY-V02.json`.
+- The search for other Bonsai sizes is incomplete. Only the Ternary and Swift packs have been found.
 
-## 3. Why a model selection is not started here
+The GPU and PyTorch CUDA build are present, but the Bonsai runtime is the path that has been qualified on this machine.
 
-The owner directive forbids a model-selection campaign and any download without authorization. The inventory therefore stops at what exists.
+## 3. Why an author run is not started here
 
-Even when a model is available, a small base model is unlikely to produce a correct evaluator for this specification without many iterations. The packet is detailed (four-valued algebra, canonical encoding, identities, budgets, exact output formats), and the author must verify its own work against its own tests. A capable coding model would be needed, and whether one is adequate can only be found by testing it. That is a campaign, and it is not authorized here.
+The owner directive forbids a model-selection campaign and any download without authorization. The author run needs its own approval. It is not authorized by the copy.
+
+Even with a working model, a 27B model is not guaranteed to produce a correct evaluator for this specification without iteration. The packet is detailed (four-valued algebra, canonical encoding, identities, budgets, exact output formats), and the author must verify its own work against its own tests. Two things are still unmeasured: whether the packet plus output fits the 8k context the qualification used, and whether the model passes the author's own tests. Both need measuring with the server's tokenizer and a bounded test, which is a separate step.
 
 ## 4. Options
 
 | Option | What it needs | Information boundary | Status |
 |---|---|---|---|
-| A. Local generative model, already present | Nothing | Fully local, inside the AppContainer if the runtime is granted | Not available (section 2) |
-| B. Local generative model, downloaded | Owner authorization for the download, and a model-selection step | Fully local | Blocked on authorization |
+| A. Local Ternary Bonsai 2 27B via the Prism runtime (copied into the sandbox) | Owner approval of the cross-project copy (given: "Yes, copy and verify"), owner approval of an author run, and a context-fit measurement. The pack identity must be confirmed. | Fully local. The copy removes the runtime dependency on other folders. Model inputs are limited to the packet. | Copy verified. Pack identity NOT CONFIRMED. Author run not authorized. |
+| B. Other local model, downloaded | Owner authorization for the download and a model-selection step | Fully local | Blocked on authorization |
 | C. Human independent implementer | Owner assignment | Human, with its own isolated workspace | Acceptable per owner directive section 3. Not yet assigned. |
 | D. Contingent host-side inference broker (section 5) | Owner approval for the broker design. Owner approval for any external model. | Credentials stay outside the AppContainer. Model inputs are limited to the packet and the broker's own work. | Proposal only. Not implemented. |
 
@@ -64,8 +68,10 @@ No general-purpose sandbox, agent framework or inference platform is built. The 
 ## 6. Recommendation
 
 1. Freeze the packet (done, see custody receipt). Owner confirms the ten drafter decisions in packet section 14 before any author starts.
-2. Choose between option C (a human independent implementer) and option B (download a local model, after owner authorization of the download and of a short selection step). Option B needs a checked, bounded test that the chosen model can pass the author's own tests before its output is trusted.
-3. Keep option D as the fallback if option B is chosen and the owner wants a model that is not local to this machine.
+2. Owner supplies the full SHA-256 of the Ternary Bonsai 2 27B pack, from the publisher revision or the qualification record. Until then the pack's identity is unconfirmed, and any run must say so.
+3. Measure the packet plus expected output against the 8k context with the server's tokenizer, once the owner approves starting the copied server. Do not start it before approval.
+4. Choose between option A (the local Ternary pack, the recommended route, since it needs no download) and option C (a human independent implementer). Option A needs a bounded test that the model can pass the author's own tests before its output is trusted.
+5. Keep option D as the fallback if the owner wants a model that is not local to this machine.
 
 HOLD is retained until an author is in place and the three-way reconciliation runs.
 
