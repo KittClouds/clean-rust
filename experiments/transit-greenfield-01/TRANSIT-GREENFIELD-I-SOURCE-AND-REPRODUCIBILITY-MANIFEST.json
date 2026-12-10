@@ -1,0 +1,283 @@
+{
+  "schema": "transit.greenfield-1.manifest/v1",
+  "generated_utc": "2026-12-10T23:41:12.681925+00:00",
+  "disposition": "TRANSIT_GREENFIELD_I_COMPLETE_SCOPED",
+  "base_commit_before_transit": "ea105b3bbb5acd4764c5979ac0856fdf4c23ecae",
+  "predecessor_commits": {
+    "orbital_greenfield_01": "86dd6ffa",
+    "orbital_greenfield_02": "a836a83c",
+    "orbital_closing_audit": "04f51a55",
+    "orbital_fusion_01": "ea105b3b"
+  },
+  "h1_confirmatory_untouched": true,
+  "unavailable_predecessor_sandbox_files": [
+    "/mnt/data/transit_math_pass02.py",
+    "/mnt/data/transit_math_pass02_results.json",
+    "/mnt/data/transit_math_pass03.py",
+    "/mnt/data/transit_math_pass03_results.json"
+  ],
+  "reproducibility_commands": [
+    "cargo clippy --offline --all-targets -- -D warnings",
+    "cargo test --offline -p transit-kernels",
+    "cargo build --offline --release -p transit-harness",
+    "D:/transit-greenfield-01-target/release/transit-harness.exe export-phxe1 --hybrid-dir ../phoenix-hybrid-01 --dataset h0_scale --model-id bge_small_q --out-dir data",
+    "D:/transit-greenfield-01-target/release/transit-harness.exe bench-t07",
+    "python python/t00_inventory.py && python python/fetch_kammi_research_graph.py && python python/t00_update_inventory.py",
+    "python python/synthetic_p2_p3_battery.py",
+    "python python/stage_a_census.py",
+    "python python/stage_b_composition.py",
+    "python python/stage_c_info_and_regions.py",
+    "python python/write_transit_reports.py"
+  ],
+  "chronological_ledger": [
+    "T00: Inventory & custody check (0 .pgg2 files; H1 untouched; 4 unavailable sandbox scripts logged)",
+    "T00b: Exported h0_scale bge_small_q 384D + fetched & embedded 304 DEV Kammi V3 nodes / 162 typed edges",
+    "Stage A: T01-T04 dispersion, 64 spectral channels w/ matched within-group nulls, differential log-map & station notch",
+    "Stage B: Multi-hop observatory (2/3/4-hop), 384->768->768 heterogeneous 2-hop, observability/complementarity, fresh_holdout",
+    "Stage C: Empirical Omega_hat vs I-s^2, shared-trunk GLS (0.9991 corr, 1.000 vs 0.583 cov), budgeted selector, T07 Rust bench",
+    "Phase VIII: Pass II/III synthetic parity battery (0.82s) + native Rust transit-kernels (5/5 tests passed, Clippy clean)",
+    "Closeout: Authored 17 Transit reports + manifest + local commit + Kammi V3 / Notebook / Library registration"
+  ],
+  "files": [
+    {
+      "path": ".cargo/config.toml",
+      "bytes": 64,
+      "sha256": "0e6ff47b7412edab3c2ed16487d5bb0d50aca3b456832d5250e5d7bc3886fdd9"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 83,
+      "sha256": "a156de3c96ae8ade16c6aa49bbc2ebac04ad283f74a40aa5e8ad57ae4186d6ae"
+    },
+    {
+      "path": "artifacts/kammi_embed_receipt.json",
+      "bytes": 1421,
+      "sha256": "ceeff09f91f26027b17b1c7b097756d696d04c088b7a919947075146b2a6f804"
+    },
+    {
+      "path": "artifacts/rust_transit_benchmarks.json",
+      "bytes": 6292,
+      "sha256": "79246a66074a11f4c1153738dc89fbe64730907e920c90a837c1390d38bd17b7"
+    },
+    {
+      "path": "artifacts/stage_a_census_results.json",
+      "bytes": 723782,
+      "sha256": "c8abfa283130bd9141296862d4eecc401ff6ee6f9c4da8bb667164820cc68840"
+    },
+    {
+      "path": "artifacts/stage_b_composition_results.json",
+      "bytes": 21279,
+      "sha256": "4df539aae74ea7d5f3c25a34495b8d455cf9ac01d59aeae47b2fc55028c31650"
+    },
+    {
+      "path": "artifacts/stage_c_info_results.json",
+      "bytes": 3258,
+      "sha256": "bce49bac56a866943fcac82fd79e725ec35b62d851ab86bb3573768ed936f530"
+    },
+    {
+      "path": "artifacts/synthetic_p2_p3_battery.json",
+      "bytes": 3104,
+      "sha256": "3e3426ecb9441bf46878b15e3501f86969b0da92587bd2140c0cc03e5e1e2f64"
+    },
+    {
+      "path": "artifacts/t00_population_and_custody_inventory.json",
+      "bytes": 16895,
+      "sha256": "01ce6a3980f5683c2630a5aa62f3f5325c0e2e93feeb7f8b4f9dde27127b042e"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 10398,
+      "sha256": "86554de4708b94564cf9951af6d6b83beebb682234f5b8d8cce017105b9e22fb"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 271,
+      "sha256": "2009d38a9a72092f1d86c66cb237dd98e284d5e06d1a89e6a71bc9ee0ae9e973"
+    },
+    {
+      "path": "crates/transit-harness/Cargo.toml",
+      "bytes": 700,
+      "sha256": "04fd2c8d3cdd9109dea681dd9e201e7557bd87de048d50981c85e9a33a3a3b57"
+    },
+    {
+      "path": "crates/transit-harness/src/bench.rs",
+      "bytes": 21970,
+      "sha256": "cc626baf48f768281edf36cb91f09c81cd7911047bfe519d39b34d5166a1da18"
+    },
+    {
+      "path": "crates/transit-harness/src/corpus_io.rs",
+      "bytes": 6624,
+      "sha256": "399b79f2a51d4536d4ef59d6a75ac9f8ec407a940d068a7a788464926af3dee6"
+    },
+    {
+      "path": "crates/transit-harness/src/main.rs",
+      "bytes": 2666,
+      "sha256": "2f2f917db1464eadaa4dd94142f80eedd1b02870b47b4ac24a9c62307fdc082f"
+    },
+    {
+      "path": "crates/transit-kernels/Cargo.toml",
+      "bytes": 190,
+      "sha256": "3d9b9f2049ef5f25f052bb3ca1afce7ad2ad149ba53184cc61422f203fd7f783"
+    },
+    {
+      "path": "crates/transit-kernels/src/info.rs",
+      "bytes": 10929,
+      "sha256": "16d4eb575bf1abe6d76a9aa9d2ed4cc93d5db96cd864a439cbeadb94f62ba6fc"
+    },
+    {
+      "path": "crates/transit-kernels/src/lib.rs",
+      "bytes": 104,
+      "sha256": "f26a9087bb5f27d4fda3ff3748a6fec544f14d0813df0d113f2e2e15adf06d76"
+    },
+    {
+      "path": "crates/transit-kernels/src/region.rs",
+      "bytes": 11214,
+      "sha256": "7f9f86aec4d68ee5252828e8b32090a8d5c3dab6120c60ff8be949bf384ed10e"
+    },
+    {
+      "path": "crates/transit-kernels/src/spectral.rs",
+      "bytes": 6316,
+      "sha256": "12a2f8e406bad80e8f24c6096505b80b265b8ccebae856e94b796f24b21f5d6d"
+    },
+    {
+      "path": "crates/transit-kernels/tests/pass2_pass3_parity.rs",
+      "bytes": 12791,
+      "sha256": "71dcb77ed8d4e625c9c8c5245d19131a4d5b1bfc334634061ecf430eae7cd374"
+    },
+    {
+      "path": "data/kammi_research_graph_corpus.json",
+      "bytes": 193970,
+      "sha256": "9fb1ee4687c7fc9ec70a9d0c90c78f6d77fac9ec39c60e61fc830a224e286134"
+    },
+    {
+      "path": "python/fetch_kammi_research_graph.py",
+      "bytes": 8312,
+      "sha256": "670e4f9cf539748a2f97983d4fad2e8fd8ac53ce7ca5f5725549a88425e4e7b6"
+    },
+    {
+      "path": "python/generate_manifest_transit.py",
+      "bytes": 4219,
+      "sha256": "9dedfbe22ed2d94d371e758b9a184d8fb4e6eea503ff54d7096bebacad3ec8c3"
+    },
+    {
+      "path": "python/stage_a_census.py",
+      "bytes": 35535,
+      "sha256": "627e482a5a3132c26599deac2d5ae539ffda1a4231776365b5884c5db251c3d0"
+    },
+    {
+      "path": "python/stage_b_composition.py",
+      "bytes": 21133,
+      "sha256": "19dc9054081637dd5a167a9fde87ea2d024b759f1bc65c52113c304735615f6e"
+    },
+    {
+      "path": "python/stage_c_info_and_regions.py",
+      "bytes": 17545,
+      "sha256": "82a9f2930b0608b0474a7f3640920e0877f387964c00464f684cf3bacf6046fe"
+    },
+    {
+      "path": "python/synthetic_p2_p3_battery.py",
+      "bytes": 15978,
+      "sha256": "0bc0b291310afde989048119e99678b57b1adaba9585cdd39a6788cff2fa7574"
+    },
+    {
+      "path": "python/t00_inventory.py",
+      "bytes": 8254,
+      "sha256": "aea28c07d442e7ad381a20f6eb658a1a2eb6f71071e68ccd036ee9e4c8590fb6"
+    },
+    {
+      "path": "python/t00_update_inventory.py",
+      "bytes": 2252,
+      "sha256": "8c4ddcc394a8f736b8d37e1d5ab5279d17587e9a781869e737bf38e42b709077"
+    },
+    {
+      "path": "python/write_transit_reports.py",
+      "bytes": 44388,
+      "sha256": "dc86bebcd0008c034c02f53af948ec753556eb97434fdd0b680afd25f980e6fc"
+    },
+    {
+      "path": "TRANSIT-COMPUTATIONAL-ORGAN-INVENTORY.md",
+      "bytes": 1526,
+      "sha256": "a17359bcbd3a3aa750e7c99c967c3f382cefff98aaa67413b2e7dca62ea8e096"
+    },
+    {
+      "path": "TRANSIT-DIFFERENTIAL-CHANNEL-ATLAS.md",
+      "bytes": 1521,
+      "sha256": "7e317390e1c62abd2a675e0a0a423ffc0bb062395565f6b573905716cd08c323"
+    },
+    {
+      "path": "TRANSIT-DISPERSION-ATLAS.md",
+      "bytes": 6835,
+      "sha256": "b8d92314f94c4147498282f252f08e420d3cacb6309987322f74be6b59309075"
+    },
+    {
+      "path": "TRANSIT-GREENFIELD-I-DISPOSITION.md",
+      "bytes": 1508,
+      "sha256": "ca02aea9b89f3be3711dad6fc73c46de4488d6cd9b73c98e11a7054da3c86d79"
+    },
+    {
+      "path": "TRANSIT-GREENFIELD-I-REPORT.md",
+      "bytes": 5217,
+      "sha256": "7331ef04c40a7b2e4bfbd924ed34e26e1644196da947eb751b7796c96b9b2531"
+    },
+    {
+      "path": "TRANSIT-HYPOTHESIS-ATLAS.md",
+      "bytes": 2671,
+      "sha256": "f32c0c019677e94db3e70f2bb7adeb6eb39a586b99a17e23a4128463b92c68dd"
+    },
+    {
+      "path": "TRANSIT-INFORMATION-GEOMETRY.md",
+      "bytes": 2049,
+      "sha256": "10d1655ea47e91a1ae8c5f7ec26a8d74ccaf2d0fb34f25d7f4d03533757b6890"
+    },
+    {
+      "path": "TRANSIT-MULTIHOP-ACQUISITION.md",
+      "bytes": 1978,
+      "sha256": "69d92b5a92e4075cbfcb34c2ed8eb82bfea581901f08d7e0f784549b0a50d929"
+    },
+    {
+      "path": "TRANSIT-NATIVE-ECONOMICS.md",
+      "bytes": 1384,
+      "sha256": "f7a06a7331ed5c3e8f37f800894c66dc6cee27b5f7bb568e8f4e0519da4a3727"
+    },
+    {
+      "path": "TRANSIT-NEGATIVE-RESULTS.md",
+      "bytes": 2107,
+      "sha256": "54583b7761fe25ae4b33d66a99bbed6c6ba28cbde54b7a1dbdc629e9d88cce2e"
+    },
+    {
+      "path": "TRANSIT-OBSERVABILITY-ATLAS.md",
+      "bytes": 1131,
+      "sha256": "bf339b959f8ce5c6718644e50bb29497ebb6a416d6ba48c5049c0ee7c28a6584"
+    },
+    {
+      "path": "TRANSIT-PATH-COMPOSITION-ATLAS.md",
+      "bytes": 2437,
+      "sha256": "dabb52df5e4df490d3ead0e50c0108995ab59a1e8bd230d7828e515245b925b3"
+    },
+    {
+      "path": "TRANSIT-POPULATION-AND-CUSTODY.md",
+      "bytes": 2838,
+      "sha256": "62cdc8d236f4ffe0d33213777f5a03b5d45cd345f131c8b96a2d8e94d3df89c8"
+    },
+    {
+      "path": "TRANSIT-REGION-ACQUISITION.md",
+      "bytes": 2608,
+      "sha256": "855ca422f6628b2d8d6d6450402e7b97dd2d3b1fe05d2a8ebb187ad2e41a2104"
+    },
+    {
+      "path": "TRANSIT-SHARED-NOISE-ATLAS.md",
+      "bytes": 1256,
+      "sha256": "a0816966d70ddac312b971ba3cbe827e305b65676f282a99a05d67ffcd18d736"
+    },
+    {
+      "path": "TRANSIT-SPECTRAL-CHANNEL-ATLAS.md",
+      "bytes": 11567,
+      "sha256": "9c9d1f3a7ea8c4c3090b71c01a4c3d0fd7873e1cbf4f74acaf3a23aa086f6fb6"
+    },
+    {
+      "path": "TRANSIT-STATION-NOTCH-ATLAS.md",
+      "bytes": 2173,
+      "sha256": "e93a1e4d2fd058d9a9999fc5af1af85d20555a4d0347aabf6317a507438a9a22"
+    }
+  ]
+}
