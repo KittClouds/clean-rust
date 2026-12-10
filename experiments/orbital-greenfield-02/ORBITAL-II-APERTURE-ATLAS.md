@@ -57,16 +57,24 @@ Notice the crucial finding predicted in Stream A's numerical warning: while `J_0
 
 ## 4. Release Rust Acquisition Economics (`h0_scale`, 24 Answerable Queries, `Top-10`)
 
+An accounting audit separated **precomputed-overlap solver runs** (`*_precomputed_ab_solver_only`, where 2D `ab = (q . d, Jq . d)` pairs are already materialized in RAM) from **true cold directional scans** (where directional vectors `qdir = cos(th) q + sin(th) Jq` must scan `5,040 x 768D` corpus representations cold inside the timer):
+
 | Policy (`gemma300_q4` / `jina_v5_nano_q4f16`) | Rec@10 (Proj) | Cert Rate | Exact Refinements (% corpus) | Mean Latency (µs) | p95 (µs) | Bytes Read / Q (Quant + Exact) |
 |---|---:|---:|---:|---:|---:|---:|
-| `exhaustive_fp32_cosine` | `0.975 / 0.996` | `1.000` | `5,040 (100%)` | `3,739 / 3,690` | `3,999 / 3,737` | `0 + 15.48 MB` |
-| `exhaustive_fp32_projective` | `1.000 / 1.000` | `1.000` | `5,040 (100%)` | `7,587 / 7,143` | `8,270 / 7,187` | `0 + 15.48 MB` |
-| `polygon_fixed_m8_l20` (`F32`) | `1.000 / 1.000` | `1.000 / 1.000` | `110.0 / 108.3 (2.2%)` | `1,869 / 1,610` | `2,299 / 1,782` | `0 + 338 / 333 KB` |
-| `polygon_greedy_f32_esc12` | **`1.000 / 1.000`** | **`1.000 / 1.000`** | **`44.0 / 44.3 (0.87%)`** | **`1,339 / 1,455`** | **`1,641 / 1,846`** | `0 + 135 / 136 KB` |
-| `tq4_m8_empirical_shortlist` | `1.000 / 1.000` | `0.000` | `110.2 / 109.0 (2.2%)` | `2,685 / 2,330` | `3,121 / 2,588` | `15.64 MB + 338 KB` |
-| `tq4_two_proj_residual_certified` | `1.000 / 1.000` | `1.000` | **`2,454 / 1,973 (48.7% / 39.1%)`** | **`8,903 / 7,649`** | `12,045 / 10,948` | `3.91 MB + 7.54 / 6.06 MB` |
-| `tq4_int8_fp32_cascade` | `1.000 / 1.000` | `1.000` | `14.4 / 12.8 (0.29%)` | `10,821 / 9,191` | `12,568 / 9,574` | `3.91 MB + 3.91 MB` |
-| `tq4_ordinary_cosine_top20` | `0.975 / 0.996` | `0.000` | `20.0 (0.40%)` | **`331 / 286`** | `434 / 379` | `1.96 MB + 61 KB` |
-| `tq4_ordinary_cosine_certified` | `0.975 / 0.996` | `1.000` | `1,570 / 1,449 (31.2% / 28.8%)` | `4,081 / 3,848` | `5,300 / 4,904` | `1.96 MB + 4.82 / 4.45 MB` |
+| `exhaustive_fp32_cosine` | `0.975 / 0.996` | `1.000` | `5,040 (100%)` | `3,754 / 3,778` | `4,065 / 3,838` | `0 + 15.48 MB` |
+| `exhaustive_fp32_projective` | `1.000 / 1.000` | `1.000` | `5,040 (100%)` | **`7,326 / 7,448`** | `7,822 / 7,953` | `0 + 15.48 MB` |
+| `polygon_fixed_m8_l20_precomputed_ab_solver_only` | `1.000 / 1.000` | `1.000 / 1.000` | `110.0 / 108.3 (2.2%)` | `2,015 / 1,733` | `2,362 / 1,925` | `0 + 82 / 82 KB` *(2D only)* |
+| `polygon_greedy_f32_esc12_precomputed_ab_solver_only` | `1.000 / 1.000` | `1.000 / 1.000` | `44.0 / 44.3 (0.87%)` | `1,515 / 1,587` | `1,822 / 1,970` | `0 + 505 / 498 KB` *(2D only)* |
+| `polygon_fixed_m8_l20_cold_f32_scans` (`8` cold scans) | `1.000 / 1.000` | `1.000 / 1.000` | `110.0 / 108.3 (2.2%)` | **`31,223 / 30,392`** | `32,548 / 31,415` | `0 + 124.20 / 124.20 MB` |
+| `polygon_greedy_f32_cold_scans` (`6.38 / 6.42` scans) | `1.000 / 1.000` | `1.000 / 1.000` | `42.8 / 43.6 (0.85%)` | **`23,621 / 23,001`** | `26,594 / 26,347` | `0 + 96.25 / 94.97 MB` |
+| **`polygon_greedy_tq4_cold_empirical`** (`6.58 / 6.46` TQ4 scans) | **`0.9875 / 0.9917`** | `0.000` *(emp.)* | **`45.5 / 43.8 (0.90% / 0.87%)`** | **`2,005 / 1,874`** | `2,623 / 2,402` | **`12.87 / 12.63 MB + 140 / 135 KB`** |
+| `tq4_m8_empirical_shortlist` (`8` TQ4 scans) | `1.000 / 1.000` | `0.000` | `110.2 / 109.0 (2.2%)` | `2,473 / 2,355` | `2,831 / 2,606` | `15.64 MB + 338 / 335 KB` |
+| `tq4_two_proj_residual_certified` | `1.000 / 1.000` | `1.000` | **`2,454 / 1,973 (48.7% / 39.1%)`** | **`8,799 / 7,259`** | `11,525 / 9,701` | `3.91 MB + 7.54 / 6.06 MB` |
+| `tq4_int8_fp32_cascade` | `1.000 / 1.000` | `1.000` | `14.4 / 12.8 (0.29%)` | `11,000 / 10,494` | `13,357 / 13,191` | `3.91 MB + 3.91 / 3.89 MB` |
+| `tq4_ordinary_cosine_top20` | `0.975 / 0.996` | `0.000` | `20.0 (0.40%)` | **`357 / 332`** | `581 / 472` | `1.96 MB + 61 KB` |
+| `tq4_ordinary_cosine_certified` | `0.975 / 0.996` | `1.000` | `1,570 / 1,208 (31.2% / 24.0%)` | `4,010 / 3,636` | `5,210 / 5,472` | `1.96 MB + 4.82 / 3.71 MB` |
 
-**Takeaway:** Empirical TQ4 shortlists (`tq4_ordinary_cosine_top20` at ~`0.3 ms`; `tq4_m8` at ~`2.3–2.7 ms` with `1.000` projective Top-10 match) remain the throughput champions, whereas **deterministic residual certification on 4-bit TQ4 destroys its speedup (`48.7%` / `31.2%` exact refinement)** due to `r_d ≈ 0.10`. By contrast, exact Polygon Intersection over F32/greedy cutting certifies **`100%`** with only **`44`** refined vectors (`0.87%` of corpus).
+**Audited Takeaway:**
+1. **Do NOT mistake solver-only polygon timings (`1.52–1.59 ms`) for a cold F32 speedup:** Because `*_cold_f32_scans` must scan `5,040 x 768D` FP32 vectors per direction, unindexed cold F32 polygon acquisition takes **`23.62 / 23.00 ms` (`3.1x–3.2x` slower than `exhaustive_fp32_projective` at `7.33 / 7.45 ms`)**, and if 2D `(a_i, b_i)` are already computed, direct `a_i.hypot(b_i)` takes microseconds.
+2. **Greedy Polygon only wins cold when backed by an indexed sub-linear or quantized scanner (`polygon_greedy_tq4_cold_empirical`):** Scanning TQ4 via `VerifiedQuantizedIndex::search_into` cuts greedy cold latency to **`2.00 ms` (Gemma) / `1.87 ms` (Jina)** (`3.65x–3.98x` faster than exhaustive FP32), trimming refinements from `110.2 -> 45.5` (`~59%` reduction) and total bytes from `15.98 MB -> 13.01 MB` vs `tq4_m8_empirical_shortlist`, at `0.9875 / 0.9917` empirical Recall@10.
+3. **Deterministic certification on 4-bit TQ4 still fails economically (`48.7%` / `39.1%` exact refinements, `8.80 / 7.26 ms`)** due to `r_d ≈ 0.10`.

@@ -63,6 +63,13 @@ def main() -> None:
                 "status": "PASS_WITH_NEGATIVE_FINDINGS",
                 "summary": "ast_sibling showed +0.374 excess coherence vs +0.176 ast_parent; spherical log feedback tied or trailed projected Euclidean Rocchio across H0 & H0-SCALE while static_seeded_graph helped Jina (+6.94pp) and graph_free_rf helped Gemma (+4.17pp H0).",
             },
+            {
+                "step": 7,
+                "name": "closing_audit_cold_tq4_two_band_and_ast_sibling",
+                "command": "orbital-harness-v2.exe tq-census && python python/closing_checks_cd.py",
+                "status": "PASS_WITH_MIXED_RESULTS",
+                "summary": "Audited cold vs precomputed Stream A (cold F32 greedy 23.6/23.0ms vs cold TQ4 greedy 2.00/1.87ms); two-band (2.0..2.5, 0.4..0.5) lifted unexcluded Gemma full_hit1 0.025->0.713 / 0.063->0.813 / 0.000->0.475; ast_sibling+v3 cut neighbor fan-out 3.8x-4.7x at 0.6250 Jina R@10 and 0.6045 Gemma MRR.",
+            },
         ],
     }
     ledger_path = ROOT / "artifacts" / "experiment_ledger_v2.json"

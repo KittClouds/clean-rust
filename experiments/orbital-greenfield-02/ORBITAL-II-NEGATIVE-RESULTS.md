@@ -5,13 +5,14 @@
 
 ---
 
-## 1. Stream A · Quantized Residual Certification Negates TQ4 Speedup on H0-SCALE
+## 1. Stream A · Quantized Residual Certification & Cold F32 Polygon Accounting on H0-SCALE
 
-- **Measured root cause ([`stream_a_tq_aperture_benchmarks.json`](file:///C:/code%20land/clean-rust/experiments/orbital-greenfield-02/artifacts/stream_a_tq_aperture_benchmarks.json)):** Real `.b4.phxq1` vectors on `5,040 x 768D` `h0_scale` have L2 reconstruction residual `r_d = ||d - d_hat||_2` at `p50 = 0.0965` / `p95 = 0.1066` (Gemma) and `0.0968` / `0.1073` (Jina), plus ADC LUT rounding slack (`max = 0.0074 / 0.0085`).
+- **Precomputed-ab solver vs cold F32 directional scans ([`stream_a_tq_aperture_benchmarks.json`](file:///C:/code%20land/clean-rust/experiments/orbital-greenfield-02/artifacts/stream_a_tq_aperture_benchmarks.json)):** Initial `1.34–1.87 ms` polygon timings (`*_precomputed_ab_solver_only`, now `1.52 / 1.59 ms` greedy, `2.02 / 1.73 ms` `m8_l20`) measured ONLY the 2D overlap solver over already-materialized `(q . d, Jq . d)` pairs. When running **true cold F32 directional scans** without an index, `polygon_greedy_f32_cold_scans` (`6.38 / 6.42` scans, `96.25 / 94.97 MB` read) takes **`23.62 ms` (Gemma) / `23.00 ms` (Jina)** and `polygon_fixed_m8_l20_cold_f32_scans` takes **`31.22 / 30.39 ms`** — **3.1x–4.3x slower than `exhaustive_fp32_projective` (`7.33 / 7.45 ms`)**. Cold speedup requires pairing Greedy Polygon with TQ4 (`polygon_greedy_tq4_cold_empirical`: **`2.00 / 1.87 ms`**, `0.9875 / 0.9917` R@10, `45.5 / 43.8` refined).
+- **Measured root cause of TQ4 certification collapse:** Real `.b4.phxq1` vectors on `5,040 x 768D` `h0_scale` have L2 reconstruction residual `r_d = ||d - d_hat||_2` at `p50 = 0.0965` / `p95 = 0.1066` (Gemma) and `0.0968` / `0.1073` (Jina), plus ADC LUT rounding slack (`max = 0.0074 / 0.0085`).
 - **Economic collapse under deterministic bounds:**
-  - `tq4_two_proj_residual_certified` had to exact-refine **`48.7%` (`2,454 / 5,040`)** on Gemma (**`8.90 ms`** vs `7.59 ms` exhaustive FP32!) and **`39.1%` (`1,973 / 5,040`)** on Jina (**`7.65 ms`** vs `7.14 ms`!).
-  - Even single-projection `tq4_ordinary_cosine_certified` had to exact-refine **`31.2%` (`1,570`)** on Gemma (`4.08 ms` vs `3.74 ms` exhaustive FP32 cosine) — **12.3x slower** than empirical `tq4_ordinary_cosine_top20` (`0.331 ms`).
-  - Adding an unpacked software scalar INT8 cascade (`tq4_int8_fp32_cascade`) cut exact FP32 refinements to `14.4` (`0.29%`), but Stage-2 INT8 scan overhead still totaled `10.82 ms` (Gemma) / `9.19 ms` (Jina). Note `phoenix-turboquant` implements only 2-bit and 4-bit (`TwoBit`, `FourBit`), not native TQ8.
+  - `tq4_two_proj_residual_certified` had to exact-refine **`48.7%` (`2,454 / 5,040`)** on Gemma (**`8.80 ms`** vs `7.33 ms` exhaustive FP32!) and **`39.1%` (`1,973 / 5,040`)** on Jina (**`7.26 ms`** vs `7.45 ms`!).
+  - Even single-projection `tq4_ordinary_cosine_certified` had to exact-refine **`31.2%` (`1,570`)** on Gemma (`4.01 ms` vs `3.75 ms` exhaustive FP32 cosine) — **11.2x slower** than empirical `tq4_ordinary_cosine_top20` (`0.357 ms`).
+  - Adding an unpacked software scalar INT8 cascade (`tq4_int8_fp32_cascade`) cut exact FP32 refinements to `14.4` (`0.29%`), but Stage-2 INT8 scan overhead still totaled `11.00 ms` (Gemma) / `10.49 ms` (Jina). Note `phoenix-turboquant` implements only 2-bit and 4-bit (`TwoBit`, `FourBit`), not native TQ8.
 - **Narrow annulus (`0.72–0.73`) stress wall:** Without an economic escape hatch (`esc=12`), Greedy Polygon reached `0%` cert across both budget `160` (`0.3207` recall) and budget `320` (`0.6391` recall).
 - **Principal-subspace leakage of `J_0`:** While top-32 PCA captured `~40%` of `q`'s energy, arbitrary `J_0 q` retained only **`5.55%`** (Gemma) and **`4.49%`** (Jina), sending ~95% of `Jq` norm into the orthogonal complement.
 

@@ -536,8 +536,11 @@ pub fn run_tq_census(hybrid_dir: &Path) -> Result<Vec<ModelTqCensusReport>> {
             );
         }
 
-        // 3. Fixed Polygon M=8 L=20 & M=16 L=10 (computed on true directional overlaps)
-        for (pid, m_dir, l_dep) in [("polygon_fixed_m8_l20", 8usize, 20usize), ("polygon_fixed_m16_l10", 16usize, 10usize)] {
+        // 3. Fixed Polygon M=8 L=20 & M=16 L=10 (SOLVER-ONLY over precomputed 2D ab_per_q; excludes cold N*D F32 scan!)
+        for (pid, m_dir, l_dep) in [
+            ("polygon_fixed_m8_l20_precomputed_ab_solver_only", 8usize, 20usize),
+            ("polygon_fixed_m16_l10_precomputed_ab_solver_only", 16usize, 10usize),
+        ] {
             let mut rp = Vec::new();
             let mut rc = Vec::new();
             let mut certs = Vec::new();
@@ -582,7 +585,8 @@ pub fn run_tq_census(hybrid_dir: &Path) -> Result<Vec<ModelTqCensusReport>> {
                 certs.push(cert);
                 slacks.push(poly.u_poly - true_max_om);
                 refs.push(union.len() as f64);
-                eb.push(union.len() * dim * 4);
+                // Solver-only over already-materialized 2D (a_i, b_i) overlaps + exact union checks
+                eb.push(n * 16 + union.len() * 16);
             }
             push_policy(
                 &mut policies,
@@ -600,7 +604,7 @@ pub fn run_tq_census(hybrid_dir: &Path) -> Result<Vec<ModelTqCensusReport>> {
             );
         }
 
-        // 4. Adaptive Greedy Polygon on real H0-SCALE (F32, budget=160, escape=12)
+        // 4. Adaptive Greedy Polygon (SOLVER-ONLY over precomputed 2D ab_per_q; excludes cold N*D F32 scan!)
         {
             let mut rp = Vec::new();
             let mut rc = Vec::new();
@@ -626,9 +630,448 @@ pub fn run_tq_census(hybrid_dir: &Path) -> Result<Vec<ModelTqCensusReport>> {
                 slacks.push((out.final_bound - tau_k).max(0.0));
                 scans.push(out.requests as f64);
                 refs.push(out.unique_refined as f64);
-                eb.push(out.unique_refined * dim * 4);
+                eb.push(out.distinct_dirs * n * 16 + out.unique_refined * 16);
             }
-            push_policy(&mut policies, "polygon_greedy_f32_esc12", &rp, &rc, &certs, false_c, &slacks, &scans, &refs, 0, &eb, &us);
+            push_policy(
+                &mut policies,
+                "polygon_greedy_f32_esc12_precomputed_ab_solver_only",
+                &rp,
+                &rc,
+                &certs,
+                false_c,
+                &slacks,
+                &scans,
+                &refs,
+                0,
+                &eb,
+                &us,
+            );
+        }
+
+        // 4b. TRUE COLD F32 Fixed Polygon M=8 L=20 (forms M directional queries & scans N*dim F32 spans cold inside timer)
+        {
+            let mut rp = Vec::new();
+            let mut rc = Vec::new();
+            let mut certs = Vec::new();
+            let mut false_c = 0usize;
+            let mut slacks = Vec::new();
+            let mut refs = Vec::new();
+            let mut us = Vec::new();
+            let mut eb = Vec::new();
+            let m_dir = 8usize;
+            let l_dep = 20usize;
+            let dirs: Vec<f64> = (0..m_dir).map(|j| (2.0 * std::f64::consts::PI * (j as f64)) / (m_dir as f64)).collect();
+            for (qi, (q, jq)) in q_and_jq.iter().enumerate() {
+                let t0 = Instant::now();
+                let mut union = std::collections::HashSet::new();
+                let mut ths = Vec::with_capacity(m_dir);
+                for &th in &dirs {
+                    let c = th.cos();
+                    let s = th.sin();
+                    let qdir = normalize_f32(
+                        &q.iter()
+                            .zip(jq.iter())
+                            .map(|(&a, &b)| (c * (a as f64) + s * (b as f64)) as f32)
+                            .collect::<Vec<_>>(),
+                    );
+                    let mut sc: Vec<(usize, f64)> = (0..n)
+                        .map(|r| (r, dot_f64(&qdir, &normalized_spans[r * dim..(r + 1) * dim])))
+                        .collect();
+                    sc.sort_by(|x, y| y.1.total_cmp(&x.1).then_with(|| x.0.cmp(&y.0)));
+                    ths.push(sc[l_dep - 1].1);
+                    for &(idx, _) in &sc[..l_dep] {
+                        union.insert(idx);
+                    }
+                }
+                let poly = polygon_max_norm_on_unit_disk(&dirs, &ths);
+                let mut res: Vec<(usize, f64)> = union
+                    .iter()
+                    .map(|&r| (r, projective_similarity(q, jq, &normalized_spans[r * dim..(r + 1) * dim])))
+                    .collect();
+                res.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+                let tau_k = res[top_k - 1].1;
+                let cert = poly.u_poly < tau_k;
+                let top: Vec<usize> = res[..top_k].iter().map(|&(i, _)| i).collect();
+                us.push(t0.elapsed().as_secs_f64() * 1e6);
+
+                let true_max_om = (0..n)
+                    .filter(|i| !union.contains(i))
+                    .map(|i| ab_per_q[qi][i].0.hypot(ab_per_q[qi][i].1))
+                    .fold(0.0_f64, f64::max);
+                let rec_p = recall_of(&top, &gold_proj_top[qi]);
+                if cert && rec_p < 1.0 {
+                    false_c += 1;
+                }
+                rp.push(rec_p);
+                rc.push(recall_of(&top, &gold_cos_top[qi]));
+                certs.push(cert);
+                slacks.push(poly.u_poly - true_max_om);
+                refs.push(union.len() as f64);
+                eb.push(m_dir * n * dim * 4 + union.len() * dim * 4);
+            }
+            push_policy(
+                &mut policies,
+                "polygon_fixed_m8_l20_cold_f32_scans",
+                &rp,
+                &rc,
+                &certs,
+                false_c,
+                &slacks,
+                &vec![m_dir as f64; ans_queries.len()],
+                &refs,
+                0,
+                &eb,
+                &us,
+            );
+        }
+
+        // 4c. TRUE COLD F32 Greedy Polygon (budget=160, step=10, escape=12; each new direction scans N*dim F32 spans cold)
+        {
+            let mut rp = Vec::new();
+            let mut rc = Vec::new();
+            let mut certs = Vec::new();
+            let mut false_c = 0usize;
+            let mut slacks = Vec::new();
+            let mut scans = Vec::new();
+            let mut refs = Vec::new();
+            let mut us = Vec::new();
+            let mut eb = Vec::new();
+            for (qi, (q, jq)) in q_and_jq.iter().enumerate() {
+                let t0 = Instant::now();
+                let mut dirs: Vec<f64> = Vec::new();
+                let mut depths: Vec<usize> = Vec::new();
+                let mut orders: Vec<Vec<usize>> = Vec::new();
+                let mut thresholds_all: Vec<Vec<f64>> = Vec::new();
+                let mut union: std::collections::HashSet<usize> = std::collections::HashSet::new();
+                let mut union_scores: std::collections::HashMap<usize, f64> = std::collections::HashMap::new();
+                let mut requests = 0usize;
+                let near_tol = 3.0_f64.to_radians();
+                let step_depth = 10usize;
+                let budget_depth = 160usize;
+                let escape_max = 12usize;
+
+                for th_init in [
+                    0.0,
+                    0.5 * std::f64::consts::PI,
+                    std::f64::consts::PI,
+                    1.5 * std::f64::consts::PI,
+                ] {
+                    if depths.iter().sum::<usize>() + step_depth <= budget_depth {
+                        let c = th_init.cos();
+                        let s = th_init.sin();
+                        let qdir = normalize_f32(
+                            &q.iter()
+                                .zip(jq.iter())
+                                .map(|(&a, &b)| (c * (a as f64) + s * (b as f64)) as f32)
+                                .collect::<Vec<_>>(),
+                        );
+                        let mut scored: Vec<(usize, f64)> = (0..n)
+                            .map(|r| (r, dot_f64(&qdir, &normalized_spans[r * dim..(r + 1) * dim])))
+                            .collect();
+                        scored.sort_by(|x, y| y.1.total_cmp(&x.1).then_with(|| x.0.cmp(&y.0)));
+                        let new_d = step_depth.min(n);
+                        let ord: Vec<usize> = scored.iter().map(|&(i, _)| i).collect();
+                        let scv: Vec<f64> = scored.iter().map(|&(_, sc)| sc).collect();
+                        for &row in &ord[..new_d] {
+                            if union.insert(row) {
+                                union_scores.insert(
+                                    row,
+                                    projective_similarity(q, jq, &normalized_spans[row * dim..(row + 1) * dim]),
+                                );
+                            }
+                        }
+                        dirs.push(th_init);
+                        depths.push(new_d);
+                        orders.push(ord);
+                        thresholds_all.push(scv);
+                        requests += 1;
+                    }
+                }
+
+                let mut best_bound = 1.0_f64;
+                let mut certified = false;
+                let mut escaped = false;
+                loop {
+                    let mut u_vals: Vec<f64> = union_scores.values().copied().collect();
+                    u_vals.sort_by(|a, b| b.total_cmp(a));
+                    let tau_k = if u_vals.len() >= top_k { u_vals[top_k - 1] } else { 0.0 };
+                    let cur_th: Vec<f64> = depths
+                        .iter()
+                        .zip(thresholds_all.iter())
+                        .map(|(&d, scv)| scv[d - 1])
+                        .collect();
+                    let poly = polygon_max_norm_on_unit_disk(&dirs, &cur_th);
+                    best_bound = best_bound.min(poly.u_poly);
+                    if best_bound < tau_k {
+                        certified = true;
+                        break;
+                    }
+                    if depths.iter().sum::<usize>() + step_depth > budget_depth {
+                        break;
+                    }
+                    if requests >= escape_max {
+                        escaped = true;
+                        certified = true;
+                        for r in 0..n {
+                            if union.insert(r) {
+                                union_scores.insert(
+                                    r,
+                                    projective_similarity(q, jq, &normalized_spans[r * dim..(r + 1) * dim]),
+                                );
+                            }
+                        }
+                        break;
+                    }
+                    let target_th = poly.worst_vertex_xy[1].atan2(poly.worst_vertex_xy[0]);
+                    let mut near_idx = None;
+                    let mut best_diff = near_tol;
+                    for (i, &dth) in dirs.iter().enumerate() {
+                        let diff = ((target_th - dth + std::f64::consts::PI).rem_euclid(2.0 * std::f64::consts::PI)
+                            - std::f64::consts::PI)
+                            .abs();
+                        if diff < best_diff && depths[i] + step_depth <= n {
+                            best_diff = diff;
+                            near_idx = Some(i);
+                        }
+                    }
+                    requests += 1;
+                    if let Some(idx) = near_idx {
+                        let old_d = depths[idx];
+                        let new_d = (old_d + step_depth).min(n);
+                        depths[idx] = new_d;
+                        for &row in &orders[idx][old_d..new_d] {
+                            if union.insert(row) {
+                                union_scores.insert(
+                                    row,
+                                    projective_similarity(q, jq, &normalized_spans[row * dim..(row + 1) * dim]),
+                                );
+                            }
+                        }
+                    } else {
+                        let c = target_th.cos();
+                        let s = target_th.sin();
+                        let qdir = normalize_f32(
+                            &q.iter()
+                                .zip(jq.iter())
+                                .map(|(&a, &b)| (c * (a as f64) + s * (b as f64)) as f32)
+                                .collect::<Vec<_>>(),
+                        );
+                        let mut scored: Vec<(usize, f64)> = (0..n)
+                            .map(|r| (r, dot_f64(&qdir, &normalized_spans[r * dim..(r + 1) * dim])))
+                            .collect();
+                        scored.sort_by(|x, y| y.1.total_cmp(&x.1).then_with(|| x.0.cmp(&y.0)));
+                        let new_d = step_depth.min(n);
+                        let ord: Vec<usize> = scored.iter().map(|&(i, _)| i).collect();
+                        let scv: Vec<f64> = scored.iter().map(|&(_, sc)| sc).collect();
+                        for &row in &ord[..new_d] {
+                            if union.insert(row) {
+                                union_scores.insert(
+                                    row,
+                                    projective_similarity(q, jq, &normalized_spans[row * dim..(row + 1) * dim]),
+                                );
+                            }
+                        }
+                        dirs.push(target_th);
+                        depths.push(new_d);
+                        orders.push(ord);
+                        thresholds_all.push(scv);
+                    }
+                }
+
+                let mut res: Vec<(usize, f64)> = union_scores.iter().map(|(&r, &s)| (r, s)).collect();
+                res.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+                let top: Vec<usize> = res[..top_k].iter().map(|&(i, _)| i).collect();
+                us.push(t0.elapsed().as_secs_f64() * 1e6);
+
+                let r_p = recall_of(&top, &gold_proj_top[qi]);
+                if certified && r_p < 1.0 {
+                    false_c += 1;
+                }
+                rp.push(r_p);
+                rc.push(recall_of(&top, &gold_cos_top[qi]));
+                certs.push(certified);
+                let ab = &ab_per_q[qi];
+                let tau_gold = ab[gold_proj_top[qi][top_k - 1]].0.hypot(ab[gold_proj_top[qi][top_k - 1]].1);
+                slacks.push((best_bound - tau_gold).max(0.0));
+                scans.push(requests as f64);
+                refs.push(union.len() as f64);
+                let total_f32_bytes = dirs.len() * n * dim * 4
+                    + if escaped {
+                        n * dim * 4
+                    } else {
+                        union.len() * dim * 4
+                    };
+                eb.push(total_f32_bytes);
+            }
+            push_policy(
+                &mut policies,
+                "polygon_greedy_f32_cold_scans",
+                &rp,
+                &rc,
+                &certs,
+                false_c,
+                &slacks,
+                &scans,
+                &refs,
+                0,
+                &eb,
+                &us,
+            );
+        }
+
+        // 4d. TRUE COLD TQ4-Backed Greedy Polygon (empirical shortlist using VerifiedQuantizedIndex::search_into -> exact F32 rerank)
+        {
+            let mut rp = Vec::new();
+            let mut rc = Vec::new();
+            let mut slacks = Vec::new();
+            let mut scans = Vec::new();
+            let mut refs = Vec::new();
+            let mut us = Vec::new();
+            let mut qbytes_list = Vec::new();
+            let mut eb = Vec::new();
+            let step_depth = 10usize;
+            let budget_depth = 160usize;
+            let max_requests = 12usize;
+            let near_tol = 3.0_f64.to_radians();
+            let mut scratch_g = SearchScratch::new(dim, budget_depth);
+            let mut hits = Vec::with_capacity(budget_depth);
+
+            for (qi, (q, jq)) in q_and_jq.iter().enumerate() {
+                let t0 = Instant::now();
+                let mut dirs: Vec<f64> = Vec::new();
+                let mut depths: Vec<usize> = Vec::new();
+                let mut cut_ths: Vec<f64> = Vec::new();
+                let mut union: std::collections::HashSet<usize> = std::collections::HashSet::new();
+                let mut union_scores: std::collections::HashMap<usize, f64> = std::collections::HashMap::new();
+                let mut requests = 0usize;
+
+                for th_init in [
+                    0.0,
+                    0.5 * std::f64::consts::PI,
+                    std::f64::consts::PI,
+                    1.5 * std::f64::consts::PI,
+                ] {
+                    if depths.iter().sum::<usize>() + step_depth <= budget_depth {
+                        let c = th_init.cos();
+                        let s = th_init.sin();
+                        let qdir = normalize_f32(
+                            &q.iter()
+                                .zip(jq.iter())
+                                .map(|(&a, &b)| (c * (a as f64) + s * (b as f64)) as f32)
+                                .collect::<Vec<_>>(),
+                        );
+                        let new_d = step_depth.min(n);
+                        index.search_into(&qdir, new_d, SearchKernel::Auto, &mut scratch_g, &mut hits)?;
+                        requests += 1;
+                        for h in &hits {
+                            if union.insert(h.row) {
+                                union_scores.insert(
+                                    h.row,
+                                    projective_similarity(q, jq, &normalized_spans[h.row * dim..(h.row + 1) * dim]),
+                                );
+                            }
+                        }
+                        let last_exact_cut = hits
+                            .last()
+                            .map(|h| dot_f64(&qdir, &normalized_spans[h.row * dim..(h.row + 1) * dim]))
+                            .unwrap_or(0.0);
+                        dirs.push(th_init);
+                        depths.push(new_d);
+                        cut_ths.push(last_exact_cut);
+                    }
+                }
+
+                let mut best_bound = 1.0_f64;
+                loop {
+                    let mut u_vals: Vec<f64> = union_scores.values().copied().collect();
+                    u_vals.sort_by(|a, b| b.total_cmp(a));
+                    let tau_k = if u_vals.len() >= top_k { u_vals[top_k - 1] } else { 0.0 };
+                    let poly = polygon_max_norm_on_unit_disk(&dirs, &cut_ths);
+                    best_bound = best_bound.min(poly.u_poly);
+                    if best_bound < tau_k {
+                        break;
+                    }
+                    if depths.iter().sum::<usize>() + step_depth > budget_depth || requests >= max_requests {
+                        break;
+                    }
+                    let target_th = poly.worst_vertex_xy[1].atan2(poly.worst_vertex_xy[0]);
+                    let mut near_idx = None;
+                    let mut best_diff = near_tol;
+                    for (i, &dth) in dirs.iter().enumerate() {
+                        let diff = ((target_th - dth + std::f64::consts::PI).rem_euclid(2.0 * std::f64::consts::PI)
+                            - std::f64::consts::PI)
+                            .abs();
+                        if diff < best_diff && depths[i] + step_depth <= budget_depth {
+                            best_diff = diff;
+                            near_idx = Some(i);
+                        }
+                    }
+                    let (scan_th, new_d, slot) = if let Some(idx) = near_idx {
+                        (dirs[idx], (depths[idx] + step_depth).min(n), Some(idx))
+                    } else {
+                        (target_th, step_depth.min(n), None)
+                    };
+                    let c = scan_th.cos();
+                    let s = scan_th.sin();
+                    let qdir = normalize_f32(
+                        &q.iter()
+                            .zip(jq.iter())
+                            .map(|(&a, &b)| (c * (a as f64) + s * (b as f64)) as f32)
+                            .collect::<Vec<_>>(),
+                    );
+                    index.search_into(&qdir, new_d, SearchKernel::Auto, &mut scratch_g, &mut hits)?;
+                    requests += 1;
+                    for h in &hits {
+                        if union.insert(h.row) {
+                            union_scores.insert(
+                                h.row,
+                                projective_similarity(q, jq, &normalized_spans[h.row * dim..(h.row + 1) * dim]),
+                            );
+                        }
+                    }
+                    let last_exact_cut = hits
+                        .last()
+                        .map(|h| dot_f64(&qdir, &normalized_spans[h.row * dim..(h.row + 1) * dim]))
+                        .unwrap_or(0.0);
+                    if let Some(idx) = slot {
+                        depths[idx] = new_d;
+                        cut_ths[idx] = last_exact_cut;
+                    } else {
+                        dirs.push(scan_th);
+                        depths.push(new_d);
+                        cut_ths.push(last_exact_cut);
+                    }
+                }
+
+                let mut res: Vec<(usize, f64)> = union_scores.iter().map(|(&r, &s)| (r, s)).collect();
+                res.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+                let top: Vec<usize> = res[..top_k].iter().map(|&(i, _)| i).collect();
+                us.push(t0.elapsed().as_secs_f64() * 1e6);
+
+                rp.push(recall_of(&top, &gold_proj_top[qi]));
+                rc.push(recall_of(&top, &gold_cos_top[qi]));
+                let ab = &ab_per_q[qi];
+                let tau_gold = ab[gold_proj_top[qi][top_k - 1]].0.hypot(ab[gold_proj_top[qi][top_k - 1]].1);
+                slacks.push((best_bound - tau_gold).max(0.0));
+                scans.push(requests as f64);
+                refs.push(union.len() as f64);
+                qbytes_list.push(requests * n * (dim / 2 + 4));
+                eb.push(union.len() * dim * 4);
+            }
+            push_policy(
+                &mut policies,
+                "polygon_greedy_tq4_cold_empirical",
+                &rp,
+                &rc,
+                &vec![false; ans_queries.len()],
+                0,
+                &slacks,
+                &scans,
+                &refs,
+                ((qbytes_list.iter().sum::<usize>() as f64) / (ans_queries.len() as f64)).round() as usize,
+                &eb,
+                &us,
+            );
         }
 
         // 5. Real TQ4 Empirical Shortlist (M=8, L=20 via VerifiedQuantizedIndex::search_into -> exact FP32 rerank)

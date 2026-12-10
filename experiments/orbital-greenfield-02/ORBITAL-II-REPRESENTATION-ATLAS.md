@@ -52,3 +52,20 @@ On **Jina**, `ord_shift_rot_global` still leads local operators (`0.275` `eval_e
 2. **GEVD Suppressing $C_E$ Hurts, Whereas Post-Hoc Nuisance-Adjusted Metric $W = (C_T + \eta I)^{-1}$ Helps (`C4 vs C7`):** Dividing $C_R$ by $(C_T + 0.2 C_E)$ throws away entity-coupled participation signal (`eval_entity 0.863 -> 0.287` Gemma). Keeping ordinary SVD `ord_shift_rot_global` and scoring with regularized Mahalanobis metric $W$ lifts Gemma to **`0.900` (`eval_entity`)** and **`0.838` (`eval_campaign`)** (`+0.225` boost even on `nr_shift_rot`: `0.287 -> 0.512`)!
 3. **Hard Identity-Conservation Pareto Frontier ($m_E \in \{0..64\}$, `C5`):** Projecting `V_nr` into $P_E^\perp$ reduces identity leakage $\|P_E(f_r(x)-x)\|$ from **`0.125` (Gemma) / `0.144` (Jina) down to `~1e-16`** at `m_E = 8..16` with minimal entity drop (`0.300 -> 0.275` Gemma; `0.075 -> 0.088` Jina), before dropping to `0.163` at `m_E = 64` (Gemma).
 4. **Honest Ceiling on `eval_joint` & `eval_natural` (`C8`):** Even with `ord_shift_rot_global`, joint unseen-entity + unseen-proposition + unseen-implicit-template remains `0.163` (`nonroot5 = 0.575`) on Gemma and `0.100` on Jina, and `eval_natural` (`clean-rust` prose, linear role probe `0.500` Gemma / `0.292` Jina) reaches `0.500` Gemma (`2.5x` `0.200` unmodified) and `0.200–0.250` Jina (`global_procrustes = 0.300`).
+
+---
+
+## 4. Two-Band $(\lambda_\parallel, \lambda_\perp)$ Gain on Unexcluded Full-Pool `full_hit1` ([`closing_checks_cd.py`](file:///C:/code%20land/clean-rust/experiments/orbital-greenfield-02/python/closing_checks_cd.py))
+
+Testing $f_{\lambda_\parallel,\lambda_\perp}(x) = \operatorname{norm}(\lambda_\perp x_\perp + \lambda_\parallel V(R_r p + b_r))$ against the complete unexcluded corpus (`root_concept` left inside the candidate pool, `ord_shift_rot` subspace `rank=16`) directly demonstrates the two-band mechanism without heuristics ([`closing_checks_cd.json`](file:///C:/code%20land/clean-rust/experiments/orbital-greenfield-02/artifacts/closing_checks_cd.json)):
+
+| $(\lambda_\parallel, \lambda_\perp)$ | Gemma `eval_entity` (`full / stayed_root / wr_e`) | Gemma `eval_campaign` (`full / wr_e`) | Gemma `eval_final_reserved` (`full / same6`) | Gemma `eval_natural` (`full`) | Jina `eval_entity` / `eval_campaign` (`full`) |
+|---|---|---|---|---|---|
+| `(1.0, 1.0)` *(default unit)* | `0.025 / 0.975 / 0.000` | `0.063 / 0.000` (`root 0.938`) | `0.000 / 0.000` (`root 1.000`) | `0.000` (`root 1.000`) | `0.000 / 0.000` (`root 1.000`) |
+| `(1.5, 0.7)` | `0.388 / 0.600 / 0.000` | `0.425 / 0.000` | `0.075 / 0.075` | `0.000` | `0.025 / 0.025` |
+| **`(2.0, 0.5)`** | **`0.713`** `/ 0.188 /` **`0.000`** | `0.788 /` **`0.000`** | `0.175 / 0.350` | `0.050` | **`0.213`** `/ 0.113` |
+| **`(2.5, 0.4)`** | `0.688 / 0.050 / 0.113` | **`0.813`** `/ 0.075` | **`0.475 / 0.850`** | `0.100` | `0.163 /` **`0.150`** (`reserved 0.175`) |
+| `(3.0, 0.3)` | `0.438 / 0.013 / 0.413` | `0.513 / 0.438` | `0.450 / 0.950` | **`0.150`** | `0.138 / 0.088` |
+| `(1.0, 0.0)` *(drop $x_\perp$)* | `0.088 / 0.000 /` **`0.900`** | `0.075 /` **`0.913`** | `0.075 / 0.975` | `0.100` | `0.088 / 0.013` (`wr_e 0.81–0.99`) |
+
+- **Proves both halves simultaneously:** At `(1.0, 1.0)`, `93.8%–100%` of unexcluded queries stick to `root_concept`; dropping $x_\perp$ completely `(1.0, 0.0)` collapses entity identity (`87.5%–98.8%` `wrong_entity`). Operating at **`(\lambda_\parallel=2.0..2.5, \lambda_\perp=0.4..0.5)`** lifts unexcluded `full_hit1` from **`0.025 -> 0.713` (`eval_entity`)**, **`0.063 -> 0.813` (`eval_campaign`)**, and **`0.000 -> 0.475` (`eval_final_reserved`)** on Gemma (while showing Jina's ceiling `0.150–0.213` and Gemma `eval_natural` `0.150`).

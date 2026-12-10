@@ -54,9 +54,9 @@
         "exact_refinement_fraction": 1.0,
         "quantized_bytes_per_query": 0,
         "exact_bytes_per_query": 15482880,
-        "mean_us": 3739.254166666667,
-        "p50_us": 3665.5,
-        "p95_us": 3998.5000000000005
+        "mean_us": 3753.8416666666667,
+        "p50_us": 3711.1000000000004,
+        "p95_us": 4064.6
       },
       {
         "policy_id": "exhaustive_fp32_projective",
@@ -70,12 +70,12 @@
         "exact_refinement_fraction": 1.0,
         "quantized_bytes_per_query": 0,
         "exact_bytes_per_query": 15482880,
-        "mean_us": 7587.495833333335,
-        "p50_us": 7608.5,
-        "p95_us": 8269.699999999999
+        "mean_us": 7325.700000000001,
+        "p50_us": 7193.599999999999,
+        "p95_us": 7821.699999999999
       },
       {
-        "policy_id": "polygon_fixed_m8_l20",
+        "policy_id": "polygon_fixed_m8_l20_precomputed_ab_solver_only",
         "recall10_vs_exact_proj": 1.0,
         "recall10_vs_exact_cosine": 0.975,
         "cert_rate": 1.0,
@@ -85,13 +85,13 @@
         "mean_exact_refinements": 110.04166666666667,
         "exact_refinement_fraction": 0.02183366402116402,
         "quantized_bytes_per_query": 0,
-        "exact_bytes_per_query": 338048,
-        "mean_us": 1869.1874999999998,
-        "p50_us": 1900.6,
-        "p95_us": 2299.3
+        "exact_bytes_per_query": 82401,
+        "mean_us": 2015.4541666666664,
+        "p50_us": 2069.7,
+        "p95_us": 2361.7
       },
       {
-        "policy_id": "polygon_fixed_m16_l10",
+        "policy_id": "polygon_fixed_m16_l10_precomputed_ab_solver_only",
         "recall10_vs_exact_proj": 1.0,
         "recall10_vs_exact_cosine": 0.975,
         "cert_rate": 0.7083333333333334,
@@ -101,13 +101,13 @@
         "mean_exact_refinements": 70.29166666666667,
         "exact_refinement_fraction": 0.01394675925925926,
         "quantized_bytes_per_query": 0,
-        "exact_bytes_per_query": 215936,
-        "mean_us": 3909.2291666666665,
-        "p50_us": 4065.0,
-        "p95_us": 4559.299999999999
+        "exact_bytes_per_query": 81765,
+        "mean_us": 3471.337499999999,
+        "p50_us": 3370.7,
+        "p95_us": 4153.2
       },
       {
-        "policy_id": "polygon_greedy_f32_esc12",
+        "policy_id": "polygon_greedy_f32_esc12_precomputed_ab_solver_only",
         "recall10_vs_exact_proj": 1.0,
         "recall10_vs_exact_cosine": 0.975,
         "cert_rate": 1.0,
@@ -117,10 +117,58 @@
         "mean_exact_refinements": 44.0,
         "exact_refinement_fraction": 0.00873015873015873,
         "quantized_bytes_per_query": 0,
-        "exact_bytes_per_query": 135168,
-        "mean_us": 1339.4166666666667,
-        "p50_us": 1264.1,
-        "p95_us": 1640.8
+        "exact_bytes_per_query": 504704,
+        "mean_us": 1515.4625000000003,
+        "p50_us": 1507.0,
+        "p95_us": 1821.8
+      },
+      {
+        "policy_id": "polygon_fixed_m8_l20_cold_f32_scans",
+        "recall10_vs_exact_proj": 1.0,
+        "recall10_vs_exact_cosine": 0.975,
+        "cert_rate": 1.0,
+        "false_certs": 0,
+        "mean_bound_slack": 0.0030143010201229372,
+        "mean_dir_scans": 8.0,
+        "mean_exact_refinements": 110.04166666666667,
+        "exact_refinement_fraction": 0.02183366402116402,
+        "quantized_bytes_per_query": 0,
+        "exact_bytes_per_query": 124201088,
+        "mean_us": 31223.475000000002,
+        "p50_us": 31334.7,
+        "p95_us": 32548.2
+      },
+      {
+        "policy_id": "polygon_greedy_f32_cold_scans",
+        "recall10_vs_exact_proj": 1.0,
+        "recall10_vs_exact_cosine": 0.975,
+        "cert_rate": 1.0,
+        "false_certs": 0,
+        "mean_bound_slack": 0.0,
+        "mean_dir_scans": 6.375,
+        "mean_exact_refinements": 42.833333333333336,
+        "exact_refinement_fraction": 0.008498677248677249,
+        "quantized_bytes_per_query": 0,
+        "exact_bytes_per_query": 96254464,
+        "mean_us": 23621.241666666658,
+        "p50_us": 22846.5,
+        "p95_us": 26593.5
+      },
+      {
+        "policy_id": "polygon_greedy_tq4_cold_empirical",
+        "recall10_vs_exact_proj": 0.9874999999999999,
+        "recall10_vs_exact_cosine": 0.9624999999999999,
+        "cert_rate": 0.0,
+        "false_certs": 0,
+        "mean_bound_slack": 0.0,
+        "mean_dir_scans": 6.583333333333333,
+        "mean_exact_refinements": 45.541666666666664,
+        "exact_refinement_fraction": 0.009036044973544974,
+        "quantized_bytes_per_query": 12873840,
+        "exact_bytes_per_query": 139904,
+        "mean_us": 2004.5333333333335,
+        "p50_us": 2011.6000000000001,
+        "p95_us": 2623.2999999999997
       },
       {
         "policy_id": "tq4_m8_empirical_shortlist",
@@ -134,9 +182,9 @@
         "exact_refinement_fraction": 0.02185846560846561,
         "quantized_bytes_per_query": 15644160,
         "exact_bytes_per_query": 338432,
-        "mean_us": 2685.008333333333,
-        "p50_us": 2613.4,
-        "p95_us": 3121.4
+        "mean_us": 2472.920833333333,
+        "p50_us": 2444.8999999999996,
+        "p95_us": 2831.2
       },
       {
         "policy_id": "tq4_two_proj_residual_certified",
@@ -150,9 +198,9 @@
         "exact_refinement_fraction": 0.4868551587301587,
         "quantized_bytes_per_query": 3911040,
         "exact_bytes_per_query": 7537920,
-        "mean_us": 8902.625,
-        "p50_us": 8776.199999999999,
-        "p95_us": 12045.2
+        "mean_us": 8798.791666666666,
+        "p50_us": 9216.2,
+        "p95_us": 11524.599999999999
       },
       {
         "policy_id": "tq4_int8_fp32_cascade",
@@ -166,9 +214,9 @@
         "exact_refinement_fraction": 0.002860449735449735,
         "quantized_bytes_per_query": 3911040,
         "exact_bytes_per_query": 3907505,
-        "mean_us": 10821.08333333333,
-        "p50_us": 10570.599999999999,
-        "p95_us": 12568.3
+        "mean_us": 10999.595833333331,
+        "p50_us": 10648.400000000001,
+        "p95_us": 13357.0
       },
       {
         "policy_id": "tq4_ordinary_cosine_top20",
@@ -182,9 +230,9 @@
         "exact_refinement_fraction": 0.003968253968253968,
         "quantized_bytes_per_query": 1955520,
         "exact_bytes_per_query": 61440,
-        "mean_us": 331.28333333333336,
-        "p50_us": 308.1,
-        "p95_us": 434.3
+        "mean_us": 356.65000000000003,
+        "p50_us": 320.29999999999995,
+        "p95_us": 581.3
       },
       {
         "policy_id": "tq4_ordinary_cosine_certified",
@@ -198,9 +246,9 @@
         "exact_refinement_fraction": 0.3115162037037037,
         "quantized_bytes_per_query": 1955520,
         "exact_bytes_per_query": 4823168,
-        "mean_us": 4080.8041666666654,
-        "p50_us": 4056.2000000000003,
-        "p95_us": 5300.0
+        "mean_us": 4010.1291666666675,
+        "p50_us": 3979.6,
+        "p95_us": 5210.2
       }
     ]
   },
@@ -259,9 +307,9 @@
         "exact_refinement_fraction": 1.0,
         "quantized_bytes_per_query": 0,
         "exact_bytes_per_query": 15482880,
-        "mean_us": 3689.570833333333,
-        "p50_us": 3686.1,
-        "p95_us": 3736.8
+        "mean_us": 3778.400000000001,
+        "p50_us": 3794.8,
+        "p95_us": 3837.6
       },
       {
         "policy_id": "exhaustive_fp32_projective",
@@ -275,12 +323,12 @@
         "exact_refinement_fraction": 1.0,
         "quantized_bytes_per_query": 0,
         "exact_bytes_per_query": 15482880,
-        "mean_us": 7142.758333333334,
-        "p50_us": 7139.7,
-        "p95_us": 7186.7
+        "mean_us": 7448.479166666667,
+        "p50_us": 7358.599999999999,
+        "p95_us": 7953.4
       },
       {
-        "policy_id": "polygon_fixed_m8_l20",
+        "policy_id": "polygon_fixed_m8_l20_precomputed_ab_solver_only",
         "recall10_vs_exact_proj": 1.0,
         "recall10_vs_exact_cosine": 0.9958333333333332,
         "cert_rate": 1.0,
@@ -290,13 +338,13 @@
         "mean_exact_refinements": 108.29166666666667,
         "exact_refinement_fraction": 0.0214864417989418,
         "quantized_bytes_per_query": 0,
-        "exact_bytes_per_query": 332672,
-        "mean_us": 1610.4416666666668,
-        "p50_us": 1611.1999999999998,
-        "p95_us": 1781.5
+        "exact_bytes_per_query": 82373,
+        "mean_us": 1733.4708333333335,
+        "p50_us": 1736.6000000000001,
+        "p95_us": 1925.3
       },
       {
-        "policy_id": "polygon_fixed_m16_l10",
+        "policy_id": "polygon_fixed_m16_l10_precomputed_ab_solver_only",
         "recall10_vs_exact_proj": 1.0,
         "recall10_vs_exact_cosine": 0.9958333333333332,
         "cert_rate": 0.625,
@@ -306,13 +354,13 @@
         "mean_exact_refinements": 68.66666666666667,
         "exact_refinement_fraction": 0.013624338624338626,
         "quantized_bytes_per_query": 0,
-        "exact_bytes_per_query": 210944,
-        "mean_us": 3512.5249999999996,
-        "p50_us": 3360.7,
-        "p95_us": 4360.700000000001
+        "exact_bytes_per_query": 81739,
+        "mean_us": 4156.925,
+        "p50_us": 4171.4,
+        "p95_us": 4718.1
       },
       {
-        "policy_id": "polygon_greedy_f32_esc12",
+        "policy_id": "polygon_greedy_f32_esc12_precomputed_ab_solver_only",
         "recall10_vs_exact_proj": 1.0,
         "recall10_vs_exact_cosine": 0.9958333333333332,
         "cert_rate": 1.0,
@@ -322,10 +370,58 @@
         "mean_exact_refinements": 44.333333333333336,
         "exact_refinement_fraction": 0.008796296296296297,
         "quantized_bytes_per_query": 0,
-        "exact_bytes_per_query": 136192,
-        "mean_us": 1454.9333333333334,
-        "p50_us": 1423.7,
-        "p95_us": 1845.8999999999999
+        "exact_bytes_per_query": 497989,
+        "mean_us": 1587.3416666666665,
+        "p50_us": 1529.1000000000001,
+        "p95_us": 1970.3
+      },
+      {
+        "policy_id": "polygon_fixed_m8_l20_cold_f32_scans",
+        "recall10_vs_exact_proj": 1.0,
+        "recall10_vs_exact_cosine": 0.9958333333333332,
+        "cert_rate": 1.0,
+        "false_certs": 0,
+        "mean_bound_slack": 0.005067385259753691,
+        "mean_dir_scans": 8.0,
+        "mean_exact_refinements": 108.29166666666667,
+        "exact_refinement_fraction": 0.0214864417989418,
+        "quantized_bytes_per_query": 0,
+        "exact_bytes_per_query": 124195712,
+        "mean_us": 30391.645833333332,
+        "p50_us": 30367.0,
+        "p95_us": 31414.8
+      },
+      {
+        "policy_id": "polygon_greedy_f32_cold_scans",
+        "recall10_vs_exact_proj": 1.0,
+        "recall10_vs_exact_cosine": 0.9958333333333332,
+        "cert_rate": 1.0,
+        "false_certs": 0,
+        "mean_bound_slack": 0.0,
+        "mean_dir_scans": 6.416666666666667,
+        "mean_exact_refinements": 43.583333333333336,
+        "exact_refinement_fraction": 0.008647486772486774,
+        "quantized_bytes_per_query": 0,
+        "exact_bytes_per_query": 94966528,
+        "mean_us": 23001.24166666667,
+        "p50_us": 22420.9,
+        "p95_us": 26347.4
+      },
+      {
+        "policy_id": "polygon_greedy_tq4_cold_empirical",
+        "recall10_vs_exact_proj": 0.9916666666666667,
+        "recall10_vs_exact_cosine": 0.9874999999999999,
+        "cert_rate": 0.0,
+        "false_certs": 0,
+        "mean_bound_slack": 0.0,
+        "mean_dir_scans": 6.458333333333333,
+        "mean_exact_refinements": 43.791666666666664,
+        "exact_refinement_fraction": 0.008688822751322751,
+        "quantized_bytes_per_query": 12629400,
+        "exact_bytes_per_query": 134528,
+        "mean_us": 1873.616666666667,
+        "p50_us": 1778.7,
+        "p95_us": 2402.3999999999996
       },
       {
         "policy_id": "tq4_m8_empirical_shortlist",
@@ -339,9 +435,9 @@
         "exact_refinement_fraction": 0.021626984126984126,
         "quantized_bytes_per_query": 15644160,
         "exact_bytes_per_query": 334848,
-        "mean_us": 2329.8375,
-        "p50_us": 2324.2,
-        "p95_us": 2588.0
+        "mean_us": 2355.4541666666664,
+        "p50_us": 2339.7999999999997,
+        "p95_us": 2605.6
       },
       {
         "policy_id": "tq4_two_proj_residual_certified",
@@ -355,9 +451,9 @@
         "exact_refinement_fraction": 0.3914434523809524,
         "quantized_bytes_per_query": 3911040,
         "exact_bytes_per_query": 6060672,
-        "mean_us": 7648.733333333333,
-        "p50_us": 7451.6,
-        "p95_us": 10948.4
+        "mean_us": 7259.1708333333345,
+        "p50_us": 7324.4,
+        "p95_us": 9700.6
       },
       {
         "policy_id": "tq4_int8_fp32_cascade",
@@ -371,9 +467,9 @@
         "exact_refinement_fraction": 0.002529761904761905,
         "quantized_bytes_per_query": 3911040,
         "exact_bytes_per_query": 3893989,
-        "mean_us": 9190.804166666667,
-        "p50_us": 9195.800000000001,
-        "p95_us": 9574.199999999999
+        "mean_us": 10494.370833333332,
+        "p50_us": 10081.400000000001,
+        "p95_us": 13191.1
       },
       {
         "policy_id": "tq4_ordinary_cosine_top20",
@@ -387,9 +483,9 @@
         "exact_refinement_fraction": 0.003968253968253968,
         "quantized_bytes_per_query": 1955520,
         "exact_bytes_per_query": 61440,
-        "mean_us": 286.2666666666667,
-        "p50_us": 277.6,
-        "p95_us": 379.3
+        "mean_us": 331.7416666666667,
+        "p50_us": 304.20000000000005,
+        "p95_us": 471.5
       },
       {
         "policy_id": "tq4_ordinary_cosine_certified",
@@ -403,9 +499,9 @@
         "exact_refinement_fraction": 0.23973214285714287,
         "quantized_bytes_per_query": 1955520,
         "exact_bytes_per_query": 3711744,
-        "mean_us": 3183.2291666666674,
-        "p50_us": 3090.2,
-        "p95_us": 4271.6
+        "mean_us": 3635.9625,
+        "p50_us": 3621.1,
+        "p95_us": 5471.8
       }
     ]
   }

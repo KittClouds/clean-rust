@@ -37,3 +37,20 @@ Centered cross-covariance coherence compared against shuffled edge targets (`h0_
 
 - **Spherical log weighting ($\theta / \sin\theta$) provides NO advantage over angle-matched projected Euclidean feedback:** Recall@10 ties across every tested `(dataset, model, alpha)` pair (`0.5833` / `0.5694` / `0.5625` / `0.5486`), while MRR and nDCG slightly *degrade* vs projected Euclidean on `h0_scale` (`0.5723 -> 0.5480` Gemma at `alpha=0.12`; `0.5608 -> 0.5400` Jina at `alpha=0.20`) because upweighting angularly distant graph neighbors amplifies coarse `ast_parent` heading drift (`+0.17` coherence vs `ast_sibling` `+0.37`).
 - **Discrete graph neighborhoods beat continuous steering on Jina (`0.6250` R@10, `+5` new hits at cost of `22.6` extra dot evals without a second global scan)**, whereas **lightweight `graph_free_rf` (`1` extra scan)** beats graph feedback on Gemma (`0.8125` `h0`, `0.5972` `h0_scale`).
+
+---
+
+## 4. `ast_sibling`-Filtered Graph Expansion & Feedback on `h0_scale` ([`closing_checks_cd.py`](file:///C:/code%20land/clean-rust/experiments/orbital-greenfield-02/python/closing_checks_cd.py))
+
+Filtering 1-hop graph edges by typed channel before expansion or centroid construction cuts fan-out **`3.8x–4.7x`** while improving precision (`MRR/nDCG`) on Gemma and retaining discrete gain on Jina ([`closing_checks_cd.json`](file:///C:/code%20land/clean-rust/experiments/orbital-greenfield-02/artifacts/closing_checks_cd.json)):
+
+| Edge Filter & Policy (`h0_scale`, `alpha=0.12`) | Gemma Avg Nbrs | Gemma (`R@10 / MRR / nDCG / new`) | Jina Avg Nbrs | Jina (`R@10 / MRR / nDCG / new`) |
+|---|---:|---:|---:|---:|
+| `all_edges__only_pool` | `22.6` | `0.5833 / 0.5751 / 0.4778 / 0` | `26.2` | `0.6250 / 0.5594 / 0.4938 / 5` |
+| `all_edges__proj_euclid` / `spherical_log` | `22.6` | `0.5833 / 0.5723 / 0.4819` vs `0.5480 / 0.4718` | `26.2` | `0.5625 / 0.5650 / 0.4697` vs `0.5580 / 0.4645` |
+| `ast_parent__only_pool` | `17.2` | `0.5833 / 0.5751 / 0.4778 / 0` | `21.2` | `0.6111 / 0.5594 / 0.4881 / 5` |
+| `ast_sibling__only_pool` | **`6.0`** | `0.5833 / 0.5705 / 0.4776 / 1` | **`5.6`** | `0.6111 / 0.5641 / 0.4881 / 4` |
+| **`sibling_plus_v3__only_pool`** | **`6.0`** | `0.5833 / 0.5705 / 0.4776 / 1` | **`5.6`** | **`0.6250 / 0.5641 / 0.4940 / 5`** |
+| **`ast_sibling__proj_euclid` / `spherical_log`** | **`6.0`** | **`0.5833 / 0.6045 / 0.4933`** *(tied!)* | **`5.6`** | **`0.5833 / 0.5723–0.5726 / 0.4745 / 2`** |
+
+**Conclusion:** Pruning `ast_parent` drops fan-out from `22.6–26.2` down to **`5.6–6.0` neighbors**, recovers **`all_edges` full `R@10 = 0.6250`** on Jina via `sibling_plus_v3__only_pool` with **4.7x fewer neighbor evaluations** (and higher `MRR/nDCG`: `0.5641 / 0.4940` vs `0.5594 / 0.4938`), and eliminates the `spherical_log` vs `proj_euclid` degradation on both models (`0.6045` Gemma MRR). Discrete `sibling_plus_v3` candidate pooling remains strictly stronger than continuous vector steering on Jina (`0.6250` vs `0.5972`), while Gemma still gets top `R@10` from graph-free RF (`0.5972` vs `0.5833`).
