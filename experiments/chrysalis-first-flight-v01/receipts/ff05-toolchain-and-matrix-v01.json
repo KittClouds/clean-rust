@@ -1,0 +1,81 @@
+{
+  "schema": "ff-toolchain-receipt/v01",
+  "work_package": "FFQ-05",
+  "as_of": "2026-12-06",
+  "tested_commit": "9be14d2a",
+  "decision_record": "experiments/chrysalis-first-flight-v01/FFQ-05-TOOLCHAIN-AND-MATRIX-V01.md",
+  "toolchain": {
+    "pin": "rust/incremental-fst/rust-toolchain.toml channel 1.96.0 (rustfmt, clippy)",
+    "installed_by_name": true,
+    "install_approved_by": "owner, 2026-12-06",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "rustfmt": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)",
+    "clippy": "clippy 0.1.96 (ac68faa20c 2026-05-25)",
+    "earlier_runs_used": "cargo +stable (same compiler, same version string and hash)",
+    "install_side_effect": "rustup self-update reported a link error on cargo-miri.exe; rustup 1.29.3 remains functional"
+  },
+  "matrix": [
+    {"configuration": "default (serde)", "command": "cargo test", "passed": 94, "failed": 0, "log": "ffq05-pin-test-default.log", "log_sha256": "82DC207F12E95B50F58C3C72913307E249CB71779A27E82AA66B3F3B354DE8E8"},
+    {"configuration": "default doctests", "command": "cargo test --doc", "passed": 2, "failed": 0, "log": "ffq05-pin-doctest-default.log", "log_sha256": "C5BB22C1105D94804BE4A6D76D422EB32199526AD52085C859543B0F1EDC6D67"},
+    {"configuration": "no default features", "command": "cargo test --no-default-features", "passed": 77, "failed": 0, "log": "ffq05-pin-test-nodefault.log", "log_sha256": "7D58DD27FBF04D9EF3C069914B785FA089BD832886786B52DF69F98851466E99"},
+    {"configuration": "mmap alone", "command": "cargo test --no-default-features --features mmap", "passed": 78, "failed": 0, "log": "ffq05-pin-test-mmap.log", "log_sha256": "CAC2DF9D895B19034D102023F9EAB4648B67D93C6014E62DC482AA9BEC3B64D9"},
+    {"configuration": "pulse alone", "command": "cargo test --no-default-features --features pulse", "passed": 77, "failed": 0, "log": "ffq05-pin-test-pulse.log", "log_sha256": "2F915459E30B58F45070291FD70B9DCC0C1724F9FDE9AAD2FD114790E6E0AC1D"},
+    {"configuration": "all features", "command": "cargo test --all-features", "passed": 95, "failed": 0, "log": "ffq05-pin-test-all.log", "log_sha256": "19B2E7DFC13686F06F8B114E4BD08101844B9C5FA4224667F4532B2559A489A3"},
+    {"configuration": "all features doctests", "command": "cargo test --doc --all-features", "passed": 2, "failed": 0, "log": "ffq05-pin-doctest-all.log", "log_sha256": "1F66C200059E83DA9AEF94DE83DED021C726933159A21CE86677289483536CF4"},
+    {"configuration": "clippy, all targets, all features", "command": "cargo clippy --all-targets --all-features", "diagnostics": 0, "log": "ffq05-pin-clippy-all.log", "log_sha256": "77B55BDBA709936A4CB0E044CC7E11C4CC7D6CEF0DC42C755931099FE1051610"}
+  ],
+  "formatting": {
+    "command": "cargo fmt --check",
+    "hunks": 23,
+    "hunks_present_in_baseline_08c04d90": 23,
+    "files_written_by_campaign_clean": true,
+    "log": "ffq05-pin-fmt.log",
+    "log_sha256": "F2185FA3532919814F9C2E78E76732F009D833D65F935FC620399755A3F87AD6"
+  },
+  "unsafe_review": {
+    "sites": [
+      "src/core.rs persisted_from_mmap (unsafe fn, mmap feature)",
+      "src/map/mod.rs from_persisted_mmap (pub unsafe fn, mmap feature)",
+      "src/set/mod.rs from_persisted_mmap (pub unsafe fn, mmap feature)"
+    ],
+    "guard": "src/lib.rs #![cfg_attr(not(feature = \"mmap\"), forbid(unsafe_code))]",
+    "qualified_build_contains_unsafe": false,
+    "transitive_dependencies_reviewed": false
+  },
+  "dependencies_locked": {
+    "fst": "0.4.7",
+    "memmap2": "0.9.12 (mmap only)",
+    "serde": "1.0.229 (default)",
+    "serde_json": "1.0.154 (dev only)",
+    "advisory_check": "not run (cargo-audit not installed)"
+  },
+  "clean_checkout": {
+    "method": "git archive 9be14d2a rust/incremental-fst, then cargo test --locked under the pin",
+    "default_passed": 94,
+    "default_failed": 0,
+    "lockfile_hash_with_crlf_export": "b1898c402806f80a8b36b269eff18f1cce20c6b265720d7df57a323112d4bb3d",
+    "lockfile_hash_committed_blob_with_crlf_removed": "ab5377e035c4ba553690683ff088d66fde0ba458fa60682999097092e9740e93",
+    "lockfile_hash_unchanged_by_build": true,
+    "line_endings": "core.autocrlf=true; git archive writes CRLF; compare with CRs removed"
+  },
+  "baseline_08c04d90": {
+    "command": "cargo test --locked (default serde and mmap, cargo +stable)",
+    "unit_and_integration_passed": 72,
+    "doctests_passed": 2,
+    "total_passed": 74,
+    "total_failed": 0,
+    "reconciles_with": "FFQ-00 receipt ff-baseline-default-test-v01.json (72, cargo test --all-targets, no doctests)"
+  },
+  "residuals": [
+    {"id": "R-FMT", "text": "23 baseline formatting hunks in 8 files not reformatted (protected candidate source); owner decision"},
+    {"id": "R-MSRV", "text": "declared rust-version 1.85 not verified; needs a 1.85 toolchain download, owner approval required"},
+    {"id": "R-ADV", "text": "advisory audit not run; needs cargo-audit install, owner approval required"},
+    {"id": "R-PIN-COMMENT", "text": "rust-toolchain.toml comment says the install was not made; stale, corrected in FFQ-07"}
+  ],
+  "not_covered": [
+    "platforms other than Windows x86-64",
+    "release-profile correctness tests across the full suite (concurrency suite run in release in FFQ-03)"
+  ],
+  "review": "Automated test and lint results. Not a release decision."
+}

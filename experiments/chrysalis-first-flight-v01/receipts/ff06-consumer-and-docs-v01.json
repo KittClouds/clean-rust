@@ -1,0 +1,46 @@
+{
+  "schema": "ff-consumer-receipt/v01",
+  "work_package": "FFQ-06",
+  "as_of": "2026-12-06",
+  "code_commit": "9be14d2a",
+  "consumer_crate": {
+    "path": "experiments/chrysalis-first-flight-v01/consumer-smoke",
+    "depends_on": "rust/incremental-fst by path, public API only",
+    "toolchain": "rust-toolchain.toml 1.96.0 (pinned)",
+    "lockfile_generated_offline": true,
+    "offline_build": "cargo test --offline (no network)",
+    "test_result": {"unit_passed": 1, "integration_passed": 6, "failed": 0},
+    "tests": [
+      "crc32_matches_the_standard_check_value",
+      "set_membership_and_change_reporting",
+      "search_and_stream_agree_with_a_model_across_rebuilds",
+      "map_values_overrides_removals_and_bulk_insert",
+      "persistence_route_restores_with_digest_and_rejects_tampering",
+      "invalid_configuration_is_a_matchable_error_not_a_panic",
+      "metrics_expose_the_counters_an_operator_needs"
+    ],
+    "clippy_diagnostics": 0,
+    "fmt_before_format_exit": 1,
+    "fmt_after_format_exit": 0
+  },
+  "logs": [
+    {"file": "ff06-consumer-fmt.log", "sha256": "2AF9AA58EDD768823CAB7DC2D5DF4205503DE49FA3AF45A3CE6561A25C1781BC", "note": "before cargo fmt; exit 1"},
+    {"file": "ff06-consumer-fmt-after.log", "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855", "note": "after cargo fmt"},
+    {"file": "ff06-consumer-clippy.log", "sha256": "06EEBE25C04B948F6DAF20B049D2417C5168D79D06B8A32B917A89562F7F0CA6", "note": "clippy --all-targets, 0 diagnostics"},
+    {"file": "ff06-consumer-test.log", "sha256": "F5BA38DF98900D77370EE86CBDA5532A468E452AFF373E59158C1701B4EB0E61", "note": "cargo test --offline, 7 passed"}
+  ],
+  "documents": [
+    {"file": "FFQ-06-PRODUCTION-GUIDE-V01.md", "sha256": "64FB3080BC08418A360548028CC6F16C9877902C19CF2AD31628CAB4A07ECE65"},
+    {"file": "FFQ-06-OPERATING-CONTRACT-V01.md", "sha256": "A6A103F146D4F9FA2EE78FC88F6711758507B9ABF6F588A48F166107B19821EA"},
+    {"file": "FFQ-06-CHANGELOG-AND-COMPATIBILITY-V01.md", "sha256": "48CC3BC1FFC048EAD97B098CFFEF7D9C85FFBCAD3A01B1111BCB0092EF741AA9"}
+  ],
+  "compatibility_checks": {
+    "public_signatures_changed_since_08c04d90": false,
+    "serialised_buffer_format_changed": false,
+    "check_arena_changed": false,
+    "fst_version_locked": "0.4.7 at both 08c04d90 and HEAD",
+    "default_feature_change": "mmap removed from default"
+  },
+  "residuals_carried": ["R-MSRV", "R-ADV", "R-FMT", "R-PIN-COMMENT", "R-F14", "R-PANIC", "R-DUR", "R-WRITERS", "R-SEARCH"],
+  "review": "Automated test results and document hashes. A single consumer, on Windows x86-64. Not a release decision."
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "ff-receipt/v01",
+  "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
+  "work_package": "FFQ-07",
+  "receipt": "ff07-candidate-release-v01",
+  "status": "verified",
+  "candidate_commit": "e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3",
+  "candidate_crate_tree": "e3b5bd3fecba8e971a09fd8816357b1e911f1ebc",
+  "candidate_src_tree": "5cd86e4e0f069fc92f02d87c1a47cee86a7695af",
+  "candidate_history": [
+    "08c04d90: starting state (FFQ-00)",
+    "72972a17: bulk_insert rewrite (FFQ-04 correction)",
+    "5a24e3df: README correction; timing run commit; src tree 5cd86e4e",
+    "6a178115: FF-G4 search oracle, test only",
+    "f3736728: README wording (release link)",
+    "e19c5d36: declared rust-version 1.96.0 (was 1.85, unverified)"
+  ],
+  "candidate_change_since_final_matrix": "6a178115 to e19c5d36 changes README.md (one line) and Cargo.toml (rust-version only). Cargo.lock and every file under src/, tests/ and examples/ are unchanged. The final matrix (receipts/ff07-final-matrix-v01.json) ran on 6a178115; this receipt re-runs the default tests and clippy on e19c5d36.",
+  "toolchain": {
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "method": "git archive of e19c5d36 into a clean directory, then the commands below. No file from the working tree is used.",
+  "verification": {
+    "cargo_test_default": {"command": "cargo test --locked --no-fail-fast", "exit": 0, "passed": 98, "failed": 0},
+    "cargo_clippy_all_targets": {"command": "cargo clippy --locked --all-targets", "exit": 0, "diagnostics": 0}
+  },
+  "package": {
+    "command": "cargo package --locked --no-verify (run twice on the same export)",
+    "file": "experiments/chrysalis-first-flight-v01/release/incremental-fst-0.1.0.crate",
+    "sha256": "d6e0d2b79e4097737b24ac719ab5e22a682a513207930a2440b22c06464396ea",
+    "size_bytes": 73370,
+    "files": 35,
+    "reproducible": true,
+    "reproduction": "Second packaging pass produced a byte-identical .crate (cmp identical; same sha256).",
+    "verify_skipped": "--no-verify skips the build of the packaged crate. The same tree was built and tested in the export above.",
+    "cargo_note": "cargo printed 'Updating crates.io index' during packaging. That is cargo's manifest resolution step. The crate has no registry dependency beyond the locked set, and the build used the already-cached sources. Network activity was not separately captured."
+  },
+  "logs_sha256": {
+    "ffq07-candidate-status.txt": "d6d9016085f29510d04b38187d0f901e1584ecf74d851a536028826f81f81e94",
+    "ffq07-candidate-test.log": "c4c120cab1b6fa68deaf7a53c161784b275574d70bebb8e68ecd76d6d03961f9",
+    "ffq07-candidate-clippy.log": "acd2b85718bd48f2c14b72482fcf09efe3d2ef560d2cf8e1697fa7b2330fafa7",
+    "ffq07-candidate-package-1.log": "9f3e458d0f09868f0941a265d15528f09cc0c7589263aa2ef3ea58dd22a24b44",
+    "ffq07-candidate-package-2.log": "9f3e458d0f09868f0941a265d15528f09cc0c7589263aa2ef3ea58dd22a24b44"
+  },
+  "evidence_location": "Logs are in the session scratchpad and are not committed. This receipt and its hashes are the record.",
+  "review": {"kind": "ai_only", "reviewers": []}
+}

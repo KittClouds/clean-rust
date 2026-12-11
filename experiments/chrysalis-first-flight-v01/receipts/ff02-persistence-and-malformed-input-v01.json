@@ -1,0 +1,100 @@
+{
+  "schema": "ff-test-receipt/v01",
+  "work_package": "FFQ-02",
+  "as_of": "2026-12-06",
+  "base_commit": "217eb72f",
+  "decision_record": "experiments/chrysalis-first-flight-v01/FFQ-02-PERSISTENCE-AND-ADMISSION-V01.md",
+  "changes": [
+    "IncrementalFstError::InvalidConfig added (enum is non_exhaustive)",
+    "core::resolve_options returns Result and validates thresholds (D-07)",
+    "mmap removed from default features; constructors and mmap test remain behind the feature (D-04)",
+    "lib.rs doc for mmap updated",
+    "predicate_differential_tests.rs call sites take unwrap (no behaviour change)",
+    "tests/ff02_malformed_and_persistence.rs added"
+  ],
+  "test_file": "rust/incremental-fst/tests/ff02_malformed_and_persistence.rs",
+  "test_file_sha256": "9B33CA8061D17690280BE4ED031F71A464FE828EA15CEC9131CFDB81CBB27CF2",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "profile": "debug",
+  "commands": [
+    {
+      "command": "cargo test --test ff02_malformed_and_persistence -- --nocapture",
+      "features": "default (serde)",
+      "result": "pass",
+      "passed": 9,
+      "failed": 0,
+      "log_sha256": "0DB802B01FA7DB75BF6B3731556E90FF34D098CEE2183D4C8C2D87AE6D9FBB24",
+      "log_lines": 20
+    },
+    {
+      "command": "cargo test --lib --test e2e --test v02_contracts --test v02_differential",
+      "features": "default (serde)",
+      "result": "pass",
+      "passed": { "lib": 29, "e2e": 18, "v02_contracts": 21, "v02_differential": 3 },
+      "failed": 0,
+      "log_sha256": "BD31A6546928BE57774C7F7D7BE0260F8E6EC697E1069552DBD0ACD71E8C0869"
+    },
+    {
+      "command": "cargo test --features mmap --test e2e",
+      "features": "mmap (opt-in)",
+      "result": "pass",
+      "passed": { "e2e": 19 },
+      "failed": 0,
+      "note": "includes mmap_round_trip",
+      "log_sha256": "36AD32E12314D005D6E764B3541C3ABC5469D947F3CD4014A8B76041633BFCE2"
+    },
+    {
+      "command": "cargo test --no-default-features --features serde --lib --test e2e --test v02_contracts --test v02_differential --test ff02_malformed_and_persistence",
+      "features": "serde only",
+      "result": "pass",
+      "passed": { "lib": 29, "e2e": 18, "v02_contracts": 21, "v02_differential": 3, "ff02_malformed_and_persistence": 9 },
+      "failed": 0,
+      "log_sha256": "C84D7E04ABA17E7CA75555D35BDB7996C3CF3F9FD5D4A44B63B243EDAE74C15A"
+    },
+    {
+      "command": "cargo test --features pulse --lib --test e2e",
+      "features": "default (serde) plus pulse",
+      "result": "pass",
+      "passed": { "lib": 29, "e2e": 18 },
+      "failed": 0,
+      "log_sha256": "3073ABC945170143AC3D09B72C6F76C33BA0CE86554C29E45B3ABA61A8CF4A6A"
+    }
+  ],
+  "warnings": "none in any log above",
+  "characterisation": {
+    "damaged_base_images": {
+      "base_bytes": 94,
+      "keys": 300,
+      "candidates": 126,
+      "mutations": "every truncation length, and XOR 0xFF at every third byte",
+      "outcomes": {
+        "HeaderRejected": 39,
+        "Panicked": 71,
+        "SilentlyWrong": 8,
+        "Identical": 8,
+        "QueryError": 0,
+        "Runaway": 0
+      },
+      "source_line": "FFQ-02 damaged base images: 126 candidates, ... (ff02 log, 2026-12-06 run)"
+    },
+    "set_buffer_candidates": {
+      "tried": 931,
+      "rejected": 915,
+      "accepted_and_consistent": 16,
+      "failed": 0
+    },
+    "map_buffer_candidates": {
+      "tried": 1547,
+      "rejected": 1517,
+      "accepted_and_consistent": 30,
+      "failed": 0
+    },
+    "caveat": "One base image and one mutation scheme. The counts show that the boundary exists. They are not rates."
+  },
+  "not_covered": [
+    "process interruption during a durable write (consumer-side; FFQ-07 scope statement)",
+    "search with automata other than byte-prefix (FFQ-03 or FF-G4)",
+    "release-profile runs of this file (FFQ-04 or FFQ-05)"
+  ],
+  "review": "automated test result; no human adjudication"
+}

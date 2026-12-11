@@ -1,0 +1,60 @@
+{
+  "schema": "pulse-independent-oracle-receipts/v01",
+  "campaign": "LEXICON-CHRYSALIS-PULSE-V01",
+  "date": "2026-12-05",
+  "oracle": "BTreeSet<Vec<u8>> updated from the same trace; per-mutation change type checked; full-state comparison at ten checkpoints and at end",
+  "independence_note": "The oracle shares only the key bytes and trace with the engine. It does not use the engine's buffer, plan or counter code. It is not an independent implementation of the FST itself.",
+  "controls": [
+    {
+      "id": "C-ORACLE-CLEAN",
+      "expected": "status ok with an honest oracle",
+      "observed": "status=ok",
+      "pass": true
+    },
+    {
+      "id": "C-ORACLE-FAULT",
+      "expected": "status mismatch when the oracle is deliberately wrong",
+      "observed": "status=mismatch detail=step 199: len 1200 != oracle 1199",
+      "pass": true
+    },
+    {
+      "id": "C-COUNTER-CLEAN",
+      "expected": "counters consistent on an honest run with rebuilds",
+      "observed": "rebuilds=10 consistent=true",
+      "pass": true
+    },
+    {
+      "id": "C-COUNTER-TAMPER",
+      "expected": "each tampered counter is detected",
+      "observed": "rebuild_metric_detected=true attempt_detected=true compaction_detected=true",
+      "pass": true
+    },
+    {
+      "id": "C-TRACE-REPEAT",
+      "expected": "regenerating the same trace gives the same fingerprint",
+      "observed": "equal=true",
+      "pass": true
+    },
+    {
+      "id": "C-TRACE-DROP",
+      "expected": "dropping one operation changes the fingerprint",
+      "observed": "changed=true",
+      "pass": true
+    },
+    {
+      "id": "C-DET-REPLAY",
+      "expected": "two verify passes on the same trace give identical counters and proxies",
+      "observed": "equal=true status=ok/ok",
+      "pass": true
+    },
+    {
+      "id": "C-DET-PASSES",
+      "expected": "timing pass counters equal verify pass counters (no oracle influence)",
+      "observed": "equal=true",
+      "pass": true
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "source_receipt": "receipts/PULSE-INSTRUMENT-CONTROLS-V01.json"
+}

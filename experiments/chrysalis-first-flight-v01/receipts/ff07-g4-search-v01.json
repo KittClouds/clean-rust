@@ -1,0 +1,40 @@
+{
+  "schema": "ff-receipt/v01",
+  "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
+  "work_package": "FFQ-07",
+  "gate": "FF-G4",
+  "receipt": "ff07-g4-search-v01",
+  "status": "verified",
+  "added_in_commit": "6a178115af6ca4450cffbc322c1104a3ce4242b8",
+  "test_file": "rust/incremental-fst/tests/g4_search_enumeration.rs",
+  "test_blob_sha256": "8dd06300dfe1624ee62f5b8aa2aad8988e7ade15e2c790fd38261b2d3990b838",
+  "purpose": "FF-G4 search, enumeration and cardinality. ff01 checks search only with a byte-prefix automaton. This test adds automaton shapes that behave differently from a prefix, and checks them against the BTreeSet and BTreeMap models.",
+  "automata": {
+    "MatchAll": "start state accepts; will_always_match holds. Result must equal the full model in key order.",
+    "MatchNone": "start state cannot match; can_match false. Result must be empty.",
+    "Contains(needle)": "unanchored substring. The state carries the last needle.len()-1 bytes, so a match starting mid-key is found. Needles are 1 to 3 bytes, usually a slice of a real key."
+  },
+  "checks": [
+    "Every step: len() equals the model length.",
+    "Every 50 steps: stream() count equals the model length, and stream() equals the model in key order.",
+    "Every 50 steps and on about one step in four: match-all, match-none and one substring search compared with the model filtered by the same rule.",
+    "Each seed must produce at least one substring query that hits and at least one that misses. Without this, equality could pass with empty results on both sides."
+  ],
+  "operations": "insert, remove, bulk_insert of up to 64 keys, force_rebuild, checkpoint and from_checkpoint restore. Keys are the admitted domain of ff01: empty, 256-byte, UTF-8, short colliding, and arbitrary bytes. Rebuild threshold 64 additions, so rebuilds occur during the run.",
+  "seeds": [101, 211, 317],
+  "steps_per_seed": 1500,
+  "results": {
+    "default_profile_final_run": {"passed": 2, "failed": 0, "seconds": 219.68},
+    "release_profile_final_run": {"status": "passed as part of the release run, 98 tests in total", "log_sha256": "a54d61749a0e3e4655bd31d61c688c9b0affc7ae00eb163e622bc907faf93321"},
+    "development_run_before_counters": {"passed": 2, "failed": 0, "seconds": 226.85, "note": "First version, before the hit and miss requirement was added."},
+    "development_run_with_counters": {"passed": 2, "failed": 0, "seconds": 225.63, "note": "Same file after the hit and miss requirement and before rustfmt. rustfmt changed line wrapping only."}
+  },
+  "logs_sha256": {
+    "ffq07-final-default.log": "21fe1260321c0766e14dc7937645f6433933886b543b1f2969cc0e20f8bf61dc"
+  },
+  "limits": [
+    "Covers the three automaton shapes above and the prefix shape in ff01. Other automata, such as fst's Levenshtein, are not in the qualified set.",
+    "Searches run against the admitted key domain. Keys beyond 256 bytes are outside the envelope."
+  ],
+  "review": {"kind": "ai_only", "reviewers": []}
+}

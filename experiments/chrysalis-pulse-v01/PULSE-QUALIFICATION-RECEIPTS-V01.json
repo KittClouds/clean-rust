@@ -1,0 +1,133 @@
+{
+  "schema": "pulse-qualification-receipts/v01",
+  "campaign": "LEXICON-CHRYSALIS-PULSE-V01",
+  "work_package": "PU-06",
+  "date": "2026-12-06",
+  "status": "ai-only, exploratory evidence. Not human-adjudicated. Qualifies the candidate instrument and the production crate for the campaign. Does not promote the candidate.",
+  "candidate": {
+    "branch": "lexicon-chrysalis-pulse-v01",
+    "base_commit": "f0009cca8660cd22a20e7cf375cc9ad6ae1662f2",
+    "crate": "rust/incremental-fst",
+    "pulse_feature": "off by default; experiment-only knobs and probes",
+    "changed_production_files": [
+      "rust/incremental-fst/Cargo.toml",
+      "rust/incremental-fst/src/core.rs",
+      "rust/incremental-fst/src/lib.rs",
+      "rust/incremental-fst/src/map/arena.rs",
+      "rust/incremental-fst/src/map/mod.rs",
+      "rust/incremental-fst/src/set/arena.rs",
+      "rust/incremental-fst/src/set/mod.rs",
+      "rust/incremental-fst/src/types.rs",
+      "rust/incremental-fst/src/pulse.rs (new, cfg(feature = \"pulse\"))",
+      "rust/incremental-fst/src/predicate_differential_tests.rs (new, cfg(test) only)"
+    ],
+    "harness_binary_sha256": "15FA9C68C285BB84B977A5CF15B4D7CE7A770C249F6700798BC8C6285070F619",
+    "harness_binary_built": "2026-12-05 22:07:02 local",
+    "source_timing_note": "Every production source file was last written before the harness binary was built, except src/lib.rs (one cfg(test) module line) and src/predicate_differential_tests.rs (cfg(test) only). Neither enters the release library or the harness binary."
+  },
+  "toolchain": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "host": "x86_64-pc-windows-msvc"
+  },
+  "pre_campaign_baseline_pu00": {
+    "all_features_release_tests_passed": 70,
+    "default_release_tests_passed": 70,
+    "no_default_release_tests_passed": 61,
+    "logs": [
+      "receipts/pu00-baseline-test-all-features-release.log",
+      "receipts/pu00-after-edit-test-all-features-release.log",
+      "receipts/pu00-after-edit-test-default-release.log",
+      "receipts/pu00-after-edit-test-no-default-release.log"
+    ]
+  },
+  "candidate_verification": {
+    "driver": "receipts/pu06-verify-status.txt (exit codes per command)",
+    "commands": [
+      {
+        "id": "test-all-features-release",
+        "command": "cargo test --release --all-features",
+        "exit_code": 0,
+        "log": "receipts/pu06-verify-test-all-features-release.log",
+        "sha256": "9B4F93624CB2FE4AF1FF3C3169627C770664743186E0E97086BC4BF946423A9F",
+        "test_binaries": 5,
+        "passed": 74,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "id": "test-all-features-debug",
+        "command": "cargo test --all-features",
+        "exit_code": 0,
+        "log": "receipts/pu06-verify-test-all-features-debug.log",
+        "sha256": "A22E33FBCF59556E4433E07C1ACC3D7CDE42AE5AE66C12E54C4DFEF97DDA3A14",
+        "test_binaries": 5,
+        "passed": 74,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "id": "test-no-default-features-release",
+        "command": "cargo test --release --no-default-features",
+        "exit_code": 0,
+        "log": "receipts/pu06-verify-test-no-default-features-release.log",
+        "sha256": "D18813ABDF446A8302DFE6C8914D096E45555CF515C539E6B791BC5C4F9FF303",
+        "test_binaries": 5,
+        "passed": 65,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "id": "clippy-all-features",
+        "command": "cargo clippy --all-features --all-targets -- -D warnings",
+        "exit_code": 0,
+        "log": "receipts/pu06-verify-clippy-all-features.log",
+        "sha256": "20C54AE94E2B8077520307917609653F66C04E5942D3F1F1A1C563708B78D7A2",
+        "warnings_or_errors": 0
+      },
+      {
+        "id": "clippy-default",
+        "command": "cargo clippy --all-targets -- -D warnings",
+        "exit_code": 0,
+        "log": "receipts/pu06-verify-clippy-default.log",
+        "sha256": "D4919EB0DA001E82AD27CBAA863B78293F754E791B6837CB4F2208593CA606AF",
+        "warnings_or_errors": 0
+      }
+    ],
+    "count_reconciliation": "Baseline plus four new differential tests: all-features 70 to 74, no-default 61 to 65. The default-feature debug count was not run in PU-06; the default-feature release count was 70 at PU-00."
+  },
+  "differential_test": {
+    "file": "rust/incremental-fst/src/predicate_differential_tests.rs",
+    "purpose": "Checks the refactored predicates against the pre-campaign expressions restated in the test.",
+    "tests": [
+      "production_compaction_rule_matches_pre_campaign_gate_on_grid: every (len, dead) with len up to 9,000 and dead up to len + 2",
+      "production_compaction_rule_matches_pre_campaign_gate_at_extremes: saturating and usize-limit cases",
+      "default_options_resolve_to_production_compaction",
+      "fixed_adds_threshold_matches_pre_campaign_trigger: live >= threshold against live >= adds_count, for adds 1 to 10,000"
+    ],
+    "limitation": "The reference expressions are restated by hand from f0009cca. A mutation test of the differential module itself was not run."
+  },
+  "harness_control_status": {
+    "source": "receipts/PULSE-INSTRUMENT-CONTROLS-V01.json (PU-01)",
+    "controls_passing": "23 of 23 (recorded at PU-01; the instrument has not been changed since, except the cfg(test) module above)"
+  },
+  "confirmation": {
+    "status": "complete (2026-12-06). Analysed by harness/scripts/analyse-confirmation.ps1 into PULSE-CONFIRMATION-SUMMARY-V01.json",
+    "seeds": [101, 102, 103],
+    "driver_runs": [
+      "receipts/raw/pu06-confirm-p0-p3-records.jsonl and -peak.jsonl (P0, P1, P2, P3; both bases; all six workloads; 288 lines each)",
+      "receipts/raw/pu06-confirm-p1-dels015-records.jsonl and -peak.jsonl (P1 at deletes ratio 0.15; sensitivity arm, not selectable; 72 lines each)"
+    ],
+    "result_summary": "P0-P3: 144 of 144 verify ok, no fault, no failed rebuild. P0 max regret 4.248394 within screening bound 4.2636344. P1 max regret 1.000000 but fails the responsiveness gate at W4 base 50000. Eligible set P0 only; selected P0. P5 clauses both not met (P5_NOT_REQUIRED). Sensitivity arm 36 of 36 ok, not selectable. Disposition PULSE_PARTIAL (PULSE-TERMINAL-DISPOSITION-V01.json)."
+  },
+  "stop_conditions_checked": {
+    "oracle_mismatch": "none (all verify passes ok in screening, sweeps and confirmation)",
+    "failed_rebuild_with_persisted_change": "none (failed_rebuilds = 0 in every run)",
+    "peak_working_set_over_2_GiB": "none (see PULSE-RESOURCE-BOUNDARY-RECEIPTS-V01.json)",
+    "scope_expansion": "none recorded"
+  },
+  "git": {
+    "commit_identity": "KittClouds",
+    "push": "not performed"
+  }
+}

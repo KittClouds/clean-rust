@@ -1,0 +1,89 @@
+{
+  "schema": "ff-performance-receipt/v01",
+  "work_package": "FFQ-04",
+  "as_of": "2026-12-06",
+  "base_commit": "df607d9d",
+  "targets_record": "experiments/chrysalis-first-flight-v01/FFQ-04-TARGETS-V01.md",
+  "decision_record": "experiments/chrysalis-first-flight-v01/FFQ-04-PERFORMANCE-V01.md",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "platform": "Windows 11 Pro 10.0.26300, x86-64, release profile, default features (serde)",
+  "harnesses": [
+    {"path": "rust/incremental-fst/examples/ff04_qualification.rs", "sha256": "A27F015D51DFE864F51883503B89AD76DDD3C320A9E71B16467AA19DDC688597", "lines": 438, "modes": ["pauses", "bulk", "workloads", "sustained"], "changed_after_measurement": false},
+    {"path": "rust/incremental-fst/examples/ff04_search_stream.rs", "sha256": "F79A318E4C3CC2287AA0A2A61D6121A8BE317EF661629BBA7C88C6F1B298EED0", "lines": 275, "modes": ["search", "stream"], "changed_after_measurement": false}
+  ],
+  "runs": [
+    {"command": "ff04_qualification pauses", "log": "ff04-pauses.log", "log_sha256": "45668CE4D4824D56F55FB4A960112A2165EB15E50D8CF1C9BDBB89A0D0DFBD14", "status": "used", "result": "T-LAT, T-PAUSE, T-MEM inputs"},
+    {"command": "ff04_qualification bulk", "log": "ff04-bulk.log", "log_sha256": "AF312AE2738C1EF6201A0DA39A00AC063E584A441C0354D5F82DB562841E45C2", "status": "used", "result": "T-BULK fail (pre-registered arm); supplementary finish arm reported"},
+    {"command": "ff04_qualification workloads", "log": "ff04-workloads.log", "log_sha256": "D35CA27AD805546DBF491BF5203256414C89ED2897185F18F6C8BC8CE3DBE7B5", "status": "used", "result": "T-WL, T-MEM inputs"},
+    {"command": "ff04_qualification sustained 30", "log": "ff04-sustained.log", "log_sha256": "09A8A0750CE83F3F4B39099C4F9A254116909D051519393540532A1F3D215AF6", "status": "used", "result": "T-SUST pass; 29 minutes printed, minute 30 not printed"},
+    {"command": "ff04_search_stream search", "log": "ff04-search.log", "log_sha256": "2BDED261DB571E7B1C8A5134F536BDEED8B93C05B5DC7B84CF3DBFDDDF378770", "status": "used", "result": "R-SEARCH"},
+    {"command": "ff04_search_stream stream", "log": "ff04-stream.log", "log_sha256": "07B31AFAE966B137B7736A0C1E5470AC24BD7D076543C68BAF1238CED6F885A0", "status": "used", "result": "R-STREAM"},
+    {"command": "ff04_qualification pauses", "log": "ff04-pauses-run1-superseded.log", "log_sha256": "EFF8290B21E4274B4DC99785410421A8D94F24D378F3AAC310B5F5D7C3D36430", "status": "superseded", "result": "80,000 removals did not reach the deletion trigger"},
+    {"command": "ff04_qualification workloads", "log": "ff04-workloads-run1-superseded.log", "log_sha256": "99E3609C593DC63BD2F11DF564B89DB0FBDE37C040F02CDF80659298B62CAF40", "status": "superseded", "result": "residue fields not printed"},
+    {"command": "ff04_qualification bulk (first run)", "log": null, "log_sha256": null, "status": "log overwritten; figures from session record only", "result": "median 56.3 ms, max 119.1 ms; fails T-BULK"}
+  ],
+  "targets": [
+    {"id": "T-MEM", "threshold": "peak live heap <= 2 GiB", "observed": "largest peak 55.7 MiB (W0)", "verdict": "pass"},
+    {"id": "T-LAT", "threshold": "p99 non-rebuild mutation <= 1 ms", "observed": "27.1 us (n = 319983)", "verdict": "pass"},
+    {"id": "T-PAUSE", "threshold": "max rebuild-triggering mutation <= 2.0 s", "observed": "1272.6 ms (n = 17)", "verdict": "pass"},
+    {"id": "T-BULK", "threshold": "median <= 50 ms and max <= 100 ms (pre-registered arm, no finish call)", "observed": "median 66.01 ms, max 122.50 ms", "verdict": "fail", "amended": false},
+    {"id": "T-WL", "threshold": "reported", "verdict": "reported"},
+    {"id": "T-SUST", "threshold": "zero errors; end live <= 1.10 x minute 5; end-minute throughput >= 0.80 x minute 5", "observed": "errors 0; end/minute-5 live ratio 0.999; end/minute-5 throughput ratio 0.809", "verdict": "pass", "note": "end minute is minute 29; minute 30 not printed"},
+    {"id": "T-REG", "threshold": "+/-20% against this run", "verdict": "baseline recorded"}
+  ],
+  "workloads": [
+    {"id": "W0", "ops": 400000, "seconds": 58.89, "ops_per_s": 6792, "rebuilds": 40, "errors": 0, "final_live": 600000, "peak_mib": 55.7, "pending_tombstones_end": 0, "buffer_arena_bytes_end": 0},
+    {"id": "W1", "ops": 400000, "seconds": 0.85, "ops_per_s": 472394, "rebuilds": 0, "errors": 0, "final_live": 180094, "peak_mib": 14.9, "pending_tombstones_end": 19906, "buffer_arena_bytes_end": 867767},
+    {"id": "W2", "ops": 799161, "seconds": 0.51, "ops_per_s": 1579462, "rebuilds": 0, "errors": 0, "final_live": 200839, "peak_mib": 12.9, "pending_tombstones_end": 0, "pending_additions_end": 839, "buffer_arena_bytes_end": 28021},
+    {"id": "W3", "ops": 400000, "seconds": 13.95, "ops_per_s": 28677, "rebuilds": 20, "errors": 0, "final_live": 200000, "peak_mib": 23.5, "pending_tombstones_end": 0, "buffer_arena_bytes_end": 0},
+    {"id": "W4", "ops": 400000, "seconds": 3.24, "ops_per_s": 123401, "rebuilds": 4, "errors": 0, "final_live": 240201, "peak_mib": 33.9, "pending_tombstones_end": 0, "pending_additions_end": 201, "buffer_arena_bytes_end": 6329},
+    {"id": "W5", "ops": 400000, "seconds": 22.12, "ops_per_s": 18087, "rebuilds": 21, "errors": 0, "final_live": 200000, "peak_mib": 39.3, "pending_tombstones_end": 80000, "buffer_arena_bytes_end": 2557790, "residue_bound_at_L200000": 85714}
+  ],
+  "sustained": {
+    "base_len": 200000,
+    "printed_minutes": 29,
+    "minute_30_printed": false,
+    "errors_total": 0,
+    "ops_per_s_by_minute": [27693, 26375, 25330, 30328, 28941, 27596, 29596, 26888, 26749, 27172, 26137, 23618, 23358, 23886, 23866, 24436, 27809, 25226, 25917, 28199, 23887, 24420, 25603, 23511, 23795, 24551, 23544, 23241, 23409],
+    "rebuilds_by_minute": [84, 80, 76, 91, 87, 83, 89, 81, 81, 82, 79, 71, 71, 72, 72, 74, 84, 76, 78, 85, 72, 74, 77, 71, 72, 74, 70, 71, 71],
+    "live_mib_range": [17.85, 17.87],
+    "peak_mib_range": [27.85, 27.86],
+    "mean_ops_per_s_minutes_1_to_11": 27528,
+    "mean_ops_per_s_minutes_12_to_29": 24571,
+    "minute_5_ops_per_s": 28941,
+    "end_minute_ops_per_s": 23409,
+    "throughput_ratio_end_over_minute_5": 0.809,
+    "live_ratio_end_over_minute_5": 0.999
+  },
+  "residuals": {
+    "R-SEARCH": {
+      "full_range": {"reps": 5, "hits": "200200-200204", "search_ms_min": 245.33, "search_ms_max": 286.04, "writer_started_during_search": true, "writer_wait_ms_min": 232.39, "writer_wait_ms_max": 262.69},
+      "prefix_ab": {"reps": 5, "hits": 302, "search_ms_min": 0.302, "search_ms_max": 0.424, "writer_started_during_search": false, "writer_wait_ms_max": 0.003},
+      "solo_insert_us": {"n": 200, "p50": 0.4, "max": 3.4}
+    },
+    "R-STREAM": {
+      "empty_buffer": {"entries": 0, "held_bytes": 0},
+      "additions_9999": {"entries": 9999, "held_bytes": 319092, "bytes_per_entry": 31.9, "rebuilds_during_setup": 0},
+      "tombstones_9999": {"entries": 9999, "held_bytes": 320648, "bytes_per_entry": 32.1, "rebuilds_during_setup": 0},
+      "extrapolated_worst_case_per_stream_mb": 3.0,
+      "extrapolated_note": "not measured; 10,000 additions plus 85,714 tombstones at 32 bytes each"
+    }
+  },
+  "disclosures": [
+    "Sustained harness loop exits at 30:00 before its per-minute check, so minute 30 was not printed. End-of-run figures use minute 29.",
+    "A read-only cargo fmt --check ran during the first few minutes of the sustained run.",
+    "The bulk first-run log was overwritten; its figures are from the session record only.",
+    "num_rebuilds includes rebuilds made during base construction. The 21 construction rebuilds are inferred by subtraction, not counted.",
+    "ff04_qualification.rs has rustfmt differences and was not reformatted, so its measured hash stays valid. Formatting is decided at FFQ-05.",
+    "Each workload and mode is a single sample. No statistical treatment was applied."
+  ],
+  "not_covered": [
+    "process working set and page-file use",
+    "cold start and first build from scratch",
+    "reader contention beyond FFQ-03",
+    "writer overlap with a selective search (contention not reached; lock hold bounded by duration)",
+    "minute 30 of the sustained run",
+    "host load during the sustained run"
+  ],
+  "review": "Automated measurement records. Not a release decision. Owner decisions are listed in FFQ-04-PERFORMANCE-V01.md section 7."
+}

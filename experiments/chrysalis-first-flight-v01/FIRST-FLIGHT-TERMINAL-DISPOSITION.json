@@ -1,0 +1,64 @@
+{
+  "schema": "ff-terminal-disposition/v02",
+  "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
+  "as_of": "2026-12-06",
+  "release_candidate_commit": "e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3",
+  "disposition": "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED",
+  "accepted_by_owner": true,
+  "owner_acceptance_record": "FIRST-FLIGHT-OWNER-ACCEPTANCE.md",
+  "definition_used": "All required responsibilities within an explicitly restricted but practically usable production contract have been demonstrated. Excluded capabilities are documented. The release is ready for owner adoption within that contract.",
+  "history": [
+    {
+      "disposition": "CHRYSALIS_PRODUCTION_BLOCKED",
+      "recorded_at": "29a141b3fd4149a97fac5d169634ffe0f6eea882 (tag chrysalis-first-flight-v01)",
+      "blocker": "A-1: the cargo-audit advisory check (FF-G13) had not been run, because installing cargo-audit needed the owner's permission.",
+      "status": "superseded. The tag and commit remain on record and are not moved."
+    },
+    {
+      "disposition": "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED",
+      "recorded_at": "013140cc63aacc4624eff862ea3683a1fea31c8a (tag chrysalis-first-flight-v01-scoped)",
+      "basis": "Owner approval A-1 (chat). cargo-audit 0.23.0 ran against Cargo.lock at e19c5d36 with 0 vulnerabilities, 0 warnings and 0 yanked crates. A positive control confirmed the tool reports a known advisory on this machine.",
+      "status": "superseded in form by the owner acceptance below, which keeps the same disposition and records the decisions."
+    },
+    {
+      "disposition": "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED",
+      "recorded_at": "the closeout commit that adds FIRST-FLIGHT-OWNER-ACCEPTANCE.md (after tag chrysalis-first-flight-v01-scoped)",
+      "basis": "Owner acceptance, chat, 2026-12-06: 'Accept CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED'. D-1 to D-7 resolved as recorded in the acceptance record.",
+      "status": "current"
+    }
+  ],
+  "contract_restriction": {
+    "platform": "Windows x86-64 only",
+    "compiler": "Rust 1.96.0 only (rust-toolchain.toml; rust-version 1.96.0)",
+    "features": "default (serde) only. mmap and pulse are outside the contract.",
+    "envelope": "Up to 200,000 base and logical keys. Keys up to 256 bytes. Bulk calls up to 4,096 keys, each followed by the finish call (D-1).",
+    "excluded": "Contract section 8: mmap and its unsafe constructors; pulse; external FST files; other platforms and compilers; working set, page-file, cold start and multi-host behaviour; the full 2^32 arena limit; formatting of inherited baseline lines (accepted, D-7)."
+  },
+  "gate_summary": {
+    "PASS": ["FF-G0", "FF-G1", "FF-G2", "FF-G3", "FF-G4", "FF-G16", "FF-G17", "FF-G18"],
+    "PASS_SCOPED": ["FF-G5", "FF-G6", "FF-G7", "FF-G8", "FF-G9", "FF-G10", "FF-G11", "FF-G12", "FF-G13", "FF-G14", "FF-G15"],
+    "PARTIAL": [],
+    "FAIL": []
+  },
+  "blockers": [],
+  "owner_decisions": [
+    {"id": "D-1", "resolution": "Require the finish call after each completed bulk batch.", "recorded_in": "contract section 4"},
+    {"id": "D-2", "resolution": "Require serialized mutation ownership at the consumer boundary.", "recorded_in": "contract section 3"},
+    {"id": "D-3", "resolution": "Accept measured full-range search blocking; document operational implications.", "recorded_in": "contract section 3"},
+    {"id": "D-4", "resolution": "Accept observed synchronous reconstruction and bulk-finish pauses within the qualified contract. Not universal latency guarantees.", "recorded_in": "contract section 4"},
+    {"id": "D-5", "resolution": "Accept the completed sustained-operation qualification. No repeat run.", "recorded_in": "contract section 4"},
+    {"id": "D-6", "resolution": "Accept documented tombstone residue under retained P0, subject to successful consolidation checks.", "recorded_in": "contract section 5", "interpretation": "The consolidation checks are read as the FF-G9 retained-policy checks. Their record is the candidate's 98-of-98 test run and the e2e rebuild-threshold tests."},
+    {"id": "D-7", "resolution": "Accept the inherited formatting discrepancies. Qualified source is not modified.", "recorded_in": "contract section 8"}
+  ],
+  "release_conditions": [
+    "Dependency advisory recheck before adoption. Completed 2026-12-06 with 0 vulnerabilities, 0 warnings and 0 yanked crates. Repeat it immediately before adoption made later, and after any change to Cargo.lock.",
+    "Consumers enforce the operating envelope, use trusted persisted representations only, preserve coherent checkpoint pairing (base and buffer from the same checkpoint, stored and restored together), and take responsibility for durable storage.",
+    "Consumers serialise mutation ownership and call the finish method after each completed bulk batch (D-1, D-2).",
+    "No remote push, public publication or automatic downstream deployment is authorised."
+  ],
+  "not_blockers": [
+    "The exploratory items listed in directive section 49 (CH-G7 ablation, compact descriptors, search optimisation, borrowed streams, adaptive consolidation, immutable tiers, metabolism, general concurrent writers, million-key and 4 GiB experiments). They are successor research, not production blockers."
+  ],
+  "library_note": "research:run:...:chrysalis-ff07-candidate-release-v01:a001 remains planned. It was rejected during validation and is kept on record. It does not affect this disposition.",
+  "review": {"kind": "ai_only", "reviewers": [], "note": "Disposition recorded by the builder. The owner's acceptance is the human decision. No independent technical review has been performed."}
+}
