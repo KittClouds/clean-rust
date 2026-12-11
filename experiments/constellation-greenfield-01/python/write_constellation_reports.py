@@ -219,7 +219,7 @@ Even with real shared-document correlation (`CCA = 0.682` vs null `0.071`), **`~
 - **Genuine Sign-Agreement Interaction Tasks:** On `CP-07` (`XOR`), linear additive scoring failed (`gamma = -1.0`) while bilinear `S(a, b) = a b` solved cleanly (`+2.0`). On `GF2` cross-template polarity (`root -> impl`, matching `±1` template polarity), additive `B4` scored `R@10 = {gf2_inter['polarity_interaction_root_to_impl_E3']['B4_additive_S0_heldout_E3']['r10']:.4f}` while `B6` lifted held-out `R@10` to **`{gf2_inter['polarity_interaction_root_to_impl_E3']['B6_quad_S1_heldout_E3']['r10']:.4f}`** (`nDCG@10 = {gf2_inter['polarity_interaction_root_to_impl_E3']['B6_quad_S1_heldout_E3']['ndcg10']:.4f}`).
 
 ## 2. Bounded Local SPD Coupling Conditioning (`BoundedFactorCoupling`)
-| $\\|K\\|_2$ | Measured $\\lambda_{\\min}(G')$ | Measured $\\lambda_{\\max}(G')$ | Bound $[1-\\|K\\|_2, 1+\\|K\\|_2]$ | Condition Number |
+| `||K||_2` | Measured `lambda_min(G')` | Measured `lambda_max(G')` | Bound `[1 - ||K||_2, 1 + ||K||_2]` | Condition Number |
 |---:|---:|---:|---|---:|
 {cpl_rows}
 """
@@ -227,7 +227,7 @@ Even with real shared-document correlation (`CCA = 0.682` vs null `0.071`), **`~
     reports["CONSTELLATION-PRODUCT-ACQUISITION.md"] = f"""# CONSTELLATION · PRODUCT ACQUISITION & COMPILER CONTRACTS (`C13`, `C14`, `C16`)
 
 - **Same-Space Head Fusion (`ProductQueryCompiler::fuse_same_space`):** Max diff vs weighted head sum `2.22e-16` (`CP-09`); compiles a 768D query in **`{bench['product_query_fuse_768d']['warm_p50_us']:.1f} us`** warm p50 without duplicating the embedding store.
-- **Independent Multi-Block Query (`compile_weighted_blocks`):** Query-side weighting $Q_w = [w_1 q_1; \\dots; w_m q_m]$ against fixed unit candidate blocks $\\Phi(y)$ matches summed block dots to `1.11e-16` (`CP-10`), while preserving the algebraic distinction against nonlinear product distances $-w_s d_S^2 - w_h d_H^2$.
+- **Independent Multi-Block Query (`compile_weighted_blocks`):** Query-side weighting `Q_w = [w_1 q_1; ...; w_m q_m]` against fixed unit candidate blocks `Phi(y)` matches summed block dots to `1.11e-16` (`CP-10`), while preserving the algebraic distinction against nonlinear product distances `-w_s d_S^2 - w_h d_H^2`.
 - **FP16 Compact Lorentz Sidecar (`StructuralSidecarF16`):** `k=8` uses `18 B/item` (`90,720 B` across `5,040` spans = `0.59%` of `15,482,880 B` semantic FP32), `0` top-1 flips out of `128` against FP64 Lorentz inner products (`max rel cosh error = {cp['checks']['CP-13_14_singular_coords_and_fp16_lorentz']['max_relative_cosh_error_fp16']:.5f}`).
 - **Certified Support Bounds (`FactorSupportBound`):** `0` bound violations across `128` random test cases (`CP-12`). In native Rust on `5,040` spans + `H^8` distance sidecar, two-phase certified pruning skips **`{100.0 * sd['parity_checks']['pruned_fraction_mean']:.1f}%`** of sidecar evaluations with **`exact_top10_match = {sd['parity_checks']['certified_prune_exact_top10_match']}`**, reducing E2E warm p50 from `{bench['eval_all_factors_e2e_5040']['warm_p50_us']:.1f} us` to `{bench['certified_prune_two_phase_e2e_5040']['warm_p50_us']:.1f} us`. Note: an approximate TQ4 shortlist cannot provide this exact certificate without an exhaustive/provider upper bound.
 """
