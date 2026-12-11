@@ -1,0 +1,126 @@
+{
+  "rank": 4,
+  "freeze_id": "FREEZE-04-BASE-FP32-STRICT",
+  "selection_status": "NEXT_BEST_3_AUDIT_REFERENCE_ORACLE",
+  "authority_status": "proposed_frozen_candidate",
+  "title": "GLiNER 2.5 Base \u00b7 Strict IEEE FP32 (tf32=false) \u00b7 CUDA B8 \u00b7 Zero Batch Drift Oracle",
+  "role_rationale": "Audit-grade numerical reference oracle: zero batch drift across B1/B4/B8 (BLAKE3 db364053...), matching 2,438/2,438 unmodified CPU A1 mentions within max_delta=2.98e-6 at 33.8x CPU speedup.",
+  "model_checkpoint": "fastino/gliner2.5-base-v1 (194M, DeBERTa-v3-base, H=768, 12L)",
+  "runtime_config": {
+    "binary": "D:\\phoenix-models\\gliner25-frozen-v01\\bin\\gliner25-fast-runner.exe",
+    "model_dir": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast",
+    "device": "cuda",
+    "precision": "fp32",
+    "encoder_precision": "fp32",
+    "boundary_head_precision": "fp32",
+    "tf32": false,
+    "io_binding": true,
+    "cuda_graph": false,
+    "batch_size_default": 8,
+    "deterministic_rescue": false,
+    "default_pipeline_mode": "full",
+    "threshold": 0.5,
+    "use_abstention": true
+  },
+  "measured_envelope": {
+    "disk_bundle_mib": 755.06,
+    "disk_vs_base_fp32_pct": 0.0,
+    "vram_delta_b8_mib": 3102,
+    "shortrun_110win_cuda_b8_ms": 1686.43,
+    "cuda_b1_b4_b8_drift": "ZERO (identical BLAKE3 db3640531b5cb8e4)",
+    "parity_vs_A1_cpu": "2438/2438 exact matches (max_delta=2.98e-6) + 2 extra 0.999-score 'Ryan' mentions",
+    "gold_probe_36p_exploratory": {
+      "caveat": "Single-annotator exploratory probe (160 entities); not human-adjudicated ground truth.",
+      "raw": {
+        "precision": 0.4092,
+        "recall": 0.8313,
+        "f1": 0.5485,
+        "type_accuracy": 0.8947,
+        "novel_recall": "21/28 (0.7500)"
+      }
+    }
+  },
+  "source_checkpoint_files": [
+    {
+      "role": "source_weights_base",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-source-72ac19b\\model.safetensors",
+      "bytes": 774366564,
+      "sha256": "7274094de2e0c2a37a386f55fc4e23061a954da5bd7a335e7dfe56f2743c277a"
+    },
+    {
+      "role": "source_config_base",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-source-72ac19b\\config.json",
+      "bytes": 3150,
+      "sha256": "0eb92d00584d613aab32b2178f84a85176b62c87ae3689ce9084e83f6eba64d1"
+    },
+    {
+      "role": "source_tokenizer_base",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-source-72ac19b\\tokenizer.json",
+      "bytes": 8341713,
+      "sha256": "cbc8ae6037812709c9c26f2a160f8dc48b0440bcb79c8141804259ae2d6adac3"
+    }
+  ],
+  "onnx_bundle_files": [
+    {
+      "role": "encoder_onnx",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast\\encoder_fp32.onnx",
+      "bytes": 735961683,
+      "sha256": "fef25e76712cc8f57f31c7d48b909cc967e6b3166c8b6effe4124963bf0ad6d2"
+    },
+    {
+      "role": "tokenizer",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast\\tokenizer.json",
+      "bytes": 8341713,
+      "sha256": "cbc8ae6037812709c9c26f2a160f8dc48b0440bcb79c8141804259ae2d6adac3"
+    },
+    {
+      "role": "fast_manifest",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast\\fast_manifest.json",
+      "bytes": 927,
+      "sha256": "5eb192ae426076c3a7c7c0f704430b336b6d1ea74df7c38abf0b7086cdca6ad5"
+    },
+    {
+      "role": "boundary_head_L64",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast\\gather_boundary_L64_fp32.onnx",
+      "bytes": 5400700,
+      "sha256": "c93e06eab1f8adb8414529f4f16428efe8214a46755e75996786a8f48b5d6f5f"
+    },
+    {
+      "role": "boundary_head_L128",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast\\gather_boundary_L128_fp32.onnx",
+      "bytes": 5696790,
+      "sha256": "6832b6cec79c793806d333c1840c492281768e97cb38b2f084bf690a8142df9a"
+    },
+    {
+      "role": "boundary_head_L256",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast\\gather_boundary_L256_fp32.onnx",
+      "bytes": 6587249,
+      "sha256": "1028fb2e4c9569752163ef90825521f7bbf4d501aa67b9ec267294c00043dd41"
+    },
+    {
+      "role": "boundary_head_L320",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast\\gather_boundary_L320_fp32.onnx",
+      "bytes": 7253619,
+      "sha256": "1b4d64afb42d846ff655f7acf2de387a911287e82656e664f2464825e0bd2e1c"
+    },
+    {
+      "role": "boundary_head_L384",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast\\gather_boundary_L384_fp32.onnx",
+      "bytes": 8067443,
+      "sha256": "c499c3ff2e6d045114fcddad254d784cef1b784ce3c47bda9e3779c2d4619189"
+    },
+    {
+      "role": "boundary_head_L448",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast\\gather_boundary_L448_fp32.onnx",
+      "bytes": 9028723,
+      "sha256": "bca18fed589a95d94d5bb4c41b0032d7e811a2375e484238e12df3ca4c836cec"
+    },
+    {
+      "role": "boundary_head_L512",
+      "path": "D:\\phoenix-models\\gliner2.5-base-v1-onnx-fast\\gather_boundary_L512_fp32.onnx",
+      "bytes": 5397666,
+      "sha256": "204bdf5ae07e14dda2cde3a60916222b0914e36549918cc871b92baa810d9ce5"
+    }
+  ],
+  "onnx_bundle_total_bytes": 791736513
+}
