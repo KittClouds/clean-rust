@@ -1,0 +1,56 @@
+{
+  "schema": "phoenix.r05.graph-snippet-audit/v1",
+  "record_role": "design_commission",
+  "execution_authorized": false,
+  "design_disposition": "SEAM_AUDIT_AND_PHAROS_NATIVE_HANDOFF_COMPLETE",
+  "audited_release": {
+    "name": "phoenix-library-shell-integrated-20261203-r05",
+    "checkout_path": "C:/code land/phoenix-library-shell-integrated-20261203",
+    "git_commit": "5d16cb29b64428ed6534463deeace2426c3bb335"
+  },
+  "predecessor_library_refs": {
+    "r05_shortrun_probe": "research:run:phoenix-shortrun-components-r05:shortrun-components-r05-20261205-v01:a001",
+    "pharos_ph03": "research:run:pharos-ph03-three-eyes-v01:ph03-three-eyes-qual-20261207:a001",
+    "pharos_ph04": "research:run:pharos-ph04-conservation-of-identity-v01:ph04-conservation-qual-20261207:a001",
+    "ii06_the_joining": "research:run:memory-ascent-ii-06-the-joining-v01:ii06-whole-system-perf-floor-20261207:a001",
+    "jina_v5_appendage": "research:run:jina-v5-appendage-optimisation-v01:tier1-3-sovereign-cuda-graphs-e2e-20261207t1600z:a001"
+  },
+  "shortrun_probe_summary": {
+    "source_path": "docs/shortrun.md",
+    "source_bytes": 159398,
+    "source_sha256": "46e0435a6946baa60b00ba15ea30d222e78c04078cab02095477695bdb3fa7e3",
+    "median_pipeline_ms": 4333.4,
+    "median_chunker_ms": 94.2,
+    "median_dynamic_ner_ms": 2738.4,
+    "median_nli_ms": 1096.5,
+    "median_scene_compiler_ms": 7.9,
+    "median_publisher_ms": 82.7,
+    "median_alex_scan_ms": 1.639,
+    "chunks": 394,
+    "sentences": 2361,
+    "entities": 86,
+    "verified_mentions": 1115,
+    "scene_nodes": 5497,
+    "scene_edges": 6855,
+    "ner_windows": 20,
+    "ner_known_count": 0
+  },
+  "key_audit_findings": {
+    "snippets_stored_in_graph_artifacts": false,
+    "pgg2_snippet_storage": "Byte intervals (start, end) + short Strings slab entries (document source_id, chapter title, entity label/custom_kind, event/episode labels, memory key/value). TypedRelationshipCandidateRecord sets premise_start=0, premise_end=0 and links to Evidence via CandidateEvidenceBindingRecord.",
+    "compile_v2_inspector_and_provenance_refs": "Hardcoded 0 on every NodeDraft and EdgeDraft; ProductReferenceRecord populated only for Document (kind=1) and Evidence (kind=2), read only by release_lock.rs:544 (not by UI/renderer).",
+    "wgpu_label_layer": "Renders max 96 visible / 256 resident short node labels only; no snippet text on GPU canvas.",
+    "snippet_resolution_paths": [
+      "source_scope.rs -> shell/source_local.rs (Chunks + Evidence only; Events/Episodes/Chapters/Paragraphs/Sentences/Midpoints return Unbound; Open Source jumps via editor_lease)",
+      "phoenix-analysis-contract NliCandidate.premise -> atlas_control.rs / context_inspector.rs (eager premise String split from CandidateEvidenceBindingRecord jump range)",
+      "appearances.rs -> shell/appearances.rs (slices active editor lease.content around row.start through excerpt() helper)",
+      "bible.rs, plot_threads.rs, memory-coordinator/retrieval.rs (direct lease.content slicing / ContextEvidenceExcerpt materialization under max_bytes)"
+    ],
+    "identified_pharos_native_seams": [
+      "Split lexical pipeline: phoenix-alex (MAX_SURFACE_TOKENS=6) vs Dynamic NER (known_count=0)",
+      "Dead inspector_ref=0 / provenance_ref=0 and missing ProductReferenceRecord for semantic & structural nodes",
+      "Single-editor DocumentLease assumption blocks cross-document / historical graph snippets",
+      "159,398 B documents exceed Pharos 65,536 B prepared-source cap and must feed via R05 structural chunks/segments with global offsets"
+    ]
+  }
+}

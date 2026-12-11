@@ -1,0 +1,82 @@
+{
+  "arm": "freeze01_small_hybrid_armD",
+  "config": {
+    "batch_size": 8,
+    "cuda_graph": false,
+    "device": "Cuda",
+    "device_id": 0,
+    "intra_threads": 8,
+    "io_binding": true,
+    "model_dir": "D:\\phoenix-models\\gliner2.5-small-v1-onnx-fast",
+    "precision": "Fp16EncFp32Head",
+    "profile_dir": null,
+    "tf32": false,
+    "threshold": 0.5,
+    "use_abstention": true
+  },
+  "deterministic_rescued_window_hits": 1,
+  "document": "probe.md",
+  "document_sha256": "5965f7d9b563136ee69121d9b78c9e8fa22960edd8ee1aa3fd99a8f22ee442eb",
+  "identity_blake3": "59b34a7f68981019bd795dd56df2b7c677e29f899b3a9eaf455b064e32950b0d",
+  "invalid_ranges": 0,
+  "label_counts": {
+    "concept": 2,
+    "item": 1,
+    "location": 1,
+    "organization": 1,
+    "person": 3
+  },
+  "last_stage_timings": {
+    "batches_executed": 1,
+    "decode_ms": 0.054200000000000005,
+    "encoder_ms": 523.3022000000001,
+    "head_ms": 328.8348,
+    "tokenize_ms": 0.584,
+    "total_ms": 852.8204000000001,
+    "windows_executed": 1
+  },
+  "load_ms": 9647.4971,
+  "manifest": {
+    "architecture": "boundary",
+    "dynamic_batch": true,
+    "enable_abstention": true,
+    "encoder_fp16_io_bytes": 143018089,
+    "encoder_fp32_bytes": 283500529,
+    "exporter": "export_fast_boundary_v2",
+    "fused_gather_boundary": true,
+    "hidden_size": 384,
+    "length_buckets": [
+      64,
+      128,
+      256,
+      320,
+      384,
+      448,
+      512
+    ],
+    "num_attention_heads": 6,
+    "num_hidden_layers": 12,
+    "overlap_policy": "flat",
+    "pool_size": 192,
+    "source_config_sha256": "1b4e63ac964dc4204165bd1420735cd4c2e4bce97394d0b69fa3f7ea192a8e97",
+    "source_safetensors_sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b"
+  },
+  "median_ms": 852.8433,
+  "ms_per_window": 852.8433,
+  "overlap_duplicates_removed": 0,
+  "peak_working_set_bytes": 1115467776,
+  "provider_placement": {
+    "op_counts_by_provider": {},
+    "op_time_us_by_provider": {},
+    "profile_files": []
+  },
+  "registry_surfaces": 2,
+  "retained_mentions": 8,
+  "runner": "gliner25-fast-runner::FastBoundaryEngine",
+  "runs_ms": [
+    852.8433
+  ],
+  "windows_neural": 1,
+  "windows_skipped_by_routing": 0,
+  "windows_total": 1
+}
