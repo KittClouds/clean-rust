@@ -162,12 +162,24 @@ On development evidence, T5 would fail. Two choices for review: run the terminal
 | A0, preserved unchanged | `83082a48` |
 | A1, before implementation | `68015d22` |
 | Stage A | `d92f89aa` |
-| Stage B and reference | `35ae5711` (also force-added build outputs, untracked again in `23496770`) |
-| Run a001 and its source | `6a6bfa0e` |
-| Source of run a002 | `278922c3` |
-| a002 receipts, exhaustive optimum, single-arm mode | `2fd49299` |
+| Stage B and reference | `1d12617a` |
+| Run a001 and its source | `5c620251` |
+| Source of run a002 | `7bafc91b` |
+| a002 receipts, exhaustive optimum, single-arm mode | `0f37d13d` |
 
 All commits are local. Nothing is pushed, merged or tagged.
+
+History rewrite (2026-12-12, at the owner's direction, before any push): the original Stage B commit force-added about 512 MB of build output under `workspace/target`. The commits from Stage B onward were rebuilt without it. No other file, message, author or date changed. Records registered before the rewrite quote the old IDs:
+
+| Old | New |
+|---|---|
+| `35ae5711` | `1d12617a` |
+| `6a6bfa0e` | `5c620251` |
+| `23496770` (only untracked the build output) | dropped |
+| `278922c3` | `7bafc91b` |
+| `2fd49299` | `0f37d13d` |
+| `2219846b` | `b4e72858` |
+| `b5d71cd8` | `7410dbcc` |
 
 Receipts are under `receipts/`. Workbench registrations are metadata only (paths, sizes, client-computed SHA-256); no file is ingested. Record names, revisions and digests are in `manifests/library/GR04-DEV-REGISTRATION.json`.
 
