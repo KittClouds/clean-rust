@@ -1,7 +1,10 @@
 #![forbid(unsafe_code)]
-//! GR-04 development campaign. Development seeds only; no terminal population.
+//! GR-04 campaign runner.
 //!
-//! `grimoire-gr04-harness <acquire|transfer|diagnostics|all> <output-dir>`
+//! `grimoire-gr04-harness <mode> <output-dir> [worlds] [earlier-run-dir] [--seeds h,t,p]`
+//!
+//! Without `--seeds` the development seeds are used. The terminal driver
+//! (`scripts/run_terminal.py`) always passes seeds; no terminal seed is written in this source.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -23,9 +26,22 @@ use grimoire_abstraction::universe::Universe;
 use grimoire_gr04_harness::*;
 use serde_json::{Value, json};
 
-const HISTORY_SEED: u64 = 0x6704_0001;
-const TASK_SEED: u64 = 0x6704_0002;
-const PLACEBO_SEED: u64 = 0x6704_0003;
+const DEVELOPMENT_SEEDS: [u64; 3] = [0x6704_0001, 0x6704_0002, 0x6704_0003];
+/// History, task and placebo seeds of this process.
+static SEEDS: std::sync::OnceLock<[u64; 3]> = std::sync::OnceLock::new();
+
+fn seed(i: usize) -> u64 {
+    SEEDS.get().expect("seeds set")[i]
+}
+fn history_seed() -> u64 {
+    seed(0)
+}
+fn task_seed() -> u64 {
+    seed(1)
+}
+fn placebo_seed() -> u64 {
+    seed(2)
+}
 const PER_CLASS: usize = 32;
 /// Worlds per task. Run a001 used 12, which left most tasks unidentified.
 static WORLDS: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
@@ -37,6 +53,8 @@ const MAX_SIZE: usize = 5;
 const K: usize = 4;
 const SEARCH_BUDGET: u64 = 3_000_000;
 const OPTIMUM_BUDGET: u64 = 400_000;
+/// Node budget of the separate exhaustive run that certifies the bounded optimum.
+const CERTIFY_BUDGET: u64 = 50_000_000;
 
 struct History {
     env: Env,
@@ -104,8 +122,8 @@ fn entry(h: &History, name: &str, s: &Selection, seconds: f64) -> Value {
     })
 }
 
-fn acquire(with_b4: bool) -> (Acquired, Value) {
-    let history = history_of(history_env(), history_w1(HISTORY_SEED, 6), &["P", "Q", "R"]);
+fn acquire(with_b4: bool, with_lifted: bool) -> (Acquired, Value) {
+    let history = history_of(history_env(), history_w1(history_seed(), 6), &["P", "Q", "R"]);
     let sigs = history.env.signatures.clone();
     let mut libraries = BTreeMap::new();
     let mut seconds = BTreeMap::new();
@@ -147,15 +165,17 @@ fn acquire(with_b4: bool) -> (Acquired, Value) {
         rows.push(json!({"method": "B4-baseline", "score": base}));
         keep("B4", b4, t.elapsed().as_secs_f64(), &mut rows, &mut libraries, &mut seconds);
 
-        let t = Instant::now();
-        let broad = relevant(&lifted(&relevant_defs, &sigs), &history.programs);
-        let loo = leave_one_out(&history, |d| lifted(&d, &sigs));
-        let scorer = SearchScorer::new(&history.programs, &history.universe, loo);
-        let l = search_aware(&scorer, &broad, K, &sigs);
-        rows.push(json!({"method": "lifted-candidates", "count": broad.len()}));
-        keep("B4-lifted", l, t.elapsed().as_secs_f64(), &mut rows, &mut libraries, &mut seconds);
+        if with_lifted {
+            let t = Instant::now();
+            let broad = relevant(&lifted(&relevant_defs, &sigs), &history.programs);
+            let loo = leave_one_out(&history, |d| lifted(&d, &sigs));
+            let scorer = SearchScorer::new(&history.programs, &history.universe, loo);
+            let l = search_aware(&scorer, &broad, K, &sigs);
+            rows.push(json!({"method": "lifted-candidates", "count": broad.len()}));
+            keep("B4-lifted", l, t.elapsed().as_secs_f64(), &mut rows, &mut libraries, &mut seconds);
+        }
 
-        let p = placebo(&libraries["B4"], &history.universe, &sigs, PLACEBO_SEED);
+        let p = placebo(&libraries["B4"], &history.universe, &sigs, placebo_seed());
         let (a, b) = description_length(&history.programs, &p, &history.tables);
         rows.push(json!({"method": "P", "definitions": describe(&p), "total_bits": a + b}));
         libraries.insert("P", p);
@@ -214,23 +234,23 @@ fn run_arm(task: &Task, arm: &str, library: &Library, policy: &Policy) -> Row {
 /// Rebuilds the libraries of an earlier run from its recorded definition identifiers. Acquisition
 /// does not see the tasks, so a change of task workload does not require repeating it.
 fn reuse(from: &Path) -> (Acquired, Value) {
-    let history = history_of(history_env(), history_w1(HISTORY_SEED, 6), &["P", "Q", "R"]);
+    let history = history_of(history_env(), history_w1(history_seed(), 6), &["P", "Q", "R"]);
     let sigs = history.env.signatures.clone();
     let candidates = minimal(&history.programs, &sigs);
     let relevant_defs = relevant(&candidates.defs, &history.programs);
     let broad = relevant(&lifted(&relevant_defs, &sigs), &history.programs);
     let text = fs::read_to_string(from.join("w1-acquisition.json")).expect("earlier acquisition");
     let report: Value = serde_json::from_str(&text).expect("json");
-    assert_eq!(report["seeds"]["history"].as_u64(), Some(HISTORY_SEED), "different history");
+    assert_eq!(report["seeds"]["history"].as_u64(), Some(history_seed()), "different history");
     let mut libraries = BTreeMap::new();
     let mut seconds = BTreeMap::new();
     for name in ["B1", "B2", "B3", "B4", "B4-lifted"] {
-        let row = report["methods"]
-            .as_array()
-            .expect("methods")
-            .iter()
-            .find(|m| m["method"] == name)
-            .expect("method");
+        let Some(row) = report["methods"].as_array().expect("methods").iter().find(|m| m["method"] == name)
+        else {
+            // A terminal run does not acquire the lifted library.
+            assert_eq!(name, "B4-lifted", "missing method");
+            continue;
+        };
         let defs: Vec<Def> = row["definitions"]
             .as_array()
             .expect("definitions")
@@ -245,7 +265,7 @@ fn reuse(from: &Path) -> (Acquired, Value) {
         let discovery = report["discovery_seconds"].as_f64().expect("seconds");
         seconds.insert(name, row["seconds"].as_f64().expect("seconds") + discovery);
     }
-    let p = placebo(&libraries["B4"], &history.universe, &sigs, PLACEBO_SEED);
+    let p = placebo(&libraries["B4"], &history.universe, &sigs, placebo_seed());
     let (a, b) = description_length(&history.programs, &p, &history.tables);
     let note = json!({
         "reused_from": from.display().to_string().replace('\\', "/"),
@@ -361,7 +381,7 @@ fn write_rows(dir: &Path, name: &str, rows: &[Row]) {
 fn transfer(dir: &Path, a: &Acquired) {
     let sigs = &a.history.env.signatures;
     let all = Library::from_defs(&a.relevant, sigs).expect("candidates");
-    let tasks = tasks_w4(TASK_SEED, PER_CLASS, worlds(), MAX_SIZE);
+    let tasks = tasks_w4(task_seed(), PER_CLASS, worlds(), MAX_SIZE);
     let t = Instant::now();
     let (identified, certs) = certificates(&tasks);
     let certify_seconds = t.elapsed().as_secs_f64();
@@ -460,7 +480,7 @@ fn lifecycle_curve(dir: &Path, a: &Acquired) {
             (format!("size-{n:02}"), Library::from_defs(defs, &a.history.env.signatures).expect("flat"))
         })
         .collect();
-    let tasks: Vec<Task> = tasks_w4(TASK_SEED, 16, worlds(), MAX_SIZE)
+    let tasks: Vec<Task> = tasks_w4(task_seed(), 16, worlds(), MAX_SIZE)
         .into_iter()
         .filter(|t| matches!(t.class, Class::Beneficial | Class::Harmful))
         .collect();
@@ -491,7 +511,7 @@ fn near_identical(dir: &Path, a: &Acquired) {
         }
     }
     let variants = Library::from_defs(&defs, &a.history.env.signatures).expect("flat");
-    let tasks: Vec<Task> = tasks_w4(TASK_SEED, 16, worlds(), MAX_SIZE)
+    let tasks: Vec<Task> = tasks_w4(task_seed(), 16, worlds(), MAX_SIZE)
         .into_iter()
         .filter(|t| matches!(t.class, Class::Beneficial | Class::Harmful))
         .collect();
@@ -565,7 +585,7 @@ fn sharing(dir: &Path) {
     }
     let refined = Library::from_defs(&refined, &h.env.signatures).expect("flat");
     let mut tasks = Vec::new();
-    let mut rng = Rng(TASK_SEED ^ 0x5A);
+    let mut rng = Rng(task_seed() ^ 0x5A);
     for i in 0..24 {
         let fresh = fresh_entities(500 + i);
         let xy = rng.distinct(&fresh, 2);
@@ -583,7 +603,7 @@ fn sharing(dir: &Path) {
             quantifiers: 0,
             max_size: 5,
             worlds: worlds(),
-            seed: TASK_SEED ^ (i as u64) << 8,
+            seed: task_seed() ^ (i as u64) << 8,
         }));
     }
     let libraries = vec![
@@ -616,7 +636,7 @@ fn quantified(dir: &Path) {
     let b3 = optimal_description(&h.programs, &c, K, &h.tables, sigs, OPTIMUM_BUDGET);
     let seconds = t.elapsed().as_secs_f64();
     let mut tasks = Vec::new();
-    let mut rng = Rng(TASK_SEED ^ 0x33);
+    let mut rng = Rng(task_seed() ^ 0x33);
     for i in 0..24 {
         let fresh = fresh_entities(700 + i);
         let xy = rng.distinct(&fresh, 2);
@@ -647,7 +667,7 @@ fn quantified(dir: &Path) {
             quantifiers: 1,
             max_size: 5,
             worlds: worlds(),
-            seed: TASK_SEED ^ (i as u64) << 16,
+            seed: task_seed() ^ (i as u64) << 16,
         }));
     }
     let libraries = vec![("B3".to_string(), b3.library.clone())];
@@ -662,17 +682,48 @@ fn quantified(dir: &Path) {
 
 /// The bounded optimum with a node budget large enough to visit every subset of K candidates.
 fn optimum(dir: &Path) {
-    let h = history_of(history_env(), history_w1(HISTORY_SEED, 6), &["P", "Q", "R"]);
+    let h = history_of(history_env(), history_w1(history_seed(), 6), &["P", "Q", "R"]);
     let sigs = &h.env.signatures;
     let c = relevant(&minimal(&h.programs, sigs).defs, &h.programs);
     let t = Instant::now();
-    let best = optimal_description(&h.programs, &c, K, &h.tables, sigs, 5_000_000);
+    let best = optimal_description(&h.programs, &c, K, &h.tables, sigs, CERTIFY_BUDGET);
     write(dir, "b3-optimum.json", &json!({
-        "candidates": c.len(), "k": K, "node_budget": 5_000_000u64,
+        "candidates": c.len(), "k": K, "node_budget": CERTIFY_BUDGET, "history_seed": history_seed(),
         "libraries_scored": best.ledger.libraries_scored, "search_incomplete": best.incomplete,
         "score": best.score, "seconds": t.elapsed().as_secs_f64(), "definitions": describe(&best.library),
     }));
     eprintln!("optimum {} incomplete {}", best.score, best.incomplete);
+}
+
+/// Every history program, rewritten under each arm's library and expanded again, must be accepted
+/// by the kernel as the same canonical program.
+fn reconstruction(dir: &Path, a: &Acquired) {
+    let h = &a.history;
+    let snap = h.env.registry.snapshot(h.env.generation).expect("snapshot");
+    let mut out = Vec::new();
+    for (name, library) in &a.libraries {
+        let mut ok = 0;
+        for model in [Cost::Components, Cost::Bits(&h.tables)] {
+            let mut rewriter = Rewriter::new(library, model);
+            for program in &h.programs {
+                let encoding = rewriter.rewrite(program, 0).encoding;
+                let same = library
+                    .expand(&encoding)
+                    .is_ok_and(|x| Library::verify(&x, program, snap, CTX).is_ok());
+                ok += usize::from(same);
+            }
+        }
+        out.push(json!({"arm": name, "definitions": library.len(), "checks": 2 * h.programs.len(), "passed": ok}));
+    }
+    write(dir, "reconstruction.json", &Value::Array(out));
+}
+
+/// Reference certificates of the transfer tasks alone. No library is built and no arm runs, so
+/// seed validity can be decided before any arm result exists.
+fn certify_only(dir: &Path) {
+    let tasks = tasks_w4(task_seed(), PER_CLASS, worlds(), MAX_SIZE);
+    let (_, certs) = certificates(&tasks);
+    write(dir, "w4-certificates.json", &Value::Array(certs));
 }
 
 /// One arm over the transfer tasks in its own process and without the reference certificates, so
@@ -681,7 +732,7 @@ fn single_arm(dir: &Path, from: &Path, arm: &str) {
     let (a, _) = reuse(from);
     let all = Library::from_defs(&a.relevant, &a.history.env.signatures).expect("candidates");
     let empty = Library::default();
-    let rows: Vec<Row> = tasks_w4(TASK_SEED, PER_CLASS, worlds(), MAX_SIZE)
+    let rows: Vec<Row> = tasks_w4(task_seed(), PER_CLASS, worlds(), MAX_SIZE)
         .iter()
         .map(|task| match arm {
             "B0" => run_arm(task, arm, &empty, &Policy::None),
@@ -693,11 +744,25 @@ fn single_arm(dir: &Path, from: &Path, arm: &str) {
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().collect();
+    let mut args: Vec<String> = std::env::args().collect();
+    let mut seeds = DEVELOPMENT_SEEDS;
+    if let Some(at) = args.iter().position(|a| a == "--seeds") {
+        let list: Vec<u64> = args
+            .get(at + 1)
+            .expect("--seeds history,tasks,placebo")
+            .split(',')
+            .map(|s| s.parse().expect("decimal seed"))
+            .collect();
+        seeds = list.try_into().expect("three seeds");
+        args.drain(at..at + 2);
+    }
+    SEEDS.set(seeds).expect("set once");
     let (Some(mode), Some(dir)) = (args.get(1), args.get(2)) else {
-        eprintln!("usage: grimoire-gr04-harness <acquire|transfer|diagnostics|all|optimum|arm:NAME> <output-dir> [worlds] [earlier-run-dir]");
+        eprintln!("usage: grimoire-gr04-harness <acquire|certify|terminal|transfer|diagnostics|all|optimum|arm:NAME> <output-dir> [worlds] [earlier-run-dir] [--seeds h,t,p]");
         std::process::exit(2);
     };
+    const MODES: [&str; 7] = ["acquire", "certify", "terminal", "transfer", "diagnostics", "all", "optimum"];
+    assert!(MODES.contains(&mode.as_str()) || mode.starts_with("arm:"), "unknown mode {mode}");
     let dir = Path::new(dir);
     fs::create_dir_all(dir).expect("output directory");
     let started = Instant::now();
@@ -707,20 +772,26 @@ fn main() {
     if mode == "optimum" {
         return optimum(dir);
     }
+    if mode == "certify" {
+        return certify_only(dir);
+    }
     if let Some(arm) = mode.strip_prefix("arm:") {
         return single_arm(dir, Path::new(args.get(4).expect("earlier run")), arm);
     }
     let need_b4 = mode != "diagnostics";
     let (acquired, mut report) = match args.get(4) {
         Some(from) => reuse(Path::new(from)),
-        None => acquire(need_b4),
+        None => acquire(need_b4, mode != "terminal"),
     };
-    report["seeds"] = json!({"history": HISTORY_SEED, "tasks": TASK_SEED, "placebo": PLACEBO_SEED});
+    report["seeds"] = json!({"history": history_seed(), "tasks": task_seed(), "placebo": placebo_seed()});
     report["candidate_total"] = json!(acquired.candidates.defs.len());
     if need_b4 {
         write(dir, "w1-acquisition.json", &report);
     }
-    if mode == "transfer" || mode == "all" {
+    if mode == "terminal" {
+        reconstruction(dir, &acquired);
+    }
+    if mode == "transfer" || mode == "all" || mode == "terminal" {
         transfer(dir, &acquired);
         eprintln!("W4 done ({:.0}s)", started.elapsed().as_secs_f64());
     }
