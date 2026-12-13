@@ -26,3 +26,5 @@ A gain available without acquired definitions is never credited to them.
 | 2026-12-13 | Own runs on exposed `sparse8`, `sparse16`: `family-a002..a003`, `semantic-a001`, `queries-a001` (query world seeds `0x67049000+`). Synthetic families: `family-synthetic-a001` (seeds `0x67049200+`). |
 | 2026-12-13 | Instrument defect: `family-a002` counted the empty conjunction (1 of 320 rows disagreed with enumeration). Kept with `DEFECT.json`; successor `family-a003`. |
 | 2026-12-13 | Declared unseen before predictions: history `0x67048001`, task seeds `0x67048100`, `..104`–`..109` (`forge-*`). Predictions in `PREDICTIONS-FORGE-1.md`. |
+| 2026-12-13 | Predictions frozen at commit `de99f46d`; `forge-*` run once (`receipts/forge-*-a001`). Now exposed. |
+| 2026-12-13 | After scoring: replicate `forge-arms-a002` (same binary) and post hoc control `forge-placebo-a001` (draw seeds `0x67049300`..`02`). |

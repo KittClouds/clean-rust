@@ -7,12 +7,14 @@ use std::time::Instant;
 use grimoire_abstraction::def::Library;
 use grimoire_abstraction::node::Node;
 use grimoire_abstraction::search::status_of;
-use grimoire_gr04_harness::{Rng, Task};
+use grimoire_abstraction::select::placebo;
+use grimoire_gr04_harness::{Rng, Task, history_entities, universe_over};
 use grimoire_gr04r::engine::{Gate, Mode, search};
 use grimoire_gr04r::{Problem, Sig, parse, problem, verdict};
 use grimoire_k0::store::{AdmitRequest, TrustedHarness};
 use serde_json::{Value, json};
 
+use crate::arms;
 use crate::family::{Zdd, derivations};
 use crate::guided::{self, Options};
 use crate::interval::{bounded_core, interval, meaning, obstruction};
@@ -182,6 +184,25 @@ pub fn acquisition(p: &Population, repeats: usize) -> Value {
     };
     json!({"population": p.name, "history_seed": p.history_seed, "definitions_every": p.every.defs().len(),
         "acquisition_us_four": time(true), "acquisition_us_every": time(false)})
+}
+
+/// Post hoc control for the all-candidates probe: as many definitions of the same arities and body
+/// costs, drawn at random instead of lifted from history.
+pub fn placebo_control(name: &str, exposed: &Value, repeats: usize) -> Vec<Value> {
+    let mut rows = Vec::new();
+    for draw in 0..3u64 {
+        let mut p = population(name, exposed);
+        let largest = p.history.programs.iter().map(Node::cost).max().unwrap_or(1);
+        let universe = universe_over(&["P", "Q", "R"], &history_entities(), largest);
+        p.every = placebo(&p.every, &universe, &p.history.signatures, 0x6704_9300 + draw);
+        p.name = format!("{name}~placebo{draw}");
+        let definitions = p.every.defs().len();
+        for mut row in arms::run_population(&p, &["G0", "S0", "S1"], repeats) {
+            row["definitions"] = json!(definitions);
+            rows.push(row);
+        }
+    }
+    rows
 }
 
 pub fn semantic(p: &Population) -> Vec<Value> {

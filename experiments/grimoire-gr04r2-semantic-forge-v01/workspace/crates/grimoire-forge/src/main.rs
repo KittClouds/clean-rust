@@ -32,6 +32,7 @@ fn main() {
             "acquisition" => rows.push(territories::acquisition(&p, repeats)),
             "family" => rows.extend(territories::family(&p)),
             "obstructions" => rows.extend(territories::obstructions(&p)),
+            "placebo" => rows.extend(territories::placebo_control(name, &exposed, repeats)),
             "semantic" => rows.extend(territories::semantic(&p)),
             "queries" => rows.extend(territories::queries(name, &exposed)),
             "living" => rows.extend(territories::incremental(&mut p)),
