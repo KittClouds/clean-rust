@@ -752,8 +752,9 @@ fn subsets(
     }
     for i in from..pool.len() {
         let s = items[pool[i]].size;
+        // The pool is in size order, so no later operand fits either.
         if s > left || stack.len() >= max {
-            continue;
+            break;
         }
         stack.push(pool[i]);
         subsets(items, pool, i + 1, left - s, max, stack, f);

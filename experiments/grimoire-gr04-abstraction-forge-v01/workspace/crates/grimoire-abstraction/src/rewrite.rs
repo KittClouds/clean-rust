@@ -118,6 +118,12 @@ impl<'a> Rewriter<'a> {
         Rewriter { flat, model, library_size: library.len(), memo: HashMap::new() }
     }
 
+    /// Prices definition indices as if the library held `n` definitions.
+    pub fn indexed_as(mut self, n: usize) -> Self {
+        self.library_size = n;
+        self
+    }
+
     fn term_bits(&self, t: &T, depth: usize, arity: usize) -> u64 {
         let Cost::Bits(tb) = self.model else { return 0 };
         2 + match t {

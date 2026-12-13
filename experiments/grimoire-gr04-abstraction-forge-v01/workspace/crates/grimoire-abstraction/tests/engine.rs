@@ -265,6 +265,21 @@ fn overlapping_cover_beats_inline_and_disjoint() {
     let rw = Rewriter::new(&lib, Cost::Components).rewrite(&p, 0);
     assert!(!rw.incomplete);
     assert_eq!(lib.expand(&rw.encoding).unwrap(), p);
+
+    // Here only an overlapping cover helps: two three-operand definitions share `S a`.
+    let b = f.def(Node::And(vec![un("P", e("a")), un("Q", e("a")), un("S", e("a"))]));
+    let c = f.def(Node::And(vec![un("S", e("a")), un("P", e("b")), un("Q", e("b"))]));
+    let lib = Library::from_defs(&[b, c], &f.sigs).unwrap();
+    let five = f.p(&format!(
+        "(and {} {} {} {} {})",
+        atom("P", "a"),
+        atom("Q", "a"),
+        atom("S", "a"),
+        atom("P", "b"),
+        atom("Q", "b")
+    ));
+    // Overlapping: two calls, cost 3. Best disjoint: one call and two atoms, cost 4.
+    assert_eq!(component_cost(&lib, &five), 3);
 }
 
 #[test]

@@ -102,14 +102,11 @@ pub fn optimal_description(
 ) -> Selection {
     let start = std::time::Instant::now();
     let mut ledger = Ledger::default();
-    let floor = {
+    // No k-library can encode a program more cheaply than all candidates with a free index.
+    let floor: u64 = {
         let all = library_of(candidates, sigs);
-        let mut none_width = Rewriter::new(&all, Cost::Bits(tables));
-        let with_all: u64 = programs.iter().map(|p| none_width.rewrite(p, 0).cost).sum();
-        // The index width of a k-library is at most that of the full candidate set.
-        let slack = programs.iter().map(|p| p.cost() as u64).sum::<u64>()
-            * (crate::code::width(candidates.len()).saturating_sub(crate::code::width(1)));
-        with_all.saturating_sub(slack)
+        let mut free = Rewriter::new(&all, Cost::Bits(tables)).indexed_as(1);
+        programs.iter().map(|p| free.rewrite(p, 0).cost).sum()
     };
     let seed = greedy_description(programs, candidates, k, tables, sigs);
     let mut best = (seed.score, seed.library.defs().to_vec());
@@ -177,6 +174,15 @@ impl<'a> SearchScorer<'a> {
         SearchScorer { programs, universe, allowed, cache: RefCell::new(HashMap::new()) }
     }
 
+    /// `ℓ_{L_p}(p)` for every program.
+    pub fn levels(&self, library: &Library) -> Vec<u64> {
+        self.programs
+            .iter()
+            .enumerate()
+            .map(|(p, program)| component_cost(&library.subset(|d| self.allowed[p].contains(&d.id)), program))
+            .collect()
+    }
+
     /// `Σ_p N_{L_p}(ℓ_{L_p}(p))`.
     pub fn score(&self, library: &Library, ledger: &mut Ledger) -> u64 {
         ledger.libraries_scored += 1;
@@ -199,12 +205,37 @@ impl<'a> SearchScorer<'a> {
     }
 }
 
-/// B4 by forward selection, then exhaustively over pairs when that fits the budget.
+/// B4 by forward selection. A candidate that lowers no program's cost can only raise the counts, so
+/// it is skipped without counting. Forward selection is not an optimum and is reported as such.
 pub fn search_aware(scorer: &SearchScorer, candidates: &[Def], k: usize, sigs: &Signatures) -> Selection {
-    let mut s = greedy(candidates, k, sigs, |lib, ledger| scorer.score(lib, ledger));
-    // Forward selection is not an optimum.
-    s.incomplete = true;
-    s
+    let start = std::time::Instant::now();
+    let mut ledger = Ledger::default();
+    let mut chosen: Vec<Def> = Vec::new();
+    let mut best = scorer.score(&Library::default(), &mut ledger);
+    while chosen.len() < k {
+        let current = scorer.levels(&library_of(&chosen, sigs));
+        let mut step: Option<(u64, &Def)> = None;
+        for c in candidates {
+            if chosen.iter().any(|d| d.id == c.id) {
+                continue;
+            }
+            chosen.push(c.clone());
+            let lib = library_of(&chosen, sigs);
+            chosen.pop();
+            if scorer.levels(&lib).iter().zip(&current).all(|(a, b)| a >= b) {
+                continue;
+            }
+            let s = scorer.score(&lib, &mut ledger);
+            if s < best && step.is_none_or(|b| (s, &c.id) < (b.0, &b.1.id)) {
+                step = Some((s, c));
+            }
+        }
+        let Some((s, d)) = step else { break };
+        best = s;
+        chosen.push(d.clone());
+    }
+    ledger.nanos = start.elapsed().as_nanos();
+    Selection { library: library_of(&chosen, sigs), score: best, incomplete: true, ledger }
 }
 
 /// P: for each reference definition, a random definition with the same arity and body cost.

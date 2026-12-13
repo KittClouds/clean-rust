@@ -370,26 +370,40 @@ fn equivalence_and_static_steps_agree() {
 
 #[test]
 fn greedy_is_not_reported_as_the_optimum() {
-    // Found by search: greedy takes a broad definition that blocks the better pair.
+    // Found by a seeded search (first gap at seed 168): greedy takes a broad definition first.
     let env = env3();
-    let mut found = None;
-    for seed in 0..400 {
-        let history: Vec<Node> = small_history(1000 + seed, 6).iter().map(|p| env.canonicalize(p)).collect();
-        let tables = Tables::from_programs(&history, env.registry.snapshot(env.generation).unwrap(), CTX);
-        let defs = relevant(&minimal(&history, &env.signatures).defs, &history);
-        if defs.len() > 30 {
-            continue;
-        }
-        let greedy = greedy_description(&history, &defs, 3, &tables, &env.signatures);
-        let best = optimal_description(&history, &defs, 3, &tables, &env.signatures, u64::MAX);
-        assert!(best.score <= greedy.score);
-        if best.score < greedy.score {
-            found = Some((seed, greedy.score, best.score));
-            break;
-        }
-    }
-    println!("greedy gap: {found:?}");
-    assert!(found.is_some());
+    let history: Vec<Node> = small_history(1168, 6).iter().map(|p| env.canonicalize(p)).collect();
+    let tables = Tables::from_programs(&history, env.registry.snapshot(env.generation).unwrap(), CTX);
+    let defs = relevant(&minimal(&history, &env.signatures).defs, &history);
+    let greedy = greedy_description(&history, &defs, 3, &tables, &env.signatures);
+    let best = optimal_description(&history, &defs, 3, &tables, &env.signatures, u64::MAX);
+    println!("greedy {} optimum {}", greedy.score, best.score);
+    assert!(best.score < greedy.score);
+}
+
+/// Tasks that differ only in the hidden program present the same view to recruitment.
+#[test]
+fn the_view_does_not_depend_on_the_hidden_program() {
+    let build = |hidden: Node| {
+        build_task(TaskSpec {
+            id: "v".into(),
+            class: Class::Beneficial,
+            kind: "control",
+            preds: &["P", "Q", "R"],
+            entities: vec!["m".into(), "n".into(), "hub".into()],
+            fresh: vec!["m".into(), "n".into()],
+            hidden,
+            mimics: vec![],
+            quantifiers: 0,
+            max_size: 4,
+            worlds: 6,
+            seed: 5,
+        })
+    };
+    let a = build(and(vec![atom("R", &["m", "n"]), atom("Q", &["n", "m"])]));
+    let b = build(atom("P", &["m"]));
+    assert_eq!(a.universe.preds, b.universe.preds);
+    assert_eq!(a.universe.terms, b.universe.terms);
 }
 
 #[test]
