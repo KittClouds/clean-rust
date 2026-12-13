@@ -27,7 +27,12 @@ const HISTORY_SEED: u64 = 0x6704_0001;
 const TASK_SEED: u64 = 0x6704_0002;
 const PLACEBO_SEED: u64 = 0x6704_0003;
 const PER_CLASS: usize = 32;
-const WORLDS: usize = 12;
+/// Worlds per task. Run a001 used 12, which left most tasks unidentified.
+static WORLDS: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+
+fn worlds() -> usize {
+    *WORLDS.get().expect("worlds set")
+}
 const MAX_SIZE: usize = 5;
 const K: usize = 4;
 const SEARCH_BUDGET: u64 = 3_000_000;
@@ -206,6 +211,51 @@ fn run_arm(task: &Task, arm: &str, library: &Library, policy: &Policy) -> Row {
     }
 }
 
+/// Rebuilds the libraries of an earlier run from its recorded definition identifiers. Acquisition
+/// does not see the tasks, so a change of task workload does not require repeating it.
+fn reuse(from: &Path) -> (Acquired, Value) {
+    let history = history_of(history_env(), history_w1(HISTORY_SEED, 6), &["P", "Q", "R"]);
+    let sigs = history.env.signatures.clone();
+    let candidates = minimal(&history.programs, &sigs);
+    let relevant_defs = relevant(&candidates.defs, &history.programs);
+    let broad = relevant(&lifted(&relevant_defs, &sigs), &history.programs);
+    let text = fs::read_to_string(from.join("w1-acquisition.json")).expect("earlier acquisition");
+    let report: Value = serde_json::from_str(&text).expect("json");
+    assert_eq!(report["seeds"]["history"].as_u64(), Some(HISTORY_SEED), "different history");
+    let mut libraries = BTreeMap::new();
+    let mut seconds = BTreeMap::new();
+    for name in ["B1", "B2", "B3", "B4", "B4-lifted"] {
+        let row = report["methods"]
+            .as_array()
+            .expect("methods")
+            .iter()
+            .find(|m| m["method"] == name)
+            .expect("method");
+        let defs: Vec<Def> = row["definitions"]
+            .as_array()
+            .expect("definitions")
+            .iter()
+            .map(|d| {
+                let id = d["id"].as_str().expect("id");
+                let found = relevant_defs.iter().chain(&broad).find(|c| c.id.starts_with(id));
+                found.expect("recorded definition is a candidate").clone()
+            })
+            .collect();
+        libraries.insert(name, Library::from_defs(&defs, &sigs).expect("flat"));
+        let discovery = report["discovery_seconds"].as_f64().expect("seconds");
+        seconds.insert(name, row["seconds"].as_f64().expect("seconds") + discovery);
+    }
+    let p = placebo(&libraries["B4"], &history.universe, &sigs, PLACEBO_SEED);
+    let (a, b) = description_length(&history.programs, &p, &history.tables);
+    let note = json!({
+        "reused_from": from.display().to_string().replace('\\', "/"),
+        "placebo": {"definitions": describe(&p), "total_bits": a + b},
+    });
+    libraries.insert("P", p);
+    seconds.insert("P", 0.0);
+    (Acquired { history, candidates, relevant: relevant_defs, libraries, seconds }, note)
+}
+
 fn row_json(r: &Row) -> Value {
     json!({
         "task": r.task, "class": r.class.name(), "kind": r.kind, "arm": r.arm,
@@ -311,7 +361,7 @@ fn write_rows(dir: &Path, name: &str, rows: &[Row]) {
 fn transfer(dir: &Path, a: &Acquired) {
     let sigs = &a.history.env.signatures;
     let all = Library::from_defs(&a.relevant, sigs).expect("candidates");
-    let tasks = tasks_w4(TASK_SEED, PER_CLASS, WORLDS, MAX_SIZE);
+    let tasks = tasks_w4(TASK_SEED, PER_CLASS, worlds(), MAX_SIZE);
     let t = Instant::now();
     let (identified, certs) = certificates(&tasks);
     let certify_seconds = t.elapsed().as_secs_f64();
@@ -358,7 +408,7 @@ fn transfer(dir: &Path, a: &Acquired) {
     write_rows(dir, "w4-rows.jsonl", &rows);
     write(dir, "w4-certificates.json", &Value::Array(certs));
     write(dir, "w4-summary.json", &json!({
-        "tasks": tasks.len(), "worlds": WORLDS, "max_size": MAX_SIZE, "search_budget": SEARCH_BUDGET,
+        "tasks": tasks.len(), "worlds": worlds(), "max_size": MAX_SIZE, "search_budget": SEARCH_BUDGET,
         "certify_seconds": certify_seconds, "groups": summary, "lifecycle": lifecycle,
     }));
 }
@@ -410,7 +460,7 @@ fn lifecycle_curve(dir: &Path, a: &Acquired) {
             (format!("size-{n:02}"), Library::from_defs(defs, &a.history.env.signatures).expect("flat"))
         })
         .collect();
-    let tasks: Vec<Task> = tasks_w4(TASK_SEED, 16, WORLDS, MAX_SIZE)
+    let tasks: Vec<Task> = tasks_w4(TASK_SEED, 16, worlds(), MAX_SIZE)
         .into_iter()
         .filter(|t| matches!(t.class, Class::Beneficial | Class::Harmful))
         .collect();
@@ -441,7 +491,7 @@ fn near_identical(dir: &Path, a: &Acquired) {
         }
     }
     let variants = Library::from_defs(&defs, &a.history.env.signatures).expect("flat");
-    let tasks: Vec<Task> = tasks_w4(TASK_SEED, 16, WORLDS, MAX_SIZE)
+    let tasks: Vec<Task> = tasks_w4(TASK_SEED, 16, worlds(), MAX_SIZE)
         .into_iter()
         .filter(|t| matches!(t.class, Class::Beneficial | Class::Harmful))
         .collect();
@@ -532,7 +582,7 @@ fn sharing(dir: &Path) {
             mimics: vec![],
             quantifiers: 0,
             max_size: 5,
-            worlds: WORLDS,
+            worlds: worlds(),
             seed: TASK_SEED ^ (i as u64) << 8,
         }));
     }
@@ -596,7 +646,7 @@ fn quantified(dir: &Path) {
             mimics: vec![],
             quantifiers: 1,
             max_size: 5,
-            worlds: WORLDS,
+            worlds: worlds(),
             seed: TASK_SEED ^ (i as u64) << 16,
         }));
     }
@@ -610,17 +660,41 @@ fn quantified(dir: &Path) {
     }));
 }
 
+/// The bounded optimum with a node budget large enough to visit every subset of K candidates.
+fn optimum(dir: &Path) {
+    let h = history_of(history_env(), history_w1(HISTORY_SEED, 6), &["P", "Q", "R"]);
+    let sigs = &h.env.signatures;
+    let c = relevant(&minimal(&h.programs, sigs).defs, &h.programs);
+    let t = Instant::now();
+    let best = optimal_description(&h.programs, &c, K, &h.tables, sigs, 5_000_000);
+    write(dir, "b3-optimum.json", &json!({
+        "candidates": c.len(), "k": K, "node_budget": 5_000_000u64,
+        "libraries_scored": best.ledger.libraries_scored, "search_incomplete": best.incomplete,
+        "score": best.score, "seconds": t.elapsed().as_secs_f64(), "definitions": describe(&best.library),
+    }));
+    eprintln!("optimum {} incomplete {}", best.score, best.incomplete);
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let (Some(mode), Some(dir)) = (args.get(1), args.get(2)) else {
-        eprintln!("usage: grimoire-gr04-harness <acquire|transfer|diagnostics|all> <output-dir>");
+        eprintln!("usage: grimoire-gr04-harness <acquire|transfer|diagnostics|all|optimum> <output-dir> [worlds] [earlier-run-dir]");
         std::process::exit(2);
     };
     let dir = Path::new(dir);
     fs::create_dir_all(dir).expect("output directory");
     let started = Instant::now();
+    let n: usize = args.get(3).map_or(48, |s| s.parse().expect("worlds"));
+    assert!((1..=64).contains(&n), "worlds are recorded in 64-bit masks");
+    WORLDS.set(n).expect("set once");
+    if mode == "optimum" {
+        return optimum(dir);
+    }
     let need_b4 = mode != "diagnostics";
-    let (acquired, mut report) = acquire(need_b4);
+    let (acquired, mut report) = match args.get(4) {
+        Some(from) => reuse(Path::new(from)),
+        None => acquire(need_b4),
+    };
     report["seeds"] = json!({"history": HISTORY_SEED, "tasks": TASK_SEED, "placebo": PLACEBO_SEED});
     report["candidate_total"] = json!(acquired.candidates.defs.len());
     if need_b4 {

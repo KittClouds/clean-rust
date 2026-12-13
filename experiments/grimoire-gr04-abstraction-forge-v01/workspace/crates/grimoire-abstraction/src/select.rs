@@ -171,6 +171,8 @@ pub struct SearchScorer<'a> {
 
 impl<'a> SearchScorer<'a> {
     pub fn new(programs: &'a [Node], universe: &'a Universe, allowed: Vec<BTreeSet<String>>) -> Self {
+        let largest = programs.iter().map(Node::cost).max().unwrap_or(0);
+        assert!(largest <= universe.max_size, "the universe must contain every scored program's level");
         SearchScorer { programs, universe, allowed, cache: RefCell::new(HashMap::new()) }
     }
 
@@ -242,6 +244,18 @@ pub fn search_aware(scorer: &SearchScorer, candidates: &[Def], k: usize, sigs: &
 pub fn placebo(reference: &Library, universe: &Universe, sigs: &Signatures, seed: u64) -> Library {
     let mut state = seed;
     let mut out = Library::default();
+    // Only constants the reference itself uses: any other would make a placebo definition
+    // impossible to apply where the reference can be applied.
+    let mut universe = universe.clone();
+    universe.terms.clear();
+    for d in reference.defs() {
+        d.body.visit_terms(0, &mut |_, t| {
+            if matches!(t, T::Ref(_) | T::Lit(_)) && !universe.terms.contains(t) {
+                universe.terms.push(t.clone());
+            }
+        });
+    }
+    let universe = &universe;
     for d in reference.defs() {
         for _ in 0..20_000 {
             let body = d.body.clone();
@@ -288,7 +302,7 @@ fn scramble(n: &Node, u: &Universe, arity: usize, state: &mut u64) -> Node {
             let args = roles
                 .iter()
                 .map(|(r, ty)| {
-                    let use_param = arity > 0 && splitmix(state) % 3 != 0;
+                    let use_param = arity > 0 && (u.terms.is_empty() || splitmix(state) % 3 != 0);
                     let t = if use_param {
                         T::Param((splitmix(state) % arity as u64) as usize, *ty)
                     } else {

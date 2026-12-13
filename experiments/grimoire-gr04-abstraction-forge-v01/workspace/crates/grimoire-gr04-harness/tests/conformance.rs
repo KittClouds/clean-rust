@@ -6,10 +6,12 @@ use grimoire_abstraction::candidates::{minimal, relevant};
 use grimoire_abstraction::code::{Tables, width};
 use grimoire_abstraction::def::{Def, Library};
 use grimoire_abstraction::equiv::equivalent;
-use grimoire_abstraction::node::Node;
+use grimoire_abstraction::node::{Node, T};
 use grimoire_abstraction::rewrite::{Cost, Rewriter, component_cost};
 use grimoire_abstraction::search::{Enumerator, Outcome, Policy, recruit, search, status_of};
-use grimoire_abstraction::select::{description_length, greedy_description, optimal_description};
+use grimoire_abstraction::select::{
+    SearchScorer, description_length, greedy_description, optimal_description, placebo, search_aware,
+};
 use grimoire_abstraction::universe::Universe;
 use grimoire_abstraction_ref as reference;
 use grimoire_gr04_harness::*;
@@ -486,4 +488,69 @@ fn baseline_search_agrees_with_the_certificate() {
     println!("smallest consistent sizes {levels:?}");
     let _ = Cost::Components;
     let _: Option<Rewriter> = None;
+}
+
+/// A placebo that names a constant the tasks do not contain can never be applied to them.
+#[test]
+fn placebo_uses_only_the_reference_constants() {
+    let env = env3();
+    let sigs = &env.signatures;
+    let reference = Library::from_defs(
+        &[
+            Def::new(&and(vec![atom("R", &["?0", "?1"]), atom("Q", &["?1", "a"])]), sigs).unwrap(),
+            Def::new(&or(vec![atom("Q", &["?0", "a"]), atom("R", &["?1", "?0"])]), sigs).unwrap(),
+        ],
+        sigs,
+    )
+    .unwrap();
+    let universe = universe_over(&["P", "Q", "R"], &["a".into(), "b".into()], 4);
+    let p = placebo(&reference, &universe, sigs, 11);
+    assert_eq!(p.len(), reference.len());
+    for d in p.defs() {
+        d.body.visit_terms(0, &mut |_, t| {
+            if let T::Ref(e) = t {
+                assert_eq!(e, "a");
+            }
+        });
+    }
+}
+
+/// Skipping candidates that lower no program's cost must not change what forward selection picks.
+#[test]
+fn search_aware_shortcut_matches_unshortened_selection() {
+    let env = env3();
+    let sigs = &env.signatures;
+    for seed in [3, 4, 5] {
+        let history: Vec<Node> = small_history(seed, 5).iter().map(|p| env.canonicalize(p)).collect();
+        let defs = relevant(&minimal(&history, sigs).defs, &history);
+        let largest = history.iter().map(Node::cost).max().unwrap();
+        let universe = universe_over(&["P", "Q", "R"], &["a".into(), "b".into(), "c".into()], largest);
+        let allowed: BTreeSet<String> = defs.iter().map(|d| d.id.clone()).collect();
+        let scorer = SearchScorer::new(&history, &universe, vec![allowed; history.len()]);
+
+        let mut ledger = Default::default();
+        let mut chosen: Vec<Def> = Vec::new();
+        let mut best = scorer.score(&Library::default(), &mut ledger);
+        while chosen.len() < 2 {
+            let step = defs
+                .iter()
+                .filter(|c| !chosen.iter().any(|d| d.id == c.id))
+                .map(|c| {
+                    let mut v = chosen.clone();
+                    v.push(c.clone());
+                    let s = scorer.score(&Library::from_defs(&v, sigs).unwrap(), &mut ledger);
+                    (s, c.id.clone(), c.clone())
+                })
+                .min_by(|x, y| (x.0, &x.1).cmp(&(y.0, &y.1)));
+            let Some((s, _, d)) = step.filter(|x| x.0 < best) else { break };
+            best = s;
+            chosen.push(d);
+        }
+
+        let fast = search_aware(&scorer, &defs, 2, sigs);
+        let ids = |v: &[Def]| v.iter().map(|d| d.id.clone()).collect::<BTreeSet<_>>();
+        println!("seed {seed}: score {} with {} definitions", fast.score, fast.library.len());
+        assert_eq!(fast.score, best, "seed {seed}");
+        assert_eq!(ids(&fast.library.defs().into_iter().cloned().collect::<Vec<_>>()), ids(&chosen));
+    }
 }
