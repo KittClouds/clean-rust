@@ -1,10 +1,13 @@
 //! `forge <command> <experiments-dir> <out-dir> <population,...> [repeats]`
+//!
+//! `forge transfer <experiments-dir> <out-dir> <set,...> [repeats]`, where a set is `name=tasks.jsonl`
+//! `compositions=<seed>` or `familiar=<seed>`; `check-tasks` only loads the sets.
 
 use std::fs;
 use std::io::Write;
 use std::path::Path;
 
-use grimoire_forge::{arms, forensics, territories};
+use grimoire_forge::{arms, controls, forensics, living, territories, transfer};
 use grimoire_forge::populations::population;
 
 fn main() {
@@ -13,6 +16,9 @@ fn main() {
     let root = Path::new(&args[1]);
     let out = Path::new(&args[2]);
     fs::create_dir_all(out).expect("out dir");
+    if args[0] == "transfer" || args[0] == "check-tasks" || args[0] == "living-transfer" {
+        return transfer_command(&args, out);
+    }
     let config = root.join("grimoire-gr04r-invocation-rescue-v01/config/exposed-populations.json");
     let exposed: serde_json::Value = serde_json::from_str(&fs::read_to_string(config).expect("config")).expect("json");
     let repeats: usize = args.get(4).map_or(5, |s| s.parse().expect("repeats"));
@@ -43,5 +49,77 @@ fn main() {
     let mut f = fs::File::create(out.join(format!("{}.jsonl", args[0]))).expect("create");
     for r in rows {
         writeln!(f, "{r}").expect("write");
+    }
+}
+
+fn transfer_command(args: &[String], out: &Path) {
+    let repeats: usize = args.get(4).map_or(3, |s| s.parse().expect("repeats"));
+    let sets: Vec<(String, Vec<transfer::Loaded>)> = args[3]
+        .split(',')
+        .map(|spec| {
+            let (name, source) = spec.split_once('=').expect("name=source");
+            let tasks = if let Some(exposed) = source.strip_prefix("exposed:") {
+                // Already examined tasks, for checking the runner only.
+                population(exposed, &serde_json::Value::Null)
+                    .tasks
+                    .into_iter()
+                    .step_by(9)
+                    .map(|task| transfer::Loaded { task, stratum: "exposed".into(), family: exposed.into() })
+                    .collect()
+            } else if name == "familiar" {
+                transfer::familiar(source.parse().expect("seed"))
+            } else if name == "compositions" {
+                transfer::compositions(source.parse().expect("seed"), 16)
+            } else {
+                transfer::load_file(source)
+            };
+            (name.to_string(), tasks)
+        })
+        .collect();
+    for (name, tasks) in &sets {
+        let mut strata = std::collections::BTreeMap::new();
+        tasks.iter().for_each(|t| *strata.entry(t.stratum.clone()).or_insert(0) += 1);
+        eprintln!("{name}: {} tasks {strata:?}", tasks.len());
+    }
+    if args[0] == "check-tasks" {
+        return;
+    }
+    if args[0] == "living-transfer" {
+        for (name, mut tasks) in sets {
+            let mut rows = Vec::new();
+            // Every program up to cost five is held, so only tasks with at most 42 atoms are used.
+            let narrow: Vec<usize> =
+                (0..tasks.len()).filter(|&t| tasks[t].task.universe.atoms(0).len() <= 42).collect();
+            for &t in narrow.iter().step_by(narrow.len() / 5 + 1) {
+                for bits in [1usize, 4, 8, 16, 64] {
+                    // Each trial changes its task's evidence, so it starts from a fresh load.
+                    let spec = args[3].split(',').find(|s| s.starts_with(&format!("{name}="))).expect("set");
+                    tasks = transfer::load_file(spec.split_once('=').expect("source").1);
+                    let task = &mut tasks[t].task;
+                    let r = living::trial(task, 5, bits, 15, 0x6704_B200 + t as u64);
+                    rows.push(serde_json::json!({"set": name, "task": task.id, "atoms": task.universe.atoms(0).len(),
+                        "bits": r.bits, "programs": r.programs, "build_us": r.build_us, "repair_us": r.repair_us,
+                        "recompute_us": r.recompute_us, "mismatches": r.mismatches,
+                        "stale_certificate_refused": r.stale_refused, "k0_agrees_on_sample": r.k0_agrees}));
+                }
+                eprintln!("living {name} {t}");
+            }
+            let mut f = fs::File::create(out.join(format!("{name}.jsonl"))).expect("create");
+            rows.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
+        }
+        return;
+    }
+    let (history, libraries, notes) = controls::libraries();
+    let write = |file: &str, rows: &[serde_json::Value]| {
+        let mut f = fs::File::create(out.join(file)).expect("create");
+        rows.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
+    };
+    let mut described: Vec<serde_json::Value> = libraries.iter().map(|l| controls::describe(l, &history)).collect();
+    described.extend(notes);
+    described.push(transfer::acquisition_cost(&history, 5));
+    write("libraries.jsonl", &described);
+    for (name, tasks) in &sets {
+        let rows = transfer::run_tasks(name, tasks, &libraries, repeats, true);
+        write(&format!("{name}.jsonl"), &rows);
     }
 }

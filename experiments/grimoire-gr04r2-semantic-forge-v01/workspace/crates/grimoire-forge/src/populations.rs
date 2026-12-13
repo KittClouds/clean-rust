@@ -117,7 +117,7 @@ fn first_worlds(mut tasks: Vec<Task>, n: usize) -> Vec<Task> {
 
 /// `deep7`'s unions of two conjunctions over two of `fresh` entities. The unused entities enlarge the
 /// atom universe without entering any target.
-fn wide7(seed: u64, per_kind: usize, fresh: usize) -> Vec<Task> {
+pub(crate) fn wide7(seed: u64, per_kind: usize, fresh: usize) -> Vec<Task> {
     let mut rng = Rng(seed);
     let mut out = Vec::new();
     let mut n = 3000;

@@ -6,6 +6,10 @@
 //! for every point `a` where the target is one and every point `b` where it is zero some literal of
 //! `S` is one at `a` and zero at `b` (checked exhaustively in `math/verify_forge_math.py`). Every
 //! consistent program's literals therefore form such a cover.
+//!
+//! A program without constants is also zero when all its literals are zero and one when all are one
+//! (`math/verify_constant_free.py`), so the all-one input joins the target-one points and the
+//! all-zero input the target-zero points.
 
 use grimoire_gr04r::{Problem, Sig};
 
@@ -206,15 +210,28 @@ pub fn covers(pb: &Problem, lits: &Literals, budget: usize, limit: u64) -> Cover
     covers_over(pb, lits, pb.target, zero, budget, limit)
 }
 
+/// The two inputs a constant-free program answers without any observation. They take the last bit of
+/// each plane, so tasks with 64 worlds go without them (sound, only less pruning).
+const ALL_ZERO: usize = 63;
+const ALL_ONE: usize = 127;
+
 /// `covers` over a chosen set of target-one and target-zero observation points.
-pub fn covers_over(_pb: &Problem, lits: &Literals, one: Sig, zero: Sig, budget: usize, limit: u64) -> Covers {
-    let on: Vec<u128> = lits.sigs.iter().map(|&s| points(s)).collect();
+pub fn covers_over(pb: &Problem, lits: &Literals, one: Sig, zero: Sig, budget: usize, limit: u64) -> Covers {
+    let spare = pb.mask >> ALL_ZERO & 1 == 0;
+    let mut on: Vec<u128> = lits.sigs.iter().map(|&s| points(s)).collect();
+    if spare {
+        on.iter_mut().for_each(|m| *m |= 1 << ALL_ONE);
+    }
     let mut at = vec![Lits::default(); 128];
     for (l, &mask) in on.iter().enumerate() {
         (0..128).filter(|i| mask >> i & 1 == 1).for_each(|i| at[i].insert(l));
     }
-    let one = points(one);
-    let zero = points(zero);
+    let mut one = points(one);
+    let mut zero = points(zero);
+    if spare {
+        one |= 1 << ALL_ONE;
+        zero |= 1 << ALL_ZERO;
+    }
     let ones: Vec<usize> = (0..128).filter(|i| one >> i & 1 == 1).collect();
     // Every chosen literal weighs at least one, so no path is deeper than the budget.
     let mut stack = vec![zero; ones.len() * (budget + 1)];

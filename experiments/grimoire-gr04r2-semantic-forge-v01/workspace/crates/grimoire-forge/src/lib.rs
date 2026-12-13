@@ -4,6 +4,7 @@
 
 pub mod arms;
 pub mod body;
+pub mod controls;
 pub mod family;
 pub mod forensics;
 pub mod guided;
@@ -12,3 +13,4 @@ pub mod living;
 pub mod populations;
 pub mod support;
 pub mod territories;
+pub mod transfer;

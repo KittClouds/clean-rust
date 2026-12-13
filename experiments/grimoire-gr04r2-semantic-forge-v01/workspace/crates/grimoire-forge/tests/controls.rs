@@ -267,3 +267,65 @@ fn a_missed_dependency_is_visible_against_recomputation() {
         assert!(parse(task, p).cost() <= 3);
     }
 }
+
+/// The cover search against every literal subset, with the two inputs a constant-free program
+/// answers by itself added to the observations.
+#[test]
+fn covers_are_exactly_the_minimal_constant_free_supports() {
+    use grimoire_gr04_harness::{Class, TaskSpec, and, atom, build_task, not, or};
+    let hidden = [
+        or(vec![and(vec![atom("P", &["t1m"]), atom("Q", &["t1m", "hub"])]), not(atom("P", &["hub"]))]),
+        and(vec![atom("Q", &["hub", "t1m"]), not(atom("P", &["t1m"]))]),
+        atom("P", &["hub"]),
+    ];
+    let mut compared = 0;
+    for (n, hidden) in hidden.iter().enumerate() {
+        for worlds in [1, 3, 8, 24] {
+            let task = build_task(TaskSpec {
+                id: format!("cover-{n}"),
+                class: Class::Beneficial,
+                kind: "cover",
+                preds: &["P", "Q"],
+                entities: vec!["t1m".into(), "hub".into()],
+                fresh: vec!["t1m".into()],
+                hidden: hidden.clone(),
+                mimics: vec![],
+                quantifiers: 0,
+                max_size: 6,
+                worlds,
+                seed: 77 + n as u64,
+            });
+            let pb = problem(&task);
+            let lits = Literals::new(&pb);
+            let at = |i: usize, one: bool, s: Sig| if one { s.p >> i & 1 == 1 } else { s.q >> i & 1 == 1 };
+            let points: Vec<(usize, bool)> = (0..worlds).flat_map(|w| [(w, true), (w, false)]).collect();
+            let mut ones: Vec<Vec<bool>> = Vec::new();
+            let mut zeros: Vec<Vec<bool>> = Vec::new();
+            for &(w, plane) in &points {
+                let row: Vec<bool> = lits.sigs.iter().map(|&s| at(w, plane, s)).collect();
+                if at(w, plane, pb.target) { ones.push(row) } else { zeros.push(row) }
+            }
+            ones.push(vec![true; lits.sigs.len()]);
+            zeros.push(vec![false; lits.sigs.len()]);
+            let budget = 5;
+            let mut fit: Vec<Lits> = Vec::new();
+            for k in 1..1u32 << lits.sigs.len() {
+                let mut s = Lits::default();
+                (0..lits.sigs.len()).filter(|l| k >> l & 1 == 1).for_each(|l| s.insert(l));
+                if s.weight() <= budget && ones.iter().all(|a| zeros.iter().all(|b| s.iter().any(|l| a[l] && !b[l]))) {
+                    fit.push(s);
+                }
+            }
+            let mut brute: Vec<Lits> =
+                fit.iter().copied().filter(|s| !fit.iter().any(|t| t != s && t.subset_of(*s))).collect();
+            brute.sort();
+            let got = covers(&pb, &lits, budget, 10_000_000);
+            assert!(!got.truncated);
+            let mut got = got.minimal;
+            got.sort();
+            assert_eq!(got, brute, "task {n}, {worlds} worlds");
+            compared += brute.len();
+        }
+    }
+    assert!(compared > 0);
+}

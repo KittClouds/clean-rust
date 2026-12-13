@@ -4,6 +4,9 @@
 //! admissible functions form an interval: `low` is one exactly above some positive point, `high` is
 //! zero exactly below some negative point. Meaning is identified relative to `S` when they agree on
 //! all `2^|S|` inputs; where they differ, an observation at that input would resolve something.
+//!
+//! Programs have no constants, so every admissible function is one at the all-one input and zero at
+//! the all-zero input: both count as given.
 
 use grimoire_gr04r::{Problem, Sig};
 
@@ -30,7 +33,13 @@ pub fn observations(pb: &Problem, lits: &Literals) -> (Vec<Lits>, Vec<Lits>) {
 /// A pair of points no monotone function of any literals can tell apart: the unrestricted
 /// obstruction. `None` when some function fits.
 pub fn obstruction(pb: &Problem, lits: &Literals) -> Option<(Lits, Lits)> {
-    let (ones, zeros) = observations(pb, lits);
+    let (mut ones, mut zeros) = observations(pb, lits);
+    let all = (0..lits.sigs.len()).fold(Lits::default(), |mut s, l| {
+        s.insert(l);
+        s
+    });
+    ones.push(all);
+    zeros.push(Lits::default());
     ones.iter().find_map(|&a| zeros.iter().find(|&&b| a.subset_of(b)).map(|&b| (a, b)))
 }
 
@@ -78,8 +87,8 @@ pub struct Interval {
 pub fn interval(pb: &Problem, lits: &Literals, support: Lits) -> Interval {
     let (ones, zeros) = observations(pb, lits);
     let inside = |p: Lits| support.minus(support.minus(p));
-    let ones: Vec<Lits> = ones.into_iter().map(inside).collect();
-    let zeros: Vec<Lits> = zeros.into_iter().map(inside).collect();
+    let ones: Vec<Lits> = ones.into_iter().map(inside).chain([support]).collect();
+    let zeros: Vec<Lits> = zeros.into_iter().map(inside).chain([Lits::default()]).collect();
     let members: Vec<usize> = support.iter().collect();
     assert!(members.len() <= 20, "support too wide to enumerate");
     let (mut open, mut query) = (0, None);

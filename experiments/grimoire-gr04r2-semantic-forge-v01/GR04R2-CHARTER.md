@@ -28,3 +28,16 @@ A gain available without acquired definitions is never credited to them.
 | 2026-12-13 | Declared unseen before predictions: history `0x67048001`, task seeds `0x67048100`, `..104`–`..109` (`forge-*`). Predictions in `PREDICTIONS-FORGE-1.md`. |
 | 2026-12-13 | Predictions frozen at commit `de99f46d`; `forge-*` run once (`receipts/forge-*-a001`). Now exposed. |
 | 2026-12-13 | After scoring: replicate `forge-arms-a002` (same binary) and post hoc control `forge-placebo-a001` (draw seeds `0x67049300`..`02`). |
+
+## Continuation: independent transfer
+
+**Authority:** `OWNER_CONTINUATION__GRIMOIRE__GR04R2__INDEPENDENT_TRANSFER`, pasted by the Owner on
+2026-12-13. Accepts the forge report as proposed development evidence; same boundaries.
+
+| Date | Entry |
+|---|---|
+| 2026-12-13 | Generator written by an isolated agent from `independent/SPEC.md`; partly informed (memory index lines in its context, quoted in `AUTHOR-NOTES.md`). Its 13 tool calls stayed inside its own folder. The coordinator read the first 80 lines of the generator and the cost, size and vocabulary counts of seed 1. |
+| 2026-12-13 | Seed 1 of the generator: loaded through K0 only, no arm run. Not used for evaluation. |
+| 2026-12-13 | Constant-free correction applied (`receipts/math-a002`): 58 of 766 sets need a constant. The forge-run binary (`cc36a85e`) used the uncorrected guide, which was sound but pruned less. |
+| 2026-12-13 | Runner checked on exposed `forge-deep7` and `forge-w4` tasks (scratch only, not receipts). |
+| 2026-12-13 | Declared unseen before predictions: independent seed `4821907`, compositions seed `8675311`, familiar seed `5550123`, control draws `0x6704A100`-`0x6704A501`. Predictions in `PREDICTIONS-TRANSFER-1.md`. |
