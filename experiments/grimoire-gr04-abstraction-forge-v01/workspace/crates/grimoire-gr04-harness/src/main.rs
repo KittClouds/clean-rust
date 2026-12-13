@@ -675,10 +675,27 @@ fn optimum(dir: &Path) {
     eprintln!("optimum {} incomplete {}", best.score, best.incomplete);
 }
 
+/// One arm over the transfer tasks in its own process and without the reference certificates, so
+/// that the process's peak memory belongs to that arm.
+fn single_arm(dir: &Path, from: &Path, arm: &str) {
+    let (a, _) = reuse(from);
+    let all = Library::from_defs(&a.relevant, &a.history.env.signatures).expect("candidates");
+    let empty = Library::default();
+    let rows: Vec<Row> = tasks_w4(TASK_SEED, PER_CLASS, worlds(), MAX_SIZE)
+        .iter()
+        .map(|task| match arm {
+            "B0" => run_arm(task, arm, &empty, &Policy::None),
+            "O" => run_arm(task, arm, &all, &Policy::Oracle(oracle_ids(&all, &task.hidden))),
+            _ => run_arm(task, arm, &a.libraries[arm], &Policy::All),
+        })
+        .collect();
+    write_rows(dir, &format!("arm-{arm}.jsonl"), &rows);
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let (Some(mode), Some(dir)) = (args.get(1), args.get(2)) else {
-        eprintln!("usage: grimoire-gr04-harness <acquire|transfer|diagnostics|all|optimum> <output-dir> [worlds] [earlier-run-dir]");
+        eprintln!("usage: grimoire-gr04-harness <acquire|transfer|diagnostics|all|optimum|arm:NAME> <output-dir> [worlds] [earlier-run-dir]");
         std::process::exit(2);
     };
     let dir = Path::new(dir);
@@ -689,6 +706,9 @@ fn main() {
     WORLDS.set(n).expect("set once");
     if mode == "optimum" {
         return optimum(dir);
+    }
+    if let Some(arm) = mode.strip_prefix("arm:") {
+        return single_arm(dir, Path::new(args.get(4).expect("earlier run")), arm);
     }
     let need_b4 = mode != "diagnostics";
     let (acquired, mut report) = match args.get(4) {
