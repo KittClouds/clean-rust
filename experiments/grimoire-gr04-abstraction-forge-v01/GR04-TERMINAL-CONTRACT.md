@@ -151,6 +151,6 @@ Unless T5 passes, the learner is not described as more economical in general. Ac
 
     python -I scripts/run_terminal.py --nonce "<nonce>" --out receipts/terminal-q001
 
-Add `--resume` after an infrastructure failure. The driver writes every attempt, `adjudication.json` and `outputs.sha256`. On the development machine one seed took about 3.5 hours, most of it B4 acquisition, so three seeds need about 11 hours of an otherwise idle machine; wall times are reported and not gated.
+Add `--resume` after an infrastructure failure. The driver writes every attempt, `adjudication.json` and `outputs.sha256`. On the development machine the one-seed rehearsal took 3.7 hours, about 2.3 of them B4 acquisition, so three valid seeds need about 11 hours of an otherwise idle machine; wall times are reported and not gated.
 
 The binary is kept at `workspace/target/freeze/`, outside git. If it is lost, rebuilding needs a new freeze.
