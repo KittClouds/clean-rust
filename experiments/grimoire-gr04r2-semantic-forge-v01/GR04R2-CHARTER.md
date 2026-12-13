@@ -1,0 +1,28 @@
+# GR-04R2: The Semantic Forge (development)
+
+**Authority:** `OWNER_GO__GRIMOIRE__GR04R2__SEMANTIC_FORGE_DEVELOPMENT_A001`, given by the Owner on 2026-12-13.
+**Predecessor:** `grimoire-gr04r-invocation-rescue-v01` (tip `f4a07da3`). **Parent:** `grimoire-gr04-abstraction-forge-v01`.
+
+## Boundaries
+
+- K0, GR-00..GR-03, GR-04 and GR-04R sources and receipts are read, never changed.
+- GR-04 Q001 stays `INCONCLUSIVE`. No terminal seed is generated. No push, merge or tag.
+- Every external representation here is experimental. None admits knowledge or replaces K0.
+- Evidence is proposed, reviewed by AI only, not independently verified.
+
+## What may be claimed
+
+Gains are attributed separately: general synthesis, general verification, canonical-family
+representation, acquired definitions, selective invocation, repeated queries, incremental repair.
+A gain available without acquired definitions is never credited to them.
+
+## Exposure ledger (append only)
+
+| Date | Entry |
+|---|---|
+| 2026-12-13 | Inherited as exposed: every GR-04 and GR-04R seed, including `held-*` (history `0x67046001`) and `fresh-*` (history `0x67047001`). |
+| 2026-12-13 | Forensics read the GR-04R `fresh-a001`, `probe-a001` and `adaptive-a001` receipts. |
+| 2026-12-13 | Own runs on exposed `fresh-*`: `decompose-a001`, `support-a001..a003`, `lost-a001`, `arms-a001`, `arms-a002`, `semantic-a001`, `family-a001..a003`, `living-a001..a002`. The `arms-*` runs shaped the guide (construction-time pruning, guide level). |
+| 2026-12-13 | Own runs on exposed `sparse8`, `sparse16`: `family-a002..a003`, `semantic-a001`, `queries-a001` (query world seeds `0x67049000+`). Synthetic families: `family-synthetic-a001` (seeds `0x67049200+`). |
+| 2026-12-13 | Instrument defect: `family-a002` counted the empty conjunction (1 of 320 rows disagreed with enumeration). Kept with `DEFECT.json`; successor `family-a003`. |
+| 2026-12-13 | Declared unseen before predictions: history `0x67048001`, task seeds `0x67048100`, `..104`–`..109` (`forge-*`). Predictions in `PREDICTIONS-FORGE-1.md`. |
