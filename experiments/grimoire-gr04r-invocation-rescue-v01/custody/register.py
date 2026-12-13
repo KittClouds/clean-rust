@@ -55,6 +55,10 @@ ATTEMPTS = [
      "Consolidated rescue report. Goal-directed search is the large gain and needs no library. A bounded library probe "
      "pays only on depth-7 targets (0.62x to 0.72x); pooled 0.86x, development objective not met. No terminal contract "
      "proposed.", ["GR04R-RESCUE-REPORT.md", "GR04R-CHARTER.md"]),
+    ("checkpoint-a001", "completed",
+     "Portable frozen checkpoint v1 (sha256 1bc26a63e52cc6b20018bcd39f3ecdfad61157939275501337e15314b81a0608). From a "
+     "clean copy with an empty Cargo home, 54,304 receipt rows reproduced with no non-timing difference. Not yet run "
+     "on another machine.", ["checkpoint/CHECKPOINT-v1.md", "checkpoint/out/GR04R-CHECKPOINT-v1.zip"]),
 ]
 
 
@@ -87,7 +91,7 @@ def artifacts(paths):
         files = sorted(p for p in at.rglob("*") if p.is_file()) if at.is_dir() else [at]
         for f in files:
             data = f.read_bytes()
-            if f.suffix != ".gz":
+            if f.suffix not in (".gz", ".zip"):
                 data = data.replace(b"\r\n", b"\n")
             yield f"- {f.relative_to(BASE).as_posix()} | {len(data)} | {hashlib.sha256(data).hexdigest()}"
 
