@@ -4,7 +4,7 @@
 use grimoire_abstraction::def::Library;
 use grimoire_abstraction::search::{Outcome as Frozen, search as frozen_search};
 use grimoire_gr04_harness::tasks_w4;
-use grimoire_gr04r::engine::{PRIMITIVE_FIRST, adaptive, search};
+use grimoire_gr04r::engine::{PRIMITIVE_FIRST, PROBE, adaptive, probe, search};
 use grimoire_gr04r::stress::{deep, deep7, dual7, w4_domain};
 use grimoire_gr04r::{Gate, Mode, acquire, history, portfolios, problem};
 
@@ -107,5 +107,13 @@ fn goal_modes_and_adaptive_agree_at_depth_seven() {
         let want = if primitive.level.is_some_and(|l| l <= PRIMITIVE_FIRST) { primitive } else { gated };
         assert_eq!(got.survivors, want.survivors, "{} adaptive", task.id);
         assert_eq!(got.level, want.level, "{} adaptive", task.id);
+        // The bounded probe: the primitive result, or the gated library's if it is at most PROBE.
+        let primitive = search(&pb, &Library::default(), Gate::All, Mode::Demand, 20_000_000);
+        let gated = search(&pb, &library, Gate::Compatible, Mode::Demand, 20_000_000);
+        let early = primitive.level.is_some_and(|l| l <= PRIMITIVE_FIRST);
+        let want = if !early && gated.level.is_some_and(|l| l <= PROBE) { gated } else { primitive };
+        let got = probe(&pb, &library, Gate::Compatible, 20_000_000);
+        assert_eq!(got.survivors, want.survivors, "{} probe", task.id);
+        assert_eq!(got.level, want.level, "{} probe", task.id);
     }
 }

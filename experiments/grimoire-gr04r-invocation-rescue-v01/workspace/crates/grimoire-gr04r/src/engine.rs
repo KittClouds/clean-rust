@@ -695,6 +695,27 @@ pub fn adaptive(pb: &Problem, library: &Library, gate: Gate, cap: u64) -> Outcom
     out
 }
 
+/// The level a bounded library probe stops at: two operands, one of them possibly an application.
+pub const PROBE: usize = 3;
+
+/// `adaptive` with a bounded library attempt: primitive search to `PRIMITIVE_FIRST`, then the gated
+/// library to `PROBE` only, then the full primitive search. The library's cost is bounded whatever it
+/// holds, and a result above `PRIMITIVE_FIRST` is always the primitive minimum.
+pub fn probe(pb: &Problem, library: &Library, gate: Gate, cap: u64) -> Outcome {
+    let first = search_to(pb, &Library::default(), Gate::All, Mode::Goal, cap, PRIMITIVE_FIRST);
+    if first.level.is_some() || first.incomplete || pb.universe.max_size <= PRIMITIVE_FIRST {
+        return first;
+    }
+    let mut tried = search_to(pb, library, gate, Mode::Lazy, cap, PROBE);
+    tried.work.add(&first.work);
+    if tried.level.is_some() {
+        return tried;
+    }
+    let mut out = search(pb, &Library::default(), Gate::All, Mode::Goal, cap);
+    out.work.add(&tried.work);
+    out
+}
+
 fn search_to(pb: &Problem, library: &Library, gate: Gate, mode: Mode, cap: u64, limit: usize) -> Outcome {
     let mut e = Engine::new(pb, cap);
     let max = pb.universe.max_size;

@@ -15,8 +15,8 @@ use grimoire_abstraction::node::Node;
 use grimoire_abstraction::rewrite::{Cost, Rewriter};
 use grimoire_abstraction::search::cumulative_counts;
 use grimoire_abstraction::select::placebo;
-use grimoire_gr04_harness::{Task, certify, history_entities, tasks_w4, universe_over};
-use grimoire_gr04r::engine::{adaptive, minimum_costs, search};
+use grimoire_gr04_harness::{Rng, Task, certify, history_entities, tasks_w4, universe_over};
+use grimoire_gr04r::engine::{adaptive, minimum_costs, probe, search};
 use grimoire_gr04r::*;
 use serde_json::{Value, json};
 
@@ -116,14 +116,20 @@ const STRESS_HISTORY: u64 = 0x6704_0001;
 const STRESS_PLACEBO: u64 = 0x6704_5001;
 /// History of the held-out confirmation (`held-*` populations), declared with its predictions.
 const HELD_HISTORY: u64 = 0x6704_6001;
+/// History of the second held-out confirmation (`fresh-*` populations).
+const FRESH_HISTORY: u64 = 0x6704_7001;
 
 /// One declared development population; each changes one dimension of the GR-04 workload.
 /// Certificates enumerate the whole universe, so they are computed only where that is small.
 fn stress_population(name: &str) -> Population {
-    // Held-out populations use their own history, and task seeds offset by 0x1000.
-    let (history_seed, held) =
-        if name.starts_with("held-") { (HELD_HISTORY, 0x1000) } else { (STRESS_HISTORY, 0) };
-    let kind = name.strip_prefix("held-").unwrap_or(name);
+    // Held-out populations use their own history, and task seeds offset by 0x1000 or 0x2000.
+    let (history_seed, held, kind) = if let Some(k) = name.strip_prefix("held-") {
+        (HELD_HISTORY, 0x1000, k)
+    } else if let Some(k) = name.strip_prefix("fresh-") {
+        (FRESH_HISTORY, 0x2000, k)
+    } else {
+        (STRESS_HISTORY, 0, name)
+    };
     let make = |extra: &str, certified: bool, tasks: Vec<Task>| {
         let history = history(history_seed);
         let b2 = acquire(&history, K);
@@ -305,13 +311,22 @@ fn census(pops: &[Population], out: &Path) {
     fs::write(out.join("census-check.json"), format!("{summary:#}\n")).expect("write");
 }
 
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Schedule {
+    Direct,
+    /// `engine::adaptive`
+    Adaptive,
+    /// `engine::probe`
+    Probe,
+}
+
 struct Arm {
     name: String,
     library: Library,
     gate: Gate,
     mode: Mode,
-    /// Primitive search first; the library only if that finds nothing (`engine::adaptive`).
-    primitive_first: bool,
+    /// Primitive search first; the library only if that finds nothing.
+    schedule: Schedule,
 }
 
 /// Definitions applied in the cheapest rewriting of the hidden program (privileged diagnostic).
@@ -333,7 +348,7 @@ fn arms(p: &Population) -> Vec<Arm> {
     let fixed = p.fixed.clone();
     let mut out = Vec::new();
     let mut add = |name: &str, library: &Library, gate, mode| {
-        out.push(Arm { name: name.to_string(), library: library.clone(), gate, mode, primitive_first: false });
+        out.push(Arm { name: name.to_string(), library: library.clone(), gate, mode, schedule: Schedule::Direct });
     };
     add("E0", &empty, Gate::All, Mode::Eager);
     add("E1", &p.library, Gate::All, Mode::Eager);
@@ -353,21 +368,20 @@ fn arms(p: &Population) -> Vec<Arm> {
         add(&format!("{tag}-placebo-compatible"), &p.placebo, Gate::Compatible, mode);
         add(&format!("{tag}-fixed"), &fixed, Gate::All, mode);
     }
-    for (name, library) in [("A-B2", &p.library), ("A-every", &p.every)] {
-        out.push(Arm {
-            name: name.into(),
-            library: library.clone(),
-            gate: Gate::Compatible,
-            mode: Mode::Lazy,
-            primitive_first: true,
-        });
+    for (name, library, schedule) in [
+        ("A-B2", &p.library, Schedule::Adaptive),
+        ("A-every", &p.every, Schedule::Adaptive),
+        ("A-probe-B2", &p.library, Schedule::Probe),
+        ("A-probe-every", &p.every, Schedule::Probe),
+    ] {
+        out.push(Arm { name: name.into(), library: library.clone(), gate: Gate::Compatible, mode: Mode::Lazy, schedule });
     }
     out
 }
 
 fn run_arms(pops: &[Population], out: &Path, repeats: usize, only: Option<&str>) {
     let mut f = BufWriter::new(fs::File::create(out.join("arms.jsonl")).expect("create"));
-    let mut index = 0usize;
+    let mut index = 0u64;
     for p in pops {
         for task in &p.tasks {
             let mut all = arms(p);
@@ -378,7 +392,7 @@ fn run_arms(pops: &[Population], out: &Path, repeats: usize, only: Option<&str>)
                     library: privileged.clone(),
                     gate: Gate::All,
                     mode,
-                    primitive_first: false,
+                    schedule: Schedule::Direct,
                 });
             }
             if let Some(names) = only {
@@ -389,10 +403,12 @@ fn run_arms(pops: &[Population], out: &Path, repeats: usize, only: Option<&str>)
             // Untimed references for the two exact contracts; G equals eager search (tests/parity.rs).
             let exact = |library: &Library| search(&problem(task), library, Gate::All, Mode::Goal, p.cap).survivors;
             let (without, with) = (exact(&Library::default()), exact(&p.library));
-            // The arm order rotates so that no arm always runs first on a task.
-            let turn = index % all.len();
-            all.rotate_left(turn);
+            // The arm order is shuffled per task so that no arm keeps the same predecessor.
             index += 1;
+            let mut order = Rng(index);
+            for i in (1..all.len()).rev() {
+                all.swap(i, order.below(i + 1));
+            }
             for arm in &all {
                 // Signature preparation is charged to every arm.
                 let mut times = Vec::new();
@@ -402,10 +418,10 @@ fn run_arms(pops: &[Population], out: &Path, repeats: usize, only: Option<&str>)
                     let pb = problem(task);
                     let prepare_us = t.elapsed().as_secs_f64() * 1e6;
                     let t = Instant::now();
-                    let o = if arm.primitive_first {
-                        adaptive(&pb, &arm.library, arm.gate, p.cap)
-                    } else {
-                        search(&pb, &arm.library, arm.gate, arm.mode, p.cap)
+                    let o = match arm.schedule {
+                        Schedule::Direct => search(&pb, &arm.library, arm.gate, arm.mode, p.cap),
+                        Schedule::Adaptive => adaptive(&pb, &arm.library, arm.gate, p.cap),
+                        Schedule::Probe => probe(&pb, &arm.library, arm.gate, p.cap),
                     };
                     let search_us = t.elapsed().as_secs_f64() * 1e6;
                     let t = Instant::now();
