@@ -16,7 +16,10 @@ fn main() {
     let root = Path::new(&args[1]);
     let out = Path::new(&args[2]);
     fs::create_dir_all(out).expect("out dir");
-    if args[0] == "transfer" || args[0] == "check-tasks" || args[0] == "living-transfer" {
+    if args[0] == "retention" {
+        return retention(args[3].parse().expect("copies"));
+    }
+    if args[0] == "transfer" || args[0] == "check-tasks" || args[0] == "living-transfer" || args[0] == "confirm" {
         return transfer_command(&args, out);
     }
     let config = root.join("grimoire-gr04r-invocation-rescue-v01/config/exposed-populations.json");
@@ -84,6 +87,14 @@ fn transfer_command(args: &[String], out: &Path) {
     if args[0] == "check-tasks" {
         return;
     }
+    if args[0] == "confirm" {
+        for (name, tasks) in &sets {
+            let rows: Vec<serde_json::Value> = tasks.iter().map(transfer::confirm_cost).collect();
+            let mut f = fs::File::create(out.join(format!("{name}.jsonl"))).expect("create");
+            rows.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
+        }
+        return;
+    }
     if args[0] == "living-transfer" {
         for (name, mut tasks) in sets {
             let mut rows = Vec::new();
@@ -122,4 +133,18 @@ fn transfer_command(args: &[String], out: &Path) {
         let rows = transfer::run_tasks(name, tasks, &libraries, repeats, true);
         write(&format!("{name}.jsonl"), &rows);
     }
+}
+
+/// Holds `copies` separately admitted libraries of every history candidate, then waits, so that the
+/// working set can be read from outside.
+fn retention(copies: usize) {
+    let (history, libraries, _) = controls::libraries();
+    let every = &libraries.iter().find(|l| l.name == "H109").expect("H109").library;
+    let held: Vec<_> = (0..copies)
+        .map(|_| grimoire_abstraction::def::Library::from_defs(every.defs(), &history.signatures).expect("library"))
+        .collect();
+    println!("held {}", held.len());
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).expect("stdin");
+    drop(held);
 }

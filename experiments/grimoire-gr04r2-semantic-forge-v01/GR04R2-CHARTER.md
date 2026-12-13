@@ -41,3 +41,6 @@ A gain available without acquired definitions is never credited to them.
 | 2026-12-13 | Constant-free correction applied (`receipts/math-a002`): 58 of 766 sets need a constant. The forge-run binary (`cc36a85e`) used the uncorrected guide, which was sound but pruned less. |
 | 2026-12-13 | Runner checked on exposed `forge-deep7` and `forge-w4` tasks (scratch only, not receipts). |
 | 2026-12-13 | Declared unseen before predictions: independent seed `4821907`, compositions seed `8675311`, familiar seed `5550123`, control draws `0x6704A100`-`0x6704A501`. Predictions in `PREDICTIONS-TRANSFER-1.md`. |
+| 2026-12-13 | `transfer-a001` stopped with the session at about 144 of 192 independent tasks; no result rows, nothing examined. |
+| 2026-12-13 | `transfer-a002` scored (binary `33e26f3e`). Those populations are now exposed. `transfer-a003`: timing replicate of the independent set. |
+| 2026-12-13 | After scoring: `transfer-living-a001`, `confirm-a001`, `correction-a001`, `retention-a001`. The correction did not change pruning on the four populations checked, contrary to the "pruned less" wording above. |

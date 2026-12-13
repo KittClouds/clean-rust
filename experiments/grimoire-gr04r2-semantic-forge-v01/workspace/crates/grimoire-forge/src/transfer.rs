@@ -330,6 +330,28 @@ fn key(survivors: &[String]) -> u64 {
     h.finish()
 }
 
+/// Confirmation of the no-library answer by the kernel, world by world, against the certified body.
+pub fn confirm_cost(loaded: &Loaded) -> Value {
+    let task = &loaded.task;
+    let pb = problem(task);
+    let found = guided::search(&pb, &Library::default(), Options { lazy: false, guided: false, gate: Gate::All, cap: CAP });
+    let time = |f: &dyn Fn()| {
+        let mut t: Vec<f64> = (0..5)
+            .map(|_| {
+                let started = Instant::now();
+                f();
+                started.elapsed().as_secs_f64() * 1e6
+            })
+            .collect();
+        t.sort_by(f64::total_cmp);
+        t[t.len() / 2]
+    };
+    let k0_us = time(&|| found.survivors.iter().for_each(|s| assert!(kernel_confirms(task, s).0)));
+    let cert_us = time(&|| assert!(body::confirm(task, &found.survivors).0));
+    json!({"task": task.id, "stratum": loaded.stratum, "survivors": found.survivors.len(), "worlds": task.worlds.len(),
+        "k0_us": k0_us, "cert_us": cert_us})
+}
+
 pub fn acquisition_cost(h: &History, repeats: usize) -> Value {
     let time = |four: bool| {
         let mut t: Vec<f64> = (0..repeats)
