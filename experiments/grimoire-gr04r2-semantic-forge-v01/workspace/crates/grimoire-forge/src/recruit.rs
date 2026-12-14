@@ -226,8 +226,48 @@ pub struct Trace {
 /// own time only: the primitive search is taken up where it stopped.
 pub fn run(pb: &Problem, policy: &Policy, bodies: &[&Library], guided: bool) -> (Outcome, Trace) {
     let none = Library::default();
+    let mut d = discover(pb, &none, policy, bodies, guided);
+    let out = match d.hit.take() {
+        Some(mut out) => {
+            out.work.add(&d.spent);
+            out.work.add(&d.primitive.outcome().work);
+            out
+        }
+        None => d.finish(),
+    };
+    (out, d.trace)
+}
+
+/// Where recruitment stands once a body has answered or all have missed: the primitive search can
+/// still be taken up, whatever happened.
+pub struct Discovery<'a> {
+    pub primitive: Staged<'a>,
+    /// The answer of the body that had one. `None` also when the primitive levels already had it.
+    pub hit: Option<Outcome>,
+    pub trace: Trace,
+    spent: Work,
+}
+
+impl Discovery<'_> {
+    /// The primitive search's own answer, the steps that missed charged to it.
+    pub fn finish(&mut self) -> Outcome {
+        self.primitive.advance(usize::MAX);
+        let mut out = self.primitive.outcome();
+        out.work.add(&self.spent);
+        out
+    }
+}
+
+/// `none` is an empty library, held by the caller for the primitive search.
+pub fn discover<'a>(
+    pb: &'a Problem<'a>,
+    none: &'a Library,
+    policy: &Policy,
+    bodies: &[&Library],
+    guided: bool,
+) -> Discovery<'a> {
     let max = pb.universe.max_size;
-    let mut primitive = Staged::new(pb, &none, Options { lazy: false, guided, gate: Gate::All, cap: CAP });
+    let mut primitive = Staged::new(pb, none, Options { lazy: false, guided, gate: Gate::All, cap: CAP });
     let mut trace = Trace::default();
     primitive.advance(PRIMITIVE_FIRST);
     let mut spent = Work::default();
@@ -258,21 +298,16 @@ pub fn run(pb: &Problem, policy: &Policy, bodies: &[&Library], guided: bool) -> 
                 trace.tried += 1;
                 trace.active += held.defs().len();
                 let step = Options { lazy: true, guided: false, gate: Gate::Compatible, cap: CAP };
-                let mut out = search_to(pb, &held, step, PROBE);
+                let out = search_to(pb, &held, step, PROBE);
                 if out.level.is_some() {
                     trace.hit = trace.tried;
-                    out.work.add(&spent);
-                    out.work.add(&primitive.outcome().work);
-                    return (out, trace);
+                    return Discovery { primitive, hit: Some(out), trace, spent };
                 }
                 spent.add(&out.work);
             }
         }
-        primitive.advance(max);
     }
-    let mut out = primitive.outcome();
-    out.work.add(&spent);
-    (out, trace)
+    Discovery { primitive, hit: None, trace, spent }
 }
 
 /// The arms an arm list names, over `histories` acquisition histories. A line is either a body, run as

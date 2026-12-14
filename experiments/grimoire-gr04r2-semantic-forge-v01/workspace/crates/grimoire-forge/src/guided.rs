@@ -101,6 +101,8 @@ struct Engine<'a> {
     capped: bool,
     deferred: Vec<(String, Vec<usize>)>,
     guide: Option<Covers>,
+    /// Largest program still wanted: the universe's bound, or less once an answer of that size is held.
+    max: usize,
 }
 
 impl<'a> Engine<'a> {
@@ -119,12 +121,13 @@ impl<'a> Engine<'a> {
             capped: false,
             deferred: Vec::new(),
             guide: None,
+            max: pb.universe.max_size,
         }
     }
 
     fn compute_guide(&mut self) {
         let started = Instant::now();
-        let c = covers(self.pb, &self.lits, self.pb.universe.max_size - 1, COVER_NODES);
+        let c = covers(self.pb, &self.lits, self.max - 1, COVER_NODES);
         self.work.cover_us += started.elapsed().as_secs_f64() * 1e6;
         self.work.cover_nodes += c.nodes;
         self.work.minimal_covers += c.minimal.len() as u64;
@@ -300,7 +303,7 @@ impl<'a> Engine<'a> {
     }
 
     fn negations(&mut self) {
-        if !self.pb.universe.negation || self.pb.universe.max_size < 2 {
+        if !self.pb.universe.negation || self.max < 2 {
             return;
         }
         for id in self.levels[1].clone() {
@@ -334,7 +337,7 @@ impl<'a> Engine<'a> {
             return None;
         }
         let size = 1 + ops.iter().map(|&i| self.entries[i as usize].size).sum::<usize>();
-        if size > u.max_size {
+        if size > self.max {
             return None;
         }
         let mut text = String::from(if conj { "(and" } else { "(or" });
@@ -428,7 +431,7 @@ impl<'a> Engine<'a> {
     /// All programs of minimum cost `c >= 3` that can still take part in a solution.
     fn compose(&mut self, c: usize, demanded: bool, library: bool) {
         // These entries serve every later level, so they are bounded by the largest program.
-        let largest = self.pb.universe.max_size;
+        let largest = self.max;
         for conj in self.connectives().collect::<Vec<_>>() {
             let pool = self.pool(c, conj, largest, |_| true);
             let t = self.pb.target;
@@ -455,7 +458,7 @@ impl<'a> Engine<'a> {
     /// Programs of cost `c >= 3` whose signature is the target.
     fn compose_demanded(&mut self, c: usize, library: bool) -> Vec<u32> {
         let t = self.pb.target;
-        let largest = if library { self.pb.universe.max_size } else { c };
+        let largest = if library { self.max } else { c };
         let mut found = Vec::new();
         let mut seen = HashSet::new();
         for conj in self.connectives().collect::<Vec<_>>() {
@@ -610,18 +613,37 @@ pub struct Staged<'a> {
     next: usize,
     done: bool,
     out: Outcome,
+    /// Set by `enumerate`: go on past the first level, keeping every consistent program with its level.
+    every: Option<Vec<(usize, String)>>,
 }
 
 impl<'a> Staged<'a> {
     pub fn new(pb: &'a Problem<'a>, library: &'a Library, o: Options) -> Staged<'a> {
         let out =
             Outcome { level: None, survivors: Vec::new(), incomplete: false, obstructed: false, work: Work::default() };
-        Staged { e: Engine::new(pb, o.cap), library, o, next: 1, done: false, out }
+        Staged { e: Engine::new(pb, o.cap), library, o, next: 1, done: false, out, every: None }
+    }
+
+    /// Wants no program above `size` from here on. Without a library, and with `size` no smaller than
+    /// the least consistent program, the minimum-cost programs found are unchanged (tests/accept.rs).
+    pub fn bound(&mut self, size: usize) {
+        assert!(self.library.defs().is_empty() && self.e.guide.is_none(), "bound before the guide, without a library");
+        self.e.max = size.min(self.e.max);
+    }
+
+    /// Goes on past the first level that has a consistent program and records them all.
+    pub fn enumerate(&mut self) {
+        self.every = Some(Vec::new());
+    }
+
+    /// Every consistent program recorded since `enumerate`, with its level.
+    pub fn every(&self) -> &[(usize, String)] {
+        self.every.as_deref().unwrap_or(&[])
     }
 
     /// Whether there is nothing left to search: found, obstructed, capped or past the size bound.
     pub fn done(&self) -> bool {
-        self.done || self.next > self.e.pb.universe.max_size
+        self.done || self.next > self.e.max
     }
 
     /// Expressions built so far.
@@ -633,7 +655,7 @@ impl<'a> Staged<'a> {
     pub fn advance(&mut self, limit: usize) {
         let (e, library, o) = (&mut self.e, self.library, self.o);
         let pb = e.pb;
-        let max = pb.universe.max_size;
+        let max = e.max;
         let has_library = !library.defs().is_empty();
         while !self.done && self.next <= max.min(limit) {
             let c = self.next;
@@ -671,6 +693,9 @@ impl<'a> Staged<'a> {
             if e.capped {
                 self.out.incomplete = true;
                 self.done = true;
+            } else if let Some(every) = &mut self.every {
+                every.extend(consistent.iter().map(|&i| (c, e.entries[i as usize].text.clone())));
+                self.out.level = self.out.level.or((!consistent.is_empty()).then_some(c));
             } else if !consistent.is_empty() {
                 self.out.level = Some(c);
                 self.out.survivors = consistent.iter().map(|&i| e.entries[i as usize].text.clone()).collect();

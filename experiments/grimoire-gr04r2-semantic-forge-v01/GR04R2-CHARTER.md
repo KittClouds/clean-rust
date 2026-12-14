@@ -218,3 +218,54 @@ campaign: `@s7/4 A.preq,AB.preq,AB.plain`. Predictions: `PREDICTIONS-KE-3.md`.
 | `cr-fresh-a001` | B `7330101`, composed `7330102`, familiar `7330103`, compositions `7330104` | exposed 2026-12-14 |
 
 Outcome: `GR04R2-RECRUITMENT-REPORT.md`. Rungs IV and V are not started. Environment C is not built.
+
+## Rung IV: preference and acceptance
+
+Directive `OWNER_CONTINUATION__GRIMOIRE__GR04R2__PREFERENCE_AND_ACCEPTANCE`, 2026-12-14. Rung III is
+accepted as development evidence; no policy is promoted. Rung V and environment C stay closed.
+
+### Terms
+
+- Candidate space: the universe's programs up to its size bound N. A library changes construction cost, and
+  so discovery order, never which programs exist.
+- Consistent: reproduces the observations. Size: expanded (primitive) size. Library cost: construction cost
+  under a library. Meaning: minimal literal sets; equal exactly when programs are equivalent.
+- Identified within N: every consistent program of size at most N has one meaning. This is not identification
+  of the world's rule, only of what the bounded language can still say.
+
+### Facts the contracts rest on
+
+1. A consistent program of size s bounds the least consistent size by s. Searching bounded at s returns what
+   searching bounded at N returns.
+2. Exhausting the levels below s without a consistent program certifies s is least, and nothing about which
+   other programs of size s exist.
+3. Two consistent programs with different meaning prove non-identification. Finding none proves nothing.
+4. A function of all consistent programs, or of all of least size, is independent of discovery order. A
+   function of the programs one order reached is not.
+
+### Contracts
+
+| Name | What it does | What it may say | Order independent |
+|---|---|---|---|
+| `first` | takes the body's answer | preferred under a library cost | no |
+| `rank` | keeps the smallest among what was discovered | preferred among the discovered | only if every body runs |
+| `freq` | ranks by symbol frequencies of earlier answers | a stated prior, not evidence | as `rank`; yes over the least-size set |
+| `witness` | looks without search for a competitor | ambiguous (proved), else unrefuted | "ambiguous" is sound in any order |
+| `least` | searches the levels below the incumbent | a smallest consistent program, uniqueness unknown | size yes, program no |
+| `exact` | searches bounded at the incumbent | the library-free preference | yes (fact 1) |
+| reference | exhausts every level to N | identified or not, within N | yes |
+
+A cheap answer is never called confirmed unless its levels were exhausted.
+
+### Funnel
+
+Controls (`tests/accept.rs`) → replay of rung III receipts (`receipts/pa-replay`) → screening on seen tasks →
+predictions committed → fresh tasks. Discovery arms per history: `P` (`preq` body), `U` (`util` body), `R`
+(rung III's `R1`), all through `recruit::discover`, so the contracts are compared over one mechanism.
+
+### What screening decided (rung IV)
+
+Carried forward: `first`, `rank`, `witness`, `least`, `settle`, `exact`, `certify`. `freq` is carried only to
+record its harm. Added during screening: `certify` (exhaustive within N, stopping at two meanings, after a
+witness at the bound), and the library-free search deepened size by size as a check on the baseline. The
+primary comparison baseline stays `N0`. Predictions: `PREDICTIONS-PA-4.md`.

@@ -7,7 +7,7 @@ use std::fs;
 use std::io::Write;
 use std::path::Path;
 
-use grimoire_forge::{aligned, arms, controls, cross, discrepancy, forensics, knowledge, living, recruit, study, territories, transfer};
+use grimoire_forge::{accept, aligned, arms, controls, cross, discrepancy, forensics, knowledge, living, recruit, study, territories, transfer};
 use grimoire_forge::populations::population;
 
 fn main() {
@@ -38,7 +38,7 @@ fn main() {
     if args[0] == "retention" {
         return retention(args[3].parse().expect("copies"));
     }
-    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post", "cross-repair", "knowledge", "sweep", "aligned", "bodies", "measure", "recruit"].contains(&args[0].as_str()) {
+    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post", "cross-repair", "knowledge", "sweep", "aligned", "bodies", "measure", "recruit", "accept", "identify"].contains(&args[0].as_str()) {
         return transfer_command(&args, out);
     }
     let config = root.join("grimoire-gr04r-invocation-rescue-v01/config/exposed-populations.json");
@@ -199,6 +199,31 @@ fn transfer_command(args: &[String], out: &Path) {
         for (name, tasks) in &sets {
             let rows = transfer::run_arms(name, tasks, &libraries, &base, repeats, true);
             write(&format!("{name}.jsonl"), &rows);
+        }
+        return;
+    }
+    // `forge identify <root> <out> <set,...>`: every consistent program within the bound, by meaning.
+    if args[0] == "identify" {
+        for (name, tasks) in &sets {
+            let mut f = fs::File::create(out.join(format!("{name}.jsonl"))).expect("create");
+            for (t, loaded) in tasks.iter().enumerate() {
+                writeln!(f, "{}", accept::identify(name, loaded)).expect("write");
+                if t % 32 == 31 {
+                    eprintln!("{name} {}/{}", t + 1, tasks.len());
+                }
+            }
+        }
+        return;
+    }
+    // `forge accept <root> <out> <set,...> <repeats> <history,...> <libraries.jsonl>`.
+    if args[0] == "accept" {
+        let histories: Vec<_> = args[5].split(',').map(transfer::load_file).collect();
+        let (libraries, _) = aligned::reload(&histories, &args[6], &["preq", "util", "archive"], &[]);
+        let plan = accept::plan(&libraries, &histories);
+        for (name, tasks) in &sets {
+            let rows = accept::run_tasks(name, tasks, &plan, repeats);
+            let mut f = fs::File::create(out.join(format!("{name}.jsonl"))).expect("create");
+            rows.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
         }
         return;
     }
