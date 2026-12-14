@@ -246,6 +246,10 @@ fn run(task: &Task, arm: &str, libraries: &[Named]) -> Found {
         }
         // A trailing `*`: the same library under the guide setting `N0` uses.
         name => match name.strip_suffix('*') {
+            // A selection that kept nothing does not run the library step at all.
+            Some(base) if library(base).defs().is_empty() => {
+                new(guided::search(&pb, &none, o(false, Gate::All, adaptive_guide)), adaptive_guide)
+            }
             Some(base) => new(guided::probe(&pb, library(base), o(true, Gate::Compatible, adaptive_guide)), adaptive_guide),
             None => new(guided::probe(&pb, library(name), o(true, Gate::Compatible, true)), true),
         },

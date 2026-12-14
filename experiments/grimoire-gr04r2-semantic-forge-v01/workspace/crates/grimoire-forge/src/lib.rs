@@ -2,6 +2,7 @@
 //! GR-04R2, the Semantic Forge. Development research: nothing here admits knowledge, replaces the
 //! frozen kernel or qualifies anything.
 
+pub mod aligned;
 pub mod arms;
 pub mod body;
 pub mod controls;
@@ -19,3 +20,4 @@ pub mod study;
 pub mod support;
 pub mod territories;
 pub mod transfer;
+pub mod utility;

@@ -13,9 +13,6 @@ import pathlib
 import random
 import sys
 
-RULES = ["fixed", "across", "stable", "prequential", "smoothed"]
-
-
 def geo(values):
     values = list(values)
     return math.exp(sum(map(math.log, values)) / len(values)) if values else float("nan")
@@ -66,13 +63,30 @@ def interval(tasks, arms, base, draws=2000, seed=1):
     return math.exp(means[int(draws * 0.025)]), math.exp(means[int(draws * 0.975)])
 
 
+def rules_of(names):
+    """Rule names in the order the run recorded them."""
+    return list(dict.fromkeys(n.split(".", 1)[1] for n in names))
+
+
+def against(tasks, names, source, base_rule):
+    """Each rule's library against the same history's library under `base_rule`."""
+    out = {}
+    for rule in rules_of(names):
+        pairs = [(names[n], names.get(f"{n.split('.')[0]}.{base_rule}")) for n in names
+                 if n.split(".", 1)[1] == rule and n.split(".")[0].rstrip("0123456789") == source]
+        pairs = [(a, b) for a, b in pairs if a in tasks[0] and b in tasks[0]]
+        if pairs and rule != base_rule:
+            out[rule] = geo(compare(tasks, a, b)["ratio"] for a, b in pairs)
+    return out
+
+
 def per_rule(tasks, names, source, base, out):
     print(f"\n  {source}<history>.<rule>* against {base}")
     print(f"  {'rule':12} {'ratio':>6} {'interval (tasks)':>16} {'history range':>15} {'total':>6} {'same':>6} "
           f"{'correct':>7} {'wrong':>5} {'new wrong':>9} {'lost':>5} {'calls':>6}")
     histories = sorted({n.split(".")[0][len(source):] for n in names
                         if n.startswith(source) and n[len(source):].split(".")[0].isdigit()})
-    for rule in RULES:
+    for rule in rules_of(names):
         arms = [names.get(f"{source}{h}.{rule}") for h in histories]
         arms = [a for a in arms if a and a in tasks[0]]
         if not arms:
@@ -109,7 +123,13 @@ def main():
             for source in ("B", "AB"):
                 if source in sources:
                     per_rule(tasks, names, source, "N0", sets)
-                    for rule in RULES:
+                    for base_rule in ("preq", "prequential"):
+                        paired = against(tasks, names, source, base_rule)
+                        if paired:
+                            sets[f"{source}.vs.{base_rule}"] = paired
+                            print(f"    against {source}.{base_rule}: "
+                                  + ", ".join(f"{k} {v:.3f}" for k, v in paired.items()))
+                    for rule in rules_of(names):
                         base = names.get(f"A.{rule}")
                         if source == "AB" and base in tasks[0]:
                             arms = [names[n] for n in names
@@ -117,7 +137,7 @@ def main():
                             ratio = geo(compare(tasks, a, base)["ratio"] for a in arms)
                             sets[f"AB.{rule}.vs.A"] = ratio
                             print(f"    AB.{rule} against A.{rule}: {ratio:.3f}")
-            for rule in RULES:
+            for rule in rules_of(names):
                 arm = names.get(f"A.{rule}")
                 if arm in tasks[0]:
                     c = compare(tasks, arm)

@@ -474,6 +474,106 @@ impl<'a> Engine<'a> {
     }
 }
 
+/// One program of cost 1 under a library: an atom, or an admitted application.
+#[derive(Debug, Clone)]
+pub struct CostOne {
+    pub hash: u64,
+    /// `Some(true)` for a conjunction, `Some(false)` for a disjunction.
+    pub connective: Option<bool>,
+    pub size: usize,
+    pub sig: Sig,
+    /// The operands this contributes when combined under its own connective, with their sizes.
+    pub operands: Vec<(u64, usize)>,
+    /// Its meaning as minimal sets of literals (`2 * atom`, plus 1 when negated). Without
+    /// quantifiers two programs are equivalent exactly when these are equal.
+    pub meaning: Vec<Vec<u16>>,
+}
+
+/// Keeps only the minimal sets, in order.
+pub fn minimal_sets(mut sets: Vec<Vec<u16>>) -> Vec<Vec<u16>> {
+    sets.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
+    sets.dedup();
+    let mut out: Vec<Vec<u16>> = Vec::new();
+    for s in sets {
+        if !out.iter().any(|m| m.iter().all(|x| s.binary_search(x).is_ok())) {
+            out.push(s);
+        }
+    }
+    out.sort();
+    out
+}
+
+/// The meaning of a conjunction or disjunction of two meanings.
+pub fn combine_meaning(conj: bool, a: &[Vec<u16>], b: &[Vec<u16>]) -> Vec<Vec<u16>> {
+    let sets = if conj {
+        a.iter()
+            .flat_map(|x| {
+                b.iter().map(|y| {
+                    let mut s: Vec<u16> = x.iter().chain(y).copied().collect();
+                    s.sort_unstable();
+                    s.dedup();
+                    s
+                })
+            })
+            .collect()
+    } else {
+        a.iter().chain(b).cloned().collect()
+    };
+    minimal_sets(sets)
+}
+
+fn text_hash(text: &str) -> u64 {
+    use std::hash::{Hash, Hasher};
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    text.hash(&mut h);
+    h.finish()
+}
+
+impl Engine<'_> {
+    fn meaning_of(&self, id: u32) -> Vec<Vec<u16>> {
+        let e = &self.entries[id as usize];
+        match e.kind {
+            Kind::Atom => vec![vec![2 * self.atom_at[&e.text] as u16]],
+            Kind::Not => vec![vec![2 * self.atom_at[&self.entries[e.ops[0] as usize].text] as u16 + 1]],
+            Kind::And | Kind::Or => {
+                let conj = e.kind == Kind::And;
+                let mut parts = e.ops.iter().map(|&i| self.meaning_of(i));
+                let first = parts.next().expect("operand");
+                parts.fold(first, |a, b| combine_meaning(conj, &a, &b))
+            }
+        }
+    }
+
+    fn cost_one_item(&self, id: u32) -> CostOne {
+        let e = &self.entries[id as usize];
+        let connective = match e.kind {
+            Kind::And => Some(true),
+            Kind::Or => Some(false),
+            _ => None,
+        };
+        let operands = if connective.is_some() {
+            e.ops.iter().map(|&i| (text_hash(&self.entries[i as usize].text), self.entries[i as usize].size)).collect()
+        } else {
+            vec![(text_hash(&e.text), e.size)]
+        };
+        CostOne { hash: text_hash(&e.text), connective, size: e.size, sig: e.sig, operands, meaning: self.meaning_of(id) }
+    }
+}
+
+/// The programs of cost 1 that the bounded library step works with: the atoms, then every
+/// application the lazy search admits. Also returns the number of atoms and the signature
+/// operations spent reading bindings.
+pub fn cost_one(pb: &Problem, library: &Library) -> (Vec<CostOne>, usize, u64) {
+    let mut e = Engine::new(pb, u64::MAX);
+    e.atoms();
+    let atoms = e.levels[1].len();
+    e.levels[1].clear();
+    e.entries.iter_mut().for_each(|x| x.placed = false);
+    e.base_lazy(library, Gate::Compatible);
+    let items = e.levels[1].iter().map(|&i| e.cost_one_item(i)).collect();
+    (items, atoms, e.work.sig_ops)
+}
+
 fn passes(gate: Gate, s: Sig, t: Sig) -> bool {
     match gate {
         Gate::All => true,

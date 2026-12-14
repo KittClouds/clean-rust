@@ -111,3 +111,42 @@ Semantic Interval never yields `identified`.
 | 2026-12-14 | `PREDICTIONS-KE-1.md` frozen at commit `5cfeae25`; fresh seeds `7310201`-`7310204` generated after it. |
 | 2026-12-14 | `ke-b-a001`, `ke-held-a001`, `ke-composed-a001` scored once. Those populations are now exposed. |
 | 2026-12-14 | `ke-sweep-a001`: library-size sweep on exposed development tasks. |
+
+## Rung II: search-aligned acquisition
+
+Owner: "Yes, start rung II", 2026-12-14.
+
+The library is consulted in one bounded step: primitive levels to 4, then calls, negated atoms and pairs of
+cost-1 items (cost 3), then primitive search from scratch. So for a task the primitive levels do not settle,
+a library `L` costs `first + D(L)` when the step answers and `first + D(L) + full` when it does not, where
+`full` is the library-free search. `A` is `full` when the step answers, `D` is the step's own time.
+
+| Rule | Selection |
+|---|---|
+| `preq` | prequential description length (rung I comparator) |
+| `across` | fixed width, looking past a power of two |
+| `fan<λ>` | prequential bits plus `λ` bits for each call a definition admits on a history task, on average |
+| `joint<λ>` | prequential bits plus `λ` bits for each nat of predicted log time ratio on scoring tasks |
+| `util` | predicted log time ratio alone; a definition must newly answer at least two scoring tasks |
+| `safe` | `util`, and no step may give a scoring task a single wrong answer that no library did not give |
+
+Scoring tasks are generated for this purpose and are never history or evaluation tasks. Accumulated (`AB`)
+selection holds what the same rule chose from A and scores B and A scoring tasks with equal weight per
+environment.
+
+| Use | Seeds |
+|---|---|
+| Scoring, B | `7320001`-`7320004` (192 each) |
+| Scoring, A | familiar `7320005`, compositions `7320006` |
+| Development evaluation | the exposed `7310101`-`7310104` |
+| Fresh, not generated until predictions are frozen | B `7320101`, composed B `7320102`, familiar `7320103`, compositions `7320104` |
+
+Corrections made during development selection, before any evaluation was run:
+
+- `al-select-a001` failed: the step-time fit had a negative coefficient and predicted negative times. The fit
+  is now restricted to non-negative coefficients.
+- `al-select-a002` is superseded: the model counted a call once per definition that admits it, where the
+  search places it once, and every time-aimed rule took nothing from B alone because one definition cannot
+  repay the step's fixed cost. Calls are now counted distinct, and time-aimed rules grow as if the step ran,
+  keeping the empty library only if the grown one scores no better.
+- A run records the definitions each rule chose; evaluation loads them and never selects again.

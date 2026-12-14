@@ -7,7 +7,7 @@ use std::fs;
 use std::io::Write;
 use std::path::Path;
 
-use grimoire_forge::{arms, controls, cross, discrepancy, forensics, knowledge, living, study, territories, transfer};
+use grimoire_forge::{aligned, arms, controls, cross, discrepancy, forensics, knowledge, living, study, territories, transfer};
 use grimoire_forge::populations::population;
 
 fn main() {
@@ -38,7 +38,7 @@ fn main() {
     if args[0] == "retention" {
         return retention(args[3].parse().expect("copies"));
     }
-    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post", "cross-repair", "knowledge", "sweep"].contains(&args[0].as_str()) {
+    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post", "cross-repair", "knowledge", "sweep", "aligned"].contains(&args[0].as_str()) {
         return transfer_command(&args, out);
     }
     let config = root.join("grimoire-gr04r-invocation-rescue-v01/config/exposed-populations.json");
@@ -107,7 +107,7 @@ fn transfer_command(args: &[String], out: &Path) {
     if args[0] == "check-tasks" {
         return;
     }
-    if args[0] == "knowledge" {
+    if args[0] == "knowledge" || args[0] == "aligned" {
         return knowledge_command(args, out, &sets, repeats);
     }
     // `forge sweep <experiments-dir> <out-dir> <set,...> <repeats> <history> <rule> <size,...>`
@@ -209,8 +209,19 @@ fn transfer_command(args: &[String], out: &Path) {
 fn knowledge_command(args: &[String], out: &Path, sets: &[(String, Vec<transfer::Loaded>)], repeats: usize) {
     let histories: Vec<_> = args[5].split(',').map(transfer::load_file).collect();
     let rules: Vec<&str> = args[6].split(',').collect();
-    let (libraries, mut notes) = knowledge::libraries(&histories, &rules);
     let sources: Option<Vec<&str>> = args.get(7).filter(|s| *s != "all").map(|s| s.split(',').collect());
+    // `forge aligned` takes three more: the B scoring files and the familiar and composition seeds.
+    // In their place, `load:<libraries.jsonl>` takes the libraries an earlier selection recorded.
+    let (libraries, mut notes) = if let Some(path) = args.get(9).and_then(|a| a.strip_prefix("load:")) {
+        aligned::reload(&histories, path, &rules, sources.as_deref().unwrap_or(&[]))
+    } else if args[0] == "aligned" {
+        let files: Vec<&str> = args[9].split(',').collect();
+        let seed = |i: usize| args[i].parse().expect("seed");
+        let scoring = aligned::prepare(&files, seed(10), seed(11), &histories[0]);
+        aligned::libraries(&histories, &rules, &scoring, sources.as_deref().unwrap_or(&[]))
+    } else {
+        knowledge::libraries(&histories, &rules)
+    };
     let mut unique: Vec<controls::Named> = Vec::new();
     let mut held: std::collections::BTreeMap<Vec<String>, String> = Default::default();
     for named in libraries {
