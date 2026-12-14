@@ -215,3 +215,6 @@ are not paid again.
 
 Arms: `receipts/cr-arms.txt`. Primary: `@s7/4 A.preq,AB.util,AB.archive`. Primary without any scoring
 campaign: `@s7/4 A.preq,AB.preq,AB.plain`. Predictions: `PREDICTIONS-KE-3.md`.
+| `cr-fresh-a001` | B `7330101`, composed `7330102`, familiar `7330103`, compositions `7330104` | exposed 2026-12-14 |
+
+Outcome: `GR04R2-RECRUITMENT-REPORT.md`. Rungs IV and V are not started. Environment C is not built.

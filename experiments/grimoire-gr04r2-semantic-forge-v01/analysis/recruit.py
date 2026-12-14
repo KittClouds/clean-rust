@@ -148,4 +148,5 @@ def main():
                       f"{r['decide_us']:8.1f} {r['calls']:5.1f} {r['saved_us'] / 1000:7.2f}")
 
 
-main()
+if __name__ == "__main__":
+    main()
