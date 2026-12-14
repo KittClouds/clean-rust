@@ -38,7 +38,7 @@ fn main() {
     if args[0] == "retention" {
         return retention(args[3].parse().expect("copies"));
     }
-    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves"].contains(&args[0].as_str()) {
+    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post"].contains(&args[0].as_str()) {
         return transfer_command(&args, out);
     }
     let config = root.join("grimoire-gr04r-invocation-rescue-v01/config/exposed-populations.json");
@@ -106,10 +106,12 @@ fn transfer_command(args: &[String], out: &Path) {
     if args[0] == "check-tasks" {
         return;
     }
-    if args[0] == "cross" || args[0] == "curves" {
+    if ["cross", "curves", "cross-post"].contains(&args[0].as_str()) {
         // Arguments five and six: the environment B history, then more of it for the larger points.
         let first = transfer::load_file(args.get(5).expect("history"));
-        let (libraries, notes) = if args[0] == "cross" {
+        let (libraries, notes) = if args[0] == "cross-post" {
+            study::post_libraries(&first)
+        } else if args[0] == "cross" {
             study::libraries(&first)
         } else {
             let mut all = first;
@@ -122,8 +124,13 @@ fn transfer_command(args: &[String], out: &Path) {
         };
         write("libraries.jsonl", &notes);
         eprintln!("{} libraries", libraries.len());
+        let mut base = vec!["S0".to_string(), "N0".to_string()];
+        if args[0] == "cross-post" {
+            base.extend(libraries.iter().map(|l| format!("{}*", l.name)));
+        }
+        let base: Vec<&str> = base.iter().map(String::as_str).collect();
         for (name, tasks) in &sets {
-            let rows = transfer::run_arms(name, tasks, &libraries, &["S0", "N0"], repeats, true);
+            let rows = transfer::run_arms(name, tasks, &libraries, &base, repeats, true);
             write(&format!("{name}.jsonl"), &rows);
         }
         return;

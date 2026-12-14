@@ -243,7 +243,11 @@ fn run(task: &Task, arm: &str, libraries: &[Named]) -> Found {
             };
             new(out, adaptive_guide)
         }
-        name => new(guided::probe(&pb, library(name), o(true, Gate::Compatible, true)), true),
+        // A trailing `*`: the same library under the guide setting `N0` uses.
+        name => match name.strip_suffix('*') {
+            Some(base) => new(guided::probe(&pb, library(base), o(true, Gate::Compatible, adaptive_guide)), adaptive_guide),
+            None => new(guided::probe(&pb, library(name), o(true, Gate::Compatible, true)), true),
+        },
     }
 }
 

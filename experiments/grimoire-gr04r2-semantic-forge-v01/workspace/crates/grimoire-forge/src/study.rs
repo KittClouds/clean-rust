@@ -179,6 +179,32 @@ pub fn libraries(b_tasks: &[Loaded]) -> (Vec<Named>, Vec<Value>) {
     (out, notes)
 }
 
+/// Added after the fresh sets had been run once: the arms that carry the conclusions, to be run
+/// again, and random controls for the two of them that had none. The libraries are the same ones.
+pub fn post_libraries(b_tasks: &[Loaded]) -> (Vec<Named>, Vec<Value>) {
+    let (all, mut notes) = libraries(b_tasks);
+    let keep = ["Af", "Am", "Bm", "Bsm", "B24f", "ABm"];
+    let repeated = ["RPbm", "RPam", "RPaf"];
+    let mut out: Vec<Named> = all
+        .into_iter()
+        .filter(|n| keep.contains(&n.name.as_str()) || repeated.iter().any(|r| n.name.starts_with(r)))
+        .collect();
+    let h = histories(b_tasks);
+    let b24 = history_from(&spread(&h.b.programs, h.a.programs.len()));
+    let part = history_from(&targets(b_tasks.iter().filter(|t| RECURRING.contains(&t.stratum.as_str()))));
+    let bsm = out.iter().find(|n| n.name == "Bsm").expect("Bsm").library.defs().to_vec();
+    for (name, of, hist, draws, seed) in
+        [("RPb24f", &b24.candidates[..], &b24, 2u64, 0x6704_C600u64), ("RPbsm", &bsm[..], &part, 3, 0x6704_C700)]
+    {
+        for draw in 0..draws {
+            let (library, missing) = matched(of, hist, Redraw::Sharing, seed + draw);
+            notes.push(json!({"library": format!("{name}{draw}"), "unmatched_definitions": missing}));
+            out.push(Named { name: format!("{name}{draw}"), library });
+        }
+    }
+    (out, notes)
+}
+
 /// How what is learned changes with the amount of history, from each environment.
 pub fn curve_libraries(b_tasks: &[Loaded]) -> (Vec<Named>, Vec<Value>) {
     let h = histories(b_tasks);
