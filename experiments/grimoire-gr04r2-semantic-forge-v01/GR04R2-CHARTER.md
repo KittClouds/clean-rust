@@ -64,3 +64,40 @@ Environment A is the original generator, environment B the separately written on
 | 2026-12-13 | `cross-repair-dev`: repaired selection checked on exposed familiar seed `7300201`; acquisition counts of the repaired libraries seen. |
 | 2026-12-13 | Declared unseen before predictions: B seed `7300121`, B compositions `7300122`, familiar `7300231`, compositions `7300241`. Predictions in `PREDICTIONS-CROSS-2.md`, frozen at commit `f14c0194`. |
 | 2026-12-13 | `cross-a003` scored once (binary `84bf9bcd`). Those populations are now exposed. |
+
+## Continuation: the economics of knowledge
+
+Owner GO `OWNER_CONTINUATION__GRIMOIRE__GR04R2__KNOWLEDGE_ECONOMICS`, pasted by the owner on 2026-12-13.
+Development authority only: no terminal run, no kernel change, no promotion, push, merge or tag.
+
+Order: (0) measurement and output contract; (I) reference codes and an indexed selector; (II) search-aligned
+utility; (III) contextual invocation; (IV) preference control; (V) nesting. Environment C is not yet built and
+will be built by an author that has seen no result of this campaign.
+
+### Output contract
+
+Every survivor is confirmed consistent with the admitted evidence. An answer is then labelled:
+
+| Label | Meaning |
+|---|---|
+| `ambiguous` | more than one inequivalent program survives |
+| `identified` | one survives, and the reference certifies uniqueness within its declared bounded universe |
+| `preferred` | one survives because it is cheapest under the declared cost; nothing certifies uniqueness |
+
+`preferred` answers under a library are preferences under that library's cost, not primitive cost. The
+Semantic Interval never yields `identified`.
+
+### Arithmetic checked before the work
+
+- Plug-in smoothed code, `C`=1000, `K`=16, `α`=0.5: adding an unused definition costs existing calls 0.715
+  bits, as the GO states.
+- The same figure for the Dirichlet prequential code is about 3.5 bits, not 0.715. It is still far below the
+  fixed-width 1,000 bits.
+
+### Declared seeds
+
+| Use | Seeds |
+|---|---|
+| B histories | `7300001` (inherited), `7310001`, `7310002`, `7310003`, `7310004` |
+| Development (exposed as soon as used) | B `7310101`, composed B `7310102`, familiar `7310103`, compositions `7310104` |
+| Fresh, not generated until predictions are frozen | B `7310201`, composed B `7310202`, familiar `7310203`, compositions `7310204` |

@@ -234,7 +234,8 @@ fn run(task: &Task, arm: &str, libraries: &[Named]) -> Found {
             }
         }
         "S0" => new(guided::search(&pb, &none, o(false, Gate::All, true)), true),
-        "N0" => new(guided::search(&pb, &none, o(false, Gate::All, adaptive_guide)), adaptive_guide),
+        // `N0b` is `N0` again under another name: what timing alone can move.
+        "N0" | "N0b" => new(guided::search(&pb, &none, o(false, Gate::All, adaptive_guide)), adaptive_guide),
         "A" => {
             let out = if pb.universe.max_size >= LIBRARY_SIZE {
                 guided::probe(&pb, library("H109"), o(true, Gate::Compatible, adaptive_guide))
@@ -248,6 +249,18 @@ fn run(task: &Task, arm: &str, libraries: &[Named]) -> Found {
             Some(base) => new(guided::probe(&pb, library(base), o(true, Gate::Compatible, adaptive_guide)), adaptive_guide),
             None => new(guided::probe(&pb, library(name), o(true, Gate::Compatible, true)), true),
         },
+    }
+}
+
+/// What an answer may be called. Every survivor is confirmed consistent with the evidence before
+/// this is asked. One surviving class is a preference under the search's cost unless the reference
+/// certifies that only one program in its bounded universe fits; the Semantic Interval never does.
+pub fn claim(classes: usize, reference: &str) -> &'static str {
+    match (classes, reference) {
+        (0, _) => "none",
+        (1, "identified") => "identified",
+        (1, _) => "preferred",
+        _ => "ambiguous",
     }
 }
 
@@ -267,10 +280,22 @@ pub fn run_arms(
 ) -> Vec<Value> {
     let mut arms: Vec<String> = base.iter().map(|s| s.to_string()).collect();
     arms.extend(libraries.iter().map(|l| l.name.clone()));
+    run_exact(set, tasks, libraries, &arms, repeats, progress)
+}
+
+/// `run_arms` with every arm named: nothing is added for the libraries held.
+pub fn run_exact(
+    set: &str,
+    tasks: &[Loaded],
+    libraries: &[Named],
+    arms: &[String],
+    repeats: usize,
+    progress: bool,
+) -> Vec<Value> {
     let mut rows = Vec::new();
     for (t, loaded) in tasks.iter().enumerate() {
         let task = &loaded.task;
-        let mut order = arms.clone();
+        let mut order = arms.to_vec();
         let mut rng = Rng(t as u64 + 1);
         for i in (1..order.len()).rev() {
             order.swap(i, rng.below(i + 1));
@@ -319,10 +344,17 @@ pub fn run_arms(
             };
             assert_eq!(certified, (all, steps), "{set} {} {arm}: the certified body disagrees with K0", task.id);
             assert!(all, "{set} {} {arm}: K0 rejects a survivor", task.id);
+            assert!(
+                claim(classes, reference) != "identified" || correct,
+                "{set} {} {arm}: an identified answer is not the hidden program",
+                task.id
+            );
             search_us.sort_by(f64::total_cmp);
             cert_us.sort_by(f64::total_cmp);
             rows.push(json!({
                 "set": set, "task": task.id, "stratum": loaded.stratum, "family": loaded.family, "arm": arm,
+                "claim": claim(classes, reference),
+                "cost_basis": if matches!(arm.as_str(), "G0" | "S0" | "N0" | "N0b") { "primitive" } else { "library" },
                 "atoms": pb.atoms.len(), "worlds": task.worlds.len(), "max_size": pb.universe.max_size,
                 "target_cost": task.hidden.cost(), "unique_over_minimal_supports": m.unique_over_minimal_supports, "supports": m.supports,
                 "interval_truncated": m.truncated, "reference": reference, "level": f.level, "survivors": f.survivors.len(), "classes": classes,

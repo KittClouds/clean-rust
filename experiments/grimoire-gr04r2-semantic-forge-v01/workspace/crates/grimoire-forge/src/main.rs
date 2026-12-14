@@ -7,7 +7,7 @@ use std::fs;
 use std::io::Write;
 use std::path::Path;
 
-use grimoire_forge::{arms, controls, cross, discrepancy, forensics, living, study, territories, transfer};
+use grimoire_forge::{arms, controls, cross, discrepancy, forensics, knowledge, living, study, territories, transfer};
 use grimoire_forge::populations::population;
 
 fn main() {
@@ -38,7 +38,7 @@ fn main() {
     if args[0] == "retention" {
         return retention(args[3].parse().expect("copies"));
     }
-    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post", "cross-repair"].contains(&args[0].as_str()) {
+    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post", "cross-repair", "knowledge"].contains(&args[0].as_str()) {
         return transfer_command(&args, out);
     }
     let config = root.join("grimoire-gr04r-invocation-rescue-v01/config/exposed-populations.json");
@@ -78,6 +78,7 @@ fn transfer_command(args: &[String], out: &Path) {
     let repeats: usize = args.get(4).map_or(3, |s| s.parse().expect("repeats"));
     let sets: Vec<(String, Vec<transfer::Loaded>)> = args[3]
         .split(',')
+        .filter(|spec| *spec != "none")
         .map(|spec| {
             let (name, source) = spec.split_once('=').expect("name=source");
             let tasks = if let Some(exposed) = source.strip_prefix("exposed:") {
@@ -105,6 +106,9 @@ fn transfer_command(args: &[String], out: &Path) {
     }
     if args[0] == "check-tasks" {
         return;
+    }
+    if args[0] == "knowledge" {
+        return knowledge_command(args, out, &sets, repeats);
     }
     if ["cross", "curves", "cross-post", "cross-repair"].contains(&args[0].as_str()) {
         // Arguments five and six: the environment B history, then more of it for the larger points.
@@ -182,6 +186,52 @@ fn transfer_command(args: &[String], out: &Path) {
     for (name, tasks) in &sets {
         let rows = transfer::run_tasks(name, tasks, &libraries, repeats, true);
         write(&format!("{name}.jsonl"), &rows);
+    }
+}
+
+/// `forge knowledge <experiments-dir> <out-dir> <set,...|none> <repeats> <history,...> <rule,...>
+/// [source,...] [every]`. Libraries holding the same definitions are run as one arm. The optional
+/// seventh argument keeps only libraries whose source (`A`, `B0`, `AB3`, ...) is listed; the eighth
+/// keeps every n-th task of each set.
+fn knowledge_command(args: &[String], out: &Path, sets: &[(String, Vec<transfer::Loaded>)], repeats: usize) {
+    let histories: Vec<_> = args[5].split(',').map(transfer::load_file).collect();
+    let rules: Vec<&str> = args[6].split(',').collect();
+    let (libraries, mut notes) = knowledge::libraries(&histories, &rules);
+    let sources: Option<Vec<&str>> = args.get(7).filter(|s| *s != "all").map(|s| s.split(',').collect());
+    let mut unique: Vec<controls::Named> = Vec::new();
+    let mut held: std::collections::BTreeMap<Vec<String>, String> = Default::default();
+    for named in libraries {
+        let source = named.name.split('.').next().expect("source");
+        if sources.as_ref().is_some_and(|s| !s.contains(&source)) {
+            continue;
+        }
+        let ids: Vec<String> = named.library.defs().iter().map(|d| d.id.clone()).collect();
+        let arm = held.entry(ids).or_insert_with(|| named.name.clone()).clone();
+        notes.push(serde_json::json!({"library": named.name, "arm": format!("{arm}*")}));
+        if arm == named.name {
+            unique.push(named);
+        }
+    }
+    let mut f = fs::File::create(out.join("libraries.jsonl")).expect("create");
+    notes.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
+    eprintln!("{} distinct libraries", unique.len());
+    let mut arms = vec!["S0".to_string(), "N0".to_string(), "N0b".to_string()];
+    arms.extend(unique.iter().map(|l| format!("{}*", l.name)));
+    let every: usize = args.get(8).map_or(1, |s| s.parse().expect("every"));
+    for (name, tasks) in sets {
+        let kept: Vec<_> = if every == 1 {
+            None
+        } else {
+            Some(args[3].split(',').find(|s| s.starts_with(&format!("{name}="))).expect("set"))
+        }
+        .map_or_else(Vec::new, |spec| {
+            let (_, source) = spec.split_once('=').expect("source");
+            transfer::load_file(source).into_iter().step_by(every).collect()
+        });
+        let tasks = if every == 1 { tasks } else { &kept };
+        let rows = transfer::run_exact(name, tasks, &unique, &arms, repeats, true);
+        let mut f = fs::File::create(out.join(format!("{name}.jsonl"))).expect("create");
+        rows.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
     }
 }
 

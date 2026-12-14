@@ -50,11 +50,11 @@ def build(seed, source, index, label, maker, min_local, op):
     return None
 
 
-def lines(seed):
+def lines(seed, per_source=PER_SOURCE):
     built, skipped = [], []
     for source, table in (("families", g.FAMILIES), ("computation", g.COMPUTATIONS)):
         made, index = 0, 0
-        while made < PER_SOURCE and index < 8 * PER_SOURCE:
+        while made < per_source and index < 8 * per_source:
             label, maker, min_local = table[index % len(table)]
             task = build(seed, source, index, label, maker, min_local, ("and", "or")[index // len(table) % 2])
             index += 1
@@ -91,8 +91,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--per-source", type=int, default=PER_SOURCE)
     args = parser.parse_args()
-    out, skipped = lines(args.seed)
+    out, skipped = lines(args.seed, args.per_source)
     with open(args.out, "w", encoding="utf-8", newline="\n") as handle:
         handle.write("".join(json.dumps(x, separators=(",", ":")) + "\n" for x in out))
     print("wrote %d tasks to %s; %d attempts had no admissible composition" % (len(out), args.out, len(skipped)))

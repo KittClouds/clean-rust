@@ -218,7 +218,7 @@ pub fn repair_libraries(b_tasks: &[Loaded]) -> (Vec<Named>, Vec<Value>) {
     };
     let mut notes = Vec::new();
     let mut out = vec![Named { name: "Af".into(), library: every(&h.a) }];
-    let mut pair = |name: &str, hist: &History, held: &[Def], notes: &mut Vec<Value>, out: &mut Vec<Named>| {
+    let pair = |name: &str, hist: &History, held: &[Def], notes: &mut Vec<Value>, out: &mut Vec<Named>| {
         let plain = select(hist, held, &hist.candidates, usize::MAX, THREADS);
         let beyond = select_across(hist, held, &hist.candidates, THREADS);
         notes.push(record(name, &plain, hist.candidates.len(), hist));
