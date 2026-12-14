@@ -353,6 +353,74 @@ fn extend(task: &ScoreTask, seen: &TaskItems, state: &State, new: &[u32], all: b
     found
 }
 
+/// How many of the tasks each member takes part in an answer of: of the programs the step would
+/// return, those a member's calls are, or are an operand of.
+pub fn usage(evidence: &Evidence, members: &[usize]) -> Vec<u64> {
+    let mut counts = vec![0u64; members.len()];
+    for (task, seen) in evidence.tasks.iter().zip(&evidence.seen) {
+        let Some(seen) = seen else { continue };
+        let mut present: Vec<u32> = (0..seen.atoms as u32).collect();
+        let mut held = vec![false; seen.items.len()];
+        held[..seen.atoms].fill(true);
+        for &m in members {
+            for &id in &seen.calls[m] {
+                if !std::mem::replace(&mut held[id as usize], true) {
+                    present.push(id);
+                }
+            }
+        }
+        let t = task.target;
+        let mut used = vec![false; seen.items.len()];
+        let mut direct = false;
+        for &x in &present {
+            if seen.items[x as usize].sig == t {
+                used[x as usize] = true;
+                direct = true;
+            }
+        }
+        if !direct {
+            for conj in [true, false] {
+                let fits: Vec<u32> = present
+                    .iter()
+                    .copied()
+                    .filter(|&i| {
+                        let s = seen.items[i as usize].sig;
+                        if conj { s.covers(t) } else { t.covers(s) }
+                    })
+                    .collect();
+                for (at, &x) in fits.iter().enumerate() {
+                    for &y in &fits[at + 1..] {
+                        if pair(task, &seen.items[x as usize], &seen.items[y as usize], conj).is_some() {
+                            used[x as usize] = true;
+                            used[y as usize] = true;
+                        }
+                    }
+                }
+            }
+        }
+        for (at, &m) in members.iter().enumerate() {
+            counts[at] += u64::from(seen.calls[m].iter().any(|&id| used[id as usize]));
+        }
+    }
+    counts
+}
+
+/// Whether the program combining two items is admissible and has the target's signature.
+fn pair(task: &ScoreTask, a: &CostOne, b: &CostOne, conj: bool) -> Option<()> {
+    let sig = if conj { a.sig.and(b.sig) } else { a.sig.or(b.sig) };
+    if sig != task.target {
+        return None;
+    }
+    let operands =
+        |i: &CostOne| if i.connective == Some(conj) { i.operands.clone() } else { vec![(i.hash, i.size)] };
+    let mut all = operands(a);
+    all.extend(operands(b));
+    all.sort_unstable();
+    all.dedup();
+    let size = 1 + all.iter().map(|o| o.1).sum::<usize>();
+    (all.len() >= 2 && all.len() <= task.max_operands && size <= task.max_size).then_some(())
+}
+
 /// A library's effect on the scoring tasks, grown one definition at a time.
 pub struct Effect<'e, 'a> {
     evidence: &'e Evidence<'a>,

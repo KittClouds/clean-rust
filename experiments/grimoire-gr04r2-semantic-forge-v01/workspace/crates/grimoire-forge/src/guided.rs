@@ -39,7 +39,7 @@ pub struct Work {
 }
 
 impl Work {
-    fn add(&mut self, o: &Work) {
+    pub(crate) fn add(&mut self, o: &Work) {
         self.constructed += o.constructed;
         self.sig_ops += o.sig_ops;
         self.calls_distinct += o.calls_distinct;
@@ -602,56 +602,97 @@ pub struct Options {
     pub cap: u64,
 }
 
-/// Minimum-cost consistent programs, completing that level, searched no further than `limit`.
-pub fn search_to(pb: &Problem, library: &Library, o: Options, limit: usize) -> Outcome {
-    let mut e = Engine::new(pb, o.cap);
-    let max = pb.universe.max_size;
-    let has_library = !library.defs().is_empty();
-    let mut out =
-        Outcome { level: None, survivors: Vec::new(), incomplete: false, obstructed: false, work: Work::default() };
-    for c in 1..=max.min(limit) {
-        let consistent: Vec<u32> = if c <= 2 {
-            match c {
-                1 if o.lazy => e.base_lazy(library, o.gate),
-                1 => e.base(library, o.gate),
-                _ => e.negations(),
-            }
-            e.levels[c].iter().copied().filter(|&i| e.entries[i as usize].sig == pb.target).collect()
-        } else {
-            if o.guided && c == GUIDE_FROM {
-                e.compute_guide();
-                if e.guide.as_ref().is_some_and(|g| g.minimal.is_empty()) {
-                    out.obstructed = true;
-                    break;
+/// A search that can be stopped after a level and taken up again, keeping what it has built.
+pub struct Staged<'a> {
+    e: Engine<'a>,
+    library: &'a Library,
+    o: Options,
+    next: usize,
+    done: bool,
+    out: Outcome,
+}
+
+impl<'a> Staged<'a> {
+    pub fn new(pb: &'a Problem<'a>, library: &'a Library, o: Options) -> Staged<'a> {
+        let out =
+            Outcome { level: None, survivors: Vec::new(), incomplete: false, obstructed: false, work: Work::default() };
+        Staged { e: Engine::new(pb, o.cap), library, o, next: 1, done: false, out }
+    }
+
+    /// Whether there is nothing left to search: found, obstructed, capped or past the size bound.
+    pub fn done(&self) -> bool {
+        self.done || self.next > self.e.pb.universe.max_size
+    }
+
+    /// Expressions built so far.
+    pub fn constructed(&self) -> u64 {
+        self.e.work.constructed
+    }
+
+    /// Searches the levels up to `limit` that have not been searched.
+    pub fn advance(&mut self, limit: usize) {
+        let (e, library, o) = (&mut self.e, self.library, self.o);
+        let pb = e.pb;
+        let max = pb.universe.max_size;
+        let has_library = !library.defs().is_empty();
+        while !self.done && self.next <= max.min(limit) {
+            let c = self.next;
+            self.next += 1;
+            let consistent: Vec<u32> = if c <= 2 {
+                match c {
+                    1 if o.lazy => e.base_lazy(library, o.gate),
+                    1 => e.base(library, o.gate),
+                    _ => e.negations(),
                 }
-            }
-            if c >= 5 {
-                for (def, bound) in std::mem::take(&mut e.deferred) {
-                    e.invoke(library, &def, &bound);
+                e.levels[c].iter().copied().filter(|&i| e.entries[i as usize].sig == pb.target).collect()
+            } else {
+                if o.guided && c == GUIDE_FROM {
+                    e.compute_guide();
+                    if e.guide.as_ref().is_some_and(|g| g.minimal.is_empty()) {
+                        self.out.obstructed = true;
+                        self.done = true;
+                        break;
+                    }
                 }
-                // Levels above `max - 4` are only direct operands of a solution.
-                e.compose(c - 2, c - 2 + 4 > max, has_library);
+                if c >= 5 {
+                    for (def, bound) in std::mem::take(&mut e.deferred) {
+                        e.invoke(library, &def, &bound);
+                    }
+                    // Levels above `max - 4` are only direct operands of a solution.
+                    e.compose(c - 2, c - 2 + 4 > max, has_library);
+                }
+                // Below the least size any cover needs, the level holds no consistent program.
+                let largest = if has_library { max } else { c };
+                let too_small = e.guide.as_ref().is_some_and(|g| {
+                    g.minimal.iter().all(|m| m.weight() + usize::from(m.count() >= 2) > largest)
+                });
+                if too_small { Vec::new() } else { e.compose_demanded(c, has_library) }
+            };
+            if e.capped {
+                self.out.incomplete = true;
+                self.done = true;
+            } else if !consistent.is_empty() {
+                self.out.level = Some(c);
+                self.out.survivors = consistent.iter().map(|&i| e.entries[i as usize].text.clone()).collect();
+                self.out.survivors.sort();
+                self.done = true;
             }
-            // Below the least size any cover needs, the level holds no consistent program.
-            let largest = if has_library { max } else { c };
-            let too_small = e.guide.as_ref().is_some_and(|g| {
-                g.minimal.iter().all(|m| m.weight() + usize::from(m.count() >= 2) > largest)
-            });
-            if too_small { Vec::new() } else { e.compose_demanded(c, has_library) }
-        };
-        if e.capped {
-            out.incomplete = true;
-            break;
-        }
-        if !consistent.is_empty() {
-            out.level = Some(c);
-            out.survivors = consistent.iter().map(|&i| e.entries[i as usize].text.clone()).collect();
-            out.survivors.sort();
-            break;
         }
     }
-    out.work = e.work.clone();
-    out
+
+    /// The outcome of what has been searched.
+    pub fn outcome(&self) -> Outcome {
+        let mut out = self.out.clone();
+        out.work = self.e.work.clone();
+        out
+    }
+}
+
+/// Minimum-cost consistent programs, completing that level, searched no further than `limit`.
+pub fn search_to(pb: &Problem, library: &Library, o: Options, limit: usize) -> Outcome {
+    let mut s = Staged::new(pb, library, o);
+    s.advance(limit);
+    s.outcome()
 }
 
 pub fn search(pb: &Problem, library: &Library, o: Options) -> Outcome {

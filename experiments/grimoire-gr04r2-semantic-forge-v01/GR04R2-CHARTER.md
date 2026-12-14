@@ -160,3 +160,58 @@ Corrections made during development selection, before any evaluation was run:
 | Fresh B, composed B, familiar, compositions | `7320101`-`7320104` | exposed 2026-12-14 |
 
 Outcome: `GR04R2-SEARCH-ALIGNED-REPORT.md`. Rungs III to V are not started. Environment C is not built.
+
+## Rung III: contextual recruitment
+
+Owner: `OWNER_CONTINUATION__GRIMOIRE__GR04R2__CONTEXTUAL_RECRUITMENT`, 2026-12-14, development only. The
+rung II report is accepted as proposed development evidence; its libraries, failed attempts and prediction
+outcomes are unchanged, and no rule is made the default.
+
+**Question.** Can the acquired definitions be kept while only the ones worth their cost are brought to a task?
+
+**What recruitment may read.** The task's observations and what the primitive search built through level 4:
+entries, atoms, size bound, target signature. Never a hidden program, a reference answer or a family label.
+
+**Contracts.**
+
+- *Recruitment* decides which definitions enter the bounded step, and after which primitive level.
+- *Priority* is that order. A step is always completed before its answer is read.
+- *Acceptance* is unchanged: `identified`, `preferred`, `ambiguous`.
+- A step that misses falls back to the primitive search, which is exact up to the size bound.
+- A trigger after level `d` keeps the primitive minimum-cost answer for every task solved by level `d`.
+- A cascade takes the answer of the first library that has one. It is not the union's answer.
+
+**Exact exclusion.** A definition is dropped as unable to participate only when no binding of it can be
+demand-compatible, shown from per-predicate signature bounds. Every other exclusion is heuristic.
+
+**Restricted value formula.** `p × B − I − G` holds only where a miss discards the attempt and a hit
+replaces the whole remaining primitive search. With a resumable primitive search, levels already searched
+are not paid again.
+
+**Sets.** Screening and thresholds use exposed sets only: scoring `7320001`-`7320006`, development
+`7320101`-`7320104` and `7310102`. Fresh, generated after predictions are frozen: B `7330101`, composed B
+`7330102` (192 tasks), familiar `7330103`, compositions `7330104`.
+
+### Rung III exposure ledger (append only)
+
+| Set | Seeds | State |
+|---|---|---|
+| Rung II scoring, evaluation and development sets | `7310102`, `7320001`-`7320104` | read for screening and thresholds |
+| `cr-bodies-a001`, `a002` | scoring seeds as the usage stream | built the `archive`, `plain`, `used` and `used2` bodies |
+| `cr-screen-fit-a001`, `a002` | `7320001`-`7320006` | pieces timed; thresholds and work weights fitted |
+| `cr-screen-dev-a001`, `a002` | `7320101`-`7320104`, `7310102` | policies simulated from the pieces |
+| `cr-check-a001` | `7320103`, `7320104` | the policies run as implemented |
+
+### What screening decided (development, before any fresh task)
+
+- A trigger after level 5 or 6 is slower than after level 4 everywhere. It is kept as one arm (`s7/5`)
+  because it preserves more correct answers.
+- A size gate (`s7`) does as well as a gate on predicted work, whose error is large (median factor 2.3).
+  Both are kept as arms; the size gate is the primary one.
+- Ordered bodies (compact, then everything retained on a miss) do better than either body alone on composed
+  tasks, and trying the first environment's four definitions first removes its interference.
+- Definitions dropped for use (`used`, `used2`) change little: nearly every `preq` definition takes part in
+  some answer. Rejected.
+
+Arms: `receipts/cr-arms.txt`. Primary: `@s7/4 A.preq,AB.util,AB.archive`. Primary without any scoring
+campaign: `@s7/4 A.preq,AB.preq,AB.plain`. Predictions: `PREDICTIONS-KE-3.md`.

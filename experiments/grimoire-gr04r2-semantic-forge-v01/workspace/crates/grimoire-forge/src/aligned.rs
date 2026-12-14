@@ -71,7 +71,7 @@ pub fn prepare(b_files: &[&str], familiar: u64, compositions: u64, history: &[Lo
     Scoring { tasks, b: n_b, familiar, compositions, cost, notes }
 }
 
-fn a_tasks(familiar: u64, compositions: u64) -> Vec<Loaded> {
+pub(crate) fn a_tasks(familiar: u64, compositions: u64) -> Vec<Loaded> {
     let mut a = transfer::familiar(familiar);
     a.extend(transfer::compositions(compositions, 16));
     a
@@ -131,7 +131,7 @@ fn one(corpus: &Corpus, held: &[Def], rule: &str, tasks: &[ScoreTask], history: 
 }
 
 /// A's history, and each B history alone and with its code tables drawn from A and B together.
-fn corpora(b: &[Vec<Loaded>]) -> (History, Vec<(History, History)>) {
+pub(crate) fn corpora(b: &[Vec<Loaded>]) -> (History, Vec<(History, History)>) {
     let a = grimoire_gr04r::history(HISTORY_SEED);
     let found = b
         .iter()

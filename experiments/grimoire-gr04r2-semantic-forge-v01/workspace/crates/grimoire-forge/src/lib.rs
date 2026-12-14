@@ -16,6 +16,7 @@ pub mod interval;
 pub mod knowledge;
 pub mod living;
 pub mod populations;
+pub mod recruit;
 pub mod study;
 pub mod support;
 pub mod territories;

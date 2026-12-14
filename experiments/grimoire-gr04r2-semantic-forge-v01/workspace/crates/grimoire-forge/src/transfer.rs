@@ -19,6 +19,7 @@ use crate::body;
 use crate::controls::Named;
 use crate::guided::{self, Options};
 use crate::interval::meaning;
+use crate::recruit;
 use crate::support::Literals;
 
 /// The adaptive rules, chosen on exposed data before any task here was generated.
@@ -203,6 +204,7 @@ struct Found {
     sig_ops: u64,
     calls: u64,
     guided: bool,
+    trace: recruit::Trace,
 }
 
 fn run(task: &Task, arm: &str, libraries: &[Named]) -> Found {
@@ -218,6 +220,7 @@ fn run(task: &Task, arm: &str, libraries: &[Named]) -> Found {
         sig_ops: out.work.sig_ops,
         calls: out.work.calls_distinct,
         guided,
+        trace: Default::default(),
     };
     let library = |name: &str| &libraries.iter().find(|l| l.name == name).expect("library").library;
     match arm {
@@ -231,6 +234,7 @@ fn run(task: &Task, arm: &str, libraries: &[Named]) -> Found {
                 sig_ops: out.work.sig_ops,
                 calls: 0,
                 guided: false,
+                trace: Default::default(),
             }
         }
         "S0" => new(guided::search(&pb, &none, o(false, Gate::All, true)), true),
@@ -243,6 +247,13 @@ fn run(task: &Task, arm: &str, libraries: &[Named]) -> Found {
                 guided::search(&pb, &none, o(false, Gate::All, adaptive_guide))
             };
             new(out, adaptive_guide)
+        }
+        // `@<policy>:<body>,...`: a recruitment policy and the bodies it names, in order.
+        name if name.starts_with('@') => {
+            let (spec, names) = name[1..].split_once(':').expect("policy:bodies");
+            let bodies: Vec<&Library> = names.split(',').map(library).collect();
+            let (out, trace) = recruit::run(&pb, &recruit::Policy::parse(spec), &bodies, adaptive_guide);
+            Found { trace, ..new(out, adaptive_guide) }
         }
         // A trailing `*`: the same library under the guide setting `N0` uses.
         name => match name.strip_suffix('*') {
@@ -364,6 +375,7 @@ pub fn run_exact(
                 "interval_truncated": m.truncated, "reference": reference, "level": f.level, "survivors": f.survivors.len(), "classes": classes,
                 "holds_target": holds_target, "correct": correct, "incomplete": f.incomplete,
                 "constructed": f.constructed, "sig_ops": f.sig_ops, "calls": f.calls, "guided": f.guided,
+                "tried": f.trace.tried, "hit_body": f.trace.hit, "active": f.trace.active, "decide_us": f.trace.decide_us,
                 "search_us": search_us[search_us.len() / 2], "cert_us": cert_us[cert_us.len() / 2],
                 "survivor_key": format!("{:x}", key(&f.survivors)),
             }));
