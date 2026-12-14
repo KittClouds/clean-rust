@@ -1,7 +1,7 @@
 //! The study's selection must be the inherited one wherever both are defined.
 
 use grimoire_abstraction::select::greedy_description;
-use grimoire_forge::cross::{history_from, select};
+use grimoire_forge::cross::{history_from, select, select_across};
 
 fn ids(l: &grimoire_abstraction::def::Library) -> Vec<String> {
     l.defs().iter().map(|d| d.id.clone()).collect()
@@ -34,4 +34,15 @@ fn a_history_rebuilt_from_its_programs_finds_the_same_candidates() {
     let again = history_from(&h.programs);
     let of = |d: &[grimoire_abstraction::def::Def]| d.iter().map(|d| d.id.clone()).collect::<Vec<_>>();
     assert_eq!(of(&again.candidates), of(&h.candidates));
+}
+
+#[test]
+fn looking_across_a_code_step_never_lengthens_and_only_extends() {
+    let h = history_from(&grimoire_gr04_harness::history_w1(0x6704_8001, 4));
+    let plain = select(&h, &[], &h.candidates, usize::MAX, 4);
+    let beyond = select_across(&h, &[], &h.candidates, 4);
+    let single = select_across(&h, &[], &h.candidates, 1);
+    assert_eq!(ids(&beyond.library), ids(&single.library));
+    assert!(beyond.bits_after <= plain.bits_after);
+    assert!(ids(&plain.library).iter().all(|i| ids(&beyond.library).contains(i)));
 }

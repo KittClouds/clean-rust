@@ -11,7 +11,7 @@ use grimoire_gr04r::{History, problem};
 use serde_json::{Value, json};
 
 use crate::controls::{HISTORY_SEED, Named, Redraw, describe, matched, unrelated_history};
-use crate::cross::{Selected, history_from, select, spread};
+use crate::cross::{Selected, history_from, select, select_across, spread};
 use crate::guided::{self, Options};
 use crate::transfer::{CAP, Loaded};
 
@@ -201,6 +201,63 @@ pub fn post_libraries(b_tasks: &[Loaded]) -> (Vec<Named>, Vec<Value>) {
             notes.push(json!({"library": format!("{name}{draw}"), "unmatched_definitions": missing}));
             out.push(Named { name: format!("{name}{draw}"), library });
         }
+    }
+    (out, notes)
+}
+
+/// Selection as inherited against selection that looks across a step of the call code
+/// (`select_across`, names ending `+`), with random controls matched to the latter.
+pub fn repair_libraries(b_tasks: &[Loaded]) -> (Vec<Named>, Vec<Value>) {
+    let h = histories(b_tasks);
+    let part = history_from(&targets(b_tasks.iter().filter(|t| RECURRING.contains(&t.stratum.as_str()))));
+    let across = History {
+        programs: h.b.programs.clone(),
+        tables: h.both.tables.clone(),
+        signatures: h.b.signatures.clone(),
+        candidates: h.b.candidates.clone(),
+    };
+    let mut notes = Vec::new();
+    let mut out = vec![Named { name: "Af".into(), library: every(&h.a) }];
+    let mut pair = |name: &str, hist: &History, held: &[Def], notes: &mut Vec<Value>, out: &mut Vec<Named>| {
+        let plain = select(hist, held, &hist.candidates, usize::MAX, THREADS);
+        let beyond = select_across(hist, held, &hist.candidates, THREADS);
+        notes.push(record(name, &plain, hist.candidates.len(), hist));
+        notes.push(record(&format!("{name}+"), &beyond, hist.candidates.len(), hist));
+        out.push(Named { name: name.to_string(), library: plain.library });
+        out.push(Named { name: format!("{name}+"), library: beyond.library.clone() });
+        beyond.library
+    };
+    let am = pair("Am", &h.a, &[], &mut notes, &mut out);
+    let am_plain = out.iter().find(|n| n.name == "Am").expect("Am").library.defs().to_vec();
+    let bm = pair("Bm", &h.b, &[], &mut notes, &mut out);
+    let bsm = pair("Bsm", &part, &[], &mut notes, &mut out);
+    // Given what was learned from A by each rule, in turn.
+    for (name, held, beyond) in [("ABm", &am_plain[..], false), ("ABm+", am.defs(), true)] {
+        let s = if beyond {
+            select_across(&across, held, &across.candidates, THREADS)
+        } else {
+            select(&across, held, &across.candidates, usize::MAX, THREADS)
+        };
+        notes.push(record(name, &s, across.candidates.len(), &across));
+        out.push(Named { name: name.to_string(), library: s.library });
+    }
+    for (name, of, hist, seed) in [
+        ("RPam+", am.defs(), &h.a, 0x6704_C800u64),
+        ("RPbm+", bm.defs(), &h.b, 0x6704_C900),
+        ("RPbsm+", bsm.defs(), &part, 0x6704_CA00),
+    ] {
+        for draw in 0..3u64 {
+            let (library, missing) = matched(of, hist, Redraw::Sharing, seed + draw);
+            notes.push(json!({"library": format!("{name}{draw}"), "unmatched_definitions": missing}));
+            out.push(Named { name: format!("{name}{draw}"), library });
+        }
+    }
+    for named in &out {
+        let mut d = describe(named, &h.both);
+        if named.library.len() <= 48 {
+            d["bodies"] = named.library.defs().iter().map(|d| d.body.encode()).collect::<Vec<_>>().into();
+        }
+        notes.push(d);
     }
     (out, notes)
 }

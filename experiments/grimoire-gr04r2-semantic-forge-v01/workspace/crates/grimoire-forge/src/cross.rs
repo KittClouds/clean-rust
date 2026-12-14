@@ -68,6 +68,19 @@ fn library_of(held: &[Def], new: &[Def], h: &History) -> Library {
 /// new definitions and stopping when none reduces the length. Ties go to the smaller identifier, as
 /// in `greedy_description`.
 pub fn select(h: &History, held: &[Def], candidates: &[Def], k: usize, threads: usize) -> Selected {
+    greedy(h, held, candidates, k, threads, false)
+}
+
+/// `select`, except that it does not give up at a step of the code. A call is written as a
+/// fixed-width index into the library, so the definition that takes the library past a power of two
+/// adds a bit to every call, which one definition seldom repays. When no single definition helps,
+/// this goes on adding the best one up to the next power of two, and keeps what was added as soon as
+/// the length falls below the best so far.
+pub fn select_across(h: &History, held: &[Def], candidates: &[Def], threads: usize) -> Selected {
+    greedy(h, held, candidates, usize::MAX, threads, true)
+}
+
+fn greedy(h: &History, held: &[Def], candidates: &[Def], k: usize, threads: usize, across: bool) -> Selected {
     let started = Instant::now();
     let score = |new: &[Def]| {
         let (lib, body) = description_length(&h.programs, &library_of(held, new, h), &h.tables);
@@ -76,7 +89,14 @@ pub fn select(h: &History, held: &[Def], candidates: &[Def], k: usize, threads: 
     let mut new: Vec<Def> = Vec::new();
     let before = score(&new);
     let (mut best, mut scored) = (before, 1u64);
+    // Definitions of `new` that have shortened the history; the rest are on trial.
+    let mut kept = 0;
+    // While on trial, the library size at which the call index would widen again.
+    let mut limit: Option<usize> = None;
     while new.len() < k {
+        if limit.is_some_and(|l| library_of(held, &new, h).len() >= l) {
+            break;
+        }
         let open: Vec<&Def> =
             candidates.iter().filter(|c| !held.iter().chain(&new).any(|d| d.id == c.id)).collect();
         scored += open.len() as u64;
@@ -102,10 +122,24 @@ pub fn select(h: &History, held: &[Def], candidates: &[Def], k: usize, threads: 
                 .collect();
             workers.into_iter().filter_map(|w| w.join().expect("scorer")).min_by_key(|x| (x.0, &x.1.id))
         });
-        let Some((s, d)) = step.filter(|x| x.0 < best) else { break };
-        best = s;
-        new.push(d.clone());
+        let Some((s, d)) = step else { break };
+        if s < best {
+            best = s;
+            new.push(d.clone());
+            kept = new.len();
+            limit = None;
+        } else if across {
+            if limit.is_none() {
+                // The first library of the next width, and the end of that width.
+                let next = library_of(held, &new, h).len() + 1;
+                limit = Some(next.next_power_of_two());
+            }
+            new.push(d.clone());
+        } else {
+            break;
+        }
     }
+    new.truncate(kept);
     Selected {
         library: library_of(held, &new, h),
         new,
