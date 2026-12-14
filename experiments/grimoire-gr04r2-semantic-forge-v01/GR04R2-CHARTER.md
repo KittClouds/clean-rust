@@ -150,3 +150,13 @@ Corrections made during development selection, before any evaluation was run:
   repay the step's fixed cost. Calls are now counted distinct, and time-aimed rules grow as if the step ran,
   keeping the empty library only if the grown one scores no better.
 - A run records the definitions each rule chose; evaluation loads them and never selects again.
+
+### Rung II exposure ledger (append only)
+
+| Set | Seeds | State |
+|---|---|---|
+| Scoring B and A | `7320001`-`7320006` | read by every selection; never evaluation tasks |
+| Development evaluation | `7310101`-`7310104` | read again |
+| Fresh B, composed B, familiar, compositions | `7320101`-`7320104` | exposed 2026-12-14 |
+
+Outcome: `GR04R2-SEARCH-ALIGNED-REPORT.md`. Rungs III to V are not started. Environment C is not built.
