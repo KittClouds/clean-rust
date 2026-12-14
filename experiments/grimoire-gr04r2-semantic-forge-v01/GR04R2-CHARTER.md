@@ -101,3 +101,13 @@ Semantic Interval never yields `identified`.
 | B histories | `7300001` (inherited), `7310001`, `7310002`, `7310003`, `7310004` |
 | Development (exposed as soon as used) | B `7310101`, composed B `7310102`, familiar `7310103`, compositions `7310104` |
 | Fresh, not generated until predictions are frozen | B `7310201`, composed B `7310202`, familiar `7310203`, compositions `7310204` |
+
+### Exposure ledger for this continuation (append only)
+
+| Date | Entry |
+|---|---|
+| 2026-12-13 | `ke-select-a001`: selection only, five B histories and A. |
+| 2026-12-13 | `ke-dev-b-a001`, `ke-dev-held-a001`, `ke-dev-composed-a001` on the development seeds, now exposed. |
+| 2026-12-14 | `PREDICTIONS-KE-1.md` frozen at commit `5cfeae25`; fresh seeds `7310201`-`7310204` generated after it. |
+| 2026-12-14 | `ke-b-a001`, `ke-held-a001`, `ke-composed-a001` scored once. Those populations are now exposed. |
+| 2026-12-14 | `ke-sweep-a001`: library-size sweep on exposed development tasks. |

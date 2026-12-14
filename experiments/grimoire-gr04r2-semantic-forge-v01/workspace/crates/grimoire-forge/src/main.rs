@@ -38,7 +38,7 @@ fn main() {
     if args[0] == "retention" {
         return retention(args[3].parse().expect("copies"));
     }
-    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post", "cross-repair", "knowledge"].contains(&args[0].as_str()) {
+    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post", "cross-repair", "knowledge", "sweep"].contains(&args[0].as_str()) {
         return transfer_command(&args, out);
     }
     let config = root.join("grimoire-gr04r-invocation-rescue-v01/config/exposed-populations.json");
@@ -109,6 +109,19 @@ fn transfer_command(args: &[String], out: &Path) {
     }
     if args[0] == "knowledge" {
         return knowledge_command(args, out, &sets, repeats);
+    }
+    // `forge sweep <experiments-dir> <out-dir> <set,...> <repeats> <history> <rule> <size,...>`
+    if args[0] == "sweep" {
+        let sizes: Vec<usize> = args[7].split(',').map(|s| s.parse().expect("size")).collect();
+        let libraries = knowledge::prefixes(&transfer::load_file(&args[5]), &args[6], &sizes);
+        let mut arms = vec!["N0".to_string(), "N0b".to_string()];
+        arms.extend(libraries.iter().map(|l| format!("{}*", l.name)));
+        for (name, tasks) in &sets {
+            let rows = transfer::run_exact(name, tasks, &libraries, &arms, repeats, true);
+            let mut f = fs::File::create(out.join(format!("{name}.jsonl"))).expect("create");
+            rows.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
+        }
+        return;
     }
     if ["cross", "curves", "cross-post", "cross-repair"].contains(&args[0].as_str()) {
         // Arguments five and six: the environment B history, then more of it for the larger points.

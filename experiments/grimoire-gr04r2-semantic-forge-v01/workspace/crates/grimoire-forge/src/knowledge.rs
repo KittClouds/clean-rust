@@ -86,6 +86,23 @@ pub fn libraries(b: &[Vec<Loaded>], rules: &[&str]) -> (Vec<Named>, Vec<Value>) 
     (out, notes)
 }
 
+/// The first `k` definitions of one selection, in the order they were taken, for each `k` in
+/// `sizes`; larger sizes than the selection has are the whole of it.
+pub fn prefixes(b: &[Loaded], rule: &str, sizes: &[usize]) -> Vec<Named> {
+    let programs: Vec<Node> = b.iter().map(|t| t.task.hidden.clone()).collect();
+    let history = history_from(&programs);
+    let corpus = Corpus::new(&history, &[]);
+    let (_, code, look) = RULES.into_iter().find(|r| r.0 == rule).expect("rule");
+    let got = acquire(&corpus, &[], code, look, THREADS);
+    let mut seen = std::collections::BTreeSet::new();
+    sizes
+        .iter()
+        .map(|&k| k.min(got.members.len()))
+        .filter(|&k| seen.insert(k))
+        .map(|k| Named { name: format!("k{k}"), library: corpus.library(&got.members[..k]) })
+        .collect()
+}
+
 fn clone(h: &History) -> History {
     History {
         programs: h.programs.clone(),
