@@ -7,7 +7,7 @@ use std::fs;
 use std::io::Write;
 use std::path::Path;
 
-use grimoire_forge::{arms, controls, forensics, living, territories, transfer};
+use grimoire_forge::{arms, controls, cross, discrepancy, forensics, living, study, territories, transfer};
 use grimoire_forge::populations::population;
 
 fn main() {
@@ -16,10 +16,29 @@ fn main() {
     let root = Path::new(&args[1]);
     let out = Path::new(&args[2]);
     fs::create_dir_all(out).expect("out dir");
+    if args[0] == "discrepancy" {
+        let tasks = match args[3].strip_prefix("familiar:") {
+            Some(seed) => transfer::familiar(seed.parse().expect("seed")),
+            None => transfer::load_file(&args[3]),
+        };
+        let (_, libraries, _) = controls::libraries();
+        let library = &libraries.iter().find(|l| l.name == "H109").expect("H109").library;
+        for (name, rows) in [
+            ("interval.jsonl", discrepancy::interval_against_reference(&tasks)),
+            ("wrong-selections.jsonl", discrepancy::wrong_selections(&tasks, library)),
+        ] {
+            let mut f = fs::File::create(out.join(name)).expect("create");
+            rows.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
+        }
+        return;
+    }
+    if args[0] == "cross-probe" {
+        return cross_probe(&args[3]);
+    }
     if args[0] == "retention" {
         return retention(args[3].parse().expect("copies"));
     }
-    if args[0] == "transfer" || args[0] == "check-tasks" || args[0] == "living-transfer" || args[0] == "confirm" {
+    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves"].contains(&args[0].as_str()) {
         return transfer_command(&args, out);
     }
     let config = root.join("grimoire-gr04r-invocation-rescue-v01/config/exposed-populations.json");
@@ -87,6 +106,28 @@ fn transfer_command(args: &[String], out: &Path) {
     if args[0] == "check-tasks" {
         return;
     }
+    if args[0] == "cross" || args[0] == "curves" {
+        // Arguments five and six: the environment B history, then more of it for the larger points.
+        let first = transfer::load_file(args.get(5).expect("history"));
+        let (libraries, notes) = if args[0] == "cross" {
+            study::libraries(&first)
+        } else {
+            let mut all = first;
+            all.extend(transfer::load_file(args.get(6).expect("more history")));
+            study::curve_libraries(&all)
+        };
+        let write = |file: &str, rows: &[serde_json::Value]| {
+            let mut f = fs::File::create(out.join(file)).expect("create");
+            rows.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
+        };
+        write("libraries.jsonl", &notes);
+        eprintln!("{} libraries", libraries.len());
+        for (name, tasks) in &sets {
+            let rows = transfer::run_arms(name, tasks, &libraries, &["S0", "N0"], repeats, true);
+            write(&format!("{name}.jsonl"), &rows);
+        }
+        return;
+    }
     if args[0] == "confirm" {
         for (name, tasks) in &sets {
             let rows: Vec<serde_json::Value> = tasks.iter().map(transfer::confirm_cost).collect();
@@ -147,4 +188,28 @@ fn retention(copies: usize) {
     let mut line = String::new();
     std::io::stdin().read_line(&mut line).expect("stdin");
     drop(held);
+}
+
+/// Development only: what each acquisition history yields.
+fn cross_probe(files: &str) {
+    let programs: Vec<_> =
+        files.split(',').flat_map(transfer::load_file).map(|l| l.task.hidden).collect();
+    let cheap: Vec<_> = programs.iter().filter(|p| p.cost() <= 4).cloned().collect();
+    for (name, set) in [("all", &programs), ("cost<=4", &cheap)] {
+        for n in [24, 48, 96, 192, 384] {
+            if n > set.len() && n / 2 >= set.len() {
+                continue;
+            }
+            let started = std::time::Instant::now();
+            let h = cross::history_from(&cross::spread(set, n));
+            let found = started.elapsed().as_secs_f64();
+            let mut params = [0; 9];
+            h.candidates.iter().for_each(|d| params[d.params.len()] += 1);
+            let mdl = cross::select(&h, &[], &h.candidates, usize::MAX, 14);
+            println!(
+                "{name} n={} candidates={} params={params:?} find_s={found:.2} kept={} bits {}->{} select_s={:.1}",
+                h.programs.len(), h.candidates.len(), mdl.new.len(), mdl.bits_before, mdl.bits_after, mdl.micros / 1e6
+            );
+        }
+    }
 }

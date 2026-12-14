@@ -44,3 +44,18 @@ A gain available without acquired definitions is never credited to them.
 | 2026-12-13 | `transfer-a001` stopped with the session at about 144 of 192 independent tasks; no result rows, nothing examined. |
 | 2026-12-13 | `transfer-a002` scored (binary `33e26f3e`). Those populations are now exposed. `transfer-a003`: timing replicate of the independent set. |
 | 2026-12-13 | After scoring: `transfer-living-a001`, `confirm-a001`, `correction-a001`, `retention-a001`. The correction did not change pruning on the four populations checked, contrary to the "pruned less" wording above. |
+
+## Continuation: cross-environment acquisition
+
+**Authority:** "Owner GO" with `OWNER_CONTINUATION__GRIMOIRE__GR04R2__CROSS_ENVIRONMENT_ACQUISITION`,
+pasted by the Owner on 2026-12-13. Same boundaries: no terminal qualification, frozen-kernel change,
+production promotion, push, merge or tag.
+
+Environment A is the original generator, environment B the separately written one.
+
+| Date | Entry |
+|---|---|
+| 2026-12-13 | `discrepancy-a001`, on already exposed tasks (seed `4821907`, familiar `5550123`). |
+| 2026-12-13 | B history generated: seeds `7300001`, `7300003`. Acquisition data, never evaluation data. |
+| 2026-12-13 | Development exposure: B seed `7300002` (and a compositions smoke run on it), familiar seed `7300201`; `cross-curves-a001`, `cross-build-a001`. |
+| 2026-12-13 | Declared unseen before predictions: B seed `7300117`, B compositions `7300118`, familiar `7300211`, compositions `7300212`. Predictions in `PREDICTIONS-CROSS-1.md`. |

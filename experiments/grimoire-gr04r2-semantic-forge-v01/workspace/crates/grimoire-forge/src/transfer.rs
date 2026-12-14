@@ -249,7 +249,19 @@ fn run(task: &Task, arm: &str, libraries: &[Named]) -> Found {
 
 /// One row per task and arm. Every survivor is confirmed by K0 and by the certified body.
 pub fn run_tasks(set: &str, tasks: &[Loaded], libraries: &[Named], repeats: usize, progress: bool) -> Vec<Value> {
-    let mut arms: Vec<String> = ["G0", "S0", "N0", "A"].iter().map(|s| s.to_string()).collect();
+    run_arms(set, tasks, libraries, &["G0", "S0", "N0", "A"], repeats, progress)
+}
+
+/// `run_tasks` with a chosen list of arms that need no library of their own name.
+pub fn run_arms(
+    set: &str,
+    tasks: &[Loaded],
+    libraries: &[Named],
+    base: &[&str],
+    repeats: usize,
+    progress: bool,
+) -> Vec<Value> {
+    let mut arms: Vec<String> = base.iter().map(|s| s.to_string()).collect();
     arms.extend(libraries.iter().map(|l| l.name.clone()));
     let mut rows = Vec::new();
     for (t, loaded) in tasks.iter().enumerate() {
@@ -308,7 +320,7 @@ pub fn run_tasks(set: &str, tasks: &[Loaded], libraries: &[Named], repeats: usiz
             rows.push(json!({
                 "set": set, "task": task.id, "stratum": loaded.stratum, "family": loaded.family, "arm": arm,
                 "atoms": pb.atoms.len(), "worlds": task.worlds.len(), "max_size": pb.universe.max_size,
-                "target_cost": task.hidden.cost(), "identified_by_interval": m.identified, "supports": m.supports,
+                "target_cost": task.hidden.cost(), "unique_over_minimal_supports": m.unique_over_minimal_supports, "supports": m.supports,
                 "interval_truncated": m.truncated, "reference": reference, "level": f.level, "survivors": f.survivors.len(), "classes": classes,
                 "holds_target": holds_target, "correct": correct, "incomplete": f.incomplete,
                 "constructed": f.constructed, "sig_ops": f.sig_ops, "calls": f.calls, "guided": f.guided,

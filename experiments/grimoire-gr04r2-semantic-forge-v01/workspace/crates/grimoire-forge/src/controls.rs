@@ -16,7 +16,7 @@ use serde_json::{Value, json};
 
 /// The acquisition history of the earlier forge run, unchanged.
 pub const HISTORY_SEED: u64 = 0x6704_8001;
-const PREDS: [(&str, usize); 3] = [("P@1", 1), ("Q@1", 2), ("R@1", 2)];
+const PREDS: [(&str, usize); 5] = [("P@1", 1), ("Q@1", 2), ("R@1", 2), ("U@1", 2), ("V@1", 1)];
 const ROLES: [&str; 2] = ["x", "y"];
 
 pub struct Named {
@@ -25,7 +25,7 @@ pub struct Named {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Redraw {
+pub(crate) enum Redraw {
     /// Same connective tree, negation places, parameter count and constants; atoms redrawn.
     Skeleton,
     /// Also every atom keeps its arguments, so parameter sharing is exact; only the predicate of the
@@ -33,17 +33,23 @@ enum Redraw {
     Sharing,
 }
 
-fn redraw(n: &Node, mode: Redraw, pool: &[T], rng: &mut Rng) -> Node {
+/// Predicates the history uses, in the pool's order.
+fn vocabulary(h: &History) -> Vec<(&'static str, usize)> {
+    let used: BTreeSet<String> = h.tables.preds.iter().map(|p| p.0.clone()).collect();
+    PREDS.iter().copied().filter(|p| used.contains(p.0)).collect()
+}
+
+fn redraw(n: &Node, mode: Redraw, pool: &[T], vocabulary: &[(&str, usize)], rng: &mut Rng) -> Node {
     match n {
         Node::Rel { args, .. } => {
             let arity = args.len();
-            let preds: Vec<&str> = PREDS
+            let preds: Vec<&str> = vocabulary
                 .iter()
                 .filter(|p| mode == Redraw::Skeleton || p.1 == arity)
                 .map(|p| p.0)
                 .collect();
             let pred_new = preds[rng.below(preds.len())];
-            let arity_new = PREDS.iter().find(|p| p.0 == pred_new).expect("pool").1;
+            let arity_new = vocabulary.iter().find(|p| p.0 == pred_new).expect("pool").1;
             let terms: Vec<T> = match mode {
                 Redraw::Skeleton => (0..arity_new).map(|_| pool[rng.below(pool.len())].clone()).collect(),
                 Redraw::Sharing => {
@@ -59,16 +65,17 @@ fn redraw(n: &Node, mode: Redraw, pool: &[T], rng: &mut Rng) -> Node {
                 args: ROLES.iter().take(arity_new).map(|r| r.to_string()).zip(terms).collect(),
             }
         }
-        Node::Not(q) => Node::Not(Box::new(redraw(q, mode, pool, rng))),
-        Node::And(o) => Node::And(o.iter().map(|c| redraw(c, mode, pool, rng)).collect()),
-        Node::Or(o) => Node::Or(o.iter().map(|c| redraw(c, mode, pool, rng)).collect()),
+        Node::Not(q) => Node::Not(Box::new(redraw(q, mode, pool, vocabulary, rng))),
+        Node::And(o) => Node::And(o.iter().map(|c| redraw(c, mode, pool, vocabulary, rng)).collect()),
+        Node::Or(o) => Node::Or(o.iter().map(|c| redraw(c, mode, pool, vocabulary, rng)).collect()),
         other => other.clone(),
     }
 }
 
 /// One random definition for each reference definition. Returns the library and how many reference
 /// definitions found no admissible partner.
-fn matched(reference: &[Def], h: &History, mode: Redraw, seed: u64) -> (Library, usize) {
+pub(crate) fn matched(reference: &[Def], h: &History, mode: Redraw, seed: u64) -> (Library, usize) {
+    let preds = vocabulary(h);
     let taken: BTreeSet<&str> = h.candidates.iter().map(|d| d.id.as_str()).collect();
     let mut rng = Rng(seed);
     let mut out = Library::default();
@@ -81,7 +88,7 @@ fn matched(reference: &[Def], h: &History, mode: Redraw, seed: u64) -> (Library,
             }
         });
         let found = (0..4000).find_map(|_| {
-            let n = Def::new(&redraw(&d.body, mode, &pool, &mut rng), &h.signatures).ok()?;
+            let n = Def::new(&redraw(&d.body, mode, &pool, &preds, &mut rng), &h.signatures).ok()?;
             (n.params.len() == d.params.len()
                 && n.body.cost() == d.body.cost()
                 && !taken.contains(n.id.as_str())

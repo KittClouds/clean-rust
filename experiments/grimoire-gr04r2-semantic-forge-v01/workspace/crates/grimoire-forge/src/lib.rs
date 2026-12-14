@@ -5,12 +5,15 @@
 pub mod arms;
 pub mod body;
 pub mod controls;
+pub mod cross;
+pub mod discrepancy;
 pub mod family;
 pub mod forensics;
 pub mod guided;
 pub mod interval;
 pub mod living;
 pub mod populations;
+pub mod study;
 pub mod support;
 pub mod territories;
 pub mod transfer;

@@ -120,8 +120,10 @@ pub struct Meaning {
     pub supports: usize,
     /// Supports whose interval is a single function.
     pub determined: usize,
-    /// Exactly one support and it is determined.
-    pub identified: bool,
+    /// Exactly one minimal support and its interval is one function. This is NOT identification: a
+    /// consistent program within the size bound may use literals beyond every minimal support and mean
+    /// something else (`receipts/discrepancy-a001`, task `w4-harmful-04`).
+    pub unique_over_minimal_supports: bool,
     pub truncated: bool,
 }
 
@@ -132,7 +134,7 @@ pub fn meaning(pb: &Problem, lits: &Literals, budget: usize, limit: u64) -> Mean
     Meaning {
         supports: c.minimal.len(),
         determined,
-        identified: c.minimal.len() == 1 && determined == 1,
+        unique_over_minimal_supports: c.minimal.len() == 1 && determined == 1,
         truncated: c.truncated,
     }
 }

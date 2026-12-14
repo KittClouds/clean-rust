@@ -216,7 +216,7 @@ pub fn semantic(p: &Population) -> Vec<Value> {
         let m = meaning(&pb, &lits, budget, 2_000_000);
         let meaning_us = started.elapsed().as_secs_f64() * 1e6;
         // When identified, does the cheapest program also agree on inputs never observed?
-        let agrees = m.identified.then(|| {
+        let agrees = m.unique_over_minimal_supports.then(|| {
             let c = covers(&pb, &lits, budget, 2_000_000);
             let i = interval(&pb, &lits, c.minimal[0]);
             let found = search(&pb, &Library::default(), Gate::All, Mode::Goal, p.cap);
@@ -248,7 +248,7 @@ pub fn semantic(p: &Population) -> Vec<Value> {
         rows.push(json!({
             "population": p.name, "task": task.id, "worlds": task.worlds.len(),
             "unrestricted_obstruction": obstruction(&pb, &lits).is_some(),
-            "supports": m.supports, "determined_supports": m.determined, "identified": m.identified,
+            "supports": m.supports, "determined_supports": m.determined, "identified": m.unique_over_minimal_supports,
             "cheapest_agrees_on_unobserved": agrees, "meaning_us": meaning_us,
             "perturbed_unrestricted_obstruction": obstruction(&bad, &lits).is_some(),
             "perturbed_level": plain.level, "perturbed_bounded_obstruction": core.is_some(),
