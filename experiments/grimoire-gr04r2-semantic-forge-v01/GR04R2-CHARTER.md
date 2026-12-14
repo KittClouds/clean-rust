@@ -59,3 +59,8 @@ Environment A is the original generator, environment B the separately written on
 | 2026-12-13 | B history generated: seeds `7300001`, `7300003`. Acquisition data, never evaluation data. |
 | 2026-12-13 | Development exposure: B seed `7300002` (and a compositions smoke run on it), familiar seed `7300201`; `cross-curves-a001`, `cross-build-a001`. |
 | 2026-12-13 | Declared unseen before predictions: B seed `7300117`, B compositions `7300118`, familiar `7300211`, compositions `7300212`. Predictions in `PREDICTIONS-CROSS-1.md`. |
+| 2026-12-13 | `cross-a001` scored (commit `bbbe0905`). Those four populations are now exposed. |
+| 2026-12-13 | `cross-a002`: post-hoc re-run of the same four populations with guide-matched arms and more controls. |
+| 2026-12-13 | `cross-repair-dev`: repaired selection checked on exposed familiar seed `7300201`; acquisition counts of the repaired libraries seen. |
+| 2026-12-13 | Declared unseen before predictions: B seed `7300121`, B compositions `7300122`, familiar `7300231`, compositions `7300241`. Predictions in `PREDICTIONS-CROSS-2.md`, frozen at commit `f14c0194`. |
+| 2026-12-13 | `cross-a003` scored once (binary `84bf9bcd`). Those populations are now exposed. |
