@@ -44,6 +44,13 @@ fn scoring_tasks_are_not_evaluation_tasks() {
     evaluated.push(("rung IV b-composed", &scored_b, file("eval-b-composed-7340102.jsonl")));
     evaluated.push(("rung IV familiar", &scored_familiar, familiar(7340103)));
     evaluated.push(("rung IV compositions", &scored_compositions, compositions(7340104, 16)));
+    evaluated.push(("rung V b", &scored_b, file("eval-b-7350101.jsonl")));
+    evaluated.push(("rung V b-composed", &scored_b, file("eval-b-composed-7350102.jsonl")));
+    evaluated.push(("rung V b-composed 2", &scored_b, file("eval-b-composed-7350105.jsonl")));
+    evaluated.push(("rung V b-composed 3", &scored_b, file("eval-b-composed-7350106.jsonl")));
+    evaluated.push(("rung V b-composed 4", &scored_b, file("eval-b-composed-7350107.jsonl")));
+    evaluated.push(("rung V familiar", &scored_familiar, familiar(7350103)));
+    evaluated.push(("rung V compositions", &scored_compositions, compositions(7350104, 16)));
     for (name, scored, tasks) in &evaluated {
         for (what, seen) in [("scoring", *scored), ("B history", &history_b)] {
             let wholes: BTreeSet<String> = seen.iter().map(whole).collect();
