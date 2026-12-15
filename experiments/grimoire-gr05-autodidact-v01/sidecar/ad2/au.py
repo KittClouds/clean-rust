@@ -89,7 +89,7 @@ def generalizations(l, r, mode, cost):
                 counter[kind] = n + 1
                 mapping[v] = atom(100 * (kind + 1) + n)
             else:
-                mapping[v] = atom(10 + len(mapping))
+                mapping[v] = atom(50 + len(mapping))  # clear of ambient atom names (< 50) and of typed codes (>= 100)
         L, R = abstract(l, mapping), abstract(r, mapping)
         cost.candidates += 1
         if not shrinking(L, R):

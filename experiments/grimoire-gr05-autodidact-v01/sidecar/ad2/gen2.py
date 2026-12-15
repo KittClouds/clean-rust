@@ -17,6 +17,7 @@ from terms import AND, OR, atom, binop, neg, size
 from packed import Packed
 
 FAMILIES = ("abs", "dist", "dem", "idem", "comp", "mislead", "neutral", "repeat")
+FAMILIES3 = FAMILIES + ("rand4",)  # AD-DF-03: adds the natural unplanted family; FAMILIES itself is unchanged
 ATOMS = [0, 1, 2, 3]
 _PK = Packed(4)
 
@@ -94,6 +95,8 @@ def make_task(rng, family, lo, hi):
         total = rng.randint(lo, hi)
         if family == "neutral":
             return random_term(rng, ATOMS, total)
+        if family == "rand4":
+            return random_term(rng, rng.sample(ATOMS, min(4, len(ATOMS))), total)
         if family == "repeat":
             return random_term(rng, [0, 1, 0, 1, 0, 2], total)
         t = embed(rng, gadget(rng, family), total)
