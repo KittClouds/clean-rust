@@ -244,3 +244,36 @@ independent cohort; no native GR04R2 comparator; Environment C not accessed; G3 
 - `learner.py` gained an `improver_depth` parameter and `gen2.py` an `ATOMS`/`configure` hook after the freeze (defaults
   preserve frozen behaviour; the frozen-stage populations are unchanged).
 - Peak memory is `tracemalloc` for table builds only; times are `perf_counter`.
+
+## 11. Registration (Workbench R02 route, agent identity, metadata only)
+
+Eleven attempts, source commit `569503434c92c311a8974faed16579d916b69894`, all `verified: true` and `records_checked: true`
+(`manifests/library/REGISTRATIONS.json`; run keys `research:run:grimoire-gr05-autodidact-v01:<attempt>:…`). Status is proposed
+evidence; registration does not verify, promote or authorise anything.
+
+| attempt | status |
+|---|---|
+| ad2-boundary-audit-a001 | completed |
+| ad2-au-census-exposed-a001 | completed |
+| ad2-cond-screen-exposed-a001 | completed |
+| ad2-dev-screen-exposed-a001 | completed |
+| ad2-predictions-freeze-a001 | completed |
+| ad2-dev-screen-fresh-a001 | completed |
+| ad2-bootstrap-fresh-a001 | completed |
+| ad2-scale-screen-exposed-a001 | superseded |
+| ad2-scale-screen-exposed-a002 | completed |
+| ad2-beyond-census-a001 | completed |
+| ad2-beyond-census-h480-a001 | aborted (no receipt; stopped without output) |
+
+Nothing pushed, merged or tagged. Local commits `91b75527` (freeze), `56950343` (results) and the registration commit after it.
+
+## 12. Recommendation (not authorised)
+
+1. The developmental hypothesis is now supported in the narrow sense that experience-derived generalised laws are real,
+   verified, history-sensitive, enable second-generation laws and in one exploratory arm exceed a census of the same depth.
+2. It is not yet supported as an advantage over a strong exact comparator at four atoms. The informative regime is a larger
+   atom count where the census is not saturated and the exact table is memory-bound; the scale screen shows that regime starts at
+   V = 10. A frozen fresh test there needs an oracle-free scoring plan (packed equivalence plus reduction against a stated
+   comparator) and an acquisition horizon longer than 120 tasks; the 480-task attempt here did not finish.
+3. ANAMNESIS: the precondition (generalising experience) is met in this sidecar; whether delayed recognition adds anything is
+   still untested and is the owner's choice.
