@@ -39,3 +39,12 @@ M/F 0.89; b H/F 1.03; familiar and compositions H/F 1.01.
 No claim about environment C, about larger universes, about identification from preference, or that
 composed-task gains come from reuse of earlier knowledge: rewriting adds no new candidate (charter,
 containment), so any gain is a gain in which definitions are retained.
+
+## Amendment 1 (written after `dv-fresh-a001` was read, before the seeds below existed)
+
+`dv-fresh-a001` did not follow this file: `receipts/dv-fresh.sh` omitted `--per-source 96`, so composed
+`7350102` and `7350105` have 64 tasks each (128 pooled), not 192 each. That run is kept and reported.
+A second composed-only run at the declared size uses new seeds `7350106` and `7350107` (192 each, 384
+pooled), with the same binary, arms, libraries and thresholds. Claims 1 to 4, 6 and 7 are read on both.
+A composed claim is counted as met only if both runs meet it. The b, familiar and compositions results
+are unaffected.
