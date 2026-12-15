@@ -20,7 +20,21 @@
 +
 --- a/crates/foundry-authority-v11/src/runtime.rs
 +++ b/crates/foundry-authority-v11/src/runtime.rs
-@@ -1576,7 +1576,7 @@
+@@ -1553,7 +1553,12 @@
+             }
+ 
+             let mut last_poll = Instant::now();
+-            let poll_interval = Duration::from_millis(poll_ms.clamp(50, 500));
++            // Native notifications remain immediate. Bound fallback scans on the large lab checkout.
++            let poll_interval = if roots.iter().any(|(_, root)| is_lab_root(root)) {
++                Duration::from_secs(60)
++            } else {
++                Duration::from_millis(poll_ms.clamp(50, 500))
++            };
+             while running.load(Ordering::SeqCst) {
+                 match rx.recv_timeout(Duration::from_millis(120)) {
+                     Ok(Ok(ev)) => {
+@@ -1576,7 +1581,7 @@
                                          None
                                      };
                                      if let Some(rel_s) = rel_opt {
@@ -29,7 +43,7 @@
                                              && !GovernancePolicy::is_protected_path(&rel_s)
                                          {
                                              touched.push((repo.clone(), rel_s));
-@@ -3258,6 +3258,7 @@
+@@ -3258,6 +3263,7 @@
      }
  }
  
@@ -37,37 +51,62 @@
  fn walk_source_files_safe(
      root: &Path,
      dir: &Path,
-@@ -3305,7 +3306,7 @@
+@@ -3302,9 +3308,13 @@
+         }
+ 
+         if meta.is_dir() {
++            if is_lab_root(root) && !matches!(rel.as_str(), "experiments" | "program-infrastructure" | "systems") && !shared_source(&rel) {
++                continue;
++            }
              walk_source_files_safe(root, &path, out, cov, max_files);
          } else if meta.is_file() {
              cov.files_scanned += 1;
--            if let Some(lang) = language_for_path(&rel) {
-+            if !admitted_source(root, &rel) { continue; } if let Some(lang) = language_for_path(&rel) {
++            if !admitted_source(root, &rel) { continue; }
+             if let Some(lang) = language_for_path(&rel) {
                  cov.files_admitted += 1;
                  out.push((rel, path, lang));
-             } else {
-@@ -3719,3 +3720,4 @@
+@@ -3719,3 +3729,4 @@
      }
      Ok(())
  }
 +
 --- /dev/null
 +++ b/crates/foundry-authority-v11/src/shared.rs
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,42 @@
 +fn shared_source(path: &str) -> bool {
 +    let mut parts = path.split('/');
 +    let top = parts.next().unwrap_or("");
 +    let name = parts.next().unwrap_or("");
 +    match top {
 +        "rust" => true,
-+        "systems" => matches!(name,"orraenix-loom-v01" | "orraenix-r11-fdr11-v02-rc" | "orraea-grand-foundation-v01") && !path.contains("/vendor/"),
-+        "experiments" => ["genesis-", "abyss-chiasma-", "hail-mary-", "grimoire-", "orraenix-", "orraea-"].iter().any(|x|name.starts_with(x)),
++        "systems" => {
++            matches!(
++                name,
++                "orraenix-loom-v01" | "orraenix-r11-fdr11-v02-rc" | "orraea-grand-foundation-v01"
++            ) && !path.contains("/vendor/")
++        }
++        "experiments" => [
++            "genesis-",
++            "abyss-chiasma-",
++            "hail-mary-",
++            "grimoire-",
++            "orraenix-",
++            "orraea-",
++        ]
++        .iter()
++        .any(|x| name.starts_with(x)),
 +        "program-infrastructure" => name.starts_with("orraenix-"),
 +        _ => false,
 +    }
 +}
++fn is_lab_root(root: &Path) -> bool {
++    static LAB: std::sync::OnceLock<Option<PathBuf>> = std::sync::OnceLock::new();
++    LAB.get_or_init(|| std::env::var_os("FOUNDRY_SHARED_CLEAN_RUST").map(PathBuf::from))
++        .as_deref()
++        == Some(root)
++}
 +fn admitted_source(root: &Path, path: &str) -> bool {
-+    root.file_name().is_none_or(|s|s!="clean-rust") || shared_source(path)
++    !is_lab_root(root) || shared_source(path)
 +}
 +#[test]
 +fn scope_test() {
