@@ -1,0 +1,30 @@
+[package]
+name = "orraea-crystallis-cli"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Integration qualification harness & telemetry runner for ORRAEA x CRYSTALLIS (Phases A-F)"
+
+[dependencies]
+blake3 = "=1.8.2"
+half = "2.7"
+hashbrown = "=0.17.2"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+sha2 = "=0.10.9"
+tempfile = "=3.24.0"
+windows-sys = { version = "=0.59.0", features = [
+    "Win32_Foundation",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
+
+orraea-crystallis = { path = "../orraea-crystallis" }
+orraea-foundation = { path = "../../../orraea-grand-foundation-v01/crates/orraea-foundation" }
+orraea-recall = { path = "../../../orraea-grand-foundation-v01/crates/orraea-recall" }
+crystallis-core = { path = "../../../../../clean-rust/experiments/crystallis-c01/crates/crystallis-core" }
+crystallis-engine = { path = "../../../../../clean-rust/experiments/crystallis-c01/crates/crystallis-engine" }
+phoenix-embed = { path = "../../../../../clean-rust/rust-native/phoenix/crates/phoenix-embed" }
+phoenix-embed-wire = { path = "../../../memory-ascent-ii-07-the-plug-v01/workspace/crates/phoenix-embed-wire" }
+phoenix-memory-embeddings = { path = "../../../../../clean-rust/phoenix-native/crates/phoenix-memory-embeddings" }
+phoenix-turboquant-owned = { path = "../../../../../clean-rust/experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/phoenix-turboquant-owned" }

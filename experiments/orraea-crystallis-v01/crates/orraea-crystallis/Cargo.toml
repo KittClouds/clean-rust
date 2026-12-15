@@ -1,0 +1,21 @@
+[package]
+name = "orraea-crystallis"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Versioned operational CRYSTALLIS wrapper & C6B custody loader for ORRAEA"
+
+[dependencies]
+blake3 = "=1.8.2"
+bytemuck = "1.23"
+half = "2.7"
+rayon = "1.11"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+sha2 = "=0.10.9"
+thiserror = "=2.0.21"
+tokenizers = { version = "0.22.2", default-features = false, features = ["onig"] }
+crystallis-core = { path = "../../../../../clean-rust/experiments/crystallis-c01/crates/crystallis-core" }
+crystallis-quant = { path = "../../../../../clean-rust/experiments/crystallis-c01/crates/crystallis-quant" }
+crystallis-cpu = { path = "../../../../../clean-rust/experiments/crystallis-c01/crates/crystallis-cpu" }
+crystallis-cuda = { path = "../../../../../clean-rust/experiments/crystallis-c01/crates/crystallis-cuda" }

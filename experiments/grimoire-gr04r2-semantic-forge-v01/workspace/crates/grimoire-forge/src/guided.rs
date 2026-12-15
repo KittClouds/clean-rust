@@ -103,6 +103,7 @@ struct Engine<'a> {
     guide: Option<Covers>,
     /// Largest program still wanted: the universe's bound, or less once an answer of that size is held.
     max: usize,
+    invocation: Invocation,
 }
 
 impl<'a> Engine<'a> {
@@ -122,6 +123,7 @@ impl<'a> Engine<'a> {
             deferred: Vec::new(),
             guide: None,
             max: pb.universe.max_size,
+            invocation: Invocation::Full,
         }
     }
 
@@ -254,29 +256,63 @@ impl<'a> Engine<'a> {
         let table = AtomTable::new(self.pb, &self.atom_at);
         let t = self.pb.target;
         let n_terms = self.pb.universe.terms.len();
+        let demanded = match self.invocation {
+            Invocation::Demand => Some(self.demanded_terms()),
+            _ => None,
+        };
         let mut bound = Vec::new();
         for def in library.defs() {
             let Some(code) = table.compile(&def.body) else { continue };
-            let total = n_terms.pow(def.params.len() as u32);
+            let arity = def.params.len();
+            let total = n_terms.pow(arity as u32);
+            let budget = self.invocation.budget(arity);
+            let mut admitted = 0u64;
             for k in 0..total {
                 bound.clear();
-                bound.resize(def.params.len(), 0);
+                bound.resize(arity, 0);
                 let mut rest = k;
                 for slot in bound.iter_mut().rev() {
                     *slot = rest % n_terms;
                     rest /= n_terms;
+                }
+                if let Some(d) = &demanded {
+                    if bound.iter().any(|&i| !d[i]) {
+                        continue;
+                    }
                 }
                 let Some(sig) = table.eval(&code, &bound, self.pb.mask, &mut self.work.sig_ops) else { continue };
                 if !passes(gate, sig, t) {
                     continue;
                 }
                 if sig.covers(t) || t.covers(sig) {
+                    if admitted == budget {
+                        break;
+                    }
+                    admitted += 1;
                     self.invoke(library, &def.id, &bound);
                 } else {
                     self.deferred.push((def.id.clone(), bound.clone()));
                 }
             }
         }
+    }
+
+    /// Terms that occur in some atom with evidence on this task: the entities a demanded binding may use.
+    fn demanded_terms(&self) -> Vec<bool> {
+        let mut d = vec![false; self.pb.universe.terms.len()];
+        for atom in self.pb.universe.atoms(0) {
+            if let Node::Rel { args, .. } = &atom {
+                let s = self.pb.atoms[&atom.encode()];
+                if s.p != 0 || s.q != 0 {
+                    for (_, t) in args {
+                        if let Some(i) = self.pb.universe.terms.iter().position(|x| x == t) {
+                            d[i] = true;
+                        }
+                    }
+                }
+            }
+        }
+        d
     }
 
     fn invoke(&mut self, library: &Library, def: &str, bound: &[usize]) {
@@ -597,6 +633,31 @@ fn node_lits(n: &Node, negated: bool, atom_at: &HashMap<String, usize>, out: &mu
     }
 }
 
+/// How the lazy cost-one step admits the calls of a definition. `Full` is the rule of record; the others
+/// are the invocation strategies compared in the rung V closeout.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Invocation {
+    /// Every binding whose signature passes the gate is admitted.
+    Full,
+    /// At most `per_def` admitted bindings of each definition; the rest are not invoked.
+    Cap { per_def: u64 },
+    /// As `Cap`, with the budget divided by arity above three: `per_def / (arity - 2)`.
+    ArityCap { per_def: u64 },
+    /// Only bindings whose entities occur in an atom with evidence on this task.
+    Demand,
+}
+
+impl Invocation {
+    fn budget(self, arity: usize) -> u64 {
+        match self {
+            Invocation::Full | Invocation::Demand => u64::MAX,
+            Invocation::Cap { per_def } => per_def,
+            Invocation::ArityCap { per_def } if arity <= 3 => per_def,
+            Invocation::ArityCap { per_def } => per_def / (arity as u64 - 2),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Options {
     pub lazy: bool,
@@ -720,6 +781,32 @@ pub fn search_to(pb: &Problem, library: &Library, o: Options, limit: usize) -> O
     s.outcome()
 }
 
+/// As `search_to`, with the lazy cost-one step's invocation rule given.
+pub fn search_to_with(pb: &Problem, library: &Library, o: Options, limit: usize, inv: Invocation) -> Outcome {
+    let mut s = Staged::new(pb, library, o);
+    s.e.invocation = inv;
+    s.advance(limit);
+    s.outcome()
+}
+
+/// As `probe`, with the invocation rule given; the primitive fallback is unchanged.
+pub fn probe_with(pb: &Problem, library: &Library, o: Options, inv: Invocation) -> Outcome {
+    let none = Library::default();
+    let primitive = Options { lazy: false, gate: Gate::All, ..o };
+    let first = search_to(pb, &none, primitive, PRIMITIVE_FIRST);
+    if first.level.is_some() || first.incomplete || pb.universe.max_size <= PRIMITIVE_FIRST {
+        return first;
+    }
+    let mut tried = search_to_with(pb, library, Options { lazy: true, ..o }, PROBE, inv);
+    tried.work.add(&first.work);
+    if tried.level.is_some() {
+        return tried;
+    }
+    let mut out = search(pb, &none, primitive);
+    out.work.add(&tried.work);
+    out
+}
+
 pub fn search(pb: &Problem, library: &Library, o: Options) -> Outcome {
     search_to(pb, library, o, pb.universe.max_size)
 }
@@ -834,4 +921,76 @@ impl<'a> AtomTable<'a> {
             }
         }
     }
+}
+
+/// Diagnostic of the lazy cost-one step, one definition at a time: bindings enumerated, bindings whose
+/// signature passes the gate, those that invoke or defer, the distinct expansions they build, and the
+/// time spent evaluating signatures apart from the time spent invoking. Changes no search.
+#[derive(Debug, Clone, Default)]
+pub struct DefProfile {
+    pub id: String,
+    pub params: usize,
+    pub bindings: u64,
+    pub sig_ops: u64,
+    pub passes: u64,
+    pub invoked: u64,
+    pub deferred: u64,
+    pub built: u64,
+    pub distinct: u64,
+    pub eval_us: u128,
+    pub invoke_us: u128,
+}
+
+pub fn profile_lazy<'a>(pb: &'a Problem<'a>, library: &Library, gate: Gate) -> Vec<DefProfile> {
+    let mut e = Engine::new(pb, u64::MAX);
+    e.atoms();
+    let table = AtomTable::new(pb, &e.atom_at);
+    let t = pb.target;
+    let n_terms = pb.universe.terms.len();
+    let mut out = Vec::new();
+    for def in library.defs() {
+        let Some(code) = table.compile(&def.body) else { continue };
+        let k = def.params.len();
+        let total = n_terms.pow(k as u32);
+        let mut p = DefProfile { id: def.id.clone(), params: k, bindings: total as u64, ..Default::default() };
+        let mut bound = vec![0usize; k];
+        let mut chosen: Vec<Vec<usize>> = Vec::new();
+        let started = Instant::now();
+        for idx in 0..total {
+            let mut rest = idx;
+            for slot in bound.iter_mut().rev() {
+                *slot = rest % n_terms;
+                rest /= n_terms;
+            }
+            let Some(sig) = table.eval(&code, &bound, pb.mask, &mut p.sig_ops) else { continue };
+            if !passes(gate, sig, t) {
+                continue;
+            }
+            p.passes += 1;
+            if sig.covers(t) || t.covers(sig) {
+                p.invoked += 1;
+                chosen.push(bound.clone());
+            } else {
+                p.deferred += 1;
+            }
+        }
+        p.eval_us = started.elapsed().as_micros();
+        let started = Instant::now();
+        let mut texts: HashSet<String> = HashSet::new();
+        for b in &chosen {
+            let args: Vec<T> = b.iter().map(|&i| pb.universe.terms[i].clone()).collect();
+            let Ok(n) = library.instantiate(&def.id, &args) else { continue };
+            if n.cost() > pb.universe.max_size {
+                continue;
+            }
+            if e.build(&n).is_some() {
+                p.built += 1;
+                texts.insert(n.encode());
+            }
+        }
+        p.invoke_us = started.elapsed().as_micros();
+        p.distinct = texts.len() as u64;
+        out.push(p);
+    }
+    out
 }

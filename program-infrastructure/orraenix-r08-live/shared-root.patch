@@ -1,0 +1,78 @@
+--- a/crates/foundry-authority-v11/src/main.rs
++++ b/crates/foundry-authority-v11/src/main.rs
+@@ -292,6 +292,12 @@
+ 
+     if roots.is_empty() {
+         roots = default_real_roots();
++        if let Some(p) = std::env::var_os("FOUNDRY_SHARED_CLEAN_RUST") {
++            let path = PathBuf::from(p);
++            assert!(path.ends_with("clean-rust") && path.join(".git").exists() && path.join("systems/orraenix-loom-v01").is_dir());
++            roots[0].root_path = path;
++            roots[0].max_files = None;
++        }
+     }
+ 
+     let cfg = RuntimeConfigV11 {
+@@ -395,3 +401,4 @@
+         println!("{}", serde_json::to_string_pretty(&status).unwrap());
+     }
+ }
++
+--- a/crates/foundry-authority-v11/src/runtime.rs
++++ b/crates/foundry-authority-v11/src/runtime.rs
+@@ -1576,7 +1576,7 @@
+                                         None
+                                     };
+                                     if let Some(rel_s) = rel_opt {
+-                                        if language_for_path(&rel_s).is_some()
++                                        if admitted_source(root, &rel_s) && language_for_path(&rel_s).is_some()
+                                             && !GovernancePolicy::is_protected_path(&rel_s)
+                                         {
+                                             touched.push((repo.clone(), rel_s));
+@@ -3258,6 +3258,7 @@
+     }
+ }
+ 
++include!("shared.rs");
+ fn walk_source_files_safe(
+     root: &Path,
+     dir: &Path,
+@@ -3305,7 +3306,7 @@
+             walk_source_files_safe(root, &path, out, cov, max_files);
+         } else if meta.is_file() {
+             cov.files_scanned += 1;
+-            if let Some(lang) = language_for_path(&rel) {
++            if !admitted_source(root, &rel) { continue; } if let Some(lang) = language_for_path(&rel) {
+                 cov.files_admitted += 1;
+                 out.push((rel, path, lang));
+             } else {
+@@ -3719,3 +3720,4 @@
+     }
+     Ok(())
+ }
++
+--- /dev/null
++++ b/crates/foundry-authority-v11/src/shared.rs
+@@ -0,0 +1,22 @@
++fn shared_source(path: &str) -> bool {
++    let mut parts = path.split('/');
++    let top = parts.next().unwrap_or("");
++    let name = parts.next().unwrap_or("");
++    match top {
++        "rust" => true,
++        "systems" => matches!(name,"orraenix-loom-v01" | "orraenix-r11-fdr11-v02-rc" | "orraea-grand-foundation-v01") && !path.contains("/vendor/"),
++        "experiments" => ["genesis-", "abyss-chiasma-", "hail-mary-", "grimoire-", "orraenix-", "orraea-"].iter().any(|x|name.starts_with(x)),
++        "program-infrastructure" => name.starts_with("orraenix-"),
++        _ => false,
++    }
++}
++fn admitted_source(root: &Path, path: &str) -> bool {
++    root.file_name().is_none_or(|s|s!="clean-rust") || shared_source(path)
++}
++#[test]
++fn scope_test() {
++    assert!(shared_source("experiments/abyss-chiasma-bci-02/src/lib.rs"));
++    assert!(shared_source("systems/orraenix-loom-v01/src/lib.rs"));
++    assert!(!shared_source("experiments/other/src/lib.rs"));
++    assert!(!shared_source("systems/orraenix-loom-v01/vendor/abc.rs"));
++}

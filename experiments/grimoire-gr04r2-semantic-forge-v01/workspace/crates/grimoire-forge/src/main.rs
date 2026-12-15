@@ -40,6 +40,20 @@ fn main() {
         notes.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
         return;
     }
+    // `forge invocation <root> <out>`: per-definition cost of the lazy cost-one step on the recorded library.
+    if args[0] == "invocation-variants" {
+        grimoire_forge::invocation::variants(&args[1], &args[2]);
+        return;
+    }
+    // `forge invocation-fresh <root> <out> <name=path|compositions=seed|familiar=seed,...>`
+    if args[0] == "invocation-fresh" {
+        grimoire_forge::invocation::variants_on(&args[1], &args[2], &args[3]);
+        return;
+    }
+    if args[0] == "invocation" {
+        grimoire_forge::invocation::run(&args[1], &args[2]);
+        return;
+    }
     // `forge grow <root> <out> <history,...> <name=tasks|compositions=seed,...> <curves|episodes|taught,...>`
     if args[0] == "grow" {
         let histories: Vec<_> = args[3].split(',').map(transfer::load_file).collect();

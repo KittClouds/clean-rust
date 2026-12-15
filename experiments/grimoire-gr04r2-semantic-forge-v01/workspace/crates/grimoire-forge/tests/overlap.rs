@@ -47,6 +47,8 @@ fn scoring_tasks_are_not_evaluation_tasks() {
     evaluated.push(("rung V b", &scored_b, file("eval-b-7350101.jsonl")));
     evaluated.push(("rung V b-composed", &scored_b, file("eval-b-composed-7350102.jsonl")));
     evaluated.push(("rung V b-composed 2", &scored_b, file("eval-b-composed-7350105.jsonl")));
+    evaluated.push(("rung V b-composed 3", &scored_b, file("eval-b-composed-7350106.jsonl")));
+    evaluated.push(("rung V b-composed 4", &scored_b, file("eval-b-composed-7350107.jsonl")));
     evaluated.push(("rung V familiar", &scored_familiar, familiar(7350103)));
     evaluated.push(("rung V compositions", &scored_compositions, compositions(7350104, 16)));
     for (name, scored, tasks) in &evaluated {
