@@ -13,14 +13,27 @@ Populations are seeded and class-unique (four-valued signature) inside one popul
 import random
 
 from gen import random_term
-from terms import AND, OR, atom, binop, neg, signature_maker, size
+from terms import AND, OR, atom, binop, neg, size
+from packed import Packed
 
 FAMILIES = ("abs", "dist", "dem", "idem", "comp", "mislead", "neutral", "repeat")
-_SIG = signature_maker(4)[1]
+ATOMS = [0, 1, 2, 3]
+_PK = Packed(4)
 
 
-def small(rng, lo=1, hi=3, atoms=(0, 1, 2, 3)):
-    return random_term(rng, list(atoms), rng.randint(lo, hi))
+def _SIG(t):
+    return _PK.sig(t)
+
+
+def configure(V):
+    """Atoms and class-uniqueness signatures for V atoms."""
+    global ATOMS, _PK
+    ATOMS = list(range(V))
+    _PK = Packed(V)
+
+
+def small(rng, lo=1, hi=3):
+    return random_term(rng, ATOMS, rng.randint(lo, hi))
 
 
 def gadget(rng, kind):
@@ -69,7 +82,7 @@ def embed(rng, g, total):
             t = neg(t)
         else:
             s = rng.randint(1, min(remaining - 1, 4))
-            other = random_term(rng, [0, 1, 2, 3], s)
+            other = random_term(rng, ATOMS, s)
             t = binop(AND if rng.random() < 0.5 else OR, t, other)
             if rng.random() < 0.15 and size(t) < total:
                 t = neg(t)
@@ -80,7 +93,7 @@ def make_task(rng, family, lo, hi):
     for _ in range(200):
         total = rng.randint(lo, hi)
         if family == "neutral":
-            return random_term(rng, [0, 1, 2, 3], total)
+            return random_term(rng, ATOMS, total)
         if family == "repeat":
             return random_term(rng, [0, 1, 0, 1, 0, 2], total)
         t = embed(rng, gadget(rng, family), total)

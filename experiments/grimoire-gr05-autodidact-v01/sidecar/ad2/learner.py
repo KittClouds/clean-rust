@@ -99,7 +99,7 @@ def text(t):
 
 
 class Learner:
-    def __init__(self, mode, seed=0, matched_depth=None):
+    def __init__(self, mode, seed=0, matched_depth=None, improver_depth=IMPROVER_DEPTH):
         self.mode = mode
         self.laws = []          # dicts: l, r, family, lineage
         self.glaws = []         # guarded laws (no universal authority)
@@ -107,7 +107,7 @@ class Learner:
         self.gaps = []          # immutable gap records
         self.pool = {}          # canonical key -> candidate record
         self.rejected = {}      # canonical key -> counterexamples / condition outcome
-        self.improver = Improver()
+        self.improver = Improver(improver_depth)
         self.acq, self.run = Cost(), Cost()
         self.t_acq = self.t_run = 0.0
         self.rng = random.Random(seed)
