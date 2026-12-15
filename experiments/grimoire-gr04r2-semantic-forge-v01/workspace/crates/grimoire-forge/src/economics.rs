@@ -66,6 +66,9 @@ struct Tree {
 struct Program {
     /// Children come before their parents; the last node is the root.
     nodes: Vec<Tree>,
+    /// Covers must partition the operands. True for definition bodies: the kernel contract refuses
+    /// an instance in which two calls of one definition share an operand.
+    disjoint: bool,
 }
 
 /// A history, its candidates and every place each candidate applies.
@@ -77,6 +80,14 @@ pub struct Corpus {
     /// Programs in which each candidate applies somewhere.
     touched: Vec<Vec<usize>>,
     signatures: std::collections::BTreeMap<String, String>,
+    /// Present when definition bodies are written with calls to smaller definitions.
+    nested: Option<Vec<Body>>,
+}
+
+/// A candidate's own body, priced as data: the calls smaller definitions could make in it.
+struct Body {
+    size: usize,
+    program: Program,
 }
 
 struct Matcher<'a> {
@@ -86,6 +97,10 @@ struct Matcher<'a> {
     preds: u64,
     concepts: u64,
     domains: u64,
+    /// Width of a parameter word; programs have none.
+    params: u64,
+    /// Only definitions with fewer atoms than this may be called.
+    below: usize,
 }
 
 impl Matcher<'_> {
@@ -94,7 +109,7 @@ impl Matcher<'_> {
             T::Ref(_) => self.entities,
             T::Lit(_) => self.literals,
             T::Var(..) => width(depth),
-            T::Param(..) => 0,
+            T::Param(..) => self.params,
         }
     }
 
@@ -113,6 +128,9 @@ impl Matcher<'_> {
     fn calls(&self, node: &Node, depth: usize) -> Vec<Call> {
         let mut out = Vec::new();
         for (i, d) in self.pool.iter().enumerate() {
+            if self.below != usize::MAX && d.body.cost() >= self.below {
+                continue;
+            }
             let Some(args) = matches(&d.body, d.params.len(), node) else { continue };
             let args = args.iter().map(|t| self.term(t, depth)).sum();
             out.push(Call { cand: i as u32, args });
@@ -194,7 +212,7 @@ impl Program {
                 choice = Choice::Call(cand);
             }
             if !t.subsets.is_empty()
-                && let Some((c, parts)) = cover(t, price, &s.cost)
+                && let Some((c, parts)) = cover(t, price, &s.cost, self.disjoint)
                 && c < cost
             {
                 cost = c;
@@ -223,7 +241,7 @@ impl Program {
 
 /// Minimum cover of a connective's operands by single operands and applications to operand
 /// subsets, as in GR-04's rewriter. Returns the cost, the operands kept and the calls used.
-fn cover(t: &Tree, price: &[u64], cost: &[u64]) -> Option<(u64, (Vec<usize>, Vec<u32>))> {
+fn cover(t: &Tree, price: &[u64], cost: &[u64], disjoint: bool) -> Option<(u64, (Vec<usize>, Vec<u32>))> {
     let n = t.kids.len();
     let full: usize = (1 << n) - 1;
     let mut comps: Vec<(usize, u64, Option<u32>)> =
@@ -249,7 +267,7 @@ fn cover(t: &Tree, price: &[u64], cost: &[u64]) -> Option<(u64, (Vec<usize>, Vec
             for (c, (m, cc, _)) in comps.iter().enumerate() {
                 let to = mask | m;
                 let v = here + cc;
-                if to != mask && v < f[at(to, k + 1)] {
+                if to != mask && !(disjoint && mask & m != 0) && v < f[at(to, k + 1)] {
                     f[at(to, k + 1)] = v;
                     back[at(to, k + 1)] = (mask, c);
                 }
@@ -341,6 +359,8 @@ impl Corpus {
             preds: width(t.preds.len()),
             concepts: width(t.concepts.len()),
             domains: width(t.domains.len()),
+            params: 0,
+            below: usize::MAX,
         };
         let programs: Vec<Program> = history
             .programs
@@ -348,7 +368,7 @@ impl Corpus {
             .map(|p| {
                 let mut nodes = Vec::new();
                 matcher.add(p, 0, &mut nodes);
-                Program { nodes }
+                Program { nodes, disjoint: false }
             })
             .collect();
         let empty = encode_library(&Library::default(), t).0.len() as u64;
@@ -368,7 +388,37 @@ impl Corpus {
             }
         }
         let touched = touched.into_iter().map(|s| s.into_iter().collect()).collect();
-        Corpus { pool, programs, def_bits, touched, signatures: history.signatures.clone() }
+        Corpus { pool, programs, def_bits, touched, signatures: history.signatures.clone(), nested: None }
+    }
+
+    /// The same corpus under the hierarchical code: a definition body may call any retained
+    /// definition with fewer atoms, at the index width of the definitions written before it. Matching
+    /// of programs is unchanged, because a call denotes its expansion.
+    pub fn nested(history: &History, held: &[Def]) -> Corpus {
+        let mut corpus = Corpus::new(history, held);
+        let t = &history.tables;
+        let bodies = corpus
+            .pool
+            .iter()
+            .map(|d| {
+                let size = d.body.cost();
+                let matcher = Matcher {
+                    pool: &corpus.pool,
+                    entities: width(t.entities.len()),
+                    literals: width(t.literals.len()),
+                    preds: width(t.preds.len()),
+                    concepts: width(t.concepts.len()),
+                    domains: width(t.domains.len()),
+                    params: width(d.params.len()),
+                    below: size,
+                };
+                let mut nodes = Vec::new();
+                matcher.add(&d.body, 0, &mut nodes);
+                Body { size, program: Program { nodes, disjoint: true } }
+            })
+            .collect();
+        corpus.nested = Some(bodies);
+        corpus
     }
 
     pub fn index_of(&self, id: &str) -> usize {
@@ -382,8 +432,26 @@ impl Corpus {
         Library::from_defs(&defs, &self.signatures).expect("flat candidates")
     }
 
-    fn library_bits(&self, members: &[usize]) -> u64 {
-        gamma_len(members.len() as u64 + 1) + members.iter().map(|&m| self.def_bits[m]).sum::<u64>()
+    pub fn library_bits(&self, members: &[usize]) -> u64 {
+        let head = gamma_len(members.len() as u64 + 1);
+        let Some(bodies) = &self.nested else {
+            return head + members.iter().map(|&m| self.def_bits[m]).sum::<u64>();
+        };
+        let mut order = members.to_vec();
+        order.sort_unstable_by_key(|&m| (bodies[m].size, m));
+        let mut price = vec![u64::MAX; self.pool.len()];
+        let mut s = Scratch::default();
+        let mut calls = Vec::new();
+        let mut total = head;
+        for (at, &m) in order.iter().enumerate() {
+            // Every definition written earlier can be named; only smaller ones occur in the tree.
+            for &j in &order[..at] {
+                price[j] = width(at) * S;
+            }
+            let k = self.pool[m].params.len() as u64;
+            total += gamma_len(k + 1) + 3 * k + bodies[m].program.parse(&price, &mut s, &mut calls) / S;
+        }
+        total
     }
 
     /// The description length of the history under `members` and `code`, from every program.
@@ -494,6 +562,7 @@ pub struct Acquired {
 /// to the next power of two and keep the additions if the length falls below the best so far.
 pub fn acquire(corpus: &Corpus, held: &[Def], code: Code, across: bool, threads: usize) -> Acquired {
     assert!(!across || code == Code::Fixed, "only the fixed-width code has steps to look across");
+    assert!(corpus.nested.is_none() || code != Code::Fixed, "the incremental step assumes flat bodies");
     let started = Instant::now();
     let held: Vec<usize> = held.iter().map(|d| corpus.index_of(&d.id)).collect();
     let mut members = held.clone();

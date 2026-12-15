@@ -7,7 +7,7 @@ use std::fs;
 use std::io::Write;
 use std::path::Path;
 
-use grimoire_forge::{accept, aligned, arms, controls, cross, discrepancy, forensics, knowledge, living, recruit, study, territories, transfer};
+use grimoire_forge::{accept, aligned, arms, controls, cross, develop, discrepancy, forensics, grow, knowledge, living, recruit, study, territories, transfer};
 use grimoire_forge::populations::population;
 
 fn main() {
@@ -32,13 +32,50 @@ fn main() {
         }
         return;
     }
+    // `forge acquire <root> <out> <history,...>`: every rung V acquisition arm on those histories.
+    if args[0] == "acquire" {
+        let histories: Vec<_> = args[3].split(',').map(transfer::load_file).collect();
+        let (_, notes) = develop::libraries(&histories, true);
+        let mut f = fs::File::create(out.join("acquire.jsonl")).expect("create");
+        notes.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
+        return;
+    }
+    // `forge grow <root> <out> <history,...> <name=tasks|compositions=seed,...> <curves|episodes|taught,...>`
+    if args[0] == "grow" {
+        let histories: Vec<_> = args[3].split(',').map(transfer::load_file).collect();
+        let sets: Vec<(&str, Vec<transfer::Loaded>)> = args[4]
+            .split(',')
+            .map(|s| {
+                let (name, source) = s.split_once('=').expect("name=source");
+                let tasks = match name {
+                    "compositions" => transfer::compositions(source.parse().expect("seed"), 16),
+                    _ => transfer::load_file(source),
+                };
+                (name, tasks)
+            })
+            .collect();
+        let stream = grow::Stream::new(sets);
+        eprintln!("stream {}", stream.sizes());
+        for what in args[5].split(',') {
+            let rows = match what {
+                "curves" => grow::curves(&histories, &stream, &[6, 12, 24, 48, 96, 192]),
+                "episodes" => grow::episodes(&histories, &stream),
+                "taught" => grow::taught(&histories, &stream),
+                other => panic!("unknown study {other}"),
+            };
+            let mut f = fs::File::create(out.join(format!("{what}.jsonl"))).expect("create");
+            writeln!(f, "{}", serde_json::json!({"stream": stream.sizes()})).expect("write");
+            rows.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
+        }
+        return;
+    }
     if args[0] == "cross-probe" {
         return cross_probe(&args[3]);
     }
     if args[0] == "retention" {
         return retention(args[3].parse().expect("copies"));
     }
-    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post", "cross-repair", "knowledge", "sweep", "aligned", "bodies", "measure", "recruit", "accept", "identify"].contains(&args[0].as_str()) {
+    if ["transfer", "check-tasks", "living-transfer", "confirm", "cross", "curves", "cross-post", "cross-repair", "knowledge", "sweep", "aligned", "bodies", "measure", "recruit", "accept", "identify", "developed"].contains(&args[0].as_str()) {
         return transfer_command(&args, out);
     }
     let config = root.join("grimoire-gr04r-invocation-rescue-v01/config/exposed-populations.json");
@@ -220,6 +257,27 @@ fn transfer_command(args: &[String], out: &Path) {
         let histories: Vec<_> = args[5].split(',').map(transfer::load_file).collect();
         let (libraries, _) = aligned::reload(&histories, &args[6], &["preq", "util", "archive"], &[]);
         let plan = accept::plan(&libraries, &histories);
+        for (name, tasks) in &sets {
+            let rows = accept::run_tasks(name, tasks, &plan, repeats);
+            let mut f = fs::File::create(out.join(format!("{name}.jsonl"))).expect("create");
+            rows.iter().for_each(|r| writeln!(f, "{r}").expect("write"));
+        }
+        return;
+    }
+    // `forge developed <root> <out> <set,...> <repeats> <history,...> <rung III libraries.jsonl>`.
+    if args[0] == "developed" {
+        let histories: Vec<_> = args[5].split(',').map(transfer::load_file).collect();
+        let (recorded, _) = aligned::reload(&histories, &args[6], &["preq", "util", "archive"], &[]);
+        let (mut libraries, _) = develop::libraries(&histories, false);
+        // The flat rule recomputed here is the one recorded at rung III.
+        for named in &recorded {
+            let ids = |l: &grimoire_abstraction::def::Library| l.defs().iter().map(|d| d.id.clone()).collect::<Vec<_>>();
+            if let Some(mine) = libraries.iter().find(|l| l.name == named.name) {
+                assert_eq!(ids(&mine.library), ids(&named.library), "{}", named.name);
+            }
+        }
+        libraries.extend(recorded.into_iter().filter(|l| l.name.ends_with(".util") || l.name.ends_with(".archive")));
+        let plan = develop::plan(&libraries, &histories);
         for (name, tasks) in &sets {
             let rows = accept::run_tasks(name, tasks, &plan, repeats);
             let mut f = fs::File::create(out.join(format!("{name}.jsonl"))).expect("create");

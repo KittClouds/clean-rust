@@ -272,3 +272,68 @@ primary comparison baseline stays `N0`. Predictions: `PREDICTIONS-PA-4.md`.
 | `pa-fresh-a001` | B `7340101`, composed `7340102`, familiar `7340103`, compositions `7340104` | exposed 2026-12-14 |
 
 Outcome (rung IV): `GR04R2-ACCEPTANCE-REPORT.md`. Rung V and environment C are not opened.
+
+## Rung V: the developmental forge
+
+Owner GO, 2026-12-14 (`OWNER_CONTINUATION__GRIMOIRE__GR04R2__HIERARCHICAL_ACQUISITION`). Rung IV is accepted
+as proposed development evidence. The question is whether prior knowledge makes the learner more capable,
+not only its vocabulary larger. No recursive definition is authorized. Environment C stays unbuilt.
+
+### Terms
+
+- **Definition:** typed parameters and a body over the frozen primitive grammar.
+- **Nested definition:** a body that calls smaller definitions. Its **expansion** substitutes and normalizes;
+  its **expanded identity** is the identifier of that flat definition.
+- **Pass I:** the established flat prequential selection.
+- **Pass II:** the history is rewritten with what Pass I holds (the original is kept), calls stand as opaque
+  typed atoms during anti-unification, every candidate is reduced to its expansion, and selection runs under
+  the hierarchical code. **Pass III** repeats Pass II with what Pass II holds.
+
+### Contracts
+
+1. **Conservative expansion.** Only expansions are matched or executed. A definition calls only definitions
+   with fewer atoms, so dependencies are acyclic and expansion ends. Substitution is GR-04's, which shifts
+   outer variables under binders. Calls inside one body share no operand: GR-04 refuses such an instance as
+   degenerate. Expanded bounds are those of the existing contract.
+2. **Cost.** Reported apart: stored body; hierarchical encoding length (the decodable code, checked against
+   the encoder); expanded atoms; dependency depth; expansion; invocation and binding; certificate checking.
+   No computation is shared between the expansions of two definitions at run time, so none is claimed.
+3. **Description length.** `gamma(K+1)`, plus each definition written over those before it, plus the history
+   under the prequential code. A call inside a body costs the index width of the definitions before it and
+   its arguments. In search a call still costs one, whatever it expands to.
+4. **Provenance of a history program:** supplied; reference identified; preferred and competitor-checked;
+   preferred but proved ambiguous. A library carries no evidential authority: it proposes structure, and
+   every answer is checked against its own task's evidence.
+5. **Execution contract:** staged recruitment with the competitor witness is primary; first preference and
+   exact confirmation are comparisons.
+
+### A statement checked before the work
+
+**Containment.** Take a history, any held library, and any rewrite of the history by applications of its
+definitions. The expansion of every template anti-unification finds in the rewrite is a template it finds in
+the history itself, if the history's closure is complete (no bound reached, nothing pruned). A rewritten
+site expands to a site of the history; anti-unification aligns a call only with a call of the same
+definition, pairing arguments in order, which expands to an alignment of the expanded sites with the same
+pairs of terms. So with complete flat generation, hierarchical acquisition cannot find new expanded content.
+It can change what is retained, recover templates the flat generator prunes, and change what generation and
+selection cost. `tests/hierarchy.rs` checks it on random histories.
+
+### Arms
+
+| Arm | Candidate pool | Code | Held before selecting |
+|---|---|---|---|
+| `preq` | flat | flat | nothing, or A's |
+| `nest` | flat | hierarchical | nothing, or A's |
+| `two` | Pass I and its cheapest rewrite | hierarchical | Pass I |
+| `scratch` | the same pool | hierarchical | nothing, or A's |
+| `each` | Pass I and every single application | hierarchical | Pass I |
+| `three` | Pass II and its cheapest rewrite | hierarchical | Pass II |
+
+A matched flattened comparator needs no run of its own: a hierarchical library and its expansions are the
+same definitions to the search, so the two differ only in description length.
+
+### Funnel
+
+Controls (`tests/hierarchy.rs`) → acquisition on the five seen histories (`receipts/dv-screen-*`) →
+developmental studies on seen tasks (`receipts/dv-grow-*`) → native timing on seen tasks → predictions
+committed → fresh tasks.
