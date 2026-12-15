@@ -337,3 +337,13 @@ same definitions to the search, so the two differ only in description length.
 Controls (`tests/hierarchy.rs`) → acquisition on the five seen histories (`receipts/dv-screen-*`) →
 developmental studies on seen tasks (`receipts/dv-grow-*`) → native timing on seen tasks → predictions
 committed → fresh tasks.
+
+## Rung V exposure ledger
+
+| Date | Use |
+|---|---|
+| 2026-12-14 | Development: `dv-screen-a001..a004`, `dv-grow-a001..a003`, `dv-probe-a001`, `dv-time-a001`. Histories: B `7300001`, `7310001`-`7310004`; development composed `7310102`, development familiar and compositions. |
+| 2026-12-14 | Screening only, not evidence: `dv-time-a002` reused rung IV's exposed `7340101`-`7340104`. |
+| 2026-12-14 | Declared unseen before predictions (commit `7c6ec6e9`): B `7350101`, composed `7350102` and `7350105` (64 each, undersized, amendment 1), familiar `7350103`, compositions `7350104`. Predictions in `PREDICTIONS-PA-5.md`. |
+| 2026-12-15 | Declared unseen before amendment 1 (commit `42842fca`): composed `7350106` and `7350107` (192 each). Evaluated in `dv-fresh-a002`, `dv-identify-a002`. |
+| 2026-12-15 | Now exposed: all `7350101`-`7350107`. Results in `GR04R2-DEVELOPMENTAL-REPORT.md`. |
