@@ -111,7 +111,10 @@ def main(commit):
             entry |= {"run_key": receipt["reference"]["key"]["local_id"], "commit_id": receipt["commit_id"],
                       "sha256": receipt["sha256"], "records_checked": all(checks)}
         done[attempt] = entry
-        OUT.write_text(json.dumps(done, indent=2) + "\n", encoding="utf-8", newline="\n")
+        # A new file swapped in: truncating this one fails while another program has it mapped.
+        fresh = OUT.with_suffix(".new")
+        fresh.write_text(json.dumps(done, indent=2) + "\n", encoding="utf-8", newline="\n")
+        fresh.replace(OUT)
         print(attempt, status, "verified" if entry["verified"] else "PENDING", entry.get("records_checked"), flush=True)
 
 
