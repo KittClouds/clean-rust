@@ -269,3 +269,6 @@ Carried forward: `first`, `rank`, `witness`, `least`, `settle`, `exact`, `certif
 record its harm. Added during screening: `certify` (exhaustive within N, stopping at two meanings, after a
 witness at the bound), and the library-free search deepened size by size as a check on the baseline. The
 primary comparison baseline stays `N0`. Predictions: `PREDICTIONS-PA-4.md`.
+| `pa-fresh-a001` | B `7340101`, composed `7340102`, familiar `7340103`, compositions `7340104` | exposed 2026-12-14 |
+
+Outcome (rung IV): `GR04R2-ACCEPTANCE-REPORT.md`. Rung V and environment C are not opened.
