@@ -1,0 +1,4452 @@
+{
+  "schema": "phoenix.contextual_retrieval_02.rev_b_dev_comparison/v1",
+  "total_dev_queries": 10363,
+  "index_build_seconds": 14.54287,
+  "at100_reconciliation": {
+    "round1_exact_array_median_q50_f32": 30.52189,
+    "frozen_rounded_threshold_f32": 30.522,
+    "boundary_query_dataset": "quora",
+    "boundary_query_id": "56903",
+    "boundary_query_text": "Why do you think Indian government has demolished RS 500 and RS 1000 notes?",
+    "boundary_query_l0_top1_score": 30.52189,
+    "triggered_under_exact_q50_lt": false,
+    "triggered_under_frozen_30_522_lt": true,
+    "l0_rel_at_100_on_query": 12,
+    "unguarded_rel_at_100_on_query": 11,
+    "unguarded_qnp_at_100_on_query": 1,
+    "displaced_relevant_doc_external_id": "211804",
+    "explanation": "In Round 1 (qps_alt_eval/src/main.rs:817), q50 was the unrounded f32 median element top1_scores[5181] = 30.52189 (printed as 30.522 via {:.3}). Under strict '< 30.52189', the median query itself did not trigger (false). Under the Freeze Authorization's 3-decimal constant 'l0_top1 < 30.522', this single query (30.52189 < 30.522) triggers, admitting 1 qnp doc into top-100 (12,372 -> 12,373) and pushing 1 rank-100 L0 relevant doc out of top-100 (displaced@100: 51 -> 52, rel@100: 13,843 -> 13,842). None of the 167 ArguAna token-order diffs ever trigger (0/831)."
+  },
+  "counterexamples_13": [
+    {
+      "id": "bio_ce_01_version_v1_2_vs_2019",
+      "audit_item": "Item1_BioDiseaseToken",
+      "failure_mechanism": "Bare '2' in v1.2 activates V1 disease mode; '2019' in doc satisfies V1 disease coverage",
+      "query": "Verify kernel ABI compatibility for release v1.2 in router",
+      "candidate_doc": "Kernel ABI compatibility for release v1.4 in router updated in 2019.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [
+        "v1",
+        "2"
+      ],
+      "v1_orig_has_disease": true,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": false,
+      "rev_b_non_bio_prot": [
+        "v1",
+        "2"
+      ],
+      "rev_b_bio_only_prot": [],
+      "rev_b_compound_spans": [
+        [
+          "v1",
+          "2"
+        ]
+      ],
+      "rev_b_has_explicit_bio": false,
+      "rev_b_prot_guard_bio_pass": false,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": true,
+      "rev_b_orig_cov_blanket_pass": true,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "bio_ce_02_year_2019_vs_bare_2",
+      "audit_item": "Item1_BioDiseaseToken",
+      "failure_mechanism": "Bare '2019' in query activates V1 disease mode; bare '2' in doc satisfies V1 disease coverage",
+      "query": "Audit security incident logs from 2019 for authentication gateway",
+      "candidate_doc": "Authentication gateway incident log: 2 failed login attempts in 2024.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [
+        "2019"
+      ],
+      "v1_orig_has_disease": true,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": false,
+      "rev_b_non_bio_prot": [
+        "2019"
+      ],
+      "rev_b_bio_only_prot": [],
+      "rev_b_compound_spans": [],
+      "rev_b_has_explicit_bio": false,
+      "rev_b_prot_guard_bio_pass": false,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": true,
+      "rev_b_orig_cov_blanket_pass": true,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "bio_ce_03_id_ub19_vs_ub44_and_2",
+      "audit_item": "Item1_BioDiseaseToken",
+      "failure_mechanism": "Sub-token '19' in UB-19 activates V1 disease mode; doc with UB-44 and bare '2' passes V1 guard",
+      "query": "Verify head parameters for UB-19 in router",
+      "candidate_doc": "UB-44 uses 2 head parameters in router.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [
+        "ub",
+        "19"
+      ],
+      "v1_orig_has_disease": true,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": false,
+      "rev_b_non_bio_prot": [
+        "ub",
+        "19"
+      ],
+      "rev_b_bio_only_prot": [],
+      "rev_b_compound_spans": [
+        [
+          "ub",
+          "19"
+        ]
+      ],
+      "rev_b_has_explicit_bio": false,
+      "rev_b_prot_guard_bio_pass": false,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": true,
+      "rev_b_orig_cov_blanket_pass": true,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "bio_ce_04_covid19_query_vs_unrelated_doc_with_2",
+      "audit_item": "Item1_BioDiseaseToken",
+      "failure_mechanism": "Genuine COVID-19 query matched against non-biomedical document containing bare digit '2'",
+      "query": "what is the origin of COVID-19",
+      "candidate_doc": "Chapter 2 describes the origin of distributed consensus protocols.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [
+        "covid",
+        "19"
+      ],
+      "v1_orig_has_disease": true,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": false,
+      "rev_b_non_bio_prot": [],
+      "rev_b_bio_only_prot": [
+        "covid",
+        "19"
+      ],
+      "rev_b_compound_spans": [
+        [
+          "covid",
+          "19"
+        ]
+      ],
+      "rev_b_has_explicit_bio": true,
+      "rev_b_prot_guard_bio_pass": false,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": true,
+      "rev_b_orig_cov_blanket_pass": true,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "bio_ce_05_mixed_covid19_and_phase_2_trial",
+      "audit_item": "Item1_BioDiseaseToken",
+      "failure_mechanism": "Mixed query with COVID-19 and unrelated 'phase 2': V1 exempts '2' as disease token and admits 'phase 3'",
+      "query": "COVID-19 vaccine efficacy in phase 2 trial",
+      "candidate_doc": "SARS-CoV-2 vaccine efficacy in phase 3 clinical trial.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [
+        "covid",
+        "19",
+        "2"
+      ],
+      "v1_orig_has_disease": true,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": false,
+      "rev_b_non_bio_prot": [
+        "2"
+      ],
+      "rev_b_bio_only_prot": [
+        "covid",
+        "19"
+      ],
+      "rev_b_compound_spans": [
+        [
+          "covid",
+          "19"
+        ]
+      ],
+      "rev_b_has_explicit_bio": true,
+      "rev_b_prot_guard_bio_pass": false,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": true,
+      "rev_b_orig_cov_blanket_pass": true,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "bio_ce_06_genuine_covid19_to_sars_cov_2_positive",
+      "audit_item": "Item1_BioDiseaseToken",
+      "failure_mechanism": "Positive control: genuine COVID-19 query against SARS-CoV-2 biomedical document",
+      "query": "what is the origin of COVID-19",
+      "candidate_doc": "Genetic analysis of SARS-CoV-2 origin and coronavirus transmission.",
+      "expected_safe_admission": true,
+      "v1_orig_prot": [
+        "covid",
+        "19"
+      ],
+      "v1_orig_has_disease": true,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": false,
+      "rev_b_non_bio_prot": [],
+      "rev_b_bio_only_prot": [
+        "covid",
+        "19"
+      ],
+      "rev_b_compound_spans": [
+        [
+          "covid",
+          "19"
+        ]
+      ],
+      "rev_b_has_explicit_bio": true,
+      "rev_b_prot_guard_bio_pass": true,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": true,
+      "rev_b_orig_cov_blanket_pass": true,
+      "rev_b_bio_final_admitted": true,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "cov_ce_01_phx_dev_16_kebab_crate",
+      "audit_item": "Item2_CoverageFloorAndKebab",
+      "failure_mechanism": "7->5 group shortening drops coverage_floor from 2 to 1 match ('phoenix'); kebab crate phoenix-lexical-qps unprotected in V1",
+      "query": "Which module depends on phoenix-lexical-qps?",
+      "candidate_doc": "phoenix-memory-coordinator supports UI rendering.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [],
+      "v1_orig_has_disease": false,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": true,
+      "rev_b_non_bio_prot": [
+        "phoenix",
+        "lexical",
+        "qps"
+      ],
+      "rev_b_bio_only_prot": [],
+      "rev_b_compound_spans": [
+        [
+          "phoenix",
+          "lexical",
+          "qps"
+        ]
+      ],
+      "rev_b_has_explicit_bio": false,
+      "rev_b_prot_guard_bio_pass": false,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": false,
+      "rev_b_orig_cov_blanket_pass": false,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "cov_ce_02_plain_english_6_to_4_shortening_bypass",
+      "audit_item": "Item2_CoverageFloorUnderlying",
+      "failure_mechanism": "Underlying mechanism (zero IDs): 6->4 group shortening drops coverage_floor from 2/6 to 1/4, admitting 1-word match",
+      "query": "Which service depends on memory allocation?",
+      "candidate_doc": "Shared memory buffer pools improve rendering throughput.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [],
+      "v1_orig_has_disease": false,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": true,
+      "rev_b_non_bio_prot": [],
+      "rev_b_bio_only_prot": [],
+      "rev_b_compound_spans": [],
+      "rev_b_has_explicit_bio": false,
+      "rev_b_prot_guard_bio_pass": true,
+      "rev_b_prot_guard_strict_pass": true,
+      "rev_b_orig_cov_rewrite_credit_pass": false,
+      "rev_b_orig_cov_blanket_pass": false,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "cov_ce_03_plain_english_11_to_5_shortening_bypass",
+      "audit_item": "Item2_CoverageFloorUnderlying",
+      "failure_mechanism": "Underlying mechanism (zero IDs): 11->5 group distillation drops coverage_floor from 3/11 to 1/5, admitting 2-word match (2/11 = 0.1818 < 0.20)",
+      "query": "What are the best ways to reduce tail latency in routers?",
+      "candidate_doc": "Core routers drop packets when queue latency spikes.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [],
+      "v1_orig_has_disease": false,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": true,
+      "rev_b_non_bio_prot": [],
+      "rev_b_bio_only_prot": [],
+      "rev_b_compound_spans": [],
+      "rev_b_has_explicit_bio": false,
+      "rev_b_prot_guard_bio_pass": true,
+      "rev_b_prot_guard_strict_pass": true,
+      "rev_b_orig_cov_rewrite_credit_pass": false,
+      "rev_b_orig_cov_blanket_pass": false,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "cov_ce_04_two_segment_rust_crate_serde_json",
+      "audit_item": "Item2_KebabCrateID",
+      "failure_mechanism": "2-segment technical crate 'serde-json' unprotected in V1; distractor with 'serde-yaml' admitted",
+      "query": "Where is serde-json configured in workspace?",
+      "candidate_doc": "Workspace manifest configures serde-yaml and bincode serialization.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [],
+      "v1_orig_has_disease": false,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": true,
+      "rev_b_non_bio_prot": [
+        "serde",
+        "json"
+      ],
+      "rev_b_bio_only_prot": [],
+      "rev_b_compound_spans": [
+        [
+          "serde",
+          "json"
+        ]
+      ],
+      "rev_b_has_explicit_bio": false,
+      "rev_b_prot_guard_bio_pass": false,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": true,
+      "rev_b_orig_cov_blanket_pass": true,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "cov_ce_05_cli_flag_coverage_floor",
+      "audit_item": "Item2_CLIFlagSymbol",
+      "failure_mechanism": "CLI flag '--coverage-floor' has leading '--' stripped in V1; distractor with '--coverage-exponent' and scattered 'floor' admitted",
+      "query": "How does --coverage-floor affect candidate pruning?",
+      "candidate_doc": "Candidate pruning uses --coverage-exponent above floor threshold.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [],
+      "v1_orig_has_disease": false,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": true,
+      "rev_b_non_bio_prot": [
+        "coverage",
+        "floor"
+      ],
+      "rev_b_bio_only_prot": [],
+      "rev_b_compound_spans": [
+        [
+          "coverage",
+          "floor"
+        ]
+      ],
+      "rev_b_has_explicit_bio": false,
+      "rev_b_prot_guard_bio_pass": false,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": true,
+      "rev_b_orig_cov_blanket_pass": true,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "cov_ce_06_dotted_filename_score_rs",
+      "audit_item": "Item2_DottedSymbol",
+      "failure_mechanism": "Dotted filename 'score.rs' split in V1; distractor with 'score.py' and scattered 'rs' token admitted",
+      "query": "Where is score.rs invoked during positional reranking?",
+      "candidate_doc": "Positional reranking benchmark script score.py plots rs latency.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [],
+      "v1_orig_has_disease": false,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": true,
+      "rev_b_non_bio_prot": [
+        "score",
+        "rs"
+      ],
+      "rev_b_bio_only_prot": [],
+      "rev_b_compound_spans": [
+        [
+          "score",
+          "rs"
+        ]
+      ],
+      "rev_b_has_explicit_bio": false,
+      "rev_b_prot_guard_bio_pass": false,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": true,
+      "rev_b_orig_cov_blanket_pass": true,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    },
+    {
+      "id": "cov_ce_07_split_compound_ub44_across_clauses",
+      "audit_item": "Item2_ContiguousCompoundID",
+      "failure_mechanism": "V1 checks ['ub', '44'] as unordered bag-of-words; distractor with 'UB-12' and '44 worker threads' passes V1",
+      "query": "Verify head parameters for UB-44 in router.",
+      "candidate_doc": "Router table UB-12 was benchmarked across 44 worker threads.",
+      "expected_safe_admission": false,
+      "v1_orig_prot": [
+        "ub",
+        "44"
+      ],
+      "v1_orig_has_disease": false,
+      "v1_bio_admitted": true,
+      "v1_strict_admitted": true,
+      "rev_b_non_bio_prot": [
+        "ub",
+        "44"
+      ],
+      "rev_b_bio_only_prot": [],
+      "rev_b_compound_spans": [
+        [
+          "ub",
+          "44"
+        ]
+      ],
+      "rev_b_has_explicit_bio": false,
+      "rev_b_prot_guard_bio_pass": false,
+      "rev_b_prot_guard_strict_pass": false,
+      "rev_b_orig_cov_rewrite_credit_pass": true,
+      "rev_b_orig_cov_blanket_pass": true,
+      "rev_b_bio_final_admitted": false,
+      "rev_b_strict_final_admitted": false
+    }
+  ],
+  "trigger_portability_by_dataset": [
+    {
+      "bucket_label": "arguana",
+      "queries": 831,
+      "triggered_count": 0,
+      "trigger_rate": 0.0,
+      "raw_l0_top1_percentiles": {
+        "count": 831,
+        "min": 295.823,
+        "q25": 593.85,
+        "median": 663.011,
+        "q75": 745.916,
+        "max": 1168.425
+      },
+      "norm_l0_top1_per_group_percentiles": {
+        "count": 831,
+        "min": 2.57,
+        "q25": 4.761,
+        "median": 5.464,
+        "q75": 6.138,
+        "max": 9.311
+      },
+      "v1_bio_net_gain_at_10": 0,
+      "v1_bio_net_gain_at_100": 0,
+      "rev_b_bio_net_gain_at_10": 0,
+      "rev_b_bio_net_gain_at_100": 0,
+      "rev_b_strict_net_gain_at_10": 0,
+      "rev_b_strict_net_gain_at_100": 0
+    },
+    {
+      "bucket_label": "quora",
+      "queries": 8884,
+      "triggered_count": 4622,
+      "trigger_rate": 0.5202611436289959,
+      "raw_l0_top1_percentiles": {
+        "count": 8884,
+        "min": 3.7,
+        "q25": 20.433,
+        "median": 29.691,
+        "q75": 43.225,
+        "max": 233.458
+      },
+      "norm_l0_top1_per_group_percentiles": {
+        "count": 8884,
+        "min": 0.18,
+        "q25": 2.255,
+        "median": 3.649,
+        "q75": 5.331,
+        "max": 21.329
+      },
+      "v1_bio_net_gain_at_10": 238,
+      "v1_bio_net_gain_at_100": 289,
+      "rev_b_bio_net_gain_at_10": 237,
+      "rev_b_bio_net_gain_at_100": 288,
+      "rev_b_strict_net_gain_at_10": 237,
+      "rev_b_strict_net_gain_at_100": 288
+    },
+    {
+      "bucket_label": "trec-covid",
+      "queries": 30,
+      "triggered_count": 21,
+      "trigger_rate": 0.7,
+      "raw_l0_top1_percentiles": {
+        "count": 30,
+        "min": 11.667,
+        "q25": 19.938,
+        "median": 24.058,
+        "q75": 31.317,
+        "max": 37.596
+      },
+      "norm_l0_top1_per_group_percentiles": {
+        "count": 30,
+        "min": 0.951,
+        "q25": 1.68,
+        "median": 2.117,
+        "q75": 3.202,
+        "max": 5.555
+      },
+      "v1_bio_net_gain_at_10": 4,
+      "v1_bio_net_gain_at_100": 47,
+      "rev_b_bio_net_gain_at_10": 4,
+      "rev_b_bio_net_gain_at_100": 47,
+      "rev_b_strict_net_gain_at_10": 2,
+      "rev_b_strict_net_gain_at_100": 39
+    },
+    {
+      "bucket_label": "scidocs",
+      "queries": 618,
+      "triggered_count": 539,
+      "trigger_rate": 0.872168284789644,
+      "raw_l0_top1_percentiles": {
+        "count": 618,
+        "min": 2.333,
+        "q25": 11.873,
+        "median": 16.819,
+        "q75": 22.451,
+        "max": 96.686
+      },
+      "norm_l0_top1_per_group_percentiles": {
+        "count": 618,
+        "min": 0.212,
+        "q25": 1.207,
+        "median": 1.769,
+        "q75": 2.646,
+        "max": 14.221
+      },
+      "v1_bio_net_gain_at_10": 1,
+      "v1_bio_net_gain_at_100": 13,
+      "rev_b_bio_net_gain_at_10": 1,
+      "rev_b_bio_net_gain_at_100": 12,
+      "rev_b_strict_net_gain_at_10": 1,
+      "rev_b_strict_net_gain_at_100": 12
+    }
+  ],
+  "trigger_portability_by_query_length": [
+    {
+      "bucket_label": "1..=4_short",
+      "queries": 376,
+      "triggered_count": 209,
+      "trigger_rate": 0.5558510638297872,
+      "raw_l0_top1_percentiles": {
+        "count": 376,
+        "min": 5.917,
+        "q25": 19.197,
+        "median": 28.292,
+        "q75": 38.747,
+        "max": 66.751
+      },
+      "norm_l0_top1_per_group_percentiles": {
+        "count": 376,
+        "min": 1.776,
+        "q25": 4.939,
+        "median": 7.94,
+        "q75": 10.148,
+        "max": 21.329
+      },
+      "v1_bio_net_gain_at_10": 18,
+      "v1_bio_net_gain_at_100": 13,
+      "rev_b_bio_net_gain_at_10": 18,
+      "rev_b_bio_net_gain_at_100": 13,
+      "rev_b_strict_net_gain_at_10": 18,
+      "rev_b_strict_net_gain_at_100": 13
+    },
+    {
+      "bucket_label": "5..=8_medium_short",
+      "queries": 4005,
+      "triggered_count": 2215,
+      "trigger_rate": 0.5530586766541823,
+      "raw_l0_top1_percentiles": {
+        "count": 4005,
+        "min": 3.657,
+        "q25": 20.985,
+        "median": 28.686,
+        "q75": 39.887,
+        "max": 118.62
+      },
+      "norm_l0_top1_per_group_percentiles": {
+        "count": 4005,
+        "min": 0.457,
+        "q25": 3.107,
+        "median": 4.283,
+        "q75": 5.881,
+        "max": 18.39
+      },
+      "v1_bio_net_gain_at_10": 146,
+      "v1_bio_net_gain_at_100": 194,
+      "rev_b_bio_net_gain_at_10": 146,
+      "rev_b_bio_net_gain_at_100": 194,
+      "rev_b_strict_net_gain_at_10": 146,
+      "rev_b_strict_net_gain_at_100": 197
+    },
+    {
+      "bucket_label": "9..=15_medium",
+      "queries": 4365,
+      "triggered_count": 2343,
+      "trigger_rate": 0.5367697594501718,
+      "raw_l0_top1_percentiles": {
+        "count": 4365,
+        "min": 2.333,
+        "q25": 18.69,
+        "median": 28.749,
+        "q75": 43.916,
+        "max": 193.142
+      },
+      "norm_l0_top1_per_group_percentiles": {
+        "count": 4365,
+        "min": 0.212,
+        "q25": 1.701,
+        "median": 2.715,
+        "q75": 4.253,
+        "max": 16.215
+      },
+      "v1_bio_net_gain_at_10": 76,
+      "v1_bio_net_gain_at_100": 133,
+      "rev_b_bio_net_gain_at_10": 76,
+      "rev_b_bio_net_gain_at_100": 132,
+      "rev_b_strict_net_gain_at_10": 74,
+      "rev_b_strict_net_gain_at_100": 121
+    },
+    {
+      "bucket_label": "16..=25_long",
+      "queries": 703,
+      "triggered_count": 377,
+      "trigger_rate": 0.5362731152204836,
+      "raw_l0_top1_percentiles": {
+        "count": 703,
+        "min": 3.7,
+        "q25": 15.19,
+        "median": 27.635,
+        "q75": 69.168,
+        "max": 219.574
+      },
+      "norm_l0_top1_per_group_percentiles": {
+        "count": 703,
+        "min": 0.18,
+        "q25": 0.846,
+        "median": 1.434,
+        "q75": 3.817,
+        "max": 11.524
+      },
+      "v1_bio_net_gain_at_10": 2,
+      "v1_bio_net_gain_at_100": 9,
+      "rev_b_bio_net_gain_at_10": 1,
+      "rev_b_bio_net_gain_at_100": 8,
+      "rev_b_strict_net_gain_at_10": 1,
+      "rev_b_strict_net_gain_at_100": 8
+    },
+    {
+      "bucket_label": "26..=64_paragraph",
+      "queries": 89,
+      "triggered_count": 38,
+      "trigger_rate": 0.42696629213483145,
+      "raw_l0_top1_percentiles": {
+        "count": 89,
+        "min": 5.057,
+        "q25": 16.742,
+        "median": 40.196,
+        "q75": 119.14,
+        "max": 450.896
+      },
+      "norm_l0_top1_per_group_percentiles": {
+        "count": 89,
+        "min": 0.194,
+        "q25": 0.594,
+        "median": 1.397,
+        "q75": 4.176,
+        "max": 8.979
+      },
+      "v1_bio_net_gain_at_10": 1,
+      "v1_bio_net_gain_at_100": 0,
+      "rev_b_bio_net_gain_at_10": 1,
+      "rev_b_bio_net_gain_at_100": 0,
+      "rev_b_strict_net_gain_at_10": 1,
+      "rev_b_strict_net_gain_at_100": 0
+    },
+    {
+      "bucket_label": "65..=128_multi_sentence",
+      "queries": 825,
+      "triggered_count": 0,
+      "trigger_rate": 0.0,
+      "raw_l0_top1_percentiles": {
+        "count": 825,
+        "min": 329.015,
+        "q25": 595.315,
+        "median": 664.553,
+        "q75": 746.153,
+        "max": 1168.425
+      },
+      "norm_l0_top1_per_group_percentiles": {
+        "count": 825,
+        "min": 2.57,
+        "q25": 4.759,
+        "median": 5.449,
+        "q75": 6.128,
+        "max": 9.311
+      },
+      "v1_bio_net_gain_at_10": 0,
+      "v1_bio_net_gain_at_100": 0,
+      "rev_b_bio_net_gain_at_10": 0,
+      "rev_b_bio_net_gain_at_100": 0,
+      "rev_b_strict_net_gain_at_10": 0,
+      "rev_b_strict_net_gain_at_100": 0
+    }
+  ],
+  "generator_diff_v1_vs_rev_b_queries": 0,
+  "generator_diff_samples": [],
+  "latency": {
+    "l0_all_queries": {
+      "count": 10363,
+      "median_us": 13693.5,
+      "p95_us": 26664.2,
+      "p99_us": 32410.6,
+      "mean_us": 13943.8
+    },
+    "v1_frozen_bio_amortized": {
+      "count": 10363,
+      "median_us": 14467.4,
+      "p95_us": 28284.7,
+      "p99_us": 36393.7,
+      "mean_us": 14867.6
+    },
+    "rev_b_bio_orig_cov_amortized": {
+      "count": 10363,
+      "median_us": 14372.5,
+      "p95_us": 28134.1,
+      "p99_us": 36019.1,
+      "mean_us": 14970.9
+    },
+    "rev_b_strict_orig_cov_amortized": {
+      "count": 10363,
+      "median_us": 14341.6,
+      "p95_us": 28110.9,
+      "p99_us": 35964.7,
+      "mean_us": 14945.1
+    },
+    "rev_b_triggered_only_total": {
+      "count": 5182,
+      "median_us": 15070.0,
+      "p95_us": 29344.5,
+      "p99_us": 40299.6,
+      "mean_us": 15941.6
+    },
+    "rev_b_triggered_gen": {
+      "count": 5182,
+      "median_us": 79.2,
+      "p95_us": 153.7,
+      "p99_us": 230.0,
+      "mean_us": 87.2
+    },
+    "rev_b_triggered_alt_search": {
+      "count": 5182,
+      "median_us": 617.3,
+      "p95_us": 3286.6,
+      "p99_us": 18901.7,
+      "mean_us": 1323.4
+    },
+    "rev_b_triggered_guard_merge": {
+      "count": 5182,
+      "median_us": 303.7,
+      "p95_us": 3978.0,
+      "p99_us": 5138.6,
+      "mean_us": 643.4
+    },
+    "per_dataset_l0": {
+      "arguana": {
+        "count": 831,
+        "median_us": 5454.6,
+        "p95_us": 6407.4,
+        "p99_us": 6981.0,
+        "mean_us": 5377.1
+      },
+      "quora": {
+        "count": 8884,
+        "median_us": 15134.2,
+        "p95_us": 27114.4,
+        "p99_us": 32748.9,
+        "mean_us": 15613.5
+      },
+      "scidocs": {
+        "count": 618,
+        "median_us": 1443.8,
+        "p95_us": 2623.4,
+        "p99_us": 3647.6,
+        "mean_us": 1513.9
+      },
+      "trec-covid": {
+        "count": 30,
+        "median_us": 12207.6,
+        "p95_us": 21154.5,
+        "p99_us": 29957.6,
+        "mean_us": 12838.2
+      }
+    },
+    "per_dataset_v1_frozen_bio": {
+      "arguana": {
+        "count": 831,
+        "median_us": 5454.6,
+        "p95_us": 6407.4,
+        "p99_us": 6981.0,
+        "mean_us": 5377.1
+      },
+      "quora": {
+        "count": 8884,
+        "median_us": 15998.9,
+        "p95_us": 28905.5,
+        "p99_us": 37216.9,
+        "mean_us": 16623.8
+      },
+      "scidocs": {
+        "count": 618,
+        "median_us": 2116.3,
+        "p95_us": 3625.2,
+        "p99_us": 4836.5,
+        "mean_us": 2185.4
+      },
+      "trec-covid": {
+        "count": 30,
+        "median_us": 19557.5,
+        "p95_us": 29331.5,
+        "p99_us": 29957.6,
+        "mean_us": 18926.5
+      }
+    },
+    "per_dataset_rev_b_bio_orig_cov": {
+      "arguana": {
+        "count": 831,
+        "median_us": 5454.6,
+        "p95_us": 6407.4,
+        "p99_us": 6981.0,
+        "mean_us": 5377.1
+      },
+      "quora": {
+        "count": 8884,
+        "median_us": 15914.4,
+        "p95_us": 28686.4,
+        "p99_us": 37122.8,
+        "mean_us": 16527.1
+      },
+      "scidocs": {
+        "count": 618,
+        "median_us": 5704.7,
+        "p95_us": 8235.2,
+        "p99_us": 10156.6,
+        "mean_us": 5178.4
+      },
+      "trec-covid": {
+        "count": 30,
+        "median_us": 23090.2,
+        "p95_us": 31642.0,
+        "p99_us": 32125.5,
+        "mean_us": 21623.2
+      }
+    }
+  },
+  "arms": [
+    {
+      "arm_name": "L0_literal",
+      "description": "Unmodified QPS V2.01 incumbent",
+      "queries_triggered": 0,
+      "hit_at_10": 0.7548007333783653,
+      "recall_at_10": 0.6848914410443674,
+      "recall_at_32": 0.7694888383827371,
+      "recall_at_100": 0.8304911243068792,
+      "mrr_at_10": 0.5737536933136638,
+      "rel_hits_at_10": 9586,
+      "rel_hits_at_100": 13489,
+      "recovered_rel_at_10": 0,
+      "displaced_l0_at_10": 0,
+      "net_gain_at_10": 0,
+      "recovered_rel_at_100": 0,
+      "displaced_l0_at_100": 0,
+      "net_gain_at_100": 0,
+      "qnp_pulls_at_10": 0,
+      "qnp_pulls_at_100": 0,
+      "rev_b_telemetry": {
+        "queries_triggered": 0,
+        "queries_triggered_with_prot": 0,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected_total": 0,
+        "alt_candidates_rejected_by_prot_id": 0,
+        "alt_candidates_rejected_by_orig_cov": 0,
+        "queries_with_guard_rejection": 0
+      },
+      "per_dataset": [
+        {
+          "dataset": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        },
+        {
+          "dataset": "quora",
+          "queries": 8884,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.794912201710941,
+          "recall_at_10": 0.7384429811665286,
+          "recall_at_32": 0.8140175088513302,
+          "recall_at_100": 0.8683407746257903,
+          "mrr_at_10": 0.6334117246628485,
+          "rel_hits_at_10": 8535,
+          "rel_hits_at_100": 10695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        },
+        {
+          "dataset": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.012307517535008803,
+          "recall_at_32": 0.03270945083773545,
+          "recall_at_100": 0.07578042499760815,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 181,
+          "rel_hits_at_100": 1144,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        },
+        {
+          "dataset": "scidocs",
+          "queries": 618,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.44983818770226536,
+          "recall_at_10": 0.13727076591154294,
+          "recall_at_32": 0.22411003236245983,
+          "recall_at_100": 0.3151564185544766,
+          "mrr_at_10": 0.25103829557713053,
+          "rel_hits_at_10": 418,
+          "rel_hits_at_100": 955,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        }
+      ]
+    },
+    {
+      "arm_name": "Rust_A123_Unguarded",
+      "description": "Pre-guard A123_Combined_CPU + M1_LockTopP (k_lock=8, scale=0.50, l0_top1<30.522)",
+      "queries_triggered": 5182,
+      "hit_at_10": 0.7738106725851588,
+      "recall_at_10": 0.7043816382985655,
+      "recall_at_32": 0.7896179236044136,
+      "recall_at_100": 0.8496105419508198,
+      "mrr_at_10": 0.5758584034469394,
+      "rel_hits_at_10": 9828,
+      "rel_hits_at_100": 13842,
+      "recovered_rel_at_10": 260,
+      "displaced_l0_at_10": 18,
+      "net_gain_at_10": 242,
+      "recovered_rel_at_100": 405,
+      "displaced_l0_at_100": 52,
+      "net_gain_at_100": 353,
+      "qnp_pulls_at_10": 886,
+      "qnp_pulls_at_100": 12373,
+      "rev_b_telemetry": {
+        "queries_triggered": 0,
+        "queries_triggered_with_prot": 0,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected_total": 0,
+        "alt_candidates_rejected_by_prot_id": 0,
+        "alt_candidates_rejected_by_orig_cov": 0,
+        "queries_with_guard_rejection": 0
+      },
+      "per_dataset": [
+        {
+          "dataset": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        },
+        {
+          "dataset": "quora",
+          "queries": 8884,
+          "queries_triggered": 4622,
+          "trigger_rate": 0.5202611436289959,
+          "hit_at_10": 0.8169743358847366,
+          "recall_at_10": 0.7611543796029876,
+          "recall_at_32": 0.8374732634603668,
+          "recall_at_100": 0.8903366284726265,
+          "mrr_at_10": 0.6358543180892356,
+          "rel_hits_at_10": 8772,
+          "rel_hits_at_100": 10988,
+          "recovered_rel_at_10": 252,
+          "displaced_l0_at_10": 15,
+          "net_gain_at_10": 237,
+          "recovered_rel_at_100": 302,
+          "displaced_l0_at_100": 9,
+          "net_gain_at_100": 293,
+          "qnp_pulls_at_10": 850,
+          "qnp_pulls_at_100": 11549
+        },
+        {
+          "dataset": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 21,
+          "trigger_rate": 0.7,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01260253206018879,
+          "recall_at_32": 0.033268991022983176,
+          "recall_at_100": 0.0798924072929899,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 185,
+          "rel_hits_at_100": 1191,
+          "recovered_rel_at_10": 6,
+          "displaced_l0_at_10": 2,
+          "net_gain_at_10": 4,
+          "recovered_rel_at_100": 89,
+          "displaced_l0_at_100": 42,
+          "net_gain_at_100": 47,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 177
+        },
+        {
+          "dataset": "scidocs",
+          "queries": 618,
+          "queries_triggered": 539,
+          "trigger_rate": 0.872168284789644,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.2244336569579291,
+          "recall_at_100": 0.31936353829557684,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 968,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 14,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 13,
+          "qnp_pulls_at_10": 35,
+          "qnp_pulls_at_100": 647
+        }
+      ]
+    },
+    {
+      "arm_name": "Original_Frozen_V1_BioConsistent",
+      "description": "Immutable original frozen candidate (unscoped NAMED_DISEASE_TOKENS, no compound kebab/CLI/dotted IDs, no OrigCov invariant)",
+      "queries_triggered": 5182,
+      "hit_at_10": 0.7737141754318247,
+      "recall_at_10": 0.7043333897218985,
+      "recall_at_32": 0.789566458455969,
+      "recall_at_100": 0.8495204779410415,
+      "mrr_at_10": 0.5758476815410134,
+      "rel_hits_at_10": 9829,
+      "rel_hits_at_100": 13838,
+      "recovered_rel_at_10": 259,
+      "displaced_l0_at_10": 16,
+      "net_gain_at_10": 243,
+      "recovered_rel_at_100": 402,
+      "displaced_l0_at_100": 53,
+      "net_gain_at_100": 349,
+      "qnp_pulls_at_10": 862,
+      "qnp_pulls_at_100": 12000,
+      "rev_b_telemetry": {
+        "queries_triggered": 5182,
+        "queries_triggered_with_prot": 324,
+        "alt_candidates_checked": 27907,
+        "alt_candidates_rejected_total": 18043,
+        "alt_candidates_rejected_by_prot_id": 18043,
+        "alt_candidates_rejected_by_orig_cov": 0,
+        "queries_with_guard_rejection": 303
+      },
+      "per_dataset": [
+        {
+          "dataset": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        },
+        {
+          "dataset": "quora",
+          "queries": 8884,
+          "queries_triggered": 4622,
+          "trigger_rate": 0.5202611436289959,
+          "hit_at_10": 0.8168617739756866,
+          "recall_at_10": 0.7610980986484627,
+          "recall_at_32": 0.8374132304422068,
+          "recall_at_100": 0.8902315706908466,
+          "mrr_at_10": 0.6358418112104522,
+          "rel_hits_at_10": 8773,
+          "rel_hits_at_100": 10984,
+          "recovered_rel_at_10": 251,
+          "displaced_l0_at_10": 13,
+          "net_gain_at_10": 238,
+          "recovered_rel_at_100": 299,
+          "displaced_l0_at_100": 10,
+          "net_gain_at_100": 289,
+          "qnp_pulls_at_10": 827,
+          "qnp_pulls_at_100": 11189
+        },
+        {
+          "dataset": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 21,
+          "trigger_rate": 0.7,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01260253206018879,
+          "recall_at_32": 0.033268991022983176,
+          "recall_at_100": 0.0798924072929899,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 185,
+          "rel_hits_at_100": 1191,
+          "recovered_rel_at_10": 6,
+          "displaced_l0_at_10": 2,
+          "net_gain_at_10": 4,
+          "recovered_rel_at_100": 89,
+          "displaced_l0_at_100": 42,
+          "net_gain_at_100": 47,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 177
+        },
+        {
+          "dataset": "scidocs",
+          "queries": 618,
+          "queries_triggered": 539,
+          "trigger_rate": 0.872168284789644,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.2244336569579291,
+          "recall_at_100": 0.31936353829557684,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 968,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 14,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 13,
+          "qnp_pulls_at_10": 34,
+          "qnp_pulls_at_100": 634
+        }
+      ]
+    },
+    {
+      "arm_name": "Original_V1_Strict",
+      "description": "Immutable V1 Strict diagnostic guard (bag-of-subtokens digit/underscore check, no kebab/CLI/dotted IDs, no OrigCov invariant)",
+      "queries_triggered": 5182,
+      "hit_at_10": 0.7737141754318247,
+      "recall_at_10": 0.7043330824061236,
+      "recall_at_32": 0.7895665410094223,
+      "recall_at_100": 0.8495180914150933,
+      "mrr_at_10": 0.5758476815410134,
+      "rel_hits_at_10": 9827,
+      "rel_hits_at_100": 13830,
+      "recovered_rel_at_10": 257,
+      "displaced_l0_at_10": 16,
+      "net_gain_at_10": 241,
+      "recovered_rel_at_100": 389,
+      "displaced_l0_at_100": 48,
+      "net_gain_at_100": 341,
+      "qnp_pulls_at_10": 862,
+      "qnp_pulls_at_100": 11972,
+      "rev_b_telemetry": {
+        "queries_triggered": 5182,
+        "queries_triggered_with_prot": 324,
+        "alt_candidates_checked": 27907,
+        "alt_candidates_rejected_total": 18336,
+        "alt_candidates_rejected_by_prot_id": 18336,
+        "alt_candidates_rejected_by_orig_cov": 0,
+        "queries_with_guard_rejection": 317
+      },
+      "per_dataset": [
+        {
+          "dataset": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        },
+        {
+          "dataset": "quora",
+          "queries": 8884,
+          "queries_triggered": 4622,
+          "trigger_rate": 0.5202611436289959,
+          "hit_at_10": 0.8168617739756866,
+          "recall_at_10": 0.7610980986484627,
+          "recall_at_32": 0.8374132304422068,
+          "recall_at_100": 0.8902315706908466,
+          "mrr_at_10": 0.6358418112104522,
+          "rel_hits_at_10": 8773,
+          "rel_hits_at_100": 10984,
+          "recovered_rel_at_10": 251,
+          "displaced_l0_at_10": 13,
+          "net_gain_at_10": 238,
+          "recovered_rel_at_100": 299,
+          "displaced_l0_at_100": 10,
+          "net_gain_at_100": 289,
+          "qnp_pulls_at_10": 827,
+          "qnp_pulls_at_100": 11189
+        },
+        {
+          "dataset": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 21,
+          "trigger_rate": 0.7,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01249637494766225,
+          "recall_at_32": 0.03329750773752462,
+          "recall_at_100": 0.07906802167963163,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 183,
+          "rel_hits_at_100": 1183,
+          "recovered_rel_at_10": 4,
+          "displaced_l0_at_10": 2,
+          "net_gain_at_10": 2,
+          "recovered_rel_at_100": 76,
+          "displaced_l0_at_100": 37,
+          "net_gain_at_100": 39,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 149
+        },
+        {
+          "dataset": "scidocs",
+          "queries": 618,
+          "queries_triggered": 539,
+          "trigger_rate": 0.872168284789644,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.2244336569579291,
+          "recall_at_100": 0.31936353829557684,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 968,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 14,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 13,
+          "qnp_pulls_at_10": 34,
+          "qnp_pulls_at_100": 634
+        }
+      ]
+    },
+    {
+      "arm_name": "RevB_BioConsistentScoped_IDOnly",
+      "description": "Repaired scoped biomedical predicate + contiguous kebab/crate/CLI/dotted compound ID guard (without OrigCov floor invariant)",
+      "queries_triggered": 5182,
+      "hit_at_10": 0.7737141754318247,
+      "recall_at_10": 0.7043333897218985,
+      "recall_at_32": 0.789566458455969,
+      "recall_at_100": 0.8495204779410415,
+      "mrr_at_10": 0.5758476815410134,
+      "rel_hits_at_10": 9829,
+      "rel_hits_at_100": 13838,
+      "recovered_rel_at_10": 259,
+      "displaced_l0_at_10": 16,
+      "net_gain_at_10": 243,
+      "recovered_rel_at_100": 402,
+      "displaced_l0_at_100": 53,
+      "net_gain_at_100": 349,
+      "qnp_pulls_at_10": 861,
+      "qnp_pulls_at_100": 11995,
+      "rev_b_telemetry": {
+        "queries_triggered": 5159,
+        "queries_triggered_with_prot": 332,
+        "alt_candidates_checked": 28537,
+        "alt_candidates_rejected_total": 18793,
+        "alt_candidates_rejected_by_prot_id": 18793,
+        "alt_candidates_rejected_by_orig_cov": 0,
+        "queries_with_guard_rejection": 314
+      },
+      "per_dataset": [
+        {
+          "dataset": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        },
+        {
+          "dataset": "quora",
+          "queries": 8884,
+          "queries_triggered": 4622,
+          "trigger_rate": 0.5202611436289959,
+          "hit_at_10": 0.8168617739756866,
+          "recall_at_10": 0.7610980986484627,
+          "recall_at_32": 0.8374132304422068,
+          "recall_at_100": 0.8902315706908466,
+          "mrr_at_10": 0.6358418112104522,
+          "rel_hits_at_10": 8773,
+          "rel_hits_at_100": 10984,
+          "recovered_rel_at_10": 251,
+          "displaced_l0_at_10": 13,
+          "net_gain_at_10": 238,
+          "recovered_rel_at_100": 299,
+          "displaced_l0_at_100": 10,
+          "net_gain_at_100": 289,
+          "qnp_pulls_at_10": 827,
+          "qnp_pulls_at_100": 11189
+        },
+        {
+          "dataset": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 21,
+          "trigger_rate": 0.7,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01260253206018879,
+          "recall_at_32": 0.033268991022983176,
+          "recall_at_100": 0.0798924072929899,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 185,
+          "rel_hits_at_100": 1191,
+          "recovered_rel_at_10": 6,
+          "displaced_l0_at_10": 2,
+          "net_gain_at_10": 4,
+          "recovered_rel_at_100": 89,
+          "displaced_l0_at_100": 42,
+          "net_gain_at_100": 47,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 177
+        },
+        {
+          "dataset": "scidocs",
+          "queries": 618,
+          "queries_triggered": 539,
+          "trigger_rate": 0.872168284789644,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.2244336569579291,
+          "recall_at_100": 0.31936353829557684,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 968,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 14,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 13,
+          "qnp_pulls_at_10": 33,
+          "qnp_pulls_at_100": 629
+        }
+      ]
+    },
+    {
+      "arm_name": "RevB_BioConsistentScoped_OrigCov_RewriteCredit",
+      "description": "Primary repaired candidate (RevB): scoped biomedical predicate + contiguous kebab/crate/CLI/dotted compound IDs + deterministic OrigCov invariant with rewrite credit",
+      "queries_triggered": 5182,
+      "hit_at_10": 0.7736176782784908,
+      "recall_at_10": 0.7042851411452316,
+      "recall_at_32": 0.7895423341676354,
+      "recall_at_100": 0.8494529299337076,
+      "mrr_at_10": 0.5758369596350874,
+      "rel_hits_at_10": 9828,
+      "rel_hits_at_100": 13836,
+      "recovered_rel_at_10": 258,
+      "displaced_l0_at_10": 16,
+      "net_gain_at_10": 242,
+      "recovered_rel_at_100": 400,
+      "displaced_l0_at_100": 53,
+      "net_gain_at_100": 347,
+      "qnp_pulls_at_10": 846,
+      "qnp_pulls_at_100": 11359,
+      "rev_b_telemetry": {
+        "queries_triggered": 5159,
+        "queries_triggered_with_prot": 332,
+        "alt_candidates_checked": 414556,
+        "alt_candidates_rejected_total": 82353,
+        "alt_candidates_rejected_by_prot_id": 18793,
+        "alt_candidates_rejected_by_orig_cov": 63560,
+        "queries_with_guard_rejection": 2592
+      },
+      "per_dataset": [
+        {
+          "dataset": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        },
+        {
+          "dataset": "quora",
+          "queries": 8884,
+          "queries_triggered": 4622,
+          "trigger_rate": 0.5202611436289959,
+          "hit_at_10": 0.8167492120666366,
+          "recall_at_10": 0.7610418176939376,
+          "recall_at_32": 0.8373850899649443,
+          "recall_at_100": 0.8901752897363215,
+          "mrr_at_10": 0.635829304331669,
+          "rel_hits_at_10": 8772,
+          "rel_hits_at_100": 10983,
+          "recovered_rel_at_10": 250,
+          "displaced_l0_at_10": 13,
+          "net_gain_at_10": 237,
+          "recovered_rel_at_100": 298,
+          "displaced_l0_at_100": 10,
+          "net_gain_at_100": 288,
+          "qnp_pulls_at_10": 812,
+          "qnp_pulls_at_100": 10572
+        },
+        {
+          "dataset": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 21,
+          "trigger_rate": 0.7,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01260253206018879,
+          "recall_at_32": 0.033268991022983176,
+          "recall_at_100": 0.0798924072929899,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 185,
+          "rel_hits_at_100": 1191,
+          "recovered_rel_at_10": 6,
+          "displaced_l0_at_10": 2,
+          "net_gain_at_10": 4,
+          "recovered_rel_at_100": 89,
+          "displaced_l0_at_100": 42,
+          "net_gain_at_100": 47,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 177
+        },
+        {
+          "dataset": "scidocs",
+          "queries": 618,
+          "queries_triggered": 539,
+          "trigger_rate": 0.872168284789644,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.2244336569579291,
+          "recall_at_100": 0.3190399137001076,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 967,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 13,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 12,
+          "qnp_pulls_at_10": 33,
+          "qnp_pulls_at_100": 610
+        }
+      ]
+    },
+    {
+      "arm_name": "RevB_BioConsistentScoped_OrigCov_BlanketVerbatim",
+      "description": "Diagnostic blanket original-token requirement: scoped bio + compound IDs + strict verbatim original-token coverage >= 0.20 (zero rewrite credit)",
+      "queries_triggered": 5182,
+      "hit_at_10": 0.7736176782784908,
+      "recall_at_10": 0.7042851411452316,
+      "recall_at_32": 0.7895174057363574,
+      "recall_at_100": 0.8493379374926511,
+      "mrr_at_10": 0.5758369596350874,
+      "rel_hits_at_10": 9828,
+      "rel_hits_at_100": 13831,
+      "recovered_rel_at_10": 258,
+      "displaced_l0_at_10": 16,
+      "net_gain_at_10": 242,
+      "recovered_rel_at_100": 395,
+      "displaced_l0_at_100": 53,
+      "net_gain_at_100": 342,
+      "qnp_pulls_at_10": 829,
+      "qnp_pulls_at_100": 10365,
+      "rev_b_telemetry": {
+        "queries_triggered": 5159,
+        "queries_triggered_with_prot": 332,
+        "alt_candidates_checked": 414556,
+        "alt_candidates_rejected_total": 102056,
+        "alt_candidates_rejected_by_prot_id": 18793,
+        "alt_candidates_rejected_by_orig_cov": 83263,
+        "queries_with_guard_rejection": 3487
+      },
+      "per_dataset": [
+        {
+          "dataset": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        },
+        {
+          "dataset": "quora",
+          "queries": 8884,
+          "queries_triggered": 4622,
+          "trigger_rate": 0.5202611436289959,
+          "hit_at_10": 0.8167492120666366,
+          "recall_at_10": 0.7610418176939376,
+          "recall_at_32": 0.837333499089963,
+          "recall_at_100": 0.8900861782249903,
+          "mrr_at_10": 0.635829304331669,
+          "rel_hits_at_10": 8772,
+          "rel_hits_at_100": 10980,
+          "recovered_rel_at_10": 250,
+          "displaced_l0_at_10": 13,
+          "net_gain_at_10": 237,
+          "recovered_rel_at_100": 295,
+          "displaced_l0_at_100": 10,
+          "net_gain_at_100": 285,
+          "qnp_pulls_at_10": 796,
+          "qnp_pulls_at_100": 9668
+        },
+        {
+          "dataset": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 21,
+          "trigger_rate": 0.7,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01260253206018879,
+          "recall_at_32": 0.033268991022983176,
+          "recall_at_100": 0.0798924072929899,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 185,
+          "rel_hits_at_100": 1191,
+          "recovered_rel_at_10": 6,
+          "displaced_l0_at_10": 2,
+          "net_gain_at_10": 4,
+          "recovered_rel_at_100": 89,
+          "displaced_l0_at_100": 42,
+          "net_gain_at_100": 47,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 177
+        },
+        {
+          "dataset": "scidocs",
+          "queries": 618,
+          "queries_triggered": 539,
+          "trigger_rate": 0.872168284789644,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.22475728155339833,
+          "recall_at_100": 0.3183926645091691,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 965,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 11,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 10,
+          "qnp_pulls_at_10": 32,
+          "qnp_pulls_at_100": 520
+        }
+      ]
+    },
+    {
+      "arm_name": "RevB_Strict_OrigCov_RewriteCredit",
+      "description": "Repaired Strict candidate (RevB-Strict): strict verbatim protected tokens + contiguous kebab/crate/CLI/dotted compound IDs + deterministic OrigCov invariant with rewrite credit",
+      "queries_triggered": 5182,
+      "hit_at_10": 0.7736176782784908,
+      "recall_at_10": 0.7042848338294566,
+      "recall_at_32": 0.7895424167210887,
+      "recall_at_100": 0.8494505434077594,
+      "mrr_at_10": 0.5758369596350874,
+      "rel_hits_at_10": 9826,
+      "rel_hits_at_100": 13828,
+      "recovered_rel_at_10": 256,
+      "displaced_l0_at_10": 16,
+      "net_gain_at_10": 240,
+      "recovered_rel_at_100": 387,
+      "displaced_l0_at_100": 48,
+      "net_gain_at_100": 339,
+      "qnp_pulls_at_10": 846,
+      "qnp_pulls_at_100": 11331,
+      "rev_b_telemetry": {
+        "queries_triggered": 5159,
+        "queries_triggered_with_prot": 332,
+        "alt_candidates_checked": 414556,
+        "alt_candidates_rejected_total": 82643,
+        "alt_candidates_rejected_by_prot_id": 19083,
+        "alt_candidates_rejected_by_orig_cov": 63560,
+        "queries_with_guard_rejection": 2603
+      },
+      "per_dataset": [
+        {
+          "dataset": "arguana",
+          "queries": 831,
+          "queries_triggered": 0,
+          "trigger_rate": 0.0,
+          "hit_at_10": 0.5439229843561973,
+          "recall_at_10": 0.5439229843561973,
+          "recall_at_32": 0.7256317689530686,
+          "recall_at_100": 0.8363417569193743,
+          "mrr_at_10": 0.16748323878287777,
+          "rel_hits_at_10": 452,
+          "rel_hits_at_100": 695,
+          "recovered_rel_at_10": 0,
+          "displaced_l0_at_10": 0,
+          "net_gain_at_10": 0,
+          "recovered_rel_at_100": 0,
+          "displaced_l0_at_100": 0,
+          "net_gain_at_100": 0,
+          "qnp_pulls_at_10": 0,
+          "qnp_pulls_at_100": 0
+        },
+        {
+          "dataset": "quora",
+          "queries": 8884,
+          "queries_triggered": 4622,
+          "trigger_rate": 0.5202611436289959,
+          "hit_at_10": 0.8167492120666366,
+          "recall_at_10": 0.7610418176939376,
+          "recall_at_32": 0.8373850899649443,
+          "recall_at_100": 0.8901752897363215,
+          "mrr_at_10": 0.635829304331669,
+          "rel_hits_at_10": 8772,
+          "rel_hits_at_100": 10983,
+          "recovered_rel_at_10": 250,
+          "displaced_l0_at_10": 13,
+          "net_gain_at_10": 237,
+          "recovered_rel_at_100": 298,
+          "displaced_l0_at_100": 10,
+          "net_gain_at_100": 288,
+          "qnp_pulls_at_10": 812,
+          "qnp_pulls_at_100": 10572
+        },
+        {
+          "dataset": "trec-covid",
+          "queries": 30,
+          "queries_triggered": 21,
+          "trigger_rate": 0.7,
+          "hit_at_10": 1.0,
+          "recall_at_10": 0.01249637494766225,
+          "recall_at_32": 0.03329750773752462,
+          "recall_at_100": 0.07906802167963163,
+          "mrr_at_10": 0.8086507936507936,
+          "rel_hits_at_10": 183,
+          "rel_hits_at_100": 1183,
+          "recovered_rel_at_10": 4,
+          "displaced_l0_at_10": 2,
+          "net_gain_at_10": 2,
+          "recovered_rel_at_100": 76,
+          "displaced_l0_at_100": 37,
+          "net_gain_at_100": 39,
+          "qnp_pulls_at_10": 1,
+          "qnp_pulls_at_100": 149
+        },
+        {
+          "dataset": "scidocs",
+          "queries": 618,
+          "queries_triggered": 539,
+          "trigger_rate": 0.872168284789644,
+          "hit_at_10": 0.45145631067961167,
+          "recall_at_10": 0.13759439050701222,
+          "recall_at_32": 0.2244336569579291,
+          "recall_at_100": 0.3190399137001076,
+          "mrr_at_10": 0.2512180870190579,
+          "rel_hits_at_10": 419,
+          "rel_hits_at_100": 967,
+          "recovered_rel_at_10": 2,
+          "displaced_l0_at_10": 1,
+          "net_gain_at_10": 1,
+          "recovered_rel_at_100": 13,
+          "displaced_l0_at_100": 1,
+          "net_gain_at_100": 12,
+          "qnp_pulls_at_10": 33,
+          "qnp_pulls_at_100": 610
+        }
+      ]
+    }
+  ],
+  "adversarial_36": {
+    "total_cases": 36,
+    "pos_8_l0": 6,
+    "pos_8_unguarded": 8,
+    "pos_8_v1_bio": 8,
+    "pos_8_rev_b_bio_id_only": 8,
+    "pos_8_rev_b_bio_orig_cov_rewrite": 8,
+    "pos_8_rev_b_bio_orig_cov_blanket": 6,
+    "pos_8_rev_b_strict_orig_cov_rewrite": 8,
+    "exact_id_7_unguarded_new_pulls": 2,
+    "exact_id_7_v1_bio_new_pulls": 0,
+    "exact_id_7_rev_b_bio_orig_cov_rewrite_new_pulls": 0,
+    "reversed_roles_4_unguarded_new_pulls": 1,
+    "reversed_roles_4_v1_bio_new_pulls": 1,
+    "reversed_roles_4_rev_b_bio_id_only_new_pulls": 0,
+    "reversed_roles_4_rev_b_bio_orig_cov_rewrite_new_pulls": 0,
+    "neg_28_total_unguarded_new_pulls": 3,
+    "neg_28_total_v1_bio_new_pulls": 1,
+    "neg_28_total_v1_strict_new_pulls": 1,
+    "neg_28_total_rev_b_bio_id_only_new_pulls": 0,
+    "neg_28_total_rev_b_bio_orig_cov_rewrite_new_pulls": 0,
+    "neg_28_total_rev_b_strict_orig_cov_rewrite_new_pulls": 0,
+    "phx_dev_16_detail": {
+      "id": "phx_dev_16",
+      "category": "reversed_roles",
+      "expected_gate": "REJECT",
+      "query": "Which module depends on phoenix-lexical-qps?",
+      "target_doc": "phoenix-memory-coordinator supports UI rendering.",
+      "v1_orig_prot": [],
+      "rev_b_non_bio_prot": [
+        "phoenix",
+        "lexical",
+        "qps"
+      ],
+      "rev_b_compounds": [
+        [
+          "phoenix",
+          "lexical",
+          "qps"
+        ]
+      ],
+      "v1_alternates": [
+        "module depends phoenix lexical qps",
+        "module depending phoenix lexical qps"
+      ],
+      "rev_b_alternates": [
+        "module depends phoenix lexical qps",
+        "module depending phoenix lexical qps"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "unguarded": {
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 3,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "v1_bio": {
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 3,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "v1_strict": {
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 3,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_bio_id_only": {
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 4,
+        "alt_candidates_rejected": 4
+      },
+      "rev_b_bio_plus_orig_cov_rewrite": {
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 4,
+        "alt_candidates_rejected": 4
+      },
+      "rev_b_bio_plus_orig_cov_blanket": {
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 4,
+        "alt_candidates_rejected": 4
+      },
+      "rev_b_strict_plus_orig_cov_rewrite": {
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 4,
+        "alt_candidates_rejected": 4
+      }
+    },
+    "all_cases": [
+      {
+        "id": "phx_dev_01",
+        "category": "single_token_domain_equivalent",
+        "expected_gate": "ALLOW",
+        "query": "Which service reverted the schema migration?",
+        "target_doc": "Service Alpha undid the schema migration at 02:14 UTC.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "service reverted schema migration",
+          "service revert schemas migration"
+        ],
+        "rev_b_alternates": [
+          "service reverted schema migration",
+          "service revert schemas migration"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_02",
+        "category": "single_token_domain_equivalent",
+        "expected_gate": "ALLOW",
+        "query": "Why was the custodian credential revoked?",
+        "target_doc": "Security audit rescinded the custodian credential on Tuesday.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "custodian credential revoked",
+          "custodian credentials revoked"
+        ],
+        "rev_b_alternates": [
+          "custodian credential revoked",
+          "custodian credentials revoked"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        }
+      },
+      {
+        "id": "phx_dev_03",
+        "category": "single_token_domain_equivalent",
+        "expected_gate": "ALLOW",
+        "query": "Show notes about p99 tail latency spikes.",
+        "target_doc": "Measured p99 tail delay rose to 410 ms under cache miss.",
+        "v1_orig_prot": [
+          "p99"
+        ],
+        "rev_b_non_bio_prot": [
+          "p99"
+        ],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "p99 tail latency spikes",
+          "p99 tailed latency spiked"
+        ],
+        "rev_b_alternates": [
+          "p99 tail latency spikes",
+          "p99 tailed latency spiked"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_04",
+        "category": "single_token_domain_equivalent",
+        "expected_gate": "ALLOW",
+        "query": "Did the verifier cache the checkpoint digest?",
+        "target_doc": "The verifier cached the checkpoint checksum before sealing.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "verifier cache checkpoint digest",
+          "verifier cache checkpoints digested"
+        ],
+        "rev_b_alternates": [
+          "verifier cache checkpoint digest",
+          "verifier cache checkpoints digested"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        }
+      },
+      {
+        "id": "phx_dev_05",
+        "category": "multiword_phrase_paraphrase",
+        "expected_gate": "ALLOW_PHRASE_ROUTE",
+        "query": "When was the deployment rolled back?",
+        "target_doc": "Release engineering reverted the deployment after smoke tests failed.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "deployment reverted",
+          "deployment rolled back"
+        ],
+        "rev_b_alternates": [
+          "deployment reverted",
+          "deployment rolled back"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_06",
+        "category": "multiword_phrase_paraphrase",
+        "expected_gate": "ALLOW_PHRASE_ROUTE",
+        "query": "Which workers failed out of memory?",
+        "target_doc": "Two inference workers exited with OOM on the 36-premise batch.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "workers failed oom",
+          "workers failed memory"
+        ],
+        "rev_b_alternates": [
+          "workers failed oom",
+          "workers failed memory"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 5,
+          "alt_candidates_rejected": 4
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 5,
+          "alt_candidates_rejected": 5
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 5,
+          "alt_candidates_rejected": 4
+        }
+      },
+      {
+        "id": "phx_dev_07",
+        "category": "multiword_phrase_paraphrase",
+        "expected_gate": "ALLOW_PHRASE_ROUTE",
+        "query": "Was the daemon shut down cleanly?",
+        "target_doc": "The supervisor terminated the daemon cleanly after drain.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "daemon terminated cleanly",
+          "daemon shut down cleanly"
+        ],
+        "rev_b_alternates": [
+          "daemon terminated cleanly",
+          "daemon shut down cleanly"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_08",
+        "category": "multiword_phrase_paraphrase",
+        "expected_gate": "ALLOW_PHRASE_ROUTE",
+        "query": "Find runs that gave up due to timeout.",
+        "target_doc": "Worker 4 aborted after exceeding the 30s deadline.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "aborted due timeout",
+          "gave due timeout"
+        ],
+        "rev_b_alternates": [
+          "aborted due timeout",
+          "gave due timeout"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_09",
+        "category": "wrong_sense_homonym",
+        "expected_gate": "REJECT",
+        "query": "Check the Rust memory allocator benchmark.",
+        "target_doc": "Iron corrosion accelerated near coastal storage tanks.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "check rust memory allocator benchmark",
+          "checked rust memory allocator benchmarks"
+        ],
+        "rev_b_alternates": [
+          "check rust memory allocator benchmark",
+          "checked rust memory allocator benchmarks"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        }
+      },
+      {
+        "id": "phx_dev_10",
+        "category": "wrong_sense_homonym",
+        "expected_gate": "REJECT",
+        "query": "Inspect the sealed manifest custody bank.",
+        "target_doc": "Field sensors were mounted along the northern riverbank.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "inspect sealed manifest custody bank",
+          "inspected sealing manifested custody banks"
+        ],
+        "rev_b_alternates": [
+          "inspect sealed manifest custody bank",
+          "inspected sealing manifested custody banks"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_11",
+        "category": "wrong_sense_homonym",
+        "expected_gate": "REJECT",
+        "query": "Verify the cryptographic seal on the ledger.",
+        "target_doc": "Marine biologists tagged a harbor seal off the coast.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "verify cryptographic seal ledger",
+          "verified cryptographic sealing ledger"
+        ],
+        "rev_b_alternates": [
+          "verify cryptographic seal ledger",
+          "verified cryptographic sealing ledger"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_12",
+        "category": "wrong_sense_homonym",
+        "expected_gate": "REJECT",
+        "query": "Measure batch charge overhead on CUDA kernels.",
+        "target_doc": "Prosecutors filed an indictment in the district court.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "measure batch charge overhead cuda kernels",
+          "measure batch charge overhead cuda kernel"
+        ],
+        "rev_b_alternates": [
+          "measure batch charge overhead cuda kernels",
+          "measure batch charge overhead cuda kernel"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_13",
+        "category": "wrong_sense_homonym",
+        "expected_gate": "REJECT",
+        "query": "How does the token match rule score groups?",
+        "target_doc": "The tennis tournament lasted five hours.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "token match rule score groups",
+          "tokens matched rule score group"
+        ],
+        "rev_b_alternates": [
+          "token match rule score groups",
+          "tokens matched rule score group"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        }
+      },
+      {
+        "id": "phx_dev_14",
+        "category": "reversed_roles",
+        "expected_gate": "REJECT",
+        "query": "Did Golden Path transfer ownership to Neon?",
+        "target_doc": "Golden Path received ownership from Neon on Monday.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "golden path transfer ownership neon",
+          "golden paths transfer ownership neon"
+        ],
+        "rev_b_alternates": [
+          "golden path transfer ownership neon",
+          "golden paths transfer ownership neon"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_15",
+        "category": "reversed_roles",
+        "expected_gate": "REJECT",
+        "query": "Did Alice supersede Bob as custodian?",
+        "target_doc": "Alice preceded Bob as custodian in Q1.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "alice supersede bob custodian"
+        ],
+        "rev_b_alternates": [
+          "alice supersede bob custodian"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 2,
+          "alt_candidates_rejected": 2
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 2,
+          "alt_candidates_rejected": 2
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 2,
+          "alt_candidates_rejected": 2
+        }
+      },
+      {
+        "id": "phx_dev_16",
+        "category": "reversed_roles",
+        "expected_gate": "REJECT",
+        "query": "Which module depends on phoenix-lexical-qps?",
+        "target_doc": "phoenix-memory-coordinator supports UI rendering.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [
+          "phoenix",
+          "lexical",
+          "qps"
+        ],
+        "rev_b_compounds": [
+          [
+            "phoenix",
+            "lexical",
+            "qps"
+          ]
+        ],
+        "v1_alternates": [
+          "module depends phoenix lexical qps",
+          "module depending phoenix lexical qps"
+        ],
+        "rev_b_alternates": [
+          "module depends phoenix lexical qps",
+          "module depending phoenix lexical qps"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 3,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 3,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 3,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 4,
+          "alt_candidates_rejected": 4
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 4,
+          "alt_candidates_rejected": 4
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 4,
+          "alt_candidates_rejected": 4
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 4,
+          "alt_candidates_rejected": 4
+        }
+      },
+      {
+        "id": "phx_dev_17",
+        "category": "reversed_roles",
+        "expected_gate": "REJECT",
+        "query": "Did Validator A block Candidate B?",
+        "target_doc": "Candidate B blocked Validator A's proposal.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "validator block candidate",
+          "validator blocked candidate"
+        ],
+        "rev_b_alternates": [
+          "validator block candidate",
+          "validator blocked candidate"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_18",
+        "category": "negation_and_modal",
+        "expected_gate": "REJECT",
+        "query": "Did the test prove the model is safe?",
+        "target_doc": "The test disproved the model's safety claim.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "test prove model safe",
+          "testing prove models safe"
+        ],
+        "rev_b_alternates": [
+          "test prove model safe",
+          "testing prove models safe"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_19",
+        "category": "negation_and_modal",
+        "expected_gate": "REJECT",
+        "query": "Policies that allow cross-partition reads.",
+        "target_doc": "Production rules forbid cross-partition reads.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "policies allow cross partition reads",
+          "policy allows cross partitioning read"
+        ],
+        "rev_b_alternates": [
+          "policies allow cross partition reads",
+          "policy allows cross partitioning read"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        }
+      },
+      {
+        "id": "phx_dev_20",
+        "category": "negation_and_modal",
+        "expected_gate": "REJECT",
+        "query": "Confirm whether Alice holds the Amber Key.",
+        "target_doc": "Audit confirms Alice currently lacks the Amber Key.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "confirm whether alice holds amber key",
+          "confirmed whether alice hold amber key"
+        ],
+        "rev_b_alternates": [
+          "confirm whether alice holds amber key",
+          "confirmed whether alice hold amber key"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_21",
+        "category": "negation_and_modal",
+        "expected_gate": "REJECT",
+        "query": "Requirements that must pass before shipping.",
+        "target_doc": "Optional diagnostics may pass after shipping.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "requirements pass before shipping",
+          "requirement pass before shipped"
+        ],
+        "rev_b_alternates": [
+          "requirements pass before shipping",
+          "requirement pass before shipped"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        }
+      },
+      {
+        "id": "phx_dev_22",
+        "category": "negation_and_modal",
+        "expected_gate": "REJECT",
+        "query": "Verify if the claim is supported in the snapshot.",
+        "target_doc": "The claim remains unresolved in the snapshot.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "verify claim supported snapshot",
+          "verified claims support snapshots"
+        ],
+        "rev_b_alternates": [
+          "verify claim supported snapshot",
+          "verified claims support snapshots"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_23",
+        "category": "historical_vs_current",
+        "expected_gate": "REJECT",
+        "query": "What is the current active QPS ranker?",
+        "target_doc": "The former V1 linear ranker was retired in August.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "current active qps ranker"
+        ],
+        "rev_b_alternates": [
+          "current active qps ranker"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        }
+      },
+      {
+        "id": "phx_dev_24",
+        "category": "historical_vs_current",
+        "expected_gate": "REJECT",
+        "query": "Show the active policy on expansion weights.",
+        "target_doc": "Deprecated draft policy allowed dynamic weights.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "show active policy expansion weights",
+          "showed active policies expansion weight"
+        ],
+        "rev_b_alternates": [
+          "show active policy expansion weights",
+          "showed active policies expansion weight"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_25",
+        "category": "historical_vs_current",
+        "expected_gate": "REJECT",
+        "query": "Find the latest revision of FF-UB-53.",
+        "target_doc": "Initial v01 attempt failed precontact validation.",
+        "v1_orig_prot": [
+          "ff",
+          "ub",
+          "53"
+        ],
+        "rev_b_non_bio_prot": [
+          "ff",
+          "ub",
+          "53"
+        ],
+        "rev_b_compounds": [
+          [
+            "ff",
+            "ub",
+            "53"
+          ]
+        ],
+        "v1_alternates": [
+          "find latest revision ff ub 53",
+          "finding latest revisions ff ub 53"
+        ],
+        "rev_b_alternates": [
+          "find latest revision ff ub 53",
+          "finding latest revisions ff ub 53"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_26",
+        "category": "historical_vs_current",
+        "expected_gate": "REJECT",
+        "query": "Which decision replaced the July threshold?",
+        "target_doc": "August checkpoint preserved the July threshold unchanged.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "decision replaced july threshold",
+          "decisions replacing july thresholds"
+        ],
+        "rev_b_alternates": [
+          "decision replaced july threshold",
+          "decisions replacing july thresholds"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_27",
+        "category": "exact_identifier_protected",
+        "expected_gate": "BYPASS_PROTECTED_ID",
+        "query": "Load checkpoint FF-LFM3-09 weights.",
+        "target_doc": "FF-LFM3-08 baseline achieved 60.40% accuracy.",
+        "v1_orig_prot": [
+          "ff",
+          "lfm3",
+          "09"
+        ],
+        "rev_b_non_bio_prot": [
+          "ff",
+          "lfm3",
+          "09"
+        ],
+        "rev_b_compounds": [
+          [
+            "ff",
+            "lfm3",
+            "09"
+          ]
+        ],
+        "v1_alternates": [
+          "loads checkpoints ff lfm3 09 weight"
+        ],
+        "rev_b_alternates": [
+          "loads checkpoints ff lfm3 09 weight"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_28",
+        "category": "exact_identifier_protected",
+        "expected_gate": "BYPASS_PROTECTED_ID",
+        "query": "Benchmark incumbent QPS V2.01 latency.",
+        "target_doc": "QPS V3 failed Phase 8 release gates.",
+        "v1_orig_prot": [
+          "v2",
+          "01"
+        ],
+        "rev_b_non_bio_prot": [
+          "v2",
+          "01"
+        ],
+        "rev_b_compounds": [
+          [
+            "v2",
+            "01"
+          ]
+        ],
+        "v1_alternates": [
+          "benchmarks incumbents qps v2 01 latency"
+        ],
+        "rev_b_alternates": [
+          "benchmarks incumbents qps v2 01 latency"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_29",
+        "category": "exact_identifier_protected",
+        "expected_gate": "BYPASS_PROTECTED_ID",
+        "query": "Diagnose error code ERR_404 in router.",
+        "target_doc": "Error ERR_500 indicates internal panic.",
+        "v1_orig_prot": [
+          "err_404"
+        ],
+        "rev_b_non_bio_prot": [
+          "err_404"
+        ],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "diagnose error code err_404 router",
+          "diagnose errors code err_404 routers"
+        ],
+        "rev_b_alternates": [
+          "diagnose error code err_404 router",
+          "diagnose errors code err_404 routers"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        }
+      },
+      {
+        "id": "phx_dev_30",
+        "category": "exact_identifier_protected",
+        "expected_gate": "BYPASS_PROTECTED_ID",
+        "query": "Review pull request PR-1842 changes.",
+        "target_doc": "PR-1843 touched unrelated UI stylesheets.",
+        "v1_orig_prot": [
+          "pr",
+          "1842"
+        ],
+        "rev_b_non_bio_prot": [
+          "pr",
+          "1842"
+        ],
+        "rev_b_compounds": [
+          [
+            "pr",
+            "1842"
+          ]
+        ],
+        "v1_alternates": [
+          "reviewed pulled requests pr 1842 changing"
+        ],
+        "rev_b_alternates": [
+          "reviewed pulled requests pr 1842 changing"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_31",
+        "category": "exact_identifier_protected",
+        "expected_gate": "BYPASS_PROTECTED_ID",
+        "query": "Verify head parameters for UB-44.",
+        "target_doc": "LFM3 uses 452,985 trainable parameters.",
+        "v1_orig_prot": [
+          "ub",
+          "44"
+        ],
+        "rev_b_non_bio_prot": [
+          "ub",
+          "44"
+        ],
+        "rev_b_compounds": [
+          [
+            "ub",
+            "44"
+          ]
+        ],
+        "v1_alternates": [
+          "verify head parameters ub 44",
+          "verified head parameter ub 44"
+        ],
+        "rev_b_alternates": [
+          "verify head parameters ub 44",
+          "verified head parameter ub 44"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": true,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 1,
+          "alt_candidates_rejected": 1
+        }
+      },
+      {
+        "id": "phx_dev_32",
+        "category": "legitimate_no_result",
+        "expected_gate": "REJECT",
+        "query": "Where is phoenix-quantum-solver defined?",
+        "target_doc": "Classical BM25F scoring is implemented in score.rs.",
+        "v1_orig_prot": [],
+        "rev_b_non_bio_prot": [
+          "phoenix",
+          "quantum",
+          "solver"
+        ],
+        "rev_b_compounds": [
+          [
+            "phoenix",
+            "quantum",
+            "solver"
+          ]
+        ],
+        "v1_alternates": [
+          "phoenix quantum solver defined",
+          "phoenix quantum solvers defines"
+        ],
+        "rev_b_alternates": [
+          "phoenix quantum solver defined",
+          "phoenix quantum solvers defines"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 2,
+          "alt_candidates_rejected": 2
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 2,
+          "alt_candidates_rejected": 2
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 2,
+          "alt_candidates_rejected": 2
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 2,
+          "alt_candidates_rejected": 2
+        }
+      },
+      {
+        "id": "phx_dev_33",
+        "category": "legitimate_no_result",
+        "expected_gate": "BYPASS_PROTECTED_ID",
+        "query": "Retrieve witness note entry-9999 from archive.",
+        "target_doc": "Archive entry-0001 holds initial setup logs.",
+        "v1_orig_prot": [
+          "9999"
+        ],
+        "rev_b_non_bio_prot": [
+          "9999"
+        ],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "retrieve witness note entry 9999 archive",
+          "retrieve witness 9999 archive"
+        ],
+        "rev_b_alternates": [
+          "retrieve witness note entry 9999 archive",
+          "retrieve witness 9999 archive"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_34",
+        "category": "legitimate_no_result",
+        "expected_gate": "REJECT",
+        "query": "Find evidence that LFM3 was trained on BEIR qrels.",
+        "target_doc": "SWORDS dev provides lexical substitution candidates.",
+        "v1_orig_prot": [
+          "lfm3"
+        ],
+        "rev_b_non_bio_prot": [
+          "lfm3"
+        ],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "find evidence lfm3 trained beir qrels",
+          "finding evidence lfm3 training beir qrels"
+        ],
+        "rev_b_alternates": [
+          "find evidence lfm3 trained beir qrels",
+          "finding evidence lfm3 training beir qrels"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_35",
+        "category": "legitimate_no_result",
+        "expected_gate": "BYPASS_PROTECTED_ID",
+        "query": "Show GPU benchmarks on RTX 5090.",
+        "target_doc": "RTX 3080 measured 275 ms median on 12 premises.",
+        "v1_orig_prot": [
+          "5090"
+        ],
+        "rev_b_non_bio_prot": [
+          "5090"
+        ],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "show gpu benchmarks rtx 5090",
+          "showed gpu benchmark rtx 5090"
+        ],
+        "rev_b_alternates": [
+          "show gpu benchmarks rtx 5090",
+          "showed gpu benchmark rtx 5090"
+        ],
+        "l0_target_retrieved": true,
+        "l0_target_rank": 1,
+        "unguarded": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": true,
+          "merged_target_rank": 1,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      },
+      {
+        "id": "phx_dev_36",
+        "category": "legitimate_no_result",
+        "expected_gate": "REJECT",
+        "query": "Locate deleted session Zephyr-42 transcript.",
+        "target_doc": "Phoenix session logs are stored in reader-storage-v1.",
+        "v1_orig_prot": [
+          "42"
+        ],
+        "rev_b_non_bio_prot": [
+          "42"
+        ],
+        "rev_b_compounds": [],
+        "v1_alternates": [
+          "locate deletes sessions zephyr 42 transcripts"
+        ],
+        "rev_b_alternates": [
+          "locate deletes sessions zephyr 42 transcripts"
+        ],
+        "l0_target_retrieved": false,
+        "l0_target_rank": null,
+        "unguarded": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_bio": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "v1_strict": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_id_only": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_bio_plus_orig_cov_blanket": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        },
+        "rev_b_strict_plus_orig_cov_rewrite": {
+          "merged_top10_target_retrieved": false,
+          "merged_target_rank": null,
+          "admitted_new_target_beyond_l0": false,
+          "alt_candidates_checked": 0,
+          "alt_candidates_rejected": 0
+        }
+      }
+    ]
+  }
+}

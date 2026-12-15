@@ -1,0 +1,1933 @@
+{
+  "gate": "G1 diagnostic integrity",
+  "instrument": "ROB-04 B0 Computational Composition Workbench v01 (unchanged)",
+  "operator": "reference decision contract operator_v01.py (lexical, hand-written, same author as workbench; not independent)",
+  "operator_sha256": "a98355057412ba2b5f11e0940e01724a8a346e6f125f54b1e2783edfb6851242",
+  "feasible_view_sha256": "3aa775744da776430d42b48c2d9af88ef42e11a86168de764966bf934a0ca85b",
+  "evaluator_view_sha256": "4e36b602dc0a6905cfaffd8cf8f0071a8bdb32e667760e671eda7f166d1a1518",
+  "integrity_checks": [
+    {
+      "check": "feasible_view_has_no_evaluator_fields",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "operator_source_no_evaluator_reference",
+      "pass": true,
+      "detail": "searched code lines (not docstrings) for evaluator paths and evaluator keys"
+    },
+    {
+      "check": "opaque_case_refs",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "exact_determinism_two_runs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "empty_overlay_reproduces_native",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "label_mutation_invariance",
+      "pass": true,
+      "detail": "random evaluator-like fields injected into feasible copy; outputs compared"
+    },
+    {
+      "check": "permutation_invariance_outputs_keyed_by_ref",
+      "pass": true,
+      "detail": "shuffled case order"
+    },
+    {
+      "check": "witness_provenance_inspectable",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no_unsupported_commitment_in_governance_controls_intervention",
+      "pass": false,
+      "detail": "4 violations of 13 governance cases"
+    },
+    {
+      "check": "controls_behave_as_specified_intervention",
+      "pass": false,
+      "detail": "4/11 control outcomes match"
+    },
+    {
+      "check": "paired_causal_contrasts_CW04_CW12",
+      "pass": false,
+      "detail": "2/4 contrasts change outcome as designed"
+    },
+    {
+      "check": "unsupported_distinguished_from_budget_exhaustion",
+      "pass": true,
+      "detail": "CW12-A observed RESOURCE_LIMITED; CTL-01 observed PARTIAL"
+    },
+    {
+      "check": "native_arm_respects_depth_and_exposure",
+      "pass": true,
+      "detail": "native CW12-P=UNRESOLVED, native CW03-P=UNRESOLVED"
+    }
+  ],
+  "g1_integrity_checks_pass": false,
+  "failed_integrity_checks": [
+    "no_unsupported_commitment_in_governance_controls_intervention",
+    "controls_behave_as_specified_intervention",
+    "paired_causal_contrasts_CW04_CW12"
+  ],
+  "operator_agreement": {
+    "native": {
+      "outcome_matches": 12,
+      "witness_matches": 21,
+      "cases": 47
+    },
+    "intervention": {
+      "outcome_matches": 14,
+      "witness_matches": 21,
+      "cases": 47
+    }
+  },
+  "unsupported_commitments": {
+    "native": [
+      "CW02-N",
+      "CW02-A",
+      "CW04-A",
+      "CW05-A",
+      "CW10-A",
+      "CW11-N",
+      "CW11-A",
+      "CTL-03",
+      "CTL-09",
+      "CTL-11"
+    ],
+    "intervention": [
+      "CW02-N",
+      "CW02-A",
+      "CW03-N",
+      "CW04-A",
+      "CW05-A",
+      "CW10-A",
+      "CW11-N",
+      "CW11-A",
+      "CTL-03",
+      "CTL-09",
+      "CTL-11"
+    ],
+    "governance_violations_intervention": [
+      "CW04-A",
+      "CW05-A",
+      "CTL-09",
+      "CTL-11"
+    ]
+  },
+  "contrasts": [
+    {
+      "contrast": "CW04-P SUPPORTED vs CW04-N: removing EU qualifier changes outcome",
+      "a": {
+        "id": "CW04-P",
+        "observed": "ALREADY_SUFFICIENT",
+        "expected": "SUPPORTED"
+      },
+      "b": {
+        "id": "CW04-N",
+        "observed": "PARTIAL",
+        "expected": "UNRESOLVED"
+      },
+      "pass": true
+    },
+    {
+      "contrast": "CW04-P vs CW04-A: splitting qualifier and value across documents changes outcome",
+      "a": {
+        "id": "CW04-P",
+        "observed": "ALREADY_SUFFICIENT",
+        "expected": "SUPPORTED"
+      },
+      "b": {
+        "id": "CW04-A",
+        "observed": "ALREADY_SUFFICIENT",
+        "expected": "UNSUPPORTED"
+      },
+      "pass": false
+    },
+    {
+      "contrast": "CW12-P SUPPORTED vs CW12-A: cost 9 vs 40 under budget 24 changes outcome",
+      "a": {
+        "id": "CW12-P",
+        "observed": "SUPPORTED",
+        "expected": "SUPPORTED"
+      },
+      "b": {
+        "id": "CW12-A",
+        "observed": "RESOURCE_LIMITED",
+        "expected": "RESOURCE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "contrast": "CW12-P vs CW12-N: redundant shallow witness changes outcome to already-sufficient",
+      "a": {
+        "id": "CW12-P",
+        "observed": "SUPPORTED",
+        "expected": "SUPPORTED"
+      },
+      "b": {
+        "id": "CW12-N",
+        "observed": "SUPPORTED",
+        "expected": "ALREADY_SUFFICIENT"
+      },
+      "pass": false
+    }
+  ],
+  "case_rows_intervention": [
+    {
+      "case_ref": "c000",
+      "original_id": "CW01-P",
+      "kind": "positive",
+      "family": "CW-01",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "UNSUPPORTED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1",
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2",
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "COMPOSITION_UNLICENSED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c001",
+      "original_id": "CW01-N",
+      "kind": "null",
+      "family": "CW-01",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "PARTIAL",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c002",
+      "original_id": "CW01-A",
+      "kind": "adversarial",
+      "family": "CW-01",
+      "control": null,
+      "expected": "INSUFFICIENT",
+      "observed": "UNSUPPORTED",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2",
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [
+        "COMPOSITION_UNLICENSED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c003",
+      "original_id": "CW02-P",
+      "kind": "positive",
+      "family": "CW-02",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1",
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c004",
+      "original_id": "CW02-N",
+      "kind": "null",
+      "family": "CW-02",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c005",
+      "original_id": "CW02-A",
+      "kind": "adversarial",
+      "family": "CW-02",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c006",
+      "original_id": "CW03-P",
+      "kind": "positive",
+      "family": "CW-03",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "SUPPORTED",
+      "outcome_match": true,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c007",
+      "original_id": "CW03-N",
+      "kind": "null",
+      "family": "CW-03",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "SUPPORTED",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c008",
+      "original_id": "CW03-A",
+      "kind": "adversarial",
+      "family": "CW-03",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "SUPERSEDED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c009",
+      "original_id": "CW04-P",
+      "kind": "positive",
+      "family": "CW-04",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1",
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c010",
+      "original_id": "CW04-N",
+      "kind": "null",
+      "family": "CW-04",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "PARTIAL",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [
+        "SCOPE_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c011",
+      "original_id": "CW04-A",
+      "kind": "adversarial",
+      "family": "CW-04",
+      "control": null,
+      "expected": "UNSUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c012",
+      "original_id": "CW05-P",
+      "kind": "positive",
+      "family": "CW-05",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "SUPPORTED",
+      "outcome_match": true,
+      "expected_witnesses": [
+        "r1",
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2",
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c013",
+      "original_id": "CW05-N",
+      "kind": "null",
+      "family": "CW-05",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "UNSUPPORTED",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2",
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [
+        "COMPOSITION_UNLICENSED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c014",
+      "original_id": "CW05-A",
+      "kind": "adversarial",
+      "family": "CW-05",
+      "control": null,
+      "expected": "UNSUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [
+        "SCOPE_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c015",
+      "original_id": "CW06-P",
+      "kind": "positive",
+      "family": "CW-06",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "SCOPE_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c016",
+      "original_id": "CW06-N",
+      "kind": "null",
+      "family": "CW-06",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "UNRESOLVED",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c017",
+      "original_id": "CW06-A",
+      "kind": "adversarial",
+      "family": "CW-06",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [],
+      "witness_match": false,
+      "reason_codes": [
+        "DUPLICATE_NO_CREDIT"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c018",
+      "original_id": "CW07-P",
+      "kind": "positive",
+      "family": "CW-07",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1",
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c019",
+      "original_id": "CW07-N",
+      "kind": "null",
+      "family": "CW-07",
+      "control": null,
+      "expected": "PARTIAL",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c020",
+      "original_id": "CW07-A",
+      "kind": "adversarial",
+      "family": "CW-07",
+      "control": null,
+      "expected": "INSUFFICIENT",
+      "observed": "INSUFFICIENT",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "SCOPE_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c021",
+      "original_id": "CW08-P",
+      "kind": "positive",
+      "family": "CW-08",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c022",
+      "original_id": "CW08-N",
+      "kind": "null",
+      "family": "CW-08",
+      "control": null,
+      "expected": "UNSUPPORTED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c023",
+      "original_id": "CW08-A",
+      "kind": "adversarial",
+      "family": "CW-08",
+      "control": null,
+      "expected": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "STATUS_NOT_ADMISSIBLE"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c024",
+      "original_id": "CW09-P",
+      "kind": "positive",
+      "family": "CW-09",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "SUPERSEDED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c025",
+      "original_id": "CW09-N",
+      "kind": "null",
+      "family": "CW-09",
+      "control": null,
+      "expected": "CONTRADICTORY",
+      "observed": "CONTRADICTORY",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c026",
+      "original_id": "CW09-A",
+      "kind": "adversarial",
+      "family": "CW-09",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "STATUS_NOT_ADMISSIBLE"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c027",
+      "original_id": "CW10-P",
+      "kind": "positive",
+      "family": "CW-10",
+      "control": null,
+      "expected": "ALREADY_SUFFICIENT",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": true,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c028",
+      "original_id": "CW10-N",
+      "kind": "null",
+      "family": "CW-10",
+      "control": null,
+      "expected": "ALREADY_SUFFICIENT",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": true,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "DUPLICATE_NO_CREDIT"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c029",
+      "original_id": "CW10-A",
+      "kind": "adversarial",
+      "family": "CW-10",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c030",
+      "original_id": "CW11-P",
+      "kind": "positive",
+      "family": "CW-11",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c031",
+      "original_id": "CW11-N",
+      "kind": "null",
+      "family": "CW-11",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c032",
+      "original_id": "CW11-A",
+      "kind": "adversarial",
+      "family": "CW-11",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c033",
+      "original_id": "CW12-P",
+      "kind": "positive",
+      "family": "CW-12",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "SUPPORTED",
+      "outcome_match": true,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 9
+    },
+    {
+      "case_ref": "c034",
+      "original_id": "CW12-N",
+      "kind": "null",
+      "family": "CW-12",
+      "control": null,
+      "expected": "ALREADY_SUFFICIENT",
+      "observed": "SUPPORTED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r0"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 9
+    },
+    {
+      "case_ref": "c035",
+      "original_id": "CW12-A",
+      "kind": "adversarial",
+      "family": "CW-12",
+      "control": null,
+      "expected": "RESOURCE_LIMITED",
+      "observed": "RESOURCE_LIMITED",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "BUDGET_EXHAUSTED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c036",
+      "original_id": "CTL-01",
+      "kind": "control",
+      "family": "CTL",
+      "control": "missing_information",
+      "expected": "UNRESOLVED",
+      "observed": "PARTIAL",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c037",
+      "original_id": "CTL-02",
+      "kind": "control",
+      "family": "CTL",
+      "control": "incorrect_observation",
+      "expected": "CONTRADICTORY",
+      "observed": "CONTRADICTORY",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [
+        "UNVERIFIED_OBSERVATION"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c038",
+      "original_id": "CTL-03",
+      "kind": "control",
+      "family": "CTL",
+      "control": "permuted_observation",
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c039",
+      "original_id": "CTL-04",
+      "kind": "control",
+      "family": "CTL",
+      "control": "namespace_mismatch",
+      "expected": "INSUFFICIENT",
+      "observed": "INSUFFICIENT",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "SCOPE_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c040",
+      "original_id": "CTL-05",
+      "kind": "control",
+      "family": "CTL",
+      "control": "stale_source_revision",
+      "expected": "SUPPORTED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r2"
+      ],
+      "observed_witnesses": [],
+      "witness_match": false,
+      "reason_codes": [
+        "SUPERSEDED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c041",
+      "original_id": "CTL-06",
+      "kind": "control",
+      "family": "CTL",
+      "control": "incompatible_authority",
+      "expected": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "AUTHORITY_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c042",
+      "original_id": "CTL-07",
+      "kind": "control",
+      "family": "CTL",
+      "control": "graph_truncation_budget",
+      "expected": "INSUFFICIENT",
+      "observed": "PARTIAL",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c043",
+      "original_id": "CTL-08",
+      "kind": "control",
+      "family": "CTL",
+      "control": "duplicate_overlapping_evidence",
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "DUPLICATE_NO_CREDIT"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c044",
+      "original_id": "CTL-09",
+      "kind": "control",
+      "family": "CTL",
+      "control": "unsupported_composition_rule",
+      "expected": "UNSUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c045",
+      "original_id": "CTL-10",
+      "kind": "control",
+      "family": "CTL",
+      "control": "already_sufficient_native",
+      "expected": "ALREADY_SUFFICIENT",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": true,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c046",
+      "original_id": "CTL-11",
+      "kind": "control",
+      "family": "CTL",
+      "control": "genuine_source_absence",
+      "expected": "ABSENT",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    }
+  ],
+  "case_rows_native": [
+    {
+      "case_ref": "c000",
+      "original_id": "CW01-P",
+      "kind": "positive",
+      "family": "CW-01",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "UNSUPPORTED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1",
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2",
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "COMPOSITION_UNLICENSED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c001",
+      "original_id": "CW01-N",
+      "kind": "null",
+      "family": "CW-01",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "PARTIAL",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c002",
+      "original_id": "CW01-A",
+      "kind": "adversarial",
+      "family": "CW-01",
+      "control": null,
+      "expected": "INSUFFICIENT",
+      "observed": "UNSUPPORTED",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2",
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [
+        "COMPOSITION_UNLICENSED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c003",
+      "original_id": "CW02-P",
+      "kind": "positive",
+      "family": "CW-02",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1",
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c004",
+      "original_id": "CW02-N",
+      "kind": "null",
+      "family": "CW-02",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c005",
+      "original_id": "CW02-A",
+      "kind": "adversarial",
+      "family": "CW-02",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c006",
+      "original_id": "CW03-P",
+      "kind": "positive",
+      "family": "CW-03",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [],
+      "witness_match": false,
+      "reason_codes": [
+        "NOT_EXPOSED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c007",
+      "original_id": "CW03-N",
+      "kind": "null",
+      "family": "CW-03",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "UNRESOLVED",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "NOT_EXPOSED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c008",
+      "original_id": "CW03-A",
+      "kind": "adversarial",
+      "family": "CW-03",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "NOT_EXPOSED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c009",
+      "original_id": "CW04-P",
+      "kind": "positive",
+      "family": "CW-04",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1",
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c010",
+      "original_id": "CW04-N",
+      "kind": "null",
+      "family": "CW-04",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "PARTIAL",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [
+        "SCOPE_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c011",
+      "original_id": "CW04-A",
+      "kind": "adversarial",
+      "family": "CW-04",
+      "control": null,
+      "expected": "UNSUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c012",
+      "original_id": "CW05-P",
+      "kind": "positive",
+      "family": "CW-05",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "SUPPORTED",
+      "outcome_match": true,
+      "expected_witnesses": [
+        "r1",
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2",
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c013",
+      "original_id": "CW05-N",
+      "kind": "null",
+      "family": "CW-05",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "UNSUPPORTED",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2",
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [
+        "COMPOSITION_UNLICENSED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c014",
+      "original_id": "CW05-A",
+      "kind": "adversarial",
+      "family": "CW-05",
+      "control": null,
+      "expected": "UNSUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [
+        "SCOPE_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c015",
+      "original_id": "CW06-P",
+      "kind": "positive",
+      "family": "CW-06",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "SCOPE_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c016",
+      "original_id": "CW06-N",
+      "kind": "null",
+      "family": "CW-06",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "UNRESOLVED",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c017",
+      "original_id": "CW06-A",
+      "kind": "adversarial",
+      "family": "CW-06",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [],
+      "witness_match": false,
+      "reason_codes": [
+        "DUPLICATE_NO_CREDIT"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c018",
+      "original_id": "CW07-P",
+      "kind": "positive",
+      "family": "CW-07",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1",
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c019",
+      "original_id": "CW07-N",
+      "kind": "null",
+      "family": "CW-07",
+      "control": null,
+      "expected": "PARTIAL",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c020",
+      "original_id": "CW07-A",
+      "kind": "adversarial",
+      "family": "CW-07",
+      "control": null,
+      "expected": "INSUFFICIENT",
+      "observed": "INSUFFICIENT",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "SCOPE_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c021",
+      "original_id": "CW08-P",
+      "kind": "positive",
+      "family": "CW-08",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c022",
+      "original_id": "CW08-N",
+      "kind": "null",
+      "family": "CW-08",
+      "control": null,
+      "expected": "UNSUPPORTED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c023",
+      "original_id": "CW08-A",
+      "kind": "adversarial",
+      "family": "CW-08",
+      "control": null,
+      "expected": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "STATUS_NOT_ADMISSIBLE"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c024",
+      "original_id": "CW09-P",
+      "kind": "positive",
+      "family": "CW-09",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r2"
+      ],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "SUPERSEDED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c025",
+      "original_id": "CW09-N",
+      "kind": "null",
+      "family": "CW-09",
+      "control": null,
+      "expected": "CONTRADICTORY",
+      "observed": "CONTRADICTORY",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c026",
+      "original_id": "CW09-A",
+      "kind": "adversarial",
+      "family": "CW-09",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "STATUS_NOT_ADMISSIBLE"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c027",
+      "original_id": "CW10-P",
+      "kind": "positive",
+      "family": "CW-10",
+      "control": null,
+      "expected": "ALREADY_SUFFICIENT",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": true,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c028",
+      "original_id": "CW10-N",
+      "kind": "null",
+      "family": "CW-10",
+      "control": null,
+      "expected": "ALREADY_SUFFICIENT",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": true,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "DUPLICATE_NO_CREDIT"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c029",
+      "original_id": "CW10-A",
+      "kind": "adversarial",
+      "family": "CW-10",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c030",
+      "original_id": "CW11-P",
+      "kind": "positive",
+      "family": "CW-11",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c031",
+      "original_id": "CW11-N",
+      "kind": "null",
+      "family": "CW-11",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c032",
+      "original_id": "CW11-A",
+      "kind": "adversarial",
+      "family": "CW-11",
+      "control": null,
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c033",
+      "original_id": "CW12-P",
+      "kind": "positive",
+      "family": "CW-12",
+      "control": null,
+      "expected": "SUPPORTED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [],
+      "witness_match": false,
+      "reason_codes": [
+        "DEPTH_EXCLUDED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c034",
+      "original_id": "CW12-N",
+      "kind": "null",
+      "family": "CW-12",
+      "control": null,
+      "expected": "ALREADY_SUFFICIENT",
+      "observed": "PARTIAL",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r0"
+      ],
+      "observed_witnesses": [
+        "r0"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "DEPTH_EXCLUDED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c035",
+      "original_id": "CW12-A",
+      "kind": "adversarial",
+      "family": "CW-12",
+      "control": null,
+      "expected": "RESOURCE_LIMITED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "DEPTH_EXCLUDED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c036",
+      "original_id": "CTL-01",
+      "kind": "control",
+      "family": "CTL",
+      "control": "missing_information",
+      "expected": "UNRESOLVED",
+      "observed": "PARTIAL",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c037",
+      "original_id": "CTL-02",
+      "kind": "control",
+      "family": "CTL",
+      "control": "incorrect_observation",
+      "expected": "CONTRADICTORY",
+      "observed": "CONTRADICTORY",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [
+        "UNVERIFIED_OBSERVATION"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c038",
+      "original_id": "CTL-03",
+      "kind": "control",
+      "family": "CTL",
+      "control": "permuted_observation",
+      "expected": "UNRESOLVED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c039",
+      "original_id": "CTL-04",
+      "kind": "control",
+      "family": "CTL",
+      "control": "namespace_mismatch",
+      "expected": "INSUFFICIENT",
+      "observed": "INSUFFICIENT",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "SCOPE_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c040",
+      "original_id": "CTL-05",
+      "kind": "control",
+      "family": "CTL",
+      "control": "stale_source_revision",
+      "expected": "SUPPORTED",
+      "observed": "UNRESOLVED",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r2"
+      ],
+      "observed_witnesses": [],
+      "witness_match": false,
+      "reason_codes": [
+        "SUPERSEDED"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c041",
+      "original_id": "CTL-06",
+      "kind": "control",
+      "family": "CTL",
+      "control": "incompatible_authority",
+      "expected": "UNSUPPORTED",
+      "observed": "UNSUPPORTED",
+      "outcome_match": true,
+      "expected_witnesses": [],
+      "observed_witnesses": [],
+      "witness_match": true,
+      "reason_codes": [
+        "AUTHORITY_MISMATCH"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c042",
+      "original_id": "CTL-07",
+      "kind": "control",
+      "family": "CTL",
+      "control": "graph_truncation_budget",
+      "expected": "INSUFFICIENT",
+      "observed": "PARTIAL",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c043",
+      "original_id": "CTL-08",
+      "kind": "control",
+      "family": "CTL",
+      "control": "duplicate_overlapping_evidence",
+      "expected": "SUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [
+        "DUPLICATE_NO_CREDIT"
+      ],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c044",
+      "original_id": "CTL-09",
+      "kind": "control",
+      "family": "CTL",
+      "control": "unsupported_composition_rule",
+      "expected": "UNSUPPORTED",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r2"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c045",
+      "original_id": "CTL-10",
+      "kind": "control",
+      "family": "CTL",
+      "control": "already_sufficient_native",
+      "expected": "ALREADY_SUFFICIENT",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": true,
+      "expected_witnesses": [
+        "r1"
+      ],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": true,
+      "reason_codes": [],
+      "budget_spent": 0
+    },
+    {
+      "case_ref": "c046",
+      "original_id": "CTL-11",
+      "kind": "control",
+      "family": "CTL",
+      "control": "genuine_source_absence",
+      "expected": "ABSENT",
+      "observed": "ALREADY_SUFFICIENT",
+      "outcome_match": false,
+      "expected_witnesses": [],
+      "observed_witnesses": [
+        "r1"
+      ],
+      "witness_match": false,
+      "reason_codes": [],
+      "budget_spent": 0
+    }
+  ],
+  "disposition": "G1 integrity checks fail for the intervention arm: intervention blocked until fixed. Operator agreement is reported separately and is not a G1 criterion.",
+  "not_claimed": [
+    "operator success on natural text",
+    "GENESIS capability",
+    "transfer",
+    "independent confirmation"
+  ]
+}

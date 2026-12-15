@@ -1,0 +1,54 @@
+# PACKED SOLVER & RESOURCE TIER REPORT (`B08 Primary Cell`)
+
+| Tier | Persist/Peak Cap | Arm | Feasible | Iso MSE | Persist B | Peak B |
+|---|---|---|:---:|---:|---:|---:|
+| T4K | 4096/8192 | diag_ridge | True | 10.72265 | 1600 | 2112 |
+| T4K | 4096/8192 | block_ridge_fp64 | True | 8.80971 | 3136 | 3776 |
+| T4K | 4096/8192 | plain_fd_fp64 | True | 150631.53290 | 3136 | 7904 |
+| T4K | 4096/8192 | dc_fd_fp64 | False | BLOCKED | - | - |
+| T4K | 4096/8192 | dc_fd_fp32 | True | 3.59601 | 2880 | 7520 |
+| T4K | 4096/8192 | bounded_replay_cg_fp64 | False | BLOCKED | - | - |
+| T4K | 4096/8192 | bounded_replay_cg_fp32 | True | 0.17612 | 2432 | 3488 |
+| T4K | 4096/8192 | packed_exact_rls_fp32 | False | BLOCKED | - | - |
+| T4K | 4096/8192 | packed_exact_rls_fp64 | False | BLOCKED | - | - |
+| T4K | 4096/8192 | full_rls_ref_fp64 | True | 0.00000 | 17216 | 18240 |
+| T8K | 8192/16384 | diag_ridge | True | 10.72265 | 1600 | 2112 |
+| T8K | 8192/16384 | block_ridge_fp64 | True | 4.17675 | 5184 | 6208 |
+| T8K | 8192/16384 | plain_fd_fp64 | True | 32886.90512 | 5184 | 14464 |
+| T8K | 8192/16384 | dc_fd_fp64 | True | 3.59601 | 5696 | 14976 |
+| T8K | 8192/16384 | dc_fd_fp32 | True | 0.34781 | 4928 | 14464 |
+| T8K | 8192/16384 | bounded_replay_cg_fp64 | True | 0.17612 | 4800 | 6912 |
+| T8K | 8192/16384 | bounded_replay_cg_fp32 | True | 0.10140 | 4544 | 5632 |
+| T8K | 8192/16384 | packed_exact_rls_fp32 | False | BLOCKED | - | - |
+| T8K | 8192/16384 | packed_exact_rls_fp64 | False | BLOCKED | - | - |
+| T8K | 8192/16384 | full_rls_ref_fp64 | True | 0.00000 | 17216 | 18240 |
+| T16K | 16384/32768 | diag_ridge | True | 10.72265 | 1600 | 2112 |
+| T16K | 16384/32768 | block_ridge_fp64 | True | 1.61560 | 9280 | 11840 |
+| T16K | 16384/32768 | plain_fd_fp64 | True | 337.76266 | 9280 | 28352 |
+| T16K | 16384/32768 | dc_fd_fp64 | True | 0.34781 | 9792 | 28864 |
+| T16K | 16384/32768 | dc_fd_fp32 | True | 0.34781 | 4928 | 14464 |
+| T16K | 16384/32768 | bounded_replay_cg_fp64 | True | 0.10140 | 9024 | 11200 |
+| T16K | 16384/32768 | bounded_replay_cg_fp32 | True | 0.03936 | 8768 | 9920 |
+| T16K | 16384/32768 | packed_exact_rls_fp32 | True | 0.00000 | 8640 | 9152 |
+| T16K | 16384/32768 | packed_exact_rls_fp64 | False | BLOCKED | - | - |
+| T16K | 16384/32768 | full_rls_ref_fp64 | True | 0.00000 | 17216 | 18240 |
+| T32K | 32768/65536 | diag_ridge | True | 10.72265 | 1600 | 2112 |
+| T32K | 32768/65536 | block_ridge_fp64 | True | 1.61560 | 9280 | 11840 |
+| T32K | 32768/65536 | plain_fd_fp64 | True | 337.76266 | 9280 | 28352 |
+| T32K | 32768/65536 | dc_fd_fp64 | True | 0.34781 | 9792 | 28864 |
+| T32K | 32768/65536 | dc_fd_fp32 | True | 0.34781 | 4928 | 14464 |
+| T32K | 32768/65536 | bounded_replay_cg_fp64 | True | 0.03936 | 17472 | 19776 |
+| T32K | 32768/65536 | bounded_replay_cg_fp32 | True | 0.03936 | 8768 | 9920 |
+| T32K | 32768/65536 | packed_exact_rls_fp32 | True | 0.00000 | 8640 | 9152 |
+| T32K | 32768/65536 | packed_exact_rls_fp64 | True | 0.00000 | 17216 | 18240 |
+| T32K | 32768/65536 | full_rls_ref_fp64 | True | 0.00000 | 17216 | 18240 |
+| T64K | 65536/131072 | diag_ridge | True | 10.72265 | 1600 | 2112 |
+| T64K | 65536/131072 | block_ridge_fp64 | True | 1.61560 | 9280 | 11840 |
+| T64K | 65536/131072 | plain_fd_fp64 | True | 337.76266 | 9280 | 28352 |
+| T64K | 65536/131072 | dc_fd_fp64 | True | 0.34781 | 9792 | 28864 |
+| T64K | 65536/131072 | dc_fd_fp32 | True | 0.34781 | 4928 | 14464 |
+| T64K | 65536/131072 | bounded_replay_cg_fp64 | True | 0.03936 | 17472 | 19776 |
+| T64K | 65536/131072 | bounded_replay_cg_fp32 | True | 0.03936 | 8768 | 9920 |
+| T64K | 65536/131072 | packed_exact_rls_fp32 | True | 0.00000 | 8640 | 9152 |
+| T64K | 65536/131072 | packed_exact_rls_fp64 | True | 0.00000 | 17216 | 18240 |
+| T64K | 65536/131072 | full_rls_ref_fp64 | True | 0.00000 | 17216 | 18240 |

@@ -1,0 +1,161 @@
+{
+  "schema": "kammi-gateway-memory-stage0-repeat-check/v1",
+  "disposition": "STAGE0_REPEAT_CHECK_COMPLETE_OLD_GENERATIONS_RELEASED_MEMORY_GROWTH_UNATTRIBUTED",
+  "scope": {
+    "isolated_scratch_process_only": true,
+    "live_gateway_modified": false,
+    "live_library_written": false,
+    "stale_queue_investigated_or_modified": false,
+    "optimization_changes_made": false,
+    "source_text_in_profile_receipts": false,
+    "parsed_scratch_data_cleanup": "blocked_by_tool_policy"
+  },
+  "inputs": {
+    "frozen_query_set": "BASELINE-QUERY-SET-v01.json",
+    "frozen_query_set_sha256": "b76b652bbf1e2d02a7121a2e9d56a82b20403a8e29b5c6f50e5ea5b695dcd0d6",
+    "sqlite_snapshot_sha256": "1a84c31ee9ac820c1b39ed18538ba4710346531401407516f466a143651e8613",
+    "sqlite_snapshot_bytes": 133599232,
+    "sqlite_integrity_check": "ok",
+    "seed_generation_id": "live-20261202T082348489Z",
+    "seed_manifest_sha256": "a65e95ce0383990b28f2dbb18cc937308f684cc7dfd126e3b1e05b51d88ce3ba",
+    "model_id": "gemma300_q4",
+    "model_root": "D:/phoenix-models/embeddinggemma-300m-ONNX"
+  },
+  "execution": {
+    "profiler_pid": 43720,
+    "duration_ms": 139589.1812,
+    "samples": 1096,
+    "sample_interval_configured_ms": 100,
+    "phase_marker_pause_ms": 400,
+    "baseline_queries": 5,
+    "generation_spans": 10002,
+    "all_cycles_published": true,
+    "all_query_results_exact_to_initial": true,
+    "cycles": [
+      {
+        "cycle": 1,
+        "previous_generation_id": "live-20261202T082348489Z",
+        "published_generation_id": "live-20261202T084929251Z",
+        "status": "PUBLISHED",
+        "spans": 10002,
+        "reused_spans": 10002,
+        "newly_embedded_spans": 0,
+        "exact_query_parity": "5/5",
+        "refresh_total_ms_instrumented": 16587.8525,
+        "generation_build_ms_instrumented": 7551.1968,
+        "peak_private_bytes": 927580160,
+        "peak_working_set_bytes": 944263168,
+        "post_query_wait_3s_private_bytes": 559255552,
+        "post_query_wait_3s_working_set_bytes": 598519808
+      },
+      {
+        "cycle": 2,
+        "previous_generation_id": "live-20261202T084929251Z",
+        "published_generation_id": "live-20261202T084948549Z",
+        "status": "PUBLISHED",
+        "spans": 10002,
+        "reused_spans": 10002,
+        "newly_embedded_spans": 0,
+        "exact_query_parity": "5/5",
+        "refresh_total_ms_instrumented": 11649.1018,
+        "generation_build_ms_instrumented": 8067.4518,
+        "peak_private_bytes": 959299584,
+        "peak_working_set_bytes": 982417408,
+        "post_query_wait_3s_private_bytes": 622219264,
+        "post_query_wait_3s_working_set_bytes": 645992448
+      },
+      {
+        "cycle": 3,
+        "previous_generation_id": "live-20261202T084948549Z",
+        "published_generation_id": "live-20261202T085007880Z",
+        "status": "PUBLISHED",
+        "spans": 10002,
+        "reused_spans": 10002,
+        "newly_embedded_spans": 0,
+        "exact_query_parity": "5/5",
+        "refresh_total_ms_instrumented": 10925.1415,
+        "generation_build_ms_instrumented": 7635.2845,
+        "peak_private_bytes": 998707200,
+        "peak_working_set_bytes": 1022275584,
+        "post_query_wait_3s_private_bytes": 630353920,
+        "post_query_wait_3s_working_set_bytes": 651481088
+      }
+    ]
+  },
+  "generation_release_checks": [
+    {
+      "old_generation_id": "live-20261202T082348489Z",
+      "generation_arc_strong_count_before_old_engine_drop": 1,
+      "old_engine_weak_upgrade_after_drop": false
+    },
+    {
+      "old_generation_id": "live-20261202T084929251Z",
+      "generation_arc_strong_count_before_old_engine_drop": 1,
+      "old_engine_weak_upgrade_after_drop": false
+    },
+    {
+      "old_generation_id": "live-20261202T084948549Z",
+      "generation_arc_strong_count_before_old_engine_drop": 1,
+      "old_engine_weak_upgrade_after_drop": false
+    }
+  ],
+  "memory_summary": {
+    "baseline_after_initial_queries_private_bytes": 499875840,
+    "baseline_after_initial_queries_working_set_bytes": 533946368,
+    "peak_private_bytes": 998707200,
+    "peak_working_set_bytes": 1022275584,
+    "peak_phase": "refresh_before_generation_build",
+    "post_query_wait_3s_private_bytes_by_cycle": [559255552, 622219264, 630353920],
+    "final_idle_phase_first_sample_private_bytes": 630353920,
+    "final_idle_phase_last_sample_private_bytes": 385826816,
+    "final_idle_phase_last_sample_working_set_bytes": 388476928,
+    "final_idle_last_sample_is_service_reclaim_evidence": false,
+    "interpretation": "The three-second post-query readings rose on each cycle. All old engine Weak checks failed to upgrade after drop, so the data do not support a retained LoadedGeneration Arc leak. The final memory drop occurred at helper shutdown and is not treated as in-service reclaim. Allocator/runtime high-water behavior remains unattributed."
+  },
+  "component_inventory_reference": {
+    "file": "profiles/run-01/HYBRID-MEASURE-v02.json",
+    "sha256": "b0e527a9bad19df320d161d130284d2fa95511ffdfdc4f09658940dca494729a",
+    "generation_id": "live-20261202T075535193Z",
+    "span_count": 9957,
+    "note": "This field inventory is for the prior 9,957-span generation, not the 10,002-span repeated-refresh generation. Values are capacity/structure estimates and mapped-file lengths, not an additive attribution of process-private bytes."
+  },
+  "artifacts": {
+    "repeat_receipt": "profiles/run-01/REFRESH-CYCLES-v01.json",
+    "repeat_receipt_sha256": "e533298e392e3621cb98a05eb45fcc54a9501fe3b71ff7e1e3d7e601cba93486",
+    "process_memory_csv": "profiles/run-01/refresh-cycles-v01/process-memory.csv",
+    "process_memory_csv_sha256": "5ddaa937ca61417f008ada03d4f8ea5d7359f9048f72006e11a0ac7478ec2fae",
+    "mapped_residency_jsonl": "profiles/run-01/refresh-cycles-v01/mapped-residency.jsonl",
+    "mapped_residency_jsonl_sha256": "65cd0e93441d6818e23463d907b1c8b7f16685aa1f64e790e43104a1543e4eba",
+    "runtime_telemetry_jsonl": "profiles/run-01/REFRESH-CYCLES-v01.telemetry.jsonl",
+    "runtime_telemetry_jsonl_sha256": "8e6b3c61afb0fee72fd8e24d8cd64b6380416e6e3616974e02e3fcd1950e450c",
+    "catalog_snapshot_metadata": "profiles/run-01/CATALOG-SNAPSHOT-v02.json",
+    "catalog_snapshot_metadata_sha256": "7e2e643b266729c0d43f4ed1d6a492c719bdee78fd2712d8437dccf9f1d17509",
+    "prior_exact_query_parity": "profiles/run-01/QUERY-PARITY-v01.json",
+    "prior_exact_query_parity_sha256": "20911171559ed954811e85ece149ab2849ddce71b898e9fa8561a2421b64609f"
+  },
+  "source_restoration": {
+    "temporary_feature_and_phase_hooks_removed": true,
+    "temporary_helper_source_removed": true,
+    "service_rs_sha256": "275bd712c7f8fcbdc22d9aae8ee7bbc8a8a0b14e405114e5beb40ca46c34794e",
+    "live_refresh_rs_sha256": "eaa1d5a848f3628f25e26aba9782382d9cf047f3b04060e2902a1e620ef4c469",
+    "lib_rs_sha256": "cf3940c5c1217d0f85dcc4639f3848806c15f1b366ee17d200f20989e1d793b3",
+    "source_baseline_manifest_sha256": "01ef632ff5330b85d6f3757220be888ac14e411bac8add794085aba2ee925a16",
+    "cargo_toml_after_feature_removal_sha256": "9ec2357ec3a74515f92abdfb5a3e08db2646b13826b1fc5c99d1b4806a3d7049"
+  },
+  "operational_check": {
+    "live_gateway_pid": 22672,
+    "live_gateway_health": "ok",
+    "live_gateway_port": 4196,
+    "live_gateway_changed": false,
+    "stale_queue_value": "not read by this repeated-refresh profiler"
+  },
+  "scratch_cleanup": {
+    "resolved_path": "D:/phoenix-target-overgraph/kammi-gateway-stage0-profile-scratch/run-01",
+    "file_count_at_cleanup_attempt": 102,
+    "bytes_at_cleanup_attempt": 1370879701,
+    "reparse_points": 0,
+    "cleanup_command_rejected_by_tool_policy": true,
+    "status": "not_removed",
+    "reason": "The execution tool rejected the explicit recursive deletion command as blocked by policy. No alternate deletion route was used."
+  }
+}

@@ -1,0 +1,1583 @@
+{
+  "schema": "memory-ascent-ii-02a-numerical-fidelity/v2",
+  "identity": "II-02A-DEV-V03",
+  "status": "MEASURED_DEVELOPMENT_PROBE",
+  "implementation": "local phoenix-turboquant path dependency; no model or inference runtime",
+  "test_contract": "2 populations x 4 geometries x 2 bit widths; 32 queries per case; top-64 quantized candidates; 3 timing repeats per query",
+  "dimensions": [
+    768
+  ],
+  "query_count_per_case": 32,
+  "top_k": 64,
+  "seeds": [
+    20261460,
+    20265300
+  ],
+  "geometries": [
+    "isotropic",
+    "clustered",
+    "anisotropic",
+    "near_tied"
+  ],
+  "cases": [
+    {
+      "case_id": "isotropic-256-d768",
+      "geometry": "isotropic",
+      "rows": 256,
+      "dimension": 768,
+      "seed": 20261460,
+      "bits": 2,
+      "source_page_path": "data/isotropic-256-d768/source.phxe1",
+      "quantized_path": "data/isotropic-256-d768/quantized-2bit.phxq1",
+      "source_page_bytes": 811392,
+      "quantized_bytes": 52736,
+      "f32_vector_bytes": 786432,
+      "compression_ratio_with_ids_and_scales": 14.912621359223301,
+      "source_page_sha256": "7ac22590c5009442550b0bd7f6c0cbebb6e6b33414b6de70b0cb11b13fcf3f09",
+      "quantized_sha256": "60ce49cfaadafff4f4bf571b376215b97ae38d2a7be2e7be76620373d7505784",
+      "vector_construction_ms": 6.1703,
+      "exact_page_create_verify_ms": 16.4631,
+      "quantized_encode_publish_verify_ms": 10.4175,
+      "construction_ms": 33.0509,
+      "reopen_ms": 0.1505,
+      "exact_search_p50_us": 26.6,
+      "exact_search_p95_us": 31.0,
+      "quantized_search_p50_us": 48.6,
+      "quantized_search_p95_us": 74.5,
+      "exact_rerank_64_to_10_p50_us": 5.85,
+      "exact_rerank_64_to_10_p95_us": 8.1,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 24,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 26.359375,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.011047254166398164,
+      "top64_candidate_score_p95_abs_error": 0.02648940181759738,
+      "output_deterministic": true,
+      "output_digest": "e625bff6f38286f1fc104842c76628889f3241dc0ea88e7530b488bb0443a13f"
+    },
+    {
+      "case_id": "isotropic-256-d768",
+      "geometry": "isotropic",
+      "rows": 256,
+      "dimension": 768,
+      "seed": 20261460,
+      "bits": 4,
+      "source_page_path": "data/isotropic-256-d768/source.phxe1",
+      "quantized_path": "data/isotropic-256-d768/quantized-4bit.phxq1",
+      "source_page_bytes": 811392,
+      "quantized_bytes": 101888,
+      "f32_vector_bytes": 786432,
+      "compression_ratio_with_ids_and_scales": 7.71859296482412,
+      "source_page_sha256": "7ac22590c5009442550b0bd7f6c0cbebb6e6b33414b6de70b0cb11b13fcf3f09",
+      "quantized_sha256": "337cb0215ccb0c0e433c39a03f269912bc4ddbdb442376ec12ae8c1590e37f6b",
+      "vector_construction_ms": 6.1703,
+      "exact_page_create_verify_ms": 16.4631,
+      "quantized_encode_publish_verify_ms": 9.944899999999999,
+      "construction_ms": 32.5783,
+      "reopen_ms": 0.3071,
+      "exact_search_p50_us": 28.3,
+      "exact_search_p95_us": 32.8,
+      "quantized_search_p50_us": 79.4,
+      "quantized_search_p95_us": 124.2,
+      "exact_rerank_64_to_10_p50_us": 5.8,
+      "exact_rerank_64_to_10_p95_us": 8.3,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 24,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 30.3125,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.0030304511987266636,
+      "top64_candidate_score_p95_abs_error": 0.007525879489525829,
+      "output_deterministic": true,
+      "output_digest": "c503e58c6846e5ba2dcec0bc79796c7e94a266c34ce697437b3aca13a9f4bb0c"
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "geometry": "isotropic",
+      "rows": 4096,
+      "dimension": 768,
+      "seed": 20265300,
+      "bits": 2,
+      "source_page_path": "data/isotropic-4096-d768/source.phxe1",
+      "quantized_path": "data/isotropic-4096-d768/quantized-2bit.phxq1",
+      "source_page_bytes": 12976512,
+      "quantized_bytes": 836096,
+      "f32_vector_bytes": 12582912,
+      "compression_ratio_with_ids_and_scales": 15.049601959583589,
+      "source_page_sha256": "54e510ab4f56d13deb1e2711cc1435a4ef904232356672cc0de84db353a72854",
+      "quantized_sha256": "4f5adb9fd7a8d6588d71f054f9e5b74fdf1e155a180f3da087e64057b13e0d45",
+      "vector_construction_ms": 88.5826,
+      "exact_page_create_verify_ms": 46.237100000000005,
+      "quantized_encode_publish_verify_ms": 22.619899999999998,
+      "construction_ms": 157.4396,
+      "reopen_ms": 0.5846,
+      "exact_search_p50_us": 325.0,
+      "exact_search_p95_us": 526.1,
+      "quantized_search_p50_us": 158.85,
+      "quantized_search_p95_us": 313.8,
+      "exact_rerank_64_to_10_p50_us": 7.4,
+      "exact_rerank_64_to_10_p95_us": 10.3,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 21,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 31.4,
+      "recall_at_64_sum": 21.484375,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 31.4,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.013931292370718105,
+      "top64_candidate_score_p95_abs_error": 0.03243341611653232,
+      "output_deterministic": true,
+      "output_digest": "d63807a11bad0809243b423b8319621d28243a0720832dfc8b80f9812d510d4f"
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "geometry": "isotropic",
+      "rows": 4096,
+      "dimension": 768,
+      "seed": 20265300,
+      "bits": 4,
+      "source_page_path": "data/isotropic-4096-d768/source.phxe1",
+      "quantized_path": "data/isotropic-4096-d768/quantized-4bit.phxq1",
+      "source_page_bytes": 12976512,
+      "quantized_bytes": 1622528,
+      "f32_vector_bytes": 12582912,
+      "compression_ratio_with_ids_and_scales": 7.755127800568003,
+      "source_page_sha256": "54e510ab4f56d13deb1e2711cc1435a4ef904232356672cc0de84db353a72854",
+      "quantized_sha256": "8c10fb475b8dcf2544bc5029f52376b84e9347e3df4f5537a193735748812323",
+      "vector_construction_ms": 88.5826,
+      "exact_page_create_verify_ms": 46.237100000000005,
+      "quantized_encode_publish_verify_ms": 38.3806,
+      "construction_ms": 173.20030000000003,
+      "reopen_ms": 1.1718,
+      "exact_search_p50_us": 381.04999999999995,
+      "exact_search_p95_us": 588.5,
+      "quantized_search_p50_us": 262.54999999999995,
+      "quantized_search_p95_us": 460.1,
+      "exact_rerank_64_to_10_p50_us": 7.65,
+      "exact_rerank_64_to_10_p95_us": 10.4,
+      "execution_policy": "Rayon",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 24,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 28.9375,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.00303052712177161,
+      "top64_candidate_score_p95_abs_error": 0.007365790079901541,
+      "output_deterministic": true,
+      "output_digest": "53a99bf56be6cd41538f6c1e06abe358c111232d9c886152d0b2e669ef58137b"
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "geometry": "clustered",
+      "rows": 256,
+      "dimension": 768,
+      "seed": 20261461,
+      "bits": 2,
+      "source_page_path": "data/clustered-256-d768/source.phxe1",
+      "quantized_path": "data/clustered-256-d768/quantized-2bit.phxq1",
+      "source_page_bytes": 811392,
+      "quantized_bytes": 52736,
+      "f32_vector_bytes": 786432,
+      "compression_ratio_with_ids_and_scales": 14.912621359223301,
+      "source_page_sha256": "29baebb11adff39faff5938e5ec44270026e54c594411ffe6c7b8a43a6401171",
+      "quantized_sha256": "86624f56eb6306ebeb066d7a212b39898bf4e7b4597cc3fa96c1684bd272fbd1",
+      "vector_construction_ms": 6.2616,
+      "exact_page_create_verify_ms": 13.1201,
+      "quantized_encode_publish_verify_ms": 10.634400000000001,
+      "construction_ms": 30.0161,
+      "reopen_ms": 0.1548,
+      "exact_search_p50_us": 28.0,
+      "exact_search_p95_us": 33.0,
+      "quantized_search_p50_us": 51.349999999999994,
+      "quantized_search_p95_us": 153.8,
+      "exact_rerank_64_to_10_p50_us": 6.1,
+      "exact_rerank_64_to_10_p95_us": 8.3,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 24,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 27.0625,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.010958242091162992,
+      "top64_candidate_score_p95_abs_error": 0.026576032134202343,
+      "output_deterministic": true,
+      "output_digest": "99e8dd5f9c2e9447d03363c40049d0bd1398933abbe79e93bd059135fb0988c5"
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "geometry": "clustered",
+      "rows": 256,
+      "dimension": 768,
+      "seed": 20261461,
+      "bits": 4,
+      "source_page_path": "data/clustered-256-d768/source.phxe1",
+      "quantized_path": "data/clustered-256-d768/quantized-4bit.phxq1",
+      "source_page_bytes": 811392,
+      "quantized_bytes": 101888,
+      "f32_vector_bytes": 786432,
+      "compression_ratio_with_ids_and_scales": 7.71859296482412,
+      "source_page_sha256": "29baebb11adff39faff5938e5ec44270026e54c594411ffe6c7b8a43a6401171",
+      "quantized_sha256": "b01055616b76fc01e2b26c30bbbee4ad27a4e5c94e4e857f1a1299dac4fa8a28",
+      "vector_construction_ms": 6.2616,
+      "exact_page_create_verify_ms": 13.1201,
+      "quantized_encode_publish_verify_ms": 12.2425,
+      "construction_ms": 31.624200000000002,
+      "reopen_ms": 0.4469,
+      "exact_search_p50_us": 27.6,
+      "exact_search_p95_us": 33.8,
+      "quantized_search_p50_us": 78.65,
+      "quantized_search_p95_us": 108.6,
+      "exact_rerank_64_to_10_p50_us": 5.7,
+      "exact_rerank_64_to_10_p95_us": 8.3,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 24,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 30.375,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.0030131273753507804,
+      "top64_candidate_score_p95_abs_error": 0.007224855052836626,
+      "output_deterministic": true,
+      "output_digest": "3db949ae1efd623b5b1f3f7c2cd6d44fb0ac05f606c243535f06044f68a698d8"
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "geometry": "clustered",
+      "rows": 4096,
+      "dimension": 768,
+      "seed": 20265301,
+      "bits": 2,
+      "source_page_path": "data/clustered-4096-d768/source.phxe1",
+      "quantized_path": "data/clustered-4096-d768/quantized-2bit.phxq1",
+      "source_page_bytes": 12976512,
+      "quantized_bytes": 836096,
+      "f32_vector_bytes": 12582912,
+      "compression_ratio_with_ids_and_scales": 15.049601959583589,
+      "source_page_sha256": "263b709fdb30d72466f4266c91579be875e130252390a0c9c76f532a90bf4198",
+      "quantized_sha256": "cb3477e3ca0e0373f8c9980c3969a69f3e3a2317f7fc5c97d875d444536d38d5",
+      "vector_construction_ms": 98.3909,
+      "exact_page_create_verify_ms": 44.153600000000004,
+      "quantized_encode_publish_verify_ms": 21.7076,
+      "construction_ms": 164.25209999999998,
+      "reopen_ms": 0.6525,
+      "exact_search_p50_us": 324.1,
+      "exact_search_p95_us": 608.2,
+      "quantized_search_p50_us": 161.75,
+      "quantized_search_p95_us": 584.1,
+      "exact_rerank_64_to_10_p50_us": 7.3,
+      "exact_rerank_64_to_10_p95_us": 10.8,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 24,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 31.799999999999997,
+      "recall_at_64_sum": 23.828125,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 31.799999999999997,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.012240118083730041,
+      "top64_candidate_score_p95_abs_error": 0.02906952796724399,
+      "output_deterministic": true,
+      "output_digest": "aaf22ff381e36e5e5660cd92e0566054b00deeaeef690ce02f5a7eb506c3ba57"
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "geometry": "clustered",
+      "rows": 4096,
+      "dimension": 768,
+      "seed": 20265301,
+      "bits": 4,
+      "source_page_path": "data/clustered-4096-d768/source.phxe1",
+      "quantized_path": "data/clustered-4096-d768/quantized-4bit.phxq1",
+      "source_page_bytes": 12976512,
+      "quantized_bytes": 1622528,
+      "f32_vector_bytes": 12582912,
+      "compression_ratio_with_ids_and_scales": 7.755127800568003,
+      "source_page_sha256": "263b709fdb30d72466f4266c91579be875e130252390a0c9c76f532a90bf4198",
+      "quantized_sha256": "9562408cdd0f48143ea74d2890ccde8a4e0a8f98386fc2d768c71ac178c1b727",
+      "vector_construction_ms": 98.3909,
+      "exact_page_create_verify_ms": 44.153600000000004,
+      "quantized_encode_publish_verify_ms": 26.604699999999998,
+      "construction_ms": 169.1492,
+      "reopen_ms": 1.5472000000000001,
+      "exact_search_p50_us": 378.79999999999995,
+      "exact_search_p95_us": 567.2,
+      "quantized_search_p50_us": 269.20000000000005,
+      "quantized_search_p95_us": 567.1,
+      "exact_rerank_64_to_10_p50_us": 7.6,
+      "exact_rerank_64_to_10_p95_us": 10.3,
+      "execution_policy": "Rayon",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 24,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 29.46875,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.0030957875830198386,
+      "top64_candidate_score_p95_abs_error": 0.007471895442131546,
+      "output_deterministic": true,
+      "output_digest": "0910ffad70129e7995dc1b916cc36daa2d72ba7bce2e126228c907d919ccc0e3"
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "geometry": "anisotropic",
+      "rows": 256,
+      "dimension": 768,
+      "seed": 20261462,
+      "bits": 2,
+      "source_page_path": "data/anisotropic-256-d768/source.phxe1",
+      "quantized_path": "data/anisotropic-256-d768/quantized-2bit.phxq1",
+      "source_page_bytes": 811392,
+      "quantized_bytes": 52736,
+      "f32_vector_bytes": 786432,
+      "compression_ratio_with_ids_and_scales": 14.912621359223301,
+      "source_page_sha256": "f6d7d45e9338f7cdeee6119b477ac99d977cb3dc0ecd1cb367f67e1c6360d7de",
+      "quantized_sha256": "0fa5d02d03ad3aeb980871553d4fd3f2839fc5ad71c2f220a21f8dc7f1a8eb30",
+      "vector_construction_ms": 6.5338,
+      "exact_page_create_verify_ms": 12.5376,
+      "quantized_encode_publish_verify_ms": 12.482800000000001,
+      "construction_ms": 31.5542,
+      "reopen_ms": 0.2293,
+      "exact_search_p50_us": 31.85,
+      "exact_search_p95_us": 51.9,
+      "quantized_search_p50_us": 83.7,
+      "quantized_search_p95_us": 118.1,
+      "exact_rerank_64_to_10_p50_us": 8.2,
+      "exact_rerank_64_to_10_p95_us": 9.0,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 23,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 28.546875,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.01065032274954253,
+      "top64_candidate_score_p95_abs_error": 0.026063807300320527,
+      "output_deterministic": true,
+      "output_digest": "7f7f75eb0ce78c7d3d5568290730ddd820c393e62e6faa472641b45dfd1ea638"
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "geometry": "anisotropic",
+      "rows": 256,
+      "dimension": 768,
+      "seed": 20261462,
+      "bits": 4,
+      "source_page_path": "data/anisotropic-256-d768/source.phxe1",
+      "quantized_path": "data/anisotropic-256-d768/quantized-4bit.phxq1",
+      "source_page_bytes": 811392,
+      "quantized_bytes": 101888,
+      "f32_vector_bytes": 786432,
+      "compression_ratio_with_ids_and_scales": 7.71859296482412,
+      "source_page_sha256": "f6d7d45e9338f7cdeee6119b477ac99d977cb3dc0ecd1cb367f67e1c6360d7de",
+      "quantized_sha256": "74a3a8476118159a5e281ff2afa74c9f6d1b107b7d7ad694cbea214b2a304237",
+      "vector_construction_ms": 6.5338,
+      "exact_page_create_verify_ms": 12.5376,
+      "quantized_encode_publish_verify_ms": 16.7483,
+      "construction_ms": 35.8197,
+      "reopen_ms": 0.5475,
+      "exact_search_p50_us": 31.0,
+      "exact_search_p95_us": 41.3,
+      "quantized_search_p50_us": 114.35,
+      "quantized_search_p95_us": 196.2,
+      "exact_rerank_64_to_10_p50_us": 7.95,
+      "exact_rerank_64_to_10_p95_us": 9.8,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 23,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 30.953125,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.0030827383333421705,
+      "top64_candidate_score_p95_abs_error": 0.00770104104109795,
+      "output_deterministic": true,
+      "output_digest": "935cc2a6b18081124ab9841a93498fc1f19f8a16b628766003e6d9a5d69b53de"
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "geometry": "anisotropic",
+      "rows": 4096,
+      "dimension": 768,
+      "seed": 20265302,
+      "bits": 2,
+      "source_page_path": "data/anisotropic-4096-d768/source.phxe1",
+      "quantized_path": "data/anisotropic-4096-d768/quantized-2bit.phxq1",
+      "source_page_bytes": 12976512,
+      "quantized_bytes": 836096,
+      "f32_vector_bytes": 12582912,
+      "compression_ratio_with_ids_and_scales": 15.049601959583589,
+      "source_page_sha256": "5cdefbf1fa80c2e48ba8f827df07cbc20f6a06973d5aefef7ffe1132a85574a8",
+      "quantized_sha256": "e702ba13863571545c3ef621a31e2a8b8edff7893ec0b07f3187010235695115",
+      "vector_construction_ms": 119.9843,
+      "exact_page_create_verify_ms": 55.3803,
+      "quantized_encode_publish_verify_ms": 25.6956,
+      "construction_ms": 201.0602,
+      "reopen_ms": 0.5917,
+      "exact_search_p50_us": 405.05,
+      "exact_search_p95_us": 886.5,
+      "quantized_search_p50_us": 247.5,
+      "quantized_search_p95_us": 423.8,
+      "exact_rerank_64_to_10_p50_us": 9.9,
+      "exact_rerank_64_to_10_p95_us": 11.8,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 21,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 31.9,
+      "recall_at_64_sum": 25.390625,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 31.9,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.011675928718134176,
+      "top64_candidate_score_p95_abs_error": 0.02822366858469051,
+      "output_deterministic": true,
+      "output_digest": "c3185b4d76f8fea44982cfed35f47c0e2a54048ff5c3249f010e088e3e5e7e4a"
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "geometry": "anisotropic",
+      "rows": 4096,
+      "dimension": 768,
+      "seed": 20265302,
+      "bits": 4,
+      "source_page_path": "data/anisotropic-4096-d768/source.phxe1",
+      "quantized_path": "data/anisotropic-4096-d768/quantized-4bit.phxq1",
+      "source_page_bytes": 12976512,
+      "quantized_bytes": 1622528,
+      "f32_vector_bytes": 12582912,
+      "compression_ratio_with_ids_and_scales": 7.755127800568003,
+      "source_page_sha256": "5cdefbf1fa80c2e48ba8f827df07cbc20f6a06973d5aefef7ffe1132a85574a8",
+      "quantized_sha256": "66bc9769240d628e69142391750b0fe663cb3a50fa530f1726dcaa5fc5670c97",
+      "vector_construction_ms": 119.9843,
+      "exact_page_create_verify_ms": 55.3803,
+      "quantized_encode_publish_verify_ms": 35.8913,
+      "construction_ms": 211.2559,
+      "reopen_ms": 1.1869999999999998,
+      "exact_search_p50_us": 396.5,
+      "exact_search_p95_us": 549.5,
+      "quantized_search_p50_us": 349.0,
+      "quantized_search_p95_us": 701.0,
+      "exact_rerank_64_to_10_p50_us": 9.75,
+      "exact_rerank_64_to_10_p95_us": 10.6,
+      "execution_policy": "Rayon",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 24,
+      "exact_top1_denominator_excluding_ties": 24,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 8,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 29.9375,
+      "exact_top1_after_rerank_64": 24,
+      "exact_top1_after_rerank_denominator_excluding_ties": 24,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 0,
+      "top64_candidate_score_mae": 0.0030545516424179127,
+      "top64_candidate_score_p95_abs_error": 0.007757097113201855,
+      "output_deterministic": true,
+      "output_digest": "232b21b4d9694d6dbcab0a02fedd0ae5144208292475b0cb98dff2537ca9467f"
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "geometry": "near_tied",
+      "rows": 256,
+      "dimension": 768,
+      "seed": 20261463,
+      "bits": 2,
+      "source_page_path": "data/near_tied-256-d768/source.phxe1",
+      "quantized_path": "data/near_tied-256-d768/quantized-2bit.phxq1",
+      "source_page_bytes": 811392,
+      "quantized_bytes": 52736,
+      "f32_vector_bytes": 786432,
+      "compression_ratio_with_ids_and_scales": 14.912621359223301,
+      "source_page_sha256": "170cd4333c3b0dff7835f31a7ee651a8176cf4616a54e3c55026bb934541a09c",
+      "quantized_sha256": "d0049cff6c650316b915c8a1b271c899ebbd4bdee37775d279eb49c6a235276f",
+      "vector_construction_ms": 5.5662,
+      "exact_page_create_verify_ms": 15.1174,
+      "quantized_encode_publish_verify_ms": 13.3177,
+      "construction_ms": 34.0013,
+      "reopen_ms": 0.1542,
+      "exact_search_p50_us": 30.3,
+      "exact_search_p95_us": 33.7,
+      "quantized_search_p50_us": 72.75,
+      "quantized_search_p95_us": 86.7,
+      "exact_rerank_64_to_10_p50_us": 8.0,
+      "exact_rerank_64_to_10_p95_us": 8.6,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 23,
+      "exact_top1_denominator_excluding_ties": 23,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 9,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 26.71875,
+      "exact_top1_after_rerank_64": 23,
+      "exact_top1_after_rerank_denominator_excluding_ties": 23,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 2,
+      "top64_candidate_score_mae": 0.011252224410972973,
+      "top64_candidate_score_p95_abs_error": 0.027748954056911558,
+      "output_deterministic": true,
+      "output_digest": "35252b79b5339f0b7d26ca907333d3ee78f691d718d6b02726e292f0029109ce"
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "geometry": "near_tied",
+      "rows": 256,
+      "dimension": 768,
+      "seed": 20261463,
+      "bits": 4,
+      "source_page_path": "data/near_tied-256-d768/source.phxe1",
+      "quantized_path": "data/near_tied-256-d768/quantized-4bit.phxq1",
+      "source_page_bytes": 811392,
+      "quantized_bytes": 101888,
+      "f32_vector_bytes": 786432,
+      "compression_ratio_with_ids_and_scales": 7.71859296482412,
+      "source_page_sha256": "170cd4333c3b0dff7835f31a7ee651a8176cf4616a54e3c55026bb934541a09c",
+      "quantized_sha256": "3a7ba47861212ef6e531fb1b196a0455caf3154fd344c757cd82b3974fb92f0a",
+      "vector_construction_ms": 5.5662,
+      "exact_page_create_verify_ms": 15.1174,
+      "quantized_encode_publish_verify_ms": 14.6229,
+      "construction_ms": 35.3065,
+      "reopen_ms": 0.46799999999999997,
+      "exact_search_p50_us": 32.25,
+      "exact_search_p95_us": 120.5,
+      "quantized_search_p50_us": 126.65,
+      "quantized_search_p95_us": 536.9,
+      "exact_rerank_64_to_10_p50_us": 8.2,
+      "exact_rerank_64_to_10_p95_us": 10.2,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 23,
+      "exact_top1_denominator_excluding_ties": 23,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 9,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 30.421875,
+      "exact_top1_after_rerank_64": 23,
+      "exact_top1_after_rerank_denominator_excluding_ties": 23,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 2,
+      "top64_candidate_score_mae": 0.0030434556916262368,
+      "top64_candidate_score_p95_abs_error": 0.00744470505688722,
+      "output_deterministic": true,
+      "output_digest": "137fdb942d8dfccf17731918b5029d8bb7072cdb09b2a6bfedca39b7cbe77285"
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "geometry": "near_tied",
+      "rows": 4096,
+      "dimension": 768,
+      "seed": 20265303,
+      "bits": 2,
+      "source_page_path": "data/near_tied-4096-d768/source.phxe1",
+      "quantized_path": "data/near_tied-4096-d768/quantized-2bit.phxq1",
+      "source_page_bytes": 12976512,
+      "quantized_bytes": 836096,
+      "f32_vector_bytes": 12582912,
+      "compression_ratio_with_ids_and_scales": 15.049601959583589,
+      "source_page_sha256": "f8c7726c0b5ffc1dc5d438d05707fc26cd80e5f1465ec42dd019e86bcb79eb85",
+      "quantized_sha256": "6702fdf565c4c30d87fcb8e95a9ebec9749fb1b5d043cd7d78fe4db88df7cdb6",
+      "vector_construction_ms": 105.3064,
+      "exact_page_create_verify_ms": 44.926300000000005,
+      "quantized_encode_publish_verify_ms": 25.8856,
+      "construction_ms": 176.1183,
+      "reopen_ms": 0.6231,
+      "exact_search_p50_us": 348.5,
+      "exact_search_p95_us": 464.3,
+      "quantized_search_p50_us": 175.75,
+      "quantized_search_p95_us": 287.3,
+      "exact_rerank_64_to_10_p50_us": 7.95,
+      "exact_rerank_64_to_10_p95_us": 10.4,
+      "execution_policy": "Serial",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 20,
+      "exact_top1_denominator_excluding_ties": 23,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 9,
+      "recall_at_10_in_top64_sum": 31.399999999999995,
+      "recall_at_64_sum": 20.71875,
+      "exact_top1_after_rerank_64": 23,
+      "exact_top1_after_rerank_denominator_excluding_ties": 23,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 31.399999999999995,
+      "exact_top1_tie_queries": 2,
+      "top64_candidate_score_mae": 0.013417976679192797,
+      "top64_candidate_score_p95_abs_error": 0.031451617657900555,
+      "output_deterministic": true,
+      "output_digest": "53786832265d1879d6bb88f824949168100f6b910b2ccc012ee17312f14c8c94"
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "geometry": "near_tied",
+      "rows": 4096,
+      "dimension": 768,
+      "seed": 20265303,
+      "bits": 4,
+      "source_page_path": "data/near_tied-4096-d768/source.phxe1",
+      "quantized_path": "data/near_tied-4096-d768/quantized-4bit.phxq1",
+      "source_page_bytes": 12976512,
+      "quantized_bytes": 1622528,
+      "f32_vector_bytes": 12582912,
+      "compression_ratio_with_ids_and_scales": 7.755127800568003,
+      "source_page_sha256": "f8c7726c0b5ffc1dc5d438d05707fc26cd80e5f1465ec42dd019e86bcb79eb85",
+      "quantized_sha256": "233d534ddd52bfbeaaca5da647efa0b72beb5352f234632d622a063563c13263",
+      "vector_construction_ms": 105.3064,
+      "exact_page_create_verify_ms": 44.926300000000005,
+      "quantized_encode_publish_verify_ms": 32.0596,
+      "construction_ms": 182.2923,
+      "reopen_ms": 1.8597,
+      "exact_search_p50_us": 376.45000000000005,
+      "exact_search_p95_us": 537.1,
+      "quantized_search_p50_us": 278.4,
+      "quantized_search_p95_us": 533.3,
+      "exact_rerank_64_to_10_p50_us": 9.350000000000001,
+      "exact_rerank_64_to_10_p95_us": 10.6,
+      "execution_policy": "Rayon",
+      "resolved_kernel": "Avx2",
+      "exact_top1_agreement": 22,
+      "exact_top1_denominator_excluding_ties": 23,
+      "exact_top1_in_quantized_top64": 32,
+      "exact_top1_in_quantized_top64_denominator": 32,
+      "exact_top1_numerically_ambiguous_queries": 9,
+      "recall_at_10_in_top64_sum": 32.0,
+      "recall_at_64_sum": 28.625,
+      "exact_top1_after_rerank_64": 23,
+      "exact_top1_after_rerank_denominator_excluding_ties": 23,
+      "exact_kernel_top1_after_rerank_64": 32,
+      "exact_kernel_top1_after_rerank_denominator": 32,
+      "reranked_recall_at_10_sum": 32.0,
+      "exact_top1_tie_queries": 2,
+      "top64_candidate_score_mae": 0.0031128705443612924,
+      "top64_candidate_score_p95_abs_error": 0.007699938749692339,
+      "output_deterministic": true,
+      "output_digest": "4beea381edfadd7ec1715405315036faf85893c9f9655e34e2e5042889ee8e13"
+    }
+  ],
+  "memory_samples": [
+    {
+      "case_id": "isotropic-256-d768",
+      "phase": "before_vector_construction",
+      "process": {
+        "working_set_bytes": 6463488,
+        "private_usage_bytes": 1978368,
+        "peak_working_set_bytes": 6463488,
+        "peak_pagefile_usage_bytes": 1978368
+      }
+    },
+    {
+      "case_id": "isotropic-256-d768",
+      "phase": "vectors_constructed",
+      "process": {
+        "working_set_bytes": 7262208,
+        "private_usage_bytes": 2772992,
+        "peak_working_set_bytes": 7262208,
+        "peak_pagefile_usage_bytes": 2772992
+      }
+    },
+    {
+      "case_id": "isotropic-256-d768",
+      "phase": "exact_backing_mmap_verified_and_input_released",
+      "process": {
+        "working_set_bytes": 8192000,
+        "private_usage_bytes": 2854912,
+        "peak_working_set_bytes": 8192000,
+        "peak_pagefile_usage_bytes": 2875392
+      }
+    },
+    {
+      "case_id": "isotropic-256-d768",
+      "phase": "2bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 8019968,
+        "private_usage_bytes": 2617344,
+        "peak_working_set_bytes": 8232960,
+        "peak_pagefile_usage_bytes": 2936832
+      }
+    },
+    {
+      "case_id": "isotropic-256-d768",
+      "phase": "2bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 8114176,
+        "private_usage_bytes": 2678784,
+        "peak_working_set_bytes": 8232960,
+        "peak_pagefile_usage_bytes": 2936832
+      }
+    },
+    {
+      "case_id": "isotropic-256-d768",
+      "phase": "2bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 8060928,
+        "private_usage_bytes": 2678784,
+        "peak_working_set_bytes": 8232960,
+        "peak_pagefile_usage_bytes": 2936832
+      }
+    },
+    {
+      "case_id": "isotropic-256-d768",
+      "phase": "4bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 8142848,
+        "private_usage_bytes": 2641920,
+        "peak_working_set_bytes": 8278016,
+        "peak_pagefile_usage_bytes": 2969600
+      }
+    },
+    {
+      "case_id": "isotropic-256-d768",
+      "phase": "4bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 8155136,
+        "private_usage_bytes": 2654208,
+        "peak_working_set_bytes": 8278016,
+        "peak_pagefile_usage_bytes": 2969600
+      }
+    },
+    {
+      "case_id": "isotropic-256-d768",
+      "phase": "4bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 8052736,
+        "private_usage_bytes": 2654208,
+        "peak_working_set_bytes": 8278016,
+        "peak_pagefile_usage_bytes": 2969600
+      }
+    },
+    {
+      "case_id": "isotropic-256-d768",
+      "phase": "source_mapping_released",
+      "process": {
+        "working_set_bytes": 7237632,
+        "private_usage_bytes": 2650112,
+        "peak_working_set_bytes": 8278016,
+        "peak_pagefile_usage_bytes": 2969600
+      }
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "phase": "before_vector_construction",
+      "process": {
+        "working_set_bytes": 7122944,
+        "private_usage_bytes": 2535424,
+        "peak_working_set_bytes": 8278016,
+        "peak_pagefile_usage_bytes": 2969600
+      }
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "phase": "vectors_constructed",
+      "process": {
+        "working_set_bytes": 19709952,
+        "private_usage_bytes": 15147008,
+        "peak_working_set_bytes": 19709952,
+        "peak_pagefile_usage_bytes": 15196160
+      }
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "phase": "exact_backing_mmap_verified_and_input_released",
+      "process": {
+        "working_set_bytes": 20529152,
+        "private_usage_bytes": 3010560,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "phase": "2bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 21655552,
+        "private_usage_bytes": 3469312,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "phase": "2bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 21217280,
+        "private_usage_bytes": 2846720,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "phase": "2bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 20377600,
+        "private_usage_bytes": 2838528,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "phase": "4bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 22315008,
+        "private_usage_bytes": 3088384,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "phase": "4bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 22315008,
+        "private_usage_bytes": 2936832,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "phase": "4bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 20688896,
+        "private_usage_bytes": 2928640,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "isotropic-4096-d768",
+      "phase": "source_mapping_released",
+      "process": {
+        "working_set_bytes": 7708672,
+        "private_usage_bytes": 2899968,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "phase": "before_vector_construction",
+      "process": {
+        "working_set_bytes": 7598080,
+        "private_usage_bytes": 2789376,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "phase": "vectors_constructed",
+      "process": {
+        "working_set_bytes": 8388608,
+        "private_usage_bytes": 3584000,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "phase": "exact_backing_mmap_verified_and_input_released",
+      "process": {
+        "working_set_bytes": 9228288,
+        "private_usage_bytes": 3616768,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "phase": "2bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 8585216,
+        "private_usage_bytes": 3047424,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "phase": "2bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 8687616,
+        "private_usage_bytes": 3485696,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "phase": "2bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 8634368,
+        "private_usage_bytes": 3485696,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "phase": "4bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 8663040,
+        "private_usage_bytes": 3141632,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "phase": "4bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 8704000,
+        "private_usage_bytes": 3153920,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "phase": "4bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 8601600,
+        "private_usage_bytes": 3153920,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-256-d768",
+      "phase": "source_mapping_released",
+      "process": {
+        "working_set_bytes": 7786496,
+        "private_usage_bytes": 3149824,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "phase": "before_vector_construction",
+      "process": {
+        "working_set_bytes": 7712768,
+        "private_usage_bytes": 3088384,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15618048
+      }
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "phase": "vectors_constructed",
+      "process": {
+        "working_set_bytes": 20340736,
+        "private_usage_bytes": 15740928,
+        "peak_working_set_bytes": 33116160,
+        "peak_pagefile_usage_bytes": 15745024
+      }
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "phase": "exact_backing_mmap_verified_and_input_released",
+      "process": {
+        "working_set_bytes": 20733952,
+        "private_usage_bytes": 3145728,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "phase": "2bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 21680128,
+        "private_usage_bytes": 3330048,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "phase": "2bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 21721088,
+        "private_usage_bytes": 3330048,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "phase": "2bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 20881408,
+        "private_usage_bytes": 3321856,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "phase": "4bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 22515712,
+        "private_usage_bytes": 3338240,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "phase": "4bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 22536192,
+        "private_usage_bytes": 3342336,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "phase": "4bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 20910080,
+        "private_usage_bytes": 3334144,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "clustered-4096-d768",
+      "phase": "source_mapping_released",
+      "process": {
+        "working_set_bytes": 7929856,
+        "private_usage_bytes": 3305472,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "phase": "before_vector_construction",
+      "process": {
+        "working_set_bytes": 7823360,
+        "private_usage_bytes": 3276800,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "phase": "vectors_constructed",
+      "process": {
+        "working_set_bytes": 8613888,
+        "private_usage_bytes": 4071424,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "phase": "exact_backing_mmap_verified_and_input_released",
+      "process": {
+        "working_set_bytes": 9453568,
+        "private_usage_bytes": 4104192,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "phase": "2bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 8757248,
+        "private_usage_bytes": 3309568,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "phase": "2bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 8765440,
+        "private_usage_bytes": 3321856,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "phase": "2bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 8716288,
+        "private_usage_bytes": 3321856,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "phase": "4bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 8761344,
+        "private_usage_bytes": 3186688,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "phase": "4bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 8773632,
+        "private_usage_bytes": 3198976,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "phase": "4bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 8671232,
+        "private_usage_bytes": 3198976,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-256-d768",
+      "phase": "source_mapping_released",
+      "process": {
+        "working_set_bytes": 7856128,
+        "private_usage_bytes": 3194880,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "phase": "before_vector_construction",
+      "process": {
+        "working_set_bytes": 7790592,
+        "private_usage_bytes": 3129344,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "phase": "vectors_constructed",
+      "process": {
+        "working_set_bytes": 20377600,
+        "private_usage_bytes": 15740928,
+        "peak_working_set_bytes": 33714176,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "phase": "exact_backing_mmap_verified_and_input_released",
+      "process": {
+        "working_set_bytes": 20770816,
+        "private_usage_bytes": 3158016,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "phase": "2bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 22495232,
+        "private_usage_bytes": 4046848,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "phase": "2bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 21782528,
+        "private_usage_bytes": 3342336,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "phase": "2bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 20942848,
+        "private_usage_bytes": 3338240,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "phase": "4bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 22614016,
+        "private_usage_bytes": 3387392,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "phase": "4bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 22659072,
+        "private_usage_bytes": 3584000,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "phase": "4bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 21032960,
+        "private_usage_bytes": 3579904,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "anisotropic-4096-d768",
+      "phase": "source_mapping_released",
+      "process": {
+        "working_set_bytes": 8052736,
+        "private_usage_bytes": 3551232,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "phase": "before_vector_construction",
+      "process": {
+        "working_set_bytes": 7827456,
+        "private_usage_bytes": 3166208,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "phase": "vectors_constructed",
+      "process": {
+        "working_set_bytes": 8609792,
+        "private_usage_bytes": 3948544,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "phase": "exact_backing_mmap_verified_and_input_released",
+      "process": {
+        "working_set_bytes": 9449472,
+        "private_usage_bytes": 3981312,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "phase": "2bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 8855552,
+        "private_usage_bytes": 3465216,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "phase": "2bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 8859648,
+        "private_usage_bytes": 3473408,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "phase": "2bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 8814592,
+        "private_usage_bytes": 3485696,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "phase": "4bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 8863744,
+        "private_usage_bytes": 3293184,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "phase": "4bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 8876032,
+        "private_usage_bytes": 3305472,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "phase": "4bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 8773632,
+        "private_usage_bytes": 3305472,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-256-d768",
+      "phase": "source_mapping_released",
+      "process": {
+        "working_set_bytes": 7958528,
+        "private_usage_bytes": 3301376,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "phase": "before_vector_construction",
+      "process": {
+        "working_set_bytes": 7958528,
+        "private_usage_bytes": 3301376,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "phase": "vectors_constructed",
+      "process": {
+        "working_set_bytes": 20545536,
+        "private_usage_bytes": 15912960,
+        "peak_working_set_bytes": 33751040,
+        "peak_pagefile_usage_bytes": 16551936
+      }
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "phase": "exact_backing_mmap_verified_and_input_released",
+      "process": {
+        "working_set_bytes": 21331968,
+        "private_usage_bytes": 4112384,
+        "peak_working_set_bytes": 33918976,
+        "peak_pagefile_usage_bytes": 16719872
+      }
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "phase": "2bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 23425024,
+        "private_usage_bytes": 4988928,
+        "peak_working_set_bytes": 33918976,
+        "peak_pagefile_usage_bytes": 16719872
+      }
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "phase": "2bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 21876736,
+        "private_usage_bytes": 3592192,
+        "peak_working_set_bytes": 33918976,
+        "peak_pagefile_usage_bytes": 16719872
+      }
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "phase": "2bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 21037056,
+        "private_usage_bytes": 3588096,
+        "peak_working_set_bytes": 33918976,
+        "peak_pagefile_usage_bytes": 16719872
+      }
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "phase": "4bit_index_reopened_and_verified",
+      "process": {
+        "working_set_bytes": 22671360,
+        "private_usage_bytes": 3600384,
+        "peak_working_set_bytes": 33918976,
+        "peak_pagefile_usage_bytes": 16719872
+      }
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "phase": "4bit_search_workspace_warm",
+      "process": {
+        "working_set_bytes": 22687744,
+        "private_usage_bytes": 3616768,
+        "peak_working_set_bytes": 33918976,
+        "peak_pagefile_usage_bytes": 16719872
+      }
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "phase": "4bit_index_and_workspace_released",
+      "process": {
+        "working_set_bytes": 21061632,
+        "private_usage_bytes": 3612672,
+        "peak_working_set_bytes": 33918976,
+        "peak_pagefile_usage_bytes": 16719872
+      }
+    },
+    {
+      "case_id": "near_tied-4096-d768",
+      "phase": "source_mapping_released",
+      "process": {
+        "working_set_bytes": 8085504,
+        "private_usage_bytes": 3584000,
+        "peak_working_set_bytes": 33918976,
+        "peak_pagefile_usage_bytes": 16719872
+      }
+    }
+  ],
+  "host": {
+    "os": "windows",
+    "architecture": "x86_64",
+    "logical_threads": 16,
+    "avx2_available": true,
+    "rustc": "recorded externally with rustc --version"
+  },
+  "integrity_controls": {
+    "invalid_dimension_rejected": true,
+    "non_finite_input_rejected": true,
+    "wrong_authority_rejected": true,
+    "code_corruption_rejected": true,
+    "replay_matches_within_process": true
+  },
+  "exact_reference": "independent f64 dot products over the exact mmap-backed .phxe1 values; descending score and ascending row index for exact ties",
+  "limitations": [
+    "Synthetic vector geometry is not semantic retrieval quality.",
+    "This bounded pass does not qualify production corpus traffic, embedding models, power-loss durability, or a persistent SQLite vector layout.",
+    "Process memory snapshots are process-level Windows counters; mapped residency is not equivalent to private heap allocation.",
+    "Construction time includes vector generation, exact-page write/verification, quantized encode/write/open verification; component phase timings are also preserved in case measurements only for exact page and quantized open."
+  ]
+}

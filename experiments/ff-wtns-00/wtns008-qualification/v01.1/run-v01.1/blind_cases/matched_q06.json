@@ -1,0 +1,1010 @@
+{
+  "slice": "matched",
+  "case_id": "q06",
+  "family": "Northstar page blueprints and real-data frontend/ledger cutover contract",
+  "question": "What are the five Northstar page ownership boundaries and guarded Desk arming separation in PAGE_BLUEPRINTS_V2, and what Massive/TradeLocker contract limits and Presentation truth UI rules govern the real-data frontend cutover?",
+  "scope": "Paired docs/PAGE_BLUEPRINTS_V2.md and docs/REAL_DATA_FRONTEND_AND_LEDGER_PLAN.md in northstar-singular-authority.",
+  "claim_ids": [
+    "q06-c1",
+    "q06-c2",
+    "q06-c3"
+  ],
+  "bundles": {
+    "bnd_5df88649a4": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "Every operational value needs more than a number. Coarse presentation fields use a contract equivalent to: ```rust enum DataState { Live, Delayed, Stale, Replaying, AwaitingFirstReceipt, NotConfigured, NotEntitled, Disconnected, Invalid, } struct ValueMeta { state: DataState, source: SourceId, as_of_ns: i64, received_ns: i64, journal_sequence: JournalSequence, derivation_version: u32, } ``` Hot series do not wrap every sample in a heap-heavy object. They retain dense numeric lanes, validity bitsets, and shared series metadata. `ValueMeta` is used at snapshot and inspector boundaries where lineage is visible and useful. UI rules: - Never show zero for unknown. - Never keep a stale value green. - Never replace a failed real source with fixture data. - Preserve the last valid value only when it is visibly marked stale with age. - Give each page an `as of`, mode, and publication-sequence header. - Let the operator open the supporting receipt or reconciliation epoch. - Use `Not configured` and `Awaiting first receipt` as finished product states, not developer placeholders.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 7969,
+            "byte_end": 9121,
+            "text": "Every operational value needs more than a number. Coarse presentation fields use a contract equivalent to: ```rust enum DataState { Live, Delayed, Stale, Replaying, AwaitingFirstReceipt, NotConfigured, NotEntitled, Disconnected, Invalid, } struct ValueMeta { state: DataState, source: SourceId, as_of_ns: i64, received_ns: i64, journal_sequence: JournalSequence, derivation_version: u32, } ``` Hot series do not wrap every sample in a heap-heavy object. They retain dense numeric lanes, validity bitsets, and shared series metadata. `ValueMeta` is used at snapshot and inspector boundaries where lineage is visible and useful. UI rules: - Never show zero for unknown. - Never keep a stale value green. - Never replace a failed real source with fixture data. - Preserve the last valid value only when it is visibly marked stale with age. - Give each page an `as of`, mode, and publication-sequence header. - Let the operator open the supporting receipt or reconciliation epoch. - Use `Not configured` and `Awaiting first receipt` as finished product states, not developer placeholders."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "This document is the cutover plan from the deterministic GPUI prototype to an operating, indices-only Northstar desk. It covers the path from external data to visible GPUI state and defines Ledger as a durable machine-and-operator trade journal. The objective is not to make the fixtures move. The objective is: > Every visible value comes from a named authority, carries time and freshness, > can be traced to durable evidence, survives restart where appropriate, and > has an honest unavailable state. This phase may make the Desk, Macro, Fund, Systems, and Ledger pages fully useful for live observation, reconciliation, journaling, review, and replay. It does not authorize order transmission. Nautilus, strategy execution, indicators, Markov/HSMM models, and live arming remain deferred.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 79,
+            "byte_end": 875,
+            "text": "This document is the cutover plan from the deterministic GPUI prototype to an operating, indices-only Northstar desk. It covers the path from external data to visible GPUI state and defines Ledger as a durable machine-and-operator trade journal. The objective is not to make the fixtures move. The objective is: > Every visible value comes from a named authority, carries time and freshness, > can be traced to durable evidence, survives restart where appropriate, and > has an honest unavailable state. This phase may make the Desk, Macro, Fund, Systems, and Ledger pages fully useful for live observation, reconciliation, journaling, review, and replay. It does not authorize order transmission. Nautilus, strategy execution, indicators, Markov/HSMM models, and live arming remain deferred."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "```text Northstar candidate and TradeIntent -> Nautilus portfolio/risk/execution semantics -> TradeLocker command adapter -> venue reconciliation -> automatic Ledger receipts ``` This slice is deliberately not smuggled into the real-data frontend work.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 31535,
+            "byte_end": 31805,
+            "text": "```text Northstar candidate and TradeIntent -> Nautilus portfolio/risk/execution semantics -> TradeLocker command adapter -> venue reconciliation -> automatic Ledger receipts ``` This slice is deliberately not smuggled into the real-data frontend work."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "- The operator can identify next event, open risk, and live eligibility within five seconds. - No critical truth is hidden behind hover. - Broker IDs are one click away but do not dominate the page. - The chart remains useful at the 1460 compact breakpoint. - A stale feed visually interrupts the affected index without turning the whole window red.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 3889,
+            "byte_end": 4243,
+            "text": "- The operator can identify next event, open risk, and live eligibility within five seconds. - No critical truth is hidden behind hover. - Broker IDs are one click away but do not dominate the page. - The chart remains useful at the 1460 compact breakpoint. - A stale feed visually interrupts the affected index without turning the whole window red."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "1. **Position truth** — quantity, entry, stop, open P&L, max stopped loss, order/position IDs. 2. **Risk permission** — daily risk, portfolio heat, correlation contribution, event lockout status. 3. **Guarded controls** — review arming, pause new intents, global halt. The six operational arming gates stay explicit. A seventh downstream section shows strategy/risk/policy permission separately so green health never reads as automatic trade permission.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 2962,
+            "byte_end": 3429,
+            "text": "1. **Position truth** — quantity, entry, stop, open P&L, max stopped loss, order/position IDs. 2. **Risk permission** — daily risk, portfolio heat, correlation contribution, event lockout status. 3. **Guarded controls** — review arming, pause new intents, global halt. The six operational arming gates stay explicit. A seventh downstream section shows strategy/risk/policy permission separately so green health never reads as automatic trade permission."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "statement_polarity": "denied",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "```text Desk | Macro | Fund | Systems | Ledger ``` Each page owns one operating concern. Cross-page summary cards link to detail; they do not duplicate an entire page in miniature.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 66,
+            "byte_end": 248,
+            "text": "```text Desk | Macro | Fund | Systems | Ledger ``` Each page owns one operating concern. Cross-page summary cards link to detail; they do not duplicate an entire page in miniature."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "proposal",
+        "polarity": "unresolved",
+        "extended_polarity": "unresolved",
+        "statement_polarity": "unresolved",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "**Data** - Massive latency/gaps; - macro adapter last success; - next scheduled fetch; - late/missing releases; - catalog coverage; - latest snapshot ID. **Engine** - Nautilus node state; - reconciliation epoch; - cache/order/position counts; - pending command outcomes; - event backlog. **Venue** - TradeLocker stream and SyncEnd; - account snapshot age; - unknown orders/positions; - instrument contract agreement; - route/session state.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 13334,
+            "byte_end": 13779,
+            "text": "**Data** - Massive latency/gaps; - macro adapter last success; - next scheduled fetch; - late/missing releases; - catalog coverage; - latest snapshot ID. **Engine** - Nautilus node state; - reconciliation epoch; - cache/order/position counts; - pending command outcomes; - event backlog. **Venue** - TradeLocker stream and SyncEnd; - account snapshot age; - unknown orders/positions; - instrument contract agreement; - route/session state."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "Ledger becomes five first-class workspaces:",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 19263,
+            "byte_end": 19307,
+            "text": "Ledger becomes five first-class workspaces:"
+          }
+        ]
+      }
+    ],
+    "bnd_6b6b0ff41f": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: Northstar real-data frontend and trade-ledger plan / Presentation truth contract] Every operational value needs more than a number. Coarse presentation fields use a contract equivalent to: ```rust enum DataState { Live, Delayed, Stale, Replaying, AwaitingFirstReceipt, NotConfigured, NotEntitled, Disconnected, Invalid, } struct ValueMeta { state: DataState, source: SourceId, as_of_ns: i64, received_ns: i64, journal_sequence: JournalSequence, derivation_version: u32, } ``` Hot series do not wrap every sample in a heap-heavy object. They retain dense numeric lanes, validity bitsets, and shared series metadata. `ValueMeta` is used at snapshot and inspector boundaries where lineage is visible and useful. UI rules: - Never show zero for unknown. - Never keep a stale value green. - Never replace a failed real source with fixture data. - Preserve the last valid value only when it is visibly marked stale with age. - Give each page an `as of`, mode, and publication-sequence header. - Let the operator open the supporting receipt or reconciliation epoch. - Use `Not configured` and `Awaiting first receipt` as finished product states, not developer placeholders.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 53,
+            "text": "# Northstar real-data frontend and trade-ledger plan"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7937,
+            "byte_end": 7968,
+            "text": "## Presentation truth contract"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7969,
+            "byte_end": 8076,
+            "text": "Every operational value needs more than a number. Coarse presentation fields use a contract equivalent to:"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8077,
+            "byte_end": 8425,
+            "text": "```rust enum DataState { Live, Delayed, Stale, Replaying, AwaitingFirstReceipt, NotConfigured, NotEntitled, Disconnected, Invalid, } struct ValueMeta { state: DataState, source: SourceId, as_of_ns: i64, received_ns: i64, journal_sequence: JournalSequence, derivation_version: u32, } ```"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8426,
+            "byte_end": 8670,
+            "text": "Hot series do not wrap every sample in a heap-heavy object. They retain dense numeric lanes, validity bitsets, and shared series metadata. `ValueMeta` is used at snapshot and inspector boundaries where lineage is visible and useful. UI rules:"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 8671,
+            "byte_end": 8871,
+            "text": "- Never show zero for unknown. - Never keep a stale value green. - Never replace a failed real source with fixture data. - Preserve the last valid value only when it is visibly marked stale with age."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 8871,
+            "byte_end": 8939,
+            "text": "- Give each page an `as of`, mode, and publication-sequence header."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8939,
+            "byte_end": 9121,
+            "text": "- Let the operator open the supporting receipt or reconciliation epoch. - Use `Not configured` and `Awaiting first receipt` as finished product states, not developer placeholders."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: Northstar page blueprints V2 / 1. Desk — mission control / Right inspector] 1. **Position truth** — quantity, entry, stop, open P&L, max stopped loss, order/position IDs. 2. **Risk permission** — daily risk, portfolio heat, correlation contribution, event lockout status. 3. **Guarded controls** — review arming, pause new intents, global halt. The six operational arming gates stay explicit. A seventh downstream section shows strategy/risk/policy permission separately so green health never reads as automatic trade permission.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Northstar page blueprints V2"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 714,
+            "byte_end": 745,
+            "text": "## 1. Desk — mission control"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2893,
+            "byte_end": 2913,
+            "text": "### Right inspector"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2962,
+            "byte_end": 3243,
+            "text": "1. **Position truth** — quantity, entry, stop, open P&L, max stopped loss, order/position IDs. 2. **Risk permission** — daily risk, portfolio heat, correlation contribution, event lockout status. 3. **Guarded controls** — review arming, pause new intents, global halt."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3244,
+            "byte_end": 3292,
+            "text": "The six operational arming gates stay explicit."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3292,
+            "byte_end": 3429,
+            "text": "A seventh downstream section shows strategy/risk/policy permission separately so green health never reads as automatic trade permission."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: Northstar real-data frontend and trade-ledger plan / Status and objective] This document is the cutover plan from the deterministic GPUI prototype to an operating, indices-only Northstar desk. It covers the path from external data to visible GPUI state and defines Ledger as a durable machine-and-operator trade journal. The objective is not to make the fixtures move. The objective is: > Every visible value comes from a named authority, carries time and freshness, > can be traced to durable evidence, survives restart where appropriate, and > has an honest unavailable state. This phase may make the Desk, Macro, Fund, Systems, and Ledger pages fully useful for live observation, reconciliation, journaling, review, and replay. It does not authorize order transmission. Nautilus, strategy execution, indicators, Markov/HSMM models, and live arming remain deferred.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 53,
+            "text": "# Northstar real-data frontend and trade-ledger plan"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 54,
+            "byte_end": 78,
+            "text": "## Status and objective"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 79,
+            "byte_end": 197,
+            "text": "This document is the cutover plan from the deterministic GPUI prototype to an operating, indices-only Northstar desk."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 197,
+            "byte_end": 875,
+            "text": "It covers the path from external data to visible GPUI state and defines Ledger as a durable machine-and-operator trade journal. The objective is not to make the fixtures move. The objective is: > Every visible value comes from a named authority, carries time and freshness, > can be traced to durable evidence, survives restart where appropriate, and > has an honest unavailable state. This phase may make the Desk, Macro, Fund, Systems, and Ledger pages fully useful for live observation, reconciliation, journaling, review, and replay. It does not authorize order transmission. Nautilus, strategy execution, indicators, Markov/HSMM models, and live arming remain deferred."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: Slice 7 — Nautilus and execution, later] ```text Northstar candidate and TradeIntent -> Nautilus portfolio/risk/execution semantics -> TradeLocker command adapter -> venue reconciliation -> automatic Ledger receipts ``` This slice is deliberately not smuggled into the real-data frontend work.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 31455,
+            "byte_end": 31501,
+            "text": "### Slice 7 — Nautilus and execution, later"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 31535,
+            "byte_end": 31730,
+            "text": "```text Northstar candidate and TradeIntent -> Nautilus portfolio/risk/execution semantics -> TradeLocker command adapter -> venue reconciliation -> automatic Ledger receipts ```"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 31731,
+            "byte_end": 31805,
+            "text": "This slice is deliberately not smuggled into the real-data frontend work."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "requirement",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: Northstar page blueprints V2 / Health groups] **Data** - Massive latency/gaps; - macro adapter last success; - next scheduled fetch; - late/missing releases; - catalog coverage; - latest snapshot ID. **Engine** - Nautilus node state; - reconciliation epoch; - cache/order/position counts; - pending command outcomes; - event backlog. **Venue** - TradeLocker stream and SyncEnd; - account snapshot age; - unknown orders/positions; - instrument contract agreement; - route/session state. **Machine**",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Northstar page blueprints V2"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 13315,
+            "byte_end": 13333,
+            "text": "### Health groups"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13334,
+            "byte_end": 13343,
+            "text": "**Data**"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13344,
+            "byte_end": 13422,
+            "text": "- Massive latency/gaps; - macro adapter last success; - next scheduled fetch;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 13422,
+            "byte_end": 13447,
+            "text": "- late/missing releases;"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13447,
+            "byte_end": 13489,
+            "text": "- catalog coverage; - latest snapshot ID."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13490,
+            "byte_end": 13501,
+            "text": "**Engine**"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13502,
+            "byte_end": 13580,
+            "text": "- Nautilus node state; - reconciliation epoch; - cache/order/position counts;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 13580,
+            "byte_end": 13608,
+            "text": "- pending command outcomes;"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13608,
+            "byte_end": 13625,
+            "text": "- event backlog."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13626,
+            "byte_end": 13636,
+            "text": "**Venue**"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13637,
+            "byte_end": 13779,
+            "text": "- TradeLocker stream and SyncEnd; - account snapshot age; - unknown orders/positions; - instrument contract agreement; - route/session state."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13780,
+            "byte_end": 13792,
+            "text": "**Machine**"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: Northstar page blueprints V2 / Desk acceptance] - The operator can identify next event, open risk, and live eligibility within five seconds. - No critical truth is hidden behind hover. - Broker IDs are one click away but do not dominate the page. - The chart remains useful at the 1460 compact breakpoint. - A stale feed visually interrupts the affected index without turning the whole window red.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Northstar page blueprints V2"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3868,
+            "byte_end": 3888,
+            "text": "### Desk acceptance"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3889,
+            "byte_end": 4028,
+            "text": "- The operator can identify next event, open risk, and live eligibility within five seconds. - No critical truth is hidden behind hover."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 4028,
+            "byte_end": 4090,
+            "text": "- Broker IDs are one click away but do not dominate the page."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4090,
+            "byte_end": 4149,
+            "text": "- The chart remains useful at the 1460 compact breakpoint."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 4149,
+            "byte_end": 4243,
+            "text": "- A stale feed visually interrupts the affected index without turning the whole window red."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[before: Northstar page blueprints V2 / Navigation and page ownership] Each page owns one operating concern. Cross-page summary cards link to detail; they do not duplicate an entire page in miniature. | Page | Primary question | Authoritative snapshot | | --- | --- | --- | | Desk | What needs my attention now? | market + position + guarded decision | | Macro | What global context is known and what releases are next? | macro office | | Fund | What capital and risk are committed? | portfolio/risk | | Systems | Can I trust the machinery and its latest publication? | system health | | Ledger | Why did anything happen, and can I prove it? | immutable receipts |",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Northstar page blueprints V2"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 32,
+            "byte_end": 65,
+            "text": "## Navigation and page ownership"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 118,
+            "byte_end": 248,
+            "text": "Each page owns one operating concern. Cross-page summary cards link to detail; they do not duplicate an entire page in miniature."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 249,
+            "byte_end": 713,
+            "text": "| Page | Primary question | Authoritative snapshot | | --- | --- | --- | | Desk | What needs my attention now? | market + position + guarded decision | | Macro | What global context is known and what releases are next? | macro office | | Fund | What capital and risk are committed? | portfolio/risk | | Systems | Can I trust the machinery and its latest publication? | system health | | Ledger | Why did anything happen, and can I prove it? | immutable receipts |"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed",
+        "epistemic_status": "demonstrated",
+        "lifecycle_status": "active",
+        "proposition": "[after: Northstar real-data frontend and trade-ledger plan / Definition of “no longer a prototype”] At that point Northstar is a real operating quant office even before it is allowed to transmit an order: it observes real markets, knows venue/account truth, preserves macro vintages, explains its own health, and remembers every trade and operator decision.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 53,
+            "text": "# Northstar real-data frontend and trade-ledger plan"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 34145,
+            "byte_end": 34190,
+            "text": "## Definition of “no longer a prototype”"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 35198,
+            "byte_end": 35456,
+            "text": "At that point Northstar is a real operating quant office even before it is allowed to transmit an order: it observes real markets, knows venue/account truth, preserves macro vintages, explains its own health, and remembers every trade and operator decision."
+          }
+        ]
+      }
+    ],
+    "bnd_83bbf869da": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: Northstar real-data frontend and trade-ledger plan / Presentation truth contract] Every operational value needs more than a number. Coarse presentation fields use a contract equivalent to: ```rust enum DataState { Live, Delayed, Stale, Replaying, AwaitingFirstReceipt, NotConfigured, NotEntitled, Disconnected, Invalid, } struct ValueMeta { state: DataState, source: SourceId, as_of_ns: i64, received_ns: i64, journal_sequence: JournalSequence, derivation_version: u32, } ``` Hot series do not wrap every sample in a heap-heavy object. They retain dense numeric lanes, validity bitsets, and shared series metadata. `ValueMeta` is used at snapshot and inspector boundaries where lineage is visible and useful. UI rules: - Never show zero for unknown. - Never keep a stale value green. - Never replace a failed real source with fixture data. - Preserve the last valid value only when it is visibly marked stale with age. - Give each page an `as of`, mode, and publication-sequence header. - Let the operator open the supporting receipt or reconciliation epoch. - Use `Not configured` and `Awaiting first receipt` as finished product states, not developer placeholders.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "verify temporal cutoff / effective-date scope"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 53,
+            "text": "# Northstar real-data frontend and trade-ledger plan"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 7937,
+            "byte_end": 7968,
+            "text": "## Presentation truth contract"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 7969,
+            "byte_end": 8670,
+            "text": "Every operational value needs more than a number. Coarse presentation fields use a contract equivalent to: ```rust enum DataState { Live, Delayed, Stale, Replaying, AwaitingFirstReceipt, NotConfigured, NotEntitled, Disconnected, Invalid, } struct ValueMeta { state: DataState, source: SourceId, as_of_ns: i64, received_ns: i64, journal_sequence: JournalSequence, derivation_version: u32, } ``` Hot series do not wrap every sample in a heap-heavy object. They retain dense numeric lanes, validity bitsets, and shared series metadata. `ValueMeta` is used at snapshot and inspector boundaries where lineage is visible and useful. UI rules:"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 8671,
+            "byte_end": 8871,
+            "text": "- Never show zero for unknown. - Never keep a stale value green. - Never replace a failed real source with fixture data. - Preserve the last valid value only when it is visibly marked stale with age."
+          },
+          {
+            "typed_role": "temporal_bound",
+            "byte_start": 8871,
+            "byte_end": 8939,
+            "text": "- Give each page an `as of`, mode, and publication-sequence header."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8939,
+            "byte_end": 9121,
+            "text": "- Let the operator open the supporting receipt or reconciliation epoch. - Use `Not configured` and `Awaiting first receipt` as finished product states, not developer placeholders."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: Northstar page blueprints V2 / Health groups] **Data** - Massive latency/gaps; - macro adapter last success; - next scheduled fetch; - late/missing releases; - catalog coverage; - latest snapshot ID. **Engine** - Nautilus node state; - reconciliation epoch; - cache/order/position counts; - pending command outcomes; - event backlog. **Venue** - TradeLocker stream and SyncEnd; - account snapshot age; - unknown orders/positions; - instrument contract agreement; - route/session state.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Northstar page blueprints V2"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 13315,
+            "byte_end": 13333,
+            "text": "### Health groups"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13334,
+            "byte_end": 13422,
+            "text": "**Data** - Massive latency/gaps; - macro adapter last success; - next scheduled fetch;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 13422,
+            "byte_end": 13447,
+            "text": "- late/missing releases;"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13447,
+            "byte_end": 13580,
+            "text": "- catalog coverage; - latest snapshot ID. **Engine** - Nautilus node state; - reconciliation epoch; - cache/order/position counts;"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 13580,
+            "byte_end": 13608,
+            "text": "- pending command outcomes;"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 13608,
+            "byte_end": 13779,
+            "text": "- event backlog. **Venue** - TradeLocker stream and SyncEnd; - account snapshot age; - unknown orders/positions; - instrument contract agreement; - route/session state."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: Northstar real-data frontend and trade-ledger plan / Status and objective] This document is the cutover plan from the deterministic GPUI prototype to an operating, indices-only Northstar desk. It covers the path from external data to visible GPUI state and defines Ledger as a durable machine-and-operator trade journal. The objective is not to make the fixtures move. The objective is: > Every visible value comes from a named authority, carries time and freshness, > can be traced to durable evidence, survives restart where appropriate, and > has an honest unavailable state. This phase may make the Desk, Macro, Fund, Systems, and Ledger pages fully useful for live observation, reconciliation, journaling, review, and replay. It does not authorize order transmission. Nautilus, strategy execution, indicators, Markov/HSMM models, and live arming remain deferred.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 53,
+            "text": "# Northstar real-data frontend and trade-ledger plan"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 54,
+            "byte_end": 78,
+            "text": "## Status and objective"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 79,
+            "byte_end": 197,
+            "text": "This document is the cutover plan from the deterministic GPUI prototype to an operating, indices-only Northstar desk."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 197,
+            "byte_end": 875,
+            "text": "It covers the path from external data to visible GPUI state and defines Ledger as a durable machine-and-operator trade journal. The objective is not to make the fixtures move. The objective is: > Every visible value comes from a named authority, carries time and freshness, > can be traced to durable evidence, survives restart where appropriate, and > has an honest unavailable state. This phase may make the Desk, Macro, Fund, Systems, and Ledger pages fully useful for live observation, reconciliation, journaling, review, and replay. It does not authorize order transmission. Nautilus, strategy execution, indicators, Markov/HSMM models, and live arming remain deferred."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed_as_reported",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: Slice 7 — Nautilus and execution, later] ```text Northstar candidate and TradeIntent -> Nautilus portfolio/risk/execution semantics -> TradeLocker command adapter -> venue reconciliation -> automatic Ledger receipts ``` This slice is deliberately not smuggled into the real-data frontend work.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 31455,
+            "byte_end": 31501,
+            "text": "### Slice 7 — Nautilus and execution, later"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 31535,
+            "byte_end": 31805,
+            "text": "```text Northstar candidate and TradeIntent -> Nautilus portfolio/risk/execution semantics -> TradeLocker command adapter -> venue reconciliation -> automatic Ledger receipts ``` This slice is deliberately not smuggled into the real-data frontend work."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: Northstar page blueprints V2 / 1. Desk — mission control / Right inspector] 1. **Position truth** — quantity, entry, stop, open P&L, max stopped loss, order/position IDs. 2. **Risk permission** — daily risk, portfolio heat, correlation contribution, event lockout status. 3. **Guarded controls** — review arming, pause new intents, global halt. The six operational arming gates stay explicit. A seventh downstream section shows strategy/risk/policy permission separately so green health never reads as automatic trade permission.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Northstar page blueprints V2"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 714,
+            "byte_end": 745,
+            "text": "## 1. Desk — mission control"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 2893,
+            "byte_end": 2913,
+            "text": "### Right inspector"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 2962,
+            "byte_end": 3292,
+            "text": "1. **Position truth** — quantity, entry, stop, open P&L, max stopped loss, order/position IDs. 2. **Risk permission** — daily risk, portfolio heat, correlation contribution, event lockout status. 3. **Guarded controls** — review arming, pause new intents, global halt. The six operational arming gates stay explicit."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 3292,
+            "byte_end": 3429,
+            "text": "A seventh downstream section shows strategy/risk/policy permission separately so green health never reads as automatic trade permission."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "statement_polarity": "qualified_affirmed",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: Northstar page blueprints V2 / Desk acceptance] - The operator can identify next event, open risk, and live eligibility within five seconds. - No critical truth is hidden behind hover. - Broker IDs are one click away but do not dominate the page. - The chart remains useful at the 1460 compact breakpoint. - A stale feed visually interrupts the affected index without turning the whole window red.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Northstar page blueprints V2"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3868,
+            "byte_end": 3888,
+            "text": "### Desk acceptance"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3889,
+            "byte_end": 4028,
+            "text": "- The operator can identify next event, open risk, and live eligibility within five seconds. - No critical truth is hidden behind hover."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 4028,
+            "byte_end": 4090,
+            "text": "- Broker IDs are one click away but do not dominate the page."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4090,
+            "byte_end": 4149,
+            "text": "- The chart remains useful at the 1460 compact breakpoint."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 4149,
+            "byte_end": 4243,
+            "text": "- A stale feed visually interrupts the affected index without turning the whole window red."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 6,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed_as_reported",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[before: Northstar page blueprints V2 / Navigation and page ownership] ```text Desk | Macro | Fund | Systems | Ledger ``` Each page owns one operating concern. Cross-page summary cards link to detail; they do not duplicate an entire page in miniature.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 31,
+            "text": "# Northstar page blueprints V2"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 32,
+            "byte_end": 65,
+            "text": "## Navigation and page ownership"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 66,
+            "byte_end": 248,
+            "text": "```text Desk | Macro | Fund | Systems | Ledger ``` Each page owns one operating concern. Cross-page summary cards link to detail; they do not duplicate an entire page in miniature."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 7,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "statement_polarity": "affirmed_as_reported",
+        "epistemic_status": "not_separated",
+        "lifecycle_status": "not_separated",
+        "proposition": "[after: Northstar real-data frontend and trade-ledger plan / Ledger: Northstar's institutional memory / Ledger pages] Ledger becomes five first-class workspaces:",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 53,
+            "text": "# Northstar real-data frontend and trade-ledger plan"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 15240,
+            "byte_end": 15284,
+            "text": "## Ledger: Northstar's institutional memory"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 19245,
+            "byte_end": 19262,
+            "text": "### Ledger pages"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 19263,
+            "byte_end": 19307,
+            "text": "Ledger becomes five first-class workspaces:"
+          }
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "reg_3a26303916c038": {
+      "side": "after",
+      "heading": "Northstar real-data frontend and trade-ledger plan / Status and objective",
+      "text": "This document is the cutover plan from the deterministic GPUI prototype to an\noperating, indices-only Northstar desk. It covers the path from external data to\nvisible GPUI state and defines Ledger as a durable machine-and-operator trade\njournal.\n\nThe objective is not to make the fixtures move. The objective is:\n\n> Every visible value comes from a named authority, carries time and freshness,\n> can be traced to durable evidence, survives restart where appropriate, and\n> has an honest unavailable state.\n\nThis phase may make the Desk, Macro, Fund, Systems, and Ledger pages fully useful\nfor live observation, reconciliation, journaling, review, and replay. It does\nnot authorize order transmission. Nautilus, strategy execution, indicators,\nMarkov/HSMM models, and live arming remain deferred.\n"
+    },
+    "reg_5c51a1b20b7b5b": {
+      "side": "before",
+      "heading": "Northstar page blueprints V2 / Navigation and page ownership",
+      "text": "```text\nDesk | Macro | Fund | Systems | Ledger\n```\n\nEach page owns one operating concern. Cross-page summary cards link to detail;\nthey do not duplicate an entire page in miniature.\n"
+    },
+    "reg_70493583fc7332": {
+      "side": "after",
+      "heading": "Northstar real-data frontend and trade-ledger plan / Presentation truth contract",
+      "text": "Every operational value needs more than a number. Coarse presentation fields\nuse a contract equivalent to:\n\n```rust\nenum DataState {\n    Live,\n    Delayed,\n    Stale,\n    Replaying,\n    AwaitingFirstReceipt,\n    NotConfigured,\n    NotEntitled,\n    Disconnected,\n    Invalid,\n}\n\nstruct ValueMeta {\n    state: DataState,\n    source: SourceId,\n    as_of_ns: i64,\n    received_ns: i64,\n    journal_sequence: JournalSequence,\n    derivation_version: u32,\n}\n```\n\nHot series do not wrap every sample in a heap-heavy object. They retain dense\nnumeric lanes, validity bitsets, and shared series metadata. `ValueMeta` is used\nat snapshot and inspector boundaries where lineage is visible and useful.\n\nUI rules:\n\n- Never show zero for unknown.\n- Never keep a stale value green.\n- Never replace a failed real source with fixture data.\n- Preserve the last valid value only when it is visibly marked stale with age.\n- Give each page an `as of`, mode, and publication-sequence header.\n- Let the operator open the supporting receipt or reconciliation epoch.\n- Use `Not configured` and `Awaiting first receipt` as finished product states,\n  not developer placeholders.\n"
+    },
+    "reg_78ff3e72b4da5a": {
+      "side": "before",
+      "heading": "Northstar page blueprints V2 / 4. Systems — operational control room / Health groups",
+      "text": "**Data**\n\n- Massive latency/gaps;\n- macro adapter last success;\n- next scheduled fetch;\n- late/missing releases;\n- catalog coverage;\n- latest snapshot ID.\n\n**Engine**\n\n- Nautilus node state;\n- reconciliation epoch;\n- cache/order/position counts;\n- pending command outcomes;\n- event backlog.\n\n**Venue**\n\n- TradeLocker stream and SyncEnd;\n- account snapshot age;\n- unknown orders/positions;\n- instrument contract agreement;\n- route/session state.\n\n**Machine**\n"
+    },
+    "reg_7dff4fb81fb50c": {
+      "side": "before",
+      "heading": "Northstar page blueprints V2 / 3. Fund — capital and risk office / Limit ladder",
+      "text": "Show current/limit and permission for:\n\n- daily loss;\n- portfolio heat;\n- per-index exposure;\n- correlated US-index cluster exposure;\n- gross/net exposure;\n- open positions;\n- event lockout;\n- stale data or unknown venue truth.\n"
+    },
+    "reg_d1a97080365cd6": {
+      "side": "after",
+      "heading": "Northstar real-data frontend and trade-ledger plan / Implementation sequence / Slice 6 — finished-product cutover",
+      "text": "Build:\n"
+    },
+    "reg_f8e583117f4c80": {
+      "side": "before",
+      "heading": "Northstar page blueprints V2 / Navigation and page ownership",
+      "text": "Each page owns one operating concern. Cross-page summary cards link to detail;\nthey do not duplicate an entire page in miniature.\n\n| Page | Primary question | Authoritative snapshot |\n| --- | --- | --- |\n| Desk | What needs my attention now? | market + position + guarded decision |\n| Macro | What global context is known and what releases are next? | macro office |\n| Fund | What capital and risk are committed? | portfolio/risk |\n| Systems | Can I trust the machinery and its latest publication? | system health |\n| Ledger | Why did anything happen, and can I prove it? | immutable receipts |\n"
+    },
+    "reg_fbba8dd2587c63": {
+      "side": "after",
+      "heading": "Northstar real-data frontend and trade-ledger plan / Ledger: Northstar's institutional memory / Ledger pages",
+      "text": "Ledger becomes five first-class workspaces:\n"
+    }
+  }
+}

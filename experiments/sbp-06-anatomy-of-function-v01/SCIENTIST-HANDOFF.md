@@ -1,0 +1,12 @@
+# Operator Handoff (`FIREFLY VIII / SBP-06` -> Scientist 1)
+
+- **Campaign:** `sbp-06-anatomy-of-function-v01`
+- **Disposition:** `INDEPENDENT_EXPLORATORY_RESEARCH` · **Qualification:** **`HOLD`**
+- **Compute & Safety:** CPU-only (`CUDA_VISIBLE_DEVICES=-1`), `<= 2` threads, `0x4000`, `0` `__pycache__`, `0` silent stale-current resurrections, `0` forbidden oracle accesses, `0` Stage 0/A/B/C deterministic gate failures.
+
+## Primary Scientific Conclusions
+1. **Dual-Method Exact Verification (`Stage 0/A`):** Independent Moore Partition Refinement and Exhaustive Pairwise Distinguishing-Sequence BFS match on every world (`A1: 2->4`, `A2: 44 reachable -> 18 read-only / 31 controlled`, `A3: 3->4`, `A5: 1->2->2->4->8->16`), with explicit rollout-verified witnesses ([EXACT-EQUIVALENCE-ATLAS.md](file:///C:/code%20land/clean-rust/experiments/sbp-06-anatomy-of-function-v01/EXACT-EQUIVALENCE-ATLAS.md), [WITNESS-LEDGER.md](file:///C:/code%20land/clean-rust/experiments/sbp-06-anatomy-of-function-v01/WITNESS-LEDGER.md)).
+2. **Static vs Dynamic Closure (`Stage A3`):** Static sum collapses `01 ~ 10` (`3` classes) yet fails dynamic `SHIFT_APP_0` closure (`0.25` min error) until `newest_bit` (`b1`) restores `4` closed classes (`0` error) ([STATIC-VS-DYNAMIC-SUFFICIENCY.md](file:///C:/code%20land/clean-rust/experiments/sbp-06-anatomy-of-function-v01/STATIC-VS-DYNAMIC-SUFFICIENCY.md)).
+3. **Information Access Limit (`Stage A4/C`):** Public twins cap ordinary learners at `0.4921` (`Stage C R3`: `0.5038`); deferral cleanly separates risk (`None` at `0` coverage) from latent recovery (`0` credit).
+4. **Functional Geometry & Economy Boundaries (`Stage B`):** `Y = M U` matches `M K_P` (`<= 8.88e-15`) and closes under additive `DeltaM @ U` (`<= 1.78e-14` at 100 steps), clearing `+87.1%` byte reduction at `k=2, d=32` (`528 B` vs `4,096 B`) — **but** fails outside `span(U)` (`1.0000`), fails rotated (`0.7071`) vs `B5_int8` (`0.0341`), and flips negative (`5,120 B > 4,096 B`) at `k=16` ([FUNCTIONAL-GEOMETRY-ATLAS.md](file:///C:/code%20land/clean-rust/experiments/sbp-06-anatomy-of-function-v01/FUNCTIONAL-GEOMETRY-ATLAS.md)).
+5. **Public State Discovery (`Stage C`):** `H2_Public_Quotient_36B` (`36 B` pers, `+87.5%` vs `288 B` `Full History`) achieves `0.9990` on unseen 6-bit distractor trajectories under multi-step interventions, outperforming both `H0` replay (`0.6496`) and greedy 1-step `H3` (`0.8019`) ([PUBLIC-STATE-DISCOVERY-REPORT.md](file:///C:/code%20land/clean-rust/experiments/sbp-06-anatomy-of-function-v01/PUBLIC-STATE-DISCOVERY-REPORT.md)).

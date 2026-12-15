@@ -1,0 +1,69 @@
+{
+  "campaign": "orraenix-loom-v01",
+  "cutover_recommendation": "HOLD_ON_SOAK_DEFERRED_GATES",
+  "freeze_manifest": "FREEZE-A003.json",
+  "freeze_note": "FREEZE-A003.md",
+  "freeze_status": "FROZEN_A003_AWAITING_POST_SOAK_FINAL_CAMPAIGN",
+  "disposable_lab": "D:\\loom-v01-lab",
+  "disposable_lab_a003": "D:\\loom-v01-lab-a003",
+  "phases": {
+    "LOOM-00": {
+      "attempt": "a001",
+      "receipt": "evidence/00/a001/receipt.json",
+      "status": "PASSED"
+    },
+    "LOOM-01": {
+      "attempt": "a001",
+      "notes": "Task 2 ran against isolated synthetic_disposable_during_soak=true Foundry corpus; live Foundry soak host untouched and deferred.",
+      "receipt": "evidence/01/a001/receipt.json",
+      "status": "PASSED"
+    },
+    "LOOM-02": {
+      "attempt": "a003",
+      "receipt": "evidence/02/a003/receipt.json",
+      "status": "PASSED_OS_CANARIES_RECORDED"
+    },
+    "LOOM-03": {
+      "attempt": "a003",
+      "receipt": "evidence/03/a003/receipt.json",
+      "status": "PASSED"
+    },
+    "LOOM-04": {
+      "attempt": "a003",
+      "receipt": "evidence/04/a003/receipt.json",
+      "status": "PASSED"
+    },
+    "LOOM-05": {
+      "attempt": "a003",
+      "receipt": "evidence/05/a003/receipt.json",
+      "status": "HARNESS_QUALIFIED_FULL_3x100_DEFERRED"
+    },
+    "LOOM-06": {
+      "attempt": "a002",
+      "receipt": "evidence/06/a002/receipt.json",
+      "status": "PASSED"
+    },
+    "LOOM-07": {
+      "attempt": "a003",
+      "receipt": "evidence/07/a003/receipt.json",
+      "status": "PASSED_WITH_DEFERRED_SOAK_GATES"
+    }
+  },
+  "soak_guard": {
+    "active_soak_pids_observed": [
+      9888,
+      54824,
+      28040
+    ],
+    "deferred_items": [
+      "Live Foundry R2 soak-host integration & GPU Jina semantic encoder calls",
+      "Unloaded 3-process x 100-iteration warm throughput & timing contention benchmarks"
+    ],
+    "policy": "No writes or requests against live C:\\foundry-fdr11-v02-soak-20261214-r3, C:\\orraenix-data, D:\\orraenix-*, watched git repos, or shared phoenix-embedd GPU encoder."
+  },
+  "staging_dir": "D:\\loom-v01-staging",
+  "staging_dir_a003": "D:\\loom-v01-staging-a003",
+  "target_dir": "D:\\loom-v01-target",
+  "target_dir_a003": "D:\\loom-v01-target-a003",
+  "workspace": "C:\\code land\\orraenix-loom-v01"
+}

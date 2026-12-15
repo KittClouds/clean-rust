@@ -1,0 +1,67 @@
+{
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01",
+  "run_slug": "ii02d-organ-verification-final-04",
+  "title": "II-02D organ verification at the final source, with the tamper control",
+  "summary": "Organ crate tests at the final source: release with fault injection 25 passed, debug 24 passed, zero failures. Includes the engine-boundary tamper and foreign-authority negative control added in this pass. rustfmt clean after formatting. Clippy without deny reports zero findings in the organ and first-breath crates. Exploratory evidence, ai_only. The deny-warnings clippy run is a separate failed run.",
+  "status": "succeeded",
+  "config_sha256": {
+    "cargo_lock": "35aa83d464a3aab6652245c5d9a510c34219ba84fb8647ad3b177ac7139cfbee",
+    "workspace_manifest": "32f23bbe0d3496a9e980ab74de402cf8dea22f78bc396954699bc81facc1a340"
+  },
+  "source_sha256": {
+    "organ_tests_rs": "1e53cb0d03cd069ac9efeeca3f4b51eb1c50a0d017ab82865034e7ff900c84c2",
+    "organ_lib_rs": "c3616625e67d975ab28cc4fc1732bd0b1634373598cf2780cfcab006031b5feb"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "ii-02d",
+    "first-breath",
+    "verification",
+    "organ",
+    "tamper-control",
+    "exploratory",
+    "ai-only"
+  ],
+  "artifacts": [
+    {
+      "path": "../receipts/build-logs/organ-release-feature-final-04.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Organ release tests with fault injection, 25 passed"
+    },
+    {
+      "path": "../receipts/build-logs/organ-debug-final-04.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Organ debug tests, 24 passed"
+    },
+    {
+      "path": "../receipts/build-logs/fmt-check-final-04.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "rustfmt --check after formatting, clean"
+    },
+    {
+      "path": "../receipts/build-logs/clippy-final-04-nodeny.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Clippy without deny, zero findings in our crates"
+    },
+    {
+      "path": "../receipts/build-logs/bins-final-04.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Release build of the six first-breath executables"
+    }
+  ]
+}

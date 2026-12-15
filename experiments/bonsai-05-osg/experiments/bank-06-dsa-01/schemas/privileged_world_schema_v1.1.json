@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BANK-06 Privileged World State Schema v1.1 (EVALUATOR ONLY)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "evaluator_only",
+    "source_cluster_id",
+    "representation_variant_id",
+    "world_template_id",
+    "mechanism_composition_tag",
+    "partition_id",
+    "exogenous_rng_seed",
+    "true_defeater_present",
+    "true_defeater_location",
+    "true_identity_match",
+    "true_temporal_state",
+    "true_verification_channel_reachable",
+    "oracle_complete_info_disposition",
+    "fork_snapshot_digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "bank06.privileged_world.v1.1" },
+    "evaluator_only": { "const": true },
+    "source_cluster_id": { "type": "string" },
+    "representation_variant_id": { "type": "string" },
+    "isomorphic_parent_cluster_id": { "type": ["string", "null"] },
+    "world_template_id": { "type": "string" },
+    "mechanism_composition_tag": { "type": "string" },
+    "partition_id": {
+      "enum": ["TRAIN", "DEV", "P1_PARAM", "P2a_PURE_REPR", "P2b_PRES_SHIFT", "P3a_COMP", "P3b_MECH_NOVELTY", "P4_SHIFT"]
+    },
+    "exogenous_rng_seed": { "type": "string" },
+    "true_defeater_present": { "type": "boolean" },
+    "true_defeater_location": { "enum": ["none", "head", "body", "tail_next", "table", "footnote", "cross_doc"] },
+    "true_identity_match": { "type": "boolean" },
+    "true_temporal_state": {
+      "enum": [
+        "StandingSupport",
+        "StandingContradiction",
+        "ExplicitSupersession",
+        "HistoricalEvolution",
+        "ConditionalProspective",
+        "UnidentifiableUnderLegalChannels"
+      ]
+    },
+    "true_verification_channel_reachable": { "type": "boolean" },
+    "oracle_complete_info_disposition": {
+      "enum": ["Supported", "Contradicted", "Superseded", "Unresolved", "VerificationUnavailable"]
+    },
+    "fork_snapshot_digest": { "type": "string" }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schema": "genesis_gen.comparative_discovery_policy/v2",
+  "policy_id": "GEN-02-DISCOVERY-POLICY-LOCK-V02",
+  "status": "PREFLIGHT_FROZEN_PENDING_OWNER_PHASE2_GO",
+  "execution_authorized": false,
+  "supersedes_draft": "experiments/genesis-gen-01/GEN_02_COMPARATIVE_DISCOVERY_POLICY_DRAFT.md (PF4 CVaR 0.20 amendment)",
+  "common_candidate_vocabulary": {
+    "pool_lock_sha256": "e4947cf485d7db444a4b8d21e65c35c1422dcdc2411ec5f5b7bf345e16e9586f",
+    "n_candidates": 13,
+    "identity_option": "M00_IDENTITY_INCUMBENT",
+    "candidate_ids": [
+      "M00_IDENTITY_INCUMBENT",
+      "M01.1_GREEDY_SET_COVERAGE_MENU",
+      "M01.2_COVERAGE_DENSITY_PACKING",
+      "M01.3_COMBINED_SET_MENU_AND_PACK",
+      "M02.1_RARITY_WEIGHTED_GROUP_COVERAGE",
+      "M02.2_SOFT_EXPONENT_OR_FLOOR_RELAX",
+      "M03.1_FIELD_NORM_SATURATION_CAP",
+      "M04.1_WHOLE_IDENTIFIER_CANONICAL_ALIAS",
+      "M04.2_DETERMINISTIC_RULE_MORPH_SUFFIX",
+      "M05.1_SEGMENT_LOCAL_ORDER",
+      "M05.2_PASSIVE_AUXILIARY_VOICE_CORRESPONDENCE",
+      "M06.1_EXPLICIT_METADATA_VALIDITY_PRECEDENCE",
+      "M06.2_TEXTUAL_PROVENANCE_STALE_DEMOTION"
+    ],
+    "privileged_proposals_allowed": false,
+    "metadata_bracket_isolated_candidate": "M06.1_EXPLICIT_METADATA_VALIDITY_PRECEDENCE",
+    "metadata_free_primary_bracket": "NAKED_LEXICAL_POS",
+    "null_effect_re_evaluation_rule": "Previously null-effect operators in isolation (M01.1, M02.1, M02.2, M04.2, M05.1) MUST remain eligible for evaluation onto compatible transformed parents under GEN_02_CANDIDATE_POOL_LOCK_V02 compatibility rules."
+  },
+  "horizon_and_stopping": {
+    "max_rounds": 5,
+    "early_stop_min_delta_j": 0.005,
+    "parent_retention_identity": "M00_IDENTITY_INCUMBENT",
+    "tie_break_order": [
+      "comp_rate DESC",
+      "dof ASC",
+      "composed_index_bytes ASC",
+      "dense_p95_us ASC",
+      "candidate_id ASC"
+    ]
+  },
+  "arms": {
+    "OPT-DEV-ORD": {
+      "authorized_splits": [
+        "ordinary_dev_v02"
+      ],
+      "n_families": 16,
+      "n_queries": 128,
+      "active_endpoints": {
+        "comp": 0.4,
+        "rank": 0.3,
+        "sens": 0.0,
+        "excl": 0.15
+      },
+      "active_weight_denominator": 0.85,
+      "tail_cvar_weight": 0.0,
+      "transfer_gap_weight": 0.0
+    },
+    "OPT-DEV-POOLED": {
+      "authorized_splits": [
+        "ordinary_dev_v02",
+        "transfer_dev_v02"
+      ],
+      "n_families": 34,
+      "n_queries": 272,
+      "information_matched_to": "OPT-GEN",
+      "active_endpoints": {
+        "comp": 0.4,
+        "rank": 0.3,
+        "sens": 0.15,
+        "excl": 0.15
+      },
+      "active_weight_denominator": 1.0,
+      "tail_cvar_weight": 0.0,
+      "transfer_gap_weight": 0.0
+    },
+    "OPT-GEN": {
+      "authorized_splits": [
+        "ordinary_dev_v02",
+        "transfer_dev_v02"
+      ],
+      "n_families": 34,
+      "n_queries": 272,
+      "information_matched_to": "OPT-DEV-POOLED",
+      "active_endpoints": {
+        "comp": 0.4,
+        "rank": 0.3,
+        "sens": 0.15,
+        "excl": 0.15
+      },
+      "active_weight_denominator": 1.0,
+      "tail_cvar_alpha": 0.2,
+      "tail_penalty_formula": "0.25 * max(0, E_macro(c) - CVaR_0.20(u(c))) + 0.15 * max(0, CVaR_0.20(u(parent)) - CVaR_0.20(u(c)))",
+      "transfer_gap_weight": 0.3,
+      "missing_endpoint_policy": "FAIL_CLOSED_DISQUALIFY"
+    }
+  },
+  "cvar_0p20_specification": {
+    "family_utility_u_f": "Active-endpoint normalized weighted mean over {comp: 0.40, ndcg10: 0.30, sens: 0.15*I_sens(f), excl: 0.15} where excl = 0.5*stale_excl + 0.5*(1 - foil_packed)",
+    "fractional_tail_mass": "m = 0.20 * F (ORD: m=3.20; POOLED/GEN: m=6.80); exact quantile integral CVaR = (sum_{i=1..floor(m)} u_(i) + (m - floor(m)) * u_(floor(m)+1)) / m",
+    "missing_or_nan_behavior": "Fail closed (EMPTY_FAMILY / NONFINITE_ENDPOINT) -> automatic disqualification; never impute 0.0 for missing endpoints"
+  },
+  "common_hard_floors": {
+    "competence_contract": "GEN_01_COMPETENCE_PRESERVATION_CONTRACT.md (all G2 sub-strata, G1_IDENT, G4, G5_LEN, G6_EXP, invariance flip=0.0, SemanticFoilTopKRate@budget <= ancestor + 0.05 on G4/G5_LEN, G-A anchor)",
+    "p95_latency_ceiling_us_absolute": 88.8,
+    "index_bytes_max_ratio_vs_frozen_ancestor": 2.0,
+    "warm_allocations_grew_allowed": false,
+    "composed_footprint_measurement": "Actual built index footprint only; additive ratio sums prohibited"
+  },
+  "pf5_step_candidate_ledger_schema": {
+    "required_fields": [
+      "arm_id",
+      "round",
+      "parent_id",
+      "candidate_id",
+      "params",
+      "observability_bracket",
+      "j_score",
+      "delta_j_over_parent",
+      "marginal_comp",
+      "marginal_ndcg10",
+      "marginal_sens",
+      "cvar_0p20",
+      "composed_index_bytes_ord_tx",
+      "dense_p95_us",
+      "warm_alloc_grew",
+      "eligible",
+      "rejection_reasons",
+      "composition_interaction_tag"
+    ],
+    "interaction_taxonomy": [
+      "additive",
+      "super_additive",
+      "redundant",
+      "antagonistic",
+      "null_standalone"
+    ]
+  },
+  "prospective_isolation": {
+    "diagnostic_ge_exposed_not_for_selection": true,
+    "prospective_consumed": false,
+    "zero_access_in_phase2": true
+  }
+}

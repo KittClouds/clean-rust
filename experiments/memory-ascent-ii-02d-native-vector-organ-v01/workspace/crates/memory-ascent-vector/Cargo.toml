@@ -1,0 +1,33 @@
+[package]
+name = "memory-ascent-vector"
+version.workspace = true
+edition = "2021"
+rust-version.workspace = true
+publish = false
+description = "Native numerical acquisition organ for Memory Ascent (II-02D First Breath)"
+
+[lib]
+name = "memory_ascent_vector"
+path = "src/lib.rs"
+
+[features]
+default = []
+# Forwards the BC1-02 fault-injection hook used by the interrupted-publication control.
+test-fault-injection = ["memory-ascent-bc1-02/test-fault-injection"]
+
+[dependencies]
+blake3 = "=1.8.2"
+bytemuck = { version = "=1.23.2", features = ["derive"] }
+memory-ascent-bc1-02 = { path = "../../../../memory-ascent-bc1-02-20261204" }
+phoenix-memory-embeddings = { path = "../../../../../phoenix-native/crates/phoenix-memory-embeddings" }
+phoenix-turboquant-owned = { path = "../phoenix-turboquant-owned" }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+sha2 = "=0.10.9"
+thiserror = "=2.0.21"
+
+[dev-dependencies]
+tempfile = "=3.24.0"
+# Same version and features as memory-ascent-bc1-02, so no second SQLite build is introduced.
+# Used only by the G2-1 store tamper controls to corrupt a stored payload from a second connection.
+rusqlite = { version = "=0.43.0", features = ["bundled", "backup", "blob"] }

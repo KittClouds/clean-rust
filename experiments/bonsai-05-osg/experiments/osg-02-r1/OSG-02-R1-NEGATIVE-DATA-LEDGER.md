@@ -1,0 +1,31 @@
+# BONSAI-05 · OSG-02-R1 NEGATIVE-DATA & BOUNDARY LEDGER
+**Experiment ID:** `OSG-02-R1` — *Empirical Reliability Regimes, Partial Identification & Verification Planning*
+**Parent Frozen Binding:** `OSG-02` (`59cc5e8a2c5b717ef60c3916f12397f7da60dfd27f86b00d4e617e76c6aa96f9`)
+**Historical Preserved Entries:** `ND-OSG00-01..05`, `ND-OSG01-01..06`, and `ND-OSG02-01..07` remain permanently intact.
+
+All three failed pre-committed gates (`G2`, `G4`, `G5`) and all boundary findings are preserved verbatim without post-seal retuning.
+
+---
+
+## `ND-OSG02R1-01` — Gate `G2` Failure: Simple `A_EWMA` Outperforms FWER-Constrained Changepoint Detectors for Continuous Point Estimation, and Stage-2 Confirmation Latency Hurts Recovery MAE
+- **Observation:** After calibrating `A3`, `A4`, and `A5` to `< 10%` stream-level FWER (`G1 = PASS`), two real statistical trade-offs emerged:
+  1. `A5_RegimeManaged_TwoStage` beat static `A1` on `AbruptDegradation` (`0.1445` vs `0.1611`) and `GradualDegradation` (`0.1380` vs `0.1483`), **but regressed slightly against static `A1` on `ProviderRecovery` (`0.1606` vs `0.1584`) and `RepeatedDegAndRecovery` (`0.1719` vs `0.1693`)**, causing **`G2 = FAIL`** (`A4_SelCorr_VarNorm_CUSUM` did beat `A1` on all 4 dynamic regimes). Confirmation delay (`+14..+37` extra steps beyond initial detection) held `A5` on stale regime estimates during transitions.
+  2. **Simple fixed-half-life `A_EWMA` (`lambda = 0.965`, zero change alarms)** decisively beat BOTH `A4` and `A5` across EVERY dynamic regime (`Abrupt: 0.1118 vs 0.1310/0.1445`; `Gradual: 0.1000 vs 0.1247/0.1380`; `ProviderRecovery: 0.1367 vs 0.1518/0.1606`; `Repeated: 0.1464 vs 0.1595/0.1719`; `DelayedVerification: 0.1304 vs 0.1482/0.1576`) with only `+0.0015` MAE penalty on `StableHeterogeneous` (`0.0768` vs `0.0753`).
+- **Scientific Implication:** Under strict `< 10%` FWER and sparse `p_audit = 0.25` observations, smooth exponential discounting (`A_EWMA`) dominates hard changepoint resets for *point estimation*. Explicit `Suspected`/`Confirmed` regime states should govern *discrete operational policies* (audit bursting, reserve tightening, revision quarantine), while `A_EWMA` or hybrid discounted estimators drive continuous point forecasts.
+
+## `ND-OSG02R1-02` — Gate `G4` Failure: Rogan–Gladen Bias-Variance Cancellation Near Fixed Point `R*` & Catastrophic Failure Under Correlated Errors
+- **Observation:** On `AsymmetricEstimatedSeSp` (`Se = 0.95, Sp = 0.80`, true `R = 0.82`), false negatives (`0.82 * 0.05 = 0.041`) and false positives (`0.18 * 0.20 = 0.036`) nearly cancelled (`R_obs = 0.815 ~= 0.820`), leaving `NaiveMAE = 0.0131`. `RG_Known` achieved unbiased `MAE = 0.0134` (`-2.0%` relative to naive, `100.0%` interval coverage), failing the pre-committed `>= 50%` MAE reduction gate (`G4 = FAIL`), even though Rogan–Gladen cut `SymmetricKnownSeSp` MAE by **`75.9%`** (`0.0527 -> 0.0127`), `BorderlineEstimatedJ` by **`71.4%`** (`0.2230 -> 0.0637`), and abstained **`100.0%` (`40/40`)** on `WeakDiscrimination_Abstain` (`J = 0.14 <= 0.20`).
+- **Correlated Control:** On `CorrelatedProviderVerifierFailure`, Rogan–Gladen worsened MAE by **`-148.6%`** (`0.0464 -> 0.1153`, `0.0%` coverage), proving conditional-independence violations cannot be corrected algebraically without `G_E` computational lineage separation.
+- **Scientific Implication:** Near the asymmetric fixed point `R* = (1 - Sp) / (2 - Se - Sp)`, naive error accidentally vanishes while Rogan–Gladen pays `1 / J^2` variance inflation; Rogan–Gladen should be evaluated across a *grid of true `R`* rather than a single `R ~= R*`.
+
+## `ND-OSG02R1-03` — Gate `G5` Failure: Statistical Power Ceiling for Recovery Recognition Under Low Audit Floors & Strict FWER
+- **Observation:** `PostConfirmationThrottling` (`cost = 567.6`, `-61.1%` vs frozen `1,458.4`) and `RegimeAwareAuditing` (`cost = 674.4`, `-53.8%` vs frozen) achieved `100.0%` miscalibration detection and beat `Frozen` (`0.0%`) and `UniformRandom` (`2.5%`) under the equal-budget (`35` audits) cap. **However, ALL 6 policies failed the `>= 85%` post-throttle recovery recognition criterion within `100` post-recovery steps** (`RegimeAware = 27.5%`, `Uniform = 22.5%`, `PostConfirmThrottle = 20.0%`, `Frozen = 17.5%`, `Uncertainty = 15.0%`, `Stratified = 10.0%`), causing **`G5 = FAIL`**.
+- **Scientific Implication:** With `< 10%` FWER threshold `h = 6.2` and `p_floor = 0.08..0.14`, only `8..14` audits occur over `100` steps — mathematically insufficient to reach `h = 6.2` plus `n_eff >= 6` confirmation! Fast recovery recognition after throttling requires either a higher periodic probe pulse, a longer recovery horizon, or coupling continuous `A_EWMA` tracking to recovery triggers.
+
+## `ND-OSG02R1-04` — Burst-Correlated Observation Errors Inflate Martingale CUSUM False Alarms (`25.0%`–`27.5%`)
+- **Observation:** On `CorrelatedObsErrors` (`3`-step error bursts), `A4_SelCorr_VarNorm_CUSUM` (`25.0%`) and `A5_RegimeManaged_TwoStage` (`27.5%` alarm, `10.0%` confirm) exceeded `< 10%` FWER, whereas `A3_RandAuditOnly_CUSUM` stayed at **`0.0%`** because sparse independent randomized auditing (`p = 0.25`) naturally broke short temporal bursts!
+- **Scientific Implication:** Martingale self-normalization assumes conditionally uncorrelated increments; under bursty provider failures, either block-level variance estimation (Newey–West) or randomized-audit-only change detection (`A3`) is needed to preserve FWER.
+
+## `ND-OSG02R1-05` — Closed-Loop Steady-State Parity Between Two-Stage Regime Management and Calibrated Immediate Reset
+- **Observation:** In Workstream E Condition 2 (`G7 = PASS`), once `A4`'s FWER was calibrated to `~3%`, `ClosedLoop_ImmediateReset_PRG` (`NetU = 8.84`) and `ClosedLoop_TwoStageRegime_PRG` (`NetU = 8.83`) tied on steady-state net utility (`diff = +0.0000`) because false alarms were rare over `70` clean episodes while confirmation auditing cost `+0.05` extra audit units/episode post-drift (`0.17` vs `0.12`).
+- **Scientific Implication:** Two-stage `Suspected -> Confirmed` regime management provides immutable historical auditability and prevents false history resets, but yields negligible net-utility gain over a well-calibrated immediate-reset detector when stationary FWER is already `<= 3%`.

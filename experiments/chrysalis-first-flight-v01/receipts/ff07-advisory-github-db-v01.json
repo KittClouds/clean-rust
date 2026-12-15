@@ -1,0 +1,44 @@
+{
+  "schema": "ff-receipt/v01",
+  "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
+  "work_package": "FFQ-07",
+  "receipt": "ff07-advisory-github-db-v01",
+  "status": "supplementary",
+  "date": "2026-12-06",
+  "purpose": "Supplementary advisory lookup for every external crate in rust/incremental-fst/Cargo.lock. It is not the FF-G13 advisory check. That check is cargo-audit (RustSec) and has not been run, because installing cargo-audit is a download that needs the owner's permission (approval A-1).",
+  "source": "GitHub Advisory Database, GraphQL field securityVulnerabilities(ecosystem: RUST, package: <name>, first: 20), issued through the GitHub CLI.",
+  "crates_queried": [
+    {"name": "fst", "version": "0.4.7", "role": "direct, required"},
+    {"name": "memmap2", "version": "0.9.12", "role": "optional, mmap feature only"},
+    {"name": "serde", "version": "1.0.229", "role": "optional, default feature"},
+    {"name": "serde_core", "version": "1.0.229", "role": "transitive of serde"},
+    {"name": "serde_derive", "version": "1.0.229", "role": "transitive of serde (derive)"},
+    {"name": "serde_json", "version": "1.0.154", "role": "dev-dependency only"},
+    {"name": "itoa", "version": "1.0.19", "role": "transitive of serde_json"},
+    {"name": "zmij", "version": "1.0.23", "role": "transitive of serde_json"},
+    {"name": "libc", "version": "0.2.191", "role": "transitive of memmap2"},
+    {"name": "memchr", "version": "2.8.3", "role": "transitive of fst"},
+    {"name": "proc-macro2", "version": "1.0.107", "role": "transitive of serde_derive"},
+    {"name": "quote", "version": "1.0.47", "role": "transitive of serde_derive"},
+    {"name": "syn", "version": "3.0.10", "role": "transitive of serde_derive"},
+    {"name": "unicode-ident", "version": "1.0.27", "role": "transitive of proc-macro2"}
+  ],
+  "results": {
+    "queried_packages": 14,
+    "advisories_returned_total": 0,
+    "packages_with_advisories": []
+  },
+  "control_check": {
+    "package": "time",
+    "advisories_returned": 3,
+    "note": "The same query returns advisories for a crate known to have them, so the empty results above are not a query fault."
+  },
+  "limits": [
+    "This is not a substitute for cargo-audit. cargo-audit reads the RustSec database directly and also checks for yanked crates against the registry index. Neither was run here.",
+    "Coverage depends on GitHub's import of RustSec and GitHub Security Advisory data.",
+    "Version ranges were not matched, because no advisory was returned for any locked package.",
+    "Only Cargo.lock names were queried. Nothing was downloaded to disk, and no crate source was fetched."
+  ],
+  "effect_on_disposition": "None. FF-G13 stays PARTIAL until cargo-audit is run with the owner's permission (approval A-1).",
+  "review": {"kind": "ai_only", "reviewers": []}
+}

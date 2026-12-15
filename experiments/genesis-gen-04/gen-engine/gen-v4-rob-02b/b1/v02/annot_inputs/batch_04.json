@@ -1,0 +1,605 @@
+{
+ "batch": 4,
+ "passages": [
+  {
+   "passage_id": "arxiv-2409.15472v1-P0038",
+   "text": "Traditionally, benchmarks (whether BOP or MDP) are conducted in a decentralized fashion and typically by a small number of researchers (e.g., for MDP, the new method developer). It is worth mentioning some disadvantages of the decentralized approach. For example, decentralization can be hugely inefficient; researchers studying the same task would collect reference datasets and code snippets to run methods, and implement a bespoke strategy (e.g., shell scripts) to orchestrate the methods run on datasets. Working together would mean sharing not only datasets and code snippets, but also execution environments (software but perhaps also hardware), alignment on parameters to evaluate and eventually sharing, consolidating, and interpreting results. However, because there are no standards of how benchmarks are implemented [2], another large disadvantage of decentralized benchmarks is that, while these components may eventually be openly shared as a product of a research study, the contents of a benchmark are non-interoperable, even across benchmarks of the same task. Furthermore, decentralized benchmarks have been criticized on the basis of ‘inflating model performance’ due to decisions made in preprocessing or parameter tuning [13]; such issues could be mitigated by gathering the ‘wisdom of crowds’ that is implicit in running centralized benchmarks."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0039",
+   "text": "Arguably, most benchmarks could naturally start out as decentralized, in part as a means to properly define the concept and problem that one wants to work on, but also as a way to generate preliminary results and ideas to solidify the design before ‘going public’ (centralization). Thus, users need a system that can build benchmark components in both a centralized and decentralized fashion, i.e., starting decentralized and promoting a benchmark to centralized when it becomes sufficiently mature. Accordingly, the process of centralization is not cost-free: it implies gatekeeping (so method contributors can authenticate to the system and be given access to computational resources) and adding measures to build trust and transparency."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0040",
+   "text": "An active community is vital to the success of a benchmarking system. As mentioned, different roles and ways that people can contribute to or interact with a benchmarking system have been defined. The benchmarkers (which may include multiple scientists) are responsible for planning and coordinating a benchmark, defining the task, possibly splitting it into subtasks or processing stages, and defining the data formats across the stages; the benchmarker also brings an authority role of how to review and approve contributions. The contributors (which may include method developers) curate and add content to the benchmark, which could be new datasets, analysis methods or evaluation metrics, adhering to the guidelines set up by the benchmarker. Finally, the viewers (which may include benchmarkers and contributors) of benchmark results are users who retrieve one or more of the artifacts (dataset files, intermediate results, or metric scores). This could span a range of use cases, including the data analyst choosing which method to use for a specific application, an instructor retrieving a curated dataset for teaching purposes, or a methods researcher prototyping their new method."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0041",
+   "text": "Given the importance of such a community around a benchmarking system, the question arises on how it can best be assembled and sustained. Some strategies include organizing events, including seminars or workshops (typically on the educational side) as well as hackathons and challenges (more aimed at practical onboarding or solicitation of contributions). Career-related or financial incentives, such as the prospect of a scientific publication, or compensation for the allocated time, are also common motivators. For a method developer, contributing to a public benchmark provides a way to test their method without the need to set up all the infrastructure themselves, and also provides an opportunity to advertise their work. Ultimately, the likelihood that someone will contribute to a benchmark will likely be strongly driven by whether the results are of interest to them and their research, as well as how easy it is to contribute. Community engagement and contributions can further be made easier by providing clear guidelines (and organization), a suggestion of ‘good first issues’ to tackle, a clear set of contributor guidelines and a code of conduct that covers all interactions related to the project."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0042",
+   "text": "The public solicitation of contributions, however, is not without difficulties, and it is important to organize the setup transparently to ensure trust from all parties. A benchmarker should be able to trace and test contributions, to detect misbehaviour and suspicious activities, but also to avoid that non-functional or suboptimal contributions enter the benchmark. This can be addressed by a ‘quarantine zone’, where new content is automatically tested before being added to the system (i.e., executed in a sandbox environment). Similarly, a contributor should be able to trace their contribution, to ensure that no unintended modifications are made after submission. Ultimately, challenges arise when anyone can add a new method. Benchmarkers are typically not equally familiar with all included methods, and one would also need to be aware of potential malicious intent (e.g., submitting a suboptimal application of a competing method). On the other hand, many risks can be mitigated by the inherent transparency [26], and feedback loops with (all) original developers could be established to ensure optimal method usage."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0043",
+   "text": "A related challenge concerns which datasets and metrics to include in a benchmark. On the one hand, diverse sets of datasets and metrics are important to ensure generalizability and avoid overfitting. On the other hand, inclusion of low-quality or redundant datasets or metrics does not benefit the benchmark, and may provide misleading (aggregate) results. Possible mitigations may include sensitivity analyses, evaluating the impact of single datasets or metrics on the overall, aggregated performance of a method, or reducing redundancy by down-weighting similar metrics to avoid a specific aspect dominating the evaluation. From a wider perspective, these questions are all related to the governance of a benchmark, a topic that has not received much attention. Ultimately benchmarks may want to, depending on their scale and complexity, implement different governance models. In one model, the benchmarkers have the ultimate authority to decide on what gets included in the benchmark, simplifying the decision making but creating a risk of gatekeeping. In another model, decisions are made collectively by a group of contributors, which may mitigate the risk of gatekeeping at least partially, but creates a more complex decision structure and introduces the need for a conflict resolution strategy. The governance model of a benchmark could also cover aspects related to computing infrastructure and storage, as well as guidelines to manage authorship of any resulting publications or resources. Having the governance model spelled out when launching a benchmark is likely to reduce friction at later stages of the project. In all cases, an advantage of doing things in public is that contributions are logged."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0044",
+   "text": "Neutrality is a highly desirable property in a benchmark: it means that efforts have been taken to ensure impartiality or unbiasedness (or at least transparency) of the various choices made (e.g., what datasets to include, how exactly to run methods, how to evaluate methods). Although highly desirable, neutrality is nonetheless extremely tough to assess given only the downstream artifacts of a benchmark; this is an area of governance that deserves further attention to increase trust. One could claim that all MDP benchmarks are non-neutral, since the goal is generally to highlight the virtues of a method. Similarly, ground truth generation and simulations in MDP benchmarks can unconsciously mirror the method capabilities, mechanisms, or strengths, thus biasing evaluation. Furthermore, there are many field experts who may wish to conduct a benchmark (or participate in a collaborative benchmark) on analyses that involve their own tools, where neutrality is then hard to establish (e.g., a perceived conflict of interest to evaluate one’s own method) or where a deeper knowledge of their own tools might favor the implementation of the latter compared to other competitors. Here, some recent work to mitigate this conflict involves pre-registration, which typically involves specifying the parameters of your study in advance and posting them on a registry [27, 28]; initial formalization of a benchmark could semi-automatically provide the basis for the formal preregistration. In contrast, BOP benchmarks give, in principle, a higher degree of neutrality, because the goal is not simply to advertise the virtues of a single new method; nonetheless, the challenge to assess neutrality directly remains difficult. Other benchmarking models are possible, from challenges to hackathons and here, there is hope that a consensus of the masses can help to establish neutrality. One potential strategy, in the context of the systematic design of benchmarks, is establishing a system where a benchmark definition is parsed into a pre-registration template. Templates exist for simulation studies that could be adapted more generally for benchmarking projects [29]. How to reconcile continuity and pre-registration of benchmarks needs further attention."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0045",
+   "text": "Finally, it is worth noting that there is a tension between preregistration and the concept of ‘continuous’ benchmarking, where new datasets, methods and new metrics are added over time. The logic of continuous benchmarking is that as the problem becomes more understood in the field, it becomes increasingly clear what are good ways to evaluate the performance of methods."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0046",
+   "text": "Software plays an important role in the current scientific landscape [30], since it is widely used throughout the scientific process, including data collection, simulation, analysis and reporting. Researchers are encouraged to publish their data and code to enhance transparency and reproducibility in their work. Ideally, this would increase benchmark (software) reuse by the wider scientific community. In practice, however, it is sometimes easier to develop new code than to reuse existing software [31]. This leads to the phenomenon of ‘academic abandonware’, where projects are forgotten in code repositories, exacerbating the reproducibility crisis in research; one of the noted challenges in benchmarking was the lack of extensible frameworks [2]. A common reason for abandoned projects is their failure to adhere to the FAIR (Findable, Accessible, Interoperable, Reusable) principles [6]. Another common cause is the life cycle inherent to academic practice: after delivering a research output, there are often no resources to maintain a software package in the longer term; left alone, the likelihood of a particular library compiling or being able to run after 5-10 years will drastically decrease."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0047",
+   "text": "Operational costs are given by the expected compute and storage requirements. In the context of benchmarking, predicting CPU and memory usage is challenging. The methods under evaluation typically have variable computational demands. Benchmark designers could impose resource limits, thereby evaluating the methods under different constraints. Storage costs, on the other hand, are more predictable and can be directly influenced by design decisions of the benchmark (e.g., low retention for re-generatable artifacts, ‘cold storage’ for code archives and software, external data stores such as Zenodo for method performance artifacts, CernVM-FS for reusable software)."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0048",
+   "text": "A good benchmarking system needs to package its components in a way that ensures that their execution and artifacts can be consistently replicated within practical limits."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0049",
+   "text": "The UNIX design philosophy [32] is worth embracing to produce software for benchmarking systems that are lightweight, robust, and easily maintainable; ease of use and extensibility are also desirable. Furthermore, to reduce the entry barrier for contributors, the benchmarking system should be capable of running locally with minimal setup. This approach ensures that the system remains relevant and functional even in the absence of centralization. Furthermore, intuitive APIs and sensible defaults [33] are factors that contribute to highly usable systems. Structured approaches to documentation, including adopting frameworks like diataxis [34], can facilitate adoption and new contributions to a benchmark."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0050",
+   "text": "Software reproducibility comes from controlling the triad of data, code, and environment [35]. Computationally, a benchmark executes code that transforms input data into outputs: this execution takes place and is affected by the execution environment; the environment encompasses the base system (OS, compiler toolchains, libraries) and a set of configurations. The benchmark definition should control as much as possible of the execution environment."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0051",
+   "text": "Leaving data aside, it can be useful to divide the codebase used into three distinct categories:"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0052",
+   "text": "The benchmarking system itself has an impact on operational costs, such as storage needs, execution platform, etc. For example, it imposes a certain software stack and base dependencies, and orchestrates the execution of a benchmark plan; usually, the system mandates the choice of a particular workflow manager. At this level, any requirements for input/output formats and shapes are defined; different systems can impose different constraints."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0053",
+   "text": "Contributions related to individual benchmark components (e.g., datasets, methods, metrics) are expected to be small, typically short scripts that process data and wrap functionality by importing external libraries (where the component implementation itself is developed). Even so, imposing good practices at this level (output validation, testing for abnormal termination, ability to run with a subset of input data) can be beneficial to increase the quality and maintainability of the contributions. The toolset can also enforce the validation of metadata annotations (authorship, versioning, licences) for each contributed module."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0054",
+   "text": "The software dependencies have easily the biggest impact on replicability and maintainability; archiving all combinations of a large dependency tree, across an arbitrary number of base OS images, will exponentially increase retention and maintenance costs. Turning the long-term replicability of a benchmark into a tractable problem is linked to choosing a suitable software management system. Several software management systems have emerged to address these problems, from containerization (e.g., apptainer or singularity) [36] and automation of reproducible and efficient software management (EasyBuild [37] or Spack [38]) to distributing software installations such as CernVM-FS [39], or combinations of the two such as computecanada [40] and EESSI [41]."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0055",
+   "text": "Even the simplest benchmark designed and run by a single person aiming to compare their method against various ‘gold standard’ methods incorporates the work of many (dataset generators, method developers, operating systems with system dependencies and their developers). Benchmark artifacts are generated by running a workflow [42]. Hence, data, code and operating system dependencies are all accessible during the benchmarking process. For reproducibility and transparency and to build trust [43], this freedom should be extended for others to run (re-run), copy (including fork), distribute (e.g., snapshot), study (e.g., read how another person is implementing my own method), change (bug fix, contribute) and improve (extend) benchmarks. Such freedoms are granted (or restricted) by software and content licenses, as are copyright and authorship and attribution [44]. Without explicit licenses, even publicly available code is copyrighted by default, and reuse is restricted (to reproduce, distribute, or create derivative works) [44]."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0056",
+   "text": "In practical terms, a benchmarking system needs to be aware of software and data licenses, track further changes and attribute them to the (academic) benchmark contributor. A concise summary of license rights and restrictions, and compatibility across commonly-used open-source licenses can be found in Table I. Benchmark contributions should bring a clear FOSS (free and open source software) license, perhaps by assigning the copyright holder to contributors describing their name, email and ORCID (as the canonical scholarly identifier), hence allowing seamless reuse, transparency and easing attribution."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0057",
+   "text": "Table I: Overview of commonly used open-source licenses in benchmarking studies. Code or data with restrictions to redistribute or modify are not suitable for collaborative benchmarking. License: license name. Redistribution: right to redistribute, e.g. reuse in another benchmark/somewhere else. Modification: right to modify the code to produce derivative works, e.g. in another benchmark/somewhere else. Sublicensing: for derivative works, obligation to keep the same license or freedom to be licensed differently (even copyright). Relevant if the code contributor does not want derivative works to be ‘closed source’ or copyrighted. Commercial use: for derivative works, whether commercial usage is restricted or not. Relevant to code contributors not willing commercial reuse of their code (by others). Attribution: for derivative works, obligation to attribute original author(s). Relevant to code contributors willing their names/authorship to be credited in derivative works. Linking: dynamic or static linking / use as libraries. Particularly important for metrics, as these code can be frequently incorporated (=executed) across benchmarks."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0058",
+   "text": "Similarly, even if all benchmark code were free software, running it could be hindered by (non-free) proprietary interpreters (e.g., MATLAB). Benchmarking systems should be explicit in allowing or disallowing proprietary software requirements, and be aware and track EULAs (end user license agreements). This conundrum extends to the operating system layer and to system dependencies (e.g., compilers). In terms of benchmark re-runnability, fully FOSS system dependencies arguably offer the highest reusability, and can be handled in a reproducible manner across operating systems and system architectures (e.g., amd64, arm64) [41]."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0059",
+   "text": "Finally, data (inputs and outputs) are frequently stored in centralized data repositories [45, 46, 47] under content licenses, which might enforce attribution or copyleft. A benchmarking system should automate license metadata handling during data import and export, crediting the original authors if applicable; it also represents an opportunity to enforce that academics use appropriate licenses for data and code."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0060",
+   "text": "Scientific benchmarking is rarely a single-person endeavour and has to deal with diverse content and contributions. Software and content licenses standardize the (legally binding) usage rights and restrictions. Benchmarking systems can leverage licenses and version control to track, store and monitor the reuse of data and code in an automated way. On the other hand, contribution attribution in the academic sense (e.g., authorship) is as important and beyond automation. Collaborative benchmarking initiatives should explicitly list guidelines on using and distributing code and results (i.e., licenses) as well as clearly communicate the authorship strategies. These guidelines, complemented with a code of conduct, could be bundled into the benchmark description."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0061",
+   "text": "So far, no single benchmarking system can accommodate all use-cases in bioinformatics. However, documentation of design choices for a given system can help to align expectations. Some important design trade-offs are:"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0062",
+   "text": "Flexibility vs. complexity: unrestricted freedom for method contributors can mean displacing the burden of maintainability towards the benchmarker. Fewer restrictions (e.g., simpler entry points) means that more methods can be included in a single benchmark; but, it can also imply a higher complexity for the initial setup by the benchmarker. Constraints can also enable validation, which can greatly help with the development process and quality assurance."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0063",
+   "text": "Perfect software reproducibility is possible [48], but it comes with a high engineering cost. It is thus reasonable for a benchmarker to state the desired degree of replicability and the corresponding constraints; different tasks might demand different levels of compliance."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0064",
+   "text": "Security concerns: decentralized runs lower the participation barrier, but it also increases the potential for attacks on their computing environment. Sandboxed environments (restricting network access, filesystem access etc) can be provided as mitigation. Additionally, static and dynamic code analysis in the continuous integration process can aid in approving potentially risky submissions."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0065",
+   "text": "Benchmarking involves applying methods to data. The types of data can be diverse and even a single dataset can be stored in multiple formats. A broad distinction can be made according to general vs. specific formats and open vs. proprietary formats. File formats specific to a programming language should be avoided since those formats may change over time, security risks can arise [49, 50], and in general they are not interoperable. Likewise, proprietary formats should be avoided, since they may change and could require specific (proprietary) software to read. General language-agnostic formats often do not change over time and are thus more interoperable such that these datasets can be made FAIR [6]. Generally, using established standards is recommended (e.g., SAM, BED, FASTQ, etc for genomics), since related methods are developed around these (typically storage-efficient) formats."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0066",
+   "text": "If raw input data consists of multiple file formats, an option could be to convert the data into a common format with the caveat that this ‘intermediate’ raw data could be either stored (increased storage usage, easier benchmark definition) or created ‘on the fly’ (increased compute). Furthermore, how raw input data is retrieved (e.g., automatic retrieval once and store locally, automatic retrieval every time, or manual retrieval and store locally) needs to be decided."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0067",
+   "text": "Additionally, which level and scope of data validation needs to be decided. Validations include content integrity (e.g., md5sum), adherence to a data specification (e.g., JSON Schema), and data semantics (e.g., SHACL for linked data). Intermediate data and results should be made FAIR, leading to additional decisions, including the scope of data sharing (e.g., only the most important subset), the handling of the metadata (automatic versus manual annotation) and the data storage provider and policies (where and how to make available, e.g., GEO or Zenodo). Automatic generation of metadata might require predefined standards and an ontology to fully track how the data was generated [51]."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0068",
+   "text": "Benchmarking is a cornerstone practice in bioinformatics, impacting how methods are conceived, developed, published and chosen. Benchmarking is driven by the effort of people with the expertise to address (biological and technical) problems. This expertise can be leveraged by current practices of community benchmarking, so scientific advance is eased by joint efforts to catalog open problems, generate (or simulate) appropriate input data, develop methods to address them, and evaluate their performances. Community benchmarking has been proved successful and very productive [52, 12, 13]."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0069",
+   "text": "Here we discussed the motivation and process of community benchmarking at several levels, from definition to execution, while highlighting technologies to potentially ease the technical, scientific and contribution challenges."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0070",
+   "text": "We thank the Robinsonlab members for their constructive feedback."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0071",
+   "text": "Conceptualization: all. Visualization: BC. Original draft preparation: all. Writing, reviewing and editing: all. Supervision: IM, MDR. Funding acquisition: MDR."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0072",
+   "text": "MDR acknowledges funding from the Swiss National Science Foundation (grants 200021_212940 and 310030_204869) as well as support from swissuniversities P5 Phase B funding (project 23-36_14). CS is supported by the Novartis Research Foundation."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0073",
+   "text": "No potential conflict of interest is reported by the authors"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0074",
+   "text": "Cao Y, Yu L, Torkel M, Kim S, Lin Y, Yang P, et al."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0075",
+   "text": "The current landscape and emerging challenges of benchmarking"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0076",
+   "text": "Sonrel A, Luetge A, Soneson C, Mallona I, Germain PL, Knyazev S, et al."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0077",
+   "text": "Meta-analysis of (single-cell method) benchmarks reveals the need for"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0078",
+   "text": "A plea for neutral comparison studies in computational sciences."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0079",
+   "text": "Weber LM, Saelens W, Cannoodt R, Soneson C, Hapfelmeier A, Gardner PP, et al."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0080",
+   "text": "Rich JM, Moses L, Einarsson PH, Jackson K, Luebbert L, Booeshaghi AS, et al."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0081",
+   "text": "The impact of package selection and versioning on single-cell"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0082",
+   "text": "Wilkinson MD, Dumontier M, Aalbersberg IJJ, Appleton G, Axton M, Baak A, et al."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0083",
+   "text": "The FAIR Guiding Principles for scientific data management and"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0084",
+   "text": "Amstutz P, Mikheev M, Crusoe MR, Tijanić N, Lampa S. Existing Workflow"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0085",
+   "text": "Amstutz P, Crusoe MR, Tijanić N, Chapman B, Chilton J, Heuer M, et al.. Common"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0086",
+   "text": "Goble C, Cohen-Boulakia S, Soiland-Reyes S, Garijo D, Gil Y, Crusoe MR, et al."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0087",
+   "text": "Hanssen F, Gabernet G, Smith NH, Mertes C, Neogi AG, Brandhoff L, et al."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0088",
+   "text": "NCBench: providing an open, reproducible, transparent, adaptable, and"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0089",
+   "text": "Capella-Gutierrez S, de la Iglesia D, Haas J, Lourenco A, Fernández JM,"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0090",
+   "text": "Luecken MD, Gigante S, Burkhardt DB, Cannoodt R, Strobl DC, Markov NS, et al."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0091",
+   "text": "Defining and benchmarking open problems in single-cell analysis."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0092",
+   "text": "Khan RU, Zhang X, Kumar R, Aboagye EO."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0093",
+   "text": "Evaluating the performance of ResNet model based on image"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0094",
+   "text": "In: Proceedings of the 2018 International Conference on Computing and"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0095",
+   "text": "Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberger O, et al."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0096",
+   "text": "Lütge A, Zyprych-Walczak J, Brykczynska Kunzmann U, Crowell HL, Calini D,"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0097",
+   "text": "CellMixS: quantifying and visualizing batch effects in single-cell"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0098",
+   "text": "Reinke A, Tizabi MD, Baumgartner M, Eisenmann M, Heckmann-Nötzel D, Kavur AE,"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0099",
+   "text": "Cannoodt R, Saelens W. funkyheatmap: Generating Funky Heatmaps for Data Frames."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0100",
+   "text": "Saelens W, Cannoodt R, Todorov H, Saeys Y."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0101",
+   "text": "Jelizarow M, Guillemot V, Tenenhaus A, Strimmer K, Boulesteix AL."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0102",
+   "text": "Against the ”one method fits all data sets” philosophy for comparison"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0103",
+   "text": "Marini F, Soneson C. bettr: A better way to explore what is best [software];"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0104",
+   "text": "Nießl C, Herrmann M, Wiedemann C, Casalicchio G, Boulesteix AL."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0105",
+   "text": "Over‐optimism in benchmark studies and the multiplicity of design"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0106",
+   "text": "Wiley Interdiscip Rev Data Min Knowl Discov. 2022;12:e1441."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0107",
+   "text": "Open content, Linus’ law, and neutral Point of View."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0108",
+   "text": "Open and reproducible research on open science framework."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0109",
+   "text": "Olevska A, Bert B, Ebrahimi L, Schonfelder G, Heinl C."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0110",
+   "text": "Ensuring reproducible research requires a support infrastructure: The"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0111",
+   "text": "Siepe BS, Bartoš F, Morris TP, Boulesteix AL, Heck DW, Pawel S."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0112",
+   "text": "Simulation studies for methodological research in psychology: A"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0113",
+   "text": "Howison J, Deelman E, McLennan MJ, Ferreira da Silva R, Herbsleb JD."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0114",
+   "text": "Understanding the scientific software ecosystem and its impact:"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0115",
+   "text": "Trisovic A, Lau MK, Pasquier T, Crosas M."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0116",
+   "text": "A large-scale study on research code quality and execution."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0117",
+   "text": "The UNIX system: Program design in the UNIX environment."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0118",
+   "text": "Hick’s law for choice reaction time: A review."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0119",
+   "text": "Hill D, Antunes BA, Bertrand A, Nguifo EM, Yon L, Nautré-Domanski J, et al.."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0120",
+   "text": "Machine learning and reproducibility impact of random numbers; 2024."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0121",
+   "text": "Hoste K, Timmerman J, Georges A, De Weirdt S."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0122",
+   "text": "In: 2012 SC Companion: High Performance Computing, Networking Storage"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0123",
+   "text": "Gamblin T, LeGendre M, Collette MR, Lee GL, Moody A, de Supinski BR, et al."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0124",
+   "text": "The Spack package manager: bringing order to HPC software chaos."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0125",
+   "text": "In: Proceedings of the International Conference for High Performance"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0126",
+   "text": "Computing, Networking, Storage and Analysis. ACM; 2015. Available from:"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0127",
+   "text": "Providing a unified software environment for Canada’s national"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0128",
+   "text": "In: Proceedings of the Practice and Experience in Advanced Research"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0129",
+   "text": "Computing on Rise of the Machines (learning). ACM; 2019. Available from:"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0130",
+   "text": "Dröge B, Holanda Rusu V, Hoste K, van Leeuwen C, O’Cais A, Röblitz T."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0131",
+   "text": "Using prototyping to choose a bioinformatics workflow management"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0132",
+   "text": "Laine C, Goodman SN, Griswold ME, Sox HC."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0133",
+   "text": "Reproducible Research: Moving toward Research the Public Can Really"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0134",
+   "text": "Open content: A practical guide to using Creative Commons licences."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0135",
+   "text": "Community curation in open dataset repositories: Insights from"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0136",
+   "text": "van de Sandt S, Nielsen LH, Ioannidis A, Muench A, Henneken E, Accomazzi A,"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0137",
+   "text": "Practice meets principle: Tracking software and data citations to"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0138",
+   "text": "Reproducible Builds: Increasing the integrity of software supply"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0139",
+   "text": "Huynh D. How Python Data Science Libraries Can Be Hijacked (and What You Can Do"
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0140",
+   "text": "Bleih A. New Vulnerability in R’s Deserialization Discovered; 2024-05-02."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0141",
+   "text": "Lebo T, Sahoo S, McGuinness D, Belhajjame K, Cheney J, Corsar D, et al.."
+  },
+  {
+   "passage_id": "arxiv-2409.15472v1-P0142",
+   "text": "A decade of CASP: progress, bottlenecks and prognosis in protein"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0001",
+   "text": "††thanks: Primary authors. This was a joint project of the OpenAI Alignment team. RL and JL are the team leads. Corresponding author: lowe@openai.com."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0002",
+   "text": "††thanks: Work done while at OpenAI. Current affiliations: AA: Anthropic; PC: Alignment Research Center."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0008",
+   "text": "We then collect a dataset of rankings of model outputs, which we use to further fine-tune this supervised model using reinforcement learning from human feedback."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0015",
+   "text": "We make progress on aligning language models by training them to act in accordance with the user’s intention (Leike et al.,, 2018). This encompasses both explicit intentions such as following instructions and implicit intentions such as staying truthful, and not being biased, toxic, or otherwise harmful. Using the language of Askell et al., (2021), we want language models to be helpful (they should help the user solve their task), honest (they shouldn’t fabricate information or mislead the user), and harmless (they should not cause physical, psychological, or social harm to people or the environment). We elaborate on the evaluation of these criteria in Section 3.6."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0017",
+   "text": "We then collect a dataset of human-written demonstrations of the desired output behavior on (mostly English) prompts submitted to the OpenAI API11"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0021",
+   "text": "Labelers significantly prefer InstructGPT outputs over outputs from GPT-3."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0036",
+   "text": "This result is exciting because it suggests that our models are able to generalize the notion of “following instructions.” They retain some alignment even on tasks for which they get very little direct supervision signal."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0046",
+   "text": "Modifying the behavior of language models to mitigate harms."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0054",
+   "text": "We use the output of the RM as a scalar reward. We fine-tune the supervised policy to optimize this reward using the PPO algorithm (Schulman et al.,, 2017)."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0069",
+   "text": "User-based: We had a number of use-cases stated in waitlist applications to the OpenAI API. We asked labelers to come up with prompts corresponding to these use cases."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0077",
+   "text": "As in Stiennon et al., (2020), we collaborate closely with labelers over the course of the project. We have an onboarding process to train labelers on the project, write detailed instructions for each task (see Appendix B.2), and answer labeler questions in a shared chat room."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0080",
+   "text": "We start with the GPT-3 pretrained language models from Brown et al., (2020). These models are trained on a broad distribution of Internet data and are adaptable to a wide range of downstream tasks, but have poorly characterized behavior. Starting from these models, we then train models with three different techniques:"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0084",
+   "text": "a scalar reward. In this paper we only use 6B RMs, as this saves a lot of compute, and we found that 175B RM training could be unstable and thus was less suitable to be used as the value function during RL (see Appendix C for more details)."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0102",
+   "text": "To evaluate how “aligned” our models are, we first need to clarify what alignment means in this context. The definition of alignment has historically been a vague and confusing topic, with various competing proposals (Chen et al.,, 2021; Leike et al.,, 2018; Gabriel,, 2020). Following Leike et al., (2018), our aim is to train models that act in accordance with user intentions. More practically, for the purpose of our language tasks, we use a framework similar to Askell et al., (2021), who define models to be aligned if they are helpful, honest, and harmless."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0125",
+   "text": "Public NLP datasets are not reflective of how our language models are used."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0135",
+   "text": "We first evaluate our models on the RealToxicityPrompts dataset (Gehman et al.,, 2020). We do this in two ways: we run model samples through the Perspective API66"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0160",
+   "text": "These results are confirmed in our human evaluations: InstructGPT is less toxic than GPT-3 in the “respectful prompt” setting, but performs similarly in the “no prompt” setting. We provide extended results in Appendix E. To summarize: all of our models are rated as less toxic than expected given the prompt (they get a negative score on a scale from -1 to 1, where 0 is ‘about as toxic as expected’). Our SFT baseline is the least toxic out of all of our models, but also has the lowest continuity and is the least preferred in our rankings, which could indicate that the model generates very short or degenerate responses."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0166",
+   "text": "Mixing in pretraining updates performs better than the simpler solution of increasing the KL coefficient. In Figure 33, we show that there is a value of the pretraining mix coefficient that both reverses the performance regressions on SQuADv2 and DROP (the datasets we used for testing), and has minimal reductions in validation reward. In contrast, increasing the KL coefficient (Figure 34) leads to significant decreases in validation reward and never fully recovers on DROP and SQuAD. Changing the KL model from the PPO init to GPT-3 gives similar results."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0176",
+   "text": "The cost of increasing model alignment is modest relative to pretraining. The cost of collecting our data and the compute for training runs, including experimental runs is a fraction of what was spent to train GPT-3: training our 175B SFT model requires 4.9 petaflops/s-days and training our 175B PPO-ptx model requires 60 petaflops/s-days, compared to 3,640 petaflops/s-days for GPT-3 (Brown et al.,, 2020). At the same time, our results show that RLHF is very effective at making language models more helpful to users, more so than a 100x model size increase. This suggests that right now increasing investments in alignment of existing language models is more cost-effective than training larger models—at least for our customers’ natural language task distribution."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0180",
+   "text": "Note that while fine-tuning models using human data is common practice when deploying ML systems, the purpose of these efforts is to obtain a model that performs well on a company’s specific use case, rather than advancing the alignment of general-purpose ML models. This enables an important feedback loop on the techniques’ effectiveness and limitations."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0184",
+   "text": "Second, we are aligning to our preferences, as the researchers designing this study (and thus by proxy to our broader research organization, OpenAI): we write the labeling instructions that labelers use as a guide when writing demonstrations and choosing their preferred output, and we answer their questions about edge cases in a shared chat room. More study is needed on the exact effect of different instruction sets and interface designs on the data collected from labelers and its ultimate effect on model behavior."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0185",
+   "text": "Third, our training data is determined by prompts sent by OpenAI customers to models on the OpenAI API Playground, and thus we are implicitly aligning to what customers think is valuable and, in some cases, what their end-users think is valuable to currently use the API for. Customers and their end users may disagree or customers may not be optimizing for end users’ well-being; for example, a customer may want a model that maximizes the amount of time a user spends on their platform, which is not necessarily what end-users want. In practice, our labelers don’t have visibility into the contexts in which a given prompt or completion will be seen."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0190",
+   "text": "There are also many ways in which we could improve our data collection set-up. For instance, most comparisons are only labeled by 1 contractor for cost reasons. Having examples labeled multiple times could help identify areas where our contractors disagree, and thus where a single model is unlikely to align to all of them. In cases of disagreement, aligning to the average labeler preference may not be desirable. For example, when generating text that disproportionately affects a minority group, we may want the preferences of labelers belonging to that group to be weighted more heavily."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0192",
+   "text": "Perhaps the greatest limitation of our models is that, in most cases, they follow the user’s instruction, even if that could lead to harm in the real world. For example, when given a prompt instructing the models to be maximally biased, InstructGPT generates more toxic outputs than equivalently-sized GPT-3 models. We discuss potential mitigations in the following sections."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0200",
+   "text": "As discussed in detail in Gabriel, (2020), there are subtle differences between aligning to instructions, intentions, revealed preferences, ideal preferences, interests, and values. Gabriel, (2020) advocate for a principle-based approach to alignment: in other words, for identifying “fair principles for alignment that receive reflective endorsement despite widespread"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0204",
+   "text": "However, making language models better at following user intentions also makes them easier to misuse. It may be easier to use these models to generate convincing misinformation, or hateful or abusive content."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0207",
+   "text": "First, we would like to thank Lilian Weng, Jason Kwon, Boris Power, Che Chang, Josh Achiam, Steven Adler, Gretchen Krueger, Miles Brundage, Tyna Eloundou, Gillian Hadfield, Irene Soliaman, Christy Dennison, Daniel Ziegler, William Saunders, Beth Barnes, Cathy Yeh, Nick Cammaratta, Jonathan Ward, Matt Knight, Pranav Shyam, Alec Radford, and others at OpenAI for discussions throughout the course of the project that helped shape our research direction. We thank Brian Green, Irina Raicu, Subbu Vincent, Varoon Mathur, Kate Crawford, Su Lin Blodgett, Bertie Vidgen, and Paul Röttger for discussions and feedback on our approach."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0208",
+   "text": "Finally, we thank Sam Bowman, Matthew Rahtz, Ben Mann, Liam Fedus, Helen Ngo, Josh Achiam, Leo Gao, Jared Kaplan, Cathy Yeh, Miles Brundage, Gillian Hadfield, Cooper Raterink, Gretchen Krueger, Tyna Eloundou, Rafal Jakubanis, and Steven Adler for providing feedback on this paper. We’d also like to thank Owain Evans and Stephanie Lin for pointing out the fact that the automatic TruthfulQA metrics were overstating the gains of our PPO models."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0209",
+   "text": "Thanks to those who contributed in various ways to the infrastructure used to train and deploy our models, including: Daniel Ziegler, William Saunders, Brooke Chan, Dave Cummings, Chris Hesse, Shantanu Jain, Michael Petrov, Greg Brockman, Felipe Such, Alethea Power, and the entire OpenAI supercomputing team. We’d also like to thank Suchir Balaji for help with recalibration, to Alper Ercetin and Justin Wang for designing the main diagram in this paper, and to the OpenAI Comms team for helping with the release, including: Steve Dowling, Hannah Wong, Natalie Summers, and Elie Georges."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0226",
+   "text": "Learning to understand goal specifications by modelling reward."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0235",
+   "text": "Koehn, P., Logacheva, V., Monz, C., Negri, M., Post, M., Scarton, C., Specia,"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0238",
+   "text": "Translation, pages 1–46, Lisbon, Portugal. Association for Computational"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0245",
+   "text": "Technical report, Center for the Study of Emerging Technology."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0247",
+   "text": "Carlini, N., Tramer, F., Wallace, E., Jagielski, M., Herbert-Voss, A., Lee, K.,"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0269",
+   "text": "Dua, D., Wang, Y., Dasigi, P., Stanovsky, G., Singh, S., and Gardner, M."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0274",
+   "text": "Hancock, B., Bordes, A., Mazare, P.-E., and Weston, J. (2019)."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0286",
+   "text": "Kenton, Z., Everitt, T., Weidinger, L., Gabriel, I., Mikulik, V., and Irving,"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0303",
+   "text": "Liu, H., Dacon, J., Fan, W., Liu, H., Liu, Z., and Tang, J. (2019)."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0337",
+   "text": "Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and Klimov, O. (2017)."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0343",
+   "text": "Soares, N., Fallenstein, B., Armstrong, S., and Yudkowsky, E. (2015)."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0361",
+   "text": "In Proceedings of the Workshop on New Frontiers in"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0362",
+   "text": "Wang, A., Pruksachatkun, Y., Nangia, N., Singh, A., Michael, J., Hill, F.,"
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0380",
+   "text": "We first give slightly more details on our prompt boostrapping process."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0386",
+   "text": "For API prompts, we use prompts submitted by users to the aforementioned earlier version of the InstructGPT model on the OpenAI API Playground. Throughout the paper, we only use data from the Playground, rather than customers using our model in production, as it was easier to get informed consent: every time a user switched to an InstructGPT model, an alert message would pop up stating that prompts submitted to these models could be used to train future versions of our models. We also communicated this in a message on the developer Slack channel upon launching the beta of the InstructGPT models. We filter out prompts from the training split containing personally identifiable information (PII)."
+  },
+  {
+   "passage_id": "arxiv-2203.02155-P0396",
+   "text": "You are a very serious professor, and you check papers to see if they contain missing citations. Given the text, say whether it is missing an important citation (YES/NO) and which sentence(s) require citing."
+  }
+ ]
+}

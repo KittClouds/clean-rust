@@ -1,0 +1,34 @@
+{
+  "schema": "genesis.ig01m.a003.resource_stop_receipt.v1",
+  "attempt": "IG-01M A003",
+  "status": "PAUSED_RESOURCE_CAPACITY",
+  "recorded_at_utc": "2026-12-04T13:11:51Z",
+  "authority": "Owner GO for A003 bounded diagnostic repairs and authorized workloads",
+  "scope_reached": "Instrumentation and preflight qualification; no full-scale corpus workload started",
+  "last_observation": {
+    "target_volume": "G:",
+    "target_volume_used_bytes": 6930112512,
+    "target_volume_free_bytes": 31379456,
+    "output_volume": "H:",
+    "output_volume_used_bytes": 19390464,
+    "output_volume_free_bytes": 769069056,
+    "active_build_processes": 0
+  },
+  "governing_constraint": "A003 prohibits reclaiming capacity and unauthorized deletion or resizing of another attempt's storage.",
+  "action_taken": "No cleanup, deletion, resize, build, or workload launch was performed after the capacity check.",
+  "preflight_evidence": {
+    "source_parent_audit": "All 42 selected parent files and 13 standalone kernel modules matched their pinned hashes in the prior A003 audit.",
+    "cross_layout_regression_before_final_export_edit": "R0, P1, and P2 each passed 57 library tests plus allocator, persistence, and entropy-boundary controls. The tiny fixed corpus produced exact posting and occurrence record matches across R0/P1/P2; P2 header/payload reconciliation passed.",
+    "qualification_boundary": "The final compact sidecar encoding/export edit was made after those test and tiny-comparison runs. That current source revision has not been compiled or tested; prior passing evidence does not qualify it.",
+    "full_workload_status": "No SCALE100K build and no LONGPROSE query execution was started."
+  },
+  "current_source_sha256": {
+    "src/ig01m_atlas.rs": "3e8d7101bff55c4f38280f653de3cccb07f639ab2aadc5b5d81835bbe9ef3fb1",
+    "src/bin/idx_anatomy.rs": "cb2ab537e6b09e6fde9e59a4ff58e4bf3547dddad243be236469f83736f752a4",
+    "src/direct_runtime.rs": "0ca15a09fc634518f9b1c584af89ca5f203dbcd388fcb729195fca289ee97989",
+    "src/pipeline.rs": "32ed313dc0d938118a87c01c833e9aaad189b4c7dc8844d64fd1fc789bca96ec",
+    "src/pos_store.rs": "6a75bc50610fe974008ca3b1f3b6d306ecff79d603f7eb2c8493ae9fe57d7554"
+  },
+  "preservation": "All earlier A001/A002/remediation attempts, A003 ledger rows, failed controls, and existing output artifacts remain unchanged.",
+  "resume_condition": "Resume only after the owner-authorized bounded G: target volume has sufficient free space without reclaiming or deleting protected attempt data; first compile and requalify the exact source hashes above, then continue only within the frozen A003 workload limits."
+}

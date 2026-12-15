@@ -1,0 +1,33 @@
+{
+  "schema": "abyss.wild_body.host_storage_observation.v1",
+  "campaign": "abyss-wild-body-01-v01",
+  "observed_at": "2026-12-13T08:59:00-05:00",
+  "os": "Windows 11 Professional x64 build 26300",
+  "cpu": "AMD Ryzen 7 5800X3D, 8 cores / 16 logical",
+  "ram_bytes": 34239672320,
+  "compiler": "rustc/cargo 1.96.0, x86_64-pc-windows-msvc, LLVM 22.1.2",
+  "release_profile": "opt-level 3, thin LTO, codegen-units 1",
+  "free_bytes": {
+    "G": 245760,
+    "C": 221549375488,
+    "D": 366246559744
+  },
+  "storage": {
+    "G": "NTFS GENIG01M_BUILD, only 245760 bytes free; reserved by another campaign; no writes",
+    "C": "NTFS fixed PCIe NVMe SSD, ~1TB; sources and evidence",
+    "D": "NTFS WD Elements 2621 USB HDD, ~2TB; isolated Cargo target D:\\abyss-wild-body-target-20261213"
+  },
+  "instrumentation": [
+    "Get-Volume",
+    "Get-PhysicalDisk",
+    "bounded named-process-family sampler",
+    "wall clock",
+    "Rust std::time::Instant"
+  ],
+  "counters": {
+    "physical_io": "not measured",
+    "hardware_performance_counters": "listed as available but not collected",
+    "energy": "not measured"
+  },
+  "admission": "D selected because G cannot fit and is reserved; this is a host-specific build placement, not a scientific result"
+}

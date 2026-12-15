@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/abyss-contract",
+    "crates/abyss-reference",
+    "crates/abyss-structural",
+    "crates/abyss-coop-core",
+    "crates/abyss-coop-lab",
+]
+
+[workspace.package]
+edition = "2021"
+license = "UNLICENSED"
+rust-version = "1.75"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

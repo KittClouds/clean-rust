@@ -1,0 +1,177 @@
+{
+  "contract": "dv00a2.resource-frontier/v1",
+  "cold_build_and_train": [
+    {
+      "budget": "S8",
+      "proposer_ms": 13.377699999999999,
+      "examples_ms": 0.6698000000000001,
+      "train_all_models_ms": 18.7667,
+      "calibration_a3_ms": 11.806799999999999,
+      "total_cold_ms": 44.620999999999995,
+      "patterns": 77,
+      "compiled_pattern_bytes": 14927,
+      "feature_dim": 1611,
+      "retained_state_bytes": 199764,
+      "train_examples": 191
+    },
+    {
+      "budget": "S32",
+      "proposer_ms": 14.9124,
+      "examples_ms": 2.2298,
+      "train_all_models_ms": 106.16409999999999,
+      "calibration_a3_ms": 11.157200000000001,
+      "total_cold_ms": 134.46349999999998,
+      "patterns": 109,
+      "compiled_pattern_bytes": 19326,
+      "feature_dim": 3393,
+      "retained_state_bytes": 420732,
+      "train_examples": 752
+    },
+    {
+      "budget": "S128",
+      "proposer_ms": 14.7086,
+      "examples_ms": 8.9924,
+      "train_all_models_ms": 713.78,
+      "calibration_a3_ms": 11.4207,
+      "total_cold_ms": 748.9017,
+      "patterns": 110,
+      "compiled_pattern_bytes": 19470,
+      "feature_dim": 6517,
+      "retained_state_bytes": 808108,
+      "train_examples": 3016
+    }
+  ],
+  "per_arm_allocations_panel_1x": [
+    {
+      "arm": "A0",
+      "workload": "panel_diverse_1x",
+      "outputs": 20,
+      "candidates": 20,
+      "allocations": 46,
+      "allocated_bytes": 835794,
+      "retained_delta_bytes": 64,
+      "peak_ws_bytes": 19025920
+    },
+    {
+      "arm": "A1",
+      "workload": "panel_diverse_1x",
+      "outputs": 13937,
+      "candidates": 13937,
+      "allocations": 67,
+      "allocated_bytes": 2579692,
+      "retained_delta_bytes": 64,
+      "peak_ws_bytes": 19025920
+    },
+    {
+      "arm": "A1_COMBINED",
+      "workload": "panel_diverse_1x",
+      "outputs": 8659,
+      "candidates": 13937,
+      "allocations": 80,
+      "allocated_bytes": 3203020,
+      "retained_delta_bytes": 64,
+      "peak_ws_bytes": 19025920
+    },
+    {
+      "arm": "A2_GLOBAL",
+      "workload": "panel_diverse_1x",
+      "outputs": 8689,
+      "candidates": 8689,
+      "allocations": 89,
+      "allocated_bytes": 3099810,
+      "retained_delta_bytes": 64,
+      "peak_ws_bytes": 19025920
+    },
+    {
+      "arm": "A3_PERCEPTRON",
+      "workload": "panel_diverse_1x",
+      "outputs": 8689,
+      "candidates": 8689,
+      "allocations": 89,
+      "allocated_bytes": 3099810,
+      "retained_delta_bytes": 64,
+      "peak_ws_bytes": 19025920
+    },
+    {
+      "arm": "A3_LOGISTIC",
+      "workload": "panel_diverse_1x",
+      "outputs": 8689,
+      "candidates": 8689,
+      "allocations": 89,
+      "allocated_bytes": 3099810,
+      "retained_delta_bytes": 64,
+      "peak_ws_bytes": 19025920
+    },
+    {
+      "arm": "A4_BOUNDED",
+      "workload": "panel_diverse_1x",
+      "outputs": 8689,
+      "candidates": 8689,
+      "allocations": 89,
+      "allocated_bytes": 3099810,
+      "retained_delta_bytes": 64,
+      "peak_ws_bytes": 19025920
+    }
+  ],
+  "candidate_count_panel_1x": 8689,
+  "mean_features_per_candidate": 67.43526297617677,
+  "feature_layout_comparison": {
+    "materialized_arena": {
+      "ms": 19.3059,
+      "allocations": 8689,
+      "allocated_bytes": 13346304
+    },
+    "reusable_scratch": {
+      "ms": 18.2674,
+      "allocations": 1,
+      "allocated_bytes": 1536
+    },
+    "streamed_linear": {
+      "ms": 12.4047,
+      "allocations": 0,
+      "allocated_bytes": 0
+    }
+  },
+  "vocab_economics": [
+    {
+      "label": "familiar_panel_1x",
+      "bytes": 159398,
+      "tokens": 20587,
+      "base_vocab_hits": 20586,
+      "first_contact_oov_occurrences": 1,
+      "distinct_oov_interned": 1,
+      "tokenize_allocations": 18,
+      "tokenize_allocated_bytes": 1494608,
+      "tokenize_ms": 2.541
+    },
+    {
+      "label": "first_contact_shortrun",
+      "bytes": 159398,
+      "tokens": 26179,
+      "base_vocab_hits": 6292,
+      "first_contact_oov_occurrences": 19887,
+      "distinct_oov_interned": 4716,
+      "tokenize_allocations": 9470,
+      "tokenize_allocated_bytes": 2455260,
+      "tokenize_ms": 4.933800000000001
+    }
+  ],
+  "stage_decomposition": [
+    {
+      "workload": "panel_diverse_1x",
+      "candidates": 13937,
+      "p50_canonicalize_tokenize_ms": 2.3919,
+      "p50_candidate_propose_ms": 0.9374,
+      "p50_context_score_materialize_ms": 20.0269,
+      "p50_stage_sum_ms": 23.3562
+    },
+    {
+      "workload": "shortrun",
+      "candidates": 2622,
+      "p50_canonicalize_tokenize_ms": 4.6944,
+      "p50_candidate_propose_ms": 0.2154,
+      "p50_context_score_materialize_ms": 4.6361,
+      "p50_stage_sum_ms": 9.5459
+    }
+  ]
+}

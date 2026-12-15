@@ -1,0 +1,23 @@
+{
+  "schema": "grimoire.gr00.instruction-registry.v01",
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "atom_constructor": "APPLY(Signature, Bindings)",
+  "instructions": [
+    {"opcode": "REF", "status": "implemented", "realisation": "Term::Entity; identifier token in a term position"},
+    {"opcode": "VAR", "status": "implemented", "realisation": "Term::Variable; $identifier"},
+    {"opcode": "VALUE", "status": "deferred", "reason": "K0 has no literal value sort; values are entities"},
+    {"opcode": "TYPE", "status": "deferred", "reason": "concept typing needs a sort layer not in K0 pass 1"},
+    {"opcode": "REL", "status": "implemented", "realisation": "APPLY over a registered signature of any arity"},
+    {"opcode": "EQUAL", "status": "implemented", "realisation": "(eq T T); SUPPORTED if names identical, else UNKNOWN"},
+    {"opcode": "TRUE", "status": "implemented", "realisation": "true"},
+    {"opcode": "FALSE", "status": "implemented", "realisation": "false"},
+    {"opcode": "NOT", "status": "implemented", "realisation": "(not F)"},
+    {"opcode": "AND", "status": "implemented", "realisation": "(and F F), binary"},
+    {"opcode": "OR", "status": "implemented", "realisation": "(or F F), binary"},
+    {"opcode": "EXISTS", "status": "implemented", "realisation": "(exists $v D F); complete and incomplete rules"},
+    {"opcode": "FOR_ALL", "status": "implemented", "realisation": "(forall $v D F); complete and incomplete rules"},
+    {"opcode": "ASSERT", "status": "implemented", "realisation": "fixture ASSERT; Model::assert_fact; append-only history"},
+    {"opcode": "ASK", "status": "implemented", "realisation": "fixture QUERY; eval::ask returns evidence and formula digest"},
+    {"opcode": "FIND", "status": "deferred", "reason": "enumeration needs result-set semantics not in K0 pass 1"}
+  ]
+}

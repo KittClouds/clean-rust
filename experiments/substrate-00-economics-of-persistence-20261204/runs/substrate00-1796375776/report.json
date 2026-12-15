@@ -1,0 +1,136 @@
+{
+  "study": "SUBSTRATE-00 · The Economics of Persistence",
+  "status": "BOUNDED SYNTHETIC DEVELOPMENT PROBE; NOT PRODUCT QUALIFICATION",
+  "run_id": "substrate00-1796375776",
+  "machine": {
+    "os": "windows",
+    "arch": "x86_64",
+    "rustc": "1.96.0",
+    "logical_threads": 16,
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD"
+  },
+  "workload": {
+    "construction_families": 64,
+    "source_records": 257,
+    "dependency_edges": 255,
+    "payload_bytes": 138972,
+    "payload_sha256": "5dfc5d9b9b585a7b8df3c2d2f67209e5dcfa40ad58a2c36a0a12f11800babff8",
+    "name_holdout": false,
+    "seed": 20261204
+  },
+  "candidates": [
+    {
+      "engine": "sqlite",
+      "open_ms": 14.0007,
+      "ingest_ms": 20.0234,
+      "reingest_ms": 26.8139,
+      "lookup_p50_us": 6.5,
+      "lookup_p95_us": 14.399999999999999,
+      "search_p50_us": 111.10000000000001,
+      "search_hits": 4,
+      "traversal_p50_us": 51.1,
+      "traversal_nodes": 4,
+      "exact_recovery": "257/257 before close; 257/257 after reopen",
+      "idempotent": true,
+      "distinct_identical_observations": true,
+      "atomic_cutover": "PASS",
+      "stale_write": "PASS rejected stale expected revision",
+      "rollback_probe": "PASS injected transaction abort removed staged row",
+      "reopen_recovery": "PASS 257/257 exact payloads after copied-backup restore",
+      "db_bytes": 581632,
+      "mcp_call_p50_us": null,
+      "notes": [
+        "pre-cutover census: records=257, edges=255, search_rows=257, heads=65"
+      ]
+    },
+    {
+      "engine": "khive",
+      "open_ms": 44.7202,
+      "ingest_ms": 73.9769,
+      "reingest_ms": 80.96730000000001,
+      "lookup_p50_us": 73.7,
+      "lookup_p95_us": 117.30000000000001,
+      "search_p50_us": 204.1,
+      "search_hits": 4,
+      "traversal_p50_us": 159.2,
+      "traversal_nodes": 4,
+      "exact_recovery": "257/257 before close; 257/257 after reopen",
+      "idempotent": true,
+      "distinct_identical_observations": true,
+      "atomic_cutover": "PASS",
+      "stale_write": "PASS rejected stale expected revision",
+      "rollback_probe": "PASS injected transaction abort removed staged row",
+      "reopen_recovery": "PASS 257/257 exact payloads after copied-backup restore",
+      "db_bytes": 1619144,
+      "mcp_call_p50_us": 93.9,
+      "notes": [
+        "pre-cutover census: records=257, edges=255, search_rows=257, heads=65"
+      ]
+    },
+    {
+      "engine": "graphqlite",
+      "open_ms": 137.0745,
+      "ingest_ms": 13.7169,
+      "reingest_ms": 5050.6172,
+      "lookup_p50_us": 275.0,
+      "lookup_p95_us": 435.40000000000003,
+      "search_p50_us": 151.1,
+      "search_hits": 4,
+      "traversal_p50_us": 1250.6,
+      "traversal_nodes": 1,
+      "exact_recovery": "257/257 before close; 257/257 after reopen",
+      "idempotent": true,
+      "distinct_identical_observations": true,
+      "atomic_cutover": "PASS",
+      "stale_write": "PASS rejected stale expected revision",
+      "rollback_probe": "PASS injected transaction abort removed staged row",
+      "reopen_recovery": "PASS 257/257 exact payloads after copied-backup restore",
+      "db_bytes": 5213832,
+      "mcp_call_p50_us": null,
+      "notes": [
+        "bounded supersession traversal expected 4 nodes; observed 1",
+        "Bulk node and bulk edge import are separate transactions; adapter-managed FTS/head updates use a separate transaction.",
+        "pre-cutover census: records=257, edges=255, search_rows=257, heads=65"
+      ]
+    },
+    {
+      "engine": "mentedb",
+      "open_ms": 18.2681,
+      "ingest_ms": 666.9975999999999,
+      "reingest_ms": 462.3984,
+      "lookup_p50_us": 0.39999999999999997,
+      "lookup_p95_us": 0.5,
+      "search_p50_us": 5.3,
+      "search_hits": 1,
+      "traversal_p50_us": 1.0,
+      "traversal_nodes": 1,
+      "exact_recovery": "257/257 before close; 257/257 after reopen",
+      "idempotent": true,
+      "distinct_identical_observations": true,
+      "atomic_cutover": "UNSUPPORTED native multi-record transaction",
+      "stale_write": "UNSUPPORTED native conditional revision update",
+      "rollback_probe": "UNSUPPORTED native atomic rollback",
+      "reopen_recovery": "PASS 257/257 exact payloads after copied-backup restore",
+      "db_bytes": 778309,
+      "mcp_call_p50_us": null,
+      "notes": [
+        "search expected 4 family-1 revision hits; observed 1",
+        "bounded supersession traversal expected 4 nodes; observed 1",
+        "MenteDB's native API has no compare-and-swap or transaction spanning node, edge, and current-head state; kept as an explicit limitation.",
+        "pre-cutover census: records=257, edges=255, search_rows=257, heads=0"
+      ]
+    }
+  ],
+  "integrity_scope": [
+    "UTF-8 payload bytes and SHA-256 round-trip after reopen and copied backup restore",
+    "Repeated import preserves record/edge/index counts and two distinct IDs with identical content",
+    "Revision compare-and-swap, stale write rejection, and injected rollback tested where native transaction APIs exist",
+    "No process-kill/power-loss fault injection, concurrent-writer race, authorization, or live MCP transport test"
+  ],
+  "limitations": [
+    "Synthetic fixed-shape workload; one measured run per engine. Latencies are warm in-process observations, not confidence intervals.",
+    "Khive and GraphQLite use SQLite; MenteDB uses its native file/index/graph persistence. SQLite control and custom adapter schemas are benchmark-owned.",
+    "GraphQLite and SQLite/Khive use equivalent FTS5 side indexes; MenteDB uses its native text retrieval index with embeddings and cognitive inference disabled.",
+    "No app/library/production database, credentials, source documents, or existing Phoenix artifacts were read or written."
+  ]
+}

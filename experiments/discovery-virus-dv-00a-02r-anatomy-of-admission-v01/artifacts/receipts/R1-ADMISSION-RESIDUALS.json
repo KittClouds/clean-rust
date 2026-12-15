@@ -1,0 +1,337 @@
+{
+  "contract": "dv00a2r.admission-residual-atlas/v1",
+  "budget": "S32",
+  "models": [
+    {
+      "model": "A3_LOGISTIC",
+      "gold_entities": 784,
+      "predicted_entities": 885,
+      "tp_joint": 775,
+      "tp_unlabeled": 775,
+      "total_fp_joint": 110,
+      "total_fn_joint": 9,
+      "fp_breakdown": {
+        "duplicate_output": 0,
+        "conditional_typing_error": 0,
+        "incorrect_admission_gold_nonentity": 0,
+        "left_boundary_expansion": 0,
+        "right_boundary_expansion": 0,
+        "both_sides_expansion": 0,
+        "partial_span": 110,
+        "overlapping_competing_span": 0,
+        "disjoint_false_positive": 0
+      },
+      "boundary_fp_occurrence_mechanism": {
+        "cooccurs_with_gold_admitted": 110,
+        "cooccurs_while_gold_rejected": 0,
+        "without_gold_in_candidates": 0
+      },
+      "fn_breakdown": {
+        "candidate_accessibility_loss": 0,
+        "incorrect_entity_rejection": 9,
+        "conditional_typing_error_on_span": 0
+      },
+      "sample_fps": [
+        "[PARTIAL F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Mirtarn'",
+        "[PARTIAL F01_novel_names__r60__v2 pred=PERSON vs gold='Chyrvulkzyph Brix'] 'Brix'",
+        "[PARTIAL F01_novel_names__r60__v3 pred=PERSON vs gold='Chyrvulkzyph Brix'] 'Brix'",
+        "[PARTIAL F01_novel_names__r62__v2 pred=PLACE vs gold='Melvblen Brixgryf'] 'Brixgryf'",
+        "[PARTIAL F01_novel_names__r63__v3 pred=NAMED_ARTIFACT vs gold='Vulkmelvthro Sard'] 'Sard'",
+        "[PARTIAL F01_novel_names__r65__v1 pred=PERSON vs gold='Nadela Dorhes'] 'Dorhes'",
+        "[PARTIAL F01_novel_names__r70__v2 pred=PERSON vs gold='Vulkvulk Plonplon'] 'Plonplon'",
+        "[PARTIAL F01_novel_names__r71__v3 pred=ORG vs gold='Drimkest Krantrov'] 'Krantrov'"
+      ],
+      "sample_fns": [
+        "[FN_REJECT F02_polysemy__r63__v2 gold=PERSON] 'common repair fitting'",
+        "[FN_REJECT F02_polysemy__r68__v2 gold=PERSON] 'routine repair manifest'",
+        "[FN_REJECT F02_polysemy__r73__v2 gold=PERSON] 'primary repair checklist'",
+        "[FN_REJECT F02_polysemy__r78__v2 gold=PERSON] 'monthly cleaning checklist'",
+        "[FN_REJECT F02_polysemy__r78__v3 gold=ORG] 'monthly cleaning checklist'",
+        "[FN_REJECT F03_homonyms__r63__v1 gold=PERSON] 'Jordan'",
+        "[FN_REJECT F03_homonyms__r73__v1 gold=PERSON] 'Atlas'",
+        "[FN_REJECT F05_case_orthography__r66__v0 gold=PERSON] 'hesgar tarnver'"
+      ]
+    },
+    {
+      "model": "A3_PERCEPTRON",
+      "gold_entities": 784,
+      "predicted_entities": 947,
+      "tp_joint": 766,
+      "tp_unlabeled": 768,
+      "total_fp_joint": 181,
+      "total_fn_joint": 18,
+      "fp_breakdown": {
+        "duplicate_output": 0,
+        "conditional_typing_error": 2,
+        "incorrect_admission_gold_nonentity": 0,
+        "left_boundary_expansion": 1,
+        "right_boundary_expansion": 0,
+        "both_sides_expansion": 0,
+        "partial_span": 178,
+        "overlapping_competing_span": 0,
+        "disjoint_false_positive": 0
+      },
+      "boundary_fp_occurrence_mechanism": {
+        "cooccurs_with_gold_admitted": 179,
+        "cooccurs_while_gold_rejected": 0,
+        "without_gold_in_candidates": 0
+      },
+      "fn_breakdown": {
+        "candidate_accessibility_loss": 0,
+        "incorrect_entity_rejection": 16,
+        "conditional_typing_error_on_span": 2
+      },
+      "sample_fps": [
+        "[PARTIAL F01_novel_names__r61__v1 pred=ORG vs gold='Tarnkel Garrow'] 'Garrow'",
+        "[PARTIAL F01_novel_names__r61__v2 pred=ORG vs gold='Sardkvor Zyphkest'] 'Zyphkest'",
+        "[PARTIAL F01_novel_names__r63__v2 pred=NAMED_ARTIFACT vs gold='Vulkmelvthro Sard'] 'Sard'",
+        "[PARTIAL F01_novel_names__r63__v3 pred=NAMED_ARTIFACT vs gold='Vulkmelvthro Sard'] 'Sard'",
+        "[PARTIAL F01_novel_names__r68__v1 pred=NAMED_ARTIFACT vs gold='Vesver Mirtav'] 'Mirtav'",
+        "[PARTIAL F01_novel_names__r68__v2 pred=NAMED_ARTIFACT vs gold='Brixnyx Sardkvor'] 'Sardkvor'",
+        "[PARTIAL F01_novel_names__r70__v2 pred=PERSON vs gold='Vulkvulk Plonplon'] 'Plonplon'",
+        "[PARTIAL F01_novel_names__r71__v2 pred=ORG vs gold='Drimkest Krantrov'] 'Krantrov'"
+      ],
+      "sample_fns": [
+        "[FN_REJECT F02_polysemy__r63__v2 gold=PERSON] 'common repair fitting'",
+        "[FN_REJECT F02_polysemy__r63__v3 gold=ORG] 'common repair fitting'",
+        "[FN_REJECT F02_polysemy__r68__v2 gold=PERSON] 'routine repair manifest'",
+        "[FN_REJECT F02_polysemy__r73__v2 gold=PERSON] 'primary repair checklist'",
+        "[FN_REJECT F02_polysemy__r78__v2 gold=PERSON] 'monthly cleaning checklist'",
+        "[FN_REJECT F02_polysemy__r78__v3 gold=ORG] 'monthly cleaning checklist'",
+        "[FN_REJECT F03_homonyms__r60__v1 gold=PLACE] 'Mercury'",
+        "[FN_TYPE F03_homonyms__r68__v3 gold=PERSON pred=NAMED_ARTIFACT] 'Cedar'"
+      ]
+    },
+    {
+      "model": "A2_GLOBAL_COSINE",
+      "gold_entities": 784,
+      "predicted_entities": 489,
+      "tp_joint": 485,
+      "tp_unlabeled": 485,
+      "total_fp_joint": 4,
+      "total_fn_joint": 299,
+      "fp_breakdown": {
+        "duplicate_output": 0,
+        "conditional_typing_error": 0,
+        "incorrect_admission_gold_nonentity": 0,
+        "left_boundary_expansion": 0,
+        "right_boundary_expansion": 0,
+        "both_sides_expansion": 0,
+        "partial_span": 4,
+        "overlapping_competing_span": 0,
+        "disjoint_false_positive": 0
+      },
+      "boundary_fp_occurrence_mechanism": {
+        "cooccurs_with_gold_admitted": 4,
+        "cooccurs_while_gold_rejected": 0,
+        "without_gold_in_candidates": 0
+      },
+      "fn_breakdown": {
+        "candidate_accessibility_loss": 0,
+        "incorrect_entity_rejection": 299,
+        "conditional_typing_error_on_span": 0
+      },
+      "sample_fps": [
+        "[PARTIAL F02_polysemy__r63__v0 pred=PERSON vs gold='Rowdorela Kald'] 'Kald'",
+        "[PARTIAL F02_polysemy__r71__v0 pred=PERSON vs gold='Rowdorela Kald'] 'Kald'",
+        "[PARTIAL F02_polysemy__r79__v0 pred=PERSON vs gold='Rowdorela Kald'] 'Kald'",
+        "[PARTIAL F06_boundaries_quotes__r75__v0 pred=PERSON vs gold='Linjorbryn Mir'] 'Mir'"
+      ],
+      "sample_fns": [
+        "[FN_REJECT F01_novel_names__r60__v0 gold=PERSON] 'Marbryn Mirtarn'",
+        "[FN_REJECT F01_novel_names__r60__v1 gold=PERSON] 'Bramriv Castam'",
+        "[FN_REJECT F01_novel_names__r60__v3 gold=PERSON] 'Chyrvulkzyph Brix'",
+        "[FN_REJECT F01_novel_names__r62__v0 gold=PLACE] 'Rowsor Cashal'",
+        "[FN_REJECT F01_novel_names__r62__v3 gold=PLACE] 'Melvblen Brixgryf'",
+        "[FN_REJECT F01_novel_names__r63__v1 gold=NAMED_ARTIFACT] 'Mirjortav Ves'",
+        "[FN_REJECT F01_novel_names__r65__v1 gold=PERSON] 'Nadela Dorhes'",
+        "[FN_REJECT F01_novel_names__r65__v3 gold=PERSON] 'Xanmelv Trovsard'"
+      ]
+    },
+    {
+      "model": "A4_GLOBAL",
+      "gold_entities": 784,
+      "predicted_entities": 2113,
+      "tp_joint": 738,
+      "tp_unlabeled": 763,
+      "total_fp_joint": 1375,
+      "total_fn_joint": 46,
+      "fp_breakdown": {
+        "duplicate_output": 0,
+        "conditional_typing_error": 25,
+        "incorrect_admission_gold_nonentity": 64,
+        "left_boundary_expansion": 79,
+        "right_boundary_expansion": 49,
+        "both_sides_expansion": 0,
+        "partial_span": 1126,
+        "overlapping_competing_span": 0,
+        "disjoint_false_positive": 32
+      },
+      "boundary_fp_occurrence_mechanism": {
+        "cooccurs_with_gold_admitted": 1213,
+        "cooccurs_while_gold_rejected": 41,
+        "without_gold_in_candidates": 0
+      },
+      "fn_breakdown": {
+        "candidate_accessibility_loss": 0,
+        "incorrect_entity_rejection": 21,
+        "conditional_typing_error_on_span": 25
+      },
+      "sample_fps": [
+        "[PARTIAL F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Marbryn'",
+        "[PARTIAL F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Mirtarn'",
+        "[LEFT_EXP F01_novel_names__r60__v1 pred=ORG vs gold='Bramriv Castam'] 'Only Bramriv Castam'",
+        "[PARTIAL F01_novel_names__r60__v1 pred=PERSON vs gold='Bramriv Castam'] 'Bramriv'",
+        "[PARTIAL F01_novel_names__r60__v1 pred=PERSON vs gold='Bramriv Castam'] 'Castam'",
+        "[PARTIAL F01_novel_names__r60__v2 pred=PERSON vs gold='Chyrvulkzyph Brix'] 'Brix'",
+        "[PARTIAL F01_novel_names__r60__v3 pred=PERSON vs gold='Chyrvulkzyph Brix'] 'Chyrvulkzyph'",
+        "[PARTIAL F01_novel_names__r60__v3 pred=PERSON vs gold='Chyrvulkzyph Brix'] 'Brix'"
+      ],
+      "sample_fns": [
+        "[FN_TYPE F02_polysemy__r60__v1 gold=ORG pred=PERSON] 'Valnor Vesmir'",
+        "[FN_TYPE F02_polysemy__r61__v0 gold=PERSON pred=ORG] 'Valmar Linhal'",
+        "[FN_TYPE F02_polysemy__r62__v1 gold=ORG pred=PERSON] 'Tavnad Jortarn'",
+        "[FN_REJECT F02_polysemy__r63__v2 gold=PERSON] 'common repair fitting'",
+        "[FN_REJECT F02_polysemy__r63__v3 gold=ORG] 'common repair fitting'",
+        "[FN_TYPE F02_polysemy__r64__v0 gold=PERSON pred=ORG] 'Tavcas Kaldkald'",
+        "[FN_TYPE F02_polysemy__r68__v1 gold=ORG pred=PERSON] 'Valnor Vesmir'",
+        "[FN_REJECT F02_polysemy__r68__v2 gold=PERSON] 'routine repair manifest'"
+      ]
+    },
+    {
+      "model": "A4_CONTEXTUAL",
+      "gold_entities": 784,
+      "predicted_entities": 5929,
+      "tp_joint": 784,
+      "tp_unlabeled": 784,
+      "total_fp_joint": 5145,
+      "total_fn_joint": 0,
+      "fp_breakdown": {
+        "duplicate_output": 0,
+        "conditional_typing_error": 0,
+        "incorrect_admission_gold_nonentity": 149,
+        "left_boundary_expansion": 1019,
+        "right_boundary_expansion": 1447,
+        "both_sides_expansion": 32,
+        "partial_span": 1400,
+        "overlapping_competing_span": 58,
+        "disjoint_false_positive": 1040
+      },
+      "boundary_fp_occurrence_mechanism": {
+        "cooccurs_with_gold_admitted": 3810,
+        "cooccurs_while_gold_rejected": 88,
+        "without_gold_in_candidates": 0
+      },
+      "fn_breakdown": {
+        "candidate_accessibility_loss": 0,
+        "incorrect_entity_rejection": 0,
+        "conditional_typing_error_on_span": 0
+      },
+      "sample_fps": [
+        "[LEFT_EXP F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Chief witness Marbryn Mirtarn'",
+        "[LEFT_EXP F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'witness Marbryn Mirtarn'",
+        "[PARTIAL F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Marbryn'",
+        "[RIGHT_EXP F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Marbryn Mirtarn testified'",
+        "[RIGHT_EXP F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Marbryn Mirtarn testified under'",
+        "[PARTIAL F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Mirtarn'",
+        "[OVERLAP F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Mirtarn testified'",
+        "[DISJOINT F01_novel_names__r60__v0 pred=PERSON] 'oath during'"
+      ],
+      "sample_fns": []
+    },
+    {
+      "model": "A4_BACKOFF",
+      "gold_entities": 784,
+      "predicted_entities": 3052,
+      "tp_joint": 757,
+      "tp_unlabeled": 784,
+      "total_fp_joint": 2295,
+      "total_fn_joint": 27,
+      "fp_breakdown": {
+        "duplicate_output": 0,
+        "conditional_typing_error": 27,
+        "incorrect_admission_gold_nonentity": 106,
+        "left_boundary_expansion": 520,
+        "right_boundary_expansion": 398,
+        "both_sides_expansion": 0,
+        "partial_span": 1211,
+        "overlapping_competing_span": 0,
+        "disjoint_false_positive": 33
+      },
+      "boundary_fp_occurrence_mechanism": {
+        "cooccurs_with_gold_admitted": 2112,
+        "cooccurs_while_gold_rejected": 17,
+        "without_gold_in_candidates": 0
+      },
+      "fn_breakdown": {
+        "candidate_accessibility_loss": 0,
+        "incorrect_entity_rejection": 0,
+        "conditional_typing_error_on_span": 27
+      },
+      "sample_fps": [
+        "[PARTIAL F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Mirtarn'",
+        "[PARTIAL F01_novel_names__r60__v1 pred=PERSON vs gold='Bramriv Castam'] 'Bramriv'",
+        "[PARTIAL F01_novel_names__r60__v1 pred=PERSON vs gold='Bramriv Castam'] 'Castam'",
+        "[PARTIAL F01_novel_names__r60__v2 pred=PERSON vs gold='Chyrvulkzyph Brix'] 'Chyrvulkzyph'",
+        "[PARTIAL F01_novel_names__r60__v2 pred=PERSON vs gold='Chyrvulkzyph Brix'] 'Brix'",
+        "[LEFT_EXP F01_novel_names__r60__v3 pred=PERSON vs gold='Chyrvulkzyph Brix'] 'midnight Chyrvulkzyph Brix'",
+        "[PARTIAL F01_novel_names__r60__v3 pred=PERSON vs gold='Chyrvulkzyph Brix'] 'Chyrvulkzyph'",
+        "[RIGHT_EXP F01_novel_names__r60__v3 pred=PERSON vs gold='Chyrvulkzyph Brix'] 'Chyrvulkzyph Brix paused'"
+      ],
+      "sample_fns": [
+        "[FN_TYPE F01_novel_names__r62__v3 gold=PLACE pred=ORG] 'Melvblen Brixgryf'",
+        "[FN_TYPE F01_novel_names__r67__v1 gold=PLACE pred=ORG] 'Brynhal Veshes'",
+        "[FN_TYPE F01_novel_names__r77__v3 gold=PLACE pred=ORG] 'Throkran Sardkran'",
+        "[FN_TYPE F04_mixed_domain__r64__v1 gold=PLACE pred=ORG] 'Elamarbram Row'",
+        "[FN_TYPE F04_mixed_domain__r74__v3 gold=PLACE pred=ORG] 'Solmkran Xantrov'",
+        "[FN_TYPE F04_mixed_domain__r79__v1 gold=PLACE pred=ORG] 'Garcor Brynnor'",
+        "[FN_TYPE F05_case_orthography__r68__v3 gold=PLACE pred=ORG] 'Plonchyr Chyrkvor'",
+        "[FN_TYPE F05_case_orthography__r73__v1 gold=PLACE pred=ORG] 'GARROW LINTARN'"
+      ]
+    },
+    {
+      "model": "A4_BOUNDED",
+      "gold_entities": 784,
+      "predicted_entities": 5101,
+      "tp_joint": 782,
+      "tp_unlabeled": 784,
+      "total_fp_joint": 4319,
+      "total_fn_joint": 2,
+      "fp_breakdown": {
+        "duplicate_output": 0,
+        "conditional_typing_error": 2,
+        "incorrect_admission_gold_nonentity": 136,
+        "left_boundary_expansion": 890,
+        "right_boundary_expansion": 1305,
+        "both_sides_expansion": 31,
+        "partial_span": 1345,
+        "overlapping_competing_span": 33,
+        "disjoint_false_positive": 577
+      },
+      "boundary_fp_occurrence_mechanism": {
+        "cooccurs_with_gold_admitted": 3536,
+        "cooccurs_while_gold_rejected": 35,
+        "without_gold_in_candidates": 0
+      },
+      "fn_breakdown": {
+        "candidate_accessibility_loss": 0,
+        "incorrect_entity_rejection": 0,
+        "conditional_typing_error_on_span": 2
+      },
+      "sample_fps": [
+        "[LEFT_EXP F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'witness Marbryn Mirtarn'",
+        "[PARTIAL F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Marbryn'",
+        "[RIGHT_EXP F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Marbryn Mirtarn testified'",
+        "[RIGHT_EXP F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Marbryn Mirtarn testified under'",
+        "[PARTIAL F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Mirtarn'",
+        "[OVERLAP F01_novel_names__r60__v0 pred=PERSON vs gold='Marbryn Mirtarn'] 'Mirtarn testified'",
+        "[LEFT_EXP F01_novel_names__r60__v1 pred=PERSON vs gold='Bramriv Castam'] 'Only Bramriv Castam'",
+        "[PARTIAL F01_novel_names__r60__v1 pred=PERSON vs gold='Bramriv Castam'] 'Bramriv'"
+      ],
+      "sample_fns": [
+        "[FN_TYPE F07_singleton_longtail__r76__v1 gold=PLACE pred=NAMED_ARTIFACT] 'Ostsor Cortam'",
+        "[FN_TYPE F09_wrong_seed_perturbation__r75__v1 gold=NAMED_ARTIFACT pred=PERSON] 'Hesver Halcas'"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "schema": "claudia-gf.expedition_e_cpu_verify_summary.v1",
+  "generated_utc": "2026-12-01T14:17:38.773893+00:00",
+  "cpu_only": true,
+  "cuda_initialized": false,
+  "dev_split_trained_or_tuned": false,
+  "forbidden_splits_touched": false,
+  "code_artifacts": {
+    "hybrid_lineage": {
+      "path": "C:\\code land\\clean-rust\\experiments\\claudia-gf-v01\\src\\models\\hybrid_lineage.py",
+      "bytes": 68866,
+      "sha256": "5e3ea61efa35c55f4745641b3740a7da764f5238eda5d356ca075d25340e687a",
+      "hash_source": "client"
+    },
+    "run_hybrid_lineage": {
+      "path": "C:\\code land\\clean-rust\\experiments\\claudia-gf-v01\\src\\run_hybrid_lineage.py",
+      "bytes": 33950,
+      "sha256": "1e217664d66e27d6fc7a7f31f4f2ad8460f0f53f172d21eea2d5bab55fc5522c",
+      "hash_source": "client"
+    },
+    "run_bank_benchmarks": {
+      "path": "C:\\code land\\clean-rust\\experiments\\claudia-gf-v01\\src\\run_bank_benchmarks.py",
+      "bytes": 36522,
+      "sha256": "27342a3630eab45306e829c30a5082ac61cf3d3ed8931e0b4498133d77330126",
+      "hash_source": "client"
+    },
+    "bank_abi": {
+      "path": "C:\\code land\\clean-rust\\experiments\\claudia-gf-v01\\src\\bank_adapters\\bank_abi.py",
+      "bytes": 112139,
+      "sha256": "b9091808e31bd2aa6ece72eb6f394f12bbc5952d4a4780e08f331e35abeb2e55",
+      "hash_source": "client"
+    }
+  },
+  "receipt_artifacts": {
+    "hybrid_lineage_cpu_verify": {
+      "path": "D:\\codex-runs\\claudia-gf-v01\\runs\\hybrid_lineage\\cpu_verify_receipt.json",
+      "bytes": 112937,
+      "sha256": "d8fe49c4491f9937e448865f670f999167040f1d3eb5816738da1992ac85e8ed"
+    },
+    "bank_benchmarks_cpu_verify": {
+      "path": "D:\\codex-runs\\claudia-gf-v01\\runs\\bank_benchmarks\\cpu_verify_receipt.json",
+      "bytes": 114822,
+      "sha256": "f91c69ebf42b486ee98342126b07fe33c1b08ab1047f58abc0e478b63f96789d"
+    }
+  },
+  "hybrid_lineage_gf_curriculum_v01": {
+    "all_passed": true,
+    "models": {
+      "e1_tp_to_rgcn": {
+        "class_name": "E1_TPToRGCN",
+        "params": 1079347,
+        "param_in_950k_to_1500k": true,
+        "id_redraw_clause_flip_rate": 0.0,
+        "id_redraw_fq_flip_rate": 0.0,
+        "invariances_passed": true,
+        "invariances_r1_r6_r8_passed": true,
+        "encode_once_parity_diff": 0.0,
+        "zero_target_leakage_diff": 0.0,
+        "smoke_loss_step1": 2.68785,
+        "smoke_loss_step10": 1.1127,
+        "smoke_loss_min": 1.1127,
+        "extrap_sample_max_n_ent": 48,
+        "extrap_sample_max_depth": 6,
+        "r1_8_finite_all": true
+      },
+      "e2_rgcn_to_tp": {
+        "class_name": "E2_RGCNToTP",
+        "params": 1214640,
+        "param_in_950k_to_1500k": true,
+        "id_redraw_clause_flip_rate": 0.0,
+        "id_redraw_fq_flip_rate": 0.0,
+        "invariances_passed": true,
+        "invariances_r1_r6_r8_passed": true,
+        "encode_once_parity_diff": 0.0,
+        "zero_target_leakage_diff": 0.0,
+        "smoke_loss_step1": 2.65516,
+        "smoke_loss_step10": 1.2944,
+        "smoke_loss_min": 1.2944,
+        "extrap_sample_max_n_ent": 48,
+        "extrap_sample_max_depth": 6,
+        "r1_8_finite_all": true
+      },
+      "e3_parallel_fusion": {
+        "class_name": "E3_ParallelFusion",
+        "params": 1305293,
+        "param_in_950k_to_1500k": true,
+        "id_redraw_clause_flip_rate": 0.0,
+        "id_redraw_fq_flip_rate": 0.0,
+        "invariances_passed": true,
+        "invariances_r1_r6_r8_passed": true,
+        "encode_once_parity_diff": 0.0,
+        "zero_target_leakage_diff": 0.0,
+        "smoke_loss_step1": 2.86051,
+        "smoke_loss_step10": 1.21777,
+        "smoke_loss_min": 1.21777,
+        "extrap_sample_max_n_ent": 48,
+        "extrap_sample_max_depth": 6,
+        "r1_8_finite_all": true
+      },
+      "e4_coupled_recurrent": {
+        "class_name": "E4_CoupledRecurrent",
+        "params": 1179133,
+        "param_in_950k_to_1500k": true,
+        "id_redraw_clause_flip_rate": 0.0,
+        "id_redraw_fq_flip_rate": 0.0,
+        "invariances_passed": true,
+        "invariances_r1_r6_r8_passed": true,
+        "encode_once_parity_diff": 0.0,
+        "zero_target_leakage_diff": 0.0,
+        "smoke_loss_step1": 2.78915,
+        "smoke_loss_step10": 1.17499,
+        "smoke_loss_min": 1.17499,
+        "extrap_sample_max_n_ent": 48,
+        "extrap_sample_max_depth": 6,
+        "r1_8_finite_all": true
+      }
+    }
+  },
+  "bank_unified_smoke": {
+    "passed": true,
+    "diagnostic_gold_substitution": {
+      "label": "DIAGNOSTIC_GOLD_SUBSTITUTION",
+      "passed": true,
+      "loss_step1": 17.446627,
+      "loss_step_last": 9.049502
+    },
+    "banks": {
+      "v4": {
+        "typed_mlp": {
+          "params": 546836,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 7.450580596923828e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 17.27614,
+          "loss_step_last": 8.856592
+        },
+        "ruler_baseline": {
+          "params": 529172,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 8.344650268554688e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 17.389292,
+          "loss_step_last": 8.990318
+        },
+        "tp_v1": {
+          "params": 445981,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 5.960464477539062e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.994972,
+          "loss_step_last": 9.042913
+        },
+        "tp_v2": {
+          "params": 445981,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 8.344650268554688e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.97938,
+          "loss_step_last": 9.040849
+        },
+        "rgcn_v2": {
+          "params": 718437,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 5.811452865600586e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.624123,
+          "loss_step_last": 7.33455
+        },
+        "rgcn_v3": {
+          "params": 721573,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 5.960464477539062e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 17.400112,
+          "loss_step_last": 7.580698
+        },
+        "e1_tp_to_rgcn": {
+          "params": 726990,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 7.152557373046875e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 17.269243,
+          "loss_step_last": 7.194125
+        },
+        "e2_rgcn_to_tp": {
+          "params": 734822,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 6.556510925292969e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.717497,
+          "loss_step_last": 7.165126
+        },
+        "e3_parallel_fusion": {
+          "params": 758094,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 4.172325134277344e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.290199,
+          "loss_step_last": 7.264502
+        },
+        "e4_coupled_recurrent": {
+          "params": 758226,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 5.066394805908203e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 17.599398,
+          "loss_step_last": 7.285519
+        }
+      },
+      "v5": {
+        "typed_mlp": {
+          "params": 546836,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 9.5367431640625e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.397842,
+          "loss_step_last": 8.211981
+        },
+        "ruler_baseline": {
+          "params": 529172,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 7.152557373046875e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.619654,
+          "loss_step_last": 8.390529
+        },
+        "tp_v1": {
+          "params": 445981,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 9.5367431640625e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.66366,
+          "loss_step_last": 8.37109
+        },
+        "tp_v2": {
+          "params": 445981,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 1.1920928955078125e-06,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.638163,
+          "loss_step_last": 8.379302
+        },
+        "rgcn_v2": {
+          "params": 718437,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 5.960464477539062e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 15.683775,
+          "loss_step_last": 7.526625
+        },
+        "rgcn_v3": {
+          "params": 721573,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 7.003545761108398e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.502918,
+          "loss_step_last": 7.84534
+        },
+        "e1_tp_to_rgcn": {
+          "params": 726990,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 8.046627044677734e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 16.27129,
+          "loss_step_last": 7.260188
+        },
+        "e2_rgcn_to_tp": {
+          "params": 734822,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 6.332993507385254e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 15.896231,
+          "loss_step_last": 7.336414
+        },
+        "e3_parallel_fusion": {
+          "params": 758094,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 4.172325134277344e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 15.982769,
+          "loss_step_last": 7.468283
+        },
+        "e4_coupled_recurrent": {
+          "params": 758226,
+          "invariances_passed": true,
+          "id_redraw_max_diff": 7.152557373046875e-07,
+          "encode_once_parity_diff": 0.0,
+          "zero_leakage_passed": true,
+          "loss_step1": 17.267162,
+          "loss_step_last": 8.16306
+        }
+      }
+    }
+  }
+}

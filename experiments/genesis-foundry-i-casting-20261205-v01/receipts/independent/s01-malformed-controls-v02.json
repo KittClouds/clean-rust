@@ -1,0 +1,97 @@
+{
+  "schema": "genesis.foundry.casting.malformed-controls/v2",
+  "attempt": "genesis-foundry-i-casting-20261205-v01",
+  "artifact": "s01-v2.gnrf",
+  "artifact_bytes": 263996,
+  "artifact_sha256": "cb508c87f0edb14c8bc64b38ec8fbf244e807526c735c2780d6a110cb58278eb",
+  "baseline_decode": "accepted",
+  "summary": {
+    "passed": 9,
+    "total": 9
+  },
+  "controls": [
+    {
+      "control": "unsupported_required_capability",
+      "mutation": "superheader required_capabilities set to bit 1 (unknown to this decoder)",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true,
+      "decoder_error": "ValueError: unsupported or malformed GNRF v2 header",
+      "artifact_sha256_mutated": "2b2f10362c1841225c81dc21e416a8dec4f5bc7e6fe40c3f1ec6d563ddfa754b"
+    },
+    {
+      "control": "invalid_document_ordinal",
+      "mutation": "first lexical posting document ordinal set to 0xFFFFFFF0, state digest recomputed",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true,
+      "decoder_error": "ValueError: lit_postings: document ids are invalid",
+      "artifact_sha256_mutated": "07119de2ac9faa3f9a7bb142f0c33adf0b34fb87c534dd290508f17008315c56"
+    },
+    {
+      "control": "invalid_posting_boundary",
+      "mutation": "first lexical posting list row count set to 0x7FFFFFFF, state digest recomputed",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true,
+      "decoder_error": "ValueError: record count exceeds independent verifier bound",
+      "artifact_sha256_mutated": "d119074364a8e4a748a52d3a1ce9e764c7a6c8af7eaf20f222e0c683a090e4c0"
+    },
+    {
+      "control": "invalid_posting_boundary_within_bound",
+      "mutation": "first lexical posting list row count set to state_len/8 + 1 (within record bound, past section end), state digest recomputed",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true,
+      "decoder_error": "ValueError: truncated binary section",
+      "artifact_sha256_mutated": "1b5b66cf7f463ab18b2b2faca5fe2567faf9db80f20f1ac318ecc22ba2f2bdd3"
+    },
+    {
+      "control": "invalid_term_identifier",
+      "mutation": "first lexical dictionary term identifier set to 0xFFFFFFF0, state digest recomputed",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true,
+      "decoder_error": "ValueError: lit_dict: term ids are not contiguous",
+      "artifact_sha256_mutated": "645a5c8f4d85964955ce98fc37ac8ea1d01de91b22d0eb9acb75c9f6a623a6a4"
+    },
+    {
+      "control": "altered_source_correspondence_rehashed",
+      "mutation": "first source content digest byte flipped, metadata digest recomputed",
+      "expected": "detected and root-rejected",
+      "observed": "detected / root_rejected",
+      "passed": true,
+      "decoder_error": null,
+      "artifact_sha256_mutated": "951130ce2b48d59b92f4c3718d4136c427c1885b61ead81d4d5fef574d94b8af"
+    },
+    {
+      "control": "malformed_record_width",
+      "mutation": "state directory entry record_width set to 7 (contract value 0), no digest recomputed",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true,
+      "decoder_error": "ValueError: unknown or duplicate required section",
+      "artifact_sha256_mutated": "6f4fe8979ebf623cdfa0402f0d078a8d801b0df1d11c62049536b0b1125d96eb"
+    },
+    {
+      "control": "truncated_at_directory_boundary",
+      "mutation": "artifact cut after the section directory",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true,
+      "decoder_error": "ValueError: unsupported or malformed GNRF v2 header",
+      "artifact_sha256_mutated": "86c0302665d2e1a89592e5e78d0b3244eb5630187a4efafa0d978a7df19e3eb7"
+    },
+    {
+      "control": "truncated_at_state_boundary",
+      "mutation": "artifact cut at the start of the state section",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true,
+      "decoder_error": "ValueError: unsupported or malformed GNRF v2 header",
+      "artifact_sha256_mutated": "983174ac898879d0928b6c430cca5daa8e73268ffe0d8507ad974158b358ccae"
+    }
+  ],
+  "decoder": "scripts/verify_casting_representation.py decode_v2 (Python standard library)",
+  "scope_note": "Independent observation controls on a small fixture. They are not production-kernel mutation tests and do not run at SCALE100K."
+}

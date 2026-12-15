@@ -1,0 +1,30 @@
+{
+  "schema": "ae01.statistical_precommitment/1",
+  "locked_before_confirm": true,
+  "confirm_population_sha256": "8df5dc8bdc28f6c74e8c1904d4ace5401251fc57b01768e423a8731ac1a39e70",
+  "confirm_episode_groups": 1200,
+  "primary_endpoints": [
+    "world_exact_match",
+    "per_container_acc",
+    "clipped_nll",
+    "brier_score",
+    "rel_tristate_acc",
+    "abstain_auroc",
+    "selective_risk"
+  ],
+  "bootstrap_method": "paired_episode_grouped_bootstrap",
+  "bootstrap_resamples": 2000,
+  "seed_accounting": "report_both_pooled_and_individual_seeds_20261207_20261208_20261209",
+  "prospective_advancement_references": {
+    "meaningful_acquisition_gain_pp": 5.0,
+    "predictive_nll_gain_nat": 0.02,
+    "retention_noninferiority_margin_pp": -2.0,
+    "deterministic_exact_restoration_diff": 0.0,
+    "duplicate_reconsumption_tolerance": 0
+  },
+  "planned_comparisons": [
+    "ExactS0 vs Neural S1..S4 on L0, L1, L2",
+    "S2_CMM, S3_FPI, S3_SEAM, S4_PLASTIC_CTM vs S1_GRU across 3 seeds",
+    "typed_role_slots structural rescue vs flat structural_mode=none"
+  ]
+}

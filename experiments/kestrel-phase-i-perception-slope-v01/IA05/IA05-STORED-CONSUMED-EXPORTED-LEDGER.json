@@ -1,0 +1,28 @@
+{
+  "schema": "kestrel.ia05.field-flow-ledger.v1",
+  "source_map": "IA05-SOURCE-INTERFACE-MAP.md",
+  "source_scope": "release-13 R13 model/predictor and matched IA03/IA04 inference runner",
+  "fields": [
+    {"stage":"span","stored_or_computed":["start token state","end token state","mean interior state","span projection z"],"consumed_by":["existence/type","mention kind","identity","coreference","tuple pooling","evidence scoring"],"exported":[],"derived_or_filtering":"all valid token spans up to configured width; exact byte alignment; caches z by token interval","used_for_scoring_only":false},
+    {"stage":"mention admission","stored_or_computed":["existence or verifier score","conditional type logits","kind logits","identity logits","margin","confidence"],"consumed_by":["type argmax","candidate ranking/cap","subsequent coreference and tuple graph"],"exported":["span byte offsets/text","type","mention_kind","identity_status","confidence"],"derived_or_filtering":"acceptance threshold and 20-mention candidate cap; duplicate intervals collapsed by highest margin","used_for_scoring_only":["margin","confidence"]},
+    {"stage":"coreference","stored_or_computed":["pair logits and softmax","union-find parent","cluster mean representation","first position","entity type vote","unresolved candidate clusters"],"consumed_by":["tuple node inventory","participant and attribution pointer resolution"],"exported":["entity_cluster_id","cluster mention IDs","unresolved candidate cluster IDs"],"derived_or_filtering":"only resolved mentions can merge; pairwise same class unions; unresolved candidates derive from plausible-antecedent class","used_for_scoring_only":["pair probabilities"]},
+    {"stage":"record candidate generation","stored_or_computed":["node order","combinations of 1..4 nodes","tuple representation","document mean","predicate logits/probabilities","record count logits"],"consumed_by":["predicate admission","record multiplicity","record sort/cap","record conditioning"],"exported":[],"derived_or_filtering":"one tuple ordering per combination; predicate probability >=0.5; predicted count 1 or 2; global record cap","used_for_scoring_only":["raw predicate scores also become output confidence"]},
+    {"stage":"role and record fields","stored_or_computed":["record condition","role logits per tuple position","kind/direction/polarity/modality/temporal logits","source kind","attribution resolution/pointer"],"consumed_by":["participant assembly","record-kind/event ID","attribute fields","attribution object"],"exported":["predicate","record_kind","participants and roles","directionality","polarity","modality","temporal_state","temporal_scope","attribution","confidence"],"derived_or_filtering":"independent argmax heads; no global distinct-role constraint; pointer over node order plus NONE/UNRESOLVED","used_for_scoring_only":false},
+    {"stage":"evidence","stored_or_computed":["candidate token intervals","trim-left alternatives","span representations","evidence count","per-record candidate logits"],"consumed_by":["top-1/2 selection and exact interval deduplication"],"exported":["evidence_alternatives"],"derived_or_filtering":"candidate width limit, whitespace trim option, score sort with stable tie order, chunk size 512","used_for_scoring_only":["candidate logits and ranks"]},
+    {"stage":"final output/scorer","stored_or_computed":["ordered mention/entity/record arrays","generated local IDs","schema validity results","one-to-one record alignment"],"consumed_by":["R13 v04 metrics"],"exported":["semantic-output.v6 record"],"derived_or_filtering":"record IDs assigned after score sort; scorer compares entity mention-set signatures and accepted evidence alternatives","used_for_scoring_only":["calibration and diagnostic metrics"]}
+  ],
+  "confirmed_nonconsumption": [
+    {"field":"mention confidence","not_consumed_by":"native downstream tuple or record heads","evidence":"predict_r13.py exports it in node_output_mentions; decode_records receives nodes with span representations, not exported mention records"},
+    {"field":"family IDs, root IDs, renderer metadata","not_consumed_by":"model-facing inference path","evidence":"native IA04 inference loops over aligned input and feature-index rows only"},
+    {"field":"semantic record labels","not_consumed_by":"native prediction worker","evidence":"native inference path reads DEV inputs and cached features; target stream is opened only by the separately marked gold-upstream diagnostic"}
+  ],
+  "open_consumption_tests": [
+    "Whether correct record attributes are overwritten or misassociated during final assembly under adversarial substitutions.",
+    "Whether multiple outputs collapse or survive record-ID and event-ID assignment under repeated predicate/entity anchors.",
+    "Whether candidate caps, rather than weak representations, explain individual missing record obligations."
+  ],
+  "limitations": [
+    "Source inspection alone does not establish causal use; controlled interventions remain required.",
+    "D1-D6 are developmental oracle diagnostics and receive no native capability credit."
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "audit_policy_benchmark": [
+    {
+      "mean_audit_cost": 0.0,
+      "mean_audits_per_stream": 0.0,
+      "policy": "NoAudit",
+      "population_mae": 0.2923333333333333,
+      "silent_miscal_detected_rate": 0.0
+    },
+    {
+      "mean_audit_cost": 111.46666666666667,
+      "mean_audits_per_stream": 6.966666666666667,
+      "policy": "ConflictOnly",
+      "population_mae": 0.6576666666666668,
+      "silent_miscal_detected_rate": 0.7333333333333333
+    },
+    {
+      "mean_audit_cost": 541.8666666666667,
+      "mean_audits_per_stream": 33.86666666666667,
+      "policy": "UniformRandom",
+      "population_mae": 0.060316185956684774,
+      "silent_miscal_detected_rate": 1.0
+    },
+    {
+      "mean_audit_cost": 543.4666666666667,
+      "mean_audits_per_stream": 33.96666666666667,
+      "policy": "StratifiedProviderContext",
+      "population_mae": 0.06221372470808913,
+      "silent_miscal_detected_rate": 1.0
+    },
+    {
+      "mean_audit_cost": 640.5333333333333,
+      "mean_audits_per_stream": 40.03333333333333,
+      "policy": "RiskDirectedWithFloor",
+      "population_mae": 0.06354537129185181,
+      "silent_miscal_detected_rate": 1.0
+    }
+  ],
+  "experiment_id": "OSG-02",
+  "gate_g5_checks": {
+    "abrupt_drift_vs_static_mae": [
+      0.11841465255235518,
+      0.1571136209106859
+    ],
+    "ipw_mae_red_vs_pooled_pct": 93.86669209865482,
+    "rare_hier_vs_unreg_ctx_mae": [
+      0.07540052459599005,
+      0.1503554572462524
+    ],
+    "recovery_drift_vs_static_mae": [
+      0.12533080733242066,
+      0.15989497152279947
+    ],
+    "stable_false_alarm_rate": 1.0,
+    "stable_hier_vs_pooled_mae": [
+      0.08641956593147809,
+      0.14637668086612893
+    ],
+    "strat_mae_red_vs_pooled_pct": 94.46930449738747,
+    "verdict": "FAIL"
+  },
+  "gate_g6_checks": {
+    "risk_directed_mae_vs_conflict_only": [
+      0.06354537129185181,
+      0.6576666666666668
+    ],
+    "risk_directed_miscal_detection_rate": 1.0,
+    "stratified_miscal_detection_rate": 1.0,
+    "verdict": "PASS"
+  },
+  "schema": "bonsai05.osg02.calibration_and_audit_results.v1",
+  "selection_bias_benchmark": {
+    "fallible_verifier_p7_ipw_bias": -0.05050095044420216,
+    "fallible_verifier_p7_ipw_mae": 0.052545987925912724,
+    "mae_reduction_ipw_vs_pooled_pct": 93.86669209865482,
+    "mae_reduction_strat_vs_pooled_pct": 94.46930449738747,
+    "main_estimators": [
+      {
+        "ci95_coverage": null,
+        "estimator": "SelfDeclared",
+        "mae": 0.12713333333333332,
+        "mean_bias": 0.12713333333333332,
+        "mean_estimate": 0.9499999999999995,
+        "mean_max_weight": 0.0,
+        "mean_n_eff": 0.0,
+        "mean_truth": 0.8228666666666666,
+        "rmse": 0.12901731149991716
+      },
+      {
+        "ci95_coverage": null,
+        "estimator": "UnweightedPooled",
+        "mae": 0.2675339902522201,
+        "mean_bias": -0.2675339902522201,
+        "mean_estimate": 0.5553326764144464,
+        "mean_max_weight": 1.0,
+        "mean_n_eff": 162.46666666666667,
+        "mean_truth": 0.8228666666666666,
+        "rmse": 0.26884630047251223
+      },
+      {
+        "ci95_coverage": 0.9666666666666667,
+        "estimator": "RandomAuditOnly",
+        "mae": 0.03283397736830775,
+        "mean_bias": -0.006260659876615352,
+        "mean_estimate": 0.8166060067900512,
+        "mean_max_weight": 6.666666666666665,
+        "mean_n_eff": 79.0,
+        "mean_truth": 0.8228666666666666,
+        "rmse": 0.04057833121940955
+      },
+      {
+        "ci95_coverage": 0.9,
+        "estimator": "StratifiedRecombined",
+        "mae": 0.014796490366839365,
+        "mean_bias": -0.0008747171112895913,
+        "mean_estimate": 0.821991949555377,
+        "mean_max_weight": 6.666666666666665,
+        "mean_n_eff": 162.46666666666667,
+        "mean_truth": 0.8228666666666666,
+        "rmse": 0.017677945620299933
+      },
+      {
+        "ci95_coverage": 0.9666666666666667,
+        "estimator": "NormalizedIPW",
+        "mae": 0.016408683362923466,
+        "mean_bias": 0.0027656318656835823,
+        "mean_estimate": 0.8256322985323503,
+        "mean_max_weight": 6.666666666666665,
+        "mean_n_eff": 93.2124171789672,
+        "mean_truth": 0.8228666666666666,
+        "rmse": 0.020063495836882973
+      },
+      {
+        "ci95_coverage": 1.0,
+        "estimator": "AnalyticalPopulationTruth",
+        "mae": 0.0,
+        "mean_bias": 0.0,
+        "mean_estimate": 0.8228666666666666,
+        "mean_max_weight": 1.0,
+        "mean_n_eff": 500.0,
+        "mean_truth": 0.8228666666666666,
+        "rmse": 0.0
+      }
+    ],
+    "mcar_delayed_ipw_mae": 0.016408683362923466,
+    "mnar_unavailable_ipw_bias": 0.09423288562482127,
+    "mnar_unavailable_ipw_mae": 0.09423288562482127,
+    "n_streams": 30,
+    "p_audit_untriggered": 0.15,
+    "stream_len": 500
+  },
+  "temporal_prg_benchmark": {
+    "n_streams_per_regime": 30,
+    "stream_len": 200,
+    "summaries": [
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "PooledSeq",
+        "prequential_brier": 0.17699595659245784,
+        "prequential_log_loss": 0.5433030655063904,
+        "regime": "Stable",
+        "reliability_mae": 0.14637668086612893
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "ContextConditioned",
+        "prequential_brier": 0.16446681928091203,
+        "prequential_log_loss": 0.5092172657160865,
+        "regime": "Stable",
+        "reliability_mae": 0.08662384712068673
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalShrinkage",
+        "prequential_brier": 0.16185091965482182,
+        "prequential_log_loss": 0.49880447175804454,
+        "regime": "Stable",
+        "reliability_mae": 0.08641956593147809
+      },
+      {
+        "false_alarm_rate_on_stable": 1.0,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalDriftAware",
+        "prequential_brier": 0.16721151443932153,
+        "prequential_log_loss": 0.5127288056667163,
+        "regime": "Stable",
+        "reliability_mae": 0.10600802645627791
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "PooledSeq",
+        "prequential_brier": 0.16240307632978654,
+        "prequential_log_loss": 0.514542387294391,
+        "regime": "RareContext",
+        "reliability_mae": 0.04787272852734413
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "ContextConditioned",
+        "prequential_brier": 0.19626422739140714,
+        "prequential_log_loss": 0.6191890486256856,
+        "regime": "RareContext",
+        "reliability_mae": 0.1503554572462524
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalShrinkage",
+        "prequential_brier": 0.16315766842380686,
+        "prequential_log_loss": 0.5201095806054257,
+        "regime": "RareContext",
+        "reliability_mae": 0.07540052459599005
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalDriftAware",
+        "prequential_brier": 0.16630717164032308,
+        "prequential_log_loss": 0.5232260882273729,
+        "regime": "RareContext",
+        "reliability_mae": 0.09583095118804735
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "PooledSeq",
+        "prequential_brier": 0.21828664065593825,
+        "prequential_log_loss": 0.6369597118531326,
+        "regime": "AbruptDegradation",
+        "reliability_mae": 0.15496235484267581
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "ContextConditioned",
+        "prequential_brier": 0.21897318051810433,
+        "prequential_log_loss": 0.6423582856698706,
+        "regime": "AbruptDegradation",
+        "reliability_mae": 0.1581317331042589
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalShrinkage",
+        "prequential_brier": 0.21875303585234274,
+        "prequential_log_loss": 0.6413906640100845,
+        "regime": "AbruptDegradation",
+        "reliability_mae": 0.1571136209106859
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": 2.9166666666666665,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalDriftAware",
+        "prequential_brier": 0.2104553163677909,
+        "prequential_log_loss": 0.6118583398867188,
+        "regime": "AbruptDegradation",
+        "reliability_mae": 0.11841465255235518
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "PooledSeq",
+        "prequential_brier": 0.20870188858266459,
+        "prequential_log_loss": 0.617947632522967,
+        "regime": "GradualDegradation",
+        "reliability_mae": 0.1392221276142539
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "ContextConditioned",
+        "prequential_brier": 0.20979811601910864,
+        "prequential_log_loss": 0.6244360720765261,
+        "regime": "GradualDegradation",
+        "reliability_mae": 0.1436056619023186
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalShrinkage",
+        "prequential_brier": 0.20946483877973768,
+        "prequential_log_loss": 0.6229611254325866,
+        "regime": "GradualDegradation",
+        "reliability_mae": 0.14245714375143811
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalDriftAware",
+        "prequential_brier": 0.2005707917226191,
+        "prequential_log_loss": 0.5945749644878808,
+        "regime": "GradualDegradation",
+        "reliability_mae": 0.11623612165168352
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "PooledSeq",
+        "prequential_brier": 0.17888989978527245,
+        "prequential_log_loss": 0.555562031058952,
+        "regime": "ProviderRecovery",
+        "reliability_mae": 0.1567131034654895
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "ContextConditioned",
+        "prequential_brier": 0.18044122615594788,
+        "prequential_log_loss": 0.5649386738082706,
+        "regime": "ProviderRecovery",
+        "reliability_mae": 0.16095831902898972
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalShrinkage",
+        "prequential_brier": 0.18011360762780704,
+        "prequential_log_loss": 0.56336745212831,
+        "regime": "ProviderRecovery",
+        "reliability_mae": 0.15989497152279947
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": 4.6923076923076925,
+        "mean_recovery_detection_delay": 19.11111111111111,
+        "model": "HierarchicalDriftAware",
+        "prequential_brier": 0.17434055372353197,
+        "prequential_log_loss": 0.5355751757227583,
+        "regime": "ProviderRecovery",
+        "reliability_mae": 0.12533080733242066
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "PooledSeq",
+        "prequential_brier": 0.16052222031775143,
+        "prequential_log_loss": 0.48852993934560196,
+        "regime": "ProviderRevision",
+        "reliability_mae": 0.0685379914930791
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "ContextConditioned",
+        "prequential_brier": 0.16335716869549327,
+        "prequential_log_loss": 0.4981335123566593,
+        "regime": "ProviderRevision",
+        "reliability_mae": 0.07578547550283335
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalShrinkage",
+        "prequential_brier": 0.16203806224498143,
+        "prequential_log_loss": 0.4939750410851147,
+        "regime": "ProviderRevision",
+        "reliability_mae": 0.07289893168312743
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalDriftAware",
+        "prequential_brier": 0.17183115410795904,
+        "prequential_log_loss": 0.5197923679477336,
+        "regime": "ProviderRevision",
+        "reliability_mae": 0.10355353885685449
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "PooledSeq",
+        "prequential_brier": 0.17371383427067835,
+        "prequential_log_loss": 0.5440503377230655,
+        "regime": "DelayedUnavailableMNAR",
+        "reliability_mae": 0.11860950430977592
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "ContextConditioned",
+        "prequential_brier": 0.17075292968054973,
+        "prequential_log_loss": 0.539532922886529,
+        "regime": "DelayedUnavailableMNAR",
+        "reliability_mae": 0.09934244204061357
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalShrinkage",
+        "prequential_brier": 0.1650666775972033,
+        "prequential_log_loss": 0.5175869629006464,
+        "regime": "DelayedUnavailableMNAR",
+        "reliability_mae": 0.08344198266514541
+      },
+      {
+        "false_alarm_rate_on_stable": null,
+        "mean_drift_detection_delay": null,
+        "mean_recovery_detection_delay": null,
+        "model": "HierarchicalDriftAware",
+        "prequential_brier": 0.16848019990284108,
+        "prequential_log_loss": 0.5278943504329139,
+        "regime": "DelayedUnavailableMNAR",
+        "reliability_mae": 0.09357329147196053
+      }
+    ]
+  }
+}

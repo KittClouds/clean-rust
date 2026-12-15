@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "genesis.inspect.request/v1",
+  "title": "GENESIS Inspector Request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "request_id", "operation", "fixture_id", "fixture_manifest_sha256", "source", "retrieval", "structural", "graph", "region_kind", "limits", "include_source_bytes", "source_permission_context"],
+  "properties": {
+    "schema": { "const": "genesis.inspect.request/v1" },
+    "request_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "operation": { "const": "inspect" },
+    "fixture_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._/-]+$" },
+    "fixture_manifest_sha256": { "$ref": "#/$defs/digest" },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["namespace", "doc_id", "revision", "content_blake3", "byte_len"],
+      "properties": {
+        "namespace": { "type": "integer", "minimum": 1 },
+        "doc_id": { "type": "integer", "minimum": 1 },
+        "revision": { "type": "integer", "minimum": 1 },
+        "content_blake3": { "$ref": "#/$defs/digest" },
+        "byte_len": { "type": "integer", "minimum": 1, "maximum": 1048576 }
+      }
+    },
+    "retrieval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["index_sha256", "query", "candidate_limit", "max_anchors"],
+      "properties": {
+        "index_sha256": { "$ref": "#/$defs/digest" },
+        "query": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "candidate_limit": { "type": "integer", "minimum": 1, "maximum": 128 },
+        "max_anchors": { "type": "integer", "minimum": 1, "maximum": 4096 }
+      }
+    },
+    "structural": {
+      "type": "object", "additionalProperties": false,
+      "required": ["artifact_sha256"],
+      "properties": { "artifact_sha256": { "$ref": "#/$defs/digest" } }
+    },
+    "graph": {
+      "type": "object", "additionalProperties": false,
+      "required": ["namespace", "provider", "pgg2_sha256", "generation_blake3", "node_mapping_sha256", "topology_revision", "authority_status", "sidecar_sha256", "max_edges", "max_states", "max_frontier", "max_depth"],
+      "properties": {
+        "namespace": { "type": "integer", "minimum": 1 },
+        "provider": { "enum": ["transient_csr", "parent_bound_mmap_sidecar"] },
+        "pgg2_sha256": { "$ref": "#/$defs/digest" },
+        "generation_blake3": { "$ref": "#/$defs/digest" },
+        "node_mapping_sha256": { "$ref": "#/$defs/digest" },
+        "topology_revision": { "type": "integer", "minimum": 1 },
+        "authority_status": { "const": "unavailable" },
+        "sidecar_sha256": { "oneOf": [{ "$ref": "#/$defs/digest" }, { "type": "null" }] },
+        "max_edges": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "max_states": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "max_frontier": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "max_depth": { "type": "integer", "minimum": 0, "maximum": 16 }
+      }
+    },
+    "region_kind": { "enum": ["document", "chapter", "paragraph", "sentence", "chunk", "span"] },
+    "region_id": { "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+    "source_anchor": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["start_byte", "end_byte"],
+          "properties": {
+            "start_byte": { "type": "integer", "minimum": 0, "maximum": 1048576 },
+            "end_byte": { "type": "integer", "minimum": 1, "maximum": 1048576 }
+          }
+        }
+      ]
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_source_bytes", "max_receipt_bytes"],
+      "properties": {
+        "max_source_bytes": { "type": "integer", "minimum": 1, "maximum": 1048576 },
+        "max_receipt_bytes": { "type": "integer", "minimum": 1024, "maximum": 1048576 }
+      }
+    },
+    "include_source_bytes": { "type": "boolean" },
+    "source_permission_context": { "const": "explicit_local_fixture" }
+  },
+  "$defs": { "digest": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" } }
+}

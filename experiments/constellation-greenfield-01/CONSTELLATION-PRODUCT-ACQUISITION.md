@@ -1,0 +1,6 @@
+# CONSTELLATION · PRODUCT ACQUISITION & COMPILER CONTRACTS (`C13`, `C14`, `C16`)
+
+- **Same-Space Head Fusion (`ProductQueryCompiler::fuse_same_space`):** Max diff vs weighted head sum `2.22e-16` (`CP-09`); compiles a 768D query in **`1.3 us`** warm p50 without duplicating the embedding store.
+- **Independent Multi-Block Query (`compile_weighted_blocks`):** Query-side weighting `Q_w = [w_1 q_1; ...; w_m q_m]` against fixed unit candidate blocks `Phi(y)` matches summed block dots to `1.11e-16` (`CP-10`), while preserving the algebraic distinction against nonlinear product distances `-w_s d_S^2 - w_h d_H^2`.
+- **FP16 Compact Lorentz Sidecar (`StructuralSidecarF16`):** `k=8` uses `18 B/item` (`90,720 B` across `5,040` spans = `0.59%` of `15,482,880 B` semantic FP32), `0` top-1 flips out of `128` against FP64 Lorentz inner products (`max rel cosh error = 0.00286`).
+- **Certified Support Bounds (`FactorSupportBound`):** `0` bound violations across `128` random test cases (`CP-12`). In native Rust on `5,040` spans + `H^8` distance sidecar, two-phase certified pruning skips **`68.0%`** of sidecar evaluations with **`exact_top10_match = True`**, reducing E2E warm p50 from `2022.7 us` to `1793.2 us`. Note: an approximate TQ4 shortlist cannot provide this exact certificate without an exhaustive/provider upper bound.

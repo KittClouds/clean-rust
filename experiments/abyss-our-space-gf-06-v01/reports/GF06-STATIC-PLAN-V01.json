@@ -1,0 +1,28 @@
+{
+  "schema": "gf06.static-execution-plan.v1",
+  "plan_id": "gf06-integrated-topk-shared-exact-v01",
+  "status": "executed fixed plan; plan discovery and adaptive scheduling not benchmarked",
+  "scope": {
+    "source": "synthetic immutable snapshot per role and generation",
+    "authority": "one declared union acquisition; per-consumer filtered output",
+    "arithmetic": "signed i128 exact integer dot; SIMD i32 lanes validated by independent scalar Python",
+    "ranking": "score descending, stable object ID ascending",
+    "reachability": "directed typed edges, endpoint visibility, non-empty path",
+    "generation_rule": "one complete generation per receipt; generation 1 reconstructed from its full frozen source"
+  },
+  "nodes": [
+    {"id":"load_index","inputs":["population_index_jsonl"],"output":"validated_index_entries","dependency":"index sha and line identity","location":"CPU","acquisition":"mmap and memchr JSONL scan","lifetime":"run","verification":["UTF-8 JSONL parse","final newline","entry schema"]},
+    {"id":"acquire_snapshot","inputs":["one index entry"],"output":"MappedPopulation(role,generation,source_sha256)","dependency":"role + generation + snapshot_id + sha256","location":"CPU read-only mmap","acquisition":"one shared map or four independent maps, strategy-dependent","lifetime":"one strategy execution","verification":["exact file length","sha256","header identity","typed record bounds","DAG","unique IDs"]},
+    {"id":"filter_csr_consumer_i","inputs":["MappedPopulation","consumer_i scope"],"output":"CSR_i","dependency":"source generation + relation mask + visibility bit + root","location":"CPU","acquisition":"filter selected typed edges with both endpoints visible","lifetime":"consumer traversal","verification":["CSR constructor","edge identity preserved"]},
+    {"id":"bfs_consumer_i","inputs":["CSR_i","root_i"],"output":"reachable set + parent witness tree","dependency":"CSR_i + root_i + non-empty path","location":"CPU","acquisition":"single BFS from root","lifetime":"top-k selection and witness recovery","verification":["all selected candidates reachable","positive shortest path","exact edge witness"]},
+    {"id":"common_factor","inputs":["unique union of reachable nodes","q_shared[0..24]"],"output":"common exact partial score per node","dependency":"same source generation + identical first 24 query coordinates","location":"CPU SIMD i32x4","acquisition":"one computation per unique reachable object","lifetime":"all consumer scoring in generation","verification":["factor contract","checked exact accumulation"]},
+    {"id":"local_residual_i","inputs":["common partial score","q_i[24..32]","vector_i"],"output":"exact consumer score","dependency":"consumer query digest + vector generation","location":"CPU SIMD i32x4","acquisition":"8 local coordinate products per candidate","lifetime":"consumer ranking","verification":["full exact parity against independent Python scalar dot"]},
+    {"id":"topk_i","inputs":["exact scores","reachable set","k_i"],"output":"deterministic exact top-k_i","dependency":"source + consumer task contract","location":"CPU","acquisition":"full sort of reachable candidates","lifetime":"evidence assembly","verification":["total-key comparator","full list parity"]},
+    {"id":"recover_witnesses_i","inputs":["top-k_i","BFS parent tree"],"output":"selected shortest positive-path witnesses","dependency":"source edge IDs + generation + scope","location":"CPU","acquisition":"reconstruct only selected paths","lifetime":"receipt serialization","verification":["Python recomputes each path and edge sequence"]},
+    {"id":"receipt_i","inputs":["source identity","consumer dependency","top-k_i","witnesses"],"output":"readable JSON evidence + canonical digest","dependency":"role + generation + snapshot + sha + root + query sha + relation mask + visibility + k + score contract","location":"CPU","acquisition":"serialize + SHA-256","lifetime":"retained result evidence","verification":["canonical digest","full Python receipt comparison"]},
+    {"id":"generation_1_rebuild","inputs":["complete g1 source snapshot"],"output":"new complete per-consumer outputs","dependency":"g1 identity; no inherited g0 results","location":"CPU","acquisition":"full independent or shared-scan reconstruction","lifetime":"g1 receipt only","verification":["five-action mutation trace parity","same-generation receipt checks"]}
+  ],
+  "fallback": {"common_factor_precondition_failure":"single-acquisition exact full-width per-consumer score; reason recorded in receipt","resource_overrun":"fail closed before scale-dependent admission","stale_generation_or_consumer_scope":"reuse refused; full reconstruction or explicit refusal"},
+  "costs_reported_separately": ["construction_ns","acquisition_ns","traversal_ns","scoring_ns","ranking_ns","witness_ns","evidence_ns","logical_source_bytes","sha_verified_bytes","coordinate_products","retained_result_bytes","modeled_peak_bytes","sampled_process_memory"],
+  "not_claimed": ["physical IO","cold-cache behavior","process-tree memory","production ACL","network latency","adaptive plan optimality"]
+}

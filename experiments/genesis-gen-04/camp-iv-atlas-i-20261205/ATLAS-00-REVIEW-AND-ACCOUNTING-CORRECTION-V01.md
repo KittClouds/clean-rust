@@ -1,0 +1,7 @@
+# ATLAS instrument review and accounting correction · V01
+
+Append-only correction to ATLAS-00-BOUNDED-STREAM-AND-REVIEW-STATE-V04.md. The recorded write-counter subtotal at invocation 19 includes invocations 9–11 with incomplete measurement. It is a recorded subtotal, not a proven complete write total. Those three join the 21 inherited unknown-write invocations; unknown consumption is not zero. Retained-output and directory-growth measurements are sampled and non-atomic, not cumulative write exposure. Historical ledger rows are unchanged.
+
+The separate static reviewer `/root/atlas_independent_review` withheld scaled admission on V3.2: transitive source/policy binding, incomplete-write accounting, cleanup of an unassigned suspended process and prelaunch mutable-cache headroom needed correction. This is a review finding, not an execution grant. V3.3/V7 address these specific seams; the first six-control qualification A001 failed because the assignment-failure test lacked initial accounting state. R02 A001 reran the corrected fixture. See the versioned qualification manifest, result and supervised log for exact identities and outcomes. Independent review of the revised sources remains necessary before a scaled run.
+
+The small ordered-stream comparison establishes only its synthetic 64-document posting and occurrence correspondence. It does not establish SCALE100K correctness, golden parity, timing or a scaling crossover. No protected population was accessed.

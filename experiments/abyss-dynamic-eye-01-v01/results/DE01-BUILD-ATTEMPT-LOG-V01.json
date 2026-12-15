@@ -1,0 +1,37 @@
+{
+  "schema": "abyss.dynamic_eye.build_attempt_log.v1",
+  "attempts": [
+    {
+      "attempt_id": "cargo-test-eye-core-pre-scaffold-v01",
+      "command": "cargo test -p eye-core",
+      "result": "FAILED_BEFORE_COMPILATION",
+      "reason": "Workspace member eye-lab had no Rust target yet.",
+      "classification": "packaging sequence error; no source correctness conclusion",
+      "preserved": true
+    },
+    {
+      "attempt_id": "cargo-test-eye-core-compile-v01",
+      "command": "cargo test -p eye-core",
+      "result": "FAILED_COMPILATION",
+      "reason": "Rust 2024 reserves `gen`; the atlas module was declared twice; planner used serde_json without a direct dependency.",
+      "classification": "implementation/build integration defects; preserved and repaired in working source",
+      "preserved": true
+    },
+    {
+      "attempt_id": "cargo-check-eye-lab-runner-v01",
+      "command": "cargo check -p eye-lab",
+      "result": "FAILED_COMPILATION",
+      "reason": "Atlas runner applied `?` to an already-unwrapped vector of atlas cells.",
+      "classification": "runner serialization defect; repaired before experiment execution",
+      "preserved": true
+    },
+    {
+      "attempt_id": "cargo-check-eye-lab-complete-costs-v01",
+      "command": "cargo check -p eye-lab",
+      "result": "FAILED_COMPILATION",
+      "reason": "The envelope byte counter was usize while JSON task byte counters were u64.",
+      "classification": "runner metric type mismatch; explicit checked-scope conversion added before data execution",
+      "preserved": true
+    }
+  ]
+}

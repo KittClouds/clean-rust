@@ -1,0 +1,26 @@
+{
+  "campaign": "fpi-00-failure-localization-0b2bil-v01",
+  "run_id": "FPI-00-0B2BI-LOCALIZE-V01",
+  "authorization_executed": "BOUNDED_ACQUISITION_FAILURE_LOCALIZATION_ONLY",
+  "qualification_status": "HOLD",
+  "confirmation_materialized": false,
+  "confirm_rules_remaining_sealed": 54,
+  "six_responsibility_verdicts": {
+    "1_implementation_and_information_transport": "PASS_VERIFIED_ACTIVE (0 material defects across 12 checks; P1 label-swap flips 41.7-69.8% predictions & shifts P by 0.88-2.31; non-vanishing gradients dL/dP=0.006-0.025)",
+    "2_representational_expressivity": "PASS_VERIFIED (Gate 02 constructive rank-1 witness 100% across 135x81=10,935 evals + symbolic 243-rule proof with ||P||_F<=2.2361<4.0; Gate 05 L3 1.0000 both P0 & P1 both seeds)",
+    "3_support_information_retention": "PASS_IN_P1_L4_WEAK_IN_P0_SEQ (P1 retains switch in query-frozen P across all 16 queries; P0 loses 24.7 pts seq vs indep_fork on L4 s20261204 due to inherited 0.5*M_old + 0.5*obs_v query write)",
+    "4_readout_accessibility": "LINEAR_PROBE_CHANCE_IN_135RULE_PREDECESSOR (Gate 03 Ridge probes at 0.302-0.357 coef / 0.319-0.368 derived Q vs shuffled/withheld controls)",
+    "5_experience_conditioned_execution": "PASS_IN_P1_L4_FAIL_IN_P0_L4 (P1 achieves 0.9991/1.0000 vs 0.5000 withheld, collapses to 0.4974/0.5043 under CI-B ZeroP; P0 scores 0.6693/0.5625)",
+    "6_optimization_and_developmental_generalization": "PRIMARY_LOCALIZED_BOTTLENECK (PlasticCTM executes L3=100% and switches L4=99.9-100% via P within 120 updates, isolating the 0B.2B-I-P 135->27 rule failure to multi-rule episodic meta-optimization / curriculum generalization rather than ABI or P expressivity)"
+  },
+  "decision_contract_outcomes": [
+    "Outcome_C_Fixed_Succeeds_Experience_Conditioned_Fails (P0_MatchedFixedP_W64: passes L3 1.0000, fails L4 0.66927/0.56250)",
+    "Outcome_D_Both_Positive_Controls_Succeed (P1_PlasticCTM_FastP_T4_W64: passes L3 1.0000/1.0000 AND passes L4 0.99913/1.00000 with CI-B causal dependence)"
+  ],
+  "cumulative_cpu_seconds_incl_dev_failures": 452.547,
+  "measured_cpu_seconds": 448.547,
+  "estimated_dev_failure_cpu_seconds": 4.0,
+  "cpu_budget_cap_seconds": 1200.0,
+  "remaining_cpu_budget_seconds": 747.453,
+  "recommendation": "HOLD: Proceed ONLY via separate Scientist 1 / Owner authorization for bounded curriculum & rule-diversity developmental scaling on TRAIN/TUNE using the verified P1 PlasticCTM architecture (and optionally investigating P0 M-erosion in separate design), keeping DEV_CONFIRM sealed until multi-rule TUNE acquisition passes."
+}

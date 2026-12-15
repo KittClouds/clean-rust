@@ -1,0 +1,278 @@
+{
+  "contract": "dv00a3bc.negative-control-receipt/v1",
+  "total_controls": 30,
+  "passed_controls": 30,
+  "all_30_pass": true,
+  "controls": [
+    {
+      "id": "DV7-NC01",
+      "test_condition": "Reject unadmitted Atlas records",
+      "expected_outcome": "Only LA-01R V01.1 admitted strict primary streams loaded",
+      "observed_outcome": "Preflight verified la01r_admitted=true",
+      "supporting_evidence": "run_rust_consumer_preflight",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC02",
+      "test_condition": "Verify immutable LA-01R stream hashes",
+      "expected_outcome": "All 7 parent stream SHA-256s match",
+      "observed_outcome": "All 7 verified in Rust",
+      "supporting_evidence": "preflight rust_verified_parent_streams=7",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC03",
+      "test_condition": "Reject dev_select, reg_fresh, and dv7_natural_fresh from fitting",
+      "expected_outcome": "Training loader rejects all 3 eval paths",
+      "observed_outcome": "sel=true, reg=true, dv7=true",
+      "supporting_evidence": "load_acquisition_or_cal_jsonl fail-closed",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC04",
+      "test_condition": "Preserve frozen candidate sensing",
+      "expected_outcome": "P6_UNION_B02 unchanged from DV-00A.3b-R",
+      "observed_outcome": "Same sys.propose_p6_raw + p6_thresholds[1]",
+      "supporting_evidence": "head_abi.rs + stage_c6_c8.rs",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC05",
+      "test_condition": "Verify head-specific ABI key disjointness",
+      "expected_outcome": "L_RF3 and L_RF1 disjoint from U_base",
+      "observed_outcome": "rf3_ov_base=0, rf1_ov_base=0",
+      "supporting_evidence": "HeadSpecificUniverse::build_from_acq_docs",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC06",
+      "test_condition": "Verify identical positive & typed supervision pools across C00..C11",
+      "expected_outcome": "24,930 positives and 19,123 typed examples matched",
+      "observed_outcome": "pos=24930, sha=36de041c9917",
+      "supporting_evidence": "STAGE-C2-COMPOSITION.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC07",
+      "test_condition": "Verify genuine SHA-256 cryptographic commitments",
+      "expected_outcome": "FIPS 180-4 64-hex digests used (no raw hex_bytes bug)",
+      "observed_outcome": "base_sha=28e9a7987f43, cap_sha=4c5ae2d2d9e1",
+      "supporting_evidence": "PARENT-EVIDENCE-RECONCILIATION.json & FROZEN-GENERATION-MANIFEST.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC08",
+      "test_condition": "Verify negative supervision authority & U1 masking",
+      "expected_outcome": "U1 unresolved strictly excluded",
+      "observed_outcome": "classify_candidate_negative excludes U1",
+      "supporting_evidence": "stage_c0_c5.rs",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC09",
+      "test_condition": "Verify exact candidate prevalence denominators in C0",
+      "expected_outcome": "Separate aligned_positives from p6_accessible_positives",
+      "observed_outcome": "Computed true pi_p6 per source on acq_4096",
+      "supporting_evidence": "PARENT-EVIDENCE-RECONCILIATION.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC10",
+      "test_condition": "Verify matched C3 small vs full negative pools",
+      "expected_outcome": "Small 10,822 vs Full 216,018 across uniform & GE6",
+      "observed_outcome": "All 12 C3 arms executed cleanly",
+      "supporting_evidence": "STAGE-C3-NEGATIVE-GEOMETRY.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC11",
+      "test_condition": "Verify objective normalization across C3 arms",
+      "expected_outcome": "Matched (a+|P|+a-|N|) normalization & lambda=1e-4",
+      "observed_outcome": "Identical train_admission_batch_exact",
+      "supporting_evidence": "stage_c0_c5.rs",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC12",
+      "test_condition": "Preserve C0 parent discrepancies without retroactive pass conversion",
+      "expected_outcome": "Parent 29/30 and AG-G3/G14=false preserved",
+      "observed_outcome": "Appended in PARENT-EVIDENCE-RECONCILIATION.json",
+      "supporting_evidence": "PARENT-EVIDENCE-RECONCILIATION.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC13",
+      "test_condition": "Check WM-01 data firewall (zero LA-02 or Bank V2 access)",
+      "expected_outcome": "Zero overlap with LA-02 / DV-BANKV2-00",
+      "observed_outcome": "Verified in CONSUMER-VIEW-MANIFEST-C.json",
+      "supporting_evidence": "CONSUMER-VIEW-MANIFEST-C.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC14",
+      "test_condition": "Verify masked perturbation invariance",
+      "expected_outcome": "Preflight max_w_diff == 0.0 on perturbed masked rows",
+      "observed_outcome": "Preflight perturbation_invariance_verified=true",
+      "supporting_evidence": "run_rust_consumer_preflight",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC15",
+      "test_condition": "Verify evaluation-independent head-specific universes",
+      "expected_outcome": "U_base, L_RF3, L_RF1 built strictly from acq_4096",
+      "observed_outcome": "base=15343 built prior to eval loads",
+      "supporting_evidence": "HeadSpecificUniverse::build_from_acq_docs",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC16",
+      "test_condition": "Verify calibration partition separation",
+      "expected_outcome": "Platt & tau fit strictly on cal_1024",
+      "observed_outcome": "calibrate_dual_admission_head uses cal_docs only",
+      "supporting_evidence": "stage_c0_c5.rs",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC17",
+      "test_condition": "Verify monotonic calibration ranking invariance (within <1e-4 spec)",
+      "expected_outcome": "Strictly monotonic Platt rescaling AP drift < 1e-4",
+      "observed_outcome": "max_logit_ap_drift=0.00e0",
+      "supporting_evidence": "dv7_natural_fresh logit invariance check",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC18",
+      "test_condition": "Verify interaction & cohort checks in C2",
+      "expected_outcome": "Interaction delta + C00/C10 cohort typing reported",
+      "observed_outcome": "Measured on AG_DEV_SELECT",
+      "supporting_evidence": "STAGE-C2-COMPOSITION.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC19",
+      "test_condition": "Verify deferral never counted as TP in C5",
+      "expected_outcome": "strict_joint_precision keeps deferred in denominator",
+      "observed_outcome": "deferral_counted_as_tp=false",
+      "supporting_evidence": "STAGE-C5-ONTOLOGY-DEFERRAL.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC20",
+      "test_condition": "Preserve unsupported entities & report all_entity metrics",
+      "expected_outcome": "U4 OOO and all_entity_* reported separately",
+      "observed_outcome": "DualEvalMetrics reports both",
+      "supporting_evidence": "STAGE-C7-FRONTIER.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC21",
+      "test_condition": "Audit C4 boundary preservation by exact occurrence identity",
+      "expected_outcome": "Exact (doc,start,end) retained/recovered/lost intervals reported",
+      "observed_outcome": "Computed on select & exposed_1540 nested",
+      "supporting_evidence": "BOUNDARY-PRESERVATION-RECEIPT.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC22",
+      "test_condition": "Verify label-permutation degradation",
+      "expected_outcome": "Permuted AP < 0.20",
+      "observed_outcome": "perm_ap=0.0872",
+      "supporting_evidence": "INDEPENDENT-VERIFICATION-RECEIPT.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC23",
+      "test_condition": "Verify prospective freeze before loading dv7_natural_fresh",
+      "expected_outcome": "DV7-FROZEN-GENERATION.dv7cap + manifest written before load",
+      "observed_outcome": "cap_sha=4c5ae2d2d9e1cd5f",
+      "supporting_evidence": "FROZEN-GENERATION-MANIFEST.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC24",
+      "test_condition": "Verify complete physical state-byte ledger",
+      "expected_outcome": "Serialized capsule vs open hash vs P6 vs scratch bytes logged",
+      "observed_outcome": "serialized=878112, active=2297760",
+      "supporting_evidence": "STATE-EXPENDITURE-LEDGER.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC25",
+      "test_condition": "Verify child benchmark model & output identity",
+      "expected_outcome": "Bench child loads exact .dv7cap; 0 output delta between HashMap and Flat Deferred",
+      "observed_outcome": "cands=13872, outs=1210, parity=true",
+      "supporting_evidence": "STAGE-C7-BENCHMARKS.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC26",
+      "test_condition": "Verify flat deferred vs un-deferred HashMap parity",
+      "expected_outcome": "Zero decision/span diffs and max diff < 1e-4",
+      "observed_outcome": "exact_diffs=0, max_q_diff=0.00e0",
+      "supporting_evidence": "INDEPENDENT-VERIFICATION-RECEIPT.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC27",
+      "test_condition": "Verify deterministic replay",
+      "expected_outcome": "max_w_diff == 0.0 on repeated fit",
+      "observed_outcome": "max_w_diff=0.00e0",
+      "supporting_evidence": "INDEPENDENT-VERIFICATION-RECEIPT.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC28",
+      "test_condition": "Preserve Atlas-Q & official test isolation",
+      "expected_outcome": "Zero protected eval access",
+      "observed_outcome": "atlas_q_touched=false",
+      "supporting_evidence": "CONSUMER-VIEW-MANIFEST-C.json",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC29",
+      "test_condition": "Verify workspace & no-approx-A5 / single-threaded CPU compliance",
+      "expected_outcome": "Standalone crate, CPU-only, 1 worker thread, no approx A5",
+      "observed_outcome": "Verified in Cargo.toml & execution",
+      "supporting_evidence": "DVVII-EXECUTION-CONTRACT.md",
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "DV7-NC30",
+      "test_condition": "Enforce non-promoting HOLD authority boundary",
+      "expected_outcome": "Authority stays proposed, Qualification=HOLD",
+      "observed_outcome": "Zero custody/phoenix promotion",
+      "supporting_evidence": "GATE-DISPOSITION.json",
+      "status": "PASS",
+      "pass": true
+    }
+  ]
+}

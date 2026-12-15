@@ -1,0 +1,55 @@
+{
+  "schema": "orraenix-consolidation/phase-a-running-identity-v1",
+  "captured_utc": "2026-12-12T19:54:55.0080150Z",
+  "status": "OBSERVED",
+  "live_system_changed": false,
+  "process": {
+    "pid": 35044,
+    "image": "C:\\Users\\shuga\\AppData\\Local\\KammiLinkV01\\bin\\kammi-link-gateway-live-bd9ee4b6242a.exe",
+    "image_bytes": 17800192,
+    "sha256": "bd9ee4b6242a317eda86555153f1561dab59046e7de5a64d4166b4b8389452a1",
+    "start_time": "2026-12-02T22:17:47.2397793-05:00",
+    "parent_pid": 22284,
+    "parent_image": "powershell.exe",
+    "command_line_policy": "Only non-secret switches captured; credential-like values redacted",
+    "switches": [
+      "--bind 127.0.0.1:4196",
+      "--data-dir <KammiLinkV01>",
+      "--public-origin <redacted>",
+      "--enable-hybrid-runtime-exp",
+      "--hybrid-store-dir <fob01-operational>"
+    ],
+    "private_bytes": 2312806400,
+    "working_set_bytes": 1081577472,
+    "peak_working_set_bytes": 3347152896
+  },
+  "service": {
+    "task_name": "KammiLinkGatewayV01",
+    "task_state": "Running",
+    "task_action": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "runner_script": "C:\\Users\\shuga\\AppData\\Local\\KammiLinkV01\\bin\\Run-KammiLiveLibraryGatewayCandidate-7b4c562fa8f0.ps1",
+    "runner_sha256": "7b4c562fa8f03257cc7fc93085419979ae60dfbaa2a354e51cb8219d75f447a3",
+    "trigger": "At user logon",
+    "start_when_available": true,
+    "last_run": "2026-12-02T22:17:45.0000000-05:00",
+    "next_run": null,
+    "task_result_code": 267009,
+    "port": 4196,
+    "listener_pid": 35044
+  },
+  "health": {
+    "status": "ok",
+    "schema": "kammi-link-v01/l0-library",
+    "hybrid_runtime_exp_enabled": true,
+    "hybrid_runtime_exp_loaded": true,
+    "indexed_files": 25483,
+    "indexed_bytes": 1250971364,
+    "generation": "live-20261212T195037802Z",
+    "refresh_enabled": true,
+    "dirty": false,
+    "queue_pending": 0,
+    "watch_targets_active": 5,
+    "watch_targets_total": 5
+  },
+  "identity_assessment": "Running executable SHA matches the scheduled task expected SHA-256. The packaged e13579cd candidate is a distinct binary. The exact source commit that produced the live binary is not proven by local filename/hash alone."
+}

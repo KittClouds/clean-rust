@@ -1,0 +1,40 @@
+{
+  "contract": "wm01d.resource-and-execution-plan/v1",
+  "execution_mode": "Native single-threaded CPU Rust (zero pretrained transformers, external LLMs, embeddings, or remote inference)",
+  "cpu_threads_runtime": 1,
+  "ram_peak_ws_budget_mib": 1024,
+  "arena_per_doc_budget_bytes": 1153434,
+  "training_fit_envelope": {
+    "cv_outer_folds": 5,
+    "max_coordinate_descent_iters": 400,
+    "l2_grid_max_points": 6,
+    "bilinear_ranks": [
+      4,
+      8,
+      16
+    ],
+    "target_feature_dims": "32..64",
+    "situational_feature_dims": "16..32",
+    "bootstrap_iters": 2000
+  },
+  "benchmark_isolation_contract": {
+    "child_processes": 3,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "warmup_reps": 5,
+    "measured_reps": 30,
+    "quiet_host_threshold_pct": 15.0,
+    "w1_shortrun_p50_target_ms": 50.0,
+    "w1_shortrun_p95_target_ms": 100.0,
+    "w1_shortrun_p50_stretch_ms": 45.0,
+    "w1_shortrun_p95_stretch_ms": 55.0
+  },
+  "disk_limits": {
+    "max_json_bytes": 2097152,
+    "max_jsons_per_dir": 40,
+    "bulk_bank_root": "D:\\Kinetic-Kammi\\Research-Banks\\DV-WM-01D"
+  }
+}

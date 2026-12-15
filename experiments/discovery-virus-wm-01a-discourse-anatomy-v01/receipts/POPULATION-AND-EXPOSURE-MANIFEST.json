@@ -1,0 +1,52 @@
+{
+  "contract": "wm01a.population-and-exposure-manifest/v1",
+  "fresh_access_during_wm01a": "PROHIBITED_ZERO_BYTES_READ",
+  "primary_la02_populations": {
+    "DA-REG": {
+      "docs": 326,
+      "role": "EXPOSED_REGRESSION_DIAGNOSTIC (226 GUM + 100 LitBank)",
+      "eligible_w1_w2": true
+    },
+    "DA-SELECT": {
+      "docs": 164,
+      "role": "PRIMARY_W1_W2_OPPORTUNITY_INVESTIGATION (154 Re-DocRED + 10 CRAFT)",
+      "eligible_w1_w2": true
+    },
+    "DA-ACQ": {
+      "docs": 491,
+      "role": "RESERVED_FOR_WM01B_AND_LATER",
+      "eligible_w1_w2": false
+    },
+    "DA-CAL": {
+      "docs": 164,
+      "role": "RESERVED_FOR_WM01B_AND_LATER",
+      "eligible_w1_w2": false
+    },
+    "DA-FRESH": {
+      "docs": 150,
+      "role": "RESERVED_FOR_WM01E_UNSCORED_IN_PHASE_I",
+      "eligible_w1_w2": false
+    }
+  },
+  "supplementary_bankv2_strata_with_conservative_overlay": {
+    "rule": "Strict source-specific strata ONLY; apply contracts/CROSS-BANK-CONSUMER-OVERLAY.json to exclude all 14 LA02-FRESH docs placed in V2 non-fresh and 19 LA02-dev docs placed in V2 DA-FRESH.",
+    "joint_general_domain_select_la02_aligned": 22,
+    "typed_recognition_only_unet_ewt_select": 77,
+    "identity_only_literary_fantasycoref_select": 32,
+    "excluded": [
+      "SciER (LA2-X unresolved text rights)",
+      "Re2-DocRED (M1 LLM triples)",
+      "GUM_court_mental (excluded)",
+      "FRAME (pending manual drop)",
+      "Official tests",
+      "Atlas-Q"
+    ]
+  },
+  "cross_bank_role_audit_summary": {
+    "EXPOSED_IN_LA02_PROMOTED_TO_V2_FRESH": 19,
+    "NON_FRESH_REASSIGNMENT": 474,
+    "EXACT_MATCH": 462,
+    "LA02_FRESH_EXPOSED_IN_V2_NONFRESH": 14
+  },
+  "cross_bank_component_tainted_extra_docs": 6
+}

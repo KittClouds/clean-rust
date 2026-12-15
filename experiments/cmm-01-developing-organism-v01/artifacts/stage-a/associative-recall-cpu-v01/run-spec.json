@@ -1,0 +1,49 @@
+{
+  "schema": "cmm-stage-a-run-spec-v1",
+  "attempt_id": "A2-assoc-recall-cmm-vs-ctm-cpu-20261212-01",
+  "campaign": "cmm-01-developing-organism-v01",
+  "stage": "A4-reference-benchmark",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "source_repository": "SakanaAI/continuous-memory-machines",
+  "source_commit": "2bdb6a4d9720aa5014cdb13fc9edcea701952fc7",
+  "comparison": ["CMM", "CTM"],
+  "task": "AssociativeRecall",
+  "device": "CPU_ONLY",
+  "width": 64,
+  "seeds": [0, 1, 2],
+  "task_population": {
+    "num_samples": 6400,
+    "bits_per_vector": 6,
+    "vectors_per_item": 3,
+    "min_items": 2,
+    "max_items": 6
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "optimizer_and_loss": "upstream defaults",
+    "evaluation_interval": 10,
+    "dataloader_workers": 0,
+    "compile": false,
+    "checkpointing": false,
+    "wandb": false
+  },
+  "resource_guards": {
+    "aggregate_cpu_core_hours_ceiling": 12,
+    "attempt_cpu_core_hours_budget": 11.75,
+    "reserved_for_campaign_preflight_and_prior_smokes_core_hours": 0.25,
+    "host_ram_ceiling_fraction": 0.75,
+    "cpu_threads": 4,
+    "gpu": "not used; CPU-only Torch wheel and device=-1"
+  },
+  "deviations_from_upstream_run_scripts": [
+    "Width fixed at 64 instead of the script's max-parameter-selected width.",
+    "200 epochs instead of the script override of 1000; this is a reduced-scale reference study, not paper reproduction.",
+    "CPU execution; original scripts default to device 0.",
+    "DataLoader workers set to 0 for deterministic, single-process resource accounting.",
+    "Checkpoints and external W&B logging disabled; local metrics and summaries retained."
+  ],
+  "primary_outcomes": ["eval_loss", "eval_bit_accuracy", "eval_vector_accuracy", "runtime", "parameter_count"],
+  "interpretation_limit": "One task and three seeds characterize a bounded Stage A reference comparison only; no claim about H1-H6 or qualification."
+}

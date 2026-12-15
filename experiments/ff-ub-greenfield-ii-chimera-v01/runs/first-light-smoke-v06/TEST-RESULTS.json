@@ -1,0 +1,16 @@
+{
+  "run_id": "chimera-first-light-cpu-v06",
+  "tests": [
+    {"name": "first_light_pure_adapter_self_test", "status": "PASS", "scope": "synthetic spans, deterministic projection, inverse relation text, start match, path, type hint, identity grouping"},
+    {"name": "graph_adapter_self_test", "status": "PASS", "scope": "fake direct-forward contract, score shape and stable ranking"},
+    {"name": "qwen_pooling_and_contract_self_test", "status": "PASS", "scope": "left/right padding pooling and pinned local contract"},
+    {"name": "python_ast_parse", "status": "PASS", "scope": "all campaign Python source files at intake"},
+    {"name": "rustfmt_check", "status": "PASS", "scope": "campaign Rust source files only"},
+    {"name": "cargo_metadata", "status": "PASS", "scope": "offline manifest metadata; no build"},
+    {"name": "cpu_model_vertical_smoke", "status": "PASS", "scope": "GLiNER JointIE + GLiNER classifier + Qwen + direct G-reasoner on one synthetic input"},
+    {"name": "v05_v06_repeatability", "status": "PASS", "scope": "exact equality of JointIE outputs, request classification, graph, raw ranking, type-filtered candidates and identity candidate groups"},
+    {"name": "rust_unit_and_integration_tests", "status": "BLOCKED_NOT_RUN", "reason": "G: target drive has 245760 bytes free; compilation target is explicitly pinned to G: and no unrelated target data was deleted"},
+    {"name": "native_gliner_onnx_comparison", "status": "BLOCKED_NOT_RUN", "reason": "native runner depends on the Rust build; no executable produced"}
+  ],
+  "test_classification": "development checks only; no task accuracy, truth, qualification or generalization established"
+}

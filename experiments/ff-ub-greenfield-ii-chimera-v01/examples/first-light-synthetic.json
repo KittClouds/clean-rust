@@ -1,0 +1,32 @@
+{
+  "data_classification": "synthetic engineering smoke; no benchmark or evaluation labels",
+  "query": "Which organization employs Alice?",
+  "start_surface": "Alice",
+  "relation_admission_threshold": 0.5,
+  "entity_types": [
+    "person",
+    "organization",
+    "location"
+  ],
+  "relations": [
+    {
+      "name": "works_for",
+      "head": ["person"],
+      "tail": ["organization"],
+      "description": "employment relationship from person to organization"
+    },
+    {
+      "name": "located_in",
+      "head": ["organization"],
+      "tail": ["location"],
+      "description": "location relationship from organization to location"
+    }
+  ],
+  "documents": [
+    {
+      "source_id": "synthetic-doc-001",
+      "revision": "synthetic-fixture-v01",
+      "text": "Alice works for Acme. Acme is located in Paris."
+    }
+  ]
+}

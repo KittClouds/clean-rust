@@ -1,0 +1,110 @@
+{
+  "receipt": "PH02-SPEED-LAB-RECEIPT-V01",
+  "campaign": "pharos-ph02-speed-lab-v01",
+  "parent_baseline_commit": "ebd0ea0c",
+  "parent_baseline_receipt": "experiments/pharos-ph02-first-light-v01/PH02-PERFORMANCE-RECEIPT-V01.json",
+  "protected_substrate_modified": false,
+  "unsafe_code": "forbid",
+  "host": {
+    "os": "Microsoft Windows 11 Pro (10.0.26300)",
+    "cpu": "AMD Ryzen 7 5800X3D 8-Core Processor",
+    "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25); cargo 1.96.0 (30a34c682 2026-05-25)",
+    "build_profile": "release"
+  },
+  "substrate_floor_probe_200k_ms": {
+    "bulk_upsert_200k_no_fst_rebuild": 2011.7,
+    "generation_build_200k_no_fst_rebuild": 1300.0,
+    "single_upsert_200k": 822.4
+  },
+  "attempt_1": {
+    "label": "strict-contract-v1-digests",
+    "tests_passed": 62,
+    "tests_failed": 0,
+    "clippy_clean": true,
+    "receipts": [
+      "receipts/attempt1-test.txt",
+      "receipts/attempt1-clippy.txt",
+      "receipts/attempt1-measure-1k-25k.txt",
+      "receipts/attempt1-resync-200k.txt"
+    ],
+    "results": {
+      "1000": {
+        "register_ms_single": 10.1489,
+        "generation_build_ms_single": 9.7613,
+        "prepare_1kib_median_ms": 0.0046,
+        "recognise_1kib_median_ms": 0.0142,
+        "select_1kib_median_ms": 0.0106,
+        "recognition_relevant_mutation_median_ms": 7.3613,
+        "metadata_only_mutation_median_ms": 0.0917,
+        "resynchronise_ms_single": 12.5407
+      },
+      "25000": {
+        "register_ms_single": 292.2505,
+        "generation_build_ms_single": 230.6442,
+        "prepare_1kib_median_ms": 0.0032,
+        "recognise_1kib_median_ms": 0.0150,
+        "select_1kib_median_ms": 0.0063,
+        "recognition_relevant_mutation_median_ms": 306.7995,
+        "metadata_only_mutation_median_ms": 2.2751,
+        "resynchronise_ms_single": 342.5526
+      },
+      "200000_resync_only": {
+        "register_ms_single": 2631.7688,
+        "generation_build_ms_single": 2794.1852,
+        "resynchronise_ms_single": 4130.6117
+      }
+    }
+  },
+  "attempt_2": {
+    "label": "extreme-floor-v2-compositional-csr",
+    "tests_passed": 62,
+    "tests_failed": 0,
+    "clippy_clean": true,
+    "fmt_clean": true,
+    "receipts": [
+      "receipts/attempt2-test.txt",
+      "receipts/attempt2-clippy.txt",
+      "receipts/attempt2-fmt-check.txt",
+      "receipts/attempt2-measure-1k-25k.txt",
+      "receipts/attempt2-resync-200k.txt",
+      "receipts/attempt2-200k-hot.txt"
+    ],
+    "results": {
+      "1000": {
+        "register_ms_single": 10.2635,
+        "generation_build_ms_single": 4.7910,
+        "prepare_1kib_median_ms": 0.0042,
+        "recognise_1kib_median_ms": 0.0153,
+        "select_1kib_median_ms": 0.0061,
+        "recognition_relevant_mutation_median_ms": 10.1220,
+        "metadata_only_mutation_median_ms": 0.0066,
+        "resynchronise_ms_single": 23.3672
+      },
+      "25000": {
+        "register_ms_single": 199.0667,
+        "generation_build_ms_single": 175.1717,
+        "prepare_1kib_median_ms": 0.0029,
+        "recognise_1kib_median_ms": 0.0116,
+        "select_1kib_median_ms": 0.0030,
+        "recognition_relevant_mutation_median_ms": 235.4506,
+        "metadata_only_mutation_median_ms": 0.0780,
+        "resynchronise_ms_single": 383.1592
+      },
+      "200000_resync_only": {
+        "register_ms_single": 2275.1799,
+        "generation_build_ms_single": 1848.7190,
+        "resynchronise_ms_single": 3117.4824
+      },
+      "200000_hot": {
+        "register_ms_single": 2094.1065,
+        "generation_build_ms_single": 1661.7532,
+        "prepare_1kib_median_ms": 0.0029,
+        "recognise_1kib_median_ms": 0.0174,
+        "select_1kib_median_ms": 0.0032,
+        "metadata_only_mutation_median_ms": 2.2250,
+        "recognition_relevant_mutation_ms_single": 2474.2239,
+        "resynchronise_ms_single": 2373.2174
+      }
+    }
+  }
+}

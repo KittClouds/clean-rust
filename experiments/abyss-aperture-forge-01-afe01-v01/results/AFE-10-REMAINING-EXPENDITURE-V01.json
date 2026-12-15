@@ -1,0 +1,26 @@
+{
+  "schema": "abyss.aperture_forge.afe01.remaining_expenditure.v1",
+  "campaign": "abyss-aperture-forge-01-v01",
+  "engineering_pass": "AFE-01",
+  "decomposition_note": "Conceptual decomposition C_observed = C_required + C_avoidable on Ryzen 7 5800X3D (warm L3 cache, 865 x 768, k=10).",
+  "e1_original_ns": 3490100,
+  "e3_optimized_p50_ns": 72900,
+  "e3_optimized_avg_ns": 65441,
+  "avoidable_waste_removed_ns": 3417200,
+  "avoidable_waste_removed_fraction": 0.9791123463511074,
+  "e3_inherent_stage_costs_avg_ns": {
+    "query_prepare_f64_rotation_and_norm": 4275,
+    "dual_u8_lut_construction": 5325,
+    "aperture_256bit_vpshufb_scan_and_bounds": 37983,
+    "monotone_exact_refinement_and_verify": 17858
+  },
+  "structural_explanation": {
+    "why_e2_still_wins_warm_l3": "E2 (48.1 us p50) executes 1 AVX2+FMA per 8 coordinates directly over 2.65 MB in 96 MB L3 V-Cache. E3's irreducible 4-bit LUT prep + 256-bit dual-u8 vpshufb aperture scan alone costs ~47.6 us (4.3 + 5.3 + 38.0 us) before any exact refinement occurs, because nibble-unpacking and byte-table shuffles require ~4-6x more instructions per coordinate than dense FMA.",
+    "residual_geometry_inherent_refinement": "Under the global scalar residual norm bound (||x - z||_2 ~ 0.14), the tightest monotone exact cutoff still leaves median 129.0-133.5 rows (14.9%-15.4%) unresolved (range 27 on Hopf to 535 on Bonsai 2.5).",
+    "cold_io_bandwidth_crossover_model": "E3 reduces median exact logical bytes by 84.6% (410,112 vs 2,657,280 B) and 4 KiB page footprint by 72.0% (743,424 vs 2,658,304 B, or 181.5 vs 649 pages). The warm compute delta E3 - E2 is 24.8 us p50 for 467.5 avoided pages (~53 ns per avoided 4 KiB page, ~77 GB/s effective bandwidth threshold). Cold/storage-backed regimes slower than this threshold are unmeasured in AFE-01."
+  },
+  "dense_crossover_finding": {
+    "warm_l3_regime": "E2 (48.1 us) beats E3 (55.5 us even at 3.1% refinement on Hopf) on 12/12 W1 queries; therefore warm L3 dispatch selects E2 unconditionally (0% selective crossover).",
+    "within_e3_sequential_refinement": "Sequential row-order monotone pruning runs at ~71 ns/marginal refined row (7,400 ns at 27 rows -> 43,000 ns at 535 rows), avoiding survivor sorting overhead."
+  }
+}

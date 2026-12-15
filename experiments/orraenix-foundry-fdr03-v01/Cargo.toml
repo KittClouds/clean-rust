@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/foundry-syntax",
+    "crates/foundry-structure",
+    "crates/foundry-lab3",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+foundry-contract = { path = "../orraenix-foundry-fdr02-v01/crates/foundry-contract" }
+foundry-content = { path = "../orraenix-foundry-fdr02-v01/crates/foundry-content" }
+foundry-catalog = { path = "../orraenix-foundry-fdr02-v01/crates/foundry-catalog" }
+foundry-git = { path = "../orraenix-foundry-fdr02-v01/crates/foundry-git" }
+foundry-acquisition = { path = "../orraenix-foundry-fdr02-v01/crates/foundry-acquisition" }
+
+tree-sitter = "=0.25.10"
+tree-sitter-rust = "0.24"
+tree-sitter-python = "0.25"
+syn = { version = "2", features = ["full", "visit"] }
+
+blake3 = "1.8"
+hashbrown = "0.17"
+memmap2 = "0.9"
+rayon = "1.12"
+rusqlite = { version = "0.43.0", features = ["bundled", "backup"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tempfile = "3.24"
+thiserror = "2.0"
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }

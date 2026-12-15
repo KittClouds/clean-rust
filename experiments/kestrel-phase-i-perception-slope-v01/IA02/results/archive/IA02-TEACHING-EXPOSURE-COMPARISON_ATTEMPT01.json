@@ -1,0 +1,993 @@
+{
+  "analysis_contract_sha256": "c7fd4024eea226d45d857d7041e8838388c291d418d72ada81a402caff47a323",
+  "developmental_only": true,
+  "limitations": [
+    "Candidate presentation counts are reconstructed from exact deterministic source code, fit inputs and seed/order rules; candidate-level exposure was not logged at training time.",
+    "Per-candidate loss, gradients, or causal task-loss contribution cannot be recovered. Mean task losses are reported only when present in the immutable receipts.",
+    "Uniform seed 101 lacks per-task mean-loss telemetry; its retained receipt records a post-checkpoint logging exception. The missing values are not imputed.",
+    "The sampler's 'hard' condition is any strict interval overlap, not crossing-only partial overlap; nested containment and containing spans are included.",
+    "This is a reconstructed exposure audit, not a rerun of training and not a new evaluation sample."
+  ],
+  "paired_sampler_change": {
+    "101": {
+      "changed_negative_set_documents": 1773,
+      "documents_with_any_presentations": 1957,
+      "jaccard_distribution": {
+        "0.5-<.75": 593,
+        "0.75-<1": 783,
+        "1.0": 184,
+        "<.5": 397
+      },
+      "mean_negative_set_jaccard": 0.7373218656177429,
+      "same_128_negative_set_documents": 184
+    },
+    "202": {
+      "changed_negative_set_documents": 1771,
+      "documents_with_any_presentations": 1957,
+      "jaccard_distribution": {
+        "0.5-<.75": 595,
+        "0.75-<1": 786,
+        "1.0": 186,
+        "<.5": 390
+      },
+      "mean_negative_set_jaccard": 0.7378970526323266,
+      "same_128_negative_set_documents": 186
+    },
+    "303": {
+      "changed_negative_set_documents": 1789,
+      "documents_with_any_presentations": 1957,
+      "jaccard_distribution": {
+        "0.5-<.75": 593,
+        "0.75-<1": 799,
+        "1.0": 168,
+        "<.5": 397
+      },
+      "mean_negative_set_jaccard": 0.7378266577945022,
+      "same_128_negative_set_documents": 168
+    }
+  },
+  "population": {
+    "documents_per_family": {
+      "B1": 12,
+      "B2": 280,
+      "B3": 280,
+      "B4": 280,
+      "B5": 280,
+      "B6": 265,
+      "B7": 280,
+      "B8": 280
+    },
+    "fit_components": 494,
+    "fit_documents": 1957,
+    "fit_roots": 563,
+    "same_document_order_across_arms_per_seed": true,
+    "training_presentation_count_per_run": 4800
+  },
+  "run_exposure": {
+    "overlap_curriculum/seed-101": {
+      "candidate_presentations": {
+        "candidate_exposure_histogram": {
+          "1": 804,
+          "2-5": 259552
+        },
+        "mean_repetitions_per_unique_candidate": 2.4530143342193,
+        "negative_by_overlap_classification": {
+          "all": 610048,
+          "contained_by_gold": 75667,
+          "contains_gold": 295894,
+          "crosses_gold_boundary": 314259,
+          "disjoint_easy": 131296,
+          "overlap_hard": 478752
+        },
+        "negative_by_token_width": {
+          "1": 77435,
+          "17-32": 117470,
+          "2-4": 140606,
+          "5-8": 117990,
+          "9-16": 156547
+        },
+        "negative_total": 610048,
+        "positive_by_entity_type": {
+          "event": 350,
+          "object": 9743,
+          "person": 17795,
+          "place": 721
+        },
+        "positive_by_token_width": {
+          "1": 2397,
+          "2-4": 12503,
+          "5-8": 13259,
+          "9-16": 450
+        },
+        "positive_total": 28609,
+        "repeated_doc_candidate_instances": 259552,
+        "unique_doc_candidate_instances": 260356
+      },
+      "documents": {
+        "document_presentations": 4800,
+        "fit_documents": 1957,
+        "presentation_count_distribution": {
+          "1": 6,
+          "2": 1059,
+          "3": 892
+        },
+        "unique_documents_seen": 1957
+      },
+      "logged_training_receipt": {
+        "elapsed_seconds": 1345.685,
+        "execution_exception": null,
+        "mean_loss_by_task": {
+          "attribution_pointer": 0.073804,
+          "coreference_pair": 0.030962,
+          "evidence_span_count_and_selection": 0.067591,
+          "mention_kind_identity": 0.012234,
+          "mention_span_type": 0.030653,
+          "record_attributes": 0.13499,
+          "record_multiplicity": 0.004584,
+          "record_predicate": 0.036212,
+          "record_roles": 0.118453
+        },
+        "missing_telemetry_reason": null,
+        "peak_vram_bytes": 69298176,
+        "receipt_sha256": "dc6e40810db512a703b7d7d414a7f728c3378745273385f0b72b31ff8e7a27b2",
+        "updates": 600
+      },
+      "overlap_sampler_diagnostics": {
+        "hard_available_candidates_in_seen_docs": 1373399,
+        "hard_negative_presentations": 307200,
+        "hard_quota": 64,
+        "hard_selection_is_any_interval_overlap": true,
+        "unique_docs_with_any_hard": 1957
+      },
+      "per_family": {
+        "B1": {
+          "distinct_roots": 0,
+          "document_presentations": 29,
+          "negative_span_presentations": 3205,
+          "positive_span_presentations": 87,
+          "unique_roots_seen": 4,
+          "unique_train_documents": 12
+        },
+        "B2": {
+          "distinct_roots": 0,
+          "document_presentations": 683,
+          "negative_span_presentations": 87424,
+          "positive_span_presentations": 4095,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B3": {
+          "distinct_roots": 0,
+          "document_presentations": 684,
+          "negative_span_presentations": 87552,
+          "positive_span_presentations": 5485,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B4": {
+          "distinct_roots": 0,
+          "document_presentations": 688,
+          "negative_span_presentations": 84219,
+          "positive_span_presentations": 1376,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B5": {
+          "distinct_roots": 0,
+          "document_presentations": 692,
+          "negative_span_presentations": 88576,
+          "positive_span_presentations": 5536,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B6": {
+          "distinct_roots": 0,
+          "document_presentations": 650,
+          "negative_span_presentations": 83200,
+          "positive_span_presentations": 2062,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 265
+        },
+        "B7": {
+          "distinct_roots": 0,
+          "document_presentations": 687,
+          "negative_span_presentations": 87936,
+          "positive_span_presentations": 4472,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B8": {
+          "distinct_roots": 0,
+          "document_presentations": 687,
+          "negative_span_presentations": 87936,
+          "positive_span_presentations": 5496,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        }
+      },
+      "status": "RECONSTRUCTED_FROM_FROZEN_SAMPLER_AND_TRAIN_INPUTS"
+    },
+    "overlap_curriculum/seed-202": {
+      "candidate_presentations": {
+        "candidate_exposure_histogram": {
+          "1": 795,
+          "2-5": 259561
+        },
+        "mean_repetitions_per_unique_candidate": 2.452814607691008,
+        "negative_by_overlap_classification": {
+          "all": 610053,
+          "contained_by_gold": 75672,
+          "contains_gold": 295920,
+          "crosses_gold_boundary": 314062,
+          "disjoint_easy": 130823,
+          "overlap_hard": 479230
+        },
+        "negative_by_token_width": {
+          "1": 77714,
+          "17-32": 116580,
+          "2-4": 139794,
+          "5-8": 118642,
+          "9-16": 157323
+        },
+        "negative_total": 610053,
+        "positive_by_entity_type": {
+          "event": 341,
+          "object": 9701,
+          "person": 17795,
+          "place": 715
+        },
+        "positive_by_token_width": {
+          "1": 2411,
+          "2-4": 12450,
+          "5-8": 13229,
+          "9-16": 462
+        },
+        "positive_total": 28552,
+        "repeated_doc_candidate_instances": 259561,
+        "unique_doc_candidate_instances": 260356
+      },
+      "documents": {
+        "document_presentations": 4800,
+        "fit_documents": 1957,
+        "presentation_count_distribution": {
+          "1": 6,
+          "2": 1059,
+          "3": 892
+        },
+        "unique_documents_seen": 1957
+      },
+      "logged_training_receipt": {
+        "elapsed_seconds": 1190.944,
+        "execution_exception": null,
+        "mean_loss_by_task": {
+          "attribution_pointer": 0.077682,
+          "coreference_pair": 0.039055,
+          "evidence_span_count_and_selection": 0.067249,
+          "mention_kind_identity": 0.014637,
+          "mention_span_type": 0.031526,
+          "record_attributes": 0.129638,
+          "record_multiplicity": 0.004798,
+          "record_predicate": 0.034546,
+          "record_roles": 0.11134
+        },
+        "missing_telemetry_reason": null,
+        "peak_vram_bytes": 70274048,
+        "receipt_sha256": "d2f2eb751580a101a8e745dc02cc4383e84568b3345dbcd4c35c68dfae205a9a",
+        "updates": 600
+      },
+      "overlap_sampler_diagnostics": {
+        "hard_available_candidates_in_seen_docs": 1373399,
+        "hard_negative_presentations": 307200,
+        "hard_quota": 64,
+        "hard_selection_is_any_interval_overlap": true,
+        "unique_docs_with_any_hard": 1957
+      },
+      "per_family": {
+        "B1": {
+          "distinct_roots": 0,
+          "document_presentations": 29,
+          "negative_span_presentations": 3205,
+          "positive_span_presentations": 87,
+          "unique_roots_seen": 4,
+          "unique_train_documents": 12
+        },
+        "B2": {
+          "distinct_roots": 0,
+          "document_presentations": 697,
+          "negative_span_presentations": 89216,
+          "positive_span_presentations": 4193,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B3": {
+          "distinct_roots": 0,
+          "document_presentations": 679,
+          "negative_span_presentations": 86912,
+          "positive_span_presentations": 5442,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B4": {
+          "distinct_roots": 0,
+          "document_presentations": 696,
+          "negative_span_presentations": 85248,
+          "positive_span_presentations": 1392,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B5": {
+          "distinct_roots": 0,
+          "document_presentations": 686,
+          "negative_span_presentations": 87808,
+          "positive_span_presentations": 5488,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B6": {
+          "distinct_roots": 0,
+          "document_presentations": 646,
+          "negative_span_presentations": 82688,
+          "positive_span_presentations": 2047,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 265
+        },
+        "B7": {
+          "distinct_roots": 0,
+          "document_presentations": 687,
+          "negative_span_presentations": 87936,
+          "positive_span_presentations": 4463,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B8": {
+          "distinct_roots": 0,
+          "document_presentations": 680,
+          "negative_span_presentations": 87040,
+          "positive_span_presentations": 5440,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        }
+      },
+      "status": "RECONSTRUCTED_FROM_FROZEN_SAMPLER_AND_TRAIN_INPUTS"
+    },
+    "overlap_curriculum/seed-303": {
+      "candidate_presentations": {
+        "candidate_exposure_histogram": {
+          "1": 401,
+          "2-5": 259955
+        },
+        "mean_repetitions_per_unique_candidate": 2.452334495844152,
+        "negative_by_overlap_classification": {
+          "all": 609889,
+          "contained_by_gold": 75172,
+          "contains_gold": 296123,
+          "crosses_gold_boundary": 314180,
+          "disjoint_easy": 131599,
+          "overlap_hard": 478290
+        },
+        "negative_by_token_width": {
+          "1": 77697,
+          "17-32": 117145,
+          "2-4": 139823,
+          "5-8": 118032,
+          "9-16": 157192
+        },
+        "negative_total": 609889,
+        "positive_by_entity_type": {
+          "event": 341,
+          "object": 9761,
+          "person": 17784,
+          "place": 705
+        },
+        "positive_by_token_width": {
+          "1": 2432,
+          "2-4": 12499,
+          "5-8": 13211,
+          "9-16": 449
+        },
+        "positive_total": 28591,
+        "repeated_doc_candidate_instances": 259955,
+        "unique_doc_candidate_instances": 260356
+      },
+      "documents": {
+        "document_presentations": 4800,
+        "fit_documents": 1957,
+        "presentation_count_distribution": {
+          "1": 3,
+          "2": 1065,
+          "3": 889
+        },
+        "unique_documents_seen": 1957
+      },
+      "logged_training_receipt": {
+        "elapsed_seconds": 1131.716,
+        "execution_exception": null,
+        "mean_loss_by_task": {
+          "attribution_pointer": 0.076328,
+          "coreference_pair": 0.036279,
+          "evidence_span_count_and_selection": 0.071484,
+          "mention_kind_identity": 0.013567,
+          "mention_span_type": 0.031216,
+          "record_attributes": 0.133679,
+          "record_multiplicity": 0.004579,
+          "record_predicate": 0.034801,
+          "record_roles": 0.110398
+        },
+        "missing_telemetry_reason": null,
+        "peak_vram_bytes": 69670400,
+        "receipt_sha256": "27f30a6a45933fbd815113f57e5d13793a1a68821dcba9834bf4b1d7e0ec08af",
+        "updates": 600
+      },
+      "overlap_sampler_diagnostics": {
+        "hard_available_candidates_in_seen_docs": 1373399,
+        "hard_negative_presentations": 307200,
+        "hard_quota": 64,
+        "hard_selection_is_any_interval_overlap": true,
+        "unique_docs_with_any_hard": 1957
+      },
+      "per_family": {
+        "B1": {
+          "distinct_roots": 0,
+          "document_presentations": 28,
+          "negative_span_presentations": 3088,
+          "positive_span_presentations": 84,
+          "unique_roots_seen": 4,
+          "unique_train_documents": 12
+        },
+        "B2": {
+          "distinct_roots": 0,
+          "document_presentations": 696,
+          "negative_span_presentations": 89088,
+          "positive_span_presentations": 4164,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B3": {
+          "distinct_roots": 0,
+          "document_presentations": 687,
+          "negative_span_presentations": 87936,
+          "positive_span_presentations": 5511,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B4": {
+          "distinct_roots": 0,
+          "document_presentations": 691,
+          "negative_span_presentations": 84433,
+          "positive_span_presentations": 1382,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B5": {
+          "distinct_roots": 0,
+          "document_presentations": 677,
+          "negative_span_presentations": 86656,
+          "positive_span_presentations": 5416,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B6": {
+          "distinct_roots": 0,
+          "document_presentations": 640,
+          "negative_span_presentations": 81920,
+          "positive_span_presentations": 2027,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 265
+        },
+        "B7": {
+          "distinct_roots": 0,
+          "document_presentations": 691,
+          "negative_span_presentations": 88448,
+          "positive_span_presentations": 4487,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B8": {
+          "distinct_roots": 0,
+          "document_presentations": 690,
+          "negative_span_presentations": 88320,
+          "positive_span_presentations": 5520,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        }
+      },
+      "status": "RECONSTRUCTED_FROM_FROZEN_SAMPLER_AND_TRAIN_INPUTS"
+    },
+    "uniform_control/seed-101": {
+      "candidate_presentations": {
+        "candidate_exposure_histogram": {
+          "1": 804,
+          "2-5": 259552
+        },
+        "mean_repetitions_per_unique_candidate": 2.4530143342193,
+        "negative_by_overlap_classification": {
+          "all": 610048,
+          "contained_by_gold": 85428,
+          "contains_gold": 371903,
+          "crosses_gold_boundary": 382045,
+          "disjoint_easy": 29064,
+          "overlap_hard": 580984
+        },
+        "negative_by_token_width": {
+          "1": 39624,
+          "17-32": 156659,
+          "2-4": 109892,
+          "5-8": 123981,
+          "9-16": 179892
+        },
+        "negative_total": 610048,
+        "positive_by_entity_type": {
+          "event": 350,
+          "object": 9743,
+          "person": 17795,
+          "place": 721
+        },
+        "positive_by_token_width": {
+          "1": 2397,
+          "2-4": 12503,
+          "5-8": 13259,
+          "9-16": 450
+        },
+        "positive_total": 28609,
+        "repeated_doc_candidate_instances": 259552,
+        "unique_doc_candidate_instances": 260356
+      },
+      "documents": {
+        "document_presentations": 4800,
+        "fit_documents": 1957,
+        "presentation_count_distribution": {
+          "1": 6,
+          "2": 1059,
+          "3": 892
+        },
+        "unique_documents_seen": 1957
+      },
+      "logged_training_receipt": {
+        "elapsed_seconds": null,
+        "execution_exception": {
+          "exit_code": 1,
+          "location": "run_ia01_fit_memory_safe_v03.py after checkpoint save",
+          "message": "final_batch_loss tensor was deleted before TRAINING_RECEIPT assembly",
+          "type": "UnboundLocalError"
+        },
+        "mean_loss_by_task": null,
+        "missing_telemetry_reason": "The runner exception prevented the final receipt from being serialized; the in-memory per-task summaries, elapsed timer and peak-VRAM counter were not persisted.",
+        "peak_vram_bytes": null,
+        "receipt_sha256": "7a2a35323c1c4328f8660792613a41658ce565d8e7ff4cbe7a724123ad086183",
+        "updates": 600
+      },
+      "overlap_sampler_diagnostics": null,
+      "per_family": {
+        "B1": {
+          "distinct_roots": 0,
+          "document_presentations": 29,
+          "negative_span_presentations": 3205,
+          "positive_span_presentations": 87,
+          "unique_roots_seen": 4,
+          "unique_train_documents": 12
+        },
+        "B2": {
+          "distinct_roots": 0,
+          "document_presentations": 683,
+          "negative_span_presentations": 87424,
+          "positive_span_presentations": 4095,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B3": {
+          "distinct_roots": 0,
+          "document_presentations": 684,
+          "negative_span_presentations": 87552,
+          "positive_span_presentations": 5485,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B4": {
+          "distinct_roots": 0,
+          "document_presentations": 688,
+          "negative_span_presentations": 84219,
+          "positive_span_presentations": 1376,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B5": {
+          "distinct_roots": 0,
+          "document_presentations": 692,
+          "negative_span_presentations": 88576,
+          "positive_span_presentations": 5536,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B6": {
+          "distinct_roots": 0,
+          "document_presentations": 650,
+          "negative_span_presentations": 83200,
+          "positive_span_presentations": 2062,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 265
+        },
+        "B7": {
+          "distinct_roots": 0,
+          "document_presentations": 687,
+          "negative_span_presentations": 87936,
+          "positive_span_presentations": 4472,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B8": {
+          "distinct_roots": 0,
+          "document_presentations": 687,
+          "negative_span_presentations": 87936,
+          "positive_span_presentations": 5496,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        }
+      },
+      "status": "RECONSTRUCTED_FROM_FROZEN_SAMPLER_AND_TRAIN_INPUTS"
+    },
+    "uniform_control/seed-202": {
+      "candidate_presentations": {
+        "candidate_exposure_histogram": {
+          "1": 795,
+          "2-5": 259561
+        },
+        "mean_repetitions_per_unique_candidate": 2.452814607691008,
+        "negative_by_overlap_classification": {
+          "all": 610053,
+          "contained_by_gold": 85564,
+          "contains_gold": 371781,
+          "crosses_gold_boundary": 380689,
+          "disjoint_easy": 29309,
+          "overlap_hard": 580744
+        },
+        "negative_by_token_width": {
+          "1": 40445,
+          "17-32": 155611,
+          "2-4": 109423,
+          "5-8": 124294,
+          "9-16": 180280
+        },
+        "negative_total": 610053,
+        "positive_by_entity_type": {
+          "event": 341,
+          "object": 9701,
+          "person": 17795,
+          "place": 715
+        },
+        "positive_by_token_width": {
+          "1": 2411,
+          "2-4": 12450,
+          "5-8": 13229,
+          "9-16": 462
+        },
+        "positive_total": 28552,
+        "repeated_doc_candidate_instances": 259561,
+        "unique_doc_candidate_instances": 260356
+      },
+      "documents": {
+        "document_presentations": 4800,
+        "fit_documents": 1957,
+        "presentation_count_distribution": {
+          "1": 6,
+          "2": 1059,
+          "3": 892
+        },
+        "unique_documents_seen": 1957
+      },
+      "logged_training_receipt": {
+        "elapsed_seconds": 1254.873,
+        "execution_exception": null,
+        "mean_loss_by_task": {
+          "attribution_pointer": 0.072834,
+          "coreference_pair": 0.040414,
+          "evidence_span_count_and_selection": 0.067457,
+          "mention_kind_identity": 0.014637,
+          "mention_span_type": 0.032148,
+          "record_attributes": 0.129198,
+          "record_multiplicity": 0.00479,
+          "record_predicate": 0.034176,
+          "record_roles": 0.109779
+        },
+        "missing_telemetry_reason": null,
+        "peak_vram_bytes": 70243328,
+        "receipt_sha256": "05a256f64f956fd2e32eaf7dbf5252a2cec05ee52e2f624a942fbe3d6117d1bd",
+        "updates": 600
+      },
+      "overlap_sampler_diagnostics": null,
+      "per_family": {
+        "B1": {
+          "distinct_roots": 0,
+          "document_presentations": 29,
+          "negative_span_presentations": 3205,
+          "positive_span_presentations": 87,
+          "unique_roots_seen": 4,
+          "unique_train_documents": 12
+        },
+        "B2": {
+          "distinct_roots": 0,
+          "document_presentations": 697,
+          "negative_span_presentations": 89216,
+          "positive_span_presentations": 4193,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B3": {
+          "distinct_roots": 0,
+          "document_presentations": 679,
+          "negative_span_presentations": 86912,
+          "positive_span_presentations": 5442,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B4": {
+          "distinct_roots": 0,
+          "document_presentations": 696,
+          "negative_span_presentations": 85248,
+          "positive_span_presentations": 1392,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B5": {
+          "distinct_roots": 0,
+          "document_presentations": 686,
+          "negative_span_presentations": 87808,
+          "positive_span_presentations": 5488,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B6": {
+          "distinct_roots": 0,
+          "document_presentations": 646,
+          "negative_span_presentations": 82688,
+          "positive_span_presentations": 2047,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 265
+        },
+        "B7": {
+          "distinct_roots": 0,
+          "document_presentations": 687,
+          "negative_span_presentations": 87936,
+          "positive_span_presentations": 4463,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B8": {
+          "distinct_roots": 0,
+          "document_presentations": 680,
+          "negative_span_presentations": 87040,
+          "positive_span_presentations": 5440,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        }
+      },
+      "status": "RECONSTRUCTED_FROM_FROZEN_SAMPLER_AND_TRAIN_INPUTS"
+    },
+    "uniform_control/seed-303": {
+      "candidate_presentations": {
+        "candidate_exposure_histogram": {
+          "1": 401,
+          "2-5": 259955
+        },
+        "mean_repetitions_per_unique_candidate": 2.452334495844152,
+        "negative_by_overlap_classification": {
+          "all": 609889,
+          "contained_by_gold": 85254,
+          "contains_gold": 372299,
+          "crosses_gold_boundary": 381278,
+          "disjoint_easy": 29443,
+          "overlap_hard": 580446
+        },
+        "negative_by_token_width": {
+          "1": 39902,
+          "17-32": 156017,
+          "2-4": 109182,
+          "5-8": 124129,
+          "9-16": 180659
+        },
+        "negative_total": 609889,
+        "positive_by_entity_type": {
+          "event": 341,
+          "object": 9761,
+          "person": 17784,
+          "place": 705
+        },
+        "positive_by_token_width": {
+          "1": 2432,
+          "2-4": 12499,
+          "5-8": 13211,
+          "9-16": 449
+        },
+        "positive_total": 28591,
+        "repeated_doc_candidate_instances": 259955,
+        "unique_doc_candidate_instances": 260356
+      },
+      "documents": {
+        "document_presentations": 4800,
+        "fit_documents": 1957,
+        "presentation_count_distribution": {
+          "1": 3,
+          "2": 1065,
+          "3": 889
+        },
+        "unique_documents_seen": 1957
+      },
+      "logged_training_receipt": {
+        "elapsed_seconds": 1574.727,
+        "execution_exception": null,
+        "mean_loss_by_task": {
+          "attribution_pointer": 0.078434,
+          "coreference_pair": 0.036969,
+          "evidence_span_count_and_selection": 0.07106,
+          "mention_kind_identity": 0.013639,
+          "mention_span_type": 0.031737,
+          "record_attributes": 0.133873,
+          "record_multiplicity": 0.004583,
+          "record_predicate": 0.0348,
+          "record_roles": 0.111916
+        },
+        "missing_telemetry_reason": null,
+        "peak_vram_bytes": 69649920,
+        "receipt_sha256": "e7b88b836c4d7fd623920aa224487d3175c4840c20d12c1681b9882082da121c",
+        "updates": 600
+      },
+      "overlap_sampler_diagnostics": null,
+      "per_family": {
+        "B1": {
+          "distinct_roots": 0,
+          "document_presentations": 28,
+          "negative_span_presentations": 3088,
+          "positive_span_presentations": 84,
+          "unique_roots_seen": 4,
+          "unique_train_documents": 12
+        },
+        "B2": {
+          "distinct_roots": 0,
+          "document_presentations": 696,
+          "negative_span_presentations": 89088,
+          "positive_span_presentations": 4164,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B3": {
+          "distinct_roots": 0,
+          "document_presentations": 687,
+          "negative_span_presentations": 87936,
+          "positive_span_presentations": 5511,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B4": {
+          "distinct_roots": 0,
+          "document_presentations": 691,
+          "negative_span_presentations": 84433,
+          "positive_span_presentations": 1382,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B5": {
+          "distinct_roots": 0,
+          "document_presentations": 677,
+          "negative_span_presentations": 86656,
+          "positive_span_presentations": 5416,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B6": {
+          "distinct_roots": 0,
+          "document_presentations": 640,
+          "negative_span_presentations": 81920,
+          "positive_span_presentations": 2027,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 265
+        },
+        "B7": {
+          "distinct_roots": 0,
+          "document_presentations": 691,
+          "negative_span_presentations": 88448,
+          "positive_span_presentations": 4487,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        },
+        "B8": {
+          "distinct_roots": 0,
+          "document_presentations": 690,
+          "negative_span_presentations": 88320,
+          "positive_span_presentations": 5520,
+          "unique_roots_seen": 70,
+          "unique_train_documents": 280
+        }
+      },
+      "status": "RECONSTRUCTED_FROM_FROZEN_SAMPLER_AND_TRAIN_INPUTS"
+    }
+  },
+  "sampling": {
+    "candidate_width_max_tokens": 32,
+    "negative_quota_per_document": 128,
+    "overlap": "all positives + up to 64 any-overlap negatives, fill from disjoint candidates then remaining overlap candidates",
+    "overlap_categories_nonexclusive": [
+      "contained_by_gold",
+      "contains_gold",
+      "crosses_gold_boundary"
+    ],
+    "overlap_hard_quota": 64,
+    "uniform": "deterministic SHA256-rank sample over all span negatives"
+  },
+  "schema": "kestrel.ia02.teaching-exposure-comparison.v1",
+  "source_verification": [
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/train_fit/input.jsonl",
+      "sha256": "54cf7db315ba447939be551ab427ae6199fb0252c4b9e734c6d5364126f587fb",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/train_fit/target.jsonl",
+      "sha256": "afbdbe4da91f90e58452bd114991fdfa4f6c921483f3823debc3bf8db8a791ca",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/train_fit/source_map.jsonl",
+      "sha256": "4633a5c480d5f678b178bc5332621751e2518aa340650670afd54004f96f4c08",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/train_fit/feature_index.jsonl",
+      "sha256": "d319ff01f3b2052fcf58972ce209e45c48a2f34e7dbe70bf6c53de30ca081f1b",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION/PACK_RECEIPT.json",
+      "sha256": "a07a435b577cb14904f0e6d481e1ac7a4cc034ae715827a20b4df30ff50b5e5b",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/TRAIN_ROOT_PARTITION_IA01_V04.json",
+      "sha256": "4286191a378c9f38a1936ad28f9892b23e2ffbe3cbe5e5f6d3cd81af2612d115",
+      "verified": true
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/train_r13.py",
+      "sha256": "6196fc1a970081f6e2f457a5030f85e8f9e63b04682f4c93ed5b64ccc1709e19",
+      "verified": true
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v04.py",
+      "sha256": "570fe88b7de2cf57cbda1076dbb10ef8b29abb7324564e3ce6022bbd1c77fb0e",
+      "verified": true
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/DEV_PILOT_CONFIG_R13_V06.json",
+      "sha256": "e1834d185b73856ac73ccf5f46cd999b46566727b8b0b1f84eda2d5dba89b1c9",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-101/TRAINING_RECEIPT.json",
+      "sha256": "7a2a35323c1c4328f8660792613a41658ce565d8e7ff4cbe7a724123ad086183",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-202/TRAINING_RECEIPT.json",
+      "sha256": "05a256f64f956fd2e32eaf7dbf5252a2cec05ee52e2f624a942fbe3d6117d1bd",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-303/TRAINING_RECEIPT.json",
+      "sha256": "e7b88b836c4d7fd623920aa224487d3175c4840c20d12c1681b9882082da121c",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/overlap_curriculum/seed-101/TRAINING_RECEIPT.json",
+      "sha256": "dc6e40810db512a703b7d7d414a7f728c3378745273385f0b72b31ff8e7a27b2",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/overlap_curriculum/seed-202/TRAINING_RECEIPT.json",
+      "sha256": "d2f2eb751580a101a8e745dc02cc4383e84568b3345dbcd4c35c68dfae205a9a",
+      "verified": true
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/overlap_curriculum/seed-303/TRAINING_RECEIPT.json",
+      "sha256": "27f30a6a45933fbd815113f57e5d13793a1a68821dcba9834bf4b1d7e0ec08af",
+      "verified": true
+    }
+  ]
+}

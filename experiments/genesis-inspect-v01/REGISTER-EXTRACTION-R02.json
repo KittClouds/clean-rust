@@ -1,0 +1,95 @@
+{
+  "campaign": "genesis-standalone",
+  "run_slug": "20261203-extraction-r02",
+  "title": "GENESIS standalone kernel extraction R02",
+  "summary": "Extracted byte-identical W1-H/W1-E and IDX-P1 kernel modules into a three-crate standalone Rust workspace. Both frozen 7,120-query golden checks passed exactly; the current v1 API still materializes serving arrays and is not the final mmap-backed format.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "freeze_manifest": "3e4f64e114703104679248f986ca4b8b15572dc7eee315aec5958ec5a69a1ea7",
+    "workspace_manifest": "94f9b333378d8581cf625eec2312700a0946b07a1ea0e9419d4e97a7caba5e42",
+    "workspace_lock": "57c9408021aadc0971ba2fa1697dc0d3c325c298194bae659052bd7be7255b72"
+  },
+  "provenance": {
+    "produced_by": {
+      "basis": "manifest_declared",
+      "label": "Codex"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "reviewers": [],
+    "kind": "ai_only"
+  },
+  "tags": [
+    "genesis",
+    "rust",
+    "standalone",
+    "retrieval",
+    "development",
+    "compatibility"
+  ],
+  "artifacts": [
+    {
+      "label": "Extraction README and limitations",
+      "path": "README.md",
+      "media_type": "text/markdown",
+      "artifact_class": "design"
+    },
+    {
+      "label": "Byte-level frozen source manifest",
+      "path": "FREEZE_MANIFEST_V01.json",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "label": "Strict golden verification script",
+      "path": "ci/verify-goldens.ps1",
+      "media_type": "text/plain",
+      "artifact_class": "artifact"
+    },
+    {
+      "label": "Standalone workspace manifest",
+      "path": "Cargo.toml",
+      "media_type": "text/plain",
+      "artifact_class": "artifact"
+    },
+    {
+      "label": "Locked dependency resolution",
+      "path": "Cargo.lock",
+      "media_type": "text/plain",
+      "artifact_class": "artifact"
+    },
+    {
+      "label": "Core Index API",
+      "path": "crates/genesis-core/src/index.rs",
+      "media_type": "text/plain",
+      "artifact_class": "artifact"
+    },
+    {
+      "label": "Versioned artifact reader/writer",
+      "path": "crates/genesis-core/src/artifact.rs",
+      "media_type": "text/plain",
+      "artifact_class": "artifact"
+    },
+    {
+      "label": "Shared unit-safe provenance types",
+      "path": "crates/genesis-types/src/lib.rs",
+      "media_type": "text/plain",
+      "artifact_class": "artifact"
+    },
+    {
+      "label": "Binding-aware verification contract",
+      "path": "crates/genesis-verify/src/lib.rs",
+      "media_type": "text/plain",
+      "artifact_class": "artifact"
+    },
+    {
+      "label": "Extraction verification receipt",
+      "path": "receipts/STANDALONE-EXTRACTION-VERIFICATION-R01.json",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    }
+  ],
+  "retry_of": "research:run:genesis-standalone:20261203-registration-r01:a001"
+}

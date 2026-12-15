@@ -1,0 +1,31 @@
+{
+  "campaign": "orraenix-foundry-fdr10-v01",
+  "qualification": "HOLD",
+  "activation_mode": "isolated_release_candidates_only",
+  "live_cutover_authorized": false,
+  "components": {
+    "shared_foundry_host": {
+      "binary": "C:\\foundry-fdr10-target\\release\\foundry-host.exe",
+      "args": ["--serve", "C:\\foundry-fdr10-state\\foundry-endpoint.json"],
+      "env": {
+        "FOUNDRY_FDR10_STATE_DIR": "C:\\foundry-fdr10-state",
+        "FOUNDRY_FDR10_MAX_FILES_PER_REPO": "140"
+      }
+    },
+    "desktop_release_candidate": {
+      "source_dir": "C:\\code land\\orraenix-r10-fdr10-rc",
+      "target_dir": "C:\\foundry-fdr10-desktop-target",
+      "binary": "C:\\foundry-fdr10-desktop-target\\debug\\phoenix-library-shell.exe",
+      "launcher_script": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr10-v01\\Start-Foundry-FDR10-RC.ps1"
+    },
+    "workbench_mcp_rc": {
+      "script": "C:\\code land\\clean-rust\\experiments\\orraenix-foundry-fdr10-v01\\workbench-rc\\workbench_fdr10_rc.py",
+      "args": [
+        "D:\\orraenix-workbench-r02\\orraenix-workspace.exe",
+        "D:\\orraenix-workbench-r02\\website-agent.json",
+        "--foundry-endpoint", "C:\\foundry-fdr10-state\\foundry-endpoint.json",
+        "--foundry-bin", "C:\\foundry-fdr10-target\\release\\foundry-host.exe"
+      ]
+    }
+  }
+}

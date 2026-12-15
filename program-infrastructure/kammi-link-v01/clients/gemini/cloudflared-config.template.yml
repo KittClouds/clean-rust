@@ -1,0 +1,13 @@
+# Cloudflare Named Tunnel template for Kammi Link L0
+# Replace <TUNNEL_UUID>, <USER>, and <YOUR_SUBDOMAIN> before starting `cloudflared tunnel run`.
+
+tunnel: <TUNNEL_UUID>
+credentials-file: C:\Users\<USER>\.cloudflared\<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: <YOUR_SUBDOMAIN>
+    service: http://127.0.0.1:4196
+    originRequest:
+      noTLSVerify: false
+      connectTimeout: 10s
+  - service: http_status:404

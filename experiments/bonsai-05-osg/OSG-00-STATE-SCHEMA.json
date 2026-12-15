@@ -1,0 +1,78 @@
+{
+  "schema": "bonsai05.osg00.state_schema.v1",
+  "version": "1.0.0",
+  "state_tuple": [
+    "G_E (Evidence & Provenance DAG)",
+    "G_J (Justification & Derivation Graph)",
+    "G_O (Operational Obligation AND/OR Hypergraph)",
+    "G_T (Permitted Transition & Action Graph)",
+    "K_t (Four-Valued Belnap Evidential Projection)",
+    "Q_t (Provider & Proposition Acquisition State)",
+    "A_t (Orthogonal Authority Projection)",
+    "B_t (Logical Resource & Request Budgets)",
+    "J_t (Append-Only BLAKE3 Event Journal)"
+  ],
+  "proposition_coordinates": {
+    "K_t": ["Unknown(0,0)", "Supported(1,0)", "Refuted(0,1)", "Conflicted(1,1)"],
+    "L_t": ["Active", "Superseded", "Expired", "Withdrawn", "OutOfScope"],
+    "Q_t": ["Unqueried", "Requested", "Partial", "Retryable", "Exhausted", "Denied", "Unavailable"],
+    "J_t": "Set<JustificationId> currently active",
+    "A_t": ["Active", "Unverified", "Expired", "Revoked", "Prohibited"]
+  },
+  "evidence_record_fields": [
+    "evidence_id",
+    "proposition_id",
+    "statement_polarity",
+    "epistemic_status",
+    "lifecycle_status",
+    "provider_id",
+    "source_identity",
+    "source_revision",
+    "source_span",
+    "content_digest",
+    "provenance_ancestors",
+    "declared_origin_ids",
+    "dependence_groups",
+    "ancestry_known",
+    "observed_at",
+    "applicable_from",
+    "applicable_until",
+    "scope",
+    "evidence_authority_class",
+    "integrity_status",
+    "provider_local_features"
+  ],
+  "justification_record_fields": [
+    "justification_id",
+    "rule_id",
+    "rule_revision",
+    "input_literals",
+    "input_evidence_ids",
+    "output_literal",
+    "applicability_constraints",
+    "required_authority",
+    "active_status"
+  ],
+  "obligation_states": [
+    "Satisfied",
+    "Unsatisfied",
+    "Unknown",
+    "Conflicted",
+    "Inapplicable",
+    "Unavailable",
+    "BlockedByAuthority",
+    "BlockedByBudget"
+  ],
+  "dispositions": [
+    "EXECUTE_FIXTURE",
+    "ACQUIRE",
+    "ASK",
+    "ESCALATE",
+    "ABSTAIN",
+    "DECLINE_UNAVAILABLE",
+    "BLOCKED_AUTHORITY",
+    "BLOCKED_BUDGET",
+    "NOOP"
+  ],
+  "journal_digest_algorithm": "BLAKE3-256 over deterministic canonical JSON"
+}

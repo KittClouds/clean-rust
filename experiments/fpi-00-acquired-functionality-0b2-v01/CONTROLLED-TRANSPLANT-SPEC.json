@@ -1,0 +1,92 @@
+{
+  "spec_version": "fpi-00-stage-0b2-transplant-v01",
+  "campaign": "fpi-00-acquired-functionality-0b2-v01",
+  "authorization": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "qualification": "HOLD",
+  "compatibility_constraints": {
+    "checkpoint_identity_match_required": true,
+    "cross_seed_or_cross_width_transplant_forbidden": true,
+    "coordinate_gauge": "block_diagonal_2x16x16_float32",
+    "transfer_payload_elements": 512,
+    "transfer_payload_bytes": 2048,
+    "donor_recipient_lexicon_disjoint": true,
+    "donor_recipient_entity_ids_disjoint": true,
+    "hidden_rule_compatibility_signal_to_learner": false
+  },
+  "interventions": [
+    {
+      "id": "T0_NATIVE_RECIPIENT",
+      "description": "Recipient executes its own support experience and evaluates queries natively (no transplant).",
+      "P_source": "recipient_native",
+      "freeze_P_during_query": true
+    },
+    {
+      "id": "T1_ZERO_P_RECIPIENT",
+      "description": "Zero-P baseline on recipient (P_t == 0 identically; bypass decay & delta updates).",
+      "P_source": "zeros(2, 16, 16)",
+      "freeze_P_during_query": true
+    },
+    {
+      "id": "T2_COMPAT_DONOR_P",
+      "description": "Donor executes support k_supp on disjoint identities under matched latent rule (omega_donor == omega_recip); transplant P_donor into recipient.",
+      "P_source": "donor_matched_rule",
+      "freeze_P_during_query": true
+    },
+    {
+      "id": "T3_INCOMPAT_DONOR_P",
+      "description": "Donor executes equal support k_supp on disjoint counterfactual incompatible rule (omega_donor != omega_recip); transplant P_donor into recipient.",
+      "P_source": "donor_incompatible_rule",
+      "freeze_P_during_query": true
+    },
+    {
+      "id": "T4_NORM_SPECTRUM_SHAM_P",
+      "description": "Spectrum-matched Haar-orthogonal basis randomization of P_compat: U_rand @ diag(sigma(P_compat)) @ V_rand^T per 16x16 block, matching Frobenius norm and full singular spectrum within <=1e-6.",
+      "P_source": "spectrum_matched_random_orthogonal_sham",
+      "freeze_P_during_query": true,
+      "spectrum_parity_tol": 1e-6
+    },
+    {
+      "id": "T5_MATCHED_M_TRANSFER",
+      "description": "Transfer donor slow associative memory M_donor (without P_donor) under matched state/byte accounting control.",
+      "P_source": "recipient_or_zero_P",
+      "M_source": "donor_M_payload_meta",
+      "freeze_P_during_query": true
+    }
+  ],
+  "factorial_content_and_trace_arms": [
+    {
+      "arm": "C0_RETAIN_RECIPIENT_CONTENT",
+      "recipient_M": "retain_recipient_pre_query",
+      "recipient_h": "retain_recipient_pre_query",
+      "feedback_trace": "retain_recipient_pre_query"
+    },
+    {
+      "arm": "C1_RESET_M_ONLY",
+      "recipient_M": "zero_reset",
+      "recipient_h": "retain_recipient_pre_query",
+      "feedback_trace": "retain_recipient_pre_query"
+    },
+    {
+      "arm": "C2_RESET_H_AND_TRACE_ONLY",
+      "recipient_M": "retain_recipient_pre_query",
+      "recipient_h": "zero_reset",
+      "feedback_trace": "zero_reset"
+    },
+    {
+      "arm": "C3_FACTORIAL_FULL_CONTENT_RESET",
+      "recipient_M": "zero_reset",
+      "recipient_h": "zero_reset",
+      "feedback_trace": "zero_reset",
+      "diagnostic_role": "Gold-standard isolation: measures whether transferred P_donor alone induces rule execution absent recipient M, h, and feedback traces."
+    }
+  ],
+  "scoring_and_accounting_invariants": {
+    "freeze_P_throughout_query_phase": true,
+    "feedback_withheld_during_query_scoring": true,
+    "bill_donor_support_cpu_and_wall": true,
+    "include_equal_experience_controls": true,
+    "rule_compatibility_oracle_allowed_for_offline_evaluator_only": true,
+    "diagnostic_only_not_autonomous_deployment": true
+  }
+}

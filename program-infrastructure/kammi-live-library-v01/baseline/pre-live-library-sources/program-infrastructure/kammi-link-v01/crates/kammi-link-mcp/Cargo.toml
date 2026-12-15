@@ -1,0 +1,40 @@
+[package]
+name = "kammi-link-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "kammi-link-gateway"
+path = "src/bin/kammi_link_gateway.rs"
+
+[[bin]]
+name = "kammi-link-mcp"
+path = "src/bin/kammi_link_mcp.rs"
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+base64.workspace = true
+chrono.workspace = true
+kammi-board-store = { path = "../kammi-board-store" }
+kammi-hybrid-runtime = { path = "../../../kammi-hybrid-runtime" }
+kammi-link-core = { path = "../kammi-link-core" }
+kammi-link-library = { path = "../kammi-link-library" }
+kammi-notebook-store = { path = "../kammi-notebook-store" }
+kammi-pager = { path = "../kammi-pager" }
+rand.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+url.workspace = true
+urlencoding.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+sha2.workspace = true
+tempfile.workspace = true

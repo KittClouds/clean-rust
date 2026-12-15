@@ -1,0 +1,94 @@
+{
+  "schema": "kammi.fpi00.0b1.execution_manifest.v1",
+  "campaign": "fpi-00-plastic-interface-0b-v01",
+  "authorization": "FULL_DEVELOPMENTAL_EXPERIMENT",
+  "qualification": "HOLD",
+  "resource_accounting": {
+    "total_allocation_cpu_s": 10800.0,
+    "pilot_spent_cpu_s": 119.875,
+    "gate00_spent_cpu_s": 18.219,
+    "gate00_wall_s": 14.308,
+    "remaining_cpu_s_for_gates_01_to_04": 10661.906,
+    "inc_rss_mib": 115.63,
+    "host_avail_end_mib": 7995.28,
+    "priority_hex": "0x4000"
+  },
+  "measured_train_only_projections_cpu_s": {
+    "pack_1152w_cpu_s_est": 0.56,
+    "batched_eval_1152w_plastic_cpu_s_est": 15.75,
+    "per_architecture_2seeds_w64": {
+      "R0_Plain_GRU_W64": {
+        "measured_1step_batch32_cpu_s": 0.1719,
+        "projected_1seed_12ep_432steps_cpu_s": 74.25,
+        "projected_2seeds_cpu_s": 148.5
+      },
+      "R1_Addressable_Fixed_GRU_W64": {
+        "measured_1step_batch32_cpu_s": 0.2031,
+        "projected_1seed_12ep_432steps_cpu_s": 87.75,
+        "projected_2seeds_cpu_s": 175.5
+      },
+      "CTM_Base_W64_T1": {
+        "measured_1step_batch32_cpu_s": 0.1562,
+        "projected_1seed_12ep_432steps_cpu_s": 67.5,
+        "projected_2seeds_cpu_s": 135.0
+      },
+      "CTM_Base_W64_T4": {
+        "measured_1step_batch32_cpu_s": 0.4062,
+        "projected_1seed_12ep_432steps_cpu_s": 175.5,
+        "projected_2seeds_cpu_s": 351.0
+      },
+      "CMM_MDisabled_W64_T4": {
+        "measured_1step_batch32_cpu_s": 0.4375,
+        "projected_1seed_12ep_432steps_cpu_s": 189.0,
+        "projected_2seeds_cpu_s": 378.0
+      },
+      "CMM_Ctrl_W64_T4": {
+        "measured_1step_batch32_cpu_s": 0.5625,
+        "projected_1seed_12ep_432steps_cpu_s": 243.0,
+        "projected_2seeds_cpu_s": 486.0
+      },
+      "CMM_MatchedFixedP_W64_T4": {
+        "measured_1step_batch32_cpu_s": 0.7344,
+        "projected_1seed_12ep_432steps_cpu_s": 317.25,
+        "projected_2seeds_cpu_s": 634.5
+      },
+      "PlasticCTM_FastP_W64_T4": {
+        "measured_1step_batch32_cpu_s": 1.1875,
+        "projected_1seed_12ep_432steps_cpu_s": 513.0,
+        "projected_2seeds_cpu_s": 1026.0
+      }
+    },
+    "primary_w64_train_total_est": 3354.5,
+    "primary_w64_full_campaign_est": 4854.5,
+    "with_secondary_w32_full_est": 7784.93
+  },
+  "width_scope_decision_prior_to_tune": {
+    "primary_w64_ladder_locked": true,
+    "secondary_w32_retained": true,
+    "reason": "Sufficient capacity verified for both W64 and full W32 matched ladders."
+  },
+  "locked_executable_roster_w64": [
+    "B2_LatestAuthFeedback",
+    "B3_DecayedEvidence_Tuned",
+    "B8_PublicBayesFilter",
+    "PublicHistorySolver_Diag",
+    "StaticClassifier",
+    "Exact_B6_Frozen_Control",
+    "B6_OnlineReadout_Tuned",
+    "B6b_KeyDeltaSGD_Tuned",
+    "R0_Plain_GRU_W64",
+    "R1_Addressable_Fixed_GRU_W64",
+    "CTM_Base_W64_T1",
+    "CTM_Base_W64_T4",
+    "CMM_MDisabled_W64_T4",
+    "CMM_Ctrl_W64_T4",
+    "CMM_MatchedFixedP_W64_T4",
+    "PlasticCTM_FastP_W64_T4",
+    "PlasticCTM_ZeroP_CI01"
+  ],
+  "source_hashes": {
+    "fpi_0b1_models.py": "9e949ac6d86a40b1514ecc597655e8093cdedeaa00467a9b3410b8f177af56d5",
+    "fpi_0b1_full_models.py": "54a662bed75b5102689c035cee77257653eac8154420ae628030a0533b94987a",
+    "run_fpi_0b1_gate00.py": "2ce8d4f17b2137e9fbfb0a1d3cd9359de3a4facac1ae4a4976be6fd11bb81514"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "genesis.refinery.slipstream.resource-passport/v1",
+  "attempt": "genesis-refinery-polish-ii-slipstream-20261205-v01:a001",
+  "storage_choice": "C:",
+  "approved_ceilings": {
+    "process_group_commit_bytes": 17179869184,
+    "additional_c_growth_bytes": 34359738368,
+    "diagnostic_output_bytes": 2147483648,
+    "supervised_active_execution_milliseconds": 5400000
+  },
+  "observed_maxima_from_supervised_ledger": {
+    "process_group_commit_bytes": 963342336,
+    "additional_c_growth_bytes": 27049668608,
+    "diagnostic_output_bytes": 29238955,
+    "cumulative_supervised_active_execution_milliseconds": 1010926,
+    "ledger_events": 54,
+    "job_limit_readback_mismatches": 0
+  },
+  "ceiling_status": {
+    "process_group_commit": "within hard Job Object limit",
+    "c_growth": "within 32 GiB sampled filesystem ceiling",
+    "diagnostic_output": "within 2 GiB sampled output ceiling",
+    "active_execution": "within 5400 second supervised ceiling"
+  },
+  "measurement_qualification": {
+    "process_group_commit_enforcement": "hard Job Object limit; readback matched for all 54 ledger events",
+    "disk_growth_enforcement": "sampled filesystem measurement, not a hard volume quota",
+    "diagnostic_output_enforcement": "sampled output-tree measurement, not a hard quota",
+    "process_private_bytes_and_working_set": "unavailable in inherited WinJobRunner; zero samples"
+  },
+  "interpretation": "No approved ceiling was crossed. C growth approached the disk-growth ceiling more closely than the other limits; the maximum observed value left about 6.81 GiB of headroom. Resource ceilings are limits, not targets.",
+  "ledger": "receipts/resource/execution-ledger.jsonl",
+  "baseline": "receipts/resource/resource-baseline-v01.json"
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "grimoire.gr00.cleanroom.openrouter-advisor-probe-attempt-r3.v02",
+  "phase": "H11",
+  "date": "2026-12-08",
+  "authorization": "Owner: \"Different model\" after both prior attempts failed. Synthetic packets only; no GR-00 packet content; no author run. Free-tier model chosen from the public catalog, no paid model.",
+  "model": "google/gemma-4-31b-it:free",
+  "input": "synthetic packets (5, labelled SYNTHETIC PROBE PACKET, NOT PHOENIX DATA; empty expectations, so evaluation checks only JSON shape, required keys and that numbers come from the packet)",
+  "result": "PARTIAL: 4 of 5 requests returned valid JSON that passed the CLI checks. The causal request returned provider 503 UNAVAILABLE (\"high demand\") from Google AI Studio after retries.",
+  "tasks": [
+    {
+      "task": "synthetic-summary-01",
+      "packet_kind": "summary",
+      "request_error": null,
+      "parsed_json": {
+        "confidence": "high",
+        "needsReview": false,
+        "summary": "Widget A ships on day 14, following supplier stock confirmation."
+      },
+      "evaluation": {
+        "exactPass": true,
+        "containmentPass": true,
+        "overallPass": true,
+        "issues": []
+      },
+      "latency_ms": 1503
+    },
+    {
+      "task": "synthetic-contradiction-01",
+      "packet_kind": "contradiction",
+      "request_error": null,
+      "parsed_json": {
+        "contradiction": true,
+        "reason": "The opening dates of the bridge are inconsistent (1998 vs 2003).",
+        "status": "review"
+      },
+      "evaluation": {
+        "exactPass": true,
+        "containmentPass": true,
+        "overallPass": true,
+        "issues": []
+      },
+      "latency_ms": 37471
+    },
+    {
+      "task": "synthetic-causal-01",
+      "packet_kind": "causal",
+      "request_error": "openrouter request for synthetic-causal-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",",
+      "parsed_json": null,
+      "evaluation": {
+        "exactPass": false,
+        "containmentPass": false,
+        "overallPass": false,
+        "issues": [
+          "missing parsed JSON object"
+        ]
+      },
+      "latency_ms": 296
+    },
+    {
+      "task": "synthetic-history-01",
+      "packet_kind": "history",
+      "request_error": null,
+      "parsed_json": {
+        "answer": "unknown",
+        "confidence": 0,
+        "needsReview": true
+      },
+      "evaluation": {
+        "exactPass": true,
+        "containmentPass": true,
+        "overallPass": true,
+        "issues": []
+      },
+      "latency_ms": 22101
+    },
+    {
+      "task": "synthetic-graph-audit-01",
+      "packet_kind": "graph_audit",
+      "request_error": null,
+      "parsed_json": {
+        "action": "defer",
+        "why": "Evidence is labeled as a synthetic probe packet and not Phoenix data."
+      },
+      "evaluation": {
+        "exactPass": true,
+        "containmentPass": true,
+        "overallPass": true,
+        "issues": []
+      },
+      "latency_ms": 32550
+    }
+  ],
+  "caveat": "The checks are shape checks only (no expected answers). A pass shows valid JSON, not correct reasoning.",
+  "next_step": "Retry the causal packet later if needed; no further model attempts without owner direction."
+}

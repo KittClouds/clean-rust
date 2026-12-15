@@ -1,0 +1,269 @@
+{
+ "campaign": "thist-tr01-gf-05-multiple-realities-v01",
+ "machine": "Windows 11 Pro 10.0.26300",
+ "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+ "python": "3.13.15",
+ "logical_cpus": 16,
+ "steps": [
+  {
+   "step": "cargo test (release, offline)",
+   "argv": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline"
+   ],
+   "exit_code": 0,
+   "seconds": 0.665,
+   "peak_working_set_bytes": 12636160,
+   "output_sha256": {},
+   "stdout_tail": " ... ok\ntest c15_incompatible_and_malformed_landmarks_are_refused ... ok\ntest c13_bounds_for_unacquired_factors_contain_the_truth ... ok\ntest c19_mutating_one_reality_leaves_the_others_and_publication_is_atomic ... ok\ntest c20_membership_lifecycle_and_relation_change ... ok\ntest c08_occurrences_are_addressed_without_unfolding ... ok\ntest c22_insertion_delta_and_revision_polarity ... ok\ntest c24_union_of_orders_may_cycle_and_cross_context_composition_is_refused ... ok\ntest c17_cycle_witnesses_for_reflection_rotation_and_boost ... ok\ntest c18_one_fault_localises_to_its_series_class_and_two_can_hide ... ok\ntest c06_every_chain_index_is_exact ... ok\ntest c23_live_chain_index_survives_insertions_and_deletions ... ok\ntest c16_nearly_dependent_landmarks_stay_exact ... ok\ntest c21_incompatible_transitions_cannot_be_published ... ok\ntest c05_planted_two_dimensional_orders_get_two_extensions ... ok\ntest c14_exact_alignment_at_every_rank_and_its_ambiguity ... ok\n\ntest result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n   Doc-tests thist_gf05\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+  },
+  {
+   "step": "cargo build (binaries)",
+   "argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--bins"
+   ],
+   "exit_code": 0,
+   "seconds": 0.184,
+   "peak_working_set_bytes": 12619776,
+   "output_sha256": {},
+   "stdout_tail": "    Finished `release` profile [optimized] target(s) in 0.10s\n"
+  },
+  {
+   "step": "R04-A",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\native\\target\\release\\r04a.exe",
+    "D:\\thist-tr01-gf-05-data\\repro2\\r04a.json"
+   ],
+   "exit_code": 0,
+   "seconds": 0.647,
+   "peak_working_set_bytes": 44802048,
+   "output_sha256": {
+    "r04a.json": "7880cd8f4ec950ec42ad48ca781e65ea8d85266c1e1ed744631769ee6f7efa2c"
+   },
+   "stdout_tail": "h_successors\": \"occurrence still has successors\",\n    \"retired_number_not_reused\": true,\n    \"stale_transaction\": \"stale transaction\",\n    \"structure_untouched_by_relocation\": true\n  },\n  \"scale\": [\n    {\n      \"bytes_if_each_membership_copied_a_1024d_f32_anchor\": 4096000,\n      \"coordinate_chunks\": 1,\n      \"coordinate_chunks_shared_after_one_relocation\": 0,\n      \"membership_payload_bytes\": 36244,\n      \"occurrences\": 1000,\n      \"relocation_commit_us_median\": 1.1,\n      \"structural_commit_us_median\": 183.6\n    },\n    {\n      \"bytes_if_each_membership_copied_a_1024d_f32_anchor\": 40960000,\n      \"coordinate_chunks\": 10,\n      \"coordinate_chunks_shared_after_one_relocation\": 9,\n      \"membership_payload_bytes\": 360244,\n      \"occurrences\": 10000,\n      \"relocation_commit_us_median\": 1.9,\n      \"structural_commit_us_median\": 1865.3000000000002\n    },\n    {\n      \"bytes_if_each_membership_copied_a_1024d_f32_anchor\": 409600000,\n      \"coordinate_chunks\": 98,\n      \"coordinate_chunks_shared_after_one_relocation\": 97,\n      \"membership_payload_bytes\": 3600244,\n      \"occurrences\": 100000,\n      \"relocation_commit_us_median\": 2.0,\n      \"structural_commit_us_median\": 24796.4\n    }\n  ]\n}\n"
+  },
+  {
+   "step": "R04-B",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\native\\target\\release\\r04b.exe",
+    "D:\\thist-tr01-gf-05-data\\repro2\\r04b.json"
+   ],
+   "exit_code": 0,
+   "seconds": 128.92,
+   "peak_working_set_bytes": 120352768,
+   "output_sha256": {
+    "r04b.json": "42cbe984c5afc2d78f5596d17696f7515bda9fe4cf013d691e0100294a7acd17"
+   },
+   "stdout_tail": "written D:\\thist-tr01-gf-05-data\\repro2\\r04b.json\n"
+  },
+  {
+   "step": "R04-C",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\native\\target\\release\\r04c.exe",
+    "D:\\thist-tr01-gf-05-data\\repro2\\r04c.json"
+   ],
+   "exit_code": 0,
+   "seconds": 1.301,
+   "peak_working_set_bytes": 8769536,
+   "output_sha256": {
+    "r04c.json": "db8a2822f50bc4b0fcbd57ef887bad2bfa674c7e31336fba1e46590a5921ade3"
+   },
+   "stdout_tail": "written D:\\thist-tr01-gf-05-data\\repro2\\r04c.json\n"
+  },
+  {
+   "step": "R04-D",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\native\\target\\release\\r04d.exe",
+    "D:\\thist-tr01-gf-05-data\\repro2\\r04d.json"
+   ],
+   "exit_code": 0,
+   "seconds": 35.205,
+   "peak_working_set_bytes": 6184960,
+   "output_sha256": {
+    "r04d.json": "9e1230f6eb93b93e602620270c397c0162954f4f014d4a3834fd8d852d5fba89"
+   },
+   "stdout_tail": "written D:\\thist-tr01-gf-05-data\\repro2\\r04d.json\n"
+  },
+  {
+   "step": "R04-E",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\native\\target\\release\\r04e.exe",
+    "D:\\thist-tr01-gf-05-data\\repro2\\r04e.json"
+   ],
+   "exit_code": 0,
+   "seconds": 11.21,
+   "peak_working_set_bytes": 121774080,
+   "output_sha256": {
+    "r04e.json": "7d91861e0022b471d017120228144993d00ae7a60414eafce2b76cfc6b09e48d"
+   },
+   "stdout_tail": "written D:\\thist-tr01-gf-05-data\\repro2\\r04e.json\n"
+  },
+  {
+   "step": "reflection parity diagnostic",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\native\\target\\release\\diag_reflections.exe",
+    "D:\\thist-tr01-gf-05-data\\repro2\\diag-reflections.json"
+   ],
+   "exit_code": 0,
+   "seconds": 0.029,
+   "peak_working_set_bytes": 2068480,
+   "output_sha256": {
+    "diag-reflections.json": "a3f6e569bc69c86d61bb2859be5ad8f28b707d056e3719d7d5127a4ae9feaf71"
+   },
+   "stdout_tail": "[{\"landmarks\":3,\"median_matrix_error\":0.9192407801861583,\"share_failed\":1.0},{\"landmarks\":4,\"median_matrix_error\":4.647511393668562e-12,\"share_failed\":0.0},{\"landmarks\":5,\"median_matrix_error\":0.9665709374042843,\"share_failed\":1.0},{\"landmarks\":6,\"median_matrix_error\":3.6229964760877867e-12,\"share_failed\":0.0},{\"landmarks\":7,\"median_matrix_error\":0.9608158888996682,\"share_failed\":1.0},{\"landmarks\":8,\"median_matrix_error\":3.386770856152438e-12,\"share_failed\":0.0},{\"landmarks\":15,\"median_matrix_error\":0.9960802570845769,\"share_failed\":1.0},{\"landmarks\":16,\"median_matrix_error\":3.386915558877173e-12,\"share_failed\":0.0},{\"landmarks\":17,\"median_matrix_error\":0.9605611781332607,\"share_failed\":1.0}]\n"
+  },
+  {
+   "step": "export real relations",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-I",
+    "-B",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\scripts\\export_real.py",
+    "C:/code land/clean-rust",
+    "531e402452020f811d31ae47cd07e60f34d6436e",
+    "D:\\thist-tr01-gf-05-data\\repro2\\data"
+   ],
+   "exit_code": 0,
+   "seconds": 77.453,
+   "peak_working_set_bytes": 116146176,
+   "output_sha256": {},
+   "stdout_tail": "lineage.json 7123 44f24677bd19f45bc2aafc188ecf614ba3d48ba4faed5cb16d99c079aef8e0e4\ncontainment.json 636797 1343d19a2f89a47e3a3a222c23b1ade7ea1aad041a06ce209e81a179058148b2\ndependency.json 27549 2da345e3dfc525b9dd92e77738d0de586c9d9464069a0f0d278bbca2628746b5\ndependency_core.json 6413 03350530b355037c68931a73aa99f081a87330f9899026d3c5868b67b758c4db\n"
+  },
+  {
+   "step": "real relations",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\native\\target\\release\\real.exe",
+    "D:/thist-tr01-gf-05-data/repro2/data",
+    "D:\\thist-tr01-gf-05-data\\repro2\\real.json"
+   ],
+   "exit_code": 0,
+   "seconds": 0.184,
+   "peak_working_set_bytes": 31707136,
+   "output_sha256": {
+    "real.json": "92c84148283912d5f9787354581c67822ceca2066498545dfae9633e7c6209d2"
+   },
+   "stdout_tail": "s\":1699,\"nodes_with_several_parents\":531,\"roots\":1050,\"sinks\":728},\"unresolved_path_dependencies\":{\"absolute_path\":45,\"no_package_at_target\":1948,\"outside_repository\":13}},\"dependency_core\":{\"analysis\":{\"ancestor_chains\":123,\"antichain_size\":122,\"antichain_verified\":true,\"bytes\":{\"closure\":7657,\"intervals\":6156,\"thresholds_dense\":61750,\"thresholds_sparse\":4720,\"two_labels_if_dim2\":988},\"dimension\":{\"recognise_ms\":5.357,\"result\":\"dim >= 3\",\"witness_length\":8,\"witness_verified\":true},\"path_chains\":129,\"relations\":1337,\"width\":122,\"wrong_answers\":0},\"edges_leaving_the_population\":3,\"shape\":{\"closure_bytes_packed\":7657,\"edges\":651,\"max_parents\":40,\"nodes\":247,\"nodes_with_several_parents\":108,\"roots\":82,\"sinks\":62}},\"lineage\":{\"analysis\":{\"ancestor_chains\":1,\"antichain_size\":1,\"antichain_verified\":true,\"bytes\":{\"closure\":66157,\"intervals\":11636,\"thresholds_dense\":4362,\"thresholds_sparse\":8724,\"two_labels_if_dim2\":2908},\"dimension\":{\"realizer_errors\":0,\"recognise_ms\":1.6244,\"result\":\"dim <= 2\"},\"path_chains\":1,\"relations\":263901,\"width\":1,\"wrong_answers\":0},\"shape\":{\"closure_bytes_packed\":66157,\"edges\":727,\"max_parents\":2,\"nodes\":727,\"nodes_with_several_parents\":1,\"roots\":1,\"sinks\":1}}}\n"
+  },
+  {
+   "step": "export reference fixtures",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\native\\target\\release\\export_reference.exe",
+    "D:\\thist-tr01-gf-05-data\\repro2\\reference-fixtures.json"
+   ],
+   "exit_code": 0,
+   "seconds": 0.311,
+   "peak_working_set_bytes": 9895936,
+   "output_sha256": {},
+   "stdout_tail": "written D:\\thist-tr01-gf-05-data\\repro2\\reference-fixtures.json\n"
+  },
+  {
+   "step": "independent Python reference",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-I",
+    "-B",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\scripts\\ref_independent.py",
+    "D:\\thist-tr01-gf-05-data\\repro2\\reference-fixtures.json",
+    "D:\\thist-tr01-gf-05-data\\repro2\\data",
+    "D:\\thist-tr01-gf-05-data\\repro2\\real.json",
+    "D:\\thist-tr01-gf-05-data\\repro2\\reference-independent.json"
+   ],
+   "exit_code": 0,
+   "seconds": 16.153,
+   "peak_working_set_bytes": 38318080,
+   "output_sha256": {
+    "reference-independent.json": "0e979277297a3eac1717590d19f5355b088464360cee8dfd6e83d29201708d70"
+   },
+   "stdout_tail": "{\"orders_checked\": 3000, \"dim_le_2_true\": 2943, \"dimension_disagreements\": 0, \"transitions_checked\": 60, \"transition_failures\": 0, \"real\": {\"lineage\": {\"python\": {\"nodes\": 727, \"relations\": 263901, \"width\": 1}, \"agrees\": true}, \"dependency\": {\"python\": {\"nodes\": 1699, \"relations\": 3380, \"width\": 1114}, \"agrees\": true, \"cross_agrees\": true}, \"dependency_core\": {\"python\": {\"nodes\": 247, \"relations\": 1337, \"width\": 122}, \"agrees\": true, \"cross_agrees\": true}}, \"all_agree\": true}\n"
+  },
+  {
+   "step": "post-lock fresh evaluation",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-05-multiple-realities-v01\\native\\target\\release\\fresh_lock.exe",
+    "D:\\thist-tr01-gf-05-data\\repro2\\fresh-lock.json"
+   ],
+   "exit_code": 0,
+   "seconds": 5.862,
+   "peak_working_set_bytes": 20586496,
+   "output_sha256": {
+    "fresh-lock.json": "bc939eabf6ff6799a251a25114380e88f72240a144e78409381f09d744dcbb24"
+   },
+   "stdout_tail": "le_2\":false,\"family\":\"boolean_lattice_6\",\"got_dim_le_2\":false,\"index_errors\":0,\"n\":64,\"width\":20},{\"ancestor_chains\":35,\"antichain\":35,\"certificate_verified\":true,\"expected_dim_le_2\":false,\"family\":\"boolean_lattice_7\",\"got_dim_le_2\":false,\"index_errors\":0,\"n\":128,\"width\":35},{\"ancestor_chains\":70,\"antichain\":70,\"certificate_verified\":true,\"expected_dim_le_2\":false,\"family\":\"boolean_lattice_8\",\"got_dim_le_2\":false,\"index_errors\":0,\"n\":256,\"width\":70},{\"ancestor_chains\":9,\"antichain\":9,\"certificate_verified\":true,\"expected_dim_le_2\":true,\"family\":\"series_parallel_50\",\"got_dim_le_2\":true,\"index_errors\":0,\"n\":50,\"width\":9},{\"ancestor_chains\":63,\"antichain\":63,\"certificate_verified\":true,\"expected_dim_le_2\":true,\"family\":\"series_parallel_200\",\"got_dim_le_2\":true,\"index_errors\":0,\"n\":200,\"width\":63},{\"ancestor_chains\":143,\"antichain\":143,\"certificate_verified\":true,\"expected_dim_le_2\":true,\"family\":\"series_parallel_700\",\"got_dim_le_2\":true,\"index_errors\":0,\"n\":700,\"width\":143},{\"ancestor_chains\":289,\"antichain\":289,\"certificate_verified\":true,\"expected_dim_le_2\":true,\"family\":\"series_parallel_1500\",\"got_dim_le_2\":true,\"index_errors\":0,\"n\":1500,\"width\":289}],\"seed\":\"9104009110917354003\"}\n"
+  }
+ ],
+ "all_exit_codes_zero": true,
+ "total_seconds": 278.124,
+ "comparison_with_stored_results": [
+  {
+   "file": "diag-reflections.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "a3f6e569bc69c86d61bb2859be5ad8f28b707d056e3719d7d5127a4ae9feaf71"
+  },
+  {
+   "file": "fresh-lock.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "bc939eabf6ff6799a251a25114380e88f72240a144e78409381f09d744dcbb24"
+  },
+  {
+   "file": "r04a.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": false,
+   "committed_sha256": "8cc5f013492a3baa5192dd22ffcee767a7aa9266c74ab8fbf5543e36705794ec"
+  },
+  {
+   "file": "r04b.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": false,
+   "committed_sha256": "0e088c2bbc296ba37a75a3f0a2d239ef6e7afdf91ad633c7c3d4d11da8dc4b16"
+  },
+  {
+   "file": "r04c.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "db8a2822f50bc4b0fcbd57ef887bad2bfa674c7e31336fba1e46590a5921ade3"
+  },
+  {
+   "file": "r04d.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": false,
+   "committed_sha256": "55ede1195aab96f877994e7da157a11bbb168af6d9d39633487091856cc158d6"
+  },
+  {
+   "file": "r04e.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": false,
+   "committed_sha256": "65b160bdfce39c8d0814295c1f025f7f9b3996165f376e08be1e804e272cce34"
+  },
+  {
+   "file": "real.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": false,
+   "committed_sha256": "4919219bd2281bb4ead06b76f60055852d282a72e2025077bcebdb301493a0e2"
+  },
+  {
+   "file": "reference-independent.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "0e979277297a3eac1717590d19f5355b088464360cee8dfd6e83d29201708d70"
+  }
+ ],
+ "all_results_reproduced": true,
+ "locked_sources_changed_since_lock": []
+}

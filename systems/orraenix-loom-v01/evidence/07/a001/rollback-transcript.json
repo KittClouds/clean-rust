@@ -1,0 +1,55 @@
+{
+  "candidate_manifest": {
+    "dts_sha256": "f2de3e54d6436c730b7ee6fd4bf13b04ccb00747ffa77348d96af8dc62a87e9b",
+    "matrix_sha256": "d710cccf189f64c6da9eb45f7a2958bac2eaabe6132dbd572df111f9cb4053b1",
+    "package": "orraenix-loom-v01-rc1",
+    "release_server_sha256": "90da08aa46b08c87a39fbec34a06c88fc0b8e6ded44246ba97e6812d9ef5d3cb",
+    "worker_js_sha256": "c8c6aab192f5bb195753c8e8cb3ba1b317cf298bd527656a4319570ad118331a"
+  },
+  "outbox_recovery_parity": {
+    "attempts": 2,
+    "commit": "c-orraenix-70ce0de0a69f93ded22051e4c2dd42b98f406f1183c44009ab4eb1dde29af934",
+    "idempotent_replay": true,
+    "state": "verified"
+  },
+  "phase": "LOOM-07-STAGING-AND-ROLLBACK",
+  "staging_dir": "D:\\loom-v01-staging",
+  "status": "PASSED",
+  "transcript": [
+    {
+      "clients": [
+        "Stdio",
+        "TunnelEquivalent",
+        "GeminiOAuth",
+        "ConditionalFoundry"
+      ],
+      "status": "PASSED",
+      "step": "install_candidate_cold_and_auth_clients"
+    },
+    {
+      "clients": [
+        "Stdio",
+        "TunnelEquivalent",
+        "GeminiOAuth",
+        "ConditionalFoundry"
+      ],
+      "status": "PASSED",
+      "step": "restart_candidate_recheck_auth_clients"
+    },
+    {
+      "direct_records_returned": 3,
+      "status": "PASSED",
+      "step": "rollback_to_prior_direct_workbench"
+    },
+    {
+      "clients": [
+        "Stdio",
+        "TunnelEquivalent",
+        "GeminiOAuth",
+        "ConditionalFoundry"
+      ],
+      "status": "PASSED",
+      "step": "reactivate_candidate_after_rollback"
+    }
+  ]
+}

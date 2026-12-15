@@ -1,0 +1,393 @@
+{
+  "schema": "genesis_gen04_o1_provenance_repair/v1",
+  "created_utc": "2026-12-02T05:56:41.3975976Z",
+  "disposition": "BUILD_IDENTITY_EMITTERS_COMPILED_NOT_EXECUTED",
+  "scope": "Metadata-only engineering receipt; no Enoch source or parsed corpus retained.",
+  "changes": {
+    "build_identity": "Runtime executable SHA-256 plus build-time Cargo.toml, Cargo.lock, and full crate source-tree SHA-256/file count.",
+    "feature_identity": "Timing and fixture outputs record O1 compact/shadow/counters/defect switches and existing S1/OSEL switches.",
+    "output_schema": "Timing v2 and fixture v2; existing raw v1 results untouched."
+  },
+  "source_files": [
+    {
+      "path": "experiments/genesis-gen-04/gen-engine-scale-o1/build.rs",
+      "bytes": 3278,
+      "sha256": "490fde8e57e14e36381c8791e0e47f72ad9bb9b2df600ca6be66ba82a3df7e81"
+    },
+    {
+      "path": "experiments/genesis-gen-04/gen-engine-scale-o1/Cargo.toml",
+      "bytes": 2795,
+      "sha256": "c9efb3e5116703bb98f322b0e979a2eca673750afb0fef98b5f0d4c586cab034"
+    },
+    {
+      "path": "experiments/genesis-gen-04/gen-engine-scale-o1/Cargo.lock",
+      "bytes": 18792,
+      "sha256": "d5b9e16816c2a5949c0e669e78690d950b936d53a6badfc5a7897d00aabd75a0"
+    },
+    {
+      "path": "experiments/genesis-gen-04/gen-engine-scale-o1/src/bin/osel_timing.rs",
+      "bytes": 35882,
+      "sha256": "ba81e1f79afd96457d25b947a77725431a413d88e47acf5ece38ee16126f8748"
+    },
+    {
+      "path": "experiments/genesis-gen-04/gen-engine-scale-o1/src/bin/o1_fixture.rs",
+      "bytes": 8996,
+      "sha256": "017dede5f18841396cfcb968dad4fdec80471e2fb63b7db034540b33c39479eb"
+    }
+  ],
+  "builds": [
+    {
+      "name": "osel_timing",
+      "command": "cargo build --release --offline --locked --bin osel_timing --features o1_compact",
+      "features": {
+        "o1_compact": true,
+        "o1_shadow": false,
+        "o1_counters": false,
+        "o1_defect_c1": false,
+        "o1_defect_c2": false,
+        "s1_timers": false,
+        "s1_counters": false,
+        "s1c_timers": false,
+        "s1c_counters": false,
+        "osel_counters": false
+      },
+      "executable_path": "D:\\phoenix-target-overgraph\\genesis-o1-build-identity-v02\\release\\osel_timing.exe",
+      "executable_bytes": 857600,
+      "executable_sha256": "a46a2853fd74f4f3716c6aa5bc2854127ba4a29665ba5a8ebf4c6bcecf624957"
+    },
+    {
+      "name": "o1_fixture",
+      "command": "cargo build --release --offline --locked --bin o1_fixture --features o1_compact,o1_counters",
+      "features": {
+        "o1_compact": true,
+        "o1_shadow": false,
+        "o1_counters": true,
+        "o1_defect_c1": false,
+        "o1_defect_c2": false,
+        "s1_timers": false,
+        "s1_counters": false,
+        "s1c_timers": false,
+        "s1c_counters": false,
+        "osel_counters": false
+      },
+      "executable_path": "D:\\phoenix-target-overgraph\\genesis-o1-build-identity-v02\\release\\o1_fixture.exe",
+      "executable_bytes": 571904,
+      "executable_sha256": "1210b2db194a20bd715c179f1f1dadf2a31880c0fc43047a9c299ff46c8a1192"
+    }
+  ],
+  "prior_v1_timing": {
+    "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing",
+    "file_count": 60,
+    "artifacts": [
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b0_comp.json",
+        "bytes": 1200833,
+        "sha256": "158894547dfdb2cfca5a8a62b5e53b519994701c44f7ab624224582c80799ee6"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b0_ref.json",
+        "bytes": 1202943,
+        "sha256": "15a23fd433268faa0bc839a36108631fcde37dcd964438fbbe64d245e43a5447"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b1_comp.json",
+        "bytes": 1201785,
+        "sha256": "1f35d4686db7b9163876636107b648f21ca8deac86dcaa370e3c0d5f327cb950"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b1_ref.json",
+        "bytes": 1202967,
+        "sha256": "457bed432cf5e27134e3e8045ca69595c7cc7393202b1a52974979148a723f49"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b2_comp.json",
+        "bytes": 1202489,
+        "sha256": "cc5fdcc76d29dadcb01f5c7c6b2c98c2cca690e0250386c927812605fd44d903"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b2_ref.json",
+        "bytes": 1206122,
+        "sha256": "9d2ef7a92d9305d4ba01556c50d421f63f61878485b014725605fe0c8fee3cdb"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b3_comp.json",
+        "bytes": 1202082,
+        "sha256": "1197ed8c59f5109563847422096f0229d5e4f455e6d6c4530e06c7db05c7dfee"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b3_ref.json",
+        "bytes": 1203580,
+        "sha256": "06d3e412e4b5453f541e24349c8abc6c6ab79995f3228f4b754a4b7c9950e25e"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b4_comp.json",
+        "bytes": 1201884,
+        "sha256": "2995d1fe2b93c54377aa8ad72857d9e758e1b9c00c2c6c5c98d5f736afa46333"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b4_ref.json",
+        "bytes": 1202409,
+        "sha256": "53545bc062ed2cfd36b06bda721b6f7998fbc4f8e6918b7a691933a0f21082ad"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b5_comp.json",
+        "bytes": 1201944,
+        "sha256": "26797dbdd8db8f139eb0c36f15dcb8e0ee31451804ce3afda5b893c826d7ae33"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale100k_mixed_b5_ref.json",
+        "bytes": 1206365,
+        "sha256": "dd90bb2e110f88fe2613c8d732b9fb78718d8a4cc89be19eb9bb18bfe5e0f890"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b0_comp.json",
+        "bytes": 1194050,
+        "sha256": "b031c9f6c4dbe850d4a070a65e178533fe822b63282da83ef28d8e14f142059a"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b0_ref.json",
+        "bytes": 1194426,
+        "sha256": "483e9e64a16caada723870738c9ee1dbf92fd7f3fbef9d65fe033f18f4a000e1"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b1_comp.json",
+        "bytes": 1195250,
+        "sha256": "8c9e64f0a66fa6817d6e8d7b6b1ab0b3f53adead33f9611f8df0d741c62c6be9"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b1_ref.json",
+        "bytes": 1194111,
+        "sha256": "107d45ece0ac58cbedd86f6b108da196472e994905c9953ae08585525725b256"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b2_comp.json",
+        "bytes": 1193791,
+        "sha256": "e0b49c735efa353bb0c138839ca5c9d41698badbdd05b8d884fae0fd51196e38"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b2_ref.json",
+        "bytes": 1193853,
+        "sha256": "d9faffe0d98e143c36a08cc1270c75e90aee71ab68c1916723848a488edb677e"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b3_comp.json",
+        "bytes": 1194757,
+        "sha256": "902674b0758ad7cdf69931c912ff12a87a565e9c242a1681cd0b788081bc0391"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b3_ref.json",
+        "bytes": 1194323,
+        "sha256": "3718252054d6eb2a8c9158022455eadcdb08bfa40f18f43c24c7cbac2dfa23a8"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b4_comp.json",
+        "bytes": 1194317,
+        "sha256": "b9a84622e693229f20ce2f109f665f30d1c37df1f5dc3706cb7422abc69c9597"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b4_ref.json",
+        "bytes": 1194251,
+        "sha256": "143b0202bc809f4a758ee01cd4fbc5b151f6b4801cacd3f2af62e3096fcb07bc"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b5_comp.json",
+        "bytes": 1195032,
+        "sha256": "c6d28d4976730eecc5543c70fbb94c3497a87b9478b6e3954ab1cdd483793e18"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_mixed_b5_ref.json",
+        "bytes": 1195117,
+        "sha256": "1d04e6348e550289c76a8e233bad23360cdd74990b5af15b1bdaa394435bc051"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b0_comp.json",
+        "bytes": 1196234,
+        "sha256": "b390f2d40823f668733276d4c55344e0983fddce92f30eb7439491d87b008d99"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b0_ref.json",
+        "bytes": 1195908,
+        "sha256": "5a6e3a5418757018393ab06a24e73c286f23cac029ce37b85795638ae13ba519"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b1_comp.json",
+        "bytes": 1195727,
+        "sha256": "39a3412a59049d3ad4e6640a31f8ca4c342bb8ae6f90cdecaab4f9b1fa3aeeba"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b1_ref.json",
+        "bytes": 1195463,
+        "sha256": "62084c6e63a61577496ca046135a3865f3891477ec604348b7c7983ab677a0fa"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b2_comp.json",
+        "bytes": 1195096,
+        "sha256": "62823487e6d6e5916898c729c28b03b5660d8afbfedfd467b61ab9f182b8dfac"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b2_ref.json",
+        "bytes": 1196357,
+        "sha256": "10d2bf5c8399bb53ebf227746c0842f1ea9bdb6e93c1ba51a261567f39df8bab"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b3_comp.json",
+        "bytes": 1195259,
+        "sha256": "72b65ce6ba7f78917155a9531bccdaf3f82bd958db28d385a6397dffd84badaa"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b3_ref.json",
+        "bytes": 1195944,
+        "sha256": "be3c67952df99fd879332ad789e5e4900a91ea5f96cb49d08f7bee2716880700"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b4_comp.json",
+        "bytes": 1195960,
+        "sha256": "a221003773c5378be2a4599be9009c77da609351ff12a9d62d8fa3fc8c61df00"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b4_ref.json",
+        "bytes": 1195811,
+        "sha256": "343b5af602a18058da97f6befd951f196901bca7501325478e0a64320c239aef"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b5_comp.json",
+        "bytes": 1196742,
+        "sha256": "4bc100b69c5bc11535a1241cf848546649dc0650e54b335e45d8fb16341994b7"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_moderate_b5_ref.json",
+        "bytes": 1195841,
+        "sha256": "d748e85fd4b6d0db6e56fadfb8afd1a49605117ae2b20dc84537c8fef5ec80eb"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b0_comp.json",
+        "bytes": 1188838,
+        "sha256": "90b2d853109e56298576694ecd2093c72aa5fb387653010226730e5639f3fcd7"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b0_ref.json",
+        "bytes": 1187481,
+        "sha256": "4252b3f904abf522cab6e428a9f36a01437c79807ceeb695e1dc3ce7a5f37e1e"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b1_comp.json",
+        "bytes": 1189839,
+        "sha256": "032dde9020aee74b661c1acfa1a8765dcac73ba5fe0bbff242a819aa396dd686"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b1_ref.json",
+        "bytes": 1186966,
+        "sha256": "507fb13d30a7b8d0a338a3d26dc913c8df10d96ca6e7cbfd11640aabfa864edc"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b2_comp.json",
+        "bytes": 1189612,
+        "sha256": "046786d391e4edb3a7e4d33880f2c758375a30194576b5817691ce0df343fe18"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b2_ref.json",
+        "bytes": 1190036,
+        "sha256": "3d25de066fd1208a480c92c528dd85aa8ecf47a44decd2d67ca751028eb1d5d6"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b3_comp.json",
+        "bytes": 1189399,
+        "sha256": "3392c8ffbec193cd464ddbbc12f794617e1f5d0270c781da183ca5d43cd7eb71"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b3_ref.json",
+        "bytes": 1190316,
+        "sha256": "accce723e9e79e3bc6c6bed6ad94acdfd6bd23cd89754f347aab1d0eb600272d"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b4_comp.json",
+        "bytes": 1189546,
+        "sha256": "a299ed187883d29636c0bc5c62d164aeee77f6768093b516abed835718934033"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b4_ref.json",
+        "bytes": 1190082,
+        "sha256": "f9a3676751e19fa748cf59297172873ce037e1bfacd361d2b6b3d3bcb8cd64c6"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b5_comp.json",
+        "bytes": 1189394,
+        "sha256": "90e2f0f64c58165c2355f763a2d6a352ae4e9e9b4a5adcc2788bf849c807bc89"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_rare_b5_ref.json",
+        "bytes": 1189484,
+        "sha256": "4cfa42e948a9d2d8ef7fc6b257f8cc260d24fd1ec295dd0f96eddd68b039b1e5"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b0_comp.json",
+        "bytes": 1199964,
+        "sha256": "be15801ed65f1818f10271485e05a82a31b069547ce2ebac1b5a7184c0d70a34"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b0_ref.json",
+        "bytes": 1199221,
+        "sha256": "838f7f91ed815274405b35b5eae5d909d8314470875e397186e8421801397426"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b1_comp.json",
+        "bytes": 1198389,
+        "sha256": "33264d81a6771aab2c90df33e0a8be3f102c3cb043f79ba8e119e3d571841475"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b1_ref.json",
+        "bytes": 1199339,
+        "sha256": "781a3a20f9e3d9175d172a1e549c06c9fe78ec5f0f0bc2a57f222aab2e3a1e20"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b2_comp.json",
+        "bytes": 1201109,
+        "sha256": "5e340c72f47b32cdd078106b89613000bbdf1a354162d06f3576005cbeecd912"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b2_ref.json",
+        "bytes": 1200562,
+        "sha256": "72e56641ba57333c3f0d39835ef69c270b6261550a1298689b0631c176225cf2"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b3_comp.json",
+        "bytes": 1200536,
+        "sha256": "8da7b579d0c4a17330e7c1e41e1ab95cdfc19a7a361fefaf89f83bae448218c0"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b3_ref.json",
+        "bytes": 1201723,
+        "sha256": "e821ad543347f1f0f29e8d88855e71cbe551dba5cc353f10154ffaaf47ccc7ec"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b4_comp.json",
+        "bytes": 1201428,
+        "sha256": "ea0b536b3f50f2d11a2bcf2c91c25a24a08d58b10fe95887a47a607cb01a3c93"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b4_ref.json",
+        "bytes": 1201031,
+        "sha256": "bbe7116a413b8d601496f54a77012c18933c285e30a07dafa38e46ed202ca324"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b5_comp.json",
+        "bytes": 1200515,
+        "sha256": "466ad9fdf3f071266f5c2f4b5716b1b2352d657167aac3194b2a875bd366cfd5"
+      },
+      {
+        "path": "experiments/genesis-gen-04/gen-engine-scale-o1/raw/timing/scale10k_ubiquitous_b5_ref.json",
+        "bytes": 1200214,
+        "sha256": "7e7eec3d51479ae914b39d0bc8a8fc2af7de7c97e05aee246dc267840fb59e64"
+      }
+    ],
+    "limitation": "The historical v1 JSON lacks the O1 feature-switch and exact executable identity now emitted by v2; no values were backfilled or inferred.",
+    "rerun_performed": false
+  },
+  "validation": {
+    "release_builds_succeeded": true,
+    "cargo_tests_run": false,
+    "benchmark_replayed": false,
+    "timing_or_fixture_json_emission_verified": false,
+    "output": "The new identity fields will be emitted by the next invocation; no benchmark or fixture run was performed in this repair."
+  }
+}

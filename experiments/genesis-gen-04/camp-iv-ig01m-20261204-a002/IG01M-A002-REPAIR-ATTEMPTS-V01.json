@@ -1,0 +1,42 @@
+{
+  "schema": "genesis.ig01m.a002.repair-attempts/v1",
+  "attempt_id": "genesis-camp-iv-ig01m-20261204-a002",
+  "compile_repair_cycles_max": 3,
+  "compile_repair_cycles_used": 1,
+  "entries": [
+    {
+      "sequence": 1,
+      "compiler_log_sha256": "d1417bc2c563eff05dbcca803fd0fe0165a696347cc78bfcdeb479f95ad5cda0",
+      "compiler_log": "J:\\output\\logs\\mq-qc-r0-check-r1.stderr.log",
+      "source": "diagnostic-source/src/pos_store.rs",
+      "status": "repaired_pending_rerun",
+      "diagnostics": [
+        "E0658 at pos_store.rs:693: attribute on expression is experimental",
+        "E0658 at pos_store.rs:716: attribute on expression is experimental"
+      ],
+      "kind": "compile_only",
+      "trigger": "a002 M-QC R0 initial check",
+      "repair": "Wrap each feature-gated temporary-capacity assignment in a cfg-gated block statement; measurement semantics unchanged."
+    }
+  ],
+  "inherited_repairs": [
+    {
+      "status": "applied",
+      "repair": "Import DensePos from gen_engine::direct_runtime in isolated synthetic tests; no parent visibility change.",
+      "id": "R1"
+    },
+    {
+      "status": "applied_pending_qualification",
+      "repair": "Versioned owning AccessEventRecordV1 preserves required fields; JSONL persistence and independent readback remain to qualify.",
+      "id": "R2"
+    },
+    {
+      "status": "retained_pending_runtime_qualification",
+      "repair": "Retain a001 lifetime-preserving occurrence helper; value/order/multiplicity/error/callback control remains pending.",
+      "id": "R3"
+    }
+  ],
+  "runtime_repairs_used": 0,
+  "synthetic_control_bodies_executed": 0,
+  "notes": "The first actual a002 compile launch failed before test execution. Supervisor preflight failures were separately preserved and did not launch cargo."
+}

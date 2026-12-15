@@ -1,0 +1,67 @@
+{
+ "pass": "C1",
+ "need_id": "D1-N1",
+ "need": "Why can users not define their own types that are generic over constant values, and what does that prevent?",
+ "items": [
+  {
+   "item": "R01",
+   "passage": "* __Const variable:__ Either a const parameter or an associated const, contrast with concrete const; a const which is undetermined in this context (prior to monomorphization)."
+  },
+  {
+   "item": "R02",
+   "passage": "We could limit const generics to the type `usize`, but this would not make the implementation simpler."
+  },
+  {
+   "item": "R03",
+   "passage": "1. As an applied const to any type which forms a part of the signature of the item in question: `fn foo<const N: usize>(arr: [i32; N])`. 2. As part of a const expression used to define an associated const, or as a parameter to an associated type. 3. As a value in any runtime expression in the body of any functions in the item. 4. As a parameter to any type used in the body of any functions in the item, as in `let x: [i32; N]` or `<[i32; N] as Foo>::bar()`. 5. As a part of the type of any fields in the item (as in `struct Foo<const N: usize>([i32; N]);`)."
+  },
+  {
+   "item": "R04",
+   "passage": "Const parameters can also be used to allow users to more naturally specify variants of a generic type which are more accurately reflected as values, rather than types. For example, if a type takes a name as a parameter for configuration or other reasons, it may make more sense to take a `&'static str` than take a unit type which provides the name (through an associated const or function). This can simplify APIs."
+  },
+  {
+   "item": "R05",
+   "passage": "However, const generics should be treated as an advanced feature, and it should not be something we expose to new users early in their use of Rust."
+  },
+  {
+   "item": "R06",
+   "passage": "let x: RectangularArray<i32, 2, 4>; let y: RectangularArray<i32, X, {2 * 2}>; ```"
+  },
+  {
+   "item": "R07",
+   "passage": "When comparing the equality of two abstract const expressions (that is, those that depend on a variable) we cannot compare the equality of their values because their values are determined by a const variable, the value of which is unknown prior to monomorphization."
+  },
+  {
+   "item": "R08",
+   "passage": "- **Unification of abstract const expressions:** This RFC performs the most minimal unification of abstract const expressions possible - it essentially doesn't unify them. Possibly this will be an unacceptable UX for stabilization and we will want to perform some more advanced unification before we stabilize this feature. - **Well formedness of const expressions:** Types should be considered well formed only if during monomorphization they will not panic. This is tricky for overflow and out of bound array access. However, we can only actually provide well formedness constraints of expressions in the signature of functions; what to do about abstract const expressions appearing in function bodies in regards to well formedness is currently unclear & is delayed to implementation. - **Ordering and default parameters:** Do all const parameters come last, or can they be mixed with types? Do all parameters with defaults have to come after parameters without defaults? We delay this decision to implementation of the grammar."
+  },
+  {
+   "item": "R09",
+   "passage": "### Theory of equality for type equality of two consts"
+  },
+  {
+   "item": "R10",
+   "passage": "The const parameter is in scope for the entire body of the item (type, impl, function, method, etc) in which it is declared."
+  },
+  {
+   "item": "R11",
+   "passage": "* __Const (constant, const value):__ A Rust value which is guaranteed to be fully evaluated at compile time. Unlike statics, consts will be inlined at their use sites rather than existing in the data section of the compiled binary."
+  },
+  {
+   "item": "R12",
+   "passage": "* __Abstract const expression:__ A const expression which involves a const variable (and therefore the value that it evaluates to cannot be determined until after monomorphization)."
+  },
+  {
+   "item": "R13",
+   "passage": "This feature adds a significant amount of complexity to the type system, allowing types to be determined by constants. It requires determining the rules around abstract const equality, which result in surprising edge cases. It adds a lot of syntax to the language. The language would definitely be simpler if we don't adopt this feature."
+  },
+  {
+   "item": "R14",
+   "passage": "During unification and the overlap check, it is essential to determine when two types are equivalent or not. Because types can now be dependent on consts, we must define how we will compare the equality of two constant expressions."
+  },
+  {
+   "item": "R15",
+   "passage": "```rust type Foo<const N: usize> = [i32; N + 1];"
+  }
+ ]
+}

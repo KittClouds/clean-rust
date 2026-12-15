@@ -1,0 +1,30 @@
+{
+  "contract_id": "FPI00_METRIC_CONTRACT_V02",
+  "campaign": "fpi-00-frozen-plastic-interface-v02",
+  "status": "AUTHORIZED_STAGE_0A1",
+  "no_composite_score": true,
+  "tie_and_invalid_handling": {
+    "rule": "Validate finite probability simplex sum=1.0; detect exact argmax ties before scoring. Exact ties return explicit tied=-1 error (refusing lucky index-0 default credit per NC_12); low-index fallback baseline comparisons tracked separately only if declared.",
+    "log_loss": "-ln(max(p[target], 1e-12)) with raw unclipped log_loss also retained."
+  },
+  "criterion_regime_purity": {
+    "window_len": 8,
+    "pass_threshold": 7,
+    "purity_predicate": "count_distinct(latent_regime in W_t) == 1 across all 8 affected-key events in W_t",
+    "ineligibility_accounting": "Separate segment_criterion_ineligible (RETURN 4 affected queries, CYCLIC 4/seg, TEMPORARY_RULE 2 affected queries in CONTEXT_BOUND at 64 events) from censored_never_reached."
+  },
+  "required_stage_axes": [
+    "pre_update_accuracy",
+    "pre_update_log_loss",
+    "brier_score",
+    "calibration_10_bin_ece",
+    "samples_to_criterion_and_first_obs_fb_lag",
+    "short_segment_immediate_post_switch_loss_and_acc",
+    "superseded_regime_false_persistence_rate",
+    "delta_L_return (L_first_acquisition - L_return)",
+    "unaffected_key_retention (Context 1 stability)",
+    "poison_burst_persistence_and_contradictory_false_update_rate",
+    "delayed8_source_time_truth_accuracy"
+  ],
+  "uncertainty_rule": "Paired whole-world-cluster bootstrap (B=1000); report cluster counts and 95% CIs; zero per-event IID CIs."
+}

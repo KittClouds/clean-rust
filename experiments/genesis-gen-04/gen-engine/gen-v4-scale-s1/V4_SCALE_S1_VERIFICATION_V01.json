@@ -1,0 +1,76 @@
+{
+  "schema": "genesis_v4_scale_s1.verification/v1",
+  "generated_utc": "20261201T180101Z",
+  "canonical_gen_engine_unchanged": true,
+  "canonical_aggregate_sha256": "d206894787dd1613349269ce31ff4a4b5764897e4ad7aace894b4d04f81b1d80",
+  "golden_parity": {
+    "command": "gen-golden verify, built from the S1a tree and the S1b tree",
+    "result": "{\"checked\":7120,\"mismatches\":0,\"examples\":[]}",
+    "passed": true
+  },
+  "unit_and_gate_tests": {
+    "s1a_tree_cargo_test_release": {
+      "lib_unit": 31,
+      "acq_v01_gates": 11,
+      "entropy_gates": 5,
+      "historical_parity": 1,
+      "v3_math_gates": 6,
+      "all_passed": true
+    },
+    "s1b_tree_cargo_test_release": {
+      "lib_unit": 31,
+      "acq_v01_gates": 11,
+      "entropy_gates": 5,
+      "historical_parity": 1,
+      "v3_math_gates": 6,
+      "v401b_controls": 7,
+      "all_passed": true
+    }
+  },
+  "historical_7200_assertion_count": "NOT COUNTED in this flight; the single historical parity test passed",
+  "retrieval_parity_across_builds": {
+    "artifact": "V4_SCALE_S1B_PARITY_V01.json",
+    "all_equal": true,
+    "rows": {
+      "R23_titled": 600,
+      "S01_titled": 200,
+      "LONGPROSE_DEV_V01": 180,
+      "SCALE_10K_RARE_G8": 1000,
+      "SCALE_10K_MODERATE_G8": 1000,
+      "SCALE_10K_MIXED_G8": 1000,
+      "SCALE_10K_UBIQUITOUS_G8": 1000,
+      "SCALE_100K_MIXED_PREFLIGHT": 1000
+    }
+  },
+  "shadow_equivalence": {
+    "artifact": "V4_SCALE_S1A_SHADOW_PARITY_V01.json",
+    "result": "ORDINAL_SHADOW_EQUIVALENCE_ESTABLISHED",
+    "slot_comparisons": 696761811,
+    "slot_mismatches": 0
+  },
+  "sensitivity_control_detected": true,
+  "titled_R23_counts_equal_correctness_verifier": true,
+  "refusal_Q43": "QueryTooLarge preserved in every arm and build (refused rows are excluded from work sums)",
+  "instrumentation_isolation": "C0 has no marks or counters; C1 marks and C2 counters are feature-gated; retrieval digests equal across C0, C1 and C2 on every population",
+  "not_run": [
+    "historical 7,200 assertion recount",
+    "hardware counters",
+    "1M regime (analytical only)",
+    "allocation calls and bytes in the S1b harness (counting allocator not enabled)",
+    "100K timing under the full protocol (reduced protocol: 1 repeat, 5 sweeps)",
+    "S1a fallback on any historical population (additive groups are absent there)"
+  ],
+  "firewall": {
+    "original_gate4_opened": false,
+    "g0_t2_opened": false,
+    "sealed_or_protected_populations_opened": false,
+    "custody_or_credential_material_opened": false,
+    "populations_used": [
+      "R23 titled (exposed)",
+      "S01 (exposed)",
+      "LONGPROSE-DEV (developmental only)",
+      "SCALE 10K and 100K synthetic generators"
+    ]
+  },
+  "no_authoritative_O1_or_optimization_implemented": true
+}

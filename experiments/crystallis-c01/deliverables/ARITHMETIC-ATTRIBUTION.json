@@ -1,0 +1,302 @@
+{
+  "campaign": "crystallis-c01-arithmetic-crystal-v01",
+  "candidates": {
+    "C5_blake3": "54e8cda7543d39dcb0d0364b9baa3ab03ecfa47983c419a65810f8bf6bec575f",
+    "C6B_blake3": "77d070b80efa3039dcf07222675f1896b3eacc5eede77fa984376f598cb75da4",
+    "bench_tokens": {
+      "d24": 2574,
+      "q32": 496,
+      "sq": 14
+    }
+  },
+  "g0_sovereign_fp16": {
+    "d24_ms": 28.8264,
+    "d24_tok_per_s": 89293.1479477146,
+    "load_ms": 1605.7992,
+    "q32_ms": 4.2216,
+    "q32_tok_per_s": 117490.99867348874,
+    "sq_ms": 0.9905999999999999
+  },
+  "gate_b_g5_vs_g1_q32": {
+    "dim": 768,
+    "max_abs_diff": 0.0004688482731580734,
+    "max_l2_err": 0.0017353511823339557,
+    "mean_cosine": 0.9999987409451107,
+    "mean_l2_err": 0.0015808501700065101,
+    "min_cosine": 0.9999984942781681,
+    "p05_cosine": 0.9999984942781681,
+    "rows": 32
+  },
+  "gpu_diagnostic_ladder": [
+    {
+      "arm": "G1_simt_host",
+      "d24_graph_ms": 253.6503,
+      "d24_tok_per_s": 10147.82951173328,
+      "parity_vs_fp16": {
+        "dim": 768,
+        "max_abs_diff": 0.03064595302566886,
+        "max_l2_err": 0.23513214366738827,
+        "mean_cosine": 0.9767405436004244,
+        "mean_l2_err": 0.21531560021970048,
+        "min_cosine": 0.9723564404627918,
+        "p05_cosine": 0.9723564404627918,
+        "rows": 32
+      },
+      "q32_graph_ms": 48.804,
+      "q32_p95_ms": 51.4083,
+      "q32_tok_per_s": 10163.101385132366,
+      "sq_graph_ms": 2.2624,
+      "stage_attribution_q32_ms": {
+        "final_pool_d2h_ms": 0.08163200318813324,
+        "fwht_down_ms": 0.37052799947559834,
+        "fwht_o_ms": 0.21379200089722872,
+        "h2d_embed_norm_fwht_ms": 0.14345599710941315,
+        "proj_down_ms": 10.013567924499512,
+        "proj_gate_up_ms": 25.161664128303528,
+        "proj_o_ms": 2.6478079855442047,
+        "proj_qkv_ms": 9.541920125484467,
+        "rope_flash_ms": 0.5539520028978586,
+        "skip_norm_fwht_ms": 0.5094079934060574,
+        "swiglu_ms": 0.38083199970424175,
+        "total_sum_ms": 49.61856016051024
+      },
+      "telemetry": {
+        "embed_vram_bytes": 0,
+        "free_vram_after_load": 11432624128,
+        "free_vram_before_load": 11638145024,
+        "load_ms": 1482.3778,
+        "placement": "G1_simt_c00:host_pinned",
+        "sm_count": 70,
+        "total_vram_bytes": 12884377600,
+        "trunk_weight_vram_bytes": 57547776,
+        "workspace_vram_bytes": 114086916
+      },
+      "vram_delta_mib": 196.0
+    },
+    {
+      "arm": "G2_recon_fp16_cublas_host",
+      "d24_graph_ms": 31.450300000000002,
+      "d24_tok_per_s": 81843.416437999,
+      "parity_vs_fp16": {
+        "dim": 768,
+        "max_abs_diff": 0.030656991992145777,
+        "max_l2_err": 0.2348294354529493,
+        "mean_cosine": 0.9767689553178709,
+        "mean_l2_err": 0.215187672159034,
+        "min_cosine": 0.9724275681986734,
+        "p05_cosine": 0.9724275681986734,
+        "rows": 32
+      },
+      "q32_graph_ms": 4.3091,
+      "q32_p95_ms": 4.6017,
+      "q32_tok_per_s": 115105.24239400339,
+      "sq_graph_ms": 0.9076000000000001,
+      "stage_attribution_q32_ms": {
+        "final_pool_d2h_ms": 0.02582399919629097,
+        "fwht_down_ms": 0.341760003939271,
+        "fwht_o_ms": 0.22294400073587894,
+        "h2d_embed_norm_fwht_ms": 0.16473600268363953,
+        "proj_down_ms": 1.198207974433899,
+        "proj_gate_up_ms": 1.334656000137329,
+        "proj_o_ms": 0.5759999975562096,
+        "proj_qkv_ms": 1.4281599894165993,
+        "rope_flash_ms": 0.5378240048885345,
+        "skip_norm_fwht_ms": 0.48204800859093666,
+        "swiglu_ms": 0.28937600180506706,
+        "total_sum_ms": 6.6015359833836555
+      },
+      "telemetry": {
+        "embed_vram_bytes": 0,
+        "free_vram_after_load": 11227103232,
+        "free_vram_before_load": 11638145024,
+        "load_ms": 552.9059,
+        "placement": "G2_recon_fp16_cublas:host_pinned",
+        "sm_count": 70,
+        "total_vram_bytes": 12884377600,
+        "trunk_weight_vram_bytes": 226529280,
+        "workspace_vram_bytes": 122471428
+      },
+      "vram_delta_mib": 392.0
+    },
+    {
+      "arm": "G2b_baked_fp16_cublas_host",
+      "d24_graph_ms": 30.5943,
+      "d24_tok_per_s": 84133.31895156941,
+      "parity_vs_fp16": {
+        "dim": 768,
+        "max_abs_diff": 0.030656526098027825,
+        "max_l2_err": 0.23482613931087856,
+        "mean_cosine": 0.976764482812134,
+        "mean_l2_err": 0.21521109498231178,
+        "min_cosine": 0.9724283435859535,
+        "p05_cosine": 0.9724283435859535,
+        "rows": 32
+      },
+      "q32_graph_ms": 4.3142,
+      "q32_p95_ms": 5.4983,
+      "q32_tok_per_s": 114969.17157294517,
+      "sq_graph_ms": 0.8832,
+      "stage_attribution_q32_ms": {
+        "final_pool_d2h_ms": 0.07129599899053574,
+        "fwht_down_ms": 0.0,
+        "fwht_o_ms": 0.0,
+        "h2d_embed_norm_fwht_ms": 0.18409599363803864,
+        "proj_down_ms": 1.2148800119757652,
+        "proj_gate_up_ms": 1.5059840083122253,
+        "proj_o_ms": 0.7748799994587898,
+        "proj_qkv_ms": 1.3402880057692528,
+        "rope_flash_ms": 0.725696012377739,
+        "skip_norm_fwht_ms": 0.6168639967218041,
+        "swiglu_ms": 1.0567680075764656,
+        "total_sum_ms": 7.490752034820616
+      },
+      "telemetry": {
+        "embed_vram_bytes": 0,
+        "free_vram_after_load": 11227103232,
+        "free_vram_before_load": 11638145024,
+        "load_ms": 1490.3737,
+        "placement": "G2b_baked_fp16_cublas:host_pinned",
+        "sm_count": 70,
+        "total_vram_bytes": 12884377600,
+        "trunk_weight_vram_bytes": 226529280,
+        "workspace_vram_bytes": 122471428
+      },
+      "vram_delta_mib": 392.0
+    },
+    {
+      "arm": "G3_projlocal_decode_host",
+      "d24_graph_ms": 28.398300000000003,
+      "d24_tok_per_s": 90639.22840451715,
+      "parity_vs_fp16": {
+        "dim": 768,
+        "max_abs_diff": 0.030656991992145777,
+        "max_l2_err": 0.2348294354529493,
+        "mean_cosine": 0.9767689553178709,
+        "mean_l2_err": 0.215187672159034,
+        "min_cosine": 0.9724275681986734,
+        "p05_cosine": 0.9724275681986734,
+        "rows": 32
+      },
+      "q32_graph_ms": 4.165900000000001,
+      "q32_p95_ms": 4.5351,
+      "q32_tok_per_s": 119061.90739095991,
+      "sq_graph_ms": 1.2098,
+      "stage_attribution_q32_ms": {
+        "final_pool_d2h_ms": 0.0315839983522892,
+        "fwht_down_ms": 0.35769600234925747,
+        "fwht_o_ms": 0.22345600090920925,
+        "h2d_embed_norm_fwht_ms": 0.14108799397945404,
+        "proj_down_ms": 1.372064009308815,
+        "proj_gate_up_ms": 1.5774720162153244,
+        "proj_o_ms": 0.9265599958598614,
+        "proj_qkv_ms": 1.251999981701374,
+        "rope_flash_ms": 0.6263359934091568,
+        "skip_norm_fwht_ms": 0.6853760108351707,
+        "swiglu_ms": 0.27897600270807743,
+        "total_sum_ms": 7.47260800562799
+      },
+      "telemetry": {
+        "embed_vram_bytes": 0,
+        "free_vram_after_load": 11413749760,
+        "free_vram_before_load": 11638145024,
+        "load_ms": 338.97470000000004,
+        "placement": "G3_projlocal_decode_cublas:host_pinned",
+        "sm_count": 70,
+        "total_vram_bytes": 12884377600,
+        "trunk_weight_vram_bytes": 57547776,
+        "workspace_vram_bytes": 131908612
+      },
+      "vram_delta_mib": 214.0
+    },
+    {
+      "arm": "G5_tensor_crystal_host",
+      "d24_graph_ms": 31.870999999999995,
+      "d24_tok_per_s": 80763.07615073265,
+      "parity_vs_fp16": {
+        "dim": 768,
+        "max_abs_diff": 0.030690745916217566,
+        "max_l2_err": 0.23524551764782253,
+        "mean_cosine": 0.9767293650940092,
+        "mean_l2_err": 0.21536397507635158,
+        "min_cosine": 0.9723297731853501,
+        "p05_cosine": 0.9723297731853501,
+        "rows": 32
+      },
+      "q32_graph_ms": 4.920100000000001,
+      "q32_p95_ms": 5.738,
+      "q32_tok_per_s": 100810.959126847,
+      "sq_graph_ms": 0.9956999999999999,
+      "stage_attribution_q32_ms": {
+        "final_pool_d2h_ms": 0.03142400085926056,
+        "fwht_down_ms": 0.36406399868428707,
+        "fwht_o_ms": 0.22169600054621696,
+        "h2d_embed_norm_fwht_ms": 0.14713600277900696,
+        "proj_down_ms": 1.0088319778442383,
+        "proj_gate_up_ms": 1.5228799879550934,
+        "proj_o_ms": 0.46444799937307835,
+        "proj_qkv_ms": 0.6983360089361668,
+        "rope_flash_ms": 0.5180800072848797,
+        "skip_norm_fwht_ms": 0.44169600680470467,
+        "swiglu_ms": 0.2845440022647381,
+        "total_sum_ms": 5.703135993331671
+      },
+      "telemetry": {
+        "embed_vram_bytes": 0,
+        "free_vram_after_load": 11432624128,
+        "free_vram_before_load": 11638145024,
+        "load_ms": 323.3028,
+        "placement": "G5_tensor_crystal_mma:host_pinned",
+        "sm_count": 70,
+        "total_vram_bytes": 12884377600,
+        "trunk_weight_vram_bytes": 57546240,
+        "workspace_vram_bytes": 114086916
+      },
+      "vram_delta_mib": 196.0
+    },
+    {
+      "arm": "G5_tensor_crystal_dev",
+      "d24_graph_ms": 30.6617,
+      "d24_tok_per_s": 83948.37859609872,
+      "parity_vs_fp16": {
+        "dim": 768,
+        "max_abs_diff": 0.030690745916217566,
+        "max_l2_err": 0.23524551764782253,
+        "mean_cosine": 0.9767293650940092,
+        "mean_l2_err": 0.21536397507635158,
+        "min_cosine": 0.9723297731853501,
+        "p05_cosine": 0.9723297731853501,
+        "rows": 32
+      },
+      "q32_graph_ms": 4.5579,
+      "q32_p95_ms": 5.0512999999999995,
+      "q32_tok_per_s": 108822.04524013252,
+      "sq_graph_ms": 0.9591,
+      "stage_attribution_q32_ms": {
+        "final_pool_d2h_ms": 0.08604799956083298,
+        "fwht_down_ms": 0.5029119998216629,
+        "fwht_o_ms": 0.48524800315499306,
+        "h2d_embed_norm_fwht_ms": 0.09471999853849411,
+        "proj_down_ms": 1.153695985674858,
+        "proj_gate_up_ms": 1.5323200225830078,
+        "proj_o_ms": 0.8424320016056299,
+        "proj_qkv_ms": 0.7992959953844547,
+        "rope_flash_ms": 0.5660480055958033,
+        "skip_norm_fwht_ms": 0.9270720072090626,
+        "swiglu_ms": 0.5809919983148575,
+        "total_sum_ms": 7.570784017443657
+      },
+      "telemetry": {
+        "embed_vram_bytes": 197001216,
+        "free_vram_after_load": 11235491840,
+        "free_vram_before_load": 11638145024,
+        "load_ms": 359.1281,
+        "placement": "G5_tensor_crystal_mma:device",
+        "sm_count": 70,
+        "total_vram_bytes": 12884377600,
+        "trunk_weight_vram_bytes": 57546240,
+        "workspace_vram_bytes": 114086916
+      },
+      "vram_delta_mib": 384.0
+    }
+  ]
+}

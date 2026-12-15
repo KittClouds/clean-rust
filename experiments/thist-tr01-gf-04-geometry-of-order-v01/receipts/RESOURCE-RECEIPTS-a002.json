@@ -1,0 +1,353 @@
+{
+ "campaign": "thist-tr01-gf-04-geometry-of-order-v01",
+ "machine": "Windows 11 Pro 10.0.26300",
+ "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+ "python": "3.13.15",
+ "logical_cpus": 16,
+ "steps": [
+  {
+   "step": "cargo test (release, offline)",
+   "argv": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline"
+   ],
+   "exit_code": 0,
+   "seconds": 2.981,
+   "peak_working_set_bytes": 12488704,
+   "output_sha256": {},
+   "stdout_tail": " ... ok\ntest c06_coincident_points_are_not_ancestors ... ok\ntest c04_exact_boundary ... ok\ntest c09_positive_coverage_is_nonvacuous ... ok\ntest c10_sibling_and_unrelated_negatives ... ok\ntest c16_order_specific_invalidation ... ok\ntest c19_unsupported_composition_refusal ... ok\ntest c13_fixed_origin_counterexample ... ok\ntest c18_typed_inverse_consistency ... ok\ntest c20_open_world_unknown ... ok\ntest c08_closure_audit_and_its_negative_control ... ok\ntest c17_transaction_rollback ... ok\ntest c22_malformed_and_incompatible_inputs_are_refused ... ok\ntest c21_semantic_anchor_bytes_are_conserved ... ok\ntest c01_exact_oracle_agreement ... ok\ntest c12_gauge_invariance_under_a_frame_rotation ... ok\ntest c11_laminar_interval_and_halfspace_parity ... ok\ntest c15_transported_region_membership_invariance ... ok\ntest c14_co_moving_origin_invariance ... ok\ntest c02_algebraic_and_angular_observers_agree_away_from_the_boundary ... ok\ntest c07_strict_asymmetry ... ok\n\ntest result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s\n\n   Doc-tests thist_gf04\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+  },
+  {
+   "step": "cargo build (binaries)",
+   "argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--bins"
+   ],
+   "exit_code": 0,
+   "seconds": 0.216,
+   "peak_working_set_bytes": 12439552,
+   "output_sha256": {},
+   "stdout_tail": "    Finished `release` profile [optimized] target(s) in 0.11s\n"
+  },
+  {
+   "step": "R03-A anatomy and oracle",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\native\\target\\release\\anatomy.exe",
+    "D:\\thist-tr01-gf-04-data\\repro"
+   ],
+   "exit_code": 0,
+   "seconds": 0.08,
+   "peak_working_set_bytes": 2232320,
+   "output_sha256": {
+    "anatomy.json": "9fa045f7851954afce50e377210c5907633e9c49b23b55be1c56dfe833c9071a"
+   },
+   "stdout_tail": "ok\n"
+  },
+  {
+   "step": "R03-B algebraic cone",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\native\\target\\release\\cone_reference.exe",
+    "D:\\thist-tr01-gf-04-data\\repro"
+   ],
+   "exit_code": 0,
+   "seconds": 61.594,
+   "peak_working_set_bytes": 10006528,
+   "output_sha256": {
+    "cone-reference.json": "24440bf52b748c14c287927e76e63210e9f43c1810dd0244a4415f9d9816ddff",
+    "cone-points.jsonl": "a22aa6f4b430a77978ee67348fb8312dde9deae6877bdb6908b48fdaae053c46"
+   },
+   "stdout_tail": "ok\n"
+  },
+  {
+   "step": "R03-B 90-digit angular reference",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-I",
+    "-B",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\scripts\\ref_angular.py",
+    "D:\\thist-tr01-gf-04-data\\repro\\cone-points.jsonl",
+    "D:\\thist-tr01-gf-04-data\\repro\\angular-reference.json"
+   ],
+   "exit_code": 0,
+   "seconds": 12.575,
+   "peak_working_set_bytes": 19066880,
+   "output_sha256": {
+    "angular-reference.json": "1e00bf23ee2bd5bc141cdd0e9cb4eed549e8d16b3eecb95fbc53194030898619"
+   },
+   "stdout_tail": "{\"precision_digits\": 90, \"compared\": 48768, \"accepted_by_reference\": 782, \"disagreements_with_exact_rational\": 0, \"examples\": []}\n"
+  },
+  {
+   "step": "R03-C construction atlas",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\native\\target\\release\\construction_atlas.exe",
+    "D:\\thist-tr01-gf-04-data\\repro"
+   ],
+   "exit_code": 0,
+   "seconds": 175.262,
+   "peak_working_set_bytes": 9920512,
+   "output_sha256": {
+    "construction-atlas.json": "fa1a2b8ca51041b79484459f29123ee28f9b8933c8abdd3ce517fdf6d0bf84e3",
+    "distance-first-edges.json": "16894f460d441e081e3e421dcba1ff74db580a2f080231779668ef92df489235"
+   },
+   "stdout_tail": "population ternary121 done\npopulation binary255 done\npopulation chain64 done\npopulation star128 done\npopulation caterpillar121 done\npopulation random200 done\npopulation random_deep200 done\npopulation broad273 done\njoint dim 2 done\njoint dim 4 done\nok\n"
+  },
+  {
+   "step": "R03-C 400-digit distance-first reference",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-I",
+    "-B",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\scripts\\ref_distance_first.py",
+    "D:\\thist-tr01-gf-04-data\\repro\\distance-first-edges.json",
+    "D:\\thist-tr01-gf-04-data\\repro\\distance-first-reference.json"
+   ],
+   "exit_code": 0,
+   "seconds": 55.196,
+   "peak_working_set_bytes": 31100928,
+   "output_sha256": {
+    "distance-first-reference.json": "df86a79c6144778a0af9eb44dfb00edcbe0ea2f79cec3f1465d771f743ac6765"
+   },
+   "stdout_tail": ", 'fp': 0, 'recall_nonroot': 0.0}\nchain64/dim2 {'nodes': 64, 'true_nonroot_ancestor_pairs': 1953, 'tp': 1953, 'fp': 0, 'recall_nonroot': 1.0}\nchain64/dim8 {'nodes': 64, 'true_nonroot_ancestor_pairs': 1953, 'tp': 1953, 'fp': 0, 'recall_nonroot': 1.0}\nrandom200/dim2 {'nodes': 200, 'true_nonroot_ancestor_pairs': 727, 'tp': 43, 'fp': 1, 'recall_nonroot': 0.059147180192572216}\nrandom200/dim8 {'nodes': 200, 'true_nonroot_ancestor_pairs': 727, 'tp': 7, 'fp': 0, 'recall_nonroot': 0.009628610729023384}\nrandom_deep200/dim2 {'nodes': 200, 'true_nonroot_ancestor_pairs': 2724, 'tp': 280, 'fp': 0, 'recall_nonroot': 0.1027900146842878}\nrandom_deep200/dim8 {'nodes': 200, 'true_nonroot_ancestor_pairs': 2724, 'tp': 280, 'fp': 0, 'recall_nonroot': 0.1027900146842878}\nstar128/dim2 {'nodes': 128, 'true_nonroot_ancestor_pairs': 0, 'tp': 0, 'fp': 0, 'recall_nonroot': None}\nstar128/dim8 {'nodes': 128, 'true_nonroot_ancestor_pairs': 0, 'tp': 0, 'fp': 0, 'recall_nonroot': None}\nternary121/dim2 {'nodes': 121, 'true_nonroot_ancestor_pairs': 306, 'tp': 36, 'fp': 0, 'recall_nonroot': 0.11764705882352941}\nternary121/dim8 {'nodes': 121, 'true_nonroot_ancestor_pairs': 306, 'tp': 0, 'fp': 0, 'recall_nonroot': 0.0}\n"
+  },
+  {
+   "step": "R03-D transport atlas",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\native\\target\\release\\transport_atlas.exe",
+    "D:\\thist-tr01-gf-04-data\\repro"
+   ],
+   "exit_code": 0,
+   "seconds": 214.309,
+   "peak_working_set_bytes": 5922816,
+   "output_sha256": {
+    "transport-atlas.json": "0faf184f38f867f85e41b46abea005161de52e43c63d8e9fb6fe57b1a8511188"
+   },
+   "stdout_tail": "ok\n"
+  },
+  {
+   "step": "R03-E relation study",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\native\\target\\release\\relation_study.exe",
+    "D:\\thist-tr01-gf-04-data\\repro",
+    "D:\\thist-tr01-gf-02-data\\r01\\h0-tree.json"
+   ],
+   "exit_code": 0,
+   "seconds": 0.187,
+   "peak_working_set_bytes": 5992448,
+   "output_sha256": {
+    "relation-study.json": "ab6e9048908ae65853e86087bb3b2440df12914523b7e8c4cd94935e5bd7c592"
+   },
+   "stdout_tail": "ok\n"
+  },
+  {
+   "step": "real tree h0",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\native\\target\\release\\real_order.exe",
+    "D:\\thist-tr01-gf-02-data\\r01\\h0-tree.json",
+    "h0",
+    "0",
+    "D:\\thist-tr01-gf-04-data\\repro"
+   ],
+   "exit_code": 0,
+   "seconds": 2.393,
+   "peak_working_set_bytes": 44744704,
+   "output_sha256": {
+    "real-h0.json": "43c6cf4e85b712de28aac056db4f160f6408b9821ef95d3e07c0e06c665db656",
+    "real-h0-p2-sample.json": "885def8ac862b31365fd1c4d78df5e1d53d88fb6a68b7d528a0fa11904bda553"
+   },
+   "stdout_tail": "ok h0\n"
+  },
+  {
+   "step": "real tree h0 120-digit distance-first check",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-I",
+    "-B",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\scripts\\ref_distance_first.py",
+    "D:\\thist-tr01-gf-04-data\\repro\\real-h0-p2-sample.json",
+    "D:\\thist-tr01-gf-04-data\\repro\\real-h0-p2-reference.json",
+    "120"
+   ],
+   "exit_code": 0,
+   "seconds": 22.371,
+   "peak_working_set_bytes": 81903616,
+   "output_sha256": {
+    "real-h0-p2-reference.json": "03220aa03ebbf228ea810dbc2d8ea3770d7ae035ad4a54cabac56de4b126e9eb"
+   },
+   "stdout_tail": "dim2 {'nodes': 951, 'sampled_pairs': 102189, 'true_pairs': 2189, 'tp': 541, 'non_ancestor_pairs': 100000, 'fp': 50, 'fp64_verdict_disagreements': 0}\ndim8 {'nodes': 951, 'sampled_pairs': 102189, 'true_pairs': 2189, 'tp': 437, 'non_ancestor_pairs': 100000, 'fp': 0, 'fp64_verdict_disagreements': 0}\n"
+  },
+  {
+   "step": "real tree h0scale",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\native\\target\\release\\real_order.exe",
+    "D:\\thist-tr01-gf-02-data\\r01\\h0scale-tree.json",
+    "h0scale",
+    "2000000",
+    "D:\\thist-tr01-gf-04-data\\repro"
+   ],
+   "exit_code": 0,
+   "seconds": 27.352,
+   "peak_working_set_bytes": 78581760,
+   "output_sha256": {
+    "real-h0scale.json": "6ae3c9cc885e5a27525b5df5d70b53fb1fe1bbf992a2164f3f3947bbbee0c44e",
+    "real-h0scale-p2-sample.json": "b17f10ab622e11af86b9204a39afa7a41f73a7ec67bb0ee1c2bc883d5c91abb7"
+   },
+   "stdout_tail": "ok h0scale\n"
+  },
+  {
+   "step": "real tree h0scale 120-digit distance-first check",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-I",
+    "-B",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\scripts\\ref_distance_first.py",
+    "D:\\thist-tr01-gf-04-data\\repro\\real-h0scale-p2-sample.json",
+    "D:\\thist-tr01-gf-04-data\\repro\\real-h0scale-p2-reference.json",
+    "120"
+   ],
+   "exit_code": 0,
+   "seconds": 63.196,
+   "peak_working_set_bytes": 329396224,
+   "output_sha256": {
+    "real-h0scale-p2-reference.json": "ff10be766102abea6c8eee252031a2d661758653e38916c75fd250e32879400a"
+   },
+   "stdout_tail": "dim2 {'nodes': 8488, 'sampled_pairs': 121677, 'true_pairs': 21677, 'tp': 4541, 'non_ancestor_pairs': 100000, 'fp': 53, 'fp64_verdict_disagreements': 0}\ndim8 {'nodes': 8488, 'sampled_pairs': 121677, 'true_pairs': 21677, 'tp': 3058, 'non_ancestor_pairs': 100000, 'fp': 0, 'fp64_verdict_disagreements': 0}\n"
+  },
+  {
+   "step": "post-lock fresh fixtures",
+   "argv": [
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-04-geometry-of-order-v01\\native\\target\\release\\fresh_lock.exe",
+    "D:\\thist-tr01-gf-04-data\\repro"
+   ],
+   "exit_code": 0,
+   "seconds": 188.566,
+   "peak_working_set_bytes": 63471616,
+   "output_sha256": {
+    "fresh-lock.json": "060551c7fe73c24f7a864f9e77e86a60c37b5e5f8c1c4290bfcac3dac352229c"
+   },
+   "stdout_tail": "random_2000\nrandom_deep_2000\nforest_8_trees\nchain_1500\nstar_1500\nbroad_6_ary_depth3\ncaterpillar_700\npermuted_random_1500\nrandom_8000\nrandom_20000\nok\n"
+  }
+ ],
+ "all_exit_codes_zero": true,
+ "total_seconds": 826.278,
+ "comparison_with_committed_results": [
+  {
+   "file": "anatomy.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "9fa045f7851954afce50e377210c5907633e9c49b23b55be1c56dfe833c9071a"
+  },
+  {
+   "file": "angular-reference.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "1e00bf23ee2bd5bc141cdd0e9cb4eed549e8d16b3eecb95fbc53194030898619"
+  },
+  {
+   "file": "cone-points.jsonl",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "a22aa6f4b430a77978ee67348fb8312dde9deae6877bdb6908b48fdaae053c46"
+  },
+  {
+   "file": "cone-reference.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": false,
+   "committed_sha256": "6a8c0c005895b36a317ca07ab74ff9ff15606f9e44d4c8c77557905c8ee63a84"
+  },
+  {
+   "file": "construction-atlas.json",
+   "present": true,
+   "equal": false,
+   "byte_identical": false,
+   "committed_sha256": "943f020519b56fef3ea23c5f76033b7535b35b6b72e385898008edcbddbf1b3d"
+  },
+  {
+   "file": "distance-first-edges.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "16894f460d441e081e3e421dcba1ff74db580a2f080231779668ef92df489235"
+  },
+  {
+   "file": "distance-first-reference.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "df86a79c6144778a0af9eb44dfb00edcbe0ea2f79cec3f1465d771f743ac6765"
+  },
+  {
+   "file": "fresh-lock.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": false,
+   "committed_sha256": "c4cf91000074333a6b5b29e993b3aa704ee4a62f7f9095870dd467cd8edf9e85"
+  },
+  {
+   "file": "real-h0-p2-reference.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "03220aa03ebbf228ea810dbc2d8ea3770d7ae035ad4a54cabac56de4b126e9eb"
+  },
+  {
+   "file": "real-h0-p2-sample.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "885def8ac862b31365fd1c4d78df5e1d53d88fb6a68b7d528a0fa11904bda553"
+  },
+  {
+   "file": "real-h0.json",
+   "present": true,
+   "equal": false,
+   "byte_identical": false,
+   "committed_sha256": "b2ff090f21291036a827673ba7d766829a568234af366f576d590aabf502bd6f"
+  },
+  {
+   "file": "real-h0scale-p2-reference.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "ff10be766102abea6c8eee252031a2d661758653e38916c75fd250e32879400a"
+  },
+  {
+   "file": "real-h0scale-p2-sample.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": true,
+   "committed_sha256": "b17f10ab622e11af86b9204a39afa7a41f73a7ec67bb0ee1c2bc883d5c91abb7"
+  },
+  {
+   "file": "real-h0scale.json",
+   "present": true,
+   "equal": false,
+   "byte_identical": false,
+   "committed_sha256": "5d71f4ed7676c76599e513218aed0e46b0bcbc6e848c56142798c18cfd56b0dd"
+  },
+  {
+   "file": "relation-study.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": false,
+   "committed_sha256": "26280dfbdc4f97901f13106710bad867ab9d1b8144103813bc36cd8db6cfa891"
+  },
+  {
+   "file": "transport-atlas.json",
+   "present": true,
+   "equal": true,
+   "byte_identical": false,
+   "committed_sha256": "6619da0e26828d2c9e27f95b9b5ebe336f7daca3213639f6b5509f476dfcdd7e"
+  }
+ ],
+ "all_results_reproduced": false,
+ "locked_sources_changed_since_lock": []
+}

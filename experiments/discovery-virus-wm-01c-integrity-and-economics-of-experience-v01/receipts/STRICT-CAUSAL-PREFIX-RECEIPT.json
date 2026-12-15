@@ -1,0 +1,475 @@
+{
+  "contract": "wm01c.strict-causal-prefix-receipt/v1",
+  "campaign": "discovery-virus-wm-01c-integrity-and-economics-of-experience-v01",
+  "frozen_generation_id": "DVRVGEN2",
+  "frozen_generation_sha256": "91723528479ca78a3586fc4469040ba76a8e37992d7f40d82a34833a368462bb",
+  "honest_phase_b_classification": "PREFIX_FILTERED_OFFLINE (NOT_TRUE_STRICT_CAUSAL)",
+  "executive_findings": {
+    "perturbations_tested": 7,
+    "phase_b_end_to_end_leaks_detected_out_of_7": 7,
+    "phase_b_memory_layer_leaks_detected_out_of_7": 7,
+    "clean_strict_causal_memory_layer_leaks_out_of_7": 0,
+    "clean_strict_causal_verified_zero_leak": true
+  },
+  "root_causes_identified": [
+    {
+      "stage": "observe_document_regime / evaluate_regime_hook (RG2, RG3)",
+      "location": "src/lifecycle/mod.rs:409 -> src/regime/mod.rs:118",
+      "severity": "MAJOR_MEMORY_LAYER_LEAK",
+      "mechanism": "Called once over full OperationalDocument (prefix + future suffix) before ExecutionMode::CausalPrefixOnly loop; leaks cap_ratio, pass1_ooo_fraction, pass1_repeat_surface_fraction, section_transition_rate, and sentence/admitted counts into every prefix candidate's gain_scale, preserve_floor_shift, and require_strict_corroboration."
+    },
+    {
+      "stage": "acquire_operational_relationships / acquire_witness_relationships_fast (AQ0..AQ7)",
+      "location": "src/lifecycle/mod.rs:410-414 -> src/acquisition/mod.rs:815,885,1032,1118,1342,1400",
+      "severity": "MAJOR_MEMORY_LAYER_LEAK",
+      "mechanism": "Called once over full document before CausalPrefixOnly loop; future suffix triggers global AQ0/AQ1 cap-48 + top-6 q truncation, AQ2b/c cap-576 truncation, AQ5 raw_head_counts>24 whole-head suppression, AQ6 tokens[te..te+2] cross-boundary lookahead, and downstream AQ7 conflict edge drops."
+    },
+    {
+      "stage": "Frozen DVRVGEN2 Base C4_SECTION feature lane",
+      "location": "src/features.rs:494-521",
+      "severity": "PARENT_SENSING_FIXED_HORIZON_LOOKAHEAD",
+      "mechanism": "C4_SECTION aggregates tokens in [sid-2..=sid+2] (reading sid+1 even across paragraph breaks and sid+2 within section), giving parent DVRVGEN2 a +2 sentence lookahead horizon. Candidates at sid <= k_P - 3 are strictly outside this horizon."
+    },
+    {
+      "stage": "Frozen DVRVGEN2 RF3 right-boundary token feature",
+      "location": "src/kernel/mod.rs:1239,1273",
+      "severity": "PARENT_SENSING_1_TOKEN_BOUNDARY_LOOKAHEAD",
+      "mechanism": "RF3 reads tokens[te] without a sentence-boundary guard, affecting a candidate only if it ends on the exact final token of prefix P."
+    },
+    {
+      "stage": "Frozen P6/P5 repair seed budget cap",
+      "location": "src/recognition/mod.rs:372-376",
+      "severity": "PARENT_SENSING_GLOBAL_CAP_LEAK",
+      "mechanism": "extract_p0_from_prepared populates seeds_for_repair across the entire document before bf5 seeds are appended up to seeds_for_repair.len() < 48; future P0 hits in suffix can displace prefix bf5 repair seeds when total P0 < 48 in P and >= 48 in P||S."
+    },
+    {
+      "stage": "ExactWitnessRegister (ExecutionMode::CausalPrefixOnly)",
+      "location": "src/exact_register/mod.rs:862-1059",
+      "severity": "CLEAN_WHEN_FED_PREFIX_ONLY_INPUTS",
+      "mechanism": "Left-to-right read-before-write with w.end_byte <= target.start_byte is strictly causal once regime telemetry and relationship acquisition are prefix-scoped."
+    }
+  ],
+  "clean_strict_causal_contract": {
+    "memory_layer_rule": "F_mem,<=t(X_A) == F_mem,<=t(X_B) bitwise via observe_prefix_regime(<=cand.end_byte) + prefix-only acquisition(<=cand.end_byte) + CausalPrefixOnly register",
+    "end_to_end_declared_stable_boundary": "Prefix P ending in closed sentence terminator + whitespace, evaluated on horizon-safe sentences sid <= k_P - 3 (or with prefix-local P5 + causal C4_SECTION in any future streaming frontend)"
+  },
+  "natural_doc_midpoint_truncation_audit": {
+    "natural_docs_tested": 20,
+    "phase_b_rg3_leaked_docs": 20,
+    "phase_b_rg3_prefix_score_diffs": 15,
+    "phase_b_rg3_prefix_disp_diffs": 1,
+    "phase_b_rg3_prefix_disp_flip_doc_ids": [
+      "atlas:document:gum:GUM_bio_bernoulli"
+    ],
+    "phase_b_acq_prefix_edge_diff_docs": 3,
+    "clean_strict_causal_leaked_docs": 0
+  },
+  "seven_suffix_perturbations": [
+    {
+      "perturbation_id": "P1_ADDITIONAL_ENTITY_REPETITIONS",
+      "name": "Additional entity repetitions in suffix",
+      "target_mechanism": "RG3 pass1_repeat_surface_fraction + AQ0 cap-48 + P5 seeds_for_repair cap-48",
+      "prefix_bytes": 473,
+      "prefix_sentences": 8,
+      "prefix_candidates_a": 128,
+      "prefix_candidates_b": 128,
+      "stage_audit_phase_b_end_to_end": {
+        "token_diffs_in_prefix": 0,
+        "sentence_span_diffs_in_prefix": 0,
+        "p6_candidate_span_sym_diff_in_prefix": 0,
+        "frozen_score_diffs_all_prefix": 16,
+        "frozen_score_diffs_horizon_safe_sid_le_kp_minus_3": 0,
+        "frozen_disp_diffs_all_prefix": 0,
+        "frozen_disp_diffs_horizon_safe": 0,
+        "bc1_diffs_all_prefix": 0,
+        "u4_diffs_all_prefix": 16,
+        "regime_telemetry_leaked": true,
+        "rg2_regime_class_flipped": false,
+        "rg2_class_a": "DENSE_REPEAT_PROPER",
+        "rg2_class_b": "DENSE_REPEAT_PROPER",
+        "rg3_gain_scale_a": 0.8344723183391004,
+        "rg3_gain_scale_b": 0.9811728873457748,
+        "rg3_gain_scale_abs_diff": 0.1467005690066744,
+        "rg3_preserve_floor_abs_diff": 0.005094951366373321,
+        "e2e_phase_b_rg3_score_diffs": 16,
+        "e2e_phase_b_rg3_disp_diffs": 0,
+        "e2e_phase_b_rg3_max_g_diff": 0
+      },
+      "stage_audit_phase_b_memory_layer_isolated": {
+        "acq_prefix_to_prefix_edge_sym_diff": 200,
+        "acq_diff_by_rule": {
+          "AQ0": 48,
+          "AQ1": 0,
+          "AQ2": 28,
+          "AQ3": 0,
+          "AQ4": 0,
+          "AQ5": 102,
+          "AQ6": 22,
+          "AQ7": 0
+        },
+        "phase_b_rg3_causal_score_diffs": 0,
+        "phase_b_rg3_causal_disp_diffs": 0,
+        "phase_b_rg3_causal_max_g_diff": 0,
+        "phase_b_rg0_causal_score_diffs": 0,
+        "phase_b_rg0_causal_disp_diffs": 0,
+        "phase_b_rg0_causal_max_g_diff": 0
+      },
+      "stage_audit_clean_strict_causal_reference": {
+        "memory_layer_bitwise_score_diffs": 0,
+        "memory_layer_disp_diffs": 0,
+        "memory_layer_max_g_diff": 0,
+        "memory_layer_bitwise_invariant": true,
+        "e2e_horizon_safe_sid_le_kp_minus_3_score_diffs": 0,
+        "e2e_horizon_safe_sid_le_kp_minus_3_disp_diffs": 0
+      }
+    },
+    {
+      "perturbation_id": "P2_FUTURE_CONTRADICTORY_CLASSIFICATIONS",
+      "name": "Future contradictory classifications / OOO shift in suffix",
+      "target_mechanism": "AQ7 / ExactWitnessRegister causal filter + RG3 pass1_ooo_fraction & RG2 class flip",
+      "prefix_bytes": 473,
+      "prefix_sentences": 8,
+      "prefix_candidates_a": 128,
+      "prefix_candidates_b": 128,
+      "stage_audit_phase_b_end_to_end": {
+        "token_diffs_in_prefix": 0,
+        "sentence_span_diffs_in_prefix": 0,
+        "p6_candidate_span_sym_diff_in_prefix": 0,
+        "frozen_score_diffs_all_prefix": 16,
+        "frozen_score_diffs_horizon_safe_sid_le_kp_minus_3": 0,
+        "frozen_disp_diffs_all_prefix": 0,
+        "frozen_disp_diffs_horizon_safe": 0,
+        "bc1_diffs_all_prefix": 0,
+        "u4_diffs_all_prefix": 16,
+        "regime_telemetry_leaked": true,
+        "rg2_regime_class_flipped": false,
+        "rg2_class_a": "DENSE_REPEAT_PROPER",
+        "rg2_class_b": "DENSE_REPEAT_PROPER",
+        "rg3_gain_scale_a": 0.8434027777777778,
+        "rg3_gain_scale_b": 0.7929138321995465,
+        "rg3_gain_scale_abs_diff": 0.05048894557823136,
+        "rg3_preserve_floor_abs_diff": 0.003968253968253969,
+        "e2e_phase_b_rg3_score_diffs": 16,
+        "e2e_phase_b_rg3_disp_diffs": 0,
+        "e2e_phase_b_rg3_max_g_diff": 0
+      },
+      "stage_audit_phase_b_memory_layer_isolated": {
+        "acq_prefix_to_prefix_edge_sym_diff": 32,
+        "acq_diff_by_rule": {
+          "AQ0": 0,
+          "AQ1": 0,
+          "AQ2": 0,
+          "AQ3": 0,
+          "AQ4": 0,
+          "AQ5": 0,
+          "AQ6": 32,
+          "AQ7": 0
+        },
+        "phase_b_rg3_causal_score_diffs": 0,
+        "phase_b_rg3_causal_disp_diffs": 0,
+        "phase_b_rg3_causal_max_g_diff": 0,
+        "phase_b_rg0_causal_score_diffs": 0,
+        "phase_b_rg0_causal_disp_diffs": 0,
+        "phase_b_rg0_causal_max_g_diff": 0
+      },
+      "stage_audit_clean_strict_causal_reference": {
+        "memory_layer_bitwise_score_diffs": 0,
+        "memory_layer_disp_diffs": 0,
+        "memory_layer_max_g_diff": 0,
+        "memory_layer_bitwise_invariant": true,
+        "e2e_horizon_safe_sid_le_kp_minus_3_score_diffs": 0,
+        "e2e_horizon_safe_sid_le_kp_minus_3_disp_diffs": 0
+      }
+    },
+    {
+      "perturbation_id": "P3_CAPITALIZATION_CHANGES",
+      "name": "Capitalization distribution changes in suffix",
+      "target_mechanism": "observe_document_regime cap_ratio / all_caps_ratio -> RG2/RG3 full-doc leak",
+      "prefix_bytes": 473,
+      "prefix_sentences": 8,
+      "prefix_candidates_a": 128,
+      "prefix_candidates_b": 128,
+      "stage_audit_phase_b_end_to_end": {
+        "token_diffs_in_prefix": 0,
+        "sentence_span_diffs_in_prefix": 0,
+        "p6_candidate_span_sym_diff_in_prefix": 0,
+        "frozen_score_diffs_all_prefix": 16,
+        "frozen_score_diffs_horizon_safe_sid_le_kp_minus_3": 0,
+        "frozen_disp_diffs_all_prefix": 0,
+        "frozen_disp_diffs_horizon_safe": 0,
+        "bc1_diffs_all_prefix": 1,
+        "u4_diffs_all_prefix": 16,
+        "regime_telemetry_leaked": true,
+        "rg2_regime_class_flipped": true,
+        "rg2_class_a": "DENSE_REPEAT_PROPER",
+        "rg2_class_b": "SPARSE_CAP_OR_HIGH_OOO",
+        "rg3_gain_scale_a": 0.8344723183391004,
+        "rg3_gain_scale_b": 0.8344723183391004,
+        "rg3_gain_scale_abs_diff": 0,
+        "rg3_preserve_floor_abs_diff": 0,
+        "e2e_phase_b_rg3_score_diffs": 16,
+        "e2e_phase_b_rg3_disp_diffs": 0,
+        "e2e_phase_b_rg3_max_g_diff": 0
+      },
+      "stage_audit_phase_b_memory_layer_isolated": {
+        "acq_prefix_to_prefix_edge_sym_diff": 22,
+        "acq_diff_by_rule": {
+          "AQ0": 0,
+          "AQ1": 0,
+          "AQ2": 0,
+          "AQ3": 0,
+          "AQ4": 0,
+          "AQ5": 0,
+          "AQ6": 22,
+          "AQ7": 0
+        },
+        "phase_b_rg3_causal_score_diffs": 0,
+        "phase_b_rg3_causal_disp_diffs": 0,
+        "phase_b_rg3_causal_max_g_diff": 0,
+        "phase_b_rg0_causal_score_diffs": 0,
+        "phase_b_rg0_causal_disp_diffs": 0,
+        "phase_b_rg0_causal_max_g_diff": 0
+      },
+      "stage_audit_clean_strict_causal_reference": {
+        "memory_layer_bitwise_score_diffs": 0,
+        "memory_layer_disp_diffs": 0,
+        "memory_layer_max_g_diff": 0,
+        "memory_layer_bitwise_invariant": true,
+        "e2e_horizon_safe_sid_le_kp_minus_3_score_diffs": 0,
+        "e2e_horizon_safe_sid_le_kp_minus_3_disp_diffs": 0
+      }
+    },
+    {
+      "perturbation_id": "P4_ADDITIONAL_ALIASES",
+      "name": "Additional aliases & shared heads in suffix",
+      "target_mechanism": "acquire_operational_relationships AQ2 cap-576 + AQ5 raw_head_counts>24 full-doc leak",
+      "prefix_bytes": 473,
+      "prefix_sentences": 8,
+      "prefix_candidates_a": 128,
+      "prefix_candidates_b": 128,
+      "stage_audit_phase_b_end_to_end": {
+        "token_diffs_in_prefix": 0,
+        "sentence_span_diffs_in_prefix": 0,
+        "p6_candidate_span_sym_diff_in_prefix": 0,
+        "frozen_score_diffs_all_prefix": 16,
+        "frozen_score_diffs_horizon_safe_sid_le_kp_minus_3": 0,
+        "frozen_disp_diffs_all_prefix": 0,
+        "frozen_disp_diffs_horizon_safe": 0,
+        "bc1_diffs_all_prefix": 0,
+        "u4_diffs_all_prefix": 16,
+        "regime_telemetry_leaked": true,
+        "rg2_regime_class_flipped": false,
+        "rg2_class_a": "DENSE_REPEAT_PROPER",
+        "rg2_class_b": "DENSE_REPEAT_PROPER",
+        "rg3_gain_scale_a": 0.8344723183391004,
+        "rg3_gain_scale_b": 0.8389119026053597,
+        "rg3_gain_scale_abs_diff": 0.004439584266259344,
+        "rg3_preserve_floor_abs_diff": 0.016745384285100903,
+        "e2e_phase_b_rg3_score_diffs": 16,
+        "e2e_phase_b_rg3_disp_diffs": 0,
+        "e2e_phase_b_rg3_max_g_diff": 0
+      },
+      "stage_audit_phase_b_memory_layer_isolated": {
+        "acq_prefix_to_prefix_edge_sym_diff": 105,
+        "acq_diff_by_rule": {
+          "AQ0": 25,
+          "AQ1": 0,
+          "AQ2": 0,
+          "AQ3": 0,
+          "AQ4": 0,
+          "AQ5": 58,
+          "AQ6": 22,
+          "AQ7": 0
+        },
+        "phase_b_rg3_causal_score_diffs": 0,
+        "phase_b_rg3_causal_disp_diffs": 0,
+        "phase_b_rg3_causal_max_g_diff": 0,
+        "phase_b_rg0_causal_score_diffs": 0,
+        "phase_b_rg0_causal_disp_diffs": 0,
+        "phase_b_rg0_causal_max_g_diff": 0
+      },
+      "stage_audit_clean_strict_causal_reference": {
+        "memory_layer_bitwise_score_diffs": 0,
+        "memory_layer_disp_diffs": 0,
+        "memory_layer_max_g_diff": 0,
+        "memory_layer_bitwise_invariant": true,
+        "e2e_horizon_safe_sid_le_kp_minus_3_score_diffs": 0,
+        "e2e_horizon_safe_sid_le_kp_minus_3_disp_diffs": 0
+      }
+    },
+    {
+      "perturbation_id": "P5_LARGE_SUFFIX_EXPANSION",
+      "name": "Large suffix expansion (60 dense entity sentences)",
+      "target_mechanism": "P5 seeds_for_repair<48 global cap + AQ0/AQ5/AQ6 global caps + RG2/RG3 density/repeat leak",
+      "prefix_bytes": 473,
+      "prefix_sentences": 8,
+      "prefix_candidates_a": 128,
+      "prefix_candidates_b": 128,
+      "stage_audit_phase_b_end_to_end": {
+        "token_diffs_in_prefix": 0,
+        "sentence_span_diffs_in_prefix": 0,
+        "p6_candidate_span_sym_diff_in_prefix": 0,
+        "frozen_score_diffs_all_prefix": 5,
+        "frozen_score_diffs_horizon_safe_sid_le_kp_minus_3": 0,
+        "frozen_disp_diffs_all_prefix": 0,
+        "frozen_disp_diffs_horizon_safe": 0,
+        "bc1_diffs_all_prefix": 0,
+        "u4_diffs_all_prefix": 0,
+        "regime_telemetry_leaked": true,
+        "rg2_regime_class_flipped": false,
+        "rg2_class_a": "DENSE_REPEAT_PROPER",
+        "rg2_class_b": "DENSE_REPEAT_PROPER",
+        "rg3_gain_scale_a": 0.8344723183391004,
+        "rg3_gain_scale_b": 0.7287913241773816,
+        "rg3_gain_scale_abs_diff": 0.10568099416171883,
+        "rg3_preserve_floor_abs_diff": 0.025082114063899673,
+        "e2e_phase_b_rg3_score_diffs": 5,
+        "e2e_phase_b_rg3_disp_diffs": 0,
+        "e2e_phase_b_rg3_max_g_diff": 0
+      },
+      "stage_audit_phase_b_memory_layer_isolated": {
+        "acq_prefix_to_prefix_edge_sym_diff": 0,
+        "acq_diff_by_rule": {
+          "AQ0": 0,
+          "AQ1": 0,
+          "AQ2": 0,
+          "AQ3": 0,
+          "AQ4": 0,
+          "AQ5": 0,
+          "AQ6": 0,
+          "AQ7": 0
+        },
+        "phase_b_rg3_causal_score_diffs": 0,
+        "phase_b_rg3_causal_disp_diffs": 0,
+        "phase_b_rg3_causal_max_g_diff": 0,
+        "phase_b_rg0_causal_score_diffs": 0,
+        "phase_b_rg0_causal_disp_diffs": 0,
+        "phase_b_rg0_causal_max_g_diff": 0
+      },
+      "stage_audit_clean_strict_causal_reference": {
+        "memory_layer_bitwise_score_diffs": 0,
+        "memory_layer_disp_diffs": 0,
+        "memory_layer_max_g_diff": 0,
+        "memory_layer_bitwise_invariant": true,
+        "e2e_horizon_safe_sid_le_kp_minus_3_score_diffs": 0,
+        "e2e_horizon_safe_sid_le_kp_minus_3_disp_diffs": 0
+      }
+    },
+    {
+      "perturbation_id": "P6_NEW_SECTION_BOUNDARIES",
+      "name": "New paragraph / section boundaries in suffix",
+      "target_mechanism": "observe_document_regime section_transitions/section_transition_rate + C4_SECTION boundary",
+      "prefix_bytes": 473,
+      "prefix_sentences": 8,
+      "prefix_candidates_a": 128,
+      "prefix_candidates_b": 128,
+      "stage_audit_phase_b_end_to_end": {
+        "token_diffs_in_prefix": 0,
+        "sentence_span_diffs_in_prefix": 0,
+        "p6_candidate_span_sym_diff_in_prefix": 0,
+        "frozen_score_diffs_all_prefix": 5,
+        "frozen_score_diffs_horizon_safe_sid_le_kp_minus_3": 0,
+        "frozen_disp_diffs_all_prefix": 0,
+        "frozen_disp_diffs_horizon_safe": 0,
+        "bc1_diffs_all_prefix": 0,
+        "u4_diffs_all_prefix": 0,
+        "regime_telemetry_leaked": true,
+        "rg2_regime_class_flipped": false,
+        "rg2_class_a": "DENSE_REPEAT_PROPER",
+        "rg2_class_b": "DENSE_REPEAT_PROPER",
+        "rg3_gain_scale_a": 0.8344723183391004,
+        "rg3_gain_scale_b": 0.8344723183391004,
+        "rg3_gain_scale_abs_diff": 0,
+        "rg3_preserve_floor_abs_diff": 0,
+        "e2e_phase_b_rg3_score_diffs": 5,
+        "e2e_phase_b_rg3_disp_diffs": 0,
+        "e2e_phase_b_rg3_max_g_diff": 0
+      },
+      "stage_audit_phase_b_memory_layer_isolated": {
+        "acq_prefix_to_prefix_edge_sym_diff": 0,
+        "acq_diff_by_rule": {
+          "AQ0": 0,
+          "AQ1": 0,
+          "AQ2": 0,
+          "AQ3": 0,
+          "AQ4": 0,
+          "AQ5": 0,
+          "AQ6": 0,
+          "AQ7": 0
+        },
+        "phase_b_rg3_causal_score_diffs": 0,
+        "phase_b_rg3_causal_disp_diffs": 0,
+        "phase_b_rg3_causal_max_g_diff": 0,
+        "phase_b_rg0_causal_score_diffs": 0,
+        "phase_b_rg0_causal_disp_diffs": 0,
+        "phase_b_rg0_causal_max_g_diff": 0
+      },
+      "stage_audit_clean_strict_causal_reference": {
+        "memory_layer_bitwise_score_diffs": 0,
+        "memory_layer_disp_diffs": 0,
+        "memory_layer_max_g_diff": 0,
+        "memory_layer_bitwise_invariant": true,
+        "e2e_horizon_safe_sid_le_kp_minus_3_score_diffs": 0,
+        "e2e_horizon_safe_sid_le_kp_minus_3_disp_diffs": 0
+      }
+    },
+    {
+      "perturbation_id": "P7_NESTED_FUTURE_CANDIDATES",
+      "name": "Nested multi-token future candidates in suffix",
+      "target_mechanism": "P6/P5 candidate enumeration + BC1 suppression + AQ5/RG3 suffix leak",
+      "prefix_bytes": 473,
+      "prefix_sentences": 8,
+      "prefix_candidates_a": 128,
+      "prefix_candidates_b": 128,
+      "stage_audit_phase_b_end_to_end": {
+        "token_diffs_in_prefix": 0,
+        "sentence_span_diffs_in_prefix": 0,
+        "p6_candidate_span_sym_diff_in_prefix": 0,
+        "frozen_score_diffs_all_prefix": 16,
+        "frozen_score_diffs_horizon_safe_sid_le_kp_minus_3": 0,
+        "frozen_disp_diffs_all_prefix": 0,
+        "frozen_disp_diffs_horizon_safe": 0,
+        "bc1_diffs_all_prefix": 1,
+        "u4_diffs_all_prefix": 16,
+        "regime_telemetry_leaked": true,
+        "rg2_regime_class_flipped": false,
+        "rg2_class_a": "DENSE_REPEAT_PROPER",
+        "rg2_class_b": "DENSE_REPEAT_PROPER",
+        "rg3_gain_scale_a": 0.8344723183391004,
+        "rg3_gain_scale_b": 0.6637927054478301,
+        "rg3_gain_scale_abs_diff": 0.17067961289127032,
+        "rg3_preserve_floor_abs_diff": 0.03095975232198142,
+        "e2e_phase_b_rg3_score_diffs": 16,
+        "e2e_phase_b_rg3_disp_diffs": 0,
+        "e2e_phase_b_rg3_max_g_diff": 0
+      },
+      "stage_audit_phase_b_memory_layer_isolated": {
+        "acq_prefix_to_prefix_edge_sym_diff": 102,
+        "acq_diff_by_rule": {
+          "AQ0": 0,
+          "AQ1": 0,
+          "AQ2": 20,
+          "AQ3": 0,
+          "AQ4": 0,
+          "AQ5": 78,
+          "AQ6": 4,
+          "AQ7": 0
+        },
+        "phase_b_rg3_causal_score_diffs": 0,
+        "phase_b_rg3_causal_disp_diffs": 0,
+        "phase_b_rg3_causal_max_g_diff": 0,
+        "phase_b_rg0_causal_score_diffs": 0,
+        "phase_b_rg0_causal_disp_diffs": 0,
+        "phase_b_rg0_causal_max_g_diff": 0
+      },
+      "stage_audit_clean_strict_causal_reference": {
+        "memory_layer_bitwise_score_diffs": 0,
+        "memory_layer_disp_diffs": 0,
+        "memory_layer_max_g_diff": 0,
+        "memory_layer_bitwise_invariant": true,
+        "e2e_horizon_safe_sid_le_kp_minus_3_score_diffs": 0,
+        "e2e_horizon_safe_sid_le_kp_minus_3_disp_diffs": 0
+      }
+    }
+  ]
+}

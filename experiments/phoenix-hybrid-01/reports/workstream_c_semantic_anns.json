@@ -1,0 +1,1467 @@
+{
+  "index_builds": [
+    {
+      "index_id": "exact_bge_small_q",
+      "model_id": "bge_small_q",
+      "format": "PHXE1 exact f32",
+      "build_ms": 0.0,
+      "index_file_bytes": 827840,
+      "backing_phxe1_bytes": 827840,
+      "combined_bytes": 827840,
+      "bytes_per_vector": 1632.820512820513,
+      "estimated_ram_bytes": 778752,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxe1\\bge_small_q.spans.phxe1",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "Exact uncompressed f32 page ground truth for ANNS fidelity and semantic comparison."
+    },
+    {
+      "index_id": "tq2_bge_small_q",
+      "model_id": "bge_small_q",
+      "format": "PHXTQ001 (2-bit Walsh-Hadamard)",
+      "build_ms": 179.0054,
+      "index_file_bytes": 55808,
+      "backing_phxe1_bytes": 827840,
+      "combined_bytes": 883648,
+      "bytes_per_vector": 110.0749506903353,
+      "estimated_ram_bytes": 55808,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxq1\\bge_small_q.b2.phxq1",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "Compressed .phxq1 index; reranked runs require backing .phxe1 exact vector slab."
+    },
+    {
+      "index_id": "tq4_bge_small_q",
+      "model_id": "bge_small_q",
+      "format": "PHXTQ001 (4-bit Walsh-Hadamard)",
+      "build_ms": 11.796600000000002,
+      "index_file_bytes": 104960,
+      "backing_phxe1_bytes": 827840,
+      "combined_bytes": 932800,
+      "bytes_per_vector": 207.0216962524655,
+      "estimated_ram_bytes": 104960,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxq1\\bge_small_q.b4.phxq1",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "Compressed .phxq1 index; reranked runs require backing .phxe1 exact vector slab."
+    },
+    {
+      "index_id": "phxann2_sphere_bge_small_q",
+      "model_id": "bge_small_q",
+      "format": "PHXANN2 mmap HNSW (SphereCosine)",
+      "build_ms": 2725.8087,
+      "index_file_bytes": 874568,
+      "backing_phxe1_bytes": 827840,
+      "combined_bytes": 874568,
+      "bytes_per_vector": 1724.9861932938857,
+      "estimated_ram_bytes": 874568,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxann2\\bge_small_q.sphere.phxann2",
+      "diskann_readiness": {
+        "page_aligned_sections": true,
+        "full_precision_vectors": true,
+        "stable_external_ids": true,
+        "base_graph_csr": true,
+        "filter_tags": true,
+        "tombstones": true,
+        "vamana_built": false,
+        "pq_codes": false,
+        "asynchronous_beam_io": false
+      },
+      "tag_filter_smoke_passed": true,
+      "honesty_note": "PHXANN2 is a DiskANN-ready mmap HNSW archive (vamana_built=false, pq_codes=false, async_beam_io=false); NOT completed Vamana/DiskANN."
+    },
+    {
+      "index_id": "lsh_cpu_bge_small_q",
+      "model_id": "bge_small_q",
+      "format": "CPU 16x8 hyperplane LSH + f64 exact rescore",
+      "build_ms": 22.0944,
+      "index_file_bytes": 0,
+      "backing_phxe1_bytes": 827840,
+      "combined_bytes": 827840,
+      "bytes_per_vector": 574.8639053254437,
+      "estimated_ram_bytes": 1070208,
+      "path": "in-memory (derived from .phxe1)",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "CPU PHXVIDX2-equivalent shortlist + f64 exact rescore while vector-wgpu-kernel offline dependency bit-set v0.10.0 is blocked."
+    },
+    {
+      "index_id": "exact_gemma300_q4",
+      "model_id": "gemma300_q4",
+      "format": "PHXE1 exact f32",
+      "build_ms": 0.0,
+      "index_file_bytes": 1606592,
+      "backing_phxe1_bytes": 1606592,
+      "combined_bytes": 1606592,
+      "bytes_per_vector": 3168.8205128205127,
+      "estimated_ram_bytes": 1557504,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxe1\\gemma300_q4.spans.phxe1",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "Exact uncompressed f32 page ground truth for ANNS fidelity and semantic comparison."
+    },
+    {
+      "index_id": "tq2_gemma300_q4",
+      "model_id": "gemma300_q4",
+      "format": "PHXTQ001 (2-bit Walsh-Hadamard)",
+      "build_ms": 12.1447,
+      "index_file_bytes": 104960,
+      "backing_phxe1_bytes": 1606592,
+      "combined_bytes": 1711552,
+      "bytes_per_vector": 207.0216962524655,
+      "estimated_ram_bytes": 104960,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxq1\\gemma300_q4.b2.phxq1",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "Compressed .phxq1 index; reranked runs require backing .phxe1 exact vector slab."
+    },
+    {
+      "index_id": "tq4_gemma300_q4",
+      "model_id": "gemma300_q4",
+      "format": "PHXTQ001 (4-bit Walsh-Hadamard)",
+      "build_ms": 11.7604,
+      "index_file_bytes": 203264,
+      "backing_phxe1_bytes": 1606592,
+      "combined_bytes": 1809856,
+      "bytes_per_vector": 400.91518737672584,
+      "estimated_ram_bytes": 203264,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxq1\\gemma300_q4.b4.phxq1",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "Compressed .phxq1 index; reranked runs require backing .phxe1 exact vector slab."
+    },
+    {
+      "index_id": "phxann2_sphere_gemma300_q4",
+      "model_id": "gemma300_q4",
+      "format": "PHXANN2 mmap HNSW (SphereCosine)",
+      "build_ms": 3985.7641,
+      "index_file_bytes": 1652808,
+      "backing_phxe1_bytes": 1606592,
+      "combined_bytes": 1652808,
+      "bytes_per_vector": 3259.976331360947,
+      "estimated_ram_bytes": 1652808,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxann2\\gemma300_q4.sphere.phxann2",
+      "diskann_readiness": {
+        "page_aligned_sections": true,
+        "full_precision_vectors": true,
+        "stable_external_ids": true,
+        "base_graph_csr": true,
+        "filter_tags": true,
+        "tombstones": true,
+        "vamana_built": false,
+        "pq_codes": false,
+        "asynchronous_beam_io": false
+      },
+      "tag_filter_smoke_passed": true,
+      "honesty_note": "PHXANN2 is a DiskANN-ready mmap HNSW archive (vamana_built=false, pq_codes=false, async_beam_io=false); NOT completed Vamana/DiskANN."
+    },
+    {
+      "index_id": "lsh_cpu_gemma300_q4",
+      "model_id": "gemma300_q4",
+      "format": "CPU 16x8 hyperplane LSH + f64 exact rescore",
+      "build_ms": 46.1432,
+      "index_file_bytes": 0,
+      "backing_phxe1_bytes": 1606592,
+      "combined_bytes": 1606592,
+      "bytes_per_vector": 1019.7712031558185,
+      "estimated_ram_bytes": 2074528,
+      "path": "in-memory (derived from .phxe1)",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "CPU PHXVIDX2-equivalent shortlist + f64 exact rescore while vector-wgpu-kernel offline dependency bit-set v0.10.0 is blocked."
+    },
+    {
+      "index_id": "exact_jina_v5_nano_q4f16",
+      "model_id": "jina_v5_nano_q4f16",
+      "format": "PHXE1 exact f32",
+      "build_ms": 0.0,
+      "index_file_bytes": 1606592,
+      "backing_phxe1_bytes": 1606592,
+      "combined_bytes": 1606592,
+      "bytes_per_vector": 3168.8205128205127,
+      "estimated_ram_bytes": 1557504,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxe1\\jina_v5_nano_q4f16.spans.phxe1",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "Exact uncompressed f32 page ground truth for ANNS fidelity and semantic comparison."
+    },
+    {
+      "index_id": "tq2_jina_v5_nano_q4f16",
+      "model_id": "jina_v5_nano_q4f16",
+      "format": "PHXTQ001 (2-bit Walsh-Hadamard)",
+      "build_ms": 12.3781,
+      "index_file_bytes": 104960,
+      "backing_phxe1_bytes": 1606592,
+      "combined_bytes": 1711552,
+      "bytes_per_vector": 207.0216962524655,
+      "estimated_ram_bytes": 104960,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxq1\\jina_v5_nano_q4f16.b2.phxq1",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "Compressed .phxq1 index; reranked runs require backing .phxe1 exact vector slab."
+    },
+    {
+      "index_id": "tq4_jina_v5_nano_q4f16",
+      "model_id": "jina_v5_nano_q4f16",
+      "format": "PHXTQ001 (4-bit Walsh-Hadamard)",
+      "build_ms": 11.6197,
+      "index_file_bytes": 203264,
+      "backing_phxe1_bytes": 1606592,
+      "combined_bytes": 1809856,
+      "bytes_per_vector": 400.91518737672584,
+      "estimated_ram_bytes": 203264,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxq1\\jina_v5_nano_q4f16.b4.phxq1",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "Compressed .phxq1 index; reranked runs require backing .phxe1 exact vector slab."
+    },
+    {
+      "index_id": "phxann2_sphere_jina_v5_nano_q4f16",
+      "model_id": "jina_v5_nano_q4f16",
+      "format": "PHXANN2 mmap HNSW (SphereCosine)",
+      "build_ms": 3951.2103,
+      "index_file_bytes": 1652808,
+      "backing_phxe1_bytes": 1606592,
+      "combined_bytes": 1652808,
+      "bytes_per_vector": 3259.976331360947,
+      "estimated_ram_bytes": 1652808,
+      "path": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01\\indexes\\phxann2\\jina_v5_nano_q4f16.sphere.phxann2",
+      "diskann_readiness": {
+        "page_aligned_sections": true,
+        "full_precision_vectors": true,
+        "stable_external_ids": true,
+        "base_graph_csr": true,
+        "filter_tags": true,
+        "tombstones": true,
+        "vamana_built": false,
+        "pq_codes": false,
+        "asynchronous_beam_io": false
+      },
+      "tag_filter_smoke_passed": true,
+      "honesty_note": "PHXANN2 is a DiskANN-ready mmap HNSW archive (vamana_built=false, pq_codes=false, async_beam_io=false); NOT completed Vamana/DiskANN."
+    },
+    {
+      "index_id": "lsh_cpu_jina_v5_nano_q4f16",
+      "model_id": "jina_v5_nano_q4f16",
+      "format": "CPU 16x8 hyperplane LSH + f64 exact rescore",
+      "build_ms": 50.1469,
+      "index_file_bytes": 0,
+      "backing_phxe1_bytes": 1606592,
+      "combined_bytes": 1606592,
+      "bytes_per_vector": 1027.7238658777121,
+      "estimated_ram_bytes": 2078560,
+      "path": "in-memory (derived from .phxe1)",
+      "diskann_readiness": null,
+      "tag_filter_smoke_passed": null,
+      "honesty_note": "CPU PHXVIDX2-equivalent shortlist + f64 exact rescore while vector-wgpu-kernel offline dependency bit-set v0.10.0 is blocked."
+    }
+  ],
+  "method_summaries": [
+    {
+      "method_id": "exact_bge_small_q",
+      "category": "semantic_exact",
+      "query_count": 20,
+      "recall_at_5": 0.5275,
+      "recall_at_10": 0.6624999999999999,
+      "recall_at_20": 0.7,
+      "doc_recall_at_10": 0.875,
+      "mrr_at_10": 0.79375,
+      "ndcg_at_10": 0.60680393738345,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 59.9899,
+        "warm_mean_ms": 0.02791125,
+        "warm_p50_ms": 0.027,
+        "warm_p95_ms": 0.0329,
+        "warm_max_ms": 0.045399999999999996
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7285701762615653
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.75,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.672421011208237
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.6249999999999999,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.677722966052698
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5649163013930656
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.5208333333333333,
+          "mrr_at_10": 0.46875,
+          "ndcg_at_10": 0.390389232001684
+        }
+      },
+      "notes": "Exact unit-cosine over verified .phxe1 pages (507 spans)."
+    },
+    {
+      "method_id": "tq2_raw_bge_small_q",
+      "category": "semantic_turboquant_raw",
+      "query_count": 20,
+      "recall_at_5": 0.48583333333333323,
+      "recall_at_10": 0.6458333333333333,
+      "recall_at_20": 0.6874999999999999,
+      "doc_recall_at_10": 0.875,
+      "mrr_at_10": 0.7413095238095238,
+      "ndcg_at_10": 0.5721637772855539,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_bge_small_q",
+        "recall_at_5_vs_exact": 0.76,
+        "recall_at_10_vs_exact": 0.7849999999999999,
+        "ndcg_at_10_vs_exact": 0.8472463537647623,
+        "top1_exact_agreement": 0.85
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.0524,
+        "warm_mean_ms": 0.03991750000000001,
+        "warm_p50_ms": 0.036399999999999995,
+        "warm_p95_ms": 0.0555,
+        "warm_max_ms": 0.0671
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.8125,
+          "ndcg_at_10": 0.6947415795106526
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.75,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.6598480694924146
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.5416666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.5770171278140339
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5649163013930656
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.5208333333333333,
+          "mrr_at_10": 0.4357142857142857,
+          "ndcg_at_10": 0.36429580821760316
+        }
+      },
+      "notes": "Quantized-only TurboQuant scoring without exact .phxe1 reranking."
+    },
+    {
+      "method_id": "tq2_rerank32_bge_small_q",
+      "category": "semantic_turboquant_rerank",
+      "query_count": 20,
+      "recall_at_5": 0.5275,
+      "recall_at_10": 0.6458333333333333,
+      "recall_at_20": 0.7,
+      "doc_recall_at_10": 0.875,
+      "mrr_at_10": 0.79375,
+      "ndcg_at_10": 0.6000213387118276,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_bge_small_q",
+        "recall_at_5_vs_exact": 1.0,
+        "recall_at_10_vs_exact": 0.99,
+        "ndcg_at_10_vs_exact": 0.9936379211801049,
+        "top1_exact_agreement": 1.0
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.061099999999999995,
+        "warm_mean_ms": 0.054382500000000035,
+        "warm_p50_ms": 0.0571,
+        "warm_p95_ms": 0.06849999999999999,
+        "warm_max_ms": 0.0719
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7285701762615653
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.75,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.672421011208237
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.5416666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6438099726945861
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5649163013930656
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.5208333333333333,
+          "mrr_at_10": 0.46875,
+          "ndcg_at_10": 0.390389232001684
+        }
+      },
+      "notes": "TurboQuant top-32 candidate shortlist rescored on exact .phxe1 vectors."
+    },
+    {
+      "method_id": "tq4_raw_bge_small_q",
+      "category": "semantic_turboquant_raw",
+      "query_count": 20,
+      "recall_at_5": 0.5091666666666667,
+      "recall_at_10": 0.6624999999999999,
+      "recall_at_20": 0.7458333333333332,
+      "doc_recall_at_10": 0.875,
+      "mrr_at_10": 0.8162499999999999,
+      "ndcg_at_10": 0.6141715556470987,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_bge_small_q",
+        "recall_at_5_vs_exact": 0.9,
+        "recall_at_10_vs_exact": 0.9400000000000001,
+        "ndcg_at_10_vs_exact": 0.9608514684185309,
+        "top1_exact_agreement": 0.95
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.059500000000000004,
+        "warm_mean_ms": 0.062665,
+        "warm_p50_ms": 0.0592,
+        "warm_p95_ms": 0.0815,
+        "warm_max_ms": 0.0956
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7745529332654422
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.75,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.6684177340134027
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.6249999999999999,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.677722966052698
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5649163013930656
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.5208333333333333,
+          "mrr_at_10": 0.45625,
+          "ndcg_at_10": 0.38524784351088526
+        }
+      },
+      "notes": "Quantized-only TurboQuant scoring without exact .phxe1 reranking."
+    },
+    {
+      "method_id": "tq4_rerank32_bge_small_q",
+      "category": "semantic_turboquant_rerank",
+      "query_count": 20,
+      "recall_at_5": 0.5275,
+      "recall_at_10": 0.6624999999999999,
+      "recall_at_20": 0.7,
+      "doc_recall_at_10": 0.875,
+      "mrr_at_10": 0.79375,
+      "ndcg_at_10": 0.60680393738345,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_bge_small_q",
+        "recall_at_5_vs_exact": 1.0,
+        "recall_at_10_vs_exact": 1.0,
+        "ndcg_at_10_vs_exact": 1.0,
+        "top1_exact_agreement": 1.0
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.0686,
+        "warm_mean_ms": 0.06647374999999998,
+        "warm_p50_ms": 0.0608,
+        "warm_p95_ms": 0.0869,
+        "warm_max_ms": 0.0979
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7285701762615653
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.75,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.672421011208237
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.6249999999999999,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.677722966052698
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5649163013930656
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.5208333333333333,
+          "mrr_at_10": 0.46875,
+          "ndcg_at_10": 0.390389232001684
+        }
+      },
+      "notes": "TurboQuant top-32 candidate shortlist rescored on exact .phxe1 vectors."
+    },
+    {
+      "method_id": "phxann2_sphere_bge_small_q",
+      "category": "semantic_phxann2_hnsw",
+      "query_count": 20,
+      "recall_at_5": 0.5275,
+      "recall_at_10": 0.6624999999999999,
+      "recall_at_20": 0.7,
+      "doc_recall_at_10": 0.875,
+      "mrr_at_10": 0.79375,
+      "ndcg_at_10": 0.60680393738345,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_bge_small_q",
+        "recall_at_5_vs_exact": 1.0,
+        "recall_at_10_vs_exact": 1.0,
+        "ndcg_at_10_vs_exact": 1.0,
+        "top1_exact_agreement": 1.0
+      },
+      "latency_ms": {
+        "cold_first_ms": 28.0666,
+        "warm_mean_ms": 0.4272775000000001,
+        "warm_p50_ms": 0.4181,
+        "warm_p95_ms": 0.5496,
+        "warm_max_ms": 0.6657
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7285701762615653
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.75,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.672421011208237
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.6249999999999999,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.677722966052698
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5649163013930656
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.5208333333333333,
+          "mrr_at_10": 0.46875,
+          "ndcg_at_10": 0.390389232001684
+        }
+      },
+      "notes": "PHXANN2 mmap HNSW (SphereCosine, ef_search=64); DiskANN Vamana/PQ/beam-IO remain unbuilt."
+    },
+    {
+      "method_id": "lsh_cpu_f64_bge_small_q",
+      "category": "semantic_lsh_cpu",
+      "query_count": 20,
+      "recall_at_5": 0.4608333333333333,
+      "recall_at_10": 0.5958333333333333,
+      "recall_at_20": 0.6416666666666666,
+      "doc_recall_at_10": 0.7750000000000001,
+      "mrr_at_10": 0.7354166666666666,
+      "ndcg_at_10": 0.5472297172113165,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_bge_small_q",
+        "recall_at_5_vs_exact": 0.9200000000000002,
+        "recall_at_10_vs_exact": 0.8900000000000002,
+        "ndcg_at_10_vs_exact": 0.9288049089548588,
+        "top1_exact_agreement": 0.95
+      },
+      "latency_ms": {
+        "cold_first_ms": 25.971799999999998,
+        "warm_mean_ms": 0.22550749999999992,
+        "warm_p50_ms": 0.2086,
+        "warm_p95_ms": 0.36010000000000003,
+        "warm_max_ms": 0.5279
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7407499595975786
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.5416666666666666,
+          "mrr_at_10": 0.5833333333333333,
+          "ndcg_at_10": 0.4576795789633462
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.6249999999999999,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6791267159095433
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.3333333333333333,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.4238932778884183
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.6458333333333334,
+          "mrr_at_10": 0.46875,
+          "ndcg_at_10": 0.43469905369769596
+        }
+      },
+      "notes": "CPU 16-band x 8-bit hyperplane LSH shortlist rescored in f64."
+    },
+    {
+      "method_id": "exact_gemma300_q4",
+      "category": "semantic_exact",
+      "query_count": 20,
+      "recall_at_5": 0.7191666666666667,
+      "recall_at_10": 0.7708333333333334,
+      "recall_at_20": 0.8416666666666668,
+      "doc_recall_at_10": 0.925,
+      "mrr_at_10": 0.8583333333333334,
+      "ndcg_at_10": 0.7176013773733481,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.10569999999999999,
+        "warm_mean_ms": 0.0475125,
+        "warm_p50_ms": 0.0467,
+        "warm_p95_ms": 0.056,
+        "warm_max_ms": 0.0571
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.5938260403893597
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8694820269601629
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.7110412311244514
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7291666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7603001421380526
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.6666666666666666,
+          "ndcg_at_10": 0.653357446254714
+        }
+      },
+      "notes": "Exact unit-cosine over verified .phxe1 pages (507 spans)."
+    },
+    {
+      "method_id": "tq2_raw_gemma300_q4",
+      "category": "semantic_turboquant_raw",
+      "query_count": 20,
+      "recall_at_5": 0.6816666666666666,
+      "recall_at_10": 0.7583333333333334,
+      "recall_at_20": 0.825,
+      "doc_recall_at_10": 0.925,
+      "mrr_at_10": 0.86,
+      "ndcg_at_10": 0.7165677792404994,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_gemma300_q4",
+        "recall_at_5_vs_exact": 0.8699999999999999,
+        "recall_at_10_vs_exact": 0.885,
+        "ndcg_at_10_vs_exact": 0.9219957991161898,
+        "top1_exact_agreement": 0.8
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.079,
+        "warm_mean_ms": 0.06997500000000001,
+        "warm_p50_ms": 0.0628,
+        "warm_p95_ms": 0.0979,
+        "warm_max_ms": 0.147
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6452582482812901
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.845259278267153
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.6939292989772601
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7291666666666666,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.7042109241122566
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7291666666666666,
+          "mrr_at_10": 0.8,
+          "ndcg_at_10": 0.6941811465645368
+        }
+      },
+      "notes": "Quantized-only TurboQuant scoring without exact .phxe1 reranking."
+    },
+    {
+      "method_id": "tq2_rerank32_gemma300_q4",
+      "category": "semantic_turboquant_rerank",
+      "query_count": 20,
+      "recall_at_5": 0.7191666666666667,
+      "recall_at_10": 0.7708333333333334,
+      "recall_at_20": 0.8416666666666668,
+      "doc_recall_at_10": 0.925,
+      "mrr_at_10": 0.8583333333333334,
+      "ndcg_at_10": 0.7176013773733481,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_gemma300_q4",
+        "recall_at_5_vs_exact": 1.0,
+        "recall_at_10_vs_exact": 1.0,
+        "ndcg_at_10_vs_exact": 1.0,
+        "top1_exact_agreement": 1.0
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.0761,
+        "warm_mean_ms": 0.08048750000000005,
+        "warm_p50_ms": 0.0766,
+        "warm_p95_ms": 0.1048,
+        "warm_max_ms": 0.10880000000000001
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.5938260403893597
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8694820269601629
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.7110412311244514
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7291666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7603001421380526
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.6666666666666666,
+          "ndcg_at_10": 0.653357446254714
+        }
+      },
+      "notes": "TurboQuant top-32 candidate shortlist rescored on exact .phxe1 vectors."
+    },
+    {
+      "method_id": "tq4_raw_gemma300_q4",
+      "category": "semantic_turboquant_raw",
+      "query_count": 20,
+      "recall_at_5": 0.7025,
+      "recall_at_10": 0.7708333333333334,
+      "recall_at_20": 0.8416666666666668,
+      "doc_recall_at_10": 0.925,
+      "mrr_at_10": 0.88125,
+      "ndcg_at_10": 0.72957097059844,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_gemma300_q4",
+        "recall_at_5_vs_exact": 0.9400000000000001,
+        "recall_at_10_vs_exact": 0.9600000000000002,
+        "ndcg_at_10_vs_exact": 0.9734456995676066,
+        "top1_exact_agreement": 0.95
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.1581,
+        "warm_mean_ms": 0.11963249999999999,
+        "warm_p50_ms": 0.1138,
+        "warm_p95_ms": 0.15880000000000002,
+        "warm_max_ms": 0.1679
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6371252441535824
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8783392335335527
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.7155789008593715
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7291666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7654415306288513
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.65625,
+          "ndcg_at_10": 0.6513699438168417
+        }
+      },
+      "notes": "Quantized-only TurboQuant scoring without exact .phxe1 reranking."
+    },
+    {
+      "method_id": "tq4_rerank32_gemma300_q4",
+      "category": "semantic_turboquant_rerank",
+      "query_count": 20,
+      "recall_at_5": 0.7191666666666667,
+      "recall_at_10": 0.7708333333333334,
+      "recall_at_20": 0.8416666666666668,
+      "doc_recall_at_10": 0.925,
+      "mrr_at_10": 0.8583333333333334,
+      "ndcg_at_10": 0.7176013773733481,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_gemma300_q4",
+        "recall_at_5_vs_exact": 1.0,
+        "recall_at_10_vs_exact": 1.0,
+        "ndcg_at_10_vs_exact": 1.0,
+        "top1_exact_agreement": 1.0
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.1258,
+        "warm_mean_ms": 0.12284124999999994,
+        "warm_p50_ms": 0.11689999999999999,
+        "warm_p95_ms": 0.15919999999999998,
+        "warm_max_ms": 0.19090000000000001
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.5938260403893597
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8694820269601629
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.7110412311244514
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7291666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7603001421380526
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.6666666666666666,
+          "ndcg_at_10": 0.653357446254714
+        }
+      },
+      "notes": "TurboQuant top-32 candidate shortlist rescored on exact .phxe1 vectors."
+    },
+    {
+      "method_id": "phxann2_sphere_gemma300_q4",
+      "category": "semantic_phxann2_hnsw",
+      "query_count": 20,
+      "recall_at_5": 0.7191666666666667,
+      "recall_at_10": 0.7708333333333334,
+      "recall_at_20": 0.8416666666666668,
+      "doc_recall_at_10": 0.925,
+      "mrr_at_10": 0.8583333333333334,
+      "ndcg_at_10": 0.7176013773733481,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_gemma300_q4",
+        "recall_at_5_vs_exact": 1.0,
+        "recall_at_10_vs_exact": 1.0,
+        "ndcg_at_10_vs_exact": 1.0,
+        "top1_exact_agreement": 1.0
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.9808,
+        "warm_mean_ms": 0.8762362499999998,
+        "warm_p50_ms": 0.8342999999999999,
+        "warm_p95_ms": 1.1492,
+        "warm_max_ms": 1.5892
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.5938260403893597
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8694820269601629
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.8333333333333333,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.7110412311244514
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.7291666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7603001421380526
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 0.6666666666666666,
+          "ndcg_at_10": 0.653357446254714
+        }
+      },
+      "notes": "PHXANN2 mmap HNSW (SphereCosine, ef_search=64); DiskANN Vamana/PQ/beam-IO remain unbuilt."
+    },
+    {
+      "method_id": "lsh_cpu_f64_gemma300_q4",
+      "category": "semantic_lsh_cpu",
+      "query_count": 20,
+      "recall_at_5": 0.5016666666666667,
+      "recall_at_10": 0.5433333333333334,
+      "recall_at_20": 0.56,
+      "doc_recall_at_10": 0.8708333333333333,
+      "mrr_at_10": 0.8305555555555555,
+      "ndcg_at_10": 0.5664345559538846,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_gemma300_q4",
+        "recall_at_5_vs_exact": 0.56,
+        "recall_at_10_vs_exact": 0.49499999999999994,
+        "ndcg_at_10_vs_exact": 0.6263526906349315,
+        "top1_exact_agreement": 0.65
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.2316,
+        "warm_mean_ms": 0.19288625,
+        "warm_p50_ms": 0.1972,
+        "warm_p95_ms": 0.2395,
+        "warm_max_ms": 0.2418
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.7083333333333333,
+          "mrr_at_10": 0.6527777777777778,
+          "ndcg_at_10": 0.5579670262935199
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.55,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6199562509549191
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.3958333333333333,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.4649146940037145
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.6041666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6687283288202159
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.4583333333333333,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.5206064796970538
+        }
+      },
+      "notes": "CPU 16-band x 8-bit hyperplane LSH shortlist rescored in f64."
+    },
+    {
+      "method_id": "exact_jina_v5_nano_q4f16",
+      "category": "semantic_exact",
+      "query_count": 20,
+      "recall_at_5": 0.6566666666666666,
+      "recall_at_10": 0.7291666666666667,
+      "recall_at_20": 0.8666666666666666,
+      "doc_recall_at_10": 0.9416666666666668,
+      "mrr_at_10": 0.8925000000000001,
+      "ndcg_at_10": 0.6966957492022413,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 0.1062,
+        "warm_mean_ms": 0.0490525,
+        "warm_p50_ms": 0.0504,
+        "warm_p95_ms": 0.056,
+        "warm_max_ms": 0.0631
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.7083333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.6704694394850419
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8071145964957382
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.6875,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6976295589503136
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.6458333333333334,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7149146940037145
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.8125,
+          "mrr_at_10": 0.5875,
+          "ndcg_at_10": 0.5933504570763981
+        }
+      },
+      "notes": "Exact unit-cosine over verified .phxe1 pages (507 spans)."
+    },
+    {
+      "method_id": "tq2_raw_jina_v5_nano_q4f16",
+      "category": "semantic_turboquant_raw",
+      "query_count": 20,
+      "recall_at_5": 0.6566666666666666,
+      "recall_at_10": 0.7708333333333333,
+      "recall_at_20": 0.8666666666666666,
+      "doc_recall_at_10": 0.9666666666666668,
+      "mrr_at_10": 0.8883333333333333,
+      "ndcg_at_10": 0.7110900731756892,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_jina_v5_nano_q4f16",
+        "recall_at_5_vs_exact": 0.9200000000000002,
+        "recall_at_10_vs_exact": 0.915,
+        "ndcg_at_10_vs_exact": 0.9417049053372903,
+        "top1_exact_agreement": 0.95
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.09000000000000001,
+        "warm_mean_ms": 0.08329750000000002,
+        "warm_p50_ms": 0.0828,
+        "warm_p95_ms": 0.1069,
+        "warm_max_ms": 0.1555
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.7083333333333333,
+          "mrr_at_10": 0.8333333333333334,
+          "ndcg_at_10": 0.6496238225346844
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8544943778102685
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.7708333333333334,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7340525662125558
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.6458333333333334,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6948448912907614
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.8125,
+          "mrr_at_10": 0.6083333333333333,
+          "ndcg_at_10": 0.6224347080301756
+        }
+      },
+      "notes": "Quantized-only TurboQuant scoring without exact .phxe1 reranking."
+    },
+    {
+      "method_id": "tq2_rerank32_jina_v5_nano_q4f16",
+      "category": "semantic_turboquant_rerank",
+      "query_count": 20,
+      "recall_at_5": 0.6566666666666666,
+      "recall_at_10": 0.7291666666666667,
+      "recall_at_20": 0.8666666666666666,
+      "doc_recall_at_10": 0.9416666666666668,
+      "mrr_at_10": 0.8925000000000001,
+      "ndcg_at_10": 0.6966957492022413,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_jina_v5_nano_q4f16",
+        "recall_at_5_vs_exact": 1.0,
+        "recall_at_10_vs_exact": 1.0,
+        "ndcg_at_10_vs_exact": 1.0,
+        "top1_exact_agreement": 1.0
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.0872,
+        "warm_mean_ms": 0.07585499999999998,
+        "warm_p50_ms": 0.06830000000000001,
+        "warm_p95_ms": 0.10569999999999999,
+        "warm_max_ms": 0.1601
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.7083333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.6704694394850419
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8071145964957382
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.6875,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6976295589503136
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.6458333333333334,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7149146940037145
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.8125,
+          "mrr_at_10": 0.5875,
+          "ndcg_at_10": 0.5933504570763981
+        }
+      },
+      "notes": "TurboQuant top-32 candidate shortlist rescored on exact .phxe1 vectors."
+    },
+    {
+      "method_id": "tq4_raw_jina_v5_nano_q4f16",
+      "category": "semantic_turboquant_raw",
+      "query_count": 20,
+      "recall_at_5": 0.6399999999999999,
+      "recall_at_10": 0.7291666666666667,
+      "recall_at_20": 0.8666666666666666,
+      "doc_recall_at_10": 0.9416666666666668,
+      "mrr_at_10": 0.91875,
+      "ndcg_at_10": 0.7076872424773933,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_jina_v5_nano_q4f16",
+        "recall_at_5_vs_exact": 0.97,
+        "recall_at_10_vs_exact": 0.9799999999999999,
+        "ndcg_at_10_vs_exact": 0.9871441705974376,
+        "top1_exact_agreement": 0.95
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.11120000000000001,
+        "warm_mean_ms": 0.11634249999999997,
+        "warm_p50_ms": 0.1091,
+        "warm_p95_ms": 0.15689999999999998,
+        "warm_max_ms": 0.1649
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.7083333333333333,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7137686432492647
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8071145964957382
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.6875,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6913506713178719
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.6458333333333334,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7149146940037145
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.8125,
+          "mrr_at_10": 0.59375,
+          "ndcg_at_10": 0.6112876073203773
+        }
+      },
+      "notes": "Quantized-only TurboQuant scoring without exact .phxe1 reranking."
+    },
+    {
+      "method_id": "tq4_rerank32_jina_v5_nano_q4f16",
+      "category": "semantic_turboquant_rerank",
+      "query_count": 20,
+      "recall_at_5": 0.6566666666666666,
+      "recall_at_10": 0.7291666666666667,
+      "recall_at_20": 0.8666666666666666,
+      "doc_recall_at_10": 0.9416666666666668,
+      "mrr_at_10": 0.8925000000000001,
+      "ndcg_at_10": 0.6966957492022413,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_jina_v5_nano_q4f16",
+        "recall_at_5_vs_exact": 1.0,
+        "recall_at_10_vs_exact": 1.0,
+        "ndcg_at_10_vs_exact": 1.0,
+        "top1_exact_agreement": 1.0
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.1114,
+        "warm_mean_ms": 0.13089750000000006,
+        "warm_p50_ms": 0.12469999999999999,
+        "warm_p95_ms": 0.17149999999999999,
+        "warm_max_ms": 0.1819
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.7083333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.6704694394850419
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8071145964957382
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.6875,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6976295589503136
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.6458333333333334,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7149146940037145
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.8125,
+          "mrr_at_10": 0.5875,
+          "ndcg_at_10": 0.5933504570763981
+        }
+      },
+      "notes": "TurboQuant top-32 candidate shortlist rescored on exact .phxe1 vectors."
+    },
+    {
+      "method_id": "phxann2_sphere_jina_v5_nano_q4f16",
+      "category": "semantic_phxann2_hnsw",
+      "query_count": 20,
+      "recall_at_5": 0.6566666666666666,
+      "recall_at_10": 0.7291666666666667,
+      "recall_at_20": 0.8666666666666666,
+      "doc_recall_at_10": 0.9416666666666668,
+      "mrr_at_10": 0.8925000000000001,
+      "ndcg_at_10": 0.6966957492022413,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_jina_v5_nano_q4f16",
+        "recall_at_5_vs_exact": 1.0,
+        "recall_at_10_vs_exact": 1.0,
+        "ndcg_at_10_vs_exact": 1.0,
+        "top1_exact_agreement": 1.0
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.8101,
+        "warm_mean_ms": 0.9296537499999996,
+        "warm_p50_ms": 0.8936999999999999,
+        "warm_p95_ms": 1.3381,
+        "warm_max_ms": 1.5343
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.7083333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.6704694394850419
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.7916666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8071145964957382
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.6875,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6976295589503136
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.6458333333333334,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7149146940037145
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.8125,
+          "mrr_at_10": 0.5875,
+          "ndcg_at_10": 0.5933504570763981
+        }
+      },
+      "notes": "PHXANN2 mmap HNSW (SphereCosine, ef_search=64); DiskANN Vamana/PQ/beam-IO remain unbuilt."
+    },
+    {
+      "method_id": "lsh_cpu_f64_jina_v5_nano_q4f16",
+      "category": "semantic_lsh_cpu",
+      "query_count": 20,
+      "recall_at_5": 0.4658333333333333,
+      "recall_at_10": 0.4991666666666667,
+      "recall_at_20": 0.5158333333333334,
+      "doc_recall_at_10": 0.8416666666666668,
+      "mrr_at_10": 0.7583333333333333,
+      "ndcg_at_10": 0.5265168032362892,
+      "anns_fidelity_vs_exact": {
+        "exact_reference_id": "exact_jina_v5_nano_q4f16",
+        "recall_at_5_vs_exact": 0.5199999999999999,
+        "recall_at_10_vs_exact": 0.48500000000000004,
+        "ndcg_at_10_vs_exact": 0.6234400281382733,
+        "top1_exact_agreement": 0.8
+      },
+      "latency_ms": {
+        "cold_first_ms": 0.25520000000000004,
+        "warm_mean_ms": 0.19566750000000002,
+        "warm_p50_ms": 0.1912,
+        "warm_p95_ms": 0.2517,
+        "warm_max_ms": 0.4411
+      },
+      "by_regime": {
+        "adversarial_precision": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333333,
+          "mrr_at_10": 0.875,
+          "ndcg_at_10": 0.5918903395976864
+        },
+        "cross_doc_and_graph": {
+          "query_count": 4,
+          "recall_at_10": 0.3916666666666666,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.4829135749405559
+        },
+        "exact_keyword_and_id": {
+          "query_count": 4,
+          "recall_at_10": 0.41666666666666663,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.4677696360000842
+        },
+        "obligation_multi_hop": {
+          "query_count": 4,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.75,
+          "ndcg_at_10": 0.6173196815056892
+        },
+        "semantic_paraphrase": {
+          "query_count": 4,
+          "recall_at_10": 0.5208333333333333,
+          "mrr_at_10": 0.6666666666666666,
+          "ndcg_at_10": 0.472690784137431
+        }
+      },
+      "notes": "CPU 16-band x 8-bit hyperplane LSH shortlist rescored in f64."
+    }
+  ],
+  "wgpu_blocker": {
+    "crate_path": "rust-native/phoenix-spikes/vector-wgpu-kernel",
+    "status": "blocked_offline_dependency",
+    "exact_blocker": "cargo check --offline --locked fails: bit-set v0.10.0 (used by wgpu 30.0.0) absent from offline Cargo cache (cache has bit-set 0.8.0 and wgpu 24.0.5).",
+    "cpu_fallback_executed": "CPU 16x8 multi-band hyperplane LSH + exact f64 cosine rescoring executed on verified .phxe1 vectors."
+  }
+}

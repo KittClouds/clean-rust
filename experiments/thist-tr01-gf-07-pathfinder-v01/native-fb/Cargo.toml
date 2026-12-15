@@ -1,0 +1,19 @@
+[package]
+name = "thist_gf07_fb"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Separate crate so the Pathfinder organs never depend on the codec. phoenix-turboquant-owned (the First
+# Breath codec GF01 used, with the live PHXTQ001 payloads) is used unmodified through its public API.
+
+[dependencies]
+serde_json = "1.0"
+thist_gf07 = { path = "../native" }
+phoenix-turboquant-owned = { path = "../../memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/phoenix-turboquant-owned" }
+
+[profile.release]
+debug = false
+codegen-units = 1
+
+[workspace]

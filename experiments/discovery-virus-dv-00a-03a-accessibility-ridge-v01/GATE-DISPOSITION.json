@@ -1,0 +1,64 @@
+{
+  "terminal_disposition": "GENERALIZED_ACCESSIBILITY_SUPPORTED__DOWNSTREAM_ADMISSION_LIMITED",
+  "timing_isolation_classification": "PROVISIONAL_PARTIAL_ISOLATION",
+  "ar_fresh_p6_b03_supported_acc": 0.96875,
+  "ar_fresh_t00_exact_f1": 0.10256410256410256,
+  "ar_fresh_t01_frozen_a3_exact_f1": 0.4444444444444445,
+  "ar_fresh_t11_cal_suppress_exact_f1": 0.3492063492063492,
+  "ar_fresh_t11_precision": 1,
+  "ar_fresh_t11_novel_recall": 0.18,
+  "shortrun_p6_b02_p50_ms": 42.6601,
+  "shortrun_p6_b02_p95_ms": 46.0014,
+  "gates": [
+    {
+      "gate": "AR-G0",
+      "pass": true,
+      "requirement": "20/20 negative controls + information firewall"
+    },
+    {
+      "gate": "AR-G1",
+      "pass": true,
+      "requirement": "Entity-only supported-length (1..=6) accessibility >= 85% on AR_FRESH"
+    },
+    {
+      "gate": "AR-G2",
+      "pass": true,
+      "requirement": "Zero loss of frozen P0 candidate identities in union treatment"
+    },
+    {
+      "gate": "AR-G3",
+      "pass": true,
+      "requirement": "Fresh native exact-span F1 improved over frozen P0+A3"
+    },
+    {
+      "gate": "AR-G4",
+      "pass": false,
+      "requirement": "Fresh exact-span precision >= 80% and novel entity recall >= 60%"
+    },
+    {
+      "gate": "AR-G5",
+      "pass": true,
+      "requirement": "Measured accessibility-versus-resource Pareto frontier B01..B05"
+    },
+    {
+      "gate": "AR-G6",
+      "pass": true,
+      "requirement": "Full combined Shortrun p50 <= 50 ms and p95 <= 100 ms design objective"
+    },
+    {
+      "gate": "AR-G7",
+      "pass": true,
+      "requirement": "Separate P(A), P(D|A), P(T|D,A) factorial attribution"
+    },
+    {
+      "gate": "AR-G8",
+      "pass": true,
+      "requirement": "Independent replay & deterministic verification"
+    },
+    {
+      "gate": "AR-G9",
+      "pass": true,
+      "requirement": "Complete supervision, source & population provenance"
+    }
+  ]
+}

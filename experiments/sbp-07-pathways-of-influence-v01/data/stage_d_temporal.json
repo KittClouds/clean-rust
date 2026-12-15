@@ -1,0 +1,364 @@
+{
+  "campaign": "sbp-07-pathways-of-influence-v01",
+  "stage": "Stage D",
+  "runtime": {
+    "priority_class_hex": "0x4000",
+    "cuda_visible_devices": "-1",
+    "omp_threads": "2",
+    "rss_mib": 29.96,
+    "peak_rss_mib": 29.96,
+    "host_avail_phys_gib": 4.955,
+    "host_total_phys_gib": 31.888
+  },
+  "d3_unseen_invalidation": {
+    "identical_delivered_trace_verified": true,
+    "delivered_only_known_stale_rate": 0.0,
+    "delivered_only_global_unseen_stale_on_pair": 0.5,
+    "lease_ack_protocol_global_stale_on_pair": 0.0,
+    "lease_ack_extra_control_bits_per_commit": 4,
+    "lease_unacked_deferred_frac_when_dropped": 1.0
+  },
+  "lifecycle_comparison": {
+    "T0_Payload_Only_0B": {
+      "bytes_spec": {
+        "meta_pers": 0,
+        "hdr_bits": 0,
+        "lease_ack_bits": 0
+      },
+      "meta_reduction_vs_full_log_pct": 100.0,
+      "known_stale_commit": {
+        "n": 120,
+        "mean": 0.315278,
+        "std": 0.098709,
+        "ci95_low": 0.297685,
+        "ci95_high": 0.333686,
+        "p90": 0.419444,
+        "max": 0.611111
+      },
+      "global_stale_commit": {
+        "n": 120,
+        "mean": 0.341204,
+        "std": 0.103822,
+        "ci95_low": 0.322211,
+        "ci95_high": 0.36162,
+        "p90": 0.472222,
+        "max": 0.638889
+      },
+      "valid_commit_cov": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "dup_side_effects": {
+        "n": 120,
+        "mean": 0.149074,
+        "std": 0.057705,
+        "ci95_low": 0.13912,
+        "ci95_high": 0.159381,
+        "p90": 0.222222,
+        "max": 0.305556
+      },
+      "reissue_acc": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "epoch_exhaust_viols_sum": 102,
+      "rollback_viols_sum": 1260
+    },
+    "T1_Versioned_NoDedup_4B": {
+      "bytes_spec": {
+        "meta_pers": 4,
+        "hdr_bits": 4,
+        "lease_ack_bits": 0
+      },
+      "meta_reduction_vs_full_log_pct": 98.44,
+      "known_stale_commit": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "global_stale_commit": {
+        "n": 120,
+        "mean": 0.025926,
+        "std": 0.027011,
+        "ci95_low": 0.021406,
+        "ci95_high": 0.031481,
+        "p90": 0.055556,
+        "max": 0.111111
+      },
+      "valid_commit_cov": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "dup_side_effects": {
+        "n": 120,
+        "mean": 0.045602,
+        "std": 0.043449,
+        "ci95_low": 0.038426,
+        "ci95_high": 0.053704,
+        "p90": 0.111111,
+        "max": 0.194444
+      },
+      "reissue_acc": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "epoch_exhaust_viols_sum": 0,
+      "rollback_viols_sum": 0
+    },
+    "T2_Version_Plus_Dedup_12B": {
+      "bytes_spec": {
+        "meta_pers": 12,
+        "hdr_bits": 6,
+        "lease_ack_bits": 0
+      },
+      "meta_reduction_vs_full_log_pct": 95.31,
+      "known_stale_commit": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "global_stale_commit": {
+        "n": 120,
+        "mean": 0.021759,
+        "std": 0.024633,
+        "ci95_low": 0.017824,
+        "ci95_high": 0.026157,
+        "p90": 0.055556,
+        "max": 0.083333
+      },
+      "valid_commit_cov": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "dup_side_effects": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "reissue_acc": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "epoch_exhaust_viols_sum": 0,
+      "rollback_viols_sum": 0
+    },
+    "T3_Conservative_Lease_16B": {
+      "bytes_spec": {
+        "meta_pers": 16,
+        "hdr_bits": 8,
+        "lease_ack_bits": 4
+      },
+      "meta_reduction_vs_full_log_pct": 93.75,
+      "known_stale_commit": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "global_stale_commit": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "valid_commit_cov": {
+        "n": 120,
+        "mean": 0.45432,
+        "std": 0.232404,
+        "ci95_low": 0.410852,
+        "ci95_high": 0.499274,
+        "p90": 0.75,
+        "max": 1.0
+      },
+      "dup_side_effects": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "reissue_acc": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "epoch_exhaust_viols_sum": 0,
+      "rollback_viols_sum": 0
+    },
+    "T4_Exact_Delivered_Log_256B": {
+      "bytes_spec": {
+        "meta_pers": 256,
+        "hdr_bits": 8,
+        "lease_ack_bits": 0
+      },
+      "meta_reduction_vs_full_log_pct": 0.0,
+      "known_stale_commit": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "global_stale_commit": {
+        "n": 120,
+        "mean": 0.021759,
+        "std": 0.024633,
+        "ci95_low": 0.017824,
+        "ci95_high": 0.026157,
+        "p90": 0.055556,
+        "max": 0.083333
+      },
+      "valid_commit_cov": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "dup_side_effects": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "reissue_acc": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "epoch_exhaust_viols_sum": 0,
+      "rollback_viols_sum": 0
+    },
+    "T5_Bounded_Auth_Fence_16B": {
+      "bytes_spec": {
+        "meta_pers": 16,
+        "hdr_bits": 6,
+        "lease_ack_bits": 0
+      },
+      "meta_reduction_vs_full_log_pct": 93.75,
+      "known_stale_commit": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "global_stale_commit": {
+        "n": 120,
+        "mean": 0.021759,
+        "std": 0.024633,
+        "ci95_low": 0.017824,
+        "ci95_high": 0.026157,
+        "p90": 0.055556,
+        "max": 0.083333
+      },
+      "valid_commit_cov": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "dup_side_effects": {
+        "n": 120,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "reissue_acc": {
+        "n": 120,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "epoch_exhaust_viols_sum": 0,
+      "rollback_viols_sum": 0
+    }
+  },
+  "gate": {
+    "gate_name": "Stage_D_Temporal_Validity",
+    "t2_t4_t5_zero_known_stale_and_zero_dups": true,
+    "t0_payload_only_fails_known_stale_and_epoch": true,
+    "t1_version_no_dedup_fails_dups": true,
+    "t3_lease_lowers_global_stale_at_coverage_cost": true,
+    "t5_matches_t4_safety_with_over_90pct_smaller_state": true,
+    "d3_unseen_invalidation_distinction_verified": true,
+    "order_invariance_passed": true,
+    "passed": true
+  }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "grimoire-induction"
+description = "GRIMOIRE GR-03 construction inducer: typed anti-unification, bounded enumeration, restriction by read-only K0 observations, publication of GR-01 registry objects, and the experiment oracle. Experimental scope."
+version = "0.2.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+grimoire-k0 = { path = "../../grimoire-gr00-sisa-kernel-v01/workspace/crates/grimoire-k0" }
+grimoire-construction = { path = "../../grimoire-gr01-construction-bridge-v01/grimoire-construction" }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+
+[lib]
+name = "grimoire_induction"
+path = "src/lib.rs"
+
+[workspace]

@@ -1,0 +1,66 @@
+{
+  "schema": "ff-greenfield-i-resource-allocation-v1",
+  "campaign": "ff-ub-greenfield-i-relational-engine-v01",
+  "owner_go_date": "2026-12-04",
+  "allocation_mode": "owner-authorized shared device; no exclusive lease",
+  "host_measurement": {
+    "api": "Windows GlobalMemoryStatusEx",
+    "fields": {"total": "ullTotalPhys", "available": "ullAvailPhys"},
+    "units": "bytes",
+    "snapshot_1_utc": "2026-12-04T07:37:42.1446819Z",
+    "snapshot_1_total_bytes": 34239672320,
+    "snapshot_1_available_bytes": 10149031936,
+    "snapshot_2_utc": "2026-12-04T07:37:42.6658345Z",
+    "snapshot_2_total_bytes": 34239672320,
+    "snapshot_2_available_bytes": 10166874112,
+    "total_floor_bytes": 33822867456,
+    "available_floor_bytes": 8589934592,
+    "status": "PASS_BOTH_SNAPSHOTS",
+    "measurement_note": "Fresh measurements required twice immediately before every model load; this earlier snapshot does not replace stage admission."
+  },
+  "working_directory_storage": {
+    "C_free_bytes": 195085377536,
+    "D_free_bytes": 379914641408,
+    "minimum_free_bytes": 34359738368,
+    "status": "PASS_SNAPSHOT",
+    "target_directory": "D:/phoenix-target-overgraph/ff-greenfield-i-target"
+  },
+  "gpu": {
+    "query_tool": "nvidia-smi read-only management query; no CUDA runtime initialized",
+    "snapshot_utc_precision": "2026-12-04T07:37:42.6665592Z",
+    "name": "NVIDIA GeForce RTX 3080",
+    "uuid": "GPU-e850fbf0-df85-9230-9d82-d284b236261e",
+    "total_mib": 12288,
+    "free_mib": 7484,
+    "utilization_percent": 14,
+    "admission_minimum_free_mib": 7168,
+    "preload_status": "PASS_SNAPSHOT; recheck before each GPU territory",
+    "sharing": "Multiple compute PIDs were visible; per-process memory reported N/A. No exclusive lease service was available. Owner GO permits bounded shared use; no other process may be terminated, reprioritized or inspected beyond aggregate resource telemetry.",
+    "torch_reserved_peak_ceiling_bytes": 4294967296,
+    "torch_metric_scope": "process-specific PyTorch CUDA caching allocator only; excludes context/driver/non-allocator allocations",
+    "device_wide_memory_claimed": false,
+    "driver_version": "610.88",
+    "binding_rule": "Record driver/runtime and fresh nvidia-smi snapshot before model load. Stop if UUID changes or free memory is below admission floor."
+  },
+  "cumulative_limits": {
+    "encoder_rows": 1310720,
+    "four_sequence_batches": 327680,
+    "head_scoring_rows": 4194304,
+    "gpu_wall_seconds": 28800,
+    "total_stage_wall_seconds": 32400,
+    "cpu_seconds": 3600,
+    "concurrent_cpu_threads": 2,
+    "process_tree_working_set_bytes": 8589934592,
+    "free_disk_bytes_at_admission": 34359738368,
+    "optimizer_updates": 0,
+    "dependency_installation": false
+  },
+  "monitoring_semantics": {
+    "host_total_available": "GlobalMemoryStatusEx at two frozen pre-load checkpoints",
+    "process_tree_working_set": "Aggregate all campaign-owned process working sets at 100 ms intervals; also collect each process PeakWorkingSetSize on exit. No unmonitored child process. Any observed aggregate or conservative sum of per-process peaks above 8 GiB fails the stage.",
+    "cpu": "Cumulative user+kernel CPU time across campaign-owned processes; track concurrently running thread count and fail above caps.",
+    "gpu": "PyTorch max_memory_reserved per model process; nvidia-smi device values diagnostic only; record before/after per phase.",
+    "disk": "Check free bytes on C: and D: before generation and before feature-cache materialization; enforce 32 GiB minimum on the target volume.",
+    "counting": "Parity, padding, failed calls, repeats, retries and development revisions count toward cumulative caps."
+  }
+}

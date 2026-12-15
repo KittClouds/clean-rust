@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dv-acquisition-v1",
+  "description": "Versioned read-only acquisition handshake between Branch A (Linguistic Atlas) and Branch B (Discovery Virus Mechanism).",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "document_id",
+    "document_content_sha256",
+    "text",
+    "coordinate_origin",
+    "annotation_contract_id",
+    "ontology_mapping_version",
+    "partition",
+    "root_id",
+    "observations",
+    "boundary_relations"
+  ],
+  "properties": {
+    "contract_version": { "const": "dv-acquisition-v1" },
+    "document_id": { "type": "string", "minLength": 1 },
+    "document_content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "text": { "type": "string" },
+    "coordinate_origin": { "enum": ["original", "reconstructed"] },
+    "annotation_contract_id": { "enum": ["fewnerd-sup-v1", "gum-litbank-nested-v1"] },
+    "ontology_mapping_version": { "const": "dv-ont-k4-v1" },
+    "partition": { "enum": ["acquisition", "calibration"] },
+    "root_id": { "type": "string", "minLength": 1 },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "observation_id",
+          "start_byte",
+          "end_byte",
+          "native_label",
+          "mapped_type",
+          "entity_target",
+          "entity_supervision_available",
+          "type_supervision_available",
+          "annotation_authority",
+          "coverage_status"
+        ],
+        "properties": {
+          "observation_id": { "type": "string", "minLength": 1 },
+          "start_byte": { "type": "integer", "minimum": 0 },
+          "end_byte": { "type": "integer", "minimum": 1 },
+          "native_label": { "type": "string" },
+          "mapped_type": { "type": ["string", "null"] },
+          "entity_target": { "type": ["boolean", "null"] },
+          "entity_supervision_available": { "type": "boolean" },
+          "type_supervision_available": { "type": "boolean" },
+          "annotation_authority": { "type": "string" },
+          "coverage_status": { "type": "string" }
+        }
+      }
+    },
+    "boundary_relations": { "type": "array" }
+  }
+}

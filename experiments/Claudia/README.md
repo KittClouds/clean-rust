@@ -15,6 +15,8 @@ Home for Claudia-lane experiments. It exists to keep surfaces clean: Claudia wor
 | experiment | status |
 |---|---|
 | `partitioned-pl-20261003-v01/` | sealed (402 artifacts, seal verified, replay PASS): partitioned Plackett-Luce vs CE vs vanilla PL on the frozen trained-E states; does not survive the frozen rule. A fresh re-run of the earlier Phase 7B experiment, **bit-identical** to it (`REPRODUCTION-CHECK.json`), no frizz naming, no dependency on the 7A/7B directories. Start with `REPORT.md`. |
+| `world-state-architectures-20261003-v01/` | sealed (35 runs, DEV scored once, 13 fresh-process replays PASS, seal verified): BANK-v3-expanded upstream architecture campaign - ruler, typed graph, recurrent / candidate-conditioned recurrent, tensor-product role binding, action experts / FiLM, slots, energy, proof-pointer. Graph / recurrent / TP are exact in-distribution; TP is the cheapest and the only one that implements declared-completeness negation; attention, slots, FiLM, experts do not reach it. Start with `REPORT.md` (architecture map in section 4). |
+| `relation-network-20261003-v01/` | sealed (119 artifacts, seal verified, replay PASS): antisymmetric pairwise Relation Network vs matched unary Bradley-Terry on the frozen trained-E states; does not survive the frozen rule (no within-type gain; relation graph is transitive, utility-like). Start with `REPORT.md`. |
 
 ## Index of earlier Claudia-lane work (created before this directory existed)
 

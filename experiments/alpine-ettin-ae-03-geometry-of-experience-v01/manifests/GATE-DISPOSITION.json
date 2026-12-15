@@ -1,0 +1,58 @@
+{
+ "schema": "ae03.gates/1",
+ "qualification": "HOLD",
+ "gates": {
+  "G0": {
+   "disposition": "Supported",
+   "evidence": "AE-02R entry open; AE-02 tree unchanged (R0 rerun)"
+  },
+  "G1": {
+   "disposition": "Supported",
+   "evidence": "AE02R-DISPOSITION.json"
+  },
+  "G2": {
+   "disposition": "Supported",
+   "evidence": "max difference 1.8e-15; hidden function never eliminated by noise-free evidence"
+  },
+  "G3": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "state agreement 1.000, ECE <= 0.008, n in {3,4}, structured observations"
+  },
+  "G4": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "counterfactual pairs both correct 1.000"
+  },
+  "G5": {
+   "disposition": "Falsified",
+   "parts": {
+    "exact_saves_20pct_vs_random_in_constrained_territories": "Supported within restricted scope (T4 only through the repaired successor T4r)",
+    "learned_within_10pct_of_exact": "Falsified at held-out arity (+43..50%); holds on T1-T3",
+    "learned_plus_exact_within_5pct": "Falsified: one of three seeds +40% at n=8"
+   }
+  },
+  "G6": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "accuracy ratio >= 0.985 at every held-out arity; equivariance gap 0.0 (architectural)"
+  },
+  "G7": {
+   "disposition": "Falsified",
+   "evidence": "no learned specimen reaches 0.95 agreement with a reference on twins (max 0.29); execution-only control fails as required"
+  },
+  "G8": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "successor controller: retention 0.97-1.00, latency 4, four schedules, three seeds; v1 withdrawn; a hand two-strike rule matches"
+  },
+  "G9": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "0 mismatches at delays 0,1,2,4,8; 16/16 refusals"
+  },
+  "G10": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "break-even by regime including never; calibration and some costs unmeasured"
+  },
+  "G11": {
+   "disposition": "Supported",
+   "evidence": "INDEPENDENT-VERIFICATION-RECEIPT.json PASS with injected defects; Library read-back in REGISTRATION-READBACK.json"
+  }
+ }
+}

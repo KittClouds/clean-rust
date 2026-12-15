@@ -1,0 +1,16 @@
+[package]
+name = "thist_gf06_tq4"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Separate crate so that the core organs never depend on the codec. phoenix-turboquant is used unmodified.
+
+[dependencies]
+serde_json = "1.0"
+phoenix-turboquant = { path = "../../../rust-native/phoenix-spikes/phoenix-turboquant" }
+
+[profile.release]
+debug = false
+
+[workspace]

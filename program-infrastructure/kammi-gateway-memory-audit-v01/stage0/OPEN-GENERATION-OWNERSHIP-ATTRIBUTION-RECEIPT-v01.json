@@ -1,0 +1,130 @@
+{
+  "schema": "kammi-gateway-open-generation-ownership-attribution/v1",
+  "run_id": "stage0-open-generation-attribution-20261202-r01",
+  "disposition": "STAGE0_ACCOUNTING_GAP_RECONCILED__NO_SERVING_CHANGE",
+  "generation": {
+    "id": "live-20261202T075535193Z",
+    "manifest_sha256": "7c8692066f678a3e7b15a9c6fb5cf59f17ee31320c9479663bcb727730da3c0e",
+    "documents": 989,
+    "spans": 9957
+  },
+  "method": {
+    "platform": "Windows x64",
+    "profile": "cargo dev, unoptimized",
+    "isolated_processes_per_loader": 3,
+    "loader_modes": ["qps", "wild02 persisted decode and runtime conversion"],
+    "allocator_metric": "requested bytes through Rust global allocator",
+    "os_metrics": ["Working Set", "Private Bytes"],
+    "embedder_loaded": false,
+    "queries_run": 0,
+    "live_gateway_touched": false,
+    "source_text_emitted": false,
+    "parsed_payload_created": false
+  },
+  "qps": {
+    "documents": 9957,
+    "terms": 33726,
+    "reported_estimated_bytes": 22552863,
+    "feed_file_bytes": 7343715,
+    "feed_decoded_live_requested_bytes": 7925652,
+    "feed_and_index_live_requested_bytes": 33357070,
+    "index_only_live_requested_bytes_including_24345_byte_process_baseline": 25455763,
+    "estimated_index_retained_requested_bytes_after_baseline_subtraction": 25431418,
+    "estimated_bytes_delta": 2878555,
+    "peak_requested_heap_bytes": 111361822,
+    "median_build_ms_dev_only": 3663.366,
+    "median_total_ms_dev_only": 3687.924,
+    "median_process_peak_private_bytes": 126558208,
+    "median_process_peak_working_set_bytes": 95973376,
+    "runs": [
+      {"build_ms": 4173.827, "total_ms": 4412.776, "peak_private_bytes": 126558208, "peak_working_set_bytes": 95936512},
+      {"build_ms": 3663.366, "total_ms": 3687.924, "peak_private_bytes": 126717952, "peak_working_set_bytes": 96059392},
+      {"build_ms": 3190.276, "total_ms": 3218.435, "peak_private_bytes": 126541824, "peak_working_set_bytes": 95973376}
+    ]
+  },
+  "wild02": {
+    "persisted_decode_live_requested_bytes": 116602840,
+    "runtime_conversion_live_requested_bytes_including_24346_byte_process_baseline": 124285768,
+    "runtime_conversion_live_requested_bytes_after_baseline_subtraction": 124261422,
+    "peak_requested_heap_bytes": 126382920,
+    "conversion_net_requested_bytes": 7682928,
+    "conversion_peak_over_decoded_state_bytes": 9780080,
+    "runtime_capacity_subtotal_bytes": 122138998,
+    "runtime_capacity_subtotal_delta_from_live_requested_bytes": 2122424,
+    "runtime_load_ms_median_dev_only": 1868.601,
+    "median_process_peak_private_bytes": 153587712,
+    "median_process_peak_working_set_bytes": 203575296,
+    "component_capacity_bytes": {
+      "passages_and_nested_owned_fields": 12114118,
+      "lower_texts": 7550406,
+      "discourse": 22787100,
+      "idf": 2417528,
+      "graph_nodes_and_nested_fields": 17457064,
+      "graph_adjacency_and_nested_edges": 21178416,
+      "graph_all_edges_and_rejection_vectors": 35839104,
+      "graph_counterevidence": 280,
+      "graph_code_index": 1501,
+      "graph_alias_index": 0,
+      "graph_concept_index": 2208940,
+      "graph_entity_index": 584541
+    },
+    "graph_estimated_bytes_reported": 23045576,
+    "graph_capacity_subtotal_bytes": 77269846,
+    "graph_capacity_to_estimate_ratio": 3.35,
+    "all_edges": {
+      "len": 329178,
+      "capacity": 599168,
+      "typed_edge_size_bytes": 56,
+      "slot_capacity_bytes": 33553408,
+      "live_slot_bytes": 18433968,
+      "spare_slot_bytes": 15119440,
+      "fill_percent": 54.94
+    },
+    "runs": [
+      {"load_ms": 2628.459, "peak_private_bytes": 153567232, "peak_working_set_bytes": 203575296},
+      {"load_ms": 1868.601, "peak_private_bytes": 153587712, "peak_working_set_bytes": 203534336},
+      {"load_ms": 1768.587, "peak_private_bytes": 153620480, "peak_working_set_bytes": 203595776}
+    ]
+  },
+  "inventory_reconciliation": {
+    "previous_reported_owned_bytes": 108671415,
+    "previous_reported_wild02_bytes": 59477032,
+    "previous_reported_qps_bytes": 22552863,
+    "revised_wild02_capacity_subtotal_bytes": 122138998,
+    "revised_qps_retained_allocation_estimate_bytes": 25431418,
+    "reconciled_owned_bytes_approx": 174211936,
+    "increase_over_previous_bytes_approx": 65540521,
+    "interpretation": "The supplied owned inventory materially undercounted WILD-02 graph/container capacity and QPS retained allocations. Remaining Private Bytes are not thereby explained; allocator fragmentation is not proven."
+  },
+  "source_seams": {
+    "estimator_file": "experiments/phoenix-wild-02/src/proof_graph.rs",
+    "estimator_lines": "597-600",
+    "estimated_memory_bytes_counts": ["nodes.len * size_of<NodeProfile>", "all_edges.len * size_of<TypedEdge>", "fixed 64 bytes per graph index key"],
+    "estimated_memory_bytes_omits": ["adjacency map and nested vectors", "counterevidence map", "nested node/profile strings and collections", "graph index values", "hash-table slot/control overhead", "spare vector capacity"]
+  },
+  "source_integrity": {
+    "generation_rs_sha256": "CA5864C9591323DAE10F21670A243FFD347CEE01F895FDB545BDCC285822E6D1",
+    "binary_persist_rs_sha256": "885D9120BE35768941381BB33188CAD7807E0AC1368884E0A350C4B042FEB28D",
+    "probe_source_sha256": "1F0C12B025653051068516EB7AA7646D8B33A4EE18920991C43BFE10BB536B11",
+    "temporary_runtime_bin_removed": true
+  },
+  "local_artifact_manifest": {
+    "report_sha256": "2bcd82f8b602e78cb1430712ad05a3faaa790310b3a6b24c1ff4116e379ef698",
+    "probe_source_sha256": "1f0c12b025653051068516eb7aa7646d8b33a4ee18920991c43bfe10bb536b11",
+    "registration_script_sha256": "23a2ede6a7198f63d314953f1fd1415b6562a66db3105c41eed4e1baa5fe9b3b",
+    "receipt_sha256_is_reported_out_of_band": true
+  },
+  "retention": {
+    "new_text_or_parsed_payload_written": false,
+    "existing_scratch_generation_modified": false,
+    "existing_scratch_generation_deleted": false,
+    "library_registration": "pending; this session has no Worker write tool"
+  },
+  "limitations": [
+    "Capacity subtotals estimate collection storage from Rust capacity and element sizes; they are not allocator or exact Private Bytes measurements.",
+    "The process-wide allocator includes probe/runtime startup allocations.",
+    "Windows process high-water values include executable and dependency mappings.",
+    "No five-query output baseline or retrieval parity check was captured in this diagnostic.",
+    "No Tier 1 changes were made or authorized by this Stage 0 run."
+  ]
+}

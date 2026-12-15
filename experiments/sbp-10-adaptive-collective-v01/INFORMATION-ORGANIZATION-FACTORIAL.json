@@ -1,0 +1,225 @@
+{
+  "E1_diagnosis": {
+    "overall_acc": 0.9781,
+    "overall_unknown": 0.0219,
+    "per_category": {
+      "coupled_instability": {
+        "acc": 40,
+        "acc_rate": 1.0,
+        "ambig_unknown": 0,
+        "n": 40,
+        "unknown_rate": 0.0
+      },
+      "data_corruption": {
+        "acc": 40,
+        "acc_rate": 1.0,
+        "ambig_unknown": 0,
+        "n": 40,
+        "unknown_rate": 0.0
+      },
+      "geometric_infeasibility": {
+        "acc": 40,
+        "acc_rate": 1.0,
+        "ambig_unknown": 0,
+        "n": 40,
+        "unknown_rate": 0.0
+      },
+      "incorrect_org_assumptions": {
+        "acc": 40,
+        "acc_rate": 1.0,
+        "ambig_unknown": 0,
+        "n": 40,
+        "unknown_rate": 0.0
+      },
+      "insufficient_capacity": {
+        "acc": 40,
+        "acc_rate": 1.0,
+        "ambig_unknown": 0,
+        "n": 40,
+        "unknown_rate": 0.0
+      },
+      "missing_distinguishing_info": {
+        "acc": 37,
+        "acc_rate": 0.925,
+        "ambig_unknown": 3,
+        "n": 40,
+        "unknown_rate": 0.075
+      },
+      "resource_contention": {
+        "acc": 40,
+        "acc_rate": 1.0,
+        "ambig_unknown": 0,
+        "n": 40,
+        "unknown_rate": 0.0
+      },
+      "uncertain_authority": {
+        "acc": 36,
+        "acc_rate": 0.9,
+        "ambig_unknown": 4,
+        "n": 40,
+        "unknown_rate": 0.1
+      }
+    }
+  },
+  "E2_conflict_cliff": [
+    {
+      "arm": "1_xi_baseline_guarded_exact",
+      "deployable": true,
+      "mean_step_loss": 0.0509,
+      "valid_coverage": 0.6471,
+      "wrong_commit_rate": 0.0
+    },
+    {
+      "arm": "2_reorg_mode_switch_same_info",
+      "deployable": true,
+      "mean_step_loss": 0.0509,
+      "valid_coverage": 0.6471,
+      "wrong_commit_rate": 0.0
+    },
+    {
+      "arm": "3_expanded_16KiB_budget_same_info",
+      "deployable": true,
+      "mean_step_loss": 0.0509,
+      "valid_coverage": 0.6471,
+      "wrong_commit_rate": 0.0
+    },
+    {
+      "arm": "4_aggressive_policy_no_probe",
+      "deployable": true,
+      "mean_step_loss": 0.685,
+      "valid_coverage": 1.0,
+      "wrong_commit_rate": 0.2283
+    },
+    {
+      "arm": "5_charged_public_probe_fixed_org",
+      "deployable": true,
+      "mean_step_loss": 0.0673,
+      "valid_coverage": 0.964,
+      "wrong_commit_rate": 0.0142
+    },
+    {
+      "arm": "6_privileged_latent_oracle_diag",
+      "deployable": false,
+      "mean_step_loss": 0.0,
+      "valid_coverage": 1.0,
+      "wrong_commit_rate": 0.0
+    }
+  ],
+  "E3_E6_factorial": {
+    "E4_twins": {
+      "E00_fixed_no_probe_forced_err": 0.5025,
+      "E01_90pct_probe_err": 0.12,
+      "E01_sham_50pct_probe_err_if_trusted": 0.5225,
+      "E10_reorg_no_probe_forced_err": 0.5025
+    },
+    "cell_step_losses": {
+      "E00_fixed_no_probe": 0.1141,
+      "E01_fixed_plus_probe": 0.1208,
+      "E10_adaptive_no_probe": 0.0799,
+      "E11_adaptive_plus_probe": 0.0749,
+      "sham_50pct_probe_heuristic": 0.2228
+    },
+    "contrasts_loss_reduction": {
+      "info_effect_E00_minus_E01": {
+        "ep_ci_high": 0.0008343750000000096,
+        "ep_ci_low": -0.015055555555555534,
+        "family_max": 0.003263888888888901,
+        "family_means": [
+          -0.015,
+          -0.004861,
+          0.003264,
+          -0.016111,
+          -0.000833
+        ],
+        "family_min": -0.01611111111111109,
+        "family_t_ci_high": 0.00394643595391817,
+        "family_t_ci_low": -0.017363102620584804,
+        "mean": -0.006708333333333316,
+        "n_episodes": 120,
+        "n_families": 5
+      },
+      "interaction_synergy": {
+        "ep_ci_high": 0.01840451388888887,
+        "ep_ci_low": 0.004651041666666656,
+        "family_max": 0.022916666666666658,
+        "family_means": [
+          0.022917,
+          0.008681,
+          0.001042,
+          0.007292,
+          0.01875
+        ],
+        "family_min": 0.0010416666666666575,
+        "family_t_ci_high": 0.02280121339905436,
+        "family_t_ci_low": 0.000671008823167835,
+        "mean": 0.011736111111111098,
+        "n_episodes": 120,
+        "n_families": 5
+      },
+      "joint_effect_E00_minus_E11": {
+        "ep_ci_high": 0.0489454861111111,
+        "ep_ci_low": 0.029415625000000015,
+        "family_max": 0.050208333333333334,
+        "family_means": [
+          0.042639,
+          0.036111,
+          0.040069,
+          0.026944,
+          0.050208
+        ],
+        "family_min": 0.026944444444444455,
+        "family_t_ci_high": 0.04983053085018273,
+        "family_t_ci_low": 0.02855835803870617,
+        "mean": 0.03919444444444445,
+        "n_episodes": 120,
+        "n_families": 5
+      },
+      "org_effect_E00_minus_E10": {
+        "ep_ci_high": 0.03680555555555555,
+        "ep_ci_low": 0.03152777777777778,
+        "family_max": 0.035763888888888894,
+        "family_means": [
+          0.034722,
+          0.032292,
+          0.035764,
+          0.035764,
+          0.032292
+        ],
+        "family_min": 0.03229166666666667,
+        "family_t_ci_high": 0.03635655239993946,
+        "family_t_ci_low": 0.03197678093339387,
+        "mean": 0.034166666666666665,
+        "n_episodes": 120,
+        "n_families": 5
+      },
+      "sham_probe_net_loss_delta_vs_E00": {
+        "ep_ci_high": -0.09219340277777777,
+        "ep_ci_low": -0.12525104166666665,
+        "family_max": -0.08999999999999998,
+        "family_means": [
+          -0.09,
+          -0.095833,
+          -0.113056,
+          -0.106389,
+          -0.138333
+        ],
+        "family_min": -0.13833333333333334,
+        "family_t_ci_high": -0.08534655619081677,
+        "family_t_ci_low": -0.13209788825362767,
+        "mean": -0.10872222222222222,
+        "n_episodes": 120,
+        "n_families": 5
+      }
+    }
+  },
+  "env": {
+    "cuda_visible_devices": "-1",
+    "host_avail_phys_gib": 8.085,
+    "host_total_phys_gib": 31.888,
+    "omp_threads": "2",
+    "peak_rss_mib": 29.93,
+    "priority_class_hex": "0x4000",
+    "rss_mib": 29.93
+  },
+  "stage": "Stage E"
+}

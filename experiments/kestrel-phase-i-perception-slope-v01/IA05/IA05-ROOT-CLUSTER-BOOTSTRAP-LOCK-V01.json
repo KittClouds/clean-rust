@@ -1,0 +1,21 @@
+{
+  "schema": "kestrel.ia05.root-cluster-bootstrap-lock.v1",
+  "status": "FROZEN_BEFORE_BOOTSTRAP_AGGREGATION",
+  "purpose": "Provide paired source-root uncertainty intervals for locked IA05 record metrics without new model contact.",
+  "unit": "source root; four counterfactual-sibling documents remain together",
+  "metric": "micro complete-record F1 and complete-root exact rate",
+  "resampling": {"replicates": 5000, "rng_seed": 4305, "paired_root_draws": true},
+  "comparisons": {
+    "full_dev": "P2 D0 against each D1, D2, D3, and D3U rung, separately for seeds 101, 202, and 303",
+    "continuity_subset": "D3U against every D4-D6 condition for seed 101 on the same 16 roots"
+  },
+  "limitations": [
+    "DEV has been repeatedly inspected and these intervals are developmental descriptions, not qualification evidence.",
+    "Model seeds are not treated as independent clusters; intervals are reported separately by seed.",
+    "The 16-root D4-D6 interval is expected to be coarse and must not be extrapolated to all DEV roots."
+  ],
+  "frozen_artifacts": {
+    "script": "experiments/kestrel-phase-i-perception-slope-v01/IA05/src/root_cluster_bootstrap.py",
+    "script_sha256": "9e951c1b8633c208d2799743583ba26f7478dc0dc6a4cd78633e26bbfc947a77"
+  }
+}

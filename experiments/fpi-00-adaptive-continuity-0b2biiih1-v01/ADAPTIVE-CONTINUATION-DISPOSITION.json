@@ -1,0 +1,48 @@
+{
+  "campaign": "fpi-00-adaptive-continuity-0b2biiih1-v01",
+  "run_id": "FPI-00-0B2BIII-H1-CONTINUATION-V01",
+  "authorization": "BOUNDED_POST_TRANSPLANT_ADAPTIVE_CONTINUITY_ONLY",
+  "qualification": "HOLD",
+  "new_neural_fits": 0,
+  "dev_confirm_rules_sealed": 54,
+  "dev_confirm_materialized": false,
+  "gate00_disposition": "RECONCILED_AND_CLEARED_FOR_H1",
+  "gate12_same_checkpoint_disposition": "ADVANCE",
+  "verifier_status": "PASS",
+  "failure_injections_detected": "10 / 10",
+  "total_cum_cpu_s": 273.8906,
+  "cpu_cap_s": 600.0,
+  "resource_compliant": true,
+  "section_25_dispositions": {
+    "Decision_A_Adaptive_Portability_Supported": {
+      "same_checkpoint_clean_own_P": "SUPPORTED_WITHIN_SAME_HOST (H01 beats H06 frozen and H04 empty by +21.99 to +31.54 pp on newly resolved queries across both seeds and Pop_K / Pop_G, with <= 0.0228 nats determined loss).",
+      "cross_seed_portability_Class_P4": "NOT_SUPPORTED (Cross-host Class P4 fails cleanly: X01 G09 drops to 0.2132-0.2544 acc / 1.365-1.426 CLL and X02 G10 to 0.2382-0.2917 acc / 1.267-1.304 CLL on resolving suffix, BOTH strictly below X01_Frozen 0.323-0.353 and X00_Empty 0.322-0.362, while recipient-native X06 hits 0.563-0.644)."
+    },
+    "Decision_B_Developmentally_Useful_Nullspace_Organization": {
+      "same_checkpoint": "PARTIAL_CALIBRATION_ONLY (H02 Visible-Only matches H01 coarse accuracy ~0.54-0.65, yet H01 retains consistent -0.0118 to -0.0316 nats lower resolving proper loss than H02 and -0.0148 to -0.0492 nats than H03 randomized nullspace, plus lower determined-subset drift).",
+      "cross_seed_contrast": "STRUCTURAL_CLL_BENEFIT_WITHOUT_POSITIVE_ADAPTATION (X02 G10 Hybrid significantly outperforms BOTH X01 and X03 on resolving CLL by -0.1248 to -0.1304 nats vs X01 and -0.1081 to -0.1122 nats vs X03 across all 4 bidirectional panels, CIs strictly < 0, plus +2.5 to +6.6 pp accuracy — proving gauge nullspace mitigates catastrophic cross-host misfire, yet absolute performance stays below frozen/empty so it does NOT qualify as Class P4 success)."
+    },
+    "Decision_C_Execution_Sufficiency_Extends_To_Continuation": {
+      "same_checkpoint": "SUPPORTED_FOR_ACCURACY_NOT_EXACT_CALIBRATION (H02 Visible-Only achieves 0.6406/0.6544 acc on 20261204 and 0.5735/0.5426 acc on 20261205, within [-2.1, +1.0] pp of H01, at small 0.012-0.032 nat CLL penalty).",
+      "cross_seed": "REFUTED_ACROSS_SEEDS (Exact H0 reader equivalence X01 fails cross-seed continuation completely, dropping 34-43 pp behind recipient-native X06)."
+    },
+    "Decision_D_Retained_Organization_Interferes": {
+      "summary": "Any reader-compiled cross-seed state (X01, X02, X03) actively interferes with recipient plastic suffix learning relative to empty recipient X00 (-6 to -14 pp, +0.17 to +0.33 nats). Notably, G05 ordinary gauge X04 (which lacks H0 compatibility) reaches 0.4265-0.4559 acc and 0.995-1.040 CLL — outperforming X01/X02/X03 during continuation by +14 to +24 pp, confirming double dissociation between static H0 reader equivalence and dynamic closed-loop manifold alignment."
+    },
+    "Decision_E_Native_Adaptive_Limitation": {
+      "canonical_and_G1": "NOT_TRIGGERED (Native H00/H01 robustly exploit resolving evidence).",
+      "arbitrary_correlated_rank4": "PARTIAL (Pop_Arb_Rank4_54 reaches 0.4699 on 20261204 and 0.3958 on 20261205, confirming factorized C_omega limitation on coupled hypotheses)."
+    },
+    "Decision_F_Partial_Adaptive_Portability": {
+      "summary": "Adaptive sufficiency holds conditionally on same-checkpoint P_ctx0 isolation (Class P1 + same-host continuation) but fails cross-seed (Class P4 empty). Norm feasibility >= 99.5% on prefix compilation (100% 04->05; 215/216 = 99.537% 05->04 Pop_K)."
+    },
+    "Decision_G_Developmental_Observability_Established": {
+      "summary": "SUPPORTED_STRONGLY (Forced linear observability rank saturates 10->20->30->40->50 across H0..H4, capturing 83.9%-85.4% energy at H4; stacked 16-TRAIN H4 spans all 256 dims at eff_rank 10.6-10.7; common invariant nullspace shrinks to 0 under finite TRAIN closure; closed-loop first-event actual displacement is 3-4x forced linear prediction due to z_src/e_post state divergence)."
+    }
+  },
+  "portability_taxonomy_update": {
+    "Class_P1_Same_Host_Adaptive_Prefix_P": ["H01_Clean_Own_P", "H02_Visible_Only (coarse acc)"],
+    "Class_P2_Cross_Host_H0_Execution": ["X01_G09", "X02_G10", "X03"],
+    "Class_P4_Cross_Host_Adaptive_Continuity": []
+  }
+}

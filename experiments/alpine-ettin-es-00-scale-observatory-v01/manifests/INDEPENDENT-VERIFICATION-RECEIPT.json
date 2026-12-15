@@ -1,0 +1,147 @@
+{
+ "schema": "es00.independent_verification/1",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "independence": {
+  "numerical": "V2 brute-force posterior loop; V8 AE-04 explicit policy enumerator",
+  "process": "checks read raw cell records written by separate child processes",
+  "scientific_review": "none (single AI agent)"
+ },
+ "repairs": [
+  {
+   "seam": "V4 dropped-timeout detection",
+   "original_failure": "manifests/INDEPENDENT-VERIFICATION-RECEIPT-v4-defect-missed.json (clean 12/12, defects 11/12: the mutant that deletes a ladder's stop record escaped because V4 only looked up labels still present in ladder records)",
+   "repair": "V4 maps ledger labels to ladders by name; one bounded repair; evidence unchanged"
+  }
+ ],
+ "clean": {
+  "v1": {
+   "pass": true,
+   "violations": 0
+  },
+  "v2": {
+   "pass": true,
+   "max_abs_diff": {
+    "unrestricted": 2.4424906541753444e-15,
+    "permutation": 0.09701138040468171
+   },
+   "claimed_exact": {
+    "unrestricted": true,
+    "permutation": false
+   }
+  },
+  "v3": {
+   "pass": true,
+   "violations": 0
+  },
+  "v4": {
+   "pass": true,
+   "missing": [],
+   "ledger_nonok": 17,
+   "ladder_nonok": 17
+  },
+  "v5": {
+   "pass": true,
+   "violations": 0
+  },
+  "v6": {
+   "pass": true,
+   "violations": []
+  },
+  "v7": {
+   "pass": true,
+   "violations": []
+  },
+  "v8": {
+   "pass": true,
+   "violations": [],
+   "enumerator_checked": 4
+  },
+  "v9": {
+   "pass": true,
+   "violations": []
+  },
+  "v10": {
+   "pass": true,
+   "crossovers": 8,
+   "violations": []
+  },
+  "v11": {
+   "pass": true,
+   "violations": []
+  },
+  "v12": {
+   "pass": true,
+   "territories": 20,
+   "violations": []
+  }
+ },
+ "defects": [
+  {
+   "defect": "V1 misreported nominal candidate count",
+   "check": "v1",
+   "detected": true
+  },
+  {
+   "defect": "V2 incorrect factorisation assumption",
+   "check": "v2m",
+   "detected": true
+  },
+  {
+   "defect": "V3 hidden construction expenditure",
+   "check": "v3",
+   "detected": true
+  },
+  {
+   "defect": "V4 dropped timeout case",
+   "check": "v4",
+   "detected": true
+  },
+  {
+   "defect": "V5 inconsistent task-risk threshold",
+   "check": "v5",
+   "detected": true
+  },
+  {
+   "defect": "V6 incorrect memory units",
+   "check": "v6",
+   "detected": true
+  },
+  {
+   "defect": "V7 warm-cache vs cold-cache confusion",
+   "check": "v7",
+   "detected": true
+  },
+  {
+   "defect": "V8 invalid optimality claim",
+   "check": "v8",
+   "detected": true
+  },
+  {
+   "defect": "V9 incorrect resource bound",
+   "check": "v9",
+   "detected": true
+  },
+  {
+   "defect": "V10 fabricated crossover point",
+   "check": "v10",
+   "detected": true
+  },
+  {
+   "defect": "V11 uncharged revalidation",
+   "check": "v11",
+   "detected": true
+  },
+  {
+   "defect": "V12 inappropriate extrapolation",
+   "check": "v12",
+   "detected": true
+  }
+ ],
+ "summary": {
+  "clean_pass": 12,
+  "clean_total": 12,
+  "defects_detected": 12,
+  "defects_total": 12
+ }
+}

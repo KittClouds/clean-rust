@@ -1,0 +1,3 @@
+# A006 Output-Directory Collision
+
+A006 halted at its first path check because the controller file had been placed inside the directory reserved as the A006 output root. The runner correctly refused to overwrite that existing path. No archive extraction, replay admission, Python process, or result output occurred. The runner is retained unchanged. A007 puts the controller under replay/controllers and uses a separate output directory.

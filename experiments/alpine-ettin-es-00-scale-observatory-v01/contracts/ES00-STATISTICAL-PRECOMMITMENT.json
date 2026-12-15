@@ -1,0 +1,35 @@
+{
+ "schema": "es00.statistical_precommitment/1",
+ "status": "precommitted_before_principal_execution",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "populations": {
+  "seed_blocks": {"ES00-B arity tasks": 600000, "ES00-C hypothesis tasks": 610000, "ES00-D experiment-space tasks": 620000,
+                  "ES00-E planning instances": 630000, "ES00-F component libraries": 640000, "ES00-G coupling": 650000,
+                  "ES00-H inventory": 660000, "ES00-I constructive": 670000},
+  "overlap_statement": "Blocks are disjoint from AE-03 (3,000,000+), AE-04 (5000, 6000), AE-04R (7500, 30000, 40000). Same generator families as the predecessors; not structurally independent domains.",
+  "protected": "No AE02-CONFIRM or AE-03/AE-04/AE-04R confirmation population is generated or accessed."
+ },
+ "tolerances": {"exact_reference_abs": 1e-9, "fraction_equality": "exact", "factored_vs_joint_marginal_abs": 1e-9},
+ "benchmark": {"cheap_cells": "3 independent processes x 5 warm-up x 30 measured repetitions, interleaved order",
+               "long_cells": "at least 3 paired repetitions where feasible; otherwise declared insufficient performance replication",
+               "report": ["median", "p95 when n >= 20", "IQR", "paired differences", "95% CI"],
+               "bootstrap": {"method": "grouped paired bootstrap over tasks, all arms of a task together", "replicates": 2000, "rng_seed": 7},
+               "timing_repetitions_are_not_scientific_samples": true},
+ "deadlines_s": {"default_cell": 120, "large_cell": 300},
+ "memory_cap_mib_per_cell": 4096,
+ "headroom_rule": "cell starts only if system commit headroom >= cap + 1536 MiB",
+ "thresholds": {
+  "identification": "all slot marginals >= 0.95 (AE-03 `solved` identify mode, unchanged)",
+  "false_identification": "identified but any predicted query output wrong",
+  "matched_quality_target": "median observations to identification within 10% of exhaustive EIG, or equal identification rate at a fixed observation budget",
+  "positive_economic_claim": "paired bootstrap 95% CI of the cost difference excludes 0 against the strongest admitted comparator at matched quality",
+  "crossover": "reported as an interval between adjacent measured points; no point threshold is interpolated",
+  "bound_validity": "zero false certificates (U < V* or L > V*) on every exactly verified instance",
+  "local_scaling_exponent": "alpha = log(T2/T1)/log(n2/n1) between adjacent measured points with bootstrap CI; no global power law asserted"
+ },
+ "learned_mechanism_rule": "Frozen AE-03 proposal checkpoints s31, s32, s33 are used for inference only and are reported per seed and pooled. Training cost (AE-03 fit seconds) is charged in lifecycle economics. No retraining.",
+ "negative_evidence": "AE-03 learned selector and proposal negative results are kept as recorded. A scale-dependent reversal needs the positive economic claim rule above.",
+ "dispositions": ["Supported", "Supported within restricted scope", "Falsified", "Falsified within restricted scope", "Inconclusive", "Not admitted", "Resource blocked", "Implementation blocked", "Not executed"],
+ "no_redefinition_after_results": true
+}

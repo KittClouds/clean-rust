@@ -1,0 +1,255 @@
+{
+ "schema": "genesis.v4_02g.source_equation_manifest/v1",
+ "scope": "read-only binding of coverage, eligibility, ordering, depth and ranking equations to source",
+ "source_files": {
+  "src/direct_runtime.rs": {
+   "current_sha256": "51138eb2113e166a872d30384bd7cdcf13b8925614a4f8de6bb9815757ff7597",
+   "gen_acq_v02_lock_sha256": "98585d671e9be703110f6c5c515dfb344849e53db7722f2c5ba5eb2708e4c552",
+   "v3_math_01_lock_sha256": "e18bb73cfec2c5d3b6d5ee3a0730ffc3f398fcced284043a14f386d8136dc890",
+   "matches_acq_v02_lock": false,
+   "matches_v3_lock": false
+  },
+  "src/acq_v01.rs": {
+   "current_sha256": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+   "gen_acq_v02_lock_sha256": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+   "v3_math_01_lock_sha256": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+   "matches_acq_v02_lock": true,
+   "matches_v3_lock": true
+  },
+  "src/v3_math.rs": {
+   "current_sha256": "1fbf4e002c125eaf8807e4a70ffb0c68c903642c6a33ec67f8ff62cc9051fd6f",
+   "gen_acq_v02_lock_sha256": null,
+   "v3_math_01_lock_sha256": "d45bb1822b1e0a2ec765ee1467e1ebb5ea06c1493cef2e1508c48cc98d2b128a",
+   "matches_acq_v02_lock": false,
+   "matches_v3_lock": false
+  },
+  "src/pipeline.rs": {
+   "current_sha256": "0e5ffdebdbefd77a2c34da63a605798e1bd09635226585ba5616c3f75193030a",
+   "gen_acq_v02_lock_sha256": "3a67e79f9734833ea3ff94a9a44a9b2a1d64300ecd06b86ee3d84b9547eb46de",
+   "v3_math_01_lock_sha256": "8e79b83911b12042edef6fed86058502a5c0a5ef679931e0474f6d81ae3976de",
+   "matches_acq_v02_lock": false,
+   "matches_v3_lock": false
+  },
+  "src/engine.rs": {
+   "current_sha256": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+   "gen_acq_v02_lock_sha256": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+   "v3_math_01_lock_sha256": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+   "matches_acq_v02_lock": true,
+   "matches_v3_lock": true
+  },
+  "src/pack_eval.rs": {
+   "current_sha256": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+   "gen_acq_v02_lock_sha256": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+   "v3_math_01_lock_sha256": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+   "matches_acq_v02_lock": true,
+   "matches_v3_lock": true
+  }
+ },
+ "equations": [
+  {
+   "id": "E01",
+   "name": "Query groups, frozen",
+   "where": "direct_runtime.rs search_into_impl raw-token loop (~1600-1645)",
+   "equation": "one group per raw token t (tokenize_qps_exact); items: lit(t), alias(id:parts at position), morph(stem)",
+   "version": "frozen Gen"
+  },
+  {
+   "id": "E02",
+   "name": "Query groups, GEN-ACQ v02",
+   "where": "direct_runtime.rs build_acq_groups (1139-1281); acq_v01.rs COMPOUND_V02 (160-165)",
+   "equation": "compound span (2-6 segments) -> one group; fragment_credit=false (fragments not items); items: cs key 1.00, cx key 0.95, alias 0.85",
+   "version": "GEN-ACQ v02"
+  },
+  {
+   "id": "E03",
+   "name": "Rarity (IDF)",
+   "where": "acq_v01.rs idf (573); direct_runtime.rs g_rarities (1622)",
+   "equation": "idf(N,df) = ln(1 + (N - df + 0.5)/(df + 0.5)), N = 200",
+   "version": "all"
+  },
+  {
+   "id": "E04",
+   "name": "Winner per (doc, group)",
+   "where": "direct_runtime.rs posting traversal (1719-1808)",
+   "equation": "winner_g(d) = argmax over matched items of impact x quality; updated when cand_sc > prev_sc",
+   "version": "all"
+  },
+  {
+   "id": "E05",
+   "name": "Lexical score",
+   "where": "direct_runtime.rs lexical[di] += cand_sc - prev_sc (1804)",
+   "equation": "L(d) = sum_g impact(winner_g(d)) x quality(winner_g(d)); exported as total_credit",
+   "version": "all"
+  },
+  {
+   "id": "E06",
+   "name": "Frozen group weight (denominator and weighting)",
+   "where": "direct_runtime.rs g_rnorm (1660-1664)",
+   "equation": "r_g = 1/gc if idf_blend = 0 (default), gc = number of groups including OOV; idf_blend>0: (1-b)/gc + b*rarity_g/sum(rarity)",
+   "version": "frozen Gen (idf_blend=0)"
+  },
+  {
+   "id": "E07",
+   "name": "GEN-ACQ visible weight (VisibleOnly)",
+   "where": "direct_runtime.rs acq_group_weights (1282-1358)",
+   "equation": "raw_g = max_k q_k * idf(df_k) over visible groups; OOV raw = 0 (VisibleOnly); r_g = raw_g / sum_h raw_h",
+   "version": "GEN-ACQ v02"
+  },
+  {
+   "id": "E08",
+   "name": "OOV demand (diagnostic, not in coverage)",
+   "where": "direct_runtime.rs acq_group_weights (unmet, 1297-1307)",
+   "equation": "U_OOV = oov_mass / (vis_sum + oov_mass), oov_mass = n_oov * ln(1 + 2N)",
+   "version": "GEN-ACQ v02 counters"
+  },
+  {
+   "id": "E09",
+   "name": "Coverage numerator and accumulation",
+   "where": "direct_runtime.rs (1756-1758, 1784-1785, 1802)",
+   "equation": "C_raw(d) = sum_g winnerQuality_g(d) x r_g  (cov_weight); also cov_uniform (r_uni) and cov_visible (r_vis)",
+   "version": "all"
+  },
+  {
+   "id": "E10",
+   "name": "Coverage clip",
+   "where": "direct_runtime.rs (1824, 2606)",
+   "equation": "C(d) = min(1, C_raw(d))",
+   "version": "all"
+  },
+  {
+   "id": "E11",
+   "name": "Tier-1 eligibility",
+   "where": "direct_runtime.rs (1825); v3_build_pool (2600-2606)",
+   "equation": "C(d) >= f32(0.2) = 0.20000000298 (strict f32 comparison)",
+   "version": "all"
+  },
+  {
+   "id": "E12",
+   "name": "Pool key, quadratic",
+   "where": "direct_runtime.rs (1826-1830); v3_build_pool cf (2593-2599)",
+   "equation": "key = L(d) x C(d)^2 (exponent 2.0, specialised to cov*cov)",
+   "version": "all"
+  },
+  {
+   "id": "E13",
+   "name": "Continuous smoothing factor",
+   "where": "v3_math.rs continuous_factor (276-279); direct_runtime.rs v3_build_pool (2620-2640)",
+   "equation": "s(C) = gamma + (1 - gamma) C^2, gamma = 0.25 (v3_math GAMMA, line 22); key = L x s(C)",
+   "version": "V3-A, V3-AB"
+  },
+  {
+   "id": "E14",
+   "name": "Tier-2 eligibility",
+   "where": "direct_runtime.rs tier2_backfill (1360-1412)",
+   "equation": "0 < C < floor; min_winner_df/N <= theta_df = 0.25; cov_visible >= 0.08 (TIER2_V02)",
+   "version": "GEN-ACQ v02"
+  },
+  {
+   "id": "E15",
+   "name": "Tier-2 slot budget",
+   "where": "direct_runtime.rs (1866-1876)",
+   "equation": "bound = min(slot_cap = 10, min(limit, max(menu_depth, k_target_min = 24))); slots = bound - tier1_count",
+   "version": "GEN-ACQ v02"
+  },
+  {
+   "id": "E16",
+   "name": "Acquisition capacity K_A",
+   "where": "direct_runtime.rs (1880-1882); v3_build_pool (2669)",
+   "equation": "limit = explicit_pool_limit = 150 (ExactLimit); truncation after eligibility",
+   "version": "all"
+  },
+  {
+   "id": "E17",
+   "name": "V3 tiered pre-structural order",
+   "where": "direct_runtime.rs v3_build_pool (2640-2655); scoring sort (2198-2210)",
+   "equation": "order by (tier asc, key desc, doc asc)",
+   "version": "V3-0, V3-B"
+  },
+  {
+   "id": "E18",
+   "name": "V3 continuous pre-structural order",
+   "where": "direct_runtime.rs v3_build_pool (2640-2655); sort branch (2195-2200)",
+   "equation": "order by (key desc, doc asc); tier kept as provenance only",
+   "version": "V3-A, V3-AB"
+  },
+  {
+   "id": "E19",
+   "name": "Structural depth K_R",
+   "where": "direct_runtime.rs (2674) pool_cands.truncate(structural_depth)",
+   "equation": "keep first K_R of ordered inventory (K_R = 10 for V3-A, 24 for V3-AB)",
+   "version": "V3"
+  },
+  {
+   "id": "E20",
+   "name": "Positional coherence fraction",
+   "where": "direct_runtime.rs (1972)",
+   "equation": "f_cov = |groups with positions| / matched_total (count-based, unweighted)",
+   "version": "all"
+  },
+  {
+   "id": "E21",
+   "name": "Positional coherence multiplier",
+   "where": "direct_runtime.rs (2118-2124); engine.rs defaults (77-80)",
+   "equation": "coh = f_cov x (0.35 prox + 0.15 ord + 0.30 phr + 0.20 seg); best over fields",
+   "version": "all"
+  },
+  {
+   "id": "E22",
+   "name": "Final structural score",
+   "where": "direct_runtime.rs (2128)",
+   "equation": "S(d) = key(d) x (1 + best_coh(d)); then optional metadata multipliers (M06, not in R23)",
+   "version": "all"
+  },
+  {
+   "id": "E23",
+   "name": "Final ranking",
+   "where": "direct_runtime.rs (2194-2216)",
+   "equation": "ACQ tiered: (tier, S desc); V3 continuous: S desc; frozen: S desc",
+   "version": "all"
+  },
+  {
+   "id": "E24",
+   "name": "Menu selection",
+   "where": "direct_runtime.rs select_menu_from_scored (2237)",
+   "equation": "top menu_depth of the final ranking",
+   "version": "all"
+  },
+  {
+   "id": "E25",
+   "name": "Packing and delivery",
+   "where": "direct_runtime.rs pack_direct_into (2391-2550)",
+   "equation": "text-first density admission under items, bytes and tokens (24, 32,768, 1,500)",
+   "version": "all"
+  },
+  {
+   "id": "E26",
+   "name": "Floor and exponent constants",
+   "where": "engine.rs (74-76)",
+   "equation": "coverage_floor = 0.2 (stored f32), coverage_exponent = 2.0, idf_blend = 0.0",
+   "version": "all"
+  }
+ ],
+ "where_quadratic_factor_applied": [
+  "direct_runtime.rs (1826-1830) frozen and ACQ tier-1 pool key",
+  "direct_runtime.rs tier2_backfill cf (1396-1401)",
+  "direct_runtime.rs v3_build_pool cf closure (2593-2599) for Tiered admission"
+ ],
+ "where_continuous_smoothing_applied": [
+  "v3_math.rs continuous_factor (276-279)",
+  "direct_runtime.rs v3_build_pool Continuous admission (2620-2640) only"
+ ],
+ "source_version_note": "Current direct_runtime.rs hash differs from the GEN-ACQ v02 and V3-math arm locks; behaviour verified against registered outputs (R23 GEN 60/60, GEN-ACQ v02 60/60; golden 7120/0). Source edits after the locks are not behavioural for the verified paths.",
+ "historical_mathematical_description_vs_implementation": [
+  "Historical description: C_vis = sum w_g m_g / sum_{g in V_q} w_g with V_q the visible groups. Implementation: frozen Gen uses uniform 1/gc over ALL groups (no visibility); GEN-ACQ v02 uses visible-only rarity weights.",
+  "Historical description: S_pre = L C^2. Implementation: tiered arms use L C^2 as a within-tier key after tier-first ordering; continuous arms use L (gamma + (1-gamma) C^2).",
+  "Coherence uses an unweighted count fraction f_cov, a second coverage representation distinct from weighted C."
+ ],
+ "unavailable_observations": {
+  "frozen_per_pair_eligibility_and_admission": "not exported (frozen rows exist only for touched candidates in G0)",
+  "per_group_weights_r_norm_r_vis": "not exported (BLOCKED_BY_TELEMETRY)",
+  "frozen_exact_OOV_counts_per_query": "not exported; reconstructed with exact-token rule (32/59 agreement with engine ACQ counter)",
+  "positional_coherence_components_prox_ord_phr_seg_and_f_cov": "not exported; G-P cannot test coherence components",
+  "V3_structural_final_scores": "not exported in ledgers",
+  "V3_acquisition_counters": "not exported for V3 arms (00B rows cover per-candidate features only)"
+ }
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "ff-kestrel-00n.phase-a-reference-probe.v1",
+  "record_status": "proposed",
+  "reference_id": "R-RTX3080-FP32-SINGLETON-5.16.1-v1",
+  "model_revision": "f821af159246ab4ac84669d42533281366bc55ab",
+  "runtime": {
+    "transformers": "5.16.1",
+    "pytorch": "2.11.0+cu128",
+    "device": "NVIDIA GeForce RTX 3080",
+    "dtype": "float32",
+    "deterministic_algorithms": true,
+    "tf32": false,
+    "cudnn_benchmark": false,
+    "threads": 4,
+    "tokenizer": "GPT2Tokenizer",
+    "padding_side": "right",
+    "pad_token_id": 0,
+    "reference_execution": "singleton; padding=false; truncation=false; attention mask supplied"
+  },
+  "reproducibility": {
+    "same_shape_repeat_bitwise_equal": true,
+    "fresh_process_first_probe_bitwise_equal_by_sha256": true,
+    "max_length_2048_shape": [1, 2048, 768],
+    "max_length_2048_finite": true,
+    "max_length_2048_trainable_parameters": 0
+  },
+  "integrity_audit": {
+    "final_pinned_snapshot_files_checked": 6,
+    "all_file_sha256_and_byte_count_bindings_match": true,
+    "correction_before_registration": "The first draft transcribed one configuration_ultrabert.py digest incorrectly. Fresh-process audit caught it; the manifest was corrected before Library registration. No model or output changed."
+  },
+  "reference_probes": [
+    {
+      "text": "A small bird rests near the open window.",
+      "tokens": 10,
+      "last_hidden_state_sha256": "9a8b6906a9690bd539b43d6059e4ef9ea75074893f31f5b10b29475a104c52c1",
+      "same_shape_repeat_bitwise_equal": true,
+      "two_item_right_padded_batch_max_abs_drift": 0.0000152587890625,
+      "two_item_right_padded_batch_mean_abs_drift": 0.0000020219558791723102
+    },
+    {
+      "text": "The blue parcel remained beside the brass compass while rain crossed the garden.",
+      "tokens": 15,
+      "last_hidden_state_sha256": "3e47038af8a5cefc9b61aba3e082f866bb75714b311c12da0d3f39eb71d072c9",
+      "same_shape_repeat_bitwise_equal": true,
+      "two_item_right_padded_batch_max_abs_drift": 0.0000133514404296875,
+      "two_item_right_padded_batch_mean_abs_drift": 0.0000018089688182953978
+    }
+  ],
+  "unicode_offset_cases": [
+    "Zoë left the café.",
+    "A café receipt costs £5.",
+    "A woman 👩‍🚀 crossed the room.",
+    "A combining mark: é."
+  ],
+  "unicode_offset_result": "All tested character offsets converted to UTF-8 byte spans that decode back to the corresponding source substrings. Preserve duplicate/overlapping token offsets for the combining mark.",
+  "decision_drift": {
+    "measured": false,
+    "reason": "No extraction head or semantic labels exist in Phase A.",
+    "required_follow_up": "With each head and scaler frozen, compare raw features, pooled features, logits, margins, argmax actions, and complete-record outcomes under reference R and each declared batch shape."
+  },
+  "interpretation": "Numerical repeatability is demonstrated for the declared singleton reference and bounded probes. Batched shape equivalence is not demonstrated. No semantic capability is claimed."
+}

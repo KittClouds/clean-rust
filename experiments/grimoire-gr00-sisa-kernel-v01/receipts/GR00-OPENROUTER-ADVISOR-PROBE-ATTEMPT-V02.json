@@ -1,0 +1,40 @@
+{
+  "schema": "grimoire.gr00.cleanroom.openrouter-advisor-probe-attempt.v02",
+  "phase": "H11",
+  "date": "2026-12-08",
+  "authorization": "Owner: \"Run advisor CLI\" after \"Yes, send probes\". Synthetic packets only; no GR-00 packet content; no author run.",
+  "cli": "rust-native/phoenix/target/release/phoenix-advisor-openrouter.exe (built from rust-native/phoenix/crates/phoenix-rel-post, release, 9m31s)",
+  "key_source": "The CLI read its key itself from docs/key.md (no OPENROUTER_API_KEY set). The key was never read or printed by this session.",
+  "input": "synthetic packets file (5 packets, one per kind; labelled SYNTHETIC PROBE PACKET, NOT PHOENIX DATA), not a Phoenix file",
+  "model": "google/gemini-4-hydrogen",
+  "fallback": "not used: the failure is 401 authentication, not rate limiting",
+  "result": "FAILED: 5 of 5 requests returned API error 401, \"User not found\". No model output was produced.",
+  "tasks": [
+    {
+      "task": "synthetic-summary-01",
+      "packet_kind": "summary",
+      "request_error": "openrouter request for synthetic-summary-01: API error: 401, message: User not found."
+    },
+    {
+      "task": "synthetic-contradiction-01",
+      "packet_kind": "contradiction",
+      "request_error": "openrouter request for synthetic-contradiction-01: API error: 401, message: User not found."
+    },
+    {
+      "task": "synthetic-causal-01",
+      "packet_kind": "causal",
+      "request_error": "openrouter request for synthetic-causal-01: API error: 401, message: User not found."
+    },
+    {
+      "task": "synthetic-history-01",
+      "packet_kind": "history",
+      "request_error": "openrouter request for synthetic-history-01: API error: 401, message: User not found."
+    },
+    {
+      "task": "synthetic-graph-audit-01",
+      "packet_kind": "graph_audit",
+      "request_error": "openrouter request for synthetic-graph-audit-01: API error: 401, message: User not found."
+    }
+  ],
+  "next_step": "Owner to confirm the OpenRouter key in docs/key.md is current (or set OPENROUTER_API_KEY), then rerun."
+}

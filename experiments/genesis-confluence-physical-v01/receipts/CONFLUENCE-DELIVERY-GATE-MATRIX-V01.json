@@ -1,0 +1,67 @@
+{
+  "receipt": "CONFLUENCE-DELIVERY-GATE-MATRIX-V01",
+  "directive": "GENESIS-CONFLUENCE-PHYSICAL-V01",
+  "date_utc": "2026-12-06",
+  "gates": [
+    {
+      "gate": "CF-G0",
+      "name": "Source Lineage & Protected-Source Safety",
+      "status": "PASS",
+      "evidence": "receipts/CONFLUENCE-PROTECTED-SOURCE-RECEIPT-V01.json; reports/CONFLUENCE-SOURCE-INHERITANCE-V01.md (50/50 seed parity, 13/13 reference pins verified unchanged, §5 Owner adjudication applied)"
+    },
+    {
+      "gate": "CF-G1",
+      "name": "Frozen Math & Semantic Equivalence",
+      "status": "PASS",
+      "evidence": "receipts/golden-runs/{p0-v1,p0-v2,p1-w256-v2,p1-w2048-v2,p1-w16384-v2}; receipts/CONFLUENCE-HOST-EXACTNESS-RECEIPT-V01.json (35,600 golden checks=0 mismatches; 4/4 host trial exactness SHA-256 match)"
+    },
+    {
+      "gate": "CF-G2",
+      "name": "Native & Host Contract Freeze",
+      "status": "PASS",
+      "evidence": "reports/CONFLUENCE-NATIVE-CONTRACT-V01.md; reports/CONFLUENCE-GENERATION-IDENTITY-CONTRACT-V01.md; reports/CONFLUENCE-HOST-ADAPTER-CONTRACT-V01.md; reports/CONFLUENCE-EARLY-INTERFACE-HANDOFF-V01.md"
+    },
+    {
+      "gate": "CF-G3",
+      "name": "Memory Ascent Vertical Slice (PREVIEW-V01)",
+      "status": "PASS",
+      "evidence": "receipts/CONFLUENCE-FIRST-ORGAN-RECEIPT-V01.json; crates/memory-ascent-adapter/tests/preview_vertical_slice.rs (12/12 steps ok)"
+    },
+    {
+      "gate": "CF-G4",
+      "name": "Physical Profile Matrix",
+      "status": "PASS",
+      "evidence": "reports/CONFLUENCE-PHYSICAL-PROFILE-MATRIX-V01.md; crates/genesis-core/tests/confluence_profiles.rs (P0_VELOCITY + P1_SLIPSTREAM_W{256,2048,16384} qualified; P2_FEATHERWEIGHT deferred with A1-P isolated test pass)"
+    },
+    {
+      "gate": "CF-G5",
+      "name": "Owned Persistence & Vessel Admission",
+      "status": "PASS",
+      "evidence": "reports/CONFLUENCE-PERSISTENCE-CONTRACT-V01.md; receipts/CONFLUENCE-VESSEL-SCALE100K-RECEIPT-V01.json (SCALE100K v1/v2 byte-identical to Casting; 14/14 SCALE100K malformed controls rejected; 595.44 MiB exact threshold measured)"
+    },
+    {
+      "gate": "CF-G6",
+      "name": "Memory Ascent Lifecycle & Permission Boundaries",
+      "status": "PASS",
+      "evidence": "reports/CONFLUENCE-LIFECYCLE-CONTRACT-V01.md; crates/memory-ascent-adapter/tests/lifecycle_controls.rs (all 13 lifecycle controls incl. real ma-crash-helper abort + §15 permissions passed)"
+    },
+    {
+      "gate": "CF-G7",
+      "name": "Matched Host Trial Economics & Parity",
+      "status": "PASS",
+      "evidence": "reports/CONFLUENCE-HOST-ECONOMICS-ATLAS-V01.md; receipts/CONFLUENCE-HOST-EXACTNESS-RECEIPT-V01.json; receipts/host-trial/*.json (4 matched workloads: longprose, scale4k, scale10k, scale100k)"
+    },
+    {
+      "gate": "CF-G8",
+      "name": "Resource & Safety Bounds",
+      "status": "PASS",
+      "evidence": "receipts/CONFLUENCE-RESOURCE-PASSPORT-V01.json; length-before-alloc checks enforced; no unverified 5 GiB process-group claim"
+    },
+    {
+      "gate": "CF-G9",
+      "name": "Release Freeze & Kammi Library Readback",
+      "status": "PASS",
+      "evidence": "scripts/Verify-ConfluenceRelease.ps1; release/CONFLUENCE-RELEASE-MANIFEST-V01.json; reports/CONFLUENCE-ENGINEERING-CLOSEOUT-V01.md; Kammi V3 registration and live Library readback"
+    }
+  ]
+}

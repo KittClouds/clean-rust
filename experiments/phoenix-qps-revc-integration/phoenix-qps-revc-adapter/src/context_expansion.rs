@@ -131,7 +131,10 @@ pub enum ContextExpansionError {
     SourceMissing(String),
     InvalidSourcePath(String),
     IoReadFailed(String),
-    SourceHashMismatch { expected: String, actual: String },
+    SourceHashMismatch {
+        expected: String,
+        actual: String,
+    },
     ByteRangeOutOfBounds {
         byte_start: usize,
         byte_end: usize,
@@ -253,9 +256,12 @@ impl SourceByteReader for FilesystemSourceStore {
     fn read_source_bytes(&self, source_uri: &str) -> Result<Vec<u8>, ContextExpansionError> {
         let rel = Path::new(source_uri);
         if rel.is_absolute()
-            || rel
-                .components()
-                .any(|c| matches!(c, Component::ParentDir | Component::RootDir | Component::Prefix(_)))
+            || rel.components().any(|c| {
+                matches!(
+                    c,
+                    Component::ParentDir | Component::RootDir | Component::Prefix(_)
+                )
+            })
         {
             return Err(ContextExpansionError::InvalidSourcePath(
                 source_uri.to_string(),
@@ -700,17 +706,21 @@ mod tests {
             let mut tampered = body.as_bytes().to_vec();
             tampered[0] ^= 0x01;
             bad_store.insert(uri, tampered);
-            let refused = expand_candidate_context(top1, &bad_store, ContextExpansionConfig::default());
+            let refused =
+                expand_candidate_context(top1, &bad_store, ContextExpansionConfig::default());
             assert!(!refused.is_verified_and_interpretable());
             assert!(matches!(
                 refused.status,
-                ContextExpansionStatus::RefusedIncomplete(ContextExpansionError::SourceHashMismatch { .. })
+                ContextExpansionStatus::RefusedIncomplete(
+                    ContextExpansionError::SourceHashMismatch { .. }
+                )
             ));
             assert!(refused.chunk_text.is_empty());
 
             // 3. Missing source MUST fail closed (`SourceMissing`)!
             let empty_store = InMemorySourceStore::new();
-            let missing = expand_candidate_context(top1, &empty_store, ContextExpansionConfig::default());
+            let missing =
+                expand_candidate_context(top1, &empty_store, ContextExpansionConfig::default());
             assert!(!missing.is_verified_and_interpretable());
             assert!(matches!(
                 missing.status,
@@ -754,7 +764,9 @@ mod tests {
             chunking: small_cfg,
             ..Default::default()
         };
-        let resp = ad.search("alpha_monolith telemetry", &cfg, &mut sc).unwrap();
+        let resp = ad
+            .search("alpha_monolith telemetry", &cfg, &mut sc)
+            .unwrap();
         assert!(resp.candidates.len() >= 3);
         assert_eq!(resp.source_diversity.unique_sources_in_top8, 2);
         assert!(resp.source_diversity.max_single_source_slots_in_top8 >= 2);
@@ -770,12 +782,18 @@ mod tests {
         let mut store = InMemorySourceStore::new();
         store.insert("notes/mono.md", mono_body.as_bytes().to_vec());
         store.insert("notes/other.md", other_body.as_bytes().to_vec());
-        let batch =
-            expand_candidates_context_dedup(&resp.candidates, &store, ContextExpansionConfig::default());
+        let batch = expand_candidates_context_dedup(
+            &resp.candidates,
+            &store,
+            ContextExpansionConfig::default(),
+        );
         assert_eq!(batch.unique_sources_read, 2);
         assert_eq!(batch.verified_count, resp.candidates.len());
         assert_eq!(batch.refused_count, 0);
-        assert_eq!(batch.total_source_bytes_read, mono_body.len() + other_body.len());
+        assert_eq!(
+            batch.total_source_bytes_read,
+            mono_body.len() + other_body.len()
+        );
 
         // FilesystemSourceStore MUST reject path traversal
         let fs_store = FilesystemSourceStore::new(std::env::temp_dir());

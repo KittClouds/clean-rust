@@ -1,0 +1,70 @@
+{
+  "schema": "grimoire.gr00.cleanroom.bonsai-generation-probe.v02",
+  "phase": "H11",
+  "date": "2026-12-07",
+  "authorization": "Owner: \"Yes, run it\" (bounded synthetic generation probes only, no packet content, no author run, no LoRA)",
+  "server": {
+    "binary": "sandbox copy runtime/llama-server.exe (Prism b10685-7dffb15)",
+    "model_publisher_lfs_hash": "53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3",
+    "flags": "--ctx-size 16384 --n-gpu-layers 99 --flash-attn on --jinja --reasoning off --parallel 1 (loopback only, no LoRA)"
+  },
+  "incidents": [
+    {
+      "run": "first server instance (port 8093)",
+      "what": "Process exited after the first probe completed, during the second request. Event log: llama-server.exe faulted in ucrtbase.dll, exception 0xc0000409, at 11:23:18 PM on 2026-12-07. The server log has no error line before the exit.",
+      "cause": "not determined"
+    },
+    {
+      "run": "second server instance (port 8094)",
+      "what": "Restarted. All probes completed in one run. No error lines in its log. Not reproduced in this run.",
+      "cause": "not determined"
+    }
+  ],
+  "probes": [
+    {
+      "name": "short_exact",
+      "finish": "stop",
+      "content": "PHOENIX_READY",
+      "prompt_tokens": 24,
+      "completion_tokens": 6,
+      "prompt_tokens_per_second": 62.9,
+      "decode_tokens_per_second": 32.7,
+      "wall_s": 0.56,
+      "error": null
+    },
+    {
+      "name": "short_arith",
+      "finish": "stop",
+      "content": "391",
+      "prompt_tokens": 28,
+      "completion_tokens": 4,
+      "prompt_tokens_per_second": 115.4,
+      "decode_tokens_per_second": 34.9,
+      "wall_s": 0.5,
+      "error": null
+    },
+    {
+      "name": "long_needle",
+      "finish": "stop",
+      "content": "SYNTHETIC-NEEDLE-4471",
+      "prompt_tokens": 13042,
+      "completion_tokens": 15,
+      "prompt_tokens_per_second": 547.7,
+      "decode_tokens_per_second": 38.3,
+      "wall_s": 25.26,
+      "error": null
+    },
+    {
+      "name": "long_decode",
+      "finish": "length",
+      "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 ",
+      "prompt_tokens": 13046,
+      "completion_tokens": 300,
+      "prompt_tokens_per_second": 417.0,
+      "decode_tokens_per_second": 41.9,
+      "wall_s": 8.42,
+      "error": null
+    }
+  ],
+  "result": "A synthetic 13,042-token prompt with a needle was answered correctly. Short probes succeeded. Decode and prefill speeds are in each probe. The first instance crashed once with a C runtime fault; the restarted instance did not. The crash is unexplained and not reproduced in one trial. Not measured: output quality on the real task, repeatability over many runs."
+}

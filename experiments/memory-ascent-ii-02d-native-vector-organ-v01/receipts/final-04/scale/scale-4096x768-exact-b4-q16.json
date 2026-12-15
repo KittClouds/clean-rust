@@ -1,0 +1,86 @@
+{
+  "envelope": {
+    "activation_budget_bytes": 268435456,
+    "estimated_activation_bytes": 28409856,
+    "within_budget": true
+  },
+  "limitations": [
+    "one synthetic distribution (uniform unit vectors) on one machine; recall and latency do not transfer to real embeddings",
+    "wall-clock timings on a shared machine; medians and tails over a small query set",
+    "refined recall is measured against exact brute force over the whole population, not a global-exact claim by the organ",
+    "working-set counters are process-wide and include the harness, its scratch buffers and the brute-force reference"
+  ],
+  "recall_at_10_against_exact_bruteforce": {
+    "approximate_mean": 0.8312500000000003,
+    "refined_max_abs_score_error_vs_f32_dot": 1.4901161193847656e-7,
+    "refined_shortlist_mean": 1.0
+  },
+  "release_database_changed": false,
+  "residency": [
+    {
+      "elapsed_micros": 7,
+      "phase": "start",
+      "private_bytes": 774144,
+      "working_set_bytes": 5021696
+    },
+    {
+      "elapsed_micros": 139865,
+      "phase": "sources_committed",
+      "private_bytes": 1441792,
+      "working_set_bytes": 6959104
+    },
+    {
+      "elapsed_micros": 545193,
+      "phase": "built",
+      "private_bytes": 50106368,
+      "working_set_bytes": 53329920
+    },
+    {
+      "elapsed_micros": 1319992,
+      "phase": "published",
+      "private_bytes": 52129792,
+      "working_set_bytes": 55316480
+    },
+    {
+      "elapsed_micros": 1424159,
+      "phase": "activated",
+      "private_bytes": 68087808,
+      "working_set_bytes": 71352320
+    },
+    {
+      "elapsed_micros": 3502350,
+      "phase": "acquisitions_measured",
+      "private_bytes": 68775936,
+      "working_set_bytes": 71942144
+    },
+    {
+      "elapsed_micros": 3504894,
+      "phase": "released",
+      "private_bytes": 52985856,
+      "working_set_bytes": 56193024
+    }
+  ],
+  "shape": {
+    "bits": 4,
+    "dimension": 768,
+    "distribution": "uniform unit vectors from a fixed xorshift seed; no model",
+    "profile": "refined",
+    "queries": 16,
+    "retention": "exact_backed",
+    "rows": 4096,
+    "shortlist_depth": 128,
+    "space_id": "f3dc3b963a0aa18aac15fe494803ebed19f5443699eb80b3fbd62eeed8559633",
+    "top_k": 10
+  },
+  "timings_micros": {
+    "activate": 103044,
+    "approximate_acquire_p50": 58861,
+    "approximate_acquire_p95": 73712,
+    "build": 386447,
+    "inspect_single_call": 55065,
+    "inspect_state": "Current",
+    "publish": 774794,
+    "refined_acquire_p50": 58485,
+    "refined_acquire_p95": 75266
+  }
+}

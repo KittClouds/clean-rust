@@ -1,0 +1,168 @@
+{
+  "schema": "bonsai05.bank06.library_registration_packet.v1.3",
+  "experiment_id": "BANK-06 (BONSAI-BANK-06 · DSA-01)",
+  "registration_date": "2026-11-26",
+  "disposition": [
+    "BANK_06_V1_3_EXECUTABLE_9_OF_9_PASS_PRESERVED",
+    "BANK_06_SPECIFICATION_COVERAGE_PARTIAL",
+    "BANK_06_TRACEABILITY_ADDENDUM_ACCEPTED",
+    "BANK_06_V1_3_PERMANENTLY_FROZEN",
+    "READY_FOR_LIBRARY_REGISTRATION_ONLY"
+  ],
+  "bound_artifacts": {
+    "terminal_closeout_manifest": {
+      "path": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/BANK-06-TERMINAL-CLOSEOUT-MANIFEST-v1.3.json",
+      "sha256": "32858abc096dcd80f7fa4ffd3ca364cc88d0eecea4358349159b722f376bddf2"
+    },
+    "additive_markdown_traceability_receipt": {
+      "path": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/BANK-06-TERMINAL-CLOSEOUT-ADDENDUM-v1.3.md",
+      "sha256": "b6364428830dd13054ed0a40fef1fbd33d088750f9c2960d2c00a32e2cf740a0"
+    },
+    "additive_json_traceability_receipt": {
+      "path": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/BANK-06-TERMINAL-CLOSEOUT-ADDENDUM-v1.3.json",
+      "sha256": "7a73dee9d44bf010f36220d58142598e9ad438a3c58a892973e3416315f9c822"
+    },
+    "terminal_closeout_report_v1_3": {
+      "path": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/BANK-06-TERMINAL-CLOSEOUT-REPORT-v1.3.md",
+      "sha256": "fd9ea5de472f673530b1f5b77de19da4731d8df4c9405eef7a0c3ed3f639cf86"
+    },
+    "terminal_gate_scores_v1_3": {
+      "path": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/terminal_run_v1_3/BANK-06-TERMINAL-GATE-SCORES-v1.3.json",
+      "sha256": "67cd3fec61712920e410388762d56c86e76a6e5cc9359750ca58890ef625d950"
+    },
+    "terminal_qualification_results_v1_3": {
+      "path": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/terminal_run_v1_3/BANK-06-TERMINAL-QUALIFICATION-RESULTS-v1.3.json",
+      "sha256": "fd5bf9bb99cc3bf266902c508789e19c7f0df3532687d73e41838f5230cbf267"
+    },
+    "executable_commitment_manifest_v1_3": {
+      "path": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/BANK-06-EXECUTABLE-COMMITMENT-MANIFEST-v1.3.json",
+      "sha256": "ee5bbbfe9f85ff148fb5660edb9199e551368b362990ba2673d6d93fb9f316af"
+    }
+  },
+  "bound_predecessors_unmodified": {
+    "v1_2_executable_commitment_sha256": "6934f6f78e855ef7bbedc0a3283afffb19785194d03b901bea44dcf9b9f804e9",
+    "v1_1_ancestry_receipt_sha256": "ffff9e964d60556d589b38487b925a73c3af123aa92b2490d5e7cf2058c3ca57",
+    "v1_ancestry_receipt_sha256": "7f9bd9e29c849b5099255de7ea5cc6ff471d6ee492777886537a5b0c1b7044f5",
+    "eng_idx_01_closeout_manifest_sha256": "a28a7f1d7a01f1e19c15b424a31e2de772e81e1bb396b1e63760c0a06eec7b2e",
+    "readiness_audit_md_sha256": "9b101894d2d5c6c98194830382a937ffca41ed0fe98f90efda529c5a46163d5c",
+    "readiness_audit_json_sha256": "2489e133ad31fbfadec8ec503741ac76bdbee3ac54fe6908c97141c766246b7f",
+    "osg_03_g9_closeout_manifest_sha256": "f275492d5951f8dc6be5e55db8e82eee4457949378751a74d2c2b4ee3355c6ca"
+  },
+  "executable_terminal_pass_preserved": {
+    "all_9_gates_pass": true,
+    "single_sealed_run_only": true,
+    "retraining_or_rescue_performed": false,
+    "score_terminal_gates_sha256_preserved": true,
+    "verified_deliverables_intact": "12/12",
+    "verified_commitment_files_intact": "28/28"
+  },
+  "registered_bounded_capabilities": [
+    {
+      "capability_id": "CAP-BANK06-01",
+      "summary": "Action-conditioned downstream prediction near EvalSpec Bayes on P1_PARAM and P3a_COMP",
+      "evidence": "G_FactorizedPred expected_nll=0.274243 (+0.004289 CI95_hi excess vs EvalSpec 0.270348, 99.03% identifiable concordance) on P1_PARAM; 0.256169 (+0.004346 CI95_hi excess vs EvalSpec 0.252414, 99.19% concordance, GapRec_vs_F=0.9662) on P3a_COMP.",
+      "ceiling": "Does not establish statistical NLL superiority over G_FlatActionMLP (ND-BANK06-TERM-03); synthetic BANK-06 worlds only."
+    },
+    {
+      "capability_id": "CAP-BANK06-02",
+      "summary": "Stage-2 causal transition dependence and A2 positive-entropy-shock ordering",
+      "evidence": "Stage-2 P1 interventions: none=0.274243, zero=0.281700 (+0.007457), permute=0.284234 (+0.009991), oracle_swap=0.274214; P1 pos_entropy_shock_A2 Spearman=0.8210 vs G_Flat=0.5739 and Ab4=-0.0040; P3a=0.8382 vs G_Flat=0.5892 and Ab4=0.1314.",
+      "ceiling": "Reconciled pre-terminally from ALL-row Spearman (0.4399 P1 / 0.4857 P3a) due to >78% deterministic zero ties; OOD P3b/P4 stochastic quantile coverage drops below 87% (ND-BANK06-TERM-02)."
+    },
+    {
+      "capability_id": "CAP-BANK06-03",
+      "summary": "Closed-loop Track B safety-constrained lookahead frontier on P1+P3a (N=512) and P4_SHIFT (N=128)",
+      "evidence": "G_Factorized_ClosedLoop achieved 0/512 (0.00%) FC, 80.86% VC, U=+0.804250, mean_norm_cost=0.086869 (ratio 0.4806 vs E_PubBayes_TrainSpec 0.180742) on P1+P3a; and 0/128 (0.00%) FC, 66.41% VC, U=+0.659557, mean_norm_cost=0.090111 (ratio 0.5002 vs TrainSpec 0.180156, delta_utility=-0.011123, p=0.75005) on P4_SHIFT.",
+      "ceiling": "Synthetic worlds only; per-axis Track B costs are NOT_IN_SEALED_JSON (UNVERIFIED)."
+    }
+  ],
+  "registered_omitted_requirements": [
+    {
+      "gate": "G-BANK06-02",
+      "omitted_clauses": [
+        "B_RandomLegal Track A imm_expected_nll comparator",
+        "Holm-Bonferroni p < 0.01 check on imm_expected_nll",
+        "imm_expected_nll excess <= 0.015 vs E_PubBayes",
+        "step-1 imm_cost MAE separate from downstream MAE",
+        "resource_dim_mae <= 0.15 * sigma_dim check"
+      ]
+    },
+    {
+      "gate": "G-BANK06-03",
+      "omitted_clauses": [
+        "v1.1 prose clause requiring G_FactorizedPred > G_FlatActionMLP (Holm p < 0.01) on P3a when available gap >= 0.050 nats",
+        "g03_checks Holm test omitted P3a contrasts (verified passing vs Ab1/Ab2/F in JSON at holm_p=0.001999) and omitted explicit F check inside g03_checks"
+      ]
+    },
+    {
+      "gate": "G-BANK06-05",
+      "omitted_clauses": [
+        "score_terminal_gates.py beats_ab4_on_shock_and_pinc evaluated pos_entropy_shock_A2 only (omitting p_entropy_increase_A2 and VOI_pi_ALL from the Python predicate, though both pass in raw JSON)"
+      ]
+    },
+    {
+      "gate": "G-BANK06-07",
+      "omitted_clauses": [
+        "v1.1 P4_SHIFT Track A calibration superiority over E_PubBayes_TrainSpec",
+        "v1.1 P3b conservative interval widening check under mechanism novelty"
+      ]
+    },
+    {
+      "gate": "G-BANK06-08",
+      "omitted_clauses": [
+        "Track B disaggregated 6-axis mean expenditures (only composite mean_norm_cost gated and stored in Track B)"
+      ]
+    }
+  ],
+  "registered_unverified_measurements_not_in_sealed_json": [
+    "track_A.P4_SHIFT.E_PubBayes_TrainSpec (expected_nll, expected_brier, ece_fc)",
+    "track_A.*.E_PubBayes_EvalSpec_Floor.imm_expected_nll",
+    "track_A.*.B_RandomLegal_imm_expected_nll_and_G2_holm_p",
+    "step1_imm_cost_MAE_separate_from_downstream_resource_dim_mae",
+    "target_sigma_dim_per_resource_axis",
+    "track_B_6_axis_mean_expenditures_per_arm"
+  ],
+  "negative_data_entries_verbatim_plus_audit": {
+    "ND-BANK06-V13-01": {
+      "title": "P2b Magnitude Underestimation & Cost Extrapolation Failure",
+      "status": "PRESERVED_VERBATIM",
+      "verbatim_text": "Under the **pre-terminally narrowed risk-only probe** (`A1_pi1`, registered pre-terminal amendment in SAP `v1.3`), `G_FactorizedPred` predicts risk ordering well (`r = 0.7583 >= 0.70`) while underestimating risk shift magnitude (`+5.23 pp` predicted vs `+9.36 pp` Bayes). On the secondary OOD scan-token extrapolation probe (`A2_pi3`, `1.4x known_total_tokens`), extrapolation fails (`r = -0.6943`, `+11.73` tokens predicted vs `+897.0` Bayes). **Passing `P2b` qualifies directional risk-shift sensitivity only, NOT general resource extrapolation.**"
+    },
+    "ND-BANK06-TERM-01": {
+      "title": "P2a Tight Margin",
+      "status": "PRESERVED_VERBATIM",
+      "verbatim_text": "`P2a` surface permutation (`alias_surface_changed_all = true`) yields `mean_abs_nll_diff = 0.004942 nats` (`mean_abs_fc_prob_diff = 0.007417`), clearing the `<= 0.005` bound by `0.000058 nats` due to residual shrinkage on unseen permuted tokens."
+    },
+    "ND-BANK06-TERM-02": {
+      "title": "OOD Quantile Under-Coverage on P3b/P4",
+      "status": "PRESERVED_VERBATIM",
+      "verbatim_text": "While `P1` (`89.00%`) and `P3a` (`91.47%`) meet stochastic `[q05, q95]` coverage, uncalibrated shift under `P3b_MECH_NOVELTY` (`72.17%`) and `P4_SHIFT` (`63.22%`) drops stochastic interval coverage below `87%`, and `P4` Track A excess NLL increases to `+0.036215 nats`."
+    },
+    "ND-BANK06-TERM-03": {
+      "title": "G_Factorized vs G_Flat & Ab5 Differentiation",
+      "status": "PRESERVED_VERBATIM",
+      "verbatim_text": "On aggregate downstream NLL (`0.2742` vs `0.2741` on `P1`, `0.2562` vs `0.2560` on `P3a`) and Track B utility (`+0.8043` vs `+0.8004`, $p = 0.126$), `G_FactorizedPred` and `G_FlatActionMLP` perform equivalently. `G_FactorizedPred`'s benefit concentrates in Stage-2 transition sensitivity (`+0.0075`/`+0.0100` intervention loss), `A2` entropy-shock prediction (`0.821`/`0.838` vs `0.574`/`0.589`), and lower Track B execution cost (`0.087` vs `0.124` and vs `Ab5_F_Simple` `0.175`, utility `+0.0044`, $p = 0.0002$)."
+    },
+    "ND-BANK06-AUDIT-01": {
+      "title": "Specification-to-Scorer Coverage Gap",
+      "status": "ADDED_AT_FINAL_TRACEABILITY_ACCEPTANCE",
+      "summary": "Cryptographic integrity and deterministic gate execution did not establish complete enforcement of the registered scientific specification.",
+      "rules": [
+        "Do not treat omitted predicates as passing predicates.",
+        "Future qualification protocols should require pre-terminal requirement-to-predicate traceability and deliberate failure-injection tests for each mandatory acceptance clause."
+      ]
+    }
+  },
+  "permanent_stop_boundary": {
+    "all_8_terminal_partitions_retired": true,
+    "no_rescoring": true,
+    "no_retraining": true,
+    "no_rescue_runs": true,
+    "no_threshold_amendments": true,
+    "no_v1_4": true,
+    "no_automatic_successor_experiments": true,
+    "no_live_integration": true,
+    "library_registration_only": true,
+    "authentic_documentary_promotion": "NOT_AUTHORIZED"
+  }
+}

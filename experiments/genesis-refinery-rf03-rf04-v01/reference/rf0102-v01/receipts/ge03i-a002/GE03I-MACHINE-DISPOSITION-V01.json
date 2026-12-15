@@ -1,0 +1,35 @@
+{
+  "schema": "genesis.ge03i.disposition/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a002",
+  "status": "partial_not_qualified",
+  "authority": "proposed_engineering_evidence",
+  "basis": [
+    "working release CLI on the verified synthetic fixture",
+    "final workspace tests 121/121",
+    "scoped Inspector Clippy passed",
+    "frozen 13/13 modules byte-identical",
+    "both golden profiles 7120/7120",
+    "both graph providers match the independent topology oracle on the fixture"
+  ],
+  "binding_blocker": {
+    "code": "INSPECTOR_CLI_INVOCATION_LIMIT_EXCEEDED",
+    "limit": 128,
+    "conservative_lower_bound": 138,
+    "reason": "test-internal genesis-inspect child processes were not included in the live invocation tally"
+  },
+  "storage_status": {
+    "D_growth_bytes": 3393409024,
+    "D_growth_limit_bytes": 8589934592,
+    "D_free_gib_at_close": 333.11,
+    "status": "within_limit"
+  },
+  "historical_test_count_difference": "unresolved: GE-03 V01 reported 98 and GE-03C A004 reported 95; A002 current inventory is 121.",
+  "excluded_claims": [
+    "semantic correctness",
+    "live R05",
+    "production integration",
+    "operational source authorization",
+    "lifecycle or scale qualification"
+  ],
+  "next_step": "No further Inspector execution under A002. Seek a new owner disposition before continuing executable qualification."
+}

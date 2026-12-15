@@ -1,0 +1,45 @@
+{
+  "schema": "grimoire.gr00.hardening.pending-discard-conformance.v01",
+  "amendment": "GR00-FINAL-READINESS-CONTRACT-AMENDMENT-03.md (A03-C1, A03-C2, A03-C3, A03-C5)",
+  "operation": "Registry::discard_pending (administrative; not a SISA instruction)",
+  "test_file": "workspace/crates/grimoire-k0/tests/hardening_a03.rs",
+  "tests": [
+    {
+      "name": "pending_discard_conformance_sequence",
+      "result": "pass"
+    },
+    {
+      "name": "discard_on_fresh_registry_is_a_no_op",
+      "result": "pass"
+    },
+    {
+      "name": "signature_has_no_result_field_and_canonical_form_is_unchanged",
+      "result": "pass"
+    },
+    {
+      "name": "reserved_computational_types_are_rejected_at_declaration",
+      "result": "pass"
+    },
+    {
+      "name": "nested_binder_fixture_matches_hand_derived_expectations",
+      "result": "pass"
+    }
+  ],
+  "sequence_steps": [
+    "1 valid published registry (generation 1), admission of owner evidence",
+    "2 queue failing batch (domain names undeclared entity zed)",
+    "3 failed publish returns RegistryRejected(UNKNOWN_ENTITY); generation stays 1; pending batch kept",
+    "4 discard_pending",
+    "5 published generations 0 and 1 unchanged (snapshot digests)",
+    "6 assertion and evidence state unchanged; ASK steps unchanged",
+    "7 repeated discard idempotent",
+    "8 queue new valid batch (entity carol)",
+    "9 publish succeeds as generation 2",
+    "10 historical generation 1 unchanged; discarded entities absent from generations 1 and 2"
+  ],
+  "fixture_notation": "none (verified through the Rust API; see amendment 03 section 6)",
+  "verdict": "PASS (5 of 5 tests)",
+  "not_verified": [
+    "discard inside a three-way differential (not in fixture grammar)"
+  ]
+}

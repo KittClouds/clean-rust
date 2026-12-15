@@ -1,0 +1,50 @@
+{
+  "schema": "genesis.refinery.slipstream.exactness-receipt/v1",
+  "attempt": "genesis-refinery-polish-ii-slipstream-20261205-v01:a001",
+  "parent_release_manifest_sha256": "e063452852eccd668f62d3602964b3ada4a9b3d8d31ee85ea23ddaace282d4a7",
+  "source_integrity": {
+    "parent_source_files_verified": 40,
+    "original_frozen_kernel_modules_verified": 13,
+    "cargo_lock_unchanged": true,
+    "final_receipt": "receipts/SLIPSTREAM-FINAL-REFERENCE-INTEGRITY-V01.json"
+  },
+  "workspace_regression": {
+    "command": "cargo test --locked --offline --workspace --features genesis-core/slipstream",
+    "passed": 64,
+    "failed": 0,
+    "ignored": 0,
+    "log": "receipts/resource/logs/20261205T074515640Z-final-workspace-after-parent-file-restore.stdout.log"
+  },
+  "a1p_and_posting_counter_controls": {
+    "command": "cargo test --locked --offline -p genesis-core --features refinery_diagnostics,slipstream,refinery_a1p,s1_counters --test slipstream",
+    "passed": 5,
+    "failed": 0,
+    "log": "receipts/resource/logs/20261205T074525228Z-final-a1p-counter-after-parent-file-restore.stdout.log"
+  },
+  "compiled_reopen_golden": [
+    {"window_docs": 256, "checks": 7120, "mismatches": 0, "stdout_log": "receipts/resource/logs/20261205T074642577Z-golden-window-256-final-source.stdout.log", "artifact_directory": "release/golden-window-256-final-v01"},
+    {"window_docs": 2048, "checks": 7120, "mismatches": 0, "stdout_log": "receipts/resource/logs/20261205T074704870Z-golden-window-2048-final-source.stdout.log", "artifact_directory": "release/golden-window-2048-final-v01"},
+    {"window_docs": 16384, "checks": 7120, "mismatches": 0, "stdout_log": "receipts/resource/logs/20261205T074726983Z-golden-window-16384-final-source.stdout.log", "artifact_directory": "release/golden-window-16384-final-v01"}
+  ],
+  "negative_controls": {
+    "cross_window_candidate_ties": "executed in dense/window exact comparison",
+    "partial_final_window": "executed",
+    "workspace_reuse_and_width_transition": "executed",
+    "tier2_backfill": "executed",
+    "empty_and_refused_queries": "executed",
+    "deliberate_observation_mutations": "oracle detected candidate omission, stale prior result, reversed tie order, survivor omission, and reassociated score-bit mutation",
+    "kernel_mutant_injection": "not performed; oracle sensitivity is not kernel mutation qualification"
+  },
+  "preserved_failed_attempts": [
+    "receipts/resource/logs/20261205T072632434Z-window-local-stamp-and-v3-scratch-controls.stdout.log",
+    "receipts/resource/logs/20261205T065306624Z-slipstream-measurement-harness-check.stderr.log",
+    "receipts/resource/logs/20261205T071611199Z-scoped-clippy-inspector-targets.stderr.log",
+    "receipts/resource/logs/20261205T074228214Z-final-scoped-clippy-affected-targets.stderr.log"
+  ],
+  "limitations": [
+    "W1-E evidence is inherited and was not rerun.",
+    "The historical 98-versus-95 parent test count remains unreconciled.",
+    "Scoped Clippy is blocked by inherited library warnings; frozen and unrelated source was not modified to clear them.",
+    "These tests establish behavior on the exercised synthetic and frozen-golden domains, not corpus-general retrieval quality."
+  ]
+}

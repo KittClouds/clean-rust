@@ -1,0 +1,97 @@
+{
+  "receipt": "ASSAYER-ECONOMIC-NONREGRESSION-V01",
+  "successor_root": "experiments/genesis-foundry-i-b-assayer-return-20261205-v01",
+  "closure_item": "CR-04D matched economics",
+  "verdict": "NO_SLOWDOWN_DETECTED_AT_THIS_RESOLUTION; NOT_ATTRIBUTABLE_TO_THE_REPAIRS",
+  "boundary": {
+    "command": "genesis-refinery-golden verify <fresh-dir> --compiled-format v2",
+    "work_covered": "source NativeIndex::build, v2 write, read back, open_compiled admission path, full query matrix (compute), comparison to frozen golden reference",
+    "relevance": "includes the GNRF v2 admission path changed in CR-02A/B/C",
+    "output_check": "checked=7120 and mismatches=0 in every run of every session"
+  },
+  "binaries": {
+    "predecessor": {"file": "receipts/economics/bin/pred-golden.exe", "sha256": "afd970fab6b54346d33280722f607573f945be5dcb66b3662e45b6700de6207b", "bytes": 3139584, "profile": "dev (unoptimized + debuginfo)", "source": "predecessor Casting tree, dense-only golden binary"},
+    "successor": {"file": "receipts/economics/bin/succ-golden.exe", "sha256": "5943e0d77aac1fa58baba03f16e93cbead4ee8d26a5f1a0c641c3d73e4cab610", "bytes": 3086848, "profile": "dev (unoptimized + debuginfo)", "source": "successor tree, built with refinery_diagnostics"},
+    "caveat": "Different source trees and different feature sets. A difference in timing cannot be attributed to the closure repairs."
+  },
+  "sessions": [
+    {
+      "id": "B",
+      "method": "bash `time` builtin around each run, alternating pred and succ, 3 pairs",
+      "measured": ["wall_s"],
+      "not_valid": ["user_s and sys_s: bash reports 0.000 to 0.031 s for native Windows children, so CPU is not measured here"],
+      "file": "receipts/economics/timings.csv",
+      "pred_wall_s": [90.170, 91.104, 84.831],
+      "succ_wall_s": [77.738, 82.386, 77.039]
+    },
+    {
+      "id": "A1",
+      "method": "PowerShell harness attempt 1 (measure-golden-pair.ps1 before handle fix), 3 pairs",
+      "measured": ["wall_s", "peak_ws_mib"],
+      "not_valid": ["user_s, kernel_s and exit were blank: .NET process properties were not cached after exit. Fixed by reading $proc.Handle before the wait; verified on a trivial process."],
+      "file": "receipts/economics/ps-timings.csv",
+      "pred_wall_s": [90.762, 92.420, 95.527],
+      "succ_wall_s": [83.635, 90.273, 85.560],
+      "pred_peak_ws_mib": [29.9, 29.6, 29.3],
+      "succ_peak_ws_mib": [29.3, 29.3, 28.9]
+    },
+    {
+      "id": "R2",
+      "method": "PowerShell harness run 2 (fixed), 3 pairs, alternating pred and succ",
+      "measured": ["wall_s", "user_s", "kernel_s", "peak_ws_mib"],
+      "file": "receipts/economics/ps-timings-run2.csv",
+      "pred_wall_s": [89.259, 78.239, 103.491],
+      "succ_wall_s": [79.054, 93.779, 83.464],
+      "pred_user_s": [74.203, 63.844, 84.938],
+      "succ_user_s": [62.750, 75.813, 69.719],
+      "pred_kernel_s": [5.844, 5.891, 4.891],
+      "succ_kernel_s": [7.438, 5.563, 5.281],
+      "pred_peak_ws_mib": [29.8, 28.9, 29.4],
+      "succ_peak_ws_mib": [29.3, 29.0, 29.4]
+    }
+  ],
+  "statistics": {
+    "per_session_mean_wall_s": {
+      "B":  {"pred": 88.702, "succ": 79.054, "succ_minus_pred_pct": -10.9},
+      "A1": {"pred": 92.903, "succ": 86.489, "succ_minus_pred_pct": -6.9},
+      "R2": {"pred": 90.330, "succ": 85.432, "succ_minus_pred_pct": -5.4}
+    },
+    "R2_user_cpu_s": {"pred_mean": 74.328, "succ_mean": 69.427, "succ_minus_pred_pct": -6.6, "pred_sd": 10.55, "succ_sd": 6.54},
+    "R2_kernel_cpu_s": {"pred_mean": 5.542, "succ_mean": 6.094, "succ_minus_pred_pct": 10.0},
+    "R2_peak_ws_mib": {"pred_mean": 29.37, "succ_mean": 29.23, "succ_minus_pred_pct": -0.5},
+    "pooled_wall_paired_difference_s": {
+      "n_pairs": 9,
+      "mean_succ_minus_pred": -6.99,
+      "sd_of_pair_differences": 9.70,
+      "ci95_succ_minus_pred_if_pairs_independent": [-14.44, 0.46],
+      "independence_caveat": "The nine pairs come from three sessions run at different times. They are not independent, so this interval is optimistic. It is descriptive, not a formal test."
+    }
+  },
+  "pair_consistency": {
+    "B_wall_pair_diffs_pred_minus_succ_s": [12.43, 8.72, 7.79],
+    "A1_wall_pair_diffs_pred_minus_succ_s": [7.13, 2.15, 9.97],
+    "R2_wall_pair_diffs_pred_minus_succ_s": [10.21, -15.54, 20.03],
+    "R2_user_pair_diffs_pred_minus_succ_s": [11.45, -11.97, 15.22],
+    "note": "Two sessions have every pair favouring the successor. Session R2 has one pair favouring the predecessor by 15.5 s. Within-pair noise is about 8 to 13 s on runs of 80 to 100 s, so the sign of any single pair carries little information."
+  },
+  "interpretation": [
+    "No session shows the successor slower on mean wall time. All three session means favour the successor by 5 to 11 percent.",
+    "R2 user CPU shows the successor 4.9 s (6.6 percent) lower on average, with the sign of individual pairs mixed. Kernel CPU is 0.55 s higher for the successor (10 percent). Peak working set is equal within 0.5 percent.",
+    "The apparent speedup is not established as real. It is not attributable to the repairs, because the two binaries differ in source tree and feature set as well as in the repairs.",
+    "Resolution: a single session of three pairs resolves differences only at roughly 20 to 25 percent (95 percent half-width about 25 s on runs of 80 to 100 s). The pooled nine-pair interval is about plus or minus 7 s, roughly 8 percent, but assumes independent pairs. Under that optimistic assumption a successor slowdown above about 0.5 s is excluded; a real slowdown of 10 percent or more would be expected to appear in the pooled means."
+  ],
+  "limits": [
+    "Debug builds only. Release-profile economics were not measured.",
+    "Each run includes source build, v2 write, reopen, the full query matrix and comparison. Timings do not isolate any single repair.",
+    "Single machine, Windows 11, shared workstation, no core pinning.",
+    "Three pairs per session. Sample sizes are too small for a formal non-regression claim.",
+    "Peak memory is the process peak working set sampled every 100 ms, so very short peaks can be missed.",
+    "CPU was measured only in session R2. Session B and A1 carry no valid CPU data."
+  ],
+  "not_claimed": [
+    "No claim that the successor is faster.",
+    "No claim that the repairs have no cost; only that no slowdown was seen at this resolution.",
+    "No claim about SCALE100K runtime, query latency, or corpus-scale memory."
+  ],
+  "open": ["R-5 partly closed: wall and CPU measured at this resolution; release-profile and corpus-scale economics remain open (R-10)."]
+}

@@ -1,0 +1,57 @@
+{
+  "contract_id": "FPI00_METRIC_CONTRACT_V01",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "no_composite_score": true,
+  "scoring_point": "pre-update prediction p_t in canonical [safe, risky, idle] order; ties resolve to lowest canonical index",
+  "inherited_fas_metrics": [
+    "pre_update_accuracy",
+    "log_loss (-ln max(p[target], 1e-12), unclipped retained)",
+    "brier_score",
+    "calibration_10_bin_ece",
+    "samples_to_criterion",
+    "switch_latency",
+    "return_recovery_latency",
+    "retention_unaffected_keys (Context 1 before vs after Context 0 switch in CONTEXT_BOUND)",
+    "false_update_rate (CONTRADICTORY_NOISE)",
+    "poison_persistence (POISON_BURST)"
+  ],
+  "criterion_regime_purity_rule": {
+    "formula": "Criterion(t) = 1[sum_{i in W_t} 1(y_hat_i == y_i) >= 7] over latest 8 scored affected-key events",
+    "strict_purity": "All 8 events in W_t MUST share the identical active latent regime. Windows spanning a regime transition boundary are NEVER eligible.",
+    "short_regime_handling": {
+      "eligible_families_context_bound_64": ["SINGLE_SWITCH (24 post-switch affected queries)", "GRADUAL_DRIFT (24 post-switch affected queries)"],
+      "ineligible_intermediate_segments_context_bound": [
+        "RETURN intermediate B (8 steps -> 4 affected queries)",
+        "CYCLIC intermediate B/C (8 steps each -> 4 affected queries)",
+        "TEMPORARY_RULE intermediate B (4 steps -> 2 affected queries; 0 in-regime DELAYED8 feedback)"
+      ],
+      "distinction": "Report segment_criterion_ineligible separately from censored_never_reached; never conflate structural segment shortness with arm failure."
+    }
+  },
+  "fpi_required_metrics": {
+    "short_segment_metrics": [
+      "immediate_post_transition_log_loss",
+      "available_affected_key_accuracy_within_segment",
+      "post_temporary_regime_recovery_accuracy",
+      "superseded_regime_false_persistence_rate"
+    ],
+    "return_reactivation": "Delta_L_return = L_first_acquisition - L_return (reported alongside state-swap / state-restoration checks to test reuse vs relearning)",
+    "causal_plasticity_adherence": [
+      "A3_vs_A4_pt_zero_inference_delta (accuracy and log-loss drop when P^t = 0 at inference)",
+      "A3_vs_A4_mid_episode_freeze_delta",
+      "A3_vs_A1_matched_non_plastic_delta (gain over identical synapse/Frobenius non-plastic CTM)"
+    ],
+    "cmm_bypass_telemetry": [
+      "stm_to_ltm_attention_mass",
+      "ltm_to_stm_attention_mass",
+      "sink_token_attention_fraction (flag if sink fraction dominates >0.80 while LTM read mass is negligible)",
+      "fast_weight_norm_trajectory_per_stratum"
+    ],
+    "reset_mode_transfer": {
+      "R0_within_world": "Complete WORLD_RESET between worlds",
+      "R1_transient_reset_memory_persist": "Clear transient state C_t, preserve episodic/long-term M_t",
+      "R2_cross_world_persistent": "Declared carryover measuring forward transfer (FWT) and backward transfer (BWT)"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "directive": "DRAGONFLY-I-DW-01-V01",
+  "campaign": "dragonfly-double-wing-v01",
+  "recorded_on": "2026-12-06",
+  "route": {
+    "channel": "local V03 CLI, kammi.exe library register --manifest and library receipt",
+    "identity": "local-owner, authenticated Windows sign-in",
+    "authority": "proposed_research_only",
+    "scopes": ["research:read", "research:write"],
+    "custody_or_phoenix_writes_attempted": false
+  },
+  "retention": "metadata_only",
+  "review": {
+    "kind": "ai_only",
+    "statement": "Exploratory engineering evidence reviewed by one AI reviewer (Claude Code, Haiku 5.5). No human adjudication. No independent verification. Owner acceptance is pending."
+  },
+  "evidence_hash_check": {
+    "server_evidence_hashes_checked": 14,
+    "all_match_local_sha256": true,
+    "local_reference": "receipts/DW-RELEASE-MANIFEST-V01.sha256"
+  },
+  "terminal_disposition": "DRAGONFLY_DOUBLE_WING_TARGET_NOT_MET",
+  "runs": [
+    {"run": "DW-SMOKE-01", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-smoke-01:a001", "status": "succeeded", "retry_of": null, "note": "superseded; non-authoritative"},
+    {"run": "DW-SMOKE-02", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-smoke-02:a001", "status": "succeeded", "retry_of": null, "note": "superseded; non-authoritative"},
+    {"run": "DW-SCREEN-01", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-screen-01:a001", "status": "succeeded", "retry_of": null, "note": "before C1 and C2"},
+    {"run": "DW-DIAG-01", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-diag-01:a001", "status": "succeeded", "retry_of": null, "note": "diagnostic, not a gate"},
+    {"run": "DW-DIAG-02", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-diag-02:a001", "status": "succeeded", "retry_of": null, "note": "diagnostic, not a gate"},
+    {"run": "DW-SCREEN-02", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-screen-02:a001", "status": "succeeded", "retry_of": null, "note": "C1"},
+    {"run": "DW-CONFIRM-200K-ATTEMPT-01", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-confirm-200k-attempt-01:a001", "status": "failed", "retry_of": null, "note": "PackingExhausted at construction"},
+    {"run": "DW-CONFIRM-200K-ATTEMPT-02", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-confirm-200k-attempt-02:a001", "status": "failed", "retry_of": null, "note": "PackingExhausted at construction; no-op rule reverted"},
+    {"run": "DW-SIZE-PROBE-PRE-C2", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-size-probe-pre-c2:a002", "status": "succeeded", "retry_of": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-size-probe-pre-c2:a001", "note": "console-only probe; values in the report section 6"},
+    {"run": "DW-SIZE-PROBE-POST-C2", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-size-probe-post-c2:a001", "status": "succeeded", "retry_of": null, "note": "construction probe, not a scan"},
+    {"run": "DW-SCREEN-03", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-screen-03:a001", "status": "succeeded", "retry_of": null, "note": "C1 and C2"},
+    {"run": "DW-CONFIRM-200K-V01", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-confirm-200k-v01:a001", "status": "succeeded", "retry_of": null, "note": "verdict superseded by V02 (reproduction check misapplied at 200K)"},
+    {"run": "DW-CONFIRM-200K-V02", "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-confirm-200k-v02:a002", "status": "succeeded", "retry_of": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-confirm-200k-v02:a001", "note": "final confirmation; disposition TARGET_NOT_MET"}
+  ],
+  "interrupted_attempts": [
+    {
+      "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-size-probe-pre-c2:a001",
+      "status_in_library": "planned",
+      "cause": "the first manifest named artifact class report, which the server rejects with INVALID_ARGUMENT. The run record was created before the artifact step failed, so this attempt stayed in planned state.",
+      "resolution": "a002 registered with --new-attempt --retry-of, artifact class summary. The Library has no abort command on this route, so a001 remains planned as an interrupted attempt."
+    },
+    {
+      "run_key": "research:run:dragonfly-double-wing-v01:dragonfly-double-wing-v01-confirm-200k-v02:a001",
+      "status_in_library": "planned",
+      "cause": "same as above.",
+      "resolution": "a002 registered with --new-attempt --retry-of, artifact class summary. a001 remains planned as an interrupted attempt."
+    }
+  ],
+  "sidecars": "The CLI wrote *.kammi-request.json next to each manifest. They are not committed.",
+  "logs": {
+    "register": "receipts/DW-LIBRARY-REGISTRATION-V01.log",
+    "readback": "receipts/DW-LIBRARY-READBACK-V01.log"
+  }
+}

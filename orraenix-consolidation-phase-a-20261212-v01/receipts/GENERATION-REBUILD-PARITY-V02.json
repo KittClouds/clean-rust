@@ -1,0 +1,76 @@
+{
+  "schema": "orraenix-consolidation/generation-rebuild-parity-v2",
+  "status": "PASS_LOGICAL_CONTENT_ORDER_NONDETERMINISM",
+  "captured_at_utc": "2026-12-12T22:42:23.580421+00:00",
+  "comparison_scope": "one synthetic added span; same final corpus snapshot; existing embeddings reused; two isolated generation stores",
+  "graph_loader": "GenerationStore::open_current from the pinned runtime source",
+  "comparison_method": "independently canonicalized all public TypedGraphIndex logical fields after load; sorted edge, node, adjacency, counterevidence and index records before hashing",
+  "left": {
+    "generation_id": "phase-a-one-span-corrected-01",
+    "corpus_snapshot_sha256": "1ab93298116469c345da8ac4c9af013093d845f8eefedbb0f8547f73cadb54c5"
+  },
+  "right": {
+    "generation_id": "phase-a-one-span-same-input-rebuild-01",
+    "corpus_snapshot_sha256": "1ab93298116469c345da8ac4c9af013093d845f8eefedbb0f8547f73cadb54c5"
+  },
+  "logical_fields_equal": true,
+  "logical_field_differences": [],
+  "order_fields_differ": [
+    "ordered_edge_sha256",
+    "adjacency_order_sha256"
+  ],
+  "graph_counts": {
+    "nodes": 36205,
+    "all_edges": 1718558,
+    "accepted_edges": 868820,
+    "estimated_memory_bytes": 114652712
+  },
+  "graph_file_hashes": [
+    {
+      "role": "incremental_candidate",
+      "generation_id": "phase-a-one-span-corrected-01",
+      "bytes": 292465817,
+      "sha256": "d5f306a0f86d123c5e020d0fbac07c1e74dd64de8e96c5c89ef04a4b1e9e02fe"
+    },
+    {
+      "role": "same_input_rebuild",
+      "generation_id": "phase-a-one-span-same-input-rebuild-01",
+      "bytes": 292465817,
+      "sha256": "73829cd781510639870877f06b238b4518d269657c3da13bb673cf6f09a79c8e"
+    }
+  ],
+  "graph_file_hashes_equal": false,
+  "graph_build_nanos": {
+    "phase-a-one-span-corrected-01": 4126104300,
+    "phase-a-one-span-same-input-rebuild-01": 4847762200
+  },
+  "query_result_identity_equal_excluding_generation_id": true,
+  "query_receipts": [
+    {
+      "path": "D:\\orraenix-consolidation-phase-a-20261212-v01\\receipts\\GENERATION-QUERY-one-span-corrected-01.json",
+      "sha256": "120102a21cd859bab0f82066d4a87c135caee1d74620a080fcc220db29c151cd",
+      "status": "PASS",
+      "backend": "hybrid_rrf_3way_tq4_rerank64",
+      "fallback_used": false,
+      "hits": 8,
+      "gateway_exit_code": 1
+    },
+    {
+      "path": "D:\\orraenix-consolidation-phase-a-20261212-v01\\receipts\\GENERATION-QUERY-one-span-same-input-rebuild-01.json",
+      "sha256": "5fda7cef91bbcdd010b5cd92b34931cb8a19c6ed9de74562205ee8444786aa65",
+      "status": "PASS",
+      "backend": "hybrid_rrf_3way_tq4_rerank64",
+      "fallback_used": false,
+      "hits": 8,
+      "gateway_exit_code": 1
+    }
+  ],
+  "query_status_consistent": true,
+  "audit_log_sha256": "de6f9f055f1083a56b4ee138bf1b7ab21d5fede077482ca505f583c5c1600bda",
+  "limitations": [
+    "Two builds only; this does not satisfy the required three-run lifecycle schedule.",
+    "Both builds used the existing embedding base; this is derived-index rebuild parity, not a from-scratch encoder comparison.",
+    "The same native GenerationStore decoder loaded both graphs; the canonical comparison is independent of binary serialization order, not an independent format decoder.",
+    "The copied gateway returned the expected result sets, but each gateway process recorded exit_code 1 after query service; shutdown cause still needs diagnosis."
+  ]
+}

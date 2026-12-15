@@ -1,0 +1,101 @@
+{
+  "tensor_census": {
+    "reported_0b2big_quantity": "384 state",
+    "exact_reconciliation": "64 (h) + 64 (M_payload 8x8) + 256 (P_ctx0 16x16) = 384 active numeric payload floats (1,536 bytes FP32).",
+    "elements_omitted_from_384": {
+      "M_meta": {
+        "shape": [
+          8,
+          4
+        ],
+        "floats": 32,
+        "bytes": 128,
+        "initial_value": -1.0,
+        "purpose": "timestamps/auth_flags/obs_counts"
+      },
+      "P_ctx1_inactive": {
+        "shape": [
+          16,
+          16
+        ],
+        "floats": 256,
+        "bytes": 1024,
+        "initial_value": 0.0,
+        "purpose": "unused context 1 block"
+      }
+    },
+    "total_active_mutable_floats": 416,
+    "total_active_mutable_bytes": 1664,
+    "total_allocated_mutable_floats": 672,
+    "total_allocated_mutable_bytes": 2688,
+    "C_omega_read_input_s_end": {
+      "components": [
+        "h (64)",
+        "P_ctx0 (256)"
+      ],
+      "floats": 320,
+      "bytes": 1280
+    },
+    "runtime_caches_and_traces": {
+      "omega_logits_plus_probs_floats": "15 each (60 B per tensor)",
+      "handle_ledger_at_support_end": "0 pending handles (all 8 support handles popped upon synchronous feedback delivery)",
+      "consumed_handles_set": "8 handle strings / episode",
+      "tick_counter": "8 (integer scalar)"
+    },
+    "adapter_memory_breakdown": {
+      "persistent_G1_frame_bytes": 36,
+      "persistent_G1_frame_layout": "anchor t (4 ints) + basis B / B_inv metadata compressed per policy",
+      "temporary_support_buffer": "8 support operands x 4 coordinates (32 raw small-int elements + Python container overhead during frame selection)"
+    }
+  },
+  "boundary_state_measurements": {
+    "K_M11_s20261204": {
+      "Pop_K": {
+        "tick": 8,
+        "pending_handles": 0,
+        "consumed_handles": 8,
+        "h_l2_mean": 2.113816,
+        "M_payload_l2_mean": 1.856343,
+        "M_meta_min": -1.0,
+        "M_meta_max": 7.0,
+        "P_ctx0_frob_mean": 3.142648,
+        "P_ctx1_max_abs": 0.0
+      },
+      "Pop_G": {
+        "tick": 8,
+        "pending_handles": 0,
+        "consumed_handles": 8,
+        "h_l2_mean": 2.106053,
+        "M_payload_l2_mean": 1.835854,
+        "M_meta_min": -1.0,
+        "M_meta_max": 7.0,
+        "P_ctx0_frob_mean": 3.120171,
+        "P_ctx1_max_abs": 0.0
+      }
+    },
+    "K_M11_s20261205": {
+      "Pop_K": {
+        "tick": 8,
+        "pending_handles": 0,
+        "consumed_handles": 8,
+        "h_l2_mean": 2.648895,
+        "M_payload_l2_mean": 2.082517,
+        "M_meta_min": -1.0,
+        "M_meta_max": 7.0,
+        "P_ctx0_frob_mean": 3.04546,
+        "P_ctx1_max_abs": 0.0
+      },
+      "Pop_G": {
+        "tick": 8,
+        "pending_handles": 0,
+        "consumed_handles": 8,
+        "h_l2_mean": 2.707302,
+        "M_payload_l2_mean": 2.123533,
+        "M_meta_min": -1.0,
+        "M_meta_max": 7.0,
+        "P_ctx0_frob_mean": 3.004099,
+        "P_ctx1_max_abs": 0.0
+      }
+    }
+  }
+}

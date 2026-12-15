@@ -2,7 +2,7 @@
 name = "incremental-fst"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.85"
+rust-version = "1.96.0"
 description = "Updatable finite state set and map: an immutable fst set/map fronted by a sorted mutation buffer, with amortized rebuilds."
 license = "MIT OR Apache-2.0"
 publish = false
@@ -12,9 +12,12 @@ name = "incremental_fst"
 path = "src/lib.rs"
 
 [features]
-default = ["serde", "mmap"]
+# mmap is opt-in. Its constructors are unsafe and outside the qualified configuration (FFQ D-04).
+default = ["serde"]
 serde = ["dep:serde"]
 mmap = ["dep:memmap2"]
+# Experiment-only probes and policy knobs for the Chrysalis Pulse campaign. Off by default.
+pulse = []
 
 [dependencies]
 fst = "0.4"

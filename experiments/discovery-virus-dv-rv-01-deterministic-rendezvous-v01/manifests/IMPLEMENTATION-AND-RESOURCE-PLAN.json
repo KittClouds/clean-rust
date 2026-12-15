@@ -1,0 +1,23 @@
+{
+  "contract": "dv-rv-01.implementation-and-resource-plan/v1",
+  "team_assignments": {
+    "coordinator": "Rendezvous orchestration, resource governance, rescue adjudication, V3/Notebook registration",
+    "abi_generation_specialist": "src/abi/* + src/generation/* + manifests/RV1-2 reports (DV7CAP01 intake, lifecycle, 600B reconciliation, head-specific geometry)",
+    "kernel_integration_specialist": "src/recognition/* + src/kernel/* + src/diagnostics/* (EK-K2/EK-K3/FR3/selective scheduling, OperationalExact & DiagnosticAllHeads, RV5 economics)",
+    "independent_verifier": "src/verification/* + instruments/independent_dv7_verify.py + tests/* (independent binary decoder, scalar f64 REF1, REF0..REF3 diff parity, RV-NC01..32)",
+    "consumer_wm01a_specialist": "src/consumers/* + WM-01A W0.4 revalidation + W1 Discourse Opportunity Atlas + W2 Oracle Information Sufficiency"
+  },
+  "resource_envelope": {
+    "primary_execution": "Single-threaded CPU-only native Rust (--release, opt-level=3, lto=thin)",
+    "benchmark_protocol": "3 independent child procs x (5 warmup + 30 measured interleaved reps = 90 obs/cell), quiet-host <=15% CPU target (isolated from parallel builds/agents)",
+    "ram_budget_note": "Active model tables <= 5 MB; document caches bounded per scan; peak WS tracked via K32GetProcessMemoryInfo",
+    "disk_budget_note": "Bulk capsules/caches on Drive D:\\Kinetic-Kammi\\Research-Banks\\DV-RV-01; <=40 JSONs per leaf directory, <=2 MiB each"
+  },
+  "economic_targets": {
+    "shortrun_p50_ms": 50.0,
+    "shortrun_p95_ms": 100.0,
+    "stretch_shortrun_p50_ms": 45.0,
+    "stretch_shortrun_p95_ms": 55.0,
+    "scientific_fallback_authorized": true
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "baselines": {
+    "b05_receipt_sha256": "7fb3341b7688b1c24938c99d6ce464d378450cea7740dda98e3951c549414111",
+    "b08_generation_fingerprint_blake3": "729dfe502bc6522ac63a3d520b9ce2f6eeab0cfa7405477ee4f11d78c762a181",
+    "b08_receipt_sha256": "63acac4499ccad29ff32d7b91255a70512b9c328680f8c59547fd537889c3dda"
+  },
+  "benchmark_id": "PHOENIX_FORGE_ENOCH_B06_REFRESH_IDENTITY_DIAGNOSTIC",
+  "claim_scope": "metadata-only cache-key, invalidation, and lookup diagnostic; not a payload-reuse or persistent-refresh qualification",
+  "dependency_identity": {
+    "chunker_sha256": "f4df005364b40c0533bff3097c713ef4c0677f002df5fb00faffb7d62e5a77a2",
+    "gliner_revision": "a639bad1ee744a7884deea2bd01512fddd886b8d",
+    "graph_config": "scope=note;mention_policy=unlinked-evidence;chunk_link=fully-contained-only",
+    "graph_source_tree_blake3": "52bf165609bcc5f883d51f475a0b6ee0df97f87ae844165aca274f21378120ad",
+    "model_asset_manifest_sha256": "dc7cc1e05603f8a5066f000c14245ec0759abf640c3887e54ed4473098b3cb4c",
+    "model_revision": "fastino/gliner2.5-base-v1@72ac19b486cd4557424c8d61114e7530c243e9b0",
+    "ner_config": "labels=[\"person\",\"place\",\"people group\",\"deity\",\"angel\",\"religious text\",\"event\"];threshold=0.5;window_words=384;overlap_words=64;device=\"cpu\";precision=\"fp32\";threads=8",
+    "onnxruntime_sha256": "5e58353170677b13f05d867f93648c8783b11ac9146f330651d281701180c186",
+    "parser_sha256": "23a26abd799a748209a2f48de5f3bf9f8ad248341b2a72826700e40fe32e3ad2",
+    "qps_config": "isolated experiment-only ASCII fast path; prior full-index parity and paired speed result are recorded in B01",
+    "qps_sha256": "a4a1b151e2e83c631ff4076d13dd492e2e8a1f3fe6a10b666cad577f118fb37a",
+    "structural_config": "chunk_bytes=500;overlap_bytes=100"
+  },
+  "invalidation_checks": {
+    "chunker_change_invalidates": [
+      "structure",
+      "graph",
+      "generation"
+    ],
+    "chunker_change_preserves": [
+      "qps",
+      "ner"
+    ],
+    "ner_change_invalidates": [
+      "ner",
+      "graph",
+      "generation"
+    ],
+    "ner_change_preserves": [
+      "structure",
+      "qps"
+    ],
+    "passed": true
+  },
+  "protocol": {
+    "exact_metadata_hits": 1000000,
+    "payload_reuse_proven": false,
+    "persistent_cache_used": false,
+    "source_read_and_hash_micros": 444,
+    "stages_per_round": 5,
+    "unchanged_lookup_micros_per_round": 0.1968,
+    "unchanged_lookup_total_micros": 39360,
+    "unchanged_manifest_lookup_rounds": 200000
+  },
+  "retention": {
+    "cache_payloads_persisted": false,
+    "parsed_document_data_persisted": false,
+    "receipt_contains_only_metadata_fingerprints_and_timings": true,
+    "source_text_persisted": false,
+    "stage_payloads_persisted": false
+  },
+  "schema": "phoenix_forge_enoch_refresh_identity_b06_v01",
+  "source": {
+    "basename": "THE COMPLETE Enoch.txt",
+    "bytes": 329220,
+    "parsed_or_retained": false,
+    "read_count": 1,
+    "sha256": "1fc90eda440053332599a1c88b4f89fae3174a4ded2129b2a3524e59019e40df"
+  },
+  "stage_manifest": [
+    {
+      "cache_key_blake3": "0dce07da88004c05b84c2307f6edd8cb5441ac9c3d09a55bce4c4f16f19081ef",
+      "output_fingerprint_blake3": "e2d88fbe8b40f8adbdfc6e765004c7248b99054297b08cafa7c7285be98b428e",
+      "stage": "structure"
+    },
+    {
+      "cache_key_blake3": "c7a6add625b692abc0a9a5dc77e7a19a395c1b95ca0a7386b4eb861c71117021",
+      "output_fingerprint_blake3": "f432db748978f8e488e4fd7b02e0aa88c8afa29820f60fc9278d9628dea73165",
+      "stage": "qps"
+    },
+    {
+      "cache_key_blake3": "3d46cc8ef56b1d9464396f4a4a7626ab93d822cd877b731a5ffd9f2e93c3b06b",
+      "output_fingerprint_blake3": "e243fc22d87dcc5bd3be9b13e6556b5d938db4dd29bd9329379a267b1be91e1e",
+      "stage": "ner"
+    },
+    {
+      "cache_key_blake3": "8834c672ea941bb6f0fcc43b33b1ee22bd851f10c53238ff2b140bf62df9bd52",
+      "output_fingerprint_blake3": "e697b7876e008e22d06343924272b46cc0286103ed2c263ccfab7defc37a1b0d",
+      "stage": "graph"
+    },
+    {
+      "cache_key_blake3": "a4be10aece503d16895f7657ba08e43e1a79177caa487435f73542d49cf41290",
+      "output_fingerprint_blake3": "729dfe502bc6522ac63a3d520b9ce2f6eeab0cfa7405477ee4f11d78c762a181",
+      "stage": "generation"
+    }
+  ],
+  "status": "PASS"
+}

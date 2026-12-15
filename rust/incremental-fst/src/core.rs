@@ -1,23 +1,39 @@
 //! The engine shared by the set and the map.
 //!
-//! Two components make up the logical state:
+//! # The base-relative buffer
 //!
-//! - a persisted, immutable `fst::raw::Fst`, and
-//! - a sorted mutation buffer holding inserts and tombstones that have not been folded
-//!   into the FST yet.
+//! The logical state is the persisted FST as amended by the mutation buffer. The buffer is
+//! kept *base-relative*: it records only where the logical state differs from the persisted
+//! FST.
 //!
-//! Reads consult the buffer first and fall back to the FST. A rebuild merges both into a
-//! fresh FST and clears the buffer.
+//! | buffer entry | meaning |
+//! |---|---|
+//! | `Some(Some(v))` | the key is live with value `v`, and the persisted FST does not hold `(key, v)` |
+//! | `Some(None)`    | the key is absent, and the persisted FST holds it (a tombstone) |
+//! | no entry        | the logical state equals the persisted FST |
+//!
+//! Each mutation plans the smallest change that realises its request. A no-op plans nothing,
+//! and a change that restores the persisted state removes its entry. Engine mutations
+//! therefore keep the buffer minimal. A buffer restored from outside may be redundant; every
+//! operation remains correct for it, it just carries more entries than necessary.
+//!
+//! # Atomicity
+//!
+//! A mutation takes full effect or none of it does. The buffer change is applied first, then
+//! the rebuild threshold is checked. If the rebuild fails, the buffer change is undone. Undo
+//! restores the previous span record and gives back any arena bytes the apply appended. Undo
+//! never allocates, so it cannot fail.
 
-use crate::error::Result;
+use crate::checkpoint::Checkpoint;
+use crate::error::{ArenaLimit, Result};
 use crate::map::CompactArenaMap;
 use crate::metrics::{FstMetrics, FstMetricsSnapshot};
 use crate::set::CompactArenaSet;
-use crate::types::FstConfigOptions;
+use crate::types::{FstChangeType, FstConfigOptions};
 use fst::raw::{Builder, Fst};
 use fst::{Automaton, IntoStreamer, Streamer};
 use std::cmp::Ordering;
-use std::collections::VecDeque;
+use std::collections::{BTreeMap, VecDeque};
 use std::io::Write;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -25,10 +41,72 @@ use std::time::{Duration, Instant};
 #[cfg(feature = "mmap")]
 use memmap2::{Mmap, MmapOptions};
 
+/// Largest arena length the `u32` offsets in span records can address.
+pub(crate) const ARENA_LIMIT: usize = u32::MAX as usize;
+
+/// Dead arena bytes are reclaimed only once the arena is at least this long.
+pub(crate) const COMPACT_MIN_BYTES: usize = 4096;
+
+/// When dead arena bytes are reclaimed. The engine uses [`CompactionRule::PRODUCTION`]; the
+/// `pulse` feature can substitute another rule for experiments.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct CompactionRule {
+    /// The arena must be at least this many bytes long.
+    pub(crate) min_bytes: usize,
+    /// Dead bytes must satisfy `dead * dead_den > len * dead_num`.
+    pub(crate) dead_num: usize,
+    pub(crate) dead_den: usize,
+}
+
+impl CompactionRule {
+    pub(crate) const PRODUCTION: Self = Self {
+        min_bytes: COMPACT_MIN_BYTES,
+        dead_num: 1,
+        dead_den: 2,
+    };
+
+    pub(crate) fn is_due(&self, len: usize, dead: usize) -> bool {
+        len >= self.min_bytes
+            && dead.saturating_mul(self.dead_den) > len.saturating_mul(self.dead_num)
+    }
+}
+
+/// The arena length the next append must stay within.
+///
+/// Production always answers [`ARENA_LIMIT`]. A test can lower the answer on its own thread, so
+/// the refusal path is reachable with a small arena.
+pub(crate) fn arena_limit() -> usize {
+    #[cfg(test)]
+    {
+        if let Some(limit) = ARENA_LIMIT_OVERRIDE.with(|cell| cell.get()) {
+            return limit;
+        }
+    }
+    ARENA_LIMIT
+}
+
+/// Checks that an arena of `start` bytes can take `len` more, and returns the new length.
+///
+/// Checked arithmetic means no input wraps. A refusal reports the length it would have needed,
+/// saturated at `usize::MAX`, together with the limit it was checked against.
+pub(crate) fn admit_append(
+    start: usize,
+    len: usize,
+    limit: usize,
+) -> std::result::Result<usize, ArenaLimit> {
+    start
+        .checked_add(len)
+        .filter(|end| *end <= limit)
+        .ok_or(ArenaLimit {
+            requested: start.saturating_add(len),
+            limit,
+        })
+}
+
 /// The bytes an FST was parsed from.
 ///
-/// Cloning is cheap: the payload lives behind an `Arc`, so a stream can own its own
-/// handle without copying the FST.
+/// Cloning is cheap: the payload lives behind an `Arc`, so a stream or a checkpoint can hold
+/// its own handle without copying the FST.
 #[derive(Clone)]
 pub(crate) enum FstBytes {
     /// Bytes built in memory or read from a caller-supplied `Vec<u8>`.
@@ -48,11 +126,15 @@ impl AsRef<[u8]> for FstBytes {
     }
 }
 
-/// What a mutation buffer must provide to be usable by [`Core`].
+/// What the engine needs from a mutation buffer.
 ///
 /// A set's live entries carry the value `0`, which is exactly the output an `fst::Set`
 /// stores for every key, so one trait serves both container kinds.
-pub(crate) trait MutationBuffer: Default + Send + Sync + 'static {
+pub(crate) trait MutationBuffer: Default + Clone + Send + Sync + 'static {
+    /// What [`apply`](Self::apply) returns so that [`undo`](Self::undo) can restore the entry.
+    /// It is a span record, not key bytes, so restoring it never grows the arena.
+    type Prior: Copy;
+
     /// `Some(Some(value))` when the buffer holds a live entry, `Some(None)` when it holds
     /// a tombstone, and `None` when it does not mention the key at all.
     fn status(&self, key: &[u8]) -> Option<Option<u64>>;
@@ -63,6 +145,9 @@ pub(crate) trait MutationBuffer: Default + Send + Sync + 'static {
     /// Number of entries including tombstones.
     fn raw_len(&self) -> usize;
 
+    /// Bytes in the arena, live or dead. A bulk call uses it to predict where its appends land.
+    fn arena_len(&self) -> usize;
+
     /// Drops every entry and reclaims the backing storage.
     fn clear(&mut self);
 
@@ -72,6 +157,34 @@ pub(crate) trait MutationBuffer: Default + Send + Sync + 'static {
     /// Writes one entry into an FST builder. A set adds the key without an output; a map
     /// inserts the key with its value.
     fn write_entry<W: Write>(builder: &mut Builder<W>, key: &[u8], value: u64) -> fst::Result<()>;
+
+    /// Sets the entry for `key` to `target`: `Some(Some(v))` live, `Some(None)` tombstone,
+    /// `None` removes the entry altogether. Returns the entry's previous record.
+    ///
+    /// Fails only if a new key would push the arena past `u32` addressing, and then nothing
+    /// has changed.
+    fn apply(
+        &mut self,
+        key: &[u8],
+        target: Option<Option<u64>>,
+    ) -> std::result::Result<Self::Prior, ArenaLimit>;
+
+    /// Restores the entry recorded by [`apply`](Self::apply). Never allocates.
+    fn undo(&mut self, key: &[u8], prior: Self::Prior);
+
+    /// Appends an entry after every entry pushed so far, for building a buffer in key order.
+    ///
+    /// Keys must arrive in strictly increasing byte order. `state` is `Some(value)` for a live
+    /// entry and `None` for a tombstone. Fails only if the arena would pass `u32` addressing.
+    fn push_entry(&mut self, key: &[u8], state: Option<u64>)
+        -> std::result::Result<(), ArenaLimit>;
+
+    /// Reclaims dead arena bytes when `rule` says they dominate. Returns `true` if it did.
+    fn compact(&mut self, rule: &CompactionRule) -> bool;
+
+    /// Read-only structural probe of the arena. Experiment-only.
+    #[cfg(feature = "pulse")]
+    fn pulse_arena(&self) -> crate::pulse::ArenaProbe;
 }
 
 /// Rebuild thresholds, with the defaults already filled in.
@@ -79,6 +192,63 @@ pub(crate) struct RebuildPolicy {
     pub(crate) adds_count: usize,
     pub(crate) dels_ratio: f32,
     pub(crate) min_interval: Option<Duration>,
+    pub(crate) compaction: CompactionRule,
+    #[cfg(feature = "pulse")]
+    pub(crate) proportional_adds: Option<crate::pulse::ProportionalAdds>,
+}
+
+impl RebuildPolicy {
+    /// The live-entry count at which additions are due, given the persisted key count.
+    pub(crate) fn adds_threshold(&self, persisted_keys: usize) -> usize {
+        #[cfg(feature = "pulse")]
+        {
+            if let Some(proportional) = self.proportional_adds {
+                return proportional.threshold(persisted_keys);
+            }
+        }
+        let _ = persisted_keys;
+        self.adds_count
+    }
+}
+
+/// The buffer that results from applying `changes` to `buffer`, built in one pass over both.
+///
+/// `changes` holds the target each key takes, as [`MutationBuffer::apply`] would set it. The
+/// result is a new buffer, so `buffer` is untouched when this returns an error.
+fn merged_buffer<B: MutationBuffer>(
+    buffer: &B,
+    changes: &BTreeMap<Vec<u8>, Option<Option<u64>>>,
+) -> std::result::Result<B, ArenaLimit> {
+    let pending: Vec<(&[u8], Option<Option<u64>>)> = changes
+        .iter()
+        .map(|(key, target)| (key.as_slice(), *target))
+        .collect();
+    let mut merged = B::default();
+    let mut next = 0;
+    let mut idx = 0;
+    while let Some((key, state)) = buffer.entry_at(idx) {
+        idx += 1;
+        while next < pending.len() && pending[next].0 < key {
+            if let Some(target) = pending[next].1 {
+                merged.push_entry(pending[next].0, target)?;
+            }
+            next += 1;
+        }
+        if next < pending.len() && pending[next].0 == key {
+            if let Some(target) = pending[next].1 {
+                merged.push_entry(key, target)?;
+            }
+            next += 1;
+        } else {
+            merged.push_entry(key, state)?;
+        }
+    }
+    for &(key, target) in &pending[next..] {
+        if let Some(target) = target {
+            merged.push_entry(key, target)?;
+        }
+    }
+    Ok(merged)
 }
 
 /// What an attempted rebuild decided to do.
@@ -92,15 +262,43 @@ pub(crate) enum RebuildOutcome {
     NotNeeded,
 }
 
+/// What a mutation decided to do before touching the buffer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Plan {
+    /// The logical state already matches the request.
+    NoChange,
+    /// Store this target in the buffer; see [`MutationBuffer::apply`].
+    Apply(Option<Option<u64>>),
+}
+
+/// The observable outcome of a committed or refused mutation.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Applied {
+    NoChange,
+    Buffered,
+    Rebuilt,
+}
+
+pub(crate) fn change_type(applied: Applied) -> FstChangeType {
+    match applied {
+        Applied::NoChange => FstChangeType::NoChange,
+        Applied::Buffered => FstChangeType::BuffersModified,
+        Applied::Rebuilt => FstChangeType::FstRebuilt,
+    }
+}
+
 /// Splits the caller's options into a policy and the two kinds of initial buffer.
+///
+/// Rejects values that cannot describe a rebuild policy, so no container is created with them.
 pub(crate) fn resolve_options(
     options: Option<FstConfigOptions>,
-) -> (
+) -> Result<(
     RebuildPolicy,
     Option<CompactArenaSet>,
     Option<CompactArenaMap>,
-) {
+)> {
     let options = options.unwrap_or_default();
+    validate_options(&options)?;
     let policy = RebuildPolicy {
         adds_count: options
             .rebuild_threshold_adds_count
@@ -109,12 +307,46 @@ pub(crate) fn resolve_options(
             .rebuild_threshold_dels_ratio
             .unwrap_or(FstConfigOptions::DEFAULT_REBUILD_DELS_RATIO),
         min_interval: options.min_rebuild_interval_ms.map(Duration::from_millis),
+        compaction: policy_compaction(&options),
+        #[cfg(feature = "pulse")]
+        proportional_adds: options.pulse_proportional_adds,
     };
-    (
+    Ok((
         policy,
         options.initial_mutation_buffer,
         options.initial_map_mutation_buffer,
-    )
+    ))
+}
+
+/// A deletion ratio must be finite and non-negative. A value above 1 is allowed: it makes the
+/// deletion trigger unreachable, which callers use to disable it. An additions threshold of
+/// zero would rebuild on every change, so it must be at least 1.
+fn validate_options(options: &FstConfigOptions) -> Result<()> {
+    if let Some(ratio) = options.rebuild_threshold_dels_ratio {
+        if !ratio.is_finite() || ratio < 0.0 {
+            return Err(crate::error::IncrementalFstError::InvalidConfig(
+                "rebuild_dels_ratio must be finite and non-negative",
+            ));
+        }
+    }
+    if options.rebuild_threshold_adds_count == Some(0) {
+        return Err(crate::error::IncrementalFstError::InvalidConfig(
+            "rebuild_adds_count must be at least 1",
+        ));
+    }
+    Ok(())
+}
+
+/// The compaction rule for these options: production unless the `pulse` feature overrides it.
+fn policy_compaction(options: &FstConfigOptions) -> CompactionRule {
+    #[cfg(feature = "pulse")]
+    {
+        if let Some(rule) = options.pulse_compaction {
+            return rule;
+        }
+    }
+    let _ = options;
+    CompactionRule::PRODUCTION
 }
 
 /// Builds the canonical empty FST. `fst::SetBuilder` and `fst::MapBuilder` both write
@@ -125,15 +357,22 @@ pub(crate) fn empty_persisted() -> Result<Fst<FstBytes>> {
     Ok(Fst::new(FstBytes::Owned(Arc::new(bytes)))?)
 }
 
-/// Parses FST bytes held in memory.
+/// Parses FST bytes held in memory. Only the FST header is checked.
 pub(crate) fn persisted_from_vec(bytes: Vec<u8>) -> Result<Fst<FstBytes>> {
     Ok(Fst::new(FstBytes::Owned(Arc::new(bytes)))?)
 }
 
-/// Maps an FST file into memory. The file must not be modified while the container lives.
+/// Maps an FST file into memory.
+///
+/// # Safety
+///
+/// The caller must guarantee that the file is not modified, truncated or replaced while any
+/// mapping made here is alive. Changing a mapped file underneath a live mapping is undefined
+/// behaviour; the crate cannot enforce this, so the guarantee is the caller's to uphold.
 #[cfg(feature = "mmap")]
-pub(crate) fn persisted_from_mmap(path: &std::path::Path) -> Result<Fst<FstBytes>> {
+pub(crate) unsafe fn persisted_from_mmap(path: &std::path::Path) -> Result<Fst<FstBytes>> {
     let file = std::fs::File::open(path)?;
+    // SAFETY: the caller upholds the no-modification guarantee documented above.
     let mmap = unsafe { MmapOptions::new().map(&file)? };
     Ok(Fst::new(FstBytes::Mapped(Arc::new(mmap)))?)
 }
@@ -147,9 +386,8 @@ const CURSOR_PAGE: usize = 256;
 
 /// A page-at-a-time forward cursor over the persisted FST.
 ///
-/// It deliberately stores no reference to the FST: callers pass it in on each call. That
-/// keeps the cursor free of self-referential state, so a stream can own one next to the
-/// lock guard it reads from.
+/// It stores no reference to the FST: callers pass it in on each call. That keeps the cursor
+/// free of self-referential state.
 pub(crate) struct FstCursor {
     page: VecDeque<(Vec<u8>, u64)>,
     last: Option<Vec<u8>>,
@@ -280,6 +518,60 @@ impl MergeCursor {
     }
 }
 
+/// Verifies the invariants an arena must hold before the engine may read it.
+///
+/// Each span is `(start, len, tombstone)`. Returns the number of arena bytes the spans
+/// reference. Keys must be strictly increasing, every span must lie inside the arena, no two
+/// non-empty spans may overlap, and the live count must match.
+#[cfg(feature = "serde")]
+pub(crate) fn check_arena(data: &[u8], spans: &[(u32, u32, bool)], live: usize) -> Result<usize> {
+    fn malformed(reason: &'static str) -> crate::error::IncrementalFstError {
+        crate::error::IncrementalFstError::MalformedBuffer(reason)
+    }
+
+    if data.len() > ARENA_LIMIT {
+        return Err(malformed("arena is longer than u32 addressing allows"));
+    }
+
+    let mut referenced = 0usize;
+    let mut live_seen = 0usize;
+    let mut ranges: Vec<(usize, usize)> = Vec::with_capacity(spans.len());
+    let mut previous: Option<&[u8]> = None;
+
+    for &(start, len, tombstone) in spans {
+        let start = start as usize;
+        let end = start
+            .checked_add(len as usize)
+            .filter(|end| *end <= data.len())
+            .ok_or_else(|| malformed("span points outside the arena"))?;
+        let key = &data[start..end];
+        if let Some(prev) = previous {
+            if prev >= key {
+                return Err(malformed("spans are not strictly sorted by key"));
+            }
+        }
+        previous = Some(key);
+        if len > 0 {
+            ranges.push((start, end));
+        }
+        referenced += len as usize;
+        if !tombstone {
+            live_seen += 1;
+        }
+    }
+
+    ranges.sort_unstable();
+    for pair in ranges.windows(2) {
+        if pair[1].0 < pair[0].1 {
+            return Err(malformed("spans overlap in the arena"));
+        }
+    }
+    if live_seen != live {
+        return Err(malformed("live count disagrees with the spans"));
+    }
+    Ok(referenced)
+}
+
 /// The mutable state behind one set or map.
 pub(crate) struct Core<B: MutationBuffer> {
     pub(crate) persisted: Fst<FstBytes>,
@@ -287,10 +579,18 @@ pub(crate) struct Core<B: MutationBuffer> {
     policy: RebuildPolicy,
     metrics: FstMetrics,
     last_rebuild: Option<Instant>,
-    /// A rebuild came due while the minimum interval was still open.
+    /// A rebuild came due and has not run yet: it was deferred by the minimum interval, or
+    /// it failed and will be retried.
     pub(crate) rebuild_overdue: bool,
     /// The buffer changed since the last rebuild, even if its net contents did not grow.
     pub(crate) buffer_touched: bool,
+    /// Increments on every successful rebuild.
+    pub(crate) generation: u64,
+    /// Strictly increases with every change to the buffer or the persisted FST.
+    pub(crate) revision: u64,
+    /// Experiment-only counters. See the `pulse` feature.
+    #[cfg(feature = "pulse")]
+    pub(crate) pulse: crate::pulse::PulseCounters,
 }
 
 impl<B: MutationBuffer> Core<B> {
@@ -304,6 +604,10 @@ impl<B: MutationBuffer> Core<B> {
             last_rebuild: None,
             rebuild_overdue: false,
             buffer_touched,
+            generation: 0,
+            revision: 0,
+            #[cfg(feature = "pulse")]
+            pulse: crate::pulse::PulseCounters::default(),
         }
     }
 
@@ -324,20 +628,217 @@ impl<B: MutationBuffer> Core<B> {
         }
     }
 
+    /// The number of live keys, computed from the base count and the buffer alone.
+    ///
+    /// Each buffer entry adjusts the base count only when it changes whether its key is
+    /// live, so this costs one base probe per buffer entry and allocates nothing.
+    pub(crate) fn live_count(&self) -> usize {
+        let mut added = 0usize;
+        let mut removed = 0usize;
+        let mut idx = 0;
+        while let Some((key, value)) = self.buffer.entry_at(idx) {
+            idx += 1;
+            match (value.is_some(), self.persisted.contains_key(key)) {
+                (true, false) => added += 1,
+                (false, true) => removed += 1,
+                _ => {}
+            }
+        }
+        // Every removed key is a distinct key of the base, so this never underflows.
+        self.persisted.len() + added - removed
+    }
+
+    /// Captures the base, the buffer, and the revision together. The caller holds the lock,
+    /// so no rebuild can land between the parts.
+    pub(crate) fn checkpoint(&self) -> Checkpoint<B> {
+        Checkpoint::new(
+            self.generation,
+            self.revision,
+            self.persisted.clone(),
+            self.buffer.clone(),
+        )
+    }
+
     pub(crate) fn metrics(&self) -> FstMetricsSnapshot {
         self.metrics.snapshot()
+    }
+
+    /// The persisted FST's value for `key`. Counts as a base lookup.
+    fn base_lookup(&mut self, key: &[u8]) -> Option<u64> {
+        self.metrics.counters.base_lookups += 1;
+        self.persisted.get(key).map(|output| output.value())
+    }
+
+    /// Plans an insert of `key` with `value`.
+    pub(crate) fn plan_insert(&mut self, key: &[u8], value: u64) -> Plan {
+        let buffered = self.buffer.status(key);
+        self.plan_insert_from(key, value, buffered)
+    }
+
+    /// Plans an insert of `key` with `value`, given the buffer status the key has at this point
+    /// of the call. Bulk calls pass their pending status; single mutations pass the buffer's.
+    fn plan_insert_from(&mut self, key: &[u8], value: u64, buffered: Option<Option<u64>>) -> Plan {
+        if buffered == Some(Some(value)) {
+            return Plan::NoChange;
+        }
+        let base = self.base_lookup(key);
+        let logical = match buffered {
+            Some(state) => state,
+            None => base,
+        };
+        if logical == Some(value) {
+            return Plan::NoChange;
+        }
+        if base == Some(value) {
+            // The base already holds exactly this entry: cancel the pending change.
+            Plan::Apply(None)
+        } else {
+            Plan::Apply(Some(Some(value)))
+        }
+    }
+
+    /// Plans a removal of `key`.
+    pub(crate) fn plan_remove(&mut self, key: &[u8]) -> Plan {
+        match self.buffer.status(key) {
+            Some(None) => Plan::NoChange,
+            Some(Some(_)) => {
+                if self.base_lookup(key).is_some() {
+                    Plan::Apply(Some(None))
+                } else {
+                    Plan::Apply(None)
+                }
+            }
+            None => {
+                if self.base_lookup(key).is_some() {
+                    Plan::Apply(Some(None))
+                } else {
+                    Plan::NoChange
+                }
+            }
+        }
+    }
+
+    /// Applies one planned mutation, runs the threshold check, and commits or rolls back.
+    pub(crate) fn mutate(&mut self, key: &[u8], plan: Plan) -> Result<Applied> {
+        let target = match plan {
+            Plan::NoChange => {
+                self.metrics.counters.noop_mutations += 1;
+                return Ok(Applied::NoChange);
+            }
+            Plan::Apply(target) => target,
+        };
+
+        let prior = self.buffer.apply(key, target)?;
+        match self.rebuild_if_due(false) {
+            Ok(outcome) => {
+                self.note_committed(1, usize::from(target.is_none()));
+                if self.compact_buffer() {
+                    self.metrics.counters.compactions += 1;
+                }
+                Ok(match outcome {
+                    RebuildOutcome::Rebuilt => Applied::Rebuilt,
+                    RebuildOutcome::Deferred | RebuildOutcome::NotNeeded => Applied::Buffered,
+                })
+            }
+            Err(err) => {
+                self.buffer.undo(key, prior);
+                Err(err)
+            }
+        }
+    }
+
+    /// Applies many inserts under one caller-held lock, without rebuilding.
+    ///
+    /// All of them take effect or none do. Every key is planned first, against the buffer as
+    /// this call has changed it so far, and the buffer is rewritten once at the end, so a
+    /// refusal leaves it untouched. Returns whether the buffer changed.
+    pub(crate) fn bulk_insert<K, I>(&mut self, entries: I) -> Result<bool>
+    where
+        K: AsRef<[u8]>,
+        I: IntoIterator<Item = (K, u64)>,
+    {
+        // This call's changes, in the form `MutationBuffer::apply` takes. Planning reads the
+        // buffer through this map, so a later key sees an earlier one exactly as sequential
+        // application would. Shifting each change into the sorted buffer one at a time costs
+        // time proportional to the buffer's length for every key, so the buffer is instead
+        // rewritten once, here.
+        let mut changes: BTreeMap<Vec<u8>, Option<Option<u64>>> = BTreeMap::new();
+        let arena_start = self.buffer.arena_len();
+        let mut appended = 0usize;
+        let mut noops = 0usize;
+        let mut applied = 0usize;
+        let mut cancelled = 0usize;
+
+        for (key, value) in entries {
+            let key: &[u8] = key.as_ref();
+            let buffered = match changes.get(key) {
+                Some(target) => *target,
+                None => self.buffer.status(key),
+            };
+            match self.plan_insert_from(key, value, buffered) {
+                Plan::NoChange => noops += 1,
+                Plan::Apply(target) => {
+                    // A per-key insert appends the key's bytes when the buffer does not yet hold
+                    // the key. Replaying those appends here refuses at the same key, with the same
+                    // error, before any change is made.
+                    if buffered.is_none() && target.is_some() {
+                        admit_append(arena_start + appended, key.len(), arena_limit())?;
+                        appended += key.len();
+                    }
+                    applied += 1;
+                    cancelled += usize::from(target.is_none());
+                    changes.insert(key.to_vec(), target);
+                }
+            }
+        }
+
+        if applied == 0 {
+            self.metrics.counters.noop_mutations += noops;
+            return Ok(false);
+        }
+        let merged = merged_buffer(&self.buffer, &changes)?;
+        self.metrics.counters.noop_mutations += noops;
+        self.buffer = merged;
+        self.note_committed(applied, cancelled);
+        if self.compact_buffer() {
+            self.metrics.counters.compactions += 1;
+        }
+        Ok(true)
+    }
+
+    /// Compacts the arena under the policy's rule. Records the compaction when the `pulse`
+    /// instrument is compiled in.
+    fn compact_buffer(&mut self) -> bool {
+        #[cfg(feature = "pulse")]
+        let before = self.buffer.pulse_arena();
+        let compacted = self.buffer.compact(&self.policy.compaction);
+        #[cfg(feature = "pulse")]
+        {
+            if compacted {
+                self.pulse.record_compaction(before);
+            }
+        }
+        compacted
+    }
+
+    fn note_committed(&mut self, changed: usize, cancelled: usize) {
+        self.buffer_touched = true;
+        self.revision += 1;
+        self.metrics.counters.logical_mutations += changed;
+        self.metrics.counters.cancelled_entries += cancelled;
     }
 
     /// Runs a rebuild if a threshold is crossed, or unconditionally when `force` is set.
     ///
     /// A configured minimum interval still applies to a forced rebuild: inside the window
-    /// it is deferred and retried on the next attempt.
+    /// it is deferred and retried on the next attempt. A failed rebuild leaves the persisted
+    /// FST and the buffer as they were, and the rebuild stays due.
     pub(crate) fn rebuild_if_due(&mut self, force: bool) -> Result<RebuildOutcome> {
         let persisted_len = self.persisted.len();
         let live = self.buffer.live_len();
         let tombstones = self.buffer.raw_len() - live;
 
-        let adds_due = live >= self.policy.adds_count;
+        let adds_due = live >= self.policy.adds_threshold(persisted_len);
         let deletes_due = persisted_len > 0
             && tombstones > 0
             && (tombstones as f32 / persisted_len as f32) >= self.policy.dels_ratio;
@@ -355,19 +856,52 @@ impl<B: MutationBuffer> Core<B> {
             }
         }
 
-        self.rebuild_overdue = false;
-        self.metrics.begin_rebuild(persisted_len, live, tombstones);
-
+        #[cfg(feature = "pulse")]
+        {
+            let trigger = crate::pulse::RebuildTrigger {
+                forced: force,
+                adds: adds_due,
+                deletes: deletes_due,
+                overdue: self.rebuild_overdue,
+            };
+            self.pulse.record_attempt(
+                trigger,
+                persisted_len,
+                self.persisted.as_bytes().len(),
+                live,
+                tombstones,
+                self.buffer.pulse_arena(),
+            );
+        }
         let started = Instant::now();
-        self.rebuild()?;
-        self.metrics
-            .end_rebuild(started.elapsed().as_micros() as u64);
-        self.last_rebuild = Some(Instant::now());
-
-        Ok(RebuildOutcome::Rebuilt)
+        match self.rebuild() {
+            Ok(()) => {
+                self.rebuild_overdue = false;
+                #[cfg(feature = "pulse")]
+                {
+                    self.pulse.record_outcome(true, self.persisted.as_bytes().len());
+                }
+                let micros = started.elapsed().as_micros() as u64;
+                self.metrics
+                    .record_rebuild(persisted_len, live, tombstones, micros);
+                self.last_rebuild = Some(Instant::now());
+                Ok(RebuildOutcome::Rebuilt)
+            }
+            Err(err) => {
+                self.rebuild_overdue = true;
+                #[cfg(feature = "pulse")]
+                {
+                    self.pulse.record_outcome(false, self.persisted.as_bytes().len());
+                }
+                self.metrics.counters.failed_rebuilds += 1;
+                Err(err)
+            }
+        }
     }
 
     fn rebuild(&mut self) -> Result<()> {
+        injected_failure()?;
+
         let mut bytes = Vec::new();
         {
             let mut builder = Builder::new(&mut bytes)?;
@@ -378,15 +912,55 @@ impl<B: MutationBuffer> Core<B> {
             builder.finish()?;
         }
 
-        self.persisted = Fst::new(FstBytes::Owned(Arc::new(bytes)))?;
+        // Everything fallible has happened; only infallible state changes follow.
+        self.persisted = persisted_from_vec(bytes)?;
         self.buffer.clear();
         self.buffer_touched = false;
+        self.generation += 1;
+        self.revision += 1;
         Ok(())
     }
 }
 
-/// Reads a lock without panicking on poisoning. Our mutations leave the state consistent,
-/// so recovering the guard is safe.
+#[cfg(any(test, feature = "pulse"))]
+thread_local! {
+    /// Number of upcoming rebuilds to fail, for rollback tests. Thread-local so parallel
+    /// tests cannot affect each other.
+    pub(crate) static FAIL_REBUILDS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+#[cfg(test)]
+thread_local! {
+    /// Arena length limit for tests, or `None` for the production limit. Thread-local, as
+    /// [`FAIL_REBUILDS`] is.
+    pub(crate) static ARENA_LIMIT_OVERRIDE: std::cell::Cell<Option<usize>> = const { std::cell::Cell::new(None) };
+}
+
+/// Fails the current rebuild when a test has asked for one.
+fn injected_failure() -> Result<()> {
+    #[cfg(any(test, feature = "pulse"))]
+    {
+        let fail = FAIL_REBUILDS.with(|cell| {
+            let remaining = cell.get();
+            if remaining > 0 {
+                cell.set(remaining - 1);
+                true
+            } else {
+                false
+            }
+        });
+        if fail {
+            return Err(crate::error::IncrementalFstError::Io(std::io::Error::other(
+                "injected rebuild failure",
+            )));
+        }
+    }
+    Ok(())
+}
+
+/// Reads a lock without panicking on poisoning. A panic inside a mutation can leave a buffer
+/// change in place. The no-change guarantee covers returned errors only (FFQ-03: reproduced
+/// with damaged bases, which decision D-03 excludes from qualified use).
 pub(crate) fn read_lock<T>(lock: &std::sync::RwLock<T>) -> std::sync::RwLockReadGuard<'_, T> {
     lock.read().unwrap_or_else(|poisoned| poisoned.into_inner())
 }

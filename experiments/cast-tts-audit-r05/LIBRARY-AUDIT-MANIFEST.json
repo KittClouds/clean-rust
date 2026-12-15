@@ -1,0 +1,49 @@
+{
+  "campaign": "cast-tts-audit-r05",
+  "run_slug": "cast-tts-audit-r05-audit",
+  "title": "Cast-to-TTS audit, R05 live Reader (read-only)",
+  "summary": "Read-only audit of how a cast travels from the graph to the TTS call in the R05 build (phoenix-library-shell-integrated-20261203, source commit 5d16cb29). 14 ranked risks and 10 unverified items; each unverified item names the check that would settle it. Main finds: (1) the graph-to-voice path is inert in the live workspace because entity-media-v1.json is absent, so the saved book voice narrates every segment; (2) a note save orphans its manual cast, because the cast key is bound to the document revision and content (code reading, not run live); (3) attributed speech that shares a TTS segment with narration is never voiced; (4) the voice each TTS request carried is not logged, so it is unverified. The audit changed no tracked file and committed nothing. Proposed exploratory evidence only: no authority, no promotion, no production use. AI-only review by one reviewer; not human-adjudicated; not independently verified.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "r05/apps/phoenix-shell-proof/src/shell/reader/worker.rs": "95a5be7320f146126efceae3f414d14ba014a399d90541d3ef5957a3c1350796",
+    "r05/apps/phoenix-shell-proof/src/shell/reader/entity_cast.rs": "703f727f5eec6d2e239b79fd29f6e58a91425198aadcfc6f3c0316c669b699b6",
+    "r05/apps/phoenix-shell-proof/src/shell/reader/entity_dialogue.rs": "ac1af2d6d0b9bf4c9445df6e2f5d48fa545ce0370d20d38acdeb4d9feb9123be",
+    "r05/apps/phoenix-shell-proof/src/shell/reader/voices.rs": "b6075e988e85c936c4223251cd1d361303d1826d5ffa0ba2bd0cfe860f4ed93a",
+    "r05/apps/phoenix-shell-proof/src/shell/reader/mod.rs": "88ba3607d18dac3ba4139c07686e4d0dc6f246fbb347822817c374aa5b388907",
+    "r05/apps/phoenix-shell-proof/src/shell/reader/engines.rs": "a6f8bfd590019768291d8311628119ac5a26014a0ee6cc1a20e193c5e7422ead",
+    "r05/apps/phoenix-shell-proof/src/shell/reader/prefetch.rs": "223db19a406d0b004f760f2f947fe1f4a6d1edd3814fbbee9672dc457101551e",
+    "r05/apps/phoenix-shell-proof/src/shell/reader/studio.rs": "d04e082b4937b8c600afbae4de4e37f56729510ae680d386f74a9430a37dbfec",
+    "r05/apps/phoenix-shell-proof/src/shell/bible/media.rs": "783a2e6fcbba4ea6101a3eb1013ed0a650500786606433bd3f5ad084ce203896",
+    "r05/apps/phoenix-shell-proof/src/main.rs": "9b1700209ec44e174443cf29b0a4f20053558182aeeee9d533946aa92838a1d2",
+    "r05/crates/phoenix-reader-session/src/cast.rs": "3f517b80a6ec2f548f86686a10c33d9d189bd1846be8e878a08517c4db9ddb8d",
+    "r05/crates/phoenix-reader-session/src/plan.rs": "1d0ecd9bf9d859cd5ec985cc61334cd85e0119505568b1cc5b4663395f2c1f1a",
+    "r05/crates/phoenix-reader-session/src/planner/segments.rs": "22a290058c605f8a5cb565db147491836bd3ad913448235aaa38a1bb11650e1f",
+    "r05/crates/phoenix-reader-session/src/planner/render.rs": "354e4fa40ea1da6587b464b5db2f6259f0330b2865515cb43fa9fb6e5f77616c",
+    "r05/crates/phoenix-tts-native/src/supervisor.rs": "bb1a1b77bd792a65e3767d4219173accebcf7366b40ad965767150625a674e76",
+    "r05/crates/phoenix-workspace/src/entity_media.rs": "155134fe512fcb45934715added563a69fc4231456c00882ed4ad66dfd0ad29c",
+    "r05/crates/phoenix-workspace/src/story.rs": "ca9f40272a4390e99cce5d1eb56c88a0c3d13a6eaa860fec9b7c24e6b272790a",
+    "r05/crates/phoenix-app-core/src/appearances.rs": "23428ce955488b724393b0c3b9a9d867645dd340ca4b82797b74253b3908c6b7",
+    "r05/crates/phoenix-app-core/src/scene_authority_v2.rs": "0069958efbd1468860fcdaeeac11d29d26c5381e7cb190c83bedf62d829d3105"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Code (Haiku 5.5)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": ["Claude Code (Haiku 5.5)"]
+  },
+  "tags": ["cast", "tts", "reader", "r05", "audit", "read-only", "proposed-engineering", "metadata-only"],
+  "artifacts": [
+    {
+      "label": "AUDIT.md",
+      "path": "AUDIT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    }
+  ]
+}

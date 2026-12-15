@@ -1,0 +1,115 @@
+{
+  "contract": "wm01b.gate-disposition/v1",
+  "campaign": "discovery-virus-wm-01b-architecture-of-remembering-v01",
+  "qualification": "HOLD",
+  "gates": [
+    {
+      "gate": "WB-G0",
+      "responsibility": "Source custody and owner scope",
+      "status": "PASS",
+      "evidence": "StrictCrossBankComponentQuarantine + hard allowlist verified; DVRVGEN2 (877,755 B, sha256 91723528479ca78a3586fc4469040ba76a8e37992d7f40d82a34833a368462bb) pinned immutable; 0 *fresh*/DA-ACQ/DA-CAL/Atlas-Q/SciER reads across all 68 repo files (WB-NC01..07)."
+    },
+    {
+      "gate": "WB-G1",
+      "responsibility": "W1-W2 source audit and append-only reconciliation",
+      "status": "PASS",
+      "evidence": "Bitwise parity established on W1 & W2 under DVRVGEN2; oracle mask (!c.is_gold_entity at consumers/mod.rs:1653), W2 k=1 double-count, P6/TN census (200,783+59,815=260,598), and partial-annotation UNK=102 reconciled in reports/WM01A-W1-W2-SOURCE-AUDIT.md & WM01A-HYPOTHESIS-SCOPE-ADDENDUM.md."
+    },
+    {
+      "gate": "WB-G2",
+      "responsibility": "Actual feature-equivalence controls",
+      "status": "PASS",
+      "evidence": "Controlled feature-twin analysis across 245,935 P6 spans in receipts/CONTROLLED-FEATURE-TWIN-RECEIPT.json established 0 full-(phi_base,phi_RF3,phi_RF1) twins and 6 admission-(phi_base,phi_RF3) collision groups; WB-NC14/NC15 verified bit-exact frozen equivalence."
+    },
+    {
+      "gate": "WB-G3",
+      "responsibility": "Target-blind operational information firewall",
+      "status": "PASS",
+      "evidence": "Source audit clean across all 10 operational modules + programmatic mutation of gold spans/types/coref/source_id produced identical SHA-256 outputs (receipts/EVALUATOR-PERTURBATION-RECEIPT.json; WB-NC08..11)."
+    },
+    {
+      "gate": "WB-G4",
+      "responsibility": "Exact register implementation",
+      "status": "PASS",
+      "evidence": "AQ0..AQ7 operational acquisition + DR0..DR7 + DrUnrestrictedRef implemented with deterministic keyed CompetingPreserving buckets (R=4, k_read=4) and verified against 46 negative controls."
+    },
+    {
+      "gate": "WB-G5",
+      "responsibility": "Complete all-candidate accounting",
+      "status": "PASS",
+      "evidence": "245,935 P6 candidates (200,783 DA-REG + 45,152 DA-SELECT) executed end-to-end; WB-NC40 verified exact integer identities across all 387 ledger rows; WB-NC42 verified ReDocRED P_cons/P_ver bounds."
+    },
+    {
+      "gate": "WB-G6",
+      "responsibility": "Contradiction-aware competing bindings",
+      "status": "PASS",
+      "evidence": "EvictionPolicy::COMPETING_PRESERVING cuts damage D by 43.1% vs HIGHEST_CONFIDENCE (102->58 at R=2); weighted SP4/SP6/SP7 cut DA-SELECT damage D 7.7x vs SP1 (184->24)."
+    },
+    {
+      "gate": "WB-G7",
+      "responsibility": "Document-local lifecycle and bounded retention",
+      "status": "PASS",
+      "evidence": "7-step lifecycle, &self read immutability, anti-self-reinforcing pass-1 writes, zero-evidence invariance, generation binding, and reset zero-leakage verified across all 486 docs (REGISTER-LIFECYCLE-RECEIPT.json; WB-NC20,24,29..32)."
+    },
+    {
+      "gate": "WB-G8",
+      "responsibility": "Matched local and remote information comparison",
+      "status": "PASS",
+      "evidence": "DR7 exceeds matched DR1_LOCAL_W3 (identical AQ0..7 & SP7) in Causal & Offline on both DA-REG (+0.40 pp Causal, +0.63 pp Offline) and DA-SELECT (+0.21 pp Causal, +0.44 pp DR7_RG3 Offline), all 95% CIs strictly > 0."
+    },
+    {
+      "gate": "WB-G9",
+      "responsibility": "Exact incumbent established",
+      "status": "PASS",
+      "evidence": "Prospective policy freeze before DA-SELECT + incumbent DR7_SP7_RG3 established (+0.78 pp [+0.32, +1.28] DA-SELECT, +0.84 pp DA-REG) cleanly authorizing Stage B4 associative evaluation."
+    },
+    {
+      "gate": "WB-G10",
+      "responsibility": "Associative arithmetic verification",
+      "status": "PASS",
+      "evidence": "9/9 unit tests + wm01b_b4_math verified AM-A..AM-E against clean-room scalar loops (ortho <= 1.790e-16, nonortho identity <= 3.002e-16, directional erasure diff=0.0, AM1 exact (1-delta)^T decay, WB-NC33..39)."
+    },
+    {
+      "gate": "WB-G11",
+      "responsibility": "Matched associative functional comparison",
+      "status": "PASS_NEGATIVE_RESULT_RECORDED",
+      "evidence": "Executed AM-F, AM-G (D32..D5268 x F64/F32/I16/I8), and AM-H honestly on DA-REG & DA-SELECT: AM0..AM6 fail to significantly beat DR7 on 95% CI on DA-SELECT while AM0..AM5 suffer 4.6x-11.7x higher damage and AM6 adds 0 uncovered changes. Integrity gate PASSED with honest negative scientific verdict."
+    },
+    {
+      "gate": "WB-G12",
+      "responsibility": "Entity and regime separation",
+      "status": "PASS",
+      "evidence": "2x2 factorial (Entity x Regime) + B5 Section 21.3 stress suite executed: Entity drives primary gain (+1.15 pp DA-SELECT), DR2 Regime-only degrades (-0.36 pp), combined RG3 reduces D (74->63 DA-REG, 31->24 DA-SELECT) with bit-identical doc_id invariance."
+    },
+    {
+      "gate": "WB-G13",
+      "responsibility": "Complete state and execution economics",
+      "status": "PASS_WITH_EXPLICIT_PROVISIONAL_GAPS",
+      "evidence": "All 19 workloads x 9 arms x 3 child processes (90 obs/cell) completed after RESCUE-B6-001..004 with 19/19 parity & bounded WS (77 MiB W1 / 306 MiB W7B_EK01). Provisional host load (55.9% CPU > 15%): AM3_D128 passes <=50/100ms (46.49/54.08 ms), DR7 passes p95<=100ms (80.92/83.15 ms) but misses p50<=50ms (67.03/65.25 ms) & stretch 45/55ms."
+    },
+    {
+      "gate": "WB-G14",
+      "responsibility": "Independent verification",
+      "status": "PASS",
+      "evidence": "71/71 lib unit tests, 9/9 associative math tests, 8/8 integration NC tests, and 46/46 B7 negative controls (wm01b_b7_verify) passed AFTER all final code edits; zero audit violations."
+    },
+    {
+      "gate": "WB-G15",
+      "responsibility": "Reproducible research package",
+      "status": "PASS",
+      "evidence": "All Section 31 Stage B0-B8 contracts, manifests, receipts, atlases, consumer interface spec, reproducible guide, negative ledger, and scientist handoff present, SHA-256 hashed, <= 2 MiB per file, <= 40 JSONs per leaf directory."
+    },
+    {
+      "gate": "WB-G16",
+      "responsibility": "Complete registration and lineage",
+      "status": "PASS",
+      "evidence": "Main run research:run:discovery-virus-wm-01b-architecture-of-remembering-v01:wm-01b-phase-b:a001 + 20 deliverables + 3 pain signals + 12 upstream Section 34 parent lineage links registered in Kammi V3 (graph_revision 10648, consistent=true); Notebook note_1a2149efcd7f4bba created and linked to note_c419490211714c66 & V3 run; live Library readback verified (170 lineage hits, non-null linked_artifact_ids, 5 pain signals) in registrations/REGISTRATION-MANIFEST.json & REGISTRATION-READBACK.json."
+    },
+    {
+      "gate": "WB-G17",
+      "responsibility": "Scientific terminal disposition",
+      "status": "PASS",
+      "evidence": "Honest multi-part Section 33 terminal disposition + Q01-Q40 answers issued in SCIENTIST-HANDOFF.md and WM01C-RESEARCH-RECOMMENDATION.md under HOLD qualification."
+    }
+  ]
+}

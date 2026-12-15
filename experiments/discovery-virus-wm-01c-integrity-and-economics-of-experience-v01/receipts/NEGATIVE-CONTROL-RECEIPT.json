@@ -1,0 +1,609 @@
+{
+  "contract": "wm01c.negative-control-receipt/v1",
+  "campaign": "discovery-virus-wm-01c-integrity-and-economics-of-experience-v01",
+  "stage": "C7",
+  "generation_id": "DVRVGEN2",
+  "generation_sha256": "91723528479ca78a3586fc4469040ba76a8e37992d7f40d82a34833a368462bb",
+  "controls_total": 46,
+  "controls_passed": 46,
+  "controls_failed": 0,
+  "verdict": "PASS_ALL_46_NEGATIVE_CONTROLS",
+  "verification_elapsed_sec": 4.5619201,
+  "controls": [
+    {
+      "id": "WC-NC01",
+      "name": "Frozen generation integrity",
+      "status": "PASS",
+      "summary": "DVRVGEN2=877755 B, SHA-256 verified, RV_E2==RV_E3 0/30587 candidate diffs across 11 docs",
+      "evidence": {
+        "dvrvgen2_bytes": 877755,
+        "dvrvgen2_sha256": "91723528479ca78a3586fc4469040ba76a8e37992d7f40d82a34833a368462bb",
+        "e2_e3_docs_checked": 11,
+        "e2_e3_candidates_checked": 30587,
+        "e2_e3_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC02",
+      "name": "Source and executable identity",
+      "status": "PASS",
+      "summary": "19 operational modules hashed, verifier exe hashed (2182144 B), WM-01B untouched (130 files checked)",
+      "evidence": {
+        "operational_modules_hashed": 19,
+        "verifier_exe_bytes": 2182144,
+        "verifier_exe_sha256": "9ca382bf18b80f221c03d1b8b5a6104afcdb6af508b8d79fbd1bea4abb27ed9b",
+        "wm01b_files_checked": 130,
+        "wm01b_untouched": true,
+        "wm01b_violation": "none"
+      }
+    },
+    {
+      "id": "WC-NC03",
+      "name": "Protected population isolation",
+      "status": "PASS",
+      "summary": "0 operational gold/protected leakage hits across 19 modules, 0 forbidden path opens across 65 src files, 4 CRAFT quarantined, 1285 M1 edges stripped",
+      "evidence": {
+        "operational_modules_scanned": 19,
+        "all_src_files_scanned": 65,
+        "operational_leakage_hits": 0,
+        "forbidden_path_open_hits": 0,
+        "da_select_quarantined_craft": 4,
+        "re2_m1_llm_edges_stripped": 1285
+      }
+    },
+    {
+      "id": "WC-NC04",
+      "name": "Cross-bank authority",
+      "status": "PASS",
+      "summary": "DA-REG=326, DA-SELECT=160 clean (4 CRAFT blocked, 14 LA02 guarded, GUM_court_mental blocked), SHA-256 verified",
+      "evidence": {
+        "da_reg_docs": 326,
+        "da_reg_bytes": 4039407,
+        "da_select_clean_docs": 160,
+        "da_select_bytes": 933495,
+        "overlay_rows": 490,
+        "craft_4_blocked": 4,
+        "la02_14_blocked": 14,
+        "gum_court_mental_blocked": true
+      }
+    },
+    {
+      "id": "WC-NC05",
+      "name": "Transition-unit reconciliation",
+      "status": "PASS",
+      "summary": "DA-SELECT 94 vs 89 (+5), DA-REG 315 vs 340 (-25), 0 unexplained",
+      "evidence": {
+        "da_select_disp_changed": 94,
+        "da_select_rlaf": 89,
+        "da_select_w1_w2_w0": "17,36,41",
+        "da_select_unexplained": 0,
+        "da_reg_disp_changed": 315,
+        "da_reg_rlaf": 340,
+        "da_reg_w1_w2_w0": "54,143,118",
+        "da_reg_unexplained": 0
+      }
+    },
+    {
+      "id": "WC-NC06",
+      "name": "Original unrestricted reference behavior",
+      "status": "PASS",
+      "summary": "Manifest 0 decision diffs on 486 natural docs & 48 synthetic above-cap diffs; live CRAFT_clean(6)=0 diffs, synthetic above-cap 24x25=1 decision diffs",
+      "evidence": {
+        "manifest_natural_486_decision_diffs": 0,
+        "manifest_synthetic_above_cap_decision_diffs": 48,
+        "live_craft_docs_checked": 6,
+        "live_craft_decision_diffs": 0,
+        "live_syn_above_cap_decision_diffs": 1
+      }
+    },
+    {
+      "id": "WC-NC07",
+      "name": "Cap-48 boundary semantics",
+      "status": "PASS",
+      "summary": "Exact 0 diffs at M=47,48 and deterministic pruning divergence at M=49,64",
+      "evidence": {
+        "M_47_diffs": 0,
+        "M_48_diffs": 0,
+        "M_49_diffs": 23,
+        "M_64_diffs": 30
+      }
+    },
+    {
+      "id": "WC-NC08",
+      "name": "Cap-576 boundary semantics",
+      "status": "PASS",
+      "summary": "Exact 0 diffs at prod=575,576 and deterministic pruning divergence at prod=577,600",
+      "evidence": {
+        "prod_575_23x25": 0,
+        "prod_576_24x24": 0,
+        "prod_577_1x577": 345,
+        "prod_600_24x25": 24
+      }
+    },
+    {
+      "id": "WC-NC09",
+      "name": "Quality and benchmark implementation identity",
+      "status": "PASS",
+      "summary": "Zero-copy bench engine == quality demand & Phase B ref on W1_shortrun (1233 cands, disp_diffs=0, prob_diffs=0, op_dd_diffs=0, fast_disp_diffs=0); manifest 24x10x90 verified",
+      "evidence": {
+        "manifest_workloads": 24,
+        "manifest_arms": 10,
+        "manifest_obs_per_cell": 90,
+        "w1_shortrun_bytes": 159398,
+        "w1_shortrun_sha256": "46e0435a6946baa60b00ba15ea30d222e78c04078cab02095477695bdb3fa7e3",
+        "w1_candidates_checked": 1233,
+        "w1_disp_diffs": 0,
+        "w1_prob_diffs_gt_1e11": 0,
+        "w1_op_dd_vs_zc_diffs": 0,
+        "w1_fast_helper_disp_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC10",
+      "name": "Exact lazy relationship equivalence",
+      "status": "PASS",
+      "summary": "Live 486/486 docs (245935 cands): Offline 0/0 diffs, Causal 0/0 diffs vs Phase B DR7_SP7_RG3",
+      "evidence": {
+        "docs_checked": 486,
+        "candidates_checked": 245935,
+        "offline_disp_diffs": 0,
+        "offline_prob_diffs_gt_1e11": 0,
+        "causal_disp_diffs": 0,
+        "causal_prob_diffs_gt_1e11": 0
+      }
+    },
+    {
+      "id": "WC-NC11",
+      "name": "Witness ordering",
+      "status": "PASS",
+      "summary": "Forward vs reversed edge load produced 0/25 witness ordering diffs on atlas:document:gum:GUM_academic_art",
+      "evidence": {
+        "doc_id": "atlas:document:gum:GUM_academic_art",
+        "rels_permuted": 26,
+        "bundles_checked": 25,
+        "order_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC12",
+      "name": "Competing-binding preservation",
+      "status": "PASS",
+      "summary": "CompetingPreserving under R=2 retained 2 distinct classes across 2 slots",
+      "evidence": {
+        "retain_r": 2,
+        "distinct_classes_retained": 2,
+        "entries_retained": 2
+      }
+    },
+    {
+      "id": "WC-NC13",
+      "name": "Unicode coordinates",
+      "status": "PASS",
+      "summary": "7 UTF-8 candidates valid on char boundaries, interior byte rejected, 0 parity diffs",
+      "evidence": {
+        "utf8_bytes": 149,
+        "candidates_checked": 7,
+        "all_char_boundaries_valid": true,
+        "interior_utf8_rejected": true,
+        "zero_copy_vs_opdoc_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC14",
+      "name": "Span-handle overflow protection",
+      "status": "PASS",
+      "summary": "WitnessHandle rejects u32::MAX/usize::MAX; checked_u32 rejects > u32::MAX cleanly",
+      "evidence": {
+        "rejects_u32_max_handle": true,
+        "rejects_usize_max_handle": true,
+        "rejects_usize_max_checked": true,
+        "rejects_u32_overflow_checked": true,
+        "accepts_valid_bounds": true
+      }
+    },
+    {
+      "id": "WC-NC15",
+      "name": "Encoded key collisions",
+      "status": "PASS",
+      "summary": "503 distinct keys interned with 0 false merges and 100% exact byte-equality roundtrip",
+      "evidence": {
+        "keys_interned": 503,
+        "false_merges": 0,
+        "case_variants_distinct": true,
+        "roundtrip_exact": true
+      }
+    },
+    {
+      "id": "WC-NC16",
+      "name": "Empty-index early exit",
+      "status": "PASS",
+      "summary": "AT1 triggered 378 empty-bucket exits across 20 DA-REG docs with 0 semantic diffs vs AT0",
+      "evidence": {
+        "docs_checked": 20,
+        "at0_empty_exits": 0,
+        "at1_empty_exits": 378,
+        "semantic_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC17",
+      "name": "Disabled-memory fallback",
+      "status": "PASS",
+      "summary": "DR0_FROZEN_BASELINE matched frozen RV_E3 on 23798 cands with 0 interventions",
+      "evidence": {
+        "docs_checked": 20,
+        "candidates_checked": 23798,
+        "disposition_diffs": 0,
+        "nonzero_g_interventions": 0
+      }
+    },
+    {
+      "id": "WC-NC18",
+      "name": "No-witness zero correction",
+      "status": "PASS",
+      "summary": "Singleton document with zero eligible witnesses yielded Delta s == 0.0 and 0 disp changes",
+      "evidence": {
+        "all_zero_g": true,
+        "all_dispositions_unchanged": true,
+        "all_zero_witnesses_read": true
+      }
+    },
+    {
+      "id": "WC-NC19",
+      "name": "Strict prefix invariance",
+      "status": "PASS",
+      "summary": "10 natural docs midpoint-truncated: 0/118 memory-layer diffs, 0/2001 horizon-safe (sid<=k_P-3) E2E diffs",
+      "evidence": {
+        "natural_docs_tested": 10,
+        "prefix_candidates_checked": 118,
+        "memory_layer_diffs": 0,
+        "horizon_safe_candidates_checked": 2001,
+        "e2e_horizon_safe_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC20",
+      "name": "Suffix-induced regime perturbation",
+      "status": "PASS",
+      "summary": "Global OOO shifted by 0.932, yet PrefixRegimeAccumulator had 0 telemetry diffs & RG-C7 causal had 0 prefix diffs",
+      "evidence": {
+        "global_ooo_shift": 0.9322033898305084,
+        "prefix_regime_telemetry_diffs": 0,
+        "causal_rg_c7_prefix_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC21",
+      "name": "Future alias exclusion",
+      "status": "PASS",
+      "summary": "Offline saw 1 future alias witness for CERN; Causal DD3_CAP3 & AttentionController read 0 future aliases",
+      "evidence": {
+        "cern_offline_witnesses_read": 1,
+        "cern_dd3_cap3_causal_witnesses_read": 0,
+        "cern_attention_causal_witnesses_read": 0
+      }
+    },
+    {
+      "id": "WC-NC22",
+      "name": "Future cardinality leakage",
+      "status": "PASS",
+      "summary": "+55 future 'Meridian' mentions caused 0 diffs on strict causal DD3_CAP2 and 0 diffs on target c2 under DD3_CAP3 causal",
+      "evidence": {
+        "future_mentions_added": 55,
+        "strict_causal_dd3_cap2_prefix_diffs": 0,
+        "c2_witness_count_read": 1,
+        "dd3_cap3_causal_c2_changed": false
+      }
+    },
+    {
+      "id": "WC-NC23",
+      "name": "Target self-evidence exclusion",
+      "status": "PASS",
+      "summary": "0/1726 bundles across 25 natural docs contained self or overlapping spans",
+      "evidence": {
+        "docs_checked": 25,
+        "bundles_checked": 1726,
+        "self_or_overlap_violations": 0
+      }
+    },
+    {
+      "id": "WC-NC24",
+      "name": "Cross-class overlap dependence",
+      "status": "PASS",
+      "summary": "3 overlapping cross-class hypotheses collapsed to 1 physical group with total weight 0.8550 <= 1.0",
+      "evidence": {
+        "groups_count": 1,
+        "effective_total_weight": 0.855,
+        "unit_weight_invariant_ok": true,
+        "has_cross_class_competition": true
+      }
+    },
+    {
+      "id": "WC-NC25",
+      "name": "Legitimate nested entity preservation",
+      "status": "PASS",
+      "summary": "'New York' inside 'New York Times' preserved as 2 separate groups (genuine_nested=1)",
+      "evidence": {
+        "groups_count": 2,
+        "genuine_nested_pair_count": 1,
+        "doc_containment_relations": 1
+      }
+    },
+    {
+      "id": "WC-NC26",
+      "name": "Duplicate witness amplification",
+      "status": "PASS",
+      "summary": "4 identical-span witnesses deduplicated into 1 physical group (N_eff=1, dup_pairs=6)",
+      "evidence": {
+        "input_duplicates": 4,
+        "groups_count": 1,
+        "total_physical_groups": 1,
+        "duplicate_pair_count": 6
+      }
+    },
+    {
+      "id": "WC-NC27",
+      "name": "Incorrect high-confidence anchor",
+      "status": "PASS",
+      "summary": "SP7 preserved confident target (g=0.0); opposed anchor triggered abstained_conflict (g=0.0); 20% IncorrectValues corruption ran cleanly (0 disp changes)",
+      "evidence": {
+        "sp7_preserved_confident_target_g": 0,
+        "opposed_abstained_conflict": true,
+        "opposed_g": 0,
+        "corruption_candidates_evaluated": 416,
+        "corruption_disp_changed": 0
+      }
+    },
+    {
+      "id": "WC-NC28",
+      "name": "Conflicting same-surface identities",
+      "status": "PASS",
+      "summary": "Homonymous 'Jordan' abstained_conflict=true; unambiguous 'Paris' rescued to Place=true",
+      "evidence": {
+        "jordan_abstained_conflict": true,
+        "jordan_g": 0,
+        "paris_rescued_to_place": true,
+        "paris_g": 0.8999999999999998
+      }
+    },
+    {
+      "id": "WC-NC29",
+      "name": "No corrected-output feedback",
+      "status": "PASS",
+      "summary": "c2 read strictly frozen Pass-1 witness count=1 (0 Pass-2 feedback cascade, g=0.0)",
+      "evidence": {
+        "c2_witness_count_read": 1,
+        "c2_g_entity": 0
+      }
+    },
+    {
+      "id": "WC-NC30",
+      "name": "Long-gap retention",
+      "status": "PASS",
+      "summary": "Witness retained across 66-sentence gap: read=1, g=0.2198, post=EntityTyped(Org)",
+      "evidence": {
+        "sentence_gap": 66,
+        "witness_count_read": 1,
+        "g_entity": 0.21976744186046504
+      }
+    },
+    {
+      "id": "WC-NC31",
+      "name": "Unrelated intervening writes",
+      "status": "PASS",
+      "summary": "Anchor survived 120 unrelated entity writes: read=1, g=0.1238",
+      "evidence": {
+        "intervening_unrelated_entities": 120,
+        "witnesses_retained_for_target": 1,
+        "g_entity": 0.12382758620689652
+      }
+    },
+    {
+      "id": "WC-NC32",
+      "name": "Competing scope behavior",
+      "status": "PASS",
+      "summary": "CompetingBindingRetention rescued across sec 0->2 (g=0.8591) while GlobalResetOnSection reset (1 resets, g=0.0)",
+      "evidence": {
+        "competing_binding_g": 0.8590909090909089,
+        "global_reset_g": 0,
+        "global_reset_section_resets": 1
+      }
+    },
+    {
+      "id": "WC-NC33",
+      "name": "Repeated-read non-mutation",
+      "status": "PASS",
+      "summary": "50 consecutive reads left register SHA-256 (90fc3e41d69d) & byte accounting invariant",
+      "evidence": {
+        "reads_performed": 50,
+        "sha_before": "90fc3e41d69da653a106a1e48e663aaef2a4a7ba4fa4e329bd4f351cc35c73e2",
+        "sha_after": "90fc3e41d69da653a106a1e48e663aaef2a4a7ba4fa4e329bd4f351cc35c73e2",
+        "bytes_before": 1352,
+        "bytes_after": 1352,
+        "read_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC34",
+      "name": "Deterministic capacity and eviction",
+      "status": "PASS",
+      "summary": "Bounded capacity (R=2, max_keys=8) evicted 48 entries deterministically (active_keys=8, SHA-256 identical)",
+      "evidence": {
+        "eviction_count": 48,
+        "active_keys": 8,
+        "run1_sha256": "b6fbb75b9d165988c748c55c7aaaa672023a13c31505c04a53c22ae2894bfe55",
+        "run2_sha256": "b6fbb75b9d165988c748c55c7aaaa672023a13c31505c04a53c22ae2894bfe55"
+      }
+    },
+    {
+      "id": "WC-NC35",
+      "name": "Document reset",
+      "status": "PASS",
+      "summary": "Arena reset cleared 20 keys -> 0; reused vs fresh arena on atlas:document:craft-v5:11897010 produced 0/138 diffs",
+      "evidence": {
+        "pre_reset_active_keys": 20,
+        "post_reset_active_keys": 0,
+        "post_reset_active_witnesses": 0,
+        "verify_clean_ok": true,
+        "cross_doc_bleed_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC36",
+      "name": "Generation-change isolation",
+      "status": "PASS",
+      "summary": "All 4 operational entrypoints failed loudly with GenerationMismatch on wrong ID or SHA-256",
+      "evidence": {
+        "demand_wrong_id_err": true,
+        "demand_wrong_sha_err": true,
+        "lifecycle_wrong_sha_err": true,
+        "attention_wrong_id_err": true,
+        "integrity_wrong_sha_err": true
+      }
+    },
+    {
+      "id": "WC-NC37",
+      "name": "Independent gate exercise",
+      "status": "PASS",
+      "summary": "G1(adm=212,reg_rej=30), G2(at2=143,ambig=33), G3(stage1=1), G4(pres=64,inter=7), RG-C0..C7 exercised",
+      "evidence": {
+        "g1_admitted": 212,
+        "g1_rejected_regime_write": 30,
+        "g2_at2_exact_exits": 143,
+        "g2_policy_ambiguity_skips": 33,
+        "g3_stage1_aq0_exits": 1,
+        "g4_preserved_frozen": 64,
+        "g4_interventions_applied": 7,
+        "rg_cells_exercised": 8,
+        "distinct_rg_trace_signatures": 4
+      }
+    },
+    {
+      "id": "WC-NC38",
+      "name": "High-confidence error recruitment",
+      "status": "PASS",
+      "summary": "5/5 fixtures passed; lossless AT2 made 0 overrides; AT5 fired 2 contradiction overrides; WC_NC38_RISK_05 honestly verified",
+      "evidence": {
+        "fixtures_total": 5,
+        "fixtures_passed": 5,
+        "at2_zero_overrides": true,
+        "at5_overrides_fired": 2,
+        "risk_control_05_verified": true
+      }
+    },
+    {
+      "id": "WC-NC39",
+      "name": "Exact stopping correctness",
+      "status": "PASS",
+      "summary": "AT1+AT2 vs AT0 on 30 real docs: 0 diffs, postings reduced 32285 -> 3268 (1256 AT2 exits)",
+      "evidence": {
+        "docs_checked": 30,
+        "at0_postings_examined": 32285,
+        "at1_at2_postings_examined": 3268,
+        "at2_exact_eligibility_exits": 1256,
+        "decision_or_prob_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC40",
+      "name": "Policy stopping opportunity accounting",
+      "status": "PASS",
+      "summary": "Regret fields verified across 9 DA-REG / 8 DA-SELECT arms, EXPOSED_DEVELOPMENTAL_SELECT tagged, live AT3 skips=30, AT6 budget skips=28",
+      "evidence": {
+        "da_reg_arms_count": 9,
+        "da_select_arms_count": 8,
+        "regret_fields_present": true,
+        "exposed_developmental_select_tagged": true,
+        "live_at3_ambiguity_skips": 30,
+        "live_at6_budget_skips": 28
+      }
+    },
+    {
+      "id": "WC-NC41",
+      "name": "Evaluator perturbation invariance",
+      "status": "PASS",
+      "summary": "Perturbing doc_id across 10 real docs produced 0 diffs in DD3_CAP3, DD4, and AT7",
+      "evidence": {
+        "docs_perturbed": 10,
+        "arms_tested": 3,
+        "perturbation_diffs": 0
+      }
+    },
+    {
+      "id": "WC-NC42",
+      "name": "Partial-annotation integrity",
+      "status": "PASS",
+      "summary": "Re-DocRED P_cons=37.45% vs P_ver=38.84% & UNK=97 reported separately; operational JSONL has 0 partial-annotation fields",
+      "evidence": {
+        "redocred_p_cons_pct": 37.44931809804644,
+        "redocred_p_ver_pct": 38.837920489296636,
+        "redocred_unk1": 97,
+        "operational_view_partial_fields": 0
+      }
+    },
+    {
+      "id": "WC-NC43",
+      "name": "Complete physical accounting",
+      "status": "PASS",
+      "summary": "240 cells (24x10) x 90 obs verified, 240 steady-state alloc & peak WS records, net_TP=25 (774.14 B/net_TP), both files <= 2 MiB",
+      "evidence": {
+        "physical_ledger_bytes": 83973,
+        "raw_observations_bytes": 144371,
+        "cell_summaries_count": 240,
+        "per_cell_allocations_count": 240,
+        "all_cells_90_obs": true,
+        "all_peak_ws_present": true,
+        "reconciled_net_tp": 25,
+        "witness_bytes_per_net_tp": 774.1435
+      }
+    },
+    {
+      "id": "WC-NC44",
+      "name": "Scaling and resource-bound behavior",
+      "status": "PASS",
+      "summary": "10/10 FastDoc+Reset < 2.0ms; 0 extra steady allocs on DD4 (24/24) & W1_shortrun DD3 (live 0 alloc/0 realloc); max peak arena=1078056 B (<=1.1 MB); DD3 >8-witness overflow on 2 extreme stress workloads",
+      "evidence": {
+        "profiled_workloads_count": 10,
+        "all_fastdoc_plus_reset_under_2ms": true,
+        "max_profiled_peak_arena_bytes": 1078056,
+        "dd4_extra_steady_alloc_violations_24wl": 0,
+        "dd3_w1_shortrun_extra_steady_allocs": 0,
+        "dd3_extreme_stress_overflow_workloads": "W10_nested_overlap_stress,W7B_EK01_ENTITY_RUNON_25K",
+        "live_w1_fastdoc_plus_reset_ms": 0.0033,
+        "live_w1_peak_arena_bytes": 851978,
+        "live_w1_steady_demand_allocs": 0,
+        "live_w1_steady_demand_reallocs": 0
+      }
+    },
+    {
+      "id": "WC-NC45",
+      "name": "Final deterministic replay",
+      "status": "PASS",
+      "summary": "2 independent fresh-engine replays across 4 arms (10 natural docs + W1_shortrun) matched bit-for-bit",
+      "evidence": {
+        "AT7_COMPOSITE_OFFLINE": "6244ec53973066dfa51955537e415f13b08617f7ff7043df68c855e35a81b560",
+        "DD3_CAP3_AT1_AT2_CAUSAL": "46675d32990eda27809f60ee07016d09eeeeda17f14b4df874f6613ce4981d68",
+        "DD3_CAP3_AT1_AT2_OFFLINE": "e4d2f2e4045a64de0a30c5c89280eae4d14a611dcd3f8ce32ad35db3fe2e4331",
+        "DD4_AQ027_OFFLINE": "76b7ae048208ca95bb6e0d769548124da8327ca1b418a04134a29740f078b7d9",
+        "all_4_arms_bit_exact_replay": true
+      }
+    },
+    {
+      "id": "WC-NC46",
+      "name": "Registration and lineage pre-flight readiness",
+      "status": "PASS",
+      "summary": "20 existing deliverables present, 20 JSONs valid & <=2MiB, max 14/dir (<=40), 0 filename/secret violations, WM-01B untouched",
+      "evidence": {
+        "required_deliverables_checked": 20,
+        "missing_deliverables": 0,
+        "json_files_validated": 20,
+        "oversized_jsons_gt_2mib": 0,
+        "invalid_jsons": 0,
+        "max_jsons_per_dir": 14,
+        "filename_prohibited_hits": 0,
+        "secret_payload_hits": 0,
+        "wm01b_untouched": true
+      }
+    }
+  ]
+}

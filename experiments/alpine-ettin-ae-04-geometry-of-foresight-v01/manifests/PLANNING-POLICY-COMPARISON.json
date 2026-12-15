@@ -1,0 +1,1294 @@
+{
+ "schema": "ae04.planning_policy_comparison/1",
+ "status": "exact_small_worlds_verification_run",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "populations": {
+  "dev": "seed block 5000",
+  "heldout": "seed block 6000",
+  "n_instances_per_territory": 40,
+  "bootstrap": {
+   "replicates": 2000,
+   "seed": 7,
+   "grouping": "instance"
+  }
+ },
+ "estimands": "feedback = adaptive* - fixed*; myopia_t = adaptive* - greedy_t; myopia_i = adaptive* - greedy_i (accuracy); cost_myopia = J_greedy - J* (cost objective)",
+ "results": {
+  "dev/T1_noiseless_identify": {
+   "config": {
+    "noise": false,
+    "target": "identify",
+    "pool": null
+   },
+   "budget2": {
+    "feedback": {
+     "n": 40,
+     "positive": 3,
+     "fraction_positive": 0.075,
+     "mean": 0.01875,
+     "mean_CI95": [
+      0.0,
+      0.04375
+     ],
+     "max": 0.25
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 10,
+     "fraction_positive": 0.25,
+     "mean": 0.057292,
+     "mean_CI95": [
+      0.028125,
+      0.091667
+     ],
+     "max": 0.25
+    },
+    "myopia_i": {
+     "n": 40,
+     "positive": 1,
+     "fraction_positive": 0.025,
+     "mean": 0.003125,
+     "mean_CI95": [
+      0.0,
+      0.009375
+     ],
+     "max": 0.125
+    }
+   },
+   "budget3": {
+    "feedback": {
+     "n": 40,
+     "positive": 14,
+     "fraction_positive": 0.35,
+     "mean": 0.05,
+     "mean_CI95": [
+      0.029167,
+      0.073958
+     ],
+     "max": 0.25
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 10,
+     "fraction_positive": 0.25,
+     "mean": 0.039583,
+     "mean_CI95": [
+      0.01875,
+      0.066667
+     ],
+     "max": 0.333333
+    },
+    "myopia_i": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    }
+   },
+   "cost_cheap": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 21,
+     "fraction_positive": 0.525,
+     "mean": 0.006146,
+     "mean_CI95": [
+      0.004219,
+      0.008281
+     ],
+     "max": 0.025
+    }
+   },
+   "cost_expensive": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 25,
+     "fraction_positive": 0.625,
+     "mean": 0.15599,
+     "mean_CI95": [
+      0.098177,
+      0.220312
+     ],
+     "max": 0.5
+    }
+   },
+   "instances": {
+    "budget2": [
+     {
+      "seed": 5000,
+      "M": 4,
+      "n_actions": 5,
+      "adaptive": "1",
+      "fixed": "3/4",
+      "greedy_t": "3/4",
+      "feedback": "1/4",
+      "myopia_t": "1/4",
+      "greedy_i": "1",
+      "myopia_i": "0"
+     },
+     {
+      "seed": 5001,
+      "M": 8,
+      "n_actions": 5,
+      "adaptive": "1/2",
+      "fixed": "1/2",
+      "greedy_t": "1/2",
+      "feedback": "0",
+      "myopia_t": "0",
+      "greedy_i": "1/2",
+      "myopia_i": "0"
+     },
+     {
+      "seed": 5002,
+      "M": 8,
+      "n_actions": 5,
+      "adaptive": "1/2",
+      "fixed": "1/2",
+      "greedy_t": "1/2",
+      "feedback": "0",
+      "myopia_t": "0",
+      "greedy_i": "1/2",
+      "myopia_i": "0"
+     }
+    ]
+   }
+  },
+  "dev/T2_noiseless_query": {
+   "config": {
+    "noise": false,
+    "target": "query",
+    "pool": null
+   },
+   "budget2": {
+    "feedback": {
+     "n": 40,
+     "positive": 8,
+     "fraction_positive": 0.2,
+     "mean": 0.032292,
+     "mean_CI95": [
+      0.011458,
+      0.054167
+     ],
+     "max": 0.25
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 13,
+     "fraction_positive": 0.325,
+     "mean": 0.058333,
+     "mean_CI95": [
+      0.032292,
+      0.086458
+     ],
+     "max": 0.25
+    },
+    "myopia_i": null
+   },
+   "budget3": {
+    "feedback": {
+     "n": 40,
+     "positive": 1,
+     "fraction_positive": 0.025,
+     "mean": 0.003125,
+     "mean_CI95": [
+      0.0,
+      0.009375
+     ],
+     "max": 0.125
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 5,
+     "fraction_positive": 0.125,
+     "mean": 0.022917,
+     "mean_CI95": [
+      0.00625,
+      0.042708
+     ],
+     "max": 0.25
+    },
+    "myopia_i": null
+   },
+   "cost_cheap": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 15,
+     "fraction_positive": 0.375,
+     "mean": 0.057604,
+     "mean_CI95": [
+      0.030833,
+      0.088073
+     ],
+     "max": 0.4
+    }
+   },
+   "cost_expensive": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 15,
+     "fraction_positive": 0.375,
+     "mean": 0.03151,
+     "mean_CI95": [
+      0.014844,
+      0.051172
+     ],
+     "max": 0.25
+    }
+   },
+   "instances": {
+    "budget2": [
+     {
+      "seed": 6000,
+      "M": 4,
+      "n_actions": 5,
+      "adaptive": "1",
+      "fixed": "1",
+      "greedy_t": "1",
+      "feedback": "0",
+      "myopia_t": "0"
+     },
+     {
+      "seed": 6001,
+      "M": 6,
+      "n_actions": 4,
+      "adaptive": "1",
+      "fixed": "5/6",
+      "greedy_t": "5/6",
+      "feedback": "1/6",
+      "myopia_t": "1/6"
+     },
+     {
+      "seed": 6002,
+      "M": 4,
+      "n_actions": 4,
+      "adaptive": "1",
+      "fixed": "1",
+      "greedy_t": "1",
+      "feedback": "0",
+      "myopia_t": "0"
+     }
+    ]
+   }
+  },
+  "dev/T3_noisy_identify": {
+   "config": {
+    "noise": true,
+    "target": "identify",
+    "pool": null
+   },
+   "budget2": {
+    "feedback": {
+     "n": 40,
+     "positive": 9,
+     "fraction_positive": 0.225,
+     "mean": 0.025,
+     "mean_CI95": [
+      0.012,
+      0.041
+     ],
+     "max": 0.12
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 7,
+     "fraction_positive": 0.175,
+     "mean": 0.0175,
+     "mean_CI95": [
+      0.006,
+      0.031
+     ],
+     "max": 0.12
+    },
+    "myopia_i": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    }
+   },
+   "budget3": {
+    "feedback": {
+     "n": 40,
+     "positive": 14,
+     "fraction_positive": 0.35,
+     "mean": 0.0198,
+     "mean_CI95": [
+      0.0108,
+      0.0284
+     ],
+     "max": 0.096
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 10,
+     "fraction_positive": 0.25,
+     "mean": 0.0162,
+     "mean_CI95": [
+      0.0076,
+      0.0266
+     ],
+     "max": 0.096
+    },
+    "myopia_i": {
+     "n": 40,
+     "positive": 2,
+     "fraction_positive": 0.05,
+     "mean": 0.0018,
+     "mean_CI95": [
+      0.0,
+      0.0048
+     ],
+     "max": 0.048
+    }
+   },
+   "cost_cheap": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 38,
+     "fraction_positive": 0.95,
+     "mean": 0.01496,
+     "mean_CI95": [
+      0.011074,
+      0.018953
+     ],
+     "max": 0.05922
+    }
+   },
+   "cost_expensive": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 23,
+     "fraction_positive": 0.575,
+     "mean": 0.023514,
+     "mean_CI95": [
+      0.015783,
+      0.031369
+     ],
+     "max": 0.0705
+    }
+   },
+   "instances": {
+    "budget2": [
+     {
+      "seed": 7000,
+      "M": 6,
+      "n_actions": 4,
+      "adaptive": "32/75",
+      "fixed": "32/75",
+      "greedy_t": "32/75",
+      "feedback": "0",
+      "myopia_t": "0",
+      "greedy_i": "32/75",
+      "myopia_i": "0"
+     },
+     {
+      "seed": 7001,
+      "M": 4,
+      "n_actions": 5,
+      "adaptive": "16/25",
+      "fixed": "13/25",
+      "greedy_t": "16/25",
+      "feedback": "3/25",
+      "myopia_t": "0",
+      "greedy_i": "16/25",
+      "myopia_i": "0"
+     },
+     {
+      "seed": 7002,
+      "M": 8,
+      "n_actions": 4,
+      "adaptive": "8/25",
+      "fixed": "8/25",
+      "greedy_t": "8/25",
+      "feedback": "0",
+      "myopia_t": "0",
+      "greedy_i": "8/25",
+      "myopia_i": "0"
+     }
+    ]
+   }
+  },
+  "dev/T4_noisy_query": {
+   "config": {
+    "noise": true,
+    "target": "query",
+    "pool": null
+   },
+   "budget2": {
+    "feedback": {
+     "n": 40,
+     "positive": 15,
+     "fraction_positive": 0.375,
+     "mean": 0.015625,
+     "mean_CI95": [
+      0.0085,
+      0.0235
+     ],
+     "max": 0.09
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 15,
+     "fraction_positive": 0.375,
+     "mean": 0.019,
+     "mean_CI95": [
+      0.0105,
+      0.028125
+     ],
+     "max": 0.09
+    },
+    "myopia_i": null
+   },
+   "budget3": {
+    "feedback": {
+     "n": 40,
+     "positive": 13,
+     "fraction_positive": 0.325,
+     "mean": 0.005625,
+     "mean_CI95": [
+      0.0027,
+      0.00885
+     ],
+     "max": 0.039
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 15,
+     "fraction_positive": 0.375,
+     "mean": 0.0072,
+     "mean_CI95": [
+      0.003475,
+      0.01225
+     ],
+     "max": 0.075
+    },
+    "myopia_i": null
+   },
+   "cost_cheap": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 14,
+     "fraction_positive": 0.35,
+     "mean": 0.006903,
+     "mean_CI95": [
+      0.003291,
+      0.01101
+     ],
+     "max": 0.04
+    }
+   },
+   "cost_expensive": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    }
+   },
+   "instances": {
+    "budget2": [
+     {
+      "seed": 8000,
+      "M": 8,
+      "n_actions": 5,
+      "adaptive": "17/25",
+      "fixed": "13/20",
+      "greedy_t": "13/20",
+      "feedback": "3/100",
+      "myopia_t": "3/100"
+     },
+     {
+      "seed": 8001,
+      "M": 8,
+      "n_actions": 5,
+      "adaptive": "29/40",
+      "fixed": "139/200",
+      "greedy_t": "139/200",
+      "feedback": "3/100",
+      "myopia_t": "3/100"
+     },
+     {
+      "seed": 8002,
+      "M": 8,
+      "n_actions": 4,
+      "adaptive": "13/20",
+      "fixed": "127/200",
+      "greedy_t": "13/20",
+      "feedback": "3/200",
+      "myopia_t": "0"
+     }
+    ]
+   }
+  },
+  "dev/T5_restricted_noisy_query": {
+   "config": {
+    "noise": true,
+    "target": "query",
+    "pool": 3
+   },
+   "budget2": {
+    "feedback": {
+     "n": 40,
+     "positive": 6,
+     "fraction_positive": 0.15,
+     "mean": 0.00575,
+     "mean_CI95": [
+      0.0015,
+      0.011
+     ],
+     "max": 0.06
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 6,
+     "fraction_positive": 0.15,
+     "mean": 0.007,
+     "mean_CI95": [
+      0.00225,
+      0.01275
+     ],
+     "max": 0.06
+    },
+    "myopia_i": null
+   },
+   "budget3": {
+    "feedback": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    },
+    "myopia_i": null
+   },
+   "cost_cheap": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 9,
+     "fraction_positive": 0.225,
+     "mean": 0.005662,
+     "mean_CI95": [
+      0.001162,
+      0.011913
+     ],
+     "max": 0.08
+    }
+   },
+   "cost_expensive": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    }
+   },
+   "instances": {
+    "budget2": [
+     {
+      "seed": 9000,
+      "M": 6,
+      "n_actions": 3,
+      "adaptive": "33/50",
+      "fixed": "33/50",
+      "greedy_t": "33/50",
+      "feedback": "0",
+      "myopia_t": "0"
+     },
+     {
+      "seed": 9001,
+      "M": 4,
+      "n_actions": 3,
+      "adaptive": "4/5",
+      "fixed": "4/5",
+      "greedy_t": "4/5",
+      "feedback": "0",
+      "myopia_t": "0"
+     },
+     {
+      "seed": 9002,
+      "M": 6,
+      "n_actions": 3,
+      "adaptive": "33/50",
+      "fixed": "33/50",
+      "greedy_t": "33/50",
+      "feedback": "0",
+      "myopia_t": "0"
+     }
+    ]
+   }
+  },
+  "heldout/T1_noiseless_identify": {
+   "config": {
+    "noise": false,
+    "target": "identify",
+    "pool": null
+   },
+   "budget2": {
+    "feedback": {
+     "n": 40,
+     "positive": 3,
+     "fraction_positive": 0.075,
+     "mean": 0.015625,
+     "mean_CI95": [
+      0.0,
+      0.034375
+     ],
+     "max": 0.25
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 11,
+     "fraction_positive": 0.275,
+     "mean": 0.057292,
+     "mean_CI95": [
+      0.028125,
+      0.088542
+     ],
+     "max": 0.25
+    },
+    "myopia_i": {
+     "n": 40,
+     "positive": 1,
+     "fraction_positive": 0.025,
+     "mean": 0.003125,
+     "mean_CI95": [
+      0.0,
+      0.009375
+     ],
+     "max": 0.125
+    }
+   },
+   "budget3": {
+    "feedback": {
+     "n": 40,
+     "positive": 10,
+     "fraction_positive": 0.25,
+     "mean": 0.035417,
+     "mean_CI95": [
+      0.017708,
+      0.055208
+     ],
+     "max": 0.166667
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 7,
+     "fraction_positive": 0.175,
+     "mean": 0.026042,
+     "mean_CI95": [
+      0.010417,
+      0.04375
+     ],
+     "max": 0.166667
+    },
+    "myopia_i": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    }
+   },
+   "cost_cheap": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 22,
+     "fraction_positive": 0.55,
+     "mean": 0.006563,
+     "mean_CI95": [
+      0.004479,
+      0.008698
+     ],
+     "max": 0.025
+    }
+   },
+   "cost_expensive": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 27,
+     "fraction_positive": 0.675,
+     "mean": 0.135937,
+     "mean_CI95": [
+      0.081901,
+      0.192839
+     ],
+     "max": 0.5
+    }
+   },
+   "instances": {
+    "budget2": [
+     {
+      "seed": 6000,
+      "M": 4,
+      "n_actions": 5,
+      "adaptive": "1",
+      "fixed": "3/4",
+      "greedy_t": "3/4",
+      "feedback": "1/4",
+      "myopia_t": "1/4",
+      "greedy_i": "1",
+      "myopia_i": "0"
+     },
+     {
+      "seed": 6001,
+      "M": 6,
+      "n_actions": 4,
+      "adaptive": "2/3",
+      "fixed": "2/3",
+      "greedy_t": "2/3",
+      "feedback": "0",
+      "myopia_t": "0",
+      "greedy_i": "2/3",
+      "myopia_i": "0"
+     },
+     {
+      "seed": 6002,
+      "M": 4,
+      "n_actions": 4,
+      "adaptive": "1",
+      "fixed": "1",
+      "greedy_t": "1",
+      "feedback": "0",
+      "myopia_t": "0",
+      "greedy_i": "1",
+      "myopia_i": "0"
+     }
+    ]
+   }
+  },
+  "heldout/T2_noiseless_query": {
+   "config": {
+    "noise": false,
+    "target": "query",
+    "pool": null
+   },
+   "budget2": {
+    "feedback": {
+     "n": 40,
+     "positive": 12,
+     "fraction_positive": 0.3,
+     "mean": 0.05,
+     "mean_CI95": [
+      0.027083,
+      0.077083
+     ],
+     "max": 0.25
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 18,
+     "fraction_positive": 0.45,
+     "mean": 0.086458,
+     "mean_CI95": [
+      0.055208,
+      0.119792
+     ],
+     "max": 0.333333
+    },
+    "myopia_i": null
+   },
+   "budget3": {
+    "feedback": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 3,
+     "fraction_positive": 0.075,
+     "mean": 0.009375,
+     "mean_CI95": [
+      0.0,
+      0.021875
+     ],
+     "max": 0.125
+    },
+    "myopia_i": null
+   },
+   "cost_cheap": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 19,
+     "fraction_positive": 0.475,
+     "mean": 0.069115,
+     "mean_CI95": [
+      0.043958,
+      0.097292
+     ],
+     "max": 0.283333
+    }
+   },
+   "cost_expensive": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 20,
+     "fraction_positive": 0.5,
+     "mean": 0.045052,
+     "mean_CI95": [
+      0.025781,
+      0.065104
+     ],
+     "max": 0.208333
+    }
+   },
+   "instances": {
+    "budget2": [
+     {
+      "seed": 7000,
+      "M": 6,
+      "n_actions": 4,
+      "adaptive": "1",
+      "fixed": "1",
+      "greedy_t": "1",
+      "feedback": "0",
+      "myopia_t": "0"
+     },
+     {
+      "seed": 7001,
+      "M": 4,
+      "n_actions": 5,
+      "adaptive": "1",
+      "fixed": "1",
+      "greedy_t": "1",
+      "feedback": "0",
+      "myopia_t": "0"
+     },
+     {
+      "seed": 7002,
+      "M": 8,
+      "n_actions": 4,
+      "adaptive": "3/4",
+      "fixed": "3/4",
+      "greedy_t": "3/4",
+      "feedback": "0",
+      "myopia_t": "0"
+     }
+    ]
+   }
+  },
+  "heldout/T3_noisy_identify": {
+   "config": {
+    "noise": true,
+    "target": "identify",
+    "pool": null
+   },
+   "budget2": {
+    "feedback": {
+     "n": 40,
+     "positive": 5,
+     "fraction_positive": 0.125,
+     "mean": 0.0125,
+     "mean_CI95": [
+      0.003,
+      0.024
+     ],
+     "max": 0.12
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 15,
+     "fraction_positive": 0.375,
+     "mean": 0.04,
+     "mean_CI95": [
+      0.024,
+      0.057
+     ],
+     "max": 0.12
+    },
+    "myopia_i": {
+     "n": 40,
+     "positive": 1,
+     "fraction_positive": 0.025,
+     "mean": 0.002,
+     "mean_CI95": [
+      0.0,
+      0.006
+     ],
+     "max": 0.08
+    }
+   },
+   "budget3": {
+    "feedback": {
+     "n": 40,
+     "positive": 11,
+     "fraction_positive": 0.275,
+     "mean": 0.0132,
+     "mean_CI95": [
+      0.0072,
+      0.0204
+     ],
+     "max": 0.048
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 11,
+     "fraction_positive": 0.275,
+     "mean": 0.0172,
+     "mean_CI95": [
+      0.0084,
+      0.0268
+     ],
+     "max": 0.096
+    },
+    "myopia_i": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    }
+   },
+   "cost_cheap": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 37,
+     "fraction_positive": 0.925,
+     "mean": 0.019624,
+     "mean_CI95": [
+      0.01487,
+      0.024509
+     ],
+     "max": 0.0594
+    }
+   },
+   "cost_expensive": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 26,
+     "fraction_positive": 0.65,
+     "mean": 0.023778,
+     "mean_CI95": [
+      0.016544,
+      0.030822
+     ],
+     "max": 0.0705
+    }
+   },
+   "instances": {
+    "budget2": [
+     {
+      "seed": 8000,
+      "M": 8,
+      "n_actions": 5,
+      "adaptive": "8/25",
+      "fixed": "8/25",
+      "greedy_t": "8/25",
+      "feedback": "0",
+      "myopia_t": "0",
+      "greedy_i": "8/25",
+      "myopia_i": "0"
+     },
+     {
+      "seed": 8001,
+      "M": 8,
+      "n_actions": 5,
+      "adaptive": "8/25",
+      "fixed": "8/25",
+      "greedy_t": "8/25",
+      "feedback": "0",
+      "myopia_t": "0",
+      "greedy_i": "8/25",
+      "myopia_i": "0"
+     },
+     {
+      "seed": 8002,
+      "M": 8,
+      "n_actions": 4,
+      "adaptive": "8/25",
+      "fixed": "8/25",
+      "greedy_t": "8/25",
+      "feedback": "0",
+      "myopia_t": "0",
+      "greedy_i": "8/25",
+      "myopia_i": "0"
+     }
+    ]
+   }
+  },
+  "heldout/T4_noisy_query": {
+   "config": {
+    "noise": true,
+    "target": "query",
+    "pool": null
+   },
+   "budget2": {
+    "feedback": {
+     "n": 40,
+     "positive": 18,
+     "fraction_positive": 0.45,
+     "mean": 0.01625,
+     "mean_CI95": [
+      0.01025,
+      0.023125
+     ],
+     "max": 0.09
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 18,
+     "fraction_positive": 0.45,
+     "mean": 0.019,
+     "mean_CI95": [
+      0.011625,
+      0.026625
+     ],
+     "max": 0.09
+    },
+    "myopia_i": null
+   },
+   "budget3": {
+    "feedback": {
+     "n": 40,
+     "positive": 25,
+     "fraction_positive": 0.625,
+     "mean": 0.0093,
+     "mean_CI95": [
+      0.00655,
+      0.012325
+     ],
+     "max": 0.03
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 25,
+     "fraction_positive": 0.625,
+     "mean": 0.0139,
+     "mean_CI95": [
+      0.008875,
+      0.0195
+     ],
+     "max": 0.069
+    },
+    "myopia_i": null
+   },
+   "cost_cheap": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 16,
+     "fraction_positive": 0.4,
+     "mean": 0.005762,
+     "mean_CI95": [
+      0.002962,
+      0.009475
+     ],
+     "max": 0.0426
+    }
+   },
+   "cost_expensive": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    }
+   },
+   "instances": {
+    "budget2": [
+     {
+      "seed": 9000,
+      "M": 6,
+      "n_actions": 5,
+      "adaptive": "18/25",
+      "fixed": "17/25",
+      "greedy_t": "18/25",
+      "feedback": "1/25",
+      "myopia_t": "0"
+     },
+     {
+      "seed": 9001,
+      "M": 4,
+      "n_actions": 5,
+      "adaptive": "4/5",
+      "fixed": "4/5",
+      "greedy_t": "4/5",
+      "feedback": "0",
+      "myopia_t": "0"
+     },
+     {
+      "seed": 9002,
+      "M": 6,
+      "n_actions": 5,
+      "adaptive": "18/25",
+      "fixed": "17/25",
+      "greedy_t": "7/10",
+      "feedback": "1/25",
+      "myopia_t": "1/50"
+     }
+    ]
+   }
+  },
+  "heldout/T5_restricted_noisy_query": {
+   "config": {
+    "noise": true,
+    "target": "query",
+    "pool": 3
+   },
+   "budget2": {
+    "feedback": {
+     "n": 40,
+     "positive": 10,
+     "fraction_positive": 0.25,
+     "mean": 0.011,
+     "mean_CI95": [
+      0.004125,
+      0.01875
+     ],
+     "max": 0.09
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 10,
+     "fraction_positive": 0.25,
+     "mean": 0.012625,
+     "mean_CI95": [
+      0.005375,
+      0.0205
+     ],
+     "max": 0.09
+    },
+    "myopia_i": null
+   },
+   "budget3": {
+    "feedback": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    },
+    "myopia_t": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    },
+    "myopia_i": null
+   },
+   "cost_cheap": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 11,
+     "fraction_positive": 0.275,
+     "mean": 0.004375,
+     "mean_CI95": [
+      0.001663,
+      0.007563
+     ],
+     "max": 0.04
+    }
+   },
+   "cost_expensive": {
+    "cost_myopia": {
+     "n": 40,
+     "positive": 0,
+     "fraction_positive": 0.0,
+     "mean": 0.0,
+     "mean_CI95": [
+      0.0,
+      0.0
+     ],
+     "max": 0.0
+    }
+   },
+   "instances": {
+    "budget2": [
+     {
+      "seed": 10000,
+      "M": 8,
+      "n_actions": 3,
+      "adaptive": "139/200",
+      "fixed": "13/20",
+      "greedy_t": "13/20",
+      "feedback": "9/200",
+      "myopia_t": "9/200"
+     },
+     {
+      "seed": 10001,
+      "M": 6,
+      "n_actions": 3,
+      "adaptive": "33/50",
+      "fixed": "33/50",
+      "greedy_t": "33/50",
+      "feedback": "0",
+      "myopia_t": "0"
+     },
+     {
+      "seed": 10002,
+      "M": 6,
+      "n_actions": 3,
+      "adaptive": "19/25",
+      "fixed": "7/10",
+      "greedy_t": "7/10",
+      "feedback": "3/50",
+      "myopia_t": "3/50"
+     }
+    ]
+   }
+  }
+ },
+ "elapsed_s": 28.4
+}

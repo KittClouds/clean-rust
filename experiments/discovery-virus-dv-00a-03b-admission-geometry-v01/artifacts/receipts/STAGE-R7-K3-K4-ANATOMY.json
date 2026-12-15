@@ -1,0 +1,81 @@
+{
+  "contract": "dv00a3br.k3-vs-k4-computational-anatomy/v1",
+  "hardware_pmu_counters_available": false,
+  "profiling_method": "Sub-stage wall-clock decomposition on identical candidate streams (emission vs emission+SipHash HashMap vs K3 Vec<[f32;5]> vs K4 Vec<f32> flat)",
+  "feature_map_entries": 15343,
+  "weights_k3_bytes": 306860,
+  "flat_weights_k4_duplicate_bytes": 306860,
+  "measured_root_cause": "1) BOTH K3 and K4 execute the EXACT SAME SipHash HashMap<u64, u32> lookup per emitted feature (K4 does NOT eliminate HashMap lookup — incomplete kernel compilation). 2) On every HashMap hit, K3 indexes `self.weights[fid]` (`Vec<[f32; 5]>`: 1 bounds check + statically-checked 5-element array), whereas K4 computes `off = fid * 5` and performs 5 separate slice bounds checks (`flat[off]..flat[off+4]`) against a second duplicate `Vec<f32>` buffer (increasing L2/L3 cache pressure). 3) Parity max logit diff = 0.0.",
+  "workloads": [
+    {
+      "workload": "W1_shortrun",
+      "candidates": 13872,
+      "features_emitted_total": 1082905,
+      "hashmap_hits_total": 1080063,
+      "hit_rate": 0.9973755777284249,
+      "emit_only_p50_ms": 4.0668,
+      "emit_plus_hashmap_p50_ms": 17.072400000000002,
+      "hashmap_overhead_p50_ms": 13.005600000000001,
+      "k3_streamed_p50_ms": 33.1455,
+      "k4_compiled_p50_ms": 35.4289,
+      "k4_vs_k3_pct": 6.889019625590202,
+      "k3_vs_k4_max_abs_logit_diff": 0
+    },
+    {
+      "workload": "W10_nested_overlap_stress",
+      "candidates": 51231,
+      "features_emitted_total": 5632224,
+      "hashmap_hits_total": 5609455,
+      "hit_rate": 0.9959573695932548,
+      "emit_only_p50_ms": 10.6224,
+      "emit_plus_hashmap_p50_ms": 68.4557,
+      "hashmap_overhead_p50_ms": 57.833299999999994,
+      "k3_streamed_p50_ms": 139.8499,
+      "k4_compiled_p50_ms": 157.6534,
+      "k4_vs_k3_pct": 12.730434558766232,
+      "k3_vs_k4_max_abs_logit_diff": 0
+    },
+    {
+      "workload": "NL_CROSSNER_TECH",
+      "candidates": 4266,
+      "features_emitted_total": 842281,
+      "hashmap_hits_total": 841431,
+      "hit_rate": 0.9989908355999957,
+      "emit_only_p50_ms": 1.6103,
+      "emit_plus_hashmap_p50_ms": 9.9907,
+      "hashmap_overhead_p50_ms": 8.3804,
+      "k3_streamed_p50_ms": 19.6018,
+      "k4_compiled_p50_ms": 22.8602,
+      "k4_vs_k3_pct": 16.622963197257384,
+      "k3_vs_k4_max_abs_logit_diff": 0
+    },
+    {
+      "workload": "NL_HIGH_DENSITY",
+      "candidates": 6792,
+      "features_emitted_total": 1496625,
+      "hashmap_hits_total": 1496011,
+      "hit_rate": 0.9995897435897436,
+      "emit_only_p50_ms": 3.5506,
+      "emit_plus_hashmap_p50_ms": 20.69,
+      "hashmap_overhead_p50_ms": 17.139400000000002,
+      "k3_streamed_p50_ms": 41.154,
+      "k4_compiled_p50_ms": 45.6033,
+      "k4_vs_k3_pct": 10.811342761335457,
+      "k3_vs_k4_max_abs_logit_diff": 0
+    },
+    {
+      "workload": "NL_WNUT_UGC_LOWER",
+      "candidates": 5807,
+      "features_emitted_total": 725261,
+      "hashmap_hits_total": 724817,
+      "hit_rate": 0.9993878065965218,
+      "emit_only_p50_ms": 1.7937,
+      "emit_plus_hashmap_p50_ms": 9.764999999999999,
+      "hashmap_overhead_p50_ms": 7.9712999999999985,
+      "k3_streamed_p50_ms": 18.651600000000002,
+      "k4_compiled_p50_ms": 22.6479,
+      "k4_vs_k3_pct": 21.426043878273166,
+      "k3_vs_k4_max_abs_logit_diff": 0
+    }
+  ]
+}

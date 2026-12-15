@@ -1,0 +1,235 @@
+{
+  "schema": "dv-rv-01.negative-control-receipt/v1",
+  "dv7_capsule_path": "C:\\code land\\clean-rust\\experiments\\discovery-virus-dv-00a-03b-composition-v01\\artifacts\\DV7-FROZEN-GENERATION.dv7cap",
+  "dv7_sha256": "4c5ae2d2d9e1cd5f6ad3945892b9097e812480f0ec79912a02b9cd832cced61a",
+  "total_controls": 32,
+  "passed_controls": 32,
+  "failed_controls": 0,
+  "all_controls_passed": true,
+  "controls": [
+    {
+      "id": "RV-NC01",
+      "description": "Reject bad DV7CAP01 magic even with valid SHA-256",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC02",
+      "description": "Reject truncated DV7CAP01 header",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC03",
+      "description": "Reject 1-byte truncated DV7CAP01 payload",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC04",
+      "description": "Reject trailing unparsed body bytes (with valid SHA-256)",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC05",
+      "description": "Reject body bitflip via trailing SHA-256 check",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC06",
+      "description": "Reject trailing SHA-256 bitflip",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC07",
+      "description": "Reject reserved DV7CAP01 config flag bits",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC08",
+      "description": "Reject w_e/w_t/w_u dimension mismatch against config flags",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC09",
+      "description": "Reject duplicate key inside Base namespace",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC10",
+      "description": "Reject duplicate key inside RF3 or RF1 namespace",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC11",
+      "description": "Reject key overlap between Base and RF3",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC12",
+      "description": "Reject Base^RF1 overlap and preserve deterministic argmax tie behavior",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected_and_tie_ok=true"
+    },
+    {
+      "id": "RV-NC13",
+      "description": "Reject key overlap between RF3 and RF1",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC14",
+      "description": "Reject NaN in f32 weights or biases",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC15",
+      "description": "Reject +/-Inf in f64 calibration or threshold scalars",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC16",
+      "description": "Reject non-finite logit in clean_stable_sigmoid",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC17",
+      "description": "Reject non-finite logit in clean_stable_log_softmax_4",
+      "status": "PASS",
+      "passed": true,
+      "detail": "rejected=true"
+    },
+    {
+      "id": "RV-NC18",
+      "description": "Enforce exact tau_exist boundary (q == tau_exist admits, q < tau_exist rejects)",
+      "status": "PASS",
+      "passed": true,
+      "detail": "boundary_ok=true"
+    },
+    {
+      "id": "RV-NC19",
+      "description": "Enforce exact tau_u boundary (u < tau_u -> EntityOutOfOntology)",
+      "status": "PASS",
+      "passed": true,
+      "detail": "boundary_ok=true"
+    },
+    {
+      "id": "RV-NC20",
+      "description": "Enforce exact tau_defer boundary (bp < tau_defer -> EntityTypeUnknown)",
+      "status": "PASS",
+      "passed": true,
+      "detail": "boundary_ok=true"
+    },
+    {
+      "id": "RV-NC21",
+      "description": "BC1 exact tie (q_inner == q_outer + 0.08) preserves outer span",
+      "status": "PASS",
+      "passed": true,
+      "detail": "tie_preserved=true"
+    },
+    {
+      "id": "RV-NC22",
+      "description": "BC1 strictly above margin suppresses outer span when tok_len >= 4",
+      "status": "PASS",
+      "passed": true,
+      "detail": "suppressed=true"
+    },
+    {
+      "id": "RV-NC23",
+      "description": "BC1 preserves outer span with tok_len < 4 regardless of inner q",
+      "status": "PASS",
+      "passed": true,
+      "detail": "short_outer_preserved=true"
+    },
+    {
+      "id": "RV-NC24",
+      "description": "BC1 nested chain (outer < mid < inner) keeps deepest survivor active",
+      "status": "PASS",
+      "passed": true,
+      "detail": "chain_ok=true"
+    },
+    {
+      "id": "RV-NC25",
+      "description": "Adversarial u64::MAX key handled accurately by ScalarRefEvaluator",
+      "status": "PASS",
+      "passed": true,
+      "detail": "max_key_ok=true"
+    },
+    {
+      "id": "RV-NC26",
+      "description": "Adversarial 0u64 key handled accurately by ScalarRefEvaluator",
+      "status": "PASS",
+      "passed": true,
+      "detail": "zero_key_ok=true"
+    },
+    {
+      "id": "RV-NC27",
+      "description": "Empty and whitespace-only text produce zero spans without error",
+      "status": "PASS",
+      "passed": true,
+      "detail": "empty_ws_ok=true"
+    },
+    {
+      "id": "RV-NC28",
+      "description": "Zero-candidate punctuation text produces zero spans cleanly",
+      "status": "PASS",
+      "passed": true,
+      "detail": "zero_cand_ok=true"
+    },
+    {
+      "id": "RV-NC29",
+      "description": "Multibyte Unicode text preserves valid UTF-8 char boundaries",
+      "status": "PASS",
+      "passed": true,
+      "detail": "unicode_ok=true"
+    },
+    {
+      "id": "RV-NC30",
+      "description": "REF0 (HashMapUndeferred) vs REF1 (clean-room scalar f64) exact parity <= 1e-12",
+      "status": "PASS",
+      "passed": true,
+      "detail": "ref0_vs_ref1_ok=true"
+    },
+    {
+      "id": "RV-NC31",
+      "description": "Emission-order vs sorted-fid logit accumulation delta < 1e-12",
+      "status": "PASS",
+      "passed": true,
+      "detail": "sort_order_stability_ok=true"
+    },
+    {
+      "id": "RV-NC32",
+      "description": "Explicit separation of deferral policy vs no-deferral comparator",
+      "status": "PASS",
+      "passed": true,
+      "detail": "defer_vs_nodefer_ok=true"
+    }
+  ]
+}

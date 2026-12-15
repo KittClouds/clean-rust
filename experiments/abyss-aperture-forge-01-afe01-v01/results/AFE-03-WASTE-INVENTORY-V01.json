@@ -1,0 +1,79 @@
+{
+  "schema": "abyss.aperture_forge.afe01.waste_inventory.v1",
+  "campaign": "abyss-aperture-forge-01-v01",
+  "engineering_pass": "AFE-01",
+  "baseline_e0_p50_ns": 1410600,
+  "baseline_e1_p50_ns": 3490100,
+  "items": [
+    {
+      "id": "W-01",
+      "arm": "E1",
+      "stage": "aperture / residual_norm",
+      "description": "Recomputing norm_upper(row_z) for all 865 rows inside every query loop even though row_z is invariant per generation.",
+      "measured_cost_ns": 625800,
+      "classification": "repeated_invariant_work",
+      "remediation": "Precompute generation-bound z_norms[row] (6,920 bytes) once at load.",
+      "removed": true
+    },
+    {
+      "id": "W-02",
+      "arm": "E1",
+      "stage": "refinement / candidate_selection",
+      "description": "Round-0 batch selection uses unrefined lows[kth] (center - radius, ~0.14 below true exact score), triggering eager exact refinement of median 761.5/865 (88.0%) rows before tightening kth.",
+      "measured_cost_ns": 900000,
+      "classification": "inefficient_selection_schedule",
+      "remediation": "Seed top-K by center_score first to raise exact tau_low, then prune survivors monotonically against tau_low; drops refined rows from 761.5 (88.0%) to 129.0-133.5 (14.9%-15.4%).",
+      "removed": true
+    },
+    {
+      "id": "W-03",
+      "arm": "E0, E1",
+      "stage": "exact_scoring / heap_alloc",
+      "description": "exact_score allocates two Vec<f64> of length 768 per scored row (1,747 allocs / 10.66 MB per query in E0; 1,566 median allocs / 9.52 MB in E1) and converts query f32->f64 on every row.",
+      "measured_cost_ns": 400000,
+      "classification": "avoidable_heap_allocation_and_repeated_conversion",
+      "remediation": "Preconvert q_f64 once into reusable scratch and score slices in-place; reduces per-query allocations to 14 output-string allocs (743-790 bytes).",
+      "removed": true
+    },
+    {
+      "id": "W-04",
+      "arm": "E0, E1",
+      "stage": "scoring / compensated_dot",
+      "description": "Branch-heavy scalar Ogita-Rump-Oishi TwoSum (if sum.abs() >= product.abs()) in both aperture center scoring (1.047 ms) and exact scoring.",
+      "measured_cost_ns": 1047391,
+      "classification": "excessive_scalar_branching_and_unneeded_precision_in_aperture",
+      "remediation": "Use Cauchy-Schwarz center error bound + SIMD LUT in aperture, and AVX2+FMA f32/f64 kernels with exact TwoSum/Shewchuk fallback only on finalists/near-ties.",
+      "removed": true
+    },
+    {
+      "id": "W-05",
+      "arm": "E1",
+      "stage": "aperture / decoding",
+      "description": "Strided row-by-row nibble decoding (384 x 8-byte stride) and materialization of decoded 768-f64 row_z buffer (865 x 768 multiplies by scale).",
+      "measured_cost_ns": 496341,
+      "classification": "eager_materialization_and_strided_layout_mismatch",
+      "remediation": "Fuse decoding and dot product via block-of-8 256-bit vpshufb dual-u8 LUT traversal matching PHXTQ001 lane layout; multiply by scales[row] once per row.",
+      "removed": true
+    },
+    {
+      "id": "W-06",
+      "arm": "E0, E1",
+      "stage": "ranking / selection",
+      "description": "Four full 865-element sort_by calls comparing UTF-8 String keys per query in E1 (and one full sort in E0) where top-10 selection suffices.",
+      "measured_cost_ns": 123833,
+      "classification": "unnecessary_full_sort",
+      "remediation": "Inline fixed-capacity FixedTopKHeap<10> min-heap and short-circuiting outside_ok/adjacent_ok checks.",
+      "removed": true
+    },
+    {
+      "id": "W-07",
+      "arm": "E1",
+      "stage": "refinement / page_telemetry",
+      "description": "Inserting 4 KiB page indices into a newly allocated hashbrown::HashSet during the timed refinement loop.",
+      "measured_cost_ns": 46325,
+      "classification": "inter_organ_instrumentation_and_hashing_overhead",
+      "remediation": "Fixed 14-word u64 bitset in reusable scratch.",
+      "removed": true
+    }
+  ]
+}

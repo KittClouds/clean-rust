@@ -1,0 +1,45 @@
+{
+  "identity": "SSA-D05-LEXICAL-CHALLENGE-v01",
+  "status": "FROZEN_DEVELOPMENT_DIAGNOSTIC",
+  "question": "Do the frozen D05 readouts transfer from the trained trust-root frames to the pre-stipulated confidence lexical family, while preserving active/passive equivalence and argument reversal?",
+  "scope": "One TRUSTS lexical-family challenge on fresh synthetic inputs. D05 checkpoints and encoder are read-only. No fitting, thresholding, qualification material, or protected evaluation.",
+  "predecessor": {
+    "identity": "SSA-D05-BINDING-LESSON-v01",
+    "final_receipt_sha256": "ea69ddbb80675bfac66478d61ea4642b3474ef56ad64c3ed76366df858b0a155",
+    "results_sha256": "8a4ceea502453e119ac2ae97e7eb65a0d5fd36a24e779315981970ff6ef02fa6",
+    "frozen_encoder_revision": "0b649ad0c684378b03d4d8304f7577a662ab89bc",
+    "frozen_encoder_weights_sha256": "e2365f4805d311697d46c9aa326e50862466dab0b62c94b67c22b61aa779e45d"
+  },
+  "semantic_contract": {
+    "frame": "{agent} places confidence in {recipient}.",
+    "passive": "Confidence is placed in {recipient} by {agent}.",
+    "stipulation_source": "The same pair is listed as TRUSTS in SSA-D04 PROTOCOL-v03 and D05 references the TRUSTS-only role task.",
+    "limit": "This is a local synthetic stipulation, not independent linguistic adjudication; results concern only these two fixed forms."
+  },
+  "panel": {
+    "fresh_name_pairs": [
+      ["Aldren", "Bexira"], ["Cavorn", "Delsha"], ["Evarin", "Foskel"], ["Ghalia", "Hentov"],
+      ["Iskren", "Jovari"], ["Kethra", "Lomven"], ["Mireth", "Nuvora"], ["Orveth", "Praxil"]
+    ],
+    "cells_per_square": 4,
+    "square_cells": ["active-forward", "active-reversed", "passive-forward", "passive-reversed"],
+    "rows": 32,
+    "squares": 8,
+    "inputs_exclude": ["target relation", "target arguments", "family", "direction", "square id"]
+  },
+  "inference": {
+    "checkpoints": "All four D05 selected BEST.pt checkpoints: control and binding_lesson, seeds 101 and 211.",
+    "readout": "Unmodified 641-parameter D05 joint ordered-pair linear head; argmax over the two registered ordered candidates.",
+    "controls": ["first mention as agent", "last mention as agent"],
+    "selection": "None. No model/checkpoint selection or parameter fitting is performed.",
+    "primary_endpoint": "Complete four-cell commuting-square exactness.",
+    "secondary_endpoints": ["row exactness", "both roles exact", "active/passive same-role equivalence", "role-reversal exactness", "active versus passive exact rows"],
+    "fresh_process_replay": "Recompute predictions in a second process from frozen pair features and D05 checkpoints; require byte-identical canonical prediction digest."
+  },
+  "prohibitions": [
+    "Do not modify D05, D04, SSA-02, or any sealed predecessor.",
+    "Do not train or tune any model, threshold, representation, or panel after inference.",
+    "Do not use qualification or protected inputs, references, predictions, or evaluators.",
+    "Do not claim natural-language generalization or independent lexical adjudication."
+  ]
+}

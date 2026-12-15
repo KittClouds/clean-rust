@@ -1,0 +1,65 @@
+{
+  "schema": "genesis.ig01m.measurement-gap-inventory/v1",
+  "attempt_id": "genesis-camp-iv-ig01m-20261204-a001",
+  "status": "M0_recovery_partial; new instrumentation_not_built",
+  "recovered": [
+    {
+      "responsibility": "aggregate_posting_and_component_totals",
+      "evidence": "IG01R posting atlas and physical anatomy",
+      "coverage": "all prior layouts; aggregate only"
+    },
+    {
+      "responsibility": "aggregate_position_access_totals",
+      "evidence": "IG01R occurrence atlas and saved query summaries",
+      "coverage": "36 LONGPROSE queries and historical SCALE aggregate; no ordered requested keys"
+    },
+    {
+      "responsibility": "aggregate_P2_stream_bytes_and_header_visits",
+      "evidence": "IG01R stream atlas",
+      "coverage": "LONGPROSE and SCALE totals; no per-stream geometry"
+    },
+    {
+      "responsibility": "bounded_result_projection_reference",
+      "evidence": "saved LONGPROSE P2/R0 JSONL and summaries",
+      "coverage": "query order, candidate IDs/score bits, menu and delivered projection; not E0-E5 completeness"
+    },
+    {
+      "responsibility": "source_and_attempt_identity",
+      "evidence": "prior execution manifest and source hashes",
+      "coverage": "40/40 current engine source files match prior pins; no executable rebuilt"
+    }
+  ],
+  "not_observed_and_required": [
+    {"responsibility":"per-channel per-term postings, DF, ordered IDs, gaps, capacity and logical-byte reconciliation","instrumentation":"isolated source copy of posting storage; channel-specific enumerator and independent record comparison","qualification":"known nonempty synthetic channel/list oracle"},
+    {"responsibility":"exact stored f32 impact bit patterns and frequencies","instrumentation":"iterate actual stored postings; preserve bits, per-term/channel counts, signed zero distinction","qualification":"controlled repeated/unique patterns and positive/negative zero bit oracle"},
+    {"responsibility":"ordered positional occurrence records and independent logical equality","instrumentation":"ordered stream over reference records and compressed records with explicit namespace/document/term/field/position/segment/multiplicity","qualification":"independent fixture record sequence; compare records, not only digest"},
+    {"responsibility":"P2 stream boundaries, key sequence, header widths, payload ranges and restart state","instrumentation":"decode every applicable stream in isolated source copy; record decoder state required at interval 8/16/32","qualification":"known stream offsets and restart-state fixture; malformed and altered-record controls"},
+    {"responsibility":"ordered P2 request microscope with per-query and aggregate reconciliation","instrumentation":"instrument actual lookup/enumeration call sites; event IDs, parent IDs, outcomes and inclusive/exclusive counters","qualification":"selective hit, repeated key, second key same stream, miss, full enumeration, error and nested call"},
+    {"responsibility":"allocator-live lifecycle and query scratch","instrumentation":"reuse allocator implementation only after validating alloc/realloc/free accounting; separate build inputs, engine, exports and trace buffers","qualification":"controlled allocation/reallocation/deallocation and optimization-survival checks"},
+    {"responsibility":"offline restart/reuse replay","instrumentation":"consume qualified geometry and actual ordered trace; reproduce exact baseline before 8/16/32 and within-query reuse alternatives","qualification":"independent positive, zero-opportunity, absent-key and malformed-state controls"},
+    {"responsibility":"durable output persistence and independent readback","instrumentation":"bounded streaming writer, per-record digest, complete-count receipt","qualification":"readback and truncation/corruption control"},
+    {"responsibility":"native projection verification for new instrumented execution","instrumentation":"compare to frozen P2 reference and record applicable E0-E5 boundaries","qualification":"all 36 frozen query identities and exact ordered projection"}
+  ],
+  "source_inspection_findings": [
+    {
+      "path": "experiments/genesis-gen-04/gen-engine-scale-w1/src/pos_store.rs",
+      "finding": "five named namespaces; P2 StreamIdx retains per-document and per-namespace offsets plus delta-coded byte streams; key walks increment a single aggregate counter; public access API does not retain per-request key traces; enumeration builds temporary span descriptors; P2 span_count suppresses decode errors while for_each_span propagates them",
+      "implication": "source-copy instrumentation is required; preserve error/absence distinction and avoid altering parent behavior"
+    },
+    {
+      "path": "experiments/genesis-gen-04/camp-iv-ig01r-ig02a-20261204/diagnostics/src/main.rs",
+      "finding": "prior diagnostic exposes allocation_anatomy and aggregate counters, but serializes no exact per-term posting census, stream geometry or request-key events",
+      "implication": "reuse only the bounded runner/output patterns; do not treat prior counters as the new qualified instruments"
+    },
+    {
+      "path": "experiments/genesis-gen-04/gen-engine/fob-v4/fob_resource.rs",
+      "finding": "historical counting allocator tracks alloc/realloc requested bytes and allocation calls only while enabled, but dealloc currently only delegates to System and does not reduce a live-byte gauge",
+      "implication": "historical allocator is not yet a compatible allocator-live instrument; isolated implementation and controlled lifecycle tests required"
+    }
+  ],
+  "execution_gate": {
+    "M_Q": "not qualified; synthetic controls not executed",
+    "blocking_requirement": "GO section 21.1 requires a defensible hard disk-consumption boundary before execution; existing supervisor uses a sampled stop, not an absolute quota",
+    "dependent_developmental_execution": "held until bounded volumes are mounted and read back"
+  }
+}

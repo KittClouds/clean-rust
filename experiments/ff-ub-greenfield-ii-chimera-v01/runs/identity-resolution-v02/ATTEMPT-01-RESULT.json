@@ -1,0 +1,183 @@
+{
+  "format": "CHIMERA_IDENTITY_RESOLUTION_ATTEMPT_RESULT_V01",
+  "run_id": "chimera-identity-resolution-v02",
+  "completed_utc": "2026-12-13T21:26:03.164495+00:00",
+  "status": "COMPLETED_DEVELOPMENTAL_FIXTURE_PASS",
+  "qualification": "HOLD",
+  "result_status": "SMOKE_COMPLETE",
+  "identity_status": "SELECTED",
+  "identity_reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+  "selected_entity": "e:5e87e03cd4b74b2c6e191802ff328c0a1b16fe4b6a8c828ba4d0c3099e57b25a",
+  "retained_candidate_count": 2,
+  "feedback_status": "SELECTED_START_RECOMPUTED",
+  "feedback_forward_count": 1,
+  "feedback_parity": "PASS_EXACT",
+  "audit_status": "PASS",
+  "audit_checks_passed": 14,
+  "stress_case_count": 15,
+  "stress_identity_organ": {
+    "selected_correct": 6,
+    "selected_count": 6,
+    "selective_accuracy": 1.0,
+    "coverage_on_unique_cases": 0.75,
+    "selected_wrong": 0,
+    "deferred_on_unique": 2,
+    "deferred_on_unresolved": 7,
+    "mandatory_selection_cases_passed": 15
+  },
+  "stress_public_text_baseline": {
+    "selected_count": 7,
+    "selective_accuracy": 1.0,
+    "selected_wrong": 0,
+    "selected_correct": 7,
+    "deferred_on_unique": 1
+  },
+  "resource": {
+    "measurement": "psutil process counters and OS-visible available memory; CPU-only process",
+    "start": {
+      "process_rss_bytes": 501690368,
+      "process_peak_working_set_bytes": 501690368,
+      "process_vms_bytes": 929456128,
+      "cpu_user_seconds": 1.390625,
+      "cpu_system_seconds": 0.6875,
+      "host_available_memory_bytes": 10657353728,
+      "output_volume_free_bytes": 218357411840
+    },
+    "end": {
+      "process_rss_bytes": 3461459968,
+      "process_peak_working_set_bytes": 3486601216,
+      "process_vms_bytes": 4196917248,
+      "cpu_user_seconds": 30.34375,
+      "cpu_system_seconds": 10.109375,
+      "host_available_memory_bytes": 7287156736,
+      "output_volume_free_bytes": 218334085120
+    },
+    "cpu_user_seconds_delta": 28.953125,
+    "cpu_system_seconds_delta": 9.421875,
+    "peak_working_set_bytes": 3486601216,
+    "cuda_used": false
+  },
+  "timings_ms": {
+    "jointie_extraction": 244.81339985504746,
+    "request_classification": 8223.311500158161,
+    "qwen_embedding_and_load": 3963.5407000314444,
+    "greasoner_load_and_forward": 1617.593500064686,
+    "candidate_conditioned_identity_scoring": 46.428600093349814,
+    "identity_resolution_and_graph_feedback": 47.335000010207295,
+    "total": 27880.976399872452
+  },
+  "source_hash_continuity": [
+    {
+      "path": "python\\chimera_neural\\first_light.py",
+      "pass": true,
+      "expected_sha256": "af65b30908fa5ccc3cd0a152e06aa61a9412e18b79e610dc2f4f3ba500d694ff",
+      "actual_sha256": "af65b30908fa5ccc3cd0a152e06aa61a9412e18b79e610dc2f4f3ba500d694ff"
+    },
+    {
+      "path": "python\\chimera_neural\\identity_resolver.py",
+      "pass": true,
+      "expected_sha256": "06dda2efbe6a7ec614fb54e63284a0eedea1d7bfee024c11302d501d9c1a7788",
+      "actual_sha256": "06dda2efbe6a7ec614fb54e63284a0eedea1d7bfee024c11302d501d9c1a7788"
+    },
+    {
+      "path": "python\\chimera_neural\\graph_adapter.py",
+      "pass": true,
+      "expected_sha256": "85a1e1526b0f91b3288973abb9b19ac872c685a2fb223110f9f6a41a9cfde007",
+      "actual_sha256": "85a1e1526b0f91b3288973abb9b19ac872c685a2fb223110f9f6a41a9cfde007"
+    },
+    {
+      "path": "python\\chimera_neural\\qwen_encoder.py",
+      "pass": true,
+      "expected_sha256": "7df3faf2813eb9f9464cef6193a6e1458eeba80f0cd42e7c8226bdb479913ee9",
+      "actual_sha256": "7df3faf2813eb9f9464cef6193a6e1458eeba80f0cd42e7c8226bdb479913ee9"
+    },
+    {
+      "path": "python\\chimera_neural\\gfm_loader.py",
+      "pass": true,
+      "expected_sha256": "7205736a2a471f9c4c0b7a3b6dae0c608c08fea056314bc67d1ba65a551f506f",
+      "actual_sha256": "7205736a2a471f9c4c0b7a3b6dae0c608c08fea056314bc67d1ba65a551f506f"
+    },
+    {
+      "path": "scripts\\run_identity_resolution_stress_v01.py",
+      "pass": true,
+      "expected_sha256": "591b45cc5f350a8bb7e625a0932712d8284276080d56938e8fddb9dc6ca5bf92",
+      "actual_sha256": "591b45cc5f350a8bb7e625a0932712d8284276080d56938e8fddb9dc6ca5bf92"
+    },
+    {
+      "path": "scripts\\audit_identity_resolution_v01.py",
+      "pass": true,
+      "expected_sha256": "1cc198ea9dcf2ff54bb8336e4b3933fd0d7e48522beefdcc6acf2e8c4092970f",
+      "actual_sha256": "1cc198ea9dcf2ff54bb8336e4b3933fd0d7e48522beefdcc6acf2e8c4092970f"
+    },
+    {
+      "path": "scripts\\prepare_identity_resolution_attempt_v01.py",
+      "pass": true,
+      "expected_sha256": "feca2ac612a080a54942c08f4c7d3ab7356a48190303bb04ffd9fa4dc90d4485",
+      "actual_sha256": "feca2ac612a080a54942c08f4c7d3ab7356a48190303bb04ffd9fa4dc90d4485"
+    },
+    {
+      "path": "runs\\identity-resolution-v02\\IDENTITY-RESOLUTION-EXECUTION-CONTRACT.md",
+      "pass": true,
+      "expected_sha256": "c92e4fa150b450589fc094c06ac51ce10500c7531c08b2d1be1ad0420b72bd82",
+      "actual_sha256": "c92e4fa150b450589fc094c06ac51ce10500c7531c08b2d1be1ad0420b72bd82"
+    }
+  ],
+  "artifacts": {
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\IDENTITY-RESOLUTION-EXECUTION-CONTRACT.md": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\IDENTITY-RESOLUTION-EXECUTION-CONTRACT.md",
+      "bytes": 2039,
+      "sha256": "c92e4fa150b450589fc094c06ac51ce10500c7531c08b2d1be1ad0420b72bd82"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\examples\\first-light-identity-selection-v10.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\examples\\first-light-identity-selection-v10.json",
+      "bytes": 758,
+      "sha256": "4fdefdf805bbbe56d1909e7ba2282fdd7a1432f138338d53dd0f5181253b04dd"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\ATTEMPT-01-START.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\ATTEMPT-01-START.json",
+      "bytes": 9609,
+      "sha256": "284d178bc29bde86b979d647293bfe3d361c9b4005a3e53e762c179894ff6731"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\result.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\result.json",
+      "bytes": 36071,
+      "sha256": "498075f12e6df302e1066f5078d7c47ce0e2b041c4ed48b7298133b18aef847f"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\result.jointie-stage.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\result.jointie-stage.json",
+      "bytes": 8926,
+      "sha256": "8e58d1b75e02a6296f53a4ac9fc97757ebd17eec0fd06fb794db4bc4cfdc74a3"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\IDENTITY-AUDIT.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\IDENTITY-AUDIT.json",
+      "bytes": 4863,
+      "sha256": "f02e46c3b52c6d12e2ab0e8714cce1f779d8dba97d5496937bfb2f68f3194cac"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\DEVELOPMENT-TRUTH-SIDECAR.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\DEVELOPMENT-TRUTH-SIDECAR.json",
+      "bytes": 568,
+      "sha256": "c26ac2dfa97f05090202c1fdca4e8258deaee5239009f149a9b2c27b633024a0"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\TEST-RESULTS.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\TEST-RESULTS.json",
+      "bytes": 1329,
+      "sha256": "3937b566b340124ea8fc5896441d0b64eb421d78860cda469443a960ef2902e2"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\RESOURCE-LEDGER.jsonl": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v02\\RESOURCE-LEDGER.jsonl",
+      "bytes": 1886,
+      "sha256": "cbed49dbcb6c4c3b4f348f7cc2c5261f6eefb146d4fb81210ea5ac978358a792"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v01\\STRESS-RESULTS.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v01\\STRESS-RESULTS.json",
+      "bytes": 13924,
+      "sha256": "0a4096d7b3fa71e316882772f4b3bad5ff252beeb077d613298239adef1cb6f3"
+    }
+  },
+  "nonclaims": [
+    "No general identity-resolution accuracy, calibration, or external-use claim.",
+    "GLiNER claims are proposed extractions, not verified relational truth.",
+    "G-reasoner scores are raw rankings; this fixture has only one answer-type target, so its rank check is nondiscriminating.",
+    "No fitting, model updates, CUDA, protected evaluation, deployment, or qualification occurred."
+  ]
+}

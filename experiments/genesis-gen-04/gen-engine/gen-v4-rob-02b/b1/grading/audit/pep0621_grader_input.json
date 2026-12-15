@@ -1,0 +1,991 @@
+{
+ "root": "pep0621",
+ "information_needs": [
+  {
+   "id": "pep0621-N1",
+   "need": "How should a Python project record its core metadata in pyproject.toml so that packaging tools can read it?"
+  },
+  {
+   "id": "pep0621-N2",
+   "need": "Can a build tool change or add metadata that a project has already declared statically?"
+  }
+ ],
+ "passages": [
+  {
+   "passage_id": "pep0621-P0000",
+   "text": "PEP 621 – Storing project metadata in pyproject.toml | peps.python.org"
+  },
+  {
+   "passage_id": "pep0621-P0001",
+   "text": "PEP 621 – Storing project metadata in pyproject.toml"
+  },
+  {
+   "passage_id": "pep0621-P0002",
+   "text": "PEP 621 – Storing project metadata in pyproject.toml"
+  },
+  {
+   "passage_id": "pep0621-P0003",
+   "text": "Recommend that tools put development-related dependencies into a “dev” extra"
+  },
+  {
+   "passage_id": "pep0621-P0004",
+   "text": "Have the dynamic field only require specifying missing required fields"
+  },
+  {
+   "passage_id": "pep0621-P0005",
+   "text": "Support an arbitrary depth of tables for project.entry-points"
+  },
+  {
+   "passage_id": "pep0621-P0006",
+   "text": "Require build back-ends to update pyproject.toml when generating an sdist"
+  },
+  {
+   "passage_id": "pep0621-P0007",
+   "text": "This PEP is a historical document. The up-to-date, canonical spec, pyproject.toml specification, is maintained on the PyPA specs page."
+  },
+  {
+   "passage_id": "pep0621-P0008",
+   "text": "See the PyPA specification update process for how to propose changes."
+  },
+  {
+   "passage_id": "pep0621-P0009",
+   "text": "This PEP specifies how to write a project’s core metadata in a"
+  },
+  {
+   "passage_id": "pep0621-P0010",
+   "text": "Encourage users to specify core metadata statically for speed,"
+  },
+  {
+   "passage_id": "pep0621-P0011",
+   "text": "ease of specification, unambiguity, and deterministic consumption by"
+  },
+  {
+   "passage_id": "pep0621-P0012",
+   "text": "Provide a tool-agnostic way of specifying metadata for ease of"
+  },
+  {
+   "passage_id": "pep0621-P0013",
+   "text": "Allow for more code sharing between build back-ends for the"
+  },
+  {
+   "passage_id": "pep0621-P0014",
+   "text": "To speak specifically to the motivation for static metadata, that has"
+  },
+  {
+   "passage_id": "pep0621-P0015",
+   "text": "been an overall goal of the packaging ecosystem for some time. As"
+  },
+  {
+   "passage_id": "pep0621-P0016",
+   "text": "such, making it easy to specify metadata statically is important. This"
+  },
+  {
+   "passage_id": "pep0621-P0017",
+   "text": "also means that raising the cost of specifying data as dynamic is"
+  },
+  {
+   "passage_id": "pep0621-P0018",
+   "text": "acceptable as users should skew towards wanting to provide static"
+  },
+  {
+   "passage_id": "pep0621-P0019",
+   "text": "Requiring the distinction between static and dynamic metadata also"
+  },
+  {
+   "passage_id": "pep0621-P0020",
+   "text": "helps with disambiguation for when metadata isn’t specified. When any"
+  },
+  {
+   "passage_id": "pep0621-P0021",
+   "text": "metadata may be dynamic, it means you never know if the absence of"
+  },
+  {
+   "passage_id": "pep0621-P0022",
+   "text": "metadata is on purpose or because it is to be provided later. By"
+  },
+  {
+   "passage_id": "pep0621-P0023",
+   "text": "requiring that dynamic metadata be specified, it disambiguates the"
+  },
+  {
+   "passage_id": "pep0621-P0024",
+   "text": "This PEP does not attempt to standardize all possible metadata"
+  },
+  {
+   "passage_id": "pep0621-P0025",
+   "text": "required by a build back-end, only the metadata covered by the"
+  },
+  {
+   "passage_id": "pep0621-P0026",
+   "text": "core metadata specification which are very common across projects"
+  },
+  {
+   "passage_id": "pep0621-P0027",
+   "text": "and would stand to benefit from being static and consistently"
+  },
+  {
+   "passage_id": "pep0621-P0028",
+   "text": "specified. This means build back-ends are still free and able to"
+  },
+  {
+   "passage_id": "pep0621-P0029",
+   "text": "innovate around patterns like how to specify the files to include in a"
+  },
+  {
+   "passage_id": "pep0621-P0030",
+   "text": "wheel. There is also an included escape hatch for users and build"
+  },
+  {
+   "passage_id": "pep0621-P0031",
+   "text": "back-ends to use when they choose to partially opt-out of this PEP"
+  },
+  {
+   "passage_id": "pep0621-P0032",
+   "text": "(compared to opting-out of this PEP entirely, which is also possible)."
+  },
+  {
+   "passage_id": "pep0621-P0033",
+   "text": "This PEP is also not trying to change the underlying core metadata"
+  },
+  {
+   "passage_id": "pep0621-P0034",
+   "text": "in any way. Such considerations should be done in a separate PEP which"
+  },
+  {
+   "passage_id": "pep0621-P0035",
+   "text": "may lead to changes or additions to what this PEP specifies."
+  },
+  {
+   "passage_id": "pep0621-P0036",
+   "text": "The design guidelines the authors of this PEP followed were:"
+  },
+  {
+   "passage_id": "pep0621-P0037",
+   "text": "Define a representation of as much of the core metadata in"
+  },
+  {
+   "passage_id": "pep0621-P0038",
+   "text": "Define the metadata statically with an escape hatch for those who"
+  },
+  {
+   "passage_id": "pep0621-P0039",
+   "text": "want to define it dynamically later via a build back-end"
+  },
+  {
+   "passage_id": "pep0621-P0040",
+   "text": "Use familiar names where it makes sense, but be willing to use more"
+  },
+  {
+   "passage_id": "pep0621-P0041",
+   "text": "Try to be ergonomic within a TOML file instead of mirroring how"
+  },
+  {
+   "passage_id": "pep0621-P0042",
+   "text": "build back-ends specify metadata at a low-level when it makes sense"
+  },
+  {
+   "passage_id": "pep0621-P0043",
+   "text": "Learn from other build back-ends in the packaging ecosystem which"
+  },
+  {
+   "passage_id": "pep0621-P0044",
+   "text": "Don’t try to standardize things which lack a pre-existing standard"
+  },
+  {
+   "passage_id": "pep0621-P0045",
+   "text": "When metadata is specified using this PEP, it is considered"
+  },
+  {
+   "passage_id": "pep0621-P0046",
+   "text": "When specifying project metadata, tools MUST adhere and honour the"
+  },
+  {
+   "passage_id": "pep0621-P0047",
+   "text": "metadata as specified in this PEP. If metadata is improperly specified"
+  },
+  {
+   "passage_id": "pep0621-P0048",
+   "text": "then tools MUST raise an error to notify the user about their mistake."
+  },
+  {
+   "passage_id": "pep0621-P0049",
+   "text": "Data specified using this PEP is considered canonical. Tools CANNOT"
+  },
+  {
+   "passage_id": "pep0621-P0050",
+   "text": "remove, add or change data that has been statically specified. Only"
+  },
+  {
+   "passage_id": "pep0621-P0051",
+   "text": "when a field is marked as dynamic may a tool provide a “new” value."
+  },
+  {
+   "passage_id": "pep0621-P0052",
+   "text": "Tools MUST specify fields defined by this PEP in a table named"
+  },
+  {
+   "passage_id": "pep0621-P0053",
+   "text": "[project]. No tools may add fields to this table which are not"
+  },
+  {
+   "passage_id": "pep0621-P0054",
+   "text": "defined by this PEP or subsequent PEPs. For tools wishing to store"
+  },
+  {
+   "passage_id": "pep0621-P0055",
+   "text": "their own settings in pyproject.toml, they may use the [tool]"
+  },
+  {
+   "passage_id": "pep0621-P0056",
+   "text": "table as defined in PEP 518. The lack of a [project] table"
+  },
+  {
+   "passage_id": "pep0621-P0057",
+   "text": "implicitly means the build back-end will dynamically provide all"
+  },
+  {
+   "passage_id": "pep0621-P0058",
+   "text": "Tools MUST require users to statically define this field."
+  },
+  {
+   "passage_id": "pep0621-P0059",
+   "text": "Tools SHOULD normalize this name, as specified by PEP 503, as soon"
+  },
+  {
+   "passage_id": "pep0621-P0060",
+   "text": "The version of the project as supported by PEP 440."
+  },
+  {
+   "passage_id": "pep0621-P0061",
+   "text": "The full description of the project (i.e. the README)."
+  },
+  {
+   "passage_id": "pep0621-P0062",
+   "text": "The field accepts either a string or a table. If it is a string then"
+  },
+  {
+   "passage_id": "pep0621-P0063",
+   "text": "it is the relative path to a text file containing the full"
+  },
+  {
+   "passage_id": "pep0621-P0064",
+   "text": "description. Tools MUST assume the file’s encoding is UTF-8. If the"
+  },
+  {
+   "passage_id": "pep0621-P0065",
+   "text": "file path ends in a case-insensitive .md suffix, then tools MUST"
+  },
+  {
+   "passage_id": "pep0621-P0066",
+   "text": "assume the content-type is text/markdown. If the file path ends in"
+  },
+  {
+   "passage_id": "pep0621-P0067",
+   "text": "a case-insensitive .rst, then tools MUST assume the content-type"
+  },
+  {
+   "passage_id": "pep0621-P0068",
+   "text": "is text/x-rst. If a tool recognizes more extensions than this PEP,"
+  },
+  {
+   "passage_id": "pep0621-P0069",
+   "text": "they MAY infer the content-type for the user without specifying this"
+  },
+  {
+   "passage_id": "pep0621-P0070",
+   "text": "field as dynamic. For all unrecognized suffixes when a"
+  },
+  {
+   "passage_id": "pep0621-P0071",
+   "text": "content-type is not provided, tools MUST raise an error."
+  },
+  {
+   "passage_id": "pep0621-P0072",
+   "text": "The readme field may also take a table. The file key has a"
+  },
+  {
+   "passage_id": "pep0621-P0073",
+   "text": "string value representing a relative path to a file containing the"
+  },
+  {
+   "passage_id": "pep0621-P0074",
+   "text": "full description. The text key has a string value which is the"
+  },
+  {
+   "passage_id": "pep0621-P0075",
+   "text": "full description. These keys are mutually-exclusive, thus tools MUST"
+  },
+  {
+   "passage_id": "pep0621-P0076",
+   "text": "raise an error if the metadata specifies both keys."
+  },
+  {
+   "passage_id": "pep0621-P0077",
+   "text": "A table specified in the readme field also has a content-type"
+  },
+  {
+   "passage_id": "pep0621-P0078",
+   "text": "field which takes a string specifying the content-type of the full"
+  },
+  {
+   "passage_id": "pep0621-P0079",
+   "text": "description. A tool MUST raise an error if the metadata does not"
+  },
+  {
+   "passage_id": "pep0621-P0080",
+   "text": "specify this field in the table. If the metadata does not specify the"
+  },
+  {
+   "passage_id": "pep0621-P0081",
+   "text": "charset parameter, then it is assumed to be UTF-8. Tools MAY"
+  },
+  {
+   "passage_id": "pep0621-P0082",
+   "text": "support other encodings if they choose to. Tools MAY support"
+  },
+  {
+   "passage_id": "pep0621-P0083",
+   "text": "alternative content-types which they can transform to a content-type"
+  },
+  {
+   "passage_id": "pep0621-P0084",
+   "text": "as supported by the core metadata. Otherwise tools MUST raise an"
+  },
+  {
+   "passage_id": "pep0621-P0085",
+   "text": "The table may have one of two keys. The file key has a string"
+  },
+  {
+   "passage_id": "pep0621-P0086",
+   "text": "value that is a relative file path to the file which contains the"
+  },
+  {
+   "passage_id": "pep0621-P0087",
+   "text": "license for the project. Tools MUST assume the file’s encoding is"
+  },
+  {
+   "passage_id": "pep0621-P0088",
+   "text": "UTF-8. The text key has a string value which is the license of the"
+  },
+  {
+   "passage_id": "pep0621-P0089",
+   "text": "project whose meaning is that of the License field from the"
+  },
+  {
+   "passage_id": "pep0621-P0090",
+   "text": "core metadata. These keys are mutually exclusive, so a tool MUST"
+  },
+  {
+   "passage_id": "pep0621-P0091",
+   "text": "raise an error if the metadata specifies both keys."
+  },
+  {
+   "passage_id": "pep0621-P0092",
+   "text": "A practical string value for the license key has been purposefully"
+  },
+  {
+   "passage_id": "pep0621-P0093",
+   "text": "left out to allow for a future PEP to specify support for SPDX"
+  },
+  {
+   "passage_id": "pep0621-P0094",
+   "text": "expressions (the same logic applies to any sort of “type” field"
+  },
+  {
+   "passage_id": "pep0621-P0095",
+   "text": "specifying what license the file or text represents)."
+  },
+  {
+   "passage_id": "pep0621-P0096",
+   "text": "Format: Array of inline tables with string keys and values"
+  },
+  {
+   "passage_id": "pep0621-P0097",
+   "text": "The people or organizations considered to be the “authors” of the"
+  },
+  {
+   "passage_id": "pep0621-P0098",
+   "text": "project. The exact meaning is open to interpretation — it may list the"
+  },
+  {
+   "passage_id": "pep0621-P0099",
+   "text": "original or primary authors, current maintainers, or owners of the"
+  },
+  {
+   "passage_id": "pep0621-P0100",
+   "text": "The “maintainers” field is similar to “authors” in that its exact"
+  },
+  {
+   "passage_id": "pep0621-P0101",
+   "text": "These fields accept an array of tables with 2 keys: name and"
+  },
+  {
+   "passage_id": "pep0621-P0102",
+   "text": "email. Both values must be strings. The name value MUST be a"
+  },
+  {
+   "passage_id": "pep0621-P0103",
+   "text": "valid email name (i.e. whatever can be put as a name, before an email,"
+  },
+  {
+   "passage_id": "pep0621-P0104",
+   "text": "in RFC 822) and not contain commas. The email value MUST be a"
+  },
+  {
+   "passage_id": "pep0621-P0105",
+   "text": "Using the data to fill in core metadata is as follows:"
+  },
+  {
+   "passage_id": "pep0621-P0106",
+   "text": "If only name is provided, the value goes in"
+  },
+  {
+   "passage_id": "pep0621-P0107",
+   "text": "If only email is provided, the value goes in"
+  },
+  {
+   "passage_id": "pep0621-P0108",
+   "text": "If both email and name are provided, the value goes in"
+  },
+  {
+   "passage_id": "pep0621-P0109",
+   "text": "format {name} <{email}> (with appropriate quoting, e.g. using"
+  },
+  {
+   "passage_id": "pep0621-P0110",
+   "text": "Format: Table, with keys and values of strings"
+  },
+  {
+   "passage_id": "pep0621-P0111",
+   "text": "A table of URLs where the key is the URL label and the value is the"
+  },
+  {
+   "passage_id": "pep0621-P0112",
+   "text": "There are three tables related to entry points. The"
+  },
+  {
+   "passage_id": "pep0621-P0113",
+   "text": "group in the entry points specification. The key of the table is the name of the"
+  },
+  {
+   "passage_id": "pep0621-P0114",
+   "text": "entry point and the value is the object reference."
+  },
+  {
+   "passage_id": "pep0621-P0115",
+   "text": "group in the entry points specification. Its format is the same as"
+  },
+  {
+   "passage_id": "pep0621-P0116",
+   "text": "The [project.entry-points] table is a collection of tables. Each"
+  },
+  {
+   "passage_id": "pep0621-P0117",
+   "text": "sub-table’s name is an entry point group. The key and value semantics"
+  },
+  {
+   "passage_id": "pep0621-P0118",
+   "text": "are the same as [project.scripts]. Users MUST NOT create"
+  },
+  {
+   "passage_id": "pep0621-P0119",
+   "text": "nested sub-tables but instead keep the entry point groups to only one"
+  },
+  {
+   "passage_id": "pep0621-P0120",
+   "text": "Build back-ends MUST raise an error if the metadata defines a"
+  },
+  {
+   "passage_id": "pep0621-P0121",
+   "text": "be ambiguous in the face of [project.scripts] and"
+  },
+  {
+   "passage_id": "pep0621-P0122",
+   "text": "Format: Array of PEP 508 strings (dependencies) and a table"
+  },
+  {
+   "passage_id": "pep0621-P0123",
+   "text": "with values of arrays of PEP 508 strings"
+  },
+  {
+   "passage_id": "pep0621-P0124",
+   "text": "For dependencies, it is a key whose value is an array of strings."
+  },
+  {
+   "passage_id": "pep0621-P0125",
+   "text": "Each string represents a dependency of the project and MUST be"
+  },
+  {
+   "passage_id": "pep0621-P0126",
+   "text": "formatted as a valid PEP 508 string. Each string maps directly to"
+  },
+  {
+   "passage_id": "pep0621-P0127",
+   "text": "For optional-dependencies, it is a table where each key specifies"
+  },
+  {
+   "passage_id": "pep0621-P0128",
+   "text": "an extra and whose value is an array of strings. The strings of the"
+  },
+  {
+   "passage_id": "pep0621-P0129",
+   "text": "arrays must be valid PEP 508 strings. The keys MUST be valid values"
+  },
+  {
+   "passage_id": "pep0621-P0130",
+   "text": "for the Provides-Extra core metadata. Each value in the array"
+  },
+  {
+   "passage_id": "pep0621-P0131",
+   "text": "thus becomes a corresponding Requires-Dist entry for the matching"
+  },
+  {
+   "passage_id": "pep0621-P0132",
+   "text": "Specifies which fields listed by this PEP were intentionally"
+  },
+  {
+   "passage_id": "pep0621-P0133",
+   "text": "unspecified so another tool can/will provide such metadata"
+  },
+  {
+   "passage_id": "pep0621-P0134",
+   "text": "dynamically. This clearly delineates which metadata is purposefully"
+  },
+  {
+   "passage_id": "pep0621-P0135",
+   "text": "unspecified and expected to stay unspecified compared to being"
+  },
+  {
+   "passage_id": "pep0621-P0136",
+   "text": "A build back-end MUST honour statically-specified metadata (which"
+  },
+  {
+   "passage_id": "pep0621-P0137",
+   "text": "means the metadata did not list the field in dynamic)."
+  },
+  {
+   "passage_id": "pep0621-P0138",
+   "text": "A build back-end MUST raise an error if the metadata specifies the"
+  },
+  {
+   "passage_id": "pep0621-P0139",
+   "text": "If the core metadata specification lists a field as “Required”,"
+  },
+  {
+   "passage_id": "pep0621-P0140",
+   "text": "then the metadata MUST specify the field statically or list it in"
+  },
+  {
+   "passage_id": "pep0621-P0141",
+   "text": "dynamic (build back-ends MUST raise an error otherwise, i.e. it"
+  },
+  {
+   "passage_id": "pep0621-P0142",
+   "text": "should not be possible for a required field to not be listed somehow"
+  },
+  {
+   "passage_id": "pep0621-P0143",
+   "text": "If the core metadata specification lists a field as “Optional”,"
+  },
+  {
+   "passage_id": "pep0621-P0144",
+   "text": "the metadata MAY list it in dynamic if the expectation is a"
+  },
+  {
+   "passage_id": "pep0621-P0145",
+   "text": "build back-end will provide the data for the field later."
+  },
+  {
+   "passage_id": "pep0621-P0146",
+   "text": "Build back-ends MUST raise an error if the metadata specifies a"
+  },
+  {
+   "passage_id": "pep0621-P0147",
+   "text": "field statically as well as being listed in dynamic."
+  },
+  {
+   "passage_id": "pep0621-P0148",
+   "text": "If the metadata does not list a field in dynamic, then a build"
+  },
+  {
+   "passage_id": "pep0621-P0149",
+   "text": "back-end CANNOT fill in the requisite metadata on behalf of the user"
+  },
+  {
+   "passage_id": "pep0621-P0150",
+   "text": "(i.e. dynamic is the only way to allow a tool to fill in"
+  },
+  {
+   "passage_id": "pep0621-P0151",
+   "text": "metadata and the user must opt into the filling in)."
+  },
+  {
+   "passage_id": "pep0621-P0152",
+   "text": "Build back-ends MUST raise an error if the metadata specifies a"
+  },
+  {
+   "passage_id": "pep0621-P0153",
+   "text": "field in dynamic but the build back-end was unable to provide the"
+  },
+  {
+   "passage_id": "pep0621-P0154",
+   "text": "keywords = [\"egg\", \"bacon\", \"sausage\", \"tomatoes\", \"Lobster Thermidor\"]"
+  },
+  {
+   "passage_id": "pep0621-P0155",
+   "text": "As this provides a new way to specify a project’s core metadata and"
+  },
+  {
+   "passage_id": "pep0621-P0156",
+   "text": "is using a new table name which falls under the reserved namespace as"
+  },
+  {
+   "passage_id": "pep0621-P0157",
+   "text": "outlined in PEP 518, there are no backwards-compatibility concerns."
+  },
+  {
+   "passage_id": "pep0621-P0158",
+   "text": "There are no direct security concerns as this PEP covers how to"
+  },
+  {
+   "passage_id": "pep0621-P0159",
+   "text": "statically define project metadata. Any security issues would stem"
+  },
+  {
+   "passage_id": "pep0621-P0160",
+   "text": "from how tools consume the metadata and choose to act upon it."
+  },
+  {
+   "passage_id": "pep0621-P0161",
+   "text": "There are currently no proofs-of-concept from any build back-end"
+  },
+  {
+   "passage_id": "pep0621-P0162",
+   "text": "There was worry that using this table name would exacerbate confusion"
+  },
+  {
+   "passage_id": "pep0621-P0163",
+   "text": "between build metadata and project metadata, e.g. by using"
+  },
+  {
+   "passage_id": "pep0621-P0164",
+   "text": "The strongest contender after [project], but in the end it was"
+  },
+  {
+   "passage_id": "pep0621-P0165",
+   "text": "agreed that [project] read better for certain sub-tables, e.g."
+  },
+  {
+   "passage_id": "pep0621-P0166",
+   "text": "Initially there was a proposal to add a middle layer between the"
+  },
+  {
+   "passage_id": "pep0621-P0167",
+   "text": "idea was that if a project wanted to insert itself between a build"
+  },
+  {
+   "passage_id": "pep0621-P0168",
+   "text": "back-end and the metadata there would be a hook to do so."
+  },
+  {
+   "passage_id": "pep0621-P0169",
+   "text": "In the end the authors considered this idea unnecessarily complicated"
+  },
+  {
+   "passage_id": "pep0621-P0170",
+   "text": "and would move the PEP away from its design goal to push people to"
+  },
+  {
+   "passage_id": "pep0621-P0171",
+   "text": "define core metadata statically as much as possible."
+  },
+  {
+   "passage_id": "pep0621-P0172",
+   "text": "While it would make things easier for tools to only work with the"
+  },
+  {
+   "passage_id": "pep0621-P0173",
+   "text": "normalized name as specified in PEP 503, the idea was ultimately"
+  },
+  {
+   "passage_id": "pep0621-P0174",
+   "text": "rejected as it would hurt projects transitioning to using this PEP."
+  },
+  {
+   "passage_id": "pep0621-P0175",
+   "text": "The authors decided fairly quickly during design discussions that"
+  },
+  {
+   "passage_id": "pep0621-P0176",
+   "text": "this PEP should focus exclusively on project metadata and not build"
+  },
+  {
+   "passage_id": "pep0621-P0177",
+   "text": "metadata. As such, specifying what files should end up in a source"
+  },
+  {
+   "passage_id": "pep0621-P0178",
+   "text": "distribution or wheel file is out of scope for this PEP."
+  },
+  {
+   "passage_id": "pep0621-P0179",
+   "text": "This suggestion came thanks to the corresponding core metadata"
+  },
+  {
+   "passage_id": "pep0621-P0180",
+   "text": "being Project-Url. But once the overall table name of [project]"
+  },
+  {
+   "passage_id": "pep0621-P0181",
+   "text": "was chosen, the redundant use of the word “project” suggested the"
+  },
+  {
+   "passage_id": "pep0621-P0182",
+   "text": "While the core metadata supports it, having a single field for a"
+  },
+  {
+   "passage_id": "pep0621-P0183",
+   "text": "project’s URL while also supporting a full table seemed redundant and"
+  },
+  {
+   "passage_id": "pep0621-P0184",
+   "text": "Recommend that tools put development-related dependencies into a “dev” extra"
+  },
+  {
+   "passage_id": "pep0621-P0185",
+   "text": "As various tools have grown the concept of required dependencies"
+  },
+  {
+   "passage_id": "pep0621-P0186",
+   "text": "versus development dependencies, the idea of suggesting to tools that"
+  },
+  {
+   "passage_id": "pep0621-P0187",
+   "text": "they put such development tool into a “dev” grouping came up. In the"
+  },
+  {
+   "passage_id": "pep0621-P0188",
+   "text": "end, though, the authors deemed it out-of-scope for this specification"
+  },
+  {
+   "passage_id": "pep0621-P0189",
+   "text": "Have the dynamic field only require specifying missing required fields"
+  },
+  {
+   "passage_id": "pep0621-P0190",
+   "text": "The authors considered the idea that the dynamic field would only"
+  },
+  {
+   "passage_id": "pep0621-P0191",
+   "text": "require the listing of missing required fields and make listing"
+  },
+  {
+   "passage_id": "pep0621-P0192",
+   "text": "optional fields optional. In the end, though, this went against the"
+  },
+  {
+   "passage_id": "pep0621-P0193",
+   "text": "design goal of promoting specifying as much information statically as"
+  },
+  {
+   "passage_id": "pep0621-P0194",
+   "text": "The readme field had a proposed readme_content_type field, but"
+  },
+  {
+   "passage_id": "pep0621-P0195",
+   "text": "the authors considered the string/table hybrid more practical for the"
+  },
+  {
+   "passage_id": "pep0621-P0196",
+   "text": "common case while still accommodating the more complex case. Same goes"
+  },
+  {
+   "passage_id": "pep0621-P0197",
+   "text": "The file key in the table format was originally proposed as"
+  },
+  {
+   "passage_id": "pep0621-P0198",
+   "text": "path, but file corresponds to setuptools’ file key and"
+  },
+  {
+   "passage_id": "pep0621-P0199",
+   "text": "there is no strong reason otherwise to choose one over the other."
+  },
+  {
+   "passage_id": "pep0621-P0200",
+   "text": "The authors considered allowing for unspecified content-types which"
+  },
+  {
+   "passage_id": "pep0621-P0201",
+   "text": "would default to text/plain, but decided that it would be best to"
+  },
+  {
+   "passage_id": "pep0621-P0202",
+   "text": "be explicit in this case to prevent accidental incorrect renderings on"
+  },
+  {
+   "passage_id": "pep0621-P0203",
+   "text": "PyPI and to force users to be clear in their intent."
+  },
+  {
+   "passage_id": "pep0621-P0204",
+   "text": "names, but decided to go with the current names after a survey of"
+  },
+  {
+   "passage_id": "pep0621-P0205",
+   "text": "other packaging ecosystems showed Python was an outlier:"
+  },
+  {
+   "passage_id": "pep0621-P0206",
+   "text": "Normalizing on the current names helps minimize confusion for people coming from"
+  },
+  {
+   "passage_id": "pep0621-P0207",
+   "text": "other ecosystems without using terminology that is necessarily foreign to new"
+  },
+  {
+   "passage_id": "pep0621-P0208",
+   "text": "programmers. It also prevents potential confusion with requires in the"
+  },
+  {
+   "passage_id": "pep0621-P0209",
+   "text": "As the difference between Authors and Maintainers fields in"
+  },
+  {
+   "passage_id": "pep0621-P0210",
+   "text": "the core metadata is unspecified and ambiguous, this PEP originally"
+  },
+  {
+   "passage_id": "pep0621-P0211",
+   "text": "proposed unifying them as a single authors field. Other ecosystems"
+  },
+  {
+   "passage_id": "pep0621-P0212",
+   "text": "have selected “author” as the term to use, so the thinking was to"
+  },
+  {
+   "passage_id": "pep0621-P0213",
+   "text": "standardize on Author in the core metadata as the place to list"
+  },
+  {
+   "passage_id": "pep0621-P0214",
+   "text": "In the end, though, the decision to adhere to the core metadata was"
+  },
+  {
+   "passage_id": "pep0621-P0215",
+   "text": "deemed more important to help with the acceptance of this PEP,"
+  },
+  {
+   "passage_id": "pep0621-P0216",
+   "text": "rather than trying to introduce a new interpretation for some of the"
+  },
+  {
+   "passage_id": "pep0621-P0217",
+   "text": "Support an arbitrary depth of tables for project.entry-points"
+  },
+  {
+   "passage_id": "pep0621-P0218",
+   "text": "There was a worry that keeping project.entry-points to a depth of 1 for sub-tables"
+  },
+  {
+   "passage_id": "pep0621-P0219",
+   "text": "would cause confusion to users if they use a dotted name and are not used to table"
+  },
+  {
+   "passage_id": "pep0621-P0220",
+   "text": "supporting an arbitrary depth – e.g. project.entry-points.spam.magical – would"
+  },
+  {
+   "passage_id": "pep0621-P0221",
+   "text": "preclude any form of an exploded table format in the future. It would also complicate"
+  },
+  {
+   "passage_id": "pep0621-P0222",
+   "text": "things for build back-ends as they would have to make sure to traverse the full"
+  },
+  {
+   "passage_id": "pep0621-P0223",
+   "text": "table structure rather than a single level and raising errors as appropriate on"
+  },
+  {
+   "passage_id": "pep0621-P0224",
+   "text": "The format for specifying the dependencies of a project was the most"
+  },
+  {
+   "passage_id": "pep0621-P0225",
+   "text": "hotly contested topic in terms of data format. It led to the creation"
+  },
+  {
+   "passage_id": "pep0621-P0226",
+   "text": "of both PEP 631 and PEP 633 which represent what is in this PEP"
+  },
+  {
+   "passage_id": "pep0621-P0227",
+   "text": "and using TOML dictionaries more extensively, respectively. The"
+  },
+  {
+   "passage_id": "pep0621-P0228",
+   "text": "decision on those PEPs can be found at"
+  },
+  {
+   "passage_id": "pep0621-P0229",
+   "text": "The authors briefly considered supporting both formats, but decided"
+  },
+  {
+   "passage_id": "pep0621-P0230",
+   "text": "that it would lead to confusion as people would need to be familiar"
+  },
+  {
+   "passage_id": "pep0621-P0231",
+   "text": "Require build back-ends to update pyproject.toml when generating an sdist"
+  },
+  {
+   "passage_id": "pep0621-P0232",
+   "text": "When this PEP was written, sdists did not require having static,"
+  },
+  {
+   "passage_id": "pep0621-P0233",
+   "text": "canonical metadata like this PEP does. The idea was then considered to"
+  },
+  {
+   "passage_id": "pep0621-P0234",
+   "text": "use this PEP as a way to get such metadata into sdists. In the end,"
+  },
+  {
+   "passage_id": "pep0621-P0235",
+   "text": "though, the idea of updating pyproject.toml was not generally"
+  },
+  {
+   "passage_id": "pep0621-P0236",
+   "text": "liked, and so the idea was rejected in favour of separately pursuing"
+  },
+  {
+   "passage_id": "pep0621-P0237",
+   "text": "In an earlier version of this PEP, tools were allowed to extend data"
+  },
+  {
+   "passage_id": "pep0621-P0238",
+   "text": "for fields. For instance, build back-ends could take the version"
+  },
+  {
+   "passage_id": "pep0621-P0239",
+   "text": "number and add a local version for when they built the wheel. Tools"
+  },
+  {
+   "passage_id": "pep0621-P0240",
+   "text": "could also add more trove classifiers for things like the license or"
+  },
+  {
+   "passage_id": "pep0621-P0241",
+   "text": "In the end, though, it was thought better to start out stricter and"
+  },
+  {
+   "passage_id": "pep0621-P0242",
+   "text": "contemplate loosening how static the data could be considered based"
+  },
+  {
+   "passage_id": "pep0621-P0243",
+   "text": "This document is placed in the public domain or under the"
+  }
+ ]
+}

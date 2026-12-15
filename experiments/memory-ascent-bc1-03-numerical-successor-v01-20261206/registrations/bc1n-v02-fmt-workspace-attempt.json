@@ -1,0 +1,27 @@
+{
+  "campaign": "memory-ascent-bc1-03-numerical-successor-v01-20261206",
+  "run_slug": "bc1n-v02-fmt-workspace-attempt",
+  "title": "cargo fmt --all over the whole successor workspace (failed attempt)",
+  "summary": "Failed attempt, kept as evidence. cargo fmt --all -- --check over the successor workspace stopped with 'The filename or extension is too long (os error 206)' while walking the workspace on Windows. This is a path-length failure of the tool, not a formatting diff. The per-package check on the two successor packages was run separately and is clean (run bc1n-v02-gateway-and-port-tests). Exploratory evidence, ai_only.",
+  "status": "failed",
+  "config_sha256": {
+    "cargo_lock": "a3a22fb5dbc8f7cdf52c0f2a05792350d334331d9bcc513fbeceda3a6b3fd421",
+    "workspace_manifest": "00ed4580c1f31a5b537d2a15ed9a506d1038d075febaee33eb02eaeebbe7dbbd"
+  },
+  "source_sha256": {},
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["bc1-03", "numerical-successor", "fmt", "failed-attempt", "windows-path-length", "exploratory", "ai-only"],
+  "artifacts": [
+    {"path": "../receipts/build-logs/v02-fmt-successor-workspace-PATH-ERROR.log", "artifact_class": "log", "media_type": "text/plain", "label": "cargo fmt --all failure: os error 206"}
+  ]
+}

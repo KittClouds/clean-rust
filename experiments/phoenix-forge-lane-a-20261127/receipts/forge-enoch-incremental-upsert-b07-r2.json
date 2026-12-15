@@ -1,0 +1,70 @@
+{
+  "benchmark_id": "PHOENIX_FORGE_ENOCH_B07_QPS_REMOVE_INSERT_PARITY",
+  "claim_scope": "one in-memory final-chapter replacement through the real QPS builder remove/insert path, compared with a clean full rebuild",
+  "correctness": {
+    "baseline_parser_parity": true,
+    "baseline_qps_matches_b08": true,
+    "builder_insert_external_document_id": 25,
+    "builder_remove_succeeded": true,
+    "clean_rebuild_fingerprint_blake3": "6c4e5aee139a4a46b5b1b775b8c9a85ea2983fc2451d49a68d3f73fde714e70b",
+    "clean_rebuild_search_only_fingerprint_blake3": "410be227bdd1fa8190b980dd6550ef96743aa4a5b8403b600411d06c36e86852",
+    "edited_parser_parity": true,
+    "exact_index_representation_parity": true,
+    "exact_query_result_parity": true,
+    "incremental_fingerprint_blake3": "6c4e5aee139a4a46b5b1b775b8c9a85ea2983fc2451d49a68d3f73fde714e70b",
+    "incremental_search_only_fingerprint_blake3": "410be227bdd1fa8190b980dd6550ef96743aa4a5b8403b600411d06c36e86852",
+    "structure_valid": true
+  },
+  "identities": {
+    "b08_receipt_sha256": "7d0b5aa33290cb84db7753ed176af6172dbd64685eea65e6984f4d33126ee645",
+    "edited_revision_sha256": "82b81dcd458b8a99756e6a0d34d80ce509ed79d7902122f9a67b224d6109aa00",
+    "parser_sha256": "23a26abd799a748209a2f48de5f3bf9f8ad248341b2a72826700e40fe32e3ad2",
+    "synthetic_replacement_body_sha256": "f769f42c633457bd13189641e14f0354228ebccc97e90eb6856ac3d1691c14b8",
+    "updated_external_id": 21474836486
+  },
+  "index_stats": {
+    "clean_rebuild": {
+      "documents": 25,
+      "estimated_bytes": 520566,
+      "positions": 34913,
+      "posting_rows": 9146,
+      "terms": 2755
+    },
+    "incremental_builder": {
+      "documents": 25,
+      "estimated_bytes": 520566,
+      "positions": 34913,
+      "posting_rows": 9146,
+      "terms": 2755
+    }
+  },
+  "limitations": [
+    "One source and one chapter replacement only; no rename, deletion, permission change, or multi-file generation was tested.",
+    "The retained mutable builder and clean index coexist only in this short process; durable incremental state is not qualified.",
+    "The full index postings are finalized again after the update; this is not a delta-published QPS index."
+  ],
+  "measurements": {
+    "builder_seed_full_tokenization_micros": 4449,
+    "clean_edited_full_rebuild_micros": 4917,
+    "incremental_remove_insert_and_finalize_micros": 3316,
+    "incremental_speedup_claimed": false
+  },
+  "receipt_revision": "r2",
+  "retention": {
+    "builder_token_data_persisted": false,
+    "edited_source_persisted": false,
+    "parsed_document_data_persisted": false,
+    "qps_indexes_persisted": false,
+    "receipt_contains_source_text": false
+  },
+  "schema": "phoenix_forge_enoch_incremental_upsert_b07_v01",
+  "source": {
+    "basename": "THE COMPLETE Enoch.txt",
+    "bytes": 329220,
+    "parsed_document_data_persisted": false,
+    "read_count": 1,
+    "sha256": "1fc90eda440053332599a1c88b4f89fae3174a4ded2129b2a3524e59019e40df",
+    "source_text_persisted": false
+  },
+  "status": "PASS"
+}

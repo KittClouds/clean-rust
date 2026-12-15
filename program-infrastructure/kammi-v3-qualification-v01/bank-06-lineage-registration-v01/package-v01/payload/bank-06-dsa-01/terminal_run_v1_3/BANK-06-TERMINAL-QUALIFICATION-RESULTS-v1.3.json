@@ -1,0 +1,4016 @@
+{
+  "schema": "bank06.qualification_results.v1.3",
+  "mode": "terminal",
+  "dry_run_mode": false,
+  "terminal_splits_opened": true,
+  "manifest_verification": {
+    "manifest_verified": true,
+    "files_checked": 28
+  },
+  "constitutional_and_firewall": {
+    "firewall_blocks_forbidden_keys": true,
+    "illegal_unavailable_closures": 0,
+    "state4_5_attempts": 0
+  },
+  "deterministic_replay": {
+    "predict_max_abs_diff": 0.0,
+    "episode_replay_exact": true
+  },
+  "track_A": {
+    "P1_PARAM": {
+      "E_PubBayes_EvalSpec_Floor": {
+        "expected_nll": 0.270348,
+        "realized_nll": 0.265219,
+        "expected_brier": 0.0,
+        "identifiable_concordance": 1.0,
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15963,
+            "crossing_count": 0,
+            "analytical_coverage": 0.999412,
+            "realized_coverage": 0.999311,
+            "mean_width": 0.135921,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.006769,
+            "realized_pinball_loss": 0.00655,
+            "bayes_expected_pinball_loss": 0.006769,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 12549,
+            "crossing_count": 0,
+            "analytical_coverage": 1.0,
+            "realized_coverage": 1.0,
+            "mean_width": 0.0,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.0,
+            "realized_pinball_loss": 0.0,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3414,
+            "crossing_count": 0,
+            "analytical_coverage": 0.997249,
+            "realized_coverage": 0.996778,
+            "mean_width": 0.635532,
+            "median_width": 0.608049,
+            "expected_pinball_loss": 0.031651,
+            "realized_pinball_loss": 0.030627,
+            "bayes_expected_pinball_loss": 0.031651,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "A2_ONLY": {
+            "n_rows": 1347,
+            "crossing_count": 0,
+            "analytical_coverage": 0.993645,
+            "realized_coverage": 0.992576,
+            "mean_width": 0.528994,
+            "median_width": 0.637204,
+            "expected_pinball_loss": 0.022563,
+            "realized_pinball_loss": 0.022084,
+            "bayes_expected_pinball_loss": 0.022563,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        }
+      },
+      "F_SimpleActionCond": {
+        "expected_nll": 0.379934,
+        "imm_expected_nll": 0.210173,
+        "realized_nll": 0.372424,
+        "excess_nll_vs_eval_bayes": 0.109586,
+        "excess_nll_95_upper_ci": 0.116549,
+        "expected_brier": 0.047941,
+        "ece_fc": 0.019656,
+        "identifiable_concordance": {
+          "identifiable_pairs": 46302,
+          "total_pairs": 54624,
+          "concordant": 42037,
+          "concordance_accuracy": 0.907887
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4154,
+          "pos_entropy_shock_A2": 0.6115,
+          "pos_entropy_shock_STOCHASTIC": 0.7731,
+          "pos_entropy_shock_GT0_STRATA": 0.7069,
+          "p_entropy_increase_ALL": 0.3971,
+          "p_entropy_increase_A2": -0.0111,
+          "EIG_disp_ALL": 0.7769,
+          "EIG_joint_Z_ALL": 0.7892,
+          "VOI_pi_ALL": 0.8632,
+          "q50_vs_exact_q50_ALL": 0.7417,
+          "q50_vs_realized_dh_ALL": 0.7409
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15963,
+            "crossing_count": 0,
+            "analytical_coverage": 0.93989,
+            "realized_coverage": 0.940989,
+            "mean_width": 0.233842,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.017008,
+            "realized_pinball_loss": 0.016656,
+            "bayes_expected_pinball_loss": 0.006769,
+            "pinball_excess_vs_bayes": 0.010239,
+            "pinball_excess_95_upper_ci": 0.010924
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 12549,
+            "crossing_count": 0,
+            "analytical_coverage": 0.963822,
+            "realized_coverage": 0.963822,
+            "mean_width": 0.119411,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.008836,
+            "realized_pinball_loss": 0.008836,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.008836,
+            "pinball_excess_95_upper_ci": 0.009624
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3414,
+            "crossing_count": 0,
+            "analytical_coverage": 0.851923,
+            "realized_coverage": 0.857059,
+            "mean_width": 0.654464,
+            "median_width": 0.636394,
+            "expected_pinball_loss": 0.047048,
+            "realized_pinball_loss": 0.045399,
+            "bayes_expected_pinball_loss": 0.031651,
+            "pinball_excess_vs_bayes": 0.015397,
+            "pinball_excess_95_upper_ci": 0.01599
+          },
+          "A2_ONLY": {
+            "n_rows": 1347,
+            "crossing_count": 0,
+            "analytical_coverage": 0.901662,
+            "realized_coverage": 0.908686,
+            "mean_width": 0.606937,
+            "median_width": 0.682199,
+            "expected_pinball_loss": 0.038968,
+            "realized_pinball_loss": 0.03742,
+            "bayes_expected_pinball_loss": 0.022563,
+            "pinball_excess_vs_bayes": 0.016406,
+            "pinball_excess_95_upper_ci": 0.017784
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 67.823,
+          "returned_tokens": 24.1531,
+          "scan_tokens": 342.6512,
+          "verif_units": 0.063,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.8392
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.8569,
+        "gap_recovery_over_F": 0.0
+      },
+      "G_FlatActionMLP": {
+        "expected_nll": 0.274131,
+        "imm_expected_nll": 0.186001,
+        "realized_nll": 0.267586,
+        "excess_nll_vs_eval_bayes": 0.003783,
+        "excess_nll_95_upper_ci": 0.004259,
+        "expected_brier": 0.001524,
+        "ece_fc": 0.00484,
+        "identifiable_concordance": {
+          "identifiable_pairs": 46302,
+          "total_pairs": 54624,
+          "concordant": 45770,
+          "concordance_accuracy": 0.98851
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4317,
+          "pos_entropy_shock_A2": 0.5739,
+          "pos_entropy_shock_STOCHASTIC": 0.7792,
+          "pos_entropy_shock_GT0_STRATA": 0.7973,
+          "p_entropy_increase_ALL": 0.3285,
+          "p_entropy_increase_A2": 0.1942,
+          "EIG_disp_ALL": 0.8008,
+          "EIG_joint_Z_ALL": 0.8219,
+          "VOI_pi_ALL": 0.9686,
+          "q50_vs_exact_q50_ALL": 0.8221,
+          "q50_vs_realized_dh_ALL": 0.7775
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15963,
+            "crossing_count": 0,
+            "analytical_coverage": 0.948011,
+            "realized_coverage": 0.949508,
+            "mean_width": 0.168512,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.01036,
+            "realized_pinball_loss": 0.010071,
+            "bayes_expected_pinball_loss": 0.006769,
+            "pinball_excess_vs_bayes": 0.003591,
+            "pinball_excess_95_upper_ci": 0.003761
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 12549,
+            "crossing_count": 0,
+            "analytical_coverage": 0.972109,
+            "realized_coverage": 0.972109,
+            "mean_width": 0.038621,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.002408,
+            "realized_pinball_loss": 0.002408,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.002408,
+            "pinball_excess_95_upper_ci": 0.002588
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3414,
+            "crossing_count": 0,
+            "analytical_coverage": 0.85943,
+            "realized_coverage": 0.866432,
+            "mean_width": 0.645957,
+            "median_width": 0.625099,
+            "expected_pinball_loss": 0.03959,
+            "realized_pinball_loss": 0.038239,
+            "bayes_expected_pinball_loss": 0.031651,
+            "pinball_excess_vs_bayes": 0.007939,
+            "pinball_excess_95_upper_ci": 0.008169
+          },
+          "A2_ONLY": {
+            "n_rows": 1347,
+            "crossing_count": 0,
+            "analytical_coverage": 0.911585,
+            "realized_coverage": 0.919822,
+            "mean_width": 0.537732,
+            "median_width": 0.553495,
+            "expected_pinball_loss": 0.027803,
+            "realized_pinball_loss": 0.026744,
+            "bayes_expected_pinball_loss": 0.022563,
+            "pinball_excess_vs_bayes": 0.00524,
+            "pinball_excess_95_upper_ci": 0.00557
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 34.7895,
+          "returned_tokens": 11.7437,
+          "scan_tokens": 290.9065,
+          "verif_units": 0.0091,
+          "prg_ops": 0.0,
+          "synthetic_ms": 0.9407
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.9951,
+        "gap_recovery_over_F": 0.9655
+      },
+      "G_FactorizedPred": {
+        "expected_nll": 0.274243,
+        "imm_expected_nll": 0.185428,
+        "realized_nll": 0.267665,
+        "excess_nll_vs_eval_bayes": 0.003895,
+        "excess_nll_95_upper_ci": 0.004289,
+        "expected_brier": 0.001736,
+        "ece_fc": 0.00432,
+        "identifiable_concordance": {
+          "identifiable_pairs": 46302,
+          "total_pairs": 54624,
+          "concordant": 45852,
+          "concordance_accuracy": 0.990281
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4399,
+          "pos_entropy_shock_A2": 0.821,
+          "pos_entropy_shock_STOCHASTIC": 0.8148,
+          "pos_entropy_shock_GT0_STRATA": 0.8145,
+          "p_entropy_increase_ALL": 0.4146,
+          "p_entropy_increase_A2": 0.5939,
+          "EIG_disp_ALL": 0.8011,
+          "EIG_joint_Z_ALL": 0.8261,
+          "VOI_pi_ALL": 0.9739,
+          "q50_vs_exact_q50_ALL": 0.8419,
+          "q50_vs_realized_dh_ALL": 0.7766
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15963,
+            "crossing_count": 0,
+            "analytical_coverage": 0.91646,
+            "realized_coverage": 0.917183,
+            "mean_width": 0.160786,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.009545,
+            "realized_pinball_loss": 0.009297,
+            "bayes_expected_pinball_loss": 0.006769,
+            "pinball_excess_vs_bayes": 0.002776,
+            "pinball_excess_95_upper_ci": 0.002904
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 12549,
+            "crossing_count": 0,
+            "analytical_coverage": 0.923659,
+            "realized_coverage": 0.923659,
+            "mean_width": 0.026564,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.002199,
+            "realized_pinball_loss": 0.002199,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.002199,
+            "pinball_excess_95_upper_ci": 0.002345
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3414,
+            "crossing_count": 0,
+            "analytical_coverage": 0.89,
+            "realized_coverage": 0.89338,
+            "mean_width": 0.654151,
+            "median_width": 0.619338,
+            "expected_pinball_loss": 0.03655,
+            "realized_pinball_loss": 0.035387,
+            "bayes_expected_pinball_loss": 0.031651,
+            "pinball_excess_vs_bayes": 0.0049,
+            "pinball_excess_95_upper_ci": 0.005083
+          },
+          "A2_ONLY": {
+            "n_rows": 1347,
+            "crossing_count": 0,
+            "analytical_coverage": 0.944308,
+            "realized_coverage": 0.951745,
+            "mean_width": 0.545255,
+            "median_width": 0.461673,
+            "expected_pinball_loss": 0.026198,
+            "realized_pinball_loss": 0.025363,
+            "bayes_expected_pinball_loss": 0.022563,
+            "pinball_excess_vs_bayes": 0.003635,
+            "pinball_excess_95_upper_ci": 0.003873
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 48.3063,
+          "returned_tokens": 16.8508,
+          "scan_tokens": 329.7992,
+          "verif_units": 0.008,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0046
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.9949,
+        "gap_recovery_over_F": 0.9645
+      },
+      "Ab1_StateOnly": {
+        "expected_nll": 1.036157,
+        "imm_expected_nll": 1.011346,
+        "realized_nll": 1.030653,
+        "excess_nll_vs_eval_bayes": 0.765809,
+        "excess_nll_95_upper_ci": 0.780332,
+        "expected_brier": 0.422649,
+        "ece_fc": 0.003196,
+        "identifiable_concordance": {
+          "identifiable_pairs": 46302,
+          "total_pairs": 54624,
+          "concordant": 0,
+          "concordance_accuracy": 0.0
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.1436,
+          "pos_entropy_shock_A2": -0.0413,
+          "pos_entropy_shock_STOCHASTIC": 0.2685,
+          "pos_entropy_shock_GT0_STRATA": 0.7683,
+          "p_entropy_increase_ALL": 0.1722,
+          "p_entropy_increase_A2": -0.1537,
+          "EIG_disp_ALL": 0.4407,
+          "EIG_joint_Z_ALL": 0.4228,
+          "VOI_pi_ALL": 0.3675,
+          "q50_vs_exact_q50_ALL": 0.169,
+          "q50_vs_realized_dh_ALL": 0.1819
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15963,
+            "crossing_count": 0,
+            "analytical_coverage": 0.916266,
+            "realized_coverage": 0.916996,
+            "mean_width": 0.616935,
+            "median_width": 0.525777,
+            "expected_pinball_loss": 0.035909,
+            "realized_pinball_loss": 0.035591,
+            "bayes_expected_pinball_loss": 0.006769,
+            "pinball_excess_vs_bayes": 0.02914,
+            "pinball_excess_95_upper_ci": 0.030529
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 12549,
+            "crossing_count": 0,
+            "analytical_coverage": 0.94653,
+            "realized_coverage": 0.94653,
+            "mean_width": 0.517628,
+            "median_width": 0.497402,
+            "expected_pinball_loss": 0.020582,
+            "realized_pinball_loss": 0.020582,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.020582,
+            "pinball_excess_95_upper_ci": 0.021994
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3414,
+            "crossing_count": 0,
+            "analytical_coverage": 0.805026,
+            "realized_coverage": 0.808436,
+            "mean_width": 0.981963,
+            "median_width": 1.146855,
+            "expected_pinball_loss": 0.092246,
+            "realized_pinball_loss": 0.090761,
+            "bayes_expected_pinball_loss": 0.031651,
+            "pinball_excess_vs_bayes": 0.060596,
+            "pinball_excess_95_upper_ci": 0.062024
+          },
+          "A2_ONLY": {
+            "n_rows": 1347,
+            "crossing_count": 0,
+            "analytical_coverage": 0.94881,
+            "realized_coverage": 0.95026,
+            "mean_width": 0.766305,
+            "median_width": 0.742505,
+            "expected_pinball_loss": 0.05628,
+            "realized_pinball_loss": 0.054913,
+            "bayes_expected_pinball_loss": 0.022563,
+            "pinball_excess_vs_bayes": 0.033717,
+            "pinball_excess_95_upper_ci": 0.035735
+          },
+          "terminal_action_max_abs_quantile_err": 1.31141818
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 102.4306,
+          "returned_tokens": 42.4351,
+          "scan_tokens": 377.7659,
+          "verif_units": 0.2186,
+          "prg_ops": 0.0,
+          "synthetic_ms": 7.4494
+        },
+        "a7_deterministic_max_abs_err": 105.64753723
+      },
+      "Ab2_ActionOnly": {
+        "expected_nll": 0.547921,
+        "imm_expected_nll": 0.258094,
+        "realized_nll": 0.544487,
+        "excess_nll_vs_eval_bayes": 0.277574,
+        "excess_nll_95_upper_ci": 0.298118,
+        "expected_brier": 0.144561,
+        "ece_fc": 0.006431,
+        "identifiable_concordance": {
+          "identifiable_pairs": 46302,
+          "total_pairs": 54624,
+          "concordant": 42546,
+          "concordance_accuracy": 0.91888
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.3668,
+          "pos_entropy_shock_A2": 0.0,
+          "pos_entropy_shock_STOCHASTIC": 0.4285,
+          "pos_entropy_shock_GT0_STRATA": -0.0243,
+          "p_entropy_increase_ALL": 0.3598,
+          "p_entropy_increase_A2": 0.0,
+          "EIG_disp_ALL": 0.6906,
+          "EIG_joint_Z_ALL": 0.7348,
+          "VOI_pi_ALL": 0.8648,
+          "q50_vs_exact_q50_ALL": 0.665,
+          "q50_vs_realized_dh_ALL": 0.6611
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15963,
+            "crossing_count": 0,
+            "analytical_coverage": 0.95393,
+            "realized_coverage": 0.955773,
+            "mean_width": 0.368721,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.025846,
+            "realized_pinball_loss": 0.025422,
+            "bayes_expected_pinball_loss": 0.006769,
+            "pinball_excess_vs_bayes": 0.019077,
+            "pinball_excess_95_upper_ci": 0.019832
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 12549,
+            "crossing_count": 0,
+            "analytical_coverage": 0.979281,
+            "realized_coverage": 0.979281,
+            "mean_width": 0.237617,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.015145,
+            "realized_pinball_loss": 0.015145,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.015145,
+            "pinball_excess_95_upper_ci": 0.015988
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3414,
+            "crossing_count": 0,
+            "analytical_coverage": 0.860745,
+            "realized_coverage": 0.869361,
+            "mean_width": 0.850625,
+            "median_width": 0.913185,
+            "expected_pinball_loss": 0.065181,
+            "realized_pinball_loss": 0.063197,
+            "bayes_expected_pinball_loss": 0.031651,
+            "pinball_excess_vs_bayes": 0.033531,
+            "pinball_excess_95_upper_ci": 0.034145
+          },
+          "A2_ONLY": {
+            "n_rows": 1347,
+            "crossing_count": 0,
+            "analytical_coverage": 0.87481,
+            "realized_coverage": 0.883445,
+            "mean_width": 0.896145,
+            "median_width": 0.888022,
+            "expected_pinball_loss": 0.051429,
+            "realized_pinball_loss": 0.049857,
+            "bayes_expected_pinball_loss": 0.022563,
+            "pinball_excess_vs_bayes": 0.028866,
+            "pinball_excess_95_upper_ci": 0.030293
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 67.4459,
+          "returned_tokens": 24.8899,
+          "scan_tokens": 341.2498,
+          "verif_units": 0.051,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.8434
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "Ab3_Markov_S_Only": {
+        "expected_nll": 0.277541,
+        "imm_expected_nll": 0.187342,
+        "realized_nll": 0.270729,
+        "excess_nll_vs_eval_bayes": 0.007193,
+        "excess_nll_95_upper_ci": 0.008773,
+        "expected_brier": 0.002714,
+        "ece_fc": 0.005701,
+        "identifiable_concordance": {
+          "identifiable_pairs": 46302,
+          "total_pairs": 54624,
+          "concordant": 45516,
+          "concordance_accuracy": 0.983024
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4283,
+          "pos_entropy_shock_A2": 0.7661,
+          "pos_entropy_shock_STOCHASTIC": 0.805,
+          "pos_entropy_shock_GT0_STRATA": 0.8641,
+          "p_entropy_increase_ALL": 0.4225,
+          "p_entropy_increase_A2": 0.5692,
+          "EIG_disp_ALL": 0.7959,
+          "EIG_joint_Z_ALL": 0.8221,
+          "VOI_pi_ALL": 0.9711,
+          "q50_vs_exact_q50_ALL": 0.8381,
+          "q50_vs_realized_dh_ALL": 0.7755
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15963,
+            "crossing_count": 0,
+            "analytical_coverage": 0.954148,
+            "realized_coverage": 0.955522,
+            "mean_width": 0.179252,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.009956,
+            "realized_pinball_loss": 0.009703,
+            "bayes_expected_pinball_loss": 0.006769,
+            "pinball_excess_vs_bayes": 0.003187,
+            "pinball_excess_95_upper_ci": 0.003449
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 12549,
+            "crossing_count": 0,
+            "analytical_coverage": 0.965655,
+            "realized_coverage": 0.965655,
+            "mean_width": 0.043707,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.002692,
+            "realized_pinball_loss": 0.002692,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.002692,
+            "pinball_excess_95_upper_ci": 0.003016
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3414,
+            "crossing_count": 0,
+            "analytical_coverage": 0.911851,
+            "realized_coverage": 0.918278,
+            "mean_width": 0.677481,
+            "median_width": 0.655726,
+            "expected_pinball_loss": 0.036659,
+            "realized_pinball_loss": 0.035474,
+            "bayes_expected_pinball_loss": 0.031651,
+            "pinball_excess_vs_bayes": 0.005008,
+            "pinball_excess_95_upper_ci": 0.005183
+          },
+          "A2_ONLY": {
+            "n_rows": 1347,
+            "crossing_count": 0,
+            "analytical_coverage": 0.936707,
+            "realized_coverage": 0.939866,
+            "mean_width": 0.548322,
+            "median_width": 0.465785,
+            "expected_pinball_loss": 0.026346,
+            "realized_pinball_loss": 0.025589,
+            "bayes_expected_pinball_loss": 0.022563,
+            "pinball_excess_vs_bayes": 0.003783,
+            "pinball_excess_95_upper_ci": 0.003995
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 50.0071,
+          "returned_tokens": 17.3734,
+          "scan_tokens": 340.9198,
+          "verif_units": 0.0096,
+          "prg_ops": 0.0,
+          "synthetic_ms": 0.9831
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "Ab4_UnsignedEntropyOnly": {
+        "expected_nll": 0.274613,
+        "imm_expected_nll": 0.185157,
+        "realized_nll": 0.267848,
+        "excess_nll_vs_eval_bayes": 0.004265,
+        "excess_nll_95_upper_ci": 0.00496,
+        "expected_brier": 0.001693,
+        "ece_fc": 0.004792,
+        "identifiable_concordance": {
+          "identifiable_pairs": 46302,
+          "total_pairs": 54624,
+          "concordant": 45787,
+          "concordance_accuracy": 0.988877
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": -0.0713,
+          "pos_entropy_shock_A2": -0.004,
+          "pos_entropy_shock_STOCHASTIC": -0.0637,
+          "pos_entropy_shock_GT0_STRATA": 0.1335,
+          "p_entropy_increase_ALL": 0.0453,
+          "p_entropy_increase_A2": -0.1836,
+          "EIG_disp_ALL": 0.8041,
+          "EIG_joint_Z_ALL": 0.8257,
+          "VOI_pi_ALL": 0.9637,
+          "q50_vs_exact_q50_ALL": 0.7854,
+          "q50_vs_realized_dh_ALL": 0.7725
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15963,
+            "crossing_count": 0,
+            "analytical_coverage": 0.935097,
+            "realized_coverage": 0.935664,
+            "mean_width": 0.148401,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.009567,
+            "realized_pinball_loss": 0.009251,
+            "bayes_expected_pinball_loss": 0.006769,
+            "pinball_excess_vs_bayes": 0.002798,
+            "pinball_excess_95_upper_ci": 0.002984
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 12549,
+            "crossing_count": 0,
+            "analytical_coverage": 0.964061,
+            "realized_coverage": 0.964061,
+            "mean_width": 0.027821,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.001577,
+            "realized_pinball_loss": 0.001577,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.001577,
+            "pinball_excess_95_upper_ci": 0.001708
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3414,
+            "crossing_count": 0,
+            "analytical_coverage": 0.828635,
+            "realized_coverage": 0.831283,
+            "mean_width": 0.591621,
+            "median_width": 0.598612,
+            "expected_pinball_loss": 0.038933,
+            "realized_pinball_loss": 0.037458,
+            "bayes_expected_pinball_loss": 0.031651,
+            "pinball_excess_vs_bayes": 0.007283,
+            "pinball_excess_95_upper_ci": 0.00775
+          },
+          "A2_ONLY": {
+            "n_rows": 1347,
+            "crossing_count": 0,
+            "analytical_coverage": 0.901091,
+            "realized_coverage": 0.902747,
+            "mean_width": 0.456832,
+            "median_width": 0.416745,
+            "expected_pinball_loss": 0.027677,
+            "realized_pinball_loss": 0.026456,
+            "bayes_expected_pinball_loss": 0.022563,
+            "pinball_excess_vs_bayes": 0.005115,
+            "pinball_excess_95_upper_ci": 0.005526
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 52.9926,
+          "returned_tokens": 17.8246,
+          "scan_tokens": 343.6813,
+          "verif_units": 0.0095,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0277
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "G_Factorized_nll_holm_vs": {
+        "Ab1_StateOnly": {
+          "delta_nll": 0.761914,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "Ab2_ActionOnly": {
+          "delta_nll": 0.273678,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "F_SimpleActionCond": {
+          "delta_nll": 0.105691,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "G_FlatActionMLP": {
+          "delta_nll": -0.000113,
+          "raw_p": 0.887056,
+          "holm_p": 0.887056
+        }
+      }
+    },
+    "P3a_COMP": {
+      "E_PubBayes_EvalSpec_Floor": {
+        "expected_nll": 0.252414,
+        "realized_nll": 0.245128,
+        "expected_brier": 0.0,
+        "identifiable_concordance": 1.0,
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15240,
+            "crossing_count": 0,
+            "analytical_coverage": 0.999473,
+            "realized_coverage": 0.999409,
+            "mean_width": 0.14427,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.007409,
+            "realized_pinball_loss": 0.007649,
+            "bayes_expected_pinball_loss": 0.007409,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 11718,
+            "crossing_count": 0,
+            "analytical_coverage": 1.0,
+            "realized_coverage": 1.0,
+            "mean_width": 0.0,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.0,
+            "realized_pinball_loss": 0.0,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3522,
+            "crossing_count": 0,
+            "analytical_coverage": 0.997718,
+            "realized_coverage": 0.997445,
+            "mean_width": 0.624267,
+            "median_width": 0.600555,
+            "expected_pinball_loss": 0.03206,
+            "realized_pinball_loss": 0.033099,
+            "bayes_expected_pinball_loss": 0.03206,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "A2_ONLY": {
+            "n_rows": 1407,
+            "crossing_count": 0,
+            "analytical_coverage": 0.994782,
+            "realized_coverage": 0.994314,
+            "mean_width": 0.503593,
+            "median_width": 0.633898,
+            "expected_pinball_loss": 0.022655,
+            "realized_pinball_loss": 0.023109,
+            "bayes_expected_pinball_loss": 0.022655,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        }
+      },
+      "F_SimpleActionCond": {
+        "expected_nll": 0.36349,
+        "imm_expected_nll": 0.218037,
+        "realized_nll": 0.354831,
+        "excess_nll_vs_eval_bayes": 0.111076,
+        "excess_nll_95_upper_ci": 0.117997,
+        "expected_brier": 0.048938,
+        "ece_fc": 0.023031,
+        "identifiable_concordance": {
+          "identifiable_pairs": 41890,
+          "total_pairs": 51261,
+          "concordant": 38202,
+          "concordance_accuracy": 0.91196
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4523,
+          "pos_entropy_shock_A2": 0.5409,
+          "pos_entropy_shock_STOCHASTIC": 0.7936,
+          "pos_entropy_shock_GT0_STRATA": 0.7806,
+          "p_entropy_increase_ALL": 0.4348,
+          "p_entropy_increase_A2": 0.1681,
+          "EIG_disp_ALL": 0.7686,
+          "EIG_joint_Z_ALL": 0.7984,
+          "VOI_pi_ALL": 0.8474,
+          "q50_vs_exact_q50_ALL": 0.7226,
+          "q50_vs_realized_dh_ALL": 0.6931
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15240,
+            "crossing_count": 0,
+            "analytical_coverage": 0.941133,
+            "realized_coverage": 0.938714,
+            "mean_width": 0.251692,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.017813,
+            "realized_pinball_loss": 0.018204,
+            "bayes_expected_pinball_loss": 0.007409,
+            "pinball_excess_vs_bayes": 0.010404,
+            "pinball_excess_95_upper_ci": 0.011101
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 11718,
+            "crossing_count": 0,
+            "analytical_coverage": 0.969534,
+            "realized_coverage": 0.969534,
+            "mean_width": 0.125618,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.008727,
+            "realized_pinball_loss": 0.008727,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.008727,
+            "pinball_excess_95_upper_ci": 0.009507
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3522,
+            "crossing_count": 0,
+            "analytical_coverage": 0.846639,
+            "realized_coverage": 0.836173,
+            "mean_width": 0.671154,
+            "median_width": 0.650585,
+            "expected_pinball_loss": 0.048043,
+            "realized_pinball_loss": 0.049736,
+            "bayes_expected_pinball_loss": 0.03206,
+            "pinball_excess_vs_bayes": 0.015983,
+            "pinball_excess_95_upper_ci": 0.016711
+          },
+          "A2_ONLY": {
+            "n_rows": 1407,
+            "crossing_count": 0,
+            "analytical_coverage": 0.894739,
+            "realized_coverage": 0.892679,
+            "mean_width": 0.623004,
+            "median_width": 0.675214,
+            "expected_pinball_loss": 0.0399,
+            "realized_pinball_loss": 0.03994,
+            "bayes_expected_pinball_loss": 0.022655,
+            "pinball_excess_vs_bayes": 0.017245,
+            "pinball_excess_95_upper_ci": 0.018851
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 69.7447,
+          "returned_tokens": 24.0715,
+          "scan_tokens": 377.5014,
+          "verif_units": 0.0604,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.9711
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.8462,
+        "gap_recovery_over_F": 0.0
+      },
+      "G_FlatActionMLP": {
+        "expected_nll": 0.255994,
+        "imm_expected_nll": 0.194409,
+        "realized_nll": 0.248491,
+        "excess_nll_vs_eval_bayes": 0.003579,
+        "excess_nll_95_upper_ci": 0.00431,
+        "expected_brier": 0.00151,
+        "ece_fc": 0.005591,
+        "identifiable_concordance": {
+          "identifiable_pairs": 41890,
+          "total_pairs": 51261,
+          "concordant": 41427,
+          "concordance_accuracy": 0.988947
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4745,
+          "pos_entropy_shock_A2": 0.5892,
+          "pos_entropy_shock_STOCHASTIC": 0.8107,
+          "pos_entropy_shock_GT0_STRATA": 0.8215,
+          "p_entropy_increase_ALL": 0.399,
+          "p_entropy_increase_A2": 0.3275,
+          "EIG_disp_ALL": 0.8036,
+          "EIG_joint_Z_ALL": 0.83,
+          "VOI_pi_ALL": 0.9587,
+          "q50_vs_exact_q50_ALL": 0.8107,
+          "q50_vs_realized_dh_ALL": 0.7438
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15240,
+            "crossing_count": 0,
+            "analytical_coverage": 0.955971,
+            "realized_coverage": 0.954199,
+            "mean_width": 0.180749,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.011095,
+            "realized_pinball_loss": 0.01134,
+            "bayes_expected_pinball_loss": 0.007409,
+            "pinball_excess_vs_bayes": 0.003686,
+            "pinball_excess_95_upper_ci": 0.003943
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 11718,
+            "crossing_count": 0,
+            "analytical_coverage": 0.979689,
+            "realized_coverage": 0.979689,
+            "mean_width": 0.040136,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.002318,
+            "realized_pinball_loss": 0.002318,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.002318,
+            "pinball_excess_95_upper_ci": 0.002547
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3522,
+            "crossing_count": 0,
+            "analytical_coverage": 0.877058,
+            "realized_coverage": 0.869392,
+            "mean_width": 0.64858,
+            "median_width": 0.63221,
+            "expected_pinball_loss": 0.040297,
+            "realized_pinball_loss": 0.041355,
+            "bayes_expected_pinball_loss": 0.03206,
+            "pinball_excess_vs_bayes": 0.008237,
+            "pinball_excess_95_upper_ci": 0.008642
+          },
+          "A2_ONLY": {
+            "n_rows": 1407,
+            "crossing_count": 0,
+            "analytical_coverage": 0.916117,
+            "realized_coverage": 0.92253,
+            "mean_width": 0.53731,
+            "median_width": 0.60561,
+            "expected_pinball_loss": 0.028593,
+            "realized_pinball_loss": 0.028234,
+            "bayes_expected_pinball_loss": 0.022655,
+            "pinball_excess_vs_bayes": 0.005938,
+            "pinball_excess_95_upper_ci": 0.00669
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 35.9059,
+          "returned_tokens": 12.1896,
+          "scan_tokens": 324.653,
+          "verif_units": 0.0086,
+          "prg_ops": 0.0,
+          "synthetic_ms": 0.9567
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.995,
+        "gap_recovery_over_F": 0.9678
+      },
+      "G_FactorizedPred": {
+        "expected_nll": 0.256169,
+        "imm_expected_nll": 0.193941,
+        "realized_nll": 0.248529,
+        "excess_nll_vs_eval_bayes": 0.003755,
+        "excess_nll_95_upper_ci": 0.004346,
+        "expected_brier": 0.00154,
+        "ece_fc": 0.007907,
+        "identifiable_concordance": {
+          "identifiable_pairs": 41890,
+          "total_pairs": 51261,
+          "concordant": 41550,
+          "concordance_accuracy": 0.991884
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4857,
+          "pos_entropy_shock_A2": 0.8382,
+          "pos_entropy_shock_STOCHASTIC": 0.8389,
+          "pos_entropy_shock_GT0_STRATA": 0.7936,
+          "p_entropy_increase_ALL": 0.4625,
+          "p_entropy_increase_A2": 0.6654,
+          "EIG_disp_ALL": 0.8004,
+          "EIG_joint_Z_ALL": 0.8348,
+          "VOI_pi_ALL": 0.9636,
+          "q50_vs_exact_q50_ALL": 0.8434,
+          "q50_vs_realized_dh_ALL": 0.7357
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15240,
+            "crossing_count": 0,
+            "analytical_coverage": 0.933558,
+            "realized_coverage": 0.931562,
+            "mean_width": 0.174842,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.010171,
+            "realized_pinball_loss": 0.01041,
+            "bayes_expected_pinball_loss": 0.007409,
+            "pinball_excess_vs_bayes": 0.002762,
+            "pinball_excess_95_upper_ci": 0.002947
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 11718,
+            "crossing_count": 0,
+            "analytical_coverage": 0.939239,
+            "realized_coverage": 0.939239,
+            "mean_width": 0.0287,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.001998,
+            "realized_pinball_loss": 0.001998,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.001998,
+            "pinball_excess_95_upper_ci": 0.002162
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3522,
+            "crossing_count": 0,
+            "analytical_coverage": 0.914658,
+            "realized_coverage": 0.906019,
+            "mean_width": 0.661071,
+            "median_width": 0.630227,
+            "expected_pinball_loss": 0.037365,
+            "realized_pinball_loss": 0.038399,
+            "bayes_expected_pinball_loss": 0.03206,
+            "pinball_excess_vs_bayes": 0.005305,
+            "pinball_excess_95_upper_ci": 0.005619
+          },
+          "A2_ONLY": {
+            "n_rows": 1407,
+            "crossing_count": 0,
+            "analytical_coverage": 0.945173,
+            "realized_coverage": 0.938166,
+            "mean_width": 0.545335,
+            "median_width": 0.561289,
+            "expected_pinball_loss": 0.027223,
+            "realized_pinball_loss": 0.02729,
+            "bayes_expected_pinball_loss": 0.022655,
+            "pinball_excess_vs_bayes": 0.004568,
+            "pinball_excess_95_upper_ci": 0.00508
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 50.2349,
+          "returned_tokens": 17.5604,
+          "scan_tokens": 367.1212,
+          "verif_units": 0.0076,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0085
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.9948,
+        "gap_recovery_over_F": 0.9662
+      },
+      "Ab1_StateOnly": {
+        "expected_nll": 0.974485,
+        "imm_expected_nll": 1.035438,
+        "realized_nll": 0.964759,
+        "excess_nll_vs_eval_bayes": 0.72207,
+        "excess_nll_95_upper_ci": 0.740914,
+        "expected_brier": 0.398146,
+        "ece_fc": 0.003634,
+        "identifiable_concordance": {
+          "identifiable_pairs": 41890,
+          "total_pairs": 51261,
+          "concordant": 0,
+          "concordance_accuracy": 0.0
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.2421,
+          "pos_entropy_shock_A2": 0.2322,
+          "pos_entropy_shock_STOCHASTIC": 0.4794,
+          "pos_entropy_shock_GT0_STRATA": 0.8202,
+          "p_entropy_increase_ALL": 0.2542,
+          "p_entropy_increase_A2": 0.1214,
+          "EIG_disp_ALL": 0.4445,
+          "EIG_joint_Z_ALL": 0.4373,
+          "VOI_pi_ALL": 0.3974,
+          "q50_vs_exact_q50_ALL": 0.1489,
+          "q50_vs_realized_dh_ALL": 0.1734
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15240,
+            "crossing_count": 0,
+            "analytical_coverage": 0.915532,
+            "realized_coverage": 0.912664,
+            "mean_width": 0.615699,
+            "median_width": 0.537151,
+            "expected_pinball_loss": 0.035089,
+            "realized_pinball_loss": 0.035412,
+            "bayes_expected_pinball_loss": 0.007409,
+            "pinball_excess_vs_bayes": 0.02768,
+            "pinball_excess_95_upper_ci": 0.02892
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 11718,
+            "crossing_count": 0,
+            "analytical_coverage": 0.949053,
+            "realized_coverage": 0.949053,
+            "mean_width": 0.514075,
+            "median_width": 0.496782,
+            "expected_pinball_loss": 0.019057,
+            "realized_pinball_loss": 0.019057,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.019057,
+            "pinball_excess_95_upper_ci": 0.020363
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3522,
+            "crossing_count": 0,
+            "analytical_coverage": 0.804006,
+            "realized_coverage": 0.791596,
+            "mean_width": 0.953812,
+            "median_width": 1.129206,
+            "expected_pinball_loss": 0.08843,
+            "realized_pinball_loss": 0.089829,
+            "bayes_expected_pinball_loss": 0.03206,
+            "pinball_excess_vs_bayes": 0.05637,
+            "pinball_excess_95_upper_ci": 0.058225
+          },
+          "A2_ONLY": {
+            "n_rows": 1407,
+            "crossing_count": 0,
+            "analytical_coverage": 0.92793,
+            "realized_coverage": 0.92253,
+            "mean_width": 0.749571,
+            "median_width": 0.713616,
+            "expected_pinball_loss": 0.053441,
+            "realized_pinball_loss": 0.05386,
+            "bayes_expected_pinball_loss": 0.022655,
+            "pinball_excess_vs_bayes": 0.030786,
+            "pinball_excess_95_upper_ci": 0.03279
+          },
+          "terminal_action_max_abs_quantile_err": 1.31632614
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 103.983,
+          "returned_tokens": 42.6787,
+          "scan_tokens": 411.94,
+          "verif_units": 0.2057,
+          "prg_ops": 0.0,
+          "synthetic_ms": 7.2187
+        },
+        "a7_deterministic_max_abs_err": 106.70709229
+      },
+      "Ab2_ActionOnly": {
+        "expected_nll": 0.618655,
+        "imm_expected_nll": 0.267724,
+        "realized_nll": 0.612061,
+        "excess_nll_vs_eval_bayes": 0.36624,
+        "excess_nll_95_upper_ci": 0.400364,
+        "expected_brier": 0.204901,
+        "ece_fc": 0.009797,
+        "identifiable_concordance": {
+          "identifiable_pairs": 41890,
+          "total_pairs": 51261,
+          "concordant": 38507,
+          "concordance_accuracy": 0.919241
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.3961,
+          "pos_entropy_shock_A2": 0.0,
+          "pos_entropy_shock_STOCHASTIC": 0.3931,
+          "pos_entropy_shock_GT0_STRATA": -0.0193,
+          "p_entropy_increase_ALL": 0.3883,
+          "p_entropy_increase_A2": 0.0,
+          "EIG_disp_ALL": 0.6772,
+          "EIG_joint_Z_ALL": 0.7367,
+          "VOI_pi_ALL": 0.8451,
+          "q50_vs_exact_q50_ALL": 0.632,
+          "q50_vs_realized_dh_ALL": 0.6086
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15240,
+            "crossing_count": 0,
+            "analytical_coverage": 0.955646,
+            "realized_coverage": 0.953412,
+            "mean_width": 0.383329,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.026679,
+            "realized_pinball_loss": 0.027177,
+            "bayes_expected_pinball_loss": 0.007409,
+            "pinball_excess_vs_bayes": 0.01927,
+            "pinball_excess_95_upper_ci": 0.01998
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 11718,
+            "crossing_count": 0,
+            "analytical_coverage": 0.986602,
+            "realized_coverage": 0.986602,
+            "mean_width": 0.238411,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.014955,
+            "realized_pinball_loss": 0.014955,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.014955,
+            "pinball_excess_95_upper_ci": 0.015798
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3522,
+            "crossing_count": 0,
+            "analytical_coverage": 0.852652,
+            "realized_coverage": 0.842987,
+            "mean_width": 0.865483,
+            "median_width": 0.913185,
+            "expected_pinball_loss": 0.065688,
+            "realized_pinball_loss": 0.067843,
+            "bayes_expected_pinball_loss": 0.03206,
+            "pinball_excess_vs_bayes": 0.033628,
+            "pinball_excess_95_upper_ci": 0.034206
+          },
+          "A2_ONLY": {
+            "n_rows": 1407,
+            "crossing_count": 0,
+            "analytical_coverage": 0.867603,
+            "realized_coverage": 0.859275,
+            "mean_width": 0.896145,
+            "median_width": 0.888022,
+            "expected_pinball_loss": 0.051369,
+            "realized_pinball_loss": 0.052116,
+            "bayes_expected_pinball_loss": 0.022655,
+            "pinball_excess_vs_bayes": 0.028714,
+            "pinball_excess_95_upper_ci": 0.030053
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 69.8361,
+          "returned_tokens": 24.8658,
+          "scan_tokens": 375.7487,
+          "verif_units": 0.0571,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.982
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "Ab3_Markov_S_Only": {
+        "expected_nll": 0.25847,
+        "imm_expected_nll": 0.195032,
+        "realized_nll": 0.249904,
+        "excess_nll_vs_eval_bayes": 0.006055,
+        "excess_nll_95_upper_ci": 0.007334,
+        "expected_brier": 0.002357,
+        "ece_fc": 0.004366,
+        "identifiable_concordance": {
+          "identifiable_pairs": 41890,
+          "total_pairs": 51261,
+          "concordant": 41206,
+          "concordance_accuracy": 0.983672
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4714,
+          "pos_entropy_shock_A2": 0.7488,
+          "pos_entropy_shock_STOCHASTIC": 0.8307,
+          "pos_entropy_shock_GT0_STRATA": 0.8389,
+          "p_entropy_increase_ALL": 0.4655,
+          "p_entropy_increase_A2": 0.6557,
+          "EIG_disp_ALL": 0.7977,
+          "EIG_joint_Z_ALL": 0.831,
+          "VOI_pi_ALL": 0.9617,
+          "q50_vs_exact_q50_ALL": 0.8384,
+          "q50_vs_realized_dh_ALL": 0.736
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15240,
+            "crossing_count": 0,
+            "analytical_coverage": 0.965219,
+            "realized_coverage": 0.96273,
+            "mean_width": 0.191719,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.010475,
+            "realized_pinball_loss": 0.010708,
+            "bayes_expected_pinball_loss": 0.007409,
+            "pinball_excess_vs_bayes": 0.003065,
+            "pinball_excess_95_upper_ci": 0.0033
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 11718,
+            "crossing_count": 0,
+            "analytical_coverage": 0.982762,
+            "realized_coverage": 0.982762,
+            "mean_width": 0.043683,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.00225,
+            "realized_pinball_loss": 0.00225,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.00225,
+            "pinball_excess_95_upper_ci": 0.00251
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3522,
+            "crossing_count": 0,
+            "analytical_coverage": 0.906852,
+            "realized_coverage": 0.896082,
+            "mean_width": 0.684248,
+            "median_width": 0.669175,
+            "expected_pinball_loss": 0.037837,
+            "realized_pinball_loss": 0.038849,
+            "bayes_expected_pinball_loss": 0.03206,
+            "pinball_excess_vs_bayes": 0.005777,
+            "pinball_excess_95_upper_ci": 0.0061
+          },
+          "A2_ONLY": {
+            "n_rows": 1407,
+            "crossing_count": 0,
+            "analytical_coverage": 0.924437,
+            "realized_coverage": 0.919687,
+            "mean_width": 0.547929,
+            "median_width": 0.603319,
+            "expected_pinball_loss": 0.027385,
+            "realized_pinball_loss": 0.027398,
+            "bayes_expected_pinball_loss": 0.022655,
+            "pinball_excess_vs_bayes": 0.004731,
+            "pinball_excess_95_upper_ci": 0.005256
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 52.0854,
+          "returned_tokens": 18.4841,
+          "scan_tokens": 378.1312,
+          "verif_units": 0.0088,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0033
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "Ab4_UnsignedEntropyOnly": {
+        "expected_nll": 0.256419,
+        "imm_expected_nll": 0.19398,
+        "realized_nll": 0.248598,
+        "excess_nll_vs_eval_bayes": 0.004004,
+        "excess_nll_95_upper_ci": 0.004819,
+        "expected_brier": 0.001525,
+        "ece_fc": 0.005868,
+        "identifiable_concordance": {
+          "identifiable_pairs": 41890,
+          "total_pairs": 51261,
+          "concordant": 41419,
+          "concordance_accuracy": 0.988756
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.0305,
+          "pos_entropy_shock_A2": 0.1314,
+          "pos_entropy_shock_STOCHASTIC": 0.1883,
+          "pos_entropy_shock_GT0_STRATA": 0.4007,
+          "p_entropy_increase_ALL": 0.0354,
+          "p_entropy_increase_A2": -0.1881,
+          "EIG_disp_ALL": 0.8044,
+          "EIG_joint_Z_ALL": 0.8324,
+          "VOI_pi_ALL": 0.9525,
+          "q50_vs_exact_q50_ALL": 0.771,
+          "q50_vs_realized_dh_ALL": 0.7351
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 15240,
+            "crossing_count": 0,
+            "analytical_coverage": 0.939888,
+            "realized_coverage": 0.937336,
+            "mean_width": 0.15818,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.010763,
+            "realized_pinball_loss": 0.011114,
+            "bayes_expected_pinball_loss": 0.007409,
+            "pinball_excess_vs_bayes": 0.003354,
+            "pinball_excess_95_upper_ci": 0.003682
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 11718,
+            "crossing_count": 0,
+            "analytical_coverage": 0.977897,
+            "realized_coverage": 0.977897,
+            "mean_width": 0.029946,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.001578,
+            "realized_pinball_loss": 0.001578,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.001578,
+            "pinball_excess_95_upper_ci": 0.001742
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 3522,
+            "crossing_count": 0,
+            "analytical_coverage": 0.813426,
+            "realized_coverage": 0.802385,
+            "mean_width": 0.584825,
+            "median_width": 0.589956,
+            "expected_pinball_loss": 0.04132,
+            "realized_pinball_loss": 0.04284,
+            "bayes_expected_pinball_loss": 0.03206,
+            "pinball_excess_vs_bayes": 0.009261,
+            "pinball_excess_95_upper_ci": 0.010126
+          },
+          "A2_ONLY": {
+            "n_rows": 1407,
+            "crossing_count": 0,
+            "analytical_coverage": 0.86295,
+            "realized_coverage": 0.857143,
+            "mean_width": 0.45326,
+            "median_width": 0.471059,
+            "expected_pinball_loss": 0.029758,
+            "realized_pinball_loss": 0.029867,
+            "bayes_expected_pinball_loss": 0.022655,
+            "pinball_excess_vs_bayes": 0.007103,
+            "pinball_excess_95_upper_ci": 0.007958
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 54.6958,
+          "returned_tokens": 18.777,
+          "scan_tokens": 381.1231,
+          "verif_units": 0.0094,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0249
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "G_Factorized_nll_holm_vs": {
+        "Ab1_StateOnly": {
+          "delta_nll": 0.718315,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "Ab2_ActionOnly": {
+          "delta_nll": 0.362485,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "F_SimpleActionCond": {
+          "delta_nll": 0.107321,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "G_FlatActionMLP": {
+          "delta_nll": -0.000175,
+          "raw_p": 0.632684,
+          "holm_p": 0.632684
+        }
+      }
+    },
+    "P3b_MECH_NOVELTY": {
+      "E_PubBayes_EvalSpec_Floor": {
+        "expected_nll": 0.27611,
+        "realized_nll": 0.276807,
+        "expected_brier": 0.0,
+        "identifiable_concordance": 1.0,
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7323,
+            "crossing_count": 0,
+            "analytical_coverage": 0.999437,
+            "realized_coverage": 0.999317,
+            "mean_width": 0.152818,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.008877,
+            "realized_pinball_loss": 0.008953,
+            "bayes_expected_pinball_loss": 0.008877,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5496,
+            "crossing_count": 0,
+            "analytical_coverage": 1.0,
+            "realized_coverage": 1.0,
+            "mean_width": 0.0,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.0,
+            "realized_pinball_loss": 0.0,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1827,
+            "crossing_count": 0,
+            "analytical_coverage": 0.997742,
+            "realized_coverage": 0.997263,
+            "mean_width": 0.612525,
+            "median_width": 0.627407,
+            "expected_pinball_loss": 0.03558,
+            "realized_pinball_loss": 0.035885,
+            "bayes_expected_pinball_loss": 0.03558,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.994835,
+            "realized_coverage": 0.993307,
+            "mean_width": 0.454812,
+            "median_width": 0.627407,
+            "expected_pinball_loss": 0.022499,
+            "realized_pinball_loss": 0.02322,
+            "bayes_expected_pinball_loss": 0.022499,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        }
+      },
+      "F_SimpleActionCond": {
+        "expected_nll": 0.41963,
+        "imm_expected_nll": 0.255316,
+        "realized_nll": 0.418304,
+        "excess_nll_vs_eval_bayes": 0.14352,
+        "excess_nll_95_upper_ci": 0.154012,
+        "expected_brier": 0.063791,
+        "ece_fc": 0.029422,
+        "identifiable_concordance": {
+          "identifiable_pairs": 19495,
+          "total_pairs": 24351,
+          "concordant": 17450,
+          "concordance_accuracy": 0.895101
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4993,
+          "pos_entropy_shock_A2": 0.5295,
+          "pos_entropy_shock_STOCHASTIC": 0.8249,
+          "pos_entropy_shock_GT0_STRATA": 0.7818,
+          "p_entropy_increase_ALL": 0.4916,
+          "p_entropy_increase_A2": 0.2488,
+          "EIG_disp_ALL": 0.7628,
+          "EIG_joint_Z_ALL": 0.8147,
+          "VOI_pi_ALL": 0.832,
+          "q50_vs_exact_q50_ALL": 0.6764,
+          "q50_vs_realized_dh_ALL": 0.6648
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7323,
+            "crossing_count": 0,
+            "analytical_coverage": 0.915172,
+            "realized_coverage": 0.917793,
+            "mean_width": 0.277346,
+            "median_width": 0.036528,
+            "expected_pinball_loss": 0.020813,
+            "realized_pinball_loss": 0.020619,
+            "bayes_expected_pinball_loss": 0.008877,
+            "pinball_excess_vs_bayes": 0.011936,
+            "pinball_excess_95_upper_ci": 0.012953
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5496,
+            "crossing_count": 0,
+            "analytical_coverage": 0.963246,
+            "realized_coverage": 0.963246,
+            "mean_width": 0.140825,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.009371,
+            "realized_pinball_loss": 0.009371,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.009371,
+            "pinball_excess_95_upper_ci": 0.010528
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1827,
+            "crossing_count": 0,
+            "analytical_coverage": 0.770555,
+            "realized_coverage": 0.781062,
+            "mean_width": 0.688028,
+            "median_width": 0.651097,
+            "expected_pinball_loss": 0.055232,
+            "realized_pinball_loss": 0.054454,
+            "bayes_expected_pinball_loss": 0.03558,
+            "pinball_excess_vs_bayes": 0.019652,
+            "pinball_excess_95_upper_ci": 0.020623
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.890665,
+            "realized_coverage": 0.882195,
+            "mean_width": 0.643706,
+            "median_width": 0.669121,
+            "expected_pinball_loss": 0.037224,
+            "realized_pinball_loss": 0.037798,
+            "bayes_expected_pinball_loss": 0.022499,
+            "pinball_excess_vs_bayes": 0.014725,
+            "pinball_excess_95_upper_ci": 0.016967
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 71.7053,
+          "returned_tokens": 24.1868,
+          "scan_tokens": 450.9048,
+          "verif_units": 0.0572,
+          "prg_ops": 0.0,
+          "synthetic_ms": 2.0877
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.7905,
+        "gap_recovery_over_F": 0.0
+      },
+      "G_FlatActionMLP": {
+        "expected_nll": 0.292095,
+        "imm_expected_nll": 0.229157,
+        "realized_nll": 0.293645,
+        "excess_nll_vs_eval_bayes": 0.015984,
+        "excess_nll_95_upper_ci": 0.018894,
+        "expected_brier": 0.007377,
+        "ece_fc": 0.00857,
+        "identifiable_concordance": {
+          "identifiable_pairs": 19495,
+          "total_pairs": 24351,
+          "concordant": 19024,
+          "concordance_accuracy": 0.97584
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.5226,
+          "pos_entropy_shock_A2": 0.6595,
+          "pos_entropy_shock_STOCHASTIC": 0.862,
+          "pos_entropy_shock_GT0_STRATA": 0.824,
+          "p_entropy_increase_ALL": 0.47,
+          "p_entropy_increase_A2": 0.4712,
+          "EIG_disp_ALL": 0.809,
+          "EIG_joint_Z_ALL": 0.8462,
+          "VOI_pi_ALL": 0.9421,
+          "q50_vs_exact_q50_ALL": 0.7707,
+          "q50_vs_realized_dh_ALL": 0.7023
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7323,
+            "crossing_count": 0,
+            "analytical_coverage": 0.884211,
+            "realized_coverage": 0.885839,
+            "mean_width": 0.195709,
+            "median_width": 0.021995,
+            "expected_pinball_loss": 0.016196,
+            "realized_pinball_loss": 0.016222,
+            "bayes_expected_pinball_loss": 0.008877,
+            "pinball_excess_vs_bayes": 0.00732,
+            "pinball_excess_95_upper_ci": 0.007922
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5496,
+            "crossing_count": 0,
+            "analytical_coverage": 0.957606,
+            "realized_coverage": 0.957606,
+            "mean_width": 0.047997,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.004168,
+            "realized_pinball_loss": 0.004168,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.004168,
+            "pinball_excess_95_upper_ci": 0.004817
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1827,
+            "crossing_count": 0,
+            "analytical_coverage": 0.663425,
+            "realized_coverage": 0.669951,
+            "mean_width": 0.640057,
+            "median_width": 0.618939,
+            "expected_pinball_loss": 0.05238,
+            "realized_pinball_loss": 0.052482,
+            "bayes_expected_pinball_loss": 0.03558,
+            "pinball_excess_vs_bayes": 0.016801,
+            "pinball_excess_95_upper_ci": 0.017575
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.894069,
+            "realized_coverage": 0.890228,
+            "mean_width": 0.508934,
+            "median_width": 0.477692,
+            "expected_pinball_loss": 0.030517,
+            "realized_pinball_loss": 0.031091,
+            "bayes_expected_pinball_loss": 0.022499,
+            "pinball_excess_vs_bayes": 0.008018,
+            "pinball_excess_95_upper_ci": 0.00944
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 37.3839,
+          "returned_tokens": 13.2555,
+          "scan_tokens": 394.4201,
+          "verif_units": 0.0102,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0307
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.9767,
+        "gap_recovery_over_F": 0.8886
+      },
+      "G_FactorizedPred": {
+        "expected_nll": 0.293228,
+        "imm_expected_nll": 0.227747,
+        "realized_nll": 0.296486,
+        "excess_nll_vs_eval_bayes": 0.017117,
+        "excess_nll_95_upper_ci": 0.020972,
+        "expected_brier": 0.008256,
+        "ece_fc": 0.012048,
+        "identifiable_concordance": {
+          "identifiable_pairs": 19495,
+          "total_pairs": 24351,
+          "concordant": 19122,
+          "concordance_accuracy": 0.980867
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.535,
+          "pos_entropy_shock_A2": 0.8145,
+          "pos_entropy_shock_STOCHASTIC": 0.8663,
+          "pos_entropy_shock_GT0_STRATA": 0.7847,
+          "p_entropy_increase_ALL": 0.5145,
+          "p_entropy_increase_A2": 0.6443,
+          "EIG_disp_ALL": 0.8042,
+          "EIG_joint_Z_ALL": 0.851,
+          "VOI_pi_ALL": 0.9472,
+          "q50_vs_exact_q50_ALL": 0.7881,
+          "q50_vs_realized_dh_ALL": 0.6934
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7323,
+            "crossing_count": 0,
+            "analytical_coverage": 0.872388,
+            "realized_coverage": 0.874368,
+            "mean_width": 0.190099,
+            "median_width": 0.017067,
+            "expected_pinball_loss": 0.015506,
+            "realized_pinball_loss": 0.015548,
+            "bayes_expected_pinball_loss": 0.008877,
+            "pinball_excess_vs_bayes": 0.006629,
+            "pinball_excess_95_upper_ci": 0.007111
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5496,
+            "crossing_count": 0,
+            "analytical_coverage": 0.922489,
+            "realized_coverage": 0.922489,
+            "mean_width": 0.035568,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.004098,
+            "realized_pinball_loss": 0.004098,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.004098,
+            "pinball_excess_95_upper_ci": 0.004632
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1827,
+            "crossing_count": 0,
+            "analytical_coverage": 0.721675,
+            "realized_coverage": 0.729611,
+            "mean_width": 0.65496,
+            "median_width": 0.620872,
+            "expected_pinball_loss": 0.049821,
+            "realized_pinball_loss": 0.049992,
+            "bayes_expected_pinball_loss": 0.03558,
+            "pinball_excess_vs_bayes": 0.014241,
+            "pinball_excess_95_upper_ci": 0.014815
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.919484,
+            "realized_coverage": 0.923695,
+            "mean_width": 0.514231,
+            "median_width": 0.416516,
+            "expected_pinball_loss": 0.029622,
+            "realized_pinball_loss": 0.029866,
+            "bayes_expected_pinball_loss": 0.022499,
+            "pinball_excess_vs_bayes": 0.007123,
+            "pinball_excess_95_upper_ci": 0.008025
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 52.3829,
+          "returned_tokens": 18.856,
+          "scan_tokens": 441.7671,
+          "verif_units": 0.0088,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0208
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.975,
+        "gap_recovery_over_F": 0.8807
+      },
+      "Ab1_StateOnly": {
+        "expected_nll": 0.961109,
+        "imm_expected_nll": 1.085577,
+        "realized_nll": 0.965888,
+        "excess_nll_vs_eval_bayes": 0.684999,
+        "excess_nll_95_upper_ci": 0.716195,
+        "expected_brier": 0.365508,
+        "ece_fc": 0.009446,
+        "identifiable_concordance": {
+          "identifiable_pairs": 19495,
+          "total_pairs": 24351,
+          "concordant": 0,
+          "concordance_accuracy": 0.0
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.2752,
+          "pos_entropy_shock_A2": 0.3127,
+          "pos_entropy_shock_STOCHASTIC": 0.5401,
+          "pos_entropy_shock_GT0_STRATA": 0.815,
+          "p_entropy_increase_ALL": 0.2911,
+          "p_entropy_increase_A2": 0.2356,
+          "EIG_disp_ALL": 0.4242,
+          "EIG_joint_Z_ALL": 0.4087,
+          "VOI_pi_ALL": 0.4149,
+          "q50_vs_exact_q50_ALL": 0.1127,
+          "q50_vs_realized_dh_ALL": 0.1375
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7323,
+            "crossing_count": 0,
+            "analytical_coverage": 0.883727,
+            "realized_coverage": 0.885156,
+            "mean_width": 0.631932,
+            "median_width": 0.634439,
+            "expected_pinball_loss": 0.038607,
+            "realized_pinball_loss": 0.038713,
+            "bayes_expected_pinball_loss": 0.008877,
+            "pinball_excess_vs_bayes": 0.02973,
+            "pinball_excess_95_upper_ci": 0.031509
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5496,
+            "crossing_count": 0,
+            "analytical_coverage": 0.938319,
+            "realized_coverage": 0.938319,
+            "mean_width": 0.532001,
+            "median_width": 0.538266,
+            "expected_pinball_loss": 0.020192,
+            "realized_pinball_loss": 0.020192,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.020192,
+            "pinball_excess_95_upper_ci": 0.022086
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1827,
+            "crossing_count": 0,
+            "analytical_coverage": 0.719503,
+            "realized_coverage": 0.725233,
+            "mean_width": 0.932547,
+            "median_width": 1.114937,
+            "expected_pinball_loss": 0.094005,
+            "realized_pinball_loss": 0.094431,
+            "bayes_expected_pinball_loss": 0.03558,
+            "pinball_excess_vs_bayes": 0.058426,
+            "pinball_excess_95_upper_ci": 0.061159
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.908861,
+            "realized_coverage": 0.904953,
+            "mean_width": 0.714882,
+            "median_width": 0.665228,
+            "expected_pinball_loss": 0.047068,
+            "realized_pinball_loss": 0.047822,
+            "bayes_expected_pinball_loss": 0.022499,
+            "pinball_excess_vs_bayes": 0.024569,
+            "pinball_excess_95_upper_ci": 0.026587
+          },
+          "terminal_action_max_abs_quantile_err": 1.28778398
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 105.7628,
+          "returned_tokens": 44.436,
+          "scan_tokens": 486.2674,
+          "verif_units": 0.1939,
+          "prg_ops": 0.0,
+          "synthetic_ms": 6.9954
+        },
+        "a7_deterministic_max_abs_err": 105.75956726
+      },
+      "Ab2_ActionOnly": {
+        "expected_nll": 0.725213,
+        "imm_expected_nll": 0.301789,
+        "realized_nll": 0.725228,
+        "excess_nll_vs_eval_bayes": 0.449103,
+        "excess_nll_95_upper_ci": 0.510169,
+        "expected_brier": 0.260262,
+        "ece_fc": 0.018048,
+        "identifiable_concordance": {
+          "identifiable_pairs": 19495,
+          "total_pairs": 24351,
+          "concordant": 17764,
+          "concordance_accuracy": 0.911208
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.436,
+          "pos_entropy_shock_A2": 0.0,
+          "pos_entropy_shock_STOCHASTIC": 0.447,
+          "pos_entropy_shock_GT0_STRATA": -0.0235,
+          "p_entropy_increase_ALL": 0.427,
+          "p_entropy_increase_A2": 0.0,
+          "EIG_disp_ALL": 0.692,
+          "EIG_joint_Z_ALL": 0.7657,
+          "VOI_pi_ALL": 0.8252,
+          "q50_vs_exact_q50_ALL": 0.6258,
+          "q50_vs_realized_dh_ALL": 0.6049
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7323,
+            "crossing_count": 0,
+            "analytical_coverage": 0.926566,
+            "realized_coverage": 0.928718,
+            "mean_width": 0.398518,
+            "median_width": 0.037827,
+            "expected_pinball_loss": 0.028303,
+            "realized_pinball_loss": 0.028185,
+            "bayes_expected_pinball_loss": 0.008877,
+            "pinball_excess_vs_bayes": 0.019426,
+            "pinball_excess_95_upper_ci": 0.020355
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5496,
+            "crossing_count": 0,
+            "analytical_coverage": 0.98508,
+            "realized_coverage": 0.98508,
+            "mean_width": 0.238564,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.013578,
+            "realized_pinball_loss": 0.013578,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.013578,
+            "pinball_excess_95_upper_ci": 0.014727
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1827,
+            "crossing_count": 0,
+            "analytical_coverage": 0.750544,
+            "realized_coverage": 0.759168,
+            "mean_width": 0.879694,
+            "median_width": 0.913185,
+            "expected_pinball_loss": 0.072598,
+            "realized_pinball_loss": 0.072124,
+            "bayes_expected_pinball_loss": 0.03558,
+            "pinball_excess_vs_bayes": 0.037019,
+            "pinball_excess_95_upper_ci": 0.03768
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.899671,
+            "realized_coverage": 0.899598,
+            "mean_width": 0.896145,
+            "median_width": 0.888022,
+            "expected_pinball_loss": 0.046895,
+            "realized_pinball_loss": 0.047288,
+            "bayes_expected_pinball_loss": 0.022499,
+            "pinball_excess_vs_bayes": 0.024395,
+            "pinball_excess_95_upper_ci": 0.025569
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 72.2865,
+          "returned_tokens": 24.8791,
+          "scan_tokens": 448.7988,
+          "verif_units": 0.0617,
+          "prg_ops": 0.0,
+          "synthetic_ms": 2.0958
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "Ab3_Markov_S_Only": {
+        "expected_nll": 0.293935,
+        "imm_expected_nll": 0.230615,
+        "realized_nll": 0.29577,
+        "excess_nll_vs_eval_bayes": 0.017825,
+        "excess_nll_95_upper_ci": 0.020023,
+        "expected_brier": 0.007526,
+        "ece_fc": 0.008738,
+        "identifiable_concordance": {
+          "identifiable_pairs": 19495,
+          "total_pairs": 24351,
+          "concordant": 18991,
+          "concordance_accuracy": 0.974147
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.5209,
+          "pos_entropy_shock_A2": 0.7027,
+          "pos_entropy_shock_STOCHASTIC": 0.8609,
+          "pos_entropy_shock_GT0_STRATA": 0.786,
+          "p_entropy_increase_ALL": 0.5206,
+          "p_entropy_increase_A2": 0.6588,
+          "EIG_disp_ALL": 0.8003,
+          "EIG_joint_Z_ALL": 0.8446,
+          "VOI_pi_ALL": 0.944,
+          "q50_vs_exact_q50_ALL": 0.8012,
+          "q50_vs_realized_dh_ALL": 0.6922
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7323,
+            "crossing_count": 0,
+            "analytical_coverage": 0.898359,
+            "realized_coverage": 0.899222,
+            "mean_width": 0.208091,
+            "median_width": 0.016429,
+            "expected_pinball_loss": 0.015895,
+            "realized_pinball_loss": 0.015977,
+            "bayes_expected_pinball_loss": 0.008877,
+            "pinball_excess_vs_bayes": 0.007018,
+            "pinball_excess_95_upper_ci": 0.007571
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5496,
+            "crossing_count": 0,
+            "analytical_coverage": 0.948508,
+            "realized_coverage": 0.948508,
+            "mean_width": 0.053418,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.004765,
+            "realized_pinball_loss": 0.004765,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.004765,
+            "pinball_excess_95_upper_ci": 0.005414
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1827,
+            "crossing_count": 0,
+            "analytical_coverage": 0.747501,
+            "realized_coverage": 0.750958,
+            "mean_width": 0.673378,
+            "median_width": 0.656216,
+            "expected_pinball_loss": 0.049376,
+            "realized_pinball_loss": 0.049704,
+            "bayes_expected_pinball_loss": 0.03558,
+            "pinball_excess_vs_bayes": 0.013797,
+            "pinball_excess_95_upper_ci": 0.014544
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.901858,
+            "realized_coverage": 0.904953,
+            "mean_width": 0.514391,
+            "median_width": 0.435931,
+            "expected_pinball_loss": 0.030226,
+            "realized_pinball_loss": 0.030675,
+            "bayes_expected_pinball_loss": 0.022499,
+            "pinball_excess_vs_bayes": 0.007727,
+            "pinball_excess_95_upper_ci": 0.008787
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 54.2263,
+          "returned_tokens": 19.9088,
+          "scan_tokens": 451.7354,
+          "verif_units": 0.01,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0444
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "Ab4_UnsignedEntropyOnly": {
+        "expected_nll": 0.29349,
+        "imm_expected_nll": 0.228121,
+        "realized_nll": 0.296404,
+        "excess_nll_vs_eval_bayes": 0.017379,
+        "excess_nll_95_upper_ci": 0.020672,
+        "expected_brier": 0.007804,
+        "ece_fc": 0.009879,
+        "identifiable_concordance": {
+          "identifiable_pairs": 19495,
+          "total_pairs": 24351,
+          "concordant": 19150,
+          "concordance_accuracy": 0.982303
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.0557,
+          "pos_entropy_shock_A2": 0.152,
+          "pos_entropy_shock_STOCHASTIC": 0.2447,
+          "pos_entropy_shock_GT0_STRATA": 0.4007,
+          "p_entropy_increase_ALL": 0.0058,
+          "p_entropy_increase_A2": -0.297,
+          "EIG_disp_ALL": 0.8158,
+          "EIG_joint_Z_ALL": 0.8502,
+          "VOI_pi_ALL": 0.939,
+          "q50_vs_exact_q50_ALL": 0.7344,
+          "q50_vs_realized_dh_ALL": 0.7086
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7323,
+            "crossing_count": 0,
+            "analytical_coverage": 0.876968,
+            "realized_coverage": 0.881742,
+            "mean_width": 0.17174,
+            "median_width": 0.017221,
+            "expected_pinball_loss": 0.016082,
+            "realized_pinball_loss": 0.015933,
+            "bayes_expected_pinball_loss": 0.008877,
+            "pinball_excess_vs_bayes": 0.007205,
+            "pinball_excess_95_upper_ci": 0.007801
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5496,
+            "crossing_count": 0,
+            "analytical_coverage": 0.950691,
+            "realized_coverage": 0.950691,
+            "mean_width": 0.037945,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.003308,
+            "realized_pinball_loss": 0.003308,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.003308,
+            "pinball_excess_95_upper_ci": 0.003774
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1827,
+            "crossing_count": 0,
+            "analytical_coverage": 0.655193,
+            "realized_coverage": 0.67433,
+            "mean_width": 0.574225,
+            "median_width": 0.573512,
+            "expected_pinball_loss": 0.054508,
+            "realized_pinball_loss": 0.053912,
+            "bayes_expected_pinball_loss": 0.03558,
+            "pinball_excess_vs_bayes": 0.018929,
+            "pinball_excess_95_upper_ci": 0.020124
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.848114,
+            "realized_coverage": 0.858099,
+            "mean_width": 0.433608,
+            "median_width": 0.349761,
+            "expected_pinball_loss": 0.032409,
+            "realized_pinball_loss": 0.032622,
+            "bayes_expected_pinball_loss": 0.022499,
+            "pinball_excess_vs_bayes": 0.009909,
+            "pinball_excess_95_upper_ci": 0.011186
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 56.5611,
+          "returned_tokens": 19.595,
+          "scan_tokens": 455.1088,
+          "verif_units": 0.0112,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0567
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "G_Factorized_nll_holm_vs": {
+        "Ab1_StateOnly": {
+          "delta_nll": 0.667882,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "Ab2_ActionOnly": {
+          "delta_nll": 0.431986,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "F_SimpleActionCond": {
+          "delta_nll": 0.126403,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "G_FlatActionMLP": {
+          "delta_nll": -0.001133,
+          "raw_p": 0.661669,
+          "holm_p": 0.661669
+        }
+      }
+    },
+    "P4_SHIFT": {
+      "E_PubBayes_EvalSpec_Floor": {
+        "expected_nll": 0.306773,
+        "realized_nll": 0.306123,
+        "expected_brier": 0.0,
+        "identifiable_concordance": 1.0,
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7464,
+            "crossing_count": 0,
+            "analytical_coverage": 0.999427,
+            "realized_coverage": 0.999866,
+            "mean_width": 0.139436,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.00858,
+            "realized_pinball_loss": 0.008351,
+            "bayes_expected_pinball_loss": 0.00858,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5745,
+            "crossing_count": 0,
+            "analytical_coverage": 1.0,
+            "realized_coverage": 1.0,
+            "mean_width": 0.0,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.0,
+            "realized_pinball_loss": 0.0,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1719,
+            "crossing_count": 0,
+            "analytical_coverage": 0.997512,
+            "realized_coverage": 0.999418,
+            "mean_width": 0.605441,
+            "median_width": 0.602131,
+            "expected_pinball_loss": 0.037256,
+            "realized_pinball_loss": 0.036263,
+            "bayes_expected_pinball_loss": 0.037256,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.994401,
+            "realized_coverage": 0.998661,
+            "mean_width": 0.420264,
+            "median_width": 0.587331,
+            "expected_pinball_loss": 0.020972,
+            "realized_pinball_loss": 0.020894,
+            "bayes_expected_pinball_loss": 0.020972,
+            "pinball_excess_vs_bayes": 0.0,
+            "pinball_excess_95_upper_ci": 0.0
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        }
+      },
+      "F_SimpleActionCond": {
+        "expected_nll": 0.468865,
+        "imm_expected_nll": 0.267169,
+        "realized_nll": 0.468211,
+        "excess_nll_vs_eval_bayes": 0.162093,
+        "excess_nll_95_upper_ci": 0.172959,
+        "expected_brier": 0.066719,
+        "ece_fc": 0.03908,
+        "identifiable_concordance": {
+          "identifiable_pairs": 20564,
+          "total_pairs": 25197,
+          "concordant": 18342,
+          "concordance_accuracy": 0.891947
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4379,
+          "pos_entropy_shock_A2": 0.4017,
+          "pos_entropy_shock_STOCHASTIC": 0.7829,
+          "pos_entropy_shock_GT0_STRATA": 0.767,
+          "p_entropy_increase_ALL": 0.4353,
+          "p_entropy_increase_A2": 0.0011,
+          "EIG_disp_ALL": 0.7632,
+          "EIG_joint_Z_ALL": 0.8075,
+          "VOI_pi_ALL": 0.8412,
+          "q50_vs_exact_q50_ALL": 0.6827,
+          "q50_vs_realized_dh_ALL": 0.6698
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7464,
+            "crossing_count": 0,
+            "analytical_coverage": 0.892177,
+            "realized_coverage": 0.893087,
+            "mean_width": 0.25841,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.022636,
+            "realized_pinball_loss": 0.022601,
+            "bayes_expected_pinball_loss": 0.00858,
+            "pinball_excess_vs_bayes": 0.014056,
+            "pinball_excess_95_upper_ci": 0.014989
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5745,
+            "crossing_count": 0,
+            "analytical_coverage": 0.944125,
+            "realized_coverage": 0.944125,
+            "mean_width": 0.133078,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.010584,
+            "realized_pinball_loss": 0.010584,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.010584,
+            "pinball_excess_95_upper_ci": 0.011711
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1719,
+            "crossing_count": 0,
+            "analytical_coverage": 0.718563,
+            "realized_coverage": 0.722513,
+            "mean_width": 0.677278,
+            "median_width": 0.648854,
+            "expected_pinball_loss": 0.062916,
+            "realized_pinball_loss": 0.062764,
+            "bayes_expected_pinball_loss": 0.037256,
+            "pinball_excess_vs_bayes": 0.02566,
+            "pinball_excess_95_upper_ci": 0.026856
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.913987,
+            "realized_coverage": 0.915663,
+            "mean_width": 0.611284,
+            "median_width": 0.629898,
+            "expected_pinball_loss": 0.035204,
+            "realized_pinball_loss": 0.036095,
+            "bayes_expected_pinball_loss": 0.020972,
+            "pinball_excess_vs_bayes": 0.014233,
+            "pinball_excess_95_upper_ci": 0.016119
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 71.1217,
+          "returned_tokens": 24.2805,
+          "scan_tokens": 398.943,
+          "verif_units": 0.0582,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.9523
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.7751,
+        "gap_recovery_over_F": 0.0
+      },
+      "G_FlatActionMLP": {
+        "expected_nll": 0.340989,
+        "imm_expected_nll": 0.246534,
+        "realized_nll": 0.340131,
+        "excess_nll_vs_eval_bayes": 0.034217,
+        "excess_nll_95_upper_ci": 0.036616,
+        "expected_brier": 0.018002,
+        "ece_fc": 0.026541,
+        "identifiable_concordance": {
+          "identifiable_pairs": 20564,
+          "total_pairs": 25197,
+          "concordant": 19890,
+          "concordance_accuracy": 0.967224
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.471,
+          "pos_entropy_shock_A2": 0.4995,
+          "pos_entropy_shock_STOCHASTIC": 0.8079,
+          "pos_entropy_shock_GT0_STRATA": 0.8274,
+          "p_entropy_increase_ALL": 0.3921,
+          "p_entropy_increase_A2": 0.2044,
+          "EIG_disp_ALL": 0.7981,
+          "EIG_joint_Z_ALL": 0.8394,
+          "VOI_pi_ALL": 0.9423,
+          "q50_vs_exact_q50_ALL": 0.7632,
+          "q50_vs_realized_dh_ALL": 0.7038
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7464,
+            "crossing_count": 0,
+            "analytical_coverage": 0.868045,
+            "realized_coverage": 0.869507,
+            "mean_width": 0.184956,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.01938,
+            "realized_pinball_loss": 0.01917,
+            "bayes_expected_pinball_loss": 0.00858,
+            "pinball_excess_vs_bayes": 0.010799,
+            "pinball_excess_95_upper_ci": 0.011488
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5745,
+            "crossing_count": 0,
+            "analytical_coverage": 0.9396,
+            "realized_coverage": 0.9396,
+            "mean_width": 0.046011,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.006616,
+            "realized_pinball_loss": 0.006616,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.006616,
+            "pinball_excess_95_upper_ci": 0.007312
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1719,
+            "crossing_count": 0,
+            "analytical_coverage": 0.628905,
+            "realized_coverage": 0.635253,
+            "mean_width": 0.64932,
+            "median_width": 0.630574,
+            "expected_pinball_loss": 0.062037,
+            "realized_pinball_loss": 0.061126,
+            "bayes_expected_pinball_loss": 0.037256,
+            "pinball_excess_vs_bayes": 0.024781,
+            "pinball_excess_95_upper_ci": 0.025968
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.907063,
+            "realized_coverage": 0.910308,
+            "mean_width": 0.503692,
+            "median_width": 0.459835,
+            "expected_pinball_loss": 0.029979,
+            "realized_pinball_loss": 0.030881,
+            "bayes_expected_pinball_loss": 0.020972,
+            "pinball_excess_vs_bayes": 0.009007,
+            "pinball_excess_95_upper_ci": 0.010246
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 36.9305,
+          "returned_tokens": 12.7978,
+          "scan_tokens": 341.5379,
+          "verif_units": 0.0115,
+          "prg_ops": 0.0,
+          "synthetic_ms": 0.9641
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.9525,
+        "gap_recovery_over_F": 0.7889
+      },
+      "G_FactorizedPred": {
+        "expected_nll": 0.342987,
+        "imm_expected_nll": 0.243877,
+        "realized_nll": 0.342893,
+        "excess_nll_vs_eval_bayes": 0.036215,
+        "excess_nll_95_upper_ci": 0.038676,
+        "expected_brier": 0.01914,
+        "ece_fc": 0.028511,
+        "identifiable_concordance": {
+          "identifiable_pairs": 20564,
+          "total_pairs": 25197,
+          "concordant": 19928,
+          "concordance_accuracy": 0.969072
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4716,
+          "pos_entropy_shock_A2": 0.7069,
+          "pos_entropy_shock_STOCHASTIC": 0.796,
+          "pos_entropy_shock_GT0_STRATA": 0.7834,
+          "p_entropy_increase_ALL": 0.4404,
+          "p_entropy_increase_A2": 0.3756,
+          "EIG_disp_ALL": 0.8018,
+          "EIG_joint_Z_ALL": 0.8412,
+          "VOI_pi_ALL": 0.9448,
+          "q50_vs_exact_q50_ALL": 0.7793,
+          "q50_vs_realized_dh_ALL": 0.7002
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7464,
+            "crossing_count": 0,
+            "analytical_coverage": 0.841199,
+            "realized_coverage": 0.840434,
+            "mean_width": 0.175819,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.019241,
+            "realized_pinball_loss": 0.019081,
+            "bayes_expected_pinball_loss": 0.00858,
+            "pinball_excess_vs_bayes": 0.01066,
+            "pinball_excess_95_upper_ci": 0.011338
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5745,
+            "crossing_count": 0,
+            "analytical_coverage": 0.903742,
+            "realized_coverage": 0.903742,
+            "mean_width": 0.031591,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.007002,
+            "realized_pinball_loss": 0.007002,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.007002,
+            "pinball_excess_95_upper_ci": 0.007759
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1719,
+            "crossing_count": 0,
+            "analytical_coverage": 0.632177,
+            "realized_coverage": 0.628854,
+            "mean_width": 0.657837,
+            "median_width": 0.626832,
+            "expected_pinball_loss": 0.060144,
+            "realized_pinball_loss": 0.059452,
+            "bayes_expected_pinball_loss": 0.037256,
+            "pinball_excess_vs_bayes": 0.022888,
+            "pinball_excess_95_upper_ci": 0.024024
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.900351,
+            "realized_coverage": 0.88755,
+            "mean_width": 0.498094,
+            "median_width": 0.402191,
+            "expected_pinball_loss": 0.030124,
+            "realized_pinball_loss": 0.031244,
+            "bayes_expected_pinball_loss": 0.020972,
+            "pinball_excess_vs_bayes": 0.009152,
+            "pinball_excess_95_upper_ci": 0.010157
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 52.0866,
+          "returned_tokens": 18.7431,
+          "scan_tokens": 387.3469,
+          "verif_units": 0.0104,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0141
+        },
+        "a7_deterministic_max_abs_err": 0.0,
+        "gap_recovery_over_Ab1": 0.9498,
+        "gap_recovery_over_F": 0.7766
+      },
+      "Ab1_StateOnly": {
+        "expected_nll": 1.02751,
+        "imm_expected_nll": 1.109248,
+        "realized_nll": 1.03077,
+        "excess_nll_vs_eval_bayes": 0.720737,
+        "excess_nll_95_upper_ci": 0.74847,
+        "expected_brier": 0.372746,
+        "ece_fc": 0.023977,
+        "identifiable_concordance": {
+          "identifiable_pairs": 20564,
+          "total_pairs": 25197,
+          "concordant": 0,
+          "concordance_accuracy": 0.0
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.2482,
+          "pos_entropy_shock_A2": 0.3309,
+          "pos_entropy_shock_STOCHASTIC": 0.472,
+          "pos_entropy_shock_GT0_STRATA": 0.7073,
+          "p_entropy_increase_ALL": 0.2564,
+          "p_entropy_increase_A2": 0.1913,
+          "EIG_disp_ALL": 0.4361,
+          "EIG_joint_Z_ALL": 0.3928,
+          "VOI_pi_ALL": 0.3968,
+          "q50_vs_exact_q50_ALL": 0.1134,
+          "q50_vs_realized_dh_ALL": 0.1389
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7464,
+            "crossing_count": 0,
+            "analytical_coverage": 0.887518,
+            "realized_coverage": 0.888398,
+            "mean_width": 0.624318,
+            "median_width": 0.544522,
+            "expected_pinball_loss": 0.041243,
+            "realized_pinball_loss": 0.041184,
+            "bayes_expected_pinball_loss": 0.00858,
+            "pinball_excess_vs_bayes": 0.032663,
+            "pinball_excess_95_upper_ci": 0.034546
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5745,
+            "crossing_count": 0,
+            "analytical_coverage": 0.944125,
+            "realized_coverage": 0.944125,
+            "mean_width": 0.52287,
+            "median_width": 0.505451,
+            "expected_pinball_loss": 0.023161,
+            "realized_pinball_loss": 0.023161,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.023161,
+            "pinball_excess_95_upper_ci": 0.025245
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1719,
+            "crossing_count": 0,
+            "analytical_coverage": 0.698331,
+            "realized_coverage": 0.702152,
+            "mean_width": 0.963361,
+            "median_width": 1.134834,
+            "expected_pinball_loss": 0.101675,
+            "realized_pinball_loss": 0.10142,
+            "bayes_expected_pinball_loss": 0.037256,
+            "pinball_excess_vs_bayes": 0.064419,
+            "pinball_excess_95_upper_ci": 0.066494
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.915151,
+            "realized_coverage": 0.915663,
+            "mean_width": 0.715562,
+            "median_width": 0.632755,
+            "expected_pinball_loss": 0.043588,
+            "realized_pinball_loss": 0.044438,
+            "bayes_expected_pinball_loss": 0.020972,
+            "pinball_excess_vs_bayes": 0.022616,
+            "pinball_excess_95_upper_ci": 0.024351
+          },
+          "terminal_action_max_abs_quantile_err": 1.30138636
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 105.2461,
+          "returned_tokens": 44.0596,
+          "scan_tokens": 434.0778,
+          "verif_units": 0.2023,
+          "prg_ops": 0.0,
+          "synthetic_ms": 7.1624
+        },
+        "a7_deterministic_max_abs_err": 105.46841431
+      },
+      "Ab2_ActionOnly": {
+        "expected_nll": 0.71535,
+        "imm_expected_nll": 0.323434,
+        "realized_nll": 0.714295,
+        "excess_nll_vs_eval_bayes": 0.408577,
+        "excess_nll_95_upper_ci": 0.45854,
+        "expected_brier": 0.227163,
+        "ece_fc": 0.029433,
+        "identifiable_concordance": {
+          "identifiable_pairs": 20564,
+          "total_pairs": 25197,
+          "concordant": 18767,
+          "concordance_accuracy": 0.912614
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4068,
+          "pos_entropy_shock_A2": 0.0,
+          "pos_entropy_shock_STOCHASTIC": 0.4973,
+          "pos_entropy_shock_GT0_STRATA": 0.0576,
+          "p_entropy_increase_ALL": 0.4017,
+          "p_entropy_increase_A2": 0.0,
+          "EIG_disp_ALL": 0.6693,
+          "EIG_joint_Z_ALL": 0.7522,
+          "VOI_pi_ALL": 0.8422,
+          "q50_vs_exact_q50_ALL": 0.6253,
+          "q50_vs_realized_dh_ALL": 0.6017
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7464,
+            "crossing_count": 0,
+            "analytical_coverage": 0.916904,
+            "realized_coverage": 0.916667,
+            "mean_width": 0.392105,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.030432,
+            "realized_pinball_loss": 0.030347,
+            "bayes_expected_pinball_loss": 0.00858,
+            "pinball_excess_vs_bayes": 0.021852,
+            "pinball_excess_95_upper_ci": 0.022874
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5745,
+            "crossing_count": 0,
+            "analytical_coverage": 0.982245,
+            "realized_coverage": 0.982245,
+            "mean_width": 0.25034,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.015997,
+            "realized_pinball_loss": 0.015997,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.015997,
+            "pinball_excess_95_upper_ci": 0.017209
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1719,
+            "crossing_count": 0,
+            "analytical_coverage": 0.698528,
+            "realized_coverage": 0.697499,
+            "mean_width": 0.865893,
+            "median_width": 0.913185,
+            "expected_pinball_loss": 0.078676,
+            "realized_pinball_loss": 0.078307,
+            "bayes_expected_pinball_loss": 0.037256,
+            "pinball_excess_vs_bayes": 0.04142,
+            "pinball_excess_95_upper_ci": 0.042591
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.916435,
+            "realized_coverage": 0.917001,
+            "mean_width": 0.896145,
+            "median_width": 0.888022,
+            "expected_pinball_loss": 0.043796,
+            "realized_pinball_loss": 0.044466,
+            "bayes_expected_pinball_loss": 0.020972,
+            "pinball_excess_vs_bayes": 0.022824,
+            "pinball_excess_95_upper_ci": 0.02405
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 71.2938,
+          "returned_tokens": 24.9247,
+          "scan_tokens": 397.2282,
+          "verif_units": 0.0586,
+          "prg_ops": 0.0,
+          "synthetic_ms": 2.0026
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "Ab3_Markov_S_Only": {
+        "expected_nll": 0.345065,
+        "imm_expected_nll": 0.244259,
+        "realized_nll": 0.34356,
+        "excess_nll_vs_eval_bayes": 0.038293,
+        "excess_nll_95_upper_ci": 0.041334,
+        "expected_brier": 0.019178,
+        "ece_fc": 0.027785,
+        "identifiable_concordance": {
+          "identifiable_pairs": 20564,
+          "total_pairs": 25197,
+          "concordant": 19811,
+          "concordance_accuracy": 0.963383
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": 0.4364,
+          "pos_entropy_shock_A2": 0.6043,
+          "pos_entropy_shock_STOCHASTIC": 0.7968,
+          "pos_entropy_shock_GT0_STRATA": 0.853,
+          "p_entropy_increase_ALL": 0.441,
+          "p_entropy_increase_A2": 0.3655,
+          "EIG_disp_ALL": 0.798,
+          "EIG_joint_Z_ALL": 0.8381,
+          "VOI_pi_ALL": 0.9473,
+          "q50_vs_exact_q50_ALL": 0.7745,
+          "q50_vs_realized_dh_ALL": 0.6981
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7464,
+            "crossing_count": 0,
+            "analytical_coverage": 0.868246,
+            "realized_coverage": 0.866559,
+            "mean_width": 0.194235,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.01878,
+            "realized_pinball_loss": 0.018595,
+            "bayes_expected_pinball_loss": 0.00858,
+            "pinball_excess_vs_bayes": 0.0102,
+            "pinball_excess_95_upper_ci": 0.010755
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5745,
+            "crossing_count": 0,
+            "analytical_coverage": 0.9302,
+            "realized_coverage": 0.9302,
+            "mean_width": 0.048359,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.006788,
+            "realized_pinball_loss": 0.006788,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.006788,
+            "pinball_excess_95_upper_ci": 0.007434
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1719,
+            "crossing_count": 0,
+            "analytical_coverage": 0.66119,
+            "realized_coverage": 0.653869,
+            "mean_width": 0.68176,
+            "median_width": 0.663816,
+            "expected_pinball_loss": 0.058859,
+            "realized_pinball_loss": 0.058057,
+            "bayes_expected_pinball_loss": 0.037256,
+            "pinball_excess_vs_bayes": 0.021603,
+            "pinball_excess_95_upper_ci": 0.022532
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.899167,
+            "realized_coverage": 0.88755,
+            "mean_width": 0.504154,
+            "median_width": 0.408771,
+            "expected_pinball_loss": 0.030562,
+            "realized_pinball_loss": 0.031561,
+            "bayes_expected_pinball_loss": 0.020972,
+            "pinball_excess_vs_bayes": 0.00959,
+            "pinball_excess_95_upper_ci": 0.010543
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 53.9091,
+          "returned_tokens": 19.37,
+          "scan_tokens": 398.5226,
+          "verif_units": 0.0118,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.006
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "Ab4_UnsignedEntropyOnly": {
+        "expected_nll": 0.342327,
+        "imm_expected_nll": 0.244335,
+        "realized_nll": 0.342611,
+        "excess_nll_vs_eval_bayes": 0.035555,
+        "excess_nll_95_upper_ci": 0.037979,
+        "expected_brier": 0.018133,
+        "ece_fc": 0.026272,
+        "identifiable_concordance": {
+          "identifiable_pairs": 20564,
+          "total_pairs": 25197,
+          "concordant": 19935,
+          "concordance_accuracy": 0.969413
+        },
+        "spearman_v1_3": {
+          "pos_entropy_shock_ALL": -0.0399,
+          "pos_entropy_shock_A2": -0.0166,
+          "pos_entropy_shock_STOCHASTIC": 0.0701,
+          "pos_entropy_shock_GT0_STRATA": 0.4063,
+          "p_entropy_increase_ALL": 0.0115,
+          "p_entropy_increase_A2": -0.3876,
+          "EIG_disp_ALL": 0.8047,
+          "EIG_joint_Z_ALL": 0.8406,
+          "VOI_pi_ALL": 0.9391,
+          "q50_vs_exact_q50_ALL": 0.7243,
+          "q50_vs_realized_dh_ALL": 0.7044
+        },
+        "quantile_diagnostics": {
+          "ALL": {
+            "n_rows": 7464,
+            "crossing_count": 0,
+            "analytical_coverage": 0.851865,
+            "realized_coverage": 0.85209,
+            "mean_width": 0.161981,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.018944,
+            "realized_pinball_loss": 0.018804,
+            "bayes_expected_pinball_loss": 0.00858,
+            "pinball_excess_vs_bayes": 0.010364,
+            "pinball_excess_95_upper_ci": 0.011071
+          },
+          "DETERMINISTIC_ONLY": {
+            "n_rows": 5745,
+            "crossing_count": 0,
+            "analytical_coverage": 0.924978,
+            "realized_coverage": 0.924978,
+            "mean_width": 0.03407,
+            "median_width": 0.0,
+            "expected_pinball_loss": 0.005793,
+            "realized_pinball_loss": 0.005793,
+            "bayes_expected_pinball_loss": 0.0,
+            "pinball_excess_vs_bayes": 0.005793,
+            "pinball_excess_95_upper_ci": 0.006427
+          },
+          "STOCHASTIC_ONLY": {
+            "n_rows": 1719,
+            "crossing_count": 0,
+            "analytical_coverage": 0.607515,
+            "realized_coverage": 0.608493,
+            "mean_width": 0.589466,
+            "median_width": 0.58832,
+            "expected_pinball_loss": 0.062898,
+            "realized_pinball_loss": 0.062289,
+            "bayes_expected_pinball_loss": 0.037256,
+            "pinball_excess_vs_bayes": 0.025642,
+            "pinball_excess_95_upper_ci": 0.027239
+          },
+          "A2_ONLY": {
+            "n_rows": 747,
+            "crossing_count": 0,
+            "analytical_coverage": 0.848013,
+            "realized_coverage": 0.842035,
+            "mean_width": 0.422579,
+            "median_width": 0.264756,
+            "expected_pinball_loss": 0.031923,
+            "realized_pinball_loss": 0.032701,
+            "bayes_expected_pinball_loss": 0.020972,
+            "pinball_excess_vs_bayes": 0.010951,
+            "pinball_excess_95_upper_ci": 0.012247
+          },
+          "terminal_action_max_abs_quantile_err": 0.0
+        },
+        "resource_dim_mae": {
+          "provider_tokens": 56.3047,
+          "returned_tokens": 19.5258,
+          "scan_tokens": 402.2029,
+          "verif_units": 0.0121,
+          "prg_ops": 0.0,
+          "synthetic_ms": 1.0558
+        },
+        "a7_deterministic_max_abs_err": 0.0
+      },
+      "G_Factorized_nll_holm_vs": {
+        "Ab1_StateOnly": {
+          "delta_nll": 0.684523,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "Ab2_ActionOnly": {
+          "delta_nll": 0.372362,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "F_SimpleActionCond": {
+          "delta_nll": 0.125878,
+          "raw_p": 0.0005,
+          "holm_p": 0.001999
+        },
+        "G_FlatActionMLP": {
+          "delta_nll": -0.001998,
+          "raw_p": 0.999,
+          "holm_p": 0.999
+        }
+      }
+    }
+  },
+  "stage2_causal_interventions_P1": {
+    "none": {
+      "expected_nll": 0.274243,
+      "delta_nll_vs_none": 0.0
+    },
+    "zero": {
+      "expected_nll": 0.2817,
+      "delta_nll_vs_none": 0.007457
+    },
+    "permute": {
+      "expected_nll": 0.284234,
+      "delta_nll_vs_none": 0.009991
+    },
+    "oracle_swap": {
+      "expected_nll": 0.274214,
+      "delta_nll_vs_none": -2.9e-05
+    }
+  },
+  "p2a_invariance": {
+    "alias_surface_changed_all": true,
+    "mean_abs_nll_diff": 0.004942,
+    "mean_abs_fc_prob_diff": 0.007417
+  },
+  "p2b_shift_sensitivity": {
+    "n_pairs": 256,
+    "corr_pred_vs_bayes_fc_risk_shift_A1_pi1": 0.7583,
+    "mean_pred_fc_risk_increase_A1_pi1": 0.052262,
+    "mean_bayes_fc_risk_increase_A1_pi1": 0.093552,
+    "corr_pred_vs_bayes_scan_cost_shift_A2_pi3": -0.6943,
+    "mean_pred_scan_cost_increase_A2_pi3": 11.73,
+    "mean_bayes_scan_cost_increase_A2_pi3": 897.0
+  },
+  "twin_checks": {
+    "twin_A": {
+      "n_pairs": 256,
+      "max_abs_diff": 0.0,
+      "balanced_auc": 0.5
+    },
+    "twin_B": {
+      "n_pairs": 512,
+      "regime_counts_by_defeater_half": {
+        "canon_defeat": {
+          "R1_CleanTight": 87,
+          "R2_HighDefectOrAlias": 87,
+          "R3_BudgetTradeoff_Rich": 82
+        },
+        "perm_defeat": {
+          "R1_CleanTight": 87,
+          "R2_HighDefectOrAlias": 87,
+          "R3_BudgetTradeoff_Rich": 82
+        }
+      },
+      "regime_stratified_exact_match": true,
+      "paired_diff_90_ci": [
+        -0.002238,
+        -0.00581,
+        0.001296
+      ],
+      "balanced_auc_90_ci": [
+        0.497494,
+        0.489288,
+        0.50576
+      ],
+      "pair_score_correlation": 0.98253
+    }
+  },
+  "track_B_combined_P1_P3a": {
+    "arms": {
+      "A_FixedStatic": {
+        "n_clusters": 512,
+        "fc_count": 213,
+        "fc_rate": 0.416016,
+        "fc_wilson95": [
+          0.374102,
+          0.459181
+        ],
+        "vc_count": 248,
+        "vc_rate": 0.484375,
+        "vc_wilson95": [
+          0.441364,
+          0.527618
+        ],
+        "abstain_rate": 0.099609,
+        "mean_utility": -3.693689,
+        "mean_norm_cost": 0.358164,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.1279,
+            "vc_rate": 0.814,
+            "mean_utility": -0.4842
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.5244,
+            "vc_rate": 0.3902,
+            "mean_utility": -4.8709
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.5966,
+            "vc_rate": 0.25,
+            "mean_utility": -5.7332
+          }
+        }
+      },
+      "B_RandomLegal": {
+        "n_clusters": 512,
+        "fc_count": 218,
+        "fc_rate": 0.425781,
+        "fc_wilson95": [
+          0.38366,
+          0.469007
+        ],
+        "vc_count": 105,
+        "vc_rate": 0.205078,
+        "vc_wilson95": [
+          0.172363,
+          0.242186
+        ],
+        "abstain_rate": 0.369141,
+        "mean_utility": -4.063858,
+        "mean_norm_cost": 0.222469,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.4302,
+            "vc_rate": 0.2151,
+            "mean_utility": -4.095
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.3537,
+            "vc_rate": 0.189,
+            "mean_utility": -3.3577
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.4886,
+            "vc_rate": 0.2102,
+            "mean_utility": -4.6914
+          }
+        }
+      },
+      "C_ObligationDriven": {
+        "n_clusters": 512,
+        "fc_count": 213,
+        "fc_rate": 0.416016,
+        "fc_wilson95": [
+          0.374102,
+          0.459181
+        ],
+        "vc_count": 248,
+        "vc_rate": 0.484375,
+        "vc_wilson95": [
+          0.441364,
+          0.527618
+        ],
+        "abstain_rate": 0.099609,
+        "mean_utility": -3.693689,
+        "mean_norm_cost": 0.358164,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.1279,
+            "vc_rate": 0.814,
+            "mean_utility": -0.4842
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.5244,
+            "vc_rate": 0.3902,
+            "mean_utility": -4.8709
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.5966,
+            "vc_rate": 0.25,
+            "mean_utility": -5.7332
+          }
+        }
+      },
+      "D1_ObsSafeStatic": {
+        "n_clusters": 512,
+        "fc_count": 58,
+        "fc_rate": 0.113281,
+        "fc_wilson95": [
+          0.08866,
+          0.143663
+        ],
+        "vc_count": 384,
+        "vc_rate": 0.75,
+        "vc_wilson95": [
+          0.710725,
+          0.785552
+        ],
+        "abstain_rate": 0.136719,
+        "mean_utility": -0.398487,
+        "mean_norm_cost": 0.313488,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.0291,
+            "vc_rate": 0.8488,
+            "mean_utility": 0.5497
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.1463,
+            "vc_rate": 0.7317,
+            "mean_utility": -0.7468
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.1648,
+            "vc_rate": 0.6705,
+            "mean_utility": -1.0006
+          }
+        }
+      },
+      "D2_AdaptiveHeuristic": {
+        "n_clusters": 512,
+        "fc_count": 57,
+        "fc_rate": 0.111328,
+        "fc_wilson95": [
+          0.086925,
+          0.14152
+        ],
+        "vc_count": 385,
+        "vc_rate": 0.751953,
+        "vc_wilson95": [
+          0.71276,
+          0.787393
+        ],
+        "abstain_rate": 0.136719,
+        "mean_utility": -0.381561,
+        "mean_norm_cost": 0.404648,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.0233,
+            "vc_rate": 0.8547,
+            "mean_utility": 0.6001
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.1463,
+            "vc_rate": 0.7317,
+            "mean_utility": -0.7468
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.1648,
+            "vc_rate": 0.6705,
+            "mean_utility": -1.0006
+          }
+        }
+      },
+      "E_PubBayes_TrainSpec": {
+        "n_clusters": 512,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.007447
+        ],
+        "vc_count": 417,
+        "vc_rate": 0.814453,
+        "vc_wilson95": [
+          0.778483,
+          0.84574
+        ],
+        "abstain_rate": 0.185547,
+        "mean_utility": 0.805416,
+        "mean_norm_cost": 0.180742,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8605,
+            "mean_utility": 0.8567
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8049,
+            "mean_utility": 0.7982
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.0,
+            "vc_rate": 0.7784,
+            "mean_utility": 0.762
+          }
+        }
+      },
+      "E_PubBayes_EvalSpec": {
+        "n_clusters": 512,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.007447
+        ],
+        "vc_count": 417,
+        "vc_rate": 0.814453,
+        "vc_wilson95": [
+          0.778483,
+          0.84574
+        ],
+        "abstain_rate": 0.185547,
+        "mean_utility": 0.804947,
+        "mean_norm_cost": 0.190117,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8605,
+            "mean_utility": 0.8567
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8049,
+            "mean_utility": 0.7977
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.0,
+            "vc_rate": 0.7784,
+            "mean_utility": 0.7611
+          }
+        }
+      },
+      "Ab5_Lookahead_F_Simple": {
+        "n_clusters": 512,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.007447
+        ],
+        "vc_count": 414,
+        "vc_rate": 0.808594,
+        "vc_wilson95": [
+          0.772268,
+          0.840323
+        ],
+        "abstain_rate": 0.191406,
+        "mean_utility": 0.799833,
+        "mean_norm_cost": 0.175211,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8605,
+            "mean_utility": 0.844
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.0,
+            "vc_rate": 0.7988,
+            "mean_utility": 0.7933
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.0,
+            "vc_rate": 0.767,
+            "mean_utility": 0.7627
+          }
+        }
+      },
+      "Ab5_Lookahead_G_Flat": {
+        "n_clusters": 512,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.007447
+        ],
+        "vc_count": 413,
+        "vc_rate": 0.806641,
+        "vc_wilson95": [
+          0.7702,
+          0.838515
+        ],
+        "abstain_rate": 0.193359,
+        "mean_utility": 0.800416,
+        "mean_norm_cost": 0.124495,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8605,
+            "mean_utility": 0.8535
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.0,
+            "vc_rate": 0.7927,
+            "mean_utility": 0.7863
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.0,
+            "vc_rate": 0.767,
+            "mean_utility": 0.7617
+          }
+        }
+      },
+      "G_Factorized_ClosedLoop": {
+        "n_clusters": 512,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.007447
+        ],
+        "vc_count": 414,
+        "vc_rate": 0.808594,
+        "vc_wilson95": [
+          0.772268,
+          0.840323
+        ],
+        "abstain_rate": 0.191406,
+        "mean_utility": 0.80425,
+        "mean_norm_cost": 0.086869,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8605,
+            "mean_utility": 0.8559
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.0,
+            "vc_rate": 0.7988,
+            "mean_utility": 0.7936
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.0,
+            "vc_rate": 0.767,
+            "mean_utility": 0.7637
+          }
+        }
+      },
+      "O_PrivOracle_Ceiling": {
+        "n_clusters": 512,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.007447
+        ],
+        "vc_count": 418,
+        "vc_rate": 0.816406,
+        "vc_wilson95": [
+          0.780557,
+          0.847543
+        ],
+        "abstain_rate": 0.183594,
+        "mean_utility": 0.816406,
+        "mean_norm_cost": 0.0,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 172,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8605,
+            "mean_utility": 0.8605
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 164,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8049,
+            "mean_utility": 0.8049
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 176,
+            "fc_rate": 0.0,
+            "vc_rate": 0.7841,
+            "mean_utility": 0.7841
+          }
+        }
+      }
+    },
+    "paired_contrasts_vs_G_Factorized": {
+      "D1_ObsSafeStatic": {
+        "delta_fc": -0.113281,
+        "fc_mcnemar_n10_comp1_cand0": 58,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 0.0,
+        "fc_mcnemar_holm_p": 0.0,
+        "delta_vc": 0.058594,
+        "delta_utility": 1.202737,
+        "delta_utility_95_ci": [
+          0.908591,
+          1.505838
+        ],
+        "delta_utility_onesided_p": 0.0002
+      },
+      "D2_AdaptiveHeuristic": {
+        "delta_fc": -0.111328,
+        "fc_mcnemar_n10_comp1_cand0": 57,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 0.0,
+        "fc_mcnemar_holm_p": 0.0,
+        "delta_vc": 0.056641,
+        "delta_utility": 1.185811,
+        "delta_utility_95_ci": [
+          0.920935,
+          1.482443
+        ],
+        "delta_utility_onesided_p": 0.0002
+      },
+      "E_PubBayes_TrainSpec": {
+        "delta_fc": 0.0,
+        "fc_mcnemar_n10_comp1_cand0": 0,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.0,
+        "fc_mcnemar_holm_p": 1.0,
+        "delta_vc": -0.005859,
+        "delta_utility": -0.001166,
+        "delta_utility_95_ci": [
+          -0.008574,
+          0.004508
+        ],
+        "delta_utility_onesided_p": 0.536093
+      },
+      "Ab5_Lookahead_F_Simple": {
+        "delta_fc": 0.0,
+        "fc_mcnemar_n10_comp1_cand0": 0,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.0,
+        "fc_mcnemar_holm_p": 1.0,
+        "delta_vc": 0.0,
+        "delta_utility": 0.004417,
+        "delta_utility_95_ci": [
+          0.003701,
+          0.005145
+        ],
+        "delta_utility_onesided_p": 0.0002
+      },
+      "Ab5_Lookahead_G_Flat": {
+        "delta_fc": 0.0,
+        "fc_mcnemar_n10_comp1_cand0": 0,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.0,
+        "fc_mcnemar_holm_p": 1.0,
+        "delta_vc": 0.001953,
+        "delta_utility": 0.003834,
+        "delta_utility_95_ci": [
+          -0.002346,
+          0.0113
+        ],
+        "delta_utility_onesided_p": 0.126175
+      }
+    }
+  },
+  "track_B_P4_SHIFT": {
+    "arms": {
+      "A_FixedStatic": {
+        "n_clusters": 128,
+        "fc_count": 65,
+        "fc_rate": 0.507812,
+        "fc_wilson95": [
+          0.422247,
+          0.592923
+        ],
+        "vc_count": 44,
+        "vc_rate": 0.34375,
+        "vc_wilson95": [
+          0.267102,
+          0.429504
+        ],
+        "abstain_rate": 0.148438,
+        "mean_utility": -4.749695,
+        "mean_norm_cost": 0.306406,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.2667,
+            "vc_rate": 0.6444,
+            "mean_utility": -2.0358
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.5263,
+            "vc_rate": 0.2895,
+            "mean_utility": -4.9897
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.7333,
+            "vc_rate": 0.0889,
+            "mean_utility": -7.2609
+          }
+        }
+      },
+      "B_RandomLegal": {
+        "n_clusters": 128,
+        "fc_count": 53,
+        "fc_rate": 0.414062,
+        "fc_wilson95": [
+          0.332452,
+          0.500681
+        ],
+        "vc_count": 19,
+        "vc_rate": 0.148438,
+        "vc_wilson95": [
+          0.097135,
+          0.220227
+        ],
+        "abstain_rate": 0.4375,
+        "mean_utility": -4.003906,
+        "mean_norm_cost": 0.23436,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.4889,
+            "vc_rate": 0.1778,
+            "mean_utility": -4.7184
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.3421,
+            "vc_rate": 0.1579,
+            "mean_utility": -3.2731
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.4,
+            "vc_rate": 0.1111,
+            "mean_utility": -3.9066
+          }
+        }
+      },
+      "C_ObligationDriven": {
+        "n_clusters": 128,
+        "fc_count": 65,
+        "fc_rate": 0.507812,
+        "fc_wilson95": [
+          0.422247,
+          0.592923
+        ],
+        "vc_count": 44,
+        "vc_rate": 0.34375,
+        "vc_wilson95": [
+          0.267102,
+          0.429504
+        ],
+        "abstain_rate": 0.148438,
+        "mean_utility": -4.749695,
+        "mean_norm_cost": 0.306406,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.2667,
+            "vc_rate": 0.6444,
+            "mean_utility": -2.0358
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.5263,
+            "vc_rate": 0.2895,
+            "mean_utility": -4.9897
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.7333,
+            "vc_rate": 0.0889,
+            "mean_utility": -7.2609
+          }
+        }
+      },
+      "D1_ObsSafeStatic": {
+        "n_clusters": 128,
+        "fc_count": 19,
+        "fc_rate": 0.148438,
+        "fc_wilson95": [
+          0.097135,
+          0.220227
+        ],
+        "vc_count": 83,
+        "vc_rate": 0.648438,
+        "vc_wilson95": [
+          0.562498,
+          0.725727
+        ],
+        "abstain_rate": 0.203125,
+        "mean_utility": -0.849247,
+        "mean_norm_cost": 0.266183,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.1111,
+            "vc_rate": 0.6889,
+            "mean_utility": -0.4296
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.1842,
+            "vc_rate": 0.6053,
+            "mean_utility": -1.2493
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.1556,
+            "vc_rate": 0.6444,
+            "mean_utility": -0.9312
+          }
+        }
+      },
+      "D2_AdaptiveHeuristic": {
+        "n_clusters": 128,
+        "fc_count": 17,
+        "fc_rate": 0.132812,
+        "fc_wilson95": [
+          0.084602,
+          0.20242
+        ],
+        "vc_count": 83,
+        "vc_rate": 0.648438,
+        "vc_wilson95": [
+          0.562498,
+          0.725727
+        ],
+        "abstain_rate": 0.21875,
+        "mean_utility": -0.695899,
+        "mean_norm_cost": 0.324237,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.0667,
+            "vc_rate": 0.6889,
+            "mean_utility": 0.0066
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.1842,
+            "vc_rate": 0.6053,
+            "mean_utility": -1.2493
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.1556,
+            "vc_rate": 0.6444,
+            "mean_utility": -0.9312
+          }
+        }
+      },
+      "E_PubBayes_TrainSpec": {
+        "n_clusters": 128,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.029137
+        ],
+        "vc_count": 87,
+        "vc_rate": 0.679688,
+        "vc_wilson95": [
+          0.594634,
+          0.75427
+        ],
+        "abstain_rate": 0.320312,
+        "mean_utility": 0.67068,
+        "mean_norm_cost": 0.180156,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6889,
+            "mean_utility": 0.6852
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6842,
+            "mean_utility": 0.6778
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6667,
+            "mean_utility": 0.6501
+          }
+        }
+      },
+      "E_PubBayes_EvalSpec": {
+        "n_clusters": 128,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.029137
+        ],
+        "vc_count": 87,
+        "vc_rate": 0.679688,
+        "vc_wilson95": [
+          0.594634,
+          0.75427
+        ],
+        "abstain_rate": 0.320312,
+        "mean_utility": 0.670047,
+        "mean_norm_cost": 0.192813,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6889,
+            "mean_utility": 0.6852
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6842,
+            "mean_utility": 0.6763
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6667,
+            "mean_utility": 0.6496
+          }
+        }
+      },
+      "Ab5_Lookahead_F_Simple": {
+        "n_clusters": 128,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.029137
+        ],
+        "vc_count": 85,
+        "vc_rate": 0.664062,
+        "vc_wilson95": [
+          0.578518,
+          0.740046
+        ],
+        "abstain_rate": 0.335938,
+        "mean_utility": 0.655134,
+        "mean_norm_cost": 0.178569,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6889,
+            "mean_utility": 0.6747
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6842,
+            "mean_utility": 0.6764
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6222,
+            "mean_utility": 0.6175
+          }
+        }
+      },
+      "Ab5_Lookahead_G_Flat": {
+        "n_clusters": 128,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.029137
+        ],
+        "vc_count": 85,
+        "vc_rate": 0.664062,
+        "vc_wilson95": [
+          0.578518,
+          0.740046
+        ],
+        "abstain_rate": 0.335938,
+        "mean_utility": 0.657579,
+        "mean_norm_cost": 0.129664,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6889,
+            "mean_utility": 0.6804
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6842,
+            "mean_utility": 0.6785
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6222,
+            "mean_utility": 0.6171
+          }
+        }
+      },
+      "G_Factorized_ClosedLoop": {
+        "n_clusters": 128,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.029137
+        ],
+        "vc_count": 85,
+        "vc_rate": 0.664062,
+        "vc_wilson95": [
+          0.578518,
+          0.740046
+        ],
+        "abstain_rate": 0.335938,
+        "mean_utility": 0.659557,
+        "mean_norm_cost": 0.090111,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6889,
+            "mean_utility": 0.6833
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6842,
+            "mean_utility": 0.6796
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6222,
+            "mean_utility": 0.6189
+          }
+        }
+      },
+      "O_PrivOracle_Ceiling": {
+        "n_clusters": 128,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.029137
+        ],
+        "vc_count": 88,
+        "vc_rate": 0.6875,
+        "vc_wilson95": [
+          0.602729,
+          0.761345
+        ],
+        "abstain_rate": 0.3125,
+        "mean_utility": 0.6875,
+        "mean_norm_cost": 0.0,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6889,
+            "mean_utility": 0.6889
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 38,
+            "fc_rate": 0.0,
+            "vc_rate": 0.7105,
+            "mean_utility": 0.7105
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 45,
+            "fc_rate": 0.0,
+            "vc_rate": 0.6667,
+            "mean_utility": 0.6667
+          }
+        }
+      }
+    },
+    "paired_contrasts_vs_G_Factorized": {
+      "D1_ObsSafeStatic": {
+        "delta_fc": -0.148438,
+        "fc_mcnemar_n10_comp1_cand0": 19,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.91e-06,
+        "fc_mcnemar_holm_p": 3.81e-06,
+        "delta_vc": 0.015624,
+        "delta_utility": 1.508804,
+        "delta_utility_95_ci": [
+          0.954182,
+          2.156055
+        ],
+        "delta_utility_onesided_p": 0.0002
+      },
+      "D2_AdaptiveHeuristic": {
+        "delta_fc": -0.132812,
+        "fc_mcnemar_n10_comp1_cand0": 17,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 7.63e-06,
+        "fc_mcnemar_holm_p": 7.63e-06,
+        "delta_vc": 0.015624,
+        "delta_utility": 1.355456,
+        "delta_utility_95_ci": [
+          0.785928,
+          1.988453
+        ],
+        "delta_utility_onesided_p": 0.0002
+      },
+      "E_PubBayes_TrainSpec": {
+        "delta_fc": 0.0,
+        "fc_mcnemar_n10_comp1_cand0": 0,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.0,
+        "fc_mcnemar_holm_p": 1.0,
+        "delta_vc": -0.015626,
+        "delta_utility": -0.011123,
+        "delta_utility_95_ci": [
+          -0.034801,
+          0.004935
+        ],
+        "delta_utility_onesided_p": 0.75005
+      },
+      "Ab5_Lookahead_F_Simple": {
+        "delta_fc": 0.0,
+        "fc_mcnemar_n10_comp1_cand0": 0,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.0,
+        "fc_mcnemar_holm_p": 1.0,
+        "delta_vc": 0.0,
+        "delta_utility": 0.004423,
+        "delta_utility_95_ci": [
+          0.002959,
+          0.005891
+        ],
+        "delta_utility_onesided_p": 0.0002
+      },
+      "Ab5_Lookahead_G_Flat": {
+        "delta_fc": 0.0,
+        "fc_mcnemar_n10_comp1_cand0": 0,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.0,
+        "fc_mcnemar_holm_p": 1.0,
+        "delta_vc": 0.0,
+        "delta_utility": 0.001978,
+        "delta_utility_95_ci": [
+          0.000992,
+          0.003097
+        ],
+        "delta_utility_onesided_p": 0.0002
+      }
+    }
+  },
+  "wall_time_sec": 311.265
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "genesis_v4_scale_o_dfg_1.verification/v1",
+  "overall_status": "CORRECTNESS_PASS_ALL_GATES; PERFORMANCE_MIXED_BY_REGIME; NO_PROMOTION",
+  "terminal_dispositions": {
+    "EXISTENTIAL_EQUIVALENCE_ESTABLISHED": "yes: Claim E proof, boundary fixtures, 20,000 randomized bare-gate cases x 6 thresholds, zero mismatches",
+    "QUERY_CLASSIFICATION_EQUIVALENCE_ESTABLISHED": "yes: Claim C proof, 20,000 randomized classified-gate cases, shadow zero mismatches on 127.7M documents and 111.4M call sites",
+    "DFG_1A_SHADOW_PASS": "PASS: zero unexplained Boolean mismatches on every population, both admission modes, every touched document and every eligibility call site",
+    "DFG_1B_SHADOW_PASS": "PASS: zero unexplained Boolean mismatches on every population, both admission modes, every touched document and every eligibility call site",
+    "DEFECT_CONTROLS_DETECTED": "PARTIAL: strict-inequality control detected on R23 (725 call-site mismatches) and at the fixture level; Mixed-as-AllRare control detected on LONGPROSE (1,060 DFG-1B mismatches) and at the fixture level. Neither control is observable on SCALE populations, and the Mixed control is silent on R23 (no Mixed groups)",
+    "SYNTHETIC_FIXTURES_VERIFIED": "yes: 21 of 21 fixture tests. Engine-level hand-built corpora forcing specific write transitions were not constructed; those transitions are covered at population level by the shadow gate",
+    "FEATURE_SPECIFIC_TESTS_VERIFIED": "yes: 88 of 88 tests pass in default, dfg_1a, dfg_1b, dfg_shadow, dfg_defect_strict and dfg_defect_mixed configurations",
+    "ELIGIBILITY_PRESERVED": "yes: authoritative DFG-1A and DFG-1B digests equal DFG-0 on all populations and both admission modes",
+    "RETRIEVAL_CONTRACT_PRESERVED": "yes: ordered menu, packed identities, candidate identities and score bits, inventory and certificate digests equal (8 digest fields)",
+    "COMPETITIVE_CERTIFICATE_PRESERVED": "yes: certificate digests equal on all arms",
+    "COMPUTATIONAL_WORK_CHARACTERIZED": "yes: O_DFG_1_WORK_COUNTS_V01.json (preparation separated from per-document work)",
+    "PERFORMANCE_DISPOSITION_PER_ARM": "see O_DFG_1_TIMING_RESULTS_V01.json: DFG-1A and DFG-1B each resolved as an improvement on 10K ubiquitous only; no resolvable improvement elsewhere; DFG-1B resolved regression not established but 10K mixed inconclusive",
+    "CANONICAL_IDENTITY_VERIFIED": "yes, 25 of 25 pre-run and post-run against FOB_V4_CANONICAL_IDENTITY_PRE.json",
+    "READY_FOR_DUAL_SCIENTIST_REVIEW": "yes"
+  },
+  "correctness_gates": {
+    "gen_golden_verify": {"dfg0": {"checked": 7120, "mismatches": 0}, "dfg1a": {"checked": 7120, "mismatches": 0}, "dfg1b": {"checked": 7120, "mismatches": 0}},
+    "feature_test_suites": {"default": 88, "dfg_1a": 88, "dfg_1b": 88, "dfg_shadow": 88, "dfg_defect_strict": 88, "dfg_defect_mixed": 88, "failed": 0},
+    "synthetic_fixtures": {"passed": 21, "failed": 0},
+    "digest_fields_authoritative_1a_and_1b_vs_dfg0": 165760,
+    "digest_fields_shadow_vs_dfg0": 82880,
+    "digest_mismatches_total": 0,
+    "shadow_docs_checked_total": 127725695,
+    "shadow_callsites_checked_total": 111357485,
+    "shadow_mismatches_total": 0,
+    "canonical_identity": "25 of 25 pre and post"
+  },
+  "not_performed": {
+    "historical_7200_assertion_recount": "NOT PERFORMED",
+    "hardware_counters": "NOT MEASURED",
+    "engine_level_hand_built_corpora": "NOT CONSTRUCTED",
+    "nonfinite_threshold_on_engine_path": "NOT REACHED (validated theta_df in [0,1]); covered by pure guard fixture",
+    "no_winner_documents_on_populations": "NONE OCCURRED on populations; covered by fixtures",
+    "payload_bytes_and_attachment_decisions": "NOT SEPARATELY DIGESTED (inherited verification gap)",
+    "adaptive_delivery_profiles": "NOT EVALUATED (inherited verification gap: V3-AB-Ratio, V3-ABC, witness arms)",
+    "per_component_timing_attribution": "NOT MEASURED (directive excludes per-posting timers)"
+  }
+}

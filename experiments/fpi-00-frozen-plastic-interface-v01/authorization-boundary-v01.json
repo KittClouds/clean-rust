@@ -1,0 +1,42 @@
+{
+  "contract_id": "FPI00_AUTHORIZATION_BOUNDARY_V01",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "model_contact_authorized": false,
+  "corpus_generation_authorized": false,
+  "phase_0b_budgets_locked": false,
+  "canonical_promotion_authorized": false,
+  "bbt_status_note": "BBT-G9-01..05 are verified on disk; BBT-1..9 / BBT-M01..M02 remain NOT_ON_DISK and are not fabricated here.",
+  "ladder_gates": [
+    {
+      "stage": "0A.1",
+      "name": "Generator and Exposure Readiness",
+      "requires_model_contact": false,
+      "prerequisite": "Explicit Owner GO on Stage 0A.1 CPU-only implementation and NC_01..NC_06 negative-control checks."
+    },
+    {
+      "stage": "0A.2",
+      "name": "Frozen Observation Qualification (M / F / MF / MM / FF)",
+      "requires_model_contact": true,
+      "prerequisite": "Stage 0A.1 PASS seal + explicit Owner model-contact authorization for LFM2.5-1.2B-Base."
+    },
+    {
+      "stage": "0A.3",
+      "name": "Baseline Characterization (B_det, A0, A0b, ONLINE_READOUT, EPISODIC, GRU/SSM)",
+      "requires_model_contact": false,
+      "prerequisite": "Stage 0A.2 winning sensor pre-committed + NC_07/NC_08 verified."
+    },
+    {
+      "stage": "0B",
+      "name": "Adaptive Mechanism Falsification (A1, A2, A3, A4)",
+      "requires_model_contact": false,
+      "prerequisite": "Stage 0A.3 complete + matched parameter/tick budget locked + prospective scorecard sealed before QUAL/EVAL opening."
+    },
+    {
+      "stage": "1",
+      "name": "Natural Template & Chunked Length-Shift Transfer",
+      "requires_model_contact": true,
+      "prerequisite": "Stage 0B positive causal plasticity or dual-store advantage over matched non-plastic control and B_det."
+    }
+  ]
+}

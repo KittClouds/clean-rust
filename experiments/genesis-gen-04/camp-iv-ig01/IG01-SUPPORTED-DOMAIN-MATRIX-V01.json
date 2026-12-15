@@ -1,0 +1,21 @@
+{
+  "schema": "genesis.ig01.supported-domain-matrix/v1",
+  "status": "bounded_source_verified",
+  "reference": "current observed RG01 source selection; not recovered historical executable identity",
+  "profiles": [
+    {"id":"IDX-R0","positional_layout":"nested","availability":"supported_in_current_reference_build","entropy_compatibility":"supported_in_R0_only_per_engine_contract","diagnostic_binary_sha256":"32cdf86cf92076a0caa1d7b5b7e7ef86edd5b5272eff7ebb46e303ab723811cf"},
+    {"id":"IDX-P0","positional_layout":"flat","availability":"supported_in_current_reference_build","entropy_compatibility":"not_inherited_from_R0; typed/refusal boundary applies","diagnostic_binary_sha256":"22f6c0de7ef43d2fecfde8a8de32eabe538063bd58cb212cd1aaea6f652ea825"},
+    {"id":"IDX-P1","positional_layout":"selective_span","availability":"supported_in_current_reference_build","entropy_compatibility":"not_inherited_from_R0; typed/refusal boundary applies","diagnostic_binary_sha256":"a8c632bc70b3e785f2ad80e779de98e2547f1fbea3025261763920d859ec0ff0"},
+    {"id":"IDX-P2","positional_layout":"document_stream","availability":"supported_in_current_reference_build","entropy_compatibility":"not_inherited_from_R0; typed/refusal boundary applies","diagnostic_binary_sha256":"245deb4b9d2d0d1957c434ff89679ac5d020e571eccafcc3fa27facb2ac87ea0"},
+    {"id":"ROB04-NATIVE-W1H32-R0-RG01","availability":"bounded_accepted_functional_reference","verification":"7120_of_7120_declared_golden_cases","historical_identity":"not_asserted"},
+    {"id":"standalone-W1-H-IDX-P1","availability":"separately_frozen_standalone_kernel","verification":"13_kernel_modules_byte_identical_to_manifest_sources","serving_representation":"mapped validation then owned decode; not zero-copy"},
+    {"id":"standalone-W1-E-IDX-P1","availability":"separately_frozen_standalone_kernel","verification":"separate_profile_in_same_freeze_manifest","serving_representation":"mapped validation then owned decode; not zero-copy"}
+  ],
+  "operation_status_vocabulary":["supported","unsupported","not_exercised","unavailable","unresolved"],
+  "known_boundaries":[
+    "Compressed positional layouts do not automatically inherit the complete R0 entropy-supported domain.",
+    "Pipeline build path explicitly refuses compressed positional layout when entropy configuration is requested.",
+    "The observed RG01 reference is a bounded functional acceptance, not proof of historical source or binary identity.",
+    "No Camp-IV diagnostic workload comparison completed with a persisted result artifact."
+  ]
+}

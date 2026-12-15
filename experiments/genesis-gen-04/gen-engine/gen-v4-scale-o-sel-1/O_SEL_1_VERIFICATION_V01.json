@@ -1,0 +1,49 @@
+{
+  "schema": "genesis_v4_scale_o_sel_1.verification/v1",
+  "overall_status": "PASS_CORRECTNESS_AND_OBSERVATION_PARITY; PERFORMANCE_PARTIAL (see O_SEL_1_TIMING_RESULTS_V01.json)",
+  "terminal_dispositions": {
+    "CANONICAL_IDENTITY_VERIFIED": "yes (per-file, pre and post; aggregate not reproduced and disclosed)",
+    "CANONICAL_IDENTITY_BLOCKED": "no",
+    "CONTINUOUS_SELECTION_EQUIVALENCE_ESTABLISHED": "yes (proof plus oracle tests plus digest parity on all Continuous populations)",
+    "TIERED_SELECTION_EQUIVALENCE_ESTABLISHED": "yes (oracle tests plus digest parity on R23, S01, LONGPROSE, SCALE 10K all regimes)",
+    "SELECTION_EQUIVALENCE_FAILED": "no",
+    "LAZY_INVENTORY_CONTRACT_VERIFIED": "yes (inventory digests equal on every population and admission mode)",
+    "LAZY_INVENTORY_API_BLOCKED": "no",
+    "RETRIEVAL_SCOPE_PRESERVED": "yes (pool_cands digests equal; consumer audit)",
+    "COMPETITIVE_CERTIFICATE_PRESERVED": "yes (certificate digests equal on all arms)",
+    "OBSERVATION_FIDELITY_ESTABLISHED": "yes",
+    "NORMAL_PATH_FULL_SORT_ELIMINATED": "yes for the complete eligible inventory: the retrieval path orders only the admitted prefix P = min(E, K_A); lazy full-inventory calls on retrieval = 0 (counter)",
+    "ALLOCATION_BEHAVIOR_CHARACTERIZED": "yes (O_SEL_1_ALLOCATION_RESULTS_V01.json)",
+    "PERFORMANCE_IMPROVEMENT_RESOLVED": "yes on moderate and ubiquitous; marginal on mixed (see timing file)",
+    "PERFORMANCE_IMPROVEMENT_UNRESOLVED": "yes on rare (inconclusive), 100K mixed (no resolvable improvement)",
+    "PERFORMANCE_REGRESSION_IDENTIFIED": "not resolved: rare regime shows 2 of 3 repeats slower with candidate spread above threshold (classified MEASUREMENT_INCONCLUSIVE)",
+    "DEVELOPMENT_FRONTIER_CHARACTERIZED": "yes (findings file)",
+    "READY_FOR_DUAL_SCIENTIST_REVIEW": "yes"
+  },
+  "correctness_gates": {
+    "golden_gen_golden_verify_sel0": {"checked": 7120, "mismatches": 0},
+    "golden_gen_golden_verify_sel1_final_build": {"checked": 7120, "mismatches": 0},
+    "cargo_test_release_candidate": {
+      "run": "cargo test --release, after the test-target compile fix in the allocation harness (CANDIDATE_LIMIT constant)",
+      "lib_unit_tests": {"passed": 37, "failed": 0, "of_which_osel_oracle": 6},
+      "integration_suites": {"passed": 30, "failed": 0, "suites": [11, 5, 1, 6, 7]},
+      "exit_code": 0,
+      "log": "diagnostics/O_SEL_1_CARGO_TEST_RELEASE_V01.log"
+    },
+    "parity_fields_checked_total": 142520,
+    "parity_mismatches_total": 0,
+    "parity_scope": "R23 titled, S01, LONGPROSE-DEV, SCALE 10K rare/moderate/mixed/ubiquitous (3 process repeats each), SCALE 100K mixed (3 repeats), both admission modes; digests: candidate snapshot, packed ids, menu length, candidate count, inventory ids and length, competitive certificate",
+    "refused_query_R23_Q43": "included in the R23 digest rows; both builds report identical refusal rows"
+  },
+  "not_performed": {
+    "historical_7200_assertion_recount": "NOT PERFORMED (not requested in this run; a passing parity test is not a recount)",
+    "hardware_counters": "NOT MEASURED",
+    "reset_sensitivity_diagnostic": "OMITTED (unchanged from S1c)",
+    "100k_full_protocol_timing": "PREFLIGHT ONLY: three repeats of five sweeps, as in S1c",
+    "V3-AB-Ratio_V3-ABC_witness_arms_parity": "NOT RUN"
+  },
+  "limitations": [
+    "The principal candidate binary that produced the timing and parity raw files (hash 38286c...) differs from the final normalized binary (hash ea2d39...) by line endings only; the final binary re-passed golden verify and a 16,100-field parity check.",
+    "The reference harness binary was rebuilt after the timing matrix to add the Tiered mode; the default Continuous path is unchanged in the source."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "cases": 76,
+  "independent_mismatches": {},
+  "independent_pairs": 1249296,
+  "limitations": [
+    "full rebuild fallback only",
+    "no incremental propagation",
+    "no generation-aware invalidation benchmark",
+    "no lifecycle scaling beyond 128 objects"
+  ],
+  "population_scope": "DEV only; all mutation fixtures have 128 objects",
+  "scenarios": {
+    "append_only_sink": {
+      "cases": 16,
+      "max_two_generation_overlap_bytes": 1066992,
+      "median_full_rebuild_ns": 88700.0,
+      "median_new_generation_bytes": 106122.0,
+      "median_old_generation_bytes": 105050.0,
+      "median_prep_ns": 1400.0,
+      "median_two_generation_overlap_bytes": 211172.0,
+      "mismatches": 0,
+      "pair_checks": 266256,
+      "statuses": {
+        "rebuild_parity_pass": 16
+      }
+    },
+    "cycle_forming_insert": {
+      "cases": 15,
+      "max_two_generation_overlap_bytes": 728620,
+      "median_full_rebuild_ns": 3400,
+      "median_new_generation_bytes": 6792,
+      "median_old_generation_bytes": 105076,
+      "median_prep_ns": 2100,
+      "median_two_generation_overlap_bytes": 112508,
+      "mismatches": 0,
+      "pair_checks": 245760,
+      "statuses": {
+        "cycle_detected_parity_pass": 15
+      }
+    },
+    "edge_deletion": {
+      "cases": 15,
+      "max_two_generation_overlap_bytes": 1061572,
+      "median_full_rebuild_ns": 66100,
+      "median_new_generation_bytes": 102284,
+      "median_old_generation_bytes": 105076,
+      "median_prep_ns": 800,
+      "median_two_generation_overlap_bytes": 207360,
+      "mismatches": 0,
+      "pair_checks": 245760,
+      "statuses": {
+        "rebuild_parity_pass": 15
+      }
+    },
+    "existing_vertex_edge_insert": {
+      "cases": 14,
+      "max_two_generation_overlap_bytes": 1061664,
+      "median_full_rebuild_ns": 75500.0,
+      "median_new_generation_bytes": 102520.0,
+      "median_old_generation_bytes": 105050.0,
+      "median_prep_ns": 49250.0,
+      "median_two_generation_overlap_bytes": 207570.0,
+      "mismatches": 0,
+      "pair_checks": 229376,
+      "statuses": {
+        "rebuild_parity_pass": 14
+      }
+    },
+    "reconstruction": {
+      "cases": 16,
+      "max_two_generation_overlap_bytes": 1061624,
+      "median_full_rebuild_ns": 97950.0,
+      "median_new_generation_bytes": 102250.0,
+      "median_old_generation_bytes": 105050.0,
+      "median_prep_ns": 600.0,
+      "median_two_generation_overlap_bytes": 207300.0,
+      "mismatches": 0,
+      "pair_checks": 262144,
+      "statuses": {
+        "rebuild_parity_pass": 16
+      }
+    }
+  },
+  "schema": "abyss.gf02.lifecycle-economics.v1"
+}

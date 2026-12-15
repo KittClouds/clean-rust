@@ -1,0 +1,20 @@
+{
+  "data_classification": "synthetic engineering smoke; no benchmark or evaluation labels",
+  "query": "Which city is Acme located in?",
+  "start_surface": "Acme",
+  "answer_types": ["location"],
+  "relation_admission_threshold": 0.5,
+  "no_self_loops": true,
+  "entity_types": ["person", "organization", "location"],
+  "relations": [
+    {"name": "works_for", "head": ["person"], "tail": ["organization"], "unique_head": true},
+    {"name": "located_in", "head": ["organization"], "tail": ["location"]}
+  ],
+  "documents": [
+    {
+      "source_id": "synthetic-ambiguous-identity-doc-001",
+      "revision": "synthetic-ambiguous-identity-fixture-v01",
+      "text": "Alice works for Acme in Paris. Bob joined Acme last year."
+    }
+  ]
+}

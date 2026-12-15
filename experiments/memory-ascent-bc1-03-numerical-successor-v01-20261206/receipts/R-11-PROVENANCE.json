@@ -1,0 +1,42 @@
+{
+  "receipt": "BC1-03-NUMERICAL-SUCCESSOR-R11-PROVENANCE",
+  "ledger_item": "R-11: two engine test files, inherited_allocations.rs and inherited_contracts.rs, are present in the workspace copy of phoenix-turboquant-owned but not in the vendor copy. Provenance not traceable.",
+  "files": [
+    {
+      "path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/phoenix-turboquant-owned/tests/inherited_allocations.rs",
+      "sha256": "a363a714e48935b5cd688ef4308512b20f54d44ac9f77595865c3ac29e583c40"
+    },
+    {
+      "path": "experiments/memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/phoenix-turboquant-owned/tests/inherited_contracts.rs",
+      "sha256": "1cce2e7c0d45ff1fcaa7e7d53c9851aee12c54a4ee5a533aacd46532250a906f"
+    }
+  ],
+  "checks": [
+    {
+      "check": "Vendor copy of the engine test directory",
+      "location": "experiments/memory-ascent-ii-02b-persistent-geometry-20261204/vendor/phoenix-turboquant-owned/tests",
+      "result": "contains owned_activation.rs only. Neither file is present."
+    },
+    {
+      "check": "Commit history, all refs, pickaxe for each file name",
+      "command": "git log --all -S\"inherited_allocations\" and git log --all -S\"inherited_contracts\"",
+      "result": "The only commit in which either name appears is b421e1f4 (II-02D First Breath: native numerical organ, scoped release candidate). No earlier commit on any ref contains either name."
+    },
+    {
+      "check": "Commit history, path filter",
+      "command": "git log --all -- \"*inherited_allocations.rs\" \"*inherited_contracts.rs\"",
+      "result": "No path-history entry predates b421e1f4. git log --follow is empty because the files are not tracked on the current branch; the files exist on disk in the II-02D workspace copy and in commit b421e1f4."
+    },
+    {
+      "check": "Header content",
+      "result": "Neither file carries an origin, author or licence header. Both call the engine's public API and use the campaign constants DIMENSION 768 and ROWS 4096. inherited_allocations.rs installs a counting GlobalAlloc. inherited_contracts.rs writes and modifies artifact files directly (Seek and Write) and uses the exact search and thread-pool APIs."
+    },
+    {
+      "check": "Engine source tree",
+      "result": "The src tree of phoenix-turboquant-owned is byte-identical between the workspace copy and the vendor copy (12 files; receipts/engine-src-workspace-sha256.txt and receipts/engine-src-vendor-sha256.txt in II-02D). The difference is confined to the tests directory."
+    }
+  ],
+  "classification": "NEWLY INTRODUCED in the II-02D workspace copy at commit b421e1f4. Not inherited from the vendor copy or from any earlier commit on any ref. Authorship and the reason for adding them are not recoverable from the repository.",
+  "consequence": "They are treated as local workspace tests, not as vendor-provided engine tests. Their results are reported separately wherever they are cited. Their source is not modified.",
+  "owner_decision_needed": "Confirm the classification and decide whether they stay in the inherited suite or move to a separately labelled local suite."
+}

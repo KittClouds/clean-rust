@@ -1,0 +1,25 @@
+{
+  "schema": "FF_UB_RESCUE_R1_PRETRUTH_ACCESS_INCIDENT_V01",
+  "campaign": "ff-ub-rescue-50-53-r01",
+  "observed_at_utc": "2026-12-03T19:56:13Z",
+  "classification": "R1_PRETRUTH_JOIN_BOUNDARY_BREACH",
+  "source": "C:\\phoenix-target-overgraph\\ff-ub-53-20261018-v02\\LOCAL-DECISION-LEDGER.jsonl",
+  "record_locator": {
+    "line": 1,
+    "case_id": "UB53F:000:STOP",
+    "domain": "FRESH"
+  },
+  "exposure": {
+    "fields_read": ["choice", "correct", "margin", "policy", "role", "target"],
+    "truth_derived_field_read": "correct",
+    "truth_value_retained_in_receipt": false,
+    "protected_evaluation": "CLOSED_PER_RUN_MANIFEST_AND_SCORING_RECEIPT",
+    "authorization_for_r1_truth": "NOT_ESTABLISHED"
+  },
+  "cause": "Schema inspection serialized the first scored decision-ledger record instead of restricting output to identity fields.",
+  "impact": "One historical development decision record was exposed before the frozen pretruth identity join. No join, score, atlas, prediction, or policy comparison was produced from it.",
+  "disposition": "PRESERVE_AND_STOP_R1_PRETRUTH_JOIN",
+  "reuse_rule": "Do not use this record in a blinded or prospective terminal analysis. Any further row-level truth analysis requires a new explicit authorization and a newly versioned analysis identity.",
+  "original_artifacts_modified": false,
+  "model_tokenizer_cuda_contact": false
+}

@@ -1,0 +1,249 @@
+{
+  "artifact": "BC1-03-VERIFICATION-RECEIPT",
+  "candidate": "BC1-03-RELEASE-QUALIFICATION-v04",
+  "created_date": "2026-12-04",
+  "overall": "PASS_WITH_ARTIFACT_RETENTION_CAVEAT",
+  "disposition": "BC1_03_NATIVE_GATEWAY_ESTABLISHED__BASE_CAMP_I_COMPLETE__READY_FOR_CAMP_II_REVIEW",
+  "gates": [
+    {
+      "gate": "G0 parent/construction integrity",
+      "status": "PASS",
+      "evidence": "Parent manifest SHA 8a85cc8a95ba35a03d459be791e040cc25edc83e3c85c468686971c4a461ca07; 28/28 declared files verified at start; final reverification below."
+    },
+    {
+      "gate": "G1 native operation equivalence",
+      "status": "PASS",
+      "evidence": "Typed native API and independently derived fixture expectations; native and MCP values matched across six operations."
+    },
+    {
+      "gate": "G2 independent MCP wire",
+      "status": "PASS_SCOPED",
+      "evidence": "Fresh subprocess stdio; initialize, initialized notification, ping, tools/list, tools/call, structured/text output, EOF; MCP 2025-11-25 scoped surface."
+    },
+    {
+      "gate": "G3 admission/authorization",
+      "status": "PASS_WITH_SCOPED_LIMITATION",
+      "evidence": "See BC1-03-ADMISSION-AND-AUTHORIZATION-RECEIPT.json; missing-payload refusal reason is imprecise but no data is issued."
+    },
+    {
+      "gate": "G4 resting/activation economics",
+      "status": "PASS",
+      "evidence": "Three fresh release gateway runs; minimum 45 idle samples per five-second window; activation phases, modules, handles, threads and SQLite counters recorded."
+    },
+    {
+      "gate": "G5 execution/recovery economics",
+      "status": "PASS",
+      "evidence": "1,000 ordinary gets, 20 mixed cycles, 4 KiB/1 MiB/16 MiB source probes, operation completion and 5-second recovery; no process recycling or working-set trimming."
+    },
+    {
+      "gate": "G6 native versus MCP economics",
+      "status": "PASS_DESCRIPTIVE",
+      "evidence": "Matched fixtures and integrity contracts. Timings are descriptive; no latency cutoff was registered."
+    },
+    {
+      "gate": "G7 backpressure/interruption/recovery",
+      "status": "PASS",
+      "evidence": "Bounded slow reader, pre/post commit interruptions, idempotent retry, external MCP backup restore."
+    },
+    {
+      "gate": "G8 regressions and economics",
+      "status": "PASS",
+      "evidence": "25 tests pass; format and Clippy pass; three independent run summaries meet resource targets."
+    }
+  ],
+  "parent_final_verification": {
+    "manifest_sha256": "8a85cc8a95ba35a03d459be791e040cc25edc83e3c85c468686971c4a461ca07",
+    "expected_manifest_sha256": "8a85cc8a95ba35a03d459be791e040cc25edc83e3c85c468686971c4a461ca07",
+    "expected_files": 28,
+    "verified_files": 28,
+    "all_verified": true,
+    "receipt": "BC1-03-FINAL-INTEGRITY-RECHECK.json"
+  },
+  "tests": {
+    "total_passed": 25,
+    "failed": 0,
+    "unit": 6,
+    "inherited_integration": 16,
+    "new_gateway_integration": 3,
+    "format": "PASS",
+    "clippy_warnings_denied": "PASS",
+    "build_jobs": 1
+  },
+  "economic_runs": [
+    {
+      "run": 1,
+      "status": "PASS",
+      "metrics": {
+        "initialized_idle_working_set": {
+          "bytes": 6295552,
+          "limit_bytes": 25165824
+        },
+        "initialized_idle_private_commit": {
+          "bytes": 1310720,
+          "limit_bytes": 33554432
+        },
+        "whole_run_peak_working_set": {
+          "bytes": 42188800,
+          "conservative_limit_bytes": 50331648
+        },
+        "whole_run_peak_private_commit": {
+          "bytes": 38113280,
+          "conservative_limit_bytes": 67108864
+        },
+        "retained_working_set_increase": {
+          "bytes": 2269184,
+          "limit_bytes": 8388608
+        },
+        "retained_private_commit_increase": {
+          "bytes": 2453504,
+          "limit_bytes": 8388608
+        },
+        "hard_job_commit_peak": {
+          "bytes": 39395328,
+          "limit_bytes": 268435456,
+          "enforced": true
+        },
+        "status": "PASS"
+      },
+      "application_queue": 0,
+      "persistent_payload_snapshots": 0,
+      "application_children": 0,
+      "loaded_modules": [
+        "bc1-03-gateway.exe",
+        "bcryptprimitives.dll",
+        "KERNEL32.DLL",
+        "KERNELBASE.dll",
+        "ntdll.dll",
+        "ucrtbase.dll",
+        "VCRUNTIME140.dll"
+      ]
+    },
+    {
+      "run": 2,
+      "status": "PASS",
+      "metrics": {
+        "initialized_idle_working_set": {
+          "bytes": 6291456,
+          "limit_bytes": 25165824
+        },
+        "initialized_idle_private_commit": {
+          "bytes": 1314816,
+          "limit_bytes": 33554432
+        },
+        "whole_run_peak_working_set": {
+          "bytes": 42188800,
+          "conservative_limit_bytes": 50331648
+        },
+        "whole_run_peak_private_commit": {
+          "bytes": 38109184,
+          "conservative_limit_bytes": 67108864
+        },
+        "retained_working_set_increase": {
+          "bytes": 2269184,
+          "limit_bytes": 8388608
+        },
+        "retained_private_commit_increase": {
+          "bytes": 2453504,
+          "limit_bytes": 8388608
+        },
+        "hard_job_commit_peak": {
+          "bytes": 39387136,
+          "limit_bytes": 268435456,
+          "enforced": true
+        },
+        "status": "PASS"
+      },
+      "application_queue": 0,
+      "persistent_payload_snapshots": 0,
+      "application_children": 0,
+      "loaded_modules": [
+        "bc1-03-gateway.exe",
+        "bcryptprimitives.dll",
+        "KERNEL32.DLL",
+        "KERNELBASE.dll",
+        "ntdll.dll",
+        "ucrtbase.dll",
+        "VCRUNTIME140.dll"
+      ]
+    },
+    {
+      "run": 3,
+      "status": "PASS",
+      "metrics": {
+        "initialized_idle_working_set": {
+          "bytes": 6283264,
+          "limit_bytes": 25165824
+        },
+        "initialized_idle_private_commit": {
+          "bytes": 1298432,
+          "limit_bytes": 33554432
+        },
+        "whole_run_peak_working_set": {
+          "bytes": 42172416,
+          "conservative_limit_bytes": 50331648
+        },
+        "whole_run_peak_private_commit": {
+          "bytes": 38117376,
+          "conservative_limit_bytes": 67108864
+        },
+        "retained_working_set_increase": {
+          "bytes": 2265088,
+          "limit_bytes": 8388608
+        },
+        "retained_private_commit_increase": {
+          "bytes": 2461696,
+          "limit_bytes": 8388608
+        },
+        "hard_job_commit_peak": {
+          "bytes": 39403520,
+          "limit_bytes": 268435456,
+          "enforced": true
+        },
+        "status": "PASS"
+      },
+      "application_queue": 0,
+      "persistent_payload_snapshots": 0,
+      "application_children": 0,
+      "loaded_modules": [
+        "bc1-03-gateway.exe",
+        "bcryptprimitives.dll",
+        "KERNEL32.DLL",
+        "KERNELBASE.dll",
+        "ntdll.dll",
+        "ucrtbase.dll",
+        "VCRUNTIME140.dll"
+      ]
+    }
+  ],
+  "measurement_tolerance": {
+    "speed": "No performance pass/fail cutoff; differences within measurement noise are not treated as failures.",
+    "memory": "Page-resolution tolerance defined before runs; no target required a margin-of-error adjustment in v04.",
+    "hard_job_commit": "256 MiB, enforced with zero tolerance."
+  },
+  "limitations": [
+    "Synthetic fixtures only; no real corpus or production ingestion.",
+    "Windows process-interruption tested; power-loss behavior not qualified.",
+    "MCP qualification covers only local stdio and the pinned lifecycle/tools surface.",
+    "Allocation probe is a separate instrumented binary and requested heap bytes are not OS commit.",
+    "Hostile local OS principals and multi-user isolation were not qualified.",
+    "No Camp II integration, production deployment, live custody, external HTTP, model, retrieval or Library runtime dependency.",
+    "The exact measured v04 executable files were overwritten by post-run test/build outputs. The measured candidate hashes and run package remain recorded; byte-identical executable replay is unavailable. Current rebuilds are explicitly unmeasured."
+  ],
+  "evidence_paths": {
+    "freeze": "BC1-03-QUALIFICATION-FREEZE-v04.json",
+    "measurements": "results/bc1-03-release-v04-resource-summary.json",
+    "timeseries": "BC1-03-MEMORY-TIMESERIES.jsonl",
+    "authorization": "BC1-03-ADMISSION-AND-AUTHORIZATION-RECEIPT.json",
+    "native_mcp": "BC1-03-NATIVE-VS-MCP-ECONOMICS.json"
+  },
+  "freeze_integrity_at_close": {
+    "source_files_expected": 24,
+    "source_files_verified": 24,
+    "all_sources_verified": true,
+    "measured_binary_hashes_recorded": 4,
+    "exact_measured_binary_files_retained": 0,
+    "current_unmeasured_rebuild_hashes_match": 0,
+    "all_measured_binary_hashes_recorded_in_freeze": true,
+    "receipt": "BC1-03-FINAL-INTEGRITY-RECHECK.json"
+  }
+}

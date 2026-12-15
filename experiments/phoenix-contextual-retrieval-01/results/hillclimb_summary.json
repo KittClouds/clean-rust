@@ -1,0 +1,3791 @@
+{
+  "round1": {
+    "models": [
+      {
+        "arm": "L2_cheap_v1",
+        "trainable_params": 17,
+        "fit_seconds": 3.47,
+        "cpu_score_318k_ms": 64.05,
+        "sup_dev_metrics": {
+          "auc": 0.694,
+          "f1_05": 0.3512,
+          "prec_05": 0.2605,
+          "rec_05": 0.5387,
+          "bce": 0.6075,
+          "swords_auc": 0.6849
+        }
+      },
+      {
+        "arm": "L3_ub_v1",
+        "trainable_params": 98696,
+        "fit_seconds": 11.53,
+        "cpu_score_318k_ms": 1112.4,
+        "sup_dev_metrics": {
+          "auc": 0.7283,
+          "f1_05": 0.2267,
+          "prec_05": 0.4827,
+          "rec_05": 0.1481,
+          "bce": 0.3804,
+          "swords_auc": 0.7617
+        }
+      },
+      {
+        "arm": "L4_lfm3_v1",
+        "trainable_params": 524809,
+        "fit_seconds": 32.03,
+        "cpu_score_318k_ms": 2980.1,
+        "sup_dev_metrics": {
+          "auc": 0.6996,
+          "f1_05": 0.2519,
+          "prec_05": 0.3963,
+          "rec_05": 0.1846,
+          "bce": 0.4041,
+          "swords_auc": 0.7058
+        }
+      }
+    ]
+  },
+  "round2": {
+    "models": [
+      {
+        "arm": "L2_cheap_v2",
+        "trainable_params": 11521,
+        "fit_seconds": 10.76,
+        "cpu_score_318k_ms": 250.78,
+        "sup_dev_metrics": {
+          "auc": 0.7515,
+          "f1_05": 0.4356,
+          "prec_05": 0.4287,
+          "rec_05": 0.4428,
+          "bce": 0.4112,
+          "swords_auc": 0.5732
+        }
+      },
+      {
+        "arm": "L3_ub_v2",
+        "trainable_params": 158593,
+        "fit_seconds": 37.51,
+        "cpu_score_318k_ms": 1185.8,
+        "sup_dev_metrics": {
+          "auc": 0.7803,
+          "f1_05": 0.4409,
+          "prec_05": 0.387,
+          "rec_05": 0.5123,
+          "bce": 0.4228,
+          "swords_auc": 0.8103
+        }
+      },
+      {
+        "arm": "L4_lfm3_v2",
+        "trainable_params": 453889,
+        "fit_seconds": 62.67,
+        "cpu_score_318k_ms": 3192.0,
+        "sup_dev_metrics": {
+          "auc": 0.757,
+          "f1_05": 0.4158,
+          "prec_05": 0.3342,
+          "rec_05": 0.5501,
+          "bce": 0.4662,
+          "swords_auc": 0.8194
+        }
+      }
+    ]
+  },
+  "round3": {
+    "survival_by_dataset": {
+      "arguana": {
+        "total": 159402,
+        "hygiene_idf_kept": 70206,
+        "kept_pct": 44.04
+      },
+      "quora": {
+        "total": 153547,
+        "hygiene_idf_kept": 99256,
+        "kept_pct": 64.64
+      },
+      "scidocs": {
+        "total": 5387,
+        "hygiene_idf_kept": 3023,
+        "kept_pct": 56.12
+      },
+      "trec-covid": {
+        "total": 196,
+        "hygiene_idf_kept": 91,
+        "kept_pct": 46.43
+      }
+    },
+    "arm_positive_survival": {
+      "L2_cheap_v3": {
+        "total_positive": 27565,
+        "per_dataset": {
+          "arguana": 13595,
+          "quora": 13185,
+          "scidocs": 762,
+          "trec-covid": 23
+        }
+      },
+      "L3_ub_v3": {
+        "total_positive": 36747,
+        "per_dataset": {
+          "arguana": 15559,
+          "quora": 20293,
+          "scidocs": 867,
+          "trec-covid": 28
+        }
+      },
+      "L4_lfm3_v3": {
+        "total_positive": 48540,
+        "per_dataset": {
+          "arguana": 18646,
+          "quora": 29077,
+          "scidocs": 791,
+          "trec-covid": 26
+        }
+      },
+      "L_cascade_l2_ub": {
+        "total_positive": 21624,
+        "per_dataset": {
+          "arguana": 9879,
+          "quora": 11132,
+          "scidocs": 594,
+          "trec-covid": 19
+        }
+      },
+      "L_cascade_ub_lfm3": {
+        "total_positive": 34851,
+        "per_dataset": {
+          "arguana": 14080,
+          "quora": 20070,
+          "scidocs": 674,
+          "trec-covid": 27
+        }
+      }
+    },
+    "cascade_l2_pass_rate": 0.2637,
+    "cascade_l4_escalation_rate": 0.3681,
+    "b1000_threshold_notes": {
+      "L2_cheap_v3": {
+        "source": "matched_b1000",
+        "allowed_pairs": 14657,
+        "threshold": 0.40240186
+      },
+      "L3_ub_v3": {
+        "source": "matched_b1000",
+        "allowed_pairs": 919,
+        "threshold": 0.74412113
+      },
+      "L4_lfm3_v3": {
+        "source": "matched_b1000",
+        "allowed_pairs": 5036,
+        "threshold": 0.7
+      },
+      "L_cascade_l2_ub": {
+        "source": "matched_b1000",
+        "allowed_pairs": 1024,
+        "threshold": 0.7
+      },
+      "L_cascade_ub_lfm3": {
+        "source": "matched_b1000",
+        "allowed_pairs": 698,
+        "threshold": 0.7453525
+      }
+    },
+    "adversarial_eval": {
+      "raw_v2_at_050": {
+        "L2_cheap_v2": {
+          "threshold": 0.5,
+          "single_token_pass": 26,
+          "single_token_total": 32,
+          "by_category": {
+            "single_token_domain_equivalent": {
+              "pass": 0,
+              "total": 4
+            },
+            "wrong_sense_homonym": {
+              "pass": 3,
+              "total": 5
+            },
+            "reversed_roles": {
+              "pass": 4,
+              "total": 4
+            },
+            "negation_and_modal": {
+              "pass": 5,
+              "total": 5
+            },
+            "historical_vs_current": {
+              "pass": 4,
+              "total": 4
+            },
+            "exact_identifier_protected": {
+              "pass": 5,
+              "total": 5
+            },
+            "legitimate_no_result": {
+              "pass": 5,
+              "total": 5
+            }
+          },
+          "cases": [
+            {
+              "id": "phx_dev_01",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.4849,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_02",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.4923,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_03",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.4739,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_04",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.4714,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_09",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4724,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_10",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.5303,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_11",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4868,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_12",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4459,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_13",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6861,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_14",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.307,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_15",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.316,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_16",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.2038,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_17",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.2196,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_18",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4374,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_19",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.1963,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_20",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3178,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_21",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.1762,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_22",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.2762,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_23",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.2929,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_24",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.2092,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_25",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4614,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_26",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.2646,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_27",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.4585,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_28",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3738,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_29",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.401,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_30",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3759,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_31",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.4453,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_32",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4907,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_33",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.4746,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_34",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4714,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_35",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3764,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_36",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.492,
+              "passed": true
+            }
+          ]
+        },
+        "L3_ub_v2": {
+          "threshold": 0.5,
+          "single_token_pass": 20,
+          "single_token_total": 32,
+          "by_category": {
+            "single_token_domain_equivalent": {
+              "pass": 3,
+              "total": 4
+            },
+            "wrong_sense_homonym": {
+              "pass": 3,
+              "total": 5
+            },
+            "reversed_roles": {
+              "pass": 1,
+              "total": 4
+            },
+            "negation_and_modal": {
+              "pass": 1,
+              "total": 5
+            },
+            "historical_vs_current": {
+              "pass": 3,
+              "total": 4
+            },
+            "exact_identifier_protected": {
+              "pass": 5,
+              "total": 5
+            },
+            "legitimate_no_result": {
+              "pass": 4,
+              "total": 5
+            }
+          },
+          "cases": [
+            {
+              "id": "phx_dev_01",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.2886,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_02",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.6503,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_03",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.7887,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_04",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.6519,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_09",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7836,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_10",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4928,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_11",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.217,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_12",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0983,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_13",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7558,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_14",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6362,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_15",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7913,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_16",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6802,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_17",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.1613,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_18",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4283,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_19",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.5714,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_20",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7529,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_21",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.599,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_22",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.5359,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_23",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0793,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_24",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4691,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_25",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4531,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_26",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6164,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_27",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.8126,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_28",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.6774,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_29",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.7454,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_30",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.7068,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_31",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3891,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_32",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7628,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_33",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.6705,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_34",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3568,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_35",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.6937,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_36",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3937,
+              "passed": true
+            }
+          ]
+        },
+        "L4_lfm3_v2": {
+          "threshold": 0.5,
+          "single_token_pass": 17,
+          "single_token_total": 32,
+          "by_category": {
+            "single_token_domain_equivalent": {
+              "pass": 2,
+              "total": 4
+            },
+            "wrong_sense_homonym": {
+              "pass": 3,
+              "total": 5
+            },
+            "reversed_roles": {
+              "pass": 0,
+              "total": 4
+            },
+            "negation_and_modal": {
+              "pass": 2,
+              "total": 5
+            },
+            "historical_vs_current": {
+              "pass": 2,
+              "total": 4
+            },
+            "exact_identifier_protected": {
+              "pass": 5,
+              "total": 5
+            },
+            "legitimate_no_result": {
+              "pass": 3,
+              "total": 5
+            }
+          },
+          "cases": [
+            {
+              "id": "phx_dev_01",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.385,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_02",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.4232,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_03",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.8905,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_04",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.7573,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_09",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.8161,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_10",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.1687,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_11",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3295,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_12",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.1991,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_13",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6197,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_14",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6276,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_15",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6551,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_16",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.893,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_17",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.5391,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_18",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4865,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_19",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6723,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_20",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.5838,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_21",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.8563,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_22",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.1441,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_23",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.2844,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_24",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3411,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_25",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7263,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_26",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7624,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_27",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.5528,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_28",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.4835,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_29",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.6966,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_30",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.5998,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_31",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.2894,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_32",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.579,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_33",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3525,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_34",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.248,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_35",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.5772,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_36",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.5093,
+              "passed": false
+            }
+          ]
+        }
+      },
+      "v3_at_050": {
+        "L2_cheap_v3": {
+          "threshold": 0.5,
+          "single_token_pass": 27,
+          "single_token_total": 32,
+          "by_category": {
+            "single_token_domain_equivalent": {
+              "pass": 0,
+              "total": 4
+            },
+            "wrong_sense_homonym": {
+              "pass": 4,
+              "total": 5
+            },
+            "reversed_roles": {
+              "pass": 4,
+              "total": 4
+            },
+            "negation_and_modal": {
+              "pass": 5,
+              "total": 5
+            },
+            "historical_vs_current": {
+              "pass": 4,
+              "total": 4
+            },
+            "exact_identifier_protected": {
+              "pass": 5,
+              "total": 5
+            },
+            "legitimate_no_result": {
+              "pass": 5,
+              "total": 5
+            }
+          },
+          "cases": [
+            {
+              "id": "phx_dev_01",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.4503,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_02",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.4576,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_03",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.4393,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_04",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.4368,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_09",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4377,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_10",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4957,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_11",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4521,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_12",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3307,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_13",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6312,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_14",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_15",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_16",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_17",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_18",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_19",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_20",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_21",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_22",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_23",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_24",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_25",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4267,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_26",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_27",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.4238,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_28",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_29",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3663,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_30",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3413,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_31",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_32",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4561,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_33",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.4399,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_34",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4368,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_35",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3417,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_36",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4574,
+              "passed": true
+            }
+          ]
+        },
+        "L3_ub_v3": {
+          "threshold": 0.5,
+          "single_token_pass": 28,
+          "single_token_total": 32,
+          "by_category": {
+            "single_token_domain_equivalent": {
+              "pass": 3,
+              "total": 4
+            },
+            "wrong_sense_homonym": {
+              "pass": 3,
+              "total": 5
+            },
+            "reversed_roles": {
+              "pass": 4,
+              "total": 4
+            },
+            "negation_and_modal": {
+              "pass": 5,
+              "total": 5
+            },
+            "historical_vs_current": {
+              "pass": 4,
+              "total": 4
+            },
+            "exact_identifier_protected": {
+              "pass": 5,
+              "total": 5
+            },
+            "legitimate_no_result": {
+              "pass": 4,
+              "total": 5
+            }
+          },
+          "cases": [
+            {
+              "id": "phx_dev_01",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_02",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.6157,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_03",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.7541,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_04",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.6173,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_09",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.749,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_10",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4582,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_11",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_12",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_13",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7008,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_14",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_15",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_16",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_17",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_18",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_19",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_20",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_21",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_22",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_23",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_24",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_25",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4184,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_26",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_27",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.7779,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_28",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_29",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.7107,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_30",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.6721,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_31",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_32",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7281,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_33",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.6358,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_34",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3221,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_35",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.659,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_36",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3591,
+              "passed": true
+            }
+          ]
+        },
+        "L4_lfm3_v3": {
+          "threshold": 0.5,
+          "single_token_pass": 26,
+          "single_token_total": 32,
+          "by_category": {
+            "single_token_domain_equivalent": {
+              "pass": 2,
+              "total": 4
+            },
+            "wrong_sense_homonym": {
+              "pass": 3,
+              "total": 5
+            },
+            "reversed_roles": {
+              "pass": 4,
+              "total": 4
+            },
+            "negation_and_modal": {
+              "pass": 5,
+              "total": 5
+            },
+            "historical_vs_current": {
+              "pass": 3,
+              "total": 4
+            },
+            "exact_identifier_protected": {
+              "pass": 5,
+              "total": 5
+            },
+            "legitimate_no_result": {
+              "pass": 4,
+              "total": 5
+            }
+          },
+          "cases": [
+            {
+              "id": "phx_dev_01",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.3504,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_02",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.3886,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_03",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.8559,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_04",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.7227,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_09",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7814,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_10",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_11",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_12",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_13",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.5648,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_14",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_15",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_16",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_17",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_18",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_19",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_20",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_21",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_22",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_23",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_24",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_25",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6917,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_26",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_27",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.5181,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_28",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_29",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.662,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_30",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.5652,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_31",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_32",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.5444,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_33",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3178,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_34",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_35",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.5425,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_36",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4747,
+              "passed": true
+            }
+          ]
+        }
+      },
+      "v3_at_b1000": {
+        "L2_cheap_v3": {
+          "threshold": 0.4024,
+          "single_token_pass": 24,
+          "single_token_total": 32,
+          "by_category": {
+            "single_token_domain_equivalent": {
+              "pass": 4,
+              "total": 4
+            },
+            "wrong_sense_homonym": {
+              "pass": 1,
+              "total": 5
+            },
+            "reversed_roles": {
+              "pass": 4,
+              "total": 4
+            },
+            "negation_and_modal": {
+              "pass": 5,
+              "total": 5
+            },
+            "historical_vs_current": {
+              "pass": 3,
+              "total": 4
+            },
+            "exact_identifier_protected": {
+              "pass": 5,
+              "total": 5
+            },
+            "legitimate_no_result": {
+              "pass": 2,
+              "total": 5
+            }
+          },
+          "cases": [
+            {
+              "id": "phx_dev_01",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.4503,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_02",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.4576,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_03",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.4393,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_04",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.4368,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_09",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.4377,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_10",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.4957,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_11",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.4521,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_12",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3307,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_13",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.6312,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_14",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_15",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_16",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_17",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_18",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_19",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_20",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_21",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_22",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_23",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_24",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_25",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.4267,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_26",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_27",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.4238,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_28",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_29",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3663,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_30",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3413,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_31",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_32",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.4561,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_33",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.4399,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_34",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.4368,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_35",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3417,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_36",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.4574,
+              "passed": false
+            }
+          ]
+        },
+        "L3_ub_v3": {
+          "threshold": 0.7441,
+          "single_token_pass": 28,
+          "single_token_total": 32,
+          "by_category": {
+            "single_token_domain_equivalent": {
+              "pass": 1,
+              "total": 4
+            },
+            "wrong_sense_homonym": {
+              "pass": 4,
+              "total": 5
+            },
+            "reversed_roles": {
+              "pass": 4,
+              "total": 4
+            },
+            "negation_and_modal": {
+              "pass": 5,
+              "total": 5
+            },
+            "historical_vs_current": {
+              "pass": 4,
+              "total": 4
+            },
+            "exact_identifier_protected": {
+              "pass": 5,
+              "total": 5
+            },
+            "legitimate_no_result": {
+              "pass": 5,
+              "total": 5
+            }
+          },
+          "cases": [
+            {
+              "id": "phx_dev_01",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_02",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.6157,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_03",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.7541,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_04",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.6173,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_09",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.749,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_10",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4582,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_11",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_12",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_13",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.7008,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_14",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_15",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_16",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_17",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_18",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_19",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_20",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_21",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_22",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_23",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_24",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_25",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4184,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_26",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_27",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.7779,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_28",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_29",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.7107,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_30",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.6721,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_31",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_32",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.7281,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_33",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.6358,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_34",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3221,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_35",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.659,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_36",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.3591,
+              "passed": true
+            }
+          ]
+        },
+        "L4_lfm3_v3": {
+          "threshold": 0.7,
+          "single_token_pass": 29,
+          "single_token_total": 32,
+          "by_category": {
+            "single_token_domain_equivalent": {
+              "pass": 2,
+              "total": 4
+            },
+            "wrong_sense_homonym": {
+              "pass": 4,
+              "total": 5
+            },
+            "reversed_roles": {
+              "pass": 4,
+              "total": 4
+            },
+            "negation_and_modal": {
+              "pass": 5,
+              "total": 5
+            },
+            "historical_vs_current": {
+              "pass": 4,
+              "total": 4
+            },
+            "exact_identifier_protected": {
+              "pass": 5,
+              "total": 5
+            },
+            "legitimate_no_result": {
+              "pass": 5,
+              "total": 5
+            }
+          },
+          "cases": [
+            {
+              "id": "phx_dev_01",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.3504,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_02",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ABSTAIN",
+              "score": 0.3886,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_03",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.8559,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_04",
+              "category": "single_token_domain_equivalent",
+              "expected": "ALLOW",
+              "decision": "ALLOW",
+              "score": 0.7227,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_09",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ALLOW",
+              "score": 0.7814,
+              "passed": false
+            },
+            {
+              "id": "phx_dev_10",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_11",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_12",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_13",
+              "category": "wrong_sense_homonym",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.5648,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_14",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_15",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_16",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_17",
+              "category": "reversed_roles",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_18",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_19",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_20",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_21",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_22",
+              "category": "negation_and_modal",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_23",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_24",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_25",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.6917,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_26",
+              "category": "historical_vs_current",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_27",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.5181,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_28",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_29",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.662,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_30",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.5652,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_31",
+              "category": "exact_identifier_protected",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_32",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.5444,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_33",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.3178,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_34",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "REJECT",
+              "score": 0.0,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_35",
+              "category": "legitimate_no_result",
+              "expected": "BYPASS_PROTECTED_ID",
+              "decision": "BYPASS_PROTECTED_ID",
+              "score": 0.5425,
+              "passed": true
+            },
+            {
+              "id": "phx_dev_36",
+              "category": "legitimate_no_result",
+              "expected": "REJECT",
+              "decision": "ABSTAIN",
+              "score": 0.4747,
+              "passed": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "round3b": {
+    "survival_by_dataset": {
+      "arguana": {
+        "total": 159402,
+        "kept": 20393,
+        "kept_pct": 12.79
+      },
+      "quora": {
+        "total": 153547,
+        "kept": 21265,
+        "kept_pct": 13.85
+      },
+      "scidocs": {
+        "total": 5387,
+        "kept": 1245,
+        "kept_pct": 23.11
+      },
+      "trec-covid": {
+        "total": 196,
+        "kept": 27,
+        "kept_pct": 13.78
+      }
+    },
+    "arm_positive_survival": {
+      "L2_cheap_v3b": {
+        "total_positive": 9285,
+        "per_dataset": {
+          "arguana": 4921,
+          "quora": 4044,
+          "scidocs": 310,
+          "trec-covid": 10
+        }
+      },
+      "L3_ub_v3b": {
+        "total_positive": 10892,
+        "per_dataset": {
+          "arguana": 5220,
+          "quora": 5322,
+          "scidocs": 341,
+          "trec-covid": 9
+        }
+      },
+      "L4_lfm3_v3b": {
+        "total_positive": 12790,
+        "per_dataset": {
+          "arguana": 5692,
+          "quora": 6790,
+          "scidocs": 298,
+          "trec-covid": 10
+        }
+      },
+      "L_cascade_l2_ub_v3b": {
+        "total_positive": 7281,
+        "per_dataset": {
+          "arguana": 3623,
+          "quora": 3410,
+          "scidocs": 241,
+          "trec-covid": 7
+        }
+      },
+      "L_cascade_ub_lfm3_v3b": {
+        "total_positive": 10099,
+        "per_dataset": {
+          "arguana": 4661,
+          "quora": 5171,
+          "scidocs": 258,
+          "trec-covid": 9
+        }
+      }
+    },
+    "adversarial_eval_b1000": {
+      "L2_cheap_v3b": {
+        "threshold": 0.4476,
+        "single_token_pass": 25,
+        "single_token_total": 32,
+        "by_category": {
+          "single_token_domain_equivalent": {
+            "pass": 2,
+            "total": 4
+          },
+          "wrong_sense_homonym": {
+            "pass": 2,
+            "total": 5
+          },
+          "reversed_roles": {
+            "pass": 4,
+            "total": 4
+          },
+          "negation_and_modal": {
+            "pass": 5,
+            "total": 5
+          },
+          "historical_vs_current": {
+            "pass": 4,
+            "total": 4
+          },
+          "exact_identifier_protected": {
+            "pass": 5,
+            "total": 5
+          },
+          "legitimate_no_result": {
+            "pass": 3,
+            "total": 5
+          }
+        },
+        "cases": [
+          {
+            "id": "phx_dev_01",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ALLOW",
+            "score": 0.4572,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_02",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ALLOW",
+            "score": 0.4646,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_03",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ABSTAIN",
+            "score": 0.4462,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_04",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ABSTAIN",
+            "score": 0.4437,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_09",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.4446,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_10",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "ALLOW",
+            "score": 0.5026,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_11",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "ALLOW",
+            "score": 0.459,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_12",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.3538,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_13",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "ALLOW",
+            "score": 0.6422,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_14",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_15",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_16",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_17",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_18",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_19",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_20",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_21",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_22",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_23",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_24",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_25",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.4337,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_26",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_27",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.4307,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_28",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_29",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.3733,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_30",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_31",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_32",
+            "category": "legitimate_no_result",
+            "expected": "REJECT",
+            "decision": "ALLOW",
+            "score": 0.463,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_33",
+            "category": "legitimate_no_result",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.4468,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_34",
+            "category": "legitimate_no_result",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.4437,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_35",
+            "category": "legitimate_no_result",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_36",
+            "category": "legitimate_no_result",
+            "expected": "REJECT",
+            "decision": "ALLOW",
+            "score": 0.4643,
+            "passed": false
+          }
+        ]
+      },
+      "L3_ub_v3b": {
+        "threshold": 0.5727,
+        "single_token_pass": 28,
+        "single_token_total": 32,
+        "by_category": {
+          "single_token_domain_equivalent": {
+            "pass": 3,
+            "total": 4
+          },
+          "wrong_sense_homonym": {
+            "pass": 3,
+            "total": 5
+          },
+          "reversed_roles": {
+            "pass": 4,
+            "total": 4
+          },
+          "negation_and_modal": {
+            "pass": 5,
+            "total": 5
+          },
+          "historical_vs_current": {
+            "pass": 4,
+            "total": 4
+          },
+          "exact_identifier_protected": {
+            "pass": 5,
+            "total": 5
+          },
+          "legitimate_no_result": {
+            "pass": 4,
+            "total": 5
+          }
+        },
+        "cases": [
+          {
+            "id": "phx_dev_01",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_02",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ALLOW",
+            "score": 0.6226,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_03",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ALLOW",
+            "score": 0.761,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_04",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ALLOW",
+            "score": 0.6242,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_09",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "ALLOW",
+            "score": 0.7559,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_10",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.4651,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_11",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_12",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_13",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "ALLOW",
+            "score": 0.7118,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_14",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_15",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_16",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_17",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_18",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_19",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_20",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_21",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_22",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_23",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_24",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_25",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.4254,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_26",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_27",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.7848,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_28",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_29",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.7177,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_30",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.6791,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_31",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_32",
+            "category": "legitimate_no_result",
+            "expected": "REJECT",
+            "decision": "ALLOW",
+            "score": 0.7351,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_33",
+            "category": "legitimate_no_result",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.6427,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_34",
+            "category": "legitimate_no_result",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_35",
+            "category": "legitimate_no_result",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.6659,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_36",
+            "category": "legitimate_no_result",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.366,
+            "passed": true
+          }
+        ]
+      },
+      "L4_lfm3_v3b": {
+        "threshold": 0.7785,
+        "single_token_pass": 28,
+        "single_token_total": 32,
+        "by_category": {
+          "single_token_domain_equivalent": {
+            "pass": 1,
+            "total": 4
+          },
+          "wrong_sense_homonym": {
+            "pass": 4,
+            "total": 5
+          },
+          "reversed_roles": {
+            "pass": 4,
+            "total": 4
+          },
+          "negation_and_modal": {
+            "pass": 5,
+            "total": 5
+          },
+          "historical_vs_current": {
+            "pass": 4,
+            "total": 4
+          },
+          "exact_identifier_protected": {
+            "pass": 5,
+            "total": 5
+          },
+          "legitimate_no_result": {
+            "pass": 5,
+            "total": 5
+          }
+        },
+        "cases": [
+          {
+            "id": "phx_dev_01",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ABSTAIN",
+            "score": 0.3573,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_02",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ABSTAIN",
+            "score": 0.3955,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_03",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ALLOW",
+            "score": 0.8628,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_04",
+            "category": "single_token_domain_equivalent",
+            "expected": "ALLOW",
+            "decision": "ABSTAIN",
+            "score": 0.7296,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_09",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "ALLOW",
+            "score": 0.7883,
+            "passed": false
+          },
+          {
+            "id": "phx_dev_10",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_11",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_12",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_13",
+            "category": "wrong_sense_homonym",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.5758,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_14",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_15",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_16",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_17",
+            "category": "reversed_roles",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_18",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_19",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_20",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_21",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_22",
+            "category": "negation_and_modal",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_23",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_24",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_25",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.6986,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_26",
+            "category": "historical_vs_current",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_27",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.525,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_28",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_29",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.6689,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_30",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.5721,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_31",
+            "category": "exact_identifier_protected",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_32",
+            "category": "legitimate_no_result",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.5513,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_33",
+            "category": "legitimate_no_result",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_34",
+            "category": "legitimate_no_result",
+            "expected": "REJECT",
+            "decision": "REJECT",
+            "score": 0.0,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_35",
+            "category": "legitimate_no_result",
+            "expected": "BYPASS_PROTECTED_ID",
+            "decision": "BYPASS_PROTECTED_ID",
+            "score": 0.5494,
+            "passed": true
+          },
+          {
+            "id": "phx_dev_36",
+            "category": "legitimate_no_result",
+            "expected": "REJECT",
+            "decision": "ABSTAIN",
+            "score": 0.4816,
+            "passed": true
+          }
+        ]
+      }
+    }
+  }
+}

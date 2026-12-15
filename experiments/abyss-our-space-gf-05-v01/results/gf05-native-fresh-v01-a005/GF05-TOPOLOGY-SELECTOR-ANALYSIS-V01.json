@@ -1,0 +1,195 @@
+{
+  "schema": "abyss.gf05.topology-selector-analysis.v1",
+  "topology_predictors": {
+    "edit_count_constant_one": {
+      "train_population": "DEV only",
+      "intercept": 8.677083333333334,
+      "slope": 0.0,
+      "evaluation": {
+        "DEV": {
+          "n": 96,
+          "mae": 7.290581597222222,
+          "rmse": 8.986673920852041
+        },
+        "SELECT": {
+          "n": 96,
+          "mae": 33.654296875,
+          "rmse": 50.75267144549306
+        },
+        "STRESS": {
+          "n": 96,
+          "mae": 62.085069444444436,
+          "rmse": 104.00965614811257
+        }
+      },
+      "mean_feature_acquisition_ns": {
+        "DEV": 79.16666666666667,
+        "SELECT": 346.875,
+        "STRESS": 702.0833333333334
+      }
+    },
+    "ancestor_rows": {
+      "train_population": "DEV only",
+      "intercept": 1.1287983071018202,
+      "slope": 0.5755642275760328,
+      "evaluation": {
+        "DEV": {
+          "n": 96,
+          "mae": 3.901756560750846,
+          "rmse": 5.905906607746095
+        },
+        "SELECT": {
+          "n": 96,
+          "mae": 16.950790353426182,
+          "rmse": 25.869200135237453
+        },
+        "STRESS": {
+          "n": 96,
+          "mae": 36.568828765375706,
+          "rmse": 54.340541738912684
+        }
+      },
+      "mean_feature_acquisition_ns": {
+        "DEV": 79.16666666666667,
+        "SELECT": 346.875,
+        "STRESS": 702.0833333333334
+      }
+    },
+    "ancestor_times_descendant_pairs": {
+      "train_population": "DEV only",
+      "intercept": 6.0821859194462515,
+      "slope": 0.01121208712454586,
+      "evaluation": {
+        "DEV": {
+          "n": 96,
+          "mae": 6.338149506069887,
+          "rmse": 8.086754315742127
+        },
+        "SELECT": {
+          "n": 96,
+          "mae": 33.40090980511385,
+          "rmse": 56.435633272658485
+        },
+        "STRESS": {
+          "n": 96,
+          "mae": 127.93367687676351,
+          "rmse": 231.23114331815611
+        }
+      },
+      "mean_feature_acquisition_ns": {
+        "DEV": 79.16666666666667,
+        "SELECT": 346.875,
+        "STRESS": 702.0833333333334
+      }
+    },
+    "tight_rows": {
+      "train_population": "DEV only",
+      "intercept": 5.23625609734361,
+      "slope": 0.7212214293777589,
+      "evaluation": {
+        "DEV": {
+          "n": 96,
+          "mae": 4.810002267627587,
+          "rmse": 6.53924587966512
+        },
+        "SELECT": {
+          "n": 96,
+          "mae": 24.30438128672517,
+          "rmse": 39.568812470596356
+        },
+        "STRESS": {
+          "n": 96,
+          "mae": 45.38168659257763,
+          "rmse": 82.43053701136577
+        }
+      },
+      "mean_feature_acquisition_ns": {
+        "DEV": 79.16666666666667,
+        "SELECT": 346.875,
+        "STRESS": 702.0833333333334
+      }
+    },
+    "graph_density_ppm": {
+      "train_population": "DEV only",
+      "intercept": -3.172119922955959,
+      "slope": 0.00031867599168623664,
+      "evaluation": {
+        "DEV": {
+          "n": 96,
+          "mae": 6.5985747647034465,
+          "rmse": 8.205078870529317
+        },
+        "SELECT": {
+          "n": 96,
+          "mae": 37.668665847539984,
+          "rmse": 55.759894549362514
+        },
+        "STRESS": {
+          "n": 96,
+          "mae": 67.34056196489861,
+          "rmse": 109.79774641370722
+        }
+      },
+      "mean_feature_acquisition_ns": {
+        "DEV": 79.16666666666667,
+        "SELECT": 346.875,
+        "STRESS": 702.0833333333334
+      }
+    }
+  },
+  "repair_cost_selector": {
+    "train_population": "DEV only",
+    "unknown_or_incomplete": "full reconstruction",
+    "evaluations": {
+      "DEV": {
+        "cases": 96,
+        "selected": {
+          "repair": 96,
+          "reconstruction": 0
+        },
+        "chosen_measured_ns": 748200.0,
+        "retrospective_best_measured_ns": 727000.0,
+        "regret_ns": 21200.0,
+        "regret_is_diagnostic_not_executable_oracle": true
+      },
+      "SELECT": {
+        "cases": 96,
+        "selected": {
+          "repair": 53,
+          "reconstruction": 43
+        },
+        "chosen_measured_ns": 29796700.0,
+        "retrospective_best_measured_ns": 16338200.0,
+        "regret_ns": 13458500.0,
+        "regret_is_diagnostic_not_executable_oracle": true
+      },
+      "STRESS": {
+        "cases": 96,
+        "selected": {
+          "repair": 42,
+          "reconstruction": 54
+        },
+        "chosen_measured_ns": 114746900.0,
+        "retrospective_best_measured_ns": 50249300.0,
+        "regret_ns": 64497600.0,
+        "regret_is_diagnostic_not_executable_oracle": true
+      }
+    },
+    "models": {
+      "selective_repair_ns_from_affected_region_pairs": {
+        "intercept": 6744.6339897862035,
+        "slope": 4.533042442187616
+      },
+      "full_reconstruction_ns_from_vertex_pairs": {
+        "intercept": 14952.083333333334,
+        "slope": 0.0
+      }
+    },
+    "limits": [
+      "Synthetic DEV calibration only; SELECT and STRESS were not used to fit coefficients.",
+      "Measured nanoseconds are single-run host observations, not a latency distribution.",
+      "No production proof checker or bounded selector integration was implemented; admission remains unresolved.",
+      "Feature acquisition is charged; OS process memory cap and physical I/O were not measured."
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "orraenix-consolidation/parity-checker-actual-controls-v1",
+  "captured_utc": "2026-12-12T23:26:24.832283+00:00",
+  "status": "PASS",
+  "left_source_receipt": "D:\\orraenix-consolidation-phase-a-20261212-v01\\receipts\\GENERATION-QUERY-one-span-corrected-01.json",
+  "right_source_receipt": "D:\\orraenix-consolidation-phase-a-20261212-v01\\receipts\\GENERATION-QUERY-one-span-same-input-rebuild-01.json",
+  "left_generation_id": "phase-a-one-span-corrected-01",
+  "right_generation_id": "phase-a-one-span-same-input-rebuild-01",
+  "actual_hit_count": 8,
+  "first_hit_score_bits": "3fb9999999999999",
+  "controls": {
+    "actual_incremental_vs_same_input_rebuild_match": {
+      "expected": "PARITY",
+      "errors": [],
+      "actual": "PARITY",
+      "passed": true
+    },
+    "actual_one_bit_score_flip_rejected": {
+      "expected": "MISMATCH",
+      "errors": [
+        "field differs: results"
+      ],
+      "actual": "MISMATCH",
+      "passed": true
+    },
+    "actual_adjacent_rank_swap_rejected": {
+      "expected": "MISMATCH",
+      "errors": [
+        "field differs: results"
+      ],
+      "actual": "MISMATCH",
+      "passed": true
+    },
+    "actual_missing_row_rejected": {
+      "expected": "MISMATCH",
+      "errors": [
+        "field differs: results"
+      ],
+      "actual": "MISMATCH",
+      "passed": true
+    },
+    "actual_malformed_score_bits_rejected": {
+      "expected": "MISMATCH",
+      "errors": [
+        "right: result 0 lacks score_bits as 16 lowercase hex digits"
+      ],
+      "actual": "MISMATCH",
+      "passed": true
+    },
+    "actual_completeness_flag_flip_rejected": {
+      "expected": "MISMATCH",
+      "errors": [
+        "field differs: complete"
+      ],
+      "actual": "MISMATCH",
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,75 @@
+# Frozen Fabrique: multi-precondition applicability
+
+**Status:** prospective design for review, not an authorized protocol or execution grant.  
+**Date:** 2026-11-12  
+**Origin:** [Horizon 1 reviewer handoff v2](<C:/code land/clean-rust/docs/horizon-1-reviewer-handoff-20261112-v2.md>)  
+**Boundary:** E4-01 remains closed, Gate A unresolved, and RP02 restricted material is excluded. No population construction, fitting, model contact, panel opening, or evaluation is authorized by this document.
+
+## Decision this test can change
+
+Test whether a compact readout over frozen pretrained features offers a practically meaningful quality advantage over the strongest eligible cheaper reference on **held-out natural-language construction families**. If a cheap reference matches the specified quality at lower total invocation cost, stop the neural engineering path for this task. A positive result supports only the tested backbone, task, baselines, and interface; it does not establish that pretraining caused the advantage without a matched random-weight or from-scratch source control.
+
+Separately, a later, independently authorized interface experiment can compare a compact readout with generated answers from the same frozen backbone. That comparison concerns output quality and cost, and cannot determine why the backbone acquired the computation. It is not included in the primary test or budget below.
+
+## Task and oracle
+
+Each public input contains one proposed action, its explicit list of two or three required conditions, and a short evidence record. Return exactly one of:
+
+- **APPLICABLE:** all required conditions are supported.
+- **BLOCKED:** at least one required condition is explicitly contradicted, including when another condition is missing.
+- **UNKNOWN:** no required condition is contradicted and at least one is unestablished.
+
+Exclude conflicting positive and negative statements about the same condition for the same entity. Irrelevant facts, other entities, and role-reversed relationships are permitted. Every action rule and condition refers to typed participants; role reversal changes the proposition rather than merely the order of names.
+
+Example: opening a valve requires the operator to be authorized and the area to be clear. Evidence that the operator is authorized and the area is not clear yields BLOCKED. If the area is unmentioned, it yields UNKNOWN. Saying that a different operator is authorized does not establish the named operator's authorization.
+
+An independent oracle author first specifies the typed rule, true/false/unknown evidence per required condition, expected label, and minimal witness. A separate validator checks label, role, nonconflict and each one-condition intervention before rendering; after rendering, an independent blinded annotation and adjudication check semantic equivalence. Failed or ambiguous families are replaced only before the split and model exposure under fixed construction rules; record counts and reasons. The symbolic oracle is for reference construction and scoring, never a model input, applicability mask, candidate choice, or neural preprocessor.
+
+## Two regions, identical information within each
+
+**S: symbolic-condition diagnostic.** Every arm receives the same public typed action rules and typed evidence tuples, including explicit negative facts. A deterministic conjunction evaluator is the exact comparator. The frozen-feature arm must encode a fixed public textual serialization of those tuples; serialization is charged as preprocessing and changes no information. This region tests decision/readout access after the extraction problem is solved for every arm. It cannot establish end-to-end language understanding or production value.
+
+**N: end-to-end natural language.** Every arm receives the same original action rule and evidence text, with the same statement ordering and no typed oracle tuples, labels, condition masks, or matching hints. Each arm performs or pays for its own parsing. A finite hand-built grammar/parser and deterministic evaluator compete on the exact supported subset; outside that subset its prescribed output is PARSE_FAILURE, counted as no decision, not silently removed. The primary frozen-versus-cheaper comparison uses all N families, including cases the parser cannot handle. Report the supported-subset result and parser coverage separately. A human annotation used to validate the test corpus is not supplied as an inference-time parser.
+
+The strong lexical arm uses token/character n-grams, entity and polarity features, and a frozen-budget linear classifier; rules for features, hyperparameter grid and selection are fixed before development exposure. It may use a generic public entity-span detector, with its entire implementation and runtime charged; it gets no gold roles. The small task-trained arm is a fixed-size text classifier trained from scratch, with tokenizer and architecture declared before contact, capped below. The frozen arm uses one frozen backbone, a fixed pooling rule, a train-only scaler and one small head; no oracle-derived structure. All trainable arms see the same training and development examples and task labels, under a prespecified matched optimizer-update cap. Training from scratch is a reference for the task, not a perfectly matched random-backbone attribution control.
+
+## Minimal prospective population
+
+The independent unit is a **construction family**, defined by a distinct authoring construction/semantic composition pattern and its paraphrases, role variants, entities and matched states. Freeze an auditable family taxonomy before generation; assigning different names or seeds does not create new families. Group every derivative of a family in one split. Check exact and normalized text overlap and construction-template leakage between splits.
+
+| Split | Independent construction families | Oracle states per family | Purpose |
+|---|---:|---:|---|
+| FIT | 120 | 3 | Train eligible heads/references |
+| DEV | 30 | 3 | Fixed-budget selection, audits and freezes |
+| Held-out | 60 | 3 | One terminal evaluation after predictions are committed |
+
+Each family contains an APPLICABLE state; a BLOCKED sibling reverses exactly one required condition to explicit negative; an UNKNOWN sibling removes that same condition. The other required conditions, action, public order and entity frame stay fixed. Across families, predeclare balanced placement of the changed condition, two versus three preconditions, roles and grammatical forms. Every family also includes one additional BLOCKED variant formed from its BLOCKED sibling by removing a different required condition. This tests BLOCKED precedence and is secondary, without adding independent families. Include role reversals and irrelevant evidence across all splits. The three-state core is 630 states overall, including 180 held-out; the additional variant adds 210 states, including 60 held-out. S and N render the same 840 underlying states. A family passes only when every primary N core state is correct; report the additional variant separately.
+
+**Feasibility stop:** 60 genuinely distinct, disjoint held-out construction families must be specified before model exposure. If they cannot be authored and independently validated without reusing construction templates, stop as underpowered rather than relabeling semantic instances as families. All cases are fresh; spent E4-0 primary inputs, E4-01 escrow and RP02 restricted history are not used. Establish provenance without opening restricted data; a claim of global historical disjointness remains unknown unless separately authorized.
+
+## Prospective gates
+
+All tests below use 60 held-out construction families as paired clusters. Freeze the eligible reference set, comparison costs, implementation versions, decisions and uncertainty code before terminal exposure.
+
+1. **Reliability:** the frozen readout must correctly label all three core states in at least 54/60 families (90%). Each class recall must be at least 54/60. Across the 60 families, at most **zero families** may contain a false-APPLICABLE decision on either nonapplicable core state. Report the count and one-sided exact 95% upper bound on the family-level occurrence probability; with 0/60 it is 4.87%. This is a bound on families with any core false-APPLICABLE, not a per-action deployment guarantee. Report BLOCKED→UNKNOWN and UNKNOWN→BLOCKED separately, each no more than 3/60 core examples. No operational abstention is allowed in the primary three-class endpoint; a separately prespecified selective analysis may report coverage and residual error without replacing it.
+2. **Relative quality:** identify the strongest cheaper reference by its fixed held-out paired family-success rate, among arms satisfying the same reliability gates and costing less per invocation under the accounting below. The frozen readout must exceed **every** cheaper reference's family-success rate by at least 10 percentage points and have a one-sided 95% whole-family paired bootstrap lower bound greater than zero after Holm adjustment across the lexical and small trained comparisons. A reference that fails reliability still participates in this comparative test; eligibility for the operational stop is evaluated separately. Use 10,000 seeded bootstrap resamples preserving all paired states and arms. Report family differences and disagreement counts. An absent or indeterminate bound is no pass.
+3. **Cheap-method stop:** if any cheaper reference, including the exact parser on its declared N subset, meets the same reliability gates and is within 5 percentage points of the frozen readout's paired family-success rate on the same complete evaluated region, stop the neural engineering path **for that region**. For the whole N region, parser failures count against it. No post-hoc favorable subset may open a path. Report uncertain comparisons as inconclusive; do not claim equivalence merely because a significance test fails.
+4. **Operational scope:** success in S does not substitute for N. If N fails any frozen gate, preserve S as diagnostic evidence and stop this path; no automatic repair, expanded panel or threshold adjustment. If N passes but the exact rule solves its supported subset cheaply, the neural engineering claim excludes that subset unless a separately prospective utility criterion supports it.
+
+The 60-family holdout is the smallest multiple of three that meets the predeclared 5% one-sided upper bound on family-level false-APPLICABLE occurrence with zero observed events: 1−0.05^(1/60)=4.87%. The mathematical minimum without that allocation constraint is 59 families (4.95%); 60 permits three strata of twenty. A 10-point advantage means six paired family successes, but statistical power depends on the number and direction of paired disagreements; this design does **not** guarantee power. Report the exact observed discordance and bootstrap interval. Failure to show a positive adjusted lower bound is inconclusive for advantage, not evidence of no advantage. The strict zero-error requirement is deliberately a screening gate, not proof of safety.
+
+## Acquisition, inference and resource budget
+
+Before construction, select one locally available frozen backbone and immutable revision under a separate resource grant. Fix a maximum input length of 256 tokens and one identical public truncation policy; inputs exceeding it fail validation rather than being truncated differently by arm. Report model, tokenizer, scaler and head hashes and exact preprocessing. The text-trained reference is capped at 5 million trainable parameters; the frozen head at 100,000 trainable parameters, excluding the frozen backbone. Both may use at most 1,000 optimizer updates per fixed candidate, one seed for the screening result; the lexical grid is capped at four prespecified settings. One candidate per arm is selected on DEV only. No post-held-out tuning, new seed, replacement case or repair is allowed under this identity.
+
+Cap source authoring/independent review at 16 person-hours each; feasibility failure is a stop, not permission to overspend. Cap total FIT/DEV model compute at 2 GPU-hours on the shared RTX 3080, peak 8 GiB GPU allocation and 16 GiB process RAM; held-out inference is a separate cap of 30 GPU-minutes. Report actual wall time, GPU time, peak memory, storage, token counts and any idle/shared-device contention. If resource ceilings cannot be met, return NOT EVALUABLE and request a prospective amendment; do not run an unplanned larger job.
+
+All cost comparisons include task rule rendering, tokenization, parsing, candidate scoring, inference, abstention and validation needed to produce the output. Report fixed human rule/parser engineering hours, training data authoring, device-hours, and backbone acquisition separately; do not pretend they have identical monetary prices. Primary invocation cost is synchronized cold end-to-end median latency on the same machine, with p95, peak memory and energy/device time if measurable, plus warm results clearly separated. Select 30 held-out families by input-only hash before contact; time all three core states, one warmup and three measured repetitions per arm, counterbalance order, include parser failures and processing, and do not reuse outputs for the cold profile. Compare cost on the same region and hardware. Account for the shared frozen-backbone load separately and provide amortization at 1, 100 and 10,000 calls using measured acquisition/load and invocation costs; declare assumptions. No output tokens beyond the three label strings are required in the primary screen.
+
+## Authority and custody
+
+An authorized originating lab must first resolve the applicable roadmap trigger with Chief and freeze the population/grammar and exact implementations, split identities, validation procedure, metrics and budget. Separate grants are required as applicable for fresh construction, model access, compute/resource lease and terminal exposure. The inference worker receives public inputs only; predictions and provenance are committed before the independent scoring worker opens terminal references. Keep generation, fitting, selection and terminal exposures distinct in existing Chief-owned infrastructure. No E4-01 execution, reserved-panel access, RP02 data use, generation, fitting or model run follows from this design. A candidate success is not callable qualification.
+
+## Recommendation
+
+Accept this as a narrow **design for review**, contingent on the 60-family construction feasibility check and explicit Chief/owner approval of the thresholds, source controls, and cost budget before any population exists. If the exact rule and cheaper learned references solve their applicable regions at comparable quality for less, record the neural result as bounded scientific evidence and stop engineering for those regions. Reserve any same-backbone generated-answer comparison and matched random-substrate attribution for separately triggered, budgeted work.

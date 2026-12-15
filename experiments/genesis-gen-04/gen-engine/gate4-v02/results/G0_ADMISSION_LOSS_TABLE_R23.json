@@ -1,0 +1,504 @@
+{
+  "schema": "genesis.gate4_v02.admission_loss_table/v1",
+  "protocol": "R2.3",
+  "status": "DISCOVERY ONLY. Descriptive counts on the exposed R23 population. Not scoring, not qualification, not promotion. No threshold or rule was tuned on these counts.",
+  "population": {
+    "questions_total": 60,
+    "answered_by_engine_profiles": 59,
+    "refused_by_engine_profiles": [
+      "Q43 (MAX_QUERY_GROUPS = 32)"
+    ],
+    "strong_grade": ">=2",
+    "contextual_grade": 1
+  },
+  "profiles": {
+    "GEN": {
+      "queries_scored": 59,
+      "refused": [
+        {
+          "query_id": "Q43",
+          "refusal": "QueryTooLarge"
+        }
+      ],
+      "strong_docs_total": 101,
+      "strong_stage_counts": {
+        "S1_coverage_floor": 7,
+        "S2_menu_not_selected": 2,
+        "delivered": 92
+      },
+      "strong_stage_share": {
+        "S1_coverage_floor": 0.0693,
+        "S2_menu_not_selected": 0.0198,
+        "delivered": 0.9109
+      },
+      "strong_stage_by_stratum": {
+        "ambiguous": {
+          "S2_menu_not_selected": 1,
+          "delivered": 12
+        },
+        "answerable": {
+          "S1_coverage_floor": 4,
+          "delivered": 26
+        },
+        "complementary": {
+          "S1_coverage_floor": 2,
+          "delivered": 29
+        },
+        "directional": {
+          "S1_coverage_floor": 1,
+          "S2_menu_not_selected": 1,
+          "delivered": 17
+        },
+        "identifier_cross_notation": {
+          "delivered": 8
+        }
+      },
+      "contextual_stage_counts": {
+        "S1_coverage_floor": 39,
+        "S2_menu_not_selected": 21,
+        "S3_packing_budget": 8,
+        "delivered": 162
+      },
+      "per_query_means": {
+        "delivered": 20.508,
+        "menu": 22.271,
+        "pool": 62.017,
+        "tier1_pool": 62.017,
+        "touched": 175.559
+      },
+      "mean_delivered_bytes_per_query": 9069.6,
+      "pool_by_tier_and_grade_bucket": {
+        "tier0|contextual": 191,
+        "tier0|non_relevant": 3374,
+        "tier0|strong": 94
+      },
+      "v02_tier1_demotion_decomposition_strong": null,
+      "tier2_bound": null,
+      "non_delivered_strong_docs": [
+        {
+          "query_id": "Q05",
+          "doc_id": "G4V2-DOC-027",
+          "stage": "S1_coverage_floor",
+          "cov_admit": 0.181818
+        },
+        {
+          "query_id": "Q10",
+          "doc_id": "G4V2-DOC-057",
+          "stage": "S2_menu_not_selected",
+          "cov_admit": 0.290323
+        },
+        {
+          "query_id": "Q10",
+          "doc_id": "G4V2-DOC-168",
+          "stage": "S1_coverage_floor",
+          "cov_admit": 0.193548
+        },
+        {
+          "query_id": "Q22",
+          "doc_id": "G4V2-DOC-060",
+          "stage": "S2_menu_not_selected",
+          "cov_admit": 0.25
+        },
+        {
+          "query_id": "Q30",
+          "doc_id": "G4V2-DOC-027",
+          "stage": "S1_coverage_floor",
+          "cov_admit": 0.16
+        },
+        {
+          "query_id": "Q30",
+          "doc_id": "G4V2-DOC-028",
+          "stage": "S1_coverage_floor",
+          "cov_admit": 0.2
+        },
+        {
+          "query_id": "Q45",
+          "doc_id": "G4V2-DOC-102",
+          "stage": "S1_coverage_floor",
+          "cov_admit": 0.142857
+        },
+        {
+          "query_id": "Q45",
+          "doc_id": "G4V2-DOC-196",
+          "stage": "S1_coverage_floor",
+          "cov_admit": 0.047619
+        },
+        {
+          "query_id": "Q56",
+          "doc_id": "G4V2-DOC-200",
+          "stage": "S1_coverage_floor",
+          "cov_admit": 0.185185
+        }
+      ]
+    },
+    "GEN-ACQ v02": {
+      "queries_scored": 59,
+      "refused": [
+        {
+          "query_id": "Q43",
+          "refusal": "QueryTooLarge"
+        }
+      ],
+      "strong_docs_total": 101,
+      "strong_stage_counts": {
+        "S1b_backfill_df_gate": 2,
+        "S1c_backfill_quality_gate": 1,
+        "S1d_backfill_slot_cap": 6,
+        "delivered": 92
+      },
+      "strong_stage_share": {
+        "S1b_backfill_df_gate": 0.0198,
+        "S1c_backfill_quality_gate": 0.0099,
+        "S1d_backfill_slot_cap": 0.0594,
+        "delivered": 0.9109
+      },
+      "strong_stage_by_stratum": {
+        "ambiguous": {
+          "S1b_backfill_df_gate": 1,
+          "delivered": 12
+        },
+        "answerable": {
+          "S1b_backfill_df_gate": 1,
+          "S1d_backfill_slot_cap": 5,
+          "delivered": 24
+        },
+        "complementary": {
+          "S1c_backfill_quality_gate": 1,
+          "delivered": 30
+        },
+        "directional": {
+          "S1d_backfill_slot_cap": 1,
+          "delivered": 18
+        },
+        "identifier_cross_notation": {
+          "delivered": 8
+        }
+      },
+      "contextual_stage_counts": {
+        "S1a_floor_backfill_not_triggered": 27,
+        "S1b_backfill_df_gate": 1,
+        "S1c_backfill_quality_gate": 13,
+        "S1d_backfill_slot_cap": 44,
+        "S3_packing_budget": 1,
+        "delivered": 144
+      },
+      "per_query_means": {
+        "backfill_triggered_queries": 0.729,
+        "delivered": 11.169,
+        "eligible_backfill_docs": 35.356,
+        "menu": 11.237,
+        "pool": 11.237,
+        "slot_capped_docs": 32.305,
+        "tier1_pool": 8.186,
+        "tier2_pool": 3.051,
+        "touched": 174.763
+      },
+      "mean_delivered_bytes_per_query": 5219.4,
+      "pool_by_tier_and_grade_bucket": {
+        "tier0|contextual": 123,
+        "tier0|non_relevant": 270,
+        "tier0|strong": 90,
+        "tier1|contextual": 22,
+        "tier1|non_relevant": 156,
+        "tier1|strong": 2
+      },
+      "v02_tier1_demotion_decomposition_strong": {
+        "below_floor_under_every_weighting": 4,
+        "transport_demoted_from_tier1": 2,
+        "v02_tier1_under_visible_weights": 90,
+        "weighting_demoted_from_tier1": 5
+      },
+      "tier2_bound": 10,
+      "non_delivered_strong_docs": [
+        {
+          "query_id": "Q05",
+          "doc_id": "G4V2-DOC-027",
+          "stage": "S1d_backfill_slot_cap",
+          "cov_admit": 0.15028,
+          "cov_uniform": 0.181818,
+          "min_winner_df": 4,
+          "gen_cov_admit": 0.181818
+        },
+        {
+          "query_id": "Q10",
+          "doc_id": "G4V2-DOC-057",
+          "stage": "S1d_backfill_slot_cap",
+          "cov_admit": 0.120797,
+          "cov_uniform": 0.321429,
+          "min_winner_df": 13,
+          "gen_cov_admit": 0.290323
+        },
+        {
+          "query_id": "Q22",
+          "doc_id": "G4V2-DOC-060",
+          "stage": "S1b_backfill_df_gate",
+          "cov_admit": 0.03171,
+          "cov_uniform": 0.25,
+          "min_winner_df": 149,
+          "gen_cov_admit": 0.25
+        },
+        {
+          "query_id": "Q30",
+          "doc_id": "G4V2-DOC-027",
+          "stage": "S1d_backfill_slot_cap",
+          "cov_admit": 0.149309,
+          "cov_uniform": 0.16,
+          "min_winner_df": 4,
+          "gen_cov_admit": 0.16
+        },
+        {
+          "query_id": "Q45",
+          "doc_id": "G4V2-DOC-196",
+          "stage": "S1c_backfill_quality_gate",
+          "cov_admit": 0.064689,
+          "cov_uniform": 0.052632,
+          "min_winner_df": 8,
+          "gen_cov_admit": 0.047619
+        },
+        {
+          "query_id": "Q51",
+          "doc_id": "G4V2-DOC-009",
+          "stage": "S1d_backfill_slot_cap",
+          "cov_admit": 0.097552,
+          "cov_uniform": 0.1875,
+          "min_winner_df": 8,
+          "gen_cov_admit": 0.222222
+        },
+        {
+          "query_id": "Q55",
+          "doc_id": "G4V2-DOC-037",
+          "stage": "S1d_backfill_slot_cap",
+          "cov_admit": 0.159317,
+          "cov_uniform": 0.173913,
+          "min_winner_df": 5,
+          "gen_cov_admit": 0.202083
+        },
+        {
+          "query_id": "Q56",
+          "doc_id": "G4V2-DOC-199",
+          "stage": "S1d_backfill_slot_cap",
+          "cov_admit": 0.118053,
+          "cov_uniform": 0.28,
+          "min_winner_df": 22,
+          "gen_cov_admit": 0.259259
+        },
+        {
+          "query_id": "Q56",
+          "doc_id": "G4V2-DOC-200",
+          "stage": "S1b_backfill_df_gate",
+          "cov_admit": 0.032002,
+          "cov_uniform": 0.2,
+          "min_winner_df": 142,
+          "gen_cov_admit": 0.185185
+        }
+      ]
+    }
+  },
+  "gen_to_v02_strong_transitions": {
+    "counts": {
+      "both_delivered": 89,
+      "both_lost": 6,
+      "gen_lost_v02_delivered": 3,
+      "v02_lost_gen_delivered": 3
+    },
+    "pairs": {
+      "both_lost": [
+        {
+          "query_id": "Q05",
+          "doc_id": "G4V2-DOC-027",
+          "gen_stage": "S1_coverage_floor",
+          "v02_stage": "S1d_backfill_slot_cap"
+        },
+        {
+          "query_id": "Q10",
+          "doc_id": "G4V2-DOC-057",
+          "gen_stage": "S2_menu_not_selected",
+          "v02_stage": "S1d_backfill_slot_cap"
+        },
+        {
+          "query_id": "Q22",
+          "doc_id": "G4V2-DOC-060",
+          "gen_stage": "S2_menu_not_selected",
+          "v02_stage": "S1b_backfill_df_gate"
+        },
+        {
+          "query_id": "Q30",
+          "doc_id": "G4V2-DOC-027",
+          "gen_stage": "S1_coverage_floor",
+          "v02_stage": "S1d_backfill_slot_cap"
+        },
+        {
+          "query_id": "Q45",
+          "doc_id": "G4V2-DOC-196",
+          "gen_stage": "S1_coverage_floor",
+          "v02_stage": "S1c_backfill_quality_gate"
+        },
+        {
+          "query_id": "Q56",
+          "doc_id": "G4V2-DOC-200",
+          "gen_stage": "S1_coverage_floor",
+          "v02_stage": "S1b_backfill_df_gate"
+        }
+      ],
+      "gen_lost_v02_delivered": [
+        {
+          "query_id": "Q10",
+          "doc_id": "G4V2-DOC-168",
+          "gen_stage": "S1_coverage_floor",
+          "v02_stage": "delivered"
+        },
+        {
+          "query_id": "Q30",
+          "doc_id": "G4V2-DOC-028",
+          "gen_stage": "S1_coverage_floor",
+          "v02_stage": "delivered"
+        },
+        {
+          "query_id": "Q45",
+          "doc_id": "G4V2-DOC-102",
+          "gen_stage": "S1_coverage_floor",
+          "v02_stage": "delivered"
+        }
+      ],
+      "v02_lost_gen_delivered": [
+        {
+          "query_id": "Q51",
+          "doc_id": "G4V2-DOC-009",
+          "gen_stage": "delivered",
+          "v02_stage": "S1d_backfill_slot_cap"
+        },
+        {
+          "query_id": "Q55",
+          "doc_id": "G4V2-DOC-037",
+          "gen_stage": "delivered",
+          "v02_stage": "S1d_backfill_slot_cap"
+        },
+        {
+          "query_id": "Q56",
+          "doc_id": "G4V2-DOC-199",
+          "gen_stage": "delivered",
+          "v02_stage": "S1d_backfill_slot_cap"
+        }
+      ]
+    }
+  },
+  "v02_backfill_slot_curve_descriptive": {
+    "caveat": "Descriptive mechanism curve on the exposed R23 population. Not a proposed parameter, not an evaluation. Totals: strong 8, contextual 88, non-relevant 2689 backfill-eligible pairs.",
+    "rows": [
+      {
+        "total_pool_cap": 10,
+        "strong_eligible_admitted": 2,
+        "strong_eligible_available": 8,
+        "contextual_eligible_admitted": 22,
+        "non_relevant_eligible_admitted": 156,
+        "mean_pool_per_query": 11.237
+      },
+      {
+        "total_pool_cap": 12,
+        "strong_eligible_admitted": 3,
+        "strong_eligible_available": 8,
+        "contextual_eligible_admitted": 29,
+        "non_relevant_eligible_admitted": 238,
+        "mean_pool_per_query": 12.763
+      },
+      {
+        "total_pool_cap": 16,
+        "strong_eligible_admitted": 5,
+        "strong_eligible_available": 8,
+        "contextual_eligible_admitted": 41,
+        "non_relevant_eligible_admitted": 429,
+        "mean_pool_per_query": 16.237
+      },
+      {
+        "total_pool_cap": 20,
+        "strong_eligible_admitted": 5,
+        "strong_eligible_available": 8,
+        "contextual_eligible_admitted": 51,
+        "non_relevant_eligible_admitted": 642,
+        "mean_pool_per_query": 20.017
+      },
+      {
+        "total_pool_cap": 24,
+        "strong_eligible_admitted": 5,
+        "strong_eligible_available": 8,
+        "contextual_eligible_admitted": 61,
+        "non_relevant_eligible_admitted": 865,
+        "mean_pool_per_query": 23.966
+      },
+      {
+        "total_pool_cap": 32,
+        "strong_eligible_admitted": 7,
+        "strong_eligible_available": 8,
+        "contextual_eligible_admitted": 68,
+        "non_relevant_eligible_admitted": 1311,
+        "mean_pool_per_query": 31.678
+      },
+      {
+        "total_pool_cap": "unbounded",
+        "strong_eligible_admitted": 8,
+        "strong_eligible_available": 8,
+        "contextual_eligible_admitted": 88,
+        "non_relevant_eligible_admitted": 2689,
+        "mean_pool_per_query": 55.39
+      }
+    ],
+    "engine_mean_pool_for_reference": 11.237
+  },
+  "v02_backfill_eligible_feature_summary_exploratory": {
+    "strong": {
+      "pairs": 8,
+      "median_rank_in_tier2_order": 6.0,
+      "share_rank_within_10": 0.625,
+      "median_cov_visible": 0.1498,
+      "median_min_winner_df": 5.5,
+      "median_matched_groups": 4.0,
+      "median_tier1_count_k1": 6.0
+    },
+    "contextual": {
+      "pairs": 88,
+      "median_rank_in_tier2_order": 7.0,
+      "share_rank_within_10": 0.5795,
+      "median_cov_visible": 0.1583,
+      "median_min_winner_df": 8.0,
+      "median_matched_groups": 5.0,
+      "median_tier1_count_k1": 6.0
+    },
+    "non_relevant": {
+      "pairs": 2689,
+      "median_rank_in_tier2_order": 25,
+      "share_rank_within_10": 0.1986,
+      "median_cov_visible": 0.113,
+      "median_min_winner_df": 12,
+      "median_matched_groups": 5,
+      "median_tier1_count_k1": 7
+    }
+  },
+  "v02_post_hoc_rarity_order_row_descriptive": {
+    "caveat": "POST HOC, exploratory. Same eligible set and total pool cap as the engine; only the order differs. Not a candidate evaluation; must be pre-registered and tested on fresh material.",
+    "total_pool_cap": 10,
+    "strong_admitted": 0,
+    "contextual_admitted": 7,
+    "non_relevant_admitted": 173
+  },
+  "checks": {
+    "GEN: Tier-2 pool order equals recomputed ranking": true,
+    "GEN: gate counters equal engine AcqCounters": true,
+    "GEN: ledger tier equals pool tier": true,
+    "GEN: ledger covers exactly the touched set": true,
+    "GEN: no touched-and-admissible document left unpooled": true,
+    "GEN: strong pair counts equal frozen scorer per question": true,
+    "GEN: delivered strong counts equal frozen scorer per question": true,
+    "GEN-ACQ v02: Tier-2 pool order equals recomputed ranking": true,
+    "GEN-ACQ v02: gate counters equal engine AcqCounters": true,
+    "GEN-ACQ v02: ledger tier equals pool tier": true,
+    "GEN-ACQ v02: ledger covers exactly the touched set": true,
+    "GEN-ACQ v02: no touched-and-admissible document left unpooled": true,
+    "GEN-ACQ v02: strong pair counts equal frozen scorer per question": true,
+    "GEN-ACQ v02: delivered strong counts equal frozen scorer per question": true,
+    "GEN: identity with frozen R23 raw run, both passes": true,
+    "GEN-ACQ v02: identity with frozen R23 raw run, both passes": true,
+    "GEN-ACQ v02: descriptive curve at cap 10 reproduces engine pool size and Tier-2 strong count": true
+  },
+  "all_checks_passed": true,
+  "failures": []
+}

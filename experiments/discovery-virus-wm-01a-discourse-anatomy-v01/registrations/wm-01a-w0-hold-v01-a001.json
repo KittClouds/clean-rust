@@ -1,0 +1,140 @@
+{
+  "campaign": "discovery-virus-wm-01a-discourse-anatomy",
+  "run_slug": "wm-01a-w0-hold-v01",
+  "title": "Discovery Virus \u00b7 WM-01A \u00b7 Phase I: W0 Foundation Rendezvous Hold (WA-G1 Blocked on Missing DV VII & DV-EK-01)",
+  "summary": "Executed authorized W0 Foundation Rendezvous checks cleanly and halted fail-closed before W1/W2 with terminal disposition FOUNDATION_RENDEZVOUS_HOLD (Qualification: HOLD, authority: proposed). (W0.1 WA-G2 PASS) Verified all 39/39 DV-BANKV2-00 physical files (51,887,434 B, 0 mismatches) and 5 V01.1 reconciliation artifacts plus LA-02 V01. (W0.2 WA-G3 PASS_WITH_OVERLAY) Audited all 969 shared Re-DocRED (902) + CRAFT (67) roots between LA-02 and Bank V2: 462 exact match, 474 non-fresh swap, 19 CRAFT docs exposed in LA-02 non-fresh splits promoted to Bank V2 DA-FRESH (10 ACQ/4 CAL/5 SELECT), 14 LA-02 DA-FRESH docs (13 CRAFT + 1 Re-DocRED) exposed in Bank V2 non-fresh splits, plus 6 component-tainted docs; published immutable contracts/CROSS-BANK-CONSUMER-OVERLAY.json freezing LA-02 as conservative primary authority without mutating either bank. (W0.3 WA-G4 PASS) Audited CRAFT 67 articles (PR=20,168, SO=9,442, CHEBI=7,734, NCBITaxon=7,308, CL=6,043 + 60,228 identity spans), separating nominal biomedical concepts (CL/SO) from K=4 DV named entities. (W0.5 WA-G5 PASS) Froze DA-SELECT (164), DA-REG (326), statistical precommitment (2pp oracle F1 reference), and 0-byte DA-FRESH isolation. (W0.4 WA-G1 FAIL_BLOCKER) Exhaustive disk, Kammi V3, Library, and Scientist Notebook check verified that neither DV VII (composed GE6+RF3+RF1+BC1+U4) nor DV-EK-01 (flat-table exact kernel) exists yet; per Section 7 and note_46cf532e71594acf, no silent waiver was applied and W1-W2 / WA-H01..H12 remain NOT_EXERCISED pending DV VII/DV-EK-01 or explicit owner waiver.",
+  "status": "succeeded",
+  "config_sha256": {
+    "cross_bank_overlay": "426ddcc93931dc3bf8d6e48f43038e26e10831a887afaaa15521950773105991",
+    "bank_consumer_binding": "2fe2c3076bb6e1cf996560111b73992a5af35e6e1513e9fa4babce8522aea23a",
+    "recognition_generation": "08605ed4f64b71b6b58969bc67983d2fd2d3bc7e21a9fce34cd563ed55c820b4",
+    "statistical_precommitment": "05d85d1d68ac20955d48656c8bfc2141b8d6bd18caf908236d907a5e1aa7a95b"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Antigravity",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": [
+      "Antigravity"
+    ]
+  },
+  "tags": [
+    "discovery-virus",
+    "wm-01a",
+    "foundation-rendezvous-hold",
+    "wa-g1-blocker",
+    "cross-bank-overlay",
+    "w0-preflight",
+    "qualification-hold",
+    "proposed"
+  ],
+  "artifacts": [
+    {
+      "path": "../README.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "WM-01A Foundation Rendezvous Hold overview"
+    },
+    {
+      "path": "../contracts/WM01A-EXECUTION-CONTRACT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "WM-01A frozen W0-W2 contract and fail-closed gates"
+    },
+    {
+      "path": "../contracts/CROSS-BANK-CONSUMER-OVERLAY.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Immutable consumer role overlay freezing LA-02 partitions across LA-02 and Bank V2"
+    },
+    {
+      "path": "../contracts/STATISTICAL-PRECOMMITMENT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Precommitted W1-W2 outcomes, component bootstrap, and 2pp reference criterion"
+    },
+    {
+      "path": "../manifests/SOURCE-FREEZE.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Frozen W0 preflight scripts SHA-256"
+    },
+    {
+      "path": "../receipts/FOUNDATION-RENDEZVOUS-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "W0.1-W0.5 foundation gate disposition (FOUNDATION_RENDEZVOUS_HOLD)"
+    },
+    {
+      "path": "../receipts/RECOGNITION-GENERATION-MANIFEST.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "W0.4 blocker receipt proving DV VII and DV-EK-01 do not exist yet"
+    },
+    {
+      "path": "../receipts/BANK-CONSUMER-BINDING.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "W0.1 Bank V2 V01.1 physical hash binding (39/39 verified, 51,887,434 B)"
+    },
+    {
+      "path": "../receipts/CROSS-BANK-ROOT-ROLE-RECONCILIATION.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "W0.2 exact 969-doc cross-bank transition matrix (19 V2-FRESH & 14 LA02-FRESH conflicts)"
+    },
+    {
+      "path": "../receipts/SEMANTIC-AUTHORITY-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "W0.3 CRAFT biomedical concept vs named-entity authority audit"
+    },
+    {
+      "path": "../receipts/POPULATION-AND-EXPOSURE-MANIFEST.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "W0.5 eligible W1-W2 populations (DA-SELECT 164, DA-REG 326, DA-FRESH 150 untouched)"
+    },
+    {
+      "path": "../receipts/NEGATIVE-CONTROL-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "W0 negative controls (WA-NC01 blocker caught; 9/9 runnable PASS; 18 W1/W2 unrun)"
+    },
+    {
+      "path": "../receipts/RESOURCE-EXPENDITURE-LEDGER.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "W0 Drive D expenditure (<1 MiB / 256 MiB ceiling, 0 C bulk)"
+    },
+    {
+      "path": "../receipts/GATE-DISPOSITION.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "WA-G0..WA-G14 gate disposition (WA-G1 FAIL_BLOCKER; W1/W2 NOT_RUN)"
+    },
+    {
+      "path": "../receipts/HYPOTHESIS-DISPOSITION.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "WA-H01..WA-H12 all honestly marked NOT_EXERCISED"
+    },
+    {
+      "path": "../reports/NEGATIVE-DATA-LEDGER.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "W0 blocker, 33 cross-bank role conflicts, and CRAFT semantic separation ledger"
+    },
+    {
+      "path": "../reports/SCIENTIST-HANDOFF.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "WM-01A W0 foundation handoff and explicit unblock options (DV VII/DV-EK-01 or waiver)"
+    }
+  ]
+}

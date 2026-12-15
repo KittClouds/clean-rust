@@ -1,0 +1,52 @@
+{
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01",
+  "run_slug": "ii02d-organ-crash-test-first-attempt",
+  "title": "II-02D organ publication-crash test, first attempt: in-process abort ended the test binary",
+  "summary": "First attempt at the interrupted-publication test called the store crash hook in the test process. The store hook calls process::abort, which ended the whole test binary with 0xc0000409. Preserved as a failed attempt. Corrected by running the crash in a child process of the same test binary (ledger F-02). The passing run is ii02d-organ-verification-final-04.",
+  "status": "failed",
+  "config_sha256": {
+    "cargo_lock": "35aa83d464a3aab6652245c5d9a510c34219ba84fb8647ad3b177ac7139cfbee",
+    "workspace_manifest": "32f23bbe0d3496a9e980ab74de402cf8dea22f78bc396954699bc81facc1a340"
+  },
+  "source_sha256": {
+    "organ_tests_rs": "1e53cb0d03cd069ac9efeeca3f4b51eb1c50a0d017ab82865034e7ff900c84c2"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "ii-02d",
+    "first-breath",
+    "crash-test",
+    "failure-preserved",
+    "organ"
+  ],
+  "artifacts": [
+    {
+      "path": "../receipts/build-logs/organ-test-release-03.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Organ release test, first attempt (abort 0xc0000409)"
+    },
+    {
+      "path": "../receipts/build-logs/organ-test-feature-03.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Organ feature test, first attempt (abort 0xc0000409)"
+    },
+    {
+      "path": "../receipts/build-logs/organ-test-feature-serial-04.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Organ feature test, serial run (abort 0xc0000409)"
+    }
+  ]
+}

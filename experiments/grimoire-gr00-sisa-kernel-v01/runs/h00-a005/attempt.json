@@ -1,0 +1,42 @@
+{
+  "schema": "grimoire.gr00.hardening.attempt.v01",
+  "attempt_label": "h00-hardening-manifest-verify",
+  "attempt_directory": "h00-a005",
+  "command": [
+    "python",
+    "-I",
+    "scripts/hardening_manifest.py",
+    "verify",
+    "manifests/hardening/GR00-H0-SOURCE-MANIFEST.json",
+    "manifests/hardening/GR00-H0-SOURCE-MANIFEST-VERIFY.json"
+  ],
+  "started_utc": "2026-12-07T23:16:56.769568+00:00",
+  "ended_utc": "2026-12-07T23:16:57.353906+00:00",
+  "exit_code": 0,
+  "stdout_sha256": "b89fcfa7c4c6ab81ac56ed36bb0733f939f1fbd9acd1ade6b4747f862b5d72f2",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "identity": {
+    "experiment_path": "experiments/grimoire-gr00-sisa-kernel-v01",
+    "head_commit": "c4e860499d53a437679a982ff741dab775497c0f",
+    "experiment_tree": "d6ee0495f3512e4feeb100c7d678999bd1e00fe0",
+    "dirty_experiment_paths": "M experiments/grimoire-gr00-sisa-kernel-v01/manifests/GR00-V02-SOURCE-MANIFEST-VERIFY.json\n?? experiments/grimoire-gr00-sisa-kernel-v01/GR00-PRETERMINAL-HARDENING-CONTRACT.md\n?? experiments/grimoire-gr00-sisa-kernel-v01/manifests/hardening/\n?? experiments/grimoire-gr00-sisa-kernel-v01/runs/\n?? experiments/grimoire-gr00-sisa-kernel-v01/scripts/attempt_runner.py\n?? experiments/grimoire-gr00-sisa-kernel-v01/scripts/finalize_registration.py\n?? experiments/grimoire-gr00-sisa-kernel-v01/scripts/gate_e_checks.py\n?? experiments/grimoire-gr00-sisa-kernel-v01/scripts/hardening_manifest.py\n?? experiments/grimoire-gr00-sisa-kernel-v01/scripts/make_dep_exposure.py\n?? experiments/grimoire-gr00-sisa-kernel-v01/scripts/make_manifests.py\n?? experiments/grimoire-gr00-sisa-kernel-v01/scripts/reconcile_matrix.py\n?? experiments/grimoire-gr00-sisa-kernel-v01/scripts/register_v02.py\n?? experiments/grimoire-gr00-sisa-kernel-v01/scripts/verify_manifest.py\n?? experiments/grimoire-gr00-sisa-kernel-v01/scripts/write_library_manifests.py",
+    "python": "Python 3.13.15",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)"
+  },
+  "cargo_target_dir_env": null,
+  "outputs": [
+    {
+      "path": "manifests/hardening/GR00-H0-SOURCE-MANIFEST-VERIFY.json",
+      "bytes": 394,
+      "sha256": "0e7a96d1a08631a98e99ac7dca0b5c7a145d932388ecbbd75ed01d85edc66356"
+    }
+  ],
+  "exposure": {
+    "network": "not used by the command (cargo runs offline; no command in this runner opens sockets)",
+    "credentials": "none read or written",
+    "writes": "attempt directory and declared --out paths inside the experiment",
+    "library": "none by this runner; registration is recorded separately"
+  },
+  "retry_of": null
+}

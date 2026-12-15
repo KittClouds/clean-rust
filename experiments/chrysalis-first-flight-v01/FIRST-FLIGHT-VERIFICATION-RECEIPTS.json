@@ -1,0 +1,76 @@
+{
+  "schema": "ff-verification-index/v01",
+  "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
+  "branch": "lexicon-chrysalis-first-flight-v01",
+  "as_of": "2026-12-06",
+  "release_candidate_commit": "e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3",
+  "hash_method": "sha256 of the committed blob content (git show <rev>:<path> | sha256sum). Text files are stored with LF, so this differs from the sha256 of a CRLF working-tree copy.",
+  "receipts": [
+    {"file": "receipts/ff-baseline-default-test-v01.json", "work_package": "FFQ-00", "commit": "08c04d90 (baseline)", "sha256": "d720e2c833f5479ded6dcb1d164b7960182410457b1e413a9c640b9b8245891c", "covers": "Starting-state default test run (72 passed). Superseded by FFQ-02 default-feature change."},
+    {"file": "receipts/ff01-independent-oracle-v01.json", "work_package": "FFQ-01", "sha256": "6d54c591fe8355bb72ec744feccd9add5fae518d2818e1b98f61367d96292839", "covers": "Independent BTreeSet and BTreeMap oracle, 4 of 4. Used for FF-G2 and FF-G3."},
+    {"file": "receipts/ff02-persistence-and-malformed-input-v01.json", "work_package": "FFQ-02", "sha256": "73965e806f6fe2e5c21a3a4a54c7de2d2fc389d87a387e8fa97f5fa491ae52c0", "covers": "Persistence, malformed input, admission and config validation. Used for FF-G6 and FF-G7."},
+    {"file": "receipts/ff03-concurrency-v01.json", "work_package": "FFQ-03", "sha256": "10610409d031b3da0ca89c6a46be67bef086873fd5f5972329aecff11a2e1262", "covers": "Concurrency, snapshots and atomicity, 8 of 8 in debug and release. Used for FF-G8."},
+    {"file": "receipts/ff04-performance-v01.json", "work_package": "FFQ-04", "sha256": "1767dbaf70b5e39912ac9e8ddf1f89ec904c701997f9e8f731512416970ccf10", "covers": "PRE-CORRECTION performance record. T-BULK failed (66.01 ms). Kept as evidence. Superseded for T-BULK and the sustained run by ff07-performance-v01.json."},
+    {"file": "receipts/ff05-toolchain-and-matrix-v01.json", "work_package": "FFQ-05", "sha256": "4eaa6ab8597643a10d5ca2b15c43302bf614d75956eb29237eda264178b8b15c", "covers": "Toolchain pin 1.96.0, unsafe review, feature matrix at 9be14d2a. Per-feature counts for mmap and pulse are recorded as residual X-1."},
+    {"file": "receipts/ff06-consumer-and-docs-v01.json", "work_package": "FFQ-06", "sha256": "486d4dadbf538b319aae272c343e4af6437417d4bfa841d222c0b5c005062cd1", "covers": "Consumer smoke crate at 9be14d2a (7 tests). The same smoke test was re-run at e19c5d36 for FF-G16 (see below)."},
+    {"file": "receipts/ff07-performance-v01.json", "work_package": "FFQ-07", "sha256": "f7b5c975b80b1cf3f17d978f86896120a2d3a9c1d3411929518bc618a8fba676", "covers": "Frozen release-profile performance at 5a24e3df, src tree 5cd86e4e. All pre-registered targets pass. Supersedes ff04 for T-BULK and sustained."},
+    {"file": "receipts/ff07-final-matrix-v01.json", "work_package": "FFQ-07", "sha256": "e1fbbd28eac5c2054fe78bdfedc808f9b5d5744889045b0bc95232d81269580a", "covers": "Feature and build matrix at 6a178115 (default 98, no-default 81, mmap 99, pulse 98, all-features 99, release 98, clippy 0 diagnostics, fmt 23 baseline hunks)."},
+    {"file": "receipts/ff07-g4-search-v01.json", "work_package": "FFQ-07", "sha256": "b14b8d30af6a06f384e23257efc305c84bebb0049e64c1eadac531240ac3c3ea", "covers": "FF-G4 search and enumeration oracle, test blob 8dd06300dfe1624ee62f5b8aa2aad8988e7ade15e2c790fd38261b2d3990b838."},
+    {"file": "receipts/ff07-superseded-matrix-v01.json", "work_package": "FFQ-07", "sha256": "8f7ee6bb07cd6a183d5aad49f8c81e3e8ea44596e2059df5fbaa3411a6d94dab", "covers": "First feature matrix, run before the formatting fixes. Superseded. Kept as record. Commit identity is not exact."},
+    {"file": "receipts/ff07-candidate-release-v01.json", "work_package": "FFQ-07", "sha256": "fbb69ce48904a9688292afe484a32a600f0ee1b0a278f1ba7a4e914239276d65", "covers": "Release candidate e19c5d36. Clean export: test 98 of 98, clippy 0 diagnostics. Package sha256 d6e0d2b7, reproduced across two passes."},
+    {"file": "receipts/ff07-advisory-github-db-v01.json", "work_package": "FFQ-07", "sha256": "c27267753d42d202b77abf23966d85fd5de5d9f425edbdc3169d0b4239b1a849", "covers": "Supplementary GitHub Advisory Database lookup for the 14 locked external crates: 0 advisories. Not cargo-audit. Supplementary only."},
+    {"file": "receipts/ff07-advisory-cargo-audit-v01.json", "work_package": "FFQ-07", "sha256": "2fa41092c801a30cf6c6e6a8e7b5821720ca6d0f847343f824cd9018e2f0bb04", "covers": "FF-G13 advisory check, approval A-1. cargo-audit 0.23.0 against Cargo.lock at e19c5d36, RustSec database 7720381b (1,617 advisories): 0 vulnerabilities, 0 warnings, 0 yanked crates. Positive control detects RUSTSEC-2020-0071 for time 0.2.22."}
+  ],
+  "release_artifacts": [
+    {"file": "release/incremental-fst-0.1.0.crate", "bytes": 73370, "files_in_package": 35, "sha256": "d6e0d2b79e4097737b24ac719ab5e22a682a513207930a2440b22c06464396ea", "covers": "Release package for the candidate. Built by cargo package --locked --no-verify."}
+  ],
+  "source_manifest": {
+    "file": "FIRST-FLIGHT-SOURCE-MANIFEST.sha256",
+    "lines": 34,
+    "key_entries": {
+      "rust/incremental-fst/Cargo.toml": "7081a881f85666396b4bdf7ae37a6c6f1e23f665a5de9dd4d7c772ae77a27a1f",
+      "rust/incremental-fst/Cargo.lock": "ab5377e035c4ba553690683ff088d66fde0ba458fa60682999097092e9740e93"
+    },
+    "tree_ids_at_candidate": {"crate_tree": "e3b5bd3fecba8e971a09fd8816357b1e911f1ebc", "src_tree": "5cd86e4e0f069fc92f02d87c1a47cee86a7695af"}
+  },
+  "consumer_smoke_rerun": {
+    "commit": "e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3",
+    "command": "cargo test --locked --offline (in experiments/chrysalis-first-flight-v01/consumer-smoke)",
+    "exit": 0,
+    "passed": 7,
+    "failed": 0,
+    "breakdown": {"unit": 1, "integration_smoke": 6, "doctests": 0},
+    "note": "The first run of this smoke test was at 9be14d2a, before the bulk correction. This rerun is the one that counts for FF-G16. Output log is in the session scratchpad and not committed."
+  },
+  "logs_not_committed": {
+    "policy": "Logs and CSV files are kept in the session scratchpad and are not committed. Their hashes are recorded in the receipts that cite them.",
+    "examples": ["ffq07-final-default.log (21fe1260...)", "ffq07-candidate-test.log (c4c120ca...)", "ffq07-clean-sustained.log (5ece2eb3...)", "ffq07-host-load.csv (9fa988bd...)"]
+  },
+  "library_runs": [
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff00-baseline-v01:a001", "status": "succeeded", "note": "Registered in an earlier work package."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff01-oracle-v01:a001", "status": "succeeded", "note": "Registered in an earlier work package."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff02-persistence-v01:a001", "status": "succeeded", "note": "Registered in an earlier work package."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff03-concurrency-v01:a001", "status": "succeeded", "note": "Registered in an earlier work package."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff04-performance-pre-correction-v01:a001", "status": "succeeded", "note": "Pre-correction performance record."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff05-toolchain-matrix-v01:a001", "status": "succeeded", "note": "Registered in an earlier work package."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff06-consumer-docs-v01:a001", "status": "succeeded", "note": "Registered in an earlier work package."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff07-candidate-release-v01:a001", "status": "planned", "note": "REJECTED ATTEMPT. The first registration was rejected during validation: artifact_class package is not allowed (INVALID_ARGUMENT). The run record was created but never completed. It has no artifact hash and no evidence hash, and it is kept, not overwritten. The CLI has no status command, so it remains planned."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff07-candidate-release-v01:a002", "status": "succeeded", "note": "The complete candidate registration. Read-back matches: receipt sha256 fbb69ce4, artifact sha256 d6e0d2b7 (73,370 bytes). A second attempt at the same key was refused with CONFLICT, because the request sidecar kept the rejected request. The sidecar was deleted, and the server assigned a002."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff07-final-matrix-v01:a001", "status": "succeeded", "note": "Metadata-only registration of the final matrix receipt."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff07-g4-search-v01:a001", "status": "succeeded", "note": "Metadata-only registration of the G4 receipt."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff07-performance-v01:a001", "status": "succeeded", "note": "Metadata-only registration of the FFQ-07 performance receipt."},
+    {"run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff07-superseded-matrix-v01:a001", "status": "succeeded", "note": "Superseded matrix kept on record."}
+  ],
+  "library_not_registered": ["receipts/ff07-advisory-github-db-v01.json", "FIRST-FLIGHT-GATE-MATRIX.json", "FIRST-FLIGHT-VERIFICATION-RECEIPTS.json", "FIRST-FLIGHT-RELEASE-MANIFEST.json", "FIRST-FLIGHT-TERMINAL-DISPOSITION.json", "FIRST-FLIGHT-QUALIFICATION-REPORT.md", "FIRST-FLIGHT-OWNER-HANDOFF.md"],
+  "advisory_recheck_before_adoption": {
+    "date": "2026-12-06",
+    "tool": "cargo-audit 0.23.0",
+    "lockfile_blob_sha256": "ab5377e035c4ba553690683ff088d66fde0ba458fa60682999097092e9740e93",
+    "advisory_database_commit": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+    "commands": ["cargo audit -f Cargo.lock (exit 0)", "cargo audit -f Cargo.lock --deny warnings (exit 0)"],
+    "result": "0 vulnerabilities, 0 warnings, 0 yanked crates for 15 packages",
+    "logs": "Session scratchpad, not committed. The output of both runs is the same three-line summary."
+  },
+  "owner_acceptance": "FIRST-FLIGHT-OWNER-ACCEPTANCE.md (2026-12-06)",
+  "review": {"kind": "ai_only", "reviewers": [], "note": "No human review has occurred. Labels are AI-only, not independently verified. The owner's acceptance is a human decision, recorded separately."}
+}

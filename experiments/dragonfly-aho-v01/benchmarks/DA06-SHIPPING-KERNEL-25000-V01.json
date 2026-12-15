@@ -1,0 +1,184 @@
+{
+  "agreement": [
+    {
+      "digest": 8442747678838643336,
+      "engines_agree": true,
+      "matches": 2169691,
+      "mode": "leftmost",
+      "workload": "W0-ordinary-lexical"
+    },
+    {
+      "digest": 8271022897557371533,
+      "engines_agree": true,
+      "matches": 4675865,
+      "mode": "overlapping",
+      "workload": "W0-ordinary-lexical"
+    },
+    {
+      "digest": 16125831649034359082,
+      "engines_agree": true,
+      "matches": 1430792,
+      "mode": "leftmost",
+      "workload": "W2-dense-output"
+    },
+    {
+      "digest": 12857367042452075876,
+      "engines_agree": true,
+      "matches": 6335857,
+      "mode": "overlapping",
+      "workload": "W2-dense-output"
+    }
+  ],
+  "all_engines_agree": true,
+  "build_profile": "release",
+  "build_repetitions": 5,
+  "construction": {
+    "daachorse_0_4_1_leftmost": {
+      "allocation_calls": 140570,
+      "median_build_seconds": 0.0725856,
+      "peak_heap_above_baseline_bytes": 26773376,
+      "retained_bytes": 2159944,
+      "single_build_seconds": 0.076503
+    },
+    "production_kernel": {
+      "allocation_calls": 143028,
+      "median_build_seconds": 0.0465687,
+      "outputs": 25000,
+      "peak_heap_above_baseline_bytes": 22533252,
+      "retained_bytes": 4165304,
+      "single_build_seconds": 0.0406946,
+      "states": 162141,
+      "transitions": 162140
+    },
+    "t_build": {
+      "median_seconds": 0.0465687,
+      "pass": true,
+      "threshold_seconds": 2.0
+    },
+    "t_mem": {
+      "daachorse_retained_bytes": 2159944,
+      "kernel_retained_bytes": 4165304,
+      "pass": true,
+      "ratio": 1.9284314778531295,
+      "threshold_ratio": 2.0
+    }
+  },
+  "directive": "DRAGONFLY-I-DA-01-V01",
+  "host": "AMD Ryzen 7 5800X3D, 8 cores / 16 logical, 31.9 GiB, Windows 11 Pro, x86_64-pc-windows-msvc",
+  "inventory": "labelled synthetic lexical family (Alex-shaped; no upstream or consumer lexicon)",
+  "patterns": 25000,
+  "phase": "DA-06",
+  "reference_dependencies": {
+    "daachorse_04": "=0.4.1"
+  },
+  "scan_gates": {
+    "t_alloc": {
+      "kernel_allocation_calls_per_steady_leftmost_scan": 0,
+      "pass": true,
+      "threshold": 0,
+      "workload": "W0-ordinary-lexical"
+    },
+    "t_scan": [
+      {
+        "daachorse_seconds": 0.1045828,
+        "kernel_seconds": 0.1720145,
+        "pass": true,
+        "ratio": 1.6447685470268532,
+        "threshold_ratio": 2.0,
+        "workload": "W0-ordinary-lexical"
+      },
+      {
+        "daachorse_seconds": 0.0928172,
+        "kernel_seconds": 0.2881873,
+        "pass": false,
+        "ratio": 3.1048911193184017,
+        "threshold_ratio": 2.0,
+        "workload": "W2-dense-output"
+      }
+    ]
+  },
+  "scan_repetitions": 7,
+  "scans": [
+    {
+      "allocation_calls_per_steady_scan": 0,
+      "digest": 8442747678838643336,
+      "engine": "production_kernel",
+      "matches": 2169691,
+      "median_seconds": 0.1720145,
+      "mib_per_second": 46.507707199102406,
+      "mode": "leftmost",
+      "workload": "W0-ordinary-lexical"
+    },
+    {
+      "allocation_calls_per_steady_scan": 0,
+      "digest": 8442747678838643336,
+      "engine": "daachorse_0_4_1",
+      "matches": 2169691,
+      "median_seconds": 0.1045828,
+      "mib_per_second": 76.49441399541799,
+      "mode": "leftmost",
+      "workload": "W0-ordinary-lexical"
+    },
+    {
+      "digest": 8271022897557371533,
+      "engine": "production_kernel",
+      "matches": 4675865,
+      "median_seconds": 0.2344024,
+      "mib_per_second": 34.129343385562606,
+      "mode": "overlapping",
+      "workload": "W0-ordinary-lexical"
+    },
+    {
+      "digest": 8271022897557371533,
+      "engine": "daachorse_0_4_1_standard",
+      "matches": 4675865,
+      "median_seconds": 0.1359377,
+      "mib_per_second": 58.85048812801747,
+      "mode": "overlapping",
+      "workload": "W0-ordinary-lexical"
+    },
+    {
+      "allocation_calls_per_steady_scan": 0,
+      "digest": 16125831649034359082,
+      "engine": "production_kernel",
+      "matches": 1430792,
+      "median_seconds": 0.2881873,
+      "mib_per_second": 27.7597243181778,
+      "mode": "leftmost",
+      "workload": "W2-dense-output"
+    },
+    {
+      "allocation_calls_per_steady_scan": 0,
+      "digest": 16125831649034359082,
+      "engine": "daachorse_0_4_1",
+      "matches": 1430792,
+      "median_seconds": 0.0928172,
+      "mib_per_second": 86.19092151023733,
+      "mode": "leftmost",
+      "workload": "W2-dense-output"
+    },
+    {
+      "digest": 12857367042452075876,
+      "engine": "production_kernel",
+      "matches": 6335857,
+      "median_seconds": 0.3370895,
+      "mib_per_second": 23.732569540136968,
+      "mode": "overlapping",
+      "workload": "W2-dense-output"
+    },
+    {
+      "digest": 12857367042452075876,
+      "engine": "daachorse_0_4_1_standard",
+      "matches": 6335857,
+      "median_seconds": 0.1591154,
+      "mib_per_second": 50.27797435069139,
+      "mode": "overlapping",
+      "workload": "W2-dense-output"
+    }
+  ],
+  "schema": "dragonfly-da06-shipping-kernel-benchmark/v01",
+  "seed": 20261206,
+  "subject": "rust/dragonfly/crates/dragonfly-aho (production kernel, shipping candidate)",
+  "text_bytes": 8388608,
+  "toolchain": "rustc 1.96.0"
+}

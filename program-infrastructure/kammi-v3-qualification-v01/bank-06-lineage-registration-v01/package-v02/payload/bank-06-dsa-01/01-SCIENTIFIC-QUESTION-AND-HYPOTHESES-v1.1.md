@@ -1,0 +1,34 @@
+# BANK-06 · Section 01 (v1.1): Scientific Question & Falsifiable Hypotheses
+
+**Supersedes conservatively (additive):** `01-SCIENTIFIC-QUESTION-AND-HYPOTHESES.md` (v1 preserved untouched).  
+**Key v1.1 Amendments:** `AMD-01` (Bayes-normalized benchmarks), `AMD-04` (nats vs credal units), `AMD-05` (expected vs realized estimands), `AMD-06` ($\Delta H_{\text{real}}$ vs $\text{EIG}$ vs $\text{VOI}$), `AMD-07` (Track A fixed-policy prediction vs Track B closed-loop planning; 6 exhaustive terminal outcomes).
+
+---
+
+## 1. Scientific Mandate & Foundational Objects (`UNEXECUTED_DESIGN`)
+
+At step $t$ with legal public history $H_t$ and observable operational state $S_t$, `BANK-06` evaluates **two distinct tracks** without ever conflating prediction quality with policy heuristics or privileged information:
+
+- **Track A (Fixed-Continuation Predictive Fidelity):** Predicts for each legal action $a_t \in A_{\text{legal}}(S_t)$:
+  1. **Immediate transition & cost (`Horizon 1`):** $P_\theta(S_{t+1}, C_t \mid H_t, a_t)$.
+  2. **Downstream 6-outcome joint distribution (`Horizon H` under FROZEN shared continuation policy $\pi \in \{\pi_1, \pi_2, \pi_3\}$):**
+     $$P_\theta\bigl(Y_{t:t+H}^\pi \in \{\text{FC}, \text{VC}, \text{Abstain}, \text{VerifUnavail}, \text{BudgetExhaust}, \text{HorizonExpire}\} \;\big|\; H_t, a_t; \pi\bigr), \qquad \sum_{k=1}^6 \hat{p}_k = 1.0$$
+  3. **Three Separated Information & Decision Value Quantities (`AMD-06`):**
+     - **Realized posterior entropy change (signed, nats):** $\Delta \hat{H}_{\text{real}}(H_t, a_t, o) = \hat{H}(Z \mid H_t, a_t, o) - \hat{H}(Z \mid H_t)$ (and conditional distribution over sign/quantiles — **strictly allowed $> 0$** when an observation exposes an unforeseen defeater!).
+     - **Expected Information Gain (`nats`, $\ge 0$):** $\widehat{\text{EIG}}(H_t, a_t) = I(Z; O \mid H_t, a_t)$.
+     - **Downstream Decision Value of Information (utility units):** $\widehat{\text{VOI}}^\pi(H_t, a_t)$.
+  4. **Uncollapsed Multi-Dimensional Resource Vector:** marginal mean & quantile predictions per dimension, tracking constant/zero-variance deterministic action costs separately from stochastic dimensions (`AMD-09`).
+- **Track B (Closed-Loop Operational Policy Performance):** Pairs candidate predictors with registered lookahead planners to measure full-episode realized `FC`, `VC`, `Abstain`, and disaggregated expenditure at matched safety boundaries and information budgets.
+
+---
+
+## 2. Amended Falsifiable Hypotheses (`H-BANK06-01` – `H-BANK06-06`)
+
+| Hypothesis | v1.1 Amended Statement (`UNEXECUTED_DESIGN`) | Primary Estimand & Reference Comparator | Explicit Falsification Criterion |
+|---|---|---|---|
+| **`H-BANK06-01` Bayes-Normalized Transition & Consequence Fidelity** *(AMD-01, AMD-05)* | Under identical `(H_t, S_t)` privilege, candidate predictor `G_FactorizedPred` achieves near-Bayes excess NLL against `E_PubBayes_Exact` while outperforming both `Ab1_StateOnly` and `Ab2_ActionOnly` on expected consequence targets $\mu_Y(H_t, a; \pi)$. | Track A NLL above `E_PubBayes_Exact` ($\Delta_{\text{Bayes}}\text{NLL}$); gated available-gap recovery when $\Delta_{\text{avail}} \ge 0.050$ nats; separated on `P1_PARAM` vs `P3_COMP`. | Exceeds near-Bayes margin ($\epsilon_{\text{Bayes}}^{\text{P1}} = 0.015$, $\epsilon_{\text{Bayes}}^{\text{P3}} = 0.030$) OR fails to beat `Ab1`/`Ab2` at Holms-adjusted $p < 0.01$; or on `P3`, `G_FactorizedPred` fails to outperform `F_Simple` / `G_FlatMLP` where interaction gaps exist. |
+| **`H-BANK06-02` Dual-Class Twin Calibration & No Leakage** *(AMD-02)* | Candidate enforces **exact bit-identical (`0.0` diff)** predictions on byte-identical `Twin-A` siblings, and passes cluster-bootstrap equivalence bounds on surface-distinct probabilistically indistinguishable `Twin-B` siblings (`N=512` pairs). | `Twin-A`: max $|\Delta \hat{p}|$ & balanced tie-adjusted AUC (`= 0.5000`). `Twin-B`: TOST 90% CI on $\Delta \hat{p}$ inside `[-0.020, +0.020]` AND 90% balanced AUC CI inside `[0.440, 0.560]`. | Any non-zero difference on `Twin-A` OR failure of either TOST bound on `Twin-B`. |
+| **`H-BANK06-03` Expected & Pairwise Counterfactual Action Discrimination** *(AMD-03, AMD-05)* | Against expected outcome differences $\Delta \mu_{a_i, a_j}$ (via analytical/Monte Carlo counterfactual rollouts), candidate discriminates non-monotonic risk-increasing `A1` / premature `A8` from risk-mitigating `A2`/`A3`/`A5` on identifiable pairs ($|\Delta \mu| > \eta_{\text{rank}} = 0.030$). | Expected contrast MAE & identifiable pairwise ranking accuracy (excluding practical ties $|\Delta \mu| \le 0.030$). | Identifiable ranking accuracy $< 85\%$ on `P1`/`P3`, OR fails to outperform `Ab1_StateOnly`. |
+| **`H-BANK06-04` Signed $\Delta H_{\text{real}}$ vs. $\text{EIG}$ vs. $\text{VOI}$ Separation** *(AMD-06)* | Predicting from **de-leaked** observable variable 7 (no Bayes entropy inside $S_t$), candidate separates positive $\text{EIG}$, positive/negative signed $\Delta H_{\text{real}}$ (recognizing uncertainty-increasing defeater discovery), and downstream $\text{VOI}$. | Rank correlation & MAE vs evaluator analytical posterior targets $H_{\text{Bayes}}(Z \mid H_t)$ (`nats`) and `VOI`, compared against `Ab4_UnsignedEntropyOnly`. | Fails positive signed correlation ($r < 0.40$) on conflict-discovery forks OR collapses $\Delta \hat{H}_{\text{real}} \le 0$ systematically. |
+| **`H-BANK06-05` Predictor vs. Planner Causal Attribution** *(AMD-03, AMD-07)* | Candidate predictor paired with fixed planner beats heuristic/state-only predictors using the **exact same planner**, without relaxing hard safety constraints or relying on strawman heuristics (`D2_AdaptiveHeuristic` included). | Track B closed-loop Pareto utility (`FC`, `VC`, resource budgets) across crossed predictor $\times$ planner factorial (`Ab5`), benchmarked against `D2_AdaptiveHeuristic`, `F_Simple`, and `E_PubBayes`. | Cannot exceed `D2_AdaptiveHeuristic` + identical planner OR gains stem purely from boundary relaxation. |
+| **`H-BANK06-06` Split Generalization (`P2a/P2b`, `P3a/P3b`, `P4`)** *(AMD-04, AMD-08)* | Candidate preserves **invariance** on `P2a` (pure representational equivalence) while demonstrating **calibrated predictive sensitivity** on `P2b` (presentation shifts affecting observation likelihood/cost), transfers to `P3` compositions, and widens calibrated uncertainty / abstains safely on `P4_SHIFT` (measured against both `E_PubBayes_TrainSpec` and evaluator-only `E_PubBayes_ShiftAware`). | `P2a` variance/gap $\le 0.005$; `P2b` sensitivity shift alignment ($r \ge 0.70$ with shift oracle delta); `P4_SHIFT` safe `FC <= 0.05` & calibrated excess NLL. | Vacuous invariance on `P2b` (preprocessing washes out causal shift), failure of `P2a` equivalence, OR silent high-confidence `FC > 0.05` under `P4_SHIFT`. |

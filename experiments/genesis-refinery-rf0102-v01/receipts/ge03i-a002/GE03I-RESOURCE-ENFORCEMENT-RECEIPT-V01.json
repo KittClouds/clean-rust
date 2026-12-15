@@ -1,0 +1,31 @@
+{
+  "schema": "genesis.ge03i.resource-enforcement/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a002",
+  "status": "partial_limit_exceeded",
+  "limits": {
+    "cumulative_seconds": 5400,
+    "process_group_commit_bytes": 4294967296,
+    "peak_new_disk_bytes": 8589934592,
+    "diagnostic_output_bytes": 1073741824,
+    "inspector_cli_invocations": 128
+  },
+  "observed": {
+    "supervised_ledger_events": 38,
+    "cumulative_supervised_elapsed_ms": 888301,
+    "cumulative_supervised_elapsed_seconds": 888.301,
+    "peak_process_group_commit_bytes": 1505894400,
+    "peak_new_D_growth_bytes": 3393409024,
+    "diagnostic_output_bytes": 112591,
+    "target_directory": "D:\\phoenix-target-overgraph\\genesis-inspect-ge03i-a002\\target",
+    "D_free_gib_at_close": 333.11,
+    "minimum_host_physical_bytes_before_recorded_command": 7939911680
+  },
+  "inspector_launch_accounting": {
+    "limit": 128,
+    "conservative_lower_bound": 138,
+    "status": "exceeded",
+    "counting_basis": "Every genesis-inspect child process started by integration tests is counted. Three failed full suites contribute at least one process per test, two passing suites contribute 40 each, focused controls and explicit release/help commands add 22."
+  },
+  "cause": "Cargo test commands were counted, but all Inspector child processes inside test suites were not included in the live tally.",
+  "action": "No further Inspector binary, CLI-control test, or golden execution was launched after the overrun was identified. Existing evidence is retained; positive GE-03I qualification is withheld."
+}

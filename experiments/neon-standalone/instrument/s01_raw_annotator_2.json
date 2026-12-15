@@ -1,0 +1,274 @@
+{
+  "annotator_id": "annotator_2",
+  "subagent_conversation_id": "d64cf4f9-f333-40a1-ad8a-843411da07b8",
+  "assigned_queries": [
+    "Q17", "Q18", "Q19", "Q20", "Q21", "Q22", "Q23", "Q24",
+    "Q25", "Q26", "Q27", "Q28", "Q29", "Q30", "Q31", "Q32",
+    "Q33", "Q34", "Q35", "Q36", "Q37", "Q38", "Q39", "Q40"
+  ],
+  "all_150_docs_reviewed_per_query": true,
+  "default_for_omitted_pairs": {
+    "grade": 0,
+    "tag": "unrelated"
+  },
+  "queries": [
+    {
+      "query_id": "Q17",
+      "notable_pairs": [
+        {"doc_id": "DOC-115", "grade": 3, "tag": "support", "note": "Directly states Node Alpha inside Node Beta yields outgoing edge Alpha -> Beta"},
+        {"doc_id": "DOC-116", "grade": 0, "tag": "role_reversal", "note": "Reverses containment and traversal direction (Alpha contains Beta, Beta -> Alpha)"}
+      ]
+    },
+    {
+      "query_id": "Q18",
+      "notable_pairs": [
+        {"doc_id": "DOC-022", "grade": 1, "tag": "scope_difference", "note": "Describes A123_Combined_CPU generator in Iteration 2 prior to T4"},
+        {"doc_id": "DOC-024", "grade": 1, "tag": "scope_difference", "note": "Shows legacy Iteration 2 trigger gating alt generation"},
+        {"doc_id": "DOC-028", "grade": 1, "tag": "scope_difference", "note": "Describes experimental trigger T8 with A123_Combined_CPU"},
+        {"doc_id": "DOC-045", "grade": 1, "tag": "support", "note": "Reports T4 trigger prevalence (46.0%) without stating A123 ordering"},
+        {"doc_id": "DOC-047", "grade": 1, "tag": "support", "note": "Defines T4 predicate over L0 length and top1_idf_cov"},
+        {"doc_id": "DOC-050", "grade": 1, "tag": "support", "note": "Reports T4 trigger rate in live 10% organic shadow replay"},
+        {"doc_id": "DOC-117", "grade": 3, "tag": "support", "note": "Directly states Trigger T4 inspects L0 first and gates A123 execution"},
+        {"doc_id": "DOC-118", "grade": 0, "tag": "role_reversal", "note": "Inverts control flow claiming A123 runs first to compute whether T4 fires"},
+        {"doc_id": "DOC-121", "grade": 1, "tag": "scope_difference", "note": "Places A123 filtering after retrieval and before M1 merge, without T4"},
+        {"doc_id": "DOC-128", "grade": 1, "tag": "support", "note": "Notes RevC alters ranks beyond top-8 whenever T4 triggers"},
+        {"doc_id": "DOC-140", "grade": 1, "tag": "support", "note": "Specifies T4 threshold inputs (l0_len < 10 or top1_idf_cov < 0.85)"}
+      ]
+    },
+    {
+      "query_id": "Q19",
+      "notable_pairs": [
+        {"doc_id": "DOC-040", "grade": 1, "tag": "scope_difference", "note": "Audits lossless byte-slice matches and source_sha256 preservation on chunks"},
+        {"doc_id": "DOC-119", "grade": 3, "tag": "support", "note": "Directly states context expander recomputes BLAKE3 over disk bytes and validates against ContextItem.content_hash"},
+        {"doc_id": "DOC-120", "grade": 0, "tag": "role_reversal", "note": "Inverts provenance check by claiming content_hash overwrites stale disk checksums"},
+        {"doc_id": "DOC-125", "grade": 1, "tag": "scope_difference", "note": "Requires source expansion to fail closed when actual file SHA-256 diverges from manifest SHA-256"}
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "notable_pairs": [
+        {"doc_id": "DOC-018", "grade": 1, "tag": "scope_difference", "note": "Reports Iteration 2 A123_Combined_CPU with M1_LockTopP merge"},
+        {"doc_id": "DOC-019", "grade": 1, "tag": "scope_difference", "note": "Compares A123 with neural pre-merge admission A5_UB"},
+        {"doc_id": "DOC-022", "grade": 1, "tag": "scope_difference", "note": "Documents A123_Combined_CPU generator in Iteration 2"},
+        {"doc_id": "DOC-027", "grade": 1, "tag": "support", "note": "Describes Stage 3 guard index and bounded-lazy M1 merge"},
+        {"doc_id": "DOC-028", "grade": 1, "tag": "support", "note": "Pairs A123_Combined_CPU with M1_LockTopP (k_lock=8, scale=0.50)"},
+        {"doc_id": "DOC-029", "grade": 1, "tag": "support", "note": "Verifies FastQueryGuardPlan parity against naive RevB-Strict"},
+        {"doc_id": "DOC-121", "grade": 3, "tag": "support", "note": "Directly states Stage 3 FastQueryGuardPlan filters A123 hits after QpsIndex retrieval and before bounded lazy M1 merge"},
+        {"doc_id": "DOC-122", "grade": 0, "tag": "role_reversal", "note": "Reverses stage order claiming M1 merge locks ranks 1..8 before generating A123 rewrites"}
+      ]
+    },
+    {
+      "query_id": "Q21",
+      "notable_pairs": [
+        {"doc_id": "DOC-123", "grade": 0, "tag": "contradiction", "note": "Opposite polarity: states what SG-10 explicitly permits (sandboxed offline benchmarks) rather than prohibits"},
+        {"doc_id": "DOC-124", "grade": 3, "tag": "support", "note": "Directly states SG-10 strictly prohibits held-out partition readers and unapproved neural training jobs"}
+      ]
+    },
+    {
+      "query_id": "Q22",
+      "notable_pairs": [
+        {"doc_id": "DOC-040", "grade": 1, "tag": "support", "note": "Confirms source_sha256 is preserved on every chunk"},
+        {"doc_id": "DOC-119", "grade": 1, "tag": "scope_difference", "note": "Describes BLAKE3 check in context expander rather than SHA-256 fail-closed contract"},
+        {"doc_id": "DOC-125", "grade": 3, "tag": "support", "note": "Directly mandates verified source expansion must fail closed with SourceHashMismatch on SHA-256 divergence"},
+        {"doc_id": "DOC-126", "grade": 0, "tag": "modality_difference", "note": "Incompatible optional modality (unverified script may log warnings without blocking when strict verification is disabled)"}
+      ]
+    },
+    {
+      "query_id": "Q23",
+      "notable_pairs": [
+        {"doc_id": "DOC-049", "grade": 1, "tag": "support", "note": "Gives ShadowOutOfBand coordinator config (shadow_queue_capacity: 8)"},
+        {"doc_id": "DOC-127", "grade": 3, "tag": "support", "note": "Directly proves ShadowOutOfBand catches worker panics and sheds queue overflow (>8) without altering or delaying ContextPacket items"},
+        {"doc_id": "DOC-128", "grade": 0, "tag": "contradiction", "note": "Opposite polarity/scope: states live opt-in RevC alters ContextItem ranks beyond top-8"},
+        {"doc_id": "DOC-143", "grade": 2, "tag": "support", "note": "Supplies empirical ShadowOutOfBand replay proof (0 authority mismatches with cap=8), omitting explicit panic handling"}
+      ]
+    },
+    {
+      "query_id": "Q24",
+      "notable_pairs": [
+        {"doc_id": "DOC-066", "grade": 0, "tag": "contradiction", "note": "Opposite polarity: reports FF-UB-48 preserved the historical execution panel"},
+        {"doc_id": "DOC-067", "grade": 3, "tag": "support", "note": "Directly identifies FF-UB-53 neutral-Goal interface as improving fresh panel while failing historical preservation"},
+        {"doc_id": "DOC-068", "grade": 1, "tag": "support", "note": "Lists FF-UB-53 N as an experimental inference interface"},
+        {"doc_id": "DOC-070", "grade": 0, "tag": "contradiction", "note": "Opposite polarity: states FF-UB-48 Moving-Current preserved all 4,320 historical executions"},
+        {"doc_id": "DOC-130", "grade": 3, "tag": "support", "note": "Directly identifies FF-UB-53 as reaching 57/60 mixed-surface families while failing historical nonregression (166/4,320 errors)"},
+        {"doc_id": "DOC-131", "grade": 0, "tag": "contradiction", "note": "Opposite polarity: reports FF-UB-48 preserved 4,320/4,320 historical episodes"}
+      ]
+    },
+    {
+      "query_id": "Q25",
+      "notable_pairs": [
+        {"doc_id": "DOC-066", "grade": 3, "tag": "support", "note": "Directly identifies FF-UB-48 Moving-Current frozen-backbone head as preserving the historical execution panel"},
+        {"doc_id": "DOC-067", "grade": 0, "tag": "contradiction", "note": "Opposite polarity: reports FF-UB-53 failed historical preservation"},
+        {"doc_id": "DOC-068", "grade": 1, "tag": "support", "note": "Identifies FF-UB-48 as a separately versioned Moving-Current descendant"},
+        {"doc_id": "DOC-070", "grade": 3, "tag": "support", "note": "Directly states head-only Moving-Current FF-UB-48 preserved all 4,320 historical executions"},
+        {"doc_id": "DOC-130", "grade": 0, "tag": "contradiction", "note": "Opposite polarity: reports FF-UB-53 failed historical nonregression with 166 errors"},
+        {"doc_id": "DOC-131", "grade": 3, "tag": "support", "note": "Directly identifies head-only Moving-Current FF-UB-48 as preserving 4,320/4,320 historical test episodes"}
+      ]
+    },
+    {
+      "query_id": "Q26",
+      "notable_pairs": [
+        {"doc_id": "DOC-030", "grade": 1, "tag": "scope_difference", "note": "Describes repaired It3/RevC 9-bit mask handling bio-overlapping tokens 2, 19, 2019"},
+        {"doc_id": "DOC-132", "grade": 3, "tag": "support", "note": "Directly explains RevB V1 leaked 12/12 negative counterexamples because bare numerals '2', '19', '2019' disabled numeric protection"},
+        {"doc_id": "DOC-133", "grade": 0, "tag": "contradiction", "note": "Opposite outcome and repaired version: RevC safety closed 20/20 compound-identifier cases"}
+      ]
+    },
+    {
+      "query_id": "Q27",
+      "notable_pairs": [
+        {"doc_id": "DOC-035", "grade": 0, "tag": "scope_difference", "note": "Discusses checkpoint-seal-v3 parsing in analyze_query_protection, not compaction crash logs"},
+        {"doc_id": "DOC-097", "grade": 0, "tag": "scope_difference", "note": "Distractor with wrong entity checkpoint-init-v3 and clean compaction flush with zero OOM errors"},
+        {"doc_id": "DOC-133", "grade": 0, "tag": "scope_difference", "note": "Mentions checkpoint_seal_v3 in RevC safety compound-identifier tests, not compaction crash logs"},
+        {"doc_id": "DOC-135", "grade": 3, "tag": "alias", "note": "Directly reports compaction unrecoverable memory pressure inside checkpoint_seal_v3 (underscore alias)"}
+      ]
+    },
+    {
+      "query_id": "Q28",
+      "notable_pairs": [
+        {"doc_id": "DOC-103", "grade": 0, "tag": "scope_difference", "note": "Distractor for wrong daemon shard-worker-02 instead of shard-worker-01"},
+        {"doc_id": "DOC-136", "grade": 3, "tag": "alias", "note": "Directly reports shutdown drain status (flushed WAL, exited 0 after quiescence) for alias shard_worker_01"}
+      ]
+    },
+    {
+      "query_id": "Q29",
+      "notable_pairs": [
+        {"doc_id": "DOC-001", "grade": 1, "tag": "alias", "note": "References QPS V2.01 alias without naming crate or commit"},
+        {"doc_id": "DOC-003", "grade": 2, "tag": "support", "note": "Links commit 5954cb8604af44b94ac88e2e59035679e22ee4b4 to phoenix-lexical-qps source files"},
+        {"doc_id": "DOC-006", "grade": 1, "tag": "alias", "note": "References QPS V2.01 baseline without crate or commit"},
+        {"doc_id": "DOC-009", "grade": 2, "tag": "alias", "note": "Links QPS V2.01 to commit 5954cb8604af44b94ac88e2e59035679e22ee4b4 without naming crate"},
+        {"doc_id": "DOC-011", "grade": 3, "tag": "alias", "note": "Directly identifies crate phoenix-lexical-qps as QPS V2.01 at commit 5954cb8604af44b94ac88e2e59035679e22ee4b4"},
+        {"doc_id": "DOC-012", "grade": 1, "tag": "alias", "note": "References QPS V2.01 incumbent without crate or commit"},
+        {"doc_id": "DOC-016", "grade": 1, "tag": "alias", "note": "References QPS V2.01 in phoenix-native/"},
+        {"doc_id": "DOC-021", "grade": 2, "tag": "alias", "note": "Links crate phoenix-lexical-qps to V2.01 without commit hash"},
+        {"doc_id": "DOC-022", "grade": 2, "tag": "alias", "note": "Links QPS V2.01 to phoenix-lexical-qps without commit hash"},
+        {"doc_id": "DOC-026", "grade": 1, "tag": "alias", "note": "References QPS V2.01 in phoenix-native/"},
+        {"doc_id": "DOC-031", "grade": 1, "tag": "alias", "note": "References QPS V2.01 in phoenix-native/"},
+        {"doc_id": "DOC-036", "grade": 1, "tag": "alias", "note": "References QPS V2.01 in phoenix-native/"},
+        {"doc_id": "DOC-047", "grade": 2, "tag": "alias", "note": "Links crate phoenix-lexical-qps to V2.01 without commit hash"},
+        {"doc_id": "DOC-137", "grade": 3, "tag": "alias", "note": "Directly equates V2-01 to crate phoenix-lexical-qps positional BM25F 2.01 at commit 5954cb86"}
+      ]
+    },
+    {
+      "query_id": "Q30",
+      "notable_pairs": [
+        {"doc_id": "DOC-017", "grade": 1, "tag": "support", "note": "Introduces top-k literal result locking concept in Iteration 2"},
+        {"doc_id": "DOC-018", "grade": 0, "tag": "scope_difference", "note": "Uses different Iteration 2 Round 1 parameters (k=5, scale=0.35) instead of k_lock=8, 0.50"},
+        {"doc_id": "DOC-028", "grade": 1, "tag": "support", "note": "Cites M1_LockTopP (k_lock=8, scale=0.50) budget without explaining mechanics"},
+        {"doc_id": "DOC-037", "grade": 1, "tag": "support", "note": "Evaluates source crowding within k_lock=8 top-8 window"},
+        {"doc_id": "DOC-038", "grade": 1, "tag": "support", "note": "Measures unique sources in top-8 (k_lock=8)"},
+        {"doc_id": "DOC-045", "grade": 2, "tag": "support", "note": "Explains @8 (k_lock=8) invariance L0[..8] == RevC[..8] when |L0| >= 8, omitting 0.50 scaling"},
+        {"doc_id": "DOC-047", "grade": 1, "tag": "support", "note": "Lists k_lock=8 and scale=0.50 parameters for It3_RevC"},
+        {"doc_id": "DOC-050", "grade": 1, "tag": "support", "note": "Confirms @8 invariance when |L0| >= 8 in organic shadow replay"},
+        {"doc_id": "DOC-102", "grade": 0, "tag": "scope_difference", "note": "Distractor: weight 0.50 refers to Iteration 1 inline QueryGroup token weight, not alternate scaling"},
+        {"doc_id": "DOC-122", "grade": 0, "tag": "scope_difference", "note": "Incorrect inverted pipeline claim mentioning rank-1..8 locks"},
+        {"doc_id": "DOC-128", "grade": 1, "tag": "support", "note": "Notes RevC only alters ContextItem ranks beyond top-8"},
+        {"doc_id": "DOC-138", "grade": 3, "tag": "alias", "note": "Directly explains k_lock=8 (top-eight literal prefix positions 1..8 verbatim when |L0|>=8) and 0.50 alternate scale"}
+      ]
+    },
+    {
+      "query_id": "Q31",
+      "notable_pairs": [
+        {"doc_id": "DOC-005", "grade": 1, "tag": "alias", "note": "References LFM3-1.7B-Base and FF-LFM3-09 checkpoints"},
+        {"doc_id": "DOC-056", "grade": 2, "tag": "alias", "note": "Names FF-LFM3-09 and dual-depth L14_conv + L15_global representations without weights manifest"},
+        {"doc_id": "DOC-061", "grade": 3, "tag": "alias", "note": "Directly links FF-LFM3-09, L14_conv + L15_global, runtime00_weights.bin (FBRT00W1), and runtime00_manifest.json"},
+        {"doc_id": "DOC-063", "grade": 1, "tag": "support", "note": "Shows export script for frozen FF09 weights"},
+        {"doc_id": "DOC-064", "grade": 1, "tag": "support", "note": "Shows CLI usage of runtime00_weights.bin"},
+        {"doc_id": "DOC-139", "grade": 3, "tag": "alias", "note": "Directly inspects FBRT00W1 dual-depth binary (73 tensors, SHA 4fbaba81...), L14_conv, L15_global, and checkpoint ff_lfm3_09"}
+      ]
+    },
+    {
+      "query_id": "Q32",
+      "notable_pairs": [
+        {"doc_id": "DOC-020", "grade": 2, "tag": "alias", "note": "Explains coverage_floor = 0.20 (alias) interaction in QpsIndex allowing 1/5 token matches on shortened queries"},
+        {"doc_id": "DOC-032", "grade": 0, "tag": "scope_difference", "note": "Refers to RevB-Strict OrigCov 0.20 floor rather than QpsIndex --coverage-floor scoring"},
+        {"doc_id": "DOC-102", "grade": 1, "tag": "support", "note": "Mentions QpsBuilder coverage calculations with QueryGroup weights"},
+        {"doc_id": "DOC-142", "grade": 3, "tag": "support", "note": "Directly states --coverage-floor 0.20 reproduces the quadratic posting group penalty inside search scoring paths"},
+        {"doc_id": "DOC-147", "grade": 2, "tag": "support", "note": "Explains QpsBuilder coverage_exponent=2.0 group penalty that penalizes docs lacking expanded group weights"}
+      ]
+    },
+    {
+      "query_id": "Q33",
+      "notable_pairs": [
+        {"doc_id": "DOC-073", "grade": 1, "tag": "support", "note": "Notes V3 scoring evaluates a linear model over QPS evidence values"},
+        {"doc_id": "DOC-079", "grade": 1, "tag": "support", "note": "References per-query-group lexical evidence capture in types.rs"},
+        {"doc_id": "DOC-102", "grade": 1, "tag": "support", "note": "Describes QueryGroup weight 0.50 inside QpsBuilder coverage calculations"},
+        {"doc_id": "DOC-137", "grade": 1, "tag": "support", "note": "Identifies phoenix-lexical-qps as positional BM25F version 2.01"},
+        {"doc_id": "DOC-142", "grade": 1, "tag": "support", "note": "Notes quadratic posting group penalty in search scoring paths"},
+        {"doc_id": "DOC-147", "grade": 1, "tag": "support", "note": "Explains QpsBuilder coverage_exponent=2.0 query-group scoring penalty"}
+      ]
+    },
+    {
+      "query_id": "Q34",
+      "notable_pairs": [
+        {"doc_id": "DOC-057", "grade": 1, "tag": "scope_difference", "note": "Reports Iter4_Hybrid_Full (not Verified) action accuracy 98.10% on TERMINAL_09"},
+        {"doc_id": "DOC-059", "grade": 2, "tag": "support", "note": "Reports FF-LFM3-09 TERMINAL_09 Iter4_Hybrid_Verified action_acc = 0.9368 (without runtime latency)"},
+        {"doc_id": "DOC-061", "grade": 1, "tag": "support", "note": "Describes fabrique-runtime-00 twin runtimes for FF-LFM3-09"},
+        {"doc_id": "DOC-062", "grade": 1, "tag": "support", "note": "Notes hybrid_checked triage mode in fabrique-runtime-00"},
+        {"doc_id": "DOC-064", "grade": 1, "tag": "support", "note": "Shows fabrique-runtime-00 --mode hybrid_checked CLI"},
+        {"doc_id": "DOC-065", "grade": 2, "tag": "support", "note": "Reports fabrique-runtime-00 batch CPU timing (Python 0.47s, Rust 5.0839s) across 22,320 TERMINAL_09 questions"},
+        {"doc_id": "DOC-105", "grade": 0, "tag": "scope_difference", "note": "CPU BF16 timing (4,979.80 ms/candidate) is from Phoenix retrieval LFM3-1.7B, not fabrique-runtime-00"},
+        {"doc_id": "DOC-139", "grade": 1, "tag": "support", "note": "Documents FBRT00W1 weights artifact for ff_lfm3_09"}
+      ]
+    },
+    {
+      "query_id": "Q35",
+      "notable_pairs": [
+        {"doc_id": "DOC-051", "grade": 1, "tag": "support", "note": "Describes paired LFM2.5-230M causal vs LFM2.5-Encoder-230M bidirectional setup"},
+        {"doc_id": "DOC-052", "grade": 1, "tag": "support", "note": "Reports route exactness across strata for LFM2.5 causal vs encoder"},
+        {"doc_id": "DOC-053", "grade": 1, "tag": "support", "note": "Reports decision, abstain, and NLI metrics for LFM2.5 causal vs encoder"},
+        {"doc_id": "DOC-054", "grade": 3, "tag": "support", "note": "Directly compares causal vs bidirectional encoder edge readout AUC (0.935 vs 0.956 unordered; 0.960 vs 0.973 directed)"},
+        {"doc_id": "DOC-055", "grade": 1, "tag": "support", "note": "Explains first-coordinate degeneracy difference between causal and bidirectional encoder"}
+      ]
+    },
+    {
+      "query_id": "Q36",
+      "notable_pairs": [
+        {"doc_id": "DOC-027", "grade": 1, "tag": "support", "note": "Introduces FastDocGuardIndex as a compact sorted TermId CSR guard index"},
+        {"doc_id": "DOC-030", "grade": 2, "tag": "support", "note": "Details FastDocGuardIndex memory layout (two u32 TermId CSR arrays plus u8/u16 bio fields) without byte ratio"},
+        {"doc_id": "DOC-092", "grade": 3, "tag": "support", "note": "Directly states compact CSR token-ID guard arrays require roughly one quarter of raw source UTF-8 bytes"}
+      ]
+    },
+    {
+      "query_id": "Q37",
+      "notable_pairs": [
+        {"doc_id": "DOC-041", "grade": 1, "tag": "support", "note": "Records Gate C status as HOLD"},
+        {"doc_id": "DOC-046", "grade": 1, "tag": "support", "note": "Records CONTROLLED_10_PERCENT_SHADOW_GO and GATE_C_USER_VISIBLE_HOLD disposition"},
+        {"doc_id": "DOC-047", "grade": 1, "tag": "support", "note": "Documents default-off post-merge staging configuration"},
+        {"doc_id": "DOC-048", "grade": 1, "tag": "support", "note": "Lists verified 10% shadow and Gate C hold dispositions"},
+        {"doc_id": "DOC-049", "grade": 1, "tag": "support", "note": "Describes post-merge 10% ShadowOutOfBand execution setup"},
+        {"doc_id": "DOC-050", "grade": 1, "tag": "support", "note": "Reports post-merge 10% shadow trigger and rank-diff rates"},
+        {"doc_id": "DOC-100", "grade": 0, "tag": "scope_difference", "note": "Hypothetical Gate C rollout template; does not explain actual hold or post-merge safety"},
+        {"doc_id": "DOC-143", "grade": 2, "tag": "support", "note": "Complementary half 2: proves post-merge 10% ShadowOutOfBand operational safety (0 authority mismatches, 0 provenance failures, identical L0 latency)"},
+        {"doc_id": "DOC-144", "grade": 2, "tag": "support", "note": "Complementary half 1: gives relevance basis holding Gate C (0W/3T/2L @10, mean delta DCG -0.1180, flat 3W/9T/3L @100)"}
+      ]
+    },
+    {
+      "query_id": "Q38",
+      "notable_pairs": [
+        {"doc_id": "DOC-095", "grade": 1, "tag": "support", "note": "Summarizes balanced active/passive/containment phrasing enabling shallow head edge-orientation decoding"},
+        {"doc_id": "DOC-145", "grade": 2, "tag": "support", "note": "Complementary half 1 (FF-UB-27): linear 4,611-param probe over frozen UltraBERT decoded reversed-active edge direction at 100.00% balanced accuracy and 1.0000 MRR"},
+        {"doc_id": "DOC-146", "grade": 2, "tag": "support", "note": "Complementary half 2 (FF-UB-28): head-only training rebalanced across original/passive/contains (zero backbone updates) raised contains execution from 0/720 to 720/720"}
+      ]
+    },
+    {
+      "query_id": "Q39",
+      "notable_pairs": [
+        {"doc_id": "DOC-006", "grade": 1, "tag": "support", "note": "Reports Iteration 1 ungated transport yielded -31 net @10"},
+        {"doc_id": "DOC-008", "grade": 1, "tag": "support", "note": "Reports Iteration 1 L4_lfm3_v3b plateaued at +3 net @10"},
+        {"doc_id": "DOC-012", "grade": 1, "tag": "support", "note": "Records retirement of Iteration 1 inline single-token gating"},
+        {"doc_id": "DOC-015", "grade": 1, "tag": "support", "note": "Reports Iteration 1 swords_auc vs QPS net @10 outcomes"},
+        {"doc_id": "DOC-017", "grade": 1, "tag": "support", "note": "Notes Iteration 1 inline QueryGroup (quality=0.5) gates plateaued at +3 net @10"},
+        {"doc_id": "DOC-102", "grade": 1, "tag": "support", "note": "Notes inline QueryGroup injection at weight 0.50 inside QpsBuilder coverage calculations hit +3 net ceiling"},
+        {"doc_id": "DOC-142", "grade": 1, "tag": "support", "note": "Notes quadratic posting group penalty in search scoring paths"},
+        {"doc_id": "DOC-147", "grade": 2, "tag": "support", "note": "Complementary mechanism 1: QpsBuilder coverage_exponent=2.0 diluted scores and let high-DF inline synonyms displace literal top-10 matches"},
+        {"doc_id": "DOC-148", "grade": 2, "tag": "support", "note": "Complementary mechanism 2: despite 0.8194 SWORDS AUC, L4_lfm3_v2 BEIR retrieval bridge AUC fell to 0.5592, causing IDF guard v3 to discard 82.1% of true bridges"}
+      ]
+    },
+    {
+      "query_id": "Q40",
+      "notable_pairs": [
+        {"doc_id": "DOC-149", "grade": 2, "tag": "support", "note": "Complementary half 1: specifies 5-percentage-point practical margin between normalized headroom metrics H_D and H_R at @10 to open S02-A or S02-B"},
+        {"doc_id": "DOC-150", "grade": 2, "tag": "support", "note": "Complementary half 2: specifies trace criteria (cross-chunk binding deficits for S02-C; distractors defeating scoring via role/polarity/modality errors for S02-D)"}
+      ]
+    }
+  ]
+}

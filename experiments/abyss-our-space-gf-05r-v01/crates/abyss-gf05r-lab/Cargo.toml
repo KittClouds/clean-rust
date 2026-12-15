@@ -1,0 +1,25 @@
+[package]
+name = "abyss-gf05r-lab"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abyss-gf05-lab = { path = "../abyss-gf05-lab", features = ["gf05r-fault-injection"] }
+hashbrown = "0.17.2"
+memchr = "2.8.4"
+memmap2 = "0.9.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10.9"
+tempfile = "3.24.0"
+wide = "1.7.1"
+
+[[bin]]
+name = "gf05r-runner"
+path = "src/main.rs"
+
+[[bin]]
+name = "gf05r_fault_child"
+path = "src/bin/gf05r_fault_child.rs"
+

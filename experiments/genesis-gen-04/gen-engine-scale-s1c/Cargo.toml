@@ -1,0 +1,72 @@
+[package]
+name = "gen_engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.85"
+publish = false
+description = "Standalone GENESIS retrieval engine with frozen profiles and typed stage telemetry."
+
+[workspace]
+
+[lib]
+name = "gen_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gen-engine-bench"
+path = "src/bin/bench.rs"
+
+[[bin]]
+name = "gen-engine-stage0-diagnostic"
+path = "src/bin/stage0_diag.rs"
+
+[[bin]]
+name = "gen-engine-open-library-benchmark"
+path = "src/bin/open_library_benchmark.rs"
+
+[[bin]]
+name = "gen-acq-v01-bench"
+path = "src/bin/gen_acq_v01_bench.rs"
+
+[dependencies]
+anyhow = "1.0"
+blake3 = "1.8"
+hashbrown = "0.15"
+neon_lexical_substrate = { path = "../../neon-standalone/crates/neon_lexical_substrate" }
+phoenix-lexical-qps = { path = "../../../phoenix-native/crates/phoenix-lexical-qps" }
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+sha2 = "0.10"
+serde_json = "1.0"
+
+[dev-dependencies]
+tempfile = "3.13"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+
+[[bin]]
+name = "gen-golden"
+path = "src/bin/gen_golden.rs"
+
+[[bin]]
+name = "gen-flight03"
+path = "src/bin/gen_flight03.rs"
+
+[[bin]]
+name = "s1c_timing"
+path = "src/bin/s1c_timing.rs"
+
+[features]
+# S1b features (retained; S1b-derived marks and counters).
+s1_timers = []
+s1_counters = []
+# S1c: C1 stage-timed build = S1b marks plus v3_build_pool sub-boundaries and group-class timers.
+s1c_timers = ["s1_timers"]
+# S1c: C2 work-counter build = S1b counters plus eligibility and traversal decomposition counters.
+# No wall-clock timers in this build.
+s1c_counters = ["s1_counters"]

@@ -1,0 +1,20 @@
+{
+  "data_classification": "synthetic engineering development; context-swapped identity case with distractor answer type",
+  "query": "Which city is Acme located in?",
+  "start_surface": "Acme",
+  "answer_types": ["location"],
+  "relation_admission_threshold": 0.5,
+  "no_self_loops": true,
+  "entity_types": ["person", "organization", "location"],
+  "relations": [
+    {"name": "works_for", "head": ["person"], "tail": ["organization"], "unique_head": true},
+    {"name": "located_in", "head": ["organization"], "tail": ["location"]}
+  ],
+  "documents": [
+    {
+      "source_id": "synthetic-identity-context-swap-doc-001",
+      "revision": "synthetic-identity-context-swap-v01",
+      "text": "Bob joined Acme last year. Alice works for Acme in Paris. London hosted the conference."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "contract": "wm01b.attempt-and-rescue-ledger/v1",
+  "campaign": "discovery-virus-wm-01b-architecture-of-remembering-v01",
+  "rescues": [
+    {
+      "rescue_id": "RESCUE-B7-001",
+      "stage": "B7_INDEPENDENT_VERIFICATION",
+      "negative_control_triggered": "WB-NC19",
+      "file_modified": "src/eligibility/mod.rs",
+      "function_modified": "compute_candidate_delta",
+      "bug_description": "When multiple P6-admitted witness candidates overlapped in byte coordinates on the same underlying text mention (e.g., 'Dr. Elena Vance' [0..15] and 'Elena Vance' [4..15]), ExactWitnessRegister::read_eligible_witnesses returned both distinct cand_idx entries, and compute_candidate_delta incremented class_counts[idx] and class_support[idx] for both without byte-span overlap deduplication. Under SP5_MULTI_WITNESS_AGREEMENT (min_agree_witnesses=2) and SP7_SELECTIVE_PRESERVATION (corroboration_ok via class_counts >= 2), a single physical mention with two overlapping sub-spans was falsely counted as 2 independent witnesses.",
+      "evidence_observed_before_rescue": {
+        "synthetic_wb_nc19_failure": "Overlapping spans 'Dr. Elena Vance' [0..15] and 'Elena Vance' [4..15] yielded witness_count_used=2 and g_entity>0 under SP5_MULTI_WITNESS_AGREEMENT despite both having c_w < single_reliable_floor (0.60).",
+        "da_select_160_probe": {
+          "overlap_witness_bundles": 178,
+          "sp5_candidates_changed_when_deduplicated": 5,
+          "sp7_candidates_changed_when_deduplicated": 5
+        }
+      },
+      "fix_applied": "Sorted typed_witnesses deterministically by (c_w * r_tw) descending then cand_idx ascending, propagated class_max_cw and class_has_exact_or_alias across overlapping spans, and skipped overlapping duplicate spans (sb < aeb && asb < eb) within each EntityClass before incrementing class_counts[idx] and class_support[idx].",
+      "post_rescue_verification": {
+        "synthetic_wb_nc19": "witness_count_used <= 1 and g_entity == 0.0 under SP5_MULTI_WITNESS_AGREEMENT for overlapping duplicate pair",
+        "da_select_160_probe_post_rescue": "sp5_affected=0, sp7_affected=0",
+        "downstream_receipts_regenerated": [
+          "wm01b_exact_run --phase both",
+          "wm01b_b4_b5_natural"
+        ]
+      }
+    },
+    {
+      "rescue_id": "RESCUE-B7-002",
+      "stage": "B7_INDEPENDENT_VERIFICATION",
+      "negative_control_triggered": "WB-NC02",
+      "file_modified": "manifests/POPULATION-AND-EXPOSURE-MANIFEST.json",
+      "field_modified": "authorized_operational_views.cross_bank_overlay.overlay_jsonl_sha256",
+      "bug_description": "POPULATION-AND-EXPOSURE-MANIFEST.json contained a malformed 66-hex-character typo ('6eba71ac8c68aceca37b32700dba97e8124800ae704891e891e67cc54508ee3740') for bv2_nonfresh_da_reg_select_overlay.jsonl instead of the true 64-hex SHA-256 digest verified on disk ('6eba71ac8c68aceca37b32700dba97e48500ae704891e891e67cc54508ee3740', 696521 bytes, corroborated identically by Windows certutil, PowerShell Get-FileHash, Rust sha256::digest_hex, wm01b_exact_run.rs:68, and wm01b_b4_b5_natural.rs:78).",
+      "fix_applied": "Corrected overlay_jsonl_sha256 in manifests/POPULATION-AND-EXPOSURE-MANIFEST.json to the exact 64-hex SHA-256 digest of bv2_nonfresh_da_reg_select_overlay.jsonl.",
+      "post_rescue_verification": {
+        "wb_nc02_manifest_sha_match": true
+      }
+    },
+    {
+      "rescue_id": "RESCUE-B6-001",
+      "stage": "B6_ECONOMICS_BENCHMARK",
+      "file_modified": "src/exact_register/mod.rs",
+      "functions_modified": [
+        "ExactWitnessRegister::read_eligible_witnesses",
+        "ExactWitnessRegister::write_frozen_witness",
+        "ExactWitnessRegister::load_relationships_move"
+      ],
+      "bug_description": "ExactWitnessRegister::read_eligible_witnesses scanned BTreeSet<usize> buckets redundantly and cloned witness keys on every lookup, while write_frozen_witness called refresh_peak() scanning all BTreeMap keys on every single write — turning large/high-repetition documents into quadratic write-path overhead.",
+      "fix_applied": "Replaced BTreeSet scans with O(1) bucket membership checks + Vec<usize> dedup + Cow<'_, str> key lookups, maintained peak tracking incrementally in write_frozen_witness without full BTreeMap scans, and added zero-clone load_relationships_move.",
+      "post_rescue_verification": {
+        "bit_exact_parity_all_19_workloads": true,
+        "w1_shortrun_fast_dr7_p50_ms": 67.028
+      }
+    },
+    {
+      "rescue_id": "RESCUE-B6-002",
+      "stage": "B6_ECONOMICS_BENCHMARK",
+      "files_modified": [
+        "src/acquisition/mod.rs",
+        "src/lifecycle/mod.rs"
+      ],
+      "functions_modified": [
+        "acquire_witness_relationships_fast",
+        "execute_document_lifecycle_fast"
+      ],
+      "bug_description": "Naive O(M^2) pairwise edge generation across all P6 spans caused a 12.88 GiB heap OOM on 52k-candidate high-repetition workloads (W7B_EK01_ENTITY_RUNON_25K / W10) and 852.78 ms latency on W1_shortrun.",
+      "fix_applied": "Introduced acquire_witness_relationships_fast and execute_document_lifecycle_fast with O(M log M) bounded neighbor+anchor fanout capping (group > 48 for AQ0/AQ1, > 576 for AQ2b/c), partition_point AQ4 search bounds, raw_head_counts preserving exact AQ5 semantics, and exact slice AQ6 lookup without cloning strings twice.",
+      "post_rescue_verification": {
+        "bit_exact_parity_all_19_workloads": true,
+        "oom_eliminated": true,
+        "peak_ws_bytes_bounded": true
+      }
+    },
+    {
+      "rescue_id": "RESCUE-B6-003",
+      "stage": "B6_ECONOMICS_BENCHMARK",
+      "file_modified": "src/regime/mod.rs",
+      "function_modified": "observe_document_regime",
+      "bug_description": "Repeated BTreeSet surface allocations in observe_document_regime added measurable heap churn on 50k-candidate documents.",
+      "fix_applied": "Replaced BTreeSet allocations in observe_document_regime with HashSet.",
+      "post_rescue_verification": {
+        "bit_exact_parity_all_19_workloads": true
+      }
+    },
+    {
+      "rescue_id": "RESCUE-B6-004",
+      "stage": "B6_ECONOMICS_BENCHMARK",
+      "file_modified": "src/bin/wm01b_b6_bench.rs",
+      "bug_description": "Benchmark harness previously performed multi-pass candidate construction and unbounded retry loops when sustained desktop background CPU exceeded 35% (observed 40.7%-60.9% host CPU).",
+      "fix_applied": "Built OperationalCandidate slices in a single pass and implemented Section 24.3 adaptive quiet-host scheduling (marking >35% sustained load cleanly as PROVISIONAL_PARTIAL_ISOLATION without futile retries or killing user desktop apps).",
+      "post_rescue_verification": {
+        "child_processes": 3,
+        "reps_per_cell": 90,
+        "isolation_status": "PROVISIONAL_PARTIAL_ISOLATION",
+        "median_host_cpu_pct": 55.859375,
+        "bit_exact_parity_all_19_workloads": true
+      }
+    }
+  ]
+}

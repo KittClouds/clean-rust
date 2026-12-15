@@ -1,0 +1,140 @@
+{
+  "run_id": "FPI-SEAM-01-ACQ-V01",
+  "gate": "Gate17_Independent_Verifier",
+  "overall_pass": true,
+  "rule_split_and_leakage_audit": {
+    "train_count": 135,
+    "tune_count": 27,
+    "preflight_count": 27,
+    "confirm_rules_unmaterialized_count": 54,
+    "opened_eval_leakage_count": 0,
+    "pass": true
+  },
+  "exhaustive_243_oracle_max_abs_err": 2.384185791015625e-07,
+  "parameter_and_checkpoint_sha_audit": [
+    {
+      "fit_id": "F16_s20261204",
+      "trainable_params": 48459,
+      "sha256_match": true
+    },
+    {
+      "fit_id": "F16_s20261205",
+      "trainable_params": 48459,
+      "sha256_match": true
+    },
+    {
+      "fit_id": "F0_s20261204",
+      "trainable_params": 48451,
+      "sha256_match": true
+    },
+    {
+      "fit_id": "F0_s20261205",
+      "trainable_params": 48451,
+      "sha256_match": true
+    },
+    {
+      "fit_id": "J16_s20261204",
+      "trainable_params": 48150,
+      "sha256_match": true
+    },
+    {
+      "fit_id": "J16_s20261205",
+      "trainable_params": 48150,
+      "sha256_match": true
+    },
+    {
+      "fit_id": "J0_s20261204",
+      "trainable_params": 48294,
+      "sha256_match": true
+    },
+    {
+      "fit_id": "J0_s20261205",
+      "trainable_params": 48294,
+      "sha256_match": true
+    },
+    {
+      "fit_id": "Matched_M11_s20261204",
+      "trainable_params": 48272,
+      "sha256_match": true
+    },
+    {
+      "fit_id": "Matched_M11_s20261205",
+      "trainable_params": 48272,
+      "sha256_match": true
+    }
+  ],
+  "differential_eval_metric_rechecks": {
+    "F16_s20261204": {
+      "acc_diff": 0.0,
+      "cll_diff": 0.0,
+      "pass": true
+    },
+    "J16_s20261204": {
+      "acc_diff": 0.0,
+      "cll_diff": 0.0,
+      "pass": true
+    },
+    "Matched_M11_s20261204": {
+      "acc_diff": 0.0,
+      "cll_diff": 0.0,
+      "pass": true
+    }
+  },
+  "synthetic_negative_injections_10_of_10": {
+    "1_corrupt_op_sha_rejected": true,
+    "2_truncated_payload_rejected": true,
+    "3_invalid_magic_rejected": true,
+    "4_public_contradiction_rejected": true,
+    "5_replay_seq_id_rejected": true,
+    "6_withheld_authority_rejected": true,
+    "7_untrusted_authority_rejected": true,
+    "8_contradictory_flag_rejected": true,
+    "9_l2_ball_norm_clamped": true,
+    "10_admit_false_bitwise_noop": true
+  },
+  "resource_and_threadpool_audit": {
+    "total_attempts_billed": 11,
+    "cumulative_cpu_s": 328.4062,
+    "all_win32_dll_threadpools_le_2": true,
+    "overall_resource_compliant": true
+  },
+  "gate17_ledger_entry": {
+    "stage": "Gate17_Independent_Verifier",
+    "status": "succeeded",
+    "error": null,
+    "prior_cum_cpu_s": 327.6406,
+    "attempt_cpu_s": 0.7656,
+    "cum_cpu_s": 328.4062,
+    "attempt_wall_s": 0.9649,
+    "eff_threads_est": 0.793,
+    "max_inc_rss_mib": 11.625,
+    "min_avail_ram_mib": 8765.94,
+    "samples": 5,
+    "threadpools": {
+      "torch_num_threads": 2,
+      "torch_num_interop_threads": 1,
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "-1",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "BLIS_NUM_THREADS": "2"
+      },
+      "native_dll_pools": {
+        "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll": {
+          "scipy_openblas_get_num_threads64_": 2,
+          "openblas_get_num_threads": 2
+        },
+        "cudnn_engines_precompiled64_9.dll": {},
+        "cudnn_engines_runtime_compiled64_9.dll": {},
+        "libiomp5md.dll": {
+          "omp_get_max_threads": 2
+        },
+        "libiompstubs5md.dll": {
+          "omp_get_max_threads": 1
+        }
+      }
+    },
+    "compliant": true
+  }
+}

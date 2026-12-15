@@ -1,0 +1,32 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da04-chrysalis-verification-v01",
+  "title": "DRAGONFLY-I DA-04: Chrysalis integration verification (58 tests, 60 s concurrency, independent recognition)",
+  "summary": "DA-04 verification of dragonfly-chrysalis over the Chrysalis dictionary and the Alex exact path. 58 tests pass in dragonfly-aho, dragonfly-alex and dragonfly-chrysalis; clippy -D warnings and fmt clean. 60 s release concurrency run passes (1,484,320 mutations; 60.7 million reader scans). Independent recognizer check on frozen snapshots: 1,800 comparisons, 0 mismatches after fixing a defect (entity identifiers in bucket order, contract H-9). Gates: T-BUILD pass (744 ms at 200k); T-LIFE pass (about 0.85 s); T-REUSE digest borderline (5.6 percent against 5 percent); T-CONC digest cross-check not implemented (partial); T-REF KeyLimit untested (partial). Residuals R-DA04-01..07 recorded. AI-only engineering review; no human review.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "rust/dragonfly/crates/dragonfly-aho/src/lib.rs": "86ca9302d04c95d66efdf5d45feeb9dc348ded47768adc53697fbbc8fbd9a9c4",
+    "rust/dragonfly/crates/dragonfly-alex/src/lib.rs": "e975679c8cf48b3e6f0f3f92f4fe837a25afe4182fa1b954d80f50024c4d594e",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs": "37341f57fde874eb60f19b049b8109c92153182803919b53ce8596bef10eecfb",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/store.rs": "7930b66b4b3542fddcacfa9a84d428ea71fa9698c6c98c4aa55b36ac1395c319"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "chrysalis", "alex", "dragonfly-i", "da-04", "publication", "generation", "concurrency", "verification"],
+  "artifacts": [
+    {"path": "../receipts/DRAGONFLY-PUBLICATION-RECEIPTS-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-PUBLICATION-RECEIPTS-V01.json"},
+    {"path": "../reports/DRAGONFLY-LEXICAL-CONSISTENCY-REPORT-V01.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "DRAGONFLY-LEXICAL-CONSISTENCY-REPORT-V01.md"},
+    {"path": "../contracts/DRAGONFLY-CHRYSALIS-INTEGRATION-CONTRACT-V01.md", "artifact_class": "design", "media_type": "text/markdown", "label": "DRAGONFLY-CHRYSALIS-INTEGRATION-CONTRACT-V01.md"},
+    {"path": "../contracts/DRAGONFLY-GENERATION-ABI-V01.md", "artifact_class": "design", "media_type": "text/markdown", "label": "DRAGONFLY-GENERATION-ABI-V01.md"}
+  ]
+}

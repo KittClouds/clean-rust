@@ -1,0 +1,30 @@
+{
+  "campaign": "pharos-ph03-three-eyes-v01",
+  "document_role": "memory_and_footprint_receipt",
+  "source_receipt": "PH03-PERFORMANCE-RECEIPT-V01.json",
+  "measured_wall_clock_seconds": 40.437,
+  "process_memory_bytes": {
+    "start_working_set_bytes": 4517888,
+    "after_25k_working_set_bytes": 130248704,
+    "before_200k_working_set_bytes": 184205312,
+    "after_200k_register_working_set_bytes": 419307520,
+    "after_200k_build_working_set_bytes": 655032320,
+    "final_working_set_bytes": 699084800,
+    "final_private_bytes": 735608832,
+    "process_peak_working_set_bytes": 926142464
+  },
+  "component_retained_footprints": {
+    "aho_retained_bytes_25k": 5697910,
+    "aho_retained_bytes_200k": 45558985,
+    "structural_packed_bytes_25k_screen": 324,
+    "structural_first_use_tokenize_1kib_us": 37.2,
+    "structural_scan_1kib_us": 24.7,
+    "approx_first_use_build_25k_ms": 66.594,
+    "approx_keys_indexed_25k": 25000,
+    "approx_lazy_on_exact_only": true
+  },
+  "preservation_notes": [
+    "Exact-only callers using LexicalProfile::v3() construct zero PreparedTokens and zero ApproximateIndex allocations (v3_zero_structural_and_approx_on_exact_only = true).",
+    "ApproximateIndex is populated lazily via OnceLock only upon structural-to-approximate recruitment or direct acquire_approximate calls."
+  ]
+}

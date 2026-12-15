@@ -1,0 +1,79 @@
+{
+ "instrument": "W1-H32 / IDX-R0 reference rebuild receipt V01 (isolated, offline, locked). Functional parity recorded; historical byte identity NOT claimed.",
+ "scientific_parent": "experiments/genesis-gen-04/gen-engine-scale-w1 (not modified; verified below)",
+ "toolchain": {
+  "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+  "cargo": "1.96.0 (30a34c682 2026-05-25)"
+ },
+ "build_command": "cargo build --release --offline --locked --features w1_active --bin gen-golden --target-dir <external>/reference-rebuild-w1h32/target",
+ "build_log": "reference-rebuild-w1h32/build_gen_golden.log",
+ "build_result": "Finished release profile in 1m 04s; exit 0; 4 warnings in gen_engine lib",
+ "feature_graph": {
+  "requested": [
+   "w1_active"
+  ],
+  "implied": [
+   "o1_compact"
+  ],
+  "idx_layout_features": [],
+  "default_features": "none declared"
+ },
+ "representation": {
+  "verified_from": "src/pos_store.rs: PosSel = NestedIdx when no idx_p0/idx_p1/idx_p2 feature is enabled",
+  "index_format_identity": "IDX-R0 (NestedIdx, historical nested layout)",
+  "descriptive_profile_name_used_for_verification": false,
+  "idx_p_substitution": false
+ },
+ "lockfile": {
+  "path": "Cargo.lock",
+  "sha256": "d5b9e16816c2a5949c0e669e78690d950b936d53a6badfc5a7897d00aabd75a0",
+  "unchanged_by_build": true,
+  "build_used_--locked": true
+ },
+ "manifests": {
+  "Cargo.toml": "7289ab3923e5337c616e7e8d8e8e87e26a17419d62e84f4f1b08a602fe7e4b49",
+  "build.rs": "490fde8e57e14e36381c8791e0e47f72ad9bb9b2df600ca6be66ba82a3df7e81",
+  "source_manifest": "reference-recovery/OBSERVED_SOURCE_MANIFEST_42.json"
+ },
+ "executables": {
+  "rebuilt_gen_golden_exe": {
+   "path": "reference-rebuild-w1h32/target/release/gen-golden.exe",
+   "sha256": "13a09b2219417d2ef1dc976611ad47cca831f51cd98f9c32b6a306aecac33647"
+  },
+  "parent_observed_gen_golden_exe": {
+   "path": "gen-engine-scale-w1/target/release/gen-golden.exe",
+   "sha256": "5184246e581511ad779cca71c68a73b735ca4f7f6c31642f8bb1ed426bf42a31",
+   "note": "unchanged; differs from G0 record 99b9a286\u2026"
+  },
+  "G0_recorded_gen_golden_exe": "99b9a2868ddd76a54ffc90eac28687e96c631b99236c4d59caec4ea06a3a557a"
+ },
+ "golden_population": {
+  "file": "gen-engine/results/GEN_ACQ_GOLDEN_OUTPUTS_PRE_V3_V01.json",
+  "sha256": "cc9613ee9ab3143bb39fc6c17d3c0d40bd2ad8170cd0fcb7ef779562719c4e8f",
+  "sha256_matches_G0": true,
+  "verify_command": "gen-golden.exe verify",
+  "result": {
+   "checked": 7120,
+   "mismatches": 0
+  },
+  "log": "reference-rebuild-w1h32/golden_verify.log"
+ },
+ "historical_source_identity": {
+  "declared_G0": "eaff24f10772491a12acc2e3e8960d03c9b3635f90f01c8cf7c56be4c7a9b707",
+  "status": "NOT RECOVERED",
+  "record": "reference-recovery/PROCEDURE_RECOVERY_RECORD_V01.md"
+ },
+ "ROB-03A_trace_replay": {
+  "status": "UNAVAILABLE",
+  "reason": "rob03a_run binary is not produced by the parent package; the corresponding reference fixture was not located in this package"
+ },
+ "identity_layers": {
+  "source_identity": "NOT reconciled with historical value; new observed manifest preserved",
+  "executable_identity": "NOT reconciled (rebuilt hash differs from G0 record)",
+  "functional_equivalence": "golden 7,120 of 7,120, 0 mismatches, on the rebuilt binary"
+ },
+ "parent_integrity_check": {
+  "Cargo.lock_unchanged": true
+ },
+ "disposition": "Functional reference-parity established for gen-golden. A NEW reference generation is proposed (owner acceptance required before census). Not G1 qualification, not G2 passage."
+}

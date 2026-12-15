@@ -1,0 +1,21 @@
+{
+  "schema": "kestrel.ii01.i5-downstream-scoring-attempt.v1",
+  "attempt": "R01",
+  "status": "failed_before_target_rows_or_metrics",
+  "failure_class": "scoring_contract_population_field_omission",
+  "contract": "II01-I5-DOWNSTREAM-SCORING-CONTRACT-V01.json",
+  "contract_sha256": "ba3c808588176c1e4542e2d77de7832589d0e03f665a2b10459fb73fb8e89d84",
+  "scoring_script": "src/score_i5_downstream.py",
+  "scoring_script_sha256": "3d916a4d12bfd81e9a866d1cbeb3eab221474d63277fbf7ebca1abf94f0a24d0",
+  "failure": "KeyError: continuity_roots while selecting the locked 64-document panel.",
+  "stage": "after integrity/hash checks and before target JSONL parsing or metric computation",
+  "target_content_parsed": false,
+  "target_hash_check_performed": true,
+  "model_loaded": false,
+  "optimizer_updates": 0,
+  "encoder_forward_passes": 0,
+  "predictions_modified": false,
+  "scientific_population_or_scoring_rule_changed": false,
+  "correction": "V02 reads the root IDs from frozen downstream execution contract V07, already bound by hash, instead of duplicating a missing field in the scoring contract.",
+  "targeted_output": "None; no score file was created."
+}

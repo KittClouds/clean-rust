@@ -1,0 +1,65 @@
+{
+  "schema": "kammi.fpi00.0b.mutable_state_abi.v1",
+  "campaign": "fpi-00-plastic-interface-0b-v01",
+  "authorization": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "qualification": "HOLD",
+  "interface_id": "E2-T_TYPED_PUBLIC_OBSERVATION",
+  "state_partitions": {
+    "fixed_trainable_parameters": {
+      "symbol": "theta_phi",
+      "mutability": "TRAIN_ONLY_FROZEN_AT_TUNE_AND_CONFIRM",
+      "budget_max_elements": 50000,
+      "freeze_verification": "SHA-256 state_dict parity before vs after DEV_TUNE and DEV_CONFIRM",
+      "b6_reconciliation": "Exact_B6_Frozen_Control (lr=0) accounts all 6,272 encoder + 219 readout params = 6,491"
+    },
+    "retained_content_memory": {
+      "symbol": "M_t",
+      "structure": "float32[8, 8] + age/confidence metadata float32[8, 4]",
+      "element_count": 96,
+      "bytes_per_world": 384,
+      "addressing": "canonical world-local (local_ctx_id, local_ent_id, rel_id) -> slot 0..7",
+      "reset_semantics": "Zero-initialized cleanly at arm.reset() before every world",
+      "intervention_hooks": ["reset_M (Intervention CI-04)"]
+    },
+    "mutable_transformation_state": {
+      "symbol": "P_t",
+      "structure": "float32[2, 16, 16] context-gated operator blocks (or rank-r factored equivalent)",
+      "element_count": 512,
+      "bytes_per_world": 2048,
+      "stability_caps": {
+        "max_frobenius_norm_per_block": 4.0,
+        "decay_factor_lambda_p": 0.02
+      },
+      "reset_semantics": "Zero-initialized cleanly at arm.reset() -> exact parity <= 1e-5 with CMM_Ctrl when eta=0",
+      "intervention_hooks": ["zero_eta_parity (CI-01)", "freeze_P (CI-02)", "reset_P (CI-03)", "sham_P (CI-05)"]
+    },
+    "feedback_trace_buffer": {
+      "symbol": "trace_fifo",
+      "per_pending_handle_payload": [
+        "k_src: float32[16] (source-step pre-plastic projection)",
+        "a_src: float32[16] (source-step operand activation)",
+        "local_ctx_src: int8",
+        "qry_addr_src: int8[3]",
+        "src_pred_probs: float32[3]",
+        "local_tick: int16"
+      ],
+      "max_live_entries": 64,
+      "bytes_per_entry": 148,
+      "max_bytes_per_world": 9472,
+      "strict_redaction": "Stores zero ground truth, zero external step clocks, zero family/seed strings; purged upon handle consumption or reset"
+    },
+    "transient_per_step_scratch": {
+      "symbol": "h_tau_and_activations",
+      "within_event_ticks_T": [1, 4],
+      "controller_width_W": [32, 64],
+      "max_step_activation_floats": 2048,
+      "max_bytes_per_step": 8192
+    }
+  },
+  "total_capacity_ceiling": {
+    "formula": "fixed_trainable_parameters + mutable_P_elements + retained_M_content_elements <= 50000",
+    "w64_t4_plastic_ctm_total": 47037,
+    "w32_t4_plastic_ctm_total": 16285
+  }
+}

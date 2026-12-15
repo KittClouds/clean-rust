@@ -1,0 +1,64 @@
+{
+  "train_stages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "args": {
+    "arch": "experts",
+    "name": "experts",
+    "steps": 10000,
+    "families": 16,
+    "curriculum": "flat",
+    "cfg": "{}",
+    "lr": 0.001,
+    "warmup": 400,
+    "seed": 0,
+    "eval_every": 500,
+    "w_fq": 0.5,
+    "unk_weight": 1.0,
+    "train_stages": "",
+    "device": "cuda"
+  },
+  "cfg": {},
+  "params": 1480945,
+  "fit_roots": 37800,
+  "val_roots": 4200,
+  "val_families": 2100,
+  "phase_frac": [
+    0.1,
+    0.12,
+    0.18,
+    0.15,
+    0.45
+  ],
+  "groups": {
+    "grounding": [
+      0
+    ],
+    "single": [
+      1
+    ],
+    "multi": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "unknown": [
+      7
+    ],
+    "integ": [
+      6,
+      8,
+      9
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "ae02.lacey_counterexample_packets/1",
+  "audit_note": "Zero duplicate identifiers; every packet supplies complete minimal reproducible witness and verification status.",
+  "packets": [
+    {
+      "packet_id": "LCE-01",
+      "title": "Identical Readout Aliasing (Q(e_A,x) == Q(e_B,x)) with Divergent Developmental Clock (d_A != d_B)",
+      "mechanism": "Three-Clock d-necessity failure under CR1 vs preservation under CR3",
+      "minimal_witness": {
+        "history_A": "av0_glim=SWAP(0,1) confirmed 6 times cleanly -> d_A=[6.0, 0.96, 0.01]",
+        "history_B": "av0_glim=SWAP(0,1) observed once -> d_B=[1.0, 0.15, 0.20]",
+        "pre_shock_invariant": "Both histories share identical fast/slow tensor e and predict [2,4,6,1] on [4,2,6,1]",
+        "shock": "2 NOISY_OBS conflicting CLEAR(0,1) frames",
+        "outcome": "CR1 (d=0) collapses H_A == H_B; CR3 preserves H_A while adapting H_B"
+      },
+      "verified_in": "manifests/CONTINUITY-AND-D-NECESSITY-REPORT.json"
+    },
+    {
+      "packet_id": "LCE-02",
+      "title": "Additive Bagged Representation Collapse across Support Steps (select_l0_0029)",
+      "mechanism": "Unkeyed sup_fuse bottleneck and additive summation across support sequence",
+      "minimal_witness": {
+        "episode": "select_l0_0029",
+        "original": "helk=SWAP, skel=MOVE -> pred=[5,3,3,1]",
+        "counterfactual": "helk=MOVE, skel=SWAP -> required=[5,3,0,1], actual=[5,3,3,1]",
+        "attenuation": "B5 rel_l2_diff=0.307561 -> B6=0.017874 (17.2x) -> B6b=0.001548 (11.5x) -> B9 e_read=0.000968"
+      },
+      "verified_in": "manifests/AE01-CORRESPONDENCE-REPLAY-RECEIPT.json"
+    },
+    {
+      "packet_id": "LCE-03",
+      "title": "Stateless 64-Bucket Nonce Hash Collision",
+      "mechanism": "Two distinct nonce verbs within one episode map to identical hash bucket",
+      "minimal_witness": {
+        "ae01_select_verb_collisions": "118/800 (14.75%)",
+        "ae02_episode_local_collisions": "0 across DEV/SELECT/STRESS"
+      },
+      "verified_in": "manifests/CORRESPONDENCE-RAW-OBSERVATIONS.json"
+    },
+    {
+      "packet_id": "LCE-04",
+      "title": "ObsVal::Unknown (-1) Collapsed as ObsVal::Empty (0)",
+      "mechanism": "Missing observation confused with confirmed empty container during inference",
+      "minimal_witness": {
+        "init_obs": [-1, 1, 2],
+        "fin_obs": [0, 2, 1],
+        "correct_version_space_slot0": [0, 1],
+        "false_collapse_if_unk_eq_empty": [0]
+      },
+      "verified_in": "manifests/SOURCE-MAP-EXECUTION-AND-COMPOSITION-RECEIPT.json"
+    },
+    {
+      "packet_id": "LCE-05",
+      "title": "Non-Equivariant Slot-Indexed Coordinate Failure on Unseen L1 Arity/Clear Slot",
+      "mechanism": "Unshared 4x5 linear head misses Clear(2) when train L1 only clears slots 0/1",
+      "minimal_witness": {
+        "train_l1_slot2_coords": "{1:150, 2:75, 3:75} (0 never seen)",
+        "select_l1_slot2_coords": "{0:200} (100% Clear(2))",
+        "flat_c2_select_l1": 0.0,
+        "equivariant_c7_select_l1": 1.0
+      },
+      "verified_in": "manifests/GATE-II-COMPOSITION-DISPOSITION.json"
+    },
+    {
+      "packet_id": "LCE-06",
+      "title": "Non-Commutative Functional Composition Asymmetry (G o F != F o G)",
+      "mechanism": "Bag-of-verbs fails when instruction order is reversed",
+      "minimal_witness": {
+        "F_coords": [2, 1, 3],
+        "G_coords": [1, 0, 2],
+        "G_after_F": [2, 0, 1],
+        "F_after_G": [0, 1, 2],
+        "demo_123_diff": "[2,0,1] vs [0,1,2]"
+      },
+      "verified_in": "manifests/SOURCE-MAP-EXECUTION-AND-COMPOSITION-RECEIPT.json"
+    },
+    {
+      "packet_id": "LCE-07",
+      "title": "Cross-Version Capsule HMAC Domain Downgrade Tamper Rejection",
+      "mechanism": "Rewriting V2 magic/version header to V1 with V2 payload/tag must fail closed",
+      "minimal_witness": {
+        "attack": "Mutate AECAPV02 -> AECAPV01 and ver 2 -> 1 keeping V2 HMAC tag",
+        "v2_domain_tag": "AECAPV02-PAYLOAD-V1\\0",
+        "outcome": "Rejected by ae02_cli verify-capsule"
+      },
+      "verified_in": "manifests/CAPSULE-ROUNDTRIP-AND-TAMPER-RECEIPT.json"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "alpine-ettin-ae02a"
+version = "0.1.0"
+edition = "2021"
+description = "Alpine Ettin AE-02A independent confirmation custody gate and reconciled AE_CAPSULE_V1 HMAC domain verifier"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hmac = "0.12"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

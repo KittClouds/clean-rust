@@ -1,0 +1,116 @@
+{
+  "campaign": "fpi-00-rule-diversity-0b2bid-v01",
+  "run_id": "FPI-00-0B2BI-DIVERSITY-V01",
+  "architecture": "PlasticCTM_FastP_T4_W64",
+  "seeds": [
+    20261204,
+    20261205
+  ],
+  "schedules": [
+    "D0_Progressive_2_6_18_54_135",
+    "D1_ExposureMatched_Shuffled",
+    "D2_Direct_S135"
+  ],
+  "common_updates_per_fit": 600,
+  "batch_size": 36,
+  "episode_presentations_per_fit": 21600,
+  "milestones": [
+    120,
+    240,
+    360,
+    480,
+    600
+  ],
+  "primary_eval_checkpoint": "update_600_fixed",
+  "benchmark": {
+    "benchmark_status": "FEASIBLE_WITHIN_2400_CAP",
+    "billed_prior_failed_task3582_cpu_s": 320.0,
+    "measured_15_train_steps_cpu_s": 5.4531,
+    "measured_cpu_s_per_train_step": 0.3635,
+    "measured_one_diag_forward_cpu_s": 0.6562,
+    "projected_6_fits_x_600_steps_cpu_s": 1308.75,
+    "projected_30_milestone_evals_cpu_s": 86.62,
+    "projected_grand_total_cpu_s": 1740.38,
+    "cpu_cap_s": 2400.0,
+    "cpu_s": 8.016,
+    "wall_s": 5.856
+  },
+  "exposure_audit_summary": {
+    "s20261204": {
+      "D0": {
+        "total_batches": 600,
+        "total_presentations": 21600,
+        "unique_rules_end": 135,
+        "min_rule_freq": 18,
+        "max_rule_freq": 3223
+      },
+      "D1": {
+        "total_batches": 600,
+        "total_presentations": 21600,
+        "unique_rules_end": 135,
+        "min_rule_freq": 18,
+        "max_rule_freq": 3223
+      },
+      "D2": {
+        "total_batches": 600,
+        "total_presentations": 21600,
+        "unique_rules_end": 135,
+        "min_rule_freq": 134,
+        "max_rule_freq": 188
+      }
+    },
+    "s20261205": {
+      "D0": {
+        "total_batches": 600,
+        "total_presentations": 21600,
+        "unique_rules_end": 135,
+        "min_rule_freq": 16,
+        "max_rule_freq": 3255
+      },
+      "D1": {
+        "total_batches": 600,
+        "total_presentations": 21600,
+        "unique_rules_end": 135,
+        "min_rule_freq": 16,
+        "max_rule_freq": 3255
+      },
+      "D2": {
+        "total_batches": 600,
+        "total_presentations": 21600,
+        "unique_rules_end": 135,
+        "min_rule_freq": 123,
+        "max_rule_freq": 196
+      }
+    }
+  },
+  "solvers": {
+    "diag_S135_exact_GF3": {
+      "n_queries": 4320,
+      "acc": 1.0,
+      "cll": 0.0,
+      "ident_acc": 1.0
+    },
+    "diag_L4_exact_GF3": {
+      "n_queries": 1152,
+      "acc": 1.0,
+      "cll": 0.0,
+      "ident_acc": 1.0
+    },
+    "diag_TUNE_fullrank_exact_GF3": {
+      "n_queries": 1728,
+      "acc": 1.0,
+      "cll": 0.0,
+      "ident_acc": 1.0
+    },
+    "diag_TUNE_orig_exact_GF3": {
+      "n_queries": 3840,
+      "acc": 0.66172,
+      "cll": 0.55875,
+      "ident_acc": 1.0
+    }
+  },
+  "phase_cpu_s": 43.938,
+  "phase_wall_s": 44.504,
+  "inc_rss_mib": 124.06,
+  "host_avail_ram_mib": 5150.09
+}

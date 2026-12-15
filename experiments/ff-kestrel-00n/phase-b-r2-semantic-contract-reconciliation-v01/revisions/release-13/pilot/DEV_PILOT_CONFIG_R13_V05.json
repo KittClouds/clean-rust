@@ -1,0 +1,177 @@
+{
+  "conditions": [
+    "K0_PRIOR",
+    "K0_LEX",
+    "K1_RANDOM",
+    "K2_PRETRAINED",
+    "K3_LAYER_MIX"
+  ],
+  "data_receipt": "../receipts/PILOT_DATA_FREEZE_R13.json",
+  "evaluation": {
+    "all_families_reported_separately": true,
+    "candidate_entity_cap_end_to_end": 20,
+    "candidate_record_cap_end_to_end": 50,
+    "cap_order": "descending learned mention margin, then start byte, end byte",
+    "counterfactual_unit": "root; sibling states and rendering variants stay grouped",
+    "dev_is_development_only": true,
+    "evidence_boundary_variants": [
+      "raw",
+      "trim_one_leading_whitespace"
+    ],
+    "evidence_max_span_width_tokens": 48,
+    "gold_upstream_diagnostic": true,
+    "predicted_end_to_end": true,
+    "protected_access": false,
+    "qual_access": false,
+    "record_cap_order": "descending maximum predicate sigmoid; then canonical tuple signature; cap activation counted and treated as a potential recall loss",
+    "record_max_arity": 4,
+    "record_slot_decoding": "for each tuple-predicate above the fixed predicate threshold, emit the predicted one or two slots; no gold slot identities at inference",
+    "thresholds": "categorical argmax; record predicate sigmoid >= 0.5; coreference sigmoid >= 0.5; evidence top-k by predicted evidence_count; all fixed without DEV tuning",
+    "unresolved_candidate_rule": "candidate antecedents are resolved clusters whose pair class argmax is unresolved_candidate_antecedent; unresolved mentions are never merged into resolved clusters"
+  },
+  "head": {
+    "activation": "gelu",
+    "all_added_trainable_parameters_max_exclusive": 10000000,
+    "coreference_labels": [
+      "different",
+      "same_identity",
+      "unresolved_candidate_antecedent"
+    ],
+    "dropout": 0.0,
+    "entity_type_labels": [
+      "person",
+      "organization",
+      "place",
+      "object",
+      "animal",
+      "event",
+      "unknown"
+    ],
+    "evidence_span_output": "score raw and one-leading-whitespace-trimmed candidates when token span begins with whitespace; boundary variant is an input feature to the evidence scorer; preserve exact UTF-8 byte offsets and text; no other boundary normalization",
+    "k3_layer_mix": "softmax scalar weights over embedding output and all transformer block outputs, learned jointly with identical heads",
+    "mention_kind_labels": [
+      "proper_name",
+      "nominal",
+      "alias",
+      "pronoun",
+      "unresolved"
+    ],
+    "mention_span_output": "trim leading/trailing whitespace to shortest exact gold surface boundary; training alignment maps token span to this public text boundary",
+    "pair_projection": "1024 -> 256 GELU",
+    "pair_repr": "concat(left, right, elementwise_product, abs_difference)",
+    "predicate_vocab": "12 predicate labels from public schema v6",
+    "record_conditioning": "tuple hidden (256) concatenated with trainable 32D predicate embedding",
+    "record_instances_per_tuple_predicate": 2,
+    "record_slot_embedding": "two learned 16D slot embeddings; slot order is fixed by ascending evidence-start byte in TRAIN targets",
+    "role_labels": [
+      "agent",
+      "entity",
+      "location",
+      "participant",
+      "participant_a",
+      "participant_b",
+      "patient",
+      "recipient",
+      "theme"
+    ],
+    "role_vocab": "sorted labels observed in TRAIN only; frozen before encoder forward",
+    "shared_hidden": 256,
+    "span_hidden": 256,
+    "span_projection": "2304 -> 256 GELU",
+    "span_repr": "concat(start_token, end_token, mean_token)",
+    "span_repr_dim": 2304,
+    "temporal_scope_labels": [
+      null,
+      "earlier",
+      "later"
+    ],
+    "tuple_projection": "1280 -> 256 GELU",
+    "tuple_repr": "ordered participant slots (max arity 4) with zero padding plus document mean; arity is implicit in zero slots"
+  },
+  "lexical_baseline": {
+    "dimension": 768,
+    "encoder_forward_calls": 0,
+    "features": "fixed deterministic random lexical lookup table keyed by BPE token ID (NumPy default_rng seed 1701) plus fixed sinusoidal token-position vector; no contextual mixing and no pretrained weights",
+    "lookup_table_sha256": "recorded in K0 feature-cache receipt",
+    "same_extraction_heads": true,
+    "same_optimizer": "AdamW",
+    "same_seeds": [
+      101,
+      202,
+      303
+    ],
+    "same_updates": 600
+  },
+  "model": {
+    "candidate_span_max_width_tokens": 32,
+    "checkpoint_sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44",
+    "cudnn_benchmark": false,
+    "deterministic_algorithms": true,
+    "dtype": "float32",
+    "encoder_parameters": 151032576,
+    "evidence_candidate_span_max_width_tokens": 48,
+    "execution": "singleton unpadded packets; no truncation; maximum 2048 tokens; K2 uses final hidden state; K3 mixes embedding output and all block outputs",
+    "repository": "dmis-lab/UltraBERT-150M",
+    "revision": "f821af159246ab4ac84669d42533281366bc55ab",
+    "tf32": false,
+    "tokenizer": "Phase A GPT2Tokenizer IDs with pinned GPT2TokenizerFast offsets; ID equality audited",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1"
+  },
+  "run_id": "FF-KESTREL-00N-R13-DEV-PILOT-20261129-05",
+  "schema": "ff-kestrel-00n.r13-development-pilot-config.v1",
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "status": "prospectively_frozen_before_encoder_forward",
+  "stop_conditions": [
+    "model or tokenizer hash mismatch",
+    "failure to reproduce the frozen Phase A first-probe reference hash",
+    "gold mention cannot be aligned to a token span",
+    "non-finite model output",
+    "more than 10000000 added trainable parameters",
+    "any hidden generator or annotation field in model input",
+    "unavailable GPU memory without an approved isolated execution plan"
+  ],
+  "supersedes": {
+    "config": "DEV_PILOT_CONFIG_R13_V04.json",
+    "reason": "TRAIN/DEV structural target audit found up to two records with identical participant set and predicate (B7 earlier/current claims); one output slot could not express the target.",
+    "sha256": "0357cbd62f9145d46bb2387f4547269275fcf9d5f6ebfd259de05fcbbc1cc644"
+  },
+  "training": {
+    "batch_documents": 8,
+    "checkpoint": "final update only",
+    "early_stopping": false,
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.0002,
+    "loss": "mean categorical cross-entropy for categorical tasks; mean binary cross-entropy with logits for multilabel tasks using positive weight 8 and negative weight 1; average each available task loss within a batch, then sum by task_loss_weights",
+    "negative_sampling": {
+      "algorithm": "stable SHA256 rank over (seed, task, document text SHA256, candidate signature)",
+      "coreference_negatives_per_document": 32,
+      "coreference_positives": "retain all same-identity and unresolved-candidate antecedent pairs",
+      "evidence_negative_spans_per_positive_record": 16,
+      "positive_candidates": "retain every annotated positive",
+      "record_negative_tuples_per_document": 64,
+      "span_negatives_per_document": 128
+    },
+    "optimizer": "AdamW",
+    "optimizer_updates_per_seed_condition": 600,
+    "record_multiplicity": "for positive tuple-predicate candidates, predict one or two record slots; use no output count for negative predicates",
+    "scheduler": "none",
+    "task_loss_weights": {
+      "attribution_pointer": 1.0,
+      "coreference_pair": 1.0,
+      "evidence_span_count_and_selection": 1.0,
+      "mention_kind_identity": 1.0,
+      "mention_span_type": 1.0,
+      "record_attributes": 1.0,
+      "record_multiplicity": 1.0,
+      "record_predicate": 1.0,
+      "record_roles": 1.0
+    },
+    "thresholds": "fixed argmax for categorical tasks; fixed sigmoid 0.5 for binary pairs; no DEV calibration",
+    "weight_decay": 0.01
+  }
+}

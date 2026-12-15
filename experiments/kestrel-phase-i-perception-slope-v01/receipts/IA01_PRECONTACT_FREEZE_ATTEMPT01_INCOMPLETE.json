@@ -1,0 +1,119 @@
+{
+  "schema": "kestrel-phase-i.ia01-precontact-freeze.v1",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "experiment": "IA01_MENTION_NEGATIVE_SAMPLING",
+  "frozen_at_utc": "2026-12-02T08:02:31Z",
+  "status": "FROZEN_BEFORE_MODEL_CONTACT",
+  "model_contact_before_freeze": false,
+  "model": {
+    "repository": "dmis-lab/UltraBERT-150M",
+    "revision": "f821af159246ab4ac84669d42533281366bc55ab",
+    "checkpoint_sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44",
+    "encoder_updates": 0,
+    "feature_cache_sha256": "719cb7e4a76deecb6eff2044eb2f50ec1edbbbfa05a49ff813aa04e7beb409d8",
+    "arithmetic": "cached Phase A FP32 final-layer features; head training FP32; TF32 disabled"
+  },
+  "partition": {
+    "path": "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\partitions\\TRAIN_ROOT_PARTITION_IA01_V04.json",
+    "sha256": "4286191a378c9f38a1936ad28f9892b23e2ffbe3cbe5e5f6d3cd81af2612d115",
+    "unit": "connected source-root component",
+    "components": 706,
+    "split_components": {
+      "train_fit": 494,
+      "train_calibration": 106,
+      "train_validation": 106
+    },
+    "b1_components": {
+      "train_fit": 4,
+      "train_calibration": 1,
+      "train_validation": 1
+    }
+  },
+  "train_pack": {
+    "path": "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\partitions\\IA01-TRAIN-DATA-V02_COMPONENT_ALLOCATION",
+    "receipt_sha256": "a07a435b577cb14904f0e6d481e1ac7a4cc034ae715827a20b4df30ff50b5e5b",
+    "fit_documents": 1957,
+    "gold_mentions": 11656,
+    "dev_targets_read": false
+  },
+  "comparison": {
+    "arms": [
+      "uniform_control",
+      "overlap_curriculum"
+    ],
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "updates_per_fit": 600,
+    "fit_order": [
+      "uniform_control:101",
+      "overlap_curriculum:101",
+      "uniform_control:202",
+      "overlap_curriculum:202",
+      "uniform_control:303",
+      "overlap_curriculum:303"
+    ],
+    "total_fits": 6,
+    "trainable_parameter_limit_exclusive": 10000000,
+    "architecture": "R13Extractor, exact R13 v06",
+    "only_intervention": "span-negative sampler: 128 negatives, overlap arm targets up to 64 partial-overlap negatives and fills remaining quota from stable-ranked non-overlap negatives",
+    "dev_fit_prohibited": true,
+    "dev_threshold_tuning_prohibited": true
+  },
+  "scoring": {
+    "scorer": "R13 Phase 0 v04",
+    "dev_predictions_must_be_hash_locked_before_targets": true,
+    "gold_upstream_diagnostics_included": false,
+    "status": "developmental_only"
+  },
+  "execution": {
+    "protected_or_qual_contact_authorized": false,
+    "backbone_weight_modification_authorized": false,
+    "production_integration_authorized": false,
+    "gpu_fit_must_be_serialized": true
+  },
+  "artifacts": [
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01.json",
+      "sha256": "d5675b5cb5df926c600d2eac611064b3c201da46bcda2e12dfefce25df70f3c9"
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/protocols/IA01_MENTION_NEGATIVE_SAMPLING.md",
+      "sha256": "3b2f6a6326b98f6636610a55c7f03a655778ff93b99eff16415cfcfd737602eb"
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit.py",
+      "sha256": "5188965508f9f9888bb14fe6ba6c4a2a81ffd0b6365020a5e24a98d2f01b29b5"
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/src/build_train_root_partition.py",
+      "sha256": "c56f55f411af6a914c0d65ad0a80985eec9d2cf51630dfb637f4b73f936667a6"
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/src/prepare_ia01_train_data.py",
+      "sha256": "549fbae3b9bc162acfc7b267caee2983a0e63f740aeed7abd8b116d2f0c760ba"
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/tests/test_ia01_sampler.py",
+      "sha256": "4e012c24c33627d8fd3fe7b16be689f1f68024184219d7e0b6f82a8d602786fe"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/train_r13.py",
+      "sha256": "6196fc1a970081f6e2f457a5030f85e8f9e63b04682f4c93ed5b64ccc1709e19"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/score_r13_v04_phase0.py",
+      "sha256": "5bab47d85f4d99e85b962ba15181c8b9bddc4331e6e4a17fd78a987d50cd45b9"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-a-substrate-qualification-v01/MODEL_MANIFEST.json",
+      "sha256": "384377ba614cc00917606e9136e545273a298199f7b3508441595d6dea5bbea7"
+    },
+    {
+      "path": "experiments/ff-kestrel-00n/phase-a-substrate-qualification-v01/REFERENCE_PROBE_RECEIPT.json",
+      "sha256": "a3b87b92c508abe8aa8f8ceb17cb135e77e3fe14a9b02848d11a9900e41a3afb"
+    }
+  ]
+}

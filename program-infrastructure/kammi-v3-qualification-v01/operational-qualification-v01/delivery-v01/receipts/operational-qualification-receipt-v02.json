@@ -1,0 +1,43 @@
+{
+    "schema":  "kammi.v3.operational-qualification-receipt/v02",
+    "status":  "OPERATIONAL_QUALIFICATION_PASS_LOCAL_DAEMON_ACTIVE",
+    "service_manager":  "Windows Task Scheduler; no SCM Windows Service wrapper",
+    "startup_task":  "KammiV3LocalGraphDaemon",
+    "startup_task_state":  "Ready",
+    "startup_trigger":  "AtLogOn for current user; actual reboot/logon restart not yet observed",
+    "windows_identity":  "DESKTOP-N8K3I16\\shuga",
+    "windows_sid":  "S-1-5-21-1437352242-3184704396-2143392977-1001",
+    "binary_path":  "C:\\Program Files\\KammiV3\\bin\\kammid.exe",
+    "kammid_sha256":  "15cd08a20761ab1de9e365103c23a964ef4a1e416de5e9d19d7f09b652f90554",
+    "kammi_mcp_sha256":  "1419d445f1d79e60235bebc02e2557853dccf01c9b9a47a6e155e7dddfd721dd",
+    "bind_address":  "127.0.0.1:4193",
+    "data_directory":  "D:\\kammi-v3-data",
+    "auth_required":  true,
+    "configured_role":  "Worker only; no Reviewer or Custody token",
+    "worker_token_sha256":  "750bbad93518745518f29733399075f842f3c6e4b24cc5f41f1a0314305e2b98",
+    "raw_token_recorded":  false,
+    "token_storage":  "HKCU environment; same-user processes can read it",
+    "checks":  {
+                   "health_200":  true,
+                   "one_loopback_listener":  true,
+                   "exact_binary_and_process_owner":  true,
+                   "no_token_401":  true,
+                   "invalid_token_401":  true,
+                   "authenticated_worker_initialize":  true,
+                   "worker_tool_count_17":  true,
+                   "custody_tool_hidden":  true,
+                   "custody_call_denied":  true,
+                   "graph_stats_read":  true,
+                   "startup_task_registered":  true,
+                   "token_not_in_task_args":  true,
+                   "token_not_in_daemon_commandline":  true
+               },
+    "failed_checks":  [
+
+                      ],
+    "health_version":  "0.1.0",
+    "mcp_protocol_version":  "2025-03-26",
+    "process_id":  47496,
+    "live_v1_writer_pid":  6536,
+    "report_utc":  "2026-11-23T10:55:12.9599418Z"
+}

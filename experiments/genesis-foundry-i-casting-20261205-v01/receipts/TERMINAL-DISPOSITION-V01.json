@@ -1,0 +1,55 @@
+{
+  "schema": "genesis.foundry.casting.terminal-disposition/v1",
+  "attempt": "genesis-foundry-i-casting-20261205-v01",
+  "directive": "GENESIS-FOUNDRY-I-CASTING-V01",
+  "date_utc": "2026-12-05",
+  "primary_disposition": "CASTING_PARTIAL",
+  "considered_and_not_selected": {
+    "CASTING_BINARY_OWNED_CANDIDATE": "Not selected: required validation at SCALE100K (C-G4) and the candidate delta identity (C-G0) are incomplete.",
+    "CASTING_BOUNDED_STAGING_CANDIDATE": "Not selected: bounded staging not established (8.0% peak transient reduction at SCALE100K).",
+    "CASTING_EXACT_ECONOMICS_UNRESOLVED": "Not selected: exact persistence and economics are measured and favorable at the tested populations; query latency is unresolved, which is recorded under CASTING_PARTIAL.",
+    "CASTING_V1_RETAINED": "Not selected: the binary candidate met its correctness requirements on the tested populations."
+  },
+  "gates": {
+    "C-G0": "PARTIAL",
+    "C-G1": "PASS (scoped)",
+    "C-G2": "PASS with deviation",
+    "C-G3": "PASS",
+    "C-G4": "PARTIAL",
+    "C-G5": "PARTIAL",
+    "C-G6": "PASS (dense scope)",
+    "C-G7": "PASS (scoped)",
+    "C-G8": "PASS (tested environment)",
+    "C-G9": "PASS (scoped)",
+    "C-G10": "NOT ESTABLISHED",
+    "C-G11": "NOT EXECUTED"
+  },
+  "supplements": {
+    "binary_owned_persistence": "Established for S01 and LONGPROSE (full independent verification); SCALE100K measured with comparison-only verification.",
+    "profiles": {
+      "dense_v2_owned": "Qualified for the golden suite (7,120 / 0)",
+      "slipstream_W256": "Qualified for the golden suite via v2 (7,120 / 0)",
+      "slipstream_W2048": "Qualified for the golden suite via v2 (7,120 / 0)",
+      "slipstream_W16384": "Qualified for the golden suite via v2 (7,120 / 0)",
+      "a1p": "Affected-path regression only; not golden-qualified",
+      "w1e": "Inherited; not newly qualified",
+      "v3_competitive_exhaustive": "Unsupported; refused explicitly"
+    },
+    "scale": {
+      "SCALE100K": "Measured; verification comparison-only; full validation not completed",
+      "SCALE1M": "Not executed"
+    },
+    "bounded_staging": "Not established; not retained",
+    "query_latency": "No established direction",
+    "cold_storage": "Not measured"
+  },
+  "authority": "Proposed developmental evidence only. No promotion. GNRF v1 remains the canonical production format.",
+  "review": {
+    "kind": "ai_only",
+    "human_adjudication": false,
+    "independent_scientific_review": "Pending"
+  },
+  "residuals": "reports/CASTING-NEGATIVE-AND-RESIDUAL-LEDGER-V01.md",
+  "closeout": "reports/CASTING-ENGINEERING-CLOSEOUT-V01.md",
+  "library_registration": "Recorded in receipts/LIBRARY-REGISTRATION-READBACK-V01.json"
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "kestrel.ii01.i5-downstream-scoring-contract.v1",
+  "status": "FROZEN_BEFORE_I5_CONTINUITY_PANEL_LABEL_SCORING",
+  "development_only": true,
+  "qualification": false,
+  "population": {
+    "documents": 64,
+    "roots": 16,
+    "families": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"],
+    "seeds": [101, 202, 303],
+    "seed_document_evaluations_are_repeated": true
+  },
+  "comparison": {
+    "rank_1": "Locked I4 exact-partition downstream predictions.",
+    "ranks_2_to_4": "Committed I5 alternative-partition downstream predictions; score a rank only where it was generated.",
+    "matched_rank_baseline": "For each available rank r, compare it with rank 1 on the identical documents containing rank r.",
+    "oracle_best_of_available": "For each document, choose among present ranks 1-4 by maximum exact-record true positives, then fewer false positives, then complete-document exact, then lower rank. Gold-informed ceiling only; never an operational selector.",
+    "no_threshold_or_repair": true
+  },
+  "metrics": {
+    "scorer": "Accepted R13 score_r13_v02.py metric_doc and aggregate functions.",
+    "report_by_rank": ["exact typed mentions", "boundary-only mentions", "pairwise coreference", "B-cubed coreference", "directed relations", "symmetric relations", "reciprocal relations", "events", "role reversal", "complete records with TP/FP/FN/F1", "complete-document exact", "evidence", "false merges", "schema errors"],
+    "strata": ["seed", "rank", "family", "document"],
+    "uncertainty": "5,000 paired bootstrap resamples of the 16 source roots; all sibling documents stay together and seed runs are averaged as repeated evaluations.",
+    "primary_bootstrap_contrasts": ["oracle best-of-available ranks 1-4 minus rank 1 complete-record F1", "same contrast for pairwise coreference F1, directed-relation F1, and complete-document exact rate"]
+  },
+  "limitations": [
+    "The continuity DEV panel and its labels were previously exposed; this is developmental evidence, not independent qualification.",
+    "Oracle best-of-available uses labels and is only a coverage ceiling, not a deployable policy.",
+    "Ranks 2-4 have variable availability; report each denominator and matched rank-1 subset.",
+    "The experiment evaluates downstream consequences of alternate identity partitions, not an independently learned rank selector."
+  ],
+  "scoring_script_path": "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II01\\src\\score_i5_downstream.py",
+  "scoring_script_sha256": "3d916a4d12bfd81e9a866d1cbeb3eab221474d63277fbf7ebca1abf94f0a24d0",
+  "scorer_path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\score_r13_v02.py",
+  "scorer_sha256": "56302e8044c841af46d207437457d778479e72624f067c2b24d323bed47cad64",
+  "i4_prediction_manifest_sha256": "84e2e20b007451bc8faf1d195181a27d4adefcd6cade9d113322410c9f26cfc9",
+  "i4_prediction_files": {
+    "101": "414459e5c131e9959b84ae53080b595dcea4738205ec41329d2aba8e00617918",
+    "202": "96050bfd5b315a2c96bf8a55f1c5b60e53a3448f9827e5e2dee6921ff1212e05",
+    "303": "50020caa8a50b56d7ceab05623f20f7b3d67d7f65b6872c62dd37a762b51d6c2"
+  },
+  "i5_prediction_manifest_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I5\\downstream-64\\attempt-003\\II01-I5-DOWNSTREAM-MANIFEST.json",
+  "i5_prediction_manifest_sha256": "1f9ac72a57e409dfaee0b37e20de4eed88159bea739401abb588dc4129b05305",
+  "i5_prediction_files": {
+    "101": "82d91dc1a5e1991160b2da23cd5784bb74518a4433cbfb171c2524a1b7993e9b",
+    "202": "d13041e984e3cd3403567b5ccb07fbbd4d5bba130461141c94545c8d12c8d91d",
+    "303": "27445d0f28604d8a58a6242f79689960b34a312fa45280ebec99da4921c8aa1e"
+  },
+  "downstream_contract_path": "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II01\\II01-I5-DOWNSTREAM-CONTRACT-V07.json",
+  "downstream_contract_sha256": "c79bfffff82406eb31040c586723b6646175dbc2db13d2d652d67789ea40e854",
+  "r06_attempt_receipt_path": "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II01\\II01-I5-DOWNSTREAM-ATTEMPT-R06-PARTIAL-MANIFEST.json",
+  "r06_attempt_receipt_sha256": "5d597d00518e291469eaf2fdc778aaa124975c19782b0e8b2cbfa2394ca637db",
+  "target_path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\targets.jsonl",
+  "target_sha256": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9",
+  "verified_inputs": {
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\input.jsonl": "4d68fff05f62024aaad0132598195c5996e18fbc0c8bf5dd1daa06f23d61bd22",
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\source_map.jsonl": "8f8dba134b40701b851ef7902eccd87af74fe0aac2f26c52ba7d20eb4063f91b",
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\score_r13_v02.py": "56302e8044c841af46d207437457d778479e72624f067c2b24d323bed47cad64",
+    "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\targets.jsonl": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9"
+  },
+  "output_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\scores\\II01-I5-DOWNSTREAM-COMPARISON-V01.json",
+  "status_note": "Frozen after prediction manifest reassembly and before opening DEV targets for this score run."
+}

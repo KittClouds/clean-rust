@@ -1,0 +1,198 @@
+{
+  "schema": "ae02a.adaptive_continuity_reconciliation/1",
+  "historical_ae01_scope_distinction": {
+    "what_ae01_tested_in_cold_subprocess": "In AE-01 `run_a4_a5_integrity_continuity.py:341-348`, `cold_restore_subprocess_check` ran ONLY at triplet i=0 (`dev_l0_0000`) to verify `.aecap` deserialization, SHA-256/HMAC validation, and restored `e_norm`/`d_norm` across 7 specimens (`cold_restoration_receipts`). AE-01 did NOT execute continuation task `C` inside the cold OS subprocess.",
+    "what_ae01_tested_in_process": "In AE-01 `run_a4_a5_integrity_continuity.py:356-368`, all 20 `A -> B -> Restore -> C` continuation arms (`CR0`, `CR1_EXEC_ONLY`, `CR3_FULL`) ran in the SAME Python process via `build_specimen(...)` + `restore_capsule(...)`.",
+    "ae01_historical_cold_receipts_count": 7,
+    "ae01_historical_inprocess_continuity_rows": 7
+  },
+  "ae02a_true_cold_subprocess_continuation_verification": {
+    "specimens_verified": 7,
+    "total_cold_subprocess_restores": 280,
+    "all_cr3_subprocess_match_cr0_exact": true,
+    "rows": [
+      {
+        "run_id": "S1_GRU__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207",
+        "n_triplets": 20,
+        "CR0_inprocess_C_new": 0.7,
+        "CR3_cold_subprocess_C_new": 0.7,
+        "CR1_cold_subprocess_C_new": 0.7,
+        "CR0_B_retained": 0.4,
+        "CR3_cold_subprocess_B_retained": 0.4,
+        "CR3_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR1_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR3_subprocess_vs_CR0_argmax_mismatches": 0
+      },
+      {
+        "run_id": "S2_CMM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207",
+        "n_triplets": 20,
+        "CR0_inprocess_C_new": 0.6,
+        "CR3_cold_subprocess_C_new": 0.6,
+        "CR1_cold_subprocess_C_new": 0.6,
+        "CR0_B_retained": 0.45,
+        "CR3_cold_subprocess_B_retained": 0.45,
+        "CR3_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR1_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR3_subprocess_vs_CR0_argmax_mismatches": 0
+      },
+      {
+        "run_id": "S3_FPI__S3-ADAPTIVE__W64_T4__soft_sink__none__D0_RAW__s20261207",
+        "n_triplets": 20,
+        "CR0_inprocess_C_new": 0.65,
+        "CR3_cold_subprocess_C_new": 0.65,
+        "CR1_cold_subprocess_C_new": 0.65,
+        "CR0_B_retained": 0.4,
+        "CR3_cold_subprocess_B_retained": 0.4,
+        "CR3_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR1_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR3_subprocess_vs_CR0_argmax_mismatches": 0
+      },
+      {
+        "run_id": "S3_FPI__S3-GUARDED__W64_T4__soft_sink__none__D0_RAW__s20261207",
+        "n_triplets": 20,
+        "CR0_inprocess_C_new": 0.65,
+        "CR3_cold_subprocess_C_new": 0.65,
+        "CR1_cold_subprocess_C_new": 0.65,
+        "CR0_B_retained": 0.4,
+        "CR3_cold_subprocess_B_retained": 0.4,
+        "CR3_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR1_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR3_subprocess_vs_CR0_argmax_mismatches": 0
+      },
+      {
+        "run_id": "S3_SEAM__STANDARD__W64_T4__soft_sink__none__D0_RAW__s20261207",
+        "n_triplets": 20,
+        "CR0_inprocess_C_new": 0.7,
+        "CR3_cold_subprocess_C_new": 0.7,
+        "CR1_cold_subprocess_C_new": 0.7,
+        "CR0_B_retained": 0.4,
+        "CR3_cold_subprocess_B_retained": 0.4,
+        "CR3_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR1_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR3_subprocess_vs_CR0_argmax_mismatches": 0
+      },
+      {
+        "run_id": "S4_PLASTIC_CTM__S4-ADAPTIVE__W64_T4__soft_sink__none__D0_RAW__s20261207",
+        "n_triplets": 20,
+        "CR0_inprocess_C_new": 0.65,
+        "CR3_cold_subprocess_C_new": 0.65,
+        "CR1_cold_subprocess_C_new": 0.65,
+        "CR0_B_retained": 0.35,
+        "CR3_cold_subprocess_B_retained": 0.35,
+        "CR3_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR1_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR3_subprocess_vs_CR0_argmax_mismatches": 0
+      },
+      {
+        "run_id": "S4_PLASTIC_CTM__S4-GUARDED__W64_T4__soft_sink__none__D0_RAW__s20261207",
+        "n_triplets": 20,
+        "CR0_inprocess_C_new": 0.65,
+        "CR3_cold_subprocess_C_new": 0.65,
+        "CR1_cold_subprocess_C_new": 0.65,
+        "CR0_B_retained": 0.35,
+        "CR3_cold_subprocess_B_retained": 0.35,
+        "CR3_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR1_subprocess_minus_CR0_C_bootstrap": {
+          "mean_delta": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "n_episodes": 20.0,
+          "n_resamples": 2000.0
+        },
+        "CR3_subprocess_vs_CR0_argmax_mismatches": 0
+      }
+    ]
+  }
+}

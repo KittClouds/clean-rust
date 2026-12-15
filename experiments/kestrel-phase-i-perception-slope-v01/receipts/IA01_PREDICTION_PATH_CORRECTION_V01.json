@@ -1,0 +1,60 @@
+{
+  "schema": "kestrel-phase-i.ia01-prediction-path-correction.v1",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "experiment": "IA01_MENTION_NEGATIVE_SAMPLING",
+  "recorded_at_utc": "2026-12-02T11:29:58Z",
+  "status": "FROZEN_PATH_ONLY_CORRECTION_BEFORE_PREDICTION_RESUMPTION",
+  "parent_execution_freeze": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_EXECUTION_FREEZE_V06.json",
+    "sha256": "e3e6e392800e0ec82346d500965019555957df2ba8ff5f5a17a16a881dabe091"
+  },
+  "original_prediction_wrapper": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_prediction.py",
+    "sha256": "1b34914f4984dc2986edbe95d0eddf4cce559bb13eacea4066a858c46fd8a279"
+  },
+  "corrected_prediction_wrapper": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_prediction_v02.py",
+    "sha256": "538a16daa31c0d7326dcb0e3420bd7774a908aada1699681d8c97f6b7fbb299c"
+  },
+  "scorer": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/src/score_ia01_dev.py",
+    "sha256": "cf7cbab3bccd1f1a1b8865fb1944d4e703cd91de1015c55bc25d8da700cbc8d6"
+  },
+  "correction": {
+    "model_or_scorer_changed": false,
+    "scope": "filesystem path handling only",
+    "scorer_expected_paths_changed": false,
+    "scientific_inputs_changed": false,
+    "detail": "Reuse the existing arm-level prediction_workspace for distinct seed subdirectories. Preserve fail-closed behavior when that seed prediction directory or staged checkpoint already exists.",
+    "candidate_selection_or_labels_changed": false
+  },
+  "failed_attempt": {
+    "arm": "uniform_control",
+    "seed": 202,
+    "observed": "FileExistsError: refusing to overwrite prediction workspace: D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA01\\uniform_control\\prediction_workspace",
+    "failure_stage": "wrapper workspace preflight",
+    "checkpoint_staged": false,
+    "encoder_or_head_inference_started": false,
+    "prediction_rows_written": false,
+    "DEV_targets_read": false,
+    "scoring_started": false
+  },
+  "preserved_commits": [
+    {
+      "arm": "uniform_control",
+      "seed": 101,
+      "prediction_sha256": "06660d569c5234cbb12df72015bc17f6f30787414c09ea057d3eab34f5c6b630",
+      "lock_sha256": "3725d0f1d1f45252143b7fa198334fed51278dc8337c42e81eec6b966b1111b2",
+      "link_sha256": "11fad34aa37417f78479d0bb6493047b43f957673bfa62d4e27fc2c666165e9e"
+    },
+    {
+      "arm": "overlap_curriculum",
+      "seed": 101,
+      "prediction_sha256": "283c752a5b9f7645f184dcd647c9b5c8b2f89487133b4781a9d94dcafddc0bd7",
+      "lock_sha256": "30f5037ca81a65f4191b9d6f71ed57094fb97a32d1f5a2af0abdb47062b1deaa",
+      "link_sha256": "8257935467092dd7f33c13875fb545c2183802a9192d396c480a7fd421145668"
+    }
+  ],
+  "preserved_prediction_workspace": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/{arm}/prediction_workspace/predictions/K2_PRETRAINED/seed-{seed}",
+  "resume_rule": "Continue with the same six frozen candidates. Do not read DEV labels until all six prediction files and locks are committed and verified."
+}

@@ -1,0 +1,33 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da02-kernel-fault-sensitivity-post-r2-port-v01",
+  "title": "DRAGONFLY-I DA-02: kernel fault sensitivity on the R2 production kernel (modes 1 to 7)",
+  "summary": "Fault modes 1 to 7 on the R2 production kernel: all detected. Failure counts: mode 1 23,184; mode 2 31,056; mode 3 11,384; modes 4, 5 and 6 18,612 each; mode 7 5,983. Modes 1 to 3 differ from the pre-port counts (21,970; 30,848; 14,690) because their detectors now run on the new leftmost and dense paths. AI-only engineering review; no human review.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "rust/dragonfly/crates/dragonfly-aho/src/lib.rs": "371dee8852a1140b603c5b2dd980513bf824a4b51125d46263bf6b18cc16bf12",
+    "experiments/dragonfly-aho-v01/harness/src/bin/da02_fault.rs": "0d3395ed51d102182b5c18d1cc407767e1e214066b32664555f235f1727cc950"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "aho-corasick", "dragonfly-i", "da-02", "fault-sensitivity", "r2-port"],
+  "artifacts": [
+    {"path": "../receipts/DRAGONFLY-KERNEL-FAULT-1-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-KERNEL-FAULT-1-V01.json"},
+    {"path": "../receipts/DRAGONFLY-KERNEL-FAULT-2-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-KERNEL-FAULT-2-V01.json"},
+    {"path": "../receipts/DRAGONFLY-KERNEL-FAULT-3-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-KERNEL-FAULT-3-V01.json"},
+    {"path": "../receipts/DRAGONFLY-KERNEL-FAULT-4-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-KERNEL-FAULT-4-V01.json"},
+    {"path": "../receipts/DRAGONFLY-KERNEL-FAULT-5-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-KERNEL-FAULT-5-V01.json"},
+    {"path": "../receipts/DRAGONFLY-KERNEL-FAULT-6-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-KERNEL-FAULT-6-V01.json"},
+    {"path": "../receipts/DRAGONFLY-KERNEL-FAULT-7-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-KERNEL-FAULT-7-V01.json"}
+  ]
+}

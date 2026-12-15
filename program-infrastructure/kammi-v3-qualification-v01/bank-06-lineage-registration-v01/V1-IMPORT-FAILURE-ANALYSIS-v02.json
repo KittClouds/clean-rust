@@ -1,0 +1,42 @@
+{
+  "schema": "kammi.bank06.v1_import_failure_analysis.v02",
+  "receipt_id": "BANK06_DSA01_V1_IMPORT_FAILURE_ANALYSIS_V02",
+  "observed_utc": "2026-11-26T05:40:00.0489491Z",
+  "status": "V1_REGISTRATION_PREFLIGHT_FAILURE_DIAGNOSED_BEFORE_WRITE",
+  "supersedes": {
+    "sha256": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
+    "reason": "Receipt serialization attempt used bare false instead of PowerShell $false and wrote literal JSON null plus newline; the failed 6-byte output is preserved.",
+    "receipt": "V1-IMPORT-FAILURE-ANALYSIS-v01.json"
+  },
+  "registration_attempt": {
+    "script_sha256": "7882b605aa2dca5a4ff0159d5b3f2d3a480ae132717c58917728bb19183acecb",
+    "request_sha256": "291e48754d070be4fc2d29ca4739131599a68d9d844f8a876f341d5eac673913",
+    "script": "Register-Bank06Lineage-v03.ps1",
+    "request": "BANK-06-DSA01-REGISTRATION-REQUEST-v03.json",
+    "execution_receipt": "BANK-06-DSA01-REGISTRATION-EXECUTION-RECEIPT-v03.json",
+    "execution_receipt_sha256": "6132ec897827004a4c6cbb15c28dd28240d13ec3cf8562df4eeb1655f797abf7"
+  },
+  "diagnosis": {
+    "stage": "AUTHENTICATED_STATUS",
+    "exception_type": "PropertyNotFoundException",
+    "cause": "PowerShell 5.1 assigning an if-expression whose selected branch returns a zero-length byte array produces $null. The no-body GET then reads $bodyBytes.Length under StrictMode Latest and throws.",
+    "basis": "The exception occurs while composing HTTP headers before Stream.Write.",
+    "source_correction": "Initialize $bodyBytes=[byte[]]::new(0) before the conditional; assign UTF-8 bytes only when a body is non-null.",
+    "reproduction": {
+      "result": "REPRODUCED",
+      "strict_mode_length_read_exception": "PropertyNotFoundException",
+      "zero_length_branch_evaluates_to_null": true
+    },
+    "network_request_sent": false
+  },
+  "v1_effect": {
+    "library_write_events": 0,
+    "artifacts_imported": 0,
+    "artifact_import_calls": 0,
+    "seal_calls": 0,
+    "seal_root": null
+  },
+  "token_value_logged": false,
+  "v3_graph_mutation": false,
+  "next_action": "Run versioned registration script v04 with unique idempotency request IDs and preserve all earlier attempts."
+}

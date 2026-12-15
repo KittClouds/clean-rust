@@ -1,0 +1,49 @@
+{
+  "schema_id": "rdc-candidate-presentation.v1",
+  "task_digest_hex": "7814b0a4470ae3cdd989a6780624a050035ad079c088808812732377801833bd",
+  "request_id_hex": "44c8d302f3ab5696d8dff4c30f7a8be96549d69200e32fe1c0272cca1c21155d",
+  "receipt_hex": "524443510100040000007814b0a4470ae3cdd989a6780624a050035ad079c088808812732377801833bdcc32a35ce1c9475f0c6d043e79e13d88a42d892663e57623cc1288f49e06520a5c1e2ed294a942a49fe23d85e5db959939aa4d9331bb6578227efd9375dee5f3dd5d63bd53f299b80ec4e2579acc111acdb11793a18afd69b689f572136f5b0a2ae9d2aa999ac62bb28b9ea0dd5df6b5eb0042d685525447ba94159765b026e12b566472d2d5ad0795fd03475f759145c2dc60a4d940a192eaecbad1fc562266562a063a0aeac0ef",
+  "receipt_digest_hex": "de9cecdab91c2188451608590117d916f5a4468dca23daa4479c748c30f3f9e9",
+  "ordered_options": [
+    {
+      "producer_ordinal": 0,
+      "action": {
+        "id": 7772,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/fix/frame.rs b/src/fix/frame.rs\n@@ -28,10 +28,14 @@\n     }\n \n     pub fn seq(&self) -> Option<u64> {\n         self.get(34).and_then(|v| v.parse().ok())\n+    }\n+\n+    pub fn try_seq(&self) -> Result<Option<u64>, std::num::ParseIntError> {\n+        self.get(34).map(str::parse).transpose()\n     }\n }\n \n /// Maximum supported wire frame; checked before allocating the body.\n pub const MAX_MESSAGE_SIZE: usize = 1024 * 1024;\n const MAX_PREFIX_SIZE: usize = 64;",
+      "patch_sha256": "2ed294a942a49fe23d85e5db959939aa4d9331bb6578227efd9375dee5f3dd5d"
+    },
+    {
+      "producer_ordinal": 1,
+      "action": {
+        "id": 48483,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/fix/frame.rs b/src/fix/frame.rs\n@@ -28,10 +28,14 @@\n     }\n \n     pub fn seq(&self) -> Option<u64> {\n         self.get(34).and_then(|v| v.parse().ok())\n+    }\n+\n+    pub fn try_seq(&self) -> Result<Option<u64>, std::num::ParseIntError> {\n+        Ok(self.seq())\n     }\n }\n \n /// Maximum supported wire frame; checked before allocating the body.\n pub const MAX_MESSAGE_SIZE: usize = 1024 * 1024;\n const MAX_PREFIX_SIZE: usize = 64;",
+      "patch_sha256": "53f299b80ec4e2579acc111acdb11793a18afd69b689f572136f5b0a2ae9d2aa"
+    },
+    {
+      "producer_ordinal": 2,
+      "action": {
+        "id": 39577,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/fix/frame.rs b/src/fix/frame.rs\n@@ -28,10 +28,17 @@\n     }\n \n     pub fn seq(&self) -> Option<u64> {\n         self.get(34).and_then(|v| v.parse().ok())\n+    }\n+\n+    /// Parse tag 34 after removing surrounding ASCII spaces.\n+    pub fn try_seq(&self) -> Result<Option<u64>, std::num::ParseIntError> {\n+        self.get(34)\n+            .map(|value| value.trim_matches(' ').parse())\n+            .transpose()\n     }\n }\n \n /// Maximum supported wire frame; checked before allocating the body.\n pub const MAX_MESSAGE_SIZE: usize = 1024 * 1024;\n const MAX_PREFIX_SIZE: usize = 64;",
+      "patch_sha256": "c62bb28b9ea0dd5df6b5eb0042d685525447ba94159765b026e12b566472d2d5"
+    },
+    {
+      "producer_ordinal": 3,
+      "action": {
+        "id": 1965,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "diff --git a/src/fix/frame.rs b/src/fix/frame.rs\n@@ -28,10 +28,14 @@\n     }\n \n     pub fn seq(&self) -> Option<u64> {\n         self.get(34).and_then(|v| v.parse().ok())\n+    }\n+\n+    pub fn try_seq(&self) -> Result<Option<u64>, std::num::ParseIntError> {\n+        Ok(Some(self.get(34).and_then(|v| v.parse().ok()).unwrap_or(0)))\n     }\n }\n \n /// Maximum supported wire frame; checked before allocating the body.\n pub const MAX_MESSAGE_SIZE: usize = 1024 * 1024;\n const MAX_PREFIX_SIZE: usize = 64;",
+      "patch_sha256": "95fd03475f759145c2dc60a4d940a192eaecbad1fc562266562a063a0aeac0ef"
+    }
+  ]
+}

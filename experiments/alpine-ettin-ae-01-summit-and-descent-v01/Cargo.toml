@@ -1,0 +1,15 @@
+[package]
+name = "alpine-ettin-ae01"
+version = "0.1.0"
+edition = "2021"
+description = "Alpine Ettin AE-01 exact world engine, version-space/program enumerator, AE_CAPSULE_V1 codec, and independent verifier"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hmac = "0.12"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

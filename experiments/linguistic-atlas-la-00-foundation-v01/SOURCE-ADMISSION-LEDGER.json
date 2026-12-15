@@ -1,0 +1,64 @@
+{
+  "contract": "linguistic-atlas.source-admission-ledger/v1",
+  "campaign": "linguistic-atlas-la-00-foundation-v01",
+  "admitted_sources": [
+    {
+      "source_id": "atlas:source:few-nerd:v1",
+      "corpus_key": "few-nerd",
+      "disposition": "ADMIT_PRIMARY",
+      "rationale": "Human-annotated Wikipedia named entities (8 coarse, 66 fine) under CC-BY-SA 4.0; test split excluded."
+    },
+    {
+      "source_id": "atlas:source:gum:v12.2.0",
+      "corpus_key": "gum",
+      "disposition": "ADMIT_PRIMARY",
+      "rationale": "Document-level multilayer annotations across 15 non-reddit genres; reddit redacted/TOS subset quarantined; test/test2 excluded."
+    },
+    {
+      "source_id": "atlas:source:wnut17:v1",
+      "corpus_key": "wnut17",
+      "disposition": "ADMIT_RESTRICTED",
+      "rationale": "Human-adjudicated emerging entities in noisy UGC; admitted internally on Drive D: with non-redistribution/privacy restrictions; test split excluded."
+    },
+    {
+      "source_id": "atlas:source:litbank:v1",
+      "corpus_key": "litbank",
+      "disposition": "ADMIT_SECONDARY",
+      "rationale": "100 public-domain fiction works (CC-BY 4.0) providing irreplaceable nested mentions and named+common ACE annotations."
+    },
+    {
+      "source_id": "atlas:source:crossner:v1",
+      "corpus_key": "crossner",
+      "disposition": "ADMIT_SECONDARY",
+      "rationale": "Cross-domain transfer across AI, science, music, literature, politics; Reuters CoNLL-2003 excluded; test splits excluded."
+    },
+    {
+      "source_id": "atlas:source:multiconer-v2:en:v1",
+      "corpus_key": "multiconer-v2",
+      "disposition": "ADMIT_SECONDARY",
+      "rationale": "English subset (CC-BY 4.0) providing lowercase, noisy, and 33 fine-grained types including medical/product categories; test split excluded."
+    }
+  ],
+  "excluded_or_non_ingested": [
+    {
+      "corpus_key": "gum-reddit",
+      "disposition": "QUARANTINE_LICENSE",
+      "rationale": "Underlying text redacted (___) in repo and subject to Reddit User Agreement."
+    },
+    {
+      "corpus_key": "crossner-conll2003",
+      "disposition": "QUARANTINE_LICENSE",
+      "rationale": "Reuters RCV1 corpus requires LDC/NIST license incompatible with MIT repo label."
+    },
+    {
+      "corpus_key": "gliclass-v3-logic",
+      "disposition": "METHODOLOGICAL_REFERENCE_ONLY",
+      "rationale": "Classification/NLI dataset without entity byte spans; used purely for Phase D7 competing-candidate schema design."
+    },
+    {
+      "corpus_key": "gliner-multitask-synthetic",
+      "disposition": "REJECT_WITHIN_SCOPE",
+      "rationale": "Pre-annotated with Llama 3 8B; prohibited under Section 3.4 (No Hidden Teacher)."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "pulse-harness"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Standalone campaign package. Not a member of the production workspace.
+[workspace]
+
+[dependencies]
+incremental-fst = { path = "../../../rust/incremental-fst", default-features = false, features = ["pulse"] }
+sha2 = "0.10"
+
+[profile.release]
+debug = false

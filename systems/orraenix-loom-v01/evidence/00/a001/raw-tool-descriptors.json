@@ -1,0 +1,6777 @@
+{
+  "foundry_tools": [
+    [
+      "orraenix_codebase_discover",
+      "Discover authorized Foundry repositories, worktrees, and estate coverage.",
+      {
+        "properties": {
+          "max_bytes": {
+            "maximum": 65536,
+            "minimum": 256,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_codebase_status",
+      "Inspect Foundry generation, live watcher, semantic 768-dim Jina status, and coverage.",
+      {
+        "properties": {},
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_codebase_context",
+      "Return compact authorized architectural file listing within strict byte budget.",
+      {
+        "properties": {
+          "max_bytes": {
+            "maximum": 65536,
+            "minimum": 256,
+            "type": "integer"
+          },
+          "repository": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_codebase_search",
+      "Search authorized symbols across Chrysalis, Dragonfly, GENESIS BM25F, and First Breath 768-dim E1.",
+      {
+        "properties": {
+          "limit": {
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_bytes": {
+            "maximum": 65536,
+            "minimum": 256,
+            "type": "integer"
+          },
+          "mode": {
+            "enum": [
+              "adaptive",
+              "exact",
+              "fuzzy",
+              "lexical",
+              "semantic",
+              "hybrid"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_codebase_peek",
+      "Peek compact symbol signatures and metadata under tight token budget.",
+      {
+        "properties": {
+          "limit": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_bytes": {
+            "maximum": 16384,
+            "minimum": 256,
+            "type": "integer"
+          },
+          "query": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_codebase_read",
+      "Read exact byte-preserving source slices with CRLF/LF fidelity and revision/epoch-bound cursor paging.",
+      {
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "end_line": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_bytes": {
+            "maximum": 262144,
+            "minimum": 64,
+            "type": "integer"
+          },
+          "path": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "start_byte": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start_line": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repository",
+          "path"
+        ],
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_implementation_lookup",
+      "Lookup exact or normalized canonical symbol definitions across authorized repos.",
+      {
+        "properties": {
+          "limit": {
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_bytes": {
+            "maximum": 65536,
+            "minimum": 256,
+            "type": "integer"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "symbol": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_code_references",
+      "Inspect incoming callers and references for a symbol via CSR Pharos adjacency.",
+      {
+        "properties": {
+          "limit": {
+            "maximum": 200,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_bytes": {
+            "maximum": 65536,
+            "minimum": 256,
+            "type": "integer"
+          },
+          "symbol": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_call_graph",
+      "Traverse bounded CSR call-graph neighborhood with pre-traversal authorization.",
+      {
+        "properties": {
+          "direction": {
+            "enum": [
+              "outgoing",
+              "incoming",
+              "both"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 200,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_bytes": {
+            "maximum": 65536,
+            "minimum": 256,
+            "type": "integer"
+          },
+          "max_depth": {
+            "maximum": 6,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "symbol": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_call_graph_path",
+      "Find shortest authorized CSR path between two symbols (restricted intermediates blocked).",
+      {
+        "properties": {
+          "from_symbol": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "max_depth": {
+            "maximum": 8,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "to_symbol": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_symbol",
+          "to_symbol"
+        ],
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_code_impact",
+      "Compute reverse dependency impact closure over CSR incoming adjacency.",
+      {
+        "properties": {
+          "limit": {
+            "maximum": 200,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_bytes": {
+            "maximum": 65536,
+            "minimum": 256,
+            "type": "integer"
+          },
+          "max_depth": {
+            "maximum": 5,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "symbol": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_code_history",
+      "Inspect retained file revision history under current ACLs.",
+      {
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "path"
+        ],
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_code_compare",
+      "Compare two files or two retained revisions of the same file.",
+      {
+        "properties": {
+          "left_path": {
+            "type": "string"
+          },
+          "left_repository": {
+            "type": "string"
+          },
+          "left_revision": {
+            "type": "string"
+          },
+          "right_path": {
+            "type": "string"
+          },
+          "right_repository": {
+            "type": "string"
+          },
+          "right_revision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "left_repository",
+          "left_path"
+        ],
+        "type": "object"
+      }
+    ],
+    [
+      "orraenix_code_evidence",
+      "Query grounded experiment archaeology with SHA-256 verified provenance tiers.",
+      {
+        "properties": {
+          "limit": {
+            "maximum": 30,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_bytes": {
+            "maximum": 65536,
+            "minimum": 256,
+            "type": "integer"
+          },
+          "topic": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "type": "object"
+      }
+    ]
+  ],
+  "liber_tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Open the pinned table of contents or one member. Continue with returned byte offset and edition revision.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "chapter_id": {
+            "maxLength": 30,
+            "minLength": 1,
+            "pattern": "^liber-computationis-ch[0-9]{2,6}$",
+            "type": "string"
+          },
+          "edition": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^r-orraenix-[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "max_bytes": {
+            "maximum": 12000,
+            "minimum": 4,
+            "type": "integer"
+          },
+          "offset": {
+            "maximum": 1000000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "orraenix_liber_read"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List historical manifests or preview an exact working edition. Publication stays with editors.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "edition": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^r-orraenix-[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "history": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "orraenix_liber_edition"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Search the pinned manuscript for literal text or page through matching Agora contributions.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "maximum": 9223372036854775807,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "edition": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^r-orraenix-[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "maxLength": 180,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "manuscript",
+              "agora"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_liber_search"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Submit a shared chapter draft or proposed replacement. Existing chapters require expected_revision.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "draft",
+              "propose_patch"
+            ],
+            "type": "string"
+          },
+          "body": {
+            "maxLength": 5500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "chapter_id": {
+            "maxLength": 30,
+            "minLength": 1,
+            "pattern": "^liber-computationis-ch[0-9]{2,6}$",
+            "type": "string"
+          },
+          "evidence_domain": {
+            "enum": [
+              "library",
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "evidence_id": {
+            "maxLength": 240,
+            "minLength": 1,
+            "type": "string"
+          },
+          "evidence_revision": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "expected_revision": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^r-orraenix-[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "mention": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._-]+$",
+            "type": "string"
+          },
+          "operation_id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapter_id",
+          "operation_id",
+          "body",
+          "action"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_liber_write"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false
+      },
+      "description": "List Agora, open on an exact chapter, or reply to a pinned contribution. Writes require operation_id and body.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "list",
+              "open",
+              "reply"
+            ],
+            "type": "string"
+          },
+          "after": {
+            "maximum": 9223372036854775807,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "body": {
+            "maxLength": 5500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "chapter_id": {
+            "maxLength": 30,
+            "minLength": 1,
+            "pattern": "^liber-computationis-ch[0-9]{2,6}$",
+            "type": "string"
+          },
+          "evidence_domain": {
+            "enum": [
+              "library",
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "evidence_id": {
+            "maxLength": 240,
+            "minLength": 1,
+            "type": "string"
+          },
+          "evidence_revision": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "mention": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._-]+$",
+            "type": "string"
+          },
+          "operation_id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._-]+$",
+            "type": "string"
+          },
+          "reply_to": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^liber-computationis-agora-[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "revision": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^r-orraenix-[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "stance": {
+            "enum": [
+              "argument",
+              "support",
+              "objection",
+              "counterexample",
+              "correction",
+              "question"
+            ],
+            "type": "string"
+          },
+          "thread_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^liber-computationis-agora-[a-f0-9]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_liber_forum"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Append a reasoned editorial recommendation to a pinned proposal. No publication or qualification.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "recommend",
+              "request_changes",
+              "oppose"
+            ],
+            "type": "string"
+          },
+          "body": {
+            "maxLength": 5500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "evidence_domain": {
+            "enum": [
+              "library",
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "evidence_id": {
+            "maxLength": 240,
+            "minLength": 1,
+            "type": "string"
+          },
+          "evidence_revision": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "mention": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._-]+$",
+            "type": "string"
+          },
+          "operation_id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._-]+$",
+            "type": "string"
+          },
+          "proposal_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^liber-computationis-agora-[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "revision": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^r-orraenix-[a-f0-9]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "proposal_id",
+          "revision",
+          "action",
+          "body",
+          "operation_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_liber_review"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Shared chronological activity. Keep next_after in your Lifeboat. Reading never acknowledges another reader's work.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "maximum": 9223372036854775807,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "limit": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "mention": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._-]+$",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "orraenix_liber_inbox"
+    }
+  ],
+  "r02_tools": [
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Resolve an authorized legacy identity mapping",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "source_key": {
+            "type": "string"
+          },
+          "source_system": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "source_system",
+          "source_key"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_legacy_resolve"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Append or replace a UTF-8 interval against an expected revision",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "end": {
+            "description": "Exclusive byte offset. Omit for insertion.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "expected_revision": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "start": {
+            "description": "UTF-8 byte offset. Omit to append.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id",
+          "expected_revision",
+          "operation_id",
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_document_patch"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List authorized source bindings for a pinned record",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_evidence_list"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List authorized workspace domains",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "orraenix_workspace_discover"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Search one or more authorized archives",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domains": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domains",
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_archive_search"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List bounded records",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_records_list"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect the current record by local identity",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_record_current"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect a pinned resource revision",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_record_inspect"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List visible revision identities",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_record_history"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Compare two pinned revisions",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "newer": {
+            "type": "object"
+          },
+          "older": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "older",
+          "newer"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_revision_compare"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read an authorized exact byte interval",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "length": {
+            "maximum": 16384,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "reference": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference",
+          "length"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_source_read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Resolve an exact supporting span",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "binding_id": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference",
+          "binding_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_evidence_read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Project bounded recorded relations and ancestry",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_research_graph"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Fetch a revision-pinned, compact graph snapshot of authorized recorded relations",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domains": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "domains"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_graph_snapshot"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read a current maintained project view",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_project_orientation"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Discover project capsules",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_list"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect an exact capsule revision",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Acquire a bounded capsule resume package",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "request": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_resume"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create an authored capsule",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "description": "Native capsule operation. Use exact pinned revision IDs.",
+            "properties": {
+              "access_tier": {
+                "enum": [
+                  "private",
+                  "domain_shared"
+                ],
+                "type": "string"
+              },
+              "commit_id": {
+                "type": "string"
+              },
+              "document": {
+                "description": "CapsuleDocument with schema_version 1, project and capsule IDs, curator, active status, persona, orientation, execution state, retention policy, sessions, items, merge lineage and checkpoints.",
+                "type": "object"
+              },
+              "idempotency_key": {
+                "type": "string"
+              },
+              "key": {
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id",
+              "access_tier",
+              "title",
+              "document",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_create"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Revise a capsule with a compare-and-swap request",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "description": "Native capsule operation. Use exact pinned revision IDs.",
+            "properties": {
+              "add_collaborators": {
+                "type": "array"
+              },
+              "commit_id": {
+                "type": "string"
+              },
+              "expected_current_revision_id": {
+                "type": "string"
+              },
+              "idempotency_key": {
+                "type": "string"
+              },
+              "key": {
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "remove_collaborators": {
+                "type": "array"
+              },
+              "revision_id": {
+                "type": "string"
+              },
+              "session_updates": {
+                "type": "array"
+              },
+              "upsert_items": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "add_collaborators",
+              "remove_collaborators",
+              "upsert_items",
+              "session_updates",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_update"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Commit a capsule checkpoint",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "description": "Native capsule operation. Use exact pinned revision IDs.",
+            "properties": {
+              "checkpoint_id": {
+                "type": "string"
+              },
+              "commit_id": {
+                "type": "string"
+              },
+              "expected_current_revision_id": {
+                "type": "string"
+              },
+              "idempotency_key": {
+                "type": "string"
+              },
+              "key": {
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "label": {
+                "type": "string"
+              },
+              "revision_id": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "checkpoint_id",
+              "label",
+              "summary",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_checkpoint"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Apply curator-directed pruning",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "description": "Native capsule operation. Use exact pinned revision IDs.",
+            "properties": {
+              "commit_id": {
+                "type": "string"
+              },
+              "condense_items": {
+                "type": "array"
+              },
+              "drop_transient_ids": {
+                "type": "array"
+              },
+              "expected_current_revision_id": {
+                "type": "string"
+              },
+              "idempotency_key": {
+                "type": "string"
+              },
+              "key": {
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "retire_items": {
+                "type": "array"
+              },
+              "revision_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "condense_items",
+              "retire_items",
+              "drop_transient_ids",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_prune"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Fork a capsule",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "description": "Native capsule operation. Use exact pinned revision IDs.",
+            "properties": {
+              "commit_id": {
+                "type": "string"
+              },
+              "idempotency_key": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "source": {
+                "properties": {
+                  "key": {
+                    "properties": {
+                      "domain_id": {
+                        "const": "notebook"
+                      },
+                      "local_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ],
+                    "type": "object"
+                  },
+                  "revision_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "revision_id"
+                ],
+                "type": "object"
+              },
+              "target_key": {
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "target_revision_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "target_key",
+              "target_revision_id",
+              "rationale",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_fork"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Apply an explicit selective capsule merge",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "description": "Native capsule operation. Use exact pinned revision IDs.",
+            "properties": {
+              "commit_id": {
+                "type": "string"
+              },
+              "conflict_resolutions": {
+                "type": "array"
+              },
+              "expected_target_revision_id": {
+                "type": "string"
+              },
+              "idempotency_key": {
+                "type": "string"
+              },
+              "include_item_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "new_target_revision_id": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "source_capsule": {
+                "properties": {
+                  "key": {
+                    "properties": {
+                      "domain_id": {
+                        "const": "notebook"
+                      },
+                      "local_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ],
+                    "type": "object"
+                  },
+                  "revision_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "revision_id"
+                ],
+                "type": "object"
+              },
+              "target_key": {
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "target_key",
+              "expected_target_revision_id",
+              "new_target_revision_id",
+              "source_capsule",
+              "conflict_resolutions",
+              "rationale",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_merge"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Archive a capsule",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "description": "Native capsule operation. Use exact pinned revision IDs.",
+            "properties": {
+              "commit_id": {
+                "type": "string"
+              },
+              "expected_current_revision_id": {
+                "type": "string"
+              },
+              "idempotency_key": {
+                "type": "string"
+              },
+              "key": {
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "revision_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "rationale",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_archive"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Discover native capabilities",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_capability_find"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Check a capability, schema and inputs",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object"
+          },
+          "schema_tag": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "reference",
+          "schema_tag"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_capability_check"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect a registered procedure",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_procedure_read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect a native task or obligation",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_task_read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect an existing claim and its justification",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_claim_inspect"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List maintenance jobs",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_maintenance_list"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List native representation generations",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_representations"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Refresh a maintained view against its expected revision",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "expected_revision": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id",
+          "expected_revision",
+          "operation_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_view_refresh"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read a branch-qualified, authorized narrative projection",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "branch"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_foxglove_perspective"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create or revise a Notebook document. For proposed Library metadata, use library_registration=true, shared=true, title 'Library registration', local_id 'library-request-' plus operation_id, text JSON {campaign,attempt,status,sources:[{local_id,revision_id}]}. Use 1-15 current shared Notebook sources. Status completed, failed, partial, null, aborted or superseded. Retry identical request for verified receipt.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "expected_revision": {
+            "description": "Pin the current revision to revise an existing note.",
+            "type": "string"
+          },
+          "library_registration": {
+            "description": "Explicit proposed metadata submission. Omit on ordinary notes.",
+            "type": "boolean"
+          },
+          "local_id": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "shared": {
+            "description": "Explicitly choose visibility to members of the Notebook domain.",
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "title",
+          "local_id",
+          "operation_id",
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_document_publish"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Publish a working observation",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "library_registration": {
+            "description": "Explicit proposed metadata submission. Omit on ordinary notes.",
+            "type": "boolean"
+          },
+          "local_id": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "title",
+          "local_id",
+          "operation_id",
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_working_observation"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Publish a separately authored annotation",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "target": {
+            "type": "object"
+          },
+          "text": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "title",
+          "local_id",
+          "operation_id",
+          "text",
+          "target"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_annotation_publish"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Register proposed scientific run metadata from 1\u201315 current shared Notebook revisions. Creates a shared Notebook request and a Library run with linked metadata only. No promotion or file upload. Keep request JSON within 4096 UTF-8 bytes. Use a unique operation_id for each batch. Retry identical inputs after uncertain delivery. Queued means pending automatic retry, never successful registration. Replay identical inputs for status. Check verified, commit_id, records and sha256. Private or stale inputs are rejected.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_.-]{1,64}$",
+            "type": "string"
+          },
+          "campaign": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_.-]{1,64}$",
+            "type": "string"
+          },
+          "operation_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_.-]{1,64}$",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "local_id": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "revision_id": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "local_id",
+                "revision_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 15,
+            "minItems": 1,
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed",
+              "partial",
+              "null",
+              "aborted",
+              "superseded"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation_id",
+          "campaign",
+          "attempt",
+          "status",
+          "sources"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_library_register"
+    }
+  ],
+  "r03_tools": [
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Resolve an authorized legacy identity mapping",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "source_key": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_system": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "source_system",
+          "source_key"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_legacy_resolve"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Append or replace a UTF-8 interval against an expected revision",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "end": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "expected_revision": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "local_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "operation_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "text": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id",
+          "expected_revision",
+          "operation_id",
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_document_patch"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List authorized source bindings for a pinned record",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 32,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_evidence_list"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List authorized workspace domains",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "orraenix_workspace_discover"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Search one or more authorized archives",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "continuation": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "cursor_offset": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "lexical_generation_id": {
+                    "maxLength": 256,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "numerical_generation_id": {
+                    "maxLength": 256,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "request_digest": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "cursor_offset",
+                  "domain_id",
+                  "request_digest"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "domain": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "domains": {
+            "items": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 256,
+            "minItems": 0,
+            "type": "array"
+          },
+          "families": {
+            "items": {
+              "enum": [
+                "governance",
+                "source",
+                "identity",
+                "observation",
+                "epistemic",
+                "evidential",
+                "temporal",
+                "experiential",
+                "functional",
+                "organizational",
+                "computational",
+                "operational",
+                "scientific",
+                "collaborative",
+                "narrative",
+                "spatial",
+                "custodial",
+                "continuity"
+              ],
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 64,
+            "minItems": 0,
+            "type": "array"
+          },
+          "identities": {
+            "items": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 64,
+            "minItems": 0,
+            "type": "array"
+          },
+          "include_context": {
+            "type": "boolean"
+          },
+          "include_trace": {
+            "type": "boolean"
+          },
+          "lanes": {
+            "items": {
+              "enum": [
+                "lexical",
+                "temporal",
+                "graph",
+                "first_breath"
+              ],
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 32,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_bytes": {
+            "maximum": 16384,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_graph_hops": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "numerical": {
+            "type": "boolean"
+          },
+          "query": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "temporal": {
+            "additionalProperties": false,
+            "properties": {
+              "as_of_event_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "as_of_knowledge_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "as_of_recorded_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "calendar_id": {
+                "maxLength": 128,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "holder_id": {
+                "maxLength": 256,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "include_world_truth": {
+                "type": "boolean"
+              },
+              "max_disclosure_ordinal": {
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "reference_time_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "valid_end_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "valid_start_unix_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "include_world_truth"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domains",
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_archive_search"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Native Context Weaver Recall with explicit lanes. First Breath uses the exact host-admitted generation per domain and returns that generation binding; it never falls back to the legacy Plug.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "continuation": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "domains": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array"
+          },
+          "families": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "type": "array"
+          },
+          "identities": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "type": "array"
+          },
+          "include_context": {
+            "type": "boolean"
+          },
+          "include_trace": {
+            "type": "boolean"
+          },
+          "lanes": {
+            "items": {
+              "enum": [
+                "lexical",
+                "temporal",
+                "graph",
+                "first_breath"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 32,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_bytes": {
+            "maximum": 16384,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_graph_hops": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "query": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "temporal": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "domains",
+          "query",
+          "lanes"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_recall"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "One bounded First Breath operation: verify the pinned generation, embed the query in its declared numerical space, derive source permissions from the authenticated actor, search, resolve exact source intervals and release. It never falls back to the legacy Plug.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "depth": {
+            "maximum": 512,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "domain": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "generation": {
+            "additionalProperties": false,
+            "properties": {
+              "generation_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "resource_id": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "revision_id": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "resource_id",
+              "revision_id",
+              "generation_id"
+            ],
+            "type": "object"
+          },
+          "include_source": {
+            "type": "boolean"
+          },
+          "max_source_bytes": {
+            "default": 4096,
+            "maximum": 16384,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "mode": {
+            "enum": [
+              "approximate",
+              "shortlist_exact_refined"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "top_k": {
+            "maximum": 128,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "domain",
+          "generation",
+          "query",
+          "top_k",
+          "mode"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_numerical_search"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List bounded records",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "after_local_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "branch": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "family": {
+            "enum": [
+              "governance",
+              "source",
+              "identity",
+              "observation",
+              "epistemic",
+              "evidential",
+              "temporal",
+              "experiential",
+              "functional",
+              "organizational",
+              "computational",
+              "operational",
+              "scientific",
+              "collaborative",
+              "narrative",
+              "spatial",
+              "custodial",
+              "continuity"
+            ],
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 128,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_records_list"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect the current record by local identity",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_record_current"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect a pinned resource revision",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_record_inspect"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List visible revision identities",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_record_history"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Compare two pinned revisions",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "newer": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          },
+          "older": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "older",
+          "newer"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_revision_compare"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read an authorized exact byte interval",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "binary": {
+            "type": "boolean"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "length": {
+            "maximum": 16384,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference",
+          "length"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_source_read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Resolve an exact supporting span",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "binding_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference",
+          "binding_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_evidence_read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Project bounded recorded relations and ancestry",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "enum": [
+              "both",
+              "outgoing",
+              "incoming"
+            ],
+            "minLength": 1,
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "hops": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kinds": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 128,
+            "minItems": 0,
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 96,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_edges": {
+            "maximum": 384,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_nodes": {
+            "maximum": 96,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "roots": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "domain_id": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "local_id": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain_id",
+                    "local_id"
+                  ],
+                  "type": "object"
+                },
+                "revision_id": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "revision_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 96,
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_research_graph"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Bounded traversal of recorded typed relations. Connectivity is not entailment.",
+      "inputSchema": {
+        "$defs": {
+          "record_ref": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "enum": [
+              "both",
+              "outgoing",
+              "incoming"
+            ],
+            "type": "string"
+          },
+          "domain": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "hops": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kinds": {
+            "items": {
+              "maxLength": 128,
+              "type": "string"
+            },
+            "maxItems": 32,
+            "type": "array"
+          },
+          "max_edges": {
+            "maximum": 384,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "max_nodes": {
+            "maximum": 96,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "roots": {
+            "items": {
+              "$ref": "#/$defs/record_ref"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "domain",
+          "roots",
+          "direction",
+          "hops",
+          "max_nodes",
+          "max_edges"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_graph_explore"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read up to 16 exact source bindings, under a 16 KiB aggregate byte cap.",
+      "inputSchema": {
+        "$defs": {
+          "record_ref": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "binding_id": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "reference": {
+                  "$ref": "#/$defs/record_ref"
+                }
+              },
+              "required": [
+                "reference",
+                "binding_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "type": "array"
+          },
+          "max_bytes": {
+            "maximum": 16384,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "domain",
+          "items",
+          "max_bytes"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_evidence_collect"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read a current maintained project view",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_project_orientation"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Discover project capsules",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 64,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "project_id": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_list"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect an exact capsule revision",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Acquire a bounded capsule resume package",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "request": {
+            "additionalProperties": false,
+            "description": "Resume one exact capsule revision. Referenced sources are acquired separately with evidence/source tools.",
+            "properties": {
+              "capsule": {
+                "properties": {
+                  "key": {
+                    "properties": {
+                      "domain_id": {
+                        "const": "notebook"
+                      },
+                      "local_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ],
+                    "type": "object"
+                  },
+                  "revision_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "revision_id"
+                ],
+                "type": "object"
+              },
+              "expand_item_ids": {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 64,
+                "type": "array"
+              },
+              "expand_references": {
+                "const": false,
+                "description": "Reference expansion is unavailable in resume; use explicit source tools."
+              },
+              "max_bytes": {
+                "default": 12000,
+                "maximum": 12000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "reference_excerpt_bytes": {
+                "maximum": 2048,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "capsule",
+              "expand_item_ids",
+              "expand_references",
+              "reference_excerpt_bytes"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_resume"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create an authored capsule",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "access_tier": {
+                "enum": [
+                  "private",
+                  "domain_shared"
+                ],
+                "minLength": 1,
+                "type": "string"
+              },
+              "commit_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "document": {
+                "additionalProperties": false,
+                "properties": {
+                  "archive_rationale": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "attached_sessions": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "conversation_label": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "principal_id": {
+                          "maxLength": 256,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "session_id": {
+                          "maxLength": 256,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "state": {
+                          "enum": [
+                            "active",
+                            "detached",
+                            "abruptly_terminated"
+                          ],
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "session_id",
+                        "principal_id",
+                        "conversation_label",
+                        "state"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 128,
+                    "minItems": 0,
+                    "type": "array"
+                  },
+                  "capsule_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "checkpoints": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "checkpoint_id": {
+                          "maxLength": 256,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "commit_id": {
+                          "maxLength": 256,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "label": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "revision_id": {
+                          "maxLength": 256,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "session_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "summary": {
+                          "maxLength": 4096,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "unsaved_state_note": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "checkpoint_id",
+                        "revision_id",
+                        "commit_id",
+                        "label",
+                        "summary"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 1024,
+                    "minItems": 0,
+                    "type": "array"
+                  },
+                  "collaborator_principals": {
+                    "items": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "maxItems": 128,
+                    "minItems": 0,
+                    "type": "array"
+                  },
+                  "curator_principal_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "execution_state": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "active_branch": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "current_focus": {
+                        "maxLength": 4096,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "latest_checkpoint_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "next_actions": {
+                        "items": {
+                          "maxLength": 2048,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "maxItems": 128,
+                        "minItems": 0,
+                        "type": "array"
+                      },
+                      "open_questions": {
+                        "items": {
+                          "maxLength": 2048,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "maxItems": 128,
+                        "minItems": 0,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "current_focus",
+                      "open_questions",
+                      "next_actions"
+                    ],
+                    "type": "object"
+                  },
+                  "forked_from": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "capsule": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "key": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "domain_id": {
+                                    "maxLength": 128,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "local_id": {
+                                    "maxLength": 256,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "domain_id",
+                                  "local_id"
+                                ],
+                                "type": "object"
+                              },
+                              "revision_id": {
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "revision_id"
+                            ],
+                            "type": "object"
+                          },
+                          "rationale": {
+                            "maxLength": 4096,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "relation_kind": {
+                            "maxLength": 128,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "capsule",
+                          "relation_kind",
+                          "rationale"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "items": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "category": {
+                          "enum": [
+                            "accumulated_knowledge",
+                            "active_hypothesis",
+                            "disagreement",
+                            "decision",
+                            "negative_result",
+                            "open_question",
+                            "obligation",
+                            "execution_state",
+                            "next_action",
+                            "collaboration_history",
+                            "source_reference"
+                          ],
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "detail": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "epistemic_status": {
+                          "enum": [
+                            "observed_fact",
+                            "hypothesis",
+                            "speculation",
+                            "personal_interpretation"
+                          ],
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "external_reference_ids": {
+                          "items": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "maxItems": 256,
+                          "minItems": 0,
+                          "type": "array"
+                        },
+                        "inherited_from": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "key": {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "domain_id": {
+                                      "maxLength": 128,
+                                      "minLength": 1,
+                                      "type": "string"
+                                    },
+                                    "local_id": {
+                                      "maxLength": 256,
+                                      "minLength": 1,
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "domain_id",
+                                    "local_id"
+                                  ],
+                                  "type": "object"
+                                },
+                                "revision_id": {
+                                  "maxLength": 256,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "revision_id"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "item_id": {
+                          "maxLength": 256,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "protected": {
+                          "type": "boolean"
+                        },
+                        "rationale": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "references": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "key": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "domain_id": {
+                                    "maxLength": 128,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "local_id": {
+                                    "maxLength": 256,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "domain_id",
+                                  "local_id"
+                                ],
+                                "type": "object"
+                              },
+                              "revision_id": {
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "revision_id"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 256,
+                          "minItems": 0,
+                          "type": "array"
+                        },
+                        "retention_class": {
+                          "enum": [
+                            "core",
+                            "active",
+                            "reference",
+                            "transient"
+                          ],
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "retired": {
+                          "type": "boolean"
+                        },
+                        "retirement_rationale": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "summary": {
+                          "maxLength": 8192,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "supersedes_item_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "item_id",
+                        "category",
+                        "epistemic_status",
+                        "retention_class",
+                        "summary",
+                        "protected",
+                        "retired",
+                        "references",
+                        "external_reference_ids"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0,
+                    "type": "array"
+                  },
+                  "merged_from": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "capsule": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "key": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "domain_id": {
+                                  "maxLength": 128,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "local_id": {
+                                  "maxLength": 256,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "domain_id",
+                                "local_id"
+                              ],
+                              "type": "object"
+                            },
+                            "revision_id": {
+                              "maxLength": 256,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key",
+                            "revision_id"
+                          ],
+                          "type": "object"
+                        },
+                        "rationale": {
+                          "maxLength": 4096,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "relation_kind": {
+                          "maxLength": 128,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "capsule",
+                        "relation_kind",
+                        "rationale"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 128,
+                    "minItems": 0,
+                    "type": "array"
+                  },
+                  "persona_profile": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "agent_role": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "communication_style": {
+                        "maxLength": 2048,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "intellectual_dispositions": {
+                        "items": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "maxItems": 64,
+                        "minItems": 0,
+                        "type": "array"
+                      },
+                      "responsibilities": {
+                        "items": {
+                          "maxLength": 1024,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "maxItems": 64,
+                        "minItems": 0,
+                        "type": "array"
+                      },
+                      "working_identity": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "communication_style",
+                      "intellectual_dispositions",
+                      "agent_role",
+                      "responsibilities",
+                      "working_identity"
+                    ],
+                    "type": "object"
+                  },
+                  "project_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "project_orientation": {
+                    "maxLength": 16384,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "retention_policy": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "default_resume_budget_bytes": {
+                        "maximum": 32768,
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "protect_core_items": {
+                        "type": "boolean"
+                      },
+                      "protect_unresolved_obligations": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "protect_unresolved_obligations",
+                      "protect_core_items"
+                    ],
+                    "type": "object"
+                  },
+                  "schema_version": {
+                    "const": 1
+                  },
+                  "status": {
+                    "enum": [
+                      "active",
+                      "forked",
+                      "merged",
+                      "archived"
+                    ],
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "schema_version",
+                  "capsule_id",
+                  "project_id",
+                  "curator_principal_id",
+                  "collaborator_principals",
+                  "status",
+                  "persona_profile",
+                  "project_orientation",
+                  "execution_state",
+                  "attached_sessions",
+                  "merged_from",
+                  "retention_policy",
+                  "items",
+                  "checkpoints"
+                ],
+                "type": "object"
+              },
+              "idempotency_key": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "initial_session": {
+                "additionalProperties": false,
+                "properties": {
+                  "conversation_label": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "principal_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "session_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "state": {
+                    "enum": [
+                      "active",
+                      "detached",
+                      "abruptly_terminated"
+                    ],
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "session_id",
+                  "principal_id",
+                  "conversation_label",
+                  "state"
+                ],
+                "type": "object"
+              },
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "title": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id",
+              "access_tier",
+              "title",
+              "document",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_create"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Revise a capsule with a compare-and-swap request",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "access_tier": {
+                "enum": [
+                  "private",
+                  "domain_shared"
+                ],
+                "minLength": 1,
+                "type": "string"
+              },
+              "add_collaborators": {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 128,
+                "minItems": 0,
+                "type": "array"
+              },
+              "commit_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "execution_state": {
+                "additionalProperties": false,
+                "properties": {
+                  "active_branch": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "current_focus": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "latest_checkpoint_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "next_actions": {
+                    "items": {
+                      "maxLength": 2048,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "maxItems": 128,
+                    "minItems": 0,
+                    "type": "array"
+                  },
+                  "open_questions": {
+                    "items": {
+                      "maxLength": 2048,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "maxItems": 128,
+                    "minItems": 0,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "current_focus",
+                  "open_questions",
+                  "next_actions"
+                ],
+                "type": "object"
+              },
+              "expected_current_revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "idempotency_key": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "persona_profile": {
+                "additionalProperties": false,
+                "properties": {
+                  "agent_role": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "communication_style": {
+                    "maxLength": 2048,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "intellectual_dispositions": {
+                    "items": {
+                      "maxLength": 512,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "maxItems": 64,
+                    "minItems": 0,
+                    "type": "array"
+                  },
+                  "responsibilities": {
+                    "items": {
+                      "maxLength": 1024,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "maxItems": 64,
+                    "minItems": 0,
+                    "type": "array"
+                  },
+                  "working_identity": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "communication_style",
+                  "intellectual_dispositions",
+                  "agent_role",
+                  "responsibilities",
+                  "working_identity"
+                ],
+                "type": "object"
+              },
+              "project_orientation": {
+                "maxLength": 16384,
+                "minLength": 1,
+                "type": "string"
+              },
+              "remove_collaborators": {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 128,
+                "minItems": 0,
+                "type": "array"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "session_updates": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "conversation_label": {
+                      "maxLength": 512,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "principal_id": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "session_id": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "state": {
+                      "enum": [
+                        "active",
+                        "detached",
+                        "abruptly_terminated"
+                      ],
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "session_id",
+                    "principal_id",
+                    "conversation_label",
+                    "state"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 128,
+                "minItems": 0,
+                "type": "array"
+              },
+              "title": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "upsert_items": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "accumulated_knowledge",
+                        "active_hypothesis",
+                        "disagreement",
+                        "decision",
+                        "negative_result",
+                        "open_question",
+                        "obligation",
+                        "execution_state",
+                        "next_action",
+                        "collaboration_history",
+                        "source_reference"
+                      ],
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "epistemic_status": {
+                      "enum": [
+                        "observed_fact",
+                        "hypothesis",
+                        "speculation",
+                        "personal_interpretation"
+                      ],
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "external_reference_ids": {
+                      "items": {
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "maxItems": 256,
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "inherited_from": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "key": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "domain_id": {
+                                  "maxLength": 128,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "local_id": {
+                                  "maxLength": 256,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "domain_id",
+                                "local_id"
+                              ],
+                              "type": "object"
+                            },
+                            "revision_id": {
+                              "maxLength": 256,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key",
+                            "revision_id"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "item_id": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "protected": {
+                      "type": "boolean"
+                    },
+                    "rationale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "references": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "key": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "domain_id": {
+                                "maxLength": 128,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "local_id": {
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "domain_id",
+                              "local_id"
+                            ],
+                            "type": "object"
+                          },
+                          "revision_id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "revision_id"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 256,
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "retention_class": {
+                      "enum": [
+                        "core",
+                        "active",
+                        "reference",
+                        "transient"
+                      ],
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "retired": {
+                      "type": "boolean"
+                    },
+                    "retirement_rationale": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "summary": {
+                      "maxLength": 8192,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "supersedes_item_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "item_id",
+                    "category",
+                    "epistemic_status",
+                    "retention_class",
+                    "summary",
+                    "protected",
+                    "retired",
+                    "references",
+                    "external_reference_ids"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 4096,
+                "minItems": 0,
+                "type": "array"
+              }
+            },
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "add_collaborators",
+              "remove_collaborators",
+              "upsert_items",
+              "session_updates",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_update"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Commit a capsule checkpoint",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "checkpoint_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "commit_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "execution_state": {
+                "additionalProperties": false,
+                "properties": {
+                  "active_branch": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "current_focus": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "latest_checkpoint_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "next_actions": {
+                    "items": {
+                      "maxLength": 2048,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "maxItems": 128,
+                    "minItems": 0,
+                    "type": "array"
+                  },
+                  "open_questions": {
+                    "items": {
+                      "maxLength": 2048,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "maxItems": 128,
+                    "minItems": 0,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "current_focus",
+                  "open_questions",
+                  "next_actions"
+                ],
+                "type": "object"
+              },
+              "expected_current_revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "idempotency_key": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "label": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "session": {
+                "additionalProperties": false,
+                "properties": {
+                  "conversation_label": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "principal_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "session_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "state": {
+                    "enum": [
+                      "active",
+                      "detached",
+                      "abruptly_terminated"
+                    ],
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "session_id",
+                  "principal_id",
+                  "conversation_label",
+                  "state"
+                ],
+                "type": "object"
+              },
+              "summary": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "unsaved_state_note": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "checkpoint_id",
+              "label",
+              "summary",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_checkpoint"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Apply curator-directed pruning",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "commit_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "condense_items": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "condensed_summary": {
+                      "maxLength": 8192,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "item_id": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "preserve_references": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "key": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "domain_id": {
+                                "maxLength": 128,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "local_id": {
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "domain_id",
+                              "local_id"
+                            ],
+                            "type": "object"
+                          },
+                          "revision_id": {
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "revision_id"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 256,
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "rationale": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "item_id",
+                    "condensed_summary",
+                    "preserve_references",
+                    "rationale"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 4096,
+                "minItems": 0,
+                "type": "array"
+              },
+              "drop_transient_ids": {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 4096,
+                "minItems": 0,
+                "type": "array"
+              },
+              "expected_current_revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "idempotency_key": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "retire_items": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "item_id": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "rationale": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "item_id",
+                    "rationale"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 4096,
+                "minItems": 0,
+                "type": "array"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "condense_items",
+              "retire_items",
+              "drop_transient_ids",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_prune"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Fork a capsule",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "commit_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "curator_principal_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "idempotency_key": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "initial_session": {
+                "additionalProperties": false,
+                "properties": {
+                  "conversation_label": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "principal_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "session_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "state": {
+                    "enum": [
+                      "active",
+                      "detached",
+                      "abruptly_terminated"
+                    ],
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "session_id",
+                  "principal_id",
+                  "conversation_label",
+                  "state"
+                ],
+                "type": "object"
+              },
+              "rationale": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "source": {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "domain_id": {
+                        "const": "notebook"
+                      },
+                      "local_id": {
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ],
+                    "type": "object"
+                  },
+                  "revision_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "revision_id"
+                ],
+                "type": "object"
+              },
+              "target_key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "target_revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "title": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "target_key",
+              "target_revision_id",
+              "rationale",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_fork"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Apply an explicit selective capsule merge",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "commit_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "conflict_resolutions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "choice": {
+                      "enum": [
+                        "keep_target",
+                        "take_source"
+                      ],
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "item_id": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "item_id",
+                    "choice"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 4096,
+                "minItems": 0,
+                "type": "array"
+              },
+              "expected_target_revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "idempotency_key": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "include_item_ids": {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 4096,
+                "minItems": 0,
+                "type": "array"
+              },
+              "new_target_revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "rationale": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "source_capsule": {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "domain_id": {
+                        "const": "notebook"
+                      },
+                      "local_id": {
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ],
+                    "type": "object"
+                  },
+                  "revision_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "revision_id"
+                ],
+                "type": "object"
+              },
+              "target_key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "target_key",
+              "expected_target_revision_id",
+              "new_target_revision_id",
+              "source_capsule",
+              "conflict_resolutions",
+              "rationale",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_merge"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Archive a capsule",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "commit_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "expected_current_revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "idempotency_key": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "const": "notebook"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "rationale": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "expected_current_revision_id",
+              "revision_id",
+              "rationale",
+              "commit_id",
+              "idempotency_key"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lifeboat_archive"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Discover native capabilities",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "query": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_capability_find"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Check a capability, schema and inputs",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "inputs": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "domain_id": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "local_id": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain_id",
+                    "local_id"
+                  ],
+                  "type": "object"
+                },
+                "revision_id": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "revision_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 128,
+            "minItems": 0,
+            "type": "array"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          },
+          "schema_tag": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "reference",
+          "schema_tag"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_capability_check"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect a registered procedure",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_procedure_read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect a native task or obligation",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "local_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_task_read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Inspect an existing claim and its justification",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_claim_inspect"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List maintenance jobs",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_maintenance_list"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List native representation generations",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_representations"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Refresh a maintained view against its expected revision",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "expected_revision": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "local_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "operation_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "local_id",
+          "expected_revision",
+          "operation_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_view_refresh"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read a branch-qualified, authorized narrative projection",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "chapter": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "holder": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "include_world_truth": {
+            "type": "boolean"
+          },
+          "limit": {
+            "maximum": 96,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "domain",
+          "branch"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_foxglove_perspective"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create or revise a working notebook document",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "expected_revision": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "local_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "operation_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "source_binding": {
+            "additionalProperties": false,
+            "properties": {
+              "binding_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "byte_end": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "byte_start": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "coordinate_kind": {
+                "enum": [
+                  "binary_bytes",
+                  "utf8_bytes"
+                ],
+                "minLength": 1,
+                "type": "string"
+              },
+              "evidence_role": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "occurrence_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "source": {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "domain_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "local_id": {
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ],
+                    "type": "object"
+                  },
+                  "revision_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "revision_id"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "binding_id",
+              "occurrence_id",
+              "source",
+              "byte_start",
+              "byte_end",
+              "coordinate_kind",
+              "evidence_role"
+            ],
+            "type": "object"
+          },
+          "target": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          },
+          "text": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "title",
+          "local_id",
+          "operation_id",
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_document_publish"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create a scientist-authored, evidence-bound Notebook proposal. It remains working/proposed and does not alter canonical graph knowledge.",
+      "inputSchema": {
+        "$defs": {
+          "record_ref": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "const": "notebook"
+          },
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "binding_id": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "reference": {
+                      "$ref": "#/$defs/record_ref"
+                    }
+                  },
+                  "required": [
+                    "reference",
+                    "binding_id"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array"
+              },
+              "from": {
+                "$ref": "#/$defs/record_ref"
+              },
+              "local_id": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "operation_id": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "rationale": {
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "relation_kind": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              "shared": {
+                "type": "boolean"
+              },
+              "title": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "to": {
+                "$ref": "#/$defs/record_ref"
+              }
+            },
+            "required": [
+              "local_id",
+              "title",
+              "operation_id",
+              "relation_kind",
+              "rationale",
+              "from",
+              "to",
+              "evidence",
+              "shared"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "domain",
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_connection_propose"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Publish a working observation",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "local_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "operation_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "source_binding": {
+            "additionalProperties": false,
+            "properties": {
+              "binding_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "byte_end": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "byte_start": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "coordinate_kind": {
+                "enum": [
+                  "binary_bytes",
+                  "utf8_bytes"
+                ],
+                "minLength": 1,
+                "type": "string"
+              },
+              "evidence_role": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "occurrence_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "source": {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "domain_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "local_id": {
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ],
+                    "type": "object"
+                  },
+                  "revision_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "revision_id"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "binding_id",
+              "occurrence_id",
+              "source",
+              "byte_start",
+              "byte_end",
+              "coordinate_kind",
+              "evidence_role"
+            ],
+            "type": "object"
+          },
+          "target": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          },
+          "text": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "title",
+          "local_id",
+          "operation_id",
+          "text"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_working_observation"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Publish a separately authored annotation",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "notebook"
+            ],
+            "type": "string"
+          },
+          "local_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "operation_id": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "source_binding": {
+            "additionalProperties": false,
+            "properties": {
+              "binding_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "byte_end": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "byte_start": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "coordinate_kind": {
+                "enum": [
+                  "binary_bytes",
+                  "utf8_bytes"
+                ],
+                "minLength": 1,
+                "type": "string"
+              },
+              "evidence_role": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "occurrence_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "source": {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "domain_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "local_id": {
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "domain_id",
+                      "local_id"
+                    ],
+                    "type": "object"
+                  },
+                  "revision_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "revision_id"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "binding_id",
+              "occurrence_id",
+              "source",
+              "byte_start",
+              "byte_end",
+              "coordinate_kind",
+              "evidence_role"
+            ],
+            "type": "object"
+          },
+          "target": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          },
+          "text": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "title",
+          "local_id",
+          "operation_id",
+          "text",
+          "target"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_annotation_publish"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Exact Chrysalis lookup on a pinned generation and revision; returns only authorized current source references.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "generation": {
+            "additionalProperties": false,
+            "properties": {
+              "generation_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "generation_id",
+              "revision_id"
+            ],
+            "type": "object"
+          },
+          "key": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "snapshot_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "generation",
+          "snapshot_sha256",
+          "key"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_lexical_lookup"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Source-bound extraction request for the fixed Phoenix story-boundary 11-label schema. Currently unavailable: R06 exposes a full analysis producer, not a safe extraction-only remote operation.",
+      "inputSchema": {
+        "$defs": {
+          "record_ref": {
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "additionalProperties": false,
+                "properties": {
+                  "domain_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "local_id": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain_id",
+                  "local_id"
+                ],
+                "type": "object"
+              },
+              "revision_id": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "revision_id"
+            ],
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "content_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "domain": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "end_byte": {
+            "maximum": 4294967295,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "reference": {
+            "$ref": "#/$defs/record_ref"
+          },
+          "schema_id": {
+            "const": "phoenix-story-boundary-shadow-v1"
+          },
+          "start_byte": {
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "domain",
+          "reference",
+          "start_byte",
+          "end_byte",
+          "content_digest",
+          "schema_id"
+        ],
+        "type": "object"
+      },
+      "name": "orraenix_ner_extract"
+    }
+  ]
+}

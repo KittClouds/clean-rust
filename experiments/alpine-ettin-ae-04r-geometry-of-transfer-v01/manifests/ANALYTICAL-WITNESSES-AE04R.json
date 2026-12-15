@@ -1,0 +1,279 @@
+{
+ "schema": "ae04r.analytical_witnesses/1",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "witnesses": [
+  {
+   "id": "W3",
+   "expected": {
+    "I_T_A": 0,
+    "I_T_B": 0,
+    "I_T_AB_bits": 1
+   },
+   "observed": {
+    "I_T_A": 0.0,
+    "I_T_B": 0.0,
+    "I_T_AB_bits": 1.0
+   },
+   "status": "reproduced",
+   "meaning": "Pairwise-independent inputs can be jointly perfectly informative: no single-input score ranks the pair."
+  },
+  {
+   "id": "W4",
+   "expected": "admissible relabelling reuses exactly; non-admissible one is refused by the key, or is isomorphic and then exact (no silent wrong transport)",
+   "admissible_key_matches_base": true,
+   "non_admissible_orders": 23,
+   "refused_by_key": 20,
+   "key_equal_isomorphic": 3,
+   "silent_wrong_values": 0,
+   "forced_transport_right_by_coincidence": 16,
+   "forced_transport_wrong": 4,
+   "forced_transport_error": 0,
+   "forced_wrong_examples": [
+    {
+     "order": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "forced": "1/2",
+     "optimum": "9/10"
+    },
+    {
+     "order": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "forced": "1/2",
+     "optimum": "9/10"
+    },
+    {
+     "order": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "forced": "1/2",
+     "optimum": "9/10"
+    }
+   ],
+   "base_root": "1",
+   "status": "reproduced",
+   "reading": "Every non-admissible order is either refused or isomorphic, and no silent wrong value occurs. A forced walk on a refused problem is wrong in some orders, so the key guard is load-bearing."
+  },
+  {
+   "id": "W5",
+   "expected": "composed value equals A alone (B worthless); B alone equals the prior accuracy 1/2",
+   "observed": {
+    "budget1": {
+     "composed": "1",
+     "A_alone": "1",
+     "B_alone": "1/2"
+    },
+    "budget2": {
+     "composed": "1",
+     "A_alone": "1",
+     "B_alone": "1/2"
+    }
+   },
+   "status": "reproduced"
+  },
+  {
+   "id": "W1",
+   "expected": {
+    "fixed": "0.9",
+    "adaptive": "0.95",
+    "delta": "0.05"
+   },
+   "family": "uniform prior, identify target, binary channels with reliability 1 or 9/10, M in {3,4}, 2-3 actions, budget 2-3",
+   "searched_instances": 7880,
+   "exact_realisation_found": true,
+   "exact_realisation": {
+    "M": 4,
+    "n_actions": 3,
+    "budget": 2,
+    "fixed": "9/10",
+    "adaptive": "19/20",
+    "delta": "1/20",
+    "fixed_sequence": [
+     "a1",
+     "a2"
+    ],
+    "pool": [
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "1"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "1"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "9/10"
+     ]
+    ]
+   },
+   "largest_delta_found": {
+    "M": 4,
+    "n_actions": 3,
+    "budget": 2,
+    "fixed": "3/4",
+    "adaptive": "1",
+    "delta": "1/4",
+    "fixed_sequence": [
+     "a0",
+     "a1"
+    ],
+    "pool": [
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "1"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      "1"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "1"
+     ]
+    ]
+   },
+   "status": "realised_by_construction_in_family",
+   "caveat": "A realisation is a mechanism witness inside the declared family, not evidence about a population."
+  },
+  {
+   "id": "W2",
+   "expected": {
+    "optimal": "1.0",
+    "greedy_target_risk": "0.4"
+   },
+   "family": "uniform prior over 4 worlds, identify target, binary channels (reliability 1 or 9/10), 3-4 actions, budget 2; only instances with optimum 1 considered",
+   "searched_instances_with_optimum_1": 5287,
+   "exact_realisation_found": false,
+   "exact_realisation": null,
+   "closest_to_0.4": {
+    "n_actions": 3,
+    "budget": 2,
+    "optimal": "1",
+    "greedy_target_risk": "3/4",
+    "greedy_info_gain": "1",
+    "pool": [
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "1"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      "1"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "1"
+     ]
+    ]
+   },
+   "status": "not_reproduced_in_family",
+   "caveat": "Mechanism witness inside the declared family."
+  },
+  {
+   "id": "W2-wide",
+   "expected": {
+    "optimal": "1.0",
+    "greedy_target_risk": "0.4"
+   },
+   "family": "uniform prior over 4 worlds, identify target, binary channels (reliability 1 or 9/10), 3-4 actions, budget 2; only instances with optimum 1 considered",
+   "searched_instances_with_optimum_1": 716,
+   "exact_realisation_found": false,
+   "exact_realisation": null,
+   "closest_to_0.4": {
+    "n_actions": 3,
+    "budget": 2,
+    "optimal": "1",
+    "greedy_target_risk": "3/4",
+    "greedy_info_gain": "1",
+    "pool": [
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "1"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      "1"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "1"
+     ]
+    ]
+   },
+   "status": "not_reproduced_in_family",
+   "caveat": "Mechanism witness inside the declared family."
+  }
+ ]
+}

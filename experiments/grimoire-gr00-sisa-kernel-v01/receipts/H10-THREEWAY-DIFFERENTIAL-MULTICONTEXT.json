@@ -1,0 +1,64 @@
+{
+  "schema": "grimoire.gr00.hardening.three-way-differential-receipt.v01",
+  "population": "multictx-v04",
+  "evaluators": {
+    "A": {
+      "role": "Rust K0 candidate",
+      "output": "multictx-A-rust-output.txt",
+      "sha256": "36b2b61b1607df8c9b2e542dc288d09c668c8304c9d0d606f522c74907df8dff",
+      "lines": 35041
+    },
+    "B": {
+      "role": "existing v03 regression reference",
+      "output": "multictx-B-v03-reference-output.txt",
+      "sha256": "36b2b61b1607df8c9b2e542dc288d09c668c8304c9d0d606f522c74907df8dff",
+      "lines": 35041
+    },
+    "C": {
+      "role": "independently derived clean-room reference",
+      "output": "multictx-C-cleanroom-output-EMPTY-format-error.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0
+    }
+  },
+  "pairs": [
+    {
+      "pair": "A-B",
+      "counts": {
+        "length_a": 35041,
+        "length_b": 35041,
+        "length_equal": 1,
+        "identical": 35041,
+        "only_in_a": 0,
+        "only_in_b": 0
+      },
+      "differing_fields": {},
+      "examples": []
+    },
+    {
+      "pair": "A-C",
+      "counts": {
+        "length_a": 35041,
+        "length_b": 0,
+        "length_equal": 0,
+        "only_in_a": 35041,
+        "only_in_b": 0
+      },
+      "differing_fields": {},
+      "examples": []
+    },
+    {
+      "pair": "B-C",
+      "counts": {
+        "length_a": 35041,
+        "length_b": 0,
+        "length_equal": 0,
+        "only_in_a": 35041,
+        "only_in_b": 0
+      },
+      "differing_fields": {},
+      "examples": []
+    }
+  ],
+  "classification_status": "NOT CLASSIFIED: see the reconciliation log for each discrepancy"
+}

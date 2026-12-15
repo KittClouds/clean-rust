@@ -1,0 +1,3 @@
+# Replay preflight attempt A001
+
+The runner exited before starting any Python replay. It assumed manifest members had a `path` property; the pinned manifest uses `name`. The failure receipt is `results/BCI02-REPLAY-PREFLIGHT-FAILURE-A001.json` and records the launched runner SHA-256. No archive, extraction, expected output, or replay result was modified. The runner was corrected and copied into the separately identified A002 replay directory. The corrected A002 run is the first execution attempt.

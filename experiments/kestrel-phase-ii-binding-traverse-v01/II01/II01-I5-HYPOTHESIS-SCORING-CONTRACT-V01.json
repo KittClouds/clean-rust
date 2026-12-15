@@ -1,0 +1,68 @@
+{
+  "development_only": true,
+  "hypothesis_files": {
+    "101": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I5\\attempt-001\\seed-101-hypotheses.jsonl",
+      "sha256": "ce8c54d989e51d9000e61c4780a2edd4d883ceea037e6548ba5481bc260d4426"
+    },
+    "202": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I5\\attempt-001\\seed-202-hypotheses.jsonl",
+      "sha256": "a92c1cfe0f47b73f11c3c5f8a25dc914cbc88e2cd50c3420088a5af87bfc89c8"
+    },
+    "303": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I5\\attempt-001\\seed-303-hypotheses.jsonl",
+      "sha256": "ed5de76864b8b0f5c2391bcde8a2e5ce531a4a062e82d0a1f737b81711976942"
+    }
+  },
+  "hypothesis_manifest_sha256": "04fc0d91d53d1d61922d4a374c0efe9817dc9afb60ddd9b9cc0cd7ed1418ad29",
+  "limitations": [
+    "This is developmental scoring on previously exposed DEV.",
+    "Gold inclusion is an oracle coverage diagnostic, not a deployed hypothesis selector.",
+    "The score menu is not probability-calibrated."
+  ],
+  "outcomes": {
+    "document_eligibility": "At least two uniquely exact-span-aligned predicted-resolved mentions with a resolved gold entity ID.",
+    "family_reporting": "Report B1-B8 separately and keep seeds as repeated evaluations of the same DEV population.",
+    "local_component_inclusion": "Within each predicted positive-margin component, compare retained local hypotheses restricted to eligible aligned resolved occurrences.",
+    "strict_inclusion": "A retained hypothesis is included if its projected equivalence partition exactly matches the gold partition over every eligible mention in that document; compare membership, not arbitrary cluster labels.",
+    "trivial_documents": "Documents with fewer than two eligible mentions are reported separately and excluded from the strict inclusion denominator.",
+    "uncertainty": "5,000 source-root-cluster bootstrap draws for paired differences in strict inclusion rates; fixed seed 20261203."
+  },
+  "output_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\scores\\II01-I5-AMBIGUITY-PRESERVATION-ATLAS-V01.json",
+  "pair_files": {
+    "101": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\attempt-003\\seed-101-pairwise.jsonl.gz",
+      "sha256": "f4dc831eb473031dc899afc078b4c8609100b9f08e3dce735c3c9961fd8701b8"
+    },
+    "202": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\attempt-003\\seed-202-pairwise.jsonl.gz",
+      "sha256": "a1c225a437d6549fc6618b423863020078822d4fcc130837d39e84468cd3787f"
+    },
+    "303": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\attempt-003\\seed-303-pairwise.jsonl.gz",
+      "sha256": "bdfa1aef1e792b5b555cd7b51c3a2287820c9785015c29e28768e90bbd06668f"
+    }
+  },
+  "parent_execution_contract_sha256": "21af889e55c2c21d03f116e172c3f6eeed212802db7260df65b6dd352dc58cd8",
+  "population": {
+    "documents_per_seed": 640,
+    "families": 8,
+    "roots": 160,
+    "seeds": [
+      101,
+      202,
+      303
+    ]
+  },
+  "prediction_audit_correction_sha256": "48fec3fd54e870ae468d62173822ef6dac290c7f11f6689e4483dd042dde667a",
+  "qualification": false,
+  "schema": "kestrel.ii01.i5-hypothesis-scoring-contract.v1",
+  "scoring_script_path": "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II01\\src\\score_i5_hypotheses.py",
+  "scoring_script_sha256": "ee0a7db1efaa36fcbb9e414aff6471dc2c00aa79aac6e93a84bf28f738b42b08",
+  "source_map_path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\source_map.jsonl",
+  "source_map_sha256": "8f8dba134b40701b851ef7902eccd87af74fe0aac2f26c52ba7d20eb4063f91b",
+  "status": "FROZEN_BEFORE_I5_DEV_SCORING",
+  "target_access": "scoring stage only, after hypothesis prediction manifest and parity correction are committed",
+  "target_path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\targets.jsonl",
+  "target_sha256": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9"
+}

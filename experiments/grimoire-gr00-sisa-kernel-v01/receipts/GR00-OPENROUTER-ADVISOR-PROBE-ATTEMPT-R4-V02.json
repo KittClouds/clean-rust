@@ -1,0 +1,88 @@
+{
+  "schema": "grimoire.gr00.cleanroom.openrouter-advisor-probe-attempt-r4.v02",
+  "phase": "H11",
+  "date": "2026-12-08",
+  "authorization": "Owner: \"google/gemma-4-26b-a4b-it:free\". Synthetic packets only; no GR-00 packet content; no author run. Free-tier model.",
+  "model": "google/gemma-4-26b-a4b-it:free",
+  "input": "synthetic packets (5, labelled SYNTHETIC PROBE PACKET, NOT PHOENIX DATA; empty expectations, shape checks only)",
+  "result": "MOSTLY FAILED: 1 of 5 passed the CLI checks (summary). The other 4 returned provider 503 UNAVAILABLE (\"high demand\") from Google AI Studio after retries.",
+  "tasks": [
+    {
+      "task": "synthetic-summary-01",
+      "packet_kind": "summary",
+      "request_error": null,
+      "parsed_json": {
+        "confidence": "high",
+        "needsReview": false,
+        "summary": "Widget A ships on day 14 following supplier stock confirmation."
+      },
+      "evaluation": {
+        "exactPass": true,
+        "containmentPass": true,
+        "overallPass": true,
+        "issues": []
+      },
+      "latency_ms": 1275
+    },
+    {
+      "task": "synthetic-contradiction-01",
+      "packet_kind": "contradiction",
+      "request_error": "openrouter request for synthetic-contradiction-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again la",
+      "parsed_json": null,
+      "evaluation": {
+        "exactPass": false,
+        "containmentPass": false,
+        "overallPass": false,
+        "issues": [
+          "missing parsed JSON object"
+        ]
+      },
+      "latency_ms": 173
+    },
+    {
+      "task": "synthetic-causal-01",
+      "packet_kind": "causal",
+      "request_error": "openrouter request for synthetic-causal-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",",
+      "parsed_json": null,
+      "evaluation": {
+        "exactPass": false,
+        "containmentPass": false,
+        "overallPass": false,
+        "issues": [
+          "missing parsed JSON object"
+        ]
+      },
+      "latency_ms": 186
+    },
+    {
+      "task": "synthetic-history-01",
+      "packet_kind": "history",
+      "request_error": "openrouter request for synthetic-history-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\"",
+      "parsed_json": null,
+      "evaluation": {
+        "exactPass": false,
+        "containmentPass": false,
+        "overallPass": false,
+        "issues": [
+          "missing parsed JSON object"
+        ]
+      },
+      "latency_ms": 217
+    },
+    {
+      "task": "synthetic-graph-audit-01",
+      "packet_kind": "graph_audit",
+      "request_error": "openrouter request for synthetic-graph-audit-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
+      "parsed_json": null,
+      "evaluation": {
+        "exactPass": false,
+        "containmentPass": false,
+        "overallPass": false,
+        "issues": [
+          "missing parsed JSON object"
+        ]
+      },
+      "latency_ms": 29568
+    }
+  ]
+}

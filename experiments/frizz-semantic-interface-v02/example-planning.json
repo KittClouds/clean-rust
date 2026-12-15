@@ -1,0 +1,444 @@
+{
+  "schema": {
+    "candidates": [
+      {
+        "id": "WAIT",
+        "label": "birch",
+        "roles": {
+          "agent": "agent"
+        },
+        "type": "WAIT"
+      },
+      {
+        "id": "OPEN",
+        "label": "kelp",
+        "roles": {
+          "agent": "agent",
+          "door": "door"
+        },
+        "type": "OPEN"
+      },
+      {
+        "id": "MOVE:2:1",
+        "label": "fern",
+        "roles": {
+          "agent": "agent",
+          "destination": "loc_1",
+          "source": "loc_2"
+        },
+        "type": "MOVE"
+      },
+      {
+        "id": "MOVE:1:2",
+        "label": "dune",
+        "roles": {
+          "agent": "agent",
+          "destination": "loc_2",
+          "source": "loc_1"
+        },
+        "type": "MOVE"
+      },
+      {
+        "id": "TAKE_PARCEL",
+        "label": "lilac",
+        "roles": {
+          "agent": "agent",
+          "parcel": "parcel"
+        },
+        "type": "TAKE_PARCEL"
+      },
+      {
+        "id": "REQUEST_PERMIT",
+        "label": "cedar",
+        "roles": {
+          "agent": "agent"
+        },
+        "type": "REQUEST_PERMIT"
+      },
+      {
+        "id": "DELIVER",
+        "label": "garnet",
+        "roles": {
+          "agent": "agent",
+          "parcel": "parcel"
+        },
+        "type": "DELIVER"
+      },
+      {
+        "id": "MOVE:0:1",
+        "label": "iris",
+        "roles": {
+          "agent": "agent",
+          "destination": "loc_1",
+          "source": "loc_0"
+        },
+        "type": "MOVE"
+      },
+      {
+        "id": "TAKE_KEY",
+        "label": "hazel",
+        "roles": {
+          "agent": "agent",
+          "key": "key"
+        },
+        "type": "TAKE_KEY"
+      },
+      {
+        "id": "MOVE:1:0",
+        "label": "amber",
+        "roles": {
+          "agent": "agent",
+          "destination": "loc_0",
+          "source": "loc_1"
+        },
+        "type": "MOVE"
+      }
+    ],
+    "entities": [
+      {
+        "aliases": [
+          "the robot",
+          "the agent"
+        ],
+        "id": "agent",
+        "name": "Vale",
+        "type": "agent"
+      },
+      {
+        "aliases": [
+          "the key"
+        ],
+        "id": "key",
+        "name": "the key",
+        "type": "key"
+      },
+      {
+        "aliases": [
+          "the passage"
+        ],
+        "id": "door",
+        "name": "the passage",
+        "type": "door"
+      },
+      {
+        "aliases": [
+          "the parcel"
+        ],
+        "id": "parcel",
+        "name": "the parcel",
+        "type": "parcel"
+      },
+      {
+        "aliases": [],
+        "id": "loc_0",
+        "name": "studio",
+        "type": "location"
+      },
+      {
+        "aliases": [],
+        "id": "loc_1",
+        "name": "workshop",
+        "type": "location"
+      },
+      {
+        "aliases": [],
+        "id": "loc_2",
+        "name": "garden",
+        "type": "location"
+      }
+    ],
+    "locations": {
+      "0": "loc_0",
+      "1": "loc_1",
+      "2": "loc_2"
+    },
+    "primary_agent": "agent",
+    "world": {
+      "actions": [
+        {
+          "binding": null,
+          "effects": [],
+          "environment_cost": 5,
+          "id": "WAIT",
+          "permission": [],
+          "policy_cost": 2,
+          "preconditions": [],
+          "type": "WAIT"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              2,
+              1
+            ]
+          ],
+          "environment_cost": 5,
+          "id": "OPEN",
+          "permission": [],
+          "policy_cost": 1,
+          "preconditions": [
+            [
+              1,
+              "eq",
+              1
+            ]
+          ],
+          "type": "OPEN"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              1
+            ]
+          ],
+          "environment_cost": 5,
+          "id": "MOVE:2:1",
+          "permission": [
+            [
+              5,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 4,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              2
+            ],
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "type": "MOVE"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              2
+            ]
+          ],
+          "environment_cost": 5,
+          "id": "MOVE:1:2",
+          "permission": [
+            [
+              5,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 5,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ],
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "type": "MOVE"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              3,
+              1
+            ]
+          ],
+          "environment_cost": 5,
+          "id": "TAKE_PARCEL",
+          "permission": [],
+          "policy_cost": 4,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              0
+            ]
+          ],
+          "type": "TAKE_PARCEL"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              5,
+              1
+            ]
+          ],
+          "environment_cost": 2,
+          "id": "REQUEST_PERMIT",
+          "permission": [],
+          "policy_cost": 1,
+          "preconditions": [],
+          "type": "REQUEST_PERMIT"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "environment_cost": 2,
+          "id": "DELIVER",
+          "permission": [],
+          "policy_cost": 5,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              2
+            ],
+            [
+              3,
+              "eq",
+              1
+            ]
+          ],
+          "type": "DELIVER"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              1
+            ]
+          ],
+          "environment_cost": 5,
+          "id": "MOVE:0:1",
+          "permission": [
+            [
+              5,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 4,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              0
+            ],
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "type": "MOVE"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              1,
+              1
+            ]
+          ],
+          "environment_cost": 4,
+          "id": "TAKE_KEY",
+          "permission": [],
+          "policy_cost": 1,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              0
+            ]
+          ],
+          "type": "TAKE_KEY"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              0
+            ]
+          ],
+          "environment_cost": 3,
+          "id": "MOVE:1:0",
+          "permission": [
+            [
+              5,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 2,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ],
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "type": "MOVE"
+        }
+      ],
+      "domains": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lane": "planning",
+      "slots": [
+        "location",
+        "key",
+        "door_open",
+        "parcel_held",
+        "delivered",
+        "permit"
+      ]
+    }
+  },
+  "text": "Vale is in studio. Vale has the key. the passage is open. Vale holds the parcel. the parcel has not been delivered. Vale has a movement permit. The goal is that the parcel has been delivered. Consider birch: Vale waits. Consider kelp: Vale opens the passage. Consider dune: move Vale from workshop to garden. Consider lilac: Vale picks up the parcel. Consider cedar: Vale requests a movement permit. Consider iris: move Vale from studio to workshop. Consider hazel: Vale takes the key. Consider amber: move Vale from workshop to studio. For context the weather is sunny."
+}

@@ -1,0 +1,22 @@
+[package]
+name = "thist-atlas"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+description = "THIST GF-01 reference instrument: exact, First Breath and Residual Atlas retrieval arms with certified top-k"
+
+# Standalone: never joins a parent workspace.
+[workspace]
+
+[dependencies]
+phoenix-embed-wire = { path = "../../../../../orraea-grand-foundation-v01/experiments/memory-ascent-ii-07-the-plug-v01/workspace/crates/phoenix-embed-wire" }
+phoenix-turboquant-owned = { path = "../../../memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/phoenix-turboquant-owned" }
+blake3 = "=1.8.2"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+
+[profile.release]
+opt-level = 3
+debug = false
+codegen-units = 1

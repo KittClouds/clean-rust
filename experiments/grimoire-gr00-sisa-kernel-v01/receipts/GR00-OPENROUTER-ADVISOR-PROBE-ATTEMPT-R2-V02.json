@@ -1,0 +1,76 @@
+{
+  "schema": "grimoire.gr00.cleanroom.openrouter-advisor-probe-attempt-r2.v02",
+  "phase": "H11",
+  "date": "2026-12-08",
+  "authorization": "Owner: \"Yes, send probes\", \"Key refreshed\", and fallback to nemotron on rate-limit issues. Synthetic packets only; no GR-00 packet content; no author run.",
+  "key_source": "Key read by the CLI itself from docs/key.md. Not read or printed by this session.",
+  "input": "synthetic packets (5 packets, labelled SYNTHETIC PROBE PACKET, NOT PHOENIX DATA)",
+  "attempts": [
+    {
+      "attempt": "R2-1 google/gemini-4-hydrogen",
+      "result": "FAILED: all 5 requests returned provider error 503 UNAVAILABLE (\"high demand\") from Google AI Studio, after 2 retries. Key accepted (no 401).",
+      "model": "google/gemini-4-hydrogen",
+      "tasks": [
+        {
+          "task": "synthetic-summary-01",
+          "packet_kind": "summary",
+          "request_error": "openrouter request for synthetic-summary-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\""
+        },
+        {
+          "task": "synthetic-contradiction-01",
+          "packet_kind": "contradiction",
+          "request_error": "openrouter request for synthetic-contradiction-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again la"
+        },
+        {
+          "task": "synthetic-causal-01",
+          "packet_kind": "causal",
+          "request_error": "openrouter request for synthetic-causal-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\","
+        },
+        {
+          "task": "synthetic-history-01",
+          "packet_kind": "history",
+          "request_error": "openrouter request for synthetic-history-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\""
+        },
+        {
+          "task": "synthetic-graph-audit-01",
+          "packet_kind": "graph_audit",
+          "request_error": "openrouter request for synthetic-graph-audit-01: Provider error: Provider returned error, provider: Google AI Studio, raw: String(\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late"
+        }
+      ]
+    },
+    {
+      "attempt": "R2-2 nvidia/nemotron-3.5-lightning:free",
+      "result": "FAILED: all 5 requests refused: \"No endpoints found that can be served by your own provider keys. This workspace is restricted to BYOK capacity.\" An account restriction, not a rate limit.",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "tasks": [
+        {
+          "task": "synthetic-summary-01",
+          "packet_kind": "summary",
+          "request_error": "openrouter request for synthetic-summary-01: API error with metadata: No endpoints found that can be served by your own provider keys. This workspace is restricted to BYOK capacity. Add provider keys at https://openrouter.ai/workspaces/default/byok, metadata: Object {\"failed_routing_step\": String(\"A"
+        },
+        {
+          "task": "synthetic-contradiction-01",
+          "packet_kind": "contradiction",
+          "request_error": "openrouter request for synthetic-contradiction-01: API error with metadata: No endpoints found that can be served by your own provider keys. This workspace is restricted to BYOK capacity. Add provider keys at https://openrouter.ai/workspaces/default/byok, metadata: Object {\"failed_routing_step\": Str"
+        },
+        {
+          "task": "synthetic-causal-01",
+          "packet_kind": "causal",
+          "request_error": "openrouter request for synthetic-causal-01: API error with metadata: No endpoints found that can be served by your own provider keys. This workspace is restricted to BYOK capacity. Add provider keys at https://openrouter.ai/workspaces/default/byok, metadata: Object {\"failed_routing_step\": String(\"Ad"
+        },
+        {
+          "task": "synthetic-history-01",
+          "packet_kind": "history",
+          "request_error": "openrouter request for synthetic-history-01: API error with metadata: No endpoints found that can be served by your own provider keys. This workspace is restricted to BYOK capacity. Add provider keys at https://openrouter.ai/workspaces/default/byok, metadata: Object {\"failed_routing_step\": String(\"A"
+        },
+        {
+          "task": "synthetic-graph-audit-01",
+          "packet_kind": "graph_audit",
+          "request_error": "openrouter request for synthetic-graph-audit-01: API error with metadata: No endpoints found that can be served by your own provider keys. This workspace is restricted to BYOK capacity. Add provider keys at https://openrouter.ai/workspaces/default/byok, metadata: Object {\"failed_routing_step\": Strin"
+        }
+      ]
+    }
+  ],
+  "model_output_produced": false,
+  "next_step": "Owner decision: retry gemini later, add a provider key for the BYOK workspace, or choose another model."
+}

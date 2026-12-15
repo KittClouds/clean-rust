@@ -1,0 +1,154 @@
+{
+  "contract": "dv-bankv2.unified-schema/v1",
+  "description": "Unified five-responsibility schema (Recognition, Coreference, Relations, Discourse, Provenance) supporting seven logical source-admission lanes with zero text duplication.",
+  "responsibilities": {
+    "recognition": {
+      "table": "normalized/observations.parquet",
+      "key": "observation_id",
+      "required_fields": [
+        "observation_id",
+        "document_id",
+        "source_id",
+        "annotation_layer",
+        "start_byte",
+        "end_byte",
+        "surface_text",
+        "native_label",
+        "mention_kind",
+        "dv_disposition",
+        "mapped_label",
+        "entity_supervision_available",
+        "type_supervision_available",
+        "identity_supervision_available",
+        "ontology_supported",
+        "annotation_authority",
+        "coverage_status",
+        "identity_cluster_id",
+        "nesting_depth"
+      ],
+      "annotation_layers": ["entity", "metadata", "content", "coreference", "technical"],
+      "dv_dispositions": [
+        "ENTITY_TYPED",
+        "ENTITY_TYPE_UNKNOWN",
+        "ENTITY_OUT_OF_ONTOLOGY",
+        "SUPPORTED_ENTITY_TYPED",
+        "SUPPORTED_ENTITY_OUT_OF_ONTOLOGY",
+        "KNOWN_OUT_OF_TASK_VALUE",
+        "NON_ENTITY",
+        "PARTIAL_BOUNDARY",
+        "UNANNOTATED",
+        "AMBIGUOUS"
+      ]
+    },
+    "coreference_and_relations": {
+      "table": "normalized/relationships.parquet",
+      "key": "relationship_id",
+      "required_fields": [
+        "relationship_id",
+        "document_root",
+        "document_id",
+        "document_revision",
+        "source_occurrence_id",
+        "target_occurrence_id",
+        "native_relationship_type",
+        "normalized_relationship_type",
+        "observability_regime",
+        "annotation_authority",
+        "derivation_method",
+        "source_interval",
+        "target_interval",
+        "sentence_distance",
+        "paragraph_distance",
+        "token_distance",
+        "permitted_lanes",
+        "provenance_reference"
+      ],
+      "normalized_relationship_types": [
+        "IDENTITY",
+        "APPOSITION",
+        "COPULAR",
+        "BRIDGING",
+        "CONTAINMENT",
+        "SEMANTIC_RELATION",
+        "ART_METADATA_RELATION",
+        "ART_CONTENT_RELATION",
+        "SCIENTIFIC_RELATION",
+        "SPLIT_ANTECEDENT",
+        "UNMAPPED_DISCOURSE"
+      ],
+      "observability_regimes": [
+        "STANDARD_LOCAL",
+        "OMNISCIENT_WRITER_GOLD",
+        "CAUSAL_OBSERVABLE_AT_T"
+      ]
+    },
+    "discourse": {
+      "table": "normalized/geometry.parquet",
+      "key": "document_id",
+      "required_fields": [
+        "document_id",
+        "source_id",
+        "paragraph_geometry",
+        "paragraphs",
+        "sentences"
+      ],
+      "paragraph_geometry_modes": [
+        "original_paragraph_geometry",
+        "reconstructed_sentence_sequence",
+        "single_description_block"
+      ]
+    },
+    "provenance": {
+      "table": "normalized/documents.parquet",
+      "key": "document_id",
+      "required_fields": [
+        "document_id",
+        "root_id",
+        "component_root_id",
+        "work_group_id",
+        "source_id",
+        "source_document_id",
+        "source_revision",
+        "native_split",
+        "partition",
+        "exposure_status",
+        "license",
+        "authority_tier",
+        "coordinate_origin",
+        "paragraph_geometry",
+        "coverage_status",
+        "source_context_recovery_policy",
+        "byte_length",
+        "text_sha256",
+        "norm_text_sha256",
+        "text"
+      ],
+      "authority_tiers": [
+        "H1",
+        "H2",
+        "D1",
+        "K1",
+        "M1_LLM_ASSISTED",
+        "U1"
+      ],
+      "partitions": [
+        "DA-ACQ",
+        "DA-CAL",
+        "DA-SELECT",
+        "DA-FRESH",
+        "DA-REG",
+        "DA-REG-EXCLUDED",
+        "DA-QUARANTINE"
+      ]
+    }
+  },
+  "logical_lanes": [
+    "LA2-T",
+    "LA2-I",
+    "LA2-J",
+    "LA2-R",
+    "LA2-H",
+    "LA2-X",
+    "LA2-QX"
+  ]
+}

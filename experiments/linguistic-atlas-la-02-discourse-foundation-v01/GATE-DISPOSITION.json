@@ -1,0 +1,91 @@
+{
+  "contract": "la02.gate-disposition/v1",
+  "terminal_disposition": "LA02_DISCOURSE_FOUNDATION_COMPLETE__READY_FOR_SCIENTIFIC_REVIEW",
+  "qualification": "HOLD",
+  "gates": [
+    {
+      "id": "LA2-G0",
+      "requirement": "Valid parent binding and immutable Atlas",
+      "pass": true,
+      "evidence": "LA-01R overlay SHA-256 unchanged; parent RUN key verified."
+    },
+    {
+      "id": "LA2-G1",
+      "requirement": "Reconciled exposure inventory",
+      "pass": true,
+      "evidence": "17,584 strict + 1,024 K1 = 18,608 reconciled identically (0 overlap, 0 GUM/LitBank unexposed)."
+    },
+    {
+      "id": "LA2-G2",
+      "requirement": "Source and license authority",
+      "pass": true,
+      "evidence": "4 verified sources (GUM, LitBank CC-BY-4.0, Re-DocRED MIT, CRAFT CC-BY-3.0); DWIE/PreCo/WikiCoref/GENTLE/AMALGUM rejected or quarantined."
+    },
+    {
+      "id": "LA2-G3",
+      "requirement": "Historical annotation alignment",
+      "pass": true,
+      "evidence": "227/227 GUM TSV/CoNLL-U byte-aligned; 100/100 LitBank exact SHA-256 aligned; 168,458 typed DA-REG edges."
+    },
+    {
+      "id": "LA2-G4",
+      "requirement": "Genuine fresh document population",
+      "pass": true,
+      "evidence": "969 fresh roots across 2 independent families; DA-FRESH = 150 roots (134 Wikipedia + 16 full PMC articles)."
+    },
+    {
+      "id": "LA2-G5",
+      "requirement": "Valid native document geometry",
+      "pass": true,
+      "evidence": "Original paragraph geometry preserved on DA-REG & CRAFT (67 PMC articles); Re-DocRED explicitly labeled reconstructed_sentence_sequence (0 invented paragraphs)."
+    },
+    {
+      "id": "LA2-G6",
+      "requirement": "Exact UTF-8 interval integrity",
+      "pass": true,
+      "evidence": "0 invalid UTF-8 slices across all 229,553 total occurrences."
+    },
+    {
+      "id": "LA2-G7",
+      "requirement": "Correct relationship semantics",
+      "pass": true,
+      "evidence": "IDENTITY, APPOSITION, COPULAR, BRIDGING, SEMANTIC_RELATION, and CONTAINMENT strictly separated."
+    },
+    {
+      "id": "LA2-G8",
+      "requirement": "Valid annotation masks",
+      "pass": true,
+      "evidence": "Re-DocRED PARTIALLY_ANNOTATED + TIME/NUM masked; CRAFT biological entities ENTITY_OUT_OF_ONTOLOGY (entity_sup=true, type_sup=false)."
+    },
+    {
+      "id": "LA2-G9",
+      "requirement": "Cross-Atlas root and duplicate firewall",
+      "pass": true,
+      "evidence": "Screened against 175,791 Atlas docs & 2.78M+ 6-grams; 0 residual cross-Atlas overlap."
+    },
+    {
+      "id": "LA2-G10",
+      "requirement": "Independent partition closure",
+      "pass": true,
+      "evidence": "0 doc, 0 root, 0 component overlap across DA-REG, DA-ACQ, DA-CAL, DA-SELECT, DA-FRESH."
+    },
+    {
+      "id": "LA2-G11",
+      "requirement": "Operational/evaluator separation",
+      "pass": true,
+      "evidence": "dv-discourse-v1 operational stream 0 gold keys; perturbation invariance SHA-256 verified."
+    },
+    {
+      "id": "LA2-G12",
+      "requirement": "Complete discourse coverage measurement",
+      "pass": true,
+      "evidence": "Complete length, repetition, nesting, alias diversity, contradictory surface, distance & temporal availability measured."
+    },
+    {
+      "id": "LA2-G13",
+      "requirement": "Independent readback and registration",
+      "pass": false,
+      "evidence": "Pending Stage LA2-9 Kammi V03 + Notebook registration and live Kammi-Link readback verification."
+    }
+  ]
+}

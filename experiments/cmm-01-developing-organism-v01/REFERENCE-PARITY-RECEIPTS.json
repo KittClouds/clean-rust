@@ -1,0 +1,37 @@
+{
+  "schema": "cmm-01-reference-parity-receipts-v1",
+  "campaign": "cmm-01-developing-organism-v01",
+  "status": "SMOKE_PASS_FULL_PARITY_PENDING",
+  "receipt": "artifacts/stage-a/source-cell-smoke.json",
+  "attempts": [
+    {
+      "attempt_id": "A0-package-import-blocked-20261212-01",
+      "receipt": "artifacts/stage-a/attempts/A0-package-import-blocked-20261212-01.json",
+      "classification": "harness_preflight_failure_before_model_execution"
+    },
+    {
+      "attempt_id": "A1-source-cell-smoke-20261212-01",
+      "receipt": "artifacts/stage-a/source-cell-smoke.json",
+      "classification": "cpu_import_forward_determinism_finiteness_and_equation_smoke"
+    }
+  ],
+  "checks": {
+    "models": ["Original CTM", "CMM-repository CTM", "CMM", "Plastic CTM", "nonplastic CTM"],
+    "cpu_only": true,
+    "gpu_used": false,
+    "fixed_seed_replay_max_abs_error": 0.0,
+    "all_outputs_and_states_finite": true,
+    "synchronizer_equations_checked": ["CMM", "CMM-repository CTM", "Plastic CTM", "nonplastic CTM", "Original CTM"],
+    "max_absolute_equation_error": 0.0,
+    "cross_implementation_numerical_parity": "NOT_ESTABLISHED",
+    "reset_and_restore_parity": "NOT_ESTABLISHED",
+    "gradient_or_finite_difference_checks": "NOT_RUN",
+    "paper_benchmarks": "NOT_RUN"
+  },
+  "environment": {
+    "cmm_and_original_ctm": {"python":"3.13.15","torch":"2.6.0+cpu","numpy":"2.4.4"},
+    "plastic_rnns": {"python":"3.13.15","torch":"2.9.0+cpu","numpy":"2.2.6"},
+    "loader_mode": "isolated namespace imports of exact upstream source modules; unrelated package initializer not executed"
+  },
+  "interpretation": "These checks show that the pinned source modules import and execute small CPU fixtures deterministically and that their synchronization recurrences agree with an independently written equation check. They do not establish source-to-paper parity, benchmark reproduction, or any of H1-H6."
+}

@@ -1,0 +1,390 @@
+{
+  "schema": "ff-kestrel-00n.phase-b-reproducibility-receipt.v1",
+  "run_id": "FF-KESTREL-00N-PB-TEACHING-20261128-01",
+  "recorded_at_utc": "2026-11-29T05:15:13.125796+00:00",
+  "status": "PARTIAL_NOT_FROZEN",
+  "python_runtime": "3.13.15",
+  "model_execution": false,
+  "feature_extraction": false,
+  "head_training": false,
+  "backbone_updates": 0,
+  "qualification_materials_generated_or_opened": false,
+  "split_totals": {
+    "train": {
+      "world_states": 1600,
+      "counterfactual_pairs": 800,
+      "documents": 3200,
+      "families": 8
+    },
+    "dev": {
+      "world_states": 320,
+      "counterfactual_pairs": 160,
+      "documents": 640,
+      "families": 8
+    }
+  },
+  "structural_audit": {
+    "status": "PASS_STRUCTURAL_CHECKS",
+    "raw_rows": 3840,
+    "exact_input_duplicates": 0,
+    "proper_name_overlap": 0,
+    "construction_id_overlap": 0,
+    "typed_surface_skeleton_overlap": {
+      "B1": 0,
+      "B2": 0,
+      "B3": 0,
+      "B4": 0,
+      "B5": 0,
+      "B6": 0,
+      "B7": 0,
+      "B8": 0
+    }
+  },
+  "tokenizer_preflight": {
+    "tokenizer_sha256": "38734bb17ef19f84c67b5eb5692bea19801ffd02cb5c5ffc11429e76b0242e08",
+    "tokenizer_runtime": "tokenizers",
+    "max_tokens": 2048,
+    "train_max": 64,
+    "dev_max": 59,
+    "model_forward": false
+  },
+  "independent_review": {
+    "documents_reviewed": 64,
+    "review_scope": "blind English-first DEV sample only; not human gold adjudication",
+    "every_sampled_item_has_recorded_difference": true,
+    "status": "UNRESOLVED_DIFFERENCES; GOLD_NOT_ACCEPTED"
+  },
+  "custody": "BLOCKED_NO_NAMED_AUTHORIZED_PHASE_B_CUSTODIAN_OR_RUN_BOUND_GRANT",
+  "source_hashes": [
+    {
+      "path": "src\\audit_phase_b.py",
+      "bytes": 15537,
+      "sha256": "96be67c83c6ced86210d4e213d20b9ceb8fd914f2ae08b62607e8835e18036e3"
+    },
+    {
+      "path": "src\\audit_tokenizer_length.py",
+      "bytes": 2675,
+      "sha256": "8e0dc0d58c0308cdedfc7f688c4736f109a0bc43e5334ed7192d39dbdac4ffd1"
+    },
+    {
+      "path": "src\\build_release_receipts.py",
+      "bytes": 4165,
+      "sha256": "04671c6ee430d1d077ec956def5afc5eccc2d7e9d3f2eaae91f2b2853f1f080c"
+    },
+    {
+      "path": "src\\build_split_manifests.py",
+      "bytes": 2657,
+      "sha256": "c754a3b5f19c29916b7cd64bc964b5462c79f5a13660812c6bc25da4e0ead5a0"
+    },
+    {
+      "path": "src\\corpus_constants.py",
+      "bytes": 3701,
+      "sha256": "632653c454fc853cf42d61718d1f9a0ae7ced42339ea8d10cc76601177b7460b"
+    },
+    {
+      "path": "src\\dataset_writer.py",
+      "bytes": 4730,
+      "sha256": "c24778556ec65b59c840fa50d91d1acf020c0fcb7487d9e3cf1f3b64f2811f91"
+    },
+    {
+      "path": "src\\generate_phase_b.py",
+      "bytes": 33894,
+      "sha256": "709fcd30980ce6b2d6e7254eb62d3ebc404a5d30857aad029312b7dd5da4cdea"
+    },
+    {
+      "path": "src\\stage_blind_review.py",
+      "bytes": 2206,
+      "sha256": "a3f6a3cff95cd4e074279b5fd47cf7b65bc51d9dd9ab710c9e91aed34f980782"
+    }
+  ],
+  "dataset_file_hashes": [
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B1.inputs.txt",
+      "bytes": 29170,
+      "sha256": "93760d53896253629bb7a27ea340d64bb0435e11391bff8bcc59e6e310af8c5c",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B1.gold.jsonl",
+      "bytes": 656574,
+      "sha256": "77b086433bdd73f4f849c103f6c0a8ff607b5f104636a18cfb4e58521ef12974",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B1.control.jsonl",
+      "bytes": 94290,
+      "sha256": "b6cd4724c79201f37410602903077e8a9534246adcd76385e648ffa216e7f273",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B2.inputs.txt",
+      "bytes": 39263,
+      "sha256": "9cb0d2d6788c9c477323d04ecb8e0ba4265650d030b6f870132c27ac75c56e19",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B2.gold.jsonl",
+      "bytes": 738094,
+      "sha256": "41ffe92253714d2cc803d448e7d778116fc6b52c6ae31c0ed88df4b54d6c2048",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B2.control.jsonl",
+      "bytes": 93690,
+      "sha256": "52d9d16f12dfcd72b6f5fcb55ff3c69459ff039fd35c37828e29748a7b0e43e6",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B3.inputs.txt",
+      "bytes": 73936,
+      "sha256": "d2c29f92785b12335d3e5b66adbb4f08c16d863ab76614c9ce76189cb5647210",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B3.gold.jsonl",
+      "bytes": 622190,
+      "sha256": "d279e4af91394bf02034d2b9c010024818be140a5de0451420e3d34013c33347",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B3.control.jsonl",
+      "bytes": 95490,
+      "sha256": "532c7814058c17ebb13cfbb1c5140d12089a9683f62f386acba36bbf14b2d02c",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B4.inputs.txt",
+      "bytes": 26644,
+      "sha256": "63990dcdb24e4257c3156d5467fcb75c9dcacf4e1002d0909679728eda2cc980",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B4.gold.jsonl",
+      "bytes": 490488,
+      "sha256": "6c74d2d70d34d86f75030285ac0c60830131c1a8f8f38b6cb49b22870cddc012",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B4.control.jsonl",
+      "bytes": 94490,
+      "sha256": "cfea89562f1c69fbf822e72d23f6b0518d2a266f566a52a9e008d9bb116f27d8",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B5.inputs.txt",
+      "bytes": 80104,
+      "sha256": "46c88af51b1eb78333c0788bd675cd8a3183483410416a294ffc9fe2aa8709e5",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B5.gold.jsonl",
+      "bytes": 1477020,
+      "sha256": "1953ca676efc823ff6a052622c123a14096536e1e5c96e33d1eb5d3dc2d90416",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B5.control.jsonl",
+      "bytes": 96890,
+      "sha256": "ebd20c57d42f962dcaf4fce73648261973e7fecb886921ac190b7f827abbe874",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B6.inputs.txt",
+      "bytes": 30046,
+      "sha256": "e31a4060f1ff94b699eb236d81a6cb90e3319a957a6f8e9910a78c5accfa0cc3",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B6.gold.jsonl",
+      "bytes": 618024,
+      "sha256": "52faa9a76450c6a8fa66ac35bcdbdb84efdc5e124978458c37f57d58386628c3",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B6.control.jsonl",
+      "bytes": 93290,
+      "sha256": "86ecaecdc0802512236dfcdbc71f0ee9fdbe0e479e76f7e13e740be4137b75c4",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B7.inputs.txt",
+      "bytes": 56580,
+      "sha256": "821d42930c7c7fc09cabc41643f9014daa80a318890eb4e6387056c915c7f58d",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B7.gold.jsonl",
+      "bytes": 863760,
+      "sha256": "0561bace78917842963d5ba36400b375b51d62016914a0aafae9934ab2a00200",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B7.control.jsonl",
+      "bytes": 95690,
+      "sha256": "d9d532909c3abae2934df456c95bcb0d4a43014ccdd111eca221a6ceea1ff316",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B8.inputs.txt",
+      "bytes": 38822,
+      "sha256": "7d4d2402b2c14ef26d5d55af35929c7f4b1f2165bf4630d07d284f0bd7e64285",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B8.gold.jsonl",
+      "bytes": 705986,
+      "sha256": "b8fc00e8f037f01271043bae9b61a056078a77d5846f3ecd351ec627d9af2cb0",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\train\\B8.control.jsonl",
+      "bytes": 94690,
+      "sha256": "6c341e515d86fb0725af15f249fb88b2e60617c28478d1e3377e24f2337e50c9",
+      "rows": 400
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B1.inputs.txt",
+      "bytes": 6590,
+      "sha256": "49327bffef1003b33776cc672bb2cef8a026578c987fee08407d31d30a4010a4",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B1.gold.jsonl",
+      "bytes": 132454,
+      "sha256": "a0385ae6fc6cdfd45be715c5e60eca2c986a36eb08efe202dc7a770665eb3223",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B1.control.jsonl",
+      "bytes": 18510,
+      "sha256": "163075f24ac88bca364ae1b6c9a5ae929fd2624825fa9034ba44035d00bac69a",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B2.inputs.txt",
+      "bytes": 9875,
+      "sha256": "22deb73364a0318f4adb4ba539a10a7dcf6fc2525d26d36023743e517b942628",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B2.gold.jsonl",
+      "bytes": 153194,
+      "sha256": "f82028b358173633a38031b3002e023d874635c3785d4b70a715cbda4c72122e",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B2.control.jsonl",
+      "bytes": 18430,
+      "sha256": "1b50ab0de1470829e2530ffdbdffc819dfd244e94abb7fe5592f96c1d94797a3",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B3.inputs.txt",
+      "bytes": 16628,
+      "sha256": "0f9566aec437cb8394a39166179ce1cf26b31a0c2a1923747f2b0a96eb3fef45",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B3.gold.jsonl",
+      "bytes": 125680,
+      "sha256": "f75a5fadc8051cefed04be535960aa6f015ddb0fd353f443da9b28cff614f1cc",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B3.control.jsonl",
+      "bytes": 18310,
+      "sha256": "49ee81a537015b411f54d9bfa9e557f9efec674378073df2ce6edeac126e38d8",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B4.inputs.txt",
+      "bytes": 6444,
+      "sha256": "5fef50f6b4bc41b73832476dcd8bf28d2faa8381c0f97fa1aff5720f3c9eed80",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B4.gold.jsonl",
+      "bytes": 99568,
+      "sha256": "9996149855bffe4003febd1041979d9be01f6b10af9e94d4cf630220387f08d3",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B4.control.jsonl",
+      "bytes": 18430,
+      "sha256": "31a82a26d28dca2d0e2c1459d044a2332860c23f0ec45974ac2db9eaaeca8114",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B5.inputs.txt",
+      "bytes": 15872,
+      "sha256": "ee638ca7469ff2db5948be02b6272505fcce5514a9e3df002784db026ecee132",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B5.gold.jsonl",
+      "bytes": 295424,
+      "sha256": "28cf189d7b11021c56741c595d027c55abc6f9936d8f0ed2225552359035436a",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B5.control.jsonl",
+      "bytes": 18950,
+      "sha256": "2df834a0170a5b5125c982624cf03bf1b09cb90b2f502c36e7e6d178f0ca1765",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B6.inputs.txt",
+      "bytes": 7027,
+      "sha256": "4bd0a57cdbb6b59b15769421c44d328dde3b6f01d733a627606ee3999663d1ec",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B6.gold.jsonl",
+      "bytes": 124836,
+      "sha256": "cf5e51031b9d2f0e9cb040335bdfa9a0d9edd42d0e3f693a71473398998bd5a1",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B6.control.jsonl",
+      "bytes": 18350,
+      "sha256": "d73fa89daf9654f1417af8474194526659cce2021ab50775f71472b57b4e73fd",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B7.inputs.txt",
+      "bytes": 12920,
+      "sha256": "47a57113335c1c26288140e5b7a3615892e6084ce234386a556ad9f53aa52a2a",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B7.gold.jsonl",
+      "bytes": 174881,
+      "sha256": "faa26f50d0cf4fa743015872dace696321f7360038d58ad532da11bc42816c21",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B7.control.jsonl",
+      "bytes": 18390,
+      "sha256": "f852dfecc5c296f519f03f50ed3f077a803b70b6d5ae4d0d52c82714a27835a7",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B8.inputs.txt",
+      "bytes": 11400,
+      "sha256": "7f2f815e24a797d71aafd4bd06f5cca65203c63efdb51424c337601524c6fec3",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B8.gold.jsonl",
+      "bytes": 174736,
+      "sha256": "3c439f622104e23f7662185c465b918e11d6c4a30e84045e2a22832f915b9d96",
+      "rows": 80
+    },
+    {
+      "path": "phase-b-independent-teaching-environment-v01\\data\\dev\\B8.control.jsonl",
+      "bytes": 18550,
+      "sha256": "fb16dd33ef979f7a581cc61308845b97cd4954ca34d49622aa6698c953645186",
+      "rows": 80
+    }
+  ]
+}

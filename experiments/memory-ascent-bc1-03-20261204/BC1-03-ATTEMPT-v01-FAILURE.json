@@ -1,0 +1,116 @@
+{
+  "attempt": "BC1-03-RELEASE-QUALIFICATION-v01 / process 1",
+  "status": "INCOMPLETE_PRESERVED_NOT_COUNTED",
+  "frozen_inputs": {
+    "fixture_sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285",
+    "gateway_sha256": "f902363914c748b3befc357dcec9c52b8cab6c9bee2063bd3ccd3fb30b470d88",
+    "harness_sha256": "00110094e2406204ec21c9defb7ee1f26f035a37140c65032af1293e02284618"
+  },
+  "failure": {
+    "type": "harness_process_census_false_positive",
+    "observed": "conhost.exe classified as application child",
+    "resolution": "A subsequent independent launch identified C:\\Windows\\System32\\conhost.exe and confirmed it is a member of the gateway Job Object. The OS console host is now recorded separately; all other descendants remain a hard refusal.",
+    "workload_completed": "All active, stress, slow-reader and admission calls reached the process census; the post-stress five-second idle recovery window and final clean-EOF measurement did not run.",
+    "no_retry_performed": true
+  },
+  "trace": {
+    "file": "bc1-03-release-v01-run-1-memory.jsonl",
+    "sha256": "2a5a4c467e4c73e7957148b818d13dff8091df744f38109f2064d48197aee38b",
+    "bytes": 44537,
+    "rows": 97,
+    "process_sample_rows": 71,
+    "phase_peaks": {
+      "tool_discovery": {
+        "samples": 1,
+        "sampled_peak_working_set_bytes": 5677056,
+        "sampled_peak_private_commit_bytes": 1036288,
+        "sampled_peak_job_commit_lifetime_bytes": 2318336
+      },
+      "first_resource_get": {
+        "samples": 1,
+        "sampled_peak_working_set_bytes": 5906432,
+        "sampled_peak_private_commit_bytes": 1187840,
+        "sampled_peak_job_commit_lifetime_bytes": 2498560
+      },
+      "first_revision_get": {
+        "samples": 1,
+        "sampled_peak_working_set_bytes": 5910528,
+        "sampled_peak_private_commit_bytes": 1187840,
+        "sampled_peak_job_commit_lifetime_bytes": 2498560
+      },
+      "first_payload_read": {
+        "samples": 1,
+        "sampled_peak_working_set_bytes": 5955584,
+        "sampled_peak_private_commit_bytes": 1187840,
+        "sampled_peak_job_commit_lifetime_bytes": 2498560
+      },
+      "first_coordinate_resolve": {
+        "samples": 1,
+        "sampled_peak_working_set_bytes": 6148096,
+        "sampled_peak_private_commit_bytes": 1224704,
+        "sampled_peak_job_commit_lifetime_bytes": 2973696
+      },
+      "first_authorized_mutation": {
+        "samples": 1,
+        "sampled_peak_working_set_bytes": 6275072,
+        "sampled_peak_private_commit_bytes": 1302528,
+        "sampled_peak_job_commit_lifetime_bytes": 2973696
+      },
+      "initialized_idle_5s": {
+        "samples": 27,
+        "sampled_peak_working_set_bytes": 6275072,
+        "sampled_peak_private_commit_bytes": 1302528,
+        "sampled_peak_job_commit_lifetime_bytes": 2973696
+      },
+      "ordinary_1000_small": {
+        "samples": 1,
+        "sampled_peak_working_set_bytes": 6275072,
+        "sampled_peak_private_commit_bytes": 1302528,
+        "sampled_peak_job_commit_lifetime_bytes": 2973696
+      },
+      "ordinary_recovery_5s": {
+        "samples": 28,
+        "sampled_peak_working_set_bytes": 6279168,
+        "sampled_peak_private_commit_bytes": 1302528,
+        "sampled_peak_job_commit_lifetime_bytes": 2973696
+      },
+      "matched_native_mcp_comparison": {
+        "samples": 1,
+        "sampled_peak_working_set_bytes": 7540736,
+        "sampled_peak_private_commit_bytes": 2469888,
+        "sampled_peak_job_commit_lifetime_bytes": 6115328
+      },
+      "stress_payload_size_probes": {
+        "samples": 3,
+        "sampled_peak_working_set_bytes": 25255936,
+        "sampled_peak_private_commit_bytes": 21254144,
+        "sampled_peak_job_commit_lifetime_bytes": 39399424
+      },
+      "slow_reader_blocked": {
+        "samples": 4,
+        "sampled_peak_working_set_bytes": 8949760,
+        "sampled_peak_private_commit_bytes": 4661248,
+        "sampled_peak_job_commit_lifetime_bytes": 39399424
+      },
+      "admission_and_errors": {
+        "samples": 1,
+        "sampled_peak_working_set_bytes": 8523776,
+        "sampled_peak_private_commit_bytes": 3756032,
+        "sampled_peak_job_commit_lifetime_bytes": 39399424
+      }
+    },
+    "last_phase": "admission_and_errors",
+    "last_observed_working_set_bytes": 8523776,
+    "last_observed_private_commit_bytes": 3756032
+  },
+  "gateway_database": {
+    "file": "bc1-03-release-v01-run-1.sqlite",
+    "sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285",
+    "bytes": 18280448,
+    "wal_sha256": "67a09252c82fb9f44681ffbd3b03ba6511f3e30f799290d336c9a9453332bf1d",
+    "wal_bytes": 78312,
+    "shm_bytes": 32768
+  },
+  "timing_summary": "Unavailable: run aborted before per-run summary emission; native lane stdout was captured only in the failed harness process and was not retained.",
+  "disposition": "Preserved diagnostic only; does not count among the next three fresh measured runs."
+}

@@ -1,0 +1,123 @@
+{
+ "schema": "ae04r.reconcile_w1_w2_literal/1",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "supersedes_nothing": "manifests/ANALYTICAL-WITNESSES-AE04R.json is kept unchanged; its W1/W2 entries are reclassified in RECONCILIATION-AE04R-01.json",
+ "engine_inspection": {
+  "engine": "ae04.exact (AE-04 predecessor, read-only)",
+  "source_sha256": "de80dd57f6a3faf6303d078f6f7f8528c27ea7efaba37d8eb3a5fdd7e6c5f962",
+  "supports_constructive_state_transitions": false,
+  "facts": {
+   "fixed_latent_world": "prior is a fixed distribution over worlds; update() only conditions the joint on an observed outcome (Bayes), it never moves the world",
+   "actions_at_most_once": "avail - {name} in optimal_value and greedy_policy_value: an action cannot be repeated",
+   "reward_is_terminal_accuracy": "terminal_accuracy(joint, target) is the only reward; there is no state-dependent acquired value",
+   "no_transition_model": "Action has only `channel: world -> outcome distribution`; no successor-state field"
+  },
+  "probe": {
+   "setup": "single action 'tryA', budget 2",
+   "update_calls": 2,
+   "max_uses_of_tryA_on_any_path": 1
+  },
+  "also_checked": "ae04r.tabular.build_table has the same structure (avail - {name}, terminal_accuracy reward)",
+  "consequence": "Literal W1 and W2 are Implementation blocked in ae04.exact. They are implemented in ae04r/constructive.py, a separate minimal exact engine (repeatable actions, state transitions, state-dependent reward, shared hard budget)."
+ },
+ "witnesses": [
+  {
+   "id": "W1-literal",
+   "definition": "brief section 9 W1: A succeeds w.p. 1/2 per attempt, success is permanent, value 1, repeats add nothing; B guaranteed in one experiment, value 0.4; shared hard budget 2",
+   "expected": {
+    "frontier_A": [
+     "0",
+     "1/2",
+     "3/4"
+    ],
+    "frontier_B": [
+     "0",
+     "2/5",
+     "2/5"
+    ],
+    "fixed": "9/10",
+    "adaptive": "19/20",
+    "delta": "1/20"
+   },
+   "observed": {
+    "frontier_A": [
+     "0",
+     "1/2",
+     "3/4"
+    ],
+    "frontier_B": [
+     "0",
+     "2/5",
+     "2/5"
+    ],
+    "fixed_allocation": "9/10",
+    "fixed_allocation_k": [
+     1,
+     1
+    ],
+    "best_open_loop_sequence_value": "9/10",
+    "best_open_loop_sequence": [
+     "A.attempt",
+     "B.acquire"
+    ],
+    "adaptive_optimum_recursion": "19/20",
+    "adaptive_optimum_policy_enumeration": "19/20",
+    "policies_enumerated": 13,
+    "stated_policy_value": "19/20",
+    "delta": "1/20"
+   },
+   "independent_checks": [
+    "backward recursion",
+    "exhaustive policy-tree enumeration with forward evaluation",
+    "the brief's stated policy evaluated directly",
+    "fixed allocation from local frontiers and best open-loop sequence agree"
+   ],
+   "status": "reproduced",
+   "reading": "Exact local frontiers give 9/10; adaptive coordination over the shared budget gives 19/20. Local frontiers do not determine the optimal global adaptive allocation."
+  },
+  {
+   "id": "W2-literal",
+   "definition": "brief section 9 W2: A needs two actions before yielding 1; B needs one action and yields 0.4; shared budget 2",
+   "expected": {
+    "greedy": "2/5",
+    "optimal": "1"
+   },
+   "observed": {
+    "greedy_immediate_reward": "2/5",
+    "greedy_trace": [
+     {
+      "depth": 0,
+      "state": "(0, 0)",
+      "gains": {
+       "A.step": "0",
+       "B.act": "2/5"
+      },
+      "chosen": "B.act"
+     },
+     {
+      "depth": 1,
+      "state": "(0, 1)",
+      "gains": {
+       "A.step": "0",
+       "B.act": "0"
+      },
+      "chosen": "A.step"
+     }
+    ],
+    "optimal_recursion": "1",
+    "optimal_policy_enumeration": "1",
+    "policies_enumerated": 7,
+    "frontier_A": [
+     "0",
+     "0",
+     "1"
+    ],
+    "frontier_A_concave": false
+   },
+   "greedy_definition": "at each step pick the action with the largest expected immediate reward gain; ties by declaration order (A before B)",
+   "status": "reproduced",
+   "reading": "Greedy takes B first (gain 2/5 versus 0) and cannot finish A. A's frontier 0, 0, 1 is not concave, so diminishing returns cannot be assumed."
+  }
+ ]
+}

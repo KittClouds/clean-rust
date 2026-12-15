@@ -1,0 +1,85 @@
+{
+  "contract": "la02.source-license-ledger/v1",
+  "admitted_sources": [
+    {
+      "source_id": "atlas:source:gum:v12.2.0",
+      "role": "DA-REG_HISTORICAL_EXTENSION",
+      "revision": "1d999e5a0327ecb83015007774f6a9be23ecbc41",
+      "license": "Per-doc LA-01R preserved (CC-BY-4.0 / CC-BY-SA-4.0 / NC-research)",
+      "authority_tier": "H1",
+      "entity_coverage": "COMPLETE_WITHIN_DECLARED_SCOPE",
+      "relationship_coverage": "coref, appos, bridge, ana, cata, containment",
+      "admitted_docs": 226
+    },
+    {
+      "source_id": "atlas:source:litbank:v1",
+      "role": "DA-REG_HISTORICAL_EXTENSION",
+      "revision": "3e50db0ffc033d7ccbb94f4d88f6b99210328ed8",
+      "license": "CC-BY-4.0",
+      "authority_tier": "H1",
+      "entity_coverage": "COMPLETE_WITHIN_DECLARED_SCOPE",
+      "relationship_coverage": "coref_chain, cop, appos, containment",
+      "admitted_docs": 100
+    },
+    {
+      "source_id": "atlas:source:re-docred:v1",
+      "role": "FRESH_DISCOURSE_FAMILY_1_WIKIPEDIA",
+      "revision": "e0ab3489edfe72c968261bffed5243b6fefddd22",
+      "license": "MIT (human annotations) + CC-BY-SA-3.0/4.0 (Wikipedia)",
+      "authority_tier": "H2",
+      "entity_coverage": "PARTIALLY_ANNOTATED (salient PER/ORG/LOC/MISC; TIME/NUM masked)",
+      "relationship_coverage": "vertexSet_identity, wikidata_inter_sentence_relations, containment",
+      "admitted_docs_after_firewall": 902,
+      "excluded_splits": [
+        "Re-DocRED test_revised.json",
+        "DocRED test.json.gz",
+        "DocRED train_distant.json"
+      ]
+    },
+    {
+      "source_id": "atlas:source:craft:v5.0.2",
+      "role": "FRESH_DISCOURSE_FAMILY_2_BIOMEDICAL_PMC_OA",
+      "revision": "aa33f367b13eae8d50d2c312d6204e9b90ee43bf",
+      "license": "CC-BY-3.0 (CRAFT annotations & PMC Open Access articles)",
+      "authority_tier": "H1",
+      "entity_coverage": "COMPLETE_WITHIN_DECLARED_SCOPE (domain biological OOO: PR/CHEBI/NCBITaxon/CL/SO/UBERON/MONDO; type_sup=false)",
+      "relationship_coverage": "IDENTITY chain, APPOS relation, Noun Phrase, Nonreferential pronoun, containment",
+      "admitted_docs": 67,
+      "excluded_splits": [
+        "craft-ids-test.txt (30 CRAFT Shared Task 2019 articles)"
+      ]
+    }
+  ],
+  "excluded_or_quarantined_candidates": [
+    {
+      "source": "DWIE",
+      "disposition": "REJECTED",
+      "reason": "UNRESOLVED_UNDERLYING_TEXT_RIGHTS (repo scripts GPLv3 scrape live Deutsche Welle pages rather than redistributing licensed text)."
+    },
+    {
+      "source": "PreCo",
+      "disposition": "REJECTED_FOR_PRIMARY",
+      "reason": "NON_COMMERCIAL_FORM_GATED + COREF_ONLY (no named-entity types)."
+    },
+    {
+      "source": "WikiCoref",
+      "disposition": "QUARANTINED_SUPPLEMENTAL",
+      "reason": "NER column in CoNLL mirror is machine-predicted (Stanford CoreNLP), not human-grounded; coref only with unclear redistribution terms."
+    },
+    {
+      "source": "GENTLE",
+      "disposition": "EXCLUDED",
+      "reason": "Designated OOD challenge evaluation corpus; explicitly excluded from LA-02."
+    },
+    {
+      "source": "AMALGUM",
+      "disposition": "EXCLUDED",
+      "reason": "Machine-generated annotation layers prohibited from primary admission."
+    },
+    {
+      "source": "DocRED train_distant.json",
+      "disposition": "EXCLUDED",
+      "reason": "Distant-supervision authority excluded from primary."
+    }
+  ]
+}

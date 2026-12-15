@@ -1,0 +1,6 @@
+# Open Questions (`SBP-02R` Closeout)
+
+1. **Average-Leakage Robust SOCP vs Min-Norm Slack Saturation:** Our `min_norm` SOCP pushed protected inner products up to allowed slack `ell`, inflating mean leakage over `R02_ordinary_ridge` when feasible. Can an SOCP minimizing **expected protected squared leakage** subject to worst-case ball feasibility retain `0` bound violations while beating `R02` on mean leakage below the infeasibility noise threshold?
+2. **Tighter Finite-Sample High-Dim Radius Calibration (`d=16`):** Online probe estimation (`1.35 * sigma_hat + 0.01`) caused excessive abstentions (`coverage 0.44` vs `0.81` known-bound). Can chi-squared directional projection bounds or directional residual bounds tighten calibration without breaking `0%` violations?
+3. **Byte-Budgeted Compressed Public Anchoring (`A4` under `<= 2,048 B`):** `A4_selective_anchor_retraction` needed `3,840 B` (`M + K_est + M_init + pub_replay`). Can quantized or rank-compressed public anchors achieve its `-41%` drift reduction inside `<= 2,048 B`?
+4. **Deferred Next Expedition (`H02 / H03 / H07` Evidence, Provenance & Commitment):** Requires its own separate owner-approved expedition; out of scope for `SBP-02R`.

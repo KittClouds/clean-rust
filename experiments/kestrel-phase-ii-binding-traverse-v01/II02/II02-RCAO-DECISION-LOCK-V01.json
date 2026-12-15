@@ -1,0 +1,24 @@
+{
+  "R0": "Unmodified native P2 candidate output, unchanged.",
+  "R1": "On eligible candidates only, retain when sigmoid(raw predicate logit) >= train_calibration selected threshold; pass through excluded unresolved rows unchanged.",
+  "RCAO1": "On eligible candidates only, retain when sigmoid(learned compatibility logit) >= the same predeclared train_calibration threshold-selection rule; pass through excluded unresolved rows unchanged.",
+  "continuation_gate": "Only after reporting this 50-update pilot. A new versioned pre-fit contract is required before any additional optimizer updates.",
+  "decision_scope": "Filter only committed native candidates with all participants resolved and a non-null entity cluster. For candidate rows excluded from binary supervision due unresolved participants, pass them through unchanged under R0, R1 and RCAO1; do not reinterpret them as negative.",
+  "pilot_budget": {
+    "architecture": "Linear(351,64) GELU Linear(64,1)",
+    "batch_size": 1024,
+    "learning_rate": 0.001,
+    "new_encoder_forwards": 0,
+    "optimizer": "AdamW",
+    "seed": 101,
+    "updates": 50,
+    "weight_decay": 0.0001
+  },
+  "pilot_contract_v4_sha256": "22248308c1d42b698ffd01b625839175cbfe2619d6ab294c050372092d8c0018",
+  "schema": "kestrel.ii02.rcao-pilot-decision-lock.v1",
+  "status": "FROZEN_BEFORE_RCAO_OPTIMIZER_UPDATES",
+  "threshold_rule": "For R1 and RCAO1 independently, use eligible train_calibration rows and maximize candidate binding F1; ties prefer higher precision then higher threshold. No DEV target or score used.",
+  "train_label_contract_sha256": "b2d558a1781d64696dd5400572a6bbf98802028df8242ba9a9417b50c0f622ff",
+  "train_label_manifest_sha256": "b47ffd409c2e6561fc4b5b7c6aceda68cec5bd44aa2321a03c0e2aed1e544819",
+  "unchanged_fields": "Retained candidate records preserve every existing field and confidence. Learned compatibility scores are stored only in diagnostics, not substituted for confidence. Record IDs/event IDs are preserved, including gaps after filtering."
+}

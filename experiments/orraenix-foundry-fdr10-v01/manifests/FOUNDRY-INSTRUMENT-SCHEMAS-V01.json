@@ -1,0 +1,32 @@
+{
+  "campaign": "orraenix-foundry-fdr10-v01",
+  "schema_version": "fdr10-instruments-v1",
+  "preserved_workbench_tools": 52,
+  "added_foundry_tools": 14,
+  "total_exposed_tools": 66,
+  "default_budgets_bytes": {
+    "workspace_discovery": 2048,
+    "implementation_overview": 4096,
+    "symbol_peek": 2048,
+    "search_results": 8192,
+    "graph_neighborhood": 8192,
+    "exact_source_read": 16384,
+    "investigation_packet": 32768
+  },
+  "instruments": [
+    { "name": "orraenix_codebase_discover", "native": "codebase_discover", "capability": "DiscoverRepo", "default_budget_bytes": 2048, "read_only": true },
+    { "name": "orraenix_codebase_status", "native": "codebase_status", "capability": "DiscoverRepo", "default_budget_bytes": 2048, "read_only": true },
+    { "name": "orraenix_codebase_context", "native": "codebase_context", "capability": "DiscoverSymbol", "default_budget_bytes": 4096, "read_only": true },
+    { "name": "orraenix_codebase_search", "native": "codebase_search", "capability": "DiscoverSymbol", "default_budget_bytes": 8192, "read_only": true },
+    { "name": "orraenix_codebase_peek", "native": "codebase_peek", "capability": "DiscoverSymbol", "default_budget_bytes": 2048, "read_only": true },
+    { "name": "orraenix_codebase_read", "native": "codebase_read", "capability": "ReadSource", "default_budget_bytes": 16384, "read_only": true },
+    { "name": "orraenix_implementation_lookup", "native": "implementation_lookup", "capability": "DiscoverSymbol", "default_budget_bytes": 8192, "read_only": true },
+    { "name": "orraenix_code_references", "native": "code_references", "capability": "TraverseGraph", "default_budget_bytes": 8192, "read_only": true },
+    { "name": "orraenix_call_graph", "native": "call_graph", "capability": "TraverseGraph", "default_budget_bytes": 8192, "read_only": true },
+    { "name": "orraenix_call_graph_path", "native": "call_graph_path", "capability": "TraverseGraph", "default_budget_bytes": 8192, "read_only": true },
+    { "name": "orraenix_code_impact", "native": "code_impact", "capability": "TraverseGraph", "default_budget_bytes": 8192, "read_only": true },
+    { "name": "orraenix_code_history", "native": "code_history", "capability": "AccessHistory", "default_budget_bytes": 32768, "read_only": true },
+    { "name": "orraenix_code_compare", "native": "code_compare", "capability": "CrossRepoInvestigation", "default_budget_bytes": 32768, "read_only": true },
+    { "name": "orraenix_code_evidence", "native": "code_evidence", "capability": "AcquireEvidence", "default_budget_bytes": 32768, "read_only": true }
+  ]
+}

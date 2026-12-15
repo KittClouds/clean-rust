@@ -1,0 +1,99 @@
+{
+ "schema": "rob03c.integrity_receipts/v1",
+ "flight": "ROB-03C",
+ "builds": {
+  "gen-golden_off_final": {
+   "features": "w1_active",
+   "sha256": "78d339c02077a878c74fd14b8262f18b0c44457a9e945c9795d6a8e11da01539",
+   "note": "rebuilt from final sources, before the alloc hook; golden 7120/0"
+  },
+  "rob03a_run_off_final": {
+   "features": "w1_active",
+   "sha256": "ed0e7fc59b67829e8d57ce00f6bf8b6c19864a9724ff22ac59da3ca0cb81f3c7"
+  },
+  "gen-golden_observe": {
+   "features": "w1_active namr_observe",
+   "sha256": "f24c737a30b2ade4683aa5e5c1e021a438242e190784a3948dcd18a8e2e0198d"
+  },
+  "gen-golden_alloc": {
+   "features": "w1_active namr_alloc",
+   "sha256": "e837f6569b5e0a1b3addb94de0e2e0f47046ac440ea48306184c2a3e8b82c525",
+   "note": "golden 7120/0 and ROB-03A fresh/shared traces identical to registered"
+  },
+  "rob03a_run_alloc": {
+   "features": "w1_active namr_alloc",
+   "sha256": "0f54a9ca60a9fdb74b4c1bf521a5b96270a534354d025f72eeba3ddb30275510"
+  },
+  "namr_c2_alloc": {
+   "features": "w1_active namr_alloc",
+   "sha256": "a63a482d56b0229fe87c1b0e2e3eb3ba4fa8e26d6d2dca55d87fb97899baec57"
+  }
+ },
+ "gates": {
+  "C0": {
+   "G0.1_golden_off": "7120/0 PASS",
+   "G0.2_golden_observe": "7120/0 PASS",
+   "G0.3_observe_on_off_traces": "identical PASS",
+   "G0.4_registered_ROB03A_traces": "byte-identical PASS",
+   "G0.5_refusals": "3 identical PASS",
+   "G0.6_nonvacuity": "310 queries admitted>24 PASS"
+  },
+  "C0_alloc_build": {
+   "golden": "7120/0 PASS",
+   "ROB03A_traces": "identical PASS"
+  },
+  "C1": {
+   "admission_binding": "controlled roots 45-47 of 51 queries admitted>24 (final); natural fresh roots all bind",
+   "passage_check_violations": 0,
+   "passage_check_conventions": 104
+  },
+  "C2": {
+   "parity_fail_dev": 0,
+   "parity_fail_fresh": 0,
+   "U_violations_dev": 0,
+   "U_violations_fresh": 0,
+   "development_gate": "FAIL (1 of 2 required roots)"
+  },
+  "C3": {
+   "development_gate": "FAIL (0 of 2 required roots)",
+   "note": "greedy reserve changed delivered strong count in 2 of 216 development queries (one up, one down)"
+  },
+  "C4": {
+   "status": "not run (stop condition: C2 development gate failed)"
+  }
+ },
+ "artifact_sha256": {
+  "instrument/rob03c_worlds_v01.json": "a87940943a086b2e2e34c194491fc0ba56a065fb11e9b02ea33a3ca3fc95dfb9",
+  "instrument/rob03c_ledger_v01.json": "d5e6508e111652dafff83cab4e3be127ed0b83521650a6c637f597cfb782c574",
+  "instrument/rob03c_exposure_v01.json": "513290ef95134949e16e0c86204a90d3cf1f2a9953143324a3942fb5ee1787a8",
+  "instrument/rob03c_instrument_sha256_v01.json": "ea1e59328ec724377c87ac4cbcfb5315afc8d988e9e4552547669b4b7a2f6505",
+  "raw/ROB03C_C0_PROBE_OBSERVE_ON_V01.json": "e5bbb1b3ae638beee43f335a7379119911c6e20f813fa83c0cf29db380b939ca",
+  "raw/ROB03C_C0_NATIVE_FRESH_OBSERVE_ON_V01.json": "46a79fe6ec3942731f8e1a71b9fcec45d40b39a0f5d823e2ffa9cb79489df574",
+  "raw/ROB03C_C0_NATIVE_SHARED_OBSERVE_ON_V01.json": "9ae219d853afc91f8ff4765c7a85ded71d559a3bf50724876759862c83486f0d",
+  "raw/ROB03C_C1_PROBE_OBSERVE_ON_V01.json": "cbd7c28520c2b99cdfcd2402b521a8c8781eb0520ece8bd67451dc3cab717715",
+  "raw/ROB03C_C2C3_DEV_V01.json": "0b3e7718fe6d95617eebe2868a2c4c6f4c2d613ff49aeee7306df572e1b3cc16",
+  "raw/ROB03C_C2C3_FRESH_REPORT_ONLY_V01.json": "89039e5eb079a3a002acf86f083c883c1c63944fcf563447901f0b9163e90ec0",
+  "receipts/ROB03C_CONTEXT_PASSAGE_CHECK_V01.json": "750284c458836dc16bd3ca4cf68aec95706d658c9970f6f290827074a0bd7acd",
+  "receipts/ROB03C_C2_C3_GATE_DEVELOPMENT_V01.json": "b00e5a8a4c36b1fbea537cc8578929f18d29e3dc1e79649dcba8521d42ccc25a",
+  "receipts/ROB03C_C2_C3_FRESH_REPORT_ONLY_V01.json": "f7b12b354bed3e9db45f15b324878da6b85623fcf9fd1cc59f023cc38ca6c54f",
+  "analysis/rob03c_build_instrument.py": "53235b1adb13868699c4af176af79ce0b6379f10cc004916979e69f5aabca568",
+  "analysis/rob03c_context_passage_check.py": "cd9a8459b4f510a8636af272f48ea0198d6e25be2088fdc93605eb12cbbded7e",
+  "analysis/rob03c_c2_c3_gate.py": "c315f775f4dd6932d4875461fccb05f9526624544d683c2199f081a424d06a7e",
+  "analysis/ROB03C_NAMR_CRATE_DIFF_VS_PARENT_V01.patch": "b0d5f800d0596c865bfbe2359adacda7047595b1f1ba9a80581a4d4e32d32a2b",
+  "analysis/ROB03C_NAMR_CARGO_DIFF_V01.patch": "bfa724e45cab9981146cddbbacbc5bc8a50e1a5e8c58b2da02fd2324bc0236d4",
+  "superseded/draftA/rob03c_worlds_v01.json": "9b806eec7ff40feea6ca712eb4b605fde31c7ec50b1c74b17fe972837bcdc85e",
+  "superseded/draftB/rob03c_worlds_v01.json": "010d9517654d996da579bf648c9fb2c7d11bfea9f05c59e65f861af39126679d",
+  "superseded/draftA/admission_probe_v01.json": "e2680648de624702e03a1b4ac737d3d384dff1e085879360567d72a49b4ac4f8",
+  "superseded/draftB/admission_probe_v01.json": "fc7aa5f7686727c645617294faa52a54ace36c1b89340ae12c78abfffbd73712",
+  "namr_c2_source": "7b6322bcfbca22ca930b334782e9ba9cb019e8524a2ccca4b2abd655422c3727",
+  "namr_probe_source": "c9f28c8f5b263f0d052b8f5a39058d23e906bda88fa3dd9dc4a5410727963dcf"
+ },
+ "deviations": [
+  "development natural roots 2 not 4",
+  "controlled generator partial-term passages (+30 per root)",
+  "dev controlled roots regenerated under C1 generator",
+  "fresh-audit natural roots drawn from 10 unused Fresh roots; probe ran admission counts on drafts",
+  "fresh-audit outcomes computed once after the development gate; descriptive only",
+  "main_constraint context convention (ROB-03A inherited)"
+ ]
+}

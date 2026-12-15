@@ -1,0 +1,28 @@
+[package]
+name = "genesis-compose"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Bounded composition of GENESIS retrieval, Phoenix structure, pinned graph traversal, ROB-02A assessment, and simulated retraction."
+
+[dependencies]
+genesis-core = { path = "../genesis-core" }
+genesis-coordinates = { path = "../genesis-coordinates" }
+genesis-graph = { path = "../genesis-graph" }
+genesis-phoenix-adapter = { path = "../genesis-phoenix-adapter" }
+genesis-types = { path = "../genesis-types" }
+genesis-verify = { path = "../genesis-verify" }
+living-tms = { path = "../living-tms" }
+blake3 = "1.8"
+phoenix-analysis-contract = { path = "../../../../phoenix-native/crates/phoenix-analysis-contract" }
+phoenix-document-producer = { path = "../../../../phoenix-native/crates/phoenix-document-producer" }
+phoenix-graph-generation-v2 = { path = "../../../../phoenix-native/crates/phoenix-graph-generation-v2" }
+phoenix-workspace = { path = "../../../../phoenix-native/crates/phoenix-workspace" }
+sha2 = "0.10"
+
+[dev-dependencies]
+phoenix-chunker = { path = "../../../../rust-native/phoenix/crates/phoenix-chunker" }
+serde_json = "1.0"
+tempfile = "3.13"

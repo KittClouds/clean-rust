@@ -1,0 +1,17 @@
+# GF-07 predecessor reconciliation · V01
+
+| Lineage | What survives this audit | What remains outside the audited claim |
+|---|---|---|
+| GF-00/01 | Historical handoff reports 22 passing Rust tests; BFS/closure parity on 1,424 pairs; 5 exact-number oracle checks; GF-00 census of 60 objects and 530 typed relations. GF-01 run identity and metadata-only registration/readback are retained. | No fresh replay of the whole GF-01 suite; real ORRÆNIX archive census incomplete; malformed/interrupted fixture load untested at that time. |
+| GF-02 | Exact current supplemental review and local Structural Atlas were reconciled; H-II ledger retains scoped topology, fragmentation, forest sensitivity, witness and lifecycle economics. | The exact revision string requested by the GF-07 owner pin was rejected by R02. The visible current revision is supplemental only; no silent substitution. No full native replay. |
+| GF-03 | Scientist review, geometric atlas, 27-fixture summary, metric/landmark/ordinal/curvature controls and the 108-vs-81 denominator distinction are preserved. | H-III statements were not canonically enumerated in the pinned mathematical amendment; 81 independent comparisons do not cover all 108 native outputs. No full native replay or matched universal curvature economics. |
+| GF-04 | V03 documentary reconciliation closed the live-intersection gap. Unchanged independent verifier replay reproduced its complete historical receipt byte-for-byte with zero reported mismatches. | Synthetic scope only; upstream producers, actual physical I/O, cold cache, arbitrary input encoders and archive access remain unqualified. |
+| GF-05 | Corrected `a005` lineage, 80 tests, 288 edits, 7,962,624 reachability/distance decisions, 2,304 witnesses and 144 rankings remain as historical evidence. | Reserve exhaustion/refill, physical I/O, OS/power crash, complete GC, real ACL/TOCTOU and production disclosure were not established. No full native replay. |
+| GF-05R | 48 configurations, 12 races and 6 interrupted stages provide bounded finite/process evidence; M=34 has 13 boundary raises/0 refills on its stress trace; M=10 refills 22 times. | Not arbitrary schedules, OS crash/power loss, full reclamation, or production ACL/disclosure safety. No full native replay. |
+| GF-06 | All 1,172 manifest entries (280,309,358 bytes) hash-match; release binary replays all 90 receipts with identical full consumer outputs; original independent Python verifier reports zero mismatches; recovered original math controls replay canonically 4/4; fresh GF-07 controls independently verify 6/6 strategy outputs. | No concurrency/durability/archive/production qualification. Common-factor timing is not stable across historical and fresh same-host evidence. No full Dynamic Eye. |
+
+## Integrity and custody
+
+The bounded local census covers 3,688 files / 3,394,938,144 bytes across seven local workspaces, GF-00/01 through GF-06 including GF-05R. GF-07 rehashed all 3,688 entries, found no missing path or census-size change, and compared all 1,172 GF-06 entries with zero source-manifest mismatches. For the other predecessor files, this current hashing proves local byte identity at audit time, not identity to an unrecorded historical baseline.
+
+The recovered GF-06 ZIP container was not supplied; all eight contained control files and their recovery manifest were individually supplied and digest-verified. Earlier GF-02/03/04/05 scratch originals remain unavailable to this engineering workspace; bounded R02 searches were partial and do not prove nonexistence.

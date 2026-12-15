@@ -1,0 +1,33 @@
+{
+  "schema": "genesis.g0_tier2.deviation_log/v1",
+  "recorded_utc": "2026-11-30T19:03:20Z",
+  "deviations": [
+    {
+      "id": "D-01",
+      "stage": "blind annotation, N1 batch B4 (Q31 to Q40)",
+      "what": "The annotator ran one Grep over the whole N1 annotation folder to check its own output. The result also listed grade-count totals for other question files in that folder. The annotator reports it opened none of those files.",
+      "exposure": "Aggregate grade counts for other N1 question files. No per-pair grade for another question was reported.",
+      "rule_breached": "Annotator isolation: do not open any other file; annotators never see other outputs (brief, sections on inputs; R2.3 section 11 step 3).",
+      "impact_assessment": "Limited. The counts are aggregate and concern other questions, not the pairs graded in this batch. Batch-mates from the same annotator share no question. Not verified beyond the annotator's own report.",
+      "action": "Disclosed. Batch N1-B4 retained. Disclosed in the freeze receipt. Not re-run. Recommend the owner decide whether to exclude this batch in a sensitivity analysis."
+    },
+    {
+      "id": "D-02",
+      "stage": "question freeze and annotation, method",
+      "what": "Blind annotation and adjudication were run as subagents, not as separate Claude Code sessions, under OWNER:GO D6 and the owner's choice of subagents.",
+      "exposure": "None beyond the owner's method choice.",
+      "rule_breached": "None. Recorded for transparency.",
+      "impact_assessment": "Independence is by fresh context per run, not by separate sessions. Same model family throughout.",
+      "action": "Disclosed. Results reported as AI-only, exploratory."
+    },
+    {
+      "id": "D-03",
+      "stage": "annotator input",
+      "what": "Annotators and the adjudicator received the annotator question view, which omits supporting_doc_ids and component witnesses. The frozen question set with the answer key is internal to the developer.",
+      "exposure": "None. Intentional, to avoid answer-key bias.",
+      "rule_breached": "None. The R2.3 role brief named the frozen question file; the view is a derived subset of it.",
+      "impact_assessment": "Positive for blindness.",
+      "action": "Recorded. The view's SHA-256 is in the receipt."
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "schema": "memory-ascent-ii-02a-memory-passport/v1",
+  "identity": "II-02A-DEV-V03",
+  "scope": "synthetic numerical probe; no inference runtime",
+  "population": {
+    "row_counts": [
+      256,
+      4096
+    ],
+    "dimension": 768,
+    "geometries": [
+      "isotropic",
+      "clustered",
+      "anisotropic",
+      "near_tied"
+    ],
+    "bit_widths": [
+      2,
+      4
+    ],
+    "queries_per_case": 32,
+    "top_k": 64,
+    "repeats_per_query": 3,
+    "cases": 16,
+    "memory_snapshots": 80
+  },
+  "persistent_representation": {
+    "rows_4096": {
+      "dense_f32_vector_bytes": 12582912,
+      "phxe1_page_bytes": 12976512,
+      "phxq1_2bit_bytes": 836096,
+      "phxq1_4bit_bytes": 1622528,
+      "combined_2bit_bytes": 13812608,
+      "combined_4bit_bytes": 14599040,
+      "quantized_sidecar_ratio_to_dense_f32": {
+        "two_bit": 15.049601959583589,
+        "four_bit": 7.755127800568003
+      }
+    },
+    "rows_256": {
+      "dense_f32_vector_bytes": 786432,
+      "phxe1_page_bytes": 811392,
+      "phxq1_2bit_bytes": 52736,
+      "phxq1_4bit_bytes": 101888,
+      "ratio_two_bit": 14.912621359223301,
+      "ratio_four_bit": 7.716
+    }
+  },
+  "lifecycle": {
+    "dormant": "No opened index or model retained by the probe before build.",
+    "construction": {
+      "mean_total_ms_256": {
+        "two_bit": 32.155625,
+        "four_bit": 33.832175
+      },
+      "mean_total_ms_4096": {
+        "two_bit": 174.71755,
+        "four_bit": 183.974425
+      },
+      "meaning": "Vector generation + exact page write and verification + quantized encode, publish, reopen and verification; not pure codec-only time."
+    },
+    "activation": {
+      "fresh_process_source_page_open_ms_p50": 7.29505,
+      "fresh_process_source_page_open_ms_p95": 15.2043,
+      "fresh_process_quantized_artifact_open_ms_p50": 0.6684,
+      "fresh_process_quantized_artifact_open_ms_p95": 2.0934,
+      "note": "Open includes complete section hashing and validation."
+    },
+    "resident_process_counters": {
+      "sample_count": 80,
+      "max_private_usage_mib": 15.176,
+      "max_sampled_working_set_mib": 22.34,
+      "lifetime_peak_working_set_mib": 32.348,
+      "lifetime_peak_pagefile_usage_mib": 15.945,
+      "interpretation": "Process-level Windows counters; mapped residency, private usage and process peak are distinct. Not a heap-only or gateway-integrated measurement."
+    },
+    "execution_by_bit_width": [
+      {
+        "bits": 2,
+        "rows": 4096,
+        "dimension": 768,
+        "cases": 4,
+        "queries": 128,
+        "exact_top1_unambiguous": {
+          "correct": 86.0,
+          "denominator": 95.0,
+          "rate": 0.9052631578947369,
+          "ambiguity_epsilon": 1E-06,
+          "excluded_near_tied": 33.0
+        },
+        "exact_top1_in_top64": {
+          "correct": 128.0,
+          "denominator": 128.0
+        },
+        "top10_recall_in_top64": 0.9882812499999999,
+        "top10_recall_after_exact_rerank": 0.9882812499999999,
+        "exact_f64_top1_after_rerank": {
+          "correct": 95.0,
+          "denominator": 95.0
+        },
+        "crate_f32_fullscan_top1_match_after_rerank": {
+          "correct": 128.0,
+          "denominator": 128.0
+        },
+        "recall_at_top64": 0.7142333984375,
+        "mean_top64_score_mae": 0.012816328962943779,
+        "mean_search_case_p50_us": 185.9625,
+        "max_case_search_p95_us": 584.1,
+        "mean_exact_case_p50_us": 350.6625,
+        "max_case_exact_p95_us": 886.5,
+        "mean_exact_rerank_case_p50_us": 8.137500000000001,
+        "mean_construction_ms": 174.71755,
+        "mean_reopen_ms": 0.6129749999999999,
+        "sidecar_bytes": 836096,
+        "raw_f32_vector_bytes": 12582912,
+        "sidecar_to_raw_f32_ratio": 15.049601959583589,
+        "exact_page_bytes": 12976512,
+        "combined_page_plus_sidecar_bytes": 13812608
+      },
+      {
+        "bits": 4,
+        "rows": 4096,
+        "dimension": 768,
+        "cases": 4,
+        "queries": 128,
+        "exact_top1_unambiguous": {
+          "correct": 94.0,
+          "denominator": 95.0,
+          "rate": 0.9894736842105263,
+          "ambiguity_epsilon": 1E-06,
+          "excluded_near_tied": 33.0
+        },
+        "exact_top1_in_top64": {
+          "correct": 128.0,
+          "denominator": 128.0
+        },
+        "top10_recall_in_top64": 1.0,
+        "top10_recall_after_exact_rerank": 1.0,
+        "exact_f64_top1_after_rerank": {
+          "correct": 95.0,
+          "denominator": 95.0
+        },
+        "crate_f32_fullscan_top1_match_after_rerank": {
+          "correct": 128.0,
+          "denominator": 128.0
+        },
+        "recall_at_top64": 0.913818359375,
+        "mean_top64_score_mae": 0.0030734342228926634,
+        "mean_search_case_p50_us": 289.7875,
+        "max_case_search_p95_us": 701.0,
+        "mean_exact_case_p50_us": 383.2,
+        "max_case_exact_p95_us": 588.5,
+        "mean_exact_rerank_case_p50_us": 8.5875,
+        "mean_construction_ms": 183.974425,
+        "mean_reopen_ms": 1.441425,
+        "sidecar_bytes": 1622528,
+        "raw_f32_vector_bytes": 12582912,
+        "sidecar_to_raw_f32_ratio": 7.755127800568003,
+        "exact_page_bytes": 12976512,
+        "combined_page_plus_sidecar_bytes": 14599040
+      }
+    ],
+    "recovery": "Fresh process reopened all exact/quantized artifacts and reproduced all 16 query-output digests.",
+    "retirement": "Mappings and owned scratch are dropped between cases; sampled at phase boundaries, not continuous tracing."
+  },
+  "limitations": [
+    "Synthetic vector geometry does not measure semantic retrieval quality.",
+    "No SQLite BLOB activation, selective exact-vector fetch, gateway integration, 100K-row current-source rerun, or power-loss qualification.",
+    "Timings are descriptive: 32 queries per case, three repeats each; no statistical speed threshold.",
+    "The exact full vector page is mapped and verified; a physical memory-manager working set is not equivalent to private heap."
+  ],
+  "per_case_4096": [
+    {
+      "bits": 2,
+      "rows": 4096,
+      "dimension": 768,
+      "cases": 4,
+      "queries": 128,
+      "exact_top1_unambiguous": {
+        "correct": 86.0,
+        "denominator": 95.0,
+        "rate": 0.9052631578947369,
+        "ambiguity_epsilon": 1E-06,
+        "excluded_near_tied": 33.0
+      },
+      "exact_top1_in_top64": {
+        "correct": 128.0,
+        "denominator": 128.0
+      },
+      "top10_recall_in_top64": 0.9882812499999999,
+      "top10_recall_after_exact_rerank": 0.9882812499999999,
+      "exact_f64_top1_after_rerank": {
+        "correct": 95.0,
+        "denominator": 95.0
+      },
+      "crate_f32_fullscan_top1_match_after_rerank": {
+        "correct": 128.0,
+        "denominator": 128.0
+      },
+      "recall_at_top64": 0.7142333984375,
+      "mean_top64_score_mae": 0.012816328962943779,
+      "mean_search_case_p50_us": 185.9625,
+      "max_case_search_p95_us": 584.1,
+      "mean_exact_case_p50_us": 350.6625,
+      "max_case_exact_p95_us": 886.5,
+      "mean_exact_rerank_case_p50_us": 8.137500000000001,
+      "mean_construction_ms": 174.71755,
+      "mean_reopen_ms": 0.6129749999999999,
+      "sidecar_bytes": 836096,
+      "raw_f32_vector_bytes": 12582912,
+      "sidecar_to_raw_f32_ratio": 15.049601959583589,
+      "exact_page_bytes": 12976512,
+      "combined_page_plus_sidecar_bytes": 13812608
+    },
+    {
+      "bits": 4,
+      "rows": 4096,
+      "dimension": 768,
+      "cases": 4,
+      "queries": 128,
+      "exact_top1_unambiguous": {
+        "correct": 94.0,
+        "denominator": 95.0,
+        "rate": 0.9894736842105263,
+        "ambiguity_epsilon": 1E-06,
+        "excluded_near_tied": 33.0
+      },
+      "exact_top1_in_top64": {
+        "correct": 128.0,
+        "denominator": 128.0
+      },
+      "top10_recall_in_top64": 1.0,
+      "top10_recall_after_exact_rerank": 1.0,
+      "exact_f64_top1_after_rerank": {
+        "correct": 95.0,
+        "denominator": 95.0
+      },
+      "crate_f32_fullscan_top1_match_after_rerank": {
+        "correct": 128.0,
+        "denominator": 128.0
+      },
+      "recall_at_top64": 0.913818359375,
+      "mean_top64_score_mae": 0.0030734342228926634,
+      "mean_search_case_p50_us": 289.7875,
+      "max_case_search_p95_us": 701.0,
+      "mean_exact_case_p50_us": 383.2,
+      "max_case_exact_p95_us": 588.5,
+      "mean_exact_rerank_case_p50_us": 8.5875,
+      "mean_construction_ms": 183.974425,
+      "mean_reopen_ms": 1.441425,
+      "sidecar_bytes": 1622528,
+      "raw_f32_vector_bytes": 12582912,
+      "sidecar_to_raw_f32_ratio": 7.755127800568003,
+      "exact_page_bytes": 12976512,
+      "combined_page_plus_sidecar_bytes": 14599040
+    }
+  ],
+  "fresh_process_replay": {
+    "status": "PASS",
+    "source_pages_opened": 8,
+    "quantized_artifacts_opened": 16,
+    "output_replays_matched": 16,
+    "output_replays_expected": 16,
+    "numerical_receipt_sha256": "c7dc575584d0909f80043e52b1caea8a99ff6a762756b4656359476e3873f7d7"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "run_id": "FPI-SEAM-01-ACQ-V01",
+  "gate01_overall_pass": true,
+  "parameter_census_prelim": {
+    "F16": {
+      "family": "F",
+      "e_dim": 10,
+      "d_dim": 16,
+      "hidden_width": 187,
+      "trainable_params": 48459,
+      "delta_pct_vs_M11": 0.387,
+      "C_e": 37.9473,
+      "C_d": 4.0,
+      "active_state_bytes": 104
+    },
+    "F0": {
+      "family": "F",
+      "e_dim": 10,
+      "d_dim": 0,
+      "hidden_width": 201,
+      "trainable_params": 48451,
+      "delta_pct_vs_M11": 0.371,
+      "C_e": 37.9473,
+      "C_d": 4.0,
+      "active_state_bytes": 40
+    },
+    "J16": {
+      "family": "J",
+      "e_dim": 242,
+      "d_dim": 16,
+      "hidden_width": 78,
+      "trainable_params": 48150,
+      "delta_pct_vs_M11": -0.253,
+      "C_e": 186.6762,
+      "C_d": 4.0,
+      "active_state_bytes": 1032
+    },
+    "J0": {
+      "family": "J",
+      "e_dim": 242,
+      "d_dim": 0,
+      "hidden_width": 82,
+      "trainable_params": 48294,
+      "delta_pct_vs_M11": 0.046,
+      "C_e": 186.6762,
+      "C_d": 4.0,
+      "active_state_bytes": 968
+    }
+  },
+  "W1_query_purity": {
+    "F16": {
+      "d_perturbation_max_prob_diff": 0.0,
+      "state_mutation_diff": 0.0,
+      "codec_bitwise_exact": true,
+      "packet_bytes": 126,
+      "pass": true
+    },
+    "J16": {
+      "d_perturbation_max_prob_diff": 0.0,
+      "state_mutation_diff": 0.0,
+      "codec_bitwise_exact": true,
+      "packet_bytes": 1054,
+      "pass": true
+    }
+  },
+  "W2_canonical_and_affine_rule_transform": {
+    "affine_rule_transform_exact_err": 0,
+    "deterministic_canonical_commutator_err": 0.0,
+    "pass": true
+  },
+  "W3_coupled_posterior_boundary": {
+    "witness_A_exact_n_compat": 3,
+    "witness_A_joint_J_p_y0": 0.999667,
+    "witness_A_joint_J_nll": 0.000333,
+    "witness_A_factorized_F_p_y0": 0.333333,
+    "witness_A_factorized_F_nll": 1.098612,
+    "witness_B_joint_J_p_y0": 0.999667,
+    "witness_B_factorized_F_p_y0": 0.333333,
+    "finite_logit_gap_vs_1_0": 0.000333,
+    "pass": true
+  },
+  "W4_lawful_transition_and_validator": {
+    "withheld_noop_diff": 0.0,
+    "untrusted_noop_diff": 0.0,
+    "valid_update_delta": 0.042717,
+    "replay_seq_id_blocked_diff": 0.0,
+    "new_seq_id_redundant_admitted_delta": 0.042889,
+    "contradiction_detected_blocked_diff": 0.0,
+    "external_validator_bytes_disclosed": 32,
+    "pass": true
+  },
+  "ledger_entry": {
+    "stage": "Gate01_ABI_Math_Witnesses_W1_W4",
+    "status": "succeeded",
+    "error": null,
+    "prior_cum_cpu_s": 0.0,
+    "attempt_cpu_s": 0.2656,
+    "cum_cpu_s": 0.2656,
+    "attempt_wall_s": 0.2163,
+    "eff_threads_est": 1.228,
+    "max_inc_rss_mib": 8.2734,
+    "min_avail_ram_mib": 9678.61,
+    "samples": 2,
+    "threadpools": {
+      "torch_num_threads": 2,
+      "torch_num_interop_threads": 1,
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "-1",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "BLIS_NUM_THREADS": "2"
+      },
+      "native_dll_pools": {
+        "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll": {
+          "scipy_openblas_get_num_threads64_": 2,
+          "openblas_get_num_threads": 2
+        },
+        "cudnn_engines_precompiled64_9.dll": {},
+        "cudnn_engines_runtime_compiled64_9.dll": {},
+        "libiomp5md.dll": {
+          "omp_get_max_threads": 2
+        },
+        "libiompstubs5md.dll": {
+          "omp_get_max_threads": 1
+        }
+      }
+    },
+    "compliant": true
+  }
+}

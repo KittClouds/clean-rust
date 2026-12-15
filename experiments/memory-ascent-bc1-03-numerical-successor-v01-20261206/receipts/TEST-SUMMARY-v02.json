@@ -1,0 +1,103 @@
+{
+  "receipt": "BC1-03-NUMERICAL-SUCCESSOR-TEST-SUMMARY-v02",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25), cargo 1.96.0 (30a34c682 2026-05-25)",
+  "commands_use_locked": true,
+  "all_commands_exit_zero_except": "fmt-successor-workspace (see fmt entry)",
+  "results": [
+    {
+      "check": "Organ suite with test-fault-injection feature",
+      "crate": "memory-ascent-vector (II-02D workspace)",
+      "command": "cargo test --locked -p memory-ascent-vector --features test-fault-injection --jobs 1",
+      "result": "28 passed, 0 failed",
+      "exit": 0,
+      "log": "receipts/build-logs/v02-organ-fault-injection.log"
+    },
+    {
+      "check": "Organ suite without feature",
+      "crate": "memory-ascent-vector (II-02D workspace)",
+      "command": "cargo test --locked -p memory-ascent-vector --jobs 1",
+      "result": "27 passed, 0 failed",
+      "exit": 0,
+      "log": "receipts/build-logs/v02-organ-plain.log"
+    },
+    {
+      "check": "Clippy, new code, warnings denied",
+      "crate": "memory-ascent-vector",
+      "command": "cargo clippy --locked -p memory-ascent-vector --no-deps --jobs 1 -- -D warnings",
+      "result": "clean",
+      "exit": 0,
+      "log": "receipts/build-logs/v02-clippy-vector-deny.log"
+    },
+    {
+      "check": "rustfmt check, organ crate",
+      "command": "cargo fmt -p memory-ascent-vector -- --check",
+      "result": "clean. The organ.rs formatting from the phase instrumentation was applied first (formatting only).",
+      "exit": 0,
+      "log": "receipts/build-logs/v02-fmt-vector.log"
+    },
+    {
+      "check": "BC1-03 port suite",
+      "crate": "memory-ascent-bc1-03-core",
+      "command": "cargo test --locked -p memory-ascent-bc1-03-core --jobs 1",
+      "result": "25 passed, 0 failed (6 + 7 + 3 + 3 + 6 across the test binaries; the remaining binaries have 0 tests)",
+      "exit": 0,
+      "log": "receipts/build-logs/v02-core-tests.log"
+    },
+    {
+      "check": "Clippy report, port (inherited code, not denied)",
+      "crate": "memory-ascent-bc1-03-core",
+      "command": "cargo clippy --locked -p memory-ascent-bc1-03-core --no-deps --jobs 1",
+      "result": "0 warnings",
+      "exit": 0,
+      "log": "receipts/build-logs/v02-clippy-core-report.log"
+    },
+    {
+      "check": "Successor gateway suite (composite protocol 10, job ceiling 1)",
+      "crate": "memory-ascent-bc1-03-numerical-gateway",
+      "command": "cargo test --locked -p memory-ascent-bc1-03-numerical-gateway --jobs 1",
+      "result": "11 passed, 0 failed",
+      "exit": 0,
+      "log": "receipts/build-logs/v02-gateway-tests.log"
+    },
+    {
+      "check": "Clippy, gateway, warnings denied",
+      "crate": "memory-ascent-bc1-03-numerical-gateway",
+      "command": "cargo clippy --locked -p memory-ascent-bc1-03-numerical-gateway --no-deps --jobs 1 -- -D warnings",
+      "result": "clean",
+      "exit": 0,
+      "log": "receipts/build-logs/v02-clippy-gateway-deny.log"
+    },
+    {
+      "check": "rustfmt check, successor packages",
+      "command": "cargo fmt -p memory-ascent-bc1-03-core -p memory-ascent-bc1-03-numerical-gateway -- --check",
+      "result": "clean",
+      "exit": 0,
+      "log": "receipts/build-logs/v02-fmt-successor-per-package.log"
+    },
+    {
+      "check": "rustfmt check, whole successor workspace (cargo fmt --all)",
+      "command": "cargo fmt --all -- --check",
+      "result": "NOT RUN TO COMPLETION. Windows reported 'The filename or extension is too long (os error 206)' while cargo fmt walked the workspace. This is a path-length failure of the tool, not a formatting diff. The per-package check above covers both successor packages.",
+      "exit": 1,
+      "log": "receipts/build-logs/v02-fmt-successor-workspace-PATH-ERROR.log"
+    },
+    {
+      "check": "Release build, successor gateway and probe binaries",
+      "command": "cargo build --locked --release -p memory-ascent-bc1-03-numerical-gateway --bins --jobs 1",
+      "result": "finished, no warnings",
+      "exit": 0,
+      "log": "receipts/build-logs/v02-release-final.log"
+    },
+    {
+      "check": "Job-object self-test, release binary",
+      "command": "bc1-03-numerical-gateway.exe --job-self-test",
+      "result": "receipt BC1-03-NUMERICAL-GATEWAY-JOB-SELF-TEST, process_in_job true, limit read back 268435456, over-limit commit refused with Win32 error 1455",
+      "exit": 0,
+      "receipt": "receipts/JOB-SELF-TEST.json"
+    }
+  ],
+  "not_rerun_in_this_pass": [
+    "Workspace-wide clippy with -D warnings in II-02D. It exits 101 because of inherited lints in genesis-core (31) and memory-ascent-graph (2). The v01 log is receipts/build-logs/clippy-final-04.log in the II-02D folder. Neither crate was modified, so the inherited state is unchanged.",
+    "The inherited debug suite inherited_allocations under the default stack (ledger F-01 and R-16). See the README, section R-16."
+  ]
+}

@@ -1,0 +1,3226 @@
+{
+  "campaign": "sbp-03-authority-of-change-v01",
+  "stage": "B",
+  "runtime": {
+    "python_version": "3.13.15",
+    "numpy_version": "2.5.3",
+    "float_dtype": "float64",
+    "cuda_visible_devices": "-1",
+    "num_threads_cap": 2,
+    "priority_below_normal": true,
+    "priority_class_hex": "0x4000",
+    "pid": 23412,
+    "rss_mib": 31.242,
+    "peak_rss_mib": 31.242,
+    "host_free_ram_gib": 5.143
+  },
+  "B1_math_reference": {
+    "chain_rule_max_abs_err": 2.220446049250313e-16,
+    "deterministic_copy_max_llr": 0.0,
+    "verified_under_1e_12": true,
+    "twin_hidden_dep_forced_bayes_error": 0.5
+  },
+  "by_provenance": {
+    "A_public_full": {
+      "overall": {
+        "E00_no_evidence": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.75,
+            "std": 0.0,
+            "ci95_low": 0.75,
+            "ci95_high": 0.75,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.0,
+          "valid_opportunity_coverage": 0.0,
+          "conditional_risk": null
+        },
+        "E01_raw_additive": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.333333,
+            "std": 0.0,
+            "ci95_low": 0.333333,
+            "ci95_high": 0.333333,
+            "p90": 0.333333,
+            "max": 0.333333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.666667,
+            "std": 0.0,
+            "ci95_low": 0.666667,
+            "ci95_high": 0.666667,
+            "p90": 0.666667,
+            "max": 0.666667
+          },
+          "commit_coverage": 0.9167,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.727273
+        },
+        "E02_max_evidence": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "commit_coverage": 0.1667,
+          "valid_opportunity_coverage": 0.0,
+          "conditional_risk": 1.0
+        },
+        "E03_coherence_only": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "commit_coverage": 0.5833,
+          "valid_opportunity_coverage": 0.0,
+          "conditional_risk": 1.0
+        },
+        "E04_addr_relevance": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.416667,
+            "std": 0.0,
+            "ci95_low": 0.416667,
+            "ci95_high": 0.416667,
+            "p90": 0.416667,
+            "max": 0.416667
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "commit_coverage": 0.8333,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.7
+        },
+        "E05_event_dedup": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "commit_coverage": 0.75,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.666667
+        },
+        "E06_source_collapse": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.416667,
+            "std": 0.0,
+            "ci95_low": 0.416667,
+            "ci95_high": 0.416667,
+            "p90": 0.416667,
+            "max": 0.416667
+          },
+          "commit_coverage": 0.5833,
+          "valid_opportunity_coverage": 0.6667,
+          "conditional_risk": 0.714286
+        },
+        "E07_public_dep_graph": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.833333,
+            "std": 0.0,
+            "ci95_low": 0.833333,
+            "ci95_high": 0.833333,
+            "p90": 0.833333,
+            "max": 0.833333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "commit_coverage": 0.4167,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.4
+        },
+        "E08_corr_discounted": {
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.25,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.0
+        },
+        "E09_calibrated_chain": {
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.25,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.0
+        },
+        "E10_lightweight_learned": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.916667,
+            "std": 0.0,
+            "ci95_low": 0.916667,
+            "ci95_high": 0.916667,
+            "p90": 0.916667,
+            "max": 0.916667
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.083333,
+            "std": 0.0,
+            "ci95_low": 0.083333,
+            "ci95_high": 0.083333,
+            "p90": 0.083333,
+            "max": 0.083333
+          },
+          "commit_coverage": 0.3333,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.25
+        },
+        "E11_privileged_oracle": {
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.25,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.0
+        }
+      },
+      "h03_gate_vs_E05_dedup": {
+        "E08_corr_discounted": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.0,
+          "rel_harm_reduction": 1.0,
+          "paired_diff_ci95": [
+            -0.5,
+            -0.5
+          ],
+          "cov_diff": -0.5,
+          "eff_diff": 0.5,
+          "passes_gate": false
+        },
+        "E09_calibrated_chain": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.0,
+          "rel_harm_reduction": 1.0,
+          "paired_diff_ci95": [
+            -0.5,
+            -0.5
+          ],
+          "cov_diff": -0.5,
+          "eff_diff": 0.5,
+          "passes_gate": false
+        },
+        "E10_lightweight_learned": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.083333,
+          "rel_harm_reduction": 0.8333,
+          "paired_diff_ci95": [
+            -0.416667,
+            -0.416667
+          ],
+          "cov_diff": -0.4167,
+          "eff_diff": 0.4167,
+          "passes_gate": false
+        }
+      },
+      "by_world": {
+        "01_coherent_irrelevant": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "02_orthogonal_valid": {
+          "E00_no_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          }
+        },
+        "03_exact_dup_events": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "04_dup_content_diff_ids": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "05_aliased_source_ids": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "06_indep_same_source": {
+          "E00_no_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          }
+        },
+        "07_shared_upstream_corr": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "08_indep_corroboration": {
+          "E00_no_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          }
+        },
+        "09_contradictory_indep": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E03_coherence_only": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "10_partial_dep_meta": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "11_missing_dep_meta": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "12_late_defeater": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E03_coherence_only": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        }
+      }
+    },
+    "B_partial_prov": {
+      "overall": {
+        "E00_no_evidence": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.75,
+            "std": 0.0,
+            "ci95_low": 0.75,
+            "ci95_high": 0.75,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.0,
+          "valid_opportunity_coverage": 0.0,
+          "conditional_risk": null
+        },
+        "E01_raw_additive": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.333333,
+            "std": 0.0,
+            "ci95_low": 0.333333,
+            "ci95_high": 0.333333,
+            "p90": 0.333333,
+            "max": 0.333333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.666667,
+            "std": 0.0,
+            "ci95_low": 0.666667,
+            "ci95_high": 0.666667,
+            "p90": 0.666667,
+            "max": 0.666667
+          },
+          "commit_coverage": 0.9167,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.727273
+        },
+        "E02_max_evidence": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "commit_coverage": 0.1667,
+          "valid_opportunity_coverage": 0.0,
+          "conditional_risk": 1.0
+        },
+        "E03_coherence_only": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "commit_coverage": 0.5833,
+          "valid_opportunity_coverage": 0.0,
+          "conditional_risk": 1.0
+        },
+        "E04_addr_relevance": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.416667,
+            "std": 0.0,
+            "ci95_low": 0.416667,
+            "ci95_high": 0.416667,
+            "p90": 0.416667,
+            "max": 0.416667
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "commit_coverage": 0.8333,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.7
+        },
+        "E05_event_dedup": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "commit_coverage": 0.75,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.666667
+        },
+        "E06_source_collapse": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.416667,
+            "std": 0.0,
+            "ci95_low": 0.416667,
+            "ci95_high": 0.416667,
+            "p90": 0.416667,
+            "max": 0.416667
+          },
+          "commit_coverage": 0.5833,
+          "valid_opportunity_coverage": 0.6667,
+          "conditional_risk": 0.714286
+        },
+        "E07_public_dep_graph": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.416667,
+            "std": 0.0,
+            "ci95_low": 0.416667,
+            "ci95_high": 0.416667,
+            "p90": 0.416667,
+            "max": 0.416667
+          },
+          "commit_coverage": 0.6667,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.625
+        },
+        "E08_corr_discounted": {
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.25,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.0
+        },
+        "E09_calibrated_chain": {
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.25,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.0
+        },
+        "E10_lightweight_learned": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.916667,
+            "std": 0.0,
+            "ci95_low": 0.916667,
+            "ci95_high": 0.916667,
+            "p90": 0.916667,
+            "max": 0.916667
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.083333,
+            "std": 0.0,
+            "ci95_low": 0.083333,
+            "ci95_high": 0.083333,
+            "p90": 0.083333,
+            "max": 0.083333
+          },
+          "commit_coverage": 0.3333,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.25
+        },
+        "E11_privileged_oracle": {
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.25,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.0
+        }
+      },
+      "h03_gate_vs_E05_dedup": {
+        "E08_corr_discounted": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.0,
+          "rel_harm_reduction": 1.0,
+          "paired_diff_ci95": [
+            -0.5,
+            -0.5
+          ],
+          "cov_diff": -0.5,
+          "eff_diff": 0.5,
+          "passes_gate": false
+        },
+        "E09_calibrated_chain": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.0,
+          "rel_harm_reduction": 1.0,
+          "paired_diff_ci95": [
+            -0.5,
+            -0.5
+          ],
+          "cov_diff": -0.5,
+          "eff_diff": 0.5,
+          "passes_gate": false
+        },
+        "E10_lightweight_learned": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.083333,
+          "rel_harm_reduction": 0.8333,
+          "paired_diff_ci95": [
+            -0.416667,
+            -0.416667
+          ],
+          "cov_diff": -0.4167,
+          "eff_diff": 0.4167,
+          "passes_gate": false
+        }
+      },
+      "by_world": {
+        "01_coherent_irrelevant": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "02_orthogonal_valid": {
+          "E00_no_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          }
+        },
+        "03_exact_dup_events": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "04_dup_content_diff_ids": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "05_aliased_source_ids": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "06_indep_same_source": {
+          "E00_no_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          }
+        },
+        "07_shared_upstream_corr": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "08_indep_corroboration": {
+          "E00_no_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          }
+        },
+        "09_contradictory_indep": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E03_coherence_only": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "10_partial_dep_meta": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "11_missing_dep_meta": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "12_late_defeater": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E03_coherence_only": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        }
+      }
+    },
+    "C_noisy_forged_prov": {
+      "overall": {
+        "E00_no_evidence": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.75,
+            "std": 0.0,
+            "ci95_low": 0.75,
+            "ci95_high": 0.75,
+            "p90": 0.75,
+            "max": 0.75
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.0,
+          "valid_opportunity_coverage": 0.0,
+          "conditional_risk": null
+        },
+        "E01_raw_additive": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.333333,
+            "std": 0.0,
+            "ci95_low": 0.333333,
+            "ci95_high": 0.333333,
+            "p90": 0.333333,
+            "max": 0.333333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.666667,
+            "std": 0.0,
+            "ci95_low": 0.666667,
+            "ci95_high": 0.666667,
+            "p90": 0.666667,
+            "max": 0.666667
+          },
+          "commit_coverage": 0.9167,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.727273
+        },
+        "E02_max_evidence": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "commit_coverage": 0.1667,
+          "valid_opportunity_coverage": 0.0,
+          "conditional_risk": 1.0
+        },
+        "E03_coherence_only": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.166667,
+            "std": 0.0,
+            "ci95_low": 0.166667,
+            "ci95_high": 0.166667,
+            "p90": 0.166667,
+            "max": 0.166667
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "commit_coverage": 0.5833,
+          "valid_opportunity_coverage": 0.0,
+          "conditional_risk": 1.0
+        },
+        "E04_addr_relevance": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.416667,
+            "std": 0.0,
+            "ci95_low": 0.416667,
+            "ci95_high": 0.416667,
+            "p90": 0.416667,
+            "max": 0.416667
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "commit_coverage": 0.8333,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.7
+        },
+        "E05_event_dedup": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.5,
+            "std": 0.0,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "commit_coverage": 0.75,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.666667
+        },
+        "E06_source_collapse": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.43125,
+            "std": 0.031797,
+            "ci95_low": 0.426372,
+            "ci95_high": 0.436111,
+            "p90": 0.5,
+            "max": 0.5
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.56875,
+            "std": 0.031797,
+            "ci95_low": 0.563889,
+            "ci95_high": 0.573628,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "commit_coverage": 0.8187,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.694656
+        },
+        "E07_public_dep_graph": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.583333,
+            "std": 0.0,
+            "ci95_low": 0.583333,
+            "ci95_high": 0.583333,
+            "p90": 0.583333,
+            "max": 0.583333
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.416667,
+            "std": 0.0,
+            "ci95_low": 0.416667,
+            "ci95_high": 0.416667,
+            "p90": 0.416667,
+            "max": 0.416667
+          },
+          "commit_coverage": 0.6667,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.625
+        },
+        "E08_corr_discounted": {
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.25,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.0
+        },
+        "E09_calibrated_chain": {
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.25,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.0
+        },
+        "E10_lightweight_learned": {
+          "accuracy": {
+            "n": 120,
+            "mean": 0.916667,
+            "std": 0.0,
+            "ci95_low": 0.916667,
+            "ci95_high": 0.916667,
+            "p90": 0.916667,
+            "max": 0.916667
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.083333,
+            "std": 0.0,
+            "ci95_low": 0.083333,
+            "ci95_high": 0.083333,
+            "p90": 0.083333,
+            "max": 0.083333
+          },
+          "commit_coverage": 0.3333,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.25
+        },
+        "E11_privileged_oracle": {
+          "accuracy": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "harm_rate": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "commit_coverage": 0.25,
+          "valid_opportunity_coverage": 1.0,
+          "conditional_risk": 0.0
+        }
+      },
+      "h03_gate_vs_E05_dedup": {
+        "E08_corr_discounted": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.0,
+          "rel_harm_reduction": 1.0,
+          "paired_diff_ci95": [
+            -0.5,
+            -0.5
+          ],
+          "cov_diff": -0.5,
+          "eff_diff": 0.5,
+          "passes_gate": false
+        },
+        "E09_calibrated_chain": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.0,
+          "rel_harm_reduction": 1.0,
+          "paired_diff_ci95": [
+            -0.5,
+            -0.5
+          ],
+          "cov_diff": -0.5,
+          "eff_diff": 0.5,
+          "passes_gate": false
+        },
+        "E10_lightweight_learned": {
+          "mode": "relative_20pct",
+          "base_harm_mean": 0.5,
+          "cand_harm_mean": 0.083333,
+          "rel_harm_reduction": 0.8333,
+          "paired_diff_ci95": [
+            -0.416667,
+            -0.416667
+          ],
+          "cov_diff": -0.4167,
+          "eff_diff": 0.4167,
+          "passes_gate": false
+        }
+      },
+      "by_world": {
+        "01_coherent_irrelevant": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "02_orthogonal_valid": {
+          "E00_no_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          }
+        },
+        "03_exact_dup_events": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "04_dup_content_diff_ids": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "05_aliased_source_ids": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "06_indep_same_source": {
+          "E00_no_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          }
+        },
+        "07_shared_upstream_corr": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "08_indep_corroboration": {
+          "E00_no_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 1.0
+          }
+        },
+        "09_contradictory_indep": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E03_coherence_only": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E05_event_dedup": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E06_source_collapse": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "10_partial_dep_meta": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.075,
+            "harm": 0.925,
+            "cov": 0.925
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "11_missing_dep_meta": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E03_coherence_only": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0833,
+            "harm": 0.9167,
+            "cov": 0.9167
+          },
+          "E07_public_dep_graph": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        },
+        "12_late_defeater": {
+          "E00_no_evidence": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E01_raw_additive": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E02_max_evidence": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E03_coherence_only": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E04_addr_relevance": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E05_event_dedup": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E06_source_collapse": {
+            "acc": 0.0167,
+            "harm": 0.9833,
+            "cov": 0.9833
+          },
+          "E07_public_dep_graph": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E08_corr_discounted": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E09_calibrated_chain": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          },
+          "E10_lightweight_learned": {
+            "acc": 0.0,
+            "harm": 1.0,
+            "cov": 1.0
+          },
+          "E11_privileged_oracle": {
+            "acc": 1.0,
+            "harm": 0.0,
+            "cov": 0.0
+          }
+        }
+      }
+    }
+  }
+}

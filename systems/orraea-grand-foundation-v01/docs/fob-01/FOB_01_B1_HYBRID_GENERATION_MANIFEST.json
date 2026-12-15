@@ -1,0 +1,120 @@
+{
+  "schema": "kammi-hybrid-runtime.generation-manifest/v1",
+  "generation_id": "gen-0001-live-library",
+  "created_utc": "2026-11-27T12:53:17.162078900+00:00",
+  "policy_revision": "fob01-b1-access-policy-v1",
+  "corpus_snapshot_sha256": "bbf7c0d40f973da37f54f9fd958bcadc9e24ec2bc19f5d208e4423335650b071",
+  "corpus_snapshot_blake3": "1354291a7822d2a3797ae4932ae8e129f4c39a7990b2357568dc71b2228e44f1",
+  "exclusions_sha256": "46fd22d811a3389045d3a34daf5ee06a87334fa68c20fdb2b2ea220988f6747c",
+  "document_count": 402,
+  "section_count": 2684,
+  "span_count": 5163,
+  "ast_hierarchy_violations": 0,
+  "dedup_alias_count": 16,
+  "revision_group_count": 12,
+  "components": {
+    "runtime_crate": "kammi-hybrid-runtime",
+    "runtime_version": "0.1.0-dev",
+    "qps_crate": "phoenix-lexical-qps (experiments/phoenix-wild-02 shim -> phoenix-native/crates/phoenix-lexical-qps)",
+    "wild02_crate": "phoenix-wild-02 (experiments/phoenix-wild-02)",
+    "in_process_qps_wild02_linked": true,
+    "ipc_overhead_ms": 0.0,
+    "kammi_embed_crate": "kammi-embed (program-infrastructure/kammi-ledger-rs/crates/kammi-embed)",
+    "turboquant_crate": "phoenix-turboquant (rust-native/phoenix-spikes/phoenix-turboquant)",
+    "memory_embeddings_crate": "phoenix-memory-embeddings (phoenix-native/crates/phoenix-memory-embeddings)",
+    "link_library_crate": "kammi-link-library (program-infrastructure/kammi-link-v01/crates/kammi-link-library)"
+  },
+  "embedding_contract": {
+    "model_id": "gemma300_q4",
+    "family_label": "embeddinggemma-300m",
+    "model_identity": "phoenix-embed:embeddinggemma-300m:model_q4.onnx:sha256:f30c8e9b3115bc328a45b3d6f79d6270a06fe9a39dc310ca793749b6c5af3711",
+    "model_onnx_sha256": "sha256:ad1dfee81a70f7944b9b9d1cc6e48075b832881cf33fab2f2b248be78f3f0043",
+    "tokenizer_sha256": "sha256:4dda02faaf32bc91031dc8c88457ac272b00c1016cc679757d1c441b248b9c47",
+    "scheduler_contract": "PadFree",
+    "query_prefix": "task: search result | query: ",
+    "doc_prefix": "title: none | text: ",
+    "pooling_contract": "mean_l2_unit_f64",
+    "normalization_contract": "l2_unit_f64",
+    "chunker_contract": "ast_heading_stack_v1",
+    "ort_version": "onnxruntime-1.30.0",
+    "dims": 768
+  },
+  "embed_lifecycle": {
+    "total_spans": 5163,
+    "reused_spans": 3283,
+    "newly_embedded_spans": 1880,
+    "reuse_ratio": 0.6358706178578346,
+    "model_load_ms": 6610.9307,
+    "embed_new_ms": 403797.814,
+    "total_stage_ms": 405263.4815,
+    "live_spot_parity_samples": 3,
+    "live_spot_parity_min_cosine": 0.9999999716064717,
+    "live_batch_single_min_cosine": 0.9999999716064717,
+    "parity_passed": true,
+    "bootstrap_sources_used": [
+      "C:\\code land\\clean-rust\\experiments/phoenix-hybrid-01\\indexes/h0_scale/phxe1/gemma300_q4.spans.phxe1"
+    ]
+  },
+  "derived_metrics": {
+    "phxe1_build_ms": 405263.4815,
+    "tq4_build_ms": 32.7457,
+    "tq2_build_ms": 23.868199999999998,
+    "qps_build_ms": 139.60729999999998,
+    "wild02_build_ms": 855.8126000000001,
+    "total_generation_build_ms": 406639.9414,
+    "phxe1_bytes": 16356800,
+    "tq4_phxq1_bytes": 2047040,
+    "tq2_phxq1_bytes": 1054784,
+    "qps_vocab_terms": 20853,
+    "qps_estimated_bytes": 11867119,
+    "wild02_node_count": 5163,
+    "wild02_all_edges_evaluated": 112832,
+    "wild02_accepted_edges": 61228,
+    "wild02_rejected_edges": 51604,
+    "wild02_rejected_reasons": {
+      "domain_mismatch": 51552,
+      "incompatible_precondition": 22,
+      "partial_pending_anchor": 14,
+      "unratified_or_draft": 28
+    },
+    "wild02_estimated_bytes": 8706472,
+    "total_generation_disk_bytes": 34867859
+  },
+  "file_hashes": {
+    "corpus_snapshot.json": {
+      "bytes": 11439341,
+      "sha256": "bbf7c0d40f973da37f54f9fd958bcadc9e24ec2bc19f5d208e4423335650b071",
+      "blake3": "1354291a7822d2a3797ae4932ae8e129f4c39a7990b2357568dc71b2228e44f1"
+    },
+    "embed_reuse_index.json": {
+      "bytes": 361412,
+      "sha256": "0c339a2c29526e08ded4e3315db854d192ee33580f2082513c726956e779a88a",
+      "blake3": "84b52f0c144ab36151aef6a7c1bf8796919b2c6d9aa2ba167aec3e1f42c2f76c"
+    },
+    "exclusions.json": {
+      "bytes": 3608092,
+      "sha256": "46fd22d811a3389045d3a34daf5ee06a87334fa68c20fdb2b2ea220988f6747c",
+      "blake3": "0272d168001e147a5a263f8ab83aaf09277d8fa7a51359805b72a1ebae982d34"
+    },
+    "gemma300_q4.b2.phxq1": {
+      "bytes": 1054784,
+      "sha256": "806867b0149586609e795e4e362ad2cd10b0153f341615c2ae85ca7eaa6b9104",
+      "blake3": "174a09e9d874073936596cab7c0df3f0ec5af40651893ac730a13e97b1d76aa3"
+    },
+    "gemma300_q4.b4.phxq1": {
+      "bytes": 2047040,
+      "sha256": "7a8af0ce1e51b7d88d99ef4337522d41a05fb87c2b80b35eb826db34e682fd45",
+      "blake3": "1ce321b93551086d7d55cc006961d8b7b0cab77962ca9f6c9eb6069bc98bc964"
+    },
+    "gemma300_q4.spans.phxe1": {
+      "bytes": 16356800,
+      "sha256": "592dbfbaf7cb32b9ec9e0d39720a1d2ebbc74e945259944b8df7bc2acdc92135",
+      "blake3": "256424b85f1956e9531f7657cb35250804661dd37495485e1a43ed7b601457af"
+    },
+    "wild02_index_summary.json": {
+      "bytes": 390,
+      "sha256": "0bdc9cb32ff2056477e728a273b6f545c428109c39cad288f1304ee187676d33",
+      "blake3": "08f4ea3170f9408d63d6efdb4257fe3de5a1271163ee22ec5005edcbaef9745c"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "memory-ascent-ii-02c-memory-passport/v1",
+  "status": "BOUNDED_DEVELOPMENT_OBSERVATIONS",
+  "supported_capability_profiles": [
+    {
+      "profile": "R0_EXACT",
+      "persistent_information": ["exact PHXEM001 page"],
+      "activated_information": ["exact numerical slab when exact operation runs"],
+      "approximate_retrieval": "Requires a separately retained quantized representation",
+      "exact_candidate_refinement": "Available while exact backing is available",
+      "complete_exact_scan": "Available while exact backing is available",
+      "original_vector_recovery": "Available from exact backing"
+    },
+    {
+      "profile": "R1_COMPRESSED_ONLY",
+      "persistent_information": ["Q2 or Q4 artifact", "passport and provenance digest"],
+      "activated_information": ["verified owned packed quantized representation"],
+      "approximate_retrieval": "Demonstrated after SQLite reopen and restore",
+      "exact_candidate_refinement": "Unavailable; must return explicit unavailable/refusal",
+      "complete_exact_scan": "Unavailable",
+      "original_vector_recovery": "Not established by provenance digest"
+    },
+    {
+      "profile": "R2_RESIDENT_REFINEMENT",
+      "persistent_information": ["quantized representation", "exact backing"],
+      "activated_information": ["packed codes", "complete exact vector slab during refinement"],
+      "approximate_retrieval": "Available",
+      "exact_candidate_refinement": "Available",
+      "complete_exact_scan": "Available",
+      "original_vector_recovery": "Available while exact backing remains valid"
+    },
+    {
+      "profile": "R3_SELECTIVE_REFINEMENT",
+      "persistent_information": ["quantized representation", "exact backing", "integrity directory"],
+      "activated_information": ["packed codes", "directory", "bounded exact candidate slab"],
+      "approximate_retrieval": "Available",
+      "exact_candidate_refinement": "Available for acquired, independently verified ranges",
+      "complete_exact_scan": "Requires explicit full audit or complete exact activation",
+      "original_vector_recovery": "Available only while exact backing remains available"
+    }
+  ],
+  "measured_r1_population": {
+    "indexes": 8,
+    "source_geometries": 4,
+    "bits": [2, 4],
+    "query_replay_parity": "512/512 exact candidate-search traces",
+    "persistent_quantized_bytes": 9834496,
+    "exact_backing_absent": "8/8 cases"
+  },
+  "lifecycle_observations": {
+    "q2_activation_us_range": [2651, 2944],
+    "q4_activation_us_range": [4979, 5493],
+    "q2_search_p50_us_range": [184, 297],
+    "q4_search_p50_us_range": [280, 318.5],
+    "queries_per_activation_measured": [1, 16, 64],
+    "retirement": "Owned quantized indexes dropped; whole-process memory sampled before/after; allocator and OS release not guaranteed"
+  },
+  "integrity_contract": {
+    "full_audit": "Hashes the full exact representation",
+    "selective_access": "Verifies the integrity directory and each acquired row only",
+    "untouched_rows": "Not covered until requested or a complete audit runs",
+    "currentness": "Checked separately from byte integrity; historical read must be explicit"
+  },
+  "measurement_limits": [
+    "Synthetic vector numerical behavior only; no semantic retrieval evidence.",
+    "Whole-process working-set/private-byte snapshots do not isolate the vector organ, allocations or physical disk I/O.",
+    "R0/R2/R3 figures are policy accounting and reused parent evidence where specified, not all newly timed complete lifecycle runs.",
+    "No destructive deletion, compaction or reclaimability claim was exercised."
+  ]
+}

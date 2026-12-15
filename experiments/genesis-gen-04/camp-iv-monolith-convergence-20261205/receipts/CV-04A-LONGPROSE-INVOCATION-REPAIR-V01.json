@@ -1,0 +1,34 @@
+{
+  "schema": "genesis.convergence.clean-timing-invocation-repair/v1",
+  "campaign": "MONOLITH-IV-G3C-CONVERGENCE",
+  "recorded_at_utc": "2026-12-05T10:21:19Z",
+  "base_execution_binding": {
+    "path": "experiments/genesis-gen-04/camp-iv-monolith-convergence-20261205/receipts/CV-EXECUTION-BINDING-V01.json",
+    "sha256": "6d9f87f398ba3bfe27cafca1ad7964814f335451f01574aed3c7670f147c5903"
+  },
+  "schedule_runner_binding": {
+    "path": "experiments/genesis-gen-04/camp-iv-monolith-convergence-20261205/scripts/run_cv04_clean_schedule.py",
+    "sha256": "2f0e8f02f5ee1e53cf2c222c93010e71f4bc52da2020ce0a42baeca2eb24605f"
+  },
+  "deviation": {
+    "affected_cells": 24,
+    "workload": "LONGPROSE",
+    "original_attempts": "output/timing/longprose/b01-cv0.log through b06-cv1.log, in the frozen counterbalanced order",
+    "preservation": "All 24 failure logs are retained; all 24 exit with code 1; all name the missing repository-relative LONGPROSE_DEV_V01_SECTIONS.json input; no result JSON was produced.",
+    "failure_boundary": "Input loading failed before engine construction, warmup, and query measurement. These are failed attempts, not timing observations.",
+    "root_cause": "The first schedule runner used the campaign directory as child working directory, but the frozen LONGPROSE loader resolves its input from the clean-rust repository root. SCALE generation is self-contained and its 24 measurements passed.",
+    "scientific_outcome_used": false
+  },
+  "recovery": {
+    "classification": "Complete the originally planned, unmeasured LONGPROSE cells; not an additional repetition of any successful timing cell.",
+    "protocol_changed": false,
+    "workload_and_arm_order_changed": false,
+    "new_attempt_outputs": "output/timing/longprose/b<block>-<arm>-r02.json and matching .log",
+    "corrected_child_working_directory": "C:/code land/clean-rust",
+    "runner_path": "experiments/genesis-gen-04/camp-iv-monolith-convergence-20261205/scripts/run_cv04_longprose_recovery_r02.py",
+    "runner_sha256": "d9f2d21f0704146f512f6f7f35cb76b0e3b839a4c67c13af301a900cc3b79c91",
+    "runner_syntax_check": "python run_cv04_longprose_recovery_r02.py --help completed successfully",
+    "resource_accounting": "Cumulative ledger is not reset; every recovery invocation remains under the original Job Object and aggregate envelope.",
+    "analysis_rule": "Exclude all original failed attempts. Use at most one valid result per planned workload × block × arm cell; never replace or delete the failures."
+  }
+}

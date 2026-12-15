@@ -1,0 +1,46 @@
+{
+  "schema": "ae01.independent_verification/1",
+  "total_controls": 58,
+  "passed": 58,
+  "failed": 0,
+  "defect_injections_passed": 7,
+  "defect_injections_total": 7,
+  "defect_injections": [
+    {
+      "name": "DI-01_bypass_D0_guard",
+      "detected": true,
+      "how": "Verified evaluator_only perturbation leaves D0 tokens unchanged while D4 alters op tokens"
+    },
+    {
+      "name": "DI-02_tampered_capsule_byte",
+      "detected": true,
+      "how": "Single bit flip detected by SHA-256 + HMAC-SHA256"
+    },
+    {
+      "name": "DI-03_wrong_hmac_key",
+      "detected": true,
+      "how": "Wrong HMAC key rejected fail-closed"
+    },
+    {
+      "name": "DI-04_truncated_capsule",
+      "detected": true,
+      "how": "Truncated payload rejected before buffer allocation"
+    },
+    {
+      "name": "DI-05_clock_i_conflict",
+      "detected": true,
+      "how": "Same event_id + changed final_obs rejected"
+    },
+    {
+      "name": "DI-06_skip_write_continuation",
+      "detected": true,
+      "how": "Skipping support write caused measurable downstream execution diffs"
+    },
+    {
+      "name": "DI-07_custody_path_guard",
+      "detected": true,
+      "how": "Rust & Python custody guards refuse confirm_custody"
+    }
+  ],
+  "failed_controls": []
+}

@@ -1,0 +1,8 @@
+# INSTRUMENT CONTRACT · `SBP-01`
+
+1. **Physical & Process Isolation:** `CUDA_VISIBLE_DEVICES="-1"` set before importing PyTorch; `assert not torch.cuda.is_available()`; CPU threads capped at `<= 2` (`interop=1`); `BELOW_NORMAL_PRIORITY_CLASS` (`0x4000`) and working-set RSS verified live via repaired 64-bit Windows `ctypes` declarations.
+2. **Zero Cross-Campaign Contamination:** Zero read/write contact with `CLAUDIA-GF` (`experiments/claudia-gf-v01`, live PID, caches, checkpoints); zero writes inside `sbp-00-selective-bounded-propagation-v01`; `python -B` / `PYTHONDONTWRITEBYTECODE=1` enforced with automated `0` `__pycache__` verification.
+3. **No Target/Oracle Leak:** Hidden entity IDs, hidden role IDs, oracle relevance flags, hidden supersession boundaries, and future feedback never cross the public `PublicObservation` ABI for ordinary algorithms.
+4. **Disjoint Partitions & Multi-Seed Contract:** Learned mechanisms train strictly on disjoint `TRAIN` families/seeds (`[10_000..)`), validate cleanly on `DEV` families/seeds (`[50_000..)`), verify `0` canonical world overlap, and report multi-seed summaries (`3+` seeds) for core comparisons.
+5. **Full Resource & Byte Accounting (`C4`):** Fixed-capacity vs expandable-capacity comparisons charge all tensor matrices, slot banks, key tables, metadata dicts, observation caches, trainable parameter counts, and optimizer state buffers (Adam `m, v` = `2×` trainable param bytes).
+6. **Temporal Strictness (`D2`):** At prediction step $t$, `predict(obs_t)` finishes and is scored **before** delayed feedback is revealed by handle `h_t` and **before** state update `update(obs_t, feedback)`.

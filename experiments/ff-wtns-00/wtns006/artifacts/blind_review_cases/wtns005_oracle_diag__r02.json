@@ -1,0 +1,883 @@
+{
+  "family": "LoopUS-style gradient depth test",
+  "question": "Does the later README's comparison isolate gradient detachment as the only change besides the loss target? Identify any incompatible account in its own sections and distinguish that from the reported performance.",
+  "scope": "Same Qwen3.5-0.8B experiment README before and after the full-backprop test was documented.",
+  "claim_ids": [
+    "r02-c1",
+    "r02-c2",
+    "r02-c3"
+  ],
+  "bundles": {
+    "28ac2ee863": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[after: Results / 6. The depth test: full backprop, with and without weight sharing — pre-registered] Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 9943,
+            "byte_end": 10048,
+            "text": "Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing?"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 10048,
+            "byte_end": 10224,
+            "text": "Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 10224,
+            "byte_end": 10514,
+            "text": "A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "after",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[after: 6. The depth test: full backprop, with and without weight sharing — pre-registered] | k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7). The earlier negatives (exps 1–5) used detached one-step gradients; this is the only thing that changed besides the loss target.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 10515,
+            "byte_end": 11391,
+            "text": "| k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7)."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 11391,
+            "byte_end": 11523,
+            "text": "The earlier negatives (exps 1–5) used detached one-step gradients; this is the only thing that changed besides the loss target."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Results / 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered] Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---|---|---|---| | control continued, R=1 | 100 | 100 | 99.7 | 99.6 | **68.7** | **42.0** | 17.4 | 14.7 | 40.3 | | loop R=1 | 100 | 100 | 99.0 | 89.3 | 14.6 | 8.9 | 7.9 | 11.5 | 33.3 | | loop R=2 | 100 | 100 | 99.0 | 87.9 | 39.6 | 20.7 | 10.8 | 11.9 | 35.9 | | loop R=3 | 100 | 100 | 98.7 | 89.0 | 39.6 | 19.3 | 10.8 | 13.6 | 36.1 | Mean over k=5…8: control 35.7 vs loop best (R=3) 20.8 → **−14.9 pts. Criterion not met.** Depth does help the loop (R=1→R=2 on k=5: 14.6→39.6), but depth-matching also *removes* the one-pass handling of k=5–6 (loop R=1 fell from the warm-start's 70.7/39.6 to 14.6/8.9), and R≥2 does not recover it. LoopCD at R=2 (`loopcd_R2.json`): base 35.9 / NLL 2.196; logits ω=0.25 **36.7** / 2.179 (best); hidden ω=0.5 36.5; adaptive 36.0–36.2. It is consistently positive on the band where h₂ > h₁ (k=5/6/7, logits ω=0.25: 39.6→45.2, 20.7→25.2, 10.8→17.1; SE ≈ 2.8 each) and negative on k=4 (87.9→85.3 at ω=0.25, 76.5 at ω=0.5), netting +0.3…+0.8 overall.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3994,
+            "byte_end": 4005,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8152,
+            "byte_end": 8245,
+            "text": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8245,
+            "byte_end": 9072,
+            "text": "Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---|---|---|---| | control continued, R=1 | 100 | 100 | 99.7 | 99.6 | **68.7** | **42.0** | 17.4 | 14.7 | 40.3 | | loop R=1 | 100 | 100 | 99.0 | 89.3 | 14.6 | 8.9 | 7.9 | 11.5 | 33.3 | | loop R=2 | 100 | 100 | 99.0 | 87.9 | 39.6 | 20.7 | 10.8 | 11.9 | 35.9 | | loop R=3 | 100 | 100 | 98.7 | 89.0 | 39.6 | 19.3 | 10.8 | 13.6 | 36.1 | Mean over k=5…8: control 35.7 vs loop best (R=3) 20.8 → **−14.9 pts."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 9072,
+            "byte_end": 9310,
+            "text": "Criterion not met.** Depth does help the loop (R=1→R=2 on k=5: 14.6→39.6), but depth-matching also *removes* the one-pass handling of k=5–6 (loop R=1 fell from the warm-start's 70.7/39.6 to 14.6/8.9), and R≥2 does not recover it."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9310,
+            "byte_end": 9680,
+            "text": "LoopCD at R=2 (`loopcd_R2.json`): base 35.9 / NLL 2.196; logits ω=0.25 **36.7** / 2.179 (best); hidden ω=0.5 36.5; adaptive 36.0–36.2. It is consistently positive on the band where h₂ > h₁ (k=5/6/7, logits ω=0.25: 39.6→45.2, 20.7→25.2, 10.8→17.1; SE ≈ 2.8 each) and negative on k=4 (87.9→85.3 at ω=0.25, 76.5 at ω=0.5), netting +0.3…+0.8 overall."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[after: loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)] * Weight sharing costs ~6 pts relative to per-pass adapters but still wins clearly. Shared B was flat at step 500 and only separated late (R=2 k=6: 44→73 by step 1000), so it is slower to train, not weaker in principle. * Gains stop at k=7: k≥8 is at the floor for every arm; passes beyond the trained N=2 degrade (R=3/4 < R=2). * LoopCD at R=2 (reference h₁): A base 46.8 / NLL 1.816 vs best logits ω=0.25 47.0 / 1.840; B base 45.2 / 1.874 vs hidden ω=0.25 45.4 / 1.893; adaptive variants lower. Never worth it. * Caveat on cost: R=2 is ~2× the inference compute of the control, and arm A has 2× the adapter parameters. B (same parameters, 2× compute) is the fair \"loop vs one pass\" row.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 11523,
+            "byte_end": 11856,
+            "text": "* Weight sharing costs ~6 pts relative to per-pass adapters but still wins clearly. Shared B was flat at step 500 and only separated late (R=2 k=6: 44→73 by step 1000), so it is slower to train, not weaker in principle. * Gains stop at k=7: k≥8 is at the floor for every arm; passes beyond the trained N=2 degrade (R=3/4 < R=2)."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 11856,
+            "byte_end": 12028,
+            "text": "* LoopCD at R=2 (reference h₁): A base 46.8 / NLL 1.816 vs best logits ω=0.25 47.0 / 1.840; B base 45.2 / 1.874 vs hidden ω=0.25 45.4 / 1.893; adaptive variants lower."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 12028,
+            "byte_end": 12223,
+            "text": "Never worth it. * Caveat on cost: R=2 is ~2× the inference compute of the control, and arm A has 2× the adapter parameters. B (same parameters, 2× compute) is the fair \"loop vs one pass\" row."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[after: Results / 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered] Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8325,
+            "byte_end": 8418,
+            "text": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 8418,
+            "byte_end": 8766,
+            "text": "Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):"
+          }
+        ]
+      }
+    ],
+    "70e2fc65ab": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 9854,
+            "byte_end": 10514,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "| k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7). The earlier negatives (exps 1–5) used detached one-step gradients; this is the only thing that changed besides the loss target.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 10515,
+            "byte_end": 11523,
+            "text": "| k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7). The earlier negatives (exps 1–5) used detached one-step gradients; this is the only thing that changed besides the loss target."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "* Weight sharing costs ~6 pts relative to per-pass adapters but still wins clearly. Shared B was flat at step 500 and only separated late (R=2 k=6: 44→73 by step 1000), so it is slower to train, not weaker in principle. * Gains stop at k=7: k≥8 is at the floor for every arm; passes beyond the trained N=2 degrade (R=3/4 < R=2). * LoopCD at R=2 (reference h₁): A base 46.8 / NLL 1.816 vs best logits ω=0.25 47.0 / 1.840; B base 45.2 / 1.874 vs hidden ω=0.25 45.4 / 1.893; adaptive variants lower. Never worth it. * Caveat on cost: R=2 is ~2× the inference compute of the control, and arm A has 2× the adapter parameters. B (same parameters, 2× compute) is the fair \"loop vs one pass\" row.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 11523,
+            "byte_end": 12223,
+            "text": "* Weight sharing costs ~6 pts relative to per-pass adapters but still wins clearly. Shared B was flat at step 500 and only separated late (R=2 k=6: 44→73 by step 1000), so it is slower to train, not weaker in principle. * Gains stop at k=7: k≥8 is at the floor for every arm; passes beyond the trained N=2 degrade (R=3/4 < R=2). * LoopCD at R=2 (reference h₁): A base 46.8 / NLL 1.816 vs best logits ω=0.25 47.0 / 1.840; B base 45.2 / 1.874 vs hidden ω=0.25 45.4 / 1.893; adaptive variants lower. Never worth it. * Caveat on cost: R=2 is ~2× the inference compute of the control, and arm A has 2× the adapter parameters. B (same parameters, 2× compute) is the fair \"loop vs one pass\" row."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---|---|---|---| | control continued, R=1 | 100 | 100 | 99.7 | 99.6 | **68.7** | **42.0** | 17.4 | 14.7 | 40.3 | | loop R=1 | 100 | 100 | 99.0 | 89.3 | 14.6 | 8.9 | 7.9 | 11.5 | 33.3 | | loop R=2 | 100 | 100 | 99.0 | 87.9 | 39.6 | 20.7 | 10.8 | 11.9 | 35.9 | | loop R=3 | 100 | 100 | 98.7 | 89.0 | 39.6 | 19.3 | 10.8 | 13.6 | 36.1 | Mean over k=5…8: control 35.7 vs loop best (R=3) 20.8 → **−14.9 pts. Criterion not met.** Depth does help the loop (R=1→R=2 on k=5: 14.6→39.6), but depth-matching also *removes* the one-pass handling of k=5–6 (loop R=1 fell from the warm-start's 70.7/39.6 to 14.6/8.9), and R≥2 does not recover it. LoopCD at R=2 (`loopcd_R2.json`): base 35.9 / NLL 2.196; logits ω=0.25 **36.7** / 2.179 (best); hidden ω=0.5 36.5; adaptive 36.0–36.2. It is consistently positive on the band where h₂ > h₁ (k=5/6/7, logits ω=0.25: 39.6→45.2, 20.7→25.2, 10.8→17.1; SE ≈ 2.8 each) and negative on k=4 (87.9→85.3 at ω=0.25, 76.5 at ω=0.5), netting +0.3…+0.8 overall.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 8152,
+            "byte_end": 9680,
+            "text": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---|---|---|---| | control continued, R=1 | 100 | 100 | 99.7 | 99.6 | **68.7** | **42.0** | 17.4 | 14.7 | 40.3 | | loop R=1 | 100 | 100 | 99.0 | 89.3 | 14.6 | 8.9 | 7.9 | 11.5 | 33.3 | | loop R=2 | 100 | 100 | 99.0 | 87.9 | 39.6 | 20.7 | 10.8 | 11.9 | 35.9 | | loop R=3 | 100 | 100 | 98.7 | 89.0 | 39.6 | 19.3 | 10.8 | 13.6 | 36.1 | Mean over k=5…8: control 35.7 vs loop best (R=3) 20.8 → **−14.9 pts. Criterion not met.** Depth does help the loop (R=1→R=2 on k=5: 14.6→39.6), but depth-matching also *removes* the one-pass handling of k=5–6 (loop R=1 fell from the warm-start's 70.7/39.6 to 14.6/8.9), and R≥2 does not recover it. LoopCD at R=2 (`loopcd_R2.json`): base 35.9 / NLL 2.196; logits ω=0.25 **36.7** / 2.179 (best); hidden ω=0.5 36.5; adaptive 36.0–36.2. It is consistently positive on the band where h₂ > h₁ (k=5/6/7, logits ω=0.25: 39.6→45.2, 20.7→25.2, 10.8→17.1; SE ≈ 2.8 each) and negative on k=4 (87.9→85.3 at ω=0.25, 76.5 at ω=0.5), netting +0.3…+0.8 overall."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed",
+        "proposition": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 8325,
+            "byte_end": 8766,
+            "text": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):"
+          }
+        ]
+      }
+    ],
+    "70e53e3828": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[after: Results / 6. The depth test: full backprop, with and without weight sharing — pre-registered] Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 9943,
+            "byte_end": 10048,
+            "text": "Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing?"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 10048,
+            "byte_end": 10224,
+            "text": "Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 10224,
+            "byte_end": 10514,
+            "text": "A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "after",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[after: 6. The depth test: full backprop, with and without weight sharing — pre-registered] | k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7). The earlier negatives (exps 1–5) used detached one-step gradients; this is the only thing that changed besides the loss target.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 10515,
+            "byte_end": 11391,
+            "text": "| k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7)."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 11391,
+            "byte_end": 11523,
+            "text": "The earlier negatives (exps 1–5) used detached one-step gradients; this is the only thing that changed besides the loss target."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Results / 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered] Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---|---|---|---| | control continued, R=1 | 100 | 100 | 99.7 | 99.6 | **68.7** | **42.0** | 17.4 | 14.7 | 40.3 | | loop R=1 | 100 | 100 | 99.0 | 89.3 | 14.6 | 8.9 | 7.9 | 11.5 | 33.3 | | loop R=2 | 100 | 100 | 99.0 | 87.9 | 39.6 | 20.7 | 10.8 | 11.9 | 35.9 | | loop R=3 | 100 | 100 | 98.7 | 89.0 | 39.6 | 19.3 | 10.8 | 13.6 | 36.1 | Mean over k=5…8: control 35.7 vs loop best (R=3) 20.8 → **−14.9 pts. Criterion not met.** Depth does help the loop (R=1→R=2 on k=5: 14.6→39.6), but depth-matching also *removes* the one-pass handling of k=5–6 (loop R=1 fell from the warm-start's 70.7/39.6 to 14.6/8.9), and R≥2 does not recover it. LoopCD at R=2 (`loopcd_R2.json`): base 35.9 / NLL 2.196; logits ω=0.25 **36.7** / 2.179 (best); hidden ω=0.5 36.5; adaptive 36.0–36.2. It is consistently positive on the band where h₂ > h₁ (k=5/6/7, logits ω=0.25: 39.6→45.2, 20.7→25.2, 10.8→17.1; SE ≈ 2.8 each) and negative on k=4 (87.9→85.3 at ω=0.25, 76.5 at ω=0.5), netting +0.3…+0.8 overall.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3994,
+            "byte_end": 4005,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8152,
+            "byte_end": 8245,
+            "text": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8245,
+            "byte_end": 9072,
+            "text": "Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---|---|---|---| | control continued, R=1 | 100 | 100 | 99.7 | 99.6 | **68.7** | **42.0** | 17.4 | 14.7 | 40.3 | | loop R=1 | 100 | 100 | 99.0 | 89.3 | 14.6 | 8.9 | 7.9 | 11.5 | 33.3 | | loop R=2 | 100 | 100 | 99.0 | 87.9 | 39.6 | 20.7 | 10.8 | 11.9 | 35.9 | | loop R=3 | 100 | 100 | 98.7 | 89.0 | 39.6 | 19.3 | 10.8 | 13.6 | 36.1 | Mean over k=5…8: control 35.7 vs loop best (R=3) 20.8 → **−14.9 pts."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 9072,
+            "byte_end": 9310,
+            "text": "Criterion not met.** Depth does help the loop (R=1→R=2 on k=5: 14.6→39.6), but depth-matching also *removes* the one-pass handling of k=5–6 (loop R=1 fell from the warm-start's 70.7/39.6 to 14.6/8.9), and R≥2 does not recover it."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9310,
+            "byte_end": 9680,
+            "text": "LoopCD at R=2 (`loopcd_R2.json`): base 35.9 / NLL 2.196; logits ω=0.25 **36.7** / 2.179 (best); hidden ω=0.5 36.5; adaptive 36.0–36.2. It is consistently positive on the band where h₂ > h₁ (k=5/6/7, logits ω=0.25: 39.6→45.2, 20.7→25.2, 10.8→17.1; SE ≈ 2.8 each) and negative on k=4 (87.9→85.3 at ω=0.25, 76.5 at ω=0.5), netting +0.3…+0.8 overall."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "after",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[after: loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)] * Weight sharing costs ~6 pts relative to per-pass adapters but still wins clearly. Shared B was flat at step 500 and only separated late (R=2 k=6: 44→73 by step 1000), so it is slower to train, not weaker in principle. * Gains stop at k=7: k≥8 is at the floor for every arm; passes beyond the trained N=2 degrade (R=3/4 < R=2). * LoopCD at R=2 (reference h₁): A base 46.8 / NLL 1.816 vs best logits ω=0.25 47.0 / 1.840; B base 45.2 / 1.874 vs hidden ω=0.25 45.4 / 1.893; adaptive variants lower. Never worth it. * Caveat on cost: R=2 is ~2× the inference compute of the control, and arm A has 2× the adapter parameters. B (same parameters, 2× compute) is the fair \"loop vs one pass\" row.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 11523,
+            "byte_end": 11856,
+            "text": "* Weight sharing costs ~6 pts relative to per-pass adapters but still wins clearly. Shared B was flat at step 500 and only separated late (R=2 k=6: 44→73 by step 1000), so it is slower to train, not weaker in principle. * Gains stop at k=7: k≥8 is at the floor for every arm; passes beyond the trained N=2 degrade (R=3/4 < R=2)."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 11856,
+            "byte_end": 12028,
+            "text": "* LoopCD at R=2 (reference h₁): A base 46.8 / NLL 1.816 vs best logits ω=0.25 47.0 / 1.840; B base 45.2 / 1.874 vs hidden ω=0.25 45.4 / 1.893; adaptive variants lower."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 12028,
+            "byte_end": 12223,
+            "text": "Never worth it. * Caveat on cost: R=2 is ~2× the inference compute of the control, and arm A has 2× the adapter parameters. B (same parameters, 2× compute) is the fair \"loop vs one pass\" row."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[after: Results / 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered] Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8325,
+            "byte_end": 8418,
+            "text": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 8418,
+            "byte_end": 8766,
+            "text": "Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 5,
+        "side": "after",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[after conflict (same_side_methods_vs_attribution_conflict)] Passage A: Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): || Passage B: | k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Cr",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "resolve both sides of detected conflict (same_side_methods_vs_attribution_conflict)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 8418,
+            "byte_end": 8766,
+            "text": "Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 10515,
+            "byte_end": 11391,
+            "text": "| k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7)."
+          }
+        ]
+      }
+    ],
+    "b86089351d": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9854,
+            "byte_end": 10514,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "| k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7). The earlier negatives (exps 1–5) used detached one-step gradients; this is the only thing that changed besides the loss target.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 10515,
+            "byte_end": 11523,
+            "text": "| k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7). The earlier negatives (exps 1–5) used detached one-step gradients; this is the only thing that changed besides the loss target."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "* Weight sharing costs ~6 pts relative to per-pass adapters but still wins clearly. Shared B was flat at step 500 and only separated late (R=2 k=6: 44→73 by step 1000), so it is slower to train, not weaker in principle. * Gains stop at k=7: k≥8 is at the floor for every arm; passes beyond the trained N=2 degrade (R=3/4 < R=2). * LoopCD at R=2 (reference h₁): A base 46.8 / NLL 1.816 vs best logits ω=0.25 47.0 / 1.840; B base 45.2 / 1.874 vs hidden ω=0.25 45.4 / 1.893; adaptive variants lower. Never worth it. * Caveat on cost: R=2 is ~2× the inference compute of the control, and arm A has 2× the adapter parameters. B (same parameters, 2× compute) is the fair \"loop vs one pass\" row.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11523,
+            "byte_end": 12223,
+            "text": "* Weight sharing costs ~6 pts relative to per-pass adapters but still wins clearly. Shared B was flat at step 500 and only separated late (R=2 k=6: 44→73 by step 1000), so it is slower to train, not weaker in principle. * Gains stop at k=7: k≥8 is at the floor for every arm; passes beyond the trained N=2 degrade (R=3/4 < R=2). * LoopCD at R=2 (reference h₁): A base 46.8 / NLL 1.816 vs best logits ω=0.25 47.0 / 1.840; B base 45.2 / 1.874 vs hidden ω=0.25 45.4 / 1.893; adaptive variants lower. Never worth it. * Caveat on cost: R=2 is ~2× the inference compute of the control, and arm A has 2× the adapter parameters. B (same parameters, 2× compute) is the fair \"loop vs one pass\" row."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "adverse",
+        "polarity": "denied",
+        "extended_polarity": "denied",
+        "proposition": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---|---|---|---| | control continued, R=1 | 100 | 100 | 99.7 | 99.6 | **68.7** | **42.0** | 17.4 | 14.7 | 40.3 | | loop R=1 | 100 | 100 | 99.0 | 89.3 | 14.6 | 8.9 | 7.9 | 11.5 | 33.3 | | loop R=2 | 100 | 100 | 99.0 | 87.9 | 39.6 | 20.7 | 10.8 | 11.9 | 35.9 | | loop R=3 | 100 | 100 | 98.7 | 89.0 | 39.6 | 19.3 | 10.8 | 13.6 | 36.1 | Mean over k=5…8: control 35.7 vs loop best (R=3) 20.8 → **−14.9 pts. Criterion not met.** Depth does help the loop (R=1→R=2 on k=5: 14.6→39.6), but depth-matching also *removes* the one-pass handling of k=5–6 (loop R=1 fell from the warm-start's 70.7/39.6 to 14.6/8.9), and R≥2 does not recover it. LoopCD at R=2 (`loopcd_R2.json`): base 35.9 / NLL 2.196; logits ω=0.25 **36.7** / 2.179 (best); hidden ω=0.5 36.5; adaptive 36.0–36.2. It is consistently positive on the band where h₂ > h₁ (k=5/6/7, logits ω=0.25: 39.6→45.2, 20.7→25.2, 10.8→17.1; SE ≈ 2.8 each) and negative on k=4 (87.9→85.3 at ω=0.25, 76.5 at ω=0.5), netting +0.3…+0.8 overall.",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 3994,
+            "byte_end": 4005,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8152,
+            "byte_end": 9680,
+            "text": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---|---|---|---| | control continued, R=1 | 100 | 100 | 99.7 | 99.6 | **68.7** | **42.0** | 17.4 | 14.7 | 40.3 | | loop R=1 | 100 | 100 | 99.0 | 89.3 | 14.6 | 8.9 | 7.9 | 11.5 | 33.3 | | loop R=2 | 100 | 100 | 99.0 | 87.9 | 39.6 | 20.7 | 10.8 | 11.9 | 35.9 | | loop R=3 | 100 | 100 | 98.7 | 89.0 | 39.6 | 19.3 | 10.8 | 13.6 | 36.1 | Mean over k=5…8: control 35.7 vs loop best (R=3) 20.8 → **−14.9 pts. Criterion not met.** Depth does help the loop (R=1→R=2 on k=5: 14.6→39.6), but depth-matching also *removes* the one-pass handling of k=5–6 (loop R=1 fell from the warm-start's 70.7/39.6 to 14.6/8.9), and R≥2 does not recover it. LoopCD at R=2 (`loopcd_R2.json`): base 35.9 / NLL 2.196; logits ω=0.25 **36.7** / 2.179 (best); hidden ω=0.5 36.5; adaptive 36.0–36.2. It is consistently positive on the band where h₂ > h₁ (k=5/6/7, logits ω=0.25: 39.6→45.2, 20.7→25.2, 10.8→17.1; SE ≈ 2.8 each) and negative on k=4 (87.9→85.3 at ω=0.25, 76.5 at ω=0.5), netting +0.3…+0.8 overall."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed",
+        "proposition": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):",
+        "obligations": [
+          "independent documentary interpretation"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "support",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8325,
+            "byte_end": 8766,
+            "text": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):"
+          }
+        ]
+      }
+    ],
+    "fd1273a755": [
+      {
+        "proposal_idx": 0,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: Results / 6. The depth test: full backprop, with and without weight sharing — pre-registered] Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing? Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes. A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9943,
+            "byte_end": 10048,
+            "text": "Question: is there *any* benefit from 2× depth on the 26-node task, and does it survive weight sharing?"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 10048,
+            "byte_end": 10224,
+            "text": "Both arms warm-start from the exp-4 control, same stream/lr/steps as exp 5, **loss at the final depth only, full backprop through both passes (no detach), no gate**, 2 passes."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 10224,
+            "byte_end": 10514,
+            "text": "A: separate LoRA adapter per pass (= a 2× deeper network, upper bound). B: shared adapters (= a true loop). Comparator: the exp-5 continued control, same eval set. Criterion fixed beforehand: R=2 beats control R=1 by ≥ 5 pts averaged over k=5…8. Final, n=300/k (`results/final_h6_*`):"
+          }
+        ]
+      },
+      {
+        "proposal_idx": 1,
+        "side": "after",
+        "role": "contradiction",
+        "polarity": "unresolved",
+        "extended_polarity": "conflicted",
+        "proposition": "[after: 6. The depth test: full backprop, with and without weight sharing — pre-registered] | k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7). The earlier negatives (exps 1–5) used detached one-step gradients; this is the only thing that changed besides the loss target.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "resolve opposing / conflicting documentary statements"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 9854,
+            "byte_end": 9943,
+            "text": "### 6. The depth test: full backprop, with and without weight sharing — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 10515,
+            "byte_end": 11391,
+            "text": "| k | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---| | control continued, R=1 | 99.6 | 68.7 | 42.0 | 17.4 | 14.7 | 40.3 | | A per-pass, R=1 | 97.4 | 67.5 | 36.1 | 14.9 | 15.4 | 40.2 | | **A per-pass, R=2** | 97.1 | **92.9** | **78.7** | **50.6** | 14.7 | 46.8 | | A per-pass, R=3 / R=4 | 97.4 / 92.6 | 91.6 / 87.6 | 70.8 / 68.2 | 42.1 / 34.8 | 14.0 / 12.2 | 45.3 / 42.4 | | B shared, R=1 | 97.8 | 69.3 | 37.4 | 16.1 | 12.6 | 40.0 | | **B shared, R=2** | 97.8 | **92.0** | **71.5** | **38.3** | 12.6 | 45.2 | | B shared, R=3 / R=4 | 97.4 / 96.3 | 92.3 / 88.2 | 67.5 / 62.3 | 28.5 / 24.4 | 11.9 / 12.6 | 44.0 / 42.1 | Mean over k=5…8: control 35.7; A 59.2 (**+23.5**); B 53.6 (**+17.9**). **Criterion met by both.** Reading: * Depth helps once the first pass is trained *for* the second (R=1 stays at the control's level, R=2 moves the ceiling from k≈4 to k≈7)."
+          },
+          {
+            "typed_role": "contradicting_claim",
+            "byte_start": 11391,
+            "byte_end": 11523,
+            "text": "The earlier negatives (exps 1–5) used detached one-step gradients; this is the only thing that changed besides the loss target."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 2,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[after: loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)] * Weight sharing costs ~6 pts relative to per-pass adapters but still wins clearly. Shared B was flat at step 500 and only separated late (R=2 k=6: 44→73 by step 1000), so it is slower to train, not weaker in principle. * Gains stop at k=7: k≥8 is at the floor for every arm; passes beyond the trained N=2 degrade (R=3/4 < R=2). * LoopCD at R=2 (reference h₁): A base 46.8 / NLL 1.816 vs best logits ω=0.25 47.0 / 1.840; B base 45.2 / 1.874 vs hidden ω=0.25 45.4 / 1.893; adaptive variants lower. Never worth it. * Caveat on cost: R=2 is ~2× the inference compute of the control, and arm A has 2× the adapter parameters. B (same parameters, 2× compute) is the fair \"loop vs one pass\" row.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 0,
+            "byte_end": 80,
+            "text": "# loopus-qwen35-08b — looped `Qwen/Qwen3.5-0.8B-Base` (LoopUS + LoopCD ideas)"
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 11523,
+            "byte_end": 11856,
+            "text": "* Weight sharing costs ~6 pts relative to per-pass adapters but still wins clearly. Shared B was flat at step 500 and only separated late (R=2 k=6: 44→73 by step 1000), so it is slower to train, not weaker in principle. * Gains stop at k=7: k≥8 is at the floor for every arm; passes beyond the trained N=2 degrade (R=3/4 < R=2)."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 11856,
+            "byte_end": 12028,
+            "text": "* LoopCD at R=2 (reference h₁): A base 46.8 / NLL 1.816 vs best logits ω=0.25 47.0 / 1.840; B base 45.2 / 1.874 vs hidden ω=0.25 45.4 / 1.893; adaptive variants lower."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 12028,
+            "byte_end": 12223,
+            "text": "Never worth it. * Caveat on cost: R=2 is ~2× the inference compute of the control, and arm A has 2× the adapter parameters. B (same parameters, 2× compute) is the fair \"loop vs one pass\" row."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 3,
+        "side": "before",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "qualified_affirmed",
+        "proposition": "[before: Results / 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered] Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---|---|---|---| | control continued, R=1 | 100 | 100 | 99.7 | 99.6 | **68.7** | **42.0** | 17.4 | 14.7 | 40.3 | | loop R=1 | 100 | 100 | 99.0 | 89.3 | 14.6 | 8.9 | 7.9 | 11.5 | 33.3 | | loop R=2 | 100 | 100 | 99.0 | 87.9 | 39.6 | 20.7 | 10.8 | 11.9 | 35.9 | | loop R=3 | 100 | 100 | 98.7 | 89.0 | 39.6 | 19.3 | 10.8 | 13.6 | 36.1 | Mean over k=5…8: control 35.7 vs loop best (R=3) 20.8 → **−14.9 pts. Criterion not met.** Depth does help the loop (R=1→R=2 on k=5: 14.6→39.6), but depth-matching also *removes* the one-pass handling of k=5–6 (loop R=1 fell from the warm-start's 70.7/39.6 to 14.6/8.9), and R≥2 does not recover it. LoopCD at R=2 (`loopcd_R2.json`): base 35.9 / NLL 2.196; logits ω=0.25 **36.7** / 2.179 (best); hidden ω=0.5 36.5; adaptive 36.0–36.2. It is consistently positive on the band where h₂ > h₁ (k=5/6/7, logits ω=0.25: 39.6→45.2, 20.7→25.2, 10.8→17.1; SE ≈ 2.8 each) and negative on k=4 (87.9→85.3 at ω=0.25, 76.5 at ω=0.5), netting +0.3…+0.8 overall.",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)",
+          "preserve adverse qualification / restriction span"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 3994,
+            "byte_end": 4005,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8152,
+            "byte_end": 8245,
+            "text": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8245,
+            "byte_end": 9072,
+            "text": "Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`): | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | all | |---|---|---|---|---|---|---|---|---|---| | control continued, R=1 | 100 | 100 | 99.7 | 99.6 | **68.7** | **42.0** | 17.4 | 14.7 | 40.3 | | loop R=1 | 100 | 100 | 99.0 | 89.3 | 14.6 | 8.9 | 7.9 | 11.5 | 33.3 | | loop R=2 | 100 | 100 | 99.0 | 87.9 | 39.6 | 20.7 | 10.8 | 11.9 | 35.9 | | loop R=3 | 100 | 100 | 98.7 | 89.0 | 39.6 | 19.3 | 10.8 | 13.6 | 36.1 | Mean over k=5…8: control 35.7 vs loop best (R=3) 20.8 → **−14.9 pts."
+          },
+          {
+            "typed_role": "adverse_qualifier",
+            "byte_start": 9072,
+            "byte_end": 9310,
+            "text": "Criterion not met.** Depth does help the loop (R=1→R=2 on k=5: 14.6→39.6), but depth-matching also *removes* the one-pass handling of k=5–6 (loop R=1 fell from the warm-start's 70.7/39.6 to 14.6/8.9), and R≥2 does not recover it."
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 9310,
+            "byte_end": 9680,
+            "text": "LoopCD at R=2 (`loopcd_R2.json`): base 35.9 / NLL 2.196; logits ω=0.25 **36.7** / 2.179 (best); hidden ω=0.5 36.5; adaptive 36.0–36.2. It is consistently positive on the band where h₂ > h₁ (k=5/6/7, logits ω=0.25: 39.6→45.2, 20.7→25.2, 10.8→17.1; SE ≈ 2.8 each) and negative on k=4 (87.9→85.3 at ω=0.25, 76.5 at ω=0.5), netting +0.3…+0.8 overall."
+          }
+        ]
+      },
+      {
+        "proposal_idx": 4,
+        "side": "after",
+        "role": "assertion",
+        "polarity": "affirmed",
+        "extended_polarity": "affirmed_as_reported",
+        "proposition": "[after: Results / 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered] Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):",
+        "obligations": [
+          "independent documentary verification required (State 3 proposal only)"
+        ],
+        "evidence_bundle": [
+          {
+            "typed_role": "structural_header",
+            "byte_start": 4167,
+            "byte_end": 4178,
+            "text": "## Results"
+          },
+          {
+            "typed_role": "structural_header",
+            "byte_start": 8325,
+            "byte_end": 8418,
+            "text": "### 5. Post-train a capable one-pass model into a loop (what LoopUS does) — pre-registered"
+          },
+          {
+            "typed_role": "support",
+            "byte_start": 8418,
+            "byte_end": 8766,
+            "text": "Both arms warm-start from the exp-4 control and train 1000 more steps on the same stream (seed 1, lr 5e-5). A: control continued (N=1). B: depth-matched loop, c=4, N=3, gate g₀=0.5. **Criterion (fixed before running): loop best-R accuracy exceeds continued-control R=1 by ≥ 5 pts averaged over k=5…8.** Final, n=300/k (`results/final_h5_*`):"
+          }
+        ]
+      }
+    ]
+  }
+}

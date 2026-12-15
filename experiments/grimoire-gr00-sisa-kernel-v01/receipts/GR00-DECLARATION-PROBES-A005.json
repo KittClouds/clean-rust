@@ -1,0 +1,247 @@
+{
+ "member-wrong-kind": {
+  "line": "DOMAIN c D u64 complete i64:1",
+  "agree": true,
+  "A": "exit0 OP_ERROR RegistryRejected MEMBER_TYPE",
+  "B": "exit0 OP_ERROR RegistryRejected MEMBER_TYPE",
+  "C": "exit0 OP_ERROR RegistryRejected MEMBER_TYPE"
+ },
+ "member-no-colon": {
+  "line": "DOMAIN c D u64 complete 1",
+  "agree": true,
+  "A": "exit0 OP_ERROR RegistryRejected MEMBER_TYPE",
+  "B": "exit0 OP_ERROR RegistryRejected MEMBER_TYPE",
+  "C": "exit0 OP_ERROR RegistryRejected MEMBER_TYPE"
+ },
+ "member-bad-literal": {
+  "line": "DOMAIN c D u64 complete u64:01",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_LITERAL",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_LITERAL",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_LITERAL"
+ },
+ "member-bad-utf8": {
+  "line": "DOMAIN c D str complete str:ff",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_UTF8",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_UTF8",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_UTF8"
+ },
+ "member-long": {
+  "line": "DOMAIN c D str complete str:6161616161616161616161616161616161616161616161616161",
+  "agree": true,
+  "A": "exit0 OP_ERROR ResourceLimit LITERAL",
+  "B": "exit0 OP_ERROR ResourceLimit LITERAL",
+  "C": "exit0 OP_ERROR ResourceLimit LITERAL"
+ },
+ "member-bad-entity-id": {
+  "line": "DOMAIN c D entity complete b!",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "member-long-entity-id": {
+  "line": "DOMAIN c D entity complete aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "agree": true,
+  "A": "exit0 OP_ERROR ResourceLimit IDENTIFIER",
+  "B": "exit0 OP_ERROR ResourceLimit IDENTIFIER",
+  "C": "exit0 OP_ERROR ResourceLimit IDENTIFIER"
+ },
+ "domain-bad-id": {
+  "line": "DOMAIN c d! entity complete",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "entity-bad-id": {
+  "line": "ENTITY b!",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "entity-long-id": {
+  "line": "ENTITY aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "agree": true,
+  "A": "exit0 OP_ERROR ResourceLimit IDENTIFIER",
+  "B": "exit0 OP_ERROR ResourceLimit IDENTIFIER",
+  "C": "exit0 OP_ERROR ResourceLimit IDENTIFIER"
+ },
+ "concept-bad-id": {
+  "line": "CONCEPT b!",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "predicate-bad-id": {
+  "line": "PREDICATE b! 1 r:entity",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "role-bad-id": {
+  "line": "PREDICATE P 1 b!:entity",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "role-no-type": {
+  "line": "PREDICATE P 1 r",
+  "agree": true,
+  "A": "exit2 ",
+  "B": "exit2 ",
+  "C": "exit2 "
+ },
+ "version-leading-zero": {
+  "line": "PREDICATE P 01 r:entity",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "assert-bad": {
+  "line": "ASSERT c! true",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "admit-bad-context": {
+  "line": "ADMIT c! r positive true owner:a",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "ask-bad-context": {
+  "line": "ASK q c! @0 true",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "ask-bad-queryid": {
+  "line": "ASK q! c @0 true",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "ask-budget-nondigit": {
+  "line": "ASK q c @0 budget=x true",
+  "agree": true,
+  "A": "exit2 ",
+  "B": "exit2 ",
+  "C": "exit2 "
+ },
+ "find-not-find": {
+  "line": "FIND q c @0 true",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression SYNTAX",
+  "B": "exit0 OP_ERROR InvalidExpression SYNTAX",
+  "C": "exit0 OP_ERROR InvalidExpression SYNTAX"
+ },
+ "state-bad": {
+  "line": "STATE c!",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "B": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER",
+  "C": "exit0 OP_ERROR InvalidExpression BAD_IDENTIFIER"
+ },
+ "member-wrong-then-publish-twice": {
+  "line": "DOMAIN c D u64 complete i64:1\nPUBLISH",
+  "agree": true,
+  "A": "exit0 OP_ERROR RegistryRejected MEMBER_TYPE / OP_ERROR RegistryRejected MEMBER_TYPE",
+  "B": "exit0 OP_ERROR RegistryRejected MEMBER_TYPE / OP_ERROR RegistryRejected MEMBER_TYPE",
+  "C": "exit0 OP_ERROR RegistryRejected MEMBER_TYPE / OP_ERROR RegistryRejected MEMBER_TYPE"
+ },
+ "conflict": {
+  "line": "PREDICATE P 1 r:u64\nPREDICATE P 1 r:str",
+  "agree": true,
+  "A": "exit0 OP_ERROR RegistryRejected CONFLICTING_DEFINITION",
+  "B": "exit0 OP_ERROR RegistryRejected CONFLICTING_DEFINITION",
+  "C": "exit0 OP_ERROR RegistryRejected CONFLICTING_DEFINITION"
+ },
+ "dup-role": {
+  "line": "PREDICATE P 1 r:u64 r:u64",
+  "agree": true,
+  "A": "exit0 OP_ERROR RegistryRejected DUPLICATE_ROLE",
+  "B": "exit0 OP_ERROR RegistryRejected DUPLICATE_ROLE",
+  "C": "exit0 OP_ERROR RegistryRejected DUPLICATE_ROLE"
+ },
+ "query-long-id": {
+  "line": "ASK qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq c @0 true",
+  "agree": true,
+  "A": "exit0 OP_ERROR ResourceLimit IDENTIFIER",
+  "B": "exit0 OP_ERROR ResourceLimit IDENTIFIER",
+  "C": "exit0 OP_ERROR ResourceLimit IDENTIFIER"
+ },
+ "version-nonnumeric": {
+  "line": "PREDICATE P x r:entity",
+  "agree": true,
+  "A": "exit2 ",
+  "B": "exit2 ",
+  "C": "exit2 "
+ },
+ "version-huge": {
+  "line": "PREDICATE P 99999999999 r:entity",
+  "agree": true,
+  "A": "exit0 ",
+  "B": "exit0 ",
+  "C": "exit0 "
+ },
+ "role-empty": {
+  "line": "PREDICATE P 1 :entity",
+  "agree": true,
+  "A": "exit2 ",
+  "B": "exit2 ",
+  "C": "exit2 "
+ },
+ "budget-huge": {
+  "line": "ASK q c @0 budget=99999999999999999999999 true",
+  "agree": true,
+  "A": "exit0 OP_ERROR ResourceLimit STEPS",
+  "B": "exit0 OP_ERROR ResourceLimit STEPS",
+  "C": "exit0 OP_ERROR ResourceLimit STEPS"
+ },
+ "generation-huge": {
+  "line": "ASK q c @99999999999999999999999 true",
+  "agree": true,
+  "A": "exit0 OP_ERROR GenerationMismatch ",
+  "B": "exit0 OP_ERROR GenerationMismatch ",
+  "C": "exit0 OP_ERROR GenerationMismatch "
+ },
+ "generation-leading-zero": {
+  "line": "ASK q c @00 true",
+  "agree": true,
+  "A": "exit0 ASK COMPLETE SUPPORTED",
+  "B": "exit0 ASK COMPLETE SUPPORTED",
+  "C": "exit0 ASK COMPLETE SUPPORTED"
+ },
+ "budget-leading-zero": {
+  "line": "ASK q c @0 budget=05 true",
+  "agree": true,
+  "A": "exit0 ASK COMPLETE SUPPORTED",
+  "B": "exit0 ASK COMPLETE SUPPORTED",
+  "C": "exit0 ASK COMPLETE SUPPORTED"
+ },
+ "relkey-huge-version": {
+  "line": "ASK q c @0 (rel P@99999999999)",
+  "agree": true,
+  "A": "exit0 OP_ERROR InvalidExpression UNKNOWN_PREDICATE",
+  "B": "exit0 OP_ERROR InvalidExpression UNKNOWN_PREDICATE",
+  "C": "exit0 OP_ERROR InvalidExpression UNKNOWN_PREDICATE"
+ },
+ "fixture-bad-id": {
+  "line": "FIXTURE b!",
+  "agree": true,
+  "A": "exit2 ",
+  "B": "exit2 ",
+  "C": "exit2 "
+ }
+}

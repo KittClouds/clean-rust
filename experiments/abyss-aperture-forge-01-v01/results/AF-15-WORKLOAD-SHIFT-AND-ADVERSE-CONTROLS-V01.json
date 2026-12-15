@@ -1,0 +1,38 @@
+{
+  "actual_population": {
+    "query_count": 12,
+    "query_status": "exposed diagnostic W1",
+    "workload_shift": "UNAVAILABLE; no prospective actual query cohort"
+  },
+  "campaign": "abyss-aperture-forge-01-v01",
+  "conditional_shift": "Exact abstract train/shift control in AF-14; not a measured native workload shift.",
+  "schema": "abyss.aperture_forge.workload_controls.v1",
+  "synthetic": {
+    "controls": "low-rank, duplicated/near-tie, zero-row, zero/positive/negative and zero-query cases documented by frozen population manifest",
+    "holdout_status": "Not blind; formula was informed by actual W1.",
+    "mismatches": 0,
+    "parity": {
+      "codebook_centroids": 48,
+      "exact_score_interval_containment": 11264,
+      "residual_norm_enclosures": 896,
+      "zero_query_tie_refusals": 1
+    },
+    "splits": [
+      {
+        "queries": 8,
+        "rows": 128,
+        "split": "DEV"
+      },
+      {
+        "queries": 8,
+        "rows": 256,
+        "split": "SELECT"
+      },
+      {
+        "queries": 16,
+        "rows": 512,
+        "split": "STRESS"
+      }
+    ]
+  }
+}

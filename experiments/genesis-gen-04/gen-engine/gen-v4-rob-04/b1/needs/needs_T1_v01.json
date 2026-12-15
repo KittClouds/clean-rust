@@ -1,0 +1,406 @@
+{
+  "territory": "T1_specifications_standards",
+  "written_before": "any native GENESIS run on B1 roots",
+  "needs": [
+    {
+      "need_id": "rfc4648-N1",
+      "root": "rfc4648",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Are encoders allowed to insert line breaks into base-encoded output?",
+      "evidence_quotes": [
+        "Implementations MUST NOT add line feeds to base-encoded data unless"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Can a base-encoding implementation add line feeds to its output?",
+        "Does the standard permit newline characters inside encoded data?"
+      ]
+    },
+    {
+      "need_id": "rfc4648-N2",
+      "root": "rfc4648",
+      "partition": "development",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "When may padding characters be left out of base-encoded data?",
+      "evidence_quotes": [
+        "In some circumstances, the use of padding",
+        "padding is required to"
+      ],
+      "obligation": "q1 AND q2",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Under what conditions is the trailing equals sign optional in encoded output?",
+        "Is the padding character always mandatory when encoding?"
+      ]
+    },
+    {
+      "need_id": "rfc4648-N3",
+      "root": "rfc4648",
+      "partition": "development",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "Which base-64 alphabet is suitable for use in URLs and file names?",
+      "evidence_quotes": [
+        "encoding with an URL and filename safe alphabet has been"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Which encoding variant avoids characters that are awkward in web addresses?",
+        "Is there a base-64 variant meant for paths and links?"
+      ]
+    },
+    {
+      "need_id": "rfc4648-N4",
+      "root": "rfc4648",
+      "partition": "development",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What default RSA key size should be used when base-64 encoding a key?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "Which RSA modulus length is recommended for keys that are base-64 encoded?",
+        "What key length should base-64 encoded RSA keys have?"
+      ]
+    },
+    {
+      "need_id": "rfc8259-N1",
+      "root": "rfc8259",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Must the member names inside a JSON object be unique?",
+      "evidence_quotes": [
+        "The names within an object SHOULD be unique."
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is it required that no two keys in a JSON object share the same name?",
+        "Can a JSON object repeat a key?"
+      ]
+    },
+    {
+      "need_id": "rfc8259-N2",
+      "root": "rfc8259",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Should a JSON encoder write a byte order mark at the start of its output?",
+      "evidence_quotes": [
+        "Implementations MUST NOT add a byte order mark (U+FEFF) to the"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "May a JSON writer prepend a BOM character to the text it produces?",
+        "Is emitting a U+FEFF prefix permitted for JSON output?"
+      ]
+    },
+    {
+      "need_id": "rfc8259-N3",
+      "root": "rfc8259",
+      "partition": "development",
+      "category": "cross_source_obligation",
+      "origin": "natural",
+      "need": "Is the JSON text pinned to one specific version of the Unicode standard?",
+      "evidence_quotes": [
+        "Note that this citation references the latest version of Unicode"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Which Unicode release does the JSON format fix as normative?",
+        "Does JSON name a particular Unicode edition for its character rules?"
+      ]
+    },
+    {
+      "need_id": "rfc8259-N4",
+      "root": "rfc8259",
+      "partition": "development",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What maximum nesting depth must a conforming JSON parser accept?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "How deeply nested may arrays and objects be before a parser must accept them?",
+        "Is there a required minimum depth of nesting that parsers support?"
+      ]
+    },
+    {
+      "need_id": "rfc7519-N1",
+      "root": "rfc7519",
+      "partition": "development",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "Must a recipient reject a JWT whose audience does not include it?",
+      "evidence_quotes": [
+        "claim when this claim is present, then the JWT MUST be",
+        "rejected. In the general case"
+      ],
+      "obligation": "q1 AND q2",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "If the audience list omits me, is the token to be turned away?",
+        "Does a token with a mismatched audience have to be refused by the verifier?"
+      ]
+    },
+    {
+      "need_id": "rfc7519-N2",
+      "root": "rfc7519",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Should a JWT parser accept a token that repeats a claim name?",
+      "evidence_quotes": [
+        "JWT parsers MUST either reject JWTs with duplicate"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is a token with a duplicated claim key acceptable to a compliant parser?",
+        "What must a parser do when a claim name appears twice?"
+      ]
+    },
+    {
+      "need_id": "rfc7519-N3",
+      "root": "rfc7519",
+      "partition": "development",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "What does the exp claim identify?",
+      "evidence_quotes": [
+        "identifies the expiration time on"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What point in time is carried by the expiry claim of a token?",
+        "Which instant does the exp member of a JWT denote?"
+      ]
+    },
+    {
+      "need_id": "rfc7519-N4",
+      "root": "rfc7519",
+      "partition": "development",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What is the longest lifetime an issuer may give a token through exp?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "What upper bound on token validity period does the specification impose?",
+        "How long may a JWT remain valid at most according to its issuer claims?"
+      ]
+    },
+    {
+      "need_id": "rfc5321-N1",
+      "root": "rfc5321",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Is the mailbox name postmaster reserved by the protocol?",
+      "evidence_quotes": [
+        "The reserved mailbox name"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Does the mail standard set aside a special recipient called postmaster?",
+        "Is postmaster a protected address name in SMTP?"
+      ]
+    },
+    {
+      "need_id": "rfc5321-N2",
+      "root": "rfc5321",
+      "partition": "audit",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "Are the local parts of mailbox addresses case-sensitive?",
+      "evidence_quotes": [
+        "local-part of a mailbox MUST BE treated as case sensitive",
+        "case sensitivity of mailbox local-parts impedes interoperability"
+      ],
+      "obligation": "q1 AND q2",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Must the part before the at sign be compared with letter case preserved?",
+        "Is capitalisation significant in the user portion of an email address under SMTP?"
+      ]
+    },
+    {
+      "need_id": "rfc5321-N3",
+      "root": "rfc5321",
+      "partition": "audit",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "How long is the normal timeout before an undeliverable message is bounced?",
+      "evidence_quotes": [
+        "normal timeout is three days"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "After what period does a mailer give up and return a message as undeliverable?",
+        "What bounce interval is used as a worked example for requeueing?"
+      ]
+    },
+    {
+      "need_id": "rfc5321-N4",
+      "root": "rfc5321",
+      "partition": "audit",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "Which mail server product does the standard recommend for deployment?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "Which commercial or open-source MTA is named as the preferred implementation?",
+        "Is a specific mail transfer agent endorsed in the specification?"
+      ]
+    },
+    {
+      "need_id": "rfc9112-N1",
+      "root": "rfc9112",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "Which earlier specification does RFC 9112 replace in part?",
+      "evidence_quotes": [
+        "This document obsoletes the portions of RFC 7230 related to HTTP/1.1"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Which predecessor document has parts superseded by this HTTP/1.1 message syntax text?",
+        "What older RFC is partly obsoleted by this revision?"
+      ]
+    },
+    {
+      "need_id": "rfc9112-N2",
+      "root": "rfc9112",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "May a sender include obsolete line folding in a message?",
+      "evidence_quotes": [
+        "A sender MUST NOT generate a message that includes line folding"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is it allowed for an HTTP/1.1 sender to fold header lines across lines?",
+        "Can a message generated by a sender contain continuation lines?"
+      ]
+    },
+    {
+      "need_id": "rfc9112-N3",
+      "root": "rfc9112",
+      "partition": "audit",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "Can chunked transfer coding be applied more than once to a body?",
+      "evidence_quotes": [
+        "apply the chunked transfer coding more than once to a message body"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Is stacking the chunked encoding on top of itself permitted for a message body?",
+        "May a sender chunk a message body that is already chunked?"
+      ]
+    },
+    {
+      "need_id": "rfc9112-N4",
+      "root": "rfc9112",
+      "partition": "audit",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What maximum header field size must a server support?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "How large may one header field be before a server must accept it?",
+        "Is there a numeric minimum for header length that servers are required to handle?"
+      ]
+    },
+    {
+      "need_id": "rfc3629-N1",
+      "root": "rfc3629",
+      "partition": "audit",
+      "category": "difficult_acquisition",
+      "origin": "natural",
+      "need": "Must a UTF-8 decoder guard against overlong byte sequences?",
+      "evidence_quotes": [
+        "Implementations of the decoding algorithm above MUST protect against",
+        "decode the overlong UTF-8 sequence C0 80"
+      ],
+      "obligation": "q1 AND q2",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "Does a decoder have to reject encodings that use more bytes than necessary?",
+        "Is an overlong UTF-8 encoding of NUL an error that decoders must handle?"
+      ]
+    },
+    {
+      "need_id": "rfc3629-N2",
+      "root": "rfc3629",
+      "partition": "audit",
+      "category": "native_success_candidate",
+      "origin": "natural",
+      "need": "How is a byte order mark at the start of a UTF-8 stream interpreted?",
+      "evidence_quotes": [
+        "MUST be interpreted as a \"ZERO WIDTH NO-BREAK SPACE\""
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What meaning is given to a leading BOM in a UTF-8 byte stream?",
+        "Is an initial U+FEFF in UTF-8 data a character or a marker?"
+      ]
+    },
+    {
+      "need_id": "rfc3629-N3",
+      "root": "rfc3629",
+      "partition": "audit",
+      "category": "representational_limitation",
+      "origin": "natural",
+      "need": "How many octets may one UTF-8 encoded character occupy?",
+      "evidence_quotes": [
+        "encoded using sequences of 1 to 4 octets"
+      ],
+      "obligation": "q1",
+      "expected": "SUPPORTED",
+      "formulations": [
+        "What is the longest byte run that a single UTF-8 code point can take?",
+        "Up to how many bytes does one encoded character use?"
+      ]
+    },
+    {
+      "need_id": "rfc3629-N4",
+      "root": "rfc3629",
+      "partition": "audit",
+      "category": "correctly_unresolved",
+      "origin": "natural",
+      "need": "What collation order should UTF-8 strings use when sorted?",
+      "evidence_quotes": [],
+      "obligation": "NONE",
+      "expected": "UNRESOLVED",
+      "formulations": [
+        "Which sort ordering is prescribed for comparing UTF-8 text?",
+        "Does the encoding standard define how UTF-8 strings must be ordered?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "campaign": "sbp-00-selective-bounded-propagation-v01",
+  "generated_utc": "2026-12-01T20:48:56Z",
+  "mechanisms": [
+    {
+      "id": "M01_uniform_mean",
+      "family": "unselective_normalized",
+      "bounded": true,
+      "selective": false,
+      "verified_evidence": {
+        "a1_n1024_acc": 0.25,
+        "a1_n1024_cosine": 0.0302,
+        "b_learned_pair1_high_dens": 0.4833,
+        "b_learned_pair2_v96": 0.7
+      },
+      "disposition": "REJECTED_DILUTION_COLLAPSE"
+    },
+    {
+      "id": "M02_unbounded_sum",
+      "family": "unselective_unbounded",
+      "bounded": false,
+      "selective": false,
+      "verified_evidence": {
+        "a1_n1024_acc": 0.4,
+        "a1_n1024_norm": 62.3827,
+        "b_learned_density": 0.8167,
+        "b_learned_depth18": 0.6,
+        "d1_sel0_bnd0_density": 0.0222
+      },
+      "disposition": "REJECTED_NORM_EXPLOSION_AND_DEPTH_DRIFT"
+    },
+    {
+      "id": "M03_softmax_attention",
+      "family": "soft_normalized",
+      "bounded": true,
+      "selective": false,
+      "verified_evidence": {
+        "a1_tau1_n1024_acc": 0.25,
+        "a1_tau02_n1024_norm": 0.145,
+        "a3_tau1_eval_acc": 0.83,
+        "a3_tau015_eval_acc": 0.96
+      },
+      "disposition": "BOUNDARY_VULNERABLE_TAIL_LEAKAGE"
+    },
+    {
+      "id": "M04_layernorm_residual",
+      "family": "variance_normalized",
+      "bounded": true,
+      "selective": false,
+      "verified_evidence": {
+        "a3_eval_acc": 0.635,
+        "b_learned_dev_in": 0.6667,
+        "b_learned_density": 0.6667
+      },
+      "disposition": "REJECTED_NUISANCE_AMPLIFICATION"
+    },
+    {
+      "id": "M05_variance_pca_svd",
+      "family": "variance_compression",
+      "bounded": true,
+      "selective": false,
+      "verified_evidence": {
+        "a3_rank16_r2": 0.9954,
+        "a3_rank16_margin": 0.0011,
+        "a3_rank16_acc": 0.3325
+      },
+      "disposition": "DEMONSTRATES_R2_VS_OBSERVER_MARGIN_DECOUPLING"
+    },
+    {
+      "id": "M06_static_threshold_gate",
+      "family": "selective_static_threshold",
+      "bounded": true,
+      "selective": true,
+      "verified_evidence": {
+        "a1_n1024_acc": 0.6438,
+        "d3_adv01_acc": 0.7667,
+        "d3_adv02_weak_acc": 0.5
+      },
+      "disposition": "SUPERSEDED_BY_ADAPTIVE_COHERENCE_GATE"
+    },
+    {
+      "id": "M07_sbp_learned_dual_bounded_graph",
+      "family": "selective_bounded_relational",
+      "bounded": true,
+      "selective": true,
+      "params": 3655,
+      "verified_evidence": {
+        "params": 3655,
+        "DEV_IN": 1.0,
+        "DEV_SIZE_64": 1.0,
+        "DEV_SIZE_128": 1.0,
+        "DEV_DENSITY": 1.0,
+        "DEV_DEPTH_18": 1.0,
+        "PAIR1_V24_LOW_DENS": 1.0,
+        "PAIR1_V24_HIGH_DENS": 1.0,
+        "PAIR2_LOW_DENS_V16": 1.0,
+        "PAIR2_LOW_DENS_V96": 1.0,
+        "PAIR3_SPARSE_LONG": 1.0,
+        "PAIR3_DENSE_SHORT": 1.0,
+        "PAIR4_DISJOINT_HUB": 1.0,
+        "PAIR4_SHARED_HUB": 1.0,
+        "PAIR5_ACYCLIC": 1.0,
+        "PAIR5_CYCLIC": 1.0
+      },
+      "disposition": "CANDIDATE_VALIDATED_GRAPH_SUBSTRATE"
+    },
+    {
+      "id": "M08_sbp_iter4_coherent_dual_slot",
+      "family": "selective_bounded_hybrid",
+      "bounded": true,
+      "selective": true,
+      "verified_evidence": {
+        "d1_sel1_bnd1": {
+          "graph_dev_in": 1.0,
+          "graph_density": 1.0,
+          "graph_depth16": 1.0,
+          "graph_cyclic": 1.0,
+          "distractor_n512_acc": 0.74,
+          "tensor_colliding_rev_joint_acc": 1.0
+        },
+        "d3_adversarial_11": {
+          "Adv01_DistractorFlood_N1024": 0.9,
+          "Adv02_WeakCoherentEvidence": 1.0,
+          "Adv03_IncoherentWeakDistractors": 0.95,
+          "Adv04_AdditiveConjunctiveShortcut": 1.0,
+          "Adv05_DefeaterUnderStrongSupport": 1.0,
+          "Adv06_HighDegreeCycleDepth20": 1.0,
+          "Adv11_FP16QuantizedDepth24": 1.0,
+          "Adv07_NonOrthoRoleChain_T8": 1.0,
+          "Adv08_CollidingRoleRevision": 1.0,
+          "Adv09_CapacityOverflow_K48_dr24": 1.0,
+          "Adv10_LowVarDecisionSubspace_FAS": 1.0
+        },
+        "c2_colliding_roles": {
+          "target_revised_acc": 1.0,
+          "others_retained_acc": 1.0,
+          "rel_norm_drift": 0.0004
+        }
+      },
+      "disposition": "LEADING_SBP_MECHANISM_WITH_EXPLICIT_EXTREME_VALUE_FLOOR"
+    },
+    {
+      "id": "M09_selective_bounded_covariance",
+      "family": "selective_bounded_associative",
+      "bounded": true,
+      "selective": true,
+      "verified_evidence": {
+        "spectral_norm_p1": 1.0,
+        "spectral_norm_final": 1.0,
+        "after_burst_core_retention": 1.0,
+        "after_burst_distractor_leak": -0.0,
+        "old_superseded_key0_energy": 0.0,
+        "revised_new_key_energy": 1.0,
+        "final_uninvolved_core_energy": 1.0,
+        "shift_keys_energy": 1.0,
+        "core_to_distractor_snr": 10000.0
+      },
+      "capacity_boundary": {
+        "mean_key_energy": 1.2436,
+        "unseen_noise_probe_energy": 0.7059,
+        "diagnosis": "Even selective rank-1 bounded covariance P in R^{d x d} saturates to ~I once K >= d; unseen probes become indistinguishable from stored keys without dynamic sparse slot expansion."
+      },
+      "disposition": "VALIDATED_WITH_FIXED_RANK_K_LT_D_BOUNDARY"
+    }
+  ]
+}

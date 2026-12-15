@@ -1,0 +1,1883 @@
+{
+  "schema": "tq-eq1-freeze-a/v1",
+  "identity": "tq-r01-eq1-freeze-a-v04",
+  "status": "FROZEN_BEFORE_BUILD_AND_MEASUREMENTS",
+  "frozen_utc": "2026-12-05T06:56:21.500Z",
+  "authority_directive_sha256": "46fbe1da8918ceda50da8fb6d7fff07c57500685b5a135e20f3651ce2ce49119",
+  "owner_run_identity": "tq-r01-eq1-v04-clean-reconciliation",
+  "library_run_key": "research:run:turboquant-refinery-r01-eq1:v04-clean-reconciliation-20261205-065621Z",
+  "experiment_root": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+  "parent_bindings": {
+    "premeasurement_bindings_sha256": "a6e8d2c12ebe5a3f8725458eb391fe09ee7a886a852bc20f76d8a62543ae2267",
+    "source_manifest_sha256": "5cb0fda9a38400f265daa43eaf6c0c29b320e00f713377ec26bf2b6706ab46a5",
+    "treatment_manifest_sha256": "6bfc996f626c7b46ff8141650dc99b2895a3ea97e862971be8b55d3e841e5212",
+    "domain_manifest_sha256": "a3fade07f263bb70db71b6d1cb212c134864606f5a133b58f3766b09870b624d",
+    "fixture_manifest_sha256": "2de98771c21680de2d2de417d5923d0153327c500b4918e8a45f358c31053e01",
+    "dependency_reconciliation_sha256": "b59728355d8b166466a04d7a9a0386d4f4d6de49288989a21b909bdfa703c0e4",
+    "toolchain_manifest_sha256": "7a3ed7fd892678c5f4c3c4e9694c7c766854fe6664163dbc2c5952546cfd2988",
+    "source_guard_manual_receipt_sha256": "8db114b3863b0c2b358c4d864b63ef0f640f4071404dc5cd77a25df78b1846c3",
+    "source_guard_wrapper_receipt_sha256": "8ec25ef7c07d0514008a9c4954fd996b66abbcdd22c4e43b7b8191b0b1d70490"
+  },
+  "domain": {
+    "timing_identity_count": 784,
+    "timing_domain_sha256": "671f1786fc037052332a8f7a2815210f455b932ff377585e240e6bcc03152124",
+    "allocation_identity_count": 84,
+    "allocation_domain_sha256": "fd64ef5480e9a32a138a9dc395fe34523cf9614353e3a61504cd399b7037a4eb",
+    "lifecycle_identity_count": 24,
+    "lifecycle_domain_sha256": "691502dea1e6036d005412a054f32fdfde16f368e605c74f212f5dbd919a116a"
+  },
+  "execution": {
+    "target_directory": "D:\\phoenix-target-overgraph\\turboquant-refinery-r01-eq1-v01\\target",
+    "environment": {
+      "CARGO_HOME": "C:\\Users\\shuga\\.cargo",
+      "RUSTUP_HOME": "C:\\Users\\shuga\\.rustup",
+      "RUSTC": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustc.exe",
+      "RUSTDOC": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustdoc.exe",
+      "RUST_LOG": "warn"
+    },
+    "cargo_build_jobs": 1,
+    "cargo_incremental": 0,
+    "cargo_net_offline": true,
+    "drive_guard": {
+      "enabled": true,
+      "letter": "D",
+      "minimum_start_bytes": 1073741824,
+      "minimum_run_bytes": 536870912
+    },
+    "memory_guard": {
+      "enabled": true,
+      "stop_bytes": 2147483648,
+      "sample_interval_seconds": 2
+    },
+    "commands": [
+      {
+        "command_id": "build-runner-v04",
+        "executable": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness",
+        "arguments": [
+          "build",
+          "--release",
+          "--frozen",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\Cargo.toml",
+          "--bin",
+          "eq1-runner"
+        ],
+        "stdout_path": "evidence/raw/build-runner-v04.stdout.log",
+        "stderr_path": "evidence/raw/build-runner-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/build-runner-v04.json",
+        "payload_output_paths": []
+      },
+      {
+        "command_id": "build-alloc-v04",
+        "executable": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness",
+        "arguments": [
+          "build",
+          "--release",
+          "--frozen",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\Cargo.toml",
+          "--features",
+          "alloc-census",
+          "--bin",
+          "eq1-alloc"
+        ],
+        "stdout_path": "evidence/raw/build-alloc-v04.stdout.log",
+        "stderr_path": "evidence/raw/build-alloc-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/build-alloc-v04.json",
+        "payload_output_paths": []
+      },
+      {
+        "command_id": "archive-executables-v04",
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-File",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Archive-V04Executables.ps1",
+          "-FreezeManifestPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\freeze-a-v04.json",
+          "-FreezeReceiptPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\freeze-a-v04-receipt.json",
+          "-RunnerSourcePath",
+          "D:\\phoenix-target-overgraph\\turboquant-refinery-r01-eq1-v01\\target\\release\\eq1-runner.exe",
+          "-AllocationSourcePath",
+          "D:\\phoenix-target-overgraph\\turboquant-refinery-r01-eq1-v01\\target\\release\\eq1-alloc.exe",
+          "-RunnerArchivePath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\bin\\eq1-runner-v04.exe",
+          "-AllocationArchivePath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\bin\\eq1-alloc-v04.exe",
+          "-CopyReceiptPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\receipts\\freeze-b-copy-verification-v04.json",
+          "-FreezeBManifestPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\freeze-b-v04.json",
+          "-FreezeBReceiptPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\freeze-b-v04-receipt.json"
+        ],
+        "stdout_path": "evidence/raw/archive-executables-v04.stdout.log",
+        "stderr_path": "evidence/raw/archive-executables-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/archive-executables-v04.json",
+        "payload_output_paths": [
+          "evidence/bin/eq1-runner-v04.exe",
+          "evidence/bin/eq1-alloc-v04.exe",
+          "evidence/receipts/freeze-b-copy-verification-v04.json",
+          "evidence/freeze-b-v04.json",
+          "evidence/freeze-b-v04-receipt.json"
+        ]
+      },
+      {
+        "command_id": "test-candidate-contracts-v04",
+        "executable": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\candidate",
+        "arguments": [
+          "test",
+          "--release",
+          "--frozen",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\candidate\\Cargo.toml",
+          "--test",
+          "contracts"
+        ],
+        "stdout_path": "evidence/raw/test-candidate-contracts-v04.stdout.log",
+        "stderr_path": "evidence/raw/test-candidate-contracts-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/test-candidate-contracts-v04.json",
+        "payload_output_paths": []
+      },
+      {
+        "command_id": "test-candidate-allocations-v04",
+        "executable": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\candidate",
+        "arguments": [
+          "test",
+          "--release",
+          "--frozen",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\candidate\\Cargo.toml",
+          "--test",
+          "allocations"
+        ],
+        "stdout_path": "evidence/raw/test-candidate-allocations-v04.stdout.log",
+        "stderr_path": "evidence/raw/test-candidate-allocations-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/test-candidate-allocations-v04.json",
+        "payload_output_paths": []
+      },
+      {
+        "command_id": "test-reference-contracts-v04",
+        "executable": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\reference",
+        "arguments": [
+          "test",
+          "--release",
+          "--frozen",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\reference\\Cargo.toml",
+          "--test",
+          "contracts"
+        ],
+        "stdout_path": "evidence/raw/test-reference-contracts-v04.stdout.log",
+        "stderr_path": "evidence/raw/test-reference-contracts-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/test-reference-contracts-v04.json",
+        "payload_output_paths": []
+      },
+      {
+        "command_id": "test-reference-allocations-v04",
+        "executable": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\reference",
+        "arguments": [
+          "test",
+          "--release",
+          "--frozen",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\reference\\Cargo.toml",
+          "--test",
+          "allocations"
+        ],
+        "stdout_path": "evidence/raw/test-reference-allocations-v04.stdout.log",
+        "stderr_path": "evidence/raw/test-reference-allocations-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/test-reference-allocations-v04.json",
+        "payload_output_paths": []
+      },
+      {
+        "command_id": "test-harness-v04",
+        "executable": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness",
+        "arguments": [
+          "test",
+          "--release",
+          "--frozen",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\Cargo.toml"
+        ],
+        "stdout_path": "evidence/raw/test-harness-v04.stdout.log",
+        "stderr_path": "evidence/raw/test-harness-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/test-harness-v04.json",
+        "payload_output_paths": []
+      },
+      {
+        "command_id": "verify-v04",
+        "executable": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\bin\\eq1-runner-v04.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "verify",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\receipts\\verification-v04.json"
+        ],
+        "stdout_path": "evidence/raw/verify-v04.stdout.log",
+        "stderr_path": "evidence/raw/verify-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/verify-v04.json",
+        "payload_output_paths": [
+          "evidence/receipts/verification-v04.json"
+        ]
+      },
+      {
+        "command_id": "timing-v04",
+        "executable": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\bin\\eq1-runner-v04.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "timing",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\fixtures-v04.json",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\raw\\timing-v04.jsonl",
+          "--extended"
+        ],
+        "stdout_path": "evidence/raw/timing-v04.stdout.log",
+        "stderr_path": "evidence/raw/timing-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/timing-v04.json",
+        "payload_output_paths": [
+          "evidence/raw/timing-v04.jsonl"
+        ]
+      },
+      {
+        "command_id": "allocations-v04",
+        "executable": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\bin\\eq1-alloc-v04.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\fixtures-v04.json",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\raw\\allocations-v04.jsonl",
+          "--extended"
+        ],
+        "stdout_path": "evidence/raw/allocations-v04.stdout.log",
+        "stderr_path": "evidence/raw/allocations-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/allocations-v04.json",
+        "payload_output_paths": [
+          "evidence/raw/allocations-v04.jsonl"
+        ]
+      },
+      {
+        "command_id": "lifecycle-v04",
+        "executable": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\bin\\eq1-runner-v04.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "lifecycle",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\fixtures-v04.json",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\raw\\lifecycle-v04.jsonl",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\artifacts"
+        ],
+        "stdout_path": "evidence/raw/lifecycle-v04.stdout.log",
+        "stderr_path": "evidence/raw/lifecycle-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/lifecycle-v04.json",
+        "payload_output_paths": [
+          "evidence/raw/lifecycle-v04.jsonl",
+          "evidence/artifacts/4096-isotropic-d768-2bit-enc-baseline.phxq1",
+          "evidence/artifacts/4096-isotropic-d768-2bit-enc-direct.phxq1",
+          "evidence/artifacts/4096-isotropic-d768-4bit-enc-baseline.phxq1",
+          "evidence/artifacts/4096-isotropic-d768-4bit-enc-direct.phxq1"
+        ]
+      },
+      {
+        "command_id": "phases-v04",
+        "executable": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\bin\\eq1-runner-v04.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "phases",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\fixtures-v04.json",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\raw\\phases-v04.jsonl"
+        ],
+        "stdout_path": "evidence/raw/phases-v04.stdout.log",
+        "stderr_path": "evidence/raw/phases-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/phases-v04.json",
+        "payload_output_paths": [
+          "evidence/raw/phases-v04.jsonl"
+        ]
+      },
+      {
+        "command_id": "process-memory-v04",
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-File",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Sample-ProcessMemory.ps1",
+          "-Runner",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\bin\\eq1-runner-v04.exe",
+          "-FixtureManifest",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\fixtures-v04.json",
+          "-OutputPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\raw\\memory-v04.json",
+          "-IncludeExtended"
+        ],
+        "stdout_path": "evidence/raw/process-memory-v04.stdout.log",
+        "stderr_path": "evidence/raw/process-memory-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/process-memory-v04.json",
+        "payload_output_paths": [
+          "evidence/raw/memory-v04.json"
+        ]
+      },
+      {
+        "command_id": "finalize-v04",
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-File",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Finalize-V04Execution.ps1",
+          "-FreezeManifestPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\freeze-a-v04.json",
+          "-FreezeReceiptPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\freeze-a-v04-receipt.json",
+          "-OutputPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\execution-finalizer-v04.json"
+        ],
+        "stdout_path": "evidence/raw/finalize-v04.stdout.log",
+        "stderr_path": "evidence/raw/finalize-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/finalize-v04.json",
+        "payload_output_paths": [
+          "evidence/execution-finalizer-v04.json"
+        ]
+      },
+      {
+        "command_id": "reports-v04",
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-File",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Write-V04Reports.ps1",
+          "-FinalizerPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\execution-finalizer-v04.json",
+          "-ReconciliationReportPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\TQ-EQ1-V04-RECONCILIATION-REPORT.md",
+          "-ScientificCloseoutPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\TQ-EQ1-V04-SCIENTIFIC-CLOSEOUT.md"
+        ],
+        "stdout_path": "evidence/raw/reports-v04.stdout.log",
+        "stderr_path": "evidence/raw/reports-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/reports-v04.json",
+        "payload_output_paths": [
+          "evidence/TQ-EQ1-V04-RECONCILIATION-REPORT.md",
+          "evidence/TQ-EQ1-V04-SCIENTIFIC-CLOSEOUT.md"
+        ]
+      },
+      {
+        "command_id": "library-manifest-v04",
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-File",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Write-V04LibraryManifest.ps1",
+          "-FreezeManifestPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\freeze-a-v04.json",
+          "-FinalizerPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\execution-finalizer-v04.json",
+          "-OutputPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\library-registration-manifest-v04.json"
+        ],
+        "stdout_path": "evidence/raw/library-manifest-v04.stdout.log",
+        "stderr_path": "evidence/raw/library-manifest-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/library-manifest-v04.json",
+        "payload_output_paths": [
+          "evidence/library-registration-manifest-v04.json",
+          "evidence/library-artifact-preflight-v04.json"
+        ]
+      },
+      {
+        "command_id": "library-register-v04",
+        "executable": "C:\\Program Files\\KammiV3\\local-agent-v03\\kammi.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "library",
+          "register",
+          "--manifest",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\library-registration-manifest-v04.json"
+        ],
+        "stdout_path": "evidence/raw/library-register-v04.stdout.log",
+        "stderr_path": "evidence/raw/library-register-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/library-register-v04.json",
+        "payload_output_paths": [
+          "evidence/library-registration-manifest-v04.json.kammi-request.json"
+        ]
+      },
+      {
+        "command_id": "library-readback-v04",
+        "executable": "C:\\Program Files\\KammiV3\\local-agent-v03\\kammi.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "library",
+          "receipt",
+          "research:run:turboquant-refinery-r01-eq1:v04-clean-reconciliation-20261205-065621Z"
+        ],
+        "stdout_path": "evidence/raw/library-readback-v04.stdout.log",
+        "stderr_path": "evidence/raw/library-readback-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/library-readback-v04.json",
+        "payload_output_paths": []
+      },
+      {
+        "command_id": "library-readback-audit-v04",
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "working_directory": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04",
+        "arguments": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-File",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Verify-V04LibraryReadback.ps1",
+          "-ReadbackPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\raw\\library-readback-v04.stdout.log",
+          "-OperationArtifactsJson",
+          "[\"C:\\\\code land\\\\clean-rust\\\\experiments\\\\turboquant-refinery-r01-eq1-v04\\\\evidence\\\\raw\\\\library-manifest-v04.stdout.log\",\"C:\\\\code land\\\\clean-rust\\\\experiments\\\\turboquant-refinery-r01-eq1-v04\\\\evidence\\\\raw\\\\library-manifest-v04.stderr.log\",\"C:\\\\code land\\\\clean-rust\\\\experiments\\\\turboquant-refinery-r01-eq1-v04\\\\evidence\\\\receipts\\\\library-manifest-v04.json\",\"C:\\\\code land\\\\clean-rust\\\\experiments\\\\turboquant-refinery-r01-eq1-v04\\\\evidence\\\\raw\\\\library-register-v04.stdout.log\",\"C:\\\\code land\\\\clean-rust\\\\experiments\\\\turboquant-refinery-r01-eq1-v04\\\\evidence\\\\raw\\\\library-register-v04.stderr.log\",\"C:\\\\code land\\\\clean-rust\\\\experiments\\\\turboquant-refinery-r01-eq1-v04\\\\evidence\\\\receipts\\\\library-register-v04.json\",\"C:\\\\code land\\\\clean-rust\\\\experiments\\\\turboquant-refinery-r01-eq1-v04\\\\evidence\\\\library-registration-manifest-v04.json.kammi-request.json\",\"C:\\\\code land\\\\clean-rust\\\\experiments\\\\turboquant-refinery-r01-eq1-v04\\\\evidence\\\\raw\\\\library-readback-v04.stderr.log\",\"C:\\\\code land\\\\clean-rust\\\\experiments\\\\turboquant-refinery-r01-eq1-v04\\\\evidence\\\\receipts\\\\library-readback-v04.json\"]",
+          "-ManifestPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\library-registration-manifest-v04.json",
+          "-OutputPath",
+          "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\receipts\\library-registration-readback-v04.json"
+        ],
+        "stdout_path": "evidence/raw/library-readback-audit-v04.stdout.log",
+        "stderr_path": "evidence/raw/library-readback-audit-v04.stderr.log",
+        "command_receipt_path": "evidence/receipts/library-readback-audit-v04.json",
+        "payload_output_paths": [
+          "evidence/receipts/library-registration-readback-v04.json"
+        ]
+      }
+    ],
+    "allowed_new_outputs": [
+      "evidence/raw/build-runner-v04.stdout.log",
+      "evidence/raw/build-runner-v04.stderr.log",
+      "evidence/receipts/build-runner-v04.json",
+      "evidence/raw/build-alloc-v04.stdout.log",
+      "evidence/raw/build-alloc-v04.stderr.log",
+      "evidence/receipts/build-alloc-v04.json",
+      "evidence/raw/archive-executables-v04.stdout.log",
+      "evidence/raw/archive-executables-v04.stderr.log",
+      "evidence/receipts/archive-executables-v04.json",
+      "evidence/bin/eq1-runner-v04.exe",
+      "evidence/bin/eq1-alloc-v04.exe",
+      "evidence/receipts/freeze-b-copy-verification-v04.json",
+      "evidence/freeze-b-v04.json",
+      "evidence/freeze-b-v04-receipt.json",
+      "evidence/raw/test-candidate-contracts-v04.stdout.log",
+      "evidence/raw/test-candidate-contracts-v04.stderr.log",
+      "evidence/receipts/test-candidate-contracts-v04.json",
+      "evidence/raw/test-candidate-allocations-v04.stdout.log",
+      "evidence/raw/test-candidate-allocations-v04.stderr.log",
+      "evidence/receipts/test-candidate-allocations-v04.json",
+      "evidence/raw/test-reference-contracts-v04.stdout.log",
+      "evidence/raw/test-reference-contracts-v04.stderr.log",
+      "evidence/receipts/test-reference-contracts-v04.json",
+      "evidence/raw/test-reference-allocations-v04.stdout.log",
+      "evidence/raw/test-reference-allocations-v04.stderr.log",
+      "evidence/receipts/test-reference-allocations-v04.json",
+      "evidence/raw/test-harness-v04.stdout.log",
+      "evidence/raw/test-harness-v04.stderr.log",
+      "evidence/receipts/test-harness-v04.json",
+      "evidence/raw/verify-v04.stdout.log",
+      "evidence/raw/verify-v04.stderr.log",
+      "evidence/receipts/verify-v04.json",
+      "evidence/receipts/verification-v04.json",
+      "evidence/raw/timing-v04.stdout.log",
+      "evidence/raw/timing-v04.stderr.log",
+      "evidence/receipts/timing-v04.json",
+      "evidence/raw/timing-v04.jsonl",
+      "evidence/raw/allocations-v04.stdout.log",
+      "evidence/raw/allocations-v04.stderr.log",
+      "evidence/receipts/allocations-v04.json",
+      "evidence/raw/allocations-v04.jsonl",
+      "evidence/raw/lifecycle-v04.stdout.log",
+      "evidence/raw/lifecycle-v04.stderr.log",
+      "evidence/receipts/lifecycle-v04.json",
+      "evidence/raw/lifecycle-v04.jsonl",
+      "evidence/artifacts/4096-isotropic-d768-2bit-enc-baseline.phxq1",
+      "evidence/artifacts/4096-isotropic-d768-2bit-enc-direct.phxq1",
+      "evidence/artifacts/4096-isotropic-d768-4bit-enc-baseline.phxq1",
+      "evidence/artifacts/4096-isotropic-d768-4bit-enc-direct.phxq1",
+      "evidence/raw/phases-v04.stdout.log",
+      "evidence/raw/phases-v04.stderr.log",
+      "evidence/receipts/phases-v04.json",
+      "evidence/raw/phases-v04.jsonl",
+      "evidence/raw/process-memory-v04.stdout.log",
+      "evidence/raw/process-memory-v04.stderr.log",
+      "evidence/receipts/process-memory-v04.json",
+      "evidence/raw/memory-v04.json",
+      "evidence/raw/finalize-v04.stdout.log",
+      "evidence/raw/finalize-v04.stderr.log",
+      "evidence/receipts/finalize-v04.json",
+      "evidence/execution-finalizer-v04.json",
+      "evidence/raw/reports-v04.stdout.log",
+      "evidence/raw/reports-v04.stderr.log",
+      "evidence/receipts/reports-v04.json",
+      "evidence/TQ-EQ1-V04-RECONCILIATION-REPORT.md",
+      "evidence/TQ-EQ1-V04-SCIENTIFIC-CLOSEOUT.md",
+      "evidence/raw/library-manifest-v04.stdout.log",
+      "evidence/raw/library-manifest-v04.stderr.log",
+      "evidence/receipts/library-manifest-v04.json",
+      "evidence/library-registration-manifest-v04.json",
+      "evidence/library-artifact-preflight-v04.json",
+      "evidence/raw/library-register-v04.stdout.log",
+      "evidence/raw/library-register-v04.stderr.log",
+      "evidence/receipts/library-register-v04.json",
+      "evidence/library-registration-manifest-v04.json.kammi-request.json",
+      "evidence/raw/library-readback-v04.stdout.log",
+      "evidence/raw/library-readback-v04.stderr.log",
+      "evidence/receipts/library-readback-v04.json",
+      "evidence/raw/library-readback-audit-v04.stdout.log",
+      "evidence/raw/library-readback-audit-v04.stderr.log",
+      "evidence/receipts/library-readback-audit-v04.json",
+      "evidence/receipts/library-registration-readback-v04.json",
+      "evidence/freeze-a-v04.json",
+      "evidence/freeze-a-v04-receipt.json"
+    ]
+  },
+  "inventory_scopes": [
+    {
+      "id": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent"
+    },
+    {
+      "id": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate"
+    },
+    {
+      "id": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness"
+    },
+    {
+      "id": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts"
+    },
+    {
+      "id": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent"
+    },
+    {
+      "id": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04"
+    },
+    {
+      "id": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic"
+    },
+    {
+      "id": "active-local-path-crate",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\crates\\phoenix-memory-embeddings"
+    }
+  ],
+  "file_count": 216,
+  "files": [
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\benches\\search.rs",
+      "bytes": 4855,
+      "sha256": "a25386f76e2e75ec2ae6853b63767fde1d98169951ae087ab6c40774a94b8021"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\BLOCK-LOCAL-TOPK-2026-08-11.md",
+      "bytes": 6350,
+      "sha256": "67997ef89b03bf800d3cc57b69b6b4692f08e6892ec35a7c04db8073ae688d57"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\Cargo.lock",
+      "bytes": 58496,
+      "sha256": "265de165893976601ca7994aa4b051a6664bf405583c8251d3790bcf765570b0"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\Cargo.toml",
+      "bytes": 1644,
+      "sha256": "ff6a3121bcfb0e41ecdab309aa8efb7a792b366ba9411b54e7d284ffaac35173"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\EMBEDDING-QUALIFICATION-2026-08-11.md",
+      "bytes": 3675,
+      "sha256": "f797614ce6115daeb86fae604d091871f3b60d356c28eb5fb0f3f0d3dd3a37a9"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\FROZEN-GATE-2026-08-10.md",
+      "bytes": 5413,
+      "sha256": "6cac7f100d19d33cd2871047057cd40f6e89e290446357fe019a4b7a643e83f2"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\OPTIMIZATION-2026-08-10.md",
+      "bytes": 4251,
+      "sha256": "7a06c033daac927e07f01295be62eee0eb99643dab7fdcef16bcd130c9449b06"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\PACKED-BATCH-2026-08-11.md",
+      "bytes": 5525,
+      "sha256": "e8fbe68fd526a91a56f1a0387d5f7722be1ed9eacea0de2164f4fbaf1b413d59"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\PHYSICS-OPTIMIZATION-2026-08-11.md",
+      "bytes": 5772,
+      "sha256": "d3ab6726fd592229a85a4c7ebaf9efaa01a0731ac7fd9ed5b7ba5ad17cea4da1"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\PROOF-2026-08-10.md",
+      "bytes": 3958,
+      "sha256": "84c68751c0b333838440df7d74f2487c0e384c5c4c540d3812f66c70517ad8df"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\README.md",
+      "bytes": 7210,
+      "sha256": "b1f10fbd56dc99e960bca0b584d84f3082174872d4adfa4b589a5b77b4a0ce90"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\batch_profile.rs",
+      "bytes": 6569,
+      "sha256": "e10522f44b2b97f03a8a043b814942e856ea5ac69bc133151d39aa32db3e90d9"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\block_topk_profile.rs",
+      "bytes": 10199,
+      "sha256": "1b03ebe0bbcf2d4e13ed6a18d864dae09c2377adadb07c9cfade7fd621901975"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\corpus_census.rs",
+      "bytes": 4326,
+      "sha256": "072e5c7e19761646f13605c03c1d007f593d68947d88ac558d5c6cb90ca81c85"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\embed_qualification.rs",
+      "bytes": 16817,
+      "sha256": "a57d7cf355dff8e42291774354b8af44269a49b31e7171ec0fcec6414db825d7"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\frozen_gate.rs",
+      "bytes": 19457,
+      "sha256": "b7111b8f899829174a82de33cd31a458af0469cbd9ba98ab84ad17b2d9c3cefe"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\frozen_gate\\input.rs",
+      "bytes": 3594,
+      "sha256": "e08f72a9c892c1a9141063ff21e1de8b0fda7591c5288e939ecc7cba309419f9"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\frozen_gate\\metrics.rs",
+      "bytes": 13805,
+      "sha256": "898ef304b04dbe12a3dfc98cc8d390692d72edc6ea5f207c34680351e0ba0751"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\phase_profile.rs",
+      "bytes": 11390,
+      "sha256": "3d25b5b90e96445c9c72830d271e24fefcb909994997c1b88820fadf08869c54"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\physics_profile.rs",
+      "bytes": 5206,
+      "sha256": "8a556baca7da605577f2e2d81c2f3bc06efe4f2a4a4e5661264513f30d03e467"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\proof.rs",
+      "bytes": 19006,
+      "sha256": "41e80a418d831dae50976e5fdeb3bc4b65db530f7b3a1c71556158b7417127f1"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\bin\\throughput_profile.rs",
+      "bytes": 9167,
+      "sha256": "83a14b68ddd590668ef29469eb2cb36f86cead7bdf687f187a5f7391babcd26b"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\codebook.rs",
+      "bytes": 5916,
+      "sha256": "4d4e6522f7698ae6b22bfce5a0fa0f150ca948beb7d37d279059079ce3d71e7f"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\encode.rs",
+      "bytes": 5165,
+      "sha256": "124545fcc2442bcd1be64d51135d327e026421d8aab481e2b8783eb04b2722cf"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\eq1_profile.rs",
+      "bytes": 5168,
+      "sha256": "f1e656d124eab9f8d8720be81539dc23e762809815502cec417a30a381a61875"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\error.rs",
+      "bytes": 2812,
+      "sha256": "10392a8e452cf18f7834faf6ca746a4668f3603021bab6218bdd0dc8d5627e30"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\exact.rs",
+      "bytes": 9730,
+      "sha256": "a17c94e623cec2ae3cf1f724d380b5264897db949c4163cc4e640553020e77e8"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\format.rs",
+      "bytes": 8337,
+      "sha256": "9afdfae8be650af20f561f3826f1fe6c75785be6e5cd7055906ef09b8f5083e8"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\index.rs",
+      "bytes": 17668,
+      "sha256": "06e36a30621af385de07dd8437fb761029492046114c1d15561d3dd1d1195560"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\lib.rs",
+      "bytes": 1641,
+      "sha256": "a677cd8e057a097e5cdfa64f56f62862053046b2204803ec6a314bc3ef206bae"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\rotation.rs",
+      "bytes": 5330,
+      "sha256": "b822e859b2c5e1b4d1f1e60671083f4acca2d5104164aa1645aa6f7835116d61"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\search.rs",
+      "bytes": 17648,
+      "sha256": "dfe0a2d7cac5f26029715cf2bf2da09aee05c5e62cf755005563e8bebbd24a82"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\search\\batch.rs",
+      "bytes": 27976,
+      "sha256": "a3d14d5c2b52591325d3de7c834b74d13a8bf129b06baec9d465b28523dcbc46"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\search\\compact.rs",
+      "bytes": 25044,
+      "sha256": "8ad79d810104bb121de5e76fba4c650dcb17dbf762fd6e15a5b61f59f9b79cfe"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\src\\throughput.rs",
+      "bytes": 10202,
+      "sha256": "cc2c601f555feddacab85191c6a1d0e26d7133fcc7438752851f485ea76c2e0c"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\tests\\allocations.rs",
+      "bytes": 7045,
+      "sha256": "4aa4be2b930d8d4796c613b6ca352a194edfb232855be3a8c6a04d5f396c9c5b"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\tests\\contracts.rs",
+      "bytes": 17456,
+      "sha256": "1a3948bae325996b03e7203dc022966b54843818916b4a0d807a32d69a9f2013"
+    },
+    {
+      "scope": "reference-compiled",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\compiled-incumbent\\THROUGHPUT-2026-08-11.md",
+      "bytes": 5558,
+      "sha256": "8be36e668ef8746ff20267558af17615f16604cf2072b5d9bb74f6060d055dc0"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\benches\\search.rs",
+      "bytes": 4855,
+      "sha256": "a25386f76e2e75ec2ae6853b63767fde1d98169951ae087ab6c40774a94b8021"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\BLOCK-LOCAL-TOPK-2026-08-11.md",
+      "bytes": 6350,
+      "sha256": "67997ef89b03bf800d3cc57b69b6b4692f08e6892ec35a7c04db8073ae688d57"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\Cargo.lock",
+      "bytes": 58496,
+      "sha256": "92184e378ea725522f183ee266fe9b14d5472aa9d9d7a55375a479eb8752bba5"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\Cargo.toml",
+      "bytes": 1644,
+      "sha256": "79020c5bf11611a276c57f83346aa90219ba21e951df66df7c8a2d4e15b51d08"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\EMBEDDING-QUALIFICATION-2026-08-11.md",
+      "bytes": 3675,
+      "sha256": "f797614ce6115daeb86fae604d091871f3b60d356c28eb5fb0f3f0d3dd3a37a9"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\FROZEN-GATE-2026-08-10.md",
+      "bytes": 5413,
+      "sha256": "6cac7f100d19d33cd2871047057cd40f6e89e290446357fe019a4b7a643e83f2"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\OPTIMIZATION-2026-08-10.md",
+      "bytes": 4251,
+      "sha256": "7a06c033daac927e07f01295be62eee0eb99643dab7fdcef16bcd130c9449b06"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\PACKED-BATCH-2026-08-11.md",
+      "bytes": 5525,
+      "sha256": "e8fbe68fd526a91a56f1a0387d5f7722be1ed9eacea0de2164f4fbaf1b413d59"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\PHYSICS-OPTIMIZATION-2026-08-11.md",
+      "bytes": 5772,
+      "sha256": "d3ab6726fd592229a85a4c7ebaf9efaa01a0731ac7fd9ed5b7ba5ad17cea4da1"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\PROOF-2026-08-10.md",
+      "bytes": 3958,
+      "sha256": "84c68751c0b333838440df7d74f2487c0e384c5c4c540d3812f66c70517ad8df"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\README.md",
+      "bytes": 7210,
+      "sha256": "b1f10fbd56dc99e960bca0b584d84f3082174872d4adfa4b589a5b77b4a0ce90"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\batch_profile.rs",
+      "bytes": 6569,
+      "sha256": "e10522f44b2b97f03a8a043b814942e856ea5ac69bc133151d39aa32db3e90d9"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\block_topk_profile.rs",
+      "bytes": 10199,
+      "sha256": "1b03ebe0bbcf2d4e13ed6a18d864dae09c2377adadb07c9cfade7fd621901975"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\corpus_census.rs",
+      "bytes": 4326,
+      "sha256": "072e5c7e19761646f13605c03c1d007f593d68947d88ac558d5c6cb90ca81c85"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\embed_qualification.rs",
+      "bytes": 16817,
+      "sha256": "a57d7cf355dff8e42291774354b8af44269a49b31e7171ec0fcec6414db825d7"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\frozen_gate.rs",
+      "bytes": 19457,
+      "sha256": "b7111b8f899829174a82de33cd31a458af0469cbd9ba98ab84ad17b2d9c3cefe"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\frozen_gate\\input.rs",
+      "bytes": 3594,
+      "sha256": "e08f72a9c892c1a9141063ff21e1de8b0fda7591c5288e939ecc7cba309419f9"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\frozen_gate\\metrics.rs",
+      "bytes": 13805,
+      "sha256": "898ef304b04dbe12a3dfc98cc8d390692d72edc6ea5f207c34680351e0ba0751"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\phase_profile.rs",
+      "bytes": 11390,
+      "sha256": "3d25b5b90e96445c9c72830d271e24fefcb909994997c1b88820fadf08869c54"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\physics_profile.rs",
+      "bytes": 5206,
+      "sha256": "8a556baca7da605577f2e2d81c2f3bc06efe4f2a4a4e5661264513f30d03e467"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\proof.rs",
+      "bytes": 19006,
+      "sha256": "41e80a418d831dae50976e5fdeb3bc4b65db530f7b3a1c71556158b7417127f1"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\bin\\throughput_profile.rs",
+      "bytes": 9167,
+      "sha256": "83a14b68ddd590668ef29469eb2cb36f86cead7bdf687f187a5f7391babcd26b"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\codebook.rs",
+      "bytes": 5916,
+      "sha256": "4d4e6522f7698ae6b22bfce5a0fa0f150ca948beb7d37d279059079ce3d71e7f"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\encode.rs",
+      "bytes": 5165,
+      "sha256": "124545fcc2442bcd1be64d51135d327e026421d8aab481e2b8783eb04b2722cf"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\eq1.rs",
+      "bytes": 4391,
+      "sha256": "d8830feeb678d6654094c0504d427321a845486147cc868e46df4c1f3884ad84"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\error.rs",
+      "bytes": 2812,
+      "sha256": "10392a8e452cf18f7834faf6ca746a4668f3603021bab6218bdd0dc8d5627e30"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\exact.rs",
+      "bytes": 9730,
+      "sha256": "a17c94e623cec2ae3cf1f724d380b5264897db949c4163cc4e640553020e77e8"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\format.rs",
+      "bytes": 8337,
+      "sha256": "9afdfae8be650af20f561f3826f1fe6c75785be6e5cd7055906ef09b8f5083e8"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\index.rs",
+      "bytes": 19282,
+      "sha256": "3af142dc61341e6faf4da594e9e3d9c0eafdc06945f3f7a700020e4f999adb4b"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\lib.rs",
+      "bytes": 1760,
+      "sha256": "7d651224014927dcabd75a14b9d35ddf71abfe0af70c0f454618afd1b6b5bb31"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\rotation.rs",
+      "bytes": 5330,
+      "sha256": "b822e859b2c5e1b4d1f1e60671083f4acca2d5104164aa1645aa6f7835116d61"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\search.rs",
+      "bytes": 17648,
+      "sha256": "dfe0a2d7cac5f26029715cf2bf2da09aee05c5e62cf755005563e8bebbd24a82"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\search\\batch.rs",
+      "bytes": 27976,
+      "sha256": "a3d14d5c2b52591325d3de7c834b74d13a8bf129b06baec9d465b28523dcbc46"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\search\\compact.rs",
+      "bytes": 25044,
+      "sha256": "8ad79d810104bb121de5e76fba4c650dcb17dbf762fd6e15a5b61f59f9b79cfe"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\src\\throughput.rs",
+      "bytes": 10202,
+      "sha256": "cc2c601f555feddacab85191c6a1d0e26d7133fcc7438752851f485ea76c2e0c"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\tests\\allocations.rs",
+      "bytes": 7045,
+      "sha256": "4aa4be2b930d8d4796c613b6ca352a194edfb232855be3a8c6a04d5f396c9c5b"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\tests\\contracts.rs",
+      "bytes": 17456,
+      "sha256": "1a3948bae325996b03e7203dc022966b54843818916b4a0d807a32d69a9f2013"
+    },
+    {
+      "scope": "candidate",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\candidate\\phoenix-turboquant-candidate\\THROUGHPUT-2026-08-11.md",
+      "bytes": 5558,
+      "sha256": "8be36e668ef8746ff20267558af17615f16604cf2072b5d9bb74f6060d055dc0"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\Cargo.lock",
+      "bytes": 12544,
+      "sha256": "5a743188aa518bfd3aa891275c8c5da74166af549b6195f019d8a0f6e12f2641"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\Cargo.toml",
+      "bytes": 800,
+      "sha256": "82cc1625345e8e716a1a66fbbe563fecaf4cefd0f986af381018c355f9b0c0da"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\candidate\\Cargo.lock",
+      "bytes": 12232,
+      "sha256": "e19884cffe08d1e423320d8b29d50342d6cfb4f481029d62a626915f4cf6c3b8"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\candidate\\Cargo.toml",
+      "bytes": 544,
+      "sha256": "6c27264354a9a5b96e4d18181bb3f4699ca7153332a27ca7271f150f8b543faf"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\candidate\\lib.rs",
+      "bytes": 69,
+      "sha256": "c6b10de99da21c78f7377e89a06f99364cb194e04f25fe94c70966f7346edcfa"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\reference\\Cargo.lock",
+      "bytes": 12232,
+      "sha256": "52aeedeb3cbf1e693f24b55a159603c4ce7261858b9cb5acca5146fa18ac7804"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\reference\\Cargo.toml",
+      "bytes": 514,
+      "sha256": "dc3a973305ed22e5e02052b4550a4633731c97f57950ee315ac1ba0afa32e229"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\package-tests\\reference\\lib.rs",
+      "bytes": 67,
+      "sha256": "3a70edf77dd1f3728ec93cb58cc5a8b75f9a78e004463dae50356063c262375c"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\src\\alloc.rs",
+      "bytes": 3528,
+      "sha256": "949ebacac205683d5d2b340b6697d21dd92be85fe3c41a604bc3acf683ea84a7"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\src\\bench.rs",
+      "bytes": 5893,
+      "sha256": "142a8c891ac24a2eaa4782f39b6684f1420935e822444bdb003c85a5cc382a26"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\src\\bin\\eq1-alloc.rs",
+      "bytes": 692,
+      "sha256": "347da73fa092f1fca80cd81e3312ce794b6ff549527b265e71bcd1c09c1de88d"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\src\\bin\\eq1-runner.rs",
+      "bytes": 4537,
+      "sha256": "76fe73c2b7d28aa3494e5468d8072dbac73d3b6034a70f004b32f4035def0c42"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\src\\fixtures.rs",
+      "bytes": 3462,
+      "sha256": "ec926aed737fd8792c26667349810b892e6a829f6794d2474f781c86195651ec"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\src\\lib.rs",
+      "bytes": 10134,
+      "sha256": "03be7886e479f39016fec90acee8b80c335b7cc6f0e769cb55af3af7d7a5dc4a"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\src\\lifecycle.rs",
+      "bytes": 8752,
+      "sha256": "d325f4c4bfe213ed8d77da871385d6e6a789158600db2f5a449771ea9a4deea8"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\src\\phases.rs",
+      "bytes": 3762,
+      "sha256": "ad1e033254b001fe6540c908a0d3d5bf9e20745f101a0eeff4b4d7305b1485da"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\src\\verify.rs",
+      "bytes": 15725,
+      "sha256": "99888532b5984904e7374ef1989f8ee0b8cf8d6e24ae69ec41bc108e8cd13e1c"
+    },
+    {
+      "scope": "harness",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\harness\\tests\\eq1_correctness.rs",
+      "bytes": 3717,
+      "sha256": "7d83338c131600e2861ca329f0e1b4f3f7ca776b1abe7e9333f46e670c2479a0"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Archive-V04Executables.ps1",
+      "bytes": 7629,
+      "sha256": "5aefef3eade62ec8775f1fc492e1d22df82f65cecfc9324a9ca04b6dd6ff3e05"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Finalize-V04Execution.ps1",
+      "bytes": 21767,
+      "sha256": "432ebabd2e6d79a347b1093dbc0ba1e5f8bacf50768af57688a0a58f7f275c45"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Invoke-CargoWithDGuard.ps1",
+      "bytes": 2834,
+      "sha256": "7d308c85dac8a783205bef31842a1c8b7f8fca9ecae967b9f50249b12916420a"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Invoke-V04PlannedCommand.ps1",
+      "bytes": 6165,
+      "sha256": "132bdb97774f08212b2a77b194bffd384751b861d81d8a04c5b845e2c021ca7f"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Invoke-WithFrozenReadGuard-v04.ps1",
+      "bytes": 15396,
+      "sha256": "697a4f0d5e574233d69a96c4d14c14177374bc12b9dc0b1c11c71b18c898f209"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Prepare-V04Inputs.ps1",
+      "bytes": 48619,
+      "sha256": "2745c91120ace7d421312ddad43c88e58866c869fd06898b6de9137b20246ff7"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Sample-ProcessMemory.ps1",
+      "bytes": 4495,
+      "sha256": "94db26c18faf49cda4a07d1e68d4037f71854d4f3028d021c9a1a3bae5c0f014"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Test-FrozenInventory-v04.ps1",
+      "bytes": 4443,
+      "sha256": "d56a6d6440ef4b942b04569b6166793e6272d188a9edc788effa80024f377e0f"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Verify-V04LibraryReadback.ps1",
+      "bytes": 5519,
+      "sha256": "4439f1f52e6884dcf9c12ab748614f66506a8dbd36ad83615837178dcafcb15b"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Write-V04LibraryManifest.ps1",
+      "bytes": 9119,
+      "sha256": "3e1b8245c7a62b0a1f8e18357d0f9f4382ba89070dbc536082a7a5a95f687ebd"
+    },
+    {
+      "scope": "scripts",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\scripts\\Write-V04Reports.ps1",
+      "bytes": 7181,
+      "sha256": "a199606749aed483b0ff195f9e652d37fbaa4300de68dff822d266ad482be473"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\SOURCE-MANIFEST-V02.json",
+      "bytes": 10362,
+      "sha256": "808fb5922ac18476b79625373e07788a750849a858276b8f0e232ee5ece1772e"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\SOURCE-MANIFEST-V03.json",
+      "bytes": 11062,
+      "sha256": "697da13cd8c3e45545f81c7e1c1dd0c4b2ba7adf9098f49eb190b505e4a39e72"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\SOURCE-MANIFEST-V04.json",
+      "bytes": 11500,
+      "sha256": "3d533dbbead1574dc501f8a7f27d12b335a3fb19c3d6bc621dbeb59b2c7510a4"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\SOURCE-MANIFEST.json",
+      "bytes": 12619,
+      "sha256": "33a2393ef8c317985012789465c609081b77848f6efb918554847d1253723c27"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\benches\\search.rs",
+      "bytes": 4855,
+      "sha256": "a25386f76e2e75ec2ae6853b63767fde1d98169951ae087ab6c40774a94b8021"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\BLOCK-LOCAL-TOPK-2026-08-11.md",
+      "bytes": 6350,
+      "sha256": "67997ef89b03bf800d3cc57b69b6b4692f08e6892ec35a7c04db8073ae688d57"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\Cargo.lock",
+      "bytes": 58486,
+      "sha256": "2b102e614fdeae268c1ef63996ad426df898faaceaff047faf078f6c175911a7"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\Cargo.toml",
+      "bytes": 1622,
+      "sha256": "8fa2267695ef265424b28ab33d1dd4c8778eddf6e7da32c01c0295b7e4f390ba"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\EMBEDDING-QUALIFICATION-2026-08-11.md",
+      "bytes": 3675,
+      "sha256": "f797614ce6115daeb86fae604d091871f3b60d356c28eb5fb0f3f0d3dd3a37a9"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\FROZEN-GATE-2026-08-10.md",
+      "bytes": 5413,
+      "sha256": "6cac7f100d19d33cd2871047057cd40f6e89e290446357fe019a4b7a643e83f2"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\OPTIMIZATION-2026-08-10.md",
+      "bytes": 4251,
+      "sha256": "7a06c033daac927e07f01295be62eee0eb99643dab7fdcef16bcd130c9449b06"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\PACKED-BATCH-2026-08-11.md",
+      "bytes": 5525,
+      "sha256": "e8fbe68fd526a91a56f1a0387d5f7722be1ed9eacea0de2164f4fbaf1b413d59"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\PHYSICS-OPTIMIZATION-2026-08-11.md",
+      "bytes": 5772,
+      "sha256": "d3ab6726fd592229a85a4c7ebaf9efaa01a0731ac7fd9ed5b7ba5ad17cea4da1"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\PROOF-2026-08-10.md",
+      "bytes": 3958,
+      "sha256": "84c68751c0b333838440df7d74f2487c0e384c5c4c540d3812f66c70517ad8df"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\README.md",
+      "bytes": 7210,
+      "sha256": "b1f10fbd56dc99e960bca0b584d84f3082174872d4adfa4b589a5b77b4a0ce90"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\batch_profile.rs",
+      "bytes": 6569,
+      "sha256": "e10522f44b2b97f03a8a043b814942e856ea5ac69bc133151d39aa32db3e90d9"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\block_topk_profile.rs",
+      "bytes": 10199,
+      "sha256": "1b03ebe0bbcf2d4e13ed6a18d864dae09c2377adadb07c9cfade7fd621901975"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\corpus_census.rs",
+      "bytes": 4326,
+      "sha256": "072e5c7e19761646f13605c03c1d007f593d68947d88ac558d5c6cb90ca81c85"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\embed_qualification.rs",
+      "bytes": 16817,
+      "sha256": "a57d7cf355dff8e42291774354b8af44269a49b31e7171ec0fcec6414db825d7"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\frozen_gate.rs",
+      "bytes": 19457,
+      "sha256": "b7111b8f899829174a82de33cd31a458af0469cbd9ba98ab84ad17b2d9c3cefe"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\frozen_gate\\input.rs",
+      "bytes": 3594,
+      "sha256": "e08f72a9c892c1a9141063ff21e1de8b0fda7591c5288e939ecc7cba309419f9"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\frozen_gate\\metrics.rs",
+      "bytes": 13805,
+      "sha256": "898ef304b04dbe12a3dfc98cc8d390692d72edc6ea5f207c34680351e0ba0751"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\phase_profile.rs",
+      "bytes": 11390,
+      "sha256": "3d25b5b90e96445c9c72830d271e24fefcb909994997c1b88820fadf08869c54"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\physics_profile.rs",
+      "bytes": 5206,
+      "sha256": "8a556baca7da605577f2e2d81c2f3bc06efe4f2a4a4e5661264513f30d03e467"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\proof.rs",
+      "bytes": 19006,
+      "sha256": "41e80a418d831dae50976e5fdeb3bc4b65db530f7b3a1c71556158b7417127f1"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\bin\\throughput_profile.rs",
+      "bytes": 9167,
+      "sha256": "83a14b68ddd590668ef29469eb2cb36f86cead7bdf687f187a5f7391babcd26b"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\codebook.rs",
+      "bytes": 5916,
+      "sha256": "4d4e6522f7698ae6b22bfce5a0fa0f150ca948beb7d37d279059079ce3d71e7f"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\encode.rs",
+      "bytes": 5165,
+      "sha256": "124545fcc2442bcd1be64d51135d327e026421d8aab481e2b8783eb04b2722cf"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\error.rs",
+      "bytes": 2812,
+      "sha256": "10392a8e452cf18f7834faf6ca746a4668f3603021bab6218bdd0dc8d5627e30"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\exact.rs",
+      "bytes": 9730,
+      "sha256": "a17c94e623cec2ae3cf1f724d380b5264897db949c4163cc4e640553020e77e8"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\format.rs",
+      "bytes": 8337,
+      "sha256": "9afdfae8be650af20f561f3826f1fe6c75785be6e5cd7055906ef09b8f5083e8"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\index.rs",
+      "bytes": 17668,
+      "sha256": "06e36a30621af385de07dd8437fb761029492046114c1d15561d3dd1d1195560"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\lib.rs",
+      "bytes": 1620,
+      "sha256": "6b3331c042217b937db36b7e3e0d2695111cae9775d59a96e686e8c3cd428d8c"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\rotation.rs",
+      "bytes": 5330,
+      "sha256": "b822e859b2c5e1b4d1f1e60671083f4acca2d5104164aa1645aa6f7835116d61"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\search.rs",
+      "bytes": 17648,
+      "sha256": "dfe0a2d7cac5f26029715cf2bf2da09aee05c5e62cf755005563e8bebbd24a82"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\search\\batch.rs",
+      "bytes": 27976,
+      "sha256": "a3d14d5c2b52591325d3de7c834b74d13a8bf129b06baec9d465b28523dcbc46"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\search\\compact.rs",
+      "bytes": 25044,
+      "sha256": "8ad79d810104bb121de5e76fba4c650dcb17dbf762fd6e15a5b61f59f9b79cfe"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\src\\throughput.rs",
+      "bytes": 10202,
+      "sha256": "cc2c601f555feddacab85191c6a1d0e26d7133fcc7438752851f485ea76c2e0c"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\tests\\allocations.rs",
+      "bytes": 7045,
+      "sha256": "4aa4be2b930d8d4796c613b6ca352a194edfb232855be3a8c6a04d5f396c9c5b"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\tests\\contracts.rs",
+      "bytes": 17456,
+      "sha256": "1a3948bae325996b03e7203dc022966b54843818916b4a0d807a32d69a9f2013"
+    },
+    {
+      "scope": "frozen-incumbent-archive",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\reference\\frozen-incumbent\\source\\THROUGHPUT-2026-08-11.md",
+      "bytes": 5558,
+      "sha256": "8be36e668ef8746ff20267558af17615f16604cf2072b5d9bb74f6060d055dc0"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\candidate-lock-observed-v03.lock",
+      "bytes": 58496,
+      "sha256": "92184e378ea725522f183ee266fe9b14d5472aa9d9d7a55375a479eb8752bba5"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\copied-v03-freeze-scripts\\archive-map.json",
+      "bytes": 1392,
+      "sha256": "3727fe98c3f26ef0601d317899de61ed4bac32b1b1630262cf2e43cf94f87ccf"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\copied-v03-freeze-scripts\\Freeze-RunInputs-v02.ps1",
+      "bytes": 11532,
+      "sha256": "a93a384fedb24cb602724bc509a01a614b0ce11ae093581ba4064a903aef6e70"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\copied-v03-freeze-scripts\\Freeze-RunInputs-v03.ps1",
+      "bytes": 11795,
+      "sha256": "0f529cd93f7c1324bf3674ea7aea7c613e2194a53dad10b1c446ea9de2076959"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\copied-v03-freeze-scripts\\Freeze-RunInputs.ps1",
+      "bytes": 10982,
+      "sha256": "db52c95c8ec14112bc26f0e27a2a16e2233f705247780c2286138690ea6e65b8"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\incumbent-lock-before-repair.lock",
+      "bytes": 58486,
+      "sha256": "2b102e614fdeae268c1ef63996ad426df898faaceaff047faf078f6c175911a7"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\metadata-candidate-package-tests.json",
+      "bytes": 244390,
+      "sha256": "8aa8f03b5e6a8dcb94a68479f4edb33aae6529f57b9c3f34c5dac4c8a4d4d516"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\metadata-candidate-standalone.json",
+      "bytes": 516223,
+      "sha256": "62d861e7e934ec082e78f3db8a83f637155f91d6962d12a57d70c93a8dd73fdd"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\metadata-harness-alloc-census.json",
+      "bytes": 257323,
+      "sha256": "477c48f3cf3bb42823f63ec8d909a4dc413d9728c5fd016a0d321c59c653c7f1"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\metadata-harness-runner.json",
+      "bytes": 257308,
+      "sha256": "9d04437d73ba5920a5dcacd5bff47cf7b9ed8018aa1ec1d7e68d1ce37c138624"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\metadata-incumbent-standalone.json",
+      "bytes": 516148,
+      "sha256": "685e461ae68902463b8dbe23c221548d26021c04d88a70997800030a062c8a91"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\metadata-reference-package-tests.json",
+      "bytes": 244296,
+      "sha256": "16646c95be08d7f7a970267aaa5b76d4cb6993a439e17d0fac8ce38292130388"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\tree-candidate-package-tests.txt",
+      "bytes": 16111,
+      "sha256": "7ba588b36cbc10df815c9f5d48f88371c56940fc80c91d829c0a1ca83a4a6891"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\tree-candidate-standalone.txt",
+      "bytes": 33007,
+      "sha256": "ae3799ea0a7da300563f514a4c1ea16059e09cb9dee10b99683374bfa61d929f"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\tree-harness-alloc-census.txt",
+      "bytes": 16899,
+      "sha256": "4b65fb90fc9fc2b38a1eb81402cccd4663cab3fa3293549f030d40a7794be3b4"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\tree-harness-runner.txt",
+      "bytes": 16899,
+      "sha256": "4b65fb90fc9fc2b38a1eb81402cccd4663cab3fa3293549f030d40a7794be3b4"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\tree-incumbent-standalone.txt",
+      "bytes": 32997,
+      "sha256": "8a029457a9c73ba5b6bc73e302fed86308b6cc6831e3882a3751a29427807dc0"
+    },
+    {
+      "scope": "dependency-reconciliation-records",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependencies-v04\\tree-reference-package-tests.txt",
+      "bytes": 16101,
+      "sha256": "76d7205188c62e25f3a18f0d65a31502291f19cd572845d52add11ade6cede63"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\guard-probe-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\guard-probe-stdout.log",
+      "bytes": 112,
+      "sha256": "486b708934acf9aee85c2b73f123a964b98030f8280400ed1a3f7226e49b4672"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\Probe-Guard-v04.ps1",
+      "bytes": 1156,
+      "sha256": "2b24ec8bca68bbdb4d1b0b09463ca39ccdb6ce3a3e590ed4d26c2119f20c6161"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\replacement.bin",
+      "bytes": 11,
+      "sha256": "95713e9cbdd1dfcb2d4080c2537f418d43ca0da25f0d7d6631f4f7c97b89dc47"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\source-guard-verification-v04.json",
+      "bytes": 781,
+      "sha256": "8db114b3863b0c2b358c4d864b63ef0f640f4071404dc5cd77a25df78b1846c3"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\source-guard-wrapper-smoke-v04-r2.json",
+      "bytes": 1294,
+      "sha256": "8f9c9668edaa5780c2082fc16426c80a58dbcd217e7b5b2d6e7548e71c140f78"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\source-guard-wrapper-smoke-v04-r3.json",
+      "bytes": 1511,
+      "sha256": "8ec25ef7c07d0514008a9c4954fd996b66abbcdd22c4e43b7b8191b0b1d70490"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\source-guard-wrapper-smoke-v04.json",
+      "bytes": 1080,
+      "sha256": "92db5f1dd59b4f2afea36b52ba59488eb3788c062afdf8ba0d2e8b08bdd68221"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-input-manifest.json",
+      "bytes": 875,
+      "sha256": "834075d4b5b85a371f71c9f231b10b8b7059017444efe4597e5db859ea5af2cb"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-input-seal.json",
+      "bytes": 143,
+      "sha256": "6720c6fe39920887b8ba19a1f64017cbbbfbb4156b4c4c41af8f8db21fb8b340"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-input\\held.txt",
+      "bytes": 10,
+      "sha256": "620281bfbe652b1b62c2b3a451804c0b31c3523574819d138b89b79e749a0055"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-r3\\child.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-r3\\child.stdout.log",
+      "bytes": 112,
+      "sha256": "486b708934acf9aee85c2b73f123a964b98030f8280400ed1a3f7226e49b4672"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-r3\\freeze-manifest.json",
+      "bytes": 3276,
+      "sha256": "ca59caf23d3809eb9124eed36095db6cb959456bf20bb8c6035bfd17555f2728"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-r3\\freeze-seal.json",
+      "bytes": 159,
+      "sha256": "818ff8c51cbd2cbfb458649545ec45dc8c77ea6f343c86b42a089db70bb0641f"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-r3\\input\\held.txt",
+      "bytes": 10,
+      "sha256": "620281bfbe652b1b62c2b3a451804c0b31c3523574819d138b89b79e749a0055"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-r3\\input\\replacement.bin",
+      "bytes": 11,
+      "sha256": "95713e9cbdd1dfcb2d4080c2537f418d43ca0da25f0d7d6631f4f7c97b89dc47"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-r3\\wrapper-result.json",
+      "bytes": 478,
+      "sha256": "af33f00d14a0a19ec68df16187804c81c1e69210d4297159854b69ae5cbc66e9"
+    },
+    {
+      "scope": "source-guard-qualification",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\guard-synthetic\\wrapper-result.json",
+      "bytes": 362,
+      "sha256": "c5e3b2e41067eae80d1760bfe8c7aa123b98685ea20963ceb28c6a80e858d171"
+    },
+    {
+      "scope": "active-local-path-crate",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\crates\\phoenix-memory-embeddings\\Cargo.toml",
+      "bytes": 322,
+      "sha256": "a0bb9d7414dae3d7c7b34e6d2a0e0b1a62efd14d49ea4118a9637f63e1d10c15"
+    },
+    {
+      "scope": "active-local-path-crate",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\crates\\phoenix-memory-embeddings\\src\\error.rs",
+      "bytes": 1320,
+      "sha256": "53719d7b38fcd5a615c500bc73f5d3b54eea17818cd91d42d01317931012836b"
+    },
+    {
+      "scope": "active-local-path-crate",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\crates\\phoenix-memory-embeddings\\src\\format.rs",
+      "bytes": 2306,
+      "sha256": "5d741e89e54540050bd399e006135c64d51e6605a4abaadb507db7fbb8224ce4"
+    },
+    {
+      "scope": "active-local-path-crate",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\crates\\phoenix-memory-embeddings\\src\\lib.rs",
+      "bytes": 861,
+      "sha256": "9bd086af6f5f30eff38874b5c6468d10682491341272983c0d1d1365b0da6942"
+    },
+    {
+      "scope": "active-local-path-crate",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\crates\\phoenix-memory-embeddings\\src\\open.rs",
+      "bytes": 10680,
+      "sha256": "cf40789d3d13d2f8eb4a8aa1ec59afc5061aa874962319dd4c68aa619dc658ac"
+    },
+    {
+      "scope": "active-local-path-crate",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\crates\\phoenix-memory-embeddings\\src\\tests.rs",
+      "bytes": 3488,
+      "sha256": "b046b72ff96bd64d1ba58f8d81af5fc069ec0764aedcb745f598cd285137588c"
+    },
+    {
+      "scope": "active-local-path-crate",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\crates\\phoenix-memory-embeddings\\src\\write.rs",
+      "bytes": 6905,
+      "sha256": "b03b287276bb486c6f2153d4e95bf40c08a5b0be473b44074da45cd288752979"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\memory-ascent-ii-02a-vector-anatomy-20261204\\src\\main.rs",
+      "bytes": 43020,
+      "sha256": "08e79e2e3f14102c2ddb1c4dc7f256cd0380be5014df806beb77ef48e8af95a2"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\dependency-reconciliation-v04.json",
+      "bytes": 18607,
+      "sha256": "b59728355d8b166466a04d7a9a0386d4f4d6de49288989a21b909bdfa703c0e4"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\domain-manifest-v04.json",
+      "bytes": 48361,
+      "sha256": "a3fade07f263bb70db71b6d1cb212c134864606f5a133b58f3766b09870b624d"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\fixtures-v04.json",
+      "bytes": 4490,
+      "sha256": "2de98771c21680de2d2de417d5923d0153327c500b4918e8a45f358c31053e01"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\owner-directive-v04.txt",
+      "bytes": 32372,
+      "sha256": "46fbe1da8918ceda50da8fb6d7fff07c57500685b5a135e20f3651ce2ce49119"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\premeasurement-bindings-v04.json",
+      "bytes": 7566,
+      "sha256": "a6e8d2c12ebe5a3f8725458eb391fe09ee7a886a852bc20f76d8a62543ae2267"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\resource-passport-v04.json",
+      "bytes": 776,
+      "sha256": "f7c8e1be8a6372f416b0d2cd1fc1af0143b91f360f0700cf527ac73c6184fdff"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\source-manifest-clean-v04.json",
+      "bytes": 2554,
+      "sha256": "5cb0fda9a38400f265daa43eaf6c0c29b320e00f713377ec26bf2b6706ab46a5"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\toolchain-manifest-v04.json",
+      "bytes": 8611,
+      "sha256": "7a3ed7fd892678c5f4c3c4e9694c7c766854fe6664163dbc2c5952546cfd2988"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\TQ-EQ1-V04-EXECUTION-CONTRACT.md",
+      "bytes": 7657,
+      "sha256": "297dd5ce174b45c401804d72f2e55d02cbdeeb791791eae3623ed75b26f67eab"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\evidence\\treatment-manifest-v04.json",
+      "bytes": 22364,
+      "sha256": "6bfc996f626c7b46ff8141650dc99b2895a3ea97e862971be8b55d3e841e5212"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\experiments\\turboquant-refinery-r01-eq1-v04\\TQ-EQ1-EXECUTION-CONTRACT-V01.md",
+      "bytes": 10748,
+      "sha256": "fda768ec201eba5614adf96c73e390084be6babdd6a0d4f41c8df70d9d4bd77b"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\Cargo.toml",
+      "bytes": 6213,
+      "sha256": "31ddbfc96ba1c52acdd2590372b281a8268708ad7389b1f3bf8444a0135b093b"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\crates\\phoenix-graph-generation-v2\\Cargo.toml",
+      "bytes": 385,
+      "sha256": "f958760804c31a93efc4749834aed29c6c8a7f519536025ea4f651f4bb8b8460"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\phoenix-native\\crates\\phoenix-memory-contract\\Cargo.toml",
+      "bytes": 367,
+      "sha256": "c7fb381662834e5b8113146635282fe4664d1b14166f6e1d9e0077f7d5c83f20"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\rust-native\\phoenix\\Cargo.toml",
+      "bytes": 3437,
+      "sha256": "5e225da095446c3c935bdf703d4ebaa794b97c2ae865fb152d2402606eeefea5"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\rust-native\\phoenix\\crates\\phoenix-chunker\\Cargo.toml",
+      "bytes": 661,
+      "sha256": "e4e1d694857ca17058af04d84c28448c2640c536f35d37de52c1d448564eba54"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\rust-native\\phoenix\\crates\\phoenix-embed\\Cargo.toml",
+      "bytes": 359,
+      "sha256": "a2716964244946aa26f500c57fe61b4799bacf10f6dbd4839383cad028a6b825"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\code land\\clean-rust\\rust-native\\phoenix\\crates\\phoenix-types\\Cargo.toml",
+      "bytes": 344,
+      "sha256": "aaf718d2f467f8e75d11b18a34586c649dbf0cdde232f8e7f7c69775aef96f70"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\Program Files\\KammiV3\\local-agent-v03\\kammi.exe",
+      "bytes": 608768,
+      "sha256": "3ad623f7820c76372213efbe5d384a64bd2b259ac08f1b8a7ebe535f1a149632"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+      "bytes": 301360,
+      "sha256": "2a6769a3330dc1084d0154bfde7d164ab750ca7f700f313f9d417c1be78b2233"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\Users\\shuga\\.cargo\\bin\\rustup.exe",
+      "bytes": 12721664,
+      "sha256": "6f4bef66261261fcb43131be8720bab817d403a09edec7455c371974b90bdb7e"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+      "bytes": 31347200,
+      "sha256": "122f18d28a63fa358f3db266abee1ff1d8aabf0ab7f2dd9ac38a38da99977ae5"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustc.exe",
+      "bytes": 111104,
+      "sha256": "acb138286bbe20c6cf3ec39a7e0a68c3fab0cd949baa2912cf466514d0d531ab"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustdoc.exe",
+      "bytes": 11650560,
+      "sha256": "53229c6208c9557babfbf01570950998a4de3dd95bb6a68b7ab4a07e634ef763"
+    },
+    {
+      "scope": "individual-input",
+      "full_path": "C:\\Users\\shuga\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustfmt.exe",
+      "bytes": 4772864,
+      "sha256": "5846618be9dafc003c7f9235d10fd7b3d79dd956f3fe07bf853f56cea672778a"
+    }
+  ],
+  "input_inventory_sha256": "9d50932b04757f2fde81382ca3bf91a7ac5099e344718de7a418840b917a2d4c",
+  "write_surface_note": "File-share guard blocks edits/deletes/replacements to listed files; recursive scope comparison detects added/removed paths. Output paths are restricted by this contract."
+}

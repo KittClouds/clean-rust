@@ -1,0 +1,31 @@
+[package]
+name = "census_w1h32"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Native developmental census harness (ROB-04 RG01). Preflight only until separately authorised."
+
+[workspace]
+
+[[bin]]
+name = "census_w1h32"
+path = "src/main.rs"
+
+[dependencies]
+gen_engine = { path = "../../../gen-engine-scale-w1", default-features = false, features = ["w1_active"] }
+anyhow = "1.0"
+serde_json = "1.0"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[[bin]]
+name = "census_packet_v02"
+path = "src/bin/census_packet_v02.rs"
+
+[[bin]]
+name = "census_run"
+path = "src/bin/census_run.rs"

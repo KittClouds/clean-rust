@@ -1,0 +1,227 @@
+{
+ "campaign": "thist-tr01-gf-03-moving-forest-v01",
+ "machine": "Windows 11 Pro 10.0.26300",
+ "rustc": "1.96.0",
+ "python": "3.13.15",
+ "external_data_root": "D:\\thist-tr01-gf-02-data",
+ "cargo_target_dir": "C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\gf03-target",
+ "slow_steps_skipped": false,
+ "steps": [
+  {
+   "step": "cargo test (release, offline)",
+   "argv": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline"
+   ],
+   "exit_code": 0,
+   "seconds": 0.514,
+   "peak_working_set_bytes": 12492800,
+   "output_sha256": {},
+   "stdout_tail": "\ntest c10_rotation_merge_is_matrix_product ... ok\ntest c16_relocation_preserves_internal_pairs_and_changes_crossing_pairs ... ok\ntest c07_non_adjacent_inverses_are_not_cancelled ... ok\ntest c12_relative_observer_matches_global_poincare_and_stable_formula ... ok\ntest c11_compiled_word_matches_original_on_random_words ... ok\ntest c08_no_reordering_of_non_collinear_word ... ok\ntest c17_cycle_is_refused ... ok\ntest c14_lightcone_observer_admits_collinear_and_refuses_transverse ... ok\ntest c18_root_cannot_move_and_stale_revision_refused ... ok\ntest c19_invalid_transform_and_dimension_refused ... ok\ntest c20_transaction_rolls_back_on_injected_failure_and_commits_on_success ... ok\ntest c21_anchors_are_immutable_under_structure_and_gauge ... ok\ntest c22_gauge_preserves_intrinsic_distances_with_nonorigin_local_points ... ok\ntest c23_gauge_transforms_local_points_consistently_not_reset ... ok\ntest c24_crossing_pair_count_is_s_times_n_minus_s ... ok\ntest c25_dependency_rule_uses_path_edges ... ok\ntest c26_root_fixed_rotation_descendant_displacement_formula ... ok\ntest c27_invert_word_is_group_inverse_of_product ... ok\ntest c28_poincare_round_trip ... ok\ntest c29_exact_reversal_tie_is_symmetric ... ok\ntest c30_relocation_receipt_counts_topology_nodes ... ok\n\ntest result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n   Doc-tests thist_gf03\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+  },
+  {
+   "step": "cargo build (binaries)",
+   "argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--bins"
+   ],
+   "exit_code": 0,
+   "seconds": 0.212,
+   "peak_working_set_bytes": 12472320,
+   "output_sha256": {},
+   "stdout_tail": "    Finished `release` profile [optimized] target(s) in 0.07s\n"
+  },
+  {
+   "step": "v1 fixtures (mpmath 200 digits)",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-I",
+    "-B",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\scripts\\make_fixtures.py",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\fixtures.json"
+   ],
+   "exit_code": 0,
+   "seconds": 0.813,
+   "peak_working_set_bytes": 19460096,
+   "output_sha256": {
+    "results/fixtures.json": "e6afae362e9f54f00961d04b314e66a1c8df6cc8cb4c830d7623c9a76849f105"
+   },
+   "stdout_tail": "wrote 29 fixtures to C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\fixtures.json\n"
+  },
+  {
+   "step": "v1 observer atlas",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\gf03-target\\release\\observer_atlas.exe",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\fixtures.json",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\observer-atlas.jsonl",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\observer-atlas-summary.json"
+   ],
+   "exit_code": 0,
+   "seconds": 0.151,
+   "peak_working_set_bytes": 2064384,
+   "output_sha256": {
+    "results/observer-atlas.jsonl": "188b066802c88c49944f7694573e4163913e1e4898303ba0768d0dce00591866",
+    "results/observer-atlas-summary.json": "538dc9426481c08609ce18a2bf3b8707599dd42f8d1663a3d1abe0c4b00f6172"
+   },
+   "stdout_tail": "0,\n        \"O1_global_stable\": 0,\n        \"O2_direct_relative\": 0,\n        \"O3_compiled_relative\": 0,\n        \"O4_lightcone\": 0\n      },\n      \"fixtures\": 1,\n      \"max_rel_err\": {\n        \"O0_global_poincare\": 4.503408757015904e-10,\n        \"O1_global_stable\": 4.504416839522263e-10,\n        \"O2_direct_relative\": 6.227310000992747e-9,\n        \"O3_compiled_relative\": 0.0,\n        \"O4_lightcone\": 0.0\n      }\n    },\n    \"TC-32\": {\n      \"fail_count_rel_gt_1e-6\": {\n        \"O0_global_poincare\": 0,\n        \"O1_global_stable\": 0,\n        \"O2_direct_relative\": 0,\n        \"O3_compiled_relative\": 0,\n        \"O4_lightcone\": 0\n      },\n      \"fixtures\": 1,\n      \"max_rel_err\": {\n        \"O0_global_poincare\": 5.3187232396096326e-11,\n        \"O1_global_stable\": 4.387912255764184e-11,\n        \"O2_direct_relative\": 1.570697127916766e-9,\n        \"O3_compiled_relative\": 0.0,\n        \"O4_lightcone\": 0.0\n      }\n    },\n    \"TC-8\": {\n      \"fail_count_rel_gt_1e-6\": {\n        \"O0_global_poincare\": 0,\n        \"O1_global_stable\": 0,\n        \"O2_direct_relative\": 0,\n        \"O3_compiled_relative\": 0,\n        \"O4_lightcone\": 0\n      },\n      \"fixtures\": 1,\n      \"max_rel_err\": {\n        \"O0_global_poincare\": 1.0120659865716905e-10,\n        \"O1_global_stable\": 9.873546424895913e-11,\n        \"O2_direct_relative\": 5.229592314746703e-10,\n        \"O3_compiled_relative\": 0.0,\n        \"O4_lightcone\": 0.0\n      }\n    }\n  },\n  \"pass_criterion\": \"relative error <= 0.000001 against the 40-digit mpmath truth\"\n}\n"
+  },
+  {
+   "step": "v2 fixtures (exact rational reference)",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-I",
+    "-B",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\scripts\\make_fixtures_v2.py",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\fixtures.json",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\fixtures-v2.json"
+   ],
+   "exit_code": 0,
+   "seconds": 7.841,
+   "peak_working_set_bytes": 23375872,
+   "output_sha256": {
+    "results/fixtures-v2.json": "9132d4608c640406485cbc558391be74526394b13416adcc18eb64b7df02f091"
+   },
+   "stdout_tail": "wrote 42 fixtures; max relative disagreement exact vs v1 mp truth = 0.000e+00\n"
+  },
+  {
+   "step": "rapidity atlas v2",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\gf03-target\\release\\rapidity_atlas.exe",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\fixtures-v2.json",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\rapidity-atlas-v2.jsonl",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\rapidity-atlas-v2-summary.json"
+   ],
+   "exit_code": 0,
+   "seconds": 0.151,
+   "peak_working_set_bytes": 2068480,
+   "output_sha256": {
+    "results/rapidity-atlas-v2.jsonl": "13912bc3375c4f404abab98cc70b18fd6beb3e243df7589175200286b16b53e4",
+    "results/rapidity-atlas-v2-summary.json": "788d4eba7df11a6cecd0bde1c9a5b80429d987e85aedde814ea2798cd72a25fb"
+   },
+   "stdout_tail": "groups: 14\n"
+  },
+  {
+   "step": "interval and adaptive precision",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-I",
+    "-B",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\scripts\\interval_adaptive.py",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\fixtures-v2.json",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\interval-adaptive-v2.jsonl",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\interval-adaptive-v2-summary.json"
+   ],
+   "exit_code": 0,
+   "seconds": 8.343,
+   "peak_working_set_bytes": 24117248,
+   "output_sha256": {
+    "results/interval-adaptive-v2.jsonl": "4c93b3d3d49d02c6884a163a497946a3e5de95d7410b7875aa69eb9f04de9b92",
+    "results/interval-adaptive-v2-summary.json": "0a0cdcf57c1974ebb3c59cdb47d41cdc9831e016a9289422003139521f51a1c2"
+   },
+   "stdout_tail": "{\n \"rounding_model\": \"IEEE + - * / sqrt widened 1 ulp outward per operation; cosh/sinh/asinh/atanh widened 8 ulps (assumption, not certified libm)\",\n \"interval_merge_rule\": \"exact Fraction parallel test on the binary64 displacements\",\n \"stats\": {\n  \"I-P\": {\n   \"useful\": 20,\n   \"wide\": 13,\n   \"refused\": 9,\n   \"contains_fail\": 0\n  },\n  \"I-R\": {\n   \"useful\": 25,\n   \"wide\": 12,\n   \"refused\": 5,\n   \"contains_fail\": 0\n  }\n },\n \"pair_decisions\": {\n  \"I-P\": {\n   \"pairs\": 473,\n   \"resolved\": 304,\n   \"unresolved\": 169,\n   \"wrong_resolved\": 0\n  },\n  \"I-R\": {\n   \"pairs\": 561,\n   \"resolved\": 540,\n   \"unresolved\": 21,\n   \"wrong_resolved\": 0\n  }\n },\n \"naive_adaptive_silent_wrong\": 3,\n \"conditioned_adaptive_silent_wrong\": 0,\n \"naive_adaptive_agreed\": 41,\n \"conditioned_adaptive_agreed\": 33,\n \"conditioned_max_dps\": 1014,\n \"conditioned_max_rel_err_vs_exact\": 1.0017490064188495e-16,\n \"seconds_total\": {\n  \"I-P\": 0.4205715998541564,\n  \"I-R\": 0.38472110009752214,\n  \"M-N\": 3.348281998652965,\n  \"M-C\": 3.868625900009647\n },\n \"fixtures\": 42\n}\n"
+  },
+  {
+   "step": "real tree aggregate distortion H0",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\gf03-target\\release\\real_forest.exe",
+    "D:\\thist-tr01-gf-02-data\\r01\\h0-tree.json",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\REAL-FOREST-H0-DIM8-TAU2.json",
+    "1.4615164302533956",
+    "0.6842208402861552"
+   ],
+   "exit_code": 0,
+   "seconds": 0.452,
+   "peak_working_set_bytes": 7602176,
+   "output_sha256": {
+    "results/REAL-FOREST-H0-DIM8-TAU2.json": "7cd041e679b1f201097f1a7e153fe753a154c1d12eb4800d2897b02ab37f18ed"
+   },
+   "stdout_tail": "\"ancestor_descendant\": 3139,\n    \"cross_document\": 439935,\n    \"same_document_non_ancestor\": 8651\n  },\n  \"class_rho_max\": [\n    1.0000000000000002,\n    1.0,\n    0.9981268779365635\n  ],\n  \"class_rho_min\": [\n    0.7512306732560203,\n    0.7191961256700462,\n    0.6842208402861552\n  ],\n  \"collision_pairs_below_1e-12\": 0,\n  \"dimension\": 8,\n  \"distortion_difference_vs_gf02\": 0.0,\n  \"distortion_rho_max_over_min\": 1.4615164302533956,\n  \"edges_orientation_preserving\": 298,\n  \"edges_reflection\": 652,\n  \"expanded_pairs_above_1e-9\": 0,\n  \"gf02_recorded_distortion\": 1.4615164302533956,\n  \"gf02_recorded_rho_min\": 0.6842208402861552,\n  \"nodes\": 951,\n  \"observer\": \"GF03 Scene::relative_distance_into (parent-relative, LCA-cancelled, FP64)\",\n  \"pair_ns_mean\": 436.9811278986109,\n  \"pair_seconds\": 0.1973953,\n  \"pairs_evaluated\": 451725,\n  \"pairs_expected\": 451725,\n  \"receipt\": \"R02-B exhaustive cross-frame measurement on the admitted GF02 joined heading tree\",\n  \"rho_max\": 1.0000000000000002,\n  \"rho_max_pair_node_indices\": [\n    0,\n    1\n  ],\n  \"rho_mean\": 0.854772641656447,\n  \"rho_median_histogram_approx\": 0.855325,\n  \"rho_min\": 0.6842208402861552,\n  \"rho_min_difference_vs_gf02\": 0.0,\n  \"rho_min_pair_node_indices\": [\n    80,\n    364\n  ],\n  \"rho_p01_histogram_approx\": 0.764825,\n  \"rho_p99_histogram_approx\": 0.948975,\n  \"tau_per_unit_weight\": 2.0,\n  \"tree_source\": \"GF02 r01/h0scale-tree.json (exported joined tree; synthetic ROOT)\",\n  \"worst_edge_lorentz_residual_relative\": 5.647548417173454e-16\n}\n"
+  },
+  {
+   "step": "real tree aggregate distortion H0-SCALE",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\gf03-target\\release\\real_forest.exe",
+    "D:\\thist-tr01-gf-02-data\\r01\\h0scale-tree.json",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\REAL-FOREST-H0SCALE-DIM8-TAU2.json",
+    "1.7184079630029918",
+    "0.5819339886277396"
+   ],
+   "exit_code": 0,
+   "seconds": 22.492,
+   "peak_working_set_bytes": 24932352,
+   "output_sha256": {
+    "results/REAL-FOREST-H0SCALE-DIM8-TAU2.json": "36a8bbcce17c939afa63ec245be05991a3368746a87069bd3f053c0190cbf943"
+   },
+   "stdout_tail": "0125,\n    \"same_document_non_ancestor\": 118539\n  },\n  \"class_rho_max\": [\n    1.0000000000000004,\n    1.0,\n    0.997703215021567\n  ],\n  \"class_rho_min\": [\n    0.7000137529256593,\n    0.6903954156747403,\n    0.5819339886277394\n  ],\n  \"collision_pairs_below_1e-12\": 0,\n  \"dimension\": 8,\n  \"distortion_difference_vs_gf02\": 1.1102230246251565e-15,\n  \"distortion_rho_max_over_min\": 1.718407963002993,\n  \"edges_orientation_preserving\": 1850,\n  \"edges_reflection\": 6637,\n  \"expanded_pairs_above_1e-9\": 0,\n  \"gf02_recorded_distortion\": 1.7184079630029918,\n  \"gf02_recorded_rho_min\": 0.5819339886277396,\n  \"nodes\": 8488,\n  \"observer\": \"GF03 Scene::relative_distance_into (parent-relative, LCA-cancelled, FP64)\",\n  \"pair_ns_mean\": 571.9788161902436,\n  \"pair_seconds\": 20.6020066,\n  \"pairs_evaluated\": 36018828,\n  \"pairs_expected\": 36018828,\n  \"receipt\": \"R02-B exhaustive cross-frame measurement on the admitted GF02 joined heading tree\",\n  \"rho_max\": 1.0000000000000004,\n  \"rho_max_pair_node_indices\": [\n    0,\n    1237\n  ],\n  \"rho_mean\": 0.8440815825654733,\n  \"rho_median_histogram_approx\": 0.845975,\n  \"rho_min\": 0.5819339886277394,\n  \"rho_min_difference_vs_gf02\": -2.220446049250313e-16,\n  \"rho_min_pair_node_indices\": [\n    1764,\n    3434\n  ],\n  \"rho_p01_histogram_approx\": 0.749125,\n  \"rho_p99_histogram_approx\": 0.929725,\n  \"tau_per_unit_weight\": 2.0,\n  \"tree_source\": \"GF02 r01/h0scale-tree.json (exported joined tree; synthetic ROOT)\",\n  \"worst_edge_lorentz_residual_relative\": 7.608502728692014e-16\n}\n"
+  },
+  {
+   "step": "frame anatomy",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\gf03-target\\release\\frame_anatomy.exe",
+    "D:\\thist-tr01-gf-02-data\\r01\\h0scale-tree.json",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\FRAME-ANATOMY.json"
+   ],
+   "exit_code": 0,
+   "seconds": 50.612,
+   "peak_working_set_bytes": 58982400,
+   "output_sha256": {
+    "results/FRAME-ANATOMY.json": "8d5e27e5aa1ffd2eb4abecc4ee4bbaf940513964ce6c759feccec77ad66dca88"
+   },
+   "stdout_tail": "0,\n    \"worst_relative_action_difference_vs_literal_apply_edge\": 1.634365285530186e-14\n  },\n  \"orientation_experiment\": {\n    \"child_boost_poincare\": [\n      0.5,\n      0.0\n    ],\n    \"child_frames\": {\n      \"A\": \"identity rotation\",\n      \"B\": \"90 degree rotation in the spatial plane\"\n    },\n    \"child_origin_separation\": 0.0,\n    \"grandchild_boost_poincare\": [\n      0.5,\n      0.0\n    ],\n    \"grandchild_origin_separation\": 1.6806997724280035,\n    \"note\": \"Exact scientist fixture not recovered. Parameters above are our own; the qualitative phenomenon (identical child origin, different descendant position) is reproduced. A position-only edge (GF02 dir, tau) cannot represent frame A and frame B separately, because it has no rotation parameter at all.\",\n    \"scientist_reported_grandchild_separation\": 1.131273\n  },\n  \"orientation_preserving_variant\": {\n    \"all_oriented_edges_det_plus_one\": false,\n    \"construction\": \"H_root = I; H_v = F = diag(1,...,1,-1) for every other node; E'_v = H_parent^-1 E_v H_v. Local points are the origin, which F fixes, so all intrinsic distances are preserved by construction; the test checks the implementation.\",\n    \"gauge_edges_det_plus_one\": false,\n    \"max_abs_distance_difference_gf02_vs_gauge_oriented\": 0.0,\n    \"of_which_dir_equals_e1\": 1850,\n    \"oriented_edges_not_det_plus_one\": 1850,\n    \"pairs_compared_exhaustively\": 36018828,\n    \"tree\": \"GF02 h0scale joined tree (exported), dim 8, tau 2\",\n    \"worst_pair\": [\n      0,\n      0\n    ]\n  }\n}\n"
+  },
+  {
+   "step": "SO+ gauge on the real tree",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\gf03-target\\release\\so_plus_gauge.exe",
+    "D:\\thist-tr01-gf-02-data\\r01\\h0scale-tree.json",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\SO-PLUS-GAUGE.json"
+   ],
+   "exit_code": 0,
+   "seconds": 2.059,
+   "peak_working_set_bytes": 48349184,
+   "output_sha256": {
+    "results/SO-PLUS-GAUGE.json": "d0d0870993a36d0cf886c7736843c4784697f333c518e3d5c9084f314cc74c16"
+   },
+   "stdout_tail": "{\n  \"classification_before_gauge\": {\n    \"O_plus_reflection\": 6637,\n    \"SO_plus\": 1850,\n    \"non_root_edges\": 8487,\n    \"note\": \"the GF02 edge B(p)\u00c2\u00b7diag(1,H) is a reflection (det \u00e2\u02c6\u20191) for every edge with dir \u00e2\u2030\u00a0 e1\",\n    \"refused_by_SO_plus_contract\": 6637\n  },\n  \"distance_invariance_with_nonorigin_local_points\": {\n    \"max_abs_difference\": 0.0,\n    \"max_distance_seen\": 20.41440248380596,\n    \"pairs_sampled\": 20000,\n    \"relative_difference\": 0.0\n  },\n  \"oriented_variant_H_times_F\": {\n    \"O_plus_reflection\": 1850,\n    \"non_root_edges\": 8487\n  },\n  \"so_plus_gauge\": {\n    \"edges_SO_plus_after\": 8487,\n    \"gauge_sign_flips\": 4218,\n    \"max_lorentz_residual_of_gauge_matrices\": 0.0,\n    \"non_root_edges\": 8487\n  },\n  \"tree\": {\n    \"dimension\": 8,\n    \"nodes\": 8488,\n    \"source\": \"D:\\\\thist-tr01-gf-02-data\\\\r01\\\\h0scale-tree.json\"\n  }\n}\n"
+  },
+  {
+   "step": "lazy relocation study",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\gf03-target\\release\\lazy_study.exe",
+    "D:\\thist-tr01-gf-02-data\\r01\\h0scale-tree.json",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\LAZY-RELOCATION-STUDY.json"
+   ],
+   "exit_code": 0,
+   "seconds": 13.194,
+   "peak_working_set_bytes": 53252096,
+   "output_sha256": {
+    "results/LAZY-RELOCATION-STUDY.json": "6f64d68c66ded6a945598ae4eedf2eb22983c2ed813b4dddb718ce509433108a"
+   },
+   "stdout_tail": "{\n  \"crossing_pairs_sampled_changed\": 52,\n  \"crossing_pairs_sampled_outside_dependency_set\": 0,\n  \"crossing_pairs_theoretical_sum_s_times_N_minus_s\": 9517357,\n  \"cycle_attempts_refused\": 134,\n  \"dependency_rule_trials_passing\": 300,\n  \"dependency_rule_violations_changed_outside_set\": 0,\n  \"internal_pair_max_abs_difference\": 0.0,\n  \"internal_pair_trials_passing\": 300,\n  \"lazy_vs_eager_max_abs_difference\": 1.0835776720341528e-13,\n  \"lazy_vs_eager_trials_passing\": 300,\n  \"nodes\": 8488,\n  \"note\": \"Sampled pairs, not exhaustive. Lazy = relative observer on relocated scene; eager = absolute root-frame positions then stable formula.\",\n  \"pairs_per_trial_sampled\": 200,\n  \"seconds\": 11.2538117,\n  \"subtree_size_max\": 131,\n  \"subtree_size_min\": 1,\n  \"tree\": \"GF02 h0scale joined tree (exported), dim 8, tau 2 (GF03 frames)\",\n  \"trials\": 300\n}\n"
+  },
+  {
+   "step": "mutation lifecycle (K=500)",
+   "argv": [
+    "C:\\Users\\shuga\\AppData\\Local\\Temp\\claude\\s\\389539450002\\scratchpad\\gf03-target\\release\\mutation_lifecycle.exe",
+    "D:\\thist-tr01-gf-02-data\\r01\\h0scale-tree.json",
+    "C:\\code land\\clean-rust\\experiments\\thist-tr01-gf-03-moving-forest-v01\\results\\MUTATION-LIFECYCLE.json",
+    "500"
+   ],
+   "exit_code": 0,
+   "seconds": 42.502,
+   "peak_working_set_bytes": 74739712,
+   "output_sha256": {
+    "results/MUTATION-LIFECYCLE.json": "503c54b84e0c077efd4f629efb37d3a9a9d36f06d04b75265ca3d305bf882d49"
+   },
+   "stdout_tail": "ations\": 20000,\n    \"external_changed (must be 0)\": 0,\n    \"external_observations\": 19997,\n    \"internal_changed (must be 0)\": 0,\n    \"internal_observations\": 6060,\n    \"subtree_size_max\": 82,\n    \"subtree_size_min\": 1\n  },\n  \"B_deferred_observation_cost\": {\n    \"breakeven_queries_before_eager_pays\": 17889.036484649965,\n    \"eager_lookup_ns_per_query_stable_formula\": 453.331,\n    \"eager_materialize_ms_per_move\": 6.417021,\n    \"lazy_ns_per_query_relative_observer\": 812.0435,\n    \"note\": \"wall-clock on one machine; observer queries only; not a benchmark claim\"\n  },\n  \"C_repeated_mutation\": {\n    \"accepted_moves\": 500,\n    \"adversarial_attempts\": 3000,\n    \"adversarial_or_state_violations\": 0,\n    \"max_lorentz_residual_stored_edges\": 7.608502728692014e-16,\n    \"refusals_by_kind\": {\n      \"cycle\": 500,\n      \"dimension\": 500,\n      \"invalid_transform\": 500,\n      \"node_out_of_range\": 500,\n      \"root\": 500,\n      \"stale_revision\": 500\n    },\n    \"seconds\": 34.5776711\n  },\n  \"D_injected_partial_failure\": {\n    \"error\": \"InjectedFailure { after_ops: 1 }\",\n    \"rolled_back_exactly\": true\n  },\n  \"E_drift_rebuild\": {\n    \"max_abs_diff_fresh_vs_mutated\": 0.0,\n    \"sentinel_pairs\": 400\n  },\n  \"F_crossing_census_full_tree\": {\n    \"max_single_node\": 1094767,\n    \"pairs_total\": 36018828,\n    \"sum_over_non_root_nodes_s_times_N_minus_s\": \"255413078\"\n  },\n  \"tree\": {\n    \"dimension\": 8,\n    \"nodes\": 8488,\n    \"source\": \"D:\\\\thist-tr01-gf-02-data\\\\r01\\\\h0scale-tree.json\",\n    \"tau\": 2.0\n  }\n}\n"
+  }
+ ],
+ "all_exit_codes_zero": true,
+ "total_seconds": 149.336,
+ "note": "Timing fields (seconds, peak_working_set_bytes) vary between runs; output hashes of deterministic steps must not."
+}

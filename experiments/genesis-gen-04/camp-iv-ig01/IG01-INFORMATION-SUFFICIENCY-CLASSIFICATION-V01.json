@@ -1,0 +1,19 @@
+{
+  "schema":"genesis.ig01.information-sufficiency-classification/v1",
+  "classification_definitions":{"directly_consumed":"read or used by current code","logically_required":"distinction or an equivalent is required for declared semantics","demonstrably_reconstructible":"exact recovery verified in a bounded domain","hypothetically_reconstructible":"plausible but not qualified","access_accelerator":"retained mainly to reduce acquisition cost","verified_redundancy":"removal/replacement demonstrated without contract loss","unknown":"necessity or sufficiency unresolved"},
+  "items":[
+    {"information_id":"term-to-ID dictionaries","classifications":["directly_consumed","logically_required","hypothetically_reconstructible"],"evidence":"current dictionary lookup and build source; exact source replay not qualified"},
+    {"information_id":"term document frequencies and score statistics","classifications":["directly_consumed","logically_required","hypothetically_reconstructible"],"evidence":"direct statistical lookup; recomputing from complete same-geometry incidences is plausible, not tested"},
+    {"information_id":"term-major doc IDs plus exact impact bits","classifications":["directly_consumed","logically_required","hypothetically_reconstructible"],"evidence":"native lexical scoring; potential shared-incidence representation untested"},
+    {"information_id":"ordered positional occurrence records","classifications":["directly_consumed","logically_required","demonstrably_reconstructible"],"evidence":"layout decoders round-trip declared tested records; this does not establish arbitrary-query E1-E5 sufficiency"},
+    {"information_id":"P1/P2 directories, offsets and headers","classifications":["directly_consumed","access_accelerator","hypothetically_reconstructible"],"evidence":"source shows navigation; could be rederived by scanning encoded content, but access cost changes and no accelerator removal experiment"},
+    {"information_id":"field/segment/boundary metadata","classifications":["directly_consumed","logically_required"],"evidence":"structural scoring and derived channel boundary semantics"},
+    {"information_id":"external IDs and source correspondence","classifications":["directly_consumed","logically_required","hypothetically_reconstructible"],"evidence":"mapping required for source-bound output; trusted external join not tested"},
+    {"information_id":"alias/morph/compound channels and derivation metadata","classifications":["directly_consumed","logically_required","hypothetically_reconstructible"],"evidence":"profile-conditional acquisition; rebuild needs exact analyzers, provenance and boundaries"},
+    {"information_id":"temporal, revision, stale and helper records","classifications":["directly_consumed","logically_required","unknown"],"evidence":"profile-conditional selection/state behavior; overlap among these fields not resolved"},
+    {"information_id":"query scratch and selection workspace","classifications":["directly_consumed","logically_required","access_accelerator"],"evidence":"per-query recomputation is possible in principle; resource tradeoff not measured in this flight"},
+    {"information_id":"allocator capacity slack","classifications":["access_accelerator","hypothetically_reconstructible"],"evidence":"capacity beyond len is not a logical record, but safe exact-capacity rebuilding still needs measurement and whole-index validation; no verified redundancy/removal claim"}
+  ],
+  "verified_redundancy_records":[],
+  "interpretation":"No general minimum-information theorem or representation sufficiency result is established. A record-level round-trip pass is bounded evidence, not proof that all search operations can be served from the proposed smaller substrate."
+}

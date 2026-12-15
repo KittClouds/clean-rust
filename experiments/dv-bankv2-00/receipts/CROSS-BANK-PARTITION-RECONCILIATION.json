@@ -1,0 +1,214 @@
+{
+  "contract": "dv-bankv2.cross-bank-partition-reconciliation/v1",
+  "generated_at_utc": "2026-12-06T12:38:43Z",
+  "elapsed_sec": 0.161,
+  "governing_policy": "LA-02-V01 canonical partitions govern all 969 shared Re-DocRED (902) + CRAFT (67) and 327 DA-REG (GUM+LitBank) roots; zero in-place mutation of V01/V01.1.",
+  "shared_transition_matrix_all": {
+    "DA-ACQ": {
+      "DA-FRESH": 10,
+      "DA-CAL": 100,
+      "DA-ACQ": 275,
+      "DA-SELECT": 106
+    },
+    "DA-CAL": {
+      "DA-FRESH": 4,
+      "DA-CAL": 29,
+      "DA-ACQ": 97,
+      "DA-SELECT": 34
+    },
+    "DA-FRESH": {
+      "DA-FRESH": 136,
+      "DA-CAL": 4,
+      "DA-SELECT": 4,
+      "DA-ACQ": 6
+    },
+    "DA-REG": {
+      "DA-REG": 326
+    },
+    "DA-REG-EXCLUDED": {
+      "DA-REG-EXCLUDED": 1
+    },
+    "DA-SELECT": {
+      "DA-ACQ": 98,
+      "DA-FRESH": 5,
+      "DA-CAL": 39,
+      "DA-SELECT": 22
+    }
+  },
+  "shared_transition_matrix_by_source": {
+    "atlas:source:craft:v5.0.2": {
+      "DA-ACQ": {
+        "DA-FRESH": 10,
+        "DA-CAL": 12,
+        "DA-ACQ": 6,
+        "DA-SELECT": 3
+      },
+      "DA-CAL": {
+        "DA-FRESH": 4,
+        "DA-CAL": 3,
+        "DA-ACQ": 2,
+        "DA-SELECT": 1
+      },
+      "DA-FRESH": {
+        "DA-FRESH": 3,
+        "DA-CAL": 4,
+        "DA-SELECT": 4,
+        "DA-ACQ": 5
+      },
+      "DA-SELECT": {
+        "DA-ACQ": 4,
+        "DA-FRESH": 5,
+        "DA-CAL": 1
+      }
+    },
+    "atlas:source:gum:v12.2.0": {
+      "DA-REG": {
+        "DA-REG": 226
+      },
+      "DA-REG-EXCLUDED": {
+        "DA-REG-EXCLUDED": 1
+      }
+    },
+    "atlas:source:litbank:v1": {
+      "DA-REG": {
+        "DA-REG": 100
+      }
+    },
+    "atlas:source:re-docred:v1": {
+      "DA-ACQ": {
+        "DA-ACQ": 269,
+        "DA-CAL": 88,
+        "DA-SELECT": 103
+      },
+      "DA-CAL": {
+        "DA-ACQ": 95,
+        "DA-SELECT": 33,
+        "DA-CAL": 26
+      },
+      "DA-FRESH": {
+        "DA-FRESH": 133,
+        "DA-ACQ": 1
+      },
+      "DA-SELECT": {
+        "DA-SELECT": 22,
+        "DA-CAL": 38,
+        "DA-ACQ": 94
+      }
+    }
+  },
+  "conflict_counts": {
+    "EXPOSED_IN_LA02_PROMOTED_TO_V2_FRESH": 19,
+    "NON_FRESH_REASSIGNMENT": 474,
+    "EXACT_MATCH": 789,
+    "LA02_FRESH_EXPOSED_IN_V2_NONFRESH": 14
+  },
+  "quarantined_from_v2_fresh_count": 19,
+  "quarantined_from_v2_fresh_docs": [
+    "atlas:document:craft-v5:11532192",
+    "atlas:document:craft-v5:11597317",
+    "atlas:document:craft-v5:12546709",
+    "atlas:document:craft-v5:12925238",
+    "atlas:document:craft-v5:14611657",
+    "atlas:document:craft-v5:14723793",
+    "atlas:document:craft-v5:15040800",
+    "atlas:document:craft-v5:15320950",
+    "atlas:document:craft-v5:15550985",
+    "atlas:document:craft-v5:15819996",
+    "atlas:document:craft-v5:15836427",
+    "atlas:document:craft-v5:16098226",
+    "atlas:document:craft-v5:16103912",
+    "atlas:document:craft-v5:16362077",
+    "atlas:document:craft-v5:16433929",
+    "atlas:document:craft-v5:16579849",
+    "atlas:document:craft-v5:17022820",
+    "atlas:document:craft-v5:17244351",
+    "atlas:document:craft-v5:17425782"
+  ],
+  "quarantined_from_v2_nonfresh_count": 14,
+  "quarantined_from_v2_nonfresh_docs": [
+    "atlas:document:craft-v5:15314659",
+    "atlas:document:craft-v5:15345036",
+    "atlas:document:craft-v5:15588329",
+    "atlas:document:craft-v5:15938754",
+    "atlas:document:craft-v5:16221973",
+    "atlas:document:craft-v5:16279840",
+    "atlas:document:craft-v5:16870721",
+    "atlas:document:craft-v5:17002498",
+    "atlas:document:craft-v5:17020410",
+    "atlas:document:craft-v5:17078885",
+    "atlas:document:craft-v5:17194222",
+    "atlas:document:craft-v5:17590087",
+    "atlas:document:craft-v5:17696610",
+    "atlas:document:re-docred:dev_revised:0135_Wayne_Gretzky_Drive"
+  ],
+  "component_quarantined_aux_docs": [],
+  "safe_partition_counts": {
+    "DA-ACQ": {
+      "documents": 854,
+      "by_source": {
+        "atlas:source:craft:v5.0.2": 31,
+        "atlas:source:fantasycoref:v1": 107,
+        "atlas:source:re-docred:v1": 460,
+        "atlas:source:uner:en_ewt:v2": 256
+      }
+    },
+    "DA-CAL": {
+      "documents": 307,
+      "by_source": {
+        "atlas:source:craft:v5.0.2": 10,
+        "atlas:source:fantasycoref:v1": 32,
+        "atlas:source:re-docred:v1": 154,
+        "atlas:source:uner:en_ewt:v2": 111
+      }
+    },
+    "DA-SELECT": {
+      "documents": 273,
+      "by_source": {
+        "atlas:source:craft:v5.0.2": 10,
+        "atlas:source:fantasycoref:v1": 32,
+        "atlas:source:re-docred:v1": 154,
+        "atlas:source:uner:en_ewt:v2": 77
+      }
+    },
+    "DA-FRESH": {
+      "documents": 426,
+      "by_source": {
+        "atlas:source:craft:v5.0.2": 16,
+        "atlas:source:fantasycoref:v1": 20,
+        "atlas:source:re-docred:v1": 134,
+        "atlas:source:uner:en_ewt:v2": 256
+      }
+    },
+    "DA-REG": {
+      "documents": 326,
+      "by_source": {
+        "atlas:source:gum:v12.2.0": 226,
+        "atlas:source:litbank:v1": 100
+      }
+    },
+    "LA2-X_RESTRICTED": {
+      "documents": 90,
+      "by_source": {
+        "atlas:source:scier:acl2024": 90
+      }
+    },
+    "DA-REG-EXCLUDED": {
+      "documents": 1,
+      "by_source": {
+        "atlas:source:gum:v12.2.0": 1
+      }
+    }
+  },
+  "safe_cross_partition_root_overlaps": {
+    "DA-ACQ__vs__DA-CAL": 0,
+    "DA-ACQ__vs__DA-SELECT": 0,
+    "DA-ACQ__vs__DA-FRESH": 0,
+    "DA-ACQ__vs__DA-REG": 0,
+    "DA-CAL__vs__DA-SELECT": 0,
+    "DA-CAL__vs__DA-FRESH": 0,
+    "DA-CAL__vs__DA-REG": 0,
+    "DA-SELECT__vs__DA-FRESH": 0,
+    "DA-SELECT__vs__DA-REG": 0,
+    "DA-FRESH__vs__DA-REG": 0
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "fob_v4_01b.experiment_lock/v1",
+  "flight": "GENESIS Expedition 1 V4-01B (bound search: exact competitive structural evaluation)",
+  "predecessor_run_key": "research:run:genesis-fob-v4:expedition0:20261201T061631Z",
+  "authority": "owner go (directive V1.0, reviewed proposal)",
+  "bound_contract": "V4-01B-BC-02",
+  "proof": "V4_01B_EXECUTABLE_BOUND_PROOF_V02.md",
+  "scope": "inventory-relative: exact scalar top-k of the frozen post-acquisition inventory; not corpus-wide; not delivery; not sufficiency",
+  "isolated_tree": {
+    "path": "experiments/genesis-gen-04/gen-engine-v4-01b",
+    "origin": "copy of the verified cap-32 FOB reference experiments/genesis-gen-04/gen-engine-fob-v4-ref (27 files, aggregate c5d05f360de7c18ebf088a845ce3f4965dd5c81c330d86ad0933032838fb08c2, identical before patching)",
+    "patches": [
+      "gen-v4-01b/patch_v4_01b.py",
+      "gen-v4-01b/patch2_v4_01b_controls.py",
+      "gen-v4-01b/patch3_v4_01b_guard.py"
+    ],
+    "combined_diff": "gen-v4-01b/V4_01B_SOURCE_PATCH_V01.diff",
+    "no_observation_hooks": true,
+    "canonical_gen_engine_modified": false
+  },
+  "toolchain": {
+    "rustc": "rustc 1.96.0",
+    "cargo": "cargo 1.96.0",
+    "profile": "release (opt-level 3, thin LTO, codegen-units 1)"
+  },
+  "arms": {
+    "A0": "historical V3-A (V3Config::v3_a), structural depth K_R 10, unchanged loop",
+    "A1": "historical V3-AB (V3Config::v3_ab), structural depth K_R 24, unchanged loop",
+    "A2": "exhaustive structural evaluation of the frozen admitted inventory (V3-AB config with structural depth unbounded)",
+    "A3": "competitive scalar top-10 over the same inventory (set_competitive_k(Some(10)))",
+    "A4": "competitive scalar top-24 over the same inventory (set_competitive_k(Some(24)))"
+  },
+  "frozen": {
+    "acquisition_limit_K_A": 150,
+    "eligibility": "frozen V3 eligible inventory (GEN-ACQ v02 base), unchanged",
+    "candidate_keys": "stored pre-structural keys, unchanged",
+    "structural_scoring": "unchanged historical arithmetic (structural_score_one is the moved historical body)",
+    "ranking_comparator": "final score descending by f64::total_cmp, ties by internal index ascending",
+    "menu_and_delivery": "not part of the primary endpoint; competitive arms deliver only the scalar prefix of the evaluated set"
+  },
+  "competitive_scheduler": {
+    "visit_order": "pool order (cs descending, internal index ascending); envelope U = K * cs is monotone in cs",
+    "stop_rule": "stop before candidate c iff U_c < k-th exact score (strict); equal envelopes are evaluated",
+    "fallbacks": "declared exhaustive fallback with NOT_CERTIFIED_FALLBACK_EXHAUSTIVE on unsupported configuration or numerical state",
+    "violation_handling": "any final > U or non-finite final: remaining inventory evaluated exhaustively; certificate NOT_CERTIFIED_BOUND_VIOLATION"
+  },
+  "populations": {
+    "R23": {
+      "note": "exposed diagnostic battery, 60 questions (1 refused); corpus and question hashes in population_hashes.json"
+    },
+    "S01": {
+      "note": "exposed diagnostic battery, 40 queries"
+    },
+    "CONTROLS": {
+      "note": "2 queries from the T2A controls file"
+    },
+    "SCALE_DEV_V01": {
+      "note": "15 executed configurations, 200 queries each, generator reproduced from fob0c_scale.rs; corpus SHA-256 matched to registered run records for all 15",
+      "groups_max": 32
+    },
+    "LONGPROSE_DEV_V01": {
+      "note": "101 sections, 36 smoke queries; source = Python 3.13 pydoc topics; owner go treated as acceptance of the source for developmental use only"
+    },
+    "hashes_file": "gen-v4-01b/population_hashes.json"
+  },
+  "primary_endpoint": "ordered exact scalar top-k identity and f64 score bits, A3 and A4 against A2, on the same admitted inventory",
+  "gates": {
+    "7.1_bound": "zero violations of S_i <= U_i on every A2-scored candidate (and on A3/A4 evaluated candidates)",
+    "7.2_scalar_parity": "A3 top-10 and A4 top-24 identical to A2 (ids, order, f64 bits)",
+    "7.3_historical": "A0/A1 snapshots equal to registered reference rows; golden 7120/0; historical parity test 7200; existing unit and gate tests; no canonical modification",
+    "7.4_controls": "tests/v401b_controls.rs (empty, single, below-k, identical ties, single-group, phrase coherence, mixed random, pruning exercised, unsupported admission, additive entropy, adversarial envelope, proven multiplier range, StageTelemetry ABI)"
+  },
+  "measurement_protocol": "clean timing binary without audit or override; 5 repeats; rotated arm order; 31 sweeps per repeat; warm p50/p95/p99 over all timed samples; cold first query per arm; counting-allocator calls and bytes per steady sweep; acquisition-only and end-to-end (menu and pack on each arm's own pool)",
+  "dispositions_pending": "as reported in the findings file",
+  "deviations_and_exclusions": [
+    "Cardinality-tightened envelope not registered or used (no positional-free tightening exists; see proof section 8)",
+    "Downstream delivery under matched budgets not evaluated: competitive arms return only the scalar prefix of evaluated candidates; delivery reported as outside the certificate",
+    "GEN-V02 (1,200 items) and G-E (144 items) registered populations not executed in this flight (no corpus path verified this session)",
+    "Directive source references art_fbba9edeb5442f68, art_ea46610edad7f13c, art_375298964d84a8c6: node not found in the Kammi Library; bindings are to source hashes and lines",
+    "No index-time M_e, no normalization, no block skipping, no sparse winners, no V4-01A, no H19, no new eligibility or ranking formula, no neural computation, no production integration, no automatic promotion"
+  ]
+}

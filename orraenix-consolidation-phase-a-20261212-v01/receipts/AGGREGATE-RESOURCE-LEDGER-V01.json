@@ -1,0 +1,52 @@
+{
+  "schema": "orraenix-consolidation/aggregate-resource-ledger-v1",
+  "status": "CEILING_REACHED_AND_EXCEEDED",
+  "approved_limits": {
+    "process_group_commit_bytes": 17179869184,
+    "additional_experiment_disk_bytes": 34359738368,
+    "diagnostic_output_bytes": 2147483648,
+    "aggregate_supervised_execution_seconds": 5400
+  },
+  "accounted_execution_seconds": {
+    "estimate": 5600.684,
+    "minimum_known_overrun": 200.684,
+    "method": "Sum of recorded process wall durations plus an inferred 720-second interrupted compiler attempt and warm-baseline query duration estimated from recorded throughput.",
+    "caveat": "Warm baseline and short setup overhead are not fully timed. The estimate is not a precision audit and may undercount actual supervised execution."
+  },
+  "included_durations_seconds": {
+    "publication_first_run": 52.937,
+    "copied_gateway_probe": 20.740,
+    "warm_baseline_three_runs_inferred": 67.330,
+    "one_span_incremental": 39.809,
+    "one_span_no_reuse_clean_rebuild_partial": 2775.336,
+    "one_span_same_input_rebuild": 41.337,
+    "generation_queries_total": 13.793,
+    "first_unbounded_audit_compiler_attempt_inferred": 720.000,
+    "bounded_audit_build_failure": 885.156,
+    "bounded_audit_build_repair": 4.929,
+    "canonical_graph_comparison": 39.522,
+    "parity_report_summarizer": 0.679,
+    "source_repro_build_interrupted": 939.116
+  },
+  "process_group_commit_samples": {
+    "audit_build_failure_peak_job_bytes": 1386909696,
+    "audit_build_repair_peak_job_bytes": 744050688,
+    "graph_compare_peak_job_bytes": 1594212352,
+    "report_summarizer_peak_job_bytes": 11767808,
+    "source_repro_build": "not available; stopped before wrapper receipt"
+  },
+  "containment_findings": [
+    "The first audit build attempt was launched without a hard Job Object cap; it was stopped and preserved. Its replacement build and subsequent comparison were run with a 16 GiB hard Job Object cap and kill-on-close.",
+    "A later source-reproduction build was launched under the hard Job Object cap and terminated when the aggregate execution ceiling was reached.",
+    "The aggregate time ceiling had no campaign-wide hard timer. The recorded estimate exceeds the approved ceiling by at least 200.684 seconds; all supervised build and query activity is now stopped."
+  ],
+  "disk_and_output": {
+    "diagnostic_output_limit_bytes": 2147483648,
+    "individual_audit_logs_below_limit": true,
+    "aggregate_output_bytes": "not fully reconciled",
+    "additional_disk_growth_bytes": "not fully reconciled",
+    "latest_observed_d_drive_free_bytes": 249402781696
+  },
+  "live_gateway_or_store_modified": false,
+  "source_reproduction_artifact": "No executable was produced or identity-compared before the time stop."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "kammi.fpi00.0b1.pilot_execution_contract.v1",
+  "campaign": "fpi-00-plastic-interface-0b-v01",
+  "posture": "DESIGN_ONLY_AWAITING_OWNER_PILOT_GO",
+  "execution_authorized": false,
+  "qualification": "HOLD",
+  "scope_restrictions": {
+    "allowed_split": "DEV_TRAIN_ONLY_4_CLUSTERS (384 worlds = 24,576 events max for timing; 16-32 worlds for exact gradient/CI unit checks)",
+    "forbidden_splits": ["DEV_TUNE", "DEV_CONFIRM", "QUAL", "EVAL"],
+    "models_exercised": ["PlasticCTM_FastP_W64_T4", "CTM_Base_W64_T1_vs_T4", "Exact_B6_Frozen_Control"]
+  },
+  "mandatory_seven_verification_gates": [
+    {
+      "id": "PILOT-01_Numerical_Forward_Backward",
+      "check": "Zero NaN/Inf across 64-step differentiable episode forward+backward on synthetic/TRAIN worlds; verify ||z||_2, ||e_post||_2, ||P_c||_F <= 4.0 and log clip rate"
+    },
+    {
+      "id": "PILOT-02_Consistent_Delta_Update_Math",
+      "check": "Verify unit algebraic contraction along z_src == a_src == k_src: Q = (1-lambda)P, delta move shrinks error ||R z_src - e_post|| < ||Q z_src - e_post|| when alpha in (0,1) and unclipped; verify non-target block (1-c) bitwise unchanged"
+    },
+    {
+      "id": "PILOT-03_Learning_To_Learn_Gradient_Flow",
+      "check": "Assert strictly finite nonzero gradient L2 norms (> 1e-8) flowing from step t'>t_due cross-entropy loss back through due P update into W_e, w_g, and Proj_z"
+    },
+    {
+      "id": "PILOT-04_CI01_Zero_Plasticity_Parity",
+      "check": "Evaluate identical trained/init PlasticCTM checkpoint with eta_0=0 vs zero-P baseline under identical graph & inputs -> max logit/prob diff == 0.0 (<= 1e-5) and zero mutating P norms"
+    },
+    {
+      "id": "PILOT-05_CI02_Nonzero_Freeze_P",
+      "check": "Warm up nonzero P_t up to step 24, then activate CI-02 freeze-P -> verify max|P_{t} - P_{24}| == 0.0 (bitwise preserved, zero residual decay!) for t=24..63"
+    },
+    {
+      "id": "PILOT-06_Delayed8_Chronology_And_Exact_B6",
+      "check": "Verify zero tail deliveries steps 56..63, NC_01/NC_15 abort hooks, zero duplicate handles, plus Exact_B6_Frozen_Control lr=0 parity <= 1e-5 with StaticClassifier"
+    },
+    {
+      "id": "PILOT-07_Telemetry_And_Resource_Envelope",
+      "check": "Record exact 8-part byte ledger, parent+worker cumulative CPU & wall seconds, peak process-tree inc RSS <= 2,048 MiB, host avail RAM >= 2,048 MiB, 0x4000 BelowNormal, 2 threads"
+    }
+  ]
+}

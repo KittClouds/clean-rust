@@ -1,0 +1,193 @@
+{
+  "schema": "grimoire.gr00.v02.defect-injection-receipt.v01",
+  "control_verdict": "CONTROL_PASS",
+  "defect_classes": 12,
+  "detected": 12,
+  "all_detected": true,
+  "entries": [
+    {
+      "defect": "CONTROL",
+      "description": "unmutated copy; every contract test must pass",
+      "file": null,
+      "mutation_sha256": null,
+      "compile_ok": true,
+      "passed": 70,
+      "failed": 0,
+      "failing_tests": [],
+      "verdict": "CONTROL_PASS"
+    },
+    {
+      "defect": "D01",
+      "description": "Swap semantic roles.",
+      "file": "crates/grimoire-k0/src/validate.rs",
+      "mutation_sha256": "79778459d8f7c8618a0ecd31d74b7926a96986919df2c9d1fc454d97b7049849",
+      "compile_ok": true,
+      "passed": 69,
+      "failed": 1,
+      "failing_tests": [
+        "canonical_form_matches_contract_grammar"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D02",
+      "description": "Treat UNKNOWN as REFUTED.",
+      "file": "crates/grimoire-k0/src/eval.rs",
+      "mutation_sha256": "4aa60326369cb2871fdeef765d23cce958ae70c8cec8dfff97091ec958515a5d",
+      "compile_ok": true,
+      "passed": 64,
+      "failed": 6,
+      "failing_tests": [
+        "assert_does_not_admit_evidence",
+        "contradiction_does_not_infer_unrelated_propositions",
+        "evidence_generation_snapshot_excludes_later_records",
+        "nested_quantification_is_evaluated",
+        "positive_admission_gives_supported_and_negative_gives_both",
+        "value_domains_support_quantification"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D03",
+      "description": "Collapse BOTH to SUPPORTED.",
+      "file": "crates/grimoire-k0/src/eval.rs",
+      "mutation_sha256": "88b7df6e93c16938999edd3543482dde236e76f73832b2f933913be0ff77c114",
+      "compile_ok": true,
+      "passed": 67,
+      "failed": 3,
+      "failing_tests": [
+        "contradiction_does_not_infer_unrelated_propositions",
+        "find_reports_contradictions_as_both",
+        "positive_admission_gives_supported_and_negative_gives_both"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D04",
+      "description": "Implement negation incorrectly.",
+      "file": "crates/grimoire-k0/src/eval.rs",
+      "mutation_sha256": "a5a83ead7e80bc11d877945511f10f5273db3f7902a936d227fd5280cd6c859d",
+      "compile_ok": true,
+      "passed": 69,
+      "failed": 1,
+      "failing_tests": [
+        "negation_swaps_supported_and_refuted_in_evaluation"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D05",
+      "description": "Export evidence across contexts.",
+      "file": "crates/grimoire-k0/src/store.rs",
+      "mutation_sha256": "1db8f070e29393993acd873f9169bfd3f33a430e470a0212be62148f6d5399be",
+      "compile_ok": true,
+      "passed": 69,
+      "failed": 1,
+      "failing_tests": [
+        "contexts_are_isolated"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D06",
+      "description": "Ignore predicate type violations.",
+      "file": "crates/grimoire-k0/src/validate.rs",
+      "mutation_sha256": "e2b3af7278487a53b6c02a6a9b9c6871287073337a8a872736794b489f58ffdc",
+      "compile_ok": true,
+      "passed": 68,
+      "failed": 2,
+      "failing_tests": [
+        "bindings_missing_duplicate_undeclared_and_mistyped_are_rejected",
+        "predicate_arity_and_type_violations_are_rejected_before_evaluation"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D07",
+      "description": "Permit an unbound variable.",
+      "file": "crates/grimoire-k0/src/validate.rs",
+      "mutation_sha256": "7985a28e5c2e93f3729f47e2a78819de4b9eaed3c5e7d485649551f696d58beb",
+      "compile_ok": true,
+      "passed": 64,
+      "failed": 6,
+      "failing_tests": [
+        "find_validates_its_variable_scope",
+        "free_variable_at_expression_root_is_rejected",
+        "free_variable_in_nested_quantification_is_rejected",
+        "free_variable_in_short_circuitable_branch_is_rejected",
+        "lexical_scope_rejects_unbound_variables_even_in_empty_domains",
+        "variable_escaping_its_binder_is_rejected"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D08",
+      "description": "Treat incomplete domains as complete.",
+      "file": "crates/grimoire-k0/src/eval.rs",
+      "mutation_sha256": "49b239cf18038a9746f37e1960093c42fe6fc92b9f0537e386e55e1ca15347a0",
+      "compile_ok": true,
+      "passed": 67,
+      "failed": 3,
+      "failing_tests": [
+        "incomplete_domain_never_refutes_existential",
+        "incomplete_domain_never_supports_universal",
+        "incomplete_empty_domain_is_unknown"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D09",
+      "description": "Convert ASSERT directly into admitted evidence.",
+      "file": "crates/grimoire-k0/src/store.rs",
+      "mutation_sha256": "b432450319c5b19b6a31e3e434c6c5868482954f66fa0b85e7cce154f8e75c42",
+      "compile_ok": true,
+      "passed": 68,
+      "failed": 2,
+      "failing_tests": [
+        "assert_does_not_admit_evidence",
+        "assertion_source_must_match_atom"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D10",
+      "description": "Treat budget exhaustion as completed UNKNOWN.",
+      "file": "crates/grimoire-k0/src/eval.rs",
+      "mutation_sha256": "7b23f3e5d9772fdca374be7e470ec9a2d76413cd2861f89e12521a997f20aba7",
+      "compile_ok": true,
+      "passed": 69,
+      "failed": 1,
+      "failing_tests": [
+        "budget_exhaustion_yields_incomplete_not_unknown"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D11",
+      "description": "Accept a registry-generation mismatch.",
+      "file": "crates/grimoire-k0/src/registry.rs",
+      "mutation_sha256": "2fcc824c1ff042da73eb2306d3a2d6887b29e3439e78dc4ab22ca1fee10fd4ba",
+      "compile_ok": true,
+      "passed": 69,
+      "failed": 1,
+      "failing_tests": [
+        "unpublished_generation_is_a_mismatch"
+      ],
+      "verdict": "DETECTED"
+    },
+    {
+      "defect": "D12",
+      "description": "Collapse distinct semantic expressions during canonicalization.",
+      "file": "crates/grimoire-k0/src/canon.rs",
+      "mutation_sha256": "4d30521c725cd94636f475d8a1ac5b1b14c6bd324a6c191eccad93b7f038a022",
+      "compile_ok": true,
+      "passed": 68,
+      "failed": 2,
+      "failing_tests": [
+        "canonical_form_matches_contract_grammar",
+        "distinct_expressions_keep_distinct_canonical_forms"
+      ],
+      "verdict": "DETECTED"
+    }
+  ]
+}

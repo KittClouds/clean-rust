@@ -1,0 +1,28 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da06-accounting-200000-v01",
+  "title": "DRAGONFLY-I DA-06: resource accounting by component and reuse accounting at 200,000 surfaces",
+  "summary": "Four post-change runs (block-staged digests) of the accounting harness at 200,000 surfaces. Components: automaton 21,686,028 bytes; inventory 125,200,030; surface records 50,217,118 (transient); construction peak above compile start 108,898,112; first generation 146,886,058; serving plus candidate during renewal 293,772,551. Reuse, reported separately from digest cost: renewal build median of runs 890 ms (range 722 to 964); digest share of renewal, ratio of medians 4.59% (range 4.44 to 4.92%), per-round maximum 5.53%; recognition-relevant upsert median 501 ms; metadata-only upsert median 459 ms. Process working set after renewals 1,696 to 1,704 MiB. Two pre-change runs are retained in the receipt for comparison. AI-only engineering measurement; exploratory.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "experiments/dragonfly-aho-v01/chrysalis-harness/src/bin/da06_accounting.rs": "050b9f142ba91241a684032eeed0a6d0f4ce61d2e6c7e8738e60392d85188292",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs": "4468c13379435471ae8f1dfae18fd2011e19dde7686de380768ef9c327d9d36c"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "dragonfly-chrysalis", "dragonfly-i", "da-06", "accounting", "memory", "reuse", "digest"],
+  "artifacts": [
+    {"path": "../receipts/DA06-ACCOUNTING-200K-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DA06-ACCOUNTING-200K-V01.json"},
+    {"path": "../reports/DA06-ACCOUNTING-V01.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "DA06-ACCOUNTING-V01.md"}
+  ]
+}

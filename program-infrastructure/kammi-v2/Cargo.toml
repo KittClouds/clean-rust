@@ -1,0 +1,27 @@
+[package]
+name = "kammi-v2"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "UNLICENSED"
+publish = false
+description = "Kammi V2 Research Execution Engine: durable DAG controller, evaluator host, authority broker, and bounded repair loop over frozen Kammi Library V1."
+
+[lib]
+name = "kammi_v2"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kammi-v2"
+path = "src/main.rs"
+
+[dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+sha2 = "0.10"
+thiserror = "2.0"
+uuid = { version = "1.7", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3.9"

@@ -1,0 +1,13 @@
+{
+  "schema": "genesis.ge03i.reference-verification-attempt/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a001",
+  "verification_attempt": "reference-verify-r01",
+  "command": "python scripts\\capture_reference.py --verify",
+  "status": "failed_before_verification_complete",
+  "failed_stage": "frozen_module_source_path_resolution",
+  "error": "FileNotFoundError: C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\gen-engine-scale-w1\\acq_v01.rs",
+  "cause": "The verifier rebuilt a source path from a filename instead of using the manifest's repository-relative source_path.",
+  "effect": "No verification receipt was written. No parent source, frozen module, fixture, or production file was changed.",
+  "repair": "Use REPO / Path(row['source_path']) and rerun the same byte-identity verification.",
+  "scientific_interpretation": "Verification tooling defect; no frozen-source identity conclusion was produced by this failed attempt."
+}

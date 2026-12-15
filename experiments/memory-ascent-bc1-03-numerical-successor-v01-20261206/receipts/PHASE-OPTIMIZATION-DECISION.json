@@ -1,0 +1,71 @@
+{
+  "receipt": "BC1-03-NUMERICAL-SUCCESSOR-PHASE-OPTIMIZATION-DECISION",
+  "scope": "Integrated acquisition path of the successor gateway (organ acquire_measured), four phases per call, 4096 rows x 768 dimensions, 64 sources, 16 queries x 5 repeats per mode, release build, one shared Windows host with no Job object for the probe.",
+  "hypothesis_tested": "Ledger R-09: approximate latency is dominated by the per-call currentness recheck.",
+  "hypothesis_result": "NOT SUPPORTED. Across the two baseline runs, currentness_read_set is 8.2% to 16.5% of mean per-call total and metadata_integrity is 82.0% to 91.3%. In the trial run, currentness is 6% to 13% and metadata_integrity is 86% to 94%. search is under 1%. permission_result is under 0.1%.",
+  "phase_definitions_source": "receipts/PHASE-PROBE-before-optimization.json, phase_definitions",
+  "runs": [
+    {
+      "file": "receipts/PHASE-PROBE-before-optimization.json",
+      "role": "baseline run 1, final tree before the trial change",
+      "probe_binary_sha256": "6dd27995fe032e97fce0b81f5c892487d4b46641a767ae824cd2a1190df8f387",
+      "note": "This binary was built before one formatting-only change to organ.rs (cargo fmt). The tree it measured is semantically identical to the final tree."
+    },
+    {
+      "file": "receipts/PHASE-PROBE-before-optimization-rerun.json",
+      "role": "baseline run 2, same binary, measures host noise",
+      "probe_binary_sha256": "6dd27995fe032e97fce0b81f5c892487d4b46641a767ae824cd2a1190df8f387"
+    },
+    {
+      "file": "receipts/PHASE-PROBE-after-optimization.json",
+      "role": "trial change: source digest map (first-entry lookup built once per call) in source_set_digest and in inspect's source loop",
+      "probe_binary_sha256": "f6337c413d12aec271614167b451169a336bdca50e1ba4f2e1454c8c3147dc47"
+    }
+  ],
+  "mean_per_call_us": {
+    "_note": "Means from each receipt's phases_us.<phase>.mean_us. Totals are reported as means for direct comparison.",
+    "compressed-b2 approximate": {"baseline_1": 26352.9, "baseline_2": 27442.1, "trial": 30137.2},
+    "compressed-b4 approximate": {"baseline_1": 33545.7, "baseline_2": 36114.4, "trial": 32594.1},
+    "exact-b2 approximate": {"baseline_1": 68989.8, "baseline_2": 67138.2, "trial": 73221.2},
+    "exact-b2 shortlist_exact_refined": {"baseline_1": 70361.2, "baseline_2": 68069.0, "trial": 67779.7},
+    "exact-b4 approximate": {"baseline_1": 73661.8, "baseline_2": 71037.5, "trial": 70641.6},
+    "exact-b4 shortlist_exact_refined": {"baseline_1": 76052.0, "baseline_2": 72051.4, "trial": 67569.1}
+  },
+  "currentness_read_set_mean_us": {
+    "compressed-b2 approximate": {"baseline_1": 4224.1, "baseline_2": 4532.7, "trial": 3908.4},
+    "compressed-b4 approximate": {"baseline_1": 5101.5, "baseline_2": 5801.0, "trial": 3780.9},
+    "exact-b2 approximate": {"baseline_1": 5766.9, "baseline_2": 5678.5, "trial": 4414.9},
+    "exact-b2 shortlist_exact_refined": {"baseline_1": 5973.2, "baseline_2": 5932.7, "trial": 4293.1},
+    "exact-b4 approximate": {"baseline_1": 6045.8, "baseline_2": 5934.3, "trial": 4228.4},
+    "exact-b4 shortlist_exact_refined": {"baseline_1": 6381.5, "baseline_2": 5905.0, "trial": 4026.5}
+  },
+  "metadata_integrity_mean_us": {
+    "compressed-b2 approximate": {"baseline_1": 21878.0, "baseline_2": 22674.4, "trial": 25982.1},
+    "compressed-b4 approximate": {"baseline_1": 28055.3, "baseline_2": 29599.7, "trial": 28359.7},
+    "exact-b2 approximate": {"baseline_1": 62976.4, "baseline_2": 61212.1, "trial": 68547.5},
+    "exact-b2 shortlist_exact_refined": {"baseline_1": 64087.0, "baseline_2": 61811.6, "trial": 63169.6},
+    "exact-b4 approximate": {"baseline_1": 67177.6, "baseline_2": 64654.4, "trial": 65967.4},
+    "exact-b4 shortlist_exact_refined": {"baseline_1": 69147.0, "baseline_2": 65706.1, "trial": 63095.3}
+  },
+  "trial_result": "The currentness_read_set mean fell by about 1.3 to 2.1 ms on the exact-backed configurations (baseline spread there is about 0.1 ms), which is about 2% to 3% of per-call total. Per-call totals moved by −6.5 to +5.1 ms against the baseline means (average of the two baseline runs), in both directions with no consistent sign, so no total-level effect is claimed. metadata_integrity, the dominant phase, did not fall. The change is therefore measurable but not material.",
+  "decision": "WITHDRAWN. The owner's rule is to optimize only a measured material bottleneck. The trial change was reverted in the source tree before the final verification. Source files passport.rs and inspect.rs are byte-identical to the tagged base commit b421e1f4 except for the earlier phase-instrumentation (inspect_marked) already present in that tree.",
+  "what_was_not_done": [
+    "No digest, source payload or representation result was cached across calls. A cached verification would stop detecting a store edit made after activation, which is the threat G2-1 exists to catch.",
+    "No representation or source digest was skipped. No currentness check was removed or reordered.",
+    "No second database read was removed: acquire_measured performs exactly one inspect per call, and search runs on the in-memory index loaded at activation.",
+    "No sub-phase timer inside metadata_integrity was added, so the cost split between the exact-slab SHA-256, the population JSON decode and the passport canonical re-serialization is not measured. It is inferred from payload size only (the exact slab is about 12.6 MB and the quantized slab is about 0.8 MB)."
+  ],
+  "contract_constraints_preserved": [
+    "Currentness is rechecked on every acquisition. A warm activation is not a certificate.",
+    "Every representation digest is re-verified on every acquisition, as in inspect.rs.",
+    "Activation verifies whole payloads and refuses corrupted payloads (G2-1 tests).",
+    "Answers are byte-identical to acquire on every measured call: 80 of 80 per configuration and mode in all three receipts."
+  ],
+  "claims": [],
+  "not_claimed": [
+    "no universal latency figure",
+    "no performance acceptance",
+    "no optimization is adopted"
+  ],
+  "open_item": "R-09 is closed as a measurement finding. The integrity-phase cost is the price of per-call verification under the current contract. Reducing it would need an owner decision on the verification contract, not an implementation change."
+}

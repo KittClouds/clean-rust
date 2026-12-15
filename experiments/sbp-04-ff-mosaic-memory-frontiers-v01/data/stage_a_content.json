@@ -1,0 +1,6130 @@
+{
+  "campaign": "sbp-04-ff-mosaic-memory-frontiers-v01",
+  "stage": "A",
+  "runtime": {
+    "python_version": "3.13.15",
+    "numpy_version": "2.5.3",
+    "float_dtype": "float64",
+    "cuda_visible_devices": "-1",
+    "num_threads_cap": 2,
+    "priority_below_normal": true,
+    "priority_class_hex": "0x4000",
+    "pid": 44972,
+    "rss_mib": 29.945,
+    "peak_rss_mib": 29.945,
+    "host_free_ram_gib": 4.326
+  },
+  "workloads": {
+    "W1_uniform": {
+      "1024": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 400,
+            "peak_working_bytes": 400
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 256,
+            "address_repr_bytes": 256,
+            "identity_table_bytes": 32,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 32,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 16,
+            "persistent_total_bytes": 976,
+            "peak_working_bytes": 992
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.801078,
+            "std": 0.006426,
+            "ci95_low": 0.800153,
+            "ci95_high": 0.80217,
+            "p90": 0.8,
+            "max": 0.858925
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "unknown_rate": 0.7971
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 256,
+            "address_repr_bytes": 256,
+            "identity_table_bytes": 32,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 32,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 16,
+            "persistent_total_bytes": 976,
+            "peak_working_bytes": 992
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.801601,
+            "std": 0.007332,
+            "ci95_low": 0.800509,
+            "ci95_high": 0.802905,
+            "p90": 0.8,
+            "max": 0.858925
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "unknown_rate": 0.7958
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": false,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1424,
+            "peak_working_bytes": 1680
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.414,
+            "std": 0.0,
+            "ci95_low": 1.414,
+            "ci95_high": 1.414,
+            "p90": 1.414,
+            "max": 1.414
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 800,
+            "peak_working_bytes": 1056
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.351667,
+            "std": 0.070691,
+            "ci95_low": 0.34,
+            "ci95_high": 0.3625,
+            "p90": 0.45,
+            "max": 0.5
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.013459,
+            "std": 0.048806,
+            "ci95_low": 1.005063,
+            "ci95_high": 1.021973,
+            "p90": 1.073681,
+            "max": 1.143427
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.280833,
+            "std": 0.062907,
+            "ci95_low": 0.27,
+            "ci95_high": 0.29125,
+            "p90": 0.35,
+            "max": 0.45
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": false,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 2704,
+            "peak_working_bytes": 6800
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.414,
+            "std": 0.0,
+            "ci95_low": 1.414,
+            "ci95_high": 1.414,
+            "p90": 1.414,
+            "max": 1.414
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 256,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 16,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 256,
+            "indexing_bytes": 16,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 944,
+            "peak_working_bytes": 1200
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.283333,
+            "std": 0.054362,
+            "ci95_low": 0.272917,
+            "ci95_high": 0.29126,
+            "p90": 0.35,
+            "max": 0.4
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.052521,
+            "std": 0.042112,
+            "ci95_low": 1.044483,
+            "ci95_high": 1.059416,
+            "p90": 1.105652,
+            "max": 1.165676
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.247917,
+            "std": 0.044625,
+            "ci95_low": 0.240417,
+            "ci95_high": 0.256667,
+            "p90": 0.3,
+            "max": 0.4
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 256,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 16,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 256,
+            "indexing_bytes": 16,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 944,
+            "peak_working_bytes": 1200
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.283333,
+            "std": 0.054362,
+            "ci95_low": 0.272917,
+            "ci95_high": 0.29126,
+            "p90": 0.35,
+            "max": 0.4
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.052521,
+            "std": 0.042112,
+            "ci95_low": 1.044483,
+            "ci95_high": 1.059416,
+            "p90": 1.105652,
+            "max": 1.165676
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.247917,
+            "std": 0.044625,
+            "ci95_low": 0.240417,
+            "ci95_high": 0.256667,
+            "p90": 0.3,
+            "max": 0.4
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "2048": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 400,
+            "peak_working_bytes": 400
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 704,
+            "address_repr_bytes": 704,
+            "identity_table_bytes": 88,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 88,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 44,
+            "persistent_total_bytes": 1984,
+            "peak_working_bytes": 2028
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.45197,
+            "std": 0.006461,
+            "ci95_low": 0.450926,
+            "ci95_high": 0.453202,
+            "p90": 0.450479,
+            "max": 0.481678
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "unknown_rate": 0.445
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 704,
+            "address_repr_bytes": 704,
+            "identity_table_bytes": 88,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 88,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 44,
+            "persistent_total_bytes": 1984,
+            "peak_working_bytes": 2028
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.452469,
+            "std": 0.007132,
+            "ci95_low": 0.451318,
+            "ci95_high": 0.453916,
+            "p90": 0.46323,
+            "max": 0.481678
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "unknown_rate": 0.4438
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1424,
+            "peak_working_bytes": 1680
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.622917,
+            "std": 0.085968,
+            "ci95_low": 0.60874,
+            "ci95_high": 0.64001,
+            "p90": 0.75,
+            "max": 0.9
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.775937,
+            "std": 0.043829,
+            "ci95_low": 0.76797,
+            "ci95_high": 0.783698,
+            "p90": 0.83322,
+            "max": 0.877888
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.52625,
+            "std": 0.090508,
+            "ci95_low": 0.510406,
+            "ci95_high": 0.54375,
+            "p90": 0.65,
+            "max": 0.8
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 800,
+            "peak_working_bytes": 1056
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.35,
+            "std": 0.070413,
+            "ci95_low": 0.338333,
+            "ci95_high": 0.362927,
+            "p90": 0.45,
+            "max": 0.55
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.021726,
+            "std": 0.049653,
+            "ci95_low": 1.013287,
+            "ci95_high": 1.030829,
+            "p90": 1.090053,
+            "max": 1.139101
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.269167,
+            "std": 0.064229,
+            "ci95_low": 0.258333,
+            "ci95_high": 0.280833,
+            "p90": 0.35,
+            "max": 0.45
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": false,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 2704,
+            "peak_working_bytes": 6800
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.414,
+            "std": 0.0,
+            "ci95_low": 1.414,
+            "ci95_high": 1.414,
+            "p90": 1.414,
+            "max": 1.414
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 16,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 256,
+            "indexing_bytes": 16,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1712,
+            "peak_working_bytes": 1968
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.698333,
+            "std": 0.08375,
+            "ci95_low": 0.682083,
+            "ci95_high": 0.711677,
+            "p90": 0.8,
+            "max": 0.9
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.659797,
+            "std": 0.040938,
+            "ci95_low": 0.652783,
+            "ci95_high": 0.667439,
+            "p90": 0.71327,
+            "max": 0.757642
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.620417,
+            "std": 0.078456,
+            "ci95_low": 0.605,
+            "ci95_high": 0.632917,
+            "p90": 0.7,
+            "max": 0.8
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 512,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 40,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 640,
+            "indexing_bytes": 40,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1632,
+            "peak_working_bytes": 1888
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.577083,
+            "std": 0.063806,
+            "ci95_low": 0.565823,
+            "ci95_high": 0.587927,
+            "p90": 0.65,
+            "max": 0.75
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.691028,
+            "std": 0.036474,
+            "ci95_low": 0.684378,
+            "ci95_high": 0.697615,
+            "p90": 0.738867,
+            "max": 0.802241
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.51125,
+            "std": 0.063,
+            "ci95_low": 0.49999,
+            "ci95_high": 0.52251,
+            "p90": 0.6,
+            "max": 0.75
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "4096": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 400,
+            "peak_working_bytes": 400
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.995833,
+            "std": 0.015316,
+            "ci95_low": 0.9925,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.005673,
+            "std": 0.020991,
+            "ci95_low": 0.002178,
+            "ci95_high": 0.01015,
+            "p90": 0.0,
+            "max": 0.136551
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.995833,
+            "std": 0.015316,
+            "ci95_low": 0.9925,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.995833,
+            "std": 0.015316,
+            "ci95_low": 0.9925,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.005673,
+            "std": 0.020991,
+            "ci95_low": 0.002178,
+            "ci95_high": 0.01015,
+            "p90": 0.0,
+            "max": 0.136551
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.995833,
+            "std": 0.015316,
+            "ci95_low": 0.9925,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1424,
+            "peak_working_bytes": 1680
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.607083,
+            "std": 0.085577,
+            "ci95_low": 0.58999,
+            "ci95_high": 0.622938,
+            "p90": 0.7,
+            "max": 0.85
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.778951,
+            "std": 0.038195,
+            "ci95_low": 0.772701,
+            "ci95_high": 0.785456,
+            "p90": 0.829111,
+            "max": 0.877261
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.510833,
+            "std": 0.073674,
+            "ci95_low": 0.49624,
+            "ci95_high": 0.52375,
+            "p90": 0.6,
+            "max": 0.7
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 800,
+            "peak_working_bytes": 1056
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.342917,
+            "std": 0.069299,
+            "ci95_low": 0.330417,
+            "ci95_high": 0.354167,
+            "p90": 0.45,
+            "max": 0.5
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.015943,
+            "std": 0.038787,
+            "ci95_low": 1.009201,
+            "ci95_high": 1.023082,
+            "p90": 1.066838,
+            "max": 1.123684
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.274167,
+            "std": 0.061829,
+            "ci95_low": 0.26249,
+            "ci95_high": 0.28501,
+            "p90": 0.35,
+            "max": 0.45
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 2704,
+            "peak_working_bytes": 6800
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.995417,
+            "std": 0.015872,
+            "ci95_low": 0.9925,
+            "ci95_high": 0.997917,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.465816,
+            "std": 0.029944,
+            "ci95_low": 0.460798,
+            "ci95_high": 0.470813,
+            "p90": 0.502959,
+            "max": 0.535017
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.994583,
+            "std": 0.016898,
+            "ci95_low": 0.99125,
+            "ci95_high": 0.9975,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 48,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 768,
+            "indexing_bytes": 48,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 2288,
+            "peak_working_bytes": 2544
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.83375,
+            "std": 0.068649,
+            "ci95_low": 0.82,
+            "ci95_high": 0.845417,
+            "p90": 0.9,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.451236,
+            "std": 0.03945,
+            "ci95_low": 0.444558,
+            "ci95_high": 0.457706,
+            "p90": 0.49974,
+            "max": 0.533273
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.789167,
+            "std": 0.068656,
+            "ci95_low": 0.775823,
+            "ci95_high": 0.800427,
+            "p90": 0.9,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 96,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 1536,
+            "indexing_bytes": 96,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 3152,
+            "peak_working_bytes": 3408
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.970833,
+            "std": 0.037001,
+            "ci95_low": 0.964156,
+            "ci95_high": 0.977083,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.183398,
+            "std": 0.030151,
+            "ci95_low": 0.178182,
+            "ci95_high": 0.189534,
+            "p90": 0.222552,
+            "max": 0.305963
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.962083,
+            "std": 0.041503,
+            "ci95_low": 0.954573,
+            "ci95_high": 0.969167,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "8192": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 400,
+            "peak_working_bytes": 400
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.994167,
+            "std": 0.017373,
+            "ci95_low": 0.99124,
+            "ci95_high": 0.997083,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.008555,
+            "std": 0.025365,
+            "ci95_low": 0.004203,
+            "ci95_high": 0.012976,
+            "p90": 0.063429,
+            "max": 0.137802
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.994167,
+            "std": 0.017373,
+            "ci95_low": 0.99124,
+            "ci95_high": 0.997083,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.994167,
+            "std": 0.017373,
+            "ci95_low": 0.99124,
+            "ci95_high": 0.997083,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.008555,
+            "std": 0.025365,
+            "ci95_low": 0.004203,
+            "ci95_high": 0.012976,
+            "p90": 0.063429,
+            "max": 0.137802
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.994167,
+            "std": 0.017373,
+            "ci95_low": 0.99124,
+            "ci95_high": 0.997083,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1424,
+            "peak_working_bytes": 1680
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.621667,
+            "std": 0.08905,
+            "ci95_low": 0.60624,
+            "ci95_high": 0.637094,
+            "p90": 0.75,
+            "max": 0.8
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.77872,
+            "std": 0.042668,
+            "ci95_low": 0.771803,
+            "ci95_high": 0.786754,
+            "p90": 0.833931,
+            "max": 0.890674
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.523333,
+            "std": 0.082486,
+            "ci95_low": 0.50875,
+            "ci95_high": 0.539167,
+            "p90": 0.6,
+            "max": 0.7
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 800,
+            "peak_working_bytes": 1056
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.335417,
+            "std": 0.068721,
+            "ci95_low": 0.32374,
+            "ci95_high": 0.347937,
+            "p90": 0.4,
+            "max": 0.5
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.02355,
+            "std": 0.04221,
+            "ci95_low": 1.016441,
+            "ci95_high": 1.031455,
+            "p90": 1.073873,
+            "max": 1.143832
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.268333,
+            "std": 0.057589,
+            "ci95_low": 0.25874,
+            "ci95_high": 0.280427,
+            "p90": 0.35,
+            "max": 0.45
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 2704,
+            "peak_working_bytes": 6800
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.995833,
+            "std": 0.013877,
+            "ci95_low": 0.993333,
+            "ci95_high": 0.997917,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.463111,
+            "std": 0.030973,
+            "ci95_low": 0.457998,
+            "ci95_high": 0.46916,
+            "p90": 0.499324,
+            "max": 0.538452
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.99375,
+            "std": 0.016605,
+            "ci95_low": 0.99124,
+            "ci95_high": 0.996667,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 104,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 1664,
+            "indexing_bytes": 104,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 3296,
+            "peak_working_bytes": 3552
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.9775,
+            "std": 0.033588,
+            "ci95_low": 0.971656,
+            "ci95_high": 0.982927,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.144975,
+            "std": 0.028702,
+            "ci95_low": 0.139758,
+            "ci95_high": 0.149912,
+            "p90": 0.180479,
+            "max": 0.225602
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.97375,
+            "std": 0.033658,
+            "ci95_low": 0.967917,
+            "ci95_high": 0.979583,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 2560,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 4304,
+            "peak_working_bytes": 4560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "16384": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 400,
+            "peak_working_bytes": 400
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.995833,
+            "std": 0.013877,
+            "ci95_low": 0.993333,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.005825,
+            "std": 0.019563,
+            "ci95_low": 0.002231,
+            "ci95_high": 0.009461,
+            "p90": 0.0,
+            "max": 0.081044
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.995833,
+            "std": 0.013877,
+            "ci95_low": 0.993333,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.995833,
+            "std": 0.013877,
+            "ci95_low": 0.993333,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.005825,
+            "std": 0.019563,
+            "ci95_low": 0.002231,
+            "ci95_high": 0.009461,
+            "p90": 0.0,
+            "max": 0.081044
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.995833,
+            "std": 0.013877,
+            "ci95_low": 0.993333,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1424,
+            "peak_working_bytes": 1680
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.617083,
+            "std": 0.088045,
+            "ci95_low": 0.602073,
+            "ci95_high": 0.635,
+            "p90": 0.75,
+            "max": 0.8
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.776481,
+            "std": 0.046261,
+            "ci95_low": 0.768256,
+            "ci95_high": 0.783302,
+            "p90": 0.83421,
+            "max": 0.882063
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.524583,
+            "std": 0.087446,
+            "ci95_low": 0.50999,
+            "ci95_high": 0.540844,
+            "p90": 0.65,
+            "max": 0.7
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 800,
+            "peak_working_bytes": 1056
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.332083,
+            "std": 0.070352,
+            "ci95_low": 0.318719,
+            "ci95_high": 0.34626,
+            "p90": 0.45,
+            "max": 0.5
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.023853,
+            "std": 0.050414,
+            "ci95_low": 1.014613,
+            "ci95_high": 1.031919,
+            "p90": 1.094521,
+            "max": 1.14262
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.259167,
+            "std": 0.06284,
+            "ci95_low": 0.24874,
+            "ci95_high": 0.27126,
+            "p90": 0.35,
+            "max": 0.45
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 2704,
+            "peak_working_bytes": 6800
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.990833,
+            "std": 0.021482,
+            "ci95_low": 0.987083,
+            "ci95_high": 0.994583,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.463119,
+            "std": 0.036561,
+            "ci95_low": 0.45657,
+            "ci95_high": 0.46885,
+            "p90": 0.51149,
+            "max": 0.571705
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.989583,
+            "std": 0.023277,
+            "ci95_low": 0.985823,
+            "ci95_high": 0.99375,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 2560,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 4304,
+            "peak_working_bytes": 4560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 2560,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 4304,
+            "peak_working_bytes": 4560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      }
+    },
+    "W2_zipf_hot_k28": {
+      "1024": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 560,
+            "peak_working_bytes": 560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 192,
+            "address_repr_bytes": 192,
+            "identity_table_bytes": 24,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 24,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 12,
+            "persistent_total_bytes": 992,
+            "peak_working_bytes": 1004
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.415417,
+            "std": 0.163445,
+            "ci95_low": 0.386865,
+            "ci95_high": 0.444583,
+            "p90": 0.6,
+            "max": 0.725
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.585072,
+            "std": 0.163118,
+            "ci95_low": 0.556166,
+            "ci95_high": 0.613571,
+            "p90": 0.8275,
+            "max": 0.975
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.415417,
+            "std": 0.163445,
+            "ci95_low": 0.386865,
+            "ci95_high": 0.444583,
+            "p90": 0.6,
+            "max": 0.725
+          },
+          "unknown_rate": 0.5835
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 192,
+            "address_repr_bytes": 192,
+            "identity_table_bytes": 24,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 24,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 12,
+            "persistent_total_bytes": 992,
+            "peak_working_bytes": 1004
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.519167,
+            "std": 0.099986,
+            "ci95_low": 0.497906,
+            "ci95_high": 0.53626,
+            "p90": 0.65,
+            "max": 0.725
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.481637,
+            "std": 0.099542,
+            "ci95_low": 0.464511,
+            "ci95_high": 0.502745,
+            "p90": 0.6,
+            "max": 0.825
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.519167,
+            "std": 0.099986,
+            "ci95_low": 0.497906,
+            "ci95_high": 0.53626,
+            "p90": 0.65,
+            "max": 0.725
+          },
+          "unknown_rate": 0.4792
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": false,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1584,
+            "peak_working_bytes": 1840
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.414,
+            "std": 0.0,
+            "ci95_low": 1.414,
+            "ci95_high": 1.414,
+            "p90": 1.414,
+            "max": 1.414
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 960,
+            "peak_working_bytes": 1216
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.599583,
+            "std": 0.152912,
+            "ci95_low": 0.574979,
+            "ci95_high": 0.626047,
+            "p90": 0.75,
+            "max": 0.875
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.714994,
+            "std": 0.168104,
+            "ci95_low": 0.68305,
+            "ci95_high": 0.742586,
+            "p90": 0.933025,
+            "max": 1.167066
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.569167,
+            "std": 0.158735,
+            "ci95_low": 0.54312,
+            "ci95_high": 0.597094,
+            "p90": 0.725,
+            "max": 0.875
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": false,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 3376,
+            "peak_working_bytes": 7472
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.414,
+            "std": 0.0,
+            "ci95_low": 1.414,
+            "ci95_high": 1.414,
+            "p90": 1.414,
+            "max": 1.414
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 256,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 8,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 128,
+            "indexing_bytes": 8,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 960,
+            "peak_working_bytes": 1216
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.47625,
+            "std": 0.173322,
+            "ci95_low": 0.445573,
+            "ci95_high": 0.507307,
+            "p90": 0.65,
+            "max": 0.8
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.796686,
+            "std": 0.210271,
+            "ci95_low": 0.760008,
+            "ci95_high": 0.835231,
+            "p90": 1.086898,
+            "max": 1.368761
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.454792,
+            "std": 0.175234,
+            "ci95_low": 0.422703,
+            "ci95_high": 0.486458,
+            "p90": 0.65,
+            "max": 0.8
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 256,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 8,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 128,
+            "indexing_bytes": 8,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 960,
+            "peak_working_bytes": 1216
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.47625,
+            "std": 0.173322,
+            "ci95_low": 0.445573,
+            "ci95_high": 0.507307,
+            "p90": 0.65,
+            "max": 0.8
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.796686,
+            "std": 0.210271,
+            "ci95_low": 0.760008,
+            "ci95_high": 0.835231,
+            "p90": 1.086898,
+            "max": 1.368761
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.454792,
+            "std": 0.175234,
+            "ci95_low": 0.422703,
+            "ci95_high": 0.486458,
+            "p90": 0.65,
+            "max": 0.8
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1792,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 224,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 224,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 112,
+            "persistent_total_bytes": 4592,
+            "peak_working_bytes": 4704
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "2048": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 560,
+            "peak_working_bytes": 560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 640,
+            "address_repr_bytes": 640,
+            "identity_table_bytes": 80,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 80,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 40,
+            "persistent_total_bytes": 2000,
+            "peak_working_bytes": 2040
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.740625,
+            "std": 0.093657,
+            "ci95_low": 0.723536,
+            "ci95_high": 0.755208,
+            "p90": 0.85,
+            "max": 0.925
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.260441,
+            "std": 0.094073,
+            "ci95_low": 0.245879,
+            "ci95_high": 0.277494,
+            "p90": 0.376025,
+            "max": 0.5
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.740625,
+            "std": 0.093657,
+            "ci95_low": 0.723536,
+            "ci95_high": 0.755208,
+            "p90": 0.85,
+            "max": 0.925
+          },
+          "unknown_rate": 0.2567
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 640,
+            "address_repr_bytes": 640,
+            "identity_table_bytes": 80,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 80,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 40,
+            "persistent_total_bytes": 2000,
+            "peak_working_bytes": 2040
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.735208,
+            "std": 0.096007,
+            "ci95_low": 0.717083,
+            "ci95_high": 0.752089,
+            "p90": 0.85,
+            "max": 0.925
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.265925,
+            "std": 0.096307,
+            "ci95_low": 0.249324,
+            "ci95_high": 0.283693,
+            "p90": 0.386727,
+            "max": 0.55
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.735208,
+            "std": 0.096007,
+            "ci95_low": 0.717083,
+            "ci95_high": 0.752089,
+            "p90": 0.85,
+            "max": 0.925
+          },
+          "unknown_rate": 0.2615
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1584,
+            "peak_working_bytes": 1840
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.764792,
+            "std": 0.100079,
+            "ci95_low": 0.747292,
+            "ci95_high": 0.783339,
+            "p90": 0.875,
+            "max": 0.975
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.509295,
+            "std": 0.128296,
+            "ci95_low": 0.486604,
+            "ci95_high": 0.53387,
+            "p90": 0.664045,
+            "max": 0.895647
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.744375,
+            "std": 0.106632,
+            "ci95_low": 0.724161,
+            "ci95_high": 0.763958,
+            "p90": 0.875,
+            "max": 0.975
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 960,
+            "peak_working_bytes": 1216
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.613125,
+            "std": 0.153631,
+            "ci95_low": 0.58663,
+            "ci95_high": 0.638771,
+            "p90": 0.775,
+            "max": 0.925
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.710111,
+            "std": 0.172022,
+            "ci95_low": 0.684303,
+            "ci95_high": 0.738429,
+            "p90": 0.947401,
+            "max": 1.142575
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.569792,
+            "std": 0.174109,
+            "ci95_low": 0.538125,
+            "ci95_high": 0.599005,
+            "p90": 0.7525,
+            "max": 0.9
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": false,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 3376,
+            "peak_working_bytes": 7472
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.414,
+            "std": 0.0,
+            "ci95_low": 1.414,
+            "ci95_high": 1.414,
+            "p90": 1.414,
+            "max": 1.414
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 16,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 256,
+            "indexing_bytes": 16,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1872,
+            "peak_working_bytes": 2128
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.775,
+            "std": 0.098145,
+            "ci95_low": 0.758125,
+            "ci95_high": 0.792313,
+            "p90": 0.875,
+            "max": 0.975
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.437369,
+            "std": 0.126287,
+            "ci95_low": 0.416801,
+            "ci95_high": 0.459876,
+            "p90": 0.609785,
+            "max": 0.895652
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.7525,
+            "std": 0.105937,
+            "ci95_low": 0.732885,
+            "ci95_high": 0.771063,
+            "p90": 0.875,
+            "max": 0.925
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 512,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 40,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 640,
+            "indexing_bytes": 40,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1792,
+            "peak_working_bytes": 2048
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.690833,
+            "std": 0.11952,
+            "ci95_low": 0.668536,
+            "ci95_high": 0.711255,
+            "p90": 0.825,
+            "max": 0.925
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.487288,
+            "std": 0.146669,
+            "ci95_low": 0.461954,
+            "ci95_high": 0.513874,
+            "p90": 0.706389,
+            "max": 1.004633
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.670208,
+            "std": 0.123852,
+            "ci95_low": 0.648115,
+            "ci95_high": 0.691042,
+            "p90": 0.825,
+            "max": 0.925
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1792,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 224,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 224,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 112,
+            "persistent_total_bytes": 4592,
+            "peak_working_bytes": 4704
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "4096": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 560,
+            "peak_working_bytes": 560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1536,
+            "address_repr_bytes": 1536,
+            "identity_table_bytes": 192,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 192,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 96,
+            "persistent_total_bytes": 4016,
+            "peak_working_bytes": 4112
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.873958,
+            "std": 0.068553,
+            "ci95_low": 0.860813,
+            "ci95_high": 0.88688,
+            "p90": 0.95,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.127739,
+            "std": 0.070344,
+            "ci95_low": 0.11455,
+            "ci95_high": 0.141301,
+            "p90": 0.2025,
+            "max": 0.375
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.873958,
+            "std": 0.068553,
+            "ci95_low": 0.860813,
+            "ci95_high": 0.88688,
+            "p90": 0.95,
+            "max": 1.0
+          },
+          "unknown_rate": 0.1208
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1536,
+            "address_repr_bytes": 1536,
+            "identity_table_bytes": 192,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 192,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 96,
+            "persistent_total_bytes": 4016,
+            "peak_working_bytes": 4112
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.874375,
+            "std": 0.067633,
+            "ci95_low": 0.861667,
+            "ci95_high": 0.8875,
+            "p90": 0.95,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.128054,
+            "std": 0.070638,
+            "ci95_low": 0.114652,
+            "ci95_high": 0.142129,
+            "p90": 0.2025,
+            "max": 0.375
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.874375,
+            "std": 0.067633,
+            "ci95_low": 0.861667,
+            "ci95_high": 0.8875,
+            "p90": 0.95,
+            "max": 1.0
+          },
+          "unknown_rate": 0.1181
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1584,
+            "peak_working_bytes": 1840
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.76,
+            "std": 0.109592,
+            "ci95_low": 0.741417,
+            "ci95_high": 0.778547,
+            "p90": 0.875,
+            "max": 0.975
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.508937,
+            "std": 0.133923,
+            "ci95_low": 0.483782,
+            "ci95_high": 0.533727,
+            "p90": 0.684661,
+            "max": 1.02036
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.736875,
+            "std": 0.106064,
+            "ci95_low": 0.719161,
+            "ci95_high": 0.756464,
+            "p90": 0.85,
+            "max": 0.95
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 960,
+            "peak_working_bytes": 1216
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.61,
+            "std": 0.142398,
+            "ci95_low": 0.582687,
+            "ci95_high": 0.635635,
+            "p90": 0.775,
+            "max": 0.95
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.703613,
+            "std": 0.168524,
+            "ci95_low": 0.673151,
+            "ci95_high": 0.734896,
+            "p90": 0.907388,
+            "max": 1.255553
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.575833,
+            "std": 0.152911,
+            "ci95_low": 0.548703,
+            "ci95_high": 0.603349,
+            "p90": 0.7275,
+            "max": 0.95
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 3376,
+            "peak_working_bytes": 7472
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.924167,
+            "std": 0.052853,
+            "ci95_low": 0.915417,
+            "ci95_high": 0.933125,
+            "p90": 0.975,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.411661,
+            "std": 0.062276,
+            "ci95_low": 0.401532,
+            "ci95_high": 0.42274,
+            "p90": 0.489226,
+            "max": 0.61255
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.905417,
+            "std": 0.066039,
+            "ci95_low": 0.89375,
+            "ci95_high": 0.915839,
+            "p90": 0.975,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 48,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 768,
+            "indexing_bytes": 48,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 2448,
+            "peak_working_bytes": 2704
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.785625,
+            "std": 0.085483,
+            "ci95_low": 0.770828,
+            "ci95_high": 0.800839,
+            "p90": 0.9,
+            "max": 0.975
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.356715,
+            "std": 0.10242,
+            "ci95_low": 0.336743,
+            "ci95_high": 0.374543,
+            "p90": 0.481839,
+            "max": 0.743271
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.767292,
+            "std": 0.085798,
+            "ci95_low": 0.752281,
+            "ci95_high": 0.783568,
+            "p90": 0.8525,
+            "max": 0.95
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 96,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 1536,
+            "indexing_bytes": 96,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 3312,
+            "peak_working_bytes": 3568
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.808125,
+            "std": 0.089064,
+            "ci95_low": 0.793323,
+            "ci95_high": 0.823135,
+            "p90": 0.925,
+            "max": 0.975
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.298157,
+            "std": 0.102421,
+            "ci95_low": 0.279463,
+            "ci95_high": 0.314603,
+            "p90": 0.42041,
+            "max": 0.73922
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.784583,
+            "std": 0.089183,
+            "ci95_low": 0.769375,
+            "ci95_high": 0.80126,
+            "p90": 0.9,
+            "max": 0.975
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1792,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 224,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 224,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 112,
+            "persistent_total_bytes": 4592,
+            "peak_working_bytes": 4704
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "8192": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 560,
+            "peak_working_bytes": 560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1792,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 224,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 224,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 112,
+            "persistent_total_bytes": 4592,
+            "peak_working_bytes": 4704
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.9975,
+            "std": 0.011864,
+            "ci95_low": 0.995203,
+            "ci95_high": 0.999375,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.003745,
+            "std": 0.018664,
+            "ci95_low": 0.000914,
+            "ci95_high": 0.007366,
+            "p90": 0.0,
+            "max": 0.169075
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.9975,
+            "std": 0.011864,
+            "ci95_low": 0.995203,
+            "ci95_high": 0.999375,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1792,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 224,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 224,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 112,
+            "persistent_total_bytes": 4592,
+            "peak_working_bytes": 4704
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.9975,
+            "std": 0.011864,
+            "ci95_low": 0.995203,
+            "ci95_high": 0.999375,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.003745,
+            "std": 0.018664,
+            "ci95_low": 0.000914,
+            "ci95_high": 0.007366,
+            "p90": 0.0,
+            "max": 0.169075
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.9975,
+            "std": 0.011864,
+            "ci95_low": 0.995203,
+            "ci95_high": 0.999375,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1584,
+            "peak_working_bytes": 1840
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.747708,
+            "std": 0.111756,
+            "ci95_low": 0.724781,
+            "ci95_high": 0.769167,
+            "p90": 0.875,
+            "max": 0.975
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.514129,
+            "std": 0.139761,
+            "ci95_low": 0.491043,
+            "ci95_high": 0.539562,
+            "p90": 0.693967,
+            "max": 0.877014
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.714375,
+            "std": 0.121167,
+            "ci95_low": 0.693922,
+            "ci95_high": 0.737104,
+            "p90": 0.85,
+            "max": 0.975
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 960,
+            "peak_working_bytes": 1216
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.613958,
+            "std": 0.151595,
+            "ci95_low": 0.586229,
+            "ci95_high": 0.640432,
+            "p90": 0.7775,
+            "max": 0.95
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.694515,
+            "std": 0.173433,
+            "ci95_low": 0.665076,
+            "ci95_high": 0.724042,
+            "p90": 0.92571,
+            "max": 1.187446
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.5825,
+            "std": 0.159358,
+            "ci95_low": 0.553333,
+            "ci95_high": 0.608979,
+            "p90": 0.75,
+            "max": 0.875
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 3376,
+            "peak_working_bytes": 7472
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.919375,
+            "std": 0.062549,
+            "ci95_low": 0.908958,
+            "ci95_high": 0.930208,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.425042,
+            "std": 0.062002,
+            "ci95_low": 0.414542,
+            "ci95_high": 0.43585,
+            "p90": 0.502332,
+            "max": 0.558252
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.901667,
+            "std": 0.065122,
+            "ci95_low": 0.891042,
+            "ci95_high": 0.913146,
+            "p90": 0.9775,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 104,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 1664,
+            "indexing_bytes": 104,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 3456,
+            "peak_working_bytes": 3712
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.801458,
+            "std": 0.087104,
+            "ci95_low": 0.785615,
+            "ci95_high": 0.817297,
+            "p90": 0.9,
+            "max": 0.975
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.308624,
+            "std": 0.114287,
+            "ci95_low": 0.288323,
+            "ci95_high": 0.329042,
+            "p90": 0.448253,
+            "max": 0.577937
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.778125,
+            "std": 0.0913,
+            "ci95_low": 0.761432,
+            "ci95_high": 0.793349,
+            "p90": 0.9,
+            "max": 0.975
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 208,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 3328,
+            "indexing_bytes": 208,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 5328,
+            "peak_working_bytes": 5584
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.877292,
+            "std": 0.079981,
+            "ci95_low": 0.861635,
+            "ci95_high": 0.891047,
+            "p90": 0.975,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.207717,
+            "std": 0.090541,
+            "ci95_low": 0.191927,
+            "ci95_high": 0.225172,
+            "p90": 0.33062,
+            "max": 0.489878
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.855833,
+            "std": 0.081332,
+            "ci95_low": 0.841026,
+            "ci95_high": 0.869188,
+            "p90": 0.95,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1792,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 224,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 224,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 112,
+            "persistent_total_bytes": 4592,
+            "peak_working_bytes": 4704
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "16384": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 560,
+            "peak_working_bytes": 560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1792,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 224,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 224,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 112,
+            "persistent_total_bytes": 4592,
+            "peak_working_bytes": 4704
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.996458,
+            "std": 0.011818,
+            "ci95_low": 0.993958,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.005153,
+            "std": 0.01723,
+            "ci95_low": 0.002463,
+            "ci95_high": 0.008541,
+            "p90": 0.002809,
+            "max": 0.101616
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.996458,
+            "std": 0.011818,
+            "ci95_low": 0.993958,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1792,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 224,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 224,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 112,
+            "persistent_total_bytes": 4592,
+            "peak_working_bytes": 4704
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.996458,
+            "std": 0.011818,
+            "ci95_low": 0.993958,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.005153,
+            "std": 0.01723,
+            "ci95_low": 0.002463,
+            "ci95_high": 0.008541,
+            "p90": 0.002809,
+            "max": 0.101616
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.996458,
+            "std": 0.011818,
+            "ci95_low": 0.993958,
+            "ci95_high": 0.998333,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1584,
+            "peak_working_bytes": 1840
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.764167,
+            "std": 0.091482,
+            "ci95_low": 0.747906,
+            "ci95_high": 0.780016,
+            "p90": 0.875,
+            "max": 0.95
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.510296,
+            "std": 0.105778,
+            "ci95_low": 0.491872,
+            "ci95_high": 0.530532,
+            "p90": 0.644839,
+            "max": 0.811503
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.738333,
+            "std": 0.093144,
+            "ci95_low": 0.720833,
+            "ci95_high": 0.754797,
+            "p90": 0.85,
+            "max": 0.95
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 960,
+            "peak_working_bytes": 1216
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.616667,
+            "std": 0.154836,
+            "ci95_low": 0.589161,
+            "ci95_high": 0.641047,
+            "p90": 0.7775,
+            "max": 0.9
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.696209,
+            "std": 0.156241,
+            "ci95_low": 0.66738,
+            "ci95_high": 0.725861,
+            "p90": 0.904002,
+            "max": 1.163602
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.583958,
+            "std": 0.165571,
+            "ci95_low": 0.553937,
+            "ci95_high": 0.613542,
+            "p90": 0.775,
+            "max": 0.9
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 3376,
+            "peak_working_bytes": 7472
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.920833,
+            "std": 0.055414,
+            "ci95_low": 0.91,
+            "ci95_high": 0.930427,
+            "p90": 0.975,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.409983,
+            "std": 0.051464,
+            "ci95_low": 0.400936,
+            "ci95_high": 0.419014,
+            "p90": 0.474332,
+            "max": 0.575869
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.906667,
+            "std": 0.063571,
+            "ci95_low": 0.894583,
+            "ci95_high": 0.917714,
+            "p90": 0.975,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 216,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 3456,
+            "indexing_bytes": 216,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 5472,
+            "peak_working_bytes": 5728
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.886875,
+            "std": 0.074892,
+            "ci95_low": 0.873536,
+            "ci95_high": 0.899385,
+            "p90": 0.975,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.191098,
+            "std": 0.091556,
+            "ci95_low": 0.17546,
+            "ci95_high": 0.207964,
+            "p90": 0.290265,
+            "max": 0.648053
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.866875,
+            "std": 0.080646,
+            "ci95_low": 0.851859,
+            "ci95_high": 0.88125,
+            "p90": 0.9525,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 224,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 3584,
+            "indexing_bytes": 224,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 5616,
+            "peak_working_bytes": 5872
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.90125,
+            "std": 0.067895,
+            "ci95_low": 0.888958,
+            "ci95_high": 0.912922,
+            "p90": 0.975,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.17943,
+            "std": 0.087178,
+            "ci95_low": 0.16509,
+            "ci95_high": 0.19536,
+            "p90": 0.288965,
+            "max": 0.598464
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.879792,
+            "std": 0.079209,
+            "ci95_low": 0.864792,
+            "ci95_high": 0.89313,
+            "p90": 0.975,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1792,
+            "address_repr_bytes": 1792,
+            "identity_table_bytes": 224,
+            "codebook_decoder_bytes": 560,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 224,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 112,
+            "persistent_total_bytes": 4592,
+            "peak_working_bytes": 4704
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      }
+    },
+    "W3_high_collision": {
+      "1024": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 400,
+            "peak_working_bytes": 400
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 256,
+            "address_repr_bytes": 256,
+            "identity_table_bytes": 32,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 32,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 16,
+            "persistent_total_bytes": 976,
+            "peak_working_bytes": 992
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.800528,
+            "std": 0.003492,
+            "ci95_low": 0.8,
+            "ci95_high": 0.801272,
+            "p90": 0.8,
+            "max": 0.826117
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "unknown_rate": 0.7988
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 256,
+            "address_repr_bytes": 256,
+            "identity_table_bytes": 32,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 32,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 16,
+            "persistent_total_bytes": 976,
+            "peak_working_bytes": 992
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.862444,
+            "std": 0.015106,
+            "ci95_low": 0.859671,
+            "ci95_high": 0.865068,
+            "p90": 0.880987,
+            "max": 0.902652
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.2,
+            "std": 0.0,
+            "ci95_low": 0.2,
+            "ci95_high": 0.2,
+            "p90": 0.2,
+            "max": 0.2
+          },
+          "unknown_rate": 0.6479
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": false,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1424,
+            "peak_working_bytes": 1680
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.414,
+            "std": 0.0,
+            "ci95_low": 1.414,
+            "ci95_high": 1.414,
+            "p90": 1.414,
+            "max": 1.414
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 800,
+            "peak_working_bytes": 1056
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.3475,
+            "std": 0.074993,
+            "ci95_low": 0.33499,
+            "ci95_high": 0.360844,
+            "p90": 0.45,
+            "max": 0.55
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.023423,
+            "std": 0.046907,
+            "ci95_low": 1.015731,
+            "ci95_high": 1.032459,
+            "p90": 1.085668,
+            "max": 1.127677
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.28625,
+            "std": 0.060447,
+            "ci95_low": 0.275,
+            "ci95_high": 0.296677,
+            "p90": 0.35,
+            "max": 0.5
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": false,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 2704,
+            "peak_working_bytes": 6800
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.414,
+            "std": 0.0,
+            "ci95_low": 1.414,
+            "ci95_high": 1.414,
+            "p90": 1.414,
+            "max": 1.414
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 256,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 16,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 256,
+            "indexing_bytes": 16,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 944,
+            "peak_working_bytes": 1200
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.287917,
+            "std": 0.053056,
+            "ci95_low": 0.278333,
+            "ci95_high": 0.29625,
+            "p90": 0.35,
+            "max": 0.45
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.057897,
+            "std": 0.04125,
+            "ci95_low": 1.050993,
+            "ci95_high": 1.065326,
+            "p90": 1.112484,
+            "max": 1.18284
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.2475,
+            "std": 0.041933,
+            "ci95_low": 0.24,
+            "ci95_high": 0.25501,
+            "p90": 0.3,
+            "max": 0.4
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 256,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 16,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 256,
+            "indexing_bytes": 16,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 944,
+            "peak_working_bytes": 1200
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.287917,
+            "std": 0.053056,
+            "ci95_low": 0.278333,
+            "ci95_high": 0.29625,
+            "p90": 0.35,
+            "max": 0.45
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.057897,
+            "std": 0.04125,
+            "ci95_low": 1.050993,
+            "ci95_high": 1.065326,
+            "p90": 1.112484,
+            "max": 1.18284
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.2475,
+            "std": 0.041933,
+            "ci95_low": 0.24,
+            "ci95_high": 0.25501,
+            "p90": 0.3,
+            "max": 0.4
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "2048": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 400,
+            "peak_working_bytes": 400
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 704,
+            "address_repr_bytes": 704,
+            "identity_table_bytes": 88,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 88,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 44,
+            "persistent_total_bytes": 1984,
+            "peak_working_bytes": 2028
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.452121,
+            "std": 0.007591,
+            "ci95_low": 0.450884,
+            "ci95_high": 0.453705,
+            "p90": 0.45,
+            "max": 0.497027
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "unknown_rate": 0.445
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 704,
+            "address_repr_bytes": 704,
+            "identity_table_bytes": 88,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 88,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 44,
+            "persistent_total_bytes": 1984,
+            "peak_working_bytes": 2028
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.509824,
+            "std": 0.0164,
+            "ci95_low": 0.506832,
+            "ci95_high": 0.512538,
+            "p90": 0.531891,
+            "max": 0.556116
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.55,
+            "std": 0.0,
+            "ci95_low": 0.55,
+            "ci95_high": 0.55,
+            "p90": 0.55,
+            "max": 0.55
+          },
+          "unknown_rate": 0.2975
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1424,
+            "peak_working_bytes": 1680
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.581667,
+            "std": 0.0664,
+            "ci95_low": 0.570833,
+            "ci95_high": 0.59375,
+            "p90": 0.65,
+            "max": 0.75
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.804905,
+            "std": 0.042032,
+            "ci95_low": 0.798013,
+            "ci95_high": 0.812541,
+            "p90": 0.857674,
+            "max": 0.944917
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.514167,
+            "std": 0.070169,
+            "ci95_low": 0.502083,
+            "ci95_high": 0.52626,
+            "p90": 0.6,
+            "max": 0.7
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 800,
+            "peak_working_bytes": 1056
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.324167,
+            "std": 0.067669,
+            "ci95_low": 0.312062,
+            "ci95_high": 0.336677,
+            "p90": 0.4,
+            "max": 0.45
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.029046,
+            "std": 0.041422,
+            "ci95_low": 1.022544,
+            "ci95_high": 1.036598,
+            "p90": 1.074517,
+            "max": 1.151943
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.25625,
+            "std": 0.058898,
+            "ci95_low": 0.244583,
+            "ci95_high": 0.265833,
+            "p90": 0.35,
+            "max": 0.4
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": false,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 2704,
+            "peak_working_bytes": 6800
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.414,
+            "std": 0.0,
+            "ci95_low": 1.414,
+            "ci95_high": 1.414,
+            "p90": 1.414,
+            "max": 1.414
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 16,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 256,
+            "indexing_bytes": 16,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1712,
+            "peak_working_bytes": 1968
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.657083,
+            "std": 0.078402,
+            "ci95_low": 0.643312,
+            "ci95_high": 0.672083,
+            "p90": 0.75,
+            "max": 0.85
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.690432,
+            "std": 0.041082,
+            "ci95_low": 0.683429,
+            "ci95_high": 0.697786,
+            "p90": 0.739322,
+            "max": 0.816238
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.594583,
+            "std": 0.076366,
+            "ci95_low": 0.58125,
+            "ci95_high": 0.608344,
+            "p90": 0.7,
+            "max": 0.8
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 512,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 40,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 640,
+            "indexing_bytes": 40,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1632,
+            "peak_working_bytes": 1888
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.563333,
+            "std": 0.059668,
+            "ci95_low": 0.55374,
+            "ci95_high": 0.57375,
+            "p90": 0.65,
+            "max": 0.7
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.702507,
+            "std": 0.040883,
+            "ci95_low": 0.694441,
+            "ci95_high": 0.709459,
+            "p90": 0.751031,
+            "max": 0.818791
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.517083,
+            "std": 0.060632,
+            "ci95_low": 0.505823,
+            "ci95_high": 0.527927,
+            "p90": 0.6,
+            "max": 0.65
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "4096": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 400,
+            "peak_working_bytes": 400
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.8475,
+            "std": 0.010943,
+            "ci95_low": 0.845833,
+            "ci95_high": 0.849167,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.210896,
+            "std": 0.022821,
+            "ci95_low": 0.206979,
+            "ci95_high": 0.214635,
+            "p90": 0.235365,
+            "max": 0.306151
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.8475,
+            "std": 0.010943,
+            "ci95_low": 0.845833,
+            "ci95_high": 0.849167,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "unknown_rate": 0.0008
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.8475,
+            "std": 0.010943,
+            "ci95_low": 0.845833,
+            "ci95_high": 0.849167,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.210896,
+            "std": 0.022821,
+            "ci95_low": 0.206979,
+            "ci95_high": 0.214635,
+            "p90": 0.235365,
+            "max": 0.306151
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.8475,
+            "std": 0.010943,
+            "ci95_low": 0.845833,
+            "ci95_high": 0.849167,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "unknown_rate": 0.0008
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1424,
+            "peak_working_bytes": 1680
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.5925,
+            "std": 0.082414,
+            "ci95_low": 0.577896,
+            "ci95_high": 0.605833,
+            "p90": 0.7,
+            "max": 0.8
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.801736,
+            "std": 0.042977,
+            "ci95_low": 0.794811,
+            "ci95_high": 0.808893,
+            "p90": 0.856001,
+            "max": 0.924859
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.524583,
+            "std": 0.072759,
+            "ci95_low": 0.511656,
+            "ci95_high": 0.537094,
+            "p90": 0.6,
+            "max": 0.7
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 800,
+            "peak_working_bytes": 1056
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.325833,
+            "std": 0.076418,
+            "ci95_low": 0.312083,
+            "ci95_high": 0.33875,
+            "p90": 0.4,
+            "max": 0.55
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.030815,
+            "std": 0.046558,
+            "ci95_low": 1.021564,
+            "ci95_high": 1.039859,
+            "p90": 1.090455,
+            "max": 1.157265
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.254167,
+            "std": 0.061008,
+            "ci95_low": 0.243323,
+            "ci95_high": 0.265417,
+            "p90": 0.35,
+            "max": 0.4
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 2704,
+            "peak_working_bytes": 6800
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.97125,
+            "std": 0.037608,
+            "ci95_low": 0.964167,
+            "ci95_high": 0.977917,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.488545,
+            "std": 0.031767,
+            "ci95_low": 0.48331,
+            "ci95_high": 0.494049,
+            "p90": 0.526658,
+            "max": 0.565409
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.969167,
+            "std": 0.039526,
+            "ci95_low": 0.962073,
+            "ci95_high": 0.97625,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 48,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 768,
+            "indexing_bytes": 48,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 2288,
+            "peak_working_bytes": 2544
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.766667,
+            "std": 0.051991,
+            "ci95_low": 0.75749,
+            "ci95_high": 0.776281,
+            "p90": 0.805,
+            "max": 0.9
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.491518,
+            "std": 0.03311,
+            "ci95_low": 0.486539,
+            "ci95_high": 0.49783,
+            "p90": 0.537659,
+            "max": 0.573963
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.74,
+            "std": 0.055231,
+            "ci95_low": 0.72874,
+            "ci95_high": 0.750833,
+            "p90": 0.8,
+            "max": 0.85
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 96,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 1536,
+            "indexing_bytes": 96,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 3152,
+            "peak_working_bytes": 3408
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.84375,
+            "std": 0.022975,
+            "ci95_low": 0.839583,
+            "ci95_high": 0.847917,
+            "p90": 0.85,
+            "max": 0.9
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.258547,
+            "std": 0.024954,
+            "ci95_low": 0.253493,
+            "ci95_high": 0.262361,
+            "p90": 0.292175,
+            "max": 0.356044
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.840417,
+            "std": 0.024508,
+            "ci95_low": 0.83625,
+            "ci95_high": 0.844583,
+            "p90": 0.85,
+            "max": 0.9
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "8192": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 400,
+            "peak_working_bytes": 400
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.844583,
+            "std": 0.016898,
+            "ci95_low": 0.84125,
+            "ci95_high": 0.847083,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.215624,
+            "std": 0.025682,
+            "ci95_low": 0.211565,
+            "ci95_high": 0.220079,
+            "p90": 0.24115,
+            "max": 0.330314
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.844583,
+            "std": 0.016898,
+            "ci95_low": 0.84125,
+            "ci95_high": 0.847083,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "unknown_rate": 0.0021
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.844583,
+            "std": 0.016898,
+            "ci95_low": 0.84125,
+            "ci95_high": 0.847083,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.215624,
+            "std": 0.025682,
+            "ci95_low": 0.211565,
+            "ci95_high": 0.220079,
+            "p90": 0.24115,
+            "max": 0.330314
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.844583,
+            "std": 0.016898,
+            "ci95_low": 0.84125,
+            "ci95_high": 0.847083,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "unknown_rate": 0.0021
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1424,
+            "peak_working_bytes": 1680
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.58375,
+            "std": 0.083304,
+            "ci95_low": 0.56874,
+            "ci95_high": 0.599167,
+            "p90": 0.7,
+            "max": 0.85
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.80263,
+            "std": 0.041854,
+            "ci95_low": 0.794338,
+            "ci95_high": 0.809671,
+            "p90": 0.844501,
+            "max": 0.941004
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.508333,
+            "std": 0.074848,
+            "ci95_low": 0.49375,
+            "ci95_high": 0.522917,
+            "p90": 0.6,
+            "max": 0.7
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 800,
+            "peak_working_bytes": 1056
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.34,
+            "std": 0.069693,
+            "ci95_low": 0.327906,
+            "ci95_high": 0.351271,
+            "p90": 0.45,
+            "max": 0.55
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.031497,
+            "std": 0.04534,
+            "ci95_low": 1.021944,
+            "ci95_high": 1.039988,
+            "p90": 1.083163,
+            "max": 1.127702
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.265,
+            "std": 0.057101,
+            "ci95_low": 0.253333,
+            "ci95_high": 0.27625,
+            "p90": 0.35,
+            "max": 0.45
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 2704,
+            "peak_working_bytes": 6800
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.97625,
+            "std": 0.036069,
+            "ci95_low": 0.96999,
+            "ci95_high": 0.982917,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.491106,
+            "std": 0.030441,
+            "ci95_low": 0.485198,
+            "ci95_high": 0.496513,
+            "p90": 0.526296,
+            "max": 0.569993
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.971667,
+            "std": 0.038202,
+            "ci95_low": 0.965,
+            "ci95_high": 0.97876,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 104,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 1664,
+            "indexing_bytes": 104,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 3296,
+            "peak_working_bytes": 3552
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.844167,
+            "std": 0.019643,
+            "ci95_low": 0.840417,
+            "ci95_high": 0.8475,
+            "p90": 0.85,
+            "max": 0.9
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.233712,
+            "std": 0.022016,
+            "ci95_low": 0.230082,
+            "ci95_high": 0.237839,
+            "p90": 0.258551,
+            "max": 0.329566
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.842083,
+            "std": 0.020494,
+            "ci95_low": 0.838333,
+            "ci95_high": 0.845427,
+            "p90": 0.85,
+            "max": 0.9
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 2560,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 4304,
+            "peak_working_bytes": 4560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      },
+      "16384": {
+        "A0_no_memory": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 0,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 0,
+            "persistent_total_bytes": 400,
+            "peak_working_bytes": 400
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "unknown_rate": 1.0
+        },
+        "A1_sparse_LRU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.845833,
+            "std": 0.013877,
+            "ci95_low": 0.842917,
+            "ci95_high": 0.848333,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.216338,
+            "std": 0.022047,
+            "ci95_low": 0.212782,
+            "ci95_high": 0.220394,
+            "p90": 0.236119,
+            "max": 0.305609
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.845833,
+            "std": 0.013877,
+            "ci95_low": 0.842917,
+            "ci95_high": 0.848333,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "unknown_rate": 0.0021
+        },
+        "A2_sparse_LFU": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.845833,
+            "std": 0.013877,
+            "ci95_low": 0.842917,
+            "ci95_high": 0.848333,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.216338,
+            "std": 0.022047,
+            "ci95_low": 0.212782,
+            "ci95_high": 0.220394,
+            "p90": 0.236119,
+            "max": 0.305609
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.845833,
+            "std": 0.013877,
+            "ci95_low": 0.842917,
+            "ci95_high": 0.848333,
+            "p90": 0.85,
+            "max": 0.85
+          },
+          "unknown_rate": 0.0021
+        },
+        "A3_dense_delta_fp32": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 1424,
+            "peak_working_bytes": 1680
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.577083,
+            "std": 0.074444,
+            "ci95_low": 0.563333,
+            "ci95_high": 0.589594,
+            "p90": 0.65,
+            "max": 0.8
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.80356,
+            "std": 0.044609,
+            "ci95_low": 0.796059,
+            "ci95_high": 0.810325,
+            "p90": 0.863021,
+            "max": 0.910778
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.50875,
+            "std": 0.078232,
+            "ci95_low": 0.497083,
+            "ci95_high": 0.52126,
+            "p90": 0.6,
+            "max": 0.7
+          },
+          "unknown_rate": 0.0
+        },
+        "A4_dense_int8_lowrank": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 384,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 16,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 800,
+            "peak_working_bytes": 1056
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.3425,
+            "std": 0.06631,
+            "ci95_low": 0.329583,
+            "ci95_high": 0.353354,
+            "p90": 0.4,
+            "max": 0.55
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 1.028331,
+            "std": 0.044294,
+            "ci95_low": 1.021718,
+            "ci95_high": 1.035928,
+            "p90": 1.080347,
+            "max": 1.113386
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.269583,
+            "std": 0.062944,
+            "ci95_low": 0.258729,
+            "ci95_high": 0.28,
+            "p90": 0.35,
+            "max": 0.45
+          },
+          "unknown_rate": 0.0
+        },
+        "A5_dense_dual_solver": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 0,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 0,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 4096,
+            "persistent_total_bytes": 2704,
+            "peak_working_bytes": 6800
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 0.979167,
+            "std": 0.030114,
+            "ci95_low": 0.97375,
+            "ci95_high": 0.984583,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.487685,
+            "std": 0.033235,
+            "ci95_low": 0.48195,
+            "ci95_high": 0.492579,
+            "p90": 0.527866,
+            "max": 0.581746
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 0.976667,
+            "std": 0.031042,
+            "ci95_low": 0.970833,
+            "ci95_high": 0.982083,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A6_hybrid_25_75": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 2560,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 4304,
+            "peak_working_bytes": 4560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A7_hybrid_50_50": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1024,
+            "address_repr_bytes": 0,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 2560,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 256,
+            "persistent_total_bytes": 4304,
+            "peak_working_bytes": 4560
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        },
+        "A8_exact_pk_diagnostic": {
+          "feasible_at_budget": true,
+          "footprint": {
+            "payload_repr_bytes": 1280,
+            "address_repr_bytes": 1280,
+            "identity_table_bytes": 160,
+            "codebook_decoder_bytes": 400,
+            "authority_meta_bytes": 0,
+            "cache_bytes": 0,
+            "indexing_bytes": 160,
+            "padding_alignment_bytes": 0,
+            "anchor_bytes": 0,
+            "temp_solver_bytes": 80,
+            "persistent_total_bytes": 3280,
+            "peak_working_bytes": 3360
+          },
+          "cat_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "cont_recon_err": {
+            "n": 120,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p90": 0.0,
+            "max": 0.0
+          },
+          "joint_acc": {
+            "n": 120,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "unknown_rate": 0.0
+        }
+      }
+    }
+  }
+}

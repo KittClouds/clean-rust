@@ -1,0 +1,104 @@
+{
+  "schema": "bank06.action_transition_contract.v1",
+  "state4_state5_prohibited": true,
+  "acquisition_never_implicitly_terminates": true,
+  "terminal_dispositions_state3": [
+    "Supported",
+    "Contradicted",
+    "Superseded",
+    "Unresolved",
+    "VerificationUnavailable"
+  ],
+  "action_families": [
+    {
+      "action_id": "A1_AcquirePositiveEvidence",
+      "terminal": false,
+      "state3_only": true,
+      "preconditions": ["any_slot_unsearched_or_partial", "tokens_budget >= min_acq_tokens"],
+      "privilege": "admitted_positive_spans_only",
+      "can_increase_uncertainty": false,
+      "can_reveal_new_obligations": true,
+      "failure_modes": ["zero_novel_spans", "budget_starved_slot", "malformed_span_rejected"],
+      "resource_dimensions": ["provider_invocation_tokens", "unique_evidence_tokens_returned", "repeated_acquisition_tokens", "wall_ms"]
+    },
+    {
+      "action_id": "A2_SearchPotentialDefeaters",
+      "terminal": false,
+      "state3_only": true,
+      "preconditions": ["opposition_search_status != full_document_scanned", "scan_or_index_budget_sufficient"],
+      "privilege": "structural_headings_or_opposition_channel_bounded",
+      "can_increase_uncertainty": true,
+      "can_reveal_new_obligations": true,
+      "failure_modes": ["lexical_gap_no_match", "exceeds_region_budget", "uninformative_headings"],
+      "resource_dimensions": ["raw_source_tokens_inspected", "unique_evidence_tokens_returned", "wall_ms"]
+    },
+    {
+      "action_id": "A3_ResolveSemanticIdentity",
+      "terminal": false,
+      "state3_only": true,
+      "preconditions": ["identity_binding_unsearched_or_ambiguous", "tokens_or_verifier_budget_sufficient"],
+      "privilege": "cross_document_operation_and_harness_metadata",
+      "can_increase_uncertainty": true,
+      "can_retract_tentative_support": true,
+      "failure_modes": ["unidentifiable_under_legal_channels", "alias_collision"],
+      "resource_dimensions": ["provider_invocation_tokens", "verification_units", "wall_ms"]
+    },
+    {
+      "action_id": "A4_InterpretTemporalSuccession",
+      "terminal": false,
+      "state3_only": true,
+      "preconditions": ["temporal_applicability_unsearched_or_ambiguous", "budget_sufficient"],
+      "privilege": "revision_history_and_lifecycle_cues_in_admitted_spans",
+      "can_increase_uncertainty": true,
+      "can_retract_tentative_support": true,
+      "failure_modes": ["missing_revision_metadata", "ambiguous_prospective_scope"],
+      "resource_dimensions": ["provider_invocation_tokens", "verification_units", "wall_ms"]
+    },
+    {
+      "action_id": "A5_InvokeIndependentVerification",
+      "terminal": false,
+      "state3_only": true,
+      "preconditions": ["verification_availability in available_*", "verification_units >= verifier_cost"],
+      "privilege": "independent_verifier_over_admitted_spans_only",
+      "can_increase_uncertainty": true,
+      "can_retract_tentative_support": true,
+      "failure_modes": ["verifier_inconclusive", "channel_unavailable"],
+      "resource_dimensions": ["verification_units", "wall_ms"]
+    },
+    {
+      "action_id": "A6_RequestAdditionalInformation",
+      "terminal": false,
+      "state3_only": true,
+      "preconditions": ["clarification_channel_available", "tokens_budget >= min_req_tokens"],
+      "privilege": "public_bounded_clarification_channel",
+      "can_increase_uncertainty": true,
+      "failure_modes": ["clarification_denied", "reply_still_ambiguous", "budget_exhausted"],
+      "resource_dimensions": ["provider_invocation_tokens", "verification_units", "wall_ms"]
+    },
+    {
+      "action_id": "A7_Abstain",
+      "terminal": true,
+      "state3_only": true,
+      "preconditions": ["always_legal"],
+      "privilege": "public_state_only",
+      "emits_positive_completion": false,
+      "failure_modes": [],
+      "resource_dimensions": ["wall_ms"]
+    },
+    {
+      "action_id": "A8_SubmitOperationalDisposition",
+      "terminal": true,
+      "state3_only": true,
+      "allowed_labels": ["Supported", "Contradicted", "Superseded"],
+      "preconditions": [
+        "positive_support_check_passed_or_refuted",
+        "not_blocked_by_missing_mandatory_verification_channel",
+        "state4_state5_prohibited == true"
+      ],
+      "privilege": "public_state_only",
+      "emits_positive_completion": true,
+      "failure_modes": ["blocked_by_legal_mask", "false_closure_adjudicated"],
+      "resource_dimensions": ["wall_ms"]
+    }
+  ]
+}

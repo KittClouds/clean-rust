@@ -1,0 +1,18 @@
+{
+  "checked_by": "Automaton::verify_structure against the original inventory",
+  "invariants": [
+    "root valid; root failure and dictionary links are root and none",
+    "every transition destination is in range; each state has one parent (tree)",
+    "edge labels strictly increasing within a state (deterministic transitions)",
+    "depth equals the length of the state's reconstructed prefix string (prefix-path correspondence)",
+    "failure link equals the longest proper suffix that is a trie state; it is strictly shallower",
+    "dictionary link equals the longest proper suffix that is terminal (output link)",
+    "terminal identifier equals the identifier of the pattern whose bytes equal the state string",
+    "state count below the checked index width (NONE excluded)"
+  ],
+  "pass": true,
+  "phase": "DA-02",
+  "schema": "dragonfly-construction-invariants/v01",
+  "structure_checks": 10040,
+  "structure_failures": 0
+}

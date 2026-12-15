@@ -1,0 +1,45 @@
+{
+  "receipt": "FIRST-BREATH-TERMINAL-DISPOSITION",
+  "version": "v02",
+  "supersedes": "memory-ascent-ii-02d-native-vector-organ-v01/receipts/FIRST-BREATH-TERMINAL-DISPOSITION.json (v01, kept unchanged as history)",
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01 with the BC1-03 numerical successor memory-ascent-bc1-03-numerical-successor-v01-20261206",
+  "directive": "MEMORY-ASCENT-II-02D-V01 · THE FIRST BREATH",
+  "disposition": "FIRST_BREATH_NUMERICAL_SUCCESSOR_RELEASE_CANDIDATE_SCOPED",
+  "unqualified_release": false,
+  "statement": "A scoped release candidate for the integrated numerical gateway: the numerical organ served through a versioned successor of BC1-03, with the gateway applying its own 256 MiB Job-object ceiling. It is not an unqualified release. Adoption and deployment remain with the owner. No evidence in this package is promoted to owner-accepted or production authority.",
+  "basis": {
+    "gate_matrix": "receipts/FIRST-BREATH-GATE-MATRIX-v02.json",
+    "gate_counts": {"PASS": 6, "PASS_SCOPED": 10, "PARTIAL": 0, "FAIL": 0, "NOT_APPLICABLE": 0},
+    "test_summary": "receipts/TEST-SUMMARY-v02.json",
+    "material_unresolved_failures": [],
+    "failures_recorded_not_material": [
+      "rustfmt over the whole successor workspace failed with a Windows path-length error (os error 206). Per-package checks pass. Log preserved: receipts/build-logs/v02-fmt-successor-workspace-PATH-ERROR.log."
+    ],
+    "preserved_conditions_not_material_to_the_release_contract": [
+      "F-01 and R-16: the inherited engine test inherited_allocations overflows the default stack in debug builds (v01: 7 of 20 runs failed on the default stack; RUST_MIN_STACK=16777216 (16 MiB): 20 of 20; release: 20 of 20). Preserved, not repaired, test file not modified. The diagnostic stack setting is documented in the README.",
+      "F-08: the II-02D workspace rust-version is restored to 1.89 as a declaration. Compatibility with 1.89 is not established: the qualified toolchain is 1.96.0. The successor core still declares 1.85, inherited from the protected original.",
+      "R-11: the two engine test files inherited_allocations.rs and inherited_contracts.rs are classified as newly introduced in commit b421e1f4. Not present in the vendor copy or any earlier commit. Owner to confirm.",
+      "F-11: inherited clippy warnings are preserved (genesis-core 31, memory-ascent-graph 2; not modified). New code is clean under -D warnings in memory-ascent-vector and the successor gateway. The port reports 0 warnings.",
+      "R-09: the per-call currentness recheck is not the dominant cost. The dominant cost is per-call integrity verification (82% to 91% of per-call total in the baseline runs), which is part of the current contract. No optimization was adopted (receipts/PHASE-OPTIMIZATION-DECISION.json)."
+    ]
+  },
+  "excluded_from_the_claim": [
+    "no global exact top-k under refinement (R-05)",
+    "no cross-host restore (R-13)",
+    "no parity claim on any real embedding population (R-14)",
+    "no universal latency, recall or memory claim (R-06, R-09, R-12); the phase probe is single-host and shared, and the historical comparison is not a matched benchmark",
+    "no QJL claim",
+    "no reopening of the TurboQuant Refinery or Foundry",
+    "no claim that the sibling first-breath-mcp server is Job-bound; it is a diagnostic and consumer harness",
+    "no crash-consistency claim beyond the in-process interrupted-publication control",
+    "no push, deploy or remote publication"
+  ],
+  "owner_decisions_requested": [
+    "R-01: the owner directive integrates the numerical surface into a successor gateway and keeps the sibling as a harness. Recorded as owner-directed; the owner decides adoption of the successor.",
+    "R-02: the successor enforces the 256 MiB Job-object ceiling itself, fail closed. Owner to decide whether this mechanism meets the requirement before adoption.",
+    "F-08: confirm the rust-version declaration (1.89 restored in II-02D; 1.85 in the successor core) and whether a 1.89 compatibility build is required.",
+    "R-11: confirm the classification of inherited_allocations.rs and inherited_contracts.rs as newly introduced in commit b421e1f4, and decide whether they stay in the inherited suite or move to a labelled local suite.",
+    "R-09: decide whether the per-call integrity verification contract should change. Any reduction of the integrity-phase cost would change that contract and is not implemented here."
+  ],
+  "library_registration": "pending until the registration step records run keys; see receipts/LIBRARY-REGISTRATION.json when written"
+}

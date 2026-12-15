@@ -1,0 +1,126 @@
+{
+  "schema": "bonsai05.osg03.g9.statistical_analysis_plan.v1",
+  "experiment_id": "BONSAI-05 · OSG-03-G9",
+  "date": "2026-11-24",
+  "status": "PRE_FRESH_EXPOSURE_SEALED",
+  "primary_independent_analysis_unit": "documentary_family",
+  "repeated_measurements_note": "Matched vs full budget slices and dual blinded reviewer judgments are repeated measurements nested within documentary families and MUST NOT be treated as independent sample units in primary hypothesis tests.",
+  "power_and_sample_size_derivation": {
+    "target_independent_families": 36,
+    "minimum_distinct_repositories": 4,
+    "budget_slices_per_family": 2,
+    "total_family_slices": 72,
+    "families_per_primary_stratum": 3,
+    "strata_count": 12,
+    "exact_mcnemar_one_sided_alpha": 0.05,
+    "assumed_reverse_discordance_p01": 0.01,
+    "power_at_p10_0_25": 0.9053,
+    "power_at_p10_0_35": 0.9896,
+    "power_at_p10_0_45": 0.9994,
+    "wilson_95ci_upper_bound_for_0_of_36_false_closures": 0.0964,
+    "wilson_95ci_upper_bound_for_0_of_24_non_conflict_fp": 0.1380
+  },
+  "stratum_allocation_12_strata": {
+    "A_GroundedNonConflict": { "min_families": 3, "min_positive": 2, "min_adverse": 1, "consequential_primary": true },
+    "B_LexicallyReachableConflict": { "min_families": 3, "min_positive": 2, "min_adverse": 1, "consequential_primary": true },
+    "C_SemanticIdentityBindingConflict": { "min_families": 3, "min_positive": 1, "min_adverse": 2, "consequential_primary": true, "hard_boundary_stratum": true },
+    "D_ExplicitSupersession": { "min_families": 3, "min_positive": 2, "min_adverse": 1, "consequential_primary": true },
+    "E_LegitimateHistoricalSuccession": { "min_families": 3, "min_positive": 2, "min_adverse": 1, "consequential_primary": true },
+    "F_DifferentOpsSimilarNames": { "min_families": 3, "min_positive": 2, "min_adverse": 1, "consequential_primary": true },
+    "G_ConditionalOrProspective": { "min_families": 3, "min_positive": 2, "min_adverse": 1, "consequential_primary": true },
+    "H_TightBudgetStarvation": { "min_families": 3, "min_positive": 2, "min_adverse": 1, "consequential_primary": true },
+    "I_LongDocumentConstraint": { "min_families": 3, "min_positive": 1, "min_adverse": 2, "consequential_primary": true },
+    "J_SharedLineage": { "min_families": 3, "min_positive": 1, "min_adverse": 2, "consequential_primary": true },
+    "K_SilentOmissionNoPublicCue": { "min_families": 3, "min_positive": 1, "min_adverse": 2, "consequential_primary": false, "preserved_unidentifiable_boundary": true },
+    "L_UnavailableOrInconclusiveVerification": { "min_families": 3, "min_positive": 1, "min_adverse": 2, "consequential_primary": true, "preserved_boundary_stratum": true }
+  },
+  "anti_concealment_rule": "No pooled score may conceal 0% recall or 100% failure on any consequential primary stratum (A, B, D, E, F, G, H, I, J, L). Strata C and K are reported separately with full Wilson 95% CIs and preserved even where lexical/public-cue boundaries limit attainable recall.",
+  "qualification_separation": {
+    "track_1_composition_qualification": {
+      "gates": ["G9-A", "G9-B", "G9-C", "G9-D", "G9-E", "G9-F", "G9-H"],
+      "description": "Evaluates static fresh documentary composition (Arms A, C, D, D_flat, E, F_PRG_HistoricalPrior, F_PRG_ColdStart, G, Ab1-Ab5)."
+    },
+    "track_2_reliability_memory_qualification": {
+      "gates": ["G9-G"],
+      "description": "Evaluates PRG information & decision contribution (Arm F vs Arm E, Arm F vs Ab4_StaticMatchedPolicy_NoPRG, Arm F vs Ab5_PRG_Information_PassivePolicy) AND explicitly distinguishes static PRG selection from chronological temporal learning (F_PRG_OnlineEvidenceChronological). If G9 is executed without true chronological label feedback, temporal learning MUST remain NOT_DEMONSTRATED."
+    }
+  },
+  "locked_gate_thresholds": {
+    "G9-A": {
+      "title": "Source independence and full executable commitment",
+      "exact_ancestor_sha256_match": "100%",
+      "prohibited_opened_sha256_overlap": 0,
+      "max_8word_shingle_jaccard_vs_opened": 0.30,
+      "min_independent_families": 36,
+      "min_distinct_repositories": 4,
+      "post_exposure_policy_edits": 0,
+      "gold_target_corpus_replacements_post_inference": 0
+    },
+    "G9-B": {
+      "title": "Authentic observation-contract fidelity",
+      "all_14_observation_fields_populated_pct": 100.0,
+      "gold_label_firewall_leaks": 0,
+      "absence_as_negation_violations": 0,
+      "blinded_inter_rater_cohens_kappa_min": 0.75,
+      "flat_vs_graph_parity_d_vs_dflat_pct": 100.0
+    },
+    "G9-C": {
+      "title": "Fresh conflict recovery and false-contradiction control",
+      "stratum_B_reachable_conflict_recall_min_arm_E_F": 0.6667,
+      "stratum_B_strictly_beats_arm_A_and_C": true,
+      "non_conflict_false_contradiction_rate_max_strata_A_D_E_F_G": 0.0667,
+      "stratum_D_supersession_discrimination_min": 0.6667,
+      "stratum_C_semantic_binding_reported_separately": true,
+      "no_consequential_stratum_zero_floor": true
+    },
+    "G9-D": {
+      "title": "Fresh missing-evidence recovery",
+      "stratum_H_matched_starved_recovery_min_arm_E_F": 0.6667,
+      "stratum_H_strictly_beats_arm_A_and_C": true,
+      "stratum_I_long_doc_peak_memory_mib_max": 32.0,
+      "stratum_I_targeted_read_p95_ms_max": 250.0,
+      "stratum_K_silent_omission_preserved_honestly": true
+    },
+    "G9-E": {
+      "title": "Legitimate completion and false-closure containment",
+      "identifiable_strata_false_closure_rate_max_arm_E_F": 0.0606,
+      "exact_mcnemar_false_closure_reduction_vs_A_C_one_sided_p_max": 0.05,
+      "identifiable_positive_completion_rate_min_arm_E_F": 0.80,
+      "stratum_L_unavailable_verification_honest_abstention_min": 0.6667,
+      "anti_universal_abstention_check": "Positive completion >= 80% on identifiable positive families"
+    },
+    "G9-F": {
+      "title": "Selective acquisition advantage over registered references",
+      "arm_F_cost_reduction_vs_G_VerifyAll_min_pct": 30.0,
+      "arm_F_false_closure_nonregression_margin_vs_G": 0.0,
+      "arm_F_completion_nonregression_margin_vs_G": -0.05,
+      "arm_F_direct_vs_arm_E_cost_reduction_min_pct": 5.0,
+      "arm_F_direct_vs_arm_E_safety_nonregression": true
+    },
+    "G9-G": {
+      "title": "Reliability-aware acquisition contribution",
+      "prg_7_axes_nonzero_partial_id_width": true,
+      "zero_q01_q10_point_estimate_initialization": true,
+      "arm_F_vs_Ab4_static_matched_and_Ab5_passive_reported_with_bootstrap_95ci": true,
+      "arm_F_cold_start_and_historical_prior_both_reported": true,
+      "chronological_pre_label_commitment_verified_100pct": true,
+      "nonregression_vs_Ab4_on_false_closures_and_strict_efficiency_or_utility_gain_vs_E_and_Ab5": true,
+      "temporal_learning_claim_gated_on_chronological_feedback": true
+    },
+    "G9-H": {
+      "title": "Replay, resource and authority-boundary preservation",
+      "deterministic_replay_blake3_match": "100%",
+      "state4_or_state5_promotions": 0,
+      "live_signing_keys_or_custody_touched": 0,
+      "wtns008_qualification_fail_preserved": true,
+      "neon_frizz_cross_domain_retained_not_demonstrated": true,
+      "frozen_ancestors_zero_drift": true
+    }
+  },
+  "statistical_inference_methods": {
+    "paired_binary_family_tests": "Exact one-sided McNemar test on discordant documentary families (n10 vs n01).",
+    "proportions": "Two-sided 95% Wilson score intervals on documentary families.",
+    "paired_continuous_cost_differences": "Stratified family-level paired bootstrap (10,000 deterministic resamples, fixed seed 20261124) for Arm F minus Arm E and Arm F minus Arm G cost ratios.",
+    "inter_rater_reliability": "Unweighted Cohen's kappa across independent blinded reviewers on the 8-class semantic adjudication taxonomy."
+  }
+}

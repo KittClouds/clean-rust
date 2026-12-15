@@ -1,0 +1,186 @@
+{
+  "matrix": "PH02-GATE-MATRIX-V01",
+  "campaign": "pharos-ph02-first-light-v01",
+  "directive": "PHAROS-PH02-FIRST-LIGHT-V01",
+  "status_vocabulary": ["PASS", "PASS_SCOPED", "PARTIAL", "FAIL", "NOT_APPLICABLE"],
+  "terminal_disposition": "PHAROS_PH02_FIRST_LIGHT_COMPLETE_SCOPED",
+  "disposition_reason": "Native exact recognition, discrimination and integrity responsibilities are demonstrated within the supported contract. Extended phrase admission (S-9) remains blocked by the inherited four-token interface limitation and is preserved as an unresolved scoped responsibility; it is not described as removed. No unresolved source-integrity failure, implementation-caused identity-binding error or incoherent publication is recorded.",
+  "gates": [
+    {
+      "id": "PH02-G00",
+      "name": "Exact predecessor and contract custody",
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "PH-01 checkpoint commit 4c2312c8 is present in the repository history",
+        "git status shows no modification under rust/ (protected Chrysalis, Dragonfly and incremental-fst crates)",
+        "PH02-FROZEN-AMENDMENT-V01.md mtime 2026-12-07 02:15 precedes measurement receipts mtime 03:04",
+        "amendment is not yet in a git commit; the milestone commit records it"
+      ],
+      "restriction": "The freeze is evidenced by file timestamps and the milestone commit, not by a commit made before measurement."
+    },
+    {
+      "id": "PH02-G01",
+      "name": "Versioned lexical profiles",
+      "status": "PASS",
+      "evidence": [
+        "LexicalProfile::v2() = version 2, boundary TokenBoundary, otherwise v1 (src/profile.rs)",
+        "LexicalProfile::v1() unchanged; PH-01 digests stay valid",
+        "profile::tests::v1_is_valid_and_digest_changes_with_any_policy"
+      ],
+      "restriction": null
+    },
+    {
+      "id": "PH02-G02",
+      "name": "Explicit admission and envelope behavior",
+      "status": "PARTIAL",
+      "evidence": [
+        "explicit refusals are reported, not skipped: TooManyTokens, surface over 256 bytes, alias beyond the profile limit (tests/lexicon.rs)",
+        "four-token technical identifier is recognised (tests/recognition.rs four_token_technical_identifier_is_recognised)",
+        "five-token identity refused with the restriction still in force (five_token_identity_is_refused_and_the_restriction_remains_in_force)"
+      ],
+      "restriction": "Extended phrase admission beyond four meaningful tokens is not achieved (S-9). The amendment requires a protected change or a separately authorised admission route, neither authorised here."
+    },
+    {
+      "id": "PH02-G03",
+      "name": "Bounded exact acquisition",
+      "status": "PASS",
+      "evidence": [
+        "frozen AcquisitionBudget: 65,536 source bytes, 4,096 literal occurrences, 16,384 candidates (src/recognition.rs)",
+        "acquisition uses the overlapping scan with Budget::UNLIMITED and a stop flag at the literal bound",
+        "overlapping population: excluded_longer_candidate_does_not_erase_a_shorter_eligible_one"
+      ],
+      "restriction": null
+    },
+    {
+      "id": "PH02-G04",
+      "name": "Original source-coordinate integrity",
+      "status": "PASS",
+      "evidence": [
+        "source_coordinates_map_back_past_multibyte_text (tests/recognition.rs)",
+        "tests/reference.rs compares source spans for every candidate tuple on five texts including a curly apostrophe and accented text"
+      ],
+      "restriction": null
+    },
+    {
+      "id": "PH02-G05",
+      "name": "Independent recognition verification",
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "tests/reference.rs: naive substring reference agrees with production on occurrence counts and candidate tuples for 5 texts x 4 scope requests",
+        "the_reference_itself_is_not_vacuous; reference_and_production_disagree_on_nothing_for_scope_exclusion",
+        "reference double-counting defect found and fixed (shared patterns counted once)"
+      ],
+      "restriction": "The reference shares the canonicaliser and plan_entry admission with production (amendment section 9). It verifies recognition, not admission."
+    },
+    {
+      "id": "PH02-G06",
+      "name": "Scope and boundary eligibility",
+      "status": "PASS",
+      "evidence": [
+        "a_contained_literal_inside_a_larger_word_is_boundary_excluded",
+        "possessive_is_admitted_under_token_boundary_and_refused_under_strict_word",
+        "domain_diverse_entries_are_recognised_with_their_own_scope",
+        "excluded candidates are retained in Evidence and Selection.excluded"
+      ],
+      "restriction": null
+    },
+    {
+      "id": "PH02-G07",
+      "name": "Authority and ambiguity conservation",
+      "status": "PASS",
+      "evidence": [
+        "same_local_id_in_two_authorities_is_two_candidates",
+        "curly_and_straight_apostrophes_share_one_surface_and_stay_ambiguous",
+        "conflicting_governed_claims_block_selection_instead_of_choosing",
+        "derived_alias_loses_to_a_canonical_label_and_is_reported"
+      ],
+      "restriction": null
+    },
+    {
+      "id": "PH02-G08",
+      "name": "Deterministic overlap interpretation",
+      "status": "PASS",
+      "evidence": [
+        "rome_and_new_rome_are_both_acquired_and_leftmost_longest_selects_new_rome",
+        "excluded_longer_candidate_does_not_erase_a_shorter_eligible_one",
+        "identical_authority_content_gives_identical_generation_digest"
+      ],
+      "restriction": "A Blocked or Ambiguous span occupies its interval and suppresses a shorter match inside it (S-14). This is a recorded design choice."
+    },
+    {
+      "id": "PH02-G09",
+      "name": "Completion and resource refusal",
+      "status": "PASS",
+      "evidence": [
+        "oversized_source_is_refused_not_truncated",
+        "literal_bound_marks_the_evidence_incomplete_and_never_claims_absence",
+        "candidate_bound_stops_expansion_and_reports_it",
+        "selection over incomplete evidence is incomplete (Selection.complete = false)"
+      ],
+      "restriction": null
+    },
+    {
+      "id": "PH02-G10",
+      "name": "Partial-update recovery and coherent publication",
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "12 recovery tests (tests/recovery.rs), including partial application, partial governance and identity claims, withdrawal followed by refused insert, and failed resynchronisation rollback",
+        "quarantine refuses build, acquire and select until resynchronised",
+        "a generation published before the failure stays immutable"
+      ],
+      "restriction": "Failures are injected through synthetic change sets and store key limits. Concurrent writers are not qualified."
+    },
+    {
+      "id": "PH02-G11",
+      "name": "Recognition-aware reuse",
+      "status": "PASS",
+      "evidence": [
+        "metadata_only_change_does_not_republish_recognition (Arc::ptr_eq on the Chrysalis generation)",
+        "scope_only_change_reuses_the_automaton (Chrysalis automaton_reused counter)",
+        "recognition_relevant_change_recompiles"
+      ],
+      "restriction": null
+    },
+    {
+      "id": "PH02-G12",
+      "name": "Focused domain-diverse verification",
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "fixture covers places (Rome, New Rome, Harbor Beacon), technical identifiers (RFC 9110 HTTP Semantics), characters (Jean-Luc Picard), organisations (Curie Lab Institute Archive, Beacon), an observatory in a world scope, multiple request scopes, and non-ASCII text"
+      ],
+      "restriction": "Synthetic, small and author-written. Not a corpus and not an independent domain sample."
+    },
+    {
+      "id": "PH02-G13",
+      "name": "Operational expenditure characterization",
+      "status": "PARTIAL",
+      "evidence": [
+        "1,000, 25,000 and 200,000 identity populations timed; aggregate experimental expenditure 632.135 s of the 900 s ceiling (PH02-BUDGET-LEDGER-V01.json)",
+        "recognition, selection and mutation timed at 1,000 and 25,000 with 7 observations each"
+      ],
+      "restriction": "No 200,000-identity recognition, selection or mutation measurement. Memory not measured. Register, generation build and resynchronise are single samples. Non-resync segments of the aggregate run predate the atomic resynchronise refactor."
+    },
+    {
+      "id": "PH02-G14",
+      "name": "Native consumer readiness",
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "PH02-NATIVE-CONSUMER-GUIDE-V01.md documents setup, recognition, selection outcomes, error handling, quarantine recovery and known restrictions"
+      ],
+      "restriction": "No external consumer has exercised the guide. Readiness is demonstrated by the in-crate tests only."
+    },
+    {
+      "id": "PH02-G15",
+      "name": "Reproduction and evidence integrity",
+      "status": "PASS_SCOPED",
+      "evidence": [
+        "seven Library runs registered through the local authorised route (research namespace, proposed_research_only, metadata_only, ai_only): main run a001, three failed attempts (test round 1, test round 2, initial clippy) and three measurement runs (A, B, C), each under its own run identity",
+        "15 artifacts; the Library read-back returns the same sha256 as a local SHA-256 of each file (PH02-LIBRARY-READBACK-V01.json)",
+        "failed attempts preserved as separate runs; no earlier registered run overwritten",
+        "source manifest with SHA-256 for every committed source and receipt (PH02-SOURCE-MANIFEST-V01.sha256)",
+        "test, clippy and format receipts per round, including an explicit exit-code format receipt (receipts-PH02-fmt-exitcode-r3.txt)"
+      ],
+      "restriction": "Registration is metadata only and the review is ai_only. Raw CLI outputs carrying machine identity fields are kept out of the repository. The main-run qualification report was registered with G15 described as pending read-back; PH02-CLOSEOUT-ADDENDUM-V01.md supersedes that status."
+    }
+  ]
+}

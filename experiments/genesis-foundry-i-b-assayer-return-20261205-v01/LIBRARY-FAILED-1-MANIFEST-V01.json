@@ -1,0 +1,54 @@
+{
+  "campaign": "genesis-standalone",
+  "run_slug": "casting-assayer-return-v01-failed-prefix-stress",
+  "title": "Failed attempt: pre-fix parallel stress, diagnostics build counter race (CR-03B)",
+  "summary": "Stress run of the refinery_diagnostics lib tests, 40 repeats, before the CR-03B fix. The log records 36 runs with exit 101 (two tests failing intermittently, assertions on source_index_build_count deltas at refinery_tests.rs:113 and :149). Runs 10, 12 and 38 show no failure line; run 40 is truncated. Root cause: a process-wide AtomicU64 counter read by parallel test threads. Fixed by a per-thread counter. This failed attempt is retained and is not overwritten. The after-fix log is empty and is not evidence; the final-code result is a separate run (casting-assayer-return-v01-20261205, stress 40 of 40). Retained as failed evidence. AI-only review.",
+  "status": "failed",
+  "config_sha256": {
+    "release_manifest": "74226f21248dbeb7f51f9366b6c60300edf8e0b824c199d237ea79cf256846d2"
+  },
+  "source_sha256": {
+    "parent_release_manifest": "7cb07ee4e334bddfc738efc1aae3663995e76241d6091bb339cb0b0e30912ca2"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Code (Haiku 5.5)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": [
+      "Claude Code (Haiku 5.5)"
+    ]
+  },
+  "tags": [
+    "genesis",
+    "refinery",
+    "assayer-return",
+    "failed-attempt",
+    "parallel-regression",
+    "metadata-only"
+  ],
+  "artifacts": [
+    {
+      "label": "receipts/stress/cr03b-diagnostics-stress-v01.log",
+      "path": "receipts/stress/cr03b-diagnostics-stress-v01.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/stress/cr03b-diagnostics-stress-v01-after.log",
+      "path": "receipts/stress/cr03b-diagnostics-stress-v01-after.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/resource/execution-ledger.jsonl",
+      "path": "receipts/resource/execution-ledger.jsonl",
+      "artifact_class": "log",
+      "media_type": "application/x-ndjson"
+    }
+  ]
+}

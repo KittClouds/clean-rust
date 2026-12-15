@@ -1,0 +1,87 @@
+{
+  "schema": "genesis.ge03i.golden-preflight/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a001",
+  "status": "preflight_complete_suites_not_run",
+  "suite_commands": [
+    {
+      "profile": "W1-H / IDX-P1",
+      "features": "o1_compact,w1_active,idx_p1",
+      "cargo_run_commands": 1
+    },
+    {
+      "profile": "W1-E / IDX-P1",
+      "features": "o1_compact,w1_active,w1_e,idx_p1",
+      "cargo_run_commands": 1
+    }
+  ],
+  "golden_bundle_sha256": "cc9613ee9ab3143bb39fc6c17d3c0d40bd2ad8170cd0fcb7ef779562719c4e8f",
+  "v02_fixture_sha256": "e53146a789f92e100309e38860b57861860fa661956d35f7340fecc68b7319aa",
+  "s01_corpus_sha256": "91a005caf0b5b5643e9c9daac66cad9a9a02a02da9194646610629f2d451fd2f",
+  "s01_query_sha256": "3f8e735e38b97667bae478a128ea06685f05788c8a0a2424a90410e5b82b03f4",
+  "arms": [
+    "GEN",
+    "GEN-ACQ-v01",
+    "GEN-ACQ-v01.1",
+    "GEN-ACQ-v02",
+    "GEN-ACQ-v02+META"
+  ],
+  "query_counts_by_arm_and_set": {
+    "GEN": {
+      "GE": 144,
+      "S01": 40,
+      "UNOBS": 40,
+      "V02": 1200
+    },
+    "GEN-ACQ-v01": {
+      "GE": 144,
+      "S01": 40,
+      "UNOBS": 40,
+      "V02": 1200
+    },
+    "GEN-ACQ-v01.1": {
+      "GE": 144,
+      "S01": 40,
+      "UNOBS": 40,
+      "V02": 1200
+    },
+    "GEN-ACQ-v02": {
+      "GE": 144,
+      "S01": 40,
+      "UNOBS": 40,
+      "V02": 1200
+    },
+    "GEN-ACQ-v02+META": {
+      "GE": 144,
+      "S01": 40,
+      "UNOBS": 40,
+      "V02": 1200
+    }
+  },
+  "query_invocations_by_arm": {
+    "GEN": 1424,
+    "GEN-ACQ-v01": 1424,
+    "GEN-ACQ-v01.1": 1424,
+    "GEN-ACQ-v02": 1424,
+    "GEN-ACQ-v02+META": 1424
+  },
+  "query_invocations_per_suite": 7120,
+  "total_query_invocations_two_suites": 14240,
+  "fixture_construction_accounting": {
+    "v02_world_count": 120,
+    "gen_engine_builds_per_suite": 615,
+    "gen_engine_builds_two_suites": 1230,
+    "s01_passage_records_constructed_per_suite": 150,
+    "s01_query_records_loaded_per_suite": 40,
+    "meaning": "GenEngine fixture constructions counted separately from query invocations and source fixture records."
+  },
+  "frozen_configuration": {
+    "test_targets": 2,
+    "feature_profiles": [
+      "W1-H / IDX-P1",
+      "W1-E / IDX-P1"
+    ],
+    "fixture_edits": 0,
+    "expected_checks_per_suite": 7120,
+    "expected_checks_total": 14240
+  }
+}

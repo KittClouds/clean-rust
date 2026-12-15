@@ -1,0 +1,522 @@
+{
+  "vram_before": {
+    "used_mib": 2511,
+    "free_mib": 9581,
+    "total_mib": 12288
+  },
+  "kv_mean_center_fa": {
+    "returncode": 0,
+    "wall_s": 8.66,
+    "output_bytes": 66400,
+    "output_sha256": "d2bbb85247f9b67e3123aebc5f5f23c9695dfe4be1efd93302387d50c52243e8",
+    "stderr_tail": "gate.weight (size = 50135040 bytes) -- ignoring\n0.00.948.138 W model has unused tensor blk.64.ffn_down.weight (size = 50135040 bytes) -- ignoring\n0.00.948.151 W model has unused tensor blk.64.ffn_up.weight (size = 50135040 bytes) -- ignoring\n0.00.948.162 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 29491200 bytes) -- ignoring\n0.00.948.176 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring\n0.00.948.188 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring\n0.00.948.220 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring\n0.04.702.472 I cmn          init: llama threadpool init, n_threads = 8\n0.04.702.495 I main: tokenizing the calibration text ...\n0.04.709.611 I main: collecting K-cache statistics over 3 chunk(s) of 1024 tokens\n0.05.637.441 I main: processed chunk 1 / 3\n0.06.377.740 I main: processed chunk 2 / 3\n0.07.120.776 I main: processed chunk 3 / 3\n0.07.152.371 I main: wrote K-cache mean-centering bias for 16 layer(s) to C:\\code land\\clean-rust\\experiments\\bonsai-25-context-lab\\artifacts\\bonsai25_heretic_kv_bias_fa.gguf (measured with K rotation inactive)\n"
+  },
+  "llama_bench_q4_deep": {
+    "returncode": 0,
+    "stdout_json": [
+      {
+        "build_commit": "cefef7c9d",
+        "build_number": 12368,
+        "cpu_info": "AMD Ryzen 7 5800X3D 8-Core Processor           ",
+        "gpu_info": "NVIDIA GeForce RTX 3080",
+        "backends": "CUDA",
+        "model_filename": "D:\\models\\bonsai-2.5-heretic\\Ternary-Bonsai-2.5-27B-Uncensored-Heretic-PTQ1_0-mtp.gguf",
+        "model_type": "qwen35 27B PTQ1_0 - 1.75 bpw ternary (group 128)",
+        "model_size": 6221697024,
+        "model_n_params": 27320697856,
+        "n_batch": 2048,
+        "n_ubatch": 512,
+        "n_threads": 8,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "q4_0",
+        "type_v": "q4_0",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "auto",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 512,
+        "n_gen": 0,
+        "n_depth": 65536,
+        "test_time": "2026-12-13T02:49:27Z",
+        "avg_ns": 628754050,
+        "stddev_ns": 15658667,
+        "avg_ts": 814.561475,
+        "stddev_ts": 20.286068,
+        "samples_ns": [
+          639826400,
+          617681700
+        ],
+        "samples_ts": [
+          800.217,
+          828.906
+        ]
+      },
+      {
+        "build_commit": "cefef7c9d",
+        "build_number": 12368,
+        "cpu_info": "AMD Ryzen 7 5800X3D 8-Core Processor           ",
+        "gpu_info": "NVIDIA GeForce RTX 3080",
+        "backends": "CUDA",
+        "model_filename": "D:\\models\\bonsai-2.5-heretic\\Ternary-Bonsai-2.5-27B-Uncensored-Heretic-PTQ1_0-mtp.gguf",
+        "model_type": "qwen35 27B PTQ1_0 - 1.75 bpw ternary (group 128)",
+        "model_size": 6221697024,
+        "model_n_params": 27320697856,
+        "n_batch": 2048,
+        "n_ubatch": 512,
+        "n_threads": 8,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "q4_0",
+        "type_v": "q4_0",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "auto",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 64,
+        "n_depth": 65536,
+        "test_time": "2026-12-13T02:50:33Z",
+        "avg_ns": 1493145050,
+        "stddev_ns": 31670110,
+        "avg_ts": 42.872191,
+        "stddev_ts": 0.909334,
+        "samples_ns": [
+          1515539200,
+          1470750900
+        ],
+        "samples_ts": [
+          42.2292,
+          43.5152
+        ]
+      },
+      {
+        "build_commit": "cefef7c9d",
+        "build_number": 12368,
+        "cpu_info": "AMD Ryzen 7 5800X3D 8-Core Processor           ",
+        "gpu_info": "NVIDIA GeForce RTX 3080",
+        "backends": "CUDA",
+        "model_filename": "D:\\models\\bonsai-2.5-heretic\\Ternary-Bonsai-2.5-27B-Uncensored-Heretic-PTQ1_0-mtp.gguf",
+        "model_type": "qwen35 27B PTQ1_0 - 1.75 bpw ternary (group 128)",
+        "model_size": 6221697024,
+        "model_n_params": 27320697856,
+        "n_batch": 2048,
+        "n_ubatch": 512,
+        "n_threads": 8,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "q4_0",
+        "type_v": "q4_0",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "auto",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 512,
+        "n_gen": 0,
+        "n_depth": 98304,
+        "test_time": "2026-12-13T02:50:37Z",
+        "avg_ns": 769649500,
+        "stddev_ns": 20397060,
+        "avg_ts": 665.471572,
+        "stddev_ts": 17.636163,
+        "samples_ns": [
+          755226600,
+          784072400
+        ],
+        "samples_ts": [
+          677.942,
+          653.001
+        ]
+      },
+      {
+        "build_commit": "cefef7c9d",
+        "build_number": 12368,
+        "cpu_info": "AMD Ryzen 7 5800X3D 8-Core Processor           ",
+        "gpu_info": "NVIDIA GeForce RTX 3080",
+        "backends": "CUDA",
+        "model_filename": "D:\\models\\bonsai-2.5-heretic\\Ternary-Bonsai-2.5-27B-Uncensored-Heretic-PTQ1_0-mtp.gguf",
+        "model_type": "qwen35 27B PTQ1_0 - 1.75 bpw ternary (group 128)",
+        "model_size": 6221697024,
+        "model_n_params": 27320697856,
+        "n_batch": 2048,
+        "n_ubatch": 512,
+        "n_threads": 8,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "q4_0",
+        "type_v": "q4_0",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "auto",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 64,
+        "n_depth": 98304,
+        "test_time": "2026-12-13T02:52:29Z",
+        "avg_ns": 1833281900,
+        "stddev_ns": 15023614,
+        "avg_ts": 34.911243,
+        "stddev_ts": 0.286095,
+        "samples_ns": [
+          1822658600,
+          1843905200
+        ],
+        "samples_ts": [
+          35.1135,
+          34.7089
+        ]
+      }
+    ],
+    "stderr_tail": "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 12287 MiB):\n  Device 0: NVIDIA GeForce RTX 3080, compute capability 8.6, VMM: yes, VRAM: 12287 MiB\nload_backend: loaded CUDA backend from D:\\tools\\prism-llama-b12368\\ggml-cuda.dll\nload_backend: loaded RPC backend from D:\\tools\\prism-llama-b12368\\ggml-rpc.dll\nload_backend: loaded CPU backend from D:\\tools\\prism-llama-b12368\\ggml-cpu-haswell.dll\n"
+  },
+  "arms": [
+    {
+      "arm": "B25-B0_q4_uncal_mtp",
+      "vram_loaded": {
+        "used_mib": 11246,
+        "free_mib": 846,
+        "total_mib": 12288
+      },
+      "vram_after_42k": {
+        "used_mib": 10692,
+        "free_mib": 1400,
+        "total_mib": 12288
+      },
+      "thinking_off": {
+        "arm": "B25-B0_q4_uncal_mtp",
+        "enable_thinking": false,
+        "tasks": [
+          {
+            "name": "tool_calling",
+            "pass": true,
+            "finish_reason": "tool_calls",
+            "wall_s": 1.527,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 373,
+              "prompt_ms": 760.917,
+              "prompt_per_token_ms": 2.039991957104558,
+              "prompt_per_second": 490.1980110839947,
+              "predicted_n": 63,
+              "predicted_ms": 758.022,
+              "predicted_per_token_ms": 12.226161290322581,
+              "predicted_per_second": 81.79182134555461,
+              "draft_n": 48,
+              "draft_n_accepted": 47
+            },
+            "usage": {
+              "completion_tokens": 63,
+              "prompt_tokens": 373,
+              "total_tokens": 436,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          },
+          {
+            "name": "strict_json_math",
+            "pass": true,
+            "exact_json_answer": true,
+            "finish_reason": "stop",
+            "wall_s": 0.717,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 62,
+              "prompt_ms": 195.562,
+              "prompt_per_token_ms": 3.154225806451613,
+              "prompt_per_second": 317.03500680091224,
+              "predicted_n": 36,
+              "predicted_ms": 407.138,
+              "predicted_per_token_ms": 11.632514285714285,
+              "predicted_per_second": 85.96593783925843,
+              "draft_n": 30,
+              "draft_n_accepted": 25
+            },
+            "usage": {
+              "completion_tokens": 36,
+              "prompt_tokens": 62,
+              "total_tokens": 98,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "snippet": "{\n  \"answer\": 3072,\n  \"formula\": \"(24 / 4) * 256 * 2\"\n}"
+          },
+          {
+            "name": "needle_20000",
+            "hits_of_3": 3,
+            "pass": true,
+            "expected": {
+              "alpha": "ZETA-2951-FOX",
+              "beta": "435003",
+              "gamma": "node_kestrel_74"
+            },
+            "finish_reason": "stop",
+            "wall_s": 27.384,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 27188,
+              "prompt_ms": 26607.693,
+              "prompt_per_token_ms": 0.9786557672502575,
+              "prompt_per_second": 1021.8097450237418,
+              "predicted_n": 47,
+              "predicted_ms": 625.748,
+              "predicted_per_token_ms": 13.60321739130435,
+              "predicted_per_second": 73.51202081349041,
+              "draft_n": 36,
+              "draft_n_accepted": 34
+            },
+            "usage": {
+              "completion_tokens": 47,
+              "prompt_tokens": 27188,
+              "total_tokens": 27235,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "snippet": "{\n  \"alpha\": \"ZETA-2951-FOX\",\n  \"beta\": \"435003\",\n  \"gamma\": \"node_kestrel_74\"\n}"
+          }
+        ]
+      },
+      "deep_42k_needle": {
+        "hits_of_3": 3,
+        "pass": true,
+        "expected": {
+          "alpha": "ZETA-7810-FOX",
+          "beta": "238157",
+          "gamma": "node_kestrel_13"
+        },
+        "wall_s": 47.654,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 42477,
+          "prompt_ms": 46456.824,
+          "prompt_per_token_ms": 1.0936936224309626,
+          "prompt_per_second": 914.3328437604774,
+          "predicted_n": 52,
+          "predicted_ms": 758.825,
+          "predicted_per_token_ms": 14.878921568627453,
+          "predicted_per_second": 67.2091720752479,
+          "draft_n": 39,
+          "draft_n_accepted": 39
+        },
+        "usage": {
+          "completion_tokens": 52,
+          "prompt_tokens": 42477,
+          "total_tokens": 42529,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "snippet": "```json\n{\n  \"alpha\": \"ZETA-7810-FOX\",\n  \"beta\": \"238157\",\n  \"gamma\": \"node_kestrel_13\"\n}\n```"
+      },
+      "slot_park_restore": null
+    },
+    {
+      "arm": "B25-B1_q4_heretic_bias_mtp",
+      "error": "llama-server exited early with code 1"
+    },
+    {
+      "arm": "B25-TIERED_4k_q4_pcie_mtp",
+      "error": "llama-server exited early with code 1"
+    },
+    {
+      "arm": "B25-TIERED_4k_fp16_pcie_mtp",
+      "vram_loaded": {
+        "used_mib": 10105,
+        "free_mib": 1987,
+        "total_mib": 12288
+      },
+      "vram_after_42k": {
+        "used_mib": 10331,
+        "free_mib": 1761,
+        "total_mib": 12288
+      },
+      "thinking_off": {
+        "arm": "B25-TIERED_4k_fp16_pcie_mtp",
+        "enable_thinking": false,
+        "tasks": [
+          {
+            "name": "tool_calling",
+            "pass": true,
+            "finish_reason": "tool_calls",
+            "wall_s": 1.632,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 373,
+              "prompt_ms": 830.226,
+              "prompt_per_token_ms": 2.2258069705093835,
+              "prompt_per_second": 449.275257580466,
+              "predicted_n": 63,
+              "predicted_ms": 772.682,
+              "predicted_per_token_ms": 12.462612903225807,
+              "predicted_per_second": 80.23999523736802,
+              "draft_n": 48,
+              "draft_n_accepted": 47
+            },
+            "usage": {
+              "completion_tokens": 63,
+              "prompt_tokens": 373,
+              "total_tokens": 436,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          },
+          {
+            "name": "strict_json_math",
+            "pass": true,
+            "exact_json_answer": true,
+            "finish_reason": "stop",
+            "wall_s": 0.736,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 62,
+              "prompt_ms": 212.672,
+              "prompt_per_token_ms": 3.4301935483870967,
+              "prompt_per_second": 291.5287390911827,
+              "predicted_n": 29,
+              "predicted_ms": 308.164,
+              "predicted_per_token_ms": 11.005857142857142,
+              "predicted_per_second": 90.86071053075636,
+              "draft_n": 24,
+              "draft_n_accepted": 20
+            },
+            "usage": {
+              "completion_tokens": 29,
+              "prompt_tokens": 62,
+              "total_tokens": 91,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "snippet": "{\"answer\": 3072, \"formula\": \"(24 / 4) * 256 * 2\"}"
+          },
+          {
+            "name": "needle_20000",
+            "hits_of_3": 3,
+            "pass": true,
+            "expected": {
+              "alpha": "ZETA-2951-FOX",
+              "beta": "435003",
+              "gamma": "node_kestrel_74"
+            },
+            "finish_reason": "stop",
+            "wall_s": 34.647,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 27188,
+              "prompt_ms": 33041.812,
+              "prompt_per_token_ms": 1.2153086655877592,
+              "prompt_per_second": 822.8362294416542,
+              "predicted_n": 47,
+              "predicted_ms": 1382.8,
+              "predicted_per_token_ms": 30.06086956521739,
+              "predicted_per_second": 33.26583743129881,
+              "draft_n": 36,
+              "draft_n_accepted": 34
+            },
+            "usage": {
+              "completion_tokens": 47,
+              "prompt_tokens": 27188,
+              "total_tokens": 27235,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "snippet": "{\n  \"alpha\": \"ZETA-2951-FOX\",\n  \"beta\": \"435003\",\n  \"gamma\": \"node_kestrel_74\"\n}"
+          }
+        ]
+      },
+      "deep_42k_needle": {
+        "hits_of_3": 3,
+        "pass": true,
+        "expected": {
+          "alpha": "ZETA-7810-FOX",
+          "beta": "238157",
+          "gamma": "node_kestrel_13"
+        },
+        "wall_s": 61.948,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 42477,
+          "prompt_ms": 57577.52,
+          "prompt_per_token_ms": 1.355498740494856,
+          "prompt_per_second": 737.7358385703309,
+          "predicted_n": 47,
+          "predicted_ms": 1999.903,
+          "predicted_per_token_ms": 43.47615217391304,
+          "predicted_per_second": 23.00111555410437,
+          "draft_n": 36,
+          "draft_n_accepted": 34
+        },
+        "usage": {
+          "completion_tokens": 47,
+          "prompt_tokens": 42477,
+          "total_tokens": 42524,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "snippet": "{\n  \"alpha\": \"ZETA-7810-FOX\",\n  \"beta\": \"238157\",\n  \"gamma\": \"node_kestrel_13\"\n}"
+      },
+      "slot_park_restore": null
+    }
+  ]
+}

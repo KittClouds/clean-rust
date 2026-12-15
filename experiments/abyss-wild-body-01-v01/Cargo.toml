@@ -1,0 +1,19 @@
+[package]
+name = "abyss-wild-body"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+
+[dependencies]
+hashbrown = "=0.15.2"
+memchr = "=2.7.6"
+memmap2 = "=0.9.9"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+sha2 = "=0.10.9"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+

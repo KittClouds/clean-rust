@@ -1,0 +1,45 @@
+{
+  "schema": "kammi.fpi00.v04.token_observation_abi.v1",
+  "campaign": "fpi-00-frozen-plastic-interface-v04",
+  "substrate": "LiquidAI/LFM3-1.7B-Base",
+  "precision": {
+    "forward_weights": "torch.bfloat16",
+    "saved_shard_vectors": "float16",
+    "probe_computation": "float32"
+  },
+  "layers_extracted": [
+    {"name": "L14_conv", "layer_index": 13, "hidden_size": 2048},
+    {"name": "L15_global", "layer_index": 14, "hidden_size": 2048}
+  ],
+  "public_delimiters_only": {
+    "observation_prefix": "Observation: ",
+    "absent_observation_literal": "Observation: None.\n",
+    "query_prefix": "Query: ",
+    "candidates_prefix": "Candidates: ",
+    "span_source": "char_offsets_from_public_prompt_string_and_tokenizer_offset_mapping_only"
+  },
+  "word_and_span_construction": {
+    "word_splitter": "regex [A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)* over public Observation and Query substrings independently",
+    "max_span_words": 3,
+    "canonical_token_id_rule": "tokenizer(' ' + ' '.join(words[i:j+1]), add_special_tokens=False)['input_ids']",
+    "absent_observation_rule": "obs_present=0 sets n_obs_words=0 and skips operand matching explicitly (never fabricates operands from 'None.')",
+    "per_word_pooling": "mean over non-special BPE tokens whose offset_mapping overlaps word char span [ws, we)"
+  },
+  "inference_redaction_guarantee": {
+    "stripped_from_inference_shards": [
+      "gold_obs_ctx_span",
+      "gold_obs_ent_span",
+      "gold_qry_ctx_span",
+      "gold_qry_ent_span",
+      "gold_role_order",
+      "gold_correspondence_label",
+      "candidate_entity_inventory",
+      "generator_world_seed",
+      "oracle_truth"
+    ]
+  },
+  "storage_layout": {
+    "shard_root": "D:\\codex-runs\\fpi-00-frozen-plastic-interface-v04\\stage0a2r_token_shards",
+    "shard_format": "per-partition compressed/uncompressed .npz chunks (<= 64 prompts per shard) plus public metadata index"
+  }
+}

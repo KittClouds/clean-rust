@@ -1,0 +1,78 @@
+{
+  "receipt_id": "KAMMI_V3_READER_HOST_IDENTITY_PREPARATION_V01",
+  "status": "HOST_IDENTITY_PARTIAL_ACL_REPAIR_REQUIRED",
+  "observed_date": "2026-11-25",
+  "accepted_predecessor": {
+    "synthetic_boundary_receipt": "../docs/SYNTHETIC-BOUNDARY-RECEIPT-v01.json",
+    "build_receipt": "../docs/BUILD-RECEIPT-v02.json",
+    "release_binary_sha256": "sha256:44a11454be197b60c34c92558bbce89d09628a5628eb36f6f90584f370fd9208"
+  },
+  "host_observation": {
+    "interactive_identity": "DESKTOP-N8K3I16\\shuga",
+    "interactive_sid": "S-1-5-21-1437352242-3184704396-2143392977-1001",
+    "interactive_is_administrator": false,
+    "KammiV3ReaderGateway_account_observed": true,
+    "KammiV3ReaderGateway_account_sid": "S-1-5-21-1437352242-3184704396-2143392977-1014",
+    "KammiV3ReaderGateway_task_observed": false,
+    "KammiV3ReaderGateway_service_observed": false,
+    "KammiV3Worker_observed_but_not_used": true
+  },
+  "prepared_artifacts": {
+    "Install-ReaderGatewayHostIdentity-v01.ps1": {
+      "sha256": "sha256:cbb89e0ad8b5c00ac45e5297e7a7e7c2e5da91326c599cfd404f33199ee6bb61",
+      "windows_powershell_5_1_parse": "PASS",
+      "non_admin_guard_test": "EXPECTED_REFUSAL_EXIT_1"
+    },
+    "Resume-ReaderGatewayHostIdentity-v02.ps1": {
+      "sha256": "sha256:092aa541dc7b96ea7e527236ef92a7cd6caf332ca6925c8b4911b5f5ce162da0",
+      "windows_powershell_5_1_parse": "PASS",
+      "non_admin_guard_test": "EXPECTED_REFUSAL_EXIT_1",
+      "scope": "Resume only the verified empty partial-install state; repair ACLs before writing synthetic files."
+    },
+    "Test-ReaderGatewayOwnerDenial-v01.ps1": {
+      "sha256": "sha256:c5d1312e4dc8521c1b9d55d2a3649461459b6c46704fe9d04825ea5d52de9fd2",
+      "windows_powershell_5_1_parse": "PASS"
+    }
+  },
+  "synthetic_setup_scope": {
+    "identity": "local standard account KammiV3ReaderGateway",
+    "task": "manual-start S4U task at Limited run level",
+    "gateway_bind": "127.0.0.1:4194",
+    "backend_endpoint": "127.0.0.1:4197 (reserved synthetic endpoint; no process contacted)",
+    "v1_reader_configured": false,
+    "credentials": "synthetic sentinels only",
+    "production_v1_v3_credentials_used": false,
+    "live_daemon_contacted": false,
+    "remote_tunnel_enabled": false
+  },
+  "partial_install_state": {
+    "account_created": true,
+    "account_is_administrator": false,
+    "task_created": false,
+    "install_and_state_directories_created": true,
+    "files_created": false,
+    "state_root_inherited_permissions_remain": true,
+    "ordinary_user_can_access_state_root": true,
+    "secrets_written": false,
+    "required_handling": "Do not rerun v01. Run the v02 continuation so it repairs ACLs before creating files."
+  },
+  "stage_a_result": "PARTIAL_IDENTITY_AND_EMPTY_DIRECTORIES_CREATED_ACL_COMPLETION_REQUIRED",
+  "preserved_failed_attempts": [
+    {
+      "attempt": "owner-elevation-run-01",
+      "result": "STOPPED_AT_NEW_LOCAL_USER_PARAMETER_VALIDATION",
+      "cause": "Windows local-user Description limit is 48 characters; original description had 60.",
+      "side_effects": "None; account, task, install directory, and state directory remain absent."
+    },
+    {
+      "attempt": "owner-elevation-run-02",
+      "result": "STOPPED_DURING_STATE_ROOT_ACL_APPLICATION",
+      "cause": "icacls rejected the standalone BUILTIN\\Users X permission with exit 87.",
+      "side_effects": "Created the standard non-admin account and empty install/state directories. InstallRoot ACL applied; StateRoot and child directories retain inherited permissions. No files, secrets, config, task, listener, or daemon contacts were created."
+    }
+  ],
+  "stage_b_result": "NOT_STARTED_OWNER_TEST_VAULT_AND_CREDENTIAL_BINDINGS_NOT_PROVIDED",
+  "required_external_action": "Run Resume-ReaderGatewayHostIdentity-v02.ps1 from an Administrator Windows PowerShell session. After it reports success, run the ordinary-user denial probe from the non-administrator shuga session.",
+  "independent_review": "pending",
+  "failed_attempts_preserved": true
+}

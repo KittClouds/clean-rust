@@ -1,0 +1,38 @@
+{
+  "schema": "genesis.refinery.rf04-rf05.regression-receipt/v1",
+  "current_workspace": {
+    "default": {
+      "launch": "workspace-tests-default-final-r01",
+      "passed": 60,
+      "failed": 0,
+      "status": "passed"
+    },
+    "feature_refinery_a1p": {
+      "launch": "workspace-tests-a1p-r01",
+      "passed": 65,
+      "failed": 0,
+      "status": "passed"
+    },
+    "historical_ge03_98_vs_ge03c_95": "unresolved; retained records do not establish a reliable reconciliation"
+  },
+  "golden": {
+    "profile": "W1-H / IDX-P1",
+    "checks": 7120,
+    "mismatches": 0,
+    "status": "passed",
+    "log": "receipts/resource/logs/20261205T045218564Z-golden-w1h-idxp1-a1p-final-r01.stdout.log",
+    "w1e": "inherited evidence only; not rerun"
+  },
+  "scoped_clippy": {
+    "status": "failed",
+    "invocation": "scoped-clippy-a1p-r01",
+    "diagnostics": 32,
+    "interpretation": "inherited broad genesis-core lint debt remains; no passing claim"
+  },
+  "early_corrected_failures": [
+    "initial default test invocation built an un-gated diagnostic example; example target was gated and final default suite passed",
+    "first golden invocation lacked copied historical fixture files; fixture identities were verified and copied into isolated workspace, final golden passed",
+    "exploratory measurement and hash-check invocations with non-completed status are preserved in the event ledger"
+  ],
+  "test_inventory_note": "Current configurations account for 60 default and 65 feature-enabled passes. This does not explain the historical 98 versus 95 discrepancy."
+}

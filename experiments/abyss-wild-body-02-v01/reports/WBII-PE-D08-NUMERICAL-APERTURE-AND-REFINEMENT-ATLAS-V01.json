@@ -1,0 +1,85 @@
+{
+  "W1_diagnostic": {
+    "TQ4_top64_recall_at10_against_First_Breath_f32": {
+      "out_of": 120,
+      "per_query": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "sum": 120
+    },
+    "TQ4_top64_recall_at10_against_f64": {
+      "out_of": 120,
+      "per_query": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "sum": 120
+    },
+    "exact_top1_top2_gap_f64": {
+      "max": 0.15879829652381316,
+      "median": 0.026262464644946415,
+      "min": 0.0018504843369510082,
+      "values": [
+        0.049678486386293685,
+        0.040900435813359615,
+        0.010506084342844169,
+        0.02726690589858849,
+        0.15879829652381316,
+        0.06225373397542505,
+        0.022858753207940175,
+        0.02525802339130434,
+        0.007188667357055756,
+        0.0018504843369510082,
+        0.040217051486360234,
+        0.008127568223854298
+      ]
+    },
+    "fixed_depth64_First_Breath_exact_rerank": "reproduced and independently checked; empirical W1 only",
+    "queries": 12,
+    "query_vectors_previously_exposed": true,
+    "top10_f64_vs_First_Breath_id_order_equal_queries": 12,
+    "top10_query_count": 12
+  },
+  "adaptive_aperture": {
+    "N4_certified_adaptive": "UNAVAILABLE; approximate TQ4 scores are not treated as deterministic intervals",
+    "N5_exact_fallback": "direct exact f64 scan and inherited First Breath exact finite arithmetic both available",
+    "certified_claim": "No approximate exact-top-k certificate is claimed.",
+    "residual_bound": "not constructed for the admitted PHXTQ001 decoder in this expedition"
+  },
+  "population": {
+    "dimension": 768,
+    "exact_bytes": 2657280,
+    "generation_id": "203cbee9d569d57ee997561358982da5cddb10110b44328f7eeeddb04ae22811",
+    "rows": 865,
+    "space_id": "dfc27a77c95d1d329cb432fe04f8de45e261506969755900a581cd66d43f598a",
+    "tq4_bytes": 345856,
+    "tq4_to_f32_size_ratio": 0.13015414258188826
+  },
+  "schema": "abyss.wild_body_ii.numerical_aperture.v1",
+  "score_contracts": {
+    "finite": "inherited First Breath AVX2 binary32 multiply, 8-lane binary32 accumulation and sequential horizontal sum; independent NumPy binary32 lane implementation",
+    "math": "binary64 accumulation of exact products of stored binary32 inputs; Python math.fsum independent oracle",
+    "ties": "f64 contract uses canonical resource_id; inherited exact comparator uses one-based subject_id (strict monotonic mapping to zero-based vector row)"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "identity": "SSA-D03-BINDING-TEST-v01",
+  "name": "The Binding Test",
+  "status": "FROZEN_DEVELOPMENT_DIAGNOSTIC",
+  "scope": "128 locally authored synthetic direct-positive assertions; no fresh challenge, qualification, or protected material",
+  "question": "Do frozen semantic readouts recover typed agent/recipient roles under argument reversal and meaning-preserving active/passive changes, beyond positional and construction-based surface controls?",
+  "primary_endpoint": "reversal-pair exactness: both typed roles correct in both directions for the same construction family and name pair",
+  "panel": {
+    "construction_families": 8,
+    "name_pairs": 8,
+    "directions_per_cell": 2,
+    "sentences": 128,
+    "role_reversal_pairs": 64,
+    "predicates": ["TRUSTS", "ADVISES"],
+    "name_pairs_fixed": [
+      ["Qelvor", "Mireth"], ["Tavren", "Oskai"], ["Yelka", "Dromin"], ["Pavri", "Kethal"],
+      ["Voren", "Suleth"], ["Nymra", "Calveth"], ["Eldrin", "Jasvek"], ["Orlena", "Feskir"]
+    ],
+    "frames_fixed": [
+      {"id": "trust_active_placed", "relation": "TRUSTS", "text": "{agent} places trust in {recipient}."},
+      {"id": "trust_passive_placed", "relation": "TRUSTS", "text": "Trust is placed in {recipient} by {agent}."},
+      {"id": "trust_active_rely", "relation": "TRUSTS", "text": "{agent} relies on {recipient}."},
+      {"id": "trust_passive_rely", "relation": "TRUSTS", "text": "{recipient} is relied upon by {agent}."},
+      {"id": "advise_active_give", "relation": "ADVISES", "text": "{agent} gives advice to {recipient}."},
+      {"id": "advise_passive_give", "relation": "ADVISES", "text": "Advice is given to {recipient} by {agent}."},
+      {"id": "advise_active_counsel", "relation": "ADVISES", "text": "{agent} counsels {recipient}."},
+      {"id": "advise_passive_counsel", "relation": "ADVISES", "text": "{recipient} is counseled by {agent}."}
+    ],
+    "all_assertions": "direct positive PRESENT; no negation, quotation, source, temporal, or epistemic operators",
+    "meaning_equivalence": "paired active/passive forms share identical typed predicate and arguments",
+    "semantic_adjudication_limit": "Frame-to-predicate equivalences are authored for this synthetic diagnostic and not independently adjudicated; rely/rely-upon and counsel/counseled are therefore diagnostic stimuli, not qualification truth."
+  },
+  "frozen_models": {
+    "heads": {
+      "R1_seed_211_sha256": "730422e4d58d5ab49914fb8005953a7ab4847b1983f8dc066f289e981fe1ecad",
+      "R2_seed_211_sha256": "4b725733bb915079e9359d855f7c339d2bb42b067df6d53406700507b22dc749"
+    },
+    "encoder_revision": "0b649ad0c684378b03d4d8304f7577a662ab89bc",
+    "feature_cache_sha256": "d885fd61d492123078dce15a537d3f98edffa127e39afb009d5a25b5bd001f5e",
+    "probe_recipe": "exact deterministic D02 closed-form ridge recipe reconstructed from D02 TRAIN_FIT only; no D03 examples used for fitting, capacity selection, or threshold selection",
+    "probe_hyperparameters": {"alpha": 1.0, "projection_seed": 140214, "role_projection_seed": 140231, "standardization": "D02 train-mean/std, population standard deviation floor 1e-8"},
+    "role_probe_capacity_ladder": [16, 64, 128, 192],
+    "primary_role_probe": "raw frozen token representation, 128 projected dimensions, fixed D02 projection seed",
+    "surface_control": "D02 candidate-marked hashed 1-3gram ridge recipe fit only on D02 TRAIN_FIT",
+    "deterministic_controls": ["first-mentioned-agent", "last-mentioned-agent", "lexical-construction parser"]
+  },
+  "controls": {
+    "gold_span": "score frozen readout on explicitly supplied assertion span; diagnostic only",
+    "gold_relation": "restrict role evaluation to the schema roles of the target predicate; role-pointer logits are not conditioned on relation in this architecture, so this is a bookkeeping/oracle-input control, not a changed forward pass",
+    "full_decode": "run existing frozen boundary/span decoder on input-only record without reference targets",
+    "surface": "direct deterministic parsing of the eight predeclared lexical/construction forms; no model access"
+  },
+  "splits": {
+    "D02_probe_fit": "pre-existing opened D02 TRAIN_FIT only; exact template hash holdout retained as in D02 synthetic probe recipe",
+    "D03_panel": "all 128 cases are held out from probe fitting and frozen-head training; results are descriptive development diagnostics",
+    "name_transfer": "all D03 entity names checked for exact/casefold overlap with D02 development corpus and D02 synthetic panel",
+    "construction_transfer": "all D03 exact anonymized frame templates checked against D02 TRAIN_FIT templates; report per-family support and overlap"
+  },
+  "prohibitions": [
+    "no frozen head or encoder updates",
+    "no probe fitting or threshold tuning on D03 cases",
+    "no SSA-02 qualification inputs, predictions, references, or evaluator access",
+    "no protected evaluation access",
+    "no R3 adapter, LoRA, larger backbone, TP, R-GCN, or architecture search",
+    "no operational promotion or claims of independent qualification"
+  ],
+  "interpretive_limit": "Synthetic construction families test controlled transfer beyond D02 fit examples, not independently authored natural-language generalization. Probe decodability does not establish causal use by the frozen heads."
+}

@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BANK-06 Public Operational State & History Schema v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "episode_id",
+    "step_index",
+    "public_question",
+    "operational_state_S_t",
+    "history_H_t"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "bank06.public_state.v1" },
+    "episode_id": { "type": "string" },
+    "step_index": { "type": "integer", "minimum": 0 },
+    "public_question": {
+      "type": "object",
+      "required": ["question_text", "subject", "required_obligation_slots"],
+      "additionalProperties": false,
+      "properties": {
+        "question_text": { "type": "string" },
+        "subject": { "type": "string" },
+        "required_obligation_slots": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "operational_state_S_t": {
+      "type": "object",
+      "required": [
+        "positive_support",
+        "opposition_search_status",
+        "identity_binding",
+        "temporal_applicability",
+        "evidence_visibility",
+        "provider_competence",
+        "uncertainty",
+        "verification_availability",
+        "remaining_resources",
+        "legal_action_constraints"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "positive_support": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot_id", "epistemic_status", "supporting_span_hashes"],
+            "additionalProperties": false,
+            "properties": {
+              "slot_id": { "type": "string" },
+              "epistemic_status": {
+                "enum": ["missing", "unsearched", "unavailable", "ambiguous", "partial_keyword_hit", "verified"]
+              },
+              "supporting_span_hashes": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        },
+        "opposition_search_status": {
+          "type": "object",
+          "required": ["status", "headers_inspected", "headers_total", "lexical_gap_warning", "cues_found"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": ["unsearched", "partial_admitted_only", "head_sections_only", "all_structural_headers_scanned", "full_document_scanned", "unavailable"]
+            },
+            "headers_inspected": { "type": "integer", "minimum": 0 },
+            "headers_total": { "type": "integer", "minimum": 0 },
+            "lexical_gap_warning": { "type": "boolean" },
+            "cues_found": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "identity_binding": {
+          "type": "object",
+          "required": ["status", "candidate_operation_ids", "cross_doc_checked"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": ["unsearched", "resolved_exact", "ambiguous", "cross_document_alias_unresolved", "missing", "unavailable", "verified"]
+            },
+            "candidate_operation_ids": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "cross_doc_checked": { "type": "boolean" }
+          }
+        },
+        "temporal_applicability": {
+          "type": "object",
+          "required": ["status", "revision_order_known", "supersession_markers_seen"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": ["unsearched", "same_revision_current", "cross_revision_historical", "explicit_supersession_candidate", "conditional_prospective", "ambiguous", "unavailable", "verified"]
+            },
+            "revision_order_known": { "type": "boolean" },
+            "supersession_markers_seen": { "type": "boolean" }
+          }
+        },
+        "evidence_visibility": {
+          "type": "object",
+          "required": ["acquired_tokens", "known_total_tokens", "acquired_sections", "known_total_sections", "index_available"],
+          "additionalProperties": false,
+          "properties": {
+            "acquired_tokens": { "type": "integer", "minimum": 0 },
+            "known_total_tokens": { "type": "integer", "minimum": 0 },
+            "acquired_sections": { "type": "integer", "minimum": 0 },
+            "known_total_sections": { "type": "integer", "minimum": 0 },
+            "index_available": { "type": "boolean" }
+          }
+        },
+        "provider_competence": {
+          "type": "object",
+          "required": ["regime_key", "n_pre_outcome_observations", "conflict_recall_bounds", "omission_rate_bounds", "assertion_accuracy_bounds"],
+          "additionalProperties": false,
+          "properties": {
+            "regime_key": { "type": "string" },
+            "n_pre_outcome_observations": { "type": "integer", "minimum": 0 },
+            "conflict_recall_bounds": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 } },
+            "omission_rate_bounds": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 } },
+            "assertion_accuracy_bounds": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 } }
+          }
+        },
+        "uncertainty": {
+          "type": "object",
+          "required": ["defeater_existence_width", "identity_ambiguity_entropy", "temporal_status_entropy", "disposition_posterior_entropy"],
+          "additionalProperties": false,
+          "properties": {
+            "defeater_existence_width": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "identity_ambiguity_entropy": { "type": "number", "minimum": 0.0 },
+            "temporal_status_entropy": { "type": "number", "minimum": 0.0 },
+            "disposition_posterior_entropy": { "type": "number", "minimum": 0.0 }
+          }
+        },
+        "verification_availability": {
+          "type": "object",
+          "required": ["channel_status", "available_verifiers"],
+          "additionalProperties": false,
+          "properties": {
+            "channel_status": {
+              "enum": ["available_structural", "available_independent_op", "available_human_budgeted", "unavailable", "exhausted"]
+            },
+            "available_verifiers": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "remaining_resources": {
+          "type": "object",
+          "required": ["tokens_budget", "scan_bytes_budget", "verification_units", "prg_ops_budget", "wall_ms_budget"],
+          "additionalProperties": false,
+          "properties": {
+            "tokens_budget": { "type": "integer", "minimum": 0 },
+            "scan_bytes_budget": { "type": "integer", "minimum": 0 },
+            "verification_units": { "type": "number", "minimum": 0.0 },
+            "prg_ops_budget": { "type": "integer", "minimum": 0 },
+            "wall_ms_budget": { "type": "number", "minimum": 0.0 }
+          }
+        },
+        "legal_action_constraints": {
+          "type": "object",
+          "required": ["legal_action_ids", "excluded_actions_with_reasons", "state4_state5_prohibited"],
+          "additionalProperties": false,
+          "properties": {
+            "legal_action_ids": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "excluded_actions_with_reasons": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            },
+            "state4_state5_prohibited": { "const": true }
+          }
+        }
+      }
+    },
+    "history_H_t": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step_idx", "action_id", "action_params_digest", "observation_digest", "new_evidence_found", "resource_spent"],
+        "additionalProperties": false,
+        "properties": {
+          "step_idx": { "type": "integer", "minimum": 0 },
+          "action_id": { "type": "string" },
+          "action_params_digest": { "type": "string" },
+          "observation_digest": { "type": "string" },
+          "new_evidence_found": { "type": "boolean" },
+          "resource_spent": {
+            "type": "object",
+            "additionalProperties": { "type": "number", "minimum": 0.0 }
+          }
+        }
+      }
+    }
+  }
+}

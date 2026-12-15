@@ -1,0 +1,126 @@
+{
+  "schema": "kammi.local-agent-permissions.cutover-verification/v1",
+  "verified_at_utc": "2026-12-03T02:49:48.3506974Z",
+  "disposition": "LOCAL_PERMISSIONS_V03_DEPLOYED_LIVE_ACCEPTANCE_PASSED",
+  "supersedes": "LOCAL_AGENT_PERMISSIONS_CUTOVER_VERIFY_R04.json",
+  "deployment": {
+    "installer_receipt": "D:\\kammi-v3-local-agent-v04-cutovers\\20261203T023550Z\\cutover-receipt.json",
+    "installer_reported_status": "deployed",
+    "installed_binary_hashes": {
+      "kammid.exe": "3b75045f059513a8ffedc2caeff55e42c58fd9b35aa481bfabf5c85ed57d8e41",
+      "kammi-local-mcp.exe": "b524aab2288d82d2dcfb9075a9d01a13ec5704d1332aacb0779e33b0f7b0b1b8",
+      "kammi.exe": "3ad623f7820c76372213efbe5d384a64bd2b259ac08f1b8a7ebe535f1a149632"
+    },
+    "all_installed_hashes_match_candidate": true
+  },
+  "daemon": {
+    "task": "KammiV3LocalGraphDaemon",
+    "state": "Running",
+    "health": "ok",
+    "version": "0.3.0",
+    "task_result": "TASK_RUNNING",
+    "artifact_allowlist_root": "D:\\kammi-v3-evidence-allowlist"
+  },
+  "identity": {
+    "authenticated": true,
+    "agent_id": "local-owner",
+    "role": "worker",
+    "authority": "proposed_research_only",
+    "observed_app": "codex",
+    "confidence": "inferred_name_only",
+    "attribution_basis": "launcher_ancestry_name_rule",
+    "principal_matches_current_windows_user": true,
+    "permitted_scopes": [
+      "research:read",
+      "research:write"
+    ],
+    "custody_or_scorer_scope": false,
+    "arbitrary_command_tool": false
+  },
+  "graph": {
+    "pre_write_revision": 2386,
+    "pre_write_identity_sha256": "7b02a2e5caada03245d8aed3acf7b8e65923c82701bd07e9c252bbcf3fd7e957",
+    "post_write_revision": 2394,
+    "post_write_identity_sha256": "a5ee903da127d23280cf52c43ad91e619bb827652a3d75e131338fb24df8b9a1",
+    "consistent": true,
+    "dangling_edges": 0,
+    "orphan_nodes": 0,
+    "supersession_cycles": 0,
+    "nodes": 2388,
+    "edges": 2486
+  },
+  "mcp": {
+    "server": "kammi-v3",
+    "tool_count": 12,
+    "research_register_run_available": true,
+    "generic_graph_write_hidden": true,
+    "custody_promotion_hidden": true,
+    "denials": [
+      {
+        "code": -32003,
+        "tool": "graph_upsert_node",
+        "code_name": "ACCESS_DENIED"
+      },
+      {
+        "code": -32003,
+        "tool": "custody_promote_claim",
+        "code_name": "ACCESS_DENIED"
+      },
+      {
+        "code": -32003,
+        "tool": "graph_upsert_node with phoenix namespace",
+        "code_name": "ACCESS_DENIED"
+      }
+    ],
+    "no_arbitrary_command_tool": true
+  },
+  "synthetic_acceptance": {
+    "initial_attempt": "research:run:local-permissions-smoke:cutover-2f72674a25:a001",
+    "initial_status": "succeeded",
+    "retry_attempt": "research:run:local-permissions-smoke:cutover-2f72674a25:a002",
+    "retry_status": "failed",
+    "retry_of": "research:run:local-permissions-smoke:cutover-2f72674a25:a001",
+    "initial_attempt_preserved": true,
+    "artifact_key": "research:artifact:sha256:6648949a700abdb69ed40716e3c2f97f2d00da327275dfe32eb58d1ce13c7772",
+    "artifact_sha256": "6648949a700abdb69ed40716e3c2f97f2d00da327275dfe32eb58d1ce13c7772",
+    "artifact_bytes": 90,
+    "server_hash_matches_local": true,
+    "readback_verified": true,
+    "chatgpt_permanent_library_search_found_both_attempts": true,
+    "search_scope": "research_record_metadata_only"
+  },
+  "gateway": {
+    "local_health": "ok",
+    "public_health": "ok",
+    "library_enabled": true,
+    "unauthenticated_supported_mcp_paths_return_401": [
+      "/mcp/v1",
+      "/mcp/library/v1",
+      "/mcp/notebook/v1",
+      "/mcp/foxglove/v1"
+    ],
+    "protected_resource_metadata_available": true,
+    "chatgpt_library_connection_authenticated_as": "scientist_1_chatgpt",
+    "chatgpt_library_board_watermark": 5
+  },
+  "preflight": {
+    "outside_root_path": "C:\\code land\\clean-rust\\experiments\\local-agent-permissions-acceptance-c6d510c4c8\\synthetic-receipt.json",
+    "result": "ACCESS_DENIED",
+    "registered_nodes_from_failed_attempt": 0,
+    "corrected_path_scope": "D:\\kammi-v3-evidence-allowlist"
+  },
+  "boundaries": {
+    "custody_v02_modified": false,
+    "scorer_modified": false,
+    "research_source_text_accessed": false,
+    "credentials_read_or_exposed": false,
+    "custody_or_phoenix_writes_succeeded": false,
+    "operational_library_content_changed": false
+  },
+  "notes": [
+    "Owner-pasted installer output reported deployment; protected installer receipt could not be read from this non-elevated Codex context.",
+    "A POST to the unsupported base path /mcp returned 404; supported MCP paths returned 401 without authentication.",
+    "The Codex app tag is process-ancestry inference, not cryptographic application attestation.",
+    "The synthetic acceptance added only two proposed research run records, one 90-byte synthetic artifact record, and their lineage edges."
+  ]
+}

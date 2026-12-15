@@ -1,0 +1,78 @@
+{
+  "schema": "genesis.ig01m.mq-execution-receipt/v1",
+  "attempt_label": "bounded-storage-and-measurement-control-repair",
+  "recorded_utc_date": "2026-12-04",
+  "scope": "Synthetic measurement qualification only. No scale corpus or developmental query workload was built or executed.",
+  "disposition": "LATEST_SYNTHETIC_CONTROL_GATE_PASS",
+  "diagnostic_source": {
+    "path": "experiments/genesis-gen-04/camp-iv-ig01m/diagnostic-source/gen-engine-scale-w1",
+    "file_count": 44,
+    "total_bytes": 1002194,
+    "tree_sha256": "89222368adbd8b5ff1da7dda9ffe0fdb7714a99f685375599fabab51d1d06f73",
+    "inventory": "IG01M-DIAGNOSTIC-SOURCE-INVENTORY-V01.json"
+  },
+  "supervision": {
+    "process_tree_memory_cap_bytes": 4294967296,
+    "elapsed_seconds_total": 242.71070759976283,
+    "maximum_observed_job_commit_bytes": 468946944,
+    "maximum_sampled_disk_growth_bytes": 2258417039,
+    "effective_sampled_stop_threshold_bytes": 7516192768,
+    "hard_storage_ceiling": "Two isolated fixed-capacity NTFS volumes: build 6.5 GiB maximum and output 768 MiB maximum; combined virtual capacity 7.25 GiB, below the 8 GiB campaign ceiling. The sampled disk stop is supplementary; filesystem capacity is the hard write limit.",
+    "resource_ledger": "IG01M-RESOURCE-LEDGER-20261204.jsonl"
+  },
+  "synthetic_runs": [
+    {
+      "ledger_index": 1,
+      "disposition": "command_passed_partial_subset",
+      "wall_seconds": 97.51060069992673,
+      "job_peak_commit_bytes": 468946944,
+      "sampled_disk_peak_bytes": 566252487,
+      "summary": "Initial three-control subset passed; this was not the complete M-Q gate."
+    },
+    {
+      "ledger_index": 2,
+      "disposition": "failed_compile",
+      "wall_seconds": 2.5845709999557585,
+      "job_peak_commit_bytes": 231096320,
+      "sampled_disk_peak_bytes": 567043143,
+      "summary": "Compiler rejected a borrow across a buffer-capacity observation. Failure preserved; no test result claimed."
+    },
+    {
+      "ledger_index": 3,
+      "disposition": "failed_synthetic_fixture",
+      "wall_seconds": 84.6921769999899,
+      "job_peak_commit_bytes": 435212288,
+      "sampled_disk_peak_bytes": 1830745354,
+      "summary": "The P2 restart control fixture contained an extra byte. Fixture corrected in the isolated diagnostic copy; failure preserved."
+    },
+    {
+      "ledger_index": 4,
+      "disposition": "command_passed",
+      "wall_seconds": 32.22684689995367,
+      "job_peak_commit_bytes": 350408704,
+      "sampled_disk_peak_bytes": 2236853852,
+      "summary": "Eleven synthetic controls passed after fixture correction."
+    },
+    {
+      "ledger_index": 5,
+      "disposition": "command_passed_final_gate",
+      "wall_seconds": 25.696511999936774,
+      "job_peak_commit_bytes": 367427584,
+      "sampled_disk_peak_bytes": 2258417039,
+      "summary": "Twelve synthetic controls passed, including the added high-level runtime query-path trace."
+    }
+  ],
+  "final_test_count": {
+    "library_controls": 9,
+    "allocator_integration_controls": 1,
+    "persistence_and_source_binding_controls": 2,
+    "total": 12
+  },
+  "qualification_boundary": "Pass applies only to the synthetic instrument/control suite on the bound diagnostic copy. It does not establish empirical corpus behavior, full campaign preflight, or authorization to begin the developmental workload.",
+  "other_attempts": {
+    "a002_path": "experiments/genesis-gen-04/camp-iv-ig01m-20261204-a002",
+    "touched": false,
+    "observed_status_at_review": "m_qc_in_progress; separate I:/J: volumes and source copy",
+    "relationship": "Independent adjacent attempt; neither superseded nor modified by this receipt."
+  }
+}

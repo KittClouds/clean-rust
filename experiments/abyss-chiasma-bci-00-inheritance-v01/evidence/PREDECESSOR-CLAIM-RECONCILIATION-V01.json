@@ -1,0 +1,143 @@
+{
+  "schema": "CHIASMA-BCI00-CLAIM-RECONCILIATION-V01",
+  "campaign": "abyss-chiasma-bci-00-inheritance-v01",
+  "qualification": "HOLD",
+  "sources": {
+    "audit_report": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-obligations-v01/reports/OBLIGATIONS-V01.md",
+      "sha256": "01bf3d636fe69fda51b8cede41a95d9ec66bb47563dea02cc409148d636e0a5a"
+    },
+    "independent_check": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-obligations-v01/results/independent-check.json",
+      "sha256": "8f7130ac6eaa0bf56ed93b00e8d060f11dd5bbf0230f70970dda2fe6b2cdb269"
+    },
+    "native_le05_rerun": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-obligations-v01/results/reruns/LE05-INHABITED-EYE-V01.rerun-2026-12-14.json",
+      "sha256": "9996a206da5c5f8f728e289927b2a7425c4bbd6ce94dd2e065544a733b2aaea8"
+    },
+    "original_le01": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-v01/src/le01_contract.rs",
+      "sha256": "a16388b8ff75b0a7c790e2e0d73c85a59f0be67615c00e0539167043a0e57864"
+    },
+    "original_le05": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-v01/src/le05_inhabited_eye.rs",
+      "sha256": "c713d1f9a0b63f2828842b6778628f6a3536ed1f1b31d005470cc92c715081c6"
+    },
+    "corrected_le01": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-obligations-v01/corrected/src/le01_contract.rs",
+      "sha256": "bd3b03cda5b29424a48371920baa893b4bcb830d27739897d14b5dcfaf44c8fb"
+    },
+    "corrected_le05": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-obligations-v01/corrected/src/le05_inhabited_eye.rs",
+      "sha256": "c713d1f9a0b63f2828842b6778628f6a3536ed1f1b31d005470cc92c715081c6"
+    },
+    "native_pass_i": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-obligations-v01/results/native-pass-i.json",
+      "sha256": "b22e84f434be03249919b493becf43411a8bddc85902757d805723f6c073f342"
+    },
+    "native_pass_ii_iii": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-obligations-v01/results/native-pass-ii-iii.json",
+      "sha256": "3a89d45d97a9ae32bfd8f298c11b62f14906b467a29f79dc9ddb636f38cbfbe4"
+    },
+    "native_tq4_bound": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-obligations-v01/results/tq4-native-bound.json",
+      "sha256": "6468144419c763569d878f0b9a62626e83bebffaf5eb125768cf5f02e6e45239"
+    },
+    "original_hash_manifest": {
+      "path": "C:/code land/clean-rust/experiments/abyss-living-eye-01-obligations-v01/results/original-hashes-before.sha256",
+      "sha256": "b15333f15e90ade365da32fdc2ed9b131c8401ef5e61d6f6c88d4b9b51be8ffb"
+    }
+  },
+  "arithmetic": {
+    "shipped": {
+      "pairs": 10380,
+      "not_correctly_rounded": 9682,
+      "outside_2ulp": 7640,
+      "intervals_checked": 11020,
+      "intervals_not_enclosing": 5816,
+      "delivered_scores_not_correctly_rounded": 12,
+      "exact_tie_misreports": 3451,
+      "one_ulp_ordering_errors": 4341,
+      "ranking_points_correct": 18,
+      "witness_errors": 0
+    },
+    "corrected_fork": {
+      "pairs_not_correctly_rounded": 0,
+      "outside_2ulp": 0,
+      "intervals_not_enclosing": 0,
+      "delivered_scores_not_correctly_rounded": 0,
+      "witness_errors": 0,
+      "cold_restart_records_identical_arithmetic_only": "7/18",
+      "cold_restart_bytes_identical_arithmetic_only": "0/18",
+      "float_roundtrip_records_identical": "18/18",
+      "float_roundtrip_bytes_identical": "18/18"
+    },
+    "interpretation": "Local predecessor audit receipts report delivered rankings remained correct, but shipped score rounding and interval claims failed. Corrections are local audit-fork evidence, not V02 verification."
+  },
+  "stored_f32_mutation": {
+    "status": "OPEN",
+    "failure_mechanism": "Receipt bounds requested f32 delta, not realized post-store coordinate difference.",
+    "example": {
+      "old": 1,
+      "requested_delta_input": "9e-8",
+      "requested_delta_f32": 9.000000034120603e-08,
+      "new_stored_f32": 1.0000001192092896,
+      "realized_delta_exact": "1/8388608",
+      "realized_delta_decimal": 1.1920928955078125e-07,
+      "q": 1,
+      "underbound": true
+    },
+    "evidence": "Separate Fraction-based scalar control confirms the inequality. It does not establish V02 behavior.",
+    "required_receipt_contract": [
+      "bind old/new f32 bit patterns, row and source generation",
+      "bound the realized post-store difference for every changed coordinate",
+      "outward-round the query-weighted change sum",
+      "reject nonfinite, overflow, dimension mismatch, stale generation or incomplete edit evidence"
+    ],
+    "implementation_admission": "Do not rely on mutation-derived numerical certificates until a primary V02 packet and independent parity evidence close this obligation."
+  },
+  "acquisition": {
+    "cohort": {
+      "rows": 865,
+      "dimensions": 768,
+      "edges": 552,
+      "queries": 12,
+      "steps": 6,
+      "parity_mismatches": 0
+    },
+    "logical_exact_vector_bytes_per_row": 3072,
+    "strategies": {
+      "fresh_exact": {
+        "structural_acquisitions": 5190,
+        "score_vector_acquisitions": 134,
+        "logical_vector_bytes": 411648
+      },
+      "structural_first": {
+        "structural_acquisitions": 1743,
+        "score_vector_acquisitions": 30,
+        "logical_vector_bytes": 92160
+      },
+      "coupled": {
+        "structural_acquisitions": 997,
+        "score_vector_acquisitions": 867,
+        "logical_vector_bytes": 2663424
+      }
+    },
+    "verification": "30*3072=92160, 134*3072=411648 and 867*3072=2663424. Logical vector payload only; not measured physical I/O.",
+    "adverse_finding": "Coupled lowers structural acquisitions versus Fresh but raises exact-score vector acquisitions from 134 to 867.",
+    "comparability": "The shipped Pass III CoupledIntObserver selection policy differs from its original mathematical comparator; acquisition totals are not like-for-like."
+  },
+  "v02_packet": {
+    "status": "UNAVAILABLE_EVIDENCE",
+    "bounded_search": "Exact record lookups, Notebook listing and lexical queries, plus targeted local filename searches did not yield a primary V02 packet. Search was not a complete archive census.",
+    "consequence": "No V02 mutation-bound closure or implementation-correctness claim."
+  },
+  "execution_boundary": {
+    "native_build": false,
+    "campaign_tests": false,
+    "bci01_execution": false,
+    "integration": false,
+    "predecessor_files_modified": false
+  },
+  "disposition": "PARTIAL: five-pass export complete; predecessor claims reconciled to existing local receipts; V02 packet and realized-stored-f32 implementation proof remain open."
+}

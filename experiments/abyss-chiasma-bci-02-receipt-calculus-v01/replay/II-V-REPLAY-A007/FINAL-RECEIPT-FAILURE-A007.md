@@ -1,0 +1,5 @@
+# A007 Final Receipt Failure
+
+A007 staged and reverified all ten archive payloads. It created only the evidence_memory stdout/stderr files; both are empty. No replay result JSON exists in the run directory. The runner failed during final aggregate receipt construction because Measure-Object could not resolve the peak_rss_bytes key on its ordered-dictionary records. Therefore no per-step execution or resource metrics were durably recorded, and A007 is not accepted as replay evidence.
+
+The one-attempt tool wall time was 1.535531 seconds. A007 had a verified two-processor affinity before resume by its control flow and a one-process job limit, but the missing durable receipt prevents confirmation of actual resume, guard cause, thread peak, or output parity. Reserve 4 seconds of aggregate Python CPU (a conservative bound under the two-processor affinity) and 2 seconds of campaign wall time for this unrecorded attempt. The original A007 script and staged data remain unchanged.

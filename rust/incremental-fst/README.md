@@ -35,8 +35,11 @@ Deletes are stored as **tombstones** rather than erasing keys. That is what lets
 removal shadow a key that only exists in the persisted FST. Tombstones have their own
 rebuild threshold because they only cost space until the next merge.
 
-Reads take a shared lock; mutations take an exclusive lock. A stream holds the shared lock
-for its lifetime, so writers wait until it is dropped.
+Each container has one lock. Reads, search and checkpoints take it shared; mutations take it
+exclusive. A stream copies the persisted handle and the buffer when it is created and then
+holds no lock, so a live stream never blocks a writer. A full-range `search` holds the shared
+lock for its whole run, so it can block writers for that time (about 250 ms at 200,000 keys
+in the qualification runs).
 
 ## API
 
@@ -66,11 +69,15 @@ Every mutation reports what it did:
 - `FstChangeType::FstRebuilt` — the FST was rebuilt and the buffer is now empty.
 - `FstChangeType::NoChange` — the container already agreed with the request.
 
+`bulk_insert` applies a batch without rebuilding and takes effect in full or not at all.
+Call `finish_bulk_operations_and_rebuild_if_needed` after each batch, so the buffer is
+consolidated before the next one. Batches of up to 4,096 keys are the qualified size.
+
 Constructors:
 
 - `IncrementalFstSet::new`, `IncrementalFstMap::new`
 - `from_data(Option<Vec<u8>>, options)` — in-memory FST bytes, `None` for empty
-- `from_persisted_mmap(path, options)` — memory-map an FST file (`mmap` feature)
+- `unsafe fn from_persisted_mmap(path, options)` — memory-map an FST file (opt-in `mmap` feature)
 - `FstConfigOptions::with_initial_buffer(CompactArenaSet)` — restore a set's pending buffer
 - `FstConfigOptions::with_initial_map_buffer(CompactArenaMap)` — restore a map's
 
@@ -82,35 +89,44 @@ Reads and iteration:
 
 ## Persistence
 
-The crate does no file I/O on its own behalf. A container's full state is two pieces:
+The crate does no file I/O on its own behalf. A container's state is two pieces, and a
+checkpoint captures both together under one lock:
 
-1. the persisted FST bytes, `persisted_fst_as_bytes()`;
-2. the pending mutations, `buffers_snapshot()`.
+1. the persisted FST bytes, `checkpoint.base_bytes()`;
+2. the pending mutation buffer, `checkpoint.buffer()`, which serialises with the `serde`
+   feature.
 
-To save:
+To save, store the base bytes, a digest of them, and the buffer, together and atomically in
+your own store:
 
 ```rust,ignore
-let fst_bytes = set.persisted_fst_as_bytes();
-let pending = set.buffers_snapshot(); // Serialize with the `serde` feature
+let checkpoint = set.checkpoint();
+let base = checkpoint.base_bytes().to_vec();
+let digest = my_digest(&base);                        // your digest policy
+let buffer_json = serde_json::to_string(checkpoint.buffer())?;
 ```
 
-To restore:
+To restore, verify the digest before any byte is used, then rebuild the container:
 
 ```rust,ignore
+assert_eq!(my_digest(&base), digest);                 // reject the image on mismatch
+let buffer: CompactArenaSet = serde_json::from_str(&buffer_json)?;
 let set = IncrementalFstSet::from_data(
-    Some(fst_bytes),
-    Some(FstConfigOptions::new().with_initial_buffer(pending.into_buffer())),
+    Some(base),
+    Some(FstConfigOptions::new().with_initial_buffer(buffer)),
 )?;
 ```
 
-The persisted bytes are ordinary FST bytes: `fst::Set::new` / `fst::Map::new` can read
-them directly, which is also what the end-to-end tests assert.
+Use only bytes this crate produced under the digest rule. `from_data` checks only the FST
+header, so a damaged body can panic when it is read. `persisted_fst_as_bytes()` is a
+diagnostic accessor and is not a persistence path. The operating contract is in
+`experiments/chrysalis-first-flight-v01/CHRYSALIS-PRODUCTION-CONTRACT.md`.
 
 ## Tests and demo
 
 ```text
 cargo test --all-features
-cargo run --release --example demo   # requires the default `mmap` feature
+cargo run --release --example demo --features mmap   # the demo needs the opt-in `mmap` feature
 ```
 
 The E2E suite (`tests/e2e.rs`) covers:
@@ -147,4 +163,10 @@ models.
 Feature flags:
 
 - `serde` (default) — derive `Serialize`/`Deserialize` for the arena types and snapshots.
-- `mmap` (default) — `from_persisted_mmap` through `memmap2`.
+- `mmap` (opt-in) — `from_persisted_mmap` through `memmap2`. Its constructors are `unsafe`:
+  the caller must guarantee the mapped file is not modified while the container lives. This
+  feature is outside the qualified configuration; without it the crate contains no unsafe code.
+- `pulse` (opt-in, experiment-only) — hidden probes for the Pulse campaign. Not for production.
+
+The qualified configuration is the default feature set. The qualification evidence and the
+operating limits are in the release documents in `experiments/chrysalis-first-flight-v01/`.

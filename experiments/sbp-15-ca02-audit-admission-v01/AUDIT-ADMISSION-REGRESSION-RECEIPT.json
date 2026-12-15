@@ -1,0 +1,163 @@
+{
+  "all_negative_tests_passed": true,
+  "campaign": "sbp-15-ca02-audit-admission-v01",
+  "deterministic_6_audit_A0_B1_A2_B3": {
+    "admitted": 6,
+    "attempted": 6,
+    "authorized": 6,
+    "delivered": 6,
+    "dev_smoke_chains": [
+      {
+        "admitted": 0,
+        "attempted": 0,
+        "family": "F1",
+        "policy": "F0_unaudited",
+        "rejected": 0,
+        "used": 0,
+        "worker_admitted": 0,
+        "worker_used": 0
+      },
+      {
+        "admitted": 6,
+        "attempted": 6,
+        "family": "F1",
+        "policy": "F2_fixed2_weak",
+        "rejected": 0,
+        "used": 6,
+        "worker_admitted": 6,
+        "worker_used": 6
+      },
+      {
+        "admitted": 3,
+        "attempted": 3,
+        "family": "F1",
+        "policy": "F4_cond_thresh",
+        "rejected": 0,
+        "used": 3,
+        "worker_admitted": 3,
+        "worker_used": 3
+      },
+      {
+        "admitted": 4,
+        "attempted": 4,
+        "family": "F1",
+        "policy": "F5_governed_cert",
+        "rejected": 0,
+        "used": 2,
+        "worker_admitted": 4,
+        "worker_used": 2
+      },
+      {
+        "admitted": 0,
+        "attempted": 0,
+        "family": "F2",
+        "policy": "F0_unaudited",
+        "rejected": 0,
+        "used": 0,
+        "worker_admitted": 0,
+        "worker_used": 0
+      },
+      {
+        "admitted": 6,
+        "attempted": 6,
+        "family": "F2",
+        "policy": "F2_fixed2_weak",
+        "rejected": 0,
+        "used": 6,
+        "worker_admitted": 6,
+        "worker_used": 6
+      },
+      {
+        "admitted": 3,
+        "attempted": 3,
+        "family": "F2",
+        "policy": "F4_cond_thresh",
+        "rejected": 0,
+        "used": 3,
+        "worker_admitted": 3,
+        "worker_used": 3
+      },
+      {
+        "admitted": 3,
+        "attempted": 3,
+        "family": "F2",
+        "policy": "F5_governed_cert",
+        "rejected": 0,
+        "used": 1,
+        "worker_admitted": 3,
+        "worker_used": 1
+      }
+    ],
+    "generated": 6,
+    "ipc_pid": 14504,
+    "noop": 0,
+    "pass": true,
+    "rejected": 0,
+    "used": 6,
+    "worker_admitted": 6,
+    "worker_used": 6
+  },
+  "historical_20plus_slot_collision_reproduced": true,
+  "negative_admission_tests": [
+    {
+      "code": "DUPLICATE_EVENT_ID",
+      "pass": true,
+      "test": "T01_duplicate_audit_rejected"
+    },
+    {
+      "code": "OBSOLETE_AUTHORITY_SEQ",
+      "pass": true,
+      "test": "T02_stale_authority_seq_rejected"
+    },
+    {
+      "code": "REQUEST_TARGET_MISMATCH",
+      "pass": true,
+      "test": "T03_wrong_target_rejected"
+    },
+    {
+      "code": "WRONG_ROLE",
+      "pass": true,
+      "test": "T04_wrong_role_rejected"
+    },
+    {
+      "code": "REQUEST_VERSION_MISMATCH/REQUEST_SLOT_MISMATCH",
+      "pass": true,
+      "test": "T05_wrong_version_and_slot_rejected"
+    },
+    {
+      "code": "REQUEST_VECTOR_MISMATCH",
+      "pass": true,
+      "test": "T06_tampered_direction_rejected"
+    },
+    {
+      "code": "UNSOLICITED_AUDIT_REJECTED",
+      "pass": true,
+      "test": "T07_unsolicited_audit_rejected"
+    },
+    {
+      "code": "AUDIT_BUDGET_EXCEEDED",
+      "pass": true,
+      "test": "T08_over_budget_request_rejected"
+    },
+    {
+      "code": "VALID_NOOP",
+      "pass": true,
+      "test": "T09_valid_noop_excluded_from_design"
+    },
+    {
+      "code": "CERTIFICATE_CANDIDATE_MISMATCH|CERTIFICATE_EVIDENCE_MISMATCH|STALE_CERTIFICATE_VERSION",
+      "pass": true,
+      "test": "T10_cert_candidate_and_evidence_mismatch_rejected"
+    },
+    {
+      "code": "STALE_SHADOW_AGAINST_ADMITTED_OBS",
+      "pass": true,
+      "test": "T11_stale_shadow_after_new_obs_rejected"
+    },
+    {
+      "code": "svd_rel_diff=0.000e+00",
+      "pass": true,
+      "test": "T12_same_info_svd_agreement_and_valid_commit"
+    }
+  ]
+}

@@ -14,6 +14,8 @@ pub enum EmbeddingBatchOrder {
     #[default]
     Input,
     LengthBucketed,
+    /// Single-pass exact-token sorting paired with token-budget batching.
+    TokenBudgeted,
 }
 
 impl EmbeddingBatchOrder {
@@ -21,6 +23,7 @@ impl EmbeddingBatchOrder {
         match self {
             Self::Input => "input",
             Self::LengthBucketed => "length-bucketed",
+            Self::TokenBudgeted => "token-budgeted",
         }
     }
 }

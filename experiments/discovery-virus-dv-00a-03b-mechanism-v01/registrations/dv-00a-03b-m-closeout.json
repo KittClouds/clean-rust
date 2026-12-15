@@ -1,0 +1,307 @@
+{
+  "campaign": "discovery-virus-dv-00a-03b-mechanism",
+  "run_slug": "dv-00a-03b-m-v01",
+  "title": "Discovery Virus IV \u2014 Camp III-B.2 (DV-00A.3b-M \u00b7 Generalization of Admission Mechanism)",
+  "summary": "Executed standalone CPU-only native Rust DV-00A.3b-M mechanism branch (37/37 unit tests, Clippy 0 warnings, 25/25 negative controls, firewall_pass=true, 12/12 dv-acquisition-v1 Atlas adapter fixtures, fd_err=3.26e-11, K0..K4 max_diff=7.02e-7). Terminal disposition: MECHANISM_SUPPORTED__COMPUTATIONAL_ECONOMY_UNRESOLVED (GA-G0..G6,G8,G10,G11 PASS; GA-G7 FAIL; GA-G9 FAIL; GA-H08 & H11 NOT_SUPPORTED; GA-H10 PARTIALLY_SUPPORTED). Stage M0 proves frozen parent A3 is RANKING_LIMITED (no tau meets AR-G4; best F1=0.6076/0.6154). On GA_MECHANISM_FRESH (864 docs), M4_BALANCED_BC3 lifts exact F1 from 0.3953 (M0) and 0.6923 (M1_JOINT) to 0.8813 (P=0.9078, novelR=0.8563, jF1=0.6998, idType=0.9412, lower=0.7500, nested=1.0000). Honest negative results preserved: DEV_ORIGINAL regressed -0.0400 (0.9405 vs 0.9805, GA-G7 FAIL); W1_shortrun ran 53.71-69.90 ms p50 (>50ms GA-G9 FAIL under PROVISIONAL_PARTIAL_ISOLATION 47.61% host CPU); M5_SHARED_LOCAL (0.8670) lost to pooled M4 (0.8813); L_inv tied M3_ORDINARY (0.8889); GM02 0/36 accessible in P6_B02; GM10 twins 0/72 abstained at tau_type=0.45 despite 24/24 disambiguated recovery. Zero Atlas natural data touched.",
+  "status": "succeeded",
+  "config_sha256": {
+    "source_shortrun": "46e0435a6946baa60b00ba15ea30d222e78c04078cab02095477695bdb3fa7e3",
+    "r05_registry": "d8f8fde2f019a98d34646cd9954015091db2fdf4df4bf08e60d130735ef0c9b7",
+    "dev_original_manifest": "b718de066aa674cea2874d9e2a37305e64d370ea7eceb7b6cd51cd9b1a561e56",
+    "r5_exposed_panel": "7d8f1ceec24af501e0cc205ff21588e78683eb1a57cfc1510227ed89b6826c1b",
+    "ar_fresh_panel": "0c4b62703bee7c8c015678c4b465fe8585e4cd367ba583685e762c0c2d5ab6ba",
+    "ga_population_manifest": "2408ab735525785841019141b437a8bf69929163783272c55d5d30d485791d32",
+    "src_tree": "19c85b99c934b26ec3fb2bc971ed0ea7c5c6fd754d77925ca1084d8891f7572e",
+    "cargo_toml": "98cebc41148e9d285b8a815729430767d40351df937f4c3d30308273e2064a3c",
+    "cargo_lock": "f110efc5a3023371ed1bd6acf3190ddf2bb1be546d663943a3f5b1d3dbe1b155"
+  },
+  "source_sha256": {
+    "measured_executable": "f7ca04c3846e4b2a5c0458d8d4bcaf92e931f9e12b0da745a43e28517bb08198",
+    "parent_v03a_executable": "6cdef2fd693ccd5b0c160bbcaaecf2408c8a800f929518cf59f8af20e2e48132"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Antigravity",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": [
+      "Antigravity"
+    ]
+  },
+  "tags": [
+    "discovery-virus",
+    "dv-00a-3b-m",
+    "generalization-of-admission",
+    "camp-iii-b2",
+    "provisional-partial-isolation",
+    "ga-g7-fail",
+    "ga-g9-fail",
+    "ga-h08-not-supported",
+    "proposed",
+    "exploratory"
+  ],
+  "artifacts": [
+    {
+      "path": "../ACQUISITION-ADAPTER-FIXTURE-MANIFEST.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "12 positive/negative synthetic fixture SHA-256 manifest"
+    },
+    {
+      "path": "../ACQUISITION-ADAPTER-VALIDATION-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "12/12 dv-acquisition-v1 fail-closed fixture validation receipt"
+    },
+    {
+      "path": "../ADMISSION-RANKING-ATLAS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M0.1-M0.3 admission ranking & CAL-O feasibility atlas"
+    },
+    {
+      "path": "../AMBIGUITY-AND-INFORMATION-LIMITS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "GM08 unknown-type & GM10 public-twin ambiguity limits report"
+    },
+    {
+      "path": "../ATLAS-RENDEZVOUS-REQUIREMENTS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Preconditions and first experiments for DV-00A.3b-L Atlas rendezvous"
+    },
+    {
+      "path": "../BOUNDARY-COMPATIBILITY-ATLAS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M4 BC0/BC2/BC3/BC4 boundary compatibility atlas"
+    },
+    {
+      "path": "../BOUNDARY-COMPUTATION-ECONOMICS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "O(N L^2) LocalCandidateIndex & BC3 runtime cost report"
+    },
+    {
+      "path": "../CALIBRATION-TRANSPORT-REPORT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M7/M9 calibration transport & exposed DEV/R5/AR regression report"
+    },
+    {
+      "path": "../COUNTERFACTUAL-INVARIANCE-ATLAS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M3 counterfactual invariance & L_inv ablation atlas"
+    },
+    {
+      "path": "../CROSS-LAB-INHERITANCE.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Cross-lab FIREFLY CA-3/CA-4/SBP-06, Kestrel R13, and FPI inheritance"
+    },
+    {
+      "path": "../DV-ACQUISITION-INTERFACE-SCHEMA.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "JSON Schema for dv-acquisition-v1 read-only Atlas contract"
+    },
+    {
+      "path": "../DV-ACQUISITION-INTERFACE-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "dv-acquisition-v1 Atlas adapter interface & 12/12 fixture validation"
+    },
+    {
+      "path": "../DV00A3B-M-EXECUTION-CONTRACT-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "DV-00A.3b-M Prospective Execution Contract V01"
+    },
+    {
+      "path": "../EXISTENCE-TYPE-FACTORIZATION.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M0-M5 existence-type factorization report"
+    },
+    {
+      "path": "../FEATURE-DEPENDENCE-ATLAS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "C0..C4 vs generalized C5 feature dependence & GM02 gap atlas"
+    },
+    {
+      "path": "../FULL-PATH-ECONOMICS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M10 W0..W10 + W7_ORIG_RUNON_25K resource frontier (GA-G9 FAIL)"
+    },
+    {
+      "path": "../GA-MECHANISM-RESEARCH-CHARTER.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "DV-00A.3b-M Research Charter"
+    },
+    {
+      "path": "../GATE-DISPOSITION.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Frozen GA-G0..GA-G11 gate and terminal disposition receipt"
+    },
+    {
+      "path": "../HYPOTHESIS-DISPOSITION.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Frozen GA-H01..GA-H12 hypothesis dispositions receipt"
+    },
+    {
+      "path": "../INDEPENDENT-REPLAY-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Deterministic independent replay hash verification receipt"
+    },
+    {
+      "path": "../INFORMATION-FIREWALL-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Verified zero root/template/vocab overlap firewall receipt"
+    },
+    {
+      "path": "../LEARNING-ECONOMICS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Training latency, selection cost & retained state footprint report"
+    },
+    {
+      "path": "../MATHEMATICAL-EQUIVALENCE-REPORT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M2 math verification & K0..K4 equivalence report"
+    },
+    {
+      "path": "../MATHEMATICAL-VERIFICATION-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Finite-diff 3.26e-11, masked 0-grad & extreme stability receipt"
+    },
+    {
+      "path": "../MECHANISM-READINESS-REPORT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Overall gate summary and DV-00A.3b-L readiness assessment"
+    },
+    {
+      "path": "../NEGATIVE-CONTROL-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "25/25 MC01..MC25 negative controls & permutation collapse receipt"
+    },
+    {
+      "path": "../NEGATIVE-DATA-LEDGER.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Honest failures, failed gates, null ablations & sensing blind spots ledger"
+    },
+    {
+      "path": "../PAID-ACQUISITION-FRONTIER.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M5 160+0/8/16/32 paid acquisition frontier report"
+    },
+    {
+      "path": "../PARALLEL-EXPEDITION-BINDING.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Parallel Expedition Binding (Linguistic Atlas || DV-00A.3b-M)"
+    },
+    {
+      "path": "../PARENT-RECONCILIATION.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Parent DV-00A.3a M0.4 append-only reconciliation"
+    },
+    {
+      "path": "../POPULATION-MANIFEST.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "GA_ACQ/CAL/FRESH/CONTRAST/TWIN zero-leakage population manifest"
+    },
+    {
+      "path": "../RAW-BENCHMARK-RECEIPTS.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stage M10 raw child benchmark receipts"
+    },
+    {
+      "path": "../README.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Workspace README and quick build/run guide"
+    },
+    {
+      "path": "../RESOURCE-FRONTIER.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stage M10 3x5x30 latency, allocation & CPU telemetry frontier receipt"
+    },
+    {
+      "path": "../SCIENTIST-HANDOFF.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Scientist Handoff answering all 35 Section 20 questions Q1..Q35"
+    },
+    {
+      "path": "../SHARED-KERNEL-ECONOMICS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M10 K0..K4 5-channel sparse kernel economics report"
+    },
+    {
+      "path": "../SOURCE-FREEZE.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Frozen rustc, Cargo.toml, Cargo.lock, binary, source tree, and parent hashes"
+    },
+    {
+      "path": "../SUPERVISION-GEOMETRY-ATLAS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M5 SG0..SG5 fixed-budget supervision geometry atlas"
+    },
+    {
+      "path": "../SUPERVISION-LEDGER.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Complete supervision, derived negatives & unlabeled doc ledger"
+    },
+    {
+      "path": "../TYPE-SHIFT-AND-CONFUSION-ATLAS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage M6/M7 type shift, GM01..GM12 breakdown & OOD atlas"
+    },
+    {
+      "path": "../artifacts/receipts/STAGE-M0-ANATOMY.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stage M0.1..M0.4 parity, CAL-O & occurrence score distributions"
+    },
+    {
+      "path": "../artifacts/receipts/STAGE-M1-M9-RESULTS.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stage M1..M9 GA_MECHANISM_FRESH factorial, calibration & regression receipt"
+    },
+    {
+      "path": "../artifacts/receipts/STAGE-M5-SUPERVISION.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stage M5 SG0..SG5 & 160+0/8/16/32 supervision ladder receipt"
+    }
+  ]
+}

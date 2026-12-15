@@ -1,0 +1,36 @@
+{
+ "schema": "thist-crosswalk/v1",
+ "original_campaign_manifest": {
+  "path": "manifests/THIST-GF01-CAMPAIGN-MANIFEST-V01.json",
+  "bytes": 6331,
+  "sha256": "97aea790770d1e38943dbdabf4b0be13db9eb5622019a23334ccdf1629e2f0be",
+  "preserved_unchanged": true,
+  "files": 39
+ },
+ "changed_since_original_manifest": [
+  {
+   "path": "scripts/t99_register.py",
+   "registered_sha256": "d22ae4032a97fcb0df80311b23d5f9dd2ed6a7aa118d8a997f7383db6b865dec",
+   "registered_bytes": 12091,
+   "committed_sha256": "6557c51d1a663437502bd87a2a1a0bc78c744487560759a5453a3b8b971e7e0b",
+   "committed_bytes": 12113,
+   "registered_version_reconstructed_and_hash_matched": true,
+   "substitutions_registered_to_committed": [
+    {
+     "from": "\"arguments\": {\"reference\"",
+     "to": "\"arguments\": {\"domain\": \"notebook\", \"reference\"",
+     "why": "source_read requires the domain argument"
+    },
+    {
+     "from": "c.get(\"current_commit_id\")",
+     "to": "c.get(\"created_commit_id\")",
+     "why": "record_current has no current_commit_id field"
+    }
+   ]
+  }
+ ],
+ "registered_record_artifact_references": {
+  "checked": 36,
+  "mismatched": 0
+ }
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "kammi-stage0-open-generation-allocation-receipt/v1",
+  "disposition": "OPEN_GENERATION_ALLOCATOR_CHECK_COMPLETE__FULL_FILE_HASH_BUFFER_REMOVED__PEAK_UNCHANGED",
+  "scope": {
+    "isolated_scratch_generation_only": true,
+    "live_gateway_modified": false,
+    "production_source_retained": false,
+    "library_queue_investigated_or_modified": false,
+    "source_text_or_parsed_payload_logged": false,
+    "query_parity_run": false
+  },
+  "input": {
+    "store_dir": "D:/phoenix-target-overgraph/kammi-gateway-stage0-profile-scratch/run-01/refresh-store-v2",
+    "generation_id": "live-20261202T085007880Z",
+    "span_count": 10002,
+    "current_manifest_sha256": "d82137e36d49a4f66659dd8c7125ec4978a366db7ee37cf0049b8342d86aa1d1",
+    "manifest_integrity_check": "pass",
+    "file_count": 11,
+    "file_total_bytes": 157677985,
+    "largest_file": {
+      "name": "wild02_graph.phxw2",
+      "bytes": 67961766
+    }
+  },
+  "method": {
+    "probe_source": "stage0/diagnostics/stage0_open_alloc.rs",
+    "global_allocator": "System wrapper counting requested Rust allocation bytes",
+    "process_sampler_interval_ms": 25,
+    "build_profile": "dev_unoptimized",
+    "target_root": "D:/phoenix-target-overgraph/debug",
+    "probe_executable": "D:/phoenix-target-overgraph/debug/debug/examples/stage0_open_alloc.exe",
+    "load_path": "GenerationStore::open_generation",
+    "concurrent_loaders": ["embedding_and_tq", "qps", "wild02"],
+    "embedder_or_onnx_loaded": false
+  },
+  "attempts": [
+    {
+      "attempt": "A00",
+      "status": "NOT_RUN",
+      "reason": "Initial launcher path was wrong; Start-Process returned file not found. No process opened the generation."
+    },
+    {
+      "attempt": "R01",
+      "status": "PASS_WITH_PHASE_LABEL_CAVEAT",
+      "variant": "existing_fs_read_hash",
+      "open_ms": 13745.6613,
+      "after_open_live_requested_bytes": 174772676,
+      "peak_requested_bytes": 259681014,
+      "peak_private_bytes": 292921344,
+      "note": "One process sample at the drop boundary was labeled generation_held; allocator totals remain valid."
+    },
+    {
+      "attempt": "R02",
+      "status": "PASS_BASELINE",
+      "variant": "existing_fs_read_hash",
+      "open_ms": 10279.4068,
+      "after_open_live_requested_bytes": 174772676,
+      "peak_requested_bytes": 259681014,
+      "peak_private_bytes": 293466112,
+      "peak_working_set_bytes": 290287616,
+      "held_private_bytes": 224002048,
+      "held_working_set_bytes": 245780480,
+      "after_drop_live_requested_bytes": 25159,
+      "after_drop_private_bytes": 4435968,
+      "after_drop_working_set_bytes": 8802304
+    },
+    {
+      "attempt": "R03",
+      "status": "PASS_STREAMING_HASH_CANDIDATE",
+      "variant": "64kib_streaming_sha256_blake3",
+      "open_ms": 10643.2097,
+      "open_timings_ms": {
+        "manifest_verify": 6506.2488,
+        "snapshot_load": 208.6279,
+        "embedding_tq_open": 245.7018,
+        "qps_load": 3908.5665,
+        "wild02_load": 2187.9676,
+        "total_open": 10642.8774
+      },
+      "after_open_live_requested_bytes": 174772681,
+      "peak_requested_bytes": 259681019,
+      "peak_private_bytes": 292843520,
+      "peak_working_set_bytes": 289853440,
+      "held_private_bytes": 223383552,
+      "held_working_set_bytes": 245366784,
+      "after_drop_live_requested_bytes": 25164,
+      "after_drop_private_bytes": 4972544,
+      "after_drop_working_set_bytes": 9482240,
+      "all_manifest_sha256_and_blake3_checks": "pass"
+    }
+  ],
+  "comparison": {
+    "cumulative_requested_allocation_reduction_bytes": 157671922,
+    "sum_of_hashed_files_bytes": 157677985,
+    "difference_bytes": 6063,
+    "cumulative_allocation_reduction_mib": 150.413,
+    "live_requested_heap_change_bytes": 5,
+    "peak_requested_heap_change_bytes": 5,
+    "peak_private_change_bytes": -622592,
+    "peak_working_set_change_bytes": -434176,
+    "interpretation": "Streaming removes nearly one temporary full-file buffer per hashed file, but did not lower the observed process or allocator peak. The small process-memory differences are not treated as a peak improvement."
+  },
+  "comparison_limit": {
+    "prior_owned_inventory_bytes": 108671415,
+    "prior_owned_inventory_mib": 103.64,
+    "prior_inventory_generation": "live-20261202T075535193Z",
+    "prior_inventory_span_count": 9957,
+    "note": "The prior structural-capacity estimate is from a different generation and is not directly additive or directly comparable to this runtime allocator count."
+  },
+  "source_restoration": {
+    "generation_rs_restored": true,
+    "generation_rs_sha256": "CA5864C9591323DAE10F21670A243FFD347CEE01F895FDB545BDCC285822E6D1",
+    "probe_source_archived": true,
+    "probe_source_sha256": "34CB040CD112166722C3B94174E4283520500260F3050D91B7D213B3EDAE5DB6",
+    "candidate_patch_archived": true,
+    "runtime_example_source_removed": true
+  },
+  "operational_check": {
+    "gateway_port": "127.0.0.1:4196",
+    "gateway_status": "ok",
+    "library_enabled": true,
+    "library_indexed_files": 10898,
+    "pending_queue": 340,
+    "oldest_pending_age_ms": 199549616,
+    "queue_modified": false
+  },
+  "scratch_cleanup": {
+    "path": "D:/phoenix-target-overgraph/kammi-gateway-stage0-profile-scratch/run-01",
+    "status": "not_removed",
+    "file_count": 102,
+    "bytes": 1370879701,
+    "reason": "Earlier recursive deletion was rejected by the execution tool policy; no alternate removal path was used."
+  }
+}

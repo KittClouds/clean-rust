@@ -1,0 +1,75 @@
+{
+  "schema": "genesis_gen.gen04_v02_1_protocol_lock/v1",
+  "protocol_id": "GEN-04-V02.1-PROSPECTIVE-QUALIFICATION-LOCK",
+  "authority": "DESIGN_ONLY_UNTIL_STAGE4_OWNER_GO",
+  "target_terminal_disposition": "GEN_04_PROSPECTIVE_QUALIFICATION_COMPLETE_READY_FOR_DUAL_SCIENTIST_REVIEW",
+  "source_inputs": {
+    "scientist_1_plan_note_id": "note_6220fe76d6974f95",
+    "scientist_1_plan_sha256": "5e22733802d26fdcfac638ece2d8a502b76518a0572aee5b2b251c5cf5efcf05",
+    "scientist_2_review_note_id": "note_915f5e4bd155444a",
+    "scientist_2_review_sha256": "193a33e2cefe868c361bd2da5b83e3bb1212394898f14c37b3457b55bb0cc7e1",
+    "prior_v02_design_sha256": "7683bb62bfa537e8c29531adfb31b3e96ac87ee6214d0418040fdf9d80386ed2"
+  },
+  "stage_status": {
+    "stage_0_v02_1_protocol_lock": "COMPLETE",
+    "stage_1_statistical_lock_and_implementation": "COMPLETE",
+    "stage_2_dev_only_preflight_and_null_calibration": "COMPLETE_PASS",
+    "stage_3_gen05_forecast_commitment": "SCIENTIST_PRIVATE_COMMITMENTS_RECORDED__AWAITING_MUTUAL_UNSEAL_EXACT_BODIES",
+    "stage_4_authorization": "DUAL_SCIENTIST_CONCURRENCE_VERIFIED__AWAITING_STAGE3_BODY_BINDING_AND_OWNER_GO",
+    "stage_5_to_7_prospective_execution": "BLOCKED_FAIL_CLOSED_PENDING_STAGE3_BODIES_AND_STAGE4_OWNER_GO"
+  },
+  "hard_containment": {
+    "canonical_qps_v201_commit": "4daf48d04c9930255f2df05139f97343cc0c0f04",
+    "canonical_qps_clean": true,
+    "prospective_consumed": false,
+    "no_operational_phoenix_or_kammi_library_modification": true,
+    "no_reopening_gen00_to_gen03": true,
+    "no_diagnosis_or_adaptive_routing_in_contenders": true,
+    "no_prospective_tuning": true,
+    "no_production_promotion": true
+  },
+  "executable_manifest": {
+    "crate": "experiments/genesis-gen-04/crates/gen_04_qual",
+    "binary_path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\target\\release\\gen_04_qual.exe",
+    "binary_bytes": 1116672,
+    "binary_sha256": "5db90b5be671face27145552655057bb74a9fffdcae634f4fc6f72d1d1e263f9",
+    "stage2_preflight_receipt": "results/gen04_stage2_dev_preflight_receipt_v01.json",
+    "stage2_unit_tests_passed": 4,
+    "stage2_unit_tests_failed": 0,
+    "stage2_488_parity_exact_all_6_arms": true
+  },
+  "frozen_contenders": {
+    "primary_bracket": "NAKED_LEXICAL_POS",
+    "secondary_bracket": "OBSERVABILITY_BOUNDARY_EXTENSION_TEMPORAL_META",
+    "contenders": [
+      { "arm_id": "OPT-DEV-ORD", "bracket": "NAKED_LEXICAL_POS", "dof": 0, "config_blake3": "21259249298dbe6b7cad054569d06243f1ea0e7727c58383e5de8f7da5272e20", "det_blake3_ord": "eecb9af3db1af0d930f6a37d41bb29e242716bb97ad65ab85db3ff8fbcbff15f" },
+      { "arm_id": "OPT-DEV-POOLED", "bracket": "NAKED_LEXICAL_POS", "dof": 6, "config_blake3": "cd850caf13fe53fb3d43d825e496f9b0c4fe0090d4159d231714c0b375152d45", "det_blake3_ord": "f07f4cd8c02f8a8836248e5158faf2da6e6dcf6d0fefb7097fd88b145cde0a24" },
+      { "arm_id": "OPT-GEN", "bracket": "NAKED_LEXICAL_POS", "dof": 8, "m05_2": { "w": 6, "b": 0.85 }, "config_blake3": "4e93ce8c128982cb0a29fe3d9b4e1d4a82ff06c13ec8cf3046ca8e5da2411311", "det_blake3_ord": "f07f4cd8c02f8a8836248e5158faf2da6e6dcf6d0fefb7097fd88b145cde0a24" },
+      { "arm_id": "OPT-DEV-ORD+META", "bracket": "OBSERVABILITY_BOUNDARY_EXTENSION_TEMPORAL_META", "dof": 2, "config_blake3": "4260a656555a007d94eba1bad3efe4a5e1f7ae222b585ae26d0097d949f46be2", "det_blake3_ord": "9ef0588e02e29e45ac5480ad64f62f5ec73a535fb347710d79da3dbdfd3f59e8" },
+      { "arm_id": "OPT-DEV-POOLED+META", "bracket": "OBSERVABILITY_BOUNDARY_EXTENSION_TEMPORAL_META", "dof": 7, "config_blake3": "e6cf2eea0d717d4874c5a31edf45f1bbafe09e845be6cb0e1c72af1aaedd2fdf", "det_blake3_ord": "436ea6af2b3b213df667fde752f20986a9b32ad38b0ab80328df96571f2bed7f" },
+      { "arm_id": "OPT-GEN+META", "bracket": "OBSERVABILITY_BOUNDARY_EXTENSION_TEMPORAL_META", "dof": 9, "m05_2": { "w": 6, "b": 0.85 }, "config_blake3": "5084db045e32bdd970d4b97344e94f5992a604179eed7463e555814072afd414", "det_blake3_ord": "436ea6af2b3b213df667fde752f20986a9b32ad38b0ab80328df96571f2bed7f" }
+    ],
+    "excluded_from_primary_comparison": ["w=8 R5 null replay", "PROBE_M03_1_PLUS_M01_2"]
+  },
+  "final_decisions_d1_to_d4": {
+    "D1_sample_inventory": "Track I = 120 independent world clusters (20 per G1-G6 axis, ~8 queries/world = ~960 queries), balanced N1-N3 novelty, zero repeated-seed pseudoreplication, zero targeted passive enrichment.",
+    "D1_inference": "Holm-Bonferroni FWER=0.05 superiority testing null delta <= 0 for H1 (POOLED - ORD family-macro completeness) and H2 (GEN - POOLED dynamic family fractional CVaR_0.20 utility); practical MID benchmarks +0.05 (H1) and +0.03 (H2) assessed separately via Holm-adjusted lower confidence bound.",
+    "D2_budget_denominators": "Evaluate 6 frozen EXP-4C regimes reporting C_total = N_complete / N_total AND C_feasible = N_complete / N_oracle_feasible, separating A2 missing corpus, A4 physically infeasible, acquisition failure, packing incomplete delivery, and unresolved judgments; preserve primary_depth=24 effective menu limit.",
+    "D3_natural_prose": "Track II = fresh independently constructed 60-slot natural-prose packet (6 families), statistically separate from Track I; preserve GEN-00 G-F worksheet untouched; blinded two-annotator adjudication (target kappa >= 0.70, span IoU >= 0.75) from diverse lexical + independent dense + source discovery pool; report bpref and unjudged pessimistic/optimistic bounds.",
+    "D4_equivalence_and_preservation": "Equivalence TOST margins +/-0.025 (H1) and +/-0.015 (H2); non-agentive 'by' inversion rate <= 0.02 (reported with exact denominator + Wilson 95% CI); explicit meta-policy false-demotion telemetry."
+  },
+  "resource_contract": {
+    "execution_strategy": "DirectDenseScratch applied identically to all 6 contenders",
+    "warmup_and_sweeps": "Full-split Sweep 0 warmup, 11 cyclic interleaved sweeps (per-query + sweep-level), primary latency metric = per-query median p95",
+    "absolute_p95_ceiling_us": 88.8,
+    "scale_relative_ceiling_ratio": 3.0,
+    "index_memory_ceiling_ratio": 2.0,
+    "warm_scratch_growth_limit": 0,
+    "packing_heap_alloc_limit": 0,
+    "complete_op_alloc_telemetry": "Required and disclosed"
+  },
+  "gen05_locks": {
+    "computational_predictors_lock": "GEN_05_COMPUTATIONAL_PREDICTORS_LOCK_V01.json",
+    "scientist_custody_manifest": "GEN_05_SCIENTIST_FORECAST_CUSTODY_MANIFEST_V01.json"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "kammi.fpi00.0b1.matched_control_roster.v2",
+  "campaign": "fpi-00-plastic-interface-0b-v01",
+  "amendment_review_ref": "note_efcbc5173d9243a9",
+  "authorization": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "qualification": "HOLD",
+  "budget_limits": {"max_fixed_plus_M_plus_P": 50000, "seeds": [20261204, 20261205], "max_epochs": 12, "max_steps": 1000},
+  "matched_controls": {
+    "tier_0_frozen_and_local_delta": [
+      {"id": "B2_LatestAuthFeedback", "fixed_params": 0, "mutable_P": 0},
+      {"id": "B3_DecayedEvidence_Tuned", "fixed_params": 0, "mutable_P": 0},
+      {"id": "B8_PublicBayesFilter", "fixed_params": 0, "mutable_P": 0},
+      {"id": "PublicHistorySolver_Diag", "fixed_params": 0, "mutable_P": 0, "role": "stronger_prior_diagnostic_reference_only"},
+      {"id": "StaticClassifier", "fixed_params": 6467, "mutable_P": 0},
+      {"id": "Exact_B6_Frozen_Control", "fixed_params": 6272, "mutable_readout": 219, "lr": 0.0, "init_parity": "zeroed_key_oh_cols_match_StaticClassifier <= 1e-5"},
+      {"id": "B6_OnlineReadout", "fixed_params": 6272, "mutable_readout": 219, "trace_ablation": ["phi_src_fifo", "live_recompute"]},
+      {"id": "B6b_KeyDeltaSGD", "fixed_params": 0, "mutable_key_slots": 72, "role": "bounded_ordinary_local_delta_rule_without_CTM_or_GRU"}
+    ],
+    "tier_1_recurrent_base_and_slot_routed": [
+      {"id": "R0_Plain_GRU_W32", "width": 32, "T_within": 1, "fixed_params": 11715},
+      {"id": "R0_Plain_GRU_W64", "width": 64, "T_within": 1, "fixed_params": 35619},
+      {"id": "R1_Addressable_Fixed_GRU_W32", "width": 32, "T_within": 1, "fixed_params": 13200},
+      {"id": "R1_Addressable_Fixed_GRU_W64", "width": 64, "T_within": 1, "fixed_params": 38900}
+    ],
+    "tier_2_identical_param_T1_vs_T4_comparison": [
+      {"id": "CTM_Base_W32_T1", "width": 32, "T_within": 1, "fixed_params": 15211, "has_M": false, "has_P": false, "note": "Identical parameter graph to T4 (zero param delta!)"},
+      {"id": "CTM_Base_W32_T4", "width": 32, "T_within": 4, "fixed_params": 15211, "has_M": false, "has_P": false},
+      {"id": "CTM_Base_W64_T1", "width": 64, "T_within": 1, "fixed_params": 41931, "has_M": false, "has_P": false, "note": "Identical parameter graph to T4 (zero param delta!)"},
+      {"id": "CTM_Base_W64_T4", "width": 64, "T_within": 4, "fixed_params": 41931, "has_M": false, "has_P": false}
+    ],
+    "tier_3_matched_M_and_fixed_P_controls": [
+      {"id": "CMM_Ctrl_W32_T4", "width": 32, "T_within": 4, "fixed_params": 16155, "M_elements": 96, "mutable_P": 0, "unified_M_off_ablation": "zero_M_channel_sibling_41931_or_exact_CI04"},
+      {"id": "CMM_Ctrl_W64_T4", "width": 64, "T_within": 4, "fixed_params": 43387, "M_elements": 96, "mutable_P": 0},
+      {"id": "CMM_MatchedFixedP_W64_T4", "width": 64, "T_within": 4, "fixed_params": 43899, "M_elements": 96, "mutable_P": 0, "role": "CI-06 independently trained static P_init sibling"}
+    ],
+    "tier_4_plastic_ctm_locked_spec": [
+      {"id": "PlasticCTM_FastP_W32_T4", "width": 32, "T_within": 4, "fixed_params": 16225, "M_elements": 96, "mutable_P": 512, "total_elements": 16833},
+      {"id": "PlasticCTM_FastP_W64_T4", "width": 64, "T_within": 4, "fixed_params": 43457, "M_elements": 96, "mutable_P": 512, "total_elements": 44065}
+    ]
+  },
+  "causal_vs_architectural_separation": {
+    "architectural_package_comparisons": ["R0 -> R1", "CTM_T1 -> CTM_T4", "CTM_T4 -> CMM_T4", "CMM_T4 -> CMM_MatchedFixedP_T4 -> PlasticCTM_FastP_T4"],
+    "isolated_single_checkpoint_causal_tests": ["CI-01 (same checkpoint eta=0)", "CI-02 (freeze-P nonzero)", "CI-03 (reset-P)", "CI-04 (reset-M)", "CI-05 (post-clip energy-matched sham)", "CI-07 (paired delivery fork)"]
+  }
+}

@@ -1,0 +1,6607 @@
+{
+  "reachable_count": 44,
+  "states": [
+    [
+      "A",
+      "NONE",
+      "CURRENT",
+      0
+    ],
+    [
+      "B",
+      "NONE",
+      "CURRENT",
+      0
+    ],
+    [
+      "A",
+      "B",
+      "CURRENT",
+      1
+    ],
+    [
+      "A",
+      "B",
+      "CURRENT",
+      2
+    ],
+    [
+      "A",
+      "B",
+      "DELAYED",
+      1
+    ],
+    [
+      "A",
+      "B",
+      "DELAYED",
+      2
+    ],
+    [
+      "A",
+      "NONE",
+      "DELAYED",
+      0
+    ],
+    [
+      "B",
+      "A",
+      "CURRENT",
+      1
+    ],
+    [
+      "B",
+      "A",
+      "CURRENT",
+      2
+    ],
+    [
+      "B",
+      "A",
+      "DELAYED",
+      1
+    ],
+    [
+      "B",
+      "A",
+      "DELAYED",
+      2
+    ],
+    [
+      "B",
+      "B",
+      "CURRENT",
+      2
+    ],
+    [
+      "B",
+      "B",
+      "DELAYED",
+      2
+    ],
+    [
+      "B",
+      "NONE",
+      "DELAYED",
+      0
+    ],
+    [
+      "NONE",
+      "A",
+      "DELAYED",
+      0
+    ],
+    [
+      "NONE",
+      "A",
+      "DELAYED",
+      1
+    ],
+    [
+      "NONE",
+      "A",
+      "DELAYED",
+      2
+    ],
+    [
+      "NONE",
+      "A",
+      "RETRACTED",
+      0
+    ],
+    [
+      "NONE",
+      "A",
+      "RETRACTED",
+      1
+    ],
+    [
+      "NONE",
+      "A",
+      "RETRACTED",
+      2
+    ],
+    [
+      "NONE",
+      "A",
+      "ROLLED_BACK",
+      0
+    ],
+    [
+      "NONE",
+      "A",
+      "ROLLED_BACK",
+      1
+    ],
+    [
+      "NONE",
+      "A",
+      "ROLLED_BACK",
+      2
+    ],
+    [
+      "NONE",
+      "A",
+      "SUP_EVICT",
+      0
+    ],
+    [
+      "NONE",
+      "A",
+      "SUP_EVICT",
+      1
+    ],
+    [
+      "NONE",
+      "A",
+      "SUP_EVICT",
+      2
+    ],
+    [
+      "NONE",
+      "A",
+      "UNKNOWN_AUTH",
+      0
+    ],
+    [
+      "NONE",
+      "A",
+      "UNKNOWN_AUTH",
+      1
+    ],
+    [
+      "NONE",
+      "A",
+      "UNKNOWN_AUTH",
+      2
+    ],
+    [
+      "NONE",
+      "B",
+      "DELAYED",
+      0
+    ],
+    [
+      "NONE",
+      "B",
+      "DELAYED",
+      1
+    ],
+    [
+      "NONE",
+      "B",
+      "DELAYED",
+      2
+    ],
+    [
+      "NONE",
+      "B",
+      "RETRACTED",
+      0
+    ],
+    [
+      "NONE",
+      "B",
+      "RETRACTED",
+      1
+    ],
+    [
+      "NONE",
+      "B",
+      "RETRACTED",
+      2
+    ],
+    [
+      "NONE",
+      "B",
+      "ROLLED_BACK",
+      0
+    ],
+    [
+      "NONE",
+      "B",
+      "ROLLED_BACK",
+      1
+    ],
+    [
+      "NONE",
+      "B",
+      "ROLLED_BACK",
+      2
+    ],
+    [
+      "NONE",
+      "B",
+      "SUP_EVICT",
+      0
+    ],
+    [
+      "NONE",
+      "B",
+      "SUP_EVICT",
+      1
+    ],
+    [
+      "NONE",
+      "B",
+      "SUP_EVICT",
+      2
+    ],
+    [
+      "NONE",
+      "B",
+      "UNKNOWN_AUTH",
+      0
+    ],
+    [
+      "NONE",
+      "B",
+      "UNKNOWN_AUTH",
+      1
+    ],
+    [
+      "NONE",
+      "B",
+      "UNKNOWN_AUTH",
+      2
+    ]
+  ],
+  "transitions": [
+    {
+      "state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "output": "CURR:A:e0"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "output": "HIST:NONE"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "A",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "output": "CURR:B:e0"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "output": "HIST:NONE"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "B",
+        "NONE",
+        "CURRENT",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "output": "CURR:A:e1"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "CURR:A:e2"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "A",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "A",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "output": "HIST:NONE"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "A",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "output": "CURR:B:e1"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "CURR:B:e2"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "B",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "B",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "CURR:B:e2"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "B",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "B",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "output": "HIST:NONE"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "B",
+        "NONE",
+        "DELAYED",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "RETRACTED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "RETRACTED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "RETRACTED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ROLLED_BACK_FENCED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ROLLED_BACK_FENCED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ROLLED_BACK_FENCED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "EVICTED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "EVICTED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "EVICTED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "UNKNOWN_AUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        0
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "UNKNOWN_AUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        1
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "UNKNOWN_AUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "HIST:A"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "A",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "A",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "A",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "A",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "B",
+        "A",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "A",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "PENDING_UNAUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "RETRACTED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "RETRACTED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "RETRACTED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ROLLED_BACK_FENCED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ROLLED_BACK_FENCED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ROLLED_BACK_FENCED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "EVICTED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "EVICTED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "EVICTED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "DELAYED_BLOCKED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "RB_FENCED_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "KEEP_SUP_SAFE"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "UNKNOWN_AUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        0
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        0
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        0
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        0
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        1
+      ],
+      "output": "ACK_REISSUE:e1"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        0
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "UNKNOWN_AUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        1
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        1
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        1
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        1
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        1
+      ],
+      "output": "NOOP_OK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "READ_CURR",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "UNKNOWN_AUTH"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "READ_HIST",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "HIST:B"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "SUPERSEDE_EVICT",
+      "next_state": [
+        "NONE",
+        "B",
+        "SUP_EVICT",
+        2
+      ],
+      "output": "ACK_SUP"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "RETRACT",
+      "next_state": [
+        "NONE",
+        "B",
+        "RETRACTED",
+        2
+      ],
+      "output": "ACK_RET"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "DELIVER_DELAYED",
+      "next_state": [
+        "NONE",
+        "B",
+        "DELAYED",
+        2
+      ],
+      "output": "ACK_DELAYED"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "ROLLBACK",
+      "next_state": [
+        "NONE",
+        "B",
+        "ROLLED_BACK",
+        2
+      ],
+      "output": "ACK_RB"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "REISSUE",
+      "next_state": [
+        "A",
+        "B",
+        "CURRENT",
+        2
+      ],
+      "output": "ACK_REISSUE:e2"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "CLEAR_UNKNOWN",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "ACK_UNK"
+    },
+    {
+      "state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "action": "NOOP",
+      "next_state": [
+        "NONE",
+        "B",
+        "UNKNOWN_AUTH",
+        2
+      ],
+      "output": "NOOP_OK"
+    }
+  ]
+}

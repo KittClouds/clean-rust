@@ -1,0 +1,207 @@
+{
+  "contract": "dv00a.independent-offset-controls/v1",
+  "offset_oracle": "verbatim UTF-8 literal str::find and slice assertions, independent of normalize::canonicalize and token::tokenize",
+  "controls_total": 10,
+  "controls_passed": 10,
+  "all_pass": true,
+  "controls": [
+    {
+      "id": "OC01_astral_emoji_offsets",
+      "description": "4-byte UTF-8 emoji and mathematical bold prefix shifts byte offsets without distorting exact span slices",
+      "expected_a0_spans": [
+        "𝔐ira Tass"
+      ],
+      "observed_a0_spans": [
+        "𝔐ira Tass"
+      ],
+      "expected_a1_spans": [
+        "𝔐ira Tass"
+      ],
+      "observed_a1_spans": [
+        "𝔐ira Tass"
+      ],
+      "combined_matches_components": true,
+      "valid_utf8_offsets": true,
+      "pass": true
+    },
+    {
+      "id": "OC02_multibyte_umlaut_and_cjk",
+      "description": "2-byte Latin umlaut and 3-byte CJK tokens yield exact UTF-8 byte boundaries",
+      "expected_a0_spans": [
+        "Zoë Vale",
+        "東京 Gate"
+      ],
+      "observed_a0_spans": [
+        "Zoë Vale",
+        "東京 Gate"
+      ],
+      "expected_a1_spans": [
+        "Zoë Vale",
+        "東京 Gate"
+      ],
+      "observed_a1_spans": [
+        "Zoë Vale",
+        "東京 Gate"
+      ],
+      "combined_matches_components": true,
+      "valid_utf8_offsets": true,
+      "pass": true
+    },
+    {
+      "id": "OC03_curly_quotes_and_possessive",
+      "description": "Curly quotes and possessive apostrophes resolve exact base label bytes",
+      "expected_a0_spans": [
+        "Ryan",
+        "Quicksave"
+      ],
+      "observed_a0_spans": [
+        "Ryan",
+        "Quicksave"
+      ],
+      "expected_a1_spans": [
+        "Ryan’s friend,” said",
+        "said Quicksave"
+      ],
+      "observed_a1_spans": [
+        "Ryan’s friend,” said",
+        "said Quicksave"
+      ],
+      "combined_matches_components": true,
+      "valid_utf8_offsets": true,
+      "pass": true
+    },
+    {
+      "id": "OC04_normalization_collisions",
+      "description": "Typographic apostrophe and em-dash fold to ASCII patterns while preserving original UTF-8 byte spans",
+      "expected_a0_spans": [
+        "T’ssa Kor",
+        "Mar—El Point"
+      ],
+      "observed_a0_spans": [
+        "T’ssa Kor",
+        "Mar—El Point"
+      ],
+      "expected_a1_spans": [
+        "T’ssa Kor",
+        "Mar—El Point"
+      ],
+      "observed_a1_spans": [
+        "T’ssa Kor",
+        "Mar—El Point"
+      ],
+      "combined_matches_components": true,
+      "valid_utf8_offsets": true,
+      "pass": true
+    },
+    {
+      "id": "OC05_sentence_boundaries",
+      "description": "Cross-period and cross-blank-line spans are rejected by A1; intra-sentence match emits",
+      "expected_a0_spans": [
+        "House of\n\nVale",
+        "House of Vale"
+      ],
+      "observed_a0_spans": [
+        "House of\n\nVale",
+        "House of Vale"
+      ],
+      "expected_a1_spans": [
+        "House of Vale"
+      ],
+      "observed_a1_spans": [
+        "House of Vale"
+      ],
+      "combined_matches_components": true,
+      "valid_utf8_offsets": true,
+      "pass": true
+    },
+    {
+      "id": "OC06_bounded_slot_width_6_vs_7",
+      "description": "Slot width 6 emits exact span while width 7 is outside the bounded grammar",
+      "expected_a0_spans": [],
+      "observed_a0_spans": [],
+      "expected_a1_spans": [
+        "alpha a b c d e f omega"
+      ],
+      "observed_a1_spans": [
+        "alpha a b c d e f omega"
+      ],
+      "combined_matches_components": true,
+      "valid_utf8_offsets": true,
+      "pass": true
+    },
+    {
+      "id": "OC07_overlapping_hypotheses",
+      "description": "A0 leftmost-longest keeps first overlap only; A1 preserves both overlapping candidates",
+      "expected_a0_spans": [
+        "Vale of Oren"
+      ],
+      "observed_a0_spans": [
+        "Vale of Oren"
+      ],
+      "expected_a1_spans": [
+        "Vale of Oren",
+        "Oren Tass"
+      ],
+      "observed_a1_spans": [
+        "Vale of Oren",
+        "Oren Tass"
+      ],
+      "combined_matches_components": true,
+      "valid_utf8_offsets": true,
+      "pass": true
+    },
+    {
+      "id": "OC08_lowercase_slot_vs_a0_gate",
+      "description": "A0 rejects lowercase proper name brin; A1 admits lowercase slot surfaces without capitalization gate",
+      "expected_a0_spans": [
+        "house of vale"
+      ],
+      "observed_a0_spans": [
+        "house of vale"
+      ],
+      "expected_a1_spans": [
+        "brin walked to house",
+        "house of vale"
+      ],
+      "observed_a1_spans": [
+        "brin walked to house",
+        "house of vale"
+      ],
+      "combined_matches_components": true,
+      "valid_utf8_offsets": true,
+      "pass": true
+    },
+    {
+      "id": "OC09_oov_slot_isolation",
+      "description": "OOV slot token enters scan-local overlay, emits exact span, and does not leak to subsequent scans",
+      "expected_a0_spans": [],
+      "observed_a0_spans": [],
+      "expected_a1_spans": [
+        "chapter xq_unseen_99 branching"
+      ],
+      "observed_a1_spans": [
+        "chapter xq_unseen_99 branching"
+      ],
+      "combined_matches_components": true,
+      "valid_utf8_offsets": true,
+      "pass": true
+    },
+    {
+      "id": "OC10_ambiguous_and_alias_resolution",
+      "description": "Equal-authority derived short forms stay Ambiguous([1, 2]); explicit alias resolves Unique(3)",
+      "expected_a0_spans": [
+        "Mercer",
+        "Quicksave"
+      ],
+      "observed_a0_spans": [
+        "Mercer",
+        "Quicksave"
+      ],
+      "expected_a1_spans": [],
+      "observed_a1_spans": [],
+      "combined_matches_components": true,
+      "valid_utf8_offsets": true,
+      "pass": true
+    }
+  ]
+}

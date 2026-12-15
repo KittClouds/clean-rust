@@ -1,0 +1,9 @@
+# Hypothesis Disposition (`SBP-05`)
+
+| Hypothesis | Claim Summary | Empirical Outcome | Disposition |
+|---|---|---|---|
+| `M5a` | Bounded adaptive allocation improves realized net utility over strongest deployable fixed baseline under nonstationary workloads | On `W05_abrupt_zipf_to_scan` (`T=1000, H=500`), `C08` achieves **`+27.74%`** `L_T` reduction vs `C02`; on faster `W06_recurring_H200` (`H=200`), detection lag narrows win to `+3.77%` (`regret = +0.09` vs `C09`) | **CONDITIONALLY SUPPORTED (`H >= 500` clears `>= 10%` gate)** / **BOUNDED AT `H=200` (detection latency narrows win)** |
+| `M5b` | Switching-cost-aware control (`H* = C/g`) reduces thrashing and net loss vs naive switching | `C08` strictly defeats `C05_naive_instant_switch` on `W07_oscillating_fast_H10` (`True`) | **SUPPORTED (vs naive switching)** |
+| `M5c` | Safe authority conversion holds iff `D_old <= D_new`, and `2^m-1` collapsed distinctions cannot be recovered by memory expansion | Exhaustive `N=8` passes `256/256` conservative (`op1b` & `op6b` fail), and `M3`/`M4q`/`M6` achieve `0.0` hazards across 9 lifecycle scenarios | **SUPPORTED (Exact Safety Proof + Empirical Lifecycle)** |
+| `M2R` | Candidate sets rescue ambiguous noisy IDs (`A00` stale > 0 -> `A04`), trading valid availability via `GroupOR` saturation | `t100_sat = 0.5257` -> `t500_sat = 0.6536` under `A04`; heuristic shrinking (`A05`) violates soundness | **SUPPORTED (Sharp Saturation Tradeoff Confirmed)** |
+| `M4R` | Task-weighted SVD outperforms unweighted SVD on low-variance protected directions, **but** is conditionally beaten at equal total bytes for small `k` | `AN3` beats `AN1` on low-variance `K_P`, **but** `AN4` direct snapshots dominate `AN3` (`0.0000` drift, lower bytes) at `2,048 B` | **REFUTED AS UNIVERSAL / CONDITIONALLY DELIMITED** |

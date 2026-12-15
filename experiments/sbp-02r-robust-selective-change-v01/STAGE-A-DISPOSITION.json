@@ -1,0 +1,422 @@
+{
+  "campaign": "sbp-02r-robust-selective-change-v01",
+  "stage": "A",
+  "status": "STAGE_A_COMPLETE_SEAMS_LOCALIZED",
+  "gates": {
+    "stage_b_clean_math_and_robust_socp": "CLEARED_UNAFFECTED",
+    "stage_c_fresh_temporal_and_iter2_ablations": "CLEARED_WITH_ISOLATED_STATE_AND_EXPLICIT_NOOP_CONTRACT",
+    "sbp02_d4_old_harness_claims": "BLOCKED_HARNESS_MUTATED_VCUR_IN_PLACE",
+    "sbp02_1024B_hybrid_within_1024B_claim": "BLOCKED_ACTUAL_1504B_EXCEEDED_BUDGET_AND_ZERO_TIEBREAK",
+    "sbp02_ce09_orthonormal_claim": "RECONCILED_RHO_0_96_MIDPOINT_NOT_ORTHONORMAL"
+  },
+  "a1_d4_localization": {
+    "sbp02_exact_replay": {
+      "final_target_err_mean": 0.0,
+      "protected_drift_mean": 0.47546,
+      "noop_err_mean": 0.0,
+      "slot_drift_2_11_vs_vinit_mean": 0.47546,
+      "g08_write_misroutes": 0,
+      "g08_read_misroutes": 0,
+      "g08_total_writes": 1500,
+      "first_divergent_events_sample": [
+        {
+          "seed": 101,
+          "ep": 0,
+          "step": 0,
+          "tgt": 0,
+          "routed_slot": 0,
+          "diff_v_shared_vs_v_init": 16.926369157396504,
+          "step_noop_err": 0.0
+        },
+        {
+          "seed": 101,
+          "ep": 1,
+          "step": 0,
+          "tgt": 0,
+          "routed_slot": 0,
+          "diff_v_shared_vs_v_init": 15.958082223780602,
+          "step_noop_err": 0.0
+        },
+        {
+          "seed": 101,
+          "ep": 2,
+          "step": 0,
+          "tgt": 0,
+          "routed_slot": 0,
+          "diff_v_shared_vs_v_init": 14.14199302891654,
+          "step_noop_err": 0.0
+        }
+      ],
+      "episode_traces_sample": [
+        {
+          "seed": 101,
+          "ep": 0,
+          "prot_drift_vs_V_init": 0.573327,
+          "slot_drift_vs_V_init": 0.573327,
+          "tgt_err_vs_V_shared": 0.0,
+          "noop_err_mean": 0.0,
+          "sp_k0_Vinit0_cos": 0.88,
+          "V_shared_2_minus_V_init_2_norm": 0.715335
+        },
+        {
+          "seed": 101,
+          "ep": 1,
+          "prot_drift_vs_V_init": 0.48368,
+          "slot_drift_vs_V_init": 0.48368,
+          "tgt_err_vs_V_shared": 0.0,
+          "noop_err_mean": 0.0,
+          "sp_k0_Vinit0_cos": 0.88,
+          "V_shared_2_minus_V_init_2_norm": 0.822485
+        },
+        {
+          "seed": 101,
+          "ep": 2,
+          "prot_drift_vs_V_init": 0.403717,
+          "slot_drift_vs_V_init": 0.403717,
+          "tgt_err_vs_V_shared": 0.0,
+          "noop_err_mean": 0.0,
+          "sp_k0_Vinit0_cos": 0.88,
+          "V_shared_2_minus_V_init_2_norm": 0.879387
+        }
+      ],
+      "root_cause_explanation": "CONTAMINATION DEFECT IN SBP-02 HARNESS (`exp01_worlds_cd.py` lines 269-291): The `for mk in mechs:` loop mutated `V_cur` in-place (`V_cur[:, tgt] = v_req`, line 291) without resetting `V_cur = V_init.copy()` between mechanisms! Prior dense mechanisms (`G01..G06`) wrote noisy `M @ K_clean[:, tgt]` estimates back into `V_cur`, drifting `V_cur` away from `V_init`. When `G08` ran last, it faithfully copied the already-mutated `V_cur` into `sp_v` (`sp_v[tgt] = V_cur[:, tgt]` so `sp_v[b] - old_v = 0.0` => `noop_err = 0.0000` and `final_target_err = 0.0000` relative to mutated `V_cur`), while scoring `aft - V_init` revealed the inherited `0.4755` drift from prior mechanisms' in-place contamination of `V_cur`!"
+    },
+    "isolated_clean_g08_replay": {
+      "unchanged_value_replacement_sp_v": {
+        "final_target_err_mean": 0.0,
+        "protected_drift_2_11_mean": 0.0,
+        "noop_err_mean": 0.0,
+        "write_misroutes_over_1500": 0,
+        "read_misroutes_over_360": 0
+      },
+      "explicit_zero_increment_noop": {
+        "final_target_err_mean": 0.0,
+        "protected_drift_2_11_mean": 0.0,
+        "noop_err_mean": 0.0,
+        "write_misroutes_over_1500": 0,
+        "read_misroutes_over_360": 0
+      }
+    }
+  },
+  "a2_capacity_reconciliation": {
+    "bug_explanation_1024B": "SBP-02 (`exp01_worlds_cd.py` lines 420-423) decoded missing/evicted sparse items to `np.zeros(16)`, yielding `cb @ np.zeros(16) == 0` for all 20 codebook rows. `np.argmax(zeros)` deterministically returned index `0`, giving a spurious `+1/20 = +0.0500` free hit (`6/20 = 0.3000 -> 0.3500`) whenever item `t == 0` had been evicted. Additionally, SBP-02 charged `hybrid_cache_plus_dense` (`16x16` float32 M = 1024 B + 3 cache slots = 480 B => 1,504 B algorithm-managed) into the `1,024 B` bin by checking `(b_bytes - 512) // 160` while keeping `M_h` at full `16x16` (1,024 B), exceeding its nominal 1,024 B cap by 480 B; AND the `8,192 B` preregistered budget row was omitted.",
+    "shared_codebook_bytes": 1280,
+    "rows": [
+      {
+        "budget_bytes": 1024,
+        "n_episodes": 120,
+        "n_queries": 2400,
+        "sparse_max_slots": 6,
+        "hybrid_cache_slots": 3,
+        "bugged_sbp02_sparse_acc": 0.35,
+        "sparse_repaired_content_acc": 0.3,
+        "sparse_exact_slot_capacity_ratio": 0.3,
+        "sparse_unknown_abstain_rate": 0.6971,
+        "sparse_wrong_evict_rate": 0.0029,
+        "dense_G02_1024B_acc": 0.6529,
+        "dense_G04_dual_acc": 0.9996,
+        "hybrid_cache_plus_dense_acc": 0.7729,
+        "footprints_bytes": {
+          "dense_G02": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 0,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 0,
+            "cached_obs_bytes": 0,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 1024,
+            "total_with_shared_codebook_bytes": 2304,
+            "peak_bytes_including_temp": 2304
+          },
+          "sparse_LRU": {
+            "persistent_repr_bytes": 0,
+            "param_bytes": 0,
+            "address_vectors_bytes": 384,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 192,
+            "cached_obs_bytes": 384,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 960,
+            "total_with_shared_codebook_bytes": 2240,
+            "peak_bytes_including_temp": 2240
+          },
+          "hybrid_sbp02_nominal": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 192,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 96,
+            "cached_obs_bytes": 192,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 1504,
+            "total_with_shared_codebook_bytes": 2784,
+            "peak_bytes_including_temp": 2784
+          },
+          "dense_G04_dual": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 1280,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 0,
+            "cached_obs_bytes": 0,
+            "temp_solver_alloc_bytes": 4096,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 2304,
+            "total_with_shared_codebook_bytes": 3584,
+            "peak_bytes_including_temp": 7680
+          }
+        },
+        "hybrid_exceeds_budget_when_1024B_dense_counted": true
+      },
+      {
+        "budget_bytes": 2048,
+        "n_episodes": 120,
+        "n_queries": 2400,
+        "sparse_max_slots": 12,
+        "hybrid_cache_slots": 4,
+        "bugged_sbp02_sparse_acc": 0.65,
+        "sparse_repaired_content_acc": 0.6,
+        "sparse_exact_slot_capacity_ratio": 0.6,
+        "sparse_unknown_abstain_rate": 0.3971,
+        "sparse_wrong_evict_rate": 0.0029,
+        "dense_G02_1024B_acc": 0.6613,
+        "dense_G04_dual_acc": 0.9983,
+        "hybrid_cache_plus_dense_acc": 0.7937,
+        "footprints_bytes": {
+          "dense_G02": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 0,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 0,
+            "cached_obs_bytes": 0,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 1024,
+            "total_with_shared_codebook_bytes": 2304,
+            "peak_bytes_including_temp": 2304
+          },
+          "sparse_LRU": {
+            "persistent_repr_bytes": 0,
+            "param_bytes": 0,
+            "address_vectors_bytes": 768,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 384,
+            "cached_obs_bytes": 768,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 1920,
+            "total_with_shared_codebook_bytes": 3200,
+            "peak_bytes_including_temp": 3200
+          },
+          "hybrid_sbp02_nominal": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 256,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 128,
+            "cached_obs_bytes": 256,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 1664,
+            "total_with_shared_codebook_bytes": 2944,
+            "peak_bytes_including_temp": 2944
+          },
+          "dense_G04_dual": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 1280,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 0,
+            "cached_obs_bytes": 0,
+            "temp_solver_alloc_bytes": 4096,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 2304,
+            "total_with_shared_codebook_bytes": 3584,
+            "peak_bytes_including_temp": 7680
+          }
+        },
+        "hybrid_exceeds_budget_when_1024B_dense_counted": false
+      },
+      {
+        "budget_bytes": 4096,
+        "n_episodes": 120,
+        "n_queries": 2400,
+        "sparse_max_slots": 25,
+        "hybrid_cache_slots": 4,
+        "bugged_sbp02_sparse_acc": 1.0,
+        "sparse_repaired_content_acc": 1.0,
+        "sparse_exact_slot_capacity_ratio": 1.0,
+        "sparse_unknown_abstain_rate": 0.0,
+        "sparse_wrong_evict_rate": 0.0,
+        "dense_G02_1024B_acc": 0.6604,
+        "dense_G04_dual_acc": 0.9996,
+        "hybrid_cache_plus_dense_acc": 0.7983,
+        "footprints_bytes": {
+          "dense_G02": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 0,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 0,
+            "cached_obs_bytes": 0,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 1024,
+            "total_with_shared_codebook_bytes": 2304,
+            "peak_bytes_including_temp": 2304
+          },
+          "sparse_LRU": {
+            "persistent_repr_bytes": 0,
+            "param_bytes": 0,
+            "address_vectors_bytes": 1280,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 640,
+            "cached_obs_bytes": 1280,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 3200,
+            "total_with_shared_codebook_bytes": 4480,
+            "peak_bytes_including_temp": 4480
+          },
+          "hybrid_sbp02_nominal": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 256,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 128,
+            "cached_obs_bytes": 256,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 1664,
+            "total_with_shared_codebook_bytes": 2944,
+            "peak_bytes_including_temp": 2944
+          },
+          "dense_G04_dual": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 1280,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 0,
+            "cached_obs_bytes": 0,
+            "temp_solver_alloc_bytes": 4096,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 2304,
+            "total_with_shared_codebook_bytes": 3584,
+            "peak_bytes_including_temp": 7680
+          }
+        },
+        "hybrid_exceeds_budget_when_1024B_dense_counted": false
+      },
+      {
+        "budget_bytes": 8192,
+        "n_episodes": 120,
+        "n_queries": 2400,
+        "sparse_max_slots": 51,
+        "hybrid_cache_slots": 4,
+        "bugged_sbp02_sparse_acc": 1.0,
+        "sparse_repaired_content_acc": 1.0,
+        "sparse_exact_slot_capacity_ratio": 1.0,
+        "sparse_unknown_abstain_rate": 0.0,
+        "sparse_wrong_evict_rate": 0.0,
+        "dense_G02_1024B_acc": 0.6704,
+        "dense_G04_dual_acc": 0.9992,
+        "hybrid_cache_plus_dense_acc": 0.81,
+        "footprints_bytes": {
+          "dense_G02": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 0,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 0,
+            "cached_obs_bytes": 0,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 1024,
+            "total_with_shared_codebook_bytes": 2304,
+            "peak_bytes_including_temp": 2304
+          },
+          "sparse_LRU": {
+            "persistent_repr_bytes": 0,
+            "param_bytes": 0,
+            "address_vectors_bytes": 1280,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 640,
+            "cached_obs_bytes": 1280,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 3200,
+            "total_with_shared_codebook_bytes": 4480,
+            "peak_bytes_including_temp": 4480
+          },
+          "hybrid_sbp02_nominal": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 256,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 128,
+            "cached_obs_bytes": 256,
+            "temp_solver_alloc_bytes": 0,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 1664,
+            "total_with_shared_codebook_bytes": 2944,
+            "peak_bytes_including_temp": 2944
+          },
+          "dense_G04_dual": {
+            "persistent_repr_bytes": 1024,
+            "param_bytes": 0,
+            "address_vectors_bytes": 1280,
+            "address_table_bytes": 0,
+            "provenance_collision_meta_bytes": 0,
+            "cached_obs_bytes": 0,
+            "temp_solver_alloc_bytes": 4096,
+            "optimizer_bytes": 0,
+            "shared_codebook_bytes": 1280,
+            "algorithm_managed_bytes": 2304,
+            "total_with_shared_codebook_bytes": 3584,
+            "peak_bytes_including_temp": 7680
+          }
+        },
+        "hybrid_exceeds_budget_when_1024B_dense_counted": false
+      }
+    ]
+  },
+  "a3_ce09_reconciliation": {
+    "ce09_notation_reconciliation": {
+      "correlated_keys_rho0_96_cos": 0.989949,
+      "analytic_formula_corr": "sqrt((1 + rho)/2) = sqrt(0.98) = 0.989949",
+      "orthonormal_keys_cos": 0.707107,
+      "analytic_formula_orth": "sqrt(1/2) = 0.707107",
+      "explanation": "SBP-02 CE-09 reused variable names (e0, e1) assigned to correlated keys (k0_c, k1_c with rho=0.96), giving 0.9899; standard orthonormal basis gives 0.7071."
+    },
+    "genuine_twin_history_fixture": {
+      "n_twin_episodes": 200,
+      "tv_distance_public_histories": 0.0,
+      "always_commit_error_rate": 0.5,
+      "conditional_error_when_committed_after_defer": 0.0,
+      "defer_coverage_on_ambiguous_twins": 0.0,
+      "defer_rate": 1.0,
+      "conclusion": "Equal cosine alone does not define full history equivalence unless TV(P(H|W=0), P(H|W=1)) = 0; true twin-history equivalence enforces Bayes error = 0.50 without abstention regardless of mechanism."
+    }
+  },
+  "source_receipts_sha256": "4edacb2dd57d61acf8f3343e0968c5404856b46e03268fe6da582745f6e2993e"
+}

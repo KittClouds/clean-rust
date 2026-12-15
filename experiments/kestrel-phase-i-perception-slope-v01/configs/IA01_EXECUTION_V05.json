@@ -1,0 +1,46 @@
+{
+  "schema": "kestrel-phase-i.ia01-execution-config.v5",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "experiment": "IA01_MENTION_NEGATIVE_SAMPLING",
+  "parent_execution_config_path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01_EXECUTION_V04.json",
+  "parent_execution_config_sha256": "2a93261e51c5fb797abce6583cfac366a918fdff5ab9068b12d4151a4bd99050",
+  "parent_execution_freeze_path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_EXECUTION_FREEZE_V05.json",
+  "parent_execution_freeze_sha256": "96659c9dc1e5bd60057f34404d07f71dae496c5084204682b44b164e8456d387",
+  "execution_status": "FROZEN_BEFORE_REMAINING_FITS",
+  "only_change": "Snapshot the final scalar loss before the memory cleanup deletes graph-bearing tensors, so a completed checkpoint can receive its standard telemetry receipt. This does not change forward inputs, labels, gradients, optimizer updates, sampling, minibatch order or stopping criteria.",
+  "scientific_contract_unchanged": true,
+  "training": {
+    "arms": ["uniform_control", "overlap_curriculum"],
+    "seeds": [101, 202, 303],
+    "updates_per_fit": 600,
+    "optimizer_updates_total": 3600,
+    "train_documents": 1957,
+    "backbone_updates": 0,
+    "parameter_limit_exclusive": 10000000,
+    "fit_output_path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/{arm}/seed-{seed}",
+    "resume_from_partial_state": false
+  },
+  "runner": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v04.py",
+    "sha256": "570fe88b7de2cf57cbda1076dbb10ef8b29abb7324564e3ce6022bbd1c77fb0e"
+  },
+  "completed_v05_fit_exception": {
+    "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-101/TRAINING_RECEIPT.json",
+    "sha256": "7a2a35323c1c4328f8660792613a41658ce565d8e7ff4cbe7a724123ad086183",
+    "checkpoint_sha256": "00601fe4de6c591da7458c114911b2749378b00000c0a5ca7d0a3632a0dfb02d",
+    "status": "600 updates completed; checkpoint strict-load passed; receipt reconstructed with unavailable telemetry explicitly null"
+  },
+  "validation": {
+    "syntax_check_required_before_fit": true,
+    "output_must_be_absent_before_fit": true,
+    "fit_receipt_must_be_written_before_next_candidate": true
+  },
+  "partial_attempt_policy": "Preserve the V05 completed fit and all three earlier interrupted attempts. Never overwrite or resume them. Remaining five candidates start from registered initialization.",
+  "boundaries": {
+    "dev_targets_used_for_fitting": false,
+    "gold_upstream_diagnostic": false,
+    "qual_or_protected_contact": false,
+    "backbone_weight_modification": false,
+    "production_integration": false
+  }
+}

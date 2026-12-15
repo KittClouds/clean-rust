@@ -1,0 +1,166 @@
+{
+  "campaign": "genesis-camp-iv-atlas-i",
+  "run_slug": "atlas-00-instrument-qualification-v02-20261206",
+  "title": "ATLAS-00 instrument qualification v02: not passed; 100K bridge not admitted",
+  "summary": "Run status 'succeeded' records completed evidence capture; the ATLAS-00 STAGE RESULT IS NOT PASSED. Instrument evidence only; no scaled experiment run. Synthetic supervisor 12/12 (initial failure preserved). Independent streaming verifier 16/16 synthetic; real Convergence P2-header sidecars (8 files) reproduce recorded digests and counts, plain vs final copies identical, peak working set 19.8 MiB. Six supervised cargo invocations: four failed at build or feature compile (charged, kept); CV3 feature-set library tests 66 pass; ig01m_instrument 67 pass. Defects: idx_p2_quicksilver compile errors in direct_runtime.rs; default build route fails; tree identity constants not reproducible from bytes. Exactness gaps: external identity mapping untested, channel boundaries partial. Supervisor v1 not independently audited; v2 pending. 100K bridge NOT admitted. Proposed authority, metadata-only retention, AI-only review. NOT a scientific result.",
+  "status": "succeeded",
+  "source_sha256": {
+    "supervisor_v1": "a863270a34f22fd2c57552fcb0d8ef631c05c9006ba84468fff4e399adcaa9aa",
+    "gen_engine_Cargo_toml_frozen": "ff9f54e11522fec083ec3c2844cc9292075fa58459a595a9aeffe8df73ac062c",
+    "gen_engine_Cargo_lock_frozen": "d5b9e16816c2a5949c0e669e78690d950b936d53a6badfc5a7897d00aabd75a0"
+  },
+  "config_sha256": {
+    "status_v02": "7adc035ef0328e20a7eee3ca4e94c21796f8a4c4137c0fbe1a4bb9d9d3612b76",
+    "coverage_map": "ee3b64e1f0f1ba813a22b5761812e6d90e4c1ad5f7642e5f0729d45bbb8c28be"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Code under owner directive MONOLITH-IV-ATLAS-I-V01 (ATLAS-00, partial)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "MONOLITH",
+    "Camp IV",
+    "ATLAS-I",
+    "ATLAS-00",
+    "instrument",
+    "not-passed",
+    "partial",
+    "proposed-evidence",
+    "metadata-only"
+  ],
+  "artifacts": [
+    {
+      "path": "scripts/atlas_supervisor.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "ATLAS-I supervisor v1 (under audit; v2 pending)"
+    },
+    {
+      "path": "scripts/atlas_stream_verify.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "Independent streaming IG-01M verifier"
+    },
+    {
+      "path": "scripts/atlas_verify_convergence_sidecars.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "Real-sidecar verification driver"
+    },
+    {
+      "path": "scripts/atlas_bound_run.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "Mandatory bound execution gate"
+    },
+    {
+      "path": "scripts/atlas_child_logged.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "Logged child wrapper"
+    },
+    {
+      "path": "scripts/atlas_tree_identity.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "Tree identity recipe test (no recipe reproduces recorded constants)"
+    },
+    {
+      "path": "qualification/qualify_atlas_supervisor.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "Supervisor synthetic qualification driver"
+    },
+    {
+      "path": "qualification/qualify_atlas_stream_verify.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "Verifier synthetic qualification driver"
+    },
+    {
+      "path": "receipts/ATLAS-00-SUPERVISOR-QUALIFICATION-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Supervisor 12/12 synthetic receipt"
+    },
+    {
+      "path": "receipts/ATLAS-00-SUPERVISOR-INITIAL-FAILURE-LEDGER-V01.jsonl",
+      "artifact_class": "receipt",
+      "media_type": "application/x-ndjson",
+      "label": "Preserved initial supervisor failure ledger"
+    },
+    {
+      "path": "receipts/ATLAS-00-STREAM-VERIFIER-QUALIFICATION-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Verifier 16/16 synthetic receipt"
+    },
+    {
+      "path": "receipts/ATLAS-00-CONVERGENCE-SIDECAR-STREAM-VERIFY-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Real P2-header sidecar stream verification"
+    },
+    {
+      "path": "receipts/ATLAS-CAMPAIGN-LEDGER.jsonl",
+      "artifact_class": "log",
+      "media_type": "application/x-ndjson",
+      "label": "Supervised campaign ledger, six invocations"
+    },
+    {
+      "path": "ATLAS-00-EXACTNESS-COVERAGE-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Exactness coverage map and defects"
+    },
+    {
+      "path": "ATLAS-00-STATUS-V02.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "ATLAS-00 not passed; 100K bridge not admitted"
+    },
+    {
+      "path": "receipts/cargo-logs/cargo-test.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Cargo test log (supervised)"
+    },
+    {
+      "path": "receipts/cargo-logs/cargo-test-lib-tests.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Cargo test log (supervised)"
+    },
+    {
+      "path": "receipts/cargo-logs/cargo-test-lib-and-named-tests.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Cargo test log (supervised)"
+    },
+    {
+      "path": "receipts/cargo-logs/cargo-test-ig01m-instrument.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Cargo test log (supervised)"
+    },
+    {
+      "path": "receipts/cargo-logs/cargo-test-codec-features-lib.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Cargo test log (supervised)"
+    },
+    {
+      "path": "receipts/cargo-logs/cargo-test-cv3-features-lib.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "Cargo test log (supervised)"
+    }
+  ]
+}

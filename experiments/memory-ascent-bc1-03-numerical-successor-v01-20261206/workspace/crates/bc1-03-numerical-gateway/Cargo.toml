@@ -1,0 +1,33 @@
+[package]
+name = "memory-ascent-bc1-03-numerical-gateway"
+version = "0.4.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "bc1_03_numerical_gateway"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bc1-03-numerical-gateway"
+path = "src/main.rs"
+
+[dependencies]
+memory-ascent-bc1-03-core = { path = "../bc1-03-core" }
+memory-ascent-vector = { path = "../../../../memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-vector" }
+memory-ascent-first-breath = { path = "../../../../memory-ascent-ii-02d-native-vector-organ-v01/workspace/crates/memory-ascent-first-breath" }
+memory-ascent-bc1-02 = { path = "../../../../memory-ascent-bc1-02-20261204" }
+serde_json = "=1.0.145"
+sha2 = "=0.10.9"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_JobObjects",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+tempfile = "=3.24.0"

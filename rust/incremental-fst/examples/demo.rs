@@ -75,7 +75,8 @@ fn set_demo(path: &std::path::Path) -> Result<(), Box<dyn std::error::Error>> {
     // Fold everything in, write the FST, and map it back from the file.
     set.force_rebuild()?;
     std::fs::write(path, set.persisted_fst_as_bytes())?;
-    let reloaded = IncrementalFstSet::from_persisted_mmap(path, None)?;
+    // SAFETY: nothing modifies `path` while `reloaded` is alive in this demo.
+    let reloaded = unsafe { IncrementalFstSet::from_persisted_mmap(path, None) }?;
     assert_eq!(reloaded.len()?, model.len());
     assert_eq!(
         reloaded.stream()?.collect::<Vec<_>>(),

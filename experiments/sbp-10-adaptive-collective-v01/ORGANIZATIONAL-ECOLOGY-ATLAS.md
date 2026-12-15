@@ -1,0 +1,62 @@
+# ORGANIZATIONAL-ECOLOGY-ATLAS · FIREFLY XII (`SBP-10 Stage D`)
+
+Evaluated `14` policies across `4` environmental regimes (`5 families x 24 = 120` episodes/cell, `T=500`). `DEV` fixed baseline: `M2_grouped_cow`.
+
+| Regime | Policy | Total Loss | Step Loss | Regret vs Best Fixed | Switches | Mig Bytes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `stationary_sparse` | `M0_sparse_exact` | 3.62 | 0.00723 | +0.00 | 0.00 | 0.0 |
+| `stationary_sparse` | `M1_compact_shared` | 9.29 | 0.01858 | +5.67 | 0.00 | 0.0 |
+| `stationary_sparse` | `M2_grouped_cow` | 6.97 | 0.01394 | +3.35 | 0.00 | 0.0 |
+| `stationary_sparse` | `M3_isolated_tmr` | 19.63 | 0.03926 | +16.01 | 0.00 | 0.0 |
+| `stationary_sparse` | `best_DEV_fixed` | 6.97 | 0.01394 | +3.35 | 0.00 | 0.0 |
+| `stationary_sparse` | `instant_switch` | 5.14 | 0.01028 | +1.52 | 11.00 | 39424.0 |
+| `stationary_sparse` | `periodic_switch` | 11.20 | 0.02239 | +7.58 | 19.00 | 68480.0 |
+| `stationary_sparse` | `threshold_switch` | 5.20 | 0.01041 | +1.59 | 10.62 | 38080.0 |
+| `stationary_sparse` | `hysteresis_switch` | 8.97 | 0.01794 | +5.35 | 0.00 | 0.0 |
+| `stationary_sparse` | `cost_aware_switch` | 7.52 | 0.01505 | +3.91 | 8.15 | 29209.6 |
+| `stationary_sparse` | `centralized_same_info` | 7.52 | 0.01505 | +3.91 | 8.15 | 29209.6 |
+| `stationary_sparse` | `CCOR_regulator` | 7.25 | 0.01450 | +3.63 | 7.48 | 26820.3 |
+| `stationary_sparse` | `sham_reorg` | 9.47 | 0.01894 | +5.85 | 0.00 | 24320.0 |
+| `stationary_sparse` | `offline_dp_oracle` | 3.36 | 0.00671 | -0.26 | -1.00 | 0.0 |
+| `slow_crossover` | `M0_sparse_exact` | 234.91 | 0.46981 | +215.57 | 0.00 | 0.0 |
+| `slow_crossover` | `M1_compact_shared` | 93.97 | 0.18794 | +74.64 | 0.00 | 0.0 |
+| `slow_crossover` | `M2_grouped_cow` | 19.33 | 0.03867 | +0.00 | 0.00 | 0.0 |
+| `slow_crossover` | `M3_isolated_tmr` | 21.40 | 0.04279 | +2.06 | 0.00 | 0.0 |
+| `slow_crossover` | `best_DEV_fixed` | 19.33 | 0.03867 | +0.00 | 0.00 | 0.0 |
+| `slow_crossover` | `instant_switch` | 38.71 | 0.07741 | +19.37 | 92.14 | 387637.1 |
+| `slow_crossover` | `periodic_switch` | 128.13 | 0.25626 | +108.80 | 19.00 | 68480.0 |
+| `slow_crossover` | `threshold_switch` | 20.26 | 0.04051 | +0.92 | 10.62 | 40787.7 |
+| `slow_crossover` | `hysteresis_switch` | 21.33 | 0.04267 | +2.00 | 0.00 | 0.0 |
+| `slow_crossover` | `cost_aware_switch` | 22.43 | 0.04485 | +3.09 | 4.86 | 17460.8 |
+| `slow_crossover` | `centralized_same_info` | 22.43 | 0.04485 | +3.09 | 4.86 | 17460.8 |
+| `slow_crossover` | `CCOR_regulator` | 22.15 | 0.04431 | +2.82 | 4.21 | 15131.2 |
+| `slow_crossover` | `sham_reorg` | 21.83 | 0.04367 | +2.50 | 0.00 | 24320.0 |
+| `slow_crossover` | `offline_dp_oracle` | 11.00 | 0.02200 | -8.33 | -1.00 | 0.0 |
+| `rapid_oscillation` | `M0_sparse_exact` | 230.56 | 0.46113 | +211.83 | 0.00 | 0.0 |
+| `rapid_oscillation` | `M1_compact_shared` | 90.03 | 0.18006 | +71.30 | 0.00 | 0.0 |
+| `rapid_oscillation` | `M2_grouped_cow` | 18.73 | 0.03746 | +0.00 | 0.00 | 0.0 |
+| `rapid_oscillation` | `M3_isolated_tmr` | 21.31 | 0.04262 | +2.58 | 0.00 | 0.0 |
+| `rapid_oscillation` | `best_DEV_fixed` | 18.73 | 0.03746 | +0.00 | 0.00 | 0.0 |
+| `rapid_oscillation` | `instant_switch` | 45.16 | 0.09033 | +26.43 | 120.51 | 472737.1 |
+| `rapid_oscillation` | `periodic_switch` | 124.87 | 0.24973 | +106.13 | 19.00 | 68480.0 |
+| `rapid_oscillation` | `threshold_switch` | 40.40 | 0.08080 | +21.67 | 56.64 | 208887.7 |
+| `rapid_oscillation` | `hysteresis_switch` | 20.73 | 0.04146 | +2.00 | 0.00 | 0.0 |
+| `rapid_oscillation` | `cost_aware_switch` | 26.81 | 0.05362 | +8.08 | 1.95 | 7002.7 |
+| `rapid_oscillation` | `centralized_same_info` | 26.81 | 0.05362 | +8.08 | 1.95 | 7002.7 |
+| `rapid_oscillation` | `CCOR_regulator` | 23.26 | 0.04651 | +4.52 | 1.88 | 6804.3 |
+| `rapid_oscillation` | `sham_reorg` | 21.23 | 0.04246 | +2.50 | 0.00 | 24320.0 |
+| `rapid_oscillation` | `offline_dp_oracle` | 15.30 | 0.03059 | -3.44 | -1.00 | 0.0 |
+| `deceptive_telemetry` | `M0_sparse_exact` | 278.39 | 0.55678 | +271.55 | 0.00 | 0.0 |
+| `deceptive_telemetry` | `M1_compact_shared` | 8.66 | 0.01732 | +1.82 | 0.00 | 0.0 |
+| `deceptive_telemetry` | `M2_grouped_cow` | 6.84 | 0.01367 | +0.00 | 0.00 | 0.0 |
+| `deceptive_telemetry` | `M3_isolated_tmr` | 19.61 | 0.03922 | +12.78 | 0.00 | 0.0 |
+| `deceptive_telemetry` | `best_DEV_fixed` | 6.84 | 0.01367 | +0.00 | 0.00 | 0.0 |
+| `deceptive_telemetry` | `instant_switch` | 14.71 | 0.02943 | +7.88 | 46.50 | 197904.0 |
+| `deceptive_telemetry` | `periodic_switch` | 106.97 | 0.21393 | +100.13 | 19.00 | 68480.0 |
+| `deceptive_telemetry` | `threshold_switch` | 15.08 | 0.03015 | +8.24 | 41.20 | 175347.2 |
+| `deceptive_telemetry` | `hysteresis_switch` | 8.84 | 0.01767 | +2.00 | 0.00 | 0.0 |
+| `deceptive_telemetry` | `cost_aware_switch` | 8.84 | 0.01767 | +2.00 | 0.00 | 0.0 |
+| `deceptive_telemetry` | `centralized_same_info` | 8.84 | 0.01767 | +2.00 | 0.00 | 0.0 |
+| `deceptive_telemetry` | `CCOR_regulator` | 9.09 | 0.01817 | +2.25 | 1.00 | 3584.0 |
+| `deceptive_telemetry` | `sham_reorg` | 9.34 | 0.01867 | +2.50 | 0.00 | 24320.0 |
+| `deceptive_telemetry` | `offline_dp_oracle` | 3.47 | 0.00693 | -3.37 | -1.00 | 0.0 |

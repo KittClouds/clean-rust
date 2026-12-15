@@ -1,0 +1,70 @@
+{
+  "identity": "MEMORY-ASCENT-BC1-02-VERIFICATION-V01",
+  "directive": "MEMORY-ASCENT-BC1-02-V01",
+  "workspace": "experiments/memory-ascent-bc1-02-20261204",
+  "target": "G:\\memory-ascent-bc1-02-target",
+  "parent_pin": {
+    "status": "PASS",
+    "manifest_sha256": "9d2c803c456ee1aff24590ea4659fb117444440f9d1947f12ad9eac45598b0a4",
+    "declared_files": 28,
+    "matched": 28,
+    "mismatches": 0,
+    "parent_mutated": false
+  },
+  "gates": {
+    "C0_source_reconnaissance": {
+      "status": "PASS",
+      "detail": "BC1-01 source and read/publication paths inspected. Owner index mapping was not identified in bounded references; synthetic correspondence proceeded as directed."
+    },
+    "C1_coordinate_and_passport": {
+      "status": "PASS",
+      "detail": "Distinct generation-bound ordinal, resource/revision, payload, occurrence, and byte interval identities; 5-table schema retained."
+    },
+    "C2_synthetic_correspondence": {
+      "status": "PASS",
+      "checks": [
+        "two ordinal arrangements resolved to independent expected source revisions, types, ranges, bytes, and values",
+        "identical bytes under distinct resource IDs remained distinct",
+        "multiple revisions and same-range typed occurrences resolved correctly",
+        "UTF-8, CRLF, arbitrary binary, batch bounds, wrong generation, unknown ordinal, duplicate ordinal serialization, malformed population, and invalid range controls exercised"
+      ]
+    },
+    "C3_physical_access": {
+      "status": "PASS",
+      "detail": "Existing range, verified owned snapshot, and full-digest incremental BLOB batch compared under identical schedules; economics and integrity contracts reported separately."
+    },
+    "C4_atomic_generation_publication": {
+      "status": "PASS",
+      "checks": [
+        "source head change rejected within publication transaction",
+        "population membership addition and withdrawal rejected as stale read sets",
+        "competing generation writes produced one winner",
+        "idempotent replay returned original receipt and conflicting key reuse was rejected",
+        "before-commit and after-commit process interruptions recovered correctly",
+        "backup restored current generation and resolved exact source bytes"
+      ]
+    },
+    "C5_validity_and_historical_reads": {
+      "status": "PASS",
+      "detail": "CURRENT, STALE, UNAVAILABLE, and INVALID states are distinct; explicit historical resolution is supported."
+    },
+    "C6_regression_and_economics": {
+      "status": "PASS",
+      "integration_tests_passed": 16,
+      "inherited_integration_tests_passed": 8,
+      "new_integration_tests_passed": 8,
+      "format_check": "PASS",
+      "clippy_warnings_denied": "PASS",
+      "process_memory_limit": "HARD_WINDOWS_JOB_OBJECT_2147483648_BYTES",
+      "observed_peak_working_set_bytes": 93827072
+    }
+  },
+  "optional_measurements": {
+    "allocation_counts": "UNAVAILABLE",
+    "physical_disk_io": "NOT_MEASURED",
+    "independent_repeated_run_quantiles": "NOT_MEASURED",
+    "cpu_time": "NOT_MEASURED"
+  },
+  "result": "BC1_02_COORDINATE_FOUNDRY_ESTABLISHED__READY_FOR_NATIVE_GATEWAY_REVIEW",
+  "boundary": "BC1-03, real index integration, legacy ingestion, production access, and external MCP were not started."
+}

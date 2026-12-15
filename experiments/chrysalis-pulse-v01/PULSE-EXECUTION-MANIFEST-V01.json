@@ -1,0 +1,150 @@
+{
+  "schema": "pulse-execution-manifest/v01",
+  "campaign": "LEXICON-CHRYSALIS-PULSE-V01",
+  "date": "2026-12-05",
+  "status": "PRE-REGISTERED. Written before any PU-02 or later measurement. Changes after this point are appended as amendments with a reason and date; this document is not edited in place.",
+  "candidate_start": {
+    "branch": "lexicon-chrysalis-pulse-v01",
+    "commit": "f0009cca8660cd22a20e7cf375cc9ad6ae1662f2",
+    "crate": "rust/incremental-fst"
+  },
+  "protected_predecessors_not_rewritten": [
+    "aeb19021", "f53ee8e3", "041f2933", "65be0632", "8a19297d", "f0009cca"
+  ],
+  "toolchain": {
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "host": "x86_64-pc-windows-msvc"
+  },
+  "harness": {
+    "path": "experiments/chrysalis-pulse-v01/harness",
+    "package": "pulse-harness",
+    "dependency": "incremental-fst, path ../../../rust/incremental-fst, default-features = false, features = [\"pulse\"]",
+    "workspace": "standalone ([workspace] with no members); not part of the production workspace",
+    "build": "cargo build --release",
+    "lockfile": "experiments/chrysalis-pulse-v01/harness/Cargo.lock",
+    "source_hashes": "recorded in PULSE-INSTRUMENT-CONTROLS-V01.json when PU-01 is frozen"
+  },
+  "containers": [
+    { "id": "set", "role": "primary", "constructor": "IncrementalFstSet::from_data(Some(fst_bytes), options)" },
+    { "id": "map", "role": "replication", "constructor": "IncrementalFstMap::from_data(Some(fst_bytes), options)", "note": "Run only if the set results are complete; any omission is reported." }
+  ],
+  "base_construction": "fst::SetBuilder bytes passed to from_data. Never built through the mutation buffer (quadratic in span moves).",
+  "policies": [
+    { "id": "P0", "role": "inherited baseline", "adds": { "kind": "fixed", "count": 10000 }, "dels_ratio": 0.30, "compaction": { "min_bytes": 4096, "dead_num": 1, "dead_den": 2 } },
+    { "id": "P1", "role": "screen", "adds": { "kind": "fixed", "count": 2500 }, "dels_ratio": 0.30, "compaction": "production" },
+    { "id": "P2", "role": "screen", "adds": { "kind": "fixed", "count": 20000 }, "dels_ratio": 0.30, "compaction": "production" },
+    { "id": "P3", "role": "screen", "adds": { "kind": "proportional", "num": 3, "den": 40, "min": 2500, "max": 20000, "formula": "clamp(floor(n*3/40), 2500, 20000)" }, "dels_ratio": 0.30, "compaction": "production" }
+  ],
+  "deletion_variants": {
+    "stage": "PU-03, applied to the best fixed-adds policy only",
+    "dels_ratio": [0.15, 0.30, 0.45]
+  },
+  "compaction_variants": {
+    "stage": "PU-04 sweep (not part of the screening matrix)",
+    "min_bytes": [1024, 4096, 16384],
+    "ratios": [ { "dead_num": 1, "dead_den": 2 }, { "dead_num": 3, "dead_den": 4 } ],
+    "predicate": "len >= min_bytes AND dead * dead_den > len * dead_num (strict)"
+  },
+  "workloads": [
+    { "id": "W0", "name": "growth", "ops": "100% inserts of fresh universe keys" },
+    { "id": "W1", "name": "redundancy", "ops": "50/50 insert/remove over a hot set of size base/10; many no-ops" },
+    { "id": "W2", "name": "transience", "ops": "each arrival has a lifetime: 60% uniform in [1, 64] ops, 40% uniform in [5000, 50000] ops; its removal is scheduled at arrival + lifetime and interleaved in time order. Base keys are never removed by W2." },
+    { "id": "W3", "name": "revision", "ops": "pairs of remove(old base key) and insert(revised fresh key), alternating" },
+    { "id": "W4", "name": "retrieval", "ops": "90% contains (half present, half absent), 10% insert/remove" },
+    { "id": "W5", "name": "phase shift", "ops": "first half W0-style growth, second half deletion-heavy removal of random base keys" }
+  ],
+  "trace": {
+    "length": "2 x base size operations per cell (W0 and W5 phases split evenly)",
+    "generator": "SplitMix64 seeded per cell; key generator as in PULSE-PRODUCTION-ENVELOPE-V01.md section 2",
+    "pre_generated": true,
+    "trace_hash": "SHA-256 over the encoded operation sequence, recorded per cell; identical logical traces across policies"
+  },
+  "base_sizes": [50000, 200000],
+  "seeds": {
+    "screening": [1, 2, 3],
+    "confirmation": [101, 102, 103],
+    "rule": "Confirmation seeds are not used for any choice before PU-06."
+  },
+  "cells": {
+    "screening_per_container": "4 policies x 6 workloads x 2 base sizes x 3 seeds = 144",
+    "deletion_variants": "3 dels_ratio values x 6 workloads x 2 base sizes x 3 seeds = 108 (best fixed-adds policy only)",
+    "compaction_variants": "3 floors x 2 ratios x 6 workloads x 2 base sizes x 3 seeds = 216 (PU-04)"
+  },
+  "passes": {
+    "timing": "no oracle, no per-operation stats calls; per-operation Instant latency; one process per cell; PeakWorkingSet64 sampled after the pass",
+    "verification": "identical trace; BTreeSet oracle; per-mutation change-type check; per-operation work proxies; full-state comparison at end and at sampled points; a separate process"
+  },
+  "measures": {
+    "deterministic_work": [
+      "rebuild_count", "rebuild_keys_merged (persisted_len + live per rebuild)", "span_memmove_proxy (buffer raw records before each applied mutation, summed)",
+      "base_lookups", "noop_mutations", "cancelled_entries", "compactions", "arena_bytes_copied", "arena_bytes_reclaimed", "max_buffer_raw"
+    ],
+    "latency": ["p50", "p99", "p99.9", "max"],
+    "memory": ["peak working set (timing pass process)"],
+    "primary_for_selection": "deterministic_work, not wall-clock"
+  },
+  "decision_rules": {
+    "validity": "A cell with any oracle mismatch is invalid and halts the campaign for investigation.",
+    "frontier": "Pareto frontier over (rebuild_keys_merged total, span_memmove_proxy total) across W0-W5 per container and base size.",
+    "regret": "Per workload and cell, regret = policy work / best work among screened policies. Policies are compared by maximum regret across workloads.",
+    "responsiveness": "A candidate's median-over-seeds maximum single-operation latency may not exceed 1.5 x the P0 value at the same cell.",
+    "confirmation": "The candidate selected on screening seeds must keep max regret within the screening bound on seeds 101-103. Seeds 101-103 are not used for selection.",
+    "adaptive_gate_P5": "Opened only if no fixed policy keeps max regret <= 1.10 across all workloads and sizes, or a single workload has regret > 2.0 under every fixed policy. Otherwise recorded as P5_NOT_REQUIRED."
+  },
+  "controls_required_before_screening": [
+    "C-ADD-LO", "C-ADD-HI", "C-DEL-LO", "C-DEL-HI", "C-CMP-LO", "C-CMP-HI", "C-FAIL", "C-F32",
+    "oracle mutation detection (a deliberately wrong oracle must be caught)",
+    "counter tamper detection (a counter edit must be caught by the cross-check against FstMetricsSnapshot)",
+    "trace-hash mismatch on a dropped operation",
+    "proportional threshold table for P3"
+  ],
+  "stop_conditions": [
+    "any oracle mismatch not explained by a harness defect that is fixed and re-tested",
+    "a failed rebuild that leaves persisted state changed",
+    "any cell whose peak working set exceeds 2 GiB",
+    "any requirement to expand beyond the scope in the directive"
+  ],
+  "prohibited_by_directive": [
+    "full V02-C Metabolism", "multiple immutable FST tiers", "LSM-style conversion", "background consolidation schedulers",
+    "snapshot-isolated consolidation redesign", "general cross-call transaction machinery", "compact descriptor redesign",
+    "automaton search narrowing", "new ML policy models", "arbitrary external FST structural validation under F14",
+    "actual 4 GiB allocation experiments", "million-key campaigns", "Phoenix, GENESIS or Alex production integration",
+    "repository-wide ignore-rule changes", "remote branch push or publication", "First Flight, F14, Metabolism or successor campaign launch"
+  ],
+  "amendments": [
+    {
+      "id": "A-01",
+      "date": "2026-12-05",
+      "section": "controls_required_before_screening, control C-F32",
+      "change": "The pre-registered expectation for C-F32 was wrong. PU-00 estimated the first exact-versus-f32 disagreement for dels_ratio 0.3 at about 6.7e6 and then about 3.36e7. The first run of the control (receipts/PULSE-INSTRUMENT-CONTROLS-RAW-V01.json) found the first disagreement at n = 16,777,217, the first integer above 2^24 where f32 stops representing n exactly, and recorded the control as FAIL against the superseded window.",
+      "corrected_expectation": "No disagreement for n below 2^24. First disagreement at n = 16,777,217.",
+      "status": "Post hoc. Made before any screening or confirmation cell. No measurement result depends on the superseded expectation. Both receipts are kept. The corrected run is receipts/PULSE-INSTRUMENT-CONTROLS-V01.json, 23 of 23 controls passing."
+    },
+    {
+      "id": "A-02",
+      "date": "2026-12-05",
+      "section": "decision_rules.regret and measures.primary_for_selection",
+      "change": "The manifest does not fix the scalar work measure used for regret. This amendment fixes it as work = rebuild_keys_merged + span_moves, with equal weight. Regret is policy work divided by the best policy's work in the same (workload, base, seed) cell. The frontier remains a two-objective Pareto comparison over the totals of the two proxies.",
+      "reason": "Merged-keys-only regret is undefined in cells where the best policy merges nothing (W1 and W4 at 50k, and W1 at 200k). Span-only ignores rebuild cost. The sum is positive in every cell because every workload applies mutations that move span records. Sensitivity results for the merged-only and span-only measures are reported alongside.",
+      "timing_of_change": "Made after the P1-P3 screening produced its proxy values, but before any selection, confirmation or gate decision. No threshold or gate is changed.",
+      "responsiveness_gate": "Unchanged: a candidate's median-over-seeds maximum single-operation latency may not exceed 1.5 x the P0 value at the same cell. Applied literally. Cells where P0's maximum is sub-millisecond make this ratio sensitive to absolute differences of a fraction of a millisecond. That sensitivity is reported, not corrected."
+    },
+    {
+      "id": "A-03",
+      "date": "2026-12-06",
+      "section": "decision_rules.responsiveness, decision_rules.confirmation, and the selection procedure (not previously stated in this manifest)",
+      "change": "(1) Selection set: the candidates for selection are the four screened fixed-adds policies P0-P3. The deletion-ratio variants of P1 (0.15 and 0.45, PU-03) and the compaction variants (PU-04) are reported as sensitivity analyses and are not selectable. (2) Selection procedure: a candidate is eligible only if it passes the responsiveness gate, as written, in every screened cell. Among eligible candidates, the one with the lowest maximum regret under the A-02 sum measure is selected. If no candidate other than P0 is eligible, P0 is selected and the inherited policy is retained. (3) Confirmation bound: the screening bound is the selected candidate's maximum regret over the 36 screening cells under the A-02 sum measure. Confirmation regret is computed the same way over seeds 101-103 (6 workloads x 2 base sizes x 3 seeds), against the best of P0-P3 in each cell. (4) Confirmation runs: P0, P1, P2 and P3 at both base sizes on seeds 101-103, plus P1 with dels_ratio 0.15 as a reported sensitivity arm that is not selectable.",
+      "reason": "The manifest did not say how the responsiveness gate and the regret ranking combine, or what value the screening bound takes. Those clauses are fixed here so that the selection and the confirmation test are defined before any confirmation seed is measured. The responsiveness gate is applied as written and no threshold is changed.",
+      "timing_of_change": "Made after the PU-03 deletion-ratio sweep and most of the PU-04 compaction sweep had been observed (pu04-p1-c16384-r34 was still running), and before any measurement on seeds 101-103. Disclosed: the sweep results were visible when this clarification was written. The clarification does not use them to choose a candidate; under it the selection depends only on the screening matrix P0-P3 and the gate as written.",
+      "status": "Applied before confirmation seeds 101-103 were run. Confirmation seeds were not used for any choice before PU-06."
+    }
+  ],
+  "library_registration": {
+    "route": "local V03 CLI: kammi.exe library register --manifest <file>, then library receipt <run-key>",
+    "status_values": ["planned", "running", "succeeded", "failed", "null", "aborted"],
+    "retries": "a failed attempt is registered as failed and never overwritten; retries use --new-attempt --retry-of",
+    "review_label": "ai_only, exploratory evidence; no human adjudication claimed",
+    "content": "metadata-only; no source text, parsed payloads or credentials"
+  }
+}

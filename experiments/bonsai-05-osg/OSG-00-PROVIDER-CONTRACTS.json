@@ -1,0 +1,43 @@
+{
+  "schema": "bonsai05.osg00.provider_contracts.v1",
+  "version": "1.0.0",
+  "mutation_invariant": "No provider may directly mutate authoritative operational state. Providers return ObservationResult proposals validated and applied by the deterministic state engine.",
+  "provider_contract_fields": [
+    "provider_id",
+    "version",
+    "accepted_request_types",
+    "emitted_observation_types",
+    "applicability_constraints",
+    "declared_resource_cost",
+    "latency_characteristics",
+    "available_operations",
+    "retry_policy",
+    "request_limit",
+    "authority_requirements",
+    "result_schema"
+  ],
+  "observation_outcomes": [
+    "EvidenceReturned",
+    "PartialEvidence",
+    "Abstention",
+    "Unavailable",
+    "InvalidResponse",
+    "IntegrityFailure",
+    "PermissionDenied",
+    "ModeledTimeout"
+  ],
+  "fixture_provider_classes": [
+    {
+      "provider_class": "DiscoveryFixtureProvider",
+      "role": "Supplies candidate source pointers and document records with declared provenance ancestry; never establishes governing authority."
+    },
+    {
+      "provider_class": "EvidenceFixtureProvider",
+      "role": "Supplies typed documentary observations (polarity, epistemic status, lifecycle, spans, revision lineage, dependence groups) at declared logical acquisition cost."
+    },
+    {
+      "provider_class": "AuthorityFixtureProvider",
+      "role": "Supplies synthetic fixture authority envelopes (grant, expiry, revocation, prohibition) for simulated transitions only; zero live keys."
+    }
+  ]
+}

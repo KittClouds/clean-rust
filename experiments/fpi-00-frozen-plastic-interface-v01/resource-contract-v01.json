@@ -1,0 +1,31 @@
+{
+  "contract_id": "FPI00_RESOURCE_CONTRACT_V01",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "disaggregated_state_bytes": {
+    "B_C_transient": "Working hidden state, attention/STM window, plus any arm-side delayed-feedback observation buffer (e.g. retained (event_id, h_t) slots for DELAYED8 binding).",
+    "B_M_persistent_memory": "Episodic lookup entries, CMM LTM matrix B_t, or regime snapshots.",
+    "B_phi_adaptive_parameters": "Online readout weights, optimizer moments, and Plastic CTM / STPN fast-weight matrix P^t + eligibility traces.",
+    "B_adaptive_total": "B_M + B_phi (reported alongside B_C; never collapsed into a single undifferentiated byte figure)."
+  },
+  "information_theoretic_reference": {
+    "eight_key_floor_bits": 13,
+    "eight_key_floor_bytes": 2,
+    "requirement": "Every adaptive neural arm must report its B_C, B_M, B_phi footprint relative to the 2-byte deterministic state floor and against B_det (LAST_OBSERVATION, COUNTER, LATEST_AUTHORITATIVE_FEEDBACK)."
+  },
+  "matched_capacity_and_compute_rules_stage_0b": {
+    "parameter_matching": "A1 (non-plastic CTM), A2 (CMM), and A3 (Plastic CTM) must match trainable slow-parameter count within +-5%.",
+    "tick_matching": "Internal recurrence / thought ticks T per step must be matched across A1, A2, and A3.",
+    "normalization_matching": "A1 must carry the exact same synapse parameterization and Frobenius normalization as A3 with P^t === 0."
+  },
+  "disaggregated_latency_and_memory": {
+    "required_timings_ms_per_query": [
+      "t_backbone_extract_ms (median, p95; cached vs uncached reported separately)",
+      "t_interface_observe_predict_ms (median, p95)",
+      "t_interface_feedback_update_ms (median, p95)",
+      "t_e2e_wall_ms (median, p95)"
+    ],
+    "required_memory": ["peak_gpu_alloc_mib", "peak_gpu_reserved_mib", "peak_host_rss_mib"],
+    "economics_comparator": "Every neural arm must be compared on t_e2e_wall_ms against deterministic CPU baselines (B_det) to prevent unexamined NEON-style 725x latency penalties."
+  }
+}

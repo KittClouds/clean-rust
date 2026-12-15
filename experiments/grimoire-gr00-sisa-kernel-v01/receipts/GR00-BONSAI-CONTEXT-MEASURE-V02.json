@@ -1,0 +1,48 @@
+{
+  "schema": "grimoire.gr00.cleanroom.bonsai-context-measure.v02",
+  "phase": "H11",
+  "date": "2026-12-07",
+  "authorization": "Owner: \"Yes, measure\" (token count only; no author run, no generation, no LoRA)",
+  "server": {
+    "binary": "sandbox copy runtime/llama-server.exe (Prism b10685-7dffb15)",
+    "model": "model/Ternary-Bonsai-2-27B-PTQ1_0.gguf (publisher LFS hash 53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3)",
+    "flags": [
+      "-m",
+      "--host 127.0.0.1",
+      "--port 8091",
+      "--ctx-size 8192",
+      "--n-gpu-layers 99",
+      "--flash-attn on",
+      "--jinja",
+      "--reasoning off",
+      "--parallel 1"
+    ],
+    "lora": "not loaded",
+    "n_ctx_reported_by_props": 8192,
+    "healthy_after_seconds": 20,
+    "stopped": "by PID, verified no longer answering"
+  },
+  "method": "POST /tokenize on the running server with the file text as content. No generation was run.",
+  "counts": {
+    "specification_packet_tokens": 10959,
+    "amendment_04_tokens": 2817,
+    "packet_plus_amendment_tokens_sum": 13776
+  },
+  "files": {
+    "GR00-CLEANROOM-SPECIFICATION-PACKET.md": {
+      "bytes": 42306,
+      "sha256": "91d51289c1e07164f0e5bfda899ce9c6f3786c75baed62444815390246500f93",
+      "tokens": 10959
+    },
+    "GR00-FINAL-READINESS-CONTRACT-AMENDMENT-04.md": {
+      "bytes": 11391,
+      "sha256": "96d9ffedcf9271cf9cc270c3ee55a281271feaab84390a93c67a2adf52be2d22",
+      "tokens": 2817
+    }
+  },
+  "result": "The packet alone (10959 tokens) exceeds the qualified 8192-token context. It does not fit with an author prompt or any output. Packet plus amendment (13776) does not fit either.",
+  "not_established": [
+    "Whether a larger context fits in 12 GiB VRAM (not tested; would need a restart with a larger --ctx-size and a VRAM check).",
+    "Whether the packet is needed in full in one context (a design decision for the owner)."
+  ]
+}

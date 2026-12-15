@@ -1,0 +1,352 @@
+{
+ "schema": "genesis_o1.consumer_audit/v1",
+ "source": "experiments/genesis-gen-04/gen-engine-scale-o1/src/direct_runtime.rs",
+ "scope_note": "All winner-state access in the crate is confined to direct_runtime.rs (grep over src/ returns this file only).",
+ "counts": {
+  "storage_declaration": 12,
+  "reader_kind": 16,
+  "reader_row": 1,
+  "query_begin": 2,
+  "writer_helper": 2,
+  "shadow_hook": 2,
+  "writer_direct_qual": 1,
+  "writer_direct_kind": 3,
+  "reader_qual": 6,
+  "accessor_definition": 17
+ },
+ "direct_writes_outside_accessors": [
+  {
+   "line": 2524,
+   "category": "writer_direct_qual",
+   "text": "scratch.winners_qual[slot] += q;"
+  },
+  {
+   "line": 2534,
+   "category": "writer_direct_kind",
+   "text": "scratch.winners_kind[slot] = kinds[k];"
+  },
+  {
+   "line": 4554,
+   "category": "writer_direct_kind",
+   "text": "self.winners_kind[slot] = kind;"
+  },
+  {
+   "line": 4571,
+   "category": "writer_direct_kind",
+   "text": "self.winners_kind[slot] = kind;"
+  }
+ ],
+ "direct_write_guard": "Both direct writes sit in the additive branch, which asserts !scratch.compact under feature o1_compact (assert! remains in release builds). Additive groups force begin_query_o1(..., compact=false), so the historical arrays exist when they are written.",
+ "sites": [
+  {
+   "line": 347,
+   "category": "storage_declaration",
+   "text": "winners_qual: Vec<f32>,"
+  },
+  {
+   "line": 348,
+   "category": "storage_declaration",
+   "text": "winners_kind: Vec<WinnerKind>,"
+  },
+  {
+   "line": 354,
+   "category": "storage_declaration",
+   "text": "winners_ord: Vec<u8>,"
+  },
+  {
+   "line": 357,
+   "category": "storage_declaration",
+   "text": "desc_kind: [[WinnerKind; MAX_EXPANSIONS]; MAX_GROUPS],"
+  },
+  {
+   "line": 359,
+   "category": "storage_declaration",
+   "text": "desc_qual: [[f32; MAX_EXPANSIONS]; MAX_GROUPS],"
+  },
+  {
+   "line": 482,
+   "category": "storage_declaration",
+   "text": "winners_qual: vec![0.0; n_docs * MAX_GROUPS],"
+  },
+  {
+   "line": 484,
+   "category": "storage_declaration",
+   "text": "winners_kind: vec![WinnerKind::None; n_docs * MAX_GROUPS],"
+  },
+  {
+   "line": 486,
+   "category": "storage_declaration",
+   "text": "winners_qual: Vec::new(),"
+  },
+  {
+   "line": 488,
+   "category": "storage_declaration",
+   "text": "winners_kind: Vec::new(),"
+  },
+  {
+   "line": 492,
+   "category": "storage_declaration",
+   "text": "winners_ord: vec![0u8; n_docs * MAX_GROUPS],"
+  },
+  {
+   "line": 494,
+   "category": "storage_declaration",
+   "text": "desc_kind: [[WinnerKind::None; MAX_EXPANSIONS]; MAX_GROUPS],"
+  },
+  {
+   "line": 496,
+   "category": "storage_declaration",
+   "text": "desc_qual: [[0.0; MAX_EXPANSIONS]; MAX_GROUPS],"
+  },
+  {
+   "line": 1277,
+   "category": "reader_kind",
+   "text": "let kind = scratch.kind_at(base + g);"
+  },
+  {
+   "line": 1593,
+   "category": "reader_kind",
+   "text": "let kind = scratch.kind_at(base + g);"
+  },
+  {
+   "line": 1777,
+   "category": "reader_kind",
+   "text": "if !matches!(scratch.kind_at(base + g), WinnerKind::None) {"
+  },
+  {
+   "line": 1787,
+   "category": "reader_kind",
+   "text": "let occs: &[DensePos] = match scratch.kind_at(base + g) {"
+  },
+  {
+   "line": 1885,
+   "category": "reader_row",
+   "text": "let krow = scratch.kinds_row(base, group_count, &mut kbuf);"
+  },
+  {
+   "line": 2426,
+   "category": "query_begin",
+   "text": "scratch.begin_query_o1(&g_items[..group_count], group_count, !additive_any);"
+  },
+  {
+   "line": 2429,
+   "category": "query_begin",
+   "text": "scratch.begin_query_o1(&g_items[..group_count], group_count, true);"
+  },
+  {
+   "line": 2503,
+   "category": "writer_helper",
+   "text": "scratch.reset_winners(base, group_count);"
+  },
+  {
+   "line": 2513,
+   "category": "shadow_hook",
+   "text": "scratch.shadow_visit(slot, k, cand_sc, kinds[k], is_additive, literal_first && acq.is_some());"
+  },
+  {
+   "line": 2524,
+   "category": "writer_direct_qual",
+   "text": "scratch.winners_qual[slot] += q;"
+  },
+  {
+   "line": 2529,
+   "category": "reader_kind",
+   "text": "if matches!(scratch.kind_at(slot), WinnerKind::None) {"
+  },
+  {
+   "line": 2533,
+   "category": "reader_kind",
+   "text": "if matches!(scratch.kind_at(slot), WinnerKind::None) {"
+  },
+  {
+   "line": 2534,
+   "category": "writer_direct_kind",
+   "text": "scratch.winners_kind[slot] = kinds[k];"
+  },
+  {
+   "line": 2540,
+   "category": "reader_kind",
+   "text": "match (kinds[k], scratch.kind_at(slot)) {"
+  },
+  {
+   "line": 2559,
+   "category": "reader_qual",
+   "text": "let prev_q = scratch.qual_at(slot);"
+  },
+  {
+   "line": 2576,
+   "category": "reader_qual",
+   "text": "let prev_q = scratch.qual_at(slot);"
+  },
+  {
+   "line": 2580,
+   "category": "reader_kind",
+   "text": "if matches!(scratch.kind_at(slot), WinnerKind::None) {"
+  },
+  {
+   "line": 2589,
+   "category": "reader_kind",
+   "text": "if matches!(scratch.kind_at(slot), WinnerKind::None) {"
+  },
+  {
+   "line": 2598,
+   "category": "writer_helper",
+   "text": "scratch.write_winner(slot, k, q, kinds[k]);"
+  },
+  {
+   "line": 2609,
+   "category": "shadow_hook",
+   "text": "scratch.shadow_group_check(gi, additive != 0);"
+  },
+  {
+   "line": 3200,
+   "category": "reader_kind",
+   "text": ".filter(|&g| !matches!(scratch.kind_at(base + g), WinnerKind::None))"
+  },
+  {
+   "line": 3422,
+   "category": "reader_kind",
+   "text": "let kind = scratch.kind_at(base + g);"
+  },
+  {
+   "line": 3424,
+   "category": "reader_qual",
+   "text": "cur[g] = cur[g].max(scratch.qual_at(base + g));"
+  },
+  {
+   "line": 3437,
+   "category": "reader_kind",
+   "text": "if !matches!(scratch.kind_at(base + g), WinnerKind::None) {"
+  },
+  {
+   "line": 3439,
+   "category": "reader_qual",
+   "text": "q[g] = scratch.qual_at(base + g);"
+  },
+  {
+   "line": 3801,
+   "category": "reader_kind",
+   "text": "if !matches!(scratch.kind_at(base + g), WinnerKind::None) {"
+  },
+  {
+   "line": 3802,
+   "category": "reader_qual",
+   "text": "cur[g] = cur[g].max(scratch.qual_at(base + g));"
+  },
+  {
+   "line": 4169,
+   "category": "reader_kind",
+   "text": "if !matches!(scratch.kind_at(base + g), WinnerKind::None) {"
+  },
+  {
+   "line": 4170,
+   "category": "reader_qual",
+   "text": "c += scratch.ent_rpci[g] * scratch.qual_at(base + g);"
+  },
+  {
+   "line": 4183,
+   "category": "reader_kind",
+   "text": "let kind = scratch.kind_at(base + g);"
+  },
+  {
+   "line": 4458,
+   "category": "accessor_definition",
+   "text": "fn kind_at(&self, slot: usize) -> WinnerKind {"
+  },
+  {
+   "line": 4464,
+   "category": "accessor_definition",
+   "text": "fn kind_at(&self, slot: usize) -> WinnerKind {"
+  },
+  {
+   "line": 4481,
+   "category": "accessor_definition",
+   "text": "fn qual_at(&self, slot: usize) -> f32 {"
+  },
+  {
+   "line": 4487,
+   "category": "accessor_definition",
+   "text": "fn qual_at(&self, slot: usize) -> f32 {"
+  },
+  {
+   "line": 4503,
+   "category": "accessor_definition",
+   "text": "fn kinds_row<'a>(&'a self, base: usize, gc: usize, _buf: &'a mut [WinnerKind; MAX_GROUPS]) -> &'a [WinnerKind] {"
+  },
+  {
+   "line": 4509,
+   "category": "accessor_definition",
+   "text": "fn kinds_row<'a>(&'a self, base: usize, gc: usize, buf: &'a mut [WinnerKind; MAX_GROUPS]) -> &'a [WinnerKind] {"
+  },
+  {
+   "line": 4515,
+   "category": "reader_kind",
+   "text": "b[g] = self.kind_at(base + g);"
+  },
+  {
+   "line": 4523,
+   "category": "accessor_definition",
+   "text": "fn reset_winners(&mut self, base: usize, gc: usize) {"
+  },
+  {
+   "line": 4535,
+   "category": "accessor_definition",
+   "text": "fn reset_winners(&mut self, base: usize, gc: usize) {"
+  },
+  {
+   "line": 4552,
+   "category": "accessor_definition",
+   "text": "fn write_winner(&mut self, slot: usize, _k: usize, q: f32, kind: WinnerKind) {"
+  },
+  {
+   "line": 4554,
+   "category": "writer_direct_kind",
+   "text": "self.winners_kind[slot] = kind;"
+  },
+  {
+   "line": 4559,
+   "category": "accessor_definition",
+   "text": "fn write_winner(&mut self, slot: usize, k: usize, q: f32, kind: WinnerKind) {"
+  },
+  {
+   "line": 4571,
+   "category": "writer_direct_kind",
+   "text": "self.winners_kind[slot] = kind;"
+  },
+  {
+   "line": 4582,
+   "category": "accessor_definition",
+   "text": "fn shadow_encode(k: usize) -> u8 {"
+  },
+  {
+   "line": 4607,
+   "category": "accessor_definition",
+   "text": "fn shadow_qual(&self, ord: u8, g: usize) -> f32 {"
+  },
+  {
+   "line": 4631,
+   "category": "accessor_definition",
+   "text": "fn shadow_visit(&mut self, slot: usize, k: usize, cand_sc: f32, kind: WinnerKind, additive: bool, literal_guard: bool) {"
+  },
+  {
+   "line": 4655,
+   "category": "accessor_definition",
+   "text": "fn shadow_group_check(&mut self, gi: usize, group_additive: bool) {"
+  },
+  {
+   "line": 4692,
+   "category": "accessor_definition",
+   "text": "fn desc_fill(&mut self, items: &[GroupItems], gc: usize) {"
+  },
+  {
+   "line": 4706,
+   "category": "accessor_definition",
+   "text": "fn begin_query_o1(&mut self, items: &[GroupItems], gc: usize, compact: bool) {"
+  },
+  {
+   "line": 4742,
+   "category": "accessor_definition",
+   "text": "fn begin_query_o1(&mut self, items: &[GroupItems], gc: usize, _compact: bool) {"
+  }
+ ]
+}

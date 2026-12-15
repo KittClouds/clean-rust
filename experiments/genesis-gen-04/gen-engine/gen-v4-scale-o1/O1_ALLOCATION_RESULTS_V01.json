@@ -1,0 +1,149 @@
+{
+ "schema": "genesis_o1.allocation_results/v1",
+ "measurement_scope": "Per-query heap allocation (counting allocator, retrieval and observation paths) on SCALE populations, continuous admission arms as reported by osel_alloc. Measures churn per query after scratch construction.",
+ "rows": [
+  {
+   "population": "mixed_10000",
+   "arm": "V3-AB_continuous",
+   "ref_retrieval_bytes": 307631,
+   "comp_retrieval_bytes": 307631,
+   "ref_retrieval_calls": 7038,
+   "comp_retrieval_calls": 7038,
+   "ref_observation_bytes": 2905500,
+   "comp_observation_bytes": 2905500,
+   "queries": 200,
+   "identical": true
+  },
+  {
+   "population": "mixed_10000",
+   "arm": "V3-B_tiered",
+   "ref_retrieval_bytes": 307631,
+   "comp_retrieval_bytes": 307631,
+   "ref_retrieval_calls": 7038,
+   "comp_retrieval_calls": 7038,
+   "ref_observation_bytes": 2905500,
+   "comp_observation_bytes": 2905500,
+   "queries": 200,
+   "identical": true
+  },
+  {
+   "population": "moderate_10000",
+   "arm": "V3-AB_continuous",
+   "ref_retrieval_bytes": 313348,
+   "comp_retrieval_bytes": 313348,
+   "ref_retrieval_calls": 7000,
+   "comp_retrieval_calls": 7000,
+   "ref_observation_bytes": 4484364,
+   "comp_observation_bytes": 4484364,
+   "queries": 200,
+   "identical": true
+  },
+  {
+   "population": "moderate_10000",
+   "arm": "V3-B_tiered",
+   "ref_retrieval_bytes": 313348,
+   "comp_retrieval_bytes": 313348,
+   "ref_retrieval_calls": 7000,
+   "comp_retrieval_calls": 7000,
+   "ref_observation_bytes": 4484364,
+   "comp_observation_bytes": 4484364,
+   "queries": 200,
+   "identical": true
+  },
+  {
+   "population": "ubiquitous_10000",
+   "arm": "V3-AB_continuous",
+   "ref_retrieval_bytes": 300406,
+   "comp_retrieval_bytes": 300406,
+   "ref_retrieval_calls": 7037,
+   "comp_retrieval_calls": 7037,
+   "ref_observation_bytes": 15823212,
+   "comp_observation_bytes": 15823212,
+   "queries": 200,
+   "identical": true
+  },
+  {
+   "population": "ubiquitous_10000",
+   "arm": "V3-B_tiered",
+   "ref_retrieval_bytes": 300406,
+   "comp_retrieval_bytes": 300406,
+   "ref_retrieval_calls": 7037,
+   "comp_retrieval_calls": 7037,
+   "ref_observation_bytes": 15823212,
+   "comp_observation_bytes": 15823212,
+   "queries": 200,
+   "identical": true
+  },
+  {
+   "population": "rare_10000",
+   "arm": "V3-AB_continuous",
+   "ref_retrieval_bytes": 336457,
+   "comp_retrieval_bytes": 336457,
+   "ref_retrieval_calls": 7139,
+   "comp_retrieval_calls": 7139,
+   "ref_observation_bytes": 259200,
+   "comp_observation_bytes": 259200,
+   "queries": 200,
+   "identical": true
+  },
+  {
+   "population": "rare_10000",
+   "arm": "V3-B_tiered",
+   "ref_retrieval_bytes": 336457,
+   "comp_retrieval_bytes": 336457,
+   "ref_retrieval_calls": 7139,
+   "comp_retrieval_calls": 7139,
+   "ref_observation_bytes": 259200,
+   "comp_observation_bytes": 259200,
+   "queries": 200,
+   "identical": true
+  },
+  {
+   "population": "mixed_100000",
+   "arm": "V3-AB_continuous",
+   "ref_retrieval_bytes": 305780,
+   "comp_retrieval_bytes": 305780,
+   "ref_retrieval_calls": 7010,
+   "comp_retrieval_calls": 7010,
+   "ref_observation_bytes": 28039356,
+   "comp_observation_bytes": 28039356,
+   "queries": 200,
+   "identical": true
+  },
+  {
+   "population": "mixed_100000",
+   "arm": "V3-B_tiered",
+   "ref_retrieval_bytes": 305780,
+   "comp_retrieval_bytes": 305780,
+   "ref_retrieval_calls": 7010,
+   "comp_retrieval_calls": 7010,
+   "ref_observation_bytes": 28039356,
+   "comp_observation_bytes": 28039356,
+   "queries": 200,
+   "identical": true
+  }
+ ],
+ "all_rows_identical": true,
+ "interpretation": "Per-query allocation is identical in every row. No population has additive groups, so no compact query falls back and no historical arrays are created during measured queries. The memory difference of compact storage is resident, not churn: the historical winner arrays (n_docs x 32 x 12 bytes) are not allocated in compact builds.",
+ "resident_layout_check": {
+  "fixture_docs": 8,
+  "slots": 256,
+  "historical_bytes_formula": "slots x (8 WinnerKind + 4 f32)",
+  "historical_bytes": 3072,
+  "compact_ordinal_bytes": 256,
+  "predicted_difference_bytes": 2816,
+  "measured_baseline_difference_bytes_ref_minus_comp": 2816,
+  "exact_match": true,
+  "note": "Measured on the o1_fixture (v02) after the first compact query; ref retains historical arrays, comp does not. The 8-doc corpus is the only size measured directly; 10K and 100K figures are layout projections (see O1_STORAGE_OWNERSHIP_V01.md)."
+ },
+ "projection_10k_bytes": {
+  "historical": 3840000,
+  "compact_ordinal": 320000,
+  "difference": 3520000
+ },
+ "projection_100k_bytes": {
+  "historical": 38400000,
+  "compact_ordinal": 3200000,
+  "difference": 35200000
+ }
+}

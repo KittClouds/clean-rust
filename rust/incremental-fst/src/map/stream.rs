@@ -1,23 +1,29 @@
-use std::sync::RwLockReadGuard;
+use std::marker::PhantomData;
 
-use crate::core::{Core, MergeCursor};
+use crate::core::{FstBytes, MergeCursor};
 use crate::map::CompactArenaMap;
+use fst::raw::Fst;
 
-/// A sorted view over a map's persisted FST merged with its mutation buffer.
+/// A sorted snapshot of a map's live entries.
 ///
-/// It holds a read lock for as long as it lives, so writers wait until the stream is
-/// dropped. Returned by
-/// [`IncrementalFstMap::stream`](crate::IncrementalFstMap::stream).
+/// The stream owns the persisted FST handle and a copy of the mutation buffer, both taken
+/// when [`IncrementalFstMap::stream`](crate::IncrementalFstMap::stream) was called. It holds
+/// no lock, so it never blocks writers, including writers on the same thread. Its lifetime
+/// parameter is kept so existing signatures still compile.
 pub struct MergedMapStream<'a> {
-    guard: RwLockReadGuard<'a, Core<CompactArenaMap>>,
+    persisted: Fst<FstBytes>,
+    buffer: CompactArenaMap,
     cursor: MergeCursor,
+    _snapshot: PhantomData<&'a ()>,
 }
 
 impl<'a> MergedMapStream<'a> {
-    pub(crate) fn new(guard: RwLockReadGuard<'a, Core<CompactArenaMap>>) -> Self {
+    pub(crate) fn new(persisted: Fst<FstBytes>, buffer: CompactArenaMap) -> Self {
         Self {
-            guard,
+            persisted,
+            buffer,
             cursor: MergeCursor::new(),
+            _snapshot: PhantomData,
         }
     }
 }
@@ -26,7 +32,6 @@ impl Iterator for MergedMapStream<'_> {
     type Item = (Vec<u8>, u64);
 
     fn next(&mut self) -> Option<Self::Item> {
-        let core = &*self.guard;
-        self.cursor.next(&core.persisted, &core.buffer)
+        self.cursor.next(&self.persisted, &self.buffer)
     }
 }

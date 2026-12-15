@@ -1,0 +1,114 @@
+{
+  "receipt": "PH02-PERFORMANCE-RECEIPT-V01",
+  "campaign": "pharos-ph02-first-light-v01",
+  "amendment": "PH02-FROZEN-AMENDMENT-V01.md section 10",
+  "host": {
+    "os": "Microsoft Windows 11 Pro (10.0.26300)",
+    "cpu": "AMD Ryzen 7 5800X3D 8-Core Processor",
+    "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25); cargo 1.96.0 (30a34c682 2026-05-25)",
+    "build_profile": "release (cargo run --release --example ph02_measure)",
+    "background_load_controlled": false,
+    "memory_measured": false
+  },
+  "method": {
+    "harness": "workspace/crates/pharos-lexicon/examples/ph02_measure.rs",
+    "clock": "std::time::Instant (monotonic)",
+    "warmups": 3,
+    "observations": 7,
+    "statistics": "median, min, max over observations; single-sample segments are labelled _single",
+    "fixture": "synthetic: identities 1..N, label 'Entity NNNNNN Archive', one surface per identity, no aliases, scope default",
+    "source_text": "1 KiB text built from identities drawn by (i * 7919) mod N",
+    "ceiling_s": 900
+  },
+  "runs": [
+    {
+      "id": "A-measure-1000-25000",
+      "receipt": "receipts-PH02-measure.txt",
+      "code_state": "before the atomic resynchronise refactor",
+      "aggregate_elapsed_s": 558.858,
+      "populations_measured": [1000, 25000]
+    },
+    {
+      "id": "B-resync-only-1000-25000",
+      "receipt": "receipts-PH02-resync-remeasure.txt",
+      "code_state": "after the atomic resynchronise refactor",
+      "aggregate_elapsed_s": 1.848,
+      "populations_measured": [1000, 25000]
+    },
+    {
+      "id": "C-resync-only-200000",
+      "receipt": "receipts-PH02-resync-200k-r1.json",
+      "code_state": "after the atomic resynchronise refactor",
+      "aggregate_elapsed_s": 71.429,
+      "populations_measured": [200000]
+    }
+  ],
+  "populations": [
+    {
+      "identities": 1000,
+      "run": "A-measure-1000-25000",
+      "snapshot_ms_single": 0.1070,
+      "register_ms_single_pre_refactor": 8.0585,
+      "generation_build_ms_single_pre_refactor": 9.8529,
+      "prepare_1kib_ms": {"median": 0.0050, "min": 0.0050, "max": 0.0092, "observations": 7},
+      "recognise_1kib_ms": {"median": 0.0181, "min": 0.0177, "max": 0.0246, "observations": 7},
+      "select_1kib_ms": {"median": 0.6943, "min": 0.6630, "max": 1.1534, "observations": 7},
+      "recognition_relevant_mutation_ms": {"median": 9.1614, "min": 8.6930, "max": 9.4634, "observations": 7},
+      "metadata_only_mutation_ms": {"median": 4.9130, "min": 4.6730, "max": 5.8563, "observations": 7},
+      "resynchronise_ms_single_pre_repair": 471.1763,
+      "run_B_post_refactor": {
+        "register_ms_single": 10.1827,
+        "generation_build_ms_single": 9.9834,
+        "resynchronise_ms_single": 12.9423
+      }
+    },
+    {
+      "identities": 25000,
+      "run": "A-measure-1000-25000",
+      "snapshot_ms_single": 3.2307,
+      "register_ms_single_pre_refactor": 487.6871,
+      "generation_build_ms_single_pre_refactor": 277.3635,
+      "prepare_1kib_ms": {"median": 0.0101, "min": 0.0098, "max": 0.0104, "observations": 7},
+      "recognise_1kib_ms": {"median": 0.0354, "min": 0.0341, "max": 0.0386, "observations": 7},
+      "select_1kib_ms": {"median": 18.7209, "min": 16.5047, "max": 21.0244, "observations": 7},
+      "recognition_relevant_mutation_ms": {"median": 424.3690, "min": 383.6748, "max": 442.4895, "observations": 7},
+      "metadata_only_mutation_ms": {"median": 224.0369, "min": 217.1011, "max": 249.9911, "observations": 7},
+      "resynchronise_ms_single_pre_repair": 550284.0534,
+      "run_B_post_refactor": {
+        "register_ms_single": 454.8496,
+        "generation_build_ms_single": 243.7020,
+        "resynchronise_ms_single": 598.2109
+      }
+    },
+    {
+      "identities": 200000,
+      "run": "C-resync-only-200000",
+      "surfaces": 200000,
+      "note": "resync-only mode: recognition and mutation segments were not measured at this size",
+      "register_ms_single": 18053.5178,
+      "generation_build_ms_single": 3110.4852,
+      "resynchronise_ms_single": 16962.8997
+    }
+  ],
+  "scaling_observed_post_refactor": {
+    "resynchronise_1000_to_25000": "46.2x for 25x identities",
+    "resynchronise_25000_to_200000": "28.4x for 8x identities",
+    "register_25000_to_200000": "39.7x for 8x identities",
+    "generation_build_25000_to_200000": "12.8x for 8x identities",
+    "reading": "super-linear across the measured range; single samples above 1,000; no fit is claimed"
+  },
+  "findings": [
+    "Pre-refactor resynchronise was quadratic in practice: 471 ms at 1,000 and 550,284 ms at 25,000. The atomic rebuild reduced it to 12.9 ms and 598 ms (receipts A and B).",
+    "Single-key mutation costs O(live keys) because the protected Chrysalis store clones its catalog and scans every surface per mutation (dragonfly-chrysalis store.rs apply_changes). This is not changed by PH-02.",
+    "Recognition is cheap relative to mutation and selection at these sizes; the recognition path reads only the immutable generation."
+  ],
+  "caveats": [
+    "Register, generation build and resynchronise are single samples; only recognition, selection and mutation segments have observations.",
+    "Run A non-resync segments were measured before the atomic resynchronise refactor. The refactor shares load_snapshot_into with register, so run B is the reference for post-refactor register timing. Recognition and mutation were not re-measured on the final code.",
+    "No 200,000-identity recognition, selection or mutation measurement exists.",
+    "Memory retained by the generation was not measured.",
+    "Synthetic single-surface identities; alias multiplicity and long identity phrases were not measured.",
+    "No concurrent writer or reader was measured.",
+    "Background load on the host was not controlled or recorded."
+  ]
+}

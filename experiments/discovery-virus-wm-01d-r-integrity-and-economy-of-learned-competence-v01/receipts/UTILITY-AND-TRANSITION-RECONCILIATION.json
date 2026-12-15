@@ -1,0 +1,133 @@
+{
+  "reconciled_formula_u_event": "(r + f) - lambda_d * (l + a), with D_event = l + a; net_tp = r - l, net_fp = a - f, net_tp - net_fp = r - l - a + f",
+  "legacy_wm01d_d6_d7_printed_formula": "r - l - 2*a (omits +f in D6/D7 JSON display while D4 trace fitter used (r+f) - 2*(l+a))",
+  "cal_partition_actual_counts": {
+    "total": 163,
+    "CAL_TUNE": 69,
+    "CAL_FREEZE": 94
+  },
+  "cal_mislabeled_strings_in_wm01d": {
+    "cal_tune_label": "cal_tune_82",
+    "cal_freeze_label": "cal_freeze_81"
+  },
+  "postings_reconciliation": {
+    "d4_reported_count": 44836,
+    "d4_definition": "raw acquire_witness_relationships_fast edge count (ec3[ci]) across DA-ACQ",
+    "d6_reported_count": 9513,
+    "d6_definition": "post-eligibility/retention WitnessReadBundle.witnesses.len() across DA-CAL"
+  },
+  "am3_phase_c_vs_phase_d": {
+    "phase_c_da_select_d128_offline": "r=67, l=36, a=108, f=94 (+0.755 pp, C5 stage_c5 writer/reader)",
+    "phase_d_da_select_d128_offline": "r=31, l=11, a=21, f=30 (+0.371 pp, eval_dd3_or_am3_partition with write gate p>=0.68||m>=0.35, mag>0.40, scale=1.65)"
+  },
+  "select_parity_summary": [
+    {
+      "historical_label": "DA_SELECT_DD4_SP7_OFF",
+      "replay_arm": "DD4_SP7_OFF",
+      "exact_match_offline": true,
+      "post_d8_strict_causal_fix_applied": false,
+      "hist_r": 30,
+      "hist_l": 5,
+      "hist_a": 10,
+      "hist_f": 30,
+      "hist_postings": 4556,
+      "replay_r": 30,
+      "replay_l": 5,
+      "replay_a": 10,
+      "replay_f": 30,
+      "replay_postings": 4556,
+      "legacy_util_lambda2": 5,
+      "reconciled_u_event_lambda2": 30
+    },
+    {
+      "historical_label": "DA_SELECT_DD4_SP7_CAU",
+      "replay_arm": "DD4_SP7_CAU",
+      "exact_match_offline": false,
+      "post_d8_strict_causal_fix_applied": true,
+      "hist_r": 14,
+      "hist_l": 5,
+      "hist_a": 5,
+      "hist_f": 14,
+      "hist_postings": 2346,
+      "replay_r": 12,
+      "replay_l": 7,
+      "replay_a": 7,
+      "replay_f": 13,
+      "replay_postings": 3294,
+      "legacy_util_lambda2": -9,
+      "reconciled_u_event_lambda2": -3
+    },
+    {
+      "historical_label": "DA_SELECT_DD3_CAP3",
+      "replay_arm": "DD3_CAP3_EXACT",
+      "exact_match_offline": true,
+      "post_d8_strict_causal_fix_applied": false,
+      "hist_r": 31,
+      "hist_l": 6,
+      "hist_a": 18,
+      "hist_f": 34,
+      "hist_postings": 11887,
+      "replay_r": 31,
+      "replay_l": 6,
+      "replay_a": 18,
+      "replay_f": 34,
+      "replay_postings": 11887,
+      "legacy_util_lambda2": -11,
+      "reconciled_u_event_lambda2": 17
+    },
+    {
+      "historical_label": "DA_SELECT_WM01D_FROZEN_OFF",
+      "replay_arm": "WM01D_FROZEN_OFF",
+      "exact_match_offline": true,
+      "post_d8_strict_causal_fix_applied": false,
+      "hist_r": 22,
+      "hist_l": 2,
+      "hist_a": 2,
+      "hist_f": 23,
+      "hist_postings": 2360,
+      "replay_r": 22,
+      "replay_l": 2,
+      "replay_a": 2,
+      "replay_f": 23,
+      "replay_postings": 2360,
+      "legacy_util_lambda2": 16,
+      "reconciled_u_event_lambda2": 37
+    },
+    {
+      "historical_label": "DA_SELECT_WM01D_FROZEN_CAU",
+      "replay_arm": "WM01D_FROZEN_CAU",
+      "exact_match_offline": false,
+      "post_d8_strict_causal_fix_applied": true,
+      "hist_r": 9,
+      "hist_l": 1,
+      "hist_a": 1,
+      "hist_f": 9,
+      "hist_postings": 1193,
+      "replay_r": 10,
+      "replay_l": 3,
+      "replay_a": 3,
+      "replay_f": 10,
+      "replay_postings": 1455,
+      "legacy_util_lambda2": 1,
+      "reconciled_u_event_lambda2": 8
+    },
+    {
+      "historical_label": "DA_SELECT_WM01D_FULL_MOD_OFF",
+      "replay_arm": "WM01D_FULL_MOD_OFF",
+      "exact_match_offline": true,
+      "post_d8_strict_causal_fix_applied": false,
+      "hist_r": 35,
+      "hist_l": 37,
+      "hist_a": 37,
+      "hist_f": 35,
+      "hist_postings": 1486,
+      "replay_r": 35,
+      "replay_l": 37,
+      "replay_a": 37,
+      "replay_f": 35,
+      "replay_postings": 1486,
+      "legacy_util_lambda2": -76,
+      "reconciled_u_event_lambda2": -78
+    }
+  ]
+}

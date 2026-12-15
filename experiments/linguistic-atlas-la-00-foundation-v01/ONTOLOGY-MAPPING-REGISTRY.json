@@ -1,0 +1,57 @@
+{
+  "contract": "linguistic-atlas.ontology-mapping-registry/v1",
+  "mapping_version": "dv-ontology-map-v1.0",
+  "target_ontology": ["Person", "Organization", "Place", "NamedArtifact", "NonEntity"],
+  "reviewer_rule": "Deterministic explicit contract mapping; never coerce common nominals, pronouns, or out-of-ontology entities into NonEntity or DV classes.",
+  "mappings": {
+    "few-nerd": {
+      "person-*": { "dv": "Person", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "All 8 fine person subtypes denote named human individuals." },
+      "organization-*": { "dv": "Organization", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Companies, governments, parties, media, schools, teams." },
+      "location-*": { "dv": "Place", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "GPEs, mountains, islands, water bodies, transit/parks." },
+      "building-*": { "dv": "Place", "mapping_status": "CONDITIONAL_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named buildings/venues mapped conditionally to Place; metonymic org usage noted as exception." },
+      "art-*": { "dv": "NamedArtifact", "mapping_status": "SUPPORTED_COARSE_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Films, music, books, paintings, broadcast programs are named created artifacts." },
+      "product-(software|game|ship|car|airplane|train|weapon|other)": { "dv": "NamedArtifact", "mapping_status": "CONDITIONAL_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named engineered/commercial artifacts." },
+      "product-food": { "dv": null, "mapping_status": "OUT_OF_ONTOLOGY", "dv_disposition": "ENTITY_OUT_OF_ONTOLOGY", "rationale": "Consumable food products fall outside NamedArtifact." },
+      "event-*|other-*": { "dv": null, "mapping_status": "OUT_OF_ONTOLOGY", "dv_disposition": "ENTITY_OUT_OF_ONTOLOGY", "rationale": "Events, diseases, chemicals, awards, currencies, laws, deities are outside DV's 4 classes." }
+    },
+    "gum": {
+      "person (named_entity)": { "dv": "Person", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "PROPN/Wiki-backed person names." },
+      "organization (named_entity)": { "dv": "Organization", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "PROPN/Wiki-backed organizations." },
+      "place (named_entity)": { "dv": "Place", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "PROPN/Wiki-backed places." },
+      "object (named_entity)": { "dv": "NamedArtifact", "mapping_status": "CONDITIONAL_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "PROPN/Wiki-backed named artifacts/devices." },
+      "* (common_nominal|pronominal_mention)": { "dv": null, "mapping_status": "UNMAPPED", "dv_disposition": "UNANNOTATED", "rationale": "Common NPs and pronouns preserved in native layer; never forced into named DV types or NonEntity." },
+      "abstract|event|time|substance|animal|plant (named_entity)": { "dv": null, "mapping_status": "OUT_OF_ONTOLOGY", "dv_disposition": "ENTITY_OUT_OF_ONTOLOGY", "rationale": "Valid named referents outside DV's 4 classes." }
+    },
+    "wnut17": {
+      "person": { "dv": "Person", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Emerging named persons." },
+      "corporation": { "dv": "Organization", "mapping_status": "SUPPORTED_COARSE_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Corporate organizations." },
+      "group": { "dv": "Organization", "mapping_status": "CONDITIONAL_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Bands, sports teams, non-corporate collectives." },
+      "location": { "dv": "Place", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Geographic places and facilities." },
+      "creative-work": { "dv": "NamedArtifact", "mapping_status": "SUPPORTED_COARSE_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named media/artistic works." },
+      "product": { "dv": "NamedArtifact", "mapping_status": "CONDITIONAL_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named commercial products/software." }
+    },
+    "litbank": {
+      "PER (named_entity)": { "dv": "Person", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named literary characters/persons." },
+      "ORG (named_entity)": { "dv": "Organization", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named institutions/groups." },
+      "GPE|LOC (named_entity)": { "dv": "Place", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named geopolitical and natural locations." },
+      "FAC (named_entity)": { "dv": "Place", "mapping_status": "CONDITIONAL_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named built facilities (e.g., Lincoln's Inn Hall)." },
+      "VEH (named_entity)": { "dv": "NamedArtifact", "mapping_status": "CONDITIONAL_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named vehicles/ships." },
+      "* (common_nominal)": { "dv": null, "mapping_status": "UNMAPPED", "dv_disposition": "UNANNOTATED", "rationale": "Common literary nominals ('the boy', 'the streets') preserved native; never coerced to NonEntity." }
+    },
+    "crossner": {
+      "person|researcher|scientist|politician|musicalartist|writer": { "dv": "Person", "mapping_status": "SUPPORTED_COARSE_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Domain-specialized human roles." },
+      "organisation|university|politicalparty|band": { "dv": "Organization", "mapping_status": "SUPPORTED_COARSE_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Domain organizations and bands." },
+      "country|location": { "dv": "Place", "mapping_status": "EXACT_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Countries and geographic places." },
+      "product|programlang|algorithm|book|poem|song|album|magazine|academicjournal": { "dv": "NamedArtifact", "mapping_status": "CONDITIONAL_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named technical/literary/musical artifacts and named algorithms/languages." },
+      "misc": { "dv": null, "mapping_status": "AMBIGUOUS_MAPPING", "dv_disposition": "ENTITY_TYPE_UNKNOWN", "rationale": "Valid entity with unresolved/miscellaneous category." },
+      "metrics|task|field|discipline|theory|chemicalcompound|chemicalelement|enzyme|protein|astronomicalobject|award|event|election|literarygenre|musicgenre|musicalinstrument": { "dv": null, "mapping_status": "OUT_OF_ONTOLOGY", "dv_disposition": "ENTITY_OUT_OF_ONTOLOGY", "rationale": "Scientific/conceptual/event categories outside DV's 4 classes." }
+    },
+    "multiconer-v2": {
+      "Scientist|Artist|Athlete|Politician|Cleric|SportsManager|OtherPER": { "dv": "Person", "mapping_status": "SUPPORTED_COARSE_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Fine-grained person subtypes." },
+      "ORG|PublicCorp|PrivateCorp|AerospaceManufacturer|CarManufacturer|MusicalGRP|SportsGRP": { "dv": "Organization", "mapping_status": "SUPPORTED_COARSE_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Fine-grained organization/group subtypes." },
+      "HumanSettlement|OtherLOC|Facility|Station": { "dv": "Place", "mapping_status": "CONDITIONAL_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Settlements, locations, facilities, stations." },
+      "VisualWork|MusicalWork|WrittenWork|ArtWork|Software|Vehicle|OtherPROD": { "dv": "NamedArtifact", "mapping_status": "CONDITIONAL_MAPPING", "dv_disposition": "ENTITY_TYPED", "rationale": "Named creative works, software, vehicles, and other products." },
+      "Clothing|Food|Drink|Disease|Symptom|AnatomicalStructure|Medication/Vaccine|MedicalProcedure": { "dv": null, "mapping_status": "OUT_OF_ONTOLOGY", "dv_disposition": "ENTITY_OUT_OF_ONTOLOGY", "rationale": "Medical and consumable categories outside DV's 4 classes." }
+    }
+  }
+}

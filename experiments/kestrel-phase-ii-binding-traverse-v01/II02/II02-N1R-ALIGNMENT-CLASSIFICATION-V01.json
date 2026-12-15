@@ -1,0 +1,46 @@
+{
+  "schema": "kestrel.ii02.n1r-alignment-classification.v1",
+  "status": "descriptive_alignment_audit_complete",
+  "execution_contract_sha256": "0aa7ab771ed657295a4333722b8e3faa03deb693bd06f254903e978967e098c6",
+  "partition_manifest_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II02\\partitions\\n1r-attempt-001\\II02-N1R-PARTITION-MANIFEST-V01.json",
+  "partition_manifest_sha256": "6910640dd4697f2e000915142a3dd43bd3f2c69aa14ae51155db4793d0e005e9",
+  "target_sha256": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9",
+  "method": "Exact-span audit of natively resolved occurrences against unique gold mention spans. It separates absence of any gold span from true duplicate-span ambiguity. It reads target mention span and identity fields only; semantic records are not inspected.",
+  "per_seed": {
+    "101": {
+      "native_resolved_occurrences": 2177,
+      "eligible_unique_exact_span_resolved": 1803,
+      "unmatched_resolved_no_gold_exact_span": 374,
+      "native_duplicate_span_occurrences": 0,
+      "gold_duplicate_span_occurrences": 0,
+      "aligned_to_gold_unresolved": 0,
+      "gold_resolved_mentions": 3540,
+      "gold_resolved_unique_exact_span_aligned": 1803,
+      "gold_resolved_without_native_exact_span": 1737
+    },
+    "202": {
+      "native_resolved_occurrences": 2167,
+      "eligible_unique_exact_span_resolved": 1720,
+      "unmatched_resolved_no_gold_exact_span": 447,
+      "native_duplicate_span_occurrences": 0,
+      "gold_duplicate_span_occurrences": 0,
+      "aligned_to_gold_unresolved": 0,
+      "gold_resolved_mentions": 3540,
+      "gold_resolved_unique_exact_span_aligned": 1720,
+      "gold_resolved_without_native_exact_span": 1820
+    },
+    "303": {
+      "native_resolved_occurrences": 2124,
+      "eligible_unique_exact_span_resolved": 1729,
+      "unmatched_resolved_no_gold_exact_span": 395,
+      "native_duplicate_span_occurrences": 0,
+      "gold_duplicate_span_occurrences": 0,
+      "aligned_to_gold_unresolved": 0,
+      "gold_resolved_mentions": 3540,
+      "gold_resolved_unique_exact_span_aligned": 1729,
+      "gold_resolved_without_native_exact_span": 1811
+    }
+  },
+  "interpretation": "The partition-builder field eligibility_reasons.ambiguous_alignment is a broad no-unique-alignment bucket. Independent classification shows every such natively resolved occurrence in this panel had no gold exact span; none arose from duplicate gold/native spans or a gold-unresolved match. The main singleton and sensitivity policies still handle all these occurrences as prespecified ineligible resolved mentions.",
+  "scope": "Previously exposed DEV, descriptive development evidence only; not qualification."
+}

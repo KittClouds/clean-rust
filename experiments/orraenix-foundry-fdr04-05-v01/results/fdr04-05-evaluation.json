@@ -1,0 +1,1002 @@
+{
+  "plug_passport": {
+    "configuration_sha256": "61d7b3f6f0caed246b213f2e2e15782ed9222ca5c4f79a9c9f34479743d70910",
+    "dimension": 768,
+    "metric": "inner_product_f32",
+    "normalization": "unit_l2",
+    "producer_id": "phoenix-embed/jina-embeddings-v5-text-nano-retrieval",
+    "role": "symmetric"
+  },
+  "admitted_worktrees": 6,
+  "extracted_code_units": 2154,
+  "dedup_identical_unit_bodies": 664,
+  "e_arm_experiments": [
+    {
+      "arm": "E0_raw_source",
+      "units": 2154,
+      "cache_hits": 664,
+      "newly_encoded": 1490,
+      "encode_ms": 4809.6781,
+      "tq4_bytes": 835752,
+      "nl_recall_at_1": 0.695,
+      "nl_recall_at_10": 0.93,
+      "nl_ndcg_at_10": 0.8133077108434382,
+      "f32_recall_at_10": 0.935
+    },
+    {
+      "arm": "E1_sig_and_doc",
+      "units": 2154,
+      "cache_hits": 705,
+      "newly_encoded": 1449,
+      "encode_ms": 1085.5885999999998,
+      "tq4_bytes": 835752,
+      "nl_recall_at_1": 0.86,
+      "nl_recall_at_10": 1.0,
+      "nl_ndcg_at_10": 0.9234101469997665,
+      "f32_recall_at_10": 1.0
+    },
+    {
+      "arm": "E2_sig_doc_source",
+      "units": 2154,
+      "cache_hits": 664,
+      "newly_encoded": 1490,
+      "encode_ms": 4744.6361,
+      "tq4_bytes": 835752,
+      "nl_recall_at_1": 0.715,
+      "nl_recall_at_10": 0.94,
+      "nl_ndcg_at_10": 0.8178343385292624,
+      "f32_recall_at_10": 0.93
+    },
+    {
+      "arm": "E3_context_source",
+      "units": 2154,
+      "cache_hits": 450,
+      "newly_encoded": 1704,
+      "encode_ms": 5828.1417,
+      "tq4_bytes": 835752,
+      "nl_recall_at_1": 0.785,
+      "nl_recall_at_10": 0.965,
+      "nl_ndcg_at_10": 0.852658424018715,
+      "f32_recall_at_10": 0.975
+    },
+    {
+      "arm": "E4_identifier_expanded",
+      "units": 2154,
+      "cache_hits": 450,
+      "newly_encoded": 1704,
+      "encode_ms": 7285.2724,
+      "tq4_bytes": 835752,
+      "nl_recall_at_1": 0.84,
+      "nl_recall_at_10": 0.975,
+      "nl_ndcg_at_10": 0.8910614770394141,
+      "f32_recall_at_10": 0.975
+    },
+    {
+      "arm": "E5_split_decl_impl",
+      "units": 2154,
+      "cache_hits": 460,
+      "newly_encoded": 3848,
+      "encode_ms": 6674.2393,
+      "tq4_bytes": 835752,
+      "nl_recall_at_1": 0.82,
+      "nl_recall_at_10": 0.995,
+      "nl_ndcg_at_10": 0.907556479279988,
+      "f32_recall_at_10": 0.995
+    }
+  ],
+  "winning_e_arm": "E1_sig_and_doc",
+  "r_arm_experiments": [
+    {
+      "arm": "R0_exact",
+      "total_queries": 1000,
+      "overall_recall_at_1": 0.5147368421052632,
+      "overall_recall_at_5": 0.5347368421052632,
+      "overall_recall_at_10": 0.5368421052631579,
+      "overall_ndcg_at_10": 0.5263755585255234,
+      "absent_false_positive_rate": 0.0,
+      "neural_executed_pct": 0.0,
+      "latency_p50_ms": 0.1365,
+      "latency_p95_ms": 1.1639000000000002,
+      "exact_latency_p95_ms": 1.1639000000000002,
+      "lexical_latency_p95_ms": 0.0,
+      "semantic_eval_p95_ms": 0.0,
+      "per_family": [
+        {
+          "family": "algorithm_mechanism_discovery",
+          "count": 100,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        {
+          "family": "confusable_implementations",
+          "count": 50,
+          "recall_at_1": 0.84,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9357115704285749
+        },
+        {
+          "family": "cross_repo_discovery",
+          "count": 100,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9935469426158275
+        },
+        {
+          "family": "exact_identifiers",
+          "count": 200,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.994928120075771
+        },
+        {
+          "family": "historical_revision_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9932748985491554
+        },
+        {
+          "family": "misspelled_identifiers",
+          "count": 100,
+          "recall_at_1": 0.14,
+          "recall_at_5": 0.14,
+          "recall_at_10": 0.14,
+          "ndcg_at_10": 0.14
+        },
+        {
+          "family": "natural_language_discovery",
+          "count": 200,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        {
+          "family": "partial_identifiers",
+          "count": 100,
+          "recall_at_1": 0.36,
+          "recall_at_5": 0.44,
+          "recall_at_10": 0.46,
+          "ndcg_at_10": 0.4126713887362381
+        },
+        {
+          "family": "test_benchmark_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      ]
+    },
+    {
+      "arm": "R1_lexical",
+      "total_queries": 1000,
+      "overall_recall_at_1": 0.8357894736842105,
+      "overall_recall_at_5": 0.92,
+      "overall_recall_at_10": 0.9410526315789474,
+      "overall_ndcg_at_10": 0.8729882082476746,
+      "absent_false_positive_rate": 0.0,
+      "neural_executed_pct": 0.0,
+      "latency_p50_ms": 2.1722,
+      "latency_p95_ms": 3.8172,
+      "exact_latency_p95_ms": 0.0,
+      "lexical_latency_p95_ms": 3.8172,
+      "semantic_eval_p95_ms": 0.0,
+      "per_family": [
+        {
+          "family": "algorithm_mechanism_discovery",
+          "count": 100,
+          "recall_at_1": 0.85,
+          "recall_at_5": 0.92,
+          "recall_at_10": 0.96,
+          "ndcg_at_10": 0.8618097085537804
+        },
+        {
+          "family": "confusable_implementations",
+          "count": 50,
+          "recall_at_1": 0.68,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.860794417965798
+        },
+        {
+          "family": "cross_repo_discovery",
+          "count": 100,
+          "recall_at_1": 0.9,
+          "recall_at_5": 0.97,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.9144068818417543
+        },
+        {
+          "family": "exact_identifiers",
+          "count": 200,
+          "recall_at_1": 0.95,
+          "recall_at_5": 0.99,
+          "recall_at_10": 0.99,
+          "ndcg_at_10": 0.9548806912043084
+        },
+        {
+          "family": "historical_revision_discovery",
+          "count": 50,
+          "recall_at_1": 0.96,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9770897826930988
+        },
+        {
+          "family": "misspelled_identifiers",
+          "count": 100,
+          "recall_at_1": 0.33,
+          "recall_at_5": 0.53,
+          "recall_at_10": 0.63,
+          "ndcg_at_10": 0.46951339452284185
+        },
+        {
+          "family": "natural_language_discovery",
+          "count": 200,
+          "recall_at_1": 0.965,
+          "recall_at_5": 0.99,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9669509785196582
+        },
+        {
+          "family": "partial_identifiers",
+          "count": 100,
+          "recall_at_1": 0.71,
+          "recall_at_5": 0.86,
+          "recall_at_10": 0.89,
+          "ndcg_at_10": 0.7850525536571509
+        },
+        {
+          "family": "test_benchmark_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      ]
+    },
+    {
+      "arm": "R2_semantic",
+      "total_queries": 1000,
+      "overall_recall_at_1": 0.8473684210526315,
+      "overall_recall_at_5": 0.968421052631579,
+      "overall_recall_at_10": 0.9873684210526316,
+      "overall_ndcg_at_10": 0.9088746801581669,
+      "absent_false_positive_rate": 0.0,
+      "neural_executed_pct": 100.0,
+      "latency_p50_ms": 8.3396,
+      "latency_p95_ms": 39.1511,
+      "exact_latency_p95_ms": 0.0,
+      "lexical_latency_p95_ms": 0.0,
+      "semantic_eval_p95_ms": 39.1511,
+      "per_family": [
+        {
+          "family": "algorithm_mechanism_discovery",
+          "count": 100,
+          "recall_at_1": 0.8,
+          "recall_at_5": 0.97,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.8654365902426551
+        },
+        {
+          "family": "confusable_implementations",
+          "count": 50,
+          "recall_at_1": 0.76,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.898685816716124
+        },
+        {
+          "family": "cross_repo_discovery",
+          "count": 100,
+          "recall_at_1": 0.87,
+          "recall_at_5": 0.96,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9101032255144843
+        },
+        {
+          "family": "exact_identifiers",
+          "count": 200,
+          "recall_at_1": 0.885,
+          "recall_at_5": 0.975,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9354673761418038
+        },
+        {
+          "family": "historical_revision_discovery",
+          "count": 50,
+          "recall_at_1": 0.94,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9608232310295665
+        },
+        {
+          "family": "misspelled_identifiers",
+          "count": 100,
+          "recall_at_1": 0.82,
+          "recall_at_5": 0.94,
+          "recall_at_10": 0.95,
+          "ndcg_at_10": 0.8793000229433722
+        },
+        {
+          "family": "natural_language_discovery",
+          "count": 200,
+          "recall_at_1": 0.86,
+          "recall_at_5": 0.985,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9234101469997665
+        },
+        {
+          "family": "partial_identifiers",
+          "count": 100,
+          "recall_at_1": 0.72,
+          "recall_at_5": 0.91,
+          "recall_at_10": 0.95,
+          "ndcg_at_10": 0.8319600526460873
+        },
+        {
+          "family": "test_benchmark_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      ]
+    },
+    {
+      "arm": "R3_exact_lexical",
+      "total_queries": 1000,
+      "overall_recall_at_1": 0.8936842105263157,
+      "overall_recall_at_5": 0.9473684210526315,
+      "overall_recall_at_10": 0.9663157894736842,
+      "overall_ndcg_at_10": 0.9207619011230972,
+      "absent_false_positive_rate": 0.0,
+      "neural_executed_pct": 0.0,
+      "latency_p50_ms": 2.0947,
+      "latency_p95_ms": 3.1483000000000003,
+      "exact_latency_p95_ms": 0.0,
+      "lexical_latency_p95_ms": 3.1483000000000003,
+      "semantic_eval_p95_ms": 0.0,
+      "per_family": [
+        {
+          "family": "algorithm_mechanism_discovery",
+          "count": 100,
+          "recall_at_1": 0.85,
+          "recall_at_5": 0.92,
+          "recall_at_10": 0.96,
+          "ndcg_at_10": 0.8618097085537804
+        },
+        {
+          "family": "confusable_implementations",
+          "count": 50,
+          "recall_at_1": 0.84,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9357115704285749
+        },
+        {
+          "family": "cross_repo_discovery",
+          "count": 100,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9937695150921051
+        },
+        {
+          "family": "exact_identifiers",
+          "count": 200,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9950394063139099
+        },
+        {
+          "family": "historical_revision_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9932748985491554
+        },
+        {
+          "family": "misspelled_identifiers",
+          "count": 100,
+          "recall_at_1": 0.45,
+          "recall_at_5": 0.65,
+          "recall_at_10": 0.74,
+          "ndcg_at_10": 0.5855353065107842
+        },
+        {
+          "family": "natural_language_discovery",
+          "count": 200,
+          "recall_at_1": 0.965,
+          "recall_at_5": 0.99,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9669509785196582
+        },
+        {
+          "family": "partial_identifiers",
+          "count": 100,
+          "recall_at_1": 0.87,
+          "recall_at_5": 0.95,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.9176495263567529
+        },
+        {
+          "family": "test_benchmark_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      ]
+    },
+    {
+      "arm": "R4_lexical_semantic",
+      "total_queries": 1000,
+      "overall_recall_at_1": 0.891578947368421,
+      "overall_recall_at_5": 0.9778947368421053,
+      "overall_recall_at_10": 0.988421052631579,
+      "overall_ndcg_at_10": 0.9306095635078149,
+      "absent_false_positive_rate": 0.0,
+      "neural_executed_pct": 100.0,
+      "latency_p50_ms": 5.5073,
+      "latency_p95_ms": 7.5268,
+      "exact_latency_p95_ms": 0.0,
+      "lexical_latency_p95_ms": 0.0,
+      "semantic_eval_p95_ms": 7.5268,
+      "per_family": [
+        {
+          "family": "algorithm_mechanism_discovery",
+          "count": 100,
+          "recall_at_1": 0.91,
+          "recall_at_5": 0.98,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.906327345550182
+        },
+        {
+          "family": "confusable_implementations",
+          "count": 50,
+          "recall_at_1": 0.74,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.8947994818757594
+        },
+        {
+          "family": "cross_repo_discovery",
+          "count": 100,
+          "recall_at_1": 0.91,
+          "recall_at_5": 0.99,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9350849841473537
+        },
+        {
+          "family": "exact_identifiers",
+          "count": 200,
+          "recall_at_1": 0.945,
+          "recall_at_5": 0.995,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9629301870948147
+        },
+        {
+          "family": "historical_revision_discovery",
+          "count": 50,
+          "recall_at_1": 0.94,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9714169439447303
+        },
+        {
+          "family": "misspelled_identifiers",
+          "count": 100,
+          "recall_at_1": 0.75,
+          "recall_at_5": 0.92,
+          "recall_at_10": 0.95,
+          "ndcg_at_10": 0.8519980416154638
+        },
+        {
+          "family": "natural_language_discovery",
+          "count": 200,
+          "recall_at_1": 0.98,
+          "recall_at_5": 0.995,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9734742104178027
+        },
+        {
+          "family": "partial_identifiers",
+          "count": 100,
+          "recall_at_1": 0.71,
+          "recall_at_5": 0.92,
+          "recall_at_10": 0.96,
+          "ndcg_at_10": 0.841463474075763
+        },
+        {
+          "family": "test_benchmark_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      ]
+    },
+    {
+      "arm": "R5_exact_lexical_semantic",
+      "total_queries": 1000,
+      "overall_recall_at_1": 0.94,
+      "overall_recall_at_5": 0.988421052631579,
+      "overall_recall_at_10": 0.9926315789473684,
+      "overall_ndcg_at_10": 0.9597241613681066,
+      "absent_false_positive_rate": 0.0,
+      "neural_executed_pct": 100.0,
+      "latency_p50_ms": 4.7396,
+      "latency_p95_ms": 18.6081,
+      "exact_latency_p95_ms": 0.0,
+      "lexical_latency_p95_ms": 0.0,
+      "semantic_eval_p95_ms": 18.6081,
+      "per_family": [
+        {
+          "family": "algorithm_mechanism_discovery",
+          "count": 100,
+          "recall_at_1": 0.91,
+          "recall_at_5": 0.98,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.906327345550182
+        },
+        {
+          "family": "confusable_implementations",
+          "count": 50,
+          "recall_at_1": 0.84,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9357115704285749
+        },
+        {
+          "family": "cross_repo_discovery",
+          "count": 100,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9937695150921051
+        },
+        {
+          "family": "exact_identifiers",
+          "count": 200,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9950394063139099
+        },
+        {
+          "family": "historical_revision_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9932748985491554
+        },
+        {
+          "family": "misspelled_identifiers",
+          "count": 100,
+          "recall_at_1": 0.8,
+          "recall_at_5": 0.96,
+          "recall_at_10": 0.97,
+          "ndcg_at_10": 0.8888270492731354
+        },
+        {
+          "family": "natural_language_discovery",
+          "count": 200,
+          "recall_at_1": 0.98,
+          "recall_at_5": 0.995,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9734742104178027
+        },
+        {
+          "family": "partial_identifiers",
+          "count": 100,
+          "recall_at_1": 0.87,
+          "recall_at_5": 0.96,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.926935155129299
+        },
+        {
+          "family": "test_benchmark_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      ]
+    },
+    {
+      "arm": "R6_all_with_approx",
+      "total_queries": 1000,
+      "overall_recall_at_1": 0.9536842105263158,
+      "overall_recall_at_5": 0.9926315789473684,
+      "overall_recall_at_10": 0.9957894736842106,
+      "overall_ndcg_at_10": 0.9681925991342086,
+      "absent_false_positive_rate": 0.0,
+      "neural_executed_pct": 100.0,
+      "latency_p50_ms": 8.6248,
+      "latency_p95_ms": 36.1316,
+      "exact_latency_p95_ms": 0.0,
+      "lexical_latency_p95_ms": 0.0,
+      "semantic_eval_p95_ms": 36.1316,
+      "per_family": [
+        {
+          "family": "algorithm_mechanism_discovery",
+          "count": 100,
+          "recall_at_1": 0.91,
+          "recall_at_5": 0.98,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.906327345550182
+        },
+        {
+          "family": "confusable_implementations",
+          "count": 50,
+          "recall_at_1": 0.84,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9357115704285749
+        },
+        {
+          "family": "cross_repo_discovery",
+          "count": 100,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.993319311256434
+        },
+        {
+          "family": "exact_identifiers",
+          "count": 200,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9948143043960743
+        },
+        {
+          "family": "historical_revision_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9932748985491554
+        },
+        {
+          "family": "misspelled_identifiers",
+          "count": 100,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.995
+        },
+        {
+          "family": "natural_language_discovery",
+          "count": 200,
+          "recall_at_1": 0.98,
+          "recall_at_5": 0.995,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9734742104178027
+        },
+        {
+          "family": "partial_identifiers",
+          "count": 100,
+          "recall_at_1": 0.81,
+          "recall_at_5": 0.96,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.9021127708517477
+        },
+        {
+          "family": "test_benchmark_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      ]
+    },
+    {
+      "arm": "R7_adaptive",
+      "total_queries": 1000,
+      "overall_recall_at_1": 0.9547368421052631,
+      "overall_recall_at_5": 0.9894736842105263,
+      "overall_recall_at_10": 0.9936842105263158,
+      "overall_ndcg_at_10": 0.9666428838472447,
+      "absent_false_positive_rate": 0.0,
+      "neural_executed_pct": 34.699999999999996,
+      "latency_p50_ms": 2.0046,
+      "latency_p95_ms": 6.296399999999999,
+      "exact_latency_p95_ms": 1.3504,
+      "lexical_latency_p95_ms": 3.0798,
+      "semantic_eval_p95_ms": 7.2054,
+      "per_family": [
+        {
+          "family": "algorithm_mechanism_discovery",
+          "count": 100,
+          "recall_at_1": 0.91,
+          "recall_at_5": 0.98,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.906327345550182
+        },
+        {
+          "family": "confusable_implementations",
+          "count": 50,
+          "recall_at_1": 0.84,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9357115704285749
+        },
+        {
+          "family": "cross_repo_discovery",
+          "count": 100,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9935469426158275
+        },
+        {
+          "family": "exact_identifiers",
+          "count": 200,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.994928120075771
+        },
+        {
+          "family": "historical_revision_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9932748985491554
+        },
+        {
+          "family": "misspelled_identifiers",
+          "count": 100,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.995
+        },
+        {
+          "family": "natural_language_discovery",
+          "count": 200,
+          "recall_at_1": 0.98,
+          "recall_at_5": 0.995,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9734742104178027
+        },
+        {
+          "family": "partial_identifiers",
+          "count": 100,
+          "recall_at_1": 0.82,
+          "recall_at_5": 0.93,
+          "recall_at_10": 0.96,
+          "ndcg_at_10": 0.8869352129068037
+        },
+        {
+          "family": "test_benchmark_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      ]
+    },
+    {
+      "arm": "R8_native_rrf",
+      "total_queries": 1000,
+      "overall_recall_at_1": 0.94,
+      "overall_recall_at_5": 0.988421052631579,
+      "overall_recall_at_10": 0.9926315789473684,
+      "overall_ndcg_at_10": 0.9597241613681066,
+      "absent_false_positive_rate": 0.0,
+      "neural_executed_pct": 100.0,
+      "latency_p50_ms": 4.986199999999999,
+      "latency_p95_ms": 6.302099999999999,
+      "exact_latency_p95_ms": 0.0,
+      "lexical_latency_p95_ms": 0.0,
+      "semantic_eval_p95_ms": 6.302099999999999,
+      "per_family": [
+        {
+          "family": "algorithm_mechanism_discovery",
+          "count": 100,
+          "recall_at_1": 0.91,
+          "recall_at_5": 0.98,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.906327345550182
+        },
+        {
+          "family": "confusable_implementations",
+          "count": 50,
+          "recall_at_1": 0.84,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9357115704285749
+        },
+        {
+          "family": "cross_repo_discovery",
+          "count": 100,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9937695150921051
+        },
+        {
+          "family": "exact_identifiers",
+          "count": 200,
+          "recall_at_1": 0.99,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9950394063139099
+        },
+        {
+          "family": "historical_revision_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9932748985491554
+        },
+        {
+          "family": "misspelled_identifiers",
+          "count": 100,
+          "recall_at_1": 0.8,
+          "recall_at_5": 0.96,
+          "recall_at_10": 0.97,
+          "ndcg_at_10": 0.8888270492731354
+        },
+        {
+          "family": "natural_language_discovery",
+          "count": 200,
+          "recall_at_1": 0.98,
+          "recall_at_5": 0.995,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9734742104178027
+        },
+        {
+          "family": "partial_identifiers",
+          "count": 100,
+          "recall_at_1": 0.87,
+          "recall_at_5": 0.96,
+          "recall_at_10": 0.98,
+          "ndcg_at_10": 0.926935155129299
+        },
+        {
+          "family": "test_benchmark_discovery",
+          "count": 50,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      ]
+    }
+  ],
+  "curated_section10_audit": [
+    {
+      "question": "Which Chrysalis FST consolidates the mutation buffer?",
+      "expected_symbol": "finish_bulk_operations",
+      "expected_repo": "orraea-gf",
+      "r1_lexical_hit10": false,
+      "r2_semantic_hit10": false,
+      "r7_adaptive_hit10": false,
+      "r7_top_symbol": "ResourceMutation",
+      "r7_top_repo": "orraea-gf",
+      "r7_lanes": [
+        "Lexical",
+        "Semantic"
+      ]
+    },
+    {
+      "question": "Where is the Plug pipe client connected with handshake verification?",
+      "expected_symbol": "connect",
+      "expected_repo": "orraea-gf",
+      "r1_lexical_hit10": false,
+      "r2_semantic_hit10": false,
+      "r7_adaptive_hit10": false,
+      "r7_top_symbol": "require_initialized",
+      "r7_top_repo": "orraea-gf",
+      "r7_lanes": [
+        "Lexical",
+        "Semantic"
+      ]
+    },
+    {
+      "question": "Where do we quantize vectors into 4-bit nibbles?",
+      "expected_symbol": "quantize_tq4",
+      "expected_repo": "orraea-gf",
+      "r1_lexical_hit10": false,
+      "r2_semantic_hit10": false,
+      "r7_adaptive_hit10": false,
+      "r7_top_symbol": "register_worktree",
+      "r7_top_repo": "foundry-fdr02",
+      "r7_lanes": [
+        "Lexical",
+        "Semantic"
+      ]
+    },
+    {
+      "question": "Which function runs Dragonfly approximate dictionary search?",
+      "expected_symbol": "search_approximate",
+      "expected_repo": "orraea-gf",
+      "r1_lexical_hit10": false,
+      "r2_semantic_hit10": false,
+      "r7_adaptive_hit10": false,
+      "r7_top_symbol": "search_into",
+      "r7_top_repo": "memory-ascent-mafp",
+      "r7_lanes": [
+        "Lexical",
+        "Semantic"
+      ]
+    },
+    {
+      "question": "Where does FDR-02 atomically commit generation staging pointers?",
+      "expected_symbol": "publish_worktree_generation",
+      "expected_repo": "foundry-fdr02",
+      "r1_lexical_hit10": false,
+      "r2_semantic_hit10": false,
+      "r7_adaptive_hit10": false,
+      "r7_top_symbol": "commit_pack_builder",
+      "r7_top_repo": "foundry-fdr03",
+      "r7_lanes": [
+        "Lexical",
+        "Semantic"
+      ]
+    },
+    {
+      "question": "Where are AST structural chunks created for First Breath?",
+      "expected_symbol": "build_structural_chunks",
+      "expected_repo": "foundry-fdr03",
+      "r1_lexical_hit10": true,
+      "r2_semantic_hit10": true,
+      "r7_adaptive_hit10": true,
+      "r7_top_symbol": "ChunkRecord",
+      "r7_top_repo": "foundry-fdr03",
+      "r7_lanes": [
+        "Lexical",
+        "Semantic"
+      ]
+    }
+  ],
+  "full_corpus_scale": {
+    "roots_scanned": 63,
+    "unique_rust_py_files": 26305,
+    "total_symbols_indexed": 416662,
+    "chrysalis_shards": 3,
+    "chrysalis_unique_keys": 506810,
+    "chrysalis_build_ms": 15018.9674,
+    "chrysalis_exact_p95_ms": 0.013600000000000001,
+    "chrysalis_approx_p95_ms": 2.7510999999999997,
+    "genesis_docs": 416662,
+    "genesis_terms": 457499,
+    "genesis_postings": 21834919,
+    "genesis_build_ms": 35253.1265,
+    "genesis_raw_p95_ms": 10.4618,
+    "genesis_pruned_p95_ms": 9.3552,
+    "working_set_mib": 1413.1640625,
+    "private_bytes_mib": 1530.30078125
+  },
+  "dev_select_stress_counts": {
+    "DEV": 443,
+    "SELECT": 283,
+    "STRESS": 274
+  },
+  "authorization_zero_delivery_verified": true,
+  "stale_revision_zero_sub_verified": true
+}

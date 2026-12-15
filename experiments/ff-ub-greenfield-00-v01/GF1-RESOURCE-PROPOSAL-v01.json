@@ -1,0 +1,89 @@
+{
+  "schema": "ff-gf1-resource-proposal-v1",
+  "campaign": "ff-ub-greenfield-00-v01",
+  "stage": "GF1-A",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "classification": "prospective developmental model-facing comparison",
+  "model_contact_now": false,
+  "population_generation_now": false,
+  "fitting": false,
+  "population": {
+    "development_states": 1536,
+    "independent_roots": 3,
+    "states_per_root": 512,
+    "construction_cells": 4,
+    "states_per_cell_per_root": 128,
+    "candidate_occurrences_per_state": 36,
+    "menu_views": [12, 24, 36],
+    "rollout_starts": 384,
+    "rollout_starts_per_root": 128,
+    "max_decisions_per_rollout_including_initial": 8,
+    "future_terminal_states_proposal": 3072,
+    "future_terminal_roots": 3,
+    "future_terminal_states_per_root": 1024,
+    "future_terminal_states_per_cell_per_root": 256
+  },
+  "inference_workload_upper_bound": {
+    "feature_rows_per_state_visit": 216,
+    "feature_row_breakdown": {
+      "R_base_shared_with_Q": 36,
+      "Q_alternate_current": 36,
+      "N_public_U0_current_and_alternate": 72,
+      "N_public_U1_control_current_and_alternate": 72
+    },
+    "initial_state_visits": 1536,
+    "additional_rollout_state_visits": 2688,
+    "total_state_visits": 4224,
+    "encoder_input_rows_max": 912384,
+    "encoder_sequences_per_batch": 4,
+    "encoder_batch_calls_max": 228096,
+    "head_scoring_calls_max": 25344,
+    "head_rows_max": 1622016,
+    "head_rows_per_call": 64,
+    "notes": "Upper bound assumes every candidate is incidence-eligible and all 384 rollouts reach the eight-decision cap. Menu-size views reuse the same cached features and do not trigger additional encoder rows. Actual calls must be receipted and cannot exceed these caps."
+  },
+  "feature_cache": {
+    "dimension": 1536,
+    "dtype": "FP32",
+    "bytes_per_value": 4,
+    "maximum_rows": 912384,
+    "maximum_bytes": 5605687296,
+    "storage_mode": "read-only sealed cache; temporary staging copy permitted"
+  },
+  "resources": {
+    "cpu_threads_max": 2,
+    "cumulative_cpu_seconds_max": 1800,
+    "system_ram_min_bytes": 17179869184,
+    "process_working_set_max_bytes": 8589934592,
+    "gpu_count": 1,
+    "gpu_vram_min_bytes": 17179869184,
+    "process_torch_reserved_peak_max_bytes": 15032385536,
+    "gpu_wall_seconds_max": 14400,
+    "total_stage_wall_seconds_max": 18000,
+    "offline_dependencies_only": true,
+    "dependency_installation": false,
+    "free_disk_bytes_min": 17179869184,
+    "disk_budget": {
+      "feature_cache": 5605687296,
+      "staging_duplicate": 5605687296,
+      "manifests_predictions_and_receipts_cap": 536870912,
+      "unallocated_reserve": 4294967296,
+      "arithmetic_required_bytes": 16043212800,
+      "rounded_preflight_free_bytes": 17179869184
+    }
+  },
+  "stop_if": [
+    "frozen model, tokenizer, extractor, checkpoint, scaler, runtime, or feature ABI does not fit the verified identity",
+    "native-compatible batch grouping or FP32 feature parity cannot be maintained",
+    "GPU preflight exceeds the declared device or process-reserved ceiling",
+    "disk, RAM, CPU, wall-time, row, or call cap would be exceeded",
+    "any root/split leakage, identity mismatch, witness provenance failure, or unauthorized access occurs"
+  ],
+  "authority": {
+    "current_status": "design only",
+    "required_before_any_population_or_model_contact": "separate applicable OWNER:GO bound to a sealed GF1-A contract",
+    "terminal_access": "not authorized",
+    "gf1_terminal_run": "not authorized",
+    "qualification": "HOLD"
+  }
+}

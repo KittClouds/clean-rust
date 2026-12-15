@@ -1,0 +1,14 @@
+{
+  "campaign": "orraenix-foundry-fdr10-v01",
+  "actor_derivation": "derived strictly from authenticated Workbench config or DesktopOwner session; never client-spoofable",
+  "protected_path_exclusions": [".env", ".pem", ".key", ".dpapi", "worker.token", "antigravity.token", "custody.token", "secrets/", "kammiv3", "sealed", "holdout", "blind-key"],
+  "historical_revocation_rule": "current ACL revocation overrides historical access across all operations",
+  "principals": [
+    { "principal": "desktop_owner", "config_names": ["desktop-owner", "orraenix-local-owner"], "repos": "all_admitted_non_protected", "capabilities": ["DiscoverRepo","DiscoverSymbol","ReadSource","InspectWorktree","AccessHistory","TraverseGraph","AcquireEvidence","CrossRepoInvestigation","MaintenanceControl"] },
+    { "principal": "local_engineering_agent", "config_names": ["local-engineering", "codex-engineering"], "repos": "all_authorized_engineering", "capabilities": ["DiscoverRepo","DiscoverSymbol","ReadSource","InspectWorktree","AccessHistory","TraverseGraph","AcquireEvidence","CrossRepoInvestigation"] },
+    { "principal": "remote_scientific_agent", "config_names": ["orraenix-website-agent", "website-agent"], "repos": ["clean-rust", "orraea", "phoenix", "foundry", "orraenix-*"], "capabilities": ["DiscoverRepo","DiscoverSymbol","ReadSource","AccessHistory","TraverseGraph","AcquireEvidence","CrossRepoInvestigation"] },
+    { "principal": "specialized_laboratory", "config_names": ["specialized-lab"], "repos": ["clean-rust", "orraea"], "capabilities": ["DiscoverRepo","DiscoverSymbol","ReadSource","TraverseGraph","AcquireEvidence"] },
+    { "principal": "creative_agent", "config_names": ["creative-agent", "foxglove-agent"], "repos": ["foxglove", "creative"], "capabilities": ["DiscoverRepo","DiscoverSymbol","ReadSource"] },
+    { "principal": "unknown", "config_names": [], "repos": [], "capabilities": [] }
+  ]
+}

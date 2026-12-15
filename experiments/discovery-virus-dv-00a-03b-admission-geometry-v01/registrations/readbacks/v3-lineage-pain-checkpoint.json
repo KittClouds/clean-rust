@@ -1,0 +1,223 @@
+{
+  "run_key": "research:run:discovery-virus-dv-00a-03b-admission-geometry:dv-00a-03b-r-v01:a001",
+  "links": [
+    {
+      "kind": "derived_from",
+      "target": "research:run:discovery-virus-dv-00a-03b-linguistic-acquisition:dv-00a-03b-l-rendezvous-v01:a001",
+      "ok": true
+    },
+    {
+      "kind": "derived_from",
+      "target": "research:run:linguistic-atlas-la-01r-admission:la-01r-admission-v01-1:a001",
+      "ok": true
+    },
+    {
+      "kind": "derived_from",
+      "target": "research:run:discovery-virus-dv-00a-03b-mechanism:dv-00a-03b-m-v01:a001",
+      "ok": true
+    }
+  ],
+  "pains": [
+    {
+      "id": "dv-00a-3b-r-parent-abi-ranking-ceiling",
+      "result": {
+        "edges": [
+          {
+            "created_ms": 1796554065967,
+            "id": "a3f8f40d49bd1dc8",
+            "kind": "pain_for",
+            "rationale": "pain_signal",
+            "source_graph_id": 5918,
+            "source_key": "agent:pain:dv-00a-3b-r-parent-abi-ranking-ceiling",
+            "target_graph_id": 5879,
+            "target_key": "research:run:discovery-virus-dv-00a-03b-admission-geometry:dv-00a-03b-r-v01:a001",
+            "weight": 1.0
+          }
+        ],
+        "pain_node": {
+          "active": true,
+          "authority_status": "proposed",
+          "content_sha256": "81f7bc4653add2e9da8914848fb29e01f62ba80df40ff408a46d18a70d03a63a",
+          "created_ms": 1796554065966,
+          "evidence_sha256": null,
+          "graph_id": 5918,
+          "key": "agent:pain:dv-00a-3b-r-parent-abi-ranking-ceiling",
+          "kind": "pain_signal",
+          "metadata": {},
+          "namespace": "agent",
+          "promotion_digest": "99fc3f6e0c13d4eaf20bf3ee23f32c5cce56e50058e119e9fec03c2a6071e65c",
+          "source_uri": null,
+          "summary": "Correcting negative supervision geometry on frozen 24,930 positives lifted Parent-ABI AP from 0.3452 to 0.3906 (fresh 0.3310 -> 0.3711), and exact statistical reweighting of 10,822 negatives captured 94% of uniform distinct-negative gain (0.3769 vs 0.3789). Yet retrospective PR oracle on geometry-corrected Parent ABI yields max novel_R at P>=0.80 = 0.0013 and max P at novel_R>=0.60 = 0.2575. Compact Stage R5 proves representation (RF3 directional context +0.0305 AP for admission; RF1 character affixes +15.67 pp for conditional typing) is now the binding ceiling, not negative count.",
+          "superseded_by": null,
+          "tags": [
+            "discovery-virus",
+            "dv-00a-3b-r",
+            "representation-ceiling",
+            "ag-g8",
+            "admission-geometry",
+            "pain_signal"
+          ],
+          "title": "DV-00A.3b-R: Frozen Parent ABI hits representational ranking ceiling (AG-G8 unreachable)",
+          "updated_ms": 1796554065966
+        }
+      }
+    },
+    {
+      "id": "dv-00a-3b-r-k4-bounds-check-and-siphash-regression",
+      "result": {
+        "edges": [
+          {
+            "created_ms": 1796554065970,
+            "id": "9796547ef8a54da0",
+            "kind": "pain_for",
+            "rationale": "pain_signal",
+            "source_graph_id": 5919,
+            "source_key": "agent:pain:dv-00a-3b-r-k4-bounds-check-and-siphash-regression",
+            "target_graph_id": 5879,
+            "target_key": "research:run:discovery-virus-dv-00a-03b-admission-geometry:dv-00a-03b-r-v01:a001",
+            "weight": 1.0
+          }
+        ],
+        "pain_node": {
+          "active": true,
+          "authority_status": "proposed",
+          "content_sha256": "4c6f9b2ef03b7dfc5fd8d013436945aa7e434afb2fb45cdcf76cbe2e064b99cd",
+          "created_ms": 1796554065969,
+          "evidence_sha256": null,
+          "graph_id": 5919,
+          "key": "agent:pain:dv-00a-3b-r-k4-bounds-check-and-siphash-regression",
+          "kind": "pain_signal",
+          "metadata": {},
+          "namespace": "agent",
+          "promotion_digest": "865e897bd65a43cd3645fb5a308cde93ef83b867f7d3de30109d2fbf47aa2921",
+          "source_uri": null,
+          "summary": "Sub-stage micro-profiling (0.0 logit diff) proved both K3 and K4 execute identical SipHash HashMap<u64,u32> lookups (13.0 ms on Shortrun), while K4 replaces K3's single bounds check on Vec<[f32; 5]> with 5 separate slice bounds checks on a duplicate flat Vec<f32>, making K4 consistently slower (+6.9% to +21.4%) across all 5 workloads. Exact-equivalent kernel cleanup should replace SipHash with an open-addressed/sorted flat table and defer 4-channel W_t accumulation until after w_e passes q>=tau (skipping 89.6%-96.8% of type multiplies).",
+          "superseded_by": null,
+          "tags": [
+            "discovery-virus",
+            "dv-00a-3b-r",
+            "k4-regression",
+            "siphash",
+            "latency-anatomy",
+            "pain_signal"
+          ],
+          "title": "DV-00A.3b-R: K4 compiled flat buffer is +6.9% to +21.4% slower than K3 due to shared SipHash and 5 slice bounds checks",
+          "updated_ms": 1796554065969
+        }
+      }
+    },
+    {
+      "id": "dv-00a-3b-r-dev-original-retention-gap",
+      "result": {
+        "edges": [
+          {
+            "created_ms": 1796554065988,
+            "id": "f9f327e73219da76",
+            "kind": "pain_for",
+            "rationale": "pain_signal",
+            "source_graph_id": 5920,
+            "source_key": "agent:pain:dv-00a-3b-r-dev-original-retention-gap",
+            "target_graph_id": 5879,
+            "target_key": "research:run:discovery-virus-dv-00a-03b-admission-geometry:dv-00a-03b-r-v01:a001",
+            "weight": 1.0
+          }
+        ],
+        "pain_node": {
+          "active": true,
+          "authority_status": "proposed",
+          "content_sha256": "b0d85682dc5db064927c863a36447a626fe69f6c860de848ebd1b31fd0c0e6ea",
+          "created_ms": 1796554065985,
+          "evidence_sha256": null,
+          "graph_id": 5920,
+          "key": "agent:pain:dv-00a-3b-r-dev-original-retention-gap",
+          "kind": "pain_signal",
+          "metadata": {},
+          "namespace": "agent",
+          "promotion_digest": "81cd27cceba538c6cfd75d4126e3fbf3f02b395eebb99bbe963cdc0ce6d351b5",
+          "source_uri": null,
+          "summary": "Pure natural geometry-corrected acquisition retained DEV_ORIGINAL eF1 = 0.5359 (up from parent 0.0805), and adding weighted DEV_S32 acquisition replay lifted it to 0.7704 (+23.45 pp), still -0.1901 short of the 0.9605 AG-G10 floor. Ordinary mixed replay is insufficient for non-catastrophic preservation, directly motivating the Memory of Recognition (note_64d7ae12d18f49b8) continual-learning expedition.",
+          "superseded_by": null,
+          "tags": [
+            "discovery-virus",
+            "dv-00a-3b-r",
+            "retention-gap",
+            "ag-g10",
+            "memory-of-recognition",
+            "pain_signal"
+          ],
+          "title": "DV-00A.3b-R: Weighted DEV_S32 mixed replay restores DEV_ORIGINAL only to 0.7704 (AG-G10 FAIL < 0.9605)",
+          "updated_ms": 1796554065985
+        }
+      }
+    },
+    {
+      "id": "dv-00a-3b-r-n2-n4-parent-single-source-defect",
+      "result": {
+        "edges": [
+          {
+            "created_ms": 1796554066055,
+            "id": "b54eb22a5333ca1f",
+            "kind": "pain_for",
+            "rationale": "pain_signal",
+            "source_graph_id": 5921,
+            "source_key": "agent:pain:dv-00a-3b-r-n2-n4-parent-single-source-defect",
+            "target_graph_id": 5879,
+            "target_key": "research:run:discovery-virus-dv-00a-03b-admission-geometry:dv-00a-03b-r-v01:a001",
+            "weight": 1.0
+          }
+        ],
+        "pain_node": {
+          "active": true,
+          "authority_status": "proposed",
+          "content_sha256": "0bb7634677b98b077998ea7a9645c38633c902547276f3fafec098c3e316ed09",
+          "created_ms": 1796554066001,
+          "evidence_sha256": null,
+          "graph_id": 5921,
+          "key": "agent:pain:dv-00a-3b-r-n2-n4-parent-single-source-defect",
+          "kind": "pain_signal",
+          "metadata": {},
+          "namespace": "agent",
+          "promotion_digest": "9b377204b50ff38262d9dc83110e696fd7fbb0ac3a42f729e7e838e00b9d11a4",
+          "source_uri": null,
+          "summary": "Exact Stage R0.2 replay confirmed parent &acq_4096[..512] contained only 1 source (CrossNER), leaving N4's per_src_cap inactive and emitting bit-identical 4,222-example streams (0 feature/label/weight diffs). Always assert multi-source support across slice prefixes before claiming source-quota balance.",
+          "superseded_by": null,
+          "tags": [
+            "discovery-virus",
+            "dv-00a-3b-r",
+            "n2-n4-defect",
+            "parent-reconciliation",
+            "negative-sampling",
+            "pain_signal"
+          ],
+          "title": "DV-00A.3b-R: Parent DV-00A.3b-L N2 and N4 treatments were bit-identical due to single-source CrossNER prefix",
+          "updated_ms": 1796554066001
+        }
+      }
+    }
+  ],
+  "verify": {
+    "consistent": true,
+    "dangling_edges": 0,
+    "edge_count": 6286,
+    "graph_node_count": 5921,
+    "identity_sha256": "5521761e81889c73b0586a6c97763da1fc1033a9268d79b5a8a77dadf16dcedd",
+    "index_node_count": 5921,
+    "orphan_graph_nodes": 0,
+    "storage_record_count": 5921,
+    "supersession_cycles": 0
+  },
+  "checkpoint": {
+    "checkpointed": true,
+    "stats": {
+      "active_node_count": 5917,
+      "contradiction_edge_count": 0,
+      "data_dir": "D:\\kammi-v3-data",
+      "edge_count": 6286,
+      "identity_sha256": "5521761e81889c73b0586a6c97763da1fc1033a9268d79b5a8a77dadf16dcedd",
+      "node_count": 5921,
+      "pain_signal_count": 206,
+      "revision": 10056,
+      "supersedes_edge_count": 15
+    }
+  }
+}

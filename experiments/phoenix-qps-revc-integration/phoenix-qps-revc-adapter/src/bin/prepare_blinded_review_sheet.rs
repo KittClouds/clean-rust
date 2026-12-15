@@ -244,13 +244,15 @@ fn main() -> Result<()> {
     let packet_bytes = fs::read(&packet_path)?;
     let packet_sha = sha256_hex(&packet_bytes);
     assert_eq!(
-        packet_sha,
-        "6533d8e590e6ac2abd7333868bf64adb716a2f9cf55ba2085470151e618276aa",
+        packet_sha, "6533d8e590e6ac2abd7333868bf64adb716a2f9cf55ba2085470151e618276aa",
         "Frozen 47-card packet SHA-256 must remain unchanged!"
     );
     let packet: FrozenBlindedPacket = serde_json::from_slice(&packet_bytes)?;
     assert_eq!(packet.blinded_cards_count, 47);
-    assert_eq!(packet.blinding_seed, "neon-gate-b-blinded-rank-diff-2026-11-23");
+    assert_eq!(
+        packet.blinding_seed,
+        "neon-gate-b-blinded-rank-diff-2026-11-23"
+    );
 
     let (docs, mem_store) = collect_genuine_phoenix_sources_sha256(&repo_root)?;
     let adapter = PhoenixQpsRevCAdapter::build(&docs, ChunkingConfig::default())?;
@@ -335,9 +337,11 @@ fn main() -> Result<()> {
                 origin_route: CandidateOriginRoute::L0Incumbent,
                 source_provenance: prov.clone(),
             };
-            let exp = expand_candidate_context(&dummy, &mem_store, ContextExpansionConfig::default());
+            let exp =
+                expand_candidate_context(&dummy, &mem_store, ContextExpansionConfig::default());
             assert!(exp.is_verified_and_interpretable());
-            let excerpt = build_relevant_window_excerpt(&card.query_text, &exp.full_expanded_text(), 900);
+            let excerpt =
+                build_relevant_window_excerpt(&card.query_text, &exp.full_expanded_text(), 900);
             differing_chunks.push(BlindedReviewChunkEvidence {
                 chunk_id: cid,
                 source_id: prov.source_id,
@@ -438,7 +442,13 @@ fn main() -> Result<()> {
         let _ = writeln!(
             &mut txt,
             "=== {} | {} | cat={} | top10={} top20={} top100={} ===\nQUERY: {}",
-            c.card_id, c.query_id, c.query_category, c.top10_differs, c.top20_differs, c.top100_differs, c.query_text
+            c.card_id,
+            c.query_id,
+            c.query_category,
+            c.top10_differs,
+            c.top20_differs,
+            c.top100_differs,
+            c.query_text
         );
         for ch in &c.differing_chunks {
             let ra = ch

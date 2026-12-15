@@ -1,0 +1,181 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "canonical_computational_state_equal": true,
+    "canonical_metadata_equal": true,
+    "dictionary_term_counts_equal": true,
+    "document_counts_equal": true,
+    "logical_generation_identity_equal": true,
+    "posting_incidence_counts_equal": true,
+    "v1_logical_valid": true,
+    "v1_metadata_blake3": true,
+    "v1_metadata_sha256": true,
+    "v1_pinned_whole_artifact_sha256": true,
+    "v1_state_blake3": true,
+    "v1_state_sha256": true,
+    "v2_pinned_whole_artifact_sha256": true,
+    "v2_structure_and_logical_valid": true
+  },
+  "decoder": "Python standard library GNRF v2 decoder (inherited) + independent v1 checks (inherited, linear positional rule)",
+  "details": {
+    "canonical": {
+      "canonical_computational_state_sha256_v1": "6b6dabb120ff2e6046a972b534c19edfe22ee634a422ae691300e62162acc6f7",
+      "canonical_computational_state_sha256_v2": "6b6dabb120ff2e6046a972b534c19edfe22ee634a422ae691300e62162acc6f7",
+      "canonical_metadata_sha256_v1": "e5444d3ab87bfdd8797c8edd980c33d110034ee862f80d2d20649b74a7c0f3e5",
+      "canonical_metadata_sha256_v2": "e5444d3ab87bfdd8797c8edd980c33d110034ee862f80d2d20649b74a7c0f3e5"
+    },
+    "population": {
+      "dictionary_terms": 55956,
+      "documents": 100000,
+      "posting_incidences": 5494950
+    },
+    "v1": {
+      "bytes": 282103911,
+      "meta_bytes": 26203193,
+      "path": "C:\\code land\\clean-rust\\experiments\\genesis-foundry-i-casting-20261205-v01\\measurements\\scale100k-v1.gnr",
+      "sha256": "d18490bde97f46999333f5fc9c65cff7c746f9f7dccd327dd28a096a27b68d0c",
+      "state_bytes": 255900562
+    },
+    "v2": {
+      "bytes": 148063221,
+      "path": "C:\\code land\\clean-rust\\experiments\\genesis-foundry-i-casting-20261205-v01\\measurements\\scale100k-v2.gnrf",
+      "sections": {
+        "directory_records": [
+          100000,
+          100000
+        ],
+        "metadata_bytes": 10489003,
+        "padding": 5,
+        "state_bytes": 137574029
+      },
+      "sha256": "48a69520fee3aa13465b117a9cd7577ff2e37ca34d9ea1e4189d92d8d3057dca"
+    }
+  },
+  "negative_controls": {
+    "reason": "controls are run only on small fixtures (--controls small)",
+    "status": "not_run"
+  },
+  "phases": [
+    {
+      "bytes": 282103911,
+      "cpu_s": 0.094,
+      "peak_working_set_mib": 289.0,
+      "phase": "v1_read",
+      "private_mib": 281.7,
+      "wall_s": 0.108,
+      "working_set_mib": 289.0
+    },
+    {
+      "bytes": 282103911,
+      "cpu_s": 0.172,
+      "peak_working_set_mib": 289.0,
+      "phase": "v1_whole_sha256",
+      "private_mib": 281.7,
+      "wall_s": 0.174,
+      "working_set_mib": 289.0
+    },
+    {
+      "cpu_s": 0.172,
+      "peak_working_set_mib": 314.0,
+      "phase": "v1_section_sha256",
+      "private_mib": 306.7,
+      "wall_s": 0.179,
+      "working_set_mib": 314.0
+    },
+    {
+      "bytes": 26203193,
+      "cpu_s": 47.594,
+      "peak_working_set_mib": 353.0,
+      "phase": "v1_metadata_blake3",
+      "private_mib": 313.7,
+      "wall_s": 51.606,
+      "working_set_mib": 321.5
+    },
+    {
+      "bytes": 255900562,
+      "cpu_s": 31.422,
+      "peak_working_set_mib": 353.0,
+      "phase": "v1_state_blake3_parallel",
+      "private_mib": 46.2,
+      "wall_s": 134.283,
+      "workers": 6,
+      "working_set_mib": 55.0
+    },
+    {
+      "cpu_s": 0.594,
+      "meta_bytes": 26203193,
+      "peak_working_set_mib": 371.6,
+      "phase": "v1_json_parsed",
+      "private_mib": 363.2,
+      "state_bytes": 255900562,
+      "wall_s": 0.615,
+      "working_set_mib": 371.6
+    },
+    {
+      "cpu_s": 9.969,
+      "peak_working_set_mib": 2670.2,
+      "phase": "v1_state_json_parsed",
+      "private_mib": 2067.6,
+      "wall_s": 11.712,
+      "working_set_mib": 2059.5
+    },
+    {
+      "cpu_s": 18.672,
+      "decoded_occurrences": 6410018,
+      "directory_records": 5494950,
+      "encoded_position_bytes": 21020851,
+      "peak_working_set_mib": 2670.2,
+      "phase": "v1_logical_validated",
+      "private_mib": 2070.6,
+      "wall_s": 19.836,
+      "working_set_mib": 2062.1
+    },
+    {
+      "cpu_s": 8.844,
+      "peak_working_set_mib": 2670.2,
+      "phase": "v1_canonical_hashed",
+      "private_mib": 2070.6,
+      "wall_s": 10.394,
+      "working_set_mib": 2062.1
+    },
+    {
+      "cpu_s": 0.844,
+      "peak_working_set_mib": 2670.2,
+      "phase": "v1_state_released",
+      "private_mib": 120.2,
+      "wall_s": 1.039,
+      "working_set_mib": 128.3
+    },
+    {
+      "bytes": 148063221,
+      "cpu_s": 0.094,
+      "peak_working_set_mib": 2670.2,
+      "phase": "v2_read",
+      "private_mib": 261.7,
+      "wall_s": 0.148,
+      "working_set_mib": 269.5
+    },
+    {
+      "bytes": 148063221,
+      "cpu_s": 39.453,
+      "peak_working_set_mib": 2670.2,
+      "phase": "v2_decoded_validated",
+      "private_mib": 2191.1,
+      "wall_s": 43.093,
+      "working_set_mib": 2194.4
+    },
+    {
+      "cpu_s": 7.734,
+      "peak_working_set_mib": 2670.2,
+      "phase": "v2_canonical_hashed",
+      "private_mib": 2190.3,
+      "wall_s": 8.815,
+      "working_set_mib": 2193.5
+    }
+  ],
+  "result": "pass",
+  "schema": "genesis.foundry.assayer.independent-comparison/v2",
+  "verifier_version": "assayer-v02",
+  "wall_seconds": 284.231,
+  "workers": 6
+}

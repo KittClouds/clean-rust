@@ -1,0 +1,50 @@
+{
+  "schema": "bonsai05.osg02.authenticated_state_spec.v1",
+  "experiment_id": "OSG-02",
+  "hash_algorithm": "BLAKE3-256",
+  "domain_separators": {
+    "merkle_leaf": "BONSAI05:OSG02:LEAF:v1:",
+    "merkle_internal": "BONSAI05:OSG02:NODE:v1:",
+    "merkle_empty": "BONSAI05:OSG02:EMPTY:v1",
+    "decision_commitment": "BONSAI05:OSG02:DECISION:v1:",
+    "trusted_anchor": "BONSAI05:OSG02:ANCHOR:v1:"
+  },
+  "tree_structure": {
+    "type": "CanonicalSortedBalancedBinaryMerkleTree",
+    "ordering": "Strict lexicographical ordering over UTF-8 canonical keys (BTreeMap<String, Vec<u8>> -> dense sorted key index for fixed/versioned leaf sets; full rebuild verifies every incremental/batched update)",
+    "leaf_encoding": "BLAKE3(domain_leaf || u32_le(key.len) || key_utf8 || u32_le(val.len) || canonical_json_val)",
+    "internal_encoding": "BLAKE3(domain_node || left_hash_32 || right_hash_32)",
+    "odd_node_rule": "Promote odd rightmost node hash up via BLAKE3(domain_node || child || child) or balanced power-of-two padding with EMPTY_LEAF_HASH",
+    "chosen_padding_rule": "Next power-of-two capacity with EMPTY_LEAF_HASH = BLAKE3(domain_empty), enabling O(log N) in-place leaf replacement, deterministic batched bottom-up ancestor deduplication, and exact O(log N) inclusion & adjacent-key non-inclusion proofs."
+  },
+  "included_semantic_namespaces": [
+    "meta:header (task_id, state_version, authority_epoch, logical_time, remaining_budget, policy_revision)",
+    "ev:<evidence_id> (canonical EvidenceRecordV2 excluding nondeterministic telemetry)",
+    "prop:<prop_id> (BelnapState, ind_sup, ind_ref, max_trust_tier)",
+    "just:<justification_id> (active flag + canonical definition)",
+    "ob:<obligation_id> (ObligationStatus)",
+    "acq:<prop_id> (AcquisitionStatus)",
+    "auth:<auth_id> (AuthorityStatus + record)"
+  ],
+  "excluded_nondeterministic_fields": [
+    "wall_clock_ns",
+    "process_rss_bytes",
+    "internal_cache_hit_counters"
+  ],
+  "dual_tree_commitment": {
+    "osg_state_root": "Root of task-local OSG Merkle tree",
+    "prg_state_root": "Root of longitudinal Provider Reliability Graph Merkle tree",
+    "decision_commitment": "BLAKE3(domain_decision || osg_state_root || prg_state_root || canonical_json(DecisionMetadata))",
+    "isolation_invariant": "Mutating PRG updates prg_state_root ONLY and NEVER mutates any historical or unrelated task's osg_state_root."
+  },
+  "publication_classes": [
+    "ProvisionalObservation",
+    "VerifiedDocumentaryEvidence",
+    "JustifiedOperationalInference",
+    "AuthorizedTransition"
+  ],
+  "rollback_defense": {
+    "trusted_fixture_anchor_required": true,
+    "note": "A Merkle root or hash chain alone is vulnerable to history substitution / rollback by an adversary replacing both state and journal; rollback detection requires pinning checkpoints to an external TrustedFixtureAnchor."
+  }
+}

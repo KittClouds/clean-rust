@@ -42,6 +42,12 @@ pub struct FstConfigOptions {
     /// Taken by the map constructors. A set constructor given one returns
     /// [`IncrementalFstError::WrongBufferKind`](crate::IncrementalFstError::WrongBufferKind).
     pub initial_map_mutation_buffer: Option<CompactArenaMap>,
+    /// Experiment-only; see the `pulse` feature.
+    #[cfg(feature = "pulse")]
+    pub(crate) pulse_proportional_adds: Option<crate::pulse::ProportionalAdds>,
+    /// Experiment-only; see the `pulse` feature.
+    #[cfg(feature = "pulse")]
+    pub(crate) pulse_compaction: Option<crate::core::CompactionRule>,
 }
 
 impl FstConfigOptions {
@@ -85,6 +91,30 @@ impl FstConfigOptions {
         self.initial_map_mutation_buffer = Some(buffer);
         self
     }
+
+    /// Experiment-only. Replaces the fixed additions threshold with
+    /// `clamp(persisted_keys * num / den, min, max)`. Requires `den > 0` and `min <= max`.
+    #[cfg(feature = "pulse")]
+    #[doc(hidden)]
+    pub fn with_pulse_proportional_adds(mut self, num: usize, den: usize, min: usize, max: usize) -> Self {
+        assert!(den > 0 && min <= max, "invalid proportional threshold");
+        self.pulse_proportional_adds = Some(crate::pulse::ProportionalAdds { num, den, min, max });
+        self
+    }
+
+    /// Experiment-only. Compacts the mutation arena when it is at least `min_bytes` long and
+    /// `dead * dead_den > len * dead_num`. Requires `dead_den > 0`.
+    #[cfg(feature = "pulse")]
+    #[doc(hidden)]
+    pub fn with_pulse_compaction(mut self, min_bytes: usize, dead_num: usize, dead_den: usize) -> Self {
+        assert!(dead_den > 0, "invalid compaction ratio");
+        self.pulse_compaction = Some(crate::core::CompactionRule {
+            min_bytes,
+            dead_num,
+            dead_den,
+        });
+        self
+    }
 }
 
 impl Default for FstConfigOptions {
@@ -95,6 +125,10 @@ impl Default for FstConfigOptions {
             min_rebuild_interval_ms: None,
             initial_mutation_buffer: None,
             initial_map_mutation_buffer: None,
+            #[cfg(feature = "pulse")]
+            pulse_proportional_adds: None,
+            #[cfg(feature = "pulse")]
+            pulse_compaction: None,
         }
     }
 }

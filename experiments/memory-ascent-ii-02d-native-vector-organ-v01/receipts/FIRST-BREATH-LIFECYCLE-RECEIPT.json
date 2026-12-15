@@ -1,0 +1,37 @@
+{
+  "receipt": "FIRST-BREATH-LIFECYCLE-RECEIPT",
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01",
+  "gates": ["FB-G5", "FB-G7", "FB-G13"],
+  "dispositions": {"FB-G5": "PASS", "FB-G7": "PASS", "FB-G13": "PASS"},
+  "question_answered": "Q13: can the organ release and restore its computational capability?",
+  "answer": "Yes. Release returns the activation to dormancy without changing the store. A generation reopened from the store, or restored from a SQLite backup, returns the same hits bit for bit in the same process. Restoration across hosts is not claimed (ledger R-13).",
+  "measured": {
+    "standalone_consumer": {
+      "receipt": "receipts/final-02/STANDALONE-CONSUMER-RECEIPT-final-02.json",
+      "explicit_release": {"released": true, "database_changed": false, "residency": "dormant"},
+      "restoration": {"restored_generation_state": "Current", "bitwise_identical_hits": true, "hits_compared": 3, "restored_release_database_changed": false}
+    },
+    "cross_organ_exercise": {
+      "receipt": "receipts/final-02/CROSS-ORGAN-EXERCISE-final-02.json",
+      "released": true,
+      "database_changed_by_release": false,
+      "integrity_check_passed": true,
+      "reopened_successor_state": "Current",
+      "restart_identical_hits": true
+    },
+    "mcp_release": {"tool": "vector_release", "released": true, "database_changed": false, "verified_by": "mcp_surface_answers_match_the_native_organ_bit_for_bit"}
+  },
+  "tests": [
+    {"test": "release_returns_to_dormancy_without_touching_the_store", "establishes": "release leaves the store unchanged"},
+    {"test": "reopened_store_and_backup_restore_the_same_numerical_answers", "establishes": "reopen and backup restore reproduce answers"},
+    {"test": "interrupted_publication_leaves_no_partial_state_and_replays_cleanly", "establishes": "a publication interrupted before commit leaves no partial state; replay succeeds. The crash runs in a child process, because the store's crash hook aborts the process (ledger F-02)."},
+    {"test": "failed_activation_leaves_the_previous_activation_intact", "establishes": "a refused activation does not disturb the active generation"},
+    {"test": "refused_publication_leaves_the_store_and_active_pointer_unchanged", "establishes": "a refused publication changes nothing"},
+    {"test": "rebuilding_is_deterministic_and_republication_leaves_the_store_unchanged", "establishes": "rebuilding gives the same generation; republication replays with the original commit id"}
+  ],
+  "gate_scope": {
+    "FB-G5": "compressed-only retention is exercised through compact activation, release and restoration in the consumer; exact-backed restoration is exercised in the same run",
+    "FB-G7": "profiles are enforced without fallback; historical access requires allow_historical; release does not change the store",
+    "FB-G13": "backup and in-process reopen are exercised; cross-host restore is not claimed"
+  }
+}

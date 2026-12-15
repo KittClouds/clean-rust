@@ -1,0 +1,107 @@
+{
+  "contract": "dv-bankv2.independent-adversarial-replay/v1",
+  "generated_at_utc": "2026-12-06T12:40:31Z",
+  "elapsed_sec": 10.761,
+  "verdict": "ALL_REPLAY_CHECKS_PASS",
+  "checks_passed": 5,
+  "checks_total": 5,
+  "checks": {
+    "R01_physical_integrity_and_budget": {
+      "pass": true,
+      "files_rehashed": 39,
+      "hash_mismatches": [],
+      "drive_d_bytes": 159122701,
+      "drive_c_bytes": 387342
+    },
+    "R02_independent_cross_partition_replay": {
+      "pass": true,
+      "root_overlap": 0,
+      "component_overlap": 0,
+      "shared_6word_sentence_cross_partition_counts": {
+        "DA-ACQ__vs__DA-CAL": 12,
+        "DA-ACQ__vs__DA-SELECT": 6,
+        "DA-ACQ__vs__DA-FRESH": 7,
+        "DA-CAL__vs__DA-SELECT": 5,
+        "DA-CAL__vs__DA-FRESH": 7,
+        "DA-SELECT__vs__DA-FRESH": 4
+      },
+      "note": "Cross-partition root/component overlaps are 0; any shared >=6-word sentences across sources/boilerplate are reported transparently."
+    },
+    "R03_independent_utf8_endpoint_and_lane_replay": {
+      "pass": true,
+      "observations_verified": 304859,
+      "utf8_errors": 0,
+      "relationships_verified": 458853,
+      "bad_endpoints": 0,
+      "lane_violations": 0,
+      "owv_edges": 87358,
+      "owv_causal_lex_tagged": 87358
+    },
+    "R04_adversarial_perturbation_invariance": {
+      "pass": true,
+      "perturbed_eval_obs_injected": 70299,
+      "perturbed_eval_rels_injected": 97475,
+      "views_checked": 10,
+      "view_hashes": {
+        "da_fresh_operational": {
+          "match": true,
+          "sha256": "d457a3103edcbad92cc55a79c86edaad57f18a285e713e7b9bca5f1644965e6b"
+        },
+        "da_fresh__biomedical_ooo_plus_identity": {
+          "match": true,
+          "sha256": "2ca72743cfd4d052c9344df0b8a8f6839096a9aa4839a021efbce8eac31d3662"
+        },
+        "da_fresh__identity_only_literary": {
+          "match": true,
+          "sha256": "90f700dba7998ecbe1af274e3ef284376418fa269f8695200347bbfe41177e4c"
+        },
+        "da_fresh__joint_general_domain": {
+          "match": true,
+          "sha256": "252efa6acb4522b6d59b4ce7769bd9b693f5a57a23025e3456944e846643171c"
+        },
+        "da_fresh__typed_recognition_only": {
+          "match": true,
+          "sha256": "22a3cb155dca7389b6cd64379861f28cfd1a6510f0413c0da7ed78bbfbd2e54f"
+        },
+        "da_select_operational": {
+          "match": true,
+          "sha256": "b7684b96bb077576f2bba068acf7b62b3058113c69436c02b4bf6c3ed76ddadd"
+        },
+        "da_select__biomedical_ooo_plus_identity": {
+          "match": true,
+          "sha256": "c228f50488eb4fc298c93611c9ee3e06fd4bebfc3153303f5fc69dd7138ff339"
+        },
+        "da_select__identity_only_literary": {
+          "match": true,
+          "sha256": "eb6290915bda67ca1645544f090400bd304c7ec43548d23723813c99f1593837"
+        },
+        "da_select__joint_general_domain": {
+          "match": true,
+          "sha256": "2dbe40145a4bf751beaecb7f9ef7938317131190fe473680ed35780243f86b77"
+        },
+        "da_select__typed_recognition_only": {
+          "match": true,
+          "sha256": "9a48d77cd9524de14ba836802ab76f73a4bb724307c151a1c7977fd67b47165c"
+        }
+      }
+    },
+    "R05_section9_seam_reconciliation": {
+      "pass": true,
+      "la02_excluded_gum_doc": [
+        "atlas:document:gum:GUM_court_mental"
+      ],
+      "la02_excluded_occs_delta": 314,
+      "la02_excluded_rels_delta": 809,
+      "redocred_sym_diff_la02_vs_dv2": 0,
+      "fantasycoref_disk_counts": {
+        "train": 171,
+        "dev": 20,
+        "total": 191
+      },
+      "re2_docred_counts": {
+        "pre_firewall_non_gum_filtered_docs": 22447,
+        "post_firewall_admitted_902_docs_la2x": 7056
+      }
+    }
+  }
+}

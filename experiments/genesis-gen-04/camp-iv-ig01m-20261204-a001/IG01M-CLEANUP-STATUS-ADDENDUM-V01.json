@@ -1,0 +1,18 @@
+{
+  "schema": "genesis.ig01m.cleanup-status-addendum/v1",
+  "attempt_id": "genesis-camp-iv-ig01m-20261204-a001",
+  "primary_run_key": "research:run:genesis-camp-iv:ig01m-20261204-a001-mq-fail:a001",
+  "cleanup_status": "incomplete",
+  "helper_failure_receipt": "IG01M-BOUNDED-STORAGE-SETUP-FAILURE-V01.json",
+  "helper_failure": "Remove-VHD is not recognized by the installed Hyper-V module.",
+  "cleanup_request": "IG01M-BOUNDED-STORAGE-CLEANUP-REQUEST.json",
+  "observed_drive_letters_after_helper_exit": {"G": "not present","H": "not present"},
+  "vhdx_files_remaining": [
+    {"path":"bounded-media/ig01m-scratch.vhdx","bytes":608174080,"configured_max_bytes":6442450944},
+    {"path":"bounded-media/ig01m-diagnostic-output.vhdx","bytes":104857600,"configured_max_bytes":805306368}
+  ],
+  "attachment_state": "not independently verified from the non-elevated session",
+  "removal_attempt": "Exact-path file removal was rejected by the environment safety policy; no alternate deletion route was used.",
+  "scientific_effect": "None. Both M-Q failures, run receipts, source archive and Library readback are already saved on C:.",
+  "required_resolution": "Use an elevated cleanup action that verifies the two VHDX are detached, then removes only these exact generated files and writes a cleanup receipt."
+}

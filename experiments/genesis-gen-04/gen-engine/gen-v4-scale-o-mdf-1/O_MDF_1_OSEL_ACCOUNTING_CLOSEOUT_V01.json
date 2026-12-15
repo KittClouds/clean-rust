@@ -1,0 +1,401 @@
+{
+ "schema": "genesis_v4_scale_o_mdf_1.osel_accounting_closeout/v1",
+ "method": "logical retained capacities read from the workspace after construction and after the counting pass (200 queries x 5 arms); element sizes: f32/u32 tuple 12 bytes for pool and elig tuples, u32 for v3_inventory, u16 for doc_prerank, usize 8 bytes for doc_min_df, u32 for group_docs",
+ "element_bytes": {
+  "elig_cands_tuple": 12,
+  "pool_cands_tuple": 12,
+  "v3_inventory_u32": 4,
+  "doc_prerank_u16": 2,
+  "doc_min_df_usize": 8,
+  "group_docs_u32": 4
+ },
+ "regimes": {
+  "moderate": {
+   "sel0": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 8192,
+     "doc_prerank": 10000,
+     "doc_min_df": 0,
+     "group_docs": 0,
+     "touched": 8192
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 40000,
+     "elig_cands_tuple_bytes": 0,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 98304,
+     "doc_min_df_bytes": 0,
+     "group_docs_bytes": 0,
+     "touched_u32_bytes": 32768,
+     "total_named_bytes": 191072
+    }
+   },
+   "mdf0": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256,
+     "doc_prerank": 10000,
+     "doc_min_df": 0,
+     "group_docs": 0,
+     "touched": 8192
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 0,
+     "elig_cands_tuple_bytes": 120000,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 0,
+     "group_docs_bytes": 0,
+     "touched_u32_bytes": 32768,
+     "total_named_bytes": 175840
+    }
+   },
+   "mdf1": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256,
+     "doc_prerank": 10000,
+     "doc_min_df": 10000,
+     "group_docs": 2048,
+     "touched": 8192
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 0,
+     "elig_cands_tuple_bytes": 120000,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 80000,
+     "group_docs_bytes": 8192,
+     "touched_u32_bytes": 32768,
+     "total_named_bytes": 264032
+    }
+   },
+   "delta_mdf0_minus_sel0_bytes": -15232,
+   "delta_mdf1_minus_sel0_bytes": 72960,
+   "delta_mdf1_minus_mdf0_bytes": 88192
+  },
+  "ubiquitous": {
+   "sel0": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 16384,
+     "doc_prerank": 10000,
+     "doc_min_df": 0,
+     "group_docs": 0,
+     "touched": 16384
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 40000,
+     "elig_cands_tuple_bytes": 0,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 196608,
+     "doc_min_df_bytes": 0,
+     "group_docs_bytes": 0,
+     "touched_u32_bytes": 65536,
+     "total_named_bytes": 322144
+    }
+   },
+   "mdf0": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256,
+     "doc_prerank": 10000,
+     "doc_min_df": 0,
+     "group_docs": 0,
+     "touched": 16384
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 0,
+     "elig_cands_tuple_bytes": 120000,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 0,
+     "group_docs_bytes": 0,
+     "touched_u32_bytes": 65536,
+     "total_named_bytes": 208608
+    }
+   },
+   "mdf1": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256,
+     "doc_prerank": 10000,
+     "doc_min_df": 10000,
+     "group_docs": 16384,
+     "touched": 16384
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 0,
+     "elig_cands_tuple_bytes": 120000,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 80000,
+     "group_docs_bytes": 65536,
+     "touched_u32_bytes": 65536,
+     "total_named_bytes": 354144
+    }
+   },
+   "delta_mdf0_minus_sel0_bytes": -113536,
+   "delta_mdf1_minus_sel0_bytes": 32000,
+   "delta_mdf1_minus_mdf0_bytes": 145536
+  },
+  "mixed": {
+   "sel0": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 8192,
+     "doc_prerank": 10000,
+     "doc_min_df": 0,
+     "group_docs": 0,
+     "touched": 16384
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 40000,
+     "elig_cands_tuple_bytes": 0,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 98304,
+     "doc_min_df_bytes": 0,
+     "group_docs_bytes": 0,
+     "touched_u32_bytes": 65536,
+     "total_named_bytes": 223840
+    }
+   },
+   "mdf0": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256,
+     "doc_prerank": 10000,
+     "doc_min_df": 0,
+     "group_docs": 0,
+     "touched": 16384
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 0,
+     "elig_cands_tuple_bytes": 120000,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 0,
+     "group_docs_bytes": 0,
+     "touched_u32_bytes": 65536,
+     "total_named_bytes": 208608
+    }
+   },
+   "mdf1": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256,
+     "doc_prerank": 10000,
+     "doc_min_df": 10000,
+     "group_docs": 16384,
+     "touched": 16384
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 0,
+     "elig_cands_tuple_bytes": 120000,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 80000,
+     "group_docs_bytes": 65536,
+     "touched_u32_bytes": 65536,
+     "total_named_bytes": 354144
+    }
+   },
+   "delta_mdf0_minus_sel0_bytes": -15232,
+   "delta_mdf1_minus_sel0_bytes": 130304,
+   "delta_mdf1_minus_mdf0_bytes": 145536
+  },
+  "rare": {
+   "sel0": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256,
+     "doc_prerank": 10000,
+     "doc_min_df": 0,
+     "group_docs": 0,
+     "touched": 512
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 40000,
+     "elig_cands_tuple_bytes": 0,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 0,
+     "group_docs_bytes": 0,
+     "touched_u32_bytes": 2048,
+     "total_named_bytes": 65120
+    }
+   },
+   "mdf0": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256,
+     "doc_prerank": 10000,
+     "doc_min_df": 0,
+     "group_docs": 0,
+     "touched": 512
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 0,
+     "elig_cands_tuple_bytes": 120000,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 0,
+     "group_docs_bytes": 0,
+     "touched_u32_bytes": 2048,
+     "total_named_bytes": 145120
+    }
+   },
+   "mdf1": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256,
+     "doc_prerank": 10000,
+     "doc_min_df": 10000,
+     "group_docs": 256,
+     "touched": 512
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 10000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 0,
+     "elig_cands_tuple_bytes": 120000,
+     "doc_prerank_u16_bytes": 20000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 80000,
+     "group_docs_bytes": 1024,
+     "touched_u32_bytes": 2048,
+     "total_named_bytes": 226144
+    }
+   },
+   "delta_mdf0_minus_sel0_bytes": 80000,
+   "delta_mdf1_minus_sel0_bytes": 161024,
+   "delta_mdf1_minus_mdf0_bytes": 81024
+  },
+  "100k": {
+   "sel0": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 100000,
+     "pool_cands": 65536,
+     "doc_prerank": 100000,
+     "doc_min_df": 0,
+     "group_docs": 0,
+     "touched": 131072
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 100000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 400000,
+     "elig_cands_tuple_bytes": 0,
+     "doc_prerank_u16_bytes": 200000,
+     "pool_cands_tuple_bytes": 786432,
+     "doc_min_df_bytes": 0,
+     "group_docs_bytes": 0,
+     "touched_u32_bytes": 524288,
+     "total_named_bytes": 1910720
+    }
+   },
+   "mdf0": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 100000,
+     "pool_cands": 256,
+     "doc_prerank": 100000,
+     "doc_min_df": 0,
+     "group_docs": 0,
+     "touched": 131072
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 100000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 0,
+     "elig_cands_tuple_bytes": 1200000,
+     "doc_prerank_u16_bytes": 200000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 0,
+     "group_docs_bytes": 0,
+     "touched_u32_bytes": 524288,
+     "total_named_bytes": 1927360
+    }
+   },
+   "mdf1": {
+    "post_warm_capacities": {
+     "v3_inventory_or_elig": 100000,
+     "pool_cands": 256,
+     "doc_prerank": 100000,
+     "doc_min_df": 100000,
+     "group_docs": 131072,
+     "touched": 131072
+    },
+    "initial_capacities": {
+     "v3_inventory_or_elig": 100000,
+     "pool_cands": 256
+    },
+    "retained_bytes": {
+     "v3_inventory_u32_bytes": 0,
+     "elig_cands_tuple_bytes": 1200000,
+     "doc_prerank_u16_bytes": 200000,
+     "pool_cands_tuple_bytes": 3072,
+     "doc_min_df_bytes": 800000,
+     "group_docs_bytes": 524288,
+     "touched_u32_bytes": 524288,
+     "total_named_bytes": 3251648
+    }
+   },
+   "delta_mdf0_minus_sel0_bytes": 16640,
+   "delta_mdf1_minus_sel0_bytes": 1340928,
+   "delta_mdf1_minus_mdf0_bytes": 1324288
+  }
+ },
+ "nominal_formula_check": "The O-SEL-1 nominal initial difference (+8 bytes per document) is replaced by the measured post-warm delta above. pool_cands is bounded at min(E,K_A) in O-SEL-1 and MDF-0/MDF-1, but grows to the largest eligible count in SEL0, so the post-warm delta can be negative.",
+ "boundary_status": "Retained workspace reconciled from logical capacities; resident memory not measured; requested-allocation totals in O_MDF_1_ALLOCATION_RESULTS_V01.json."
+}

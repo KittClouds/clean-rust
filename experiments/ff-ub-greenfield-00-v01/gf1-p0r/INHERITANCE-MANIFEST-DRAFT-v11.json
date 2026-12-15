@@ -1,0 +1,97 @@
+{
+  "schema": "ff-greenfield-inheritance-manifest-v11-draft",
+  "campaign": "ff-ub-greenfield-00-v01",
+  "lab": "Frozen Fabrique",
+  "principal_engineer": "Fabbi",
+  "stage": "GF1-P0R-FIRST-LIGHT-RECOVERY",
+  "status": "DESIGN_ONLY_NOT_AUTHORIZED",
+  "qualification": "HOLD",
+  "preparation_boundary_incident": {
+    "path": "gf1-p0r/GF1-P0R-PREPARATION-BOUNDARY-INCIDENT-v01.json",
+    "status": "PRESERVED_POTENTIAL_PRIOR_ESCROW_TRAVERSAL",
+    "p0r_work_disposition": "CF01_FEASIBILITY_ONLY_COMPLETED_WITH_UNAVAILABLE_CONTROLS; P0R_EXECUTION_CLOSED"
+  },
+  "proposed_run_identity": "GF1-P0R-FIRST-LIGHT-RECOVERY-20261204-01",
+  "authority": "No population generation, truth access, tokenizer/model/CUDA contact, fitting, evaluation, deployment, or promotion is authorized. A new explicit OWNER:GO is required.",
+  "preservation": {
+    "gf0_a_status": "PASS_SYNTHETIC_COMPOSITION; synthetic composition only; unchanged",
+    "gf1_p0_attempt_01": "PRESERVED_STOP; do not resume, overwrite, or rerun its identity",
+    "p0_boundary_incident": "CONFIRMED_PRECOMMIT_ESCROW_TRUTH_ACCESS; prediction commit absent",
+    "p0_resource_stop": "HOST_TOTAL_MEMORY_BELOW_FLOOR under the old 32-GiB contract; preserved unchanged"
+  },
+  "inherited_evidence": [
+    {
+      "path": "INHERITANCE-MANIFEST-v10.json",
+      "sha256": "47e9733bc8c30c571a0cf83d019c950922a3e84e1429183fca66470d2cacb553",
+      "role": "latest prior inheritance state; evidence pointer only"
+    },
+    {
+      "path": "PROJECT-HISTORY-v10.md",
+      "sha256": "c7c21c0d76d167e5fb56f4697d14ba18bd8e646806ed65d55eaf2f65124bdb09",
+      "role": "prior append-only project history; evidence pointer only"
+    },
+    {
+      "path": "GF0-TEST-RESULTS.json",
+      "sha256": "57a7176e8a6d5c98ce651373bc2c664189bff91c778ed4d1304e081655fa500e",
+      "role": "accepted GF0-A synthetic composition disposition"
+    },
+    {
+      "path": "gf1-p0/GF1-P0-EXECUTION-CONTRACT-v01.json",
+      "sha256": "12f549c54fbc6e7c8f439427a34a004c65cac4092c84e75e8453659b3dd3fe3b5",
+      "seal_root": "c7f5756b42474481f6e1e5cc2abf18d88e532d6c2583a969d7b2f3be1f3f7d0a",
+      "role": "immutable prior contract; attempt-01 is not resumed"
+    },
+    {
+      "path": "gf1-p0/attempt-01/GF1-P0-BOUNDARY-INCIDENT-CORRECTION-v01.json",
+      "sha256": "24abf56d9f6054b692bd5fdaab20e0b0c6433cb985fcffbc527ac052a53ec332",
+      "role": "authoritative correction for precommit escrow access and resource stop"
+    },
+    {
+      "path": "gf1-p0/attempt-01/GF1-P0-RESOURCE-STOP-CLOSEOUT-v01.json",
+      "sha256": "763e5bb6fa8d2da2788e31f17db545c2597b9b0b7841adabeca0fb5383bb937a",
+      "role": "preserved old-contract resource stop"
+    },
+    {
+      "path": "gf1-p0/attempt-01/EXECUTION-IDENTITY-v02.json",
+      "sha256": "fdae5b224f8e064f795d783faf4ee6dd78891abc72d230bfa598898559ab9dc1",
+      "role": "preserved stopped execution identity"
+    }
+  ],
+  "inherited_operator": {
+    "release": "FF-UB-53 v02",
+    "contract": "experiments/ff-ub-rescue-50-53-r01/NATIVE-POLICY-CONTRACT-v01.md",
+    "checkpoint_scaler_tokenizer_runtime": "Must be re-verified by exact hashes before any future model contact; no files are opened by this preparation beyond cited non-escrow evidence.",
+    "feature_abi": "Question-then-fact order; 1536-dimensional FP32; preserve native renderer/scaler/precision. Exact input artifact hashes must be bound before sealing."
+  },
+  "new_population": {
+    "namespace": "FFGF1-P0R-ROOT-v01",
+    "design": "32 fresh DEV-A states; 8 per frozen construction cell; 36 ordered candidate occurrences; nested 12/24/36 menu views",
+    "materialized": false,
+    "truth_created_or_opened": false,
+    "reuse_of_p0_attempt_01_population": false
+  },
+  "new_identity_spec": "gf1-p0r/EXECUTION-IDENTITY-SPEC-DRAFT-v02.md",
+  "cf01_feasibility_receipt": {
+    "path": "gf1-p0r/P0R-CF01-FEASIBILITY-RECEIPT-v01.json",
+    "sha256": "974279e2a85d4ef9fa24e976f405b26504c0d5197aa01b65285ab084cb778b8c",
+    "status": "PARTIAL_FEASIBILITY_WITH_UNAVAILABLE_CONTROLS"
+  },
+  "contracts": [
+    "gf1-p0r/GF1-P0R-EXECUTION-CONTRACT-DRAFT-v02.md",
+    "gf1-p0r/ESCROW-ACCESS-CONTRACT.md",
+    "gf1-p0r/PRECOMMIT-AUDIT-SPEC.md",
+    "gf1-p0r/PREDICTION-COMMIT-PROTOCOL.md",
+    "gf1-p0r/HOST-RESOURCE-CONTRACT-v02.json"
+  ],
+  "open_gates": [
+    "Verify an actual OS-enforced custodian access boundary or appoint an independent custodian.",
+    "Resolve and verify commit-signing key custody and independent verifier identity.",
+    "Bind exact FF-UB-53 model/checkpoint/scaler/tokenizer/runtime/source hashes.",
+    "Bind exact GPU UUID, lease/allocation ID, approved interval, and resource-monitoring implementation.",
+    "Seal the complete contract and receive explicit new OWNER:GO before population generation or model contact."
+  ],
+  "supersedes": {
+    "path": "../INHERITANCE-MANIFEST-v10.json",
+    "reason": "Draft successor records the preserved P0 stop and proposes a separate P0R identity; it does not rewrite prior history or grant authority."
+  }
+}

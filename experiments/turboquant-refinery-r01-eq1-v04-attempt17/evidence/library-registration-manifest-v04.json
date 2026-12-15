@@ -1,0 +1,797 @@
+{
+  "campaign": "turboquant-refinery-r01-eq1",
+  "run_slug": "v04-clean-reconciliation-20261205-220809Z",
+  "title": "TurboQuant R01 EQ1 V04 clean reconciliation",
+  "summary": "Fresh developmental qualification retry of the frozen baseline-versus-direct construction comparison. See the V04 finalizer for the actual terminal outcome. V03 is linked as non-promotable historical context only; no prior measurements are pooled.",
+  "status": "proposed",
+  "config_sha256": {
+    "freeze_a": "a0fb93879153aa6586a821a049cad0fcc0d8b9c8515a8ff85066f6c9b260662f",
+    "freeze_b": "bc1159fe87ee575a2274604d10ef9ded18ea419d603544fa7efc17ec9fd91049",
+    "source_manifest": "09cd96dd02cd681ae18ffe04c1f87084d9852ad829d6da02bbeb65d336225e38",
+    "treatment_manifest": "e8e3e6531d2190c4589dd18ee3d9807eae500bed63388278c776dac74a28bbc1",
+    "domain_manifest": "704d2dae3dc5df9e2dc5939270d49b06a92c2c25fa51961e6d842d07485c1f14",
+    "fixture_manifest": "be41ef516fe739a0b0dbe79bd81c8b32c96973ed9324a33220032205addba07f",
+    "dependency_reconciliation": "a8ae03e78f27ac0a97d17b864914bd7f202917f25cfefdbdf5bc3b10ca744d42",
+    "toolchain_manifest": "5028b60c02e7ec62afc8c201db340bff402060d33f39b2b89a57f2caff7271e5",
+    "premeasurement_bindings": "f9378fa9aba79a57214b1bad3e1a5b102a59abb399dd12836a48c045f7d65db9"
+  },
+  "source_sha256": {
+    "owner_directive": "46fbe1da8918ceda50da8fb6d7fff07c57500685b5a135e20f3651ce2ce49119",
+    "candidate_tree": "c5958d7a12165b016ad5282ecdb8dcbd913c5eedcc48ff1e5566ce607252d7c0",
+    "incumbent_tree": "c0c38810d341822f31f3fa8a30ea76722097e668e2da10a82cd7a430b8aadf96",
+    "harness_tree": "2b2caac9a073e6067809644095403dded5ae7697fd0dc834f22820ac10071dde",
+    "active_local_dependency_tree": "065ac407a01a6430016396dd3b0faee3faf0d5227dfaaf59d00caa51f4220c2c"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "codex",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only",
+    "predecessor_run": "research:run:turboquant-refinery-r01-eq1:v03-complete-nonpromotable-20261205-045309z-r2:a001",
+    "predecessor_measurements_pooled": false
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "turboquant",
+    "engineering-only",
+    "v04-clean-lineage",
+    "developmental",
+    "no-integration-authority"
+  ],
+  "artifacts": [
+    {
+      "path": ".\\owner-directive-v04.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/owner-directive-v04.txt"
+    },
+    {
+      "path": ".\\TQ-EQ1-V04-EXECUTION-CONTRACT.md",
+      "artifact_class": "artifact",
+      "media_type": "text/markdown",
+      "label": "evidence/TQ-EQ1-V04-EXECUTION-CONTRACT.md"
+    },
+    {
+      "path": ".\\dependency-reconciliation-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/dependency-reconciliation-v04.json"
+    },
+    {
+      "path": ".\\source-manifest-clean-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/source-manifest-clean-v04.json"
+    },
+    {
+      "path": ".\\treatment-manifest-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/treatment-manifest-v04.json"
+    },
+    {
+      "path": ".\\domain-manifest-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/domain-manifest-v04.json"
+    },
+    {
+      "path": ".\\fixtures-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/fixtures-v04.json"
+    },
+    {
+      "path": ".\\premeasurement-bindings-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/premeasurement-bindings-v04.json"
+    },
+    {
+      "path": ".\\toolchain-manifest-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/toolchain-manifest-v04.json"
+    },
+    {
+      "path": ".\\resource-passport-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/resource-passport-v04.json"
+    },
+    {
+      "path": ".\\freeze-a-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/freeze-a-v04.json"
+    },
+    {
+      "path": ".\\freeze-a-v04-receipt.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/freeze-a-v04-receipt.json"
+    },
+    {
+      "path": ".\\freeze-b-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/freeze-b-v04.json"
+    },
+    {
+      "path": ".\\freeze-b-v04-receipt.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/freeze-b-v04-receipt.json"
+    },
+    {
+      "path": ".\\receipts\\freeze-b-copy-verification-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/freeze-b-copy-verification-v04.json"
+    },
+    {
+      "path": ".\\bin\\eq1-runner-v04.exe",
+      "artifact_class": "artifact",
+      "media_type": "application/vnd.microsoft.portable-executable",
+      "label": "evidence/bin/eq1-runner-v04.exe"
+    },
+    {
+      "path": ".\\bin\\eq1-alloc-v04.exe",
+      "artifact_class": "artifact",
+      "media_type": "application/vnd.microsoft.portable-executable",
+      "label": "evidence/bin/eq1-alloc-v04.exe"
+    },
+    {
+      "path": ".\\receipts\\verification-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/verification-v04.json"
+    },
+    {
+      "path": ".\\raw\\timing-v04.jsonl",
+      "artifact_class": "artifact",
+      "media_type": "application/x-ndjson",
+      "label": "evidence/raw/timing-v04.jsonl"
+    },
+    {
+      "path": ".\\raw\\allocations-v04.jsonl",
+      "artifact_class": "artifact",
+      "media_type": "application/x-ndjson",
+      "label": "evidence/raw/allocations-v04.jsonl"
+    },
+    {
+      "path": ".\\raw\\lifecycle-v04.jsonl",
+      "artifact_class": "artifact",
+      "media_type": "application/x-ndjson",
+      "label": "evidence/raw/lifecycle-v04.jsonl"
+    },
+    {
+      "path": ".\\raw\\phases-v04.jsonl",
+      "artifact_class": "artifact",
+      "media_type": "application/x-ndjson",
+      "label": "evidence/raw/phases-v04.jsonl"
+    },
+    {
+      "path": ".\\raw\\memory-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/raw/memory-v04.json"
+    },
+    {
+      "path": ".\\execution-finalizer-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/execution-finalizer-v04.json"
+    },
+    {
+      "path": ".\\TQ-EQ1-V04-RECONCILIATION-REPORT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "evidence/TQ-EQ1-V04-RECONCILIATION-REPORT.md"
+    },
+    {
+      "path": ".\\TQ-EQ1-V04-SCIENTIFIC-CLOSEOUT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "evidence/TQ-EQ1-V04-SCIENTIFIC-CLOSEOUT.md"
+    },
+    {
+      "path": ".\\dependencies-v04\\candidate-lock-observed-v03.lock",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream",
+      "label": "evidence/dependencies-v04/candidate-lock-observed-v03.lock"
+    },
+    {
+      "path": ".\\dependencies-v04\\incumbent-lock-before-repair.lock",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream",
+      "label": "evidence/dependencies-v04/incumbent-lock-before-repair.lock"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-candidate-package-tests-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/metadata-candidate-package-tests-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-candidate-package-tests.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/dependencies-v04/metadata-candidate-package-tests.json"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-candidate-standalone-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/metadata-candidate-standalone-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-candidate-standalone.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/dependencies-v04/metadata-candidate-standalone.json"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-harness-alloc-census-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/metadata-harness-alloc-census-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-harness-alloc-census.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/dependencies-v04/metadata-harness-alloc-census.json"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-harness-runner-default-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/metadata-harness-runner-default-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-harness-runner.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/dependencies-v04/metadata-harness-runner.json"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-incumbent-standalone-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/metadata-incumbent-standalone-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-incumbent-standalone.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/dependencies-v04/metadata-incumbent-standalone.json"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-reference-package-tests-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/metadata-reference-package-tests-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\metadata-reference-package-tests.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/dependencies-v04/metadata-reference-package-tests.json"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-candidate-package-tests-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-candidate-package-tests-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-candidate-package-tests.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-candidate-package-tests.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-candidate-standalone-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-candidate-standalone-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-candidate-standalone.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-candidate-standalone.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-harness-alloc-census-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-harness-alloc-census-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-harness-alloc-census.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-harness-alloc-census.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-harness-runner-default-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-harness-runner-default-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-harness-runner.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-harness-runner.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-incumbent-standalone-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-incumbent-standalone-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-incumbent-standalone.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-incumbent-standalone.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-reference-package-tests-attempt17.stderr.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-reference-package-tests-attempt17.stderr.txt"
+    },
+    {
+      "path": ".\\dependencies-v04\\tree-reference-package-tests.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/dependencies-v04/tree-reference-package-tests.txt"
+    },
+    {
+      "path": ".\\guard-synthetic\\input\\held.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/guard-synthetic/input/held.txt"
+    },
+    {
+      "path": ".\\guard-synthetic\\input\\replacement.bin",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream",
+      "label": "evidence/guard-synthetic/input/replacement.bin"
+    },
+    {
+      "path": ".\\guard-synthetic\\Probe-Guard-v04.ps1",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream",
+      "label": "evidence/guard-synthetic/Probe-Guard-v04.ps1"
+    },
+    {
+      "path": ".\\guard-synthetic\\Qualify-GuardWrapper-A17-R1.ps1",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream",
+      "label": "evidence/guard-synthetic/Qualify-GuardWrapper-A17-R1.ps1"
+    },
+    {
+      "path": ".\\guard-synthetic\\source-guard-verification-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/source-guard-verification-v04.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\source-guard-wrapper-smoke-v04-attempt14-r1.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/source-guard-wrapper-smoke-v04-attempt14-r1.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\source-guard-wrapper-smoke-v04-attempt15-r1.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/source-guard-wrapper-smoke-v04-attempt15-r1.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\source-guard-wrapper-smoke-v04-attempt16-r1.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/source-guard-wrapper-smoke-v04-attempt16-r1.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\source-guard-wrapper-smoke-v04-attempt17-r1.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/source-guard-wrapper-smoke-v04-attempt17-r1.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\source-guard-wrapper-smoke-v04-r2.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/source-guard-wrapper-smoke-v04-r2.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\source-guard-wrapper-smoke-v04-r3.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/source-guard-wrapper-smoke-v04-r3.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\source-guard-wrapper-smoke-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/source-guard-wrapper-smoke-v04.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\wrapper-a17-r1\\child.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/guard-synthetic/wrapper-a17-r1/child.stderr.log"
+    },
+    {
+      "path": ".\\guard-synthetic\\wrapper-a17-r1\\child.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/guard-synthetic/wrapper-a17-r1/child.stdout.log"
+    },
+    {
+      "path": ".\\guard-synthetic\\wrapper-a17-r1\\evidence\\toolchain-manifest-v04.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/wrapper-a17-r1/evidence/toolchain-manifest-v04.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\wrapper-a17-r1\\freeze-manifest.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/wrapper-a17-r1/freeze-manifest.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\wrapper-a17-r1\\freeze-seal.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/wrapper-a17-r1/freeze-seal.json"
+    },
+    {
+      "path": ".\\guard-synthetic\\wrapper-a17-r1\\input\\held.txt",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "evidence/guard-synthetic/wrapper-a17-r1/input/held.txt"
+    },
+    {
+      "path": ".\\guard-synthetic\\wrapper-a17-r1\\input\\replacement.bin",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream",
+      "label": "evidence/guard-synthetic/wrapper-a17-r1/input/replacement.bin"
+    },
+    {
+      "path": ".\\guard-synthetic\\wrapper-a17-r1\\Probe-Guard-v04.ps1",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream",
+      "label": "evidence/guard-synthetic/wrapper-a17-r1/Probe-Guard-v04.ps1"
+    },
+    {
+      "path": ".\\guard-synthetic\\wrapper-a17-r1\\wrapper-result.json",
+      "artifact_class": "artifact",
+      "media_type": "application/json",
+      "label": "evidence/guard-synthetic/wrapper-a17-r1/wrapper-result.json"
+    },
+    {
+      "path": ".\\raw\\guard-probe-v10.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/guard-probe-v10.stdout.log"
+    },
+    {
+      "path": ".\\raw\\guard-probe-v10.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/guard-probe-v10.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\guard-probe-v10.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/guard-probe-v10.json"
+    },
+    {
+      "path": ".\\raw\\build-runner-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/build-runner-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\build-runner-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/build-runner-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\build-runner-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/build-runner-v04.json"
+    },
+    {
+      "path": ".\\raw\\build-alloc-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/build-alloc-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\build-alloc-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/build-alloc-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\build-alloc-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/build-alloc-v04.json"
+    },
+    {
+      "path": ".\\raw\\archive-executables-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/archive-executables-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\archive-executables-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/archive-executables-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\archive-executables-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/archive-executables-v04.json"
+    },
+    {
+      "path": ".\\raw\\test-candidate-contracts-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/test-candidate-contracts-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\test-candidate-contracts-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/test-candidate-contracts-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\test-candidate-contracts-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/test-candidate-contracts-v04.json"
+    },
+    {
+      "path": ".\\raw\\test-candidate-allocations-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/test-candidate-allocations-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\test-candidate-allocations-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/test-candidate-allocations-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\test-candidate-allocations-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/test-candidate-allocations-v04.json"
+    },
+    {
+      "path": ".\\raw\\test-reference-contracts-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/test-reference-contracts-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\test-reference-contracts-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/test-reference-contracts-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\test-reference-contracts-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/test-reference-contracts-v04.json"
+    },
+    {
+      "path": ".\\raw\\test-reference-allocations-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/test-reference-allocations-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\test-reference-allocations-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/test-reference-allocations-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\test-reference-allocations-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/test-reference-allocations-v04.json"
+    },
+    {
+      "path": ".\\raw\\test-harness-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/test-harness-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\test-harness-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/test-harness-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\test-harness-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/test-harness-v04.json"
+    },
+    {
+      "path": ".\\raw\\verify-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/verify-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\verify-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/verify-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\verify-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/verify-v04.json"
+    },
+    {
+      "path": ".\\raw\\timing-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/timing-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\timing-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/timing-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\timing-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/timing-v04.json"
+    },
+    {
+      "path": ".\\raw\\allocations-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/allocations-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\allocations-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/allocations-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\allocations-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/allocations-v04.json"
+    },
+    {
+      "path": ".\\raw\\lifecycle-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/lifecycle-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\lifecycle-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/lifecycle-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\lifecycle-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/lifecycle-v04.json"
+    },
+    {
+      "path": ".\\raw\\phases-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/phases-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\phases-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/phases-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\phases-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/phases-v04.json"
+    },
+    {
+      "path": ".\\raw\\process-memory-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/process-memory-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\process-memory-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/process-memory-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\process-memory-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/process-memory-v04.json"
+    },
+    {
+      "path": ".\\raw\\finalize-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/finalize-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\finalize-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/finalize-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\finalize-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/finalize-v04.json"
+    },
+    {
+      "path": ".\\raw\\reports-v04.stdout.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/reports-v04.stdout.log"
+    },
+    {
+      "path": ".\\raw\\reports-v04.stderr.log",
+      "artifact_class": "log",
+      "media_type": "application/octet-stream",
+      "label": "evidence/raw/reports-v04.stderr.log"
+    },
+    {
+      "path": ".\\receipts\\reports-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "evidence/receipts/reports-v04.json"
+    },
+    {
+      "path": ".\\library-artifact-preflight-v04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "V04 metadata-only artifact hash preflight"
+    }
+  ]
+}

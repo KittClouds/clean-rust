@@ -1,0 +1,632 @@
+{
+  "campaign": "genesis-standalone",
+  "run_slug": "casting-foundry-i-v01-20261205",
+  "title": "GENESIS FOUNDRY I \u00b7 The Casting: GNRF v2 binary owned persistence (CASTING_PARTIAL)",
+  "summary": "Run status succeeded means the experiment executed to closeout. It does not mean the Casting gates passed. Terminal disposition: CASTING_PARTIAL. GNRF v2 (GNRF0002) binary owned persistence, developmental. Disposition CASTING_PARTIAL. Established: S01 (150 docs) and LONGPROSE (101 docs) persisted and independently verified, full controls (14 of 14 and 9 of 9 as expected, plus 23 negative controls per population); dense compiled-reopen golden 7,120 checks, 0 mismatches through v2, reproduced byte-identically from the release copy; Slipstream W256, W2048, W16384 golden through v2 7,120 / 0 each; v1 dense comparator 7,120 / 0. SCALE100K persisted 282,103,911 to 148,063,221 bytes (-47.5%); read plus verified open 2,681 to 914 ms (earlier run) and 2,045 to 1,043 ms (staging run); query-result digests identical. SCALE100K independent verification is comparison-only: full validation timed out at 901 s and two comparison runs failed with no recorded cause. Not established: bounded staging (8.0% peak transient reduction), query-latency direction, cold-storage activation, A1-P golden qualification. Not executed: SCALE1M. Known defects: capabilities() reports format version 1 for v2 indexes; one new test unstable under parallel Slipstream-feature execution. Proposed developmental evidence only. No promotion. GNRF v1 remains canonical. AI-only review.",
+  "status": "succeeded",
+  "config_sha256": {
+    "gnrf_v2_format_specification": "290e7553ab57ed61f6b07daa5548cd45239a1545b3baa1e6c1561c391c1f9917",
+    "release_manifest": "74226f21248dbeb7f51f9366b6c60300edf8e0b824c199d237ea79cf256846d2",
+    "terminal_disposition": "807f19fcf7fa6f954a7fb9349557e5c7239c28f6b45f51005bd1948b45194fec",
+    "verifier_script": "ac62be82ceaf29922d8010321107362b72128a7a09a8fc49792788decf6709f7"
+  },
+  "source_sha256": {
+    "parent_release_manifest": "7cb07ee4e334bddfc738efc1aae3663995e76241d6091bb339cb0b0e30912ca2",
+    "parent_cargo_lock": "1ea7a9a6bf99ea8ed23b00995b3667ede9cf479716303be09a1a68179125f146",
+    "source_delta_inventory": "26986658a7326a356a70f02c0658972235ac140edf402d134e37f50bc53f84b1",
+    "scale100k_population": "76e1c56f6b0accf7b278b257215d39409f86f8e72e02401dbdeadcc49f8f67ef",
+    "scale100k_v1_artifact": "d18490bde97f46999333f5fc9c65cff7c746f9f7dccd327dd28a096a27b68d0c",
+    "scale100k_v2_artifact": "48a69520fee3aa13465b117a9cd7577ff2e37ca34d9ea1e4189d92d8d3057dca",
+    "s01_v1_artifact": "be1083743f7dc6024b04112c90352e42cd6b041a15984885b6b05500a0624eaf",
+    "s01_v2_artifact": "cb508c87f0edb14c8bc64b38ec8fbf244e807526c735c2780d6a110cb58278eb",
+    "longprose_v1_artifact": "7b2fba767d64f73b6054bae8f9e59d628341d3748e7bccfa50457477b50ee55d",
+    "longprose_v2_artifact": "c9bdbacac3c5f3f91bd198bd1b38ae52db395daea2fc462e161787bdb09ea268"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Code (Haiku 5.5)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": [
+      "Claude Code (Haiku 5.5)"
+    ]
+  },
+  "tags": [
+    "genesis",
+    "refinery",
+    "foundry-i",
+    "casting",
+    "gnrf-v2",
+    "binary-persistence",
+    "proposed-engineering",
+    "metadata-only"
+  ],
+  "artifacts": [
+    {
+      "label": "reports\\CASTING-ACTIVATION-ANATOMY-V01.md",
+      "path": "reports\\CASTING-ACTIVATION-ANATOMY-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-ADMISSION-AND-INTEGRITY-CONTRACT-V01.md",
+      "path": "reports\\CASTING-ADMISSION-AND-INTEGRITY-CONTRACT-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-BINARY-IMPLEMENTATION-V01.md",
+      "path": "reports\\CASTING-BINARY-IMPLEMENTATION-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-BYTE-ANATOMY-V01.md",
+      "path": "reports\\CASTING-BYTE-ANATOMY-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-CANONICAL-LOGICAL-COMPARISON-V01.md",
+      "path": "reports\\CASTING-CANONICAL-LOGICAL-COMPARISON-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-ENCODER-DECODER-CONTRACT-V01.md",
+      "path": "reports\\CASTING-ENCODER-DECODER-CONTRACT-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-ENGINEERING-CLOSEOUT-V01.md",
+      "path": "reports\\CASTING-ENGINEERING-CLOSEOUT-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-INDEPENDENT-VERIFIER-RECEIPTS-V01.md",
+      "path": "reports\\CASTING-INDEPENDENT-VERIFIER-RECEIPTS-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-LOGICAL-FIELD-INVENTORY-V01.md",
+      "path": "reports\\CASTING-LOGICAL-FIELD-INVENTORY-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-MALFORMED-ARTIFACT-CONTROLS-V01.md",
+      "path": "reports\\CASTING-MALFORMED-ARTIFACT-CONTROLS-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-NATIVE-EXACTNESS-RECEIPT-V01.md",
+      "path": "reports\\CASTING-NATIVE-EXACTNESS-RECEIPT-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-NEGATIVE-AND-RESIDUAL-LEDGER-V01.md",
+      "path": "reports\\CASTING-NEGATIVE-AND-RESIDUAL-LEDGER-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-PERSISTENCE-ECONOMICS-ATLAS-V01.md",
+      "path": "reports\\CASTING-PERSISTENCE-ECONOMICS-ATLAS-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-PERSISTENT-STATE-ATLAS-V01.md",
+      "path": "reports\\CASTING-PERSISTENT-STATE-ATLAS-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-PROFILE-COMPATIBILITY-MATRIX-V01.md",
+      "path": "reports\\CASTING-PROFILE-COMPATIBILITY-MATRIX-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-RESOURCE-COMPARISON-V01.md",
+      "path": "reports\\CASTING-RESOURCE-COMPARISON-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-SCALE-HORIZON-RECEIPT-V01.md",
+      "path": "reports\\CASTING-SCALE-HORIZON-RECEIPT-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-SOURCE-CONSUMER-MAP-V01.md",
+      "path": "reports\\CASTING-SOURCE-CONSUMER-MAP-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\CASTING-STAGING-ANATOMY-V01.md",
+      "path": "reports\\CASTING-STAGING-ANATOMY-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports\\GNRF-V2-FORMAT-SPECIFICATION-V01.md",
+      "path": "reports\\GNRF-V2-FORMAT-SPECIFICATION-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "reports/CASTING-SOURCE-CONSUMER-MAP-V01.json",
+      "path": "reports/CASTING-SOURCE-CONSUMER-MAP-V01.json",
+      "artifact_class": "summary",
+      "media_type": "application/json"
+    },
+    {
+      "label": "reports/_economics_table.json",
+      "path": "reports/_economics_table.json",
+      "artifact_class": "summary",
+      "media_type": "application/json"
+    },
+    {
+      "label": "release/README.md",
+      "path": "release/README.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "release/REPRODUCTION.md",
+      "path": "release/REPRODUCTION.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "release/SUPPORTED-CONFIGURATIONS.md",
+      "path": "release/SUPPORTED-CONFIGURATIONS.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "inheritance\\GE05-RESIDUALS-V01.md",
+      "path": "inheritance\\GE05-RESIDUALS-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "inheritance\\LEXICON-HANDOFF-V01.md",
+      "path": "inheritance\\LEXICON-HANDOFF-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "inheritance\\LIVING-IMAGE-HANDOFF-V01.md",
+      "path": "inheritance\\LIVING-IMAGE-HANDOFF-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown"
+    },
+    {
+      "label": "receipts\\CASTING-ECONOMICS-EXTRACT-V01.json",
+      "path": "receipts\\CASTING-ECONOMICS-EXTRACT-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts\\CASTING-PREFLIGHT-V01.json",
+      "path": "receipts\\CASTING-PREFLIGHT-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts\\RESOURCE-PASSPORT-V01-superseded-36-records.json",
+      "path": "receipts\\RESOURCE-PASSPORT-V01-superseded-36-records.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts\\RESOURCE-PASSPORT-V01.json",
+      "path": "receipts\\RESOURCE-PASSPORT-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts\\SOURCE-DELTA-INVENTORY-V01.json",
+      "path": "receipts\\SOURCE-DELTA-INVENTORY-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts\\TERMINAL-DISPOSITION-V01.json",
+      "path": "receipts\\TERMINAL-DISPOSITION-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\longprose-malformed-controls-v02.json",
+      "path": "receipts/independent\\longprose-malformed-controls-v02.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\longprose-paired-representation-v01.json",
+      "path": "receipts/independent\\longprose-paired-representation-v01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\longprose-v2-size-model.json",
+      "path": "receipts/independent\\longprose-v2-size-model.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\s01-malformed-controls-v02.json",
+      "path": "receipts/independent\\s01-malformed-controls-v02.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\s01-paired-representation-v01.json",
+      "path": "receipts/independent\\s01-paired-representation-v01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\s01-v1-v2-comparison-attempt01.json",
+      "path": "receipts/independent\\s01-v1-v2-comparison-attempt01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\s01-v1-v2-comparison.json",
+      "path": "receipts/independent\\s01-v1-v2-comparison.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\s01-v2-size-model.json",
+      "path": "receipts/independent\\s01-v2-size-model.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\scale100k-paired-representation-v01.json",
+      "path": "receipts/independent\\scale100k-paired-representation-v01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\scale100k-v1-byte-anatomy.json",
+      "path": "receipts/independent\\scale100k-v1-byte-anatomy.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/independent\\scale100k-v2-size-model.json",
+      "path": "receipts/independent\\scale100k-v2-size-model.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "release/RELEASE-MANIFEST-V01.json",
+      "path": "release/RELEASE-MANIFEST-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/resource/resource-baseline-v01.json",
+      "path": "receipts/resource/resource-baseline-v01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/resource/execution-ledger.jsonl",
+      "path": "receipts/resource/execution-ledger.jsonl",
+      "artifact_class": "log",
+      "media_type": "application/x-ndjson"
+    },
+    {
+      "label": "measurements\\longprose-v1.json",
+      "path": "measurements\\longprose-v1.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\longprose-v1.queries.replay.json",
+      "path": "measurements\\longprose-v1.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\longprose-v2.json",
+      "path": "measurements\\longprose-v2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\longprose-v2.queries.replay.json",
+      "path": "measurements\\longprose-v2.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\s01-v1.json",
+      "path": "measurements\\s01-v1.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\s01-v1.queries.replay.json",
+      "path": "measurements\\s01-v1.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\s01-v2.json",
+      "path": "measurements\\s01-v2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\s01-v2.queries.replay.json",
+      "path": "measurements\\s01-v2.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\scale100k-v1.json",
+      "path": "measurements\\scale100k-v1.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\scale100k-v1.queries.replay.json",
+      "path": "measurements\\scale100k-v1.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\scale100k-v1.queries.synthetic.json",
+      "path": "measurements\\scale100k-v1.queries.synthetic.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\scale100k-v2.json",
+      "path": "measurements\\scale100k-v2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\scale100k-v2.queries.replay.json",
+      "path": "measurements\\scale100k-v2.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements\\scale100k-v2.queries.synthetic.json",
+      "path": "measurements\\scale100k-v2.queries.synthetic.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\longprose-v1.json",
+      "path": "measurements/staging-v01\\longprose-v1.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\longprose-v1.queries.replay.json",
+      "path": "measurements/staging-v01\\longprose-v1.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\longprose-v2.json",
+      "path": "measurements/staging-v01\\longprose-v2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\longprose-v2.queries.replay.json",
+      "path": "measurements/staging-v01\\longprose-v2.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\s01-v1.json",
+      "path": "measurements/staging-v01\\s01-v1.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\s01-v1.queries.replay.json",
+      "path": "measurements/staging-v01\\s01-v1.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\s01-v2.json",
+      "path": "measurements/staging-v01\\s01-v2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\s01-v2.queries.replay.json",
+      "path": "measurements/staging-v01\\s01-v2.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\scale100k-v1.json",
+      "path": "measurements/staging-v01\\scale100k-v1.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\scale100k-v1.queries.replay.json",
+      "path": "measurements/staging-v01\\scale100k-v1.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\scale100k-v1.queries.synthetic.json",
+      "path": "measurements/staging-v01\\scale100k-v1.queries.synthetic.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\scale100k-v2.json",
+      "path": "measurements/staging-v01\\scale100k-v2.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\scale100k-v2.queries.replay.json",
+      "path": "measurements/staging-v01\\scale100k-v2.queries.replay.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/staging-v01\\scale100k-v2.queries.synthetic.json",
+      "path": "measurements/staging-v01\\scale100k-v2.queries.synthetic.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "measurements/s01-v1.gnr",
+      "path": "measurements/s01-v1.gnr",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "measurements/s01-v2.gnrf",
+      "path": "measurements/s01-v2.gnrf",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "measurements/longprose-v1.gnr",
+      "path": "measurements/longprose-v1.gnr",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "measurements/longprose-v2.gnrf",
+      "path": "measurements/longprose-v2.gnrf",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "measurements/scale100k-v1.gnr",
+      "path": "measurements/scale100k-v1.gnr",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "measurements/scale100k-v2.gnrf",
+      "path": "measurements/scale100k-v2.gnrf",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "receipts/golden/v2-dense/gen.gnr2",
+      "path": "receipts/golden/v2-dense/gen.gnr2",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "receipts/golden/v2-dense/gen-acq-v01.gnr2",
+      "path": "receipts/golden/v2-dense/gen-acq-v01.gnr2",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "receipts/golden/v2-dense/gen-acq-v01.1.gnr2",
+      "path": "receipts/golden/v2-dense/gen-acq-v01.1.gnr2",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "receipts/golden/v2-dense/gen-acq-v02.gnr2",
+      "path": "receipts/golden/v2-dense/gen-acq-v02.gnr2",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "receipts/golden/v2-dense/gen-acq-v02-plus-meta.gnr2",
+      "path": "receipts/golden/v2-dense/gen-acq-v02-plus-meta.gnr2",
+      "artifact_class": "artifact",
+      "media_type": "application/octet-stream"
+    },
+    {
+      "label": "receipts/reproduction/release-s01-verify/s01-verify.json",
+      "path": "receipts/reproduction/release-s01-verify/s01-verify.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/reproduction/release-s01-verify/s01-malformed.json",
+      "path": "receipts/reproduction/release-s01-verify/s01-malformed.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json"
+    },
+    {
+      "label": "receipts/resource/logs/20261205T101131685Z-golden-v2-wiring-check.stdout.log",
+      "path": "receipts/resource/logs/20261205T101131685Z-golden-v2-wiring-check.stdout.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/resource/logs/20261205T101155982Z-golden-v2-dense.stdout.log",
+      "path": "receipts/resource/logs/20261205T101155982Z-golden-v2-dense.stdout.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/resource/logs/20261205T101359085Z-golden-v2-w256.stdout.log",
+      "path": "receipts/resource/logs/20261205T101359085Z-golden-v2-w256.stdout.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/resource/logs/20261205T101420369Z-golden-v2-w2048.stdout.log",
+      "path": "receipts/resource/logs/20261205T101420369Z-golden-v2-w2048.stdout.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/resource/logs/20261205T101441225Z-golden-v2-w16384.stdout.log",
+      "path": "receipts/resource/logs/20261205T101441225Z-golden-v2-w16384.stdout.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/resource/logs/20261205T101547420Z-golden-v1-dense-pair.stdout.log",
+      "path": "receipts/resource/logs/20261205T101547420Z-golden-v1-dense-pair.stdout.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/resource/logs/20261205T221217121Z-release-reproduction-golden-v2-dense.stdout.log",
+      "path": "receipts/resource/logs/20261205T221217121Z-release-reproduction-golden-v2-dense.stdout.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    },
+    {
+      "label": "receipts/resource/logs/20261205T221303883Z-release-reproduction-golden-v2-dense-fresh-target.stdout.log",
+      "path": "receipts/resource/logs/20261205T221303883Z-release-reproduction-golden-v2-dense-fresh-target.stdout.log",
+      "artifact_class": "log",
+      "media_type": "text/plain"
+    }
+  ]
+}

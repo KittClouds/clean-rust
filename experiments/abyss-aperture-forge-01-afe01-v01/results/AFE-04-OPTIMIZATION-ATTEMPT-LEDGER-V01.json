@@ -1,0 +1,148 @@
+{
+  "schema": "abyss.aperture_forge.afe01.optimization_attempt_ledger.v1",
+  "campaign": "abyss-aperture-forge-01-v01",
+  "engineering_pass": "AFE-01",
+  "ablation_source": "results/AFE-06-ABLATION-SWEEP-V01.json",
+  "attempts": [
+    {
+      "id": "OPT-E2a",
+      "arm": "E2",
+      "bottleneck": "E0 per-row Vec<f64> allocations, repeated q conversion, branchy TwoSum, full sort",
+      "change": "Preconverted q_f64 scratch, branchless Knuth TwoSum, FixedTopKHeap<10>",
+      "p50_ns": 960300,
+      "refined_rows": 865.0,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "SUPERSEDED_BY_OPT_E2c"
+    },
+    {
+      "id": "OPT-E2b",
+      "arm": "E2",
+      "bottleneck": "Scalar branchless TwoSum throughput in E2a",
+      "change": "8-accumulator AVX2+FMA f32->f64 dot kernel + precomputed exact row_norms (6,920 B) + Shewchuk exact tie fallback",
+      "p50_ns": 67800,
+      "refined_rows": 865.0,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "RETAINED_INTERMEDIATE"
+    },
+    {
+      "id": "OPT-E2c",
+      "arm": "E2",
+      "bottleneck": "f32->f64 conversion and 2x narrower SIMD width in E2b",
+      "change": "Two-tier exact scan: 4-acc f32 AVX2+FMA with gamma_f32(d+8) enclosure, upgrading surviving finalists to f64 AVX2 / Shewchuk expansion",
+      "p50_ns": 48400,
+      "refined_rows": 865.0,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "SELECTED_OPTIMIZED_EXACT_E2"
+    },
+    {
+      "id": "OPT-E3a",
+      "arm": "E3",
+      "bottleneck": "E1 repeated z_norm recomputation, allocations, and branchy aperture TwoSum",
+      "change": "Generation-bound z_norms (6,920 B), zero-alloc scratch, Cauchy-Schwarz center error, keeping Round-0 batch refinement",
+      "p50_ns": 1925100,
+      "refined_rows": 761.5,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "RETAINED_ABLATION"
+    },
+    {
+      "id": "OPT-E3b",
+      "arm": "E3",
+      "bottleneck": "E1 Round-0 eager batch refinement (88.0% rows) + 4 full sorts + HashSet pages",
+      "change": "Seed top-10 by center_score first, monotone tau_low pruning, survivor sort, u64 page bitset",
+      "p50_ns": 1239100,
+      "refined_rows": 129.0,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "RETAINED_ABLATION"
+    },
+    {
+      "id": "OPT-E3c",
+      "arm": "E3",
+      "bottleneck": "Strided row-by-row nibble decode and row_z materialization",
+      "change": "Fused block-of-8 f64 LUT traversal matching PHXTQ001 lane layout",
+      "p50_ns": 400600,
+      "refined_rows": 129.0,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "RETAINED_ABLATION"
+    },
+    {
+      "id": "OPT-E3d1",
+      "arm": "E3",
+      "bottleneck": "98 KB f64 LUT footprint + scalar TwoSum in exact refinement",
+      "change": "49 KB f32 LUT + gamma_f32(d+4) bound + AVX2 exact dot refinement",
+      "p50_ns": 243500,
+      "refined_rows": 129.0,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "RETAINED_ABLATION"
+    },
+    {
+      "id": "OPT-E3d2",
+      "arm": "E3",
+      "bottleneck": "AFE-06 native TQ4 u8 pshufb scorer correspondence",
+      "change": "Established exact deterministic worst-case LUT error enclosure for 7-bit u8 LUT + pshufb",
+      "p50_ns": 237300,
+      "refined_rows": 560.0,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "NEGATIVE_FOR_7BIT_PRECISION_REFINES_64.7PCT"
+    },
+    {
+      "id": "OPT-E3d3",
+      "arm": "E3",
+      "bottleneck": "Scalar f32 LUT indexing inside block-of-8 scan (302.9 us)",
+      "change": "AVX2 vpermps+blendvps 8-lane LUT lookup + AVX2 Hadamard + sequential row refinement (no survivor sort)",
+      "p50_ns": 169700,
+      "refined_rows": 132.0,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "RETAINED_ABLATION"
+    },
+    {
+      "id": "OPT-E3d5",
+      "arm": "E3",
+      "bottleneck": "1-block vpermps reloading 49 KB LUT 109 times",
+      "change": "4-block tiled vpermps LUT reuse + f32/f64 two-tier refinement",
+      "p50_ns": 162600,
+      "refined_rows": 132.0,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "RETAINED_VPERMPS_VARIANT"
+    },
+    {
+      "id": "OPT-E3d6",
+      "arm": "E3",
+      "bottleneck": "Cross-lane vpermps shuffle port bottleneck on Zen 3",
+      "change": "14-bit dual-u8 pshufb (24 KB L1D LUT) with 128-bit shuffles",
+      "p50_ns": 169600,
+      "refined_rows": 133.5,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "SUPERSEDED_BY_OPT_E3d8"
+    },
+    {
+      "id": "OPT-E3d7",
+      "arm": "E3",
+      "bottleneck": "128-bit single-block pshufb + slow f64 worst_j LUT build",
+      "change": "Packed 2-block 128-bit pshufb + analytical 0.501*lut_scale error bound",
+      "p50_ns": 123300,
+      "refined_rows": 133.5,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "SUPERSEDED_BY_OPT_E3d8"
+    },
+    {
+      "id": "OPT-E3d8",
+      "arm": "E3",
+      "bottleneck": "128-bit pshufb width and scalar LUT quantization",
+      "change": "256-bit vpshufb 4-block (32-lane) 14-bit dual-u8 kernel with u8 pre-sum + AVX2 LUT quantization + sequential monotone f32/f64 refinement",
+      "p50_ns": 63300,
+      "refined_rows": 133.5,
+      "correctness": "PASS (0 mismatches; 10,380 W1 + 11,264 synthetic enclosures verified)",
+      "disposition": "SELECTED_OPTIMIZED_EYE_E3"
+    },
+    {
+      "id": "OPT-E3e",
+      "arm": "E3",
+      "bottleneck": "Dense refinement crossover threshold check on slow f64 LUT",
+      "change": "Fallback to dense exact scan when survivors >= 35%",
+      "p50_ns": 241800,
+      "refined_rows": 129.0,
+      "correctness": "PASS (0 mismatches)",
+      "disposition": "WARM_CROSSOVER_AT_0PCT_VS_E2"
+    }
+  ]
+}

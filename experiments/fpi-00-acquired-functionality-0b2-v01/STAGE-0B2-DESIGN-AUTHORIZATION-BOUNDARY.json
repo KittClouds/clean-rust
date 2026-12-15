@@ -1,0 +1,48 @@
+{
+  "campaign": "fpi-00-acquired-functionality-0b2-v01",
+  "stage": "FPI-00 Stage 0B.2 - Acquired Computational Functionality",
+  "authorization": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "qualification_status": "HOLD",
+  "parent_evidence_campaign": "fpi-00-plastic-interface-0b-v01",
+  "parent_handoff_artifact": "art_f6faae261bffbeb7",
+  "parent_disposition_artifact": "art_34151e1a59cbe127",
+  "scientist_1_review_note": "note_9ee822f456614344",
+  "non_retrospective_preservation": {
+    "preserve_stage_0b1_checkpoints_unmodified": true,
+    "preserve_stage_0b1_pilot_unmodified": true,
+    "preserve_stage_0b1_historical_predictions_and_disposition": true,
+    "reconciled_only_in_design_docs": true
+  },
+  "explicit_separation_of_tracks": {
+    "stage_0b2a_frozen_e2t_transfer": {
+      "slow_parameter_retraining": false,
+      "uses_existing_frozen_stage_0b1_checkpoints": true,
+      "estimated_cpu_s_cap": 2400.0
+    },
+    "stage_0b2b_zero_e2t_check": {
+      "slow_parameter_retraining": false,
+      "expected_null_or_baseline_check": true
+    },
+    "stage_0b2b_meta_operator_acquisition": {
+      "requires_separate_owner_authorization": true,
+      "requires_fresh_dev_train_on_new_e2op_abi": true,
+      "never_labeled_zero_retraining_transfer": true,
+      "estimated_cpu_s_cap_w64": 6500.0,
+      "estimated_cpu_s_cap_w64_w32": 10800.0
+    }
+  },
+  "deferred_engineering_strictly_excluded": [
+    "new_eligibility_trace_architecture",
+    "adaptive_rank_compression",
+    "redesigned_plastic_update_law_or_feedback_filter"
+  ],
+  "forbidden_actions": [
+    "execute_stage_0b2_without_separate_go",
+    "modify_or_retrain_stage_0b1_checkpoints",
+    "touch_qual_or_eval_protected_splits",
+    "mutate_parent_or_canonical_artifacts",
+    "reopen_neural_binding_or_lfm3_or_gpu",
+    "grant_autonomous_deployment_authority_from_transplant"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "genesis.confluence.supported-profiles/v1",
+  "stage": "CF-00-initial-inventory",
+  "default_profile": "P0_VELOCITY",
+  "profiles": [
+    {
+      "profile_id": "P0_VELOCITY",
+      "display_name": "P0 · VELOCITY",
+      "status": "initial_mandatory_default",
+      "logical_configs": [
+        "genesis.w1h.idx-p1.gen/v1",
+        "genesis.w1h.idx-p1.gen-acq-v01/v1",
+        "genesis.w1h.idx-p1.gen-acq-v01-1/v1",
+        "genesis.w1h.idx-p1.gen-acq-v02/v1",
+        "genesis.w1h.idx-p1.gen-acq-v02-meta/v1"
+      ],
+      "representation": "Scrooge C0 exact-capacity compacted raw postings and raw impacts",
+      "execution": "Dense W1-H / O1 resident workspace (reusable caller-owned NativeWorkspace)",
+      "supported_formats": ["GNRF_V1", "GNRF_V2"],
+      "preferred_preview_format": "GNRF_V1"
+    },
+    {
+      "profile_id": "P1_SLIPSTREAM",
+      "display_name": "P1 · SLIPSTREAM",
+      "status": "initial_optional_opt_in",
+      "logical_configs": [
+        "genesis.w1h.idx-p1.gen/v1",
+        "genesis.w1h.idx-p1.gen-acq-v01/v1",
+        "genesis.w1h.idx-p1.gen-acq-v01-1/v1",
+        "genesis.w1h.idx-p1.gen-acq-v02/v1",
+        "genesis.w1h.idx-p1.gen-acq-v02-meta/v1"
+      ],
+      "representation": "Scrooge C0 exact-capacity compacted raw postings and raw impacts",
+      "execution": "Slipstream window-local execution over qualified window widths [256, 2048, 16384]",
+      "supported_formats": ["GNRF_V1", "GNRF_V2"],
+      "constraints": [
+        "candidate_limit must not exceed configured window_docs",
+        "unsupported modes (V3 inventory, competitive scheduler) must refuse cleanly",
+        "complete touched inventory disabled by default"
+      ]
+    },
+    {
+      "profile_id": "P2_FEATHERWEIGHT",
+      "display_name": "P2 · FEATHERWEIGHT",
+      "status": "conditional_evaluation_in_cf03",
+      "logical_configs": [
+        "genesis.w1h.idx-p1.gen/v1",
+        "genesis.w1h.idx-p1.gen-acq-v01/v1",
+        "genesis.w1h.idx-p1.gen-acq-v01-1/v1",
+        "genesis.w1h.idx-p1.gen-acq-v02/v1",
+        "genesis.w1h.idx-p1.gen-acq-v02-meta/v1"
+      ],
+      "representation": "Conditional memory-specialized Alchemist A1-P + Cartographer CT1 / Convergence",
+      "execution": "Dense execution (coarse specialization or decode-on-open); not combined automatically with Slipstream without independent verification",
+      "supported_formats": ["GNRF_V1", "GNRF_V2"],
+      "admission_gate": "Include in CF-03 only if verified cleanly without core latency/size regression on P0/P1 and economically justified for Memory Ascent; else explicitly defer/scope-limit"
+    }
+  ],
+  "unsupported_by_design": [
+    "All-combinations Cartesian profile grid",
+    "Silent fallback across physical formats or generation identities",
+    "Per-posting trait object dispatch",
+    "W1-E compiled snapshot persistence"
+  ]
+}

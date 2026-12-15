@@ -1,0 +1,55 @@
+{
+  "record_id": "KAMMI_V3_READER_HOST_IDENTITY_RESUME_V03",
+  "status": "SUCCESSOR_PREPARED_NOT_EXECUTED",
+  "recorded_utc": "2026-11-26T01:18:30Z",
+  "scope": "Synthetic Stage A host identity only. No real Library credentials, vault, V1 Reader, protected evaluation material, or remote tunnel.",
+  "accepted_binary_sha256": "sha256:44a11454be197b60c34c92558bbce89d09628a5628eb36f6f90584f370fd9208",
+  "account": {
+    "name": "KammiV3ReaderGateway",
+    "sid": "S-1-5-21-1437352242-3184704396-2143392977-1014",
+    "expected_role": "standard non-administrator"
+  },
+  "preserved_attempts": [
+    {
+      "attempt": "owner-elevation-run-01",
+      "outcome": "stopped before side effects",
+      "cause": "New-LocalUser Description exceeded the 48-character limit"
+    },
+    {
+      "attempt": "owner-elevation-run-02",
+      "outcome": "stopped applying StateRoot ACLs",
+      "cause": "icacls rejected standalone X permission with exit 87",
+      "side_effects": "Created standard account and directories; no files, task, or listener"
+    },
+    {
+      "attempt": "owner-elevation-run-03",
+      "outcome": "stopped applying audit-file ACLs",
+      "cause": "icacls rejected unparenthesized R,AD file rights with exit 87",
+      "side_effects": "Repaired directory ACLs; staged accepted binary, synthetic token/config, and empty audit file; no task or listener"
+    }
+  ],
+  "successor_scripts": {
+    "Resume-ReaderGatewayHostIdentity-v03.ps1": {
+      "sha256": "sha256:619653d0d14d2080fd9de819ccb0802edb88b9377727a37bb004a7919f77a6c6",
+      "windows_powershell_parser": "PASS",
+      "purpose": "Verify exact partial state and synthetic fixture; apply parenthesized audit rights; launch manual-start S4U task; test loopback identity, health, auth rejection/acceptance, and audit hash chain"
+    },
+    "Test-ReaderGatewayOwnerDenial-v02.ps1": {
+      "sha256": "sha256:95b02215eb877dc730bd0eb2bb685ad1968b768fcd218c3f2148cd980e979504",
+      "windows_powershell_parser": "PASS",
+      "purpose": "Ordinary-user effective-denial checks against the v03 receipt and running synthetic task"
+    }
+  },
+  "authorization_boundary": {
+    "task_registration_and_start": "not yet executed; limited manual-start synthetic task only",
+    "v1_reader": false,
+    "live_daemon_contact": false,
+    "external_tunnel": false,
+    "stage_b": "not authorized by this preparation record"
+  },
+  "next_action": "Run Resume-ReaderGatewayHostIdentity-v03.ps1 in Administrator Windows PowerShell; then run Test-ReaderGatewayOwnerDenial-v02.ps1 in ordinary shuga PowerShell.",
+  "limitations": [
+    "The successor scripts were parser-checked only in this session; the elevated host execution and effective-denial evidence remain pending.",
+    "A successful synthetic Stage A does not authorize real Library credentials or a test-vault connection."
+  ]
+}

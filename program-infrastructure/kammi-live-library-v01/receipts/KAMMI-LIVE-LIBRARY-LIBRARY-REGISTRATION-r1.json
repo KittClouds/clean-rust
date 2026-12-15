@@ -1,0 +1,21 @@
+﻿{
+    "schema":  "kammi-live-library.library-registration-receipt/v1",
+    "utc":  "2026-11-29T15:13:23.0871621Z",
+    "route":  "kammi-mcp → 127.0.0.1:4193 (V02 Worker, token by path)",
+    "run_key":  "research:run:kammi-live-library:qualification-r1:20261129T151250Z",
+    "status":  "failed",
+    "artifacts":  [
+                      {
+                          "key":  "research:artifact:kammi-live-library:kammi-live-library-qualification-r1-json:20261129T151250Z",
+                          "path":  "program-infrastructure/kammi-live-library-v01/receipts/KAMMI-LIVE-LIBRARY-QUALIFICATION-r1.json",
+                          "sha256":  "e35a73657d429030c37363cb60e7c3d47a4248b294c5016e6e04d54e1b9c04c2",
+                          "bytes":  12169
+                      }
+                  ],
+    "read_back_hashes_match":  true,
+    "produced_link_present":  true,
+    "graph_revision":  873,
+    "identity_sha256":  "cfbd4b7f4d44b72b5a57fd86267f2803f9364337ae076cd1653de4adcf5820c1",
+    "note":  "The registration script wrote the run, artifact and link, then failed before its own read-back (PowerShell StrictMode .Count on a single-item list). Read-back performed separately; not re-registered, to avoid a duplicate key.",
+    "limitations":  "V02 accepts client-supplied hashes and attributes writes to the Worker role only (no per-agent identity)."
+}

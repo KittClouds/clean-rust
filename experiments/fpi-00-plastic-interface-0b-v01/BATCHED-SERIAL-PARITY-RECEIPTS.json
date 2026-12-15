@@ -1,0 +1,71 @@
+{
+  "schema": "kammi.fpi00.0b1.batched_serial_parity_receipts.v1",
+  "gate": "Gate00",
+  "fixture_worlds": 16,
+  "tolerance": 1e-05,
+  "all_passed": true,
+  "parity_by_model": {
+    "R0_Plain_GRU_W64": {
+      "max_prob_diff": 5.035240724371448e-08,
+      "passed": true
+    },
+    "R1_Addressable_Fixed_GRU_W64": {
+      "max_prob_diff": 5.960464477539063e-08,
+      "passed": true
+    },
+    "CTM_Base_W64_T1": {
+      "max_prob_diff": 5.1096788244997526e-08,
+      "passed": true
+    },
+    "CTM_Base_W64_T4": {
+      "max_prob_diff": 5.960464477539063e-08,
+      "passed": true
+    },
+    "CMM_Ctrl_W64_T4": {
+      "max_prob_diff": 5.960464477539063e-08,
+      "passed": true
+    },
+    "CMM_MDisabled_W64_T4": {
+      "max_prob_diff": 5.222740756538613e-08,
+      "passed": true
+    },
+    "CMM_MatchedFixedP_W64_T4": {
+      "max_prob_diff": 6.430743609842082e-08,
+      "passed": true
+    },
+    "PlasticCTM_FastP_W64_T4": {
+      "max_prob_diff": 7.060734541486369e-08,
+      "passed": true
+    },
+    "Exact_B6_Frozen_Control": {
+      "diff_vs_Static": 2.3813807981110102e-08,
+      "diff_native_lr0_vs_no_fb": 0.0,
+      "passed": true
+    }
+  },
+  "parameter_verification": {
+    "R0_vs_R1_W64_exact_match": true,
+    "CTM_T1_vs_T4_exact_match": true,
+    "CMM_MEnabled_vs_MDisabled_fixed_exact_match": true,
+    "CMM_MatchedFixedP": {
+      "fixed_trainable_total": 43899,
+      "retained_M_elements": 96,
+      "mutable_P_elements": 0,
+      "total_accounted_elements": 43995
+    },
+    "PlasticCTM_FastP_W64_T4": {
+      "gru_obs": 23424,
+      "gru_fb": 16512,
+      "proj_z": 1680,
+      "m_write_obs": 776,
+      "m_write_fb": 680,
+      "out_head": 315,
+      "w_e": 64,
+      "w_g": 6,
+      "fixed_trainable_total": 43457,
+      "retained_M_elements": 96,
+      "mutable_P_elements": 512,
+      "total_accounted_elements": 44065
+    }
+  }
+}

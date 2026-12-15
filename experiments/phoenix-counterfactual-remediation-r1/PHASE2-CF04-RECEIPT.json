@@ -1,0 +1,54 @@
+{
+  "schema": "PHOENIX_CF_REMEDIATION_PHASE2_CF04_V1",
+  "issue_id": "CF-04",
+  "status": "VERIFIED_UNIT_PASS",
+  "contract_change": {
+    "contracts": [
+      "phoenix-graph-rebuild/v1",
+      "phoenix-document-semantics/v1",
+      "GraphMention",
+      "GraphDropReasons",
+      "DocumentSemanticArgument"
+    ],
+    "properties": [
+      "Eliminated entries.first() selection in Stage 4a builder.rs and seeds.iter().find_map in Stage 4b phoenix-machine / phoenix-ingest-overgraph",
+      "Canonicalized candidate sets by EntityId before scoring; explicit label/declared-alias tier separates true homonyms from synthetic AutoAlias collisions (preserving Dynamis vs Dynamis Tower auto-alias)",
+      "Clause-local context scoring requires top >= 0.25 and margin >= 0.15; otherwise status='deferred_ambiguous', entity_id=None, candidate_entity_ids preserved, zero GraphAnchor/GraphNode committed, GraphDropReasons.ambiguous_entity incremented",
+      "DocumentSemanticArgument preserves candidate_entity_ids and resolution_status='deferred_ambiguous' with role_failure_reasons+='ambiguous_entity_candidates'",
+      "Seed cache keys, rule seed sets, and gazetteer buckets are canonicalized for full permutation invariance"
+    ]
+  },
+  "modified_files_in_worktree": [
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/identity_disambiguation.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/lib.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/types.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/builder.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/semantic.rs",
+    "rust-native/phoenix/crates/phoenix-graph-rebuild/src/tests.rs",
+    "rust-native/phoenix/crates/phoenix-machine/src/lib.rs",
+    "rust-native/phoenix/crates/phoenix-ingest-overgraph/src/lib.rs",
+    "rust-native/phoenix/crates/phoenix-dynamic-ner/src/identity_resolution_tests.rs"
+  ],
+  "verification_commands": [
+    {
+      "command": "cargo test --manifest-path \"C:/code land/clean-rust-remediation-r1/rust-native/phoenix/Cargo.toml\" --locked --no-fail-fast -p phoenix-machine -p phoenix-dynamic-ner -p phoenix-graph-rebuild --lib --tests --target-dir D:/cargo-targets/phoenix-remediation-r1-native",
+      "exit_code": 0,
+      "counts": {
+        "phoenix-dynamic-ner": { "passed": 110, "failed": 0, "ignored": 0 },
+        "phoenix-graph-rebuild": { "passed": 85, "failed": 0, "ignored": 0 },
+        "phoenix-machine": { "passed": 10, "failed": 0, "ignored": 0 },
+        "total_passed": 205,
+        "total_failed": 0
+      },
+      "key_tests": [
+        "phoenix_graph_rebuild::tests::cf04_order_invariant_disambiguation_and_deferred_ambiguity",
+        "phoenix_dynamic_ner::identity_resolution_tests::cf04_stage2_identity_dag_defers_ambiguous_homonym_surfaces",
+        "phoenix_graph_rebuild::memory_governance::tests::shortrun_golden_fixture_matches_rust_governance"
+      ]
+    },
+    {
+      "command": "cargo check --manifest-path \"C:/code land/clean-rust-remediation-r1/rust-native/phoenix/Cargo.toml\" --locked -p phoenix-ingest-overgraph --lib --tests --target-dir D:/cargo-targets/phoenix-remediation-r1-native",
+      "exit_code": 0
+    }
+  ]
+}

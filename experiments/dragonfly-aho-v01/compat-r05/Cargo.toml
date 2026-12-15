@@ -1,0 +1,18 @@
+[package]
+name = "dragonfly-r05-compat"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# DA-06 bounded compatibility check against the R05 Phoenix Alex path. Standalone; not a member of the
+# production workspace. R05 crates are used by path from the staged checkout, read-only.
+[workspace]
+
+[dependencies]
+phoenix-alex = { path = "C:/code land/phoenix-library-shell-integrated-20261203/crates/phoenix-alex" }
+phoenix-scene-contract = { path = "C:/code land/phoenix-library-shell-integrated-20261203/crates/phoenix-scene-contract" }
+phoenix-workspace = { path = "C:/code land/phoenix-library-shell-integrated-20261203/crates/phoenix-workspace" }
+dragonfly-aho = { path = "../../../rust/dragonfly/crates/dragonfly-aho" }
+dragonfly-alex = { path = "../../../rust/dragonfly/crates/dragonfly-alex" }
+dragonfly-chrysalis = { path = "../../../rust/dragonfly/crates/dragonfly-chrysalis" }
+serde_json = "1"

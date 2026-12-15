@@ -1,0 +1,26 @@
+# GR-00 H06 regression classification (v02 population, committed v02 baseline vs v03 Rust output)
+# Baseline: committed v02 runner output (scratch v02_baseline_pop.txt, 2052 lines, from commit c4e86049 tree).
+# Candidate: k0_fixture_run on fixtures/dev-population-v02.gr00 at the hardened workspace.
+# Classification: python -I classify_v02_v03.py <baseline> <candidate>
+# Interpretation: no SUPPORTED/REFUTED/UNKNOWN verdict of a COMPLETE result changed.
+identical lines: 1661 of 2052
+   201  FIND  changed=instance,semantic,source
+   185  ASK  changed=steps
+     3  FIND  changed=instance,semantic,source,steps
+     1  ASK  changed=instance,semantic,snapshot,source,STATUS
+     1  FIND  changed=classes,instance,next,semantic,source
+EXAMPLE ASK steps
+  baseline: dev-000	q1	ASK	COMPLETE	UNKNOWN	steps=40	snapshot=ctx:ctx;registry:1;evidence:0;domain:1	source=fadc73c71877ba6e2842aa61a9a5ce2a51d9b00850c88283507eafbbe347961e	semantic=c77294d1c19d1090cf8e1d51094b60d63b5eccccb4cc7b092655014fbd8e2013	instance=147d207f0b3190067da7d58e635121e5985b3c0ee11303217f5c49247f05f506
+  candidate: dev-000	q1	ASK	COMPLETE	UNKNOWN	steps=39	snapshot=ctx:ctx;registry:1;evidence:0;domain:1	source=fadc73c71877ba6e2842aa61a9a5ce2a51d9b00850c88283507eafbbe347961e	semantic=c77294d1c19d1090cf8e1d51094b60d63b5eccccb4cc7b092655014fbd8e2013	instance=147d207f0b3190067da7d58e635121e5985b3c0ee11303217f5c49247f05f506
+EXAMPLE FIND instance,semantic,source
+  baseline: dev-000	f26	FIND	COMPLETE	domain=complete	steps=0	snapshot=ctx:ctx;registry:3;evidence:3;domain:3	source=eff3565acb791744855a37ee251d535b55d2a5a99860c17d107471b7ca7ee807	classes=
+  candidate: dev-000	f26	FIND	COMPLETE	domain=complete	steps=0	snapshot=ctx:ctx;registry:3;evidence:3;domain:3	source=bac13080fcbae3daae53028534cb6d477b7b0c823d5db7305021231b7cf75812	semantic=bb0c7131068dc19ca8e5dadf95446c472a12122acba08a4bcd00bf083f137681	instance=673188c023fe9a9a00833a7f0bdd3e93f6dcb95b6b5aef03a17c5a87d7bd50ea	classes=
+EXAMPLE ASK instance,semantic,snapshot,source,STATUS
+  baseline: dev-005	q286	ASK	INCOMPLETE	BUDGET_EXHAUSTED	steps=12
+  candidate: dev-005	q286	ASK	COMPLETE	UNKNOWN	steps=12	snapshot=ctx:ctx;registry:1;evidence:7;domain:1	source=0c8bfa0c26dac116dedd9cb3eead071f05d8a7338f7cbad143eb309996d3d6b6	semantic=32cb9277223bd7be8fd5f05281a33cc4f361a82a6d5e4104a07d68e77bc9af37	instance=46adb142283d4e0fbf8031627175dd279d728bd33032fef62249557aaf7c344b
+EXAMPLE FIND instance,semantic,source,steps
+  baseline: dev-007	f381	FIND	COMPLETE	domain=complete	steps=28	snapshot=ctx:ctx;registry:1;evidence:1;domain:1	source=25a70e25265b519760d5abca9e303d5a2e13065663ef172f71e3a8eabb828a4b	classes=e0=UNKNOWN,e1=UNKNOWN,e2=UNKNOWN,e3=UNKNOWN
+  candidate: dev-007	f381	FIND	COMPLETE	domain=complete	steps=24	snapshot=ctx:ctx;registry:1;evidence:1;domain:1	source=80d7d9a110a914fc6af784dbe6d57d6fdd2f297aa57b0f0245df4f13e2078a84	semantic=c3314c9e7867eb0c5925c28ddb44ea50b2427f695f952c7a3747e8a05b4804f3	instance=9bc5a22e21719ec3428ca6a42841d200c3602b24019c15c53321f4a1dc4ce451	classes=e0=UNKNOWN,e1=UNKNOWN,e2=UNKNOWN,e3=UNKNOWN
+EXAMPLE FIND classes,instance,next,semantic,source
+  baseline: dev-013	f708	FIND	INCOMPLETE	BUDGET_EXHAUSTED	domain=incomplete	steps=20	snapshot=ctx:ctx;registry:2;evidence:1;domain:2	source=fe5aeb47cabe52daf0cdea76873bdfd962e02d0159dd6ed2eaecb8baec103b28	classes=e2=UNKNOWN	next=e3
+  candidate: dev-013	f708	FIND	INCOMPLETE	BUDGET_EXHAUSTED	domain=incomplete	steps=20	snapshot=ctx:ctx;registry:2;evidence:1;domain:2	source=a4a17ec856e8885768bd8fe13a1dd76fc3056a5c9dc0e881e9cb311f3ab1bb7d	semantic=7d74fd19596f0b263026704f4fb858074c213ef9e8ae9d010153ddc1a2667d02	instance=0f1a58a24b8ee732bf60a069b9ed7f223bcc618c7bafd5e9f14ea08769f47041	classes=e2=UNKNOWN,e3=UNKNOWN	next=e4

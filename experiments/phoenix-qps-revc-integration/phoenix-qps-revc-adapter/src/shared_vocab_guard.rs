@@ -351,9 +351,10 @@ impl SharedVocabGuardIndex {
             cov_map,
             RevBGuardMode::StrictRevB,
         );
-        let fast_p = plan.doc_passes_prot(indep, doc_id as u64, RevBGuardMode::StrictRevB, &mut |_| {
-            (title, body)
-        });
+        let fast_p =
+            plan.doc_passes_prot(indep, doc_id as u64, RevBGuardMode::StrictRevB, &mut |_| {
+                (title, body)
+            });
         let fast_c = plan.doc_passes_orig_cov(indep, doc_id as u64, OrigCovMode::RewriteCredit);
         let naive_p = qps_it3_revc::rev_c_safety::doc_covers_protected_rev_b(
             title,

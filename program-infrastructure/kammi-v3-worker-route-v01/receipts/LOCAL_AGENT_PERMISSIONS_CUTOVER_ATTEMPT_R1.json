@@ -1,0 +1,61 @@
+{
+  "schema": "kammi-v3-local-permissions-cutover-attempt/1",
+  "recorded_utc": "2026-12-03T01:30:21Z",
+  "status": "failed_attempt_recovered_v02_v03_not_live",
+  "attempt": {
+    "original_script_sha256": "9014d5aef2dbe9df0f56823fdb4f987cd461210d4f2dedda823a324196220c8b",
+    "backup_directory": "D:\\kammi-v3-local-agent-v01-cutovers\\20261203T011314Z",
+    "observed_failures": [
+      {
+        "code": "0x8007052e",
+        "summary": "Set-ScheduledTask rejected the saved task credentials while updating the task action."
+      },
+      {
+        "summary": "Compatibility check compared V02 checkpoint revision 4960 with V03 reopened revision 2386. Revision is renumbered on restart; graph identity and stable counts matched, so this was a false incompatibility result."
+      },
+      {
+        "summary": "Rollback reported a data-inventory mismatch against its saved manifest. Exact file-level cause was not established and is not claimed resolved by graph-level verification."
+      }
+    ]
+  },
+  "recovery_observed_utc": "2026-12-03T01:30:21Z",
+  "current_v02": {
+    "health": "ok",
+    "scheduled_task": "Running",
+    "binary_sha256": "7bfddb765b43fdd80cc50e3883b787c73e7ada4feea7da371d73576044634366",
+    "graph_identity_sha256": "7b02a2e5caada03245d8aed3acf7b8e65923c82701bd07e9c252bbcf3fd7e957",
+    "graph_revision_after_restart": 2386,
+    "node_count": 2385,
+    "active_node_count": 2381,
+    "edge_count": 2483,
+    "pain_signal_count": 128,
+    "contradiction_edge_count": 0,
+    "supersedes_edge_count": 15,
+    "consistency_check": {
+      "consistent": true,
+      "dangling_edges": 0,
+      "orphan_graph_nodes": 0,
+      "indexed_nodes": 2385,
+      "edges": 2483
+    },
+    "limitation": "Full byte-for-byte comparison of the protected live data directory against the prior backup manifest was not available from this non-elevated verification session."
+  },
+  "optimized_gateway": {
+    "health": "ok",
+    "library_enabled": true,
+    "public_health": "ok",
+    "public_library_indexed_files": 11370,
+    "modified_by_attempt": false
+  },
+  "corrected_script": {
+    "path": "program-infrastructure/kammi-v3-worker-route-v01/scripts/Deploy-KammiV3LocalPermissionsV01.ps1",
+    "sha256": "29158ece03ed8dc7df212630adae2ad723a5e7853911a070ea322d0d6b21f579",
+    "validation": "PowerShell parser clean; file-inventory equality and mismatch checks pass; graph revision changes across restart are accepted only when graph identity and all required stable counts match; changed or missing counts are rejected; no Set-ScheduledTask call remains. Elevated live cutover was not run in this session."
+  },
+  "disposition": {
+    "v03_cutover": "not_completed",
+    "credentials_or_tokens_exposed": false,
+    "optimized_gateway_or_tunnel_changed": false,
+    "next_action": "Run the corrected deployment script from an elevated PowerShell window; then independently verify V03 health, graph consistency, local owner identity, gateway health, and public endpoint health."
+  }
+}

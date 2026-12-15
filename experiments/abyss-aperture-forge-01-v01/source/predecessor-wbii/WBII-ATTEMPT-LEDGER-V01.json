@@ -1,0 +1,82 @@
+{
+  "schema": "abyss.wild_body_ii.attempt_ledger.v1",
+  "campaign": "abyss-wild-body-02-v01",
+  "attempts": [
+    {
+      "attempt_id": "WBII-NATIVE-001",
+      "status": "failed_closed",
+      "stage": "TQ4 source-row identity preflight",
+      "failure": "The initial check expected subject_id == zero-based row_index; the admitted artifact stores subject IDs 1..865 while the exact vector manifest uses row indices 0..864.",
+      "observed_evidence": "PHXTQ001 header and first IDs show 865 rows and subject IDs beginning 1,2,3,...",
+      "scientific_effect": "None; execution stopped before ranking or mutation of any source.",
+      "correction": "Bind subject_id to row_index + 1, validate the entire ordered ID array, then rerun TQ4 and independent score parity.",
+      "disposition": "Preserved; corrected implementation is a separate rerun."
+    },
+    {
+      "attempt_id": "WBII-SYNTH-POLICY-001",
+      "status": "aborted_incomplete",
+      "stage": "fresh synthetic C0-C5 policy control",
+      "failure": "The initial batch simulator ran without progress output and was manually interrupted before a terminal receipt was written.",
+      "scientific_effect": "No result was accepted; frozen synthetic population remains unchanged.",
+      "correction": "Add bounded per-task observation-step termination and visible batch progress, then rerun against the same frozen population hash.",
+      "disposition": "Preserved as an incomplete attempt; no data or task definitions were changed."
+    },
+    {
+      "attempt_id": "WBII-SYNTH-POLICY-002",
+      "status": "failed_closed",
+      "stage": "interleaved synthetic observation policy",
+      "failure": "A policy could repeatedly select a candidate whose eligibility and exact score were already known when fewer than k definite eligible candidates had been found; the bounded 2n observation guard stopped the run.",
+      "scientific_effect": "No policy result was accepted from this attempt.",
+      "correction": "Restrict each interleaved action to a candidate with an unobserved structural or numerical obligation; preserve the same frozen task population and rerun all policies.",
+      "disposition": "Failure retained; corrected fresh run completed with parity checks."
+    },
+    {
+      "attempt_id": "WBII-REPORT-001",
+      "status": "failed",
+      "stage": "terminal report construction",
+      "failure": "The first builder run requested a nonexistent census key, same_split_current_revision_edges.",
+      "observed_evidence": "The structural atlas records same_split_current_edges under each frozen split; sum is 188.",
+      "scientific_effect": "No terminal artifact was accepted from this run; report generation stopped before writing the ledgers.",
+      "correction": "Read the three per_split counts and sum them, then rerun the builder and inspect all generated receipts.",
+      "disposition": "Preserved; corrected report build is a separately checked attempt."
+    },
+    {
+      "attempt_id": "WBII-REGISTRATION-001",
+      "status": "rejected_before_commit",
+      "stage": "ORRÆNIX R02 Library registration",
+      "failure": "The request used a fully qualified research:run URI in the attempt field; R02 returned REQUEST_UNAVAILABLE_OR_INVALID.",
+      "scientific_effect": "No registration receipt or commit was returned.",
+      "correction": "Use the short attempt label terminal-bounded-partial-v01 while preserving the full generated run identity in the readback.",
+      "disposition": "Preserved; corrected R02 request is independently replay-verified."
+    },
+    {
+      "attempt_id": "WBII-REGISTRATION-002",
+      "status": "rejected_before_commit",
+      "stage": "ORRÆNIX R02 proposed metadata document route",
+      "failure": "The special library_registration document request returned REQUEST_UNAVAILABLE_OR_INVALID.",
+      "scientific_effect": "No request document or Library record was returned from this attempt.",
+      "correction": "Use the native orraenix_library_register operation with current shared Notebook source revisions.",
+      "disposition": "Preserved; no fallback is treated as successful registration."
+    },
+    {
+      "attempt_id": "WBII-REGISTRATION-003",
+      "status": "rejected_before_commit",
+      "stage": "ORRÆNIX R02 Library registration retry",
+      "failure": "The campaign omitted its version suffix while attempt still used the full run identity; R02 returned REQUEST_UNAVAILABLE_OR_INVALID.",
+      "scientific_effect": "No registration receipt or commit was returned.",
+      "correction": "Restore campaign abyss-wild-body-02-v01 and use the short attempt label terminal-bounded-partial-v01.",
+      "disposition": "Preserved; corrected registration produced verified proposed metadata."
+    },
+    {
+      "attempt_id": "WBII-REGISTRATION-004",
+      "status": "verified_proposed_partial",
+      "stage": "ORRÆNIX R02 Library registration and exact replay",
+      "result": "R02 returned verified=true and replayed=true for campaign abyss-wild-body-02-v01 with 11 current shared Notebook sources.",
+      "library_run": "research:run:abyss-wild-body-02-v01:terminal-bounded-partial-v01:bbeb1d713ee439c9bea8",
+      "commit_id": "c-lib-bbeb1d713ee439c9bea8f4257220b6ca815151a06514378000f02225cdb34ea1",
+      "scientific_qualification": "HOLD",
+      "custody": "metadata-only; local executable artifacts remain in the campaign workspace",
+      "disposition": "Working research registration verified; no permanent binary admission or production authorization."
+    }
+  ]
+}

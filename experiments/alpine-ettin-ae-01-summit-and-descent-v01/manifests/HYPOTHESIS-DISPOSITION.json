@@ -1,0 +1,125 @@
+{
+  "schema": "ae01.hypothesis_disposition/1",
+  "hypotheses": [
+    {
+      "id": "AE-H01",
+      "hypothesis": "Nonlinear memory improves acquired linguistic functionality over ordinary recurrence",
+      "disposition": "partially supported",
+      "evidence": "Flat S2_CMM matches S1_GRU (CONFIRM mean 0.2934 vs 0.2984, W64 T=4); with typed_role_slots S4_PLASTIC_CTM reaches 0.3479 vs S1_GRU 0.3152 (+3.33 pp, p=0.0000); S2_CMM zero-state ablation drops -9.04 pp vs S1_GRU -2.58 pp."
+    },
+    {
+      "id": "AE-H02",
+      "hypothesis": "Error-driven plasticity supplies measurable competence beyond fixed memory",
+      "disposition": "not supported",
+      "evidence": "S3_FPI (S3-ADAPTIVE/GUARDED CONFIRM mean 0.2970) matched S1_GRU (0.2984) and S3-FIXED (SELECT 0.3409 vs 0.3484), though achieving lowest flat SELECT NLL (0.7505 vs S1 0.7625) and lower L0 NLL."
+    },
+    {
+      "id": "AE-H03",
+      "hypothesis": "Synchronization-driven plasticity supplies a distinct useful acquisition mechanism",
+      "disposition": "supported within scope",
+      "evidence": "S4_PLASTIC_CTM reaches highest flat 3-seed CONFIRM mean (0.3026 vs S1 0.2984, S3 0.2970) and with typed_role_slots achieves best neural CONFIRM exact match 0.3479 (+3.33 pp over S1_GRU, CI95=[+0.0125,+0.0542], p=0.0000), while showing distinct EX8 Clock-II dynamics vs S3."
+    },
+    {
+      "id": "AE-H04",
+      "hypothesis": "The strongest specimen depends on the functional responsibility being exercised",
+      "disposition": "supported within scope",
+      "evidence": "ExactS0 dominates identifiable/compositional execution (1.0000 CONFIRM); S3_FPI leads SELECT NLL calibration (0.7505); S4+typed_role_slots leads neural CONFIRM exactness (0.3479, L0=0.727); S2_CMM exhibits EX8 stability (0.625->0.625) vs S1_GRU (-16.7 pp)."
+    },
+    {
+      "id": "AE-H05",
+      "hypothesis": "Additional internal ticks can improve difficult composition",
+      "disposition": "not supported",
+      "evidence": "On S2_CMM, S3_FPI, and S4_PLASTIC_CTM, T=4/T=8 did not improve L1/L2 over T=1 (S4 T=1 SELECT 0.3597 / L1=0.270 vs T=4 0.3497 / L1=0.245 vs T=8 0.3409 / L1=0.260)."
+    },
+    {
+      "id": "AE-H06",
+      "hypothesis": "Excessive internal ticks can introduce destructive state changes",
+      "disposition": "supported within scope",
+      "evidence": "S4_PLASTIC_CTM L2 drops from 0.352 (T=1) to 0.320 (T=8); under A4 EX8 H=32 Clock-II internal ticks without new feedback, S1_GRU degrades -16.67 pp (0.625->0.4583) and S4 degrades -4.17 pp (0.625->0.5833)."
+    },
+    {
+      "id": "AE-H07",
+      "hypothesis": "Role-bound information supplies distinctions lost through pooled representations",
+      "disposition": "supported within scope",
+      "evidence": "Adding typed_role_slots cross-container attention lifts SELECT exact match across all 4 families (+4.8 to +6.7 pp; L1 +10 to +13.5 pp) and lifts S4 CONFIRM from 0.3152 to 0.3479 (p=0.0000); bind_shuf collapses every model to 0.019-0.039."
+    },
+    {
+      "id": "AE-H08",
+      "hypothesis": "Exact construction remains competitive in finite identifiable environments",
+      "disposition": "supported within scope",
+      "evidence": "ExactS0 achieves 1200/1200 (100.0%) on AE-CONFIRM (p50=119.4 us, p95=24.62 ms, max candidates=21,284, 0 unresolved hits) and 99.17% on AE-STRESS, outperforming all neural specimens by +65 to +71 pp."
+    },
+    {
+      "id": "AE-H09",
+      "hypothesis": "Acquired functionality generalizes beyond fixed primitive mappings",
+      "disposition": "partially supported",
+      "evidence": "ExactS0 solves L1/L2 compositions at 100.0% on AE-CONFIRM; neural specimens learn L1 on DEV/SELECT (up to 0.365 with typed_role_slots) and L2 (0.380), but drop to 0.044-0.088 on heldout L1 compositions in AE-CONFIRM."
+    },
+    {
+      "id": "AE-H10",
+      "hypothesis": "Novel operation compositions reveal dependencies absent from primitive acquisition",
+      "disposition": "supported within scope",
+      "evidence": "On AE-CONFIRM, neural L0 reaches 0.54-0.73 while L1 heldout compositions collapse to 0.044-0.088; W32->W64 + typed_role_slots is critical for compositional routing."
+    },
+    {
+      "id": "AE-H11",
+      "hypothesis": "Shuffled presentation exposes architecture-specific learning limitations",
+      "disposition": "partially supported",
+      "evidence": "Reversed arrival reduced S1_GRU (0.625->0.5833) while S2/S3/S4 were order-invariant (0.625/0.6667); full-batch shuffled_arrival matched canonical (~0.326-0.330) due to support-correspondence insensitivity."
+    },
+    {
+      "id": "AE-H12",
+      "hypothesis": "Redundant experience can damage unguarded adaptive state",
+      "disposition": "partially supported",
+      "evidence": "With Three-Clock event-ID dedup active, EX1 exact replay & EX5 conflict had 768 rejections and 0.0 degradation; EX3 noisy corroboration dropped S3_FPI/S3_SEAM by -8.3 to -4.2 pp (0.6667->0.5833) and EX8 ticks damaged S1_GRU by -16.7 pp."
+    },
+    {
+      "id": "AE-H13",
+      "hypothesis": "Three-Clock separation prevents false external-supervision consumption",
+      "disposition": "supported within scope",
+      "evidence": "AE-NC24/25/32/33/34 verified 100% replay skip, conflict rejection, zero state change under WITHHELD/SHAM, and Clock-II sync evolution in S4 without advancing Clock-I cursor."
+    },
+    {
+      "id": "AE-H14",
+      "hypothesis": "Informational novelty is distinct from event identity",
+      "disposition": "supported within scope",
+      "evidence": "EX1 (same event_id -> 768 REPLAY_SKIPPED) vs EX2 (distinct event_id with entailed content -> accepted cleanly with only 32 residual rejections in S3-GUARDED)."
+    },
+    {
+      "id": "AE-H15",
+      "hypothesis": "Delayed credit assignment requires additional developmental state",
+      "disposition": "supported within scope",
+      "evidence": "Verified structurally via pending_feedback trace FIFO serialized in DEVELOPMENT capsule section (AE-NC45); empirically on 24 DEV eps D0..D8 achieved stable accuracy (0.625-0.6667) when pending feedback was preserved and flushed."
+    },
+    {
+      "id": "AE-H16",
+      "hypothesis": "Execution-state sufficiency does not guarantee continuation sufficiency",
+      "disposition": "partially supported",
+      "evidence": "Broken write-skip regression produced 8 downstream execution diffs vs 0 for preserved writes (AE-NC40), and S3-SEAM proved Q(e,x) is bit-invariant to d perturbation (0.0 diff) while U(e,d,xi) uses d. On the 20-triplet A->B->C probe, CR1 and CR3 matched numerically because base episodes did not saturate the continuation dependency."
+    },
+    {
+      "id": "AE-H17",
+      "hypothesis": "Explicit execution/development separation improves restoration and resumed acquisition",
+      "disposition": "partially supported",
+      "evidence": "S3_SEAM achieved exact 0.0 d-perturbation invariance on Q(e,x), 0.0 cold restoration discrepancy, and strongest typed_role_slots DEV L0 score (0.7474); on the short 20-triplet C curve CR3 equaled CR0 (delta=0.0, CI=[0,0])."
+    },
+    {
+      "id": "AE-H18",
+      "hypothesis": "A skill capsule can retain independently exercisable acquired competence",
+      "disposition": "supported within scope",
+      "evidence": "AE_CAPSULE_V1 passed 7/7 cold subprocess restores, Python<->Rust cross-language HMAC+SHA256 verification, 7/7 fail-closed tamper/truncation/NaN rejections, and CR3==CR0 resumption (delta=0.0)."
+    },
+    {
+      "id": "AE-H19",
+      "hypothesis": "Sparse typed memory interaction can preserve useful computational locality",
+      "disposition": "supported within scope",
+      "evidence": "Slot-to-text attention + typed_role_slots improved all 4 neural specimens without dense all-pairs global token graphs; S2/S3 preserve higher accuracy under n=6 distractor entities (0.3125) than S4 (0.2344)."
+    },
+    {
+      "id": "AE-H20",
+      "hypothesis": "Functional descent can isolate actionable mathematical problems for SEAM",
+      "disposition": "supported within scope",
+      "evidence": "A3/A4/A5/A6 localized 4 explicit gaps and exported 6 reproducible ALPINE_ETTIN_COUNTEREXAMPLE_V1 packets (shuffled_correspondence invariance deficit, L1 compositional breakdown, EX8 tick drift, EX6 semantic drift, sequential retention loss in S4)."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "kammi.fpi00.gate00_pilot_receipt.v1",
+  "timestamp_utc": "2026-12-02T07:49:16.774922+00:00",
+  "immutable_v02_refs": {
+    "fpi_v02_sensor_eval.py": {
+      "bytes": 36969,
+      "sha256": "94e0088cbe3bed82bab5ca29c1b210ac68368215e016a1452ad5d8bd1eb8ee80",
+      "verified": true
+    },
+    "stage0a2_eval_summary.json": {
+      "bytes": 121039,
+      "sha256": "54a44ae3cbaf49643fe3023f15995f0c4784c3ca9b2488651611d5fd32ced915",
+      "verified": true
+    },
+    "SENSOR-TRAINING-AND-SELECTION-LEDGER.jsonl": {
+      "bytes": 61098,
+      "sha256": "0392d75eaae2f642dcfd1664ffb5a42d0fc33077d6cad5015e95cc34e1953dd5",
+      "verified": true
+    },
+    "lfm3_unique_features_f32.npz": {
+      "bytes": 44245968,
+      "sha256": "bca26c6a3720dc5d576e9acd6263c017ac0c06b43b2ba91edbaf9d1be891442c",
+      "verified": true
+    }
+  },
+  "pilot_surfaces": [
+    "Sensor_M_final",
+    "Sensor_L14Q_L15Q",
+    "Control_MM_final"
+  ],
+  "confirm_surface": "Sensor_L14Q_L15Q",
+  "r03_raw_parity_tol": 1e-12,
+  "max_raw_prob_diff": 0.0,
+  "max_raw_logit_diff": 0.0,
+  "raw_parity_passed": true,
+  "process_tree_baseline_rss_mib": 477.64,
+  "max_simultaneous_tree_rss_mib": 1565.95,
+  "max_simultaneous_tree_inc_rss_mib": 1088.31,
+  "max_simultaneous_tree_private_mib": 2473.05,
+  "min_host_avail_mib": 7552.7,
+  "resource_boundary_passed": true,
+  "rng_continuity_chain": [
+    {
+      "surface": "Sensor_M_final",
+      "rng_in_sha256": null,
+      "rng_out_sha256": "4f5b0cbd52e4bda8c6b6ae51347f35689958b727110e0068c834f6e988aa6775"
+    },
+    {
+      "surface": "Sensor_L14Q_L15Q",
+      "rng_in_sha256": "4f5b0cbd52e4bda8c6b6ae51347f35689958b727110e0068c834f6e988aa6775",
+      "rng_out_sha256": "c8dc42325440c30397ec46602f8f84f7943771e191d3fee46b2c27c5e6ebace0"
+    },
+    {
+      "surface": "Control_MM_final",
+      "rng_in_sha256": "c8dc42325440c30397ec46602f8f84f7943771e191d3fee46b2c27c5e6ebace0",
+      "rng_out_sha256": "c29ff9e113b678f79531c2edc03391886f0d8858544c54895d66c91367662b8f"
+    }
+  ],
+  "worker_telemetry": [
+    {
+      "mode": "surface",
+      "surface": "Sensor_M_final",
+      "env": {
+        "priority_hex": "0x4000",
+        "threads": 2,
+        "cuda_available": false
+      },
+      "wall_s": 66.407,
+      "cpu_s": 127.078,
+      "start_mem": {
+        "rss_mib": 487.36,
+        "peak_rss_mib": 490.95,
+        "private_mib": 892.16,
+        "peak_pagefile_mib": 898.32
+      },
+      "end_mem": {
+        "rss_mib": 640.08,
+        "peak_rss_mib": 860.22,
+        "private_mib": 1109.79,
+        "peak_pagefile_mib": 1332.21
+      },
+      "worker_inc_peak_rss_mib": 372.86,
+      "rng_in_sha256": null,
+      "rng_out_sha256": "4f5b0cbd52e4bda8c6b6ae51347f35689958b727110e0068c834f6e988aa6775"
+    },
+    {
+      "mode": "surface",
+      "surface": "Sensor_L14Q_L15Q",
+      "env": {
+        "priority_hex": "0x4000",
+        "threads": 2,
+        "cuda_available": false
+      },
+      "wall_s": 84.082,
+      "cpu_s": 157.391,
+      "start_mem": {
+        "rss_mib": 486.99,
+        "peak_rss_mib": 490.59,
+        "private_mib": 891.93,
+        "peak_pagefile_mib": 898.07
+      },
+      "end_mem": {
+        "rss_mib": 687.64,
+        "peak_rss_mib": 1073.37,
+        "private_mib": 1179.95,
+        "peak_pagefile_mib": 1568.13
+      },
+      "worker_inc_peak_rss_mib": 586.38,
+      "rng_in_sha256": "4f5b0cbd52e4bda8c6b6ae51347f35689958b727110e0068c834f6e988aa6775",
+      "rng_out_sha256": "c8dc42325440c30397ec46602f8f84f7943771e191d3fee46b2c27c5e6ebace0"
+    },
+    {
+      "mode": "surface",
+      "surface": "Control_MM_final",
+      "env": {
+        "priority_hex": "0x4000",
+        "threads": 2,
+        "cuda_available": false
+      },
+      "wall_s": 90.933,
+      "cpu_s": 168.172,
+      "start_mem": {
+        "rss_mib": 486.94,
+        "peak_rss_mib": 490.54,
+        "private_mib": 891.63,
+        "peak_pagefile_mib": 897.82
+      },
+      "end_mem": {
+        "rss_mib": 701.63,
+        "peak_rss_mib": 1091.71,
+        "private_mib": 1195.17,
+        "peak_pagefile_mib": 1592.51
+      },
+      "worker_inc_peak_rss_mib": 604.77,
+      "rng_in_sha256": "c8dc42325440c30397ec46602f8f84f7943771e191d3fee46b2c27c5e6ebace0",
+      "rng_out_sha256": "c29ff9e113b678f79531c2edc03391886f0d8858544c54895d66c91367662b8f"
+    },
+    {
+      "mode": "confirm",
+      "surface": "Sensor_L14Q_L15Q",
+      "env": {
+        "priority_hex": "0x4000",
+        "threads": 2,
+        "cuda_available": false
+      },
+      "wall_s": 11.005,
+      "cpu_s": 14.5,
+      "start_mem": {
+        "rss_mib": 487.27,
+        "peak_rss_mib": 490.87,
+        "private_mib": 892.04,
+        "peak_pagefile_mib": 898.24
+      },
+      "end_mem": {
+        "rss_mib": 582.54,
+        "peak_rss_mib": 978.76,
+        "private_mib": 1011.34,
+        "peak_pagefile_mib": 1410.8
+      },
+      "worker_inc_peak_rss_mib": 491.49,
+      "rng_in_sha256": "c29ff9e113b678f79531c2edc03391886f0d8858544c54895d66c91367662b8f",
+      "rng_out_sha256": "526db111bbb6f05e0921c1713ab68f2bfdf51afc81cc0406ded1301db3e0e840"
+    }
+  ]
+}

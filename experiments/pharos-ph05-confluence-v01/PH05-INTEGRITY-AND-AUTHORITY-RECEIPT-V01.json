@@ -1,0 +1,77 @@
+{
+  "receipt_id": "PH05-INTEGRITY-AND-AUTHORITY-RECEIPT-V01",
+  "campaign": "pharos-ph05-confluence-v01",
+  "directive": "PHAROS-PH05-CONFLUENCE-V01",
+  "authority_status": "proposed",
+  "unsafe_code_policy": "#![forbid(unsafe_code)] enforced workspace-wide",
+  "protected_source_diff": {
+    "checked_paths": [
+      "rust/",
+      "experiments/pharos-ph01*",
+      "experiments/pharos-ph02*",
+      "experiments/pharos-ph03*",
+      "experiments/pharos-ph04*",
+      "experiments/memory-ascent-bc1-02*",
+      "experiments/memory-ascent-bc1-03*",
+      "experiments/memory-ascent-ii-02d*"
+    ],
+    "modified_file_count": 0,
+    "status": "CLEAN_ZERO_EDITS"
+  },
+  "component_lockfile_sha256": {
+    "ph04_scoping_lock": "f4ac671c2ccc3a1566e994fbe14e45bb076dc33b005edf6c446295b9babf25bb",
+    "bc1_03_lock": "a3a22fb5dbc8f7cdf52c0f2a05792350d334331d9bcc513fbeceda3a6b3fd421",
+    "ii_02d_vector_lock": "e2c7bda383bbd81d42cd74e5ecd6d6f37442e8b225b68f61d3c0779f66b240fe",
+    "genesis_confluence_lock": "893c6d64481458081e24f03d174288880084d9f305c3bc7cae5337f8429cbb68"
+  },
+  "verification_suites": {
+    "cargo_fmt_check": "PASS (exit 0)",
+    "cargo_clippy_scoped_targets": "PASS (0 warnings across pharos-confluence, pharos-lexicon, dragonfly-nfa, dragonfly-lev, dragonfly-lev-chrysalis, ph05-screen, ph05-numerical-worker)",
+    "workspace_cargo_test_offline": "147 passed, 0 failed, 0 ignored (22 dragonfly_lev + 11 dragonfly_lev_chrysalis + 28 dragonfly_nfa + 82 pharos_lexicon + 4 pharos_confluence test suites)",
+    "ph05_confluence_demo": "PASS (14/14 consumer demonstrations)",
+    "independent_differential_oracle": "PASS (0 disagreements across naive substring/alias truth set, naive BFS graph reachability with denied boundary truncation check, and 36-cell CoordinateRelation interval matrix)"
+  },
+  "twenty_mandatory_controls_sec42": {
+    "control_01_direct_bypass_without_cross_organ_tax": "PASS",
+    "control_02_alias_only_circuit2_discovery": "PASS",
+    "control_03_circuit1_genesis_bounded_hints_to_pharos": "PASS",
+    "control_04_graph_registered_lineage_expansion": "PASS",
+    "control_05_structural_approx_tie_preservation": "PASS",
+    "control_06_numerical_geometric_vs_identity_separation": "PASS",
+    "control_07_proposed_contradicts_supports_blocked": "PASS",
+    "control_08_unregistered_graph_identity_blocked_unless_explicit": "PASS",
+    "control_09_denied_resource_never_leaks": "PASS",
+    "control_10_sound_superset_vs_heuristic_hint_separation": "PASS",
+    "control_11_numerical_completeness_preserved": "PASS",
+    "control_12_identical_bytes_distinct_resources_preserved": "PASS",
+    "control_13_stale_pin_refused_under_require_current": "PASS",
+    "control_14_superseded_source_revision_handled_cleanly": "PASS",
+    "control_15_folded_plus_withdrawn_dangling_blocked": "PASS",
+    "control_16_incompatible_numerical_space_refused": "PASS",
+    "control_17_circuit3_empty_or_blocked_does_not_fabricate": "PASS",
+    "control_18_tight_step_budget_halts_with_BudgetReached": "PASS",
+    "control_19_cancellation_stops_with_NotAttempted": "PASS",
+    "control_20_cache_invalidation_discovers_previously_empty_source": "PASS"
+  },
+  "defects_caught_and_repaired_during_verification": [
+    {
+      "defect": "Denied resource leak from GENESIS hints into graph traversal seed set",
+      "location": "workspace/crates/pharos-confluence/src/circuits.rs::circuit_genesis_to_pharos",
+      "fix": "Moved revalidate_resource_currentness BeforeRead check ahead of RankedHint construction and evidence_ledger counting."
+    },
+    {
+      "defect": "Numerical worker Small-Population validate_depth refusal when scheduler budget depth > active rows",
+      "location": "workspace/crates/pharos-confluence/src/circuits.rs::circuit_numerical_and_pharos_qualify & numerical_bridge.rs::active_rows",
+      "fix": "Cached active_rows from activate response and clamped scheduler budget ceiling to [1..=rows] on acquire."
+    },
+    {
+      "defect": "ConfluenceEnvironment::revalidate_resource_currentness failed to reject stale pinned Pharos generation/authority digests when caller supplied newer generation alongside stale env1",
+      "location": "workspace/crates/pharos-confluence/src/env.rs::revalidate_resource_currentness",
+      "fix": "Enforced explicit equality checks under RequireCurrent for pharos_generation_digest, pharos_canonical_seal, pharos_profile_digest, and authority_pins."
+    }
+  ],
+  "discovery_virus_lane": {
+    "status": "Omitted",
+    "reason": "HOLD preserved; no compatible Discovery Virus BC1-03 interface admitted"
+  }
+}

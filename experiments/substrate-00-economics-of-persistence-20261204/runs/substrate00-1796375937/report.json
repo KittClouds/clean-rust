@@ -1,0 +1,145 @@
+{
+  "study": "SUBSTRATE-00 · The Economics of Persistence",
+  "status": "BOUNDED SYNTHETIC DEVELOPMENT PROBE; NOT PRODUCT QUALIFICATION",
+  "run_id": "substrate00-1796375937",
+  "machine": {
+    "os": "windows",
+    "arch": "x86_64",
+    "rustc": "1.96.0",
+    "logical_threads": 16,
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD"
+  },
+  "workload": {
+    "construction_families": 64,
+    "source_records": 257,
+    "dependency_edges": 255,
+    "payload_bytes": 138972,
+    "payload_sha256": "5dfc5d9b9b585a7b8df3c2d2f67209e5dcfa40ad58a2c36a0a12f11800babff8",
+    "name_holdout": false,
+    "seed": 20261204
+  },
+  "candidates": [
+    {
+      "engine": "sqlite",
+      "open_ms": 24.9677,
+      "ingest_ms": 19.2338,
+      "reingest_ms": 28.6663,
+      "lookup_p50_us": 6.6000000000000005,
+      "lookup_p95_us": 6.8,
+      "search_p50_us": 80.7,
+      "search_hits": 4,
+      "search_mode": "FTS5 exact token query",
+      "native_search_p50_us": null,
+      "native_search_hits": null,
+      "traversal_p50_us": 107.1,
+      "traversal_nodes": 4,
+      "exact_recovery": "257/257 before close; 257/257 after reopen",
+      "idempotent": true,
+      "distinct_identical_observations": true,
+      "atomic_cutover": "PASS",
+      "stale_write": "PASS rejected stale expected revision",
+      "rollback_probe": "PASS injected transaction abort removed staged row",
+      "reopen_recovery": "PASS 257/257 exact payloads after copied-backup restore",
+      "db_bytes": 581632,
+      "mcp_call_p50_us": null,
+      "notes": [
+        "pre-cutover census: records=257, edges=255, search_rows=257, heads=65"
+      ]
+    },
+    {
+      "engine": "khive",
+      "open_ms": 42.9705,
+      "ingest_ms": 69.956,
+      "reingest_ms": 81.1857,
+      "lookup_p50_us": 71.0,
+      "lookup_p95_us": 122.0,
+      "search_p50_us": 245.9,
+      "search_hits": 4,
+      "search_mode": "FTS5 exact token query",
+      "native_search_p50_us": null,
+      "native_search_hits": null,
+      "traversal_p50_us": 139.1,
+      "traversal_nodes": 4,
+      "exact_recovery": "257/257 before close; 257/257 after reopen",
+      "idempotent": true,
+      "distinct_identical_observations": true,
+      "atomic_cutover": "PASS",
+      "stale_write": "PASS rejected stale expected revision",
+      "rollback_probe": "PASS injected transaction abort removed staged row",
+      "reopen_recovery": "PASS 257/257 exact payloads after copied-backup restore",
+      "db_bytes": 1619144,
+      "mcp_call_p50_us": 99.8,
+      "notes": [
+        "pre-cutover census: records=257, edges=255, search_rows=257, heads=65"
+      ]
+    },
+    {
+      "engine": "graphqlite",
+      "open_ms": 121.4974,
+      "ingest_ms": 13.6038,
+      "reingest_ms": 5170.0475,
+      "lookup_p50_us": 233.0,
+      "lookup_p95_us": 344.40000000000003,
+      "search_p50_us": 162.10000000000002,
+      "search_hits": 4,
+      "search_mode": "FTS5 exact token query",
+      "native_search_p50_us": null,
+      "native_search_hits": null,
+      "traversal_p50_us": 1082.4,
+      "traversal_nodes": 4,
+      "exact_recovery": "257/257 before close; 257/257 after reopen",
+      "idempotent": true,
+      "distinct_identical_observations": true,
+      "atomic_cutover": "PASS",
+      "stale_write": "PASS rejected stale expected revision",
+      "rollback_probe": "PASS injected transaction abort removed staged row",
+      "reopen_recovery": "PASS 257/257 exact payloads after copied-backup restore",
+      "db_bytes": 5213832,
+      "mcp_call_p50_us": null,
+      "notes": [
+        "Bulk node and bulk edge import are separate transactions; adapter-managed FTS/head updates use a separate transaction.",
+        "pre-cutover census: records=257, edges=255, search_rows=257, heads=65"
+      ]
+    },
+    {
+      "engine": "mentedb",
+      "open_ms": 18.5018,
+      "ingest_ms": 699.7079,
+      "reingest_ms": 455.6988,
+      "lookup_p50_us": 0.39999999999999997,
+      "lookup_p95_us": 0.6,
+      "search_p50_us": 628.1999999999999,
+      "search_hits": 4,
+      "search_mode": "indexed substring over full revision list",
+      "native_search_p50_us": 10.299999999999999,
+      "native_search_hits": 1,
+      "traversal_p50_us": 2.8,
+      "traversal_nodes": 4,
+      "exact_recovery": "257/257 before close; 257/257 after reopen",
+      "idempotent": true,
+      "distinct_identical_observations": true,
+      "atomic_cutover": "UNSUPPORTED native multi-record transaction",
+      "stale_write": "UNSUPPORTED native conditional revision update",
+      "rollback_probe": "UNSUPPORTED native atomic rollback",
+      "reopen_recovery": "PASS 257/257 exact payloads after copied-backup restore",
+      "db_bytes": 778309,
+      "mcp_call_p50_us": null,
+      "notes": [
+        "MenteDB's native API has no compare-and-swap or transaction spanning node, edge, and current-head state; kept as an explicit limitation.",
+        "pre-cutover census: records=257, edges=255, search_rows=257, heads=0"
+      ]
+    }
+  ],
+  "integrity_scope": [
+    "UTF-8 payload bytes and SHA-256 round-trip after reopen and copied backup restore",
+    "Repeated import preserves record/edge/index counts and two distinct IDs with identical content",
+    "Revision compare-and-swap, stale write rejection, and injected rollback tested where native transaction APIs exist",
+    "No process-kill/power-loss fault injection, concurrent-writer race, authorization, or live MCP transport test"
+  ],
+  "limitations": [
+    "Synthetic fixed-shape workload; one measured run per engine. Latencies are warm in-process observations, not confidence intervals.",
+    "Khive and GraphQLite use SQLite; MenteDB uses its native file/index/graph persistence. SQLite control and custom adapter schemas are benchmark-owned.",
+    "GraphQLite and SQLite/Khive use equivalent FTS5 side indexes; MenteDB uses its native text retrieval index with embeddings and cognitive inference disabled.",
+    "No app/library/production database, credentials, source documents, or existing Phoenix artifacts were read or written."
+  ]
+}

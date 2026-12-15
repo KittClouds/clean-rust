@@ -3,7 +3,7 @@ use super::{voices::VoiceSpec, Config};
 use phoenix_reader_session::{NarrationPlan, VoiceChoice};
 use phoenix_tts_native::{
     supertonic::{SupertonicBundle, SupertonicProvider},
-    Bundle, Cancellation, NativeProvider, VoiceAsset,
+    Bundle, Cancellation, Engine, NativeProvider, VoiceAsset,
 };
 use std::{path::PathBuf, time::Duration};
 #[derive(serde::Deserialize)]
@@ -11,8 +11,24 @@ pub struct CpuConfig {
     pub runner: PathBuf,
     pub models: PathBuf,
 }
+#[derive(Clone, serde::Deserialize)]
+pub struct QwenConfig {
+    pub worker: PathBuf,
+    pub talker: PathBuf,
+    pub codec: PathBuf,
+}
+impl QwenConfig {
+    fn open(&self, cancel: &Cancellation) -> anyhow::Result<Bundle> {
+        Ok(Bundle::open_qwen(
+            &self.worker,
+            &self.talker,
+            &self.codec,
+            cancel,
+        )?)
+    }
+}
 pub struct Bundles {
-    pub breeze: Option<Bundle>,
+    pub gpu: Option<Bundle>,
     pub cpu: Option<SupertonicBundle>,
 }
 impl Bundles {
@@ -21,15 +37,21 @@ impl Bundles {
         used: &[&VoiceSpec],
         cancel: &Cancellation,
     ) -> anyhow::Result<Self> {
-        let breeze = if used.iter().any(|v| v.supertonic_style.is_none()) {
-            Some(Bundle::open_cancellable(
+        let gpu = match gpu_engine_for(used)? {
+            Some(Engine::Qwen) => Some(
+                config
+                    .qwen
+                    .as_ref()
+                    .ok_or_else(|| anyhow::anyhow!("Install the Qwen runtime to use this voice"))?
+                    .open(cancel)?,
+            ),
+            Some(Engine::Breeze) => Some(Bundle::open_cancellable(
                 &config.worker,
                 &config.model,
                 &config.dll_directory,
                 cancel,
-            )?)
-        } else {
-            None
+            )?),
+            None => None,
         };
         let cpu = if used.iter().any(|v| v.supertonic_style.is_some()) {
             let cpu = config.supertonic.as_ref().ok_or_else(|| {
@@ -39,7 +61,7 @@ impl Bundles {
         } else {
             None
         };
-        Ok(Self { breeze, cpu })
+        Ok(Self { gpu, cpu })
     }
     pub fn for_plan(
         config: &Config,
@@ -95,9 +117,24 @@ impl Bundles {
                 .identity(style, 1_440_000)?)
         } else {
             let bundle = self
-                .breeze
+                .gpu
                 .as_ref()
-                .ok_or_else(|| anyhow::anyhow!("Breeze engine not enrolled"))?;
+                .ok_or_else(|| anyhow::anyhow!("GPU engine not enrolled"))?;
+            anyhow::ensure!(
+                bundle.engine()
+                    == if spec.qwen {
+                        Engine::Qwen
+                    } else {
+                        Engine::Breeze
+                    },
+                "Voice engine does not match the enrolled GPU provider"
+            );
+            if spec.qwen {
+                anyhow::ensure!(
+                    asset.is_some() && instruction.is_empty(),
+                    "Qwen voices require a saved clone and do not accept directions"
+                );
+            }
             Ok(match asset {
                 Some(asset) => asset.identity(bundle, instruction, spec.profile.seed, 1_440_000)?,
                 None => bundle.identity(instruction, spec.profile.seed, 1_440_000)?,
@@ -105,15 +142,58 @@ impl Bundles {
         }
     }
 }
+
+fn gpu_engine_for(used: &[&VoiceSpec]) -> anyhow::Result<Option<Engine>> {
+    anyhow::ensure!(
+        used.iter()
+            .all(|voice| !(voice.qwen && voice.supertonic_style.is_some())),
+        "Voice cannot use both Qwen and Supertonic"
+    );
+    let uses_breeze = used
+        .iter()
+        .any(|voice| voice.supertonic_style.is_none() && !voice.qwen);
+    let uses_qwen = used.iter().any(|voice| voice.qwen);
+    anyhow::ensure!(
+        !(uses_breeze && uses_qwen),
+        "This book mixes Breeze and Qwen voices. Use one GPU engine per book."
+    );
+    Ok(if uses_qwen {
+        Some(Engine::Qwen)
+    } else if uses_breeze {
+        Some(Engine::Breeze)
+    } else {
+        None
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gpu_selection_routes_saved_qwen_and_rejects_mixed_gpu_catalogs() {
+        let breeze = VoiceSpec::default();
+        let mut qwen = VoiceSpec::default();
+        qwen.qwen = true;
+        let mut cpu = VoiceSpec::default();
+        cpu.supertonic_style = Some("F1".into());
+
+        assert_eq!(gpu_engine_for(&[&qwen, &cpu]).unwrap(), Some(Engine::Qwen));
+        assert_eq!(gpu_engine_for(&[&cpu]).unwrap(), None);
+        assert_eq!(gpu_engine_for(&[&breeze]).unwrap(), Some(Engine::Breeze));
+        assert!(gpu_engine_for(&[&breeze, &qwen]).is_err());
+    }
+}
+
 pub struct Providers {
-    pub breeze: Option<NativeProvider>,
+    pub gpu: Option<NativeProvider>,
     pub cpu: Option<SupertonicProvider>,
 }
 impl Providers {
     pub fn new(bundles: Bundles, storage: PathBuf) -> anyhow::Result<Self> {
         Ok(Self {
-            breeze: bundles
-                .breeze
+            gpu: bundles
+                .gpu
                 .map(|b| NativeProvider::new(b, Duration::from_secs(240), Duration::from_secs(120)))
                 .transpose()?,
             cpu: bundles

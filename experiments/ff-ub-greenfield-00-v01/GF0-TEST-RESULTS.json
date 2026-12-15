@@ -1,0 +1,77 @@
+{
+  "schema": "ff-gf0a-test-results-v1",
+  "campaign": "ff-ub-greenfield-00-v01",
+  "stage": "GF0-A",
+  "status": "PASS_SYNTHETIC_COMPOSITION",
+  "qualification": "HOLD",
+  "test_scope": "pure synthetic action-level composition only",
+  "no_scientific_capability_claim": true,
+  "final_run": {
+    "runner_path": "experiments/ff-ub-greenfield-00-v01/gf0-a/test-execution/attempt-final/exhaustive_composition.exe",
+    "runner_sha256": "1db14f061ab571e8d03c9dedf6d02f5fa27318d806b39a1508ee26533b5619ad",
+    "copied_from_d_target_sha256_match": true,
+    "exit_code": 0,
+    "test_threads": 2,
+    "affinity_limited_to_two_processors": true,
+    "passed": 10,
+    "failed": 0,
+    "ignored": 0
+  },
+  "finite_domain": {
+    "menu_ids": [1, 2],
+    "observer_values": ["SELECT(1)", "SELECT(2)", "SELECT(99_OUT_OF_MENU)", "STOP", "UNAVAILABLE"],
+    "terminal_evidence_values": ["UNOBSERVED", "GOAL_REACHED", "NO_APPLICABLE_CONTINUATION", "UNAVAILABLE"],
+    "typed_combinations": 100,
+    "legacy_reference_pairs": 25,
+    "invalid_selected_id_cases": 1,
+    "duplicate_menu_cases": 1
+  },
+  "metamorphic_controls": {
+    "observer_swap_symmetry": {"legacy_pairs": 25, "typed_pairs": 100, "pass": true},
+    "candidate_renaming": {"cases": 8, "pass": true},
+    "menu_reordering_and_unused_candidate_extension": {"cases": 2, "pass": true},
+    "q_first_legacy_equivalence": {
+      "well_formed_ordered_pairs": 16,
+      "pass": true,
+      "preconditions": ["Q and N deterministic and pure", "same validated candidate menu", "N output is well-formed and in-menu", "no required N side effects or diagnostics", "binary legacy STOP result is sufficient"]
+    },
+    "q_first_invalid_q_rejected_before_n": {"cases": 1, "pass": true},
+    "stop_without_goal_witness_is_not_complete": {"cases": 3, "pass": true},
+    "unavailable_and_terminal_evidence_precedence": {"cases": 3, "pass": true}
+  },
+  "independent_reference": {
+    "path": "experiments/ff-ub-greenfield-00-v01/gf0-a/src/reference.rs",
+    "used_by_production_composition": false,
+    "calls_production_composition_or_validation_helpers": false,
+    "shares": ["canonical public enum types", "validated CandidateMenu wrapper"],
+    "decision_logic": "separate signal decoding and matching implementation"
+  },
+  "preserved_failed_attempts": [
+    {
+      "attempt": "test-01",
+      "path": "experiments/ff-ub-greenfield-00-v01/gf0-a/test-execution/test-stdout.log",
+      "exit_code": 101,
+      "tests_passed": 8,
+      "tests_failed": 1,
+      "finding": "The first equivalence test included malformed N output while Q-first skipped N on Q STOP; full composition correctly rejected the invalid N identity while the short-circuit returned legacy STOP.",
+      "disposition": "Preserved. The equivalence domain and documented preconditions were tightened to well-formed N outputs. The production composition rule did not change; final tests include the malformed-input validation controls."
+    }
+  ],
+  "diagnostic_microbenchmark": {
+    "path": "experiments/ff-ub-greenfield-00-v01/gf0-a/test-execution/benchmark-01/stdout.log",
+    "runner_sha256": "f1919e88456845a7f192d87870256862579f2cbd0d78d67930ba7b595abc4077",
+    "iterations_per_path": 1000000,
+    "legacy_total_ns": 21370900,
+    "typed_total_ns": 29104400,
+    "legacy_ns_per_call": 21.371,
+    "typed_ns_per_call": 29.104,
+    "threshold": null,
+    "interpretation": "single-run diagnostic only; no statistical performance claim"
+  },
+  "limitations": [
+    "Inputs were synthetic enum values, not FF-UB task examples or predictions.",
+    "No native policy replay, model load, tokenizer use, CUDA initialization, historical oracle, or population evaluation occurred.",
+    "The typed terminal witness is an interface input; GF0-A does not implement or validate a witness source.",
+    "Successful composition tests do not establish relational understanding, action accuracy, downstream consumption, or qualification."
+  ]
+}

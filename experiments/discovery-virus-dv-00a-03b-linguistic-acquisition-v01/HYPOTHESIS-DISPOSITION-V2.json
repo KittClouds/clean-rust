@@ -1,0 +1,97 @@
+{
+  "contract": "dv00a3bl.hypothesis-disposition-v2/v1",
+  "evaluated_utc": "2026-12-06T09:02:27.573578+00:00",
+  "terminal_disposition": "LINGUISTIC_ACQUISITION_LIMITED__SUPERVISION_OR_REPRESENTATION_RESIDUALS",
+  "summary_counts": {
+    "SUPPORTED": 8,
+    "PARTIALLY_SUPPORTED": 2,
+    "REFUTED": 4,
+    "TOTAL": 14
+  },
+  "hypotheses": [
+    {
+      "id": "RV-H01",
+      "claim": "Frozen P6_UNION_B02 achieves >= 75% natural candidate accessibility on strict primary natural text and substantially beats frozen P0.",
+      "disposition": "SUPPORTED",
+      "evidence": "P6_UNION_B02 natural accessibility = 0.8371 (4,337/5,181; 88.20% of 1..=6 representable) vs frozen P0 = 0.0703 (364/5,181; +76.68 pp). Lowercase remains weak (19.39% mixed-doc, 20.00% global-doc)."
+    },
+    {
+      "id": "RV-H02",
+      "claim": "Natural-language supervision (L01/L11 vs L00/L10) produces a large, statistically significant gain over synthetic supervision at matched S32 budget.",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "On M1_JOINT, natural S32 beats synthetic S32 by Delta_data_eF1 = +0.1084 (95% CI [+0.0881, +0.1309]) and Delta_data_jF1 = +0.1018 (oracle type acc 49.18% vs 33.92%). On M2_FACTORIZED, natural S32 beats synthetic S32 on jF1 (0.1669 vs 0.1413, +0.0256), P (0.3680 vs 0.3494), AP (0.2818 vs 0.2754), ECE (0.0263 vs 0.0335), and oracle type acc (49.14% vs 37.54%), while slightly trailing on eF1 (-0.0084) due to negative interaction I_eF1=-0.1168."
+    },
+    {
+      "id": "RV-H03",
+      "claim": "Factorized existence/type architecture (M2/M4) outperforms matched joint multiclass (M1) on natural language without degrading typing.",
+      "disposition": "SUPPORTED",
+      "evidence": "At matched S32 natural strict-seed, L11 (M2 Parent ABI) beats L01 (M1 Joint) by +0.0342 eF1 (95% CI [+0.0255, +0.0430]), +0.0002 jF1 (0.1669 vs 0.1667), +0.0656 P, +0.0279 AP, and 3.3x better ECE (0.0263 vs 0.0856). M4_BALANCED_NAT_S32 improves further to eF1=0.3543, jF1=0.1804, novel_R=0.4283."
+    },
+    {
+      "id": "RV-H04",
+      "claim": "Annotation-aware partial-label supervision and quarantined K1 weak supervision behave distinctly from strict primary gold supervision.",
+      "disposition": "SUPPORTED",
+      "evidence": "M_PL_PARTIAL_LABEL_S32 achieves highest S32 oracle type acc (0.5126, eF1=0.3395, jF1=0.1721), while quarantined K1_WEAK_MULTICONER_LANE collapses to P=0.1156, eF1=0.1796, jF1=0.0852, AP=0.1173 \u2014 empirically justifying strict separation of K1 from primary supervision."
+    },
+    {
+      "id": "RV-H05",
+      "claim": "Candidate-conditioned negative supervision (N2/N3/N4) beats naive inherited/background negatives (N0/N1) on natural text.",
+      "disposition": "REFUTED",
+      "evidence": "At matched 512-doc / 1,200-neg budget (pos=3,022 > neg=1,200), N1_NATURAL_BACKGROUND achieved highest eF1=0.3126 and AP=0.2489, ahead of N0=0.3032, N3=0.2879, and N2/N4=0.2728. Furthermore, comparing S512 strict-seed (pos:neg=1:3.5, eF1=0.4261) vs 4096 full-doc (pos:neg=2.3:1, eF1=0.3507) shows positive-to-negative prior ratio dominates negative sampling heuristic."
+    },
+    {
+      "id": "RV-H06",
+      "claim": "Natural acquisition exhibits monotonic 5-seed scaling from S8 through S512 with shrinking seed variance and sublinear state growth.",
+      "disposition": "SUPPORTED",
+      "evidence": "5-seed strict-seed eF1 climbs monotonically: S8=0.3333\u00b10.0388 -> S32=0.3735\u00b10.0237 -> S128=0.3958\u00b10.0102 -> S512=0.4261\u00b10.0032; jF1 doubles (0.1402 -> 0.2731); novel recall reaches 0.5010; functional state stays compact at 283.5 KiB (S8) -> 706.5 KiB (S512)."
+    },
+    {
+      "id": "RV-H07",
+      "claim": "Unlike synthetic DV-00A.3b-M (where BC0==BC3), pairwise boundary compatibility (BC3) activates meaningfully on natural overlapping candidates.",
+      "disposition": "SUPPORTED",
+      "evidence": "On natural eval_1540, BC0 vs BC3 differed on 1607 span decisions (vs 0/8,590 on synthetic DV-00A.3b-M). BC3 raised precision +5.63 pp (0.3315 -> 0.3878), exact F1 +0.66 pp (0.3507 -> 0.3573), and joint F1 +0.65 pp (0.2615 -> 0.2680) by pruning competing partial overlaps while preserving nested gold spans."
+    },
+    {
+      "id": "RV-H08",
+      "claim": "Cross-source transfer (LOSO) and surface x context generalization (G00..G11) show non-trivial zero-shot competence beyond memorized surfaces, with calibration shift as a distinct residual.",
+      "disposition": "SUPPORTED",
+      "evidence": "Unfamiliar-surface unfamiliar-context cohort G11 retains eRec=0.3447, jRec=0.2415 (748/2,170 exact TP; vs G00=0.5189). LOSO zero-cal achieves eF1=0.3907 (CrossNER), 0.2708 (Few-NERD), 0.2671 (LitBank), 0.2464 (GUM), 0.1662 (WNUT17); paid target calibration lifts Few-NERD +0.0888 (0.2708->0.3596) and LitBank +0.0081. GM10 twins show AP=1.0000 ranking but 0 admissions under Atlas threshold, proving pure calibration-scale shift."
+    },
+    {
+      "id": "RV-H09",
+      "claim": "Informative document selection (SG-S, SG-D, SG-E, SG-G) outperforms random (SG-R) and redundant single-source (SG-X) selection at fixed 64-doc budget.",
+      "disposition": "REFUTED",
+      "evidence": "SG-S (0.3165) and SG-G (0.3093, best jF1=0.1839) beat SG-R (0.2707) and SG-P (0.2779), while SG-E uncertainty underperformed (0.2565). Surprisingly, SG-X_REDUNDANT (64 shortest Few-NERD docs) scored highest eF1=0.4171 (AP=0.3409) because its low entity count (L=64 vs neg=320, ratio 1:5) matched natural prevalence far better than dense multi-entity docs (L=426..588 vs neg=320, inverted prior 1.5:1) \u2014 exposing a critical pos:neg prior-balance confound in doc-capped selection."
+    },
+    {
+      "id": "RV-H10",
+      "claim": "Natural acquisition meets full developmental promotion thresholds (RV-G4: P>=0.85, novel_R>=0.65) without representation redesign.",
+      "disposition": "REFUTED",
+      "evidence": "Best strict-seed S512 reached eF1=0.4261, P~0.365, novel_R=0.5010 (and 4096-doc mixed model reached P=0.3319, novel_R=0.3570, eF1=0.3474, jF1=0.2497). RV-G4 fails cleanly because sparse local lexical/contextual linear features have high boundary-overlap FP rate (2,610 boundary FPs vs 1,190 verified non-overlapping FPs) and ~0.30-0.36 AP ceiling."
+    },
+    {
+      "id": "RV-H11",
+      "claim": "Explicit sixth-channel binary ontology-support head (U4) substantially outperforms closed-set softmax heuristics (U0..U3) for out-of-ontology detection.",
+      "disposition": "SUPPORTED",
+      "evidence": "Across 6,620 eval entities (1,445 OOO), U4_BINARY_ONTOLOGY_HEAD achieves OOO AP=0.6076, Brier=0.1423, ECE=0.1200 at 177.6 KiB extra state \u2014 more than 2.3x higher AP than U0_TYPE_CONF (0.2607), U1_TYPE_MARGIN (0.2586), U2_FEATURE_SUPPORT (0.2432), and U3_CLASS_PROTO_PROXY (0.2619)."
+    },
+    {
+      "id": "RV-H12",
+      "claim": "Same-model calibration transfer (CAL0..CAL6) separates ranking quality from threshold shift, and mixed DEV+Natural training preserves synthetic DEV competence (>=0.9605).",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "On identical natural model weights (AP=0.3030), CAL4_POOLED_DEV_ATLAS achieves best natural eF1=0.3596/jF1=0.2679 vs CAL3_ATLAS_ONLY (0.3507/0.2615), CAL2_SOURCE_DEV_ONLY (0.3355/0.2392, ECE=0.3337), and CAL0_RAW_050 (0.2658). Mixed DEV+Natural training recovers DEV_ORIGINAL from 0.0805 (Atlas-only) to 0.8350 (P=0.9437, jF1=0.8307), but falls short of the 0.9605 RV-G7 non-regression floor (-0.1255)."
+    },
+    {
+      "id": "RV-H13",
+      "claim": "Retained functional state stays compact (<= 2 MiB) across natural acquisition while preserving deterministic CPU-only execution.",
+      "disposition": "SUPPORTED",
+      "evidence": "11-component full functional state for the winning 4096-doc mixed model + U4 ontology head = 1,507,608 bytes (1.44 MiB), well below 2 MiB, with 0 bound stops across all 60 workload-arm benchmark cells and bit-identical replay (SHA-256 verified)."
+    },
+    {
+      "id": "RV-H14",
+      "claim": "Full-path natural execution remains within the Shortrun latency target (p50 <= 45ms, p95 <= 55ms), or exposes a quantified A5 fast-rejection opportunity.",
+      "disposition": "REFUTED_ON_LATENCY__SUPPORTED_ON_A5_OPPORTUNITY",
+      "evidence": "RV-G11 fails under PROVISIONAL_PARTIAL_ISOLATION (median host CPU 28.12%): W1_shortrun K3 p50=66.07ms, p95=74.91ms (vs P0_A3_FROZEN 17.92ms/22.35ms). Stage L11 proves why: 58.2%-82.2% of runtime is spent scoring candidates, while 61.1%-93.6% of P6 candidates are rejected (93.58% on Shortrun, 92.93% on NL_ENTITY_FREE, 93.00% on NL_LITBANK_NESTED), quantifying a large bounded A5 early-rejection opportunity."
+    }
+  ]
+}

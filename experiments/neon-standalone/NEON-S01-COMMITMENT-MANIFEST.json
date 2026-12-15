@@ -1,0 +1,99 @@
+{
+  "schema": "neon.s01.pre_execution_commitment_manifest.v1",
+  "committed_before_s01_execution": true,
+  "authorization": "NEON_S01_DEV_EXECUTION_CONDITIONAL_GO",
+  "hold_boundaries": [
+    "NEON_S02_ALL_BRANCHES_HOLD",
+    "FRESH_QUALIFICATION_HOLD",
+    "PHOENIX_INTEGRATION_CLOSED"
+  ],
+  "factorial_arms": {
+    "A": {
+      "name": "L0_literal",
+      "k_lock": null,
+      "t4_trigger": false,
+      "scale": null
+    },
+    "B": {
+      "name": "Frozen_RevC",
+      "k_lock": 8,
+      "t4_trigger": true,
+      "scale": 0.5
+    },
+    "C": {
+      "name": "Unlock_Only",
+      "k_lock": 0,
+      "t4_trigger": true,
+      "scale": 0.5
+    },
+    "D": {
+      "name": "AlwaysGen_Only",
+      "k_lock": 8,
+      "t4_trigger": false,
+      "scale": 0.5
+    },
+    "E": {
+      "name": "Both_Released",
+      "k_lock": 0,
+      "t4_trigger": false,
+      "scale": 0.5
+    }
+  },
+  "scale_sensitivity_fixed_inventory": [
+    0.5,
+    0.75,
+    1.0
+  ],
+  "practical_dominance_margin_pp": 5.0,
+  "committed_inputs": {
+    "experiments/neon-standalone/NEON-S01-EXPERIMENTAL-DESIGN.md": {
+      "sha256": "863dcd7a94a504d12c3d6532b1f7a0667b92099c84752c31622952b0f52ea199",
+      "bytes": 8873
+    },
+    "experiments/neon-standalone/NEON-S01-PROTOCOL.md": {
+      "sha256": "edc11c90a5bf1baaa2841ccd9bc157cf1be035bd2995fb713041aa86bdbce335",
+      "bytes": 6896
+    },
+    "experiments/neon-standalone/NEON-S01-AMENDMENT-LEDGER.json": {
+      "sha256": "62e5264859541ed3a8f35996efedd4741d49a24564b2665a3cc8fc029055149e",
+      "bytes": 2316
+    },
+    "experiments/neon-standalone/results/s01_orig_ref_parity_audit.json": {
+      "sha256": "4cfd911dac3a1f01bce49cb78f77b74c991560f1d92bb06b5d434e71458b5c7f",
+      "bytes": 841
+    },
+    "experiments/neon-standalone/instrument/s01_annotation_rubric.md": {
+      "sha256": "63c4d8f494d1df46a22e12bae522d95b0bd2c65b8e46389a22ecbcac0bcf6ca3",
+      "bytes": 4208
+    },
+    "experiments/neon-standalone/instrument/s01_exhaustive_corpus.json": {
+      "sha256": "91a005caf0b5b5643e9c9daac66cad9a9a02a02da9194646610629f2d451fd2f",
+      "bytes": 104697
+    },
+    "experiments/neon-standalone/instrument/s01_exhaustive_queries.json": {
+      "sha256": "3f8e735e38b97667bae478a128ea06685f05788c8a0a2424a90410e5b82b03f4",
+      "bytes": 13639
+    },
+    "experiments/neon-standalone/instrument/s01_raw_annotator_1.json": {
+      "sha256": "f5180f7ad82c50237ece8fc859573f77a80b516ca1eb0bc455517bd4b4d5ab5f",
+      "bytes": 20881
+    },
+    "experiments/neon-standalone/instrument/s01_raw_annotator_2.json": {
+      "sha256": "5d713acd79925cd7374950640366ef18d352a7827845ca1a9af279d6eb880127",
+      "bytes": 23662
+    },
+    "experiments/neon-standalone/instrument/s01_annotation_disagreements.json": {
+      "sha256": "6e81fa6a079c50bf480f3fb60d39e29e641f43c2cbd8485a5475705c8c990474",
+      "bytes": 9666
+    },
+    "experiments/neon-standalone/instrument/s01_exhaustive_qrels_frozen.json": {
+      "sha256": "39ac04b189797e004333f423984e8aa3ebc49680832e5b191323367e31e2b9b1",
+      "bytes": 953613
+    },
+    "experiments/neon-standalone/crates/neon_revc_reference/src/bin/neon_s01_eval.rs": {
+      "sha256": "fe4442e5531d70717dc5838c1828448d4bb15290ee855da5cbc0297bf09de03c",
+      "bytes": 54977
+    }
+  },
+  "sealed_binary_sha256": "76ea4fe95a47e2099dc5ec07451dd3db78f0bb4be046d3978e72158a10431b8a"
+}

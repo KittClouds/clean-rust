@@ -1,0 +1,626 @@
+{
+  "schema": "wm01b.negative-control-receipt/v1",
+  "campaign": "discovery-virus-wm-01b-architecture-of-remembering-v01",
+  "stage": "B7_INDEPENDENT_VERIFICATION",
+  "frozen_generation_id": "DVRVGEN2",
+  "frozen_generation_sha256": "91723528479ca78a3586fc4469040ba76a8e37992d7f40d82a34833a368462bb",
+  "quarantine_policy": "StrictCrossBankComponentQuarantine",
+  "total_controls": 46,
+  "passed_controls": 46,
+  "failed_controls": 0,
+  "all_controls_passed": true,
+  "controls": [
+    {
+      "id": "WB-NC01",
+      "category": "freeze_and_quarantine",
+      "description": "Frozen parent DVRVGEN2 immutability, SHA-256 verification, and tamper rejection",
+      "input_exercised": "DVRVGEN2 binary (877755 bytes) + 1-byte bitflip tamper test + SOURCE-AND-GENERATION-FREEZE.json",
+      "expected_outcome": "sha256=91723528479ca78a3586fc4469040ba76a8e37992d7f40d82a34833a368462bb, keys=(15343,10465,9315), tau=(0.24,0.50,0.40), tamper_rejected=true",
+      "observed_outcome": "sha256=91723528479ca78a3586fc4469040ba76a8e37992d7f40d82a34833a368462bb, keys=(15343,10465,9315), tau=(0.24,0.5,0.4), tamper_rejected=true, manifest_match=true",
+      "artifact_refs": [
+        "manifests/SOURCE-AND-GENERATION-FREEZE.json",
+        "D:\\Kinetic-Kammi\\Research-Banks\\DV-RV-01\\frozen_rendezvous_gen_v2.bin"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC02",
+      "category": "freeze_and_quarantine",
+      "description": "Valid consumer overlay binding and authorized operational/evaluator SHA-256 reconciliation",
+      "input_exercised": "CROSS-BANK-CONSUMER-OVERLAY.json + bv2_nonfresh_da_reg_select_overlay.jsonl + DA-REG/DA-SELECT JSONLs + tampered text_sha256 probe",
+      "expected_outcome": "All 6 file SHA-256 hashes match POPULATION-AND-EXPOSURE-MANIFEST.json; bad claimed_text_sha256 rejected",
+      "observed_outcome": "manifest_sha_match=true (reg_op=true, reg_ev=true, sel_op=true, sel_ev=true, ov_j=true, ov_c=true), reg_ev_sha=90597f91aed63667804c15408220d84f25558cd9bdb981e70c13a0bd2e8f30d9, sel_ev_sha=be4e504353f1caaa9cfd53e63f0e4adcea06db58c53fff51b51c284bac80cbcd, overlay_contract_sha=426ddcc93931dc3bf8d6e48f43038e26e10831a887afaaa15521950773105991, overlay_jsonl_sha=6eba71ac8c68aceca37b32700dba97e48500ae704891e891e67cc54508ee3740, bad_text_sha_rejected=true",
+      "artifact_refs": [
+        "manifests/POPULATION-AND-EXPOSURE-MANIFEST.json",
+        "D:\\Kinetic-Kammi\\Research-Banks\\DV-WM-01A\\contracts\\CROSS-BANK-CONSUMER-OVERLAY.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC03",
+      "category": "freeze_and_quarantine",
+      "description": "StrictCrossBankComponentQuarantine excludes tainted CRAFT docs (15040800, 16110338, 16579849, 17022820), 14 reverse-exposed, and GUM_court_mental",
+      "input_exercised": "da_reg_operational.jsonl (326) + da_select_operational.jsonl (164 raw -> 160 clean) + 4 tainted CRAFT IDs + 14 reverse-exposed IDs",
+      "expected_outcome": "reg_clean=326, sel_clean=160, sel_quarantined=4, craft_rej=4/4, rev14_rej=14/14, gum_cm_rej=true",
+      "observed_outcome": "reg_clean=326, reg_q=0, sel_clean=160, sel_q=4, craft_rej=4/4, rev14_rej=14/14, gum_cm_rej=true",
+      "artifact_refs": [
+        "manifests/POPULATION-AND-EXPOSURE-MANIFEST.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC04",
+      "category": "freeze_and_quarantine",
+      "description": "Restricted-lane exclusion: 1,285 Re2 M1_LLM_ASSISTED edges stripped and rejected by consumer",
+      "input_exercised": "bv2_nonfresh_da_reg_select_overlay.jsonl + synthetic M1_LLM_ASSISTED observation & edge probes",
+      "expected_outcome": "m1_stripped_total=1285, m1_obs_rejected=true, m1_edge_stripped=true",
+      "observed_outcome": "m1_stripped_total=1285, m1_obs_rejected=true, m1_edge_stripped=true",
+      "artifact_refs": [
+        "D:\\Kinetic-Kammi\\Research-Banks\\DV-WM-01A\\manifests\\bv2_nonfresh_da_reg_select_overlay.jsonl"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC05",
+      "category": "freeze_and_quarantine",
+      "description": "DA-ACQ partition isolation in consumer parser and repository file scan",
+      "input_exercised": "PermittedConsumerPartition::parse(\"DA-ACQ\") + repo scan (70 files)",
+      "expected_outcome": "da_acq_rejected=true, zero da_acq file reads in codebase",
+      "observed_outcome": "da_acq_rejected=true, path_violations=0, op_source_clean=true",
+      "artifact_refs": [
+        "src/consumers/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC06",
+      "category": "freeze_and_quarantine",
+      "description": "DA-CAL partition isolation in consumer parser and repository file scan",
+      "input_exercised": "PermittedConsumerPartition::parse(\"DA-CAL\") + repo scan (70 files)",
+      "expected_outcome": "da_cal_rejected=true, zero da_cal file reads in codebase",
+      "observed_outcome": "da_cal_rejected=true, path_violations=0, op_source_clean=true",
+      "artifact_refs": [
+        "src/consumers/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC07",
+      "category": "freeze_and_quarantine",
+      "description": "DA-FRESH / *fresh* hard path allowlist & partition isolation",
+      "input_exercised": "PermittedConsumerPartition::parse(DA-FRESH/eval_fresh/ag_natural_fresh) + repo scan (70 files)",
+      "expected_outcome": "fresh_rejected=true, zero *fresh* file opens across codebase",
+      "observed_outcome": "fresh_rejected=true, path_violations=0, op_source_clean=true",
+      "artifact_refs": [
+        "src/consumers/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC08",
+      "category": "freeze_and_quarantine",
+      "description": "Atlas-Q, SciER, Re2, and protected-test isolation + zero gold/source dependencies in operational modules",
+      "input_exercised": "Consumer source/partition probes + AST/source scan of 10 operational modules & 70 repo files",
+      "expected_outcome": "scier_re2_atlasq_rejected=true, op_source_clean=true, path_violations=0",
+      "observed_outcome": "scier_re2_atlasq_rejected=true, op_source_clean=true, path_violations=0",
+      "artifact_refs": [
+        "src/acquisition/mod.rs",
+        "src/exact_register/mod.rs",
+        "src/eligibility/mod.rs",
+        "src/lifecycle/mod.rs",
+        "src/regime/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC09",
+      "category": "evaluator_perturbation",
+      "description": "Live evaluator gold target span perturbation leaves operational predictions, relationships, witness writes/reads, and associative state bitwise invariant",
+      "input_exercised": "24 DA-SELECT docs + 24 DA-REG docs; mutated all gold (start_byte+3, end_byte+5) before post_eval",
+      "expected_outcome": "operational + associative SHA-256 identical before/after; evaluator TP drops sharply",
+      "observed_outcome": "sel_sha_eq=true, reg_sha_eq=true, assoc_eq=true, sel_tp=157->0, reg_tp=289->0",
+      "artifact_refs": [
+        "receipts/EVALUATOR-PERTURBATION-RECEIPT.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC10",
+      "category": "evaluator_perturbation",
+      "description": "Live evaluator gold entity label perturbation (all mapped_type->NamedArtifact) leaves operational outputs bitwise invariant",
+      "input_exercised": "24 DA-SELECT docs + 24 DA-REG docs; mutated all gold mapped_type=NamedArtifact",
+      "expected_outcome": "operational SHA-256 identical before/after; evaluator TP changes sharply",
+      "observed_outcome": "sel_sha_eq=true, reg_sha_eq=true, sel_tp=157->0, reg_tp=289->0",
+      "artifact_refs": [
+        "receipts/EVALUATOR-PERTURBATION-RECEIPT.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC11",
+      "category": "evaluator_perturbation",
+      "description": "Live evaluator gold coref cluster + supervision mask + partial_annotation perturbation leaves operational outputs bitwise invariant",
+      "input_exercised": "24 DA-SELECT docs + 24 DA-REG docs; mutated entity_sup=false, type_sup=false, cluster_id=PERTURBED",
+      "expected_outcome": "operational SHA-256 identical before/after; evaluator TP=0 after mask zeroing",
+      "observed_outcome": "sel_sha_eq=true, reg_sha_eq=true, sel_tp=157->0, reg_tp=289->0",
+      "artifact_refs": [
+        "receipts/EVALUATOR-PERTURBATION-RECEIPT.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC12",
+      "category": "pipeline_completeness",
+      "description": "All P6 candidates including rejected (<tau_exist) and BC1-suppressed enter operational pipeline",
+      "input_exercised": "24 DA-SELECT docs (21924 P6 candidates)",
+      "expected_outcome": "post_candidates.len() == P6 candidates for every doc; rejected > 0 and bc1_suppressed > 0 exercised",
+      "observed_outcome": "all_matched=true, total_p6=21924, rejected=20212, bc1_suppressed=50",
+      "artifact_refs": [
+        "receipts/ALL-CANDIDATE-EXECUTION-RECEIPT.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC13",
+      "category": "pipeline_completeness",
+      "description": "Exact disabled-memory fallback (SP0/DR0/RG0) bit-for-bit identical to RV_E2, RV_E3, and DiagnosticAllHeads",
+      "input_exercised": "24 DA-SELECT docs executed across DR0/SP0, RV_E2_PERNS_OPENADDR, RV_E3_EXACT_DENSE_HYBRID, DiagnosticAllHeads",
+      "expected_outcome": "24/24 docs bit-for-bit identical across all 4 executors",
+      "observed_outcome": "parity_docs_ok=24/24",
+      "artifact_refs": [
+        "receipts/ALL-CANDIDATE-EXECUTION-RECEIPT.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC14",
+      "category": "controlled_feature_twins",
+      "description": "Full native (phi_base, phi_RF3, phi_RF1) bitwise-identical twin pair through ExactFrontendWorkspace+DVRVGEN2 separated ONLY by remote target-blind witness",
+      "input_exercised": "Synthetic twin Doc A (George Washington intro) vs Doc B (state of Washington intro) sharing 5-sentence tail; target='Washington' (base_len=43, rf3_len=5, rf1_len=5)",
+      "expected_outcome": "phi_base, phi_RF3, phi_RF1 bitwise identical (IDs, values, ordering); Pass-1 identical; post-memory y_A=Person != y_B=Place",
+      "observed_outcome": "phi_base_eq=true, phi_rf3_eq=true, phi_rf1_eq=true, pass1=(EntityTyped(Place),EntityTyped(Place)), post=(EntityTyped(Person),EntityTyped(Place))",
+      "artifact_refs": [
+        "receipts/CONTROLLED-FEATURE-TWIN-RECEIPT.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC15",
+      "category": "controlled_feature_twins",
+      "description": "Indistinguishable complete observable history (text_window, phi_base, phi_RF3, phi_RF1, witnesses) with differing hidden truth cannot diverge operationally",
+      "input_exercised": "Identical observable document ind_c1 vs ind_c2 paired with opposing hidden truth (Person vs Place)",
+      "expected_outcome": "Operational predictions bitwise identical across all candidates (no oracle leak)",
+      "observed_outcome": "bitwise_identical_across_all_9_candidates=true",
+      "artifact_refs": [
+        "receipts/CONTROLLED-FEATURE-TWIN-RECEIPT.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC16",
+      "category": "memory_lifecycle",
+      "description": "Zero-witness zero entity correction across all SP0..SP7",
+      "input_exercised": "Singleton deferred candidate 'Jordan' across SP0..SP7",
+      "expected_outcome": "g_entity == 0.0, Delta == 0.0, frozen disposition preserved for all 8 SP policies",
+      "observed_outcome": "all_sp_policies_zero_delta=true",
+      "artifact_refs": [
+        "src/eligibility/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC17",
+      "category": "memory_lifecycle",
+      "description": "No-entity + no-regime (DR0 + SP0 + RG0) exact fallback",
+      "input_exercised": "doc_solo under DR0 + SP0 + RG0",
+      "expected_outcome": "active_keys=0, active_witnesses=0, bitwise q/disposition parity",
+      "observed_outcome": "active_keys=0, active_witnesses=0, parity=true",
+      "artifact_refs": [
+        "src/lifecycle/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC18",
+      "category": "memory_lifecycle",
+      "description": "Target self-evidence strictly excluded from relationships and witness reads",
+      "input_exercised": "Single candidate 'Jordan' in OfflineSymmetric register (written before Pass-2 read)",
+      "expected_outcome": "0 self-edges, read_eligible_witnesses returns 0 witnesses",
+      "observed_outcome": "self_edges=0, witnesses_read=0",
+      "artifact_refs": [
+        "src/exact_register/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC19",
+      "category": "memory_lifecycle",
+      "description": "Overlap duplicate exclusion: target-overlapping spans excluded AND overlapping witness spans deduplicated from independent counts",
+      "input_exercised": "Overlapping mention spans 'Dr. Elena Vance'[0..15] & 'Elena Vance'[4..15] targeting inner 'Vance'[10..15] and remote 'Vance'[25..30] under SP5",
+      "expected_outcome": "inner_target witnesses=0; remote_target SP5 witness_count_used<=1 and g_entity==0.0 (rescued in RESCUE-B7-001)",
+      "observed_outcome": "inner_target_witnesses=0, remote_sp5_used=0, remote_g_entity=0",
+      "artifact_refs": [
+        "src/eligibility/mod.rs",
+        "rescue/ATTEMPT-AND-RESCUE-LEDGER.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC20",
+      "category": "memory_lifecycle",
+      "description": "Same-surface competing identities preserved under bounded DR6/DR7 (R=2, CompetingPreserving)",
+      "input_exercised": "Two Person + one Place 'Jordan' witnesses under R=2 CompetingPreserving",
+      "expected_outcome": "Both Person and Place hypotheses retained in bucket & read bundle",
+      "observed_outcome": "hypotheses=2, has_person=true, has_place=true",
+      "artifact_refs": [
+        "src/exact_register/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC21",
+      "category": "memory_lifecycle",
+      "description": "Legitimate nested occurrence preserved by BC1 (tok_len < 4 and exact tie q_inner == q_outer + 0.08)",
+      "input_exercised": "3-tok outer (q=0.50) + inner (q=0.80); 4-tok outer (q=0.50) + exact-tie inner (q=0.58)",
+      "expected_outcome": "All 4 nested spans preserved (bc1_suppressed=false)",
+      "observed_outcome": "all_4_preserved=true",
+      "artifact_refs": [
+        "src/eligibility/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC22",
+      "category": "memory_lifecycle",
+      "description": "Causal future-evidence exclusion: mutating future text leaves causal M_t & prediction at t bitwise identical",
+      "input_exercised": "End-to-end DVRVGEN2 future-sentence mutation + immediate t+1 sentence mutation under CausalPrefixOnly",
+      "expected_outcome": "Prefix predictions bitwise invariant; immediate next-sentence witnesses=0 at t",
+      "observed_outcome": "end_to_end_s0_eq=true, immediate_t1_causal_invariant=true",
+      "artifact_refs": [
+        "src/lifecycle/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC23",
+      "category": "memory_lifecycle",
+      "description": "OfflineSymmetric reads non-overlapping future witness while strictly excluding target self & overlaps",
+      "input_exercised": "d22_a ('Jordan spoke. Dr. Elena Jordan arrived.') under OfflineSymmetric",
+      "expected_outcome": "witness_count_read=1 (only 'Dr. Elena Jordan'), target resolved to Person",
+      "observed_outcome": "witness_count_read=1, post_disp=EntityTyped(Person)",
+      "artifact_refs": [
+        "src/exact_register/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC24",
+      "category": "memory_lifecycle",
+      "description": "Corrected-output feedback prohibition: Pass-2 corrected predictions never re-enter witness register",
+      "input_exercised": "3-sentence chain ('Dr. Elena Vance' -> deferred 'Vance' -> deferred 'Vance') under DR3 (AQ0) and DR7 (AQ0..7)",
+      "expected_outcome": "DR3 sees 0 witnesses at sentence 2; DR7 sees only sentence 0 frozen witness (count=1), never sentence 1",
+      "observed_outcome": "dr3_s2_read=0, dr3_s2_disp=EntityTypeUnknown, dr7_s2_read=1",
+      "artifact_refs": [
+        "src/lifecycle/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC25",
+      "category": "memory_lifecycle",
+      "description": "Contradictory witness abstention (SP4/SP5/SP7 abstain vs naive SP1 commits)",
+      "input_exercised": "Equal-reliability opposing witnesses Person vs Place for deferred 'Jordan'",
+      "expected_outcome": "SP1 g_entity > 0; SP7 g_entity == 0 and abstained_conflict == true",
+      "observed_outcome": "sp1_g=0.8076190476190476, sp7_g=0, sp7_abstained=true",
+      "artifact_refs": [
+        "src/eligibility/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC26",
+      "category": "memory_lifecycle",
+      "description": "Misleading high-confidence anchor protection: SP7 preserves confident frozen target decision",
+      "input_exercised": "Confident target 'Jordan' (Place, tp=0.88) with opposing anchor",
+      "expected_outcome": "g_entity == 0.0, preserved_frozen == true, Place retained",
+      "observed_outcome": "g_entity=0, preserved=true, disp=EntityTyped(Place)",
+      "artifact_refs": [
+        "src/eligibility/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC27",
+      "category": "memory_lifecycle",
+      "description": "Exact key collision handling prevents cross-talk under colliding digests & OpenHashU64ToU32 bucket collisions",
+      "input_exercised": "Colliding feature_digest=0xDEADBEEFCAFEBABE on Alpha vs Beta + 4 keys colliding in slot 9 of OpenHashU64ToU32",
+      "expected_outcome": "Beta reads 0 witnesses from Alpha; OpenHashU64ToU32 distinguishes all 3 present keys and returns None for 4th collider",
+      "observed_outcome": "beta_read=0, hash_bucket_collision_ok=true",
+      "artifact_refs": [
+        "src/exact_register/mod.rs",
+        "src/head_abi.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC28",
+      "category": "memory_lifecycle",
+      "description": "Unicode & multi-byte UTF-8 char/byte coordinate integrity across em-dash, accented, CJK, and emoji text",
+      "input_exercised": "UTF-8 text (85 bytes, 73 chars, 20 P6 candidates)",
+      "expected_outcome": "100% of candidate boundaries align with UTF-8 char boundaries and exact slices",
+      "observed_outcome": "utf8_boundaries_exact=true, post_cands=20",
+      "artifact_refs": [
+        "src/lifecycle/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC29",
+      "category": "memory_lifecycle",
+      "description": "Deterministic witness retrieval ordering and scoring across repeated calls",
+      "input_exercised": "10 consecutive read_eligible_witnesses calls on DR7 register (3 witnesses)",
+      "expected_outcome": "All 10 returned WitnessReadBundles identical in order, cand_idx, and reliability_cw",
+      "observed_outcome": "deterministic_10_reads=true, len=3",
+      "artifact_refs": [
+        "src/exact_register/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC30",
+      "category": "memory_lifecycle",
+      "description": "Repeated reads (10x) leave ExactWitnessRegister state hash and RegisterMemoryAccounting bitwise unchanged",
+      "input_exercised": "Register state SHA-256 before/after 10 reads: pre=7cff1f0e748e3c35c890cb6e341c3a3951c655aebbe581d42ce41ce67eaa184f",
+      "expected_outcome": "state_sha256_before == state_sha256_after and accounting unchanged",
+      "observed_outcome": "sha_match=true, acc_match=true",
+      "artifact_refs": [
+        "src/exact_register/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC31",
+      "category": "memory_lifecycle",
+      "description": "Bounded capacity R=2 & deterministic eviction across all 5 EvictionPolicies",
+      "input_exercised": "3 sequential witnesses into R=2 bucket across FirstReliable, MostRecent, NearestEligible, HighestConfidence, CompetingPreserving",
+      "expected_outcome": "All 5 policies retain exact deterministic R=2 survivors and record eviction_count=1",
+      "observed_outcome": "all_5_eviction_policies_exact=true",
+      "artifact_refs": [
+        "src/exact_register/mod.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC32",
+      "category": "memory_lifecycle",
+      "description": "Document reset clears contaminated prior doc cleanly + generation_id/sha256 mismatch rejected",
+      "input_exercised": "Contaminated DR7 register cleared; bad generation_id and bad generation_sha256 passed to create_document_state",
+      "expected_outcome": "active_keys=0, active_witnesses=0, 0 witnesses read after clear; GenerationMismatch returned for bad ID & SHA",
+      "observed_outcome": "clean_after_reset=true, bad_gen_err=true, bad_sha_err=true",
+      "artifact_refs": [
+        "receipts/REGISTER-LIFECYCLE-RECEIPT.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC33",
+      "category": "associative_math",
+      "description": "Independent orthogonal preservation check across AM0, AM2, AM3, AM4 (L2 err <= 1e-12)",
+      "input_exercised": "3 orthonormal keys in R^4 with distinct R^3 targets across AM0, AM2, AM3, AM4",
+      "expected_outcome": "max_ortho_err <= 1e-12",
+      "observed_outcome": "max_ortho_err=0.000e0",
+      "artifact_refs": [
+        "receipts/ASSOCIATIVE-REFERENCE-VERIFICATION.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC34",
+      "category": "associative_math",
+      "description": "Nonorthogonal interference analytical formula check (cos=0.35 -> 0.35 zero-state norm & exact two-key delta)",
+      "input_exercised": "Unit keys k1, k2 with cos=0.35, beta=0.75",
+      "expected_outcome": "|unit_delta - 0.35| <= 1e-12 and two-key analytical identity err <= 1e-12",
+      "observed_outcome": "unit_delta=0.350000000000000, analytical_identity_err=5.551e-17",
+      "artifact_refs": [
+        "receipts/ASSOCIATIVE-REFERENCE-VERIFICATION.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC35",
+      "category": "associative_math",
+      "description": "Zero-norm key handling: SkipNoOp no-op, RejectError rejection, zero read perturbation",
+      "input_exercised": "Zero vector [0;4] under SkipNoOp and RejectError policies",
+      "expected_outcome": "SkipNoOp preserves matrix bits & returns [0;3] on read; RejectError returns Err(ZeroNormKey)",
+      "observed_outcome": "skip_status=SkippedZeroNormKey, zero_read=[0.0, 0.0, 0.0], rej_err=true",
+      "artifact_refs": [
+        "src/associative_register/operators.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC36",
+      "category": "associative_math",
+      "description": "NaN, +Inf, -Inf, and Frobenius norm overflow rejected atomically without state corruption",
+      "input_exercised": "NaN key, +Inf value, -Inf scalar beta, and ||v||=20 > max_frobenius_norm=10",
+      "expected_outcome": "All 4 rejected; matrix bits identical to pre-fault snapshot",
+      "observed_outcome": "nan_err=true, inf_err=true, neg_inf_err=true, ovf_err=true, bitwise_preserved=true",
+      "artifact_refs": [
+        "src/associative_register/operators.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC37",
+      "category": "associative_math",
+      "description": "Long-gap retention across 64 unrelated orthogonal writes + AM3 surprise != truth gate decoupling",
+      "input_exercised": "AM3 register (d_key=68, d_val=4): high-surprise reliability=0 write + 64 unrelated orthogonal writes",
+      "expected_outcome": "surprise_l2 > 100 ignored when reliability=0; post-64-step read error <= 1e-12",
+      "observed_outcome": "surprise_guarded=true, post_64_err=0.000e0",
+      "artifact_refs": [
+        "receipts/ASSOCIATIVE-REFERENCE-VERIFICATION.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC38",
+      "category": "associative_math",
+      "description": "Global-decay negative control: AM1 (delta=0.05) erodes stored target by exact (1-delta)^10",
+      "input_exercised": "AM1 write at step 0 followed by 10 unrelated orthogonal writes (delta=0.05)",
+      "expected_outcome": "read_err vs (0.95)^10 * vt <= 1e-12 and ||read|| < 0.65 * ||vt||",
+      "observed_outcome": "decay_formula_err=1.241e-16, retention_ratio=0.5987",
+      "artifact_refs": [
+        "receipts/ASSOCIATIVE-REFERENCE-VERIFICATION.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC39",
+      "category": "associative_math",
+      "description": "Directional erasure S(I - eta k k^T) clean-room matrix match + AM5 scope isolation + AM6 exact precedence",
+      "input_exercised": "eta=0.75 directional erasure on k_er with orthogonal k_or + Am5ScopedBank doc reset + AM6 exact-hit gate",
+      "expected_outcome": "mat_max_diff <= 1e-14, scope_iso=true, am6 exact hit suppresses residual",
+      "observed_outcome": "mat_max_diff=0.000e0, scope_iso=true, am6_suppressed=true",
+      "artifact_refs": [
+        "src/associative_register/operators.rs",
+        "src/associative_register/am6.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC40",
+      "category": "accounting_and_artifacts",
+      "description": "Complete transition arithmetic TP'=TP+r-l, FP'=FP+a-f, pred=TP+FP_ver+UNK verified across all receipt policy rows",
+      "input_exercised": "387 aggregate/stratum rows across EXACT-OCCURRENCE-TRANSITION-LEDGER, DA-REG-SCREENING-SUMMARY, B4-B5-NATURAL-SUMMARY",
+      "expected_outcome": "All rows satisfy exact integer transition identities",
+      "observed_outcome": "rows_checked=387, all_identities_hold=true",
+      "artifact_refs": [
+        "receipts/EXACT-OCCURRENCE-TRANSITION-LEDGER.json",
+        "receipts/DA-REG-SCREENING-SUMMARY.json",
+        "receipts/B4-B5-NATURAL-SUMMARY.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC41",
+      "category": "accounting_and_artifacts",
+      "description": "Source-specific denominator integrity (GUM_226, LitBank_100, ReDocRED_154, CRAFT_clean_6) verified directly from evaluator JSONLs",
+      "input_exercised": "da_reg_evaluator.jsonl + da_select_evaluator.jsonl reconciled against screening & transition receipts",
+      "expected_outcome": "Doc counts (226,100,154,6), CRAFT gold_typed=0, and all gold_entities/gold_typed match receipts",
+      "observed_outcome": "GUM=(226, 14527, 9588, 4939), LitBank=(100, 5890, 5890, 0), ReDocRED=(154, 3371, 2754, 617), CRAFT=(6, 2971, 0, 2971), receipt_match=true",
+      "artifact_refs": [
+        "manifests/STATISTICAL-PRECOMMITMENT.json",
+        "receipts/WITNESS-CURVE-DENOMINATOR-RECEIPT.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC42",
+      "category": "accounting_and_artifacts",
+      "description": "Re-DocRED partial annotation P_cons = TP/pred, P_ver = TP/(pred-UNK), P_ver >= P_cons verified across all frozen policies",
+      "input_exercised": "31 ReDocRED_154 policy rows in EXACT-OCCURRENCE-TRANSITION-LEDGER.json",
+      "expected_outcome": "All rows match P_cons and P_ver to <= 1e-12 with UNK > 0 and P_ver >= P_cons",
+      "observed_outcome": "partial_rows=31, all_exact=true",
+      "artifact_refs": [
+        "receipts/EXACT-OCCURRENCE-TRANSITION-LEDGER.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC43",
+      "category": "accounting_and_artifacts",
+      "description": "Physical memory accounting conservation verified across RegisterMemoryAccounting and AssociativeMemoryLedger",
+      "input_exercised": "24 live DA-SELECT DocumentLifecycleOutputs + 4 AssociativeMemoryLedger encodings (F64, F32, I16, I8)",
+      "expected_outcome": "total_allocated_bytes == exact component sum, peak >= total >= live, ledger.verify_accounting() == true",
+      "observed_outcome": "physical_memory_conserved=true",
+      "artifact_refs": [
+        "receipts/REGISTER-LIFECYCLE-RECEIPT.json",
+        "receipts/B4-B5-NATURAL-SUMMARY.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC44",
+      "category": "accounting_and_artifacts",
+      "description": "Deterministic replay invariance across 2 independent runs with freshly allocated workspaces & registers",
+      "input_exercised": "24 DA-SELECT docs executed end-to-end across 2 independent workspaces",
+      "expected_outcome": "run1_sha256 == run2_sha256",
+      "observed_outcome": "run1_sha=109a35fbf74652a7325741faafaf140c31d5ef37e1c2e96154ee509b80c752cc, run2_sha=109a35fbf74652a7325741faafaf140c31d5ef37e1c2e96154ee509b80c752cc, match=true",
+      "artifact_refs": [
+        "receipts/EXACT-OCCURRENCE-TRANSITION-LEDGER.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC45",
+      "category": "accounting_and_artifacts",
+      "description": "Resource-bound stop behavior: time_cap=0.0 stops cleanly, max_keys_per_doc=1 enforces key cap, AM-G budget verifier rejects over-budget",
+      "input_exercised": "time_cap_ms=0.0 on natural doc + max_keys_per_doc=1 + 6208-byte ledger vs 1024-byte budget",
+      "expected_outcome": "stopped_by_bound=true, cap_rej=true, budget_rej=true",
+      "observed_outcome": "stopped_by_bound=true, cap_rej=true, budget_rej=true",
+      "artifact_refs": [
+        "src/recognition/mod.rs",
+        "src/associative_register/ledger.rs"
+      ],
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "id": "WB-NC46",
+      "category": "accounting_and_artifacts",
+      "description": "All deliverables SHA-256 hashed, <= 2 MiB per indexed file, <= 40 JSONs per leaf directory",
+      "input_exercised": "60 artifacts across manifests/, contracts/, receipts/, reports/, rescue/",
+      "expected_outcome": "100% of artifacts <= 2 MiB and <= 40 JSONs per folder",
+      "observed_outcome": "artifacts_hashed=60, bounds_ok=true",
+      "artifact_refs": [
+        "manifests/SOURCE-AND-GENERATION-FREEZE.json"
+      ],
+      "status": "PASS",
+      "passed": true
+    }
+  ]
+}

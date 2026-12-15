@@ -1,0 +1,129 @@
+{
+  "campaign": "pharos-ph04-conservation-of-identity-v01",
+  "document_role": "qualification_gate_matrix",
+  "terminal_disposition": "PHAROS_PH04_CONSERVATION_OF_IDENTITY_COMPLETE_SCOPED",
+  "authority_status": "proposed",
+  "production_promoted": false,
+  "gates": [
+    {
+      "gate_id": "PH04-G00",
+      "responsibility": "Predecessor custody and evidence reconciliation",
+      "status": "PASS",
+      "evidence": "PH-03 crosswalk recorded in PH04-PREDECESSOR-EVIDENCE-CROSSWALK-V01.json; pinned lockfiles verified (PH03 lockfile preserved, PH04 Cargo.lock f4ac671c2ccc3a1566e994fbe14e45bb076dc33b005edf6c446295b9babf25bb); BC1-03 core pinned to 04e983a7fe989b36f9fc3117d77bfcbd68e9ce24; protected diff empty (PROTECTED_DIFF=0)."
+    },
+    {
+      "gate_id": "PH04-G01",
+      "responsibility": "Native Memory Ascent source-provider integration",
+      "status": "PASS",
+      "evidence": "Bc1SourceProvider wraps &memory_ascent_bc1_03::Database strictly read-only; external ChangeSet provisioning, dispatch_native ReadOnly ACCESS_DENIED refusal, and backup roundtrip verified in tests/bc1_lifecycle.rs."
+    },
+    {
+      "gate_id": "PH04-G02",
+      "responsibility": "Authority-qualified identity",
+      "status": "PASS",
+      "evidence": "IdentityRef preserves (authority, namespace, local_id) across forward/reverse/canonical APIs; same local_id across auth-a and auth-b remains strictly distinct."
+    },
+    {
+      "gate_id": "PH04-G03",
+      "responsibility": "Merge and withdrawal lifecycle",
+      "status": "PASS_SCOPED",
+      "evidence": "Live, Folded, Withdrawn, Conflicted, Dangling, Missing, Unknown verified without synthetic tombstones in tests/conservation.rs; scoped because production BC1 lacks a native entity merge/withdrawal authority (fixture authorities used)."
+    },
+    {
+      "gate_id": "PH04-G04",
+      "responsibility": "Conflict and ambiguity conservation",
+      "status": "PASS",
+      "evidence": "Multi-step fold chains, hop limits, mutual/self cycles, equal-rank alias ambiguity, and Conflicted claims preserved without insertion-order resolution or absorbed-identity resurrection."
+    },
+    {
+      "gate_id": "PH04-G05",
+      "responsibility": "Durable source and occurrence binding",
+      "status": "PASS",
+      "evidence": "DurableSourceBinding carries store_instance, store_namespace, resource_id, revision_id, UTF-8 byte interval, content_digest, and DigestAlgorithm::{Blake3, Sha256}; ConservedOccurrence omits generation-local ordinals."
+    },
+    {
+      "gate_id": "PH04-G06",
+      "responsibility": "Original source resolution",
+      "status": "PASS",
+      "evidence": "resolve_verified_interval checks instance, namespace, SHA-256/BLAKE3 digest algorithm parity, UTF-8 char boundaries, and interval bounds without clamping; distinct resources with identical bytes stay distinct."
+    },
+    {
+      "gate_id": "PH04-G07",
+      "responsibility": "Source and authority currentness",
+      "status": "PASS",
+      "evidence": "evaluate_currentness independently checks source, identity, recognition, policy, and permission; RequireCurrent fails closed on superseded sources or Unavailable authorities."
+    },
+    {
+      "gate_id": "PH04-G08",
+      "responsibility": "Historical read semantics",
+      "status": "PASS",
+      "evidence": "ReadPolicy::AllowHistorical resolves immutable older BC1 revisions and generations while preserving observed_identity separately from current canonical merges and enforcing current permissions."
+    },
+    {
+      "gate_id": "PH04-G09",
+      "responsibility": "Permission before acquisition and return",
+      "status": "PASS_SCOPED",
+      "evidence": "PermissionCheckStage::{BeforeEnumeration, BeforeRead, DuringAcquisition, BeforeReturn} verified via ControlledAccessContext with 0 BC1 reads on denied resources; scoped to fixture policy context."
+    },
+    {
+      "gate_id": "PH04-G10",
+      "responsibility": "Permission-qualified interpretation",
+      "status": "PASS",
+      "evidence": "recognise_prepared_filtered hides unauthorized identities BEFORE occurrence/candidate budget accounting, ranking, and S-14 selection; hidden entities neither suppress visible shorter spans nor leak counts."
+    },
+    {
+      "gate_id": "PH04-G11",
+      "responsibility": "Forward accessibility",
+      "status": "PASS",
+      "evidence": "acquire_conserved_in_source and acquire_conserved_three_eyes_in_source preserve exact, structural, approximate, and S-14 selection semantics over verified BC1 revisions."
+    },
+    {
+      "gate_id": "PH04-G12",
+      "responsibility": "Reverse accessibility",
+      "status": "PASS",
+      "evidence": "occurrences_for_identities distinguishes ObservedIdentity vs CanonicalIdentity and EvidencePopulation vs SelectedPopulation with bounded single-pass batched multi-ID scanning."
+    },
+    {
+      "gate_id": "PH04-G13",
+      "responsibility": "Bidirectional occurrence equivalence",
+      "status": "PASS",
+      "evidence": "tests/bidirectional_oracle.rs confirms 0 tuple disagreements across Forward, single Reverse, batched Reverse, CanonicalIdentity, EvidencePopulation, and SelectedPopulation against independent naive oracle."
+    },
+    {
+      "gate_id": "PH04-G14",
+      "responsibility": "Mutation and invalidation",
+      "status": "PASS",
+      "evidence": "Source supersession invalidates only affected resources; alias addition invalidates and activates previously-empty sources (verified in oracle + ph04-screen); metadata mutation reuses generations (4.000 us)."
+    },
+    {
+      "gate_id": "PH04-G15",
+      "responsibility": "Recovery and immutable generation coherence",
+      "status": "PASS",
+      "evidence": "Quarantine, failed resynchronisation, resync recovery (all 12 recovery tests pass + 11-step demo), and SQLite BC1 backup restoration verified."
+    },
+    {
+      "gate_id": "PH04-G16",
+      "responsibility": "Three Eyes preservation",
+      "status": "PASS",
+      "evidence": "Positive structural-to-approximate capture recruitment (StructureGuidedApproximate preserving calm/palm ties), negative mandatory-anchor skip, and pre-filtered exact composition verified in tests/conservation.rs."
+    },
+    {
+      "gate_id": "PH04-G17",
+      "responsibility": "Bounded execution and computational economy",
+      "status": "PASS",
+      "evidence": "MultiSourceBudget caps, typed >65,536B refusal without truncation, cancellation, ContinuationPin mismatch refusal verified; v3 recognise_1kib_us=9.600 us; batched 8-ID scan 6.63x faster; 3.102 s / 900.0 s budget used."
+    },
+    {
+      "gate_id": "PH04-G18",
+      "responsibility": "Native consumer readiness",
+      "status": "PASS",
+      "evidence": "All 11 Sec 48 native consumer operations demonstrated end-to-end in examples/ph04_conservation_demo.rs (DEMO=0)."
+    },
+    {
+      "gate_id": "PH04-G19",
+      "responsibility": "Reproduction and evidence integrity",
+      "status": "PASS",
+      "evidence": "FMT=0, CLIPPY=0 (-D warnings), TEST=0 (143/143 passed), PROTECTED_DIFF=0, PH04-SOURCE-MANIFEST-V01.sha256 (63 workspace entries) verified."
+    }
+  ]
+}

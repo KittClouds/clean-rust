@@ -1,0 +1,158 @@
+{
+  "schema": "kestrel.ia02.analysis-contract.v1",
+  "status": "FROZEN_BEFORE_DERIVED_IA02_RECOMPUTATION",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "phase": "IA02 Anatomy of Discrimination",
+  "scope": {
+    "mode": "CPU_ONLY_DIAGNOSTIC_ANALYSIS",
+    "training_updates": 0,
+    "new_encoder_forwards": 0,
+    "protected_access": false,
+    "qual_access": false,
+    "dev_exposure": "developmental; historical DEV results and Phase 0 diagnostic artifacts have already been inspected",
+    "qualification_claim": false
+  },
+  "source_populations": [
+    {
+      "id": "IA01_FULL_DEV_LOCKS",
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/scoring/IA01_DEV_METRICS_V01.json",
+      "sha256": "9cbf0328d656846aad6d4abdd915badf083d0db81b3218e003cfe31c86ba2a6b",
+      "scope": "Six already locked prediction outputs; 640 documents; three paired seeds in each of two IA01 arms; developmental DEV only; no candidate logits retained."
+    },
+    {
+      "id": "PHASE0_SEED101_LOGIT_SUBSET",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/diagnostics/K2_PRETRAINED_seed101_mention_audit/candidate_span_logits.npz",
+      "sha256": "3c336160e642100fd178f30d281ff228e528fb7bfc418280f8c7f54d51260abe",
+      "scope": "Previously generated cached-feature logits for 64 documents from 16 roots; one K2 seed; historical Phase 0 diagnostic, not a fresh sample."
+    },
+    {
+      "id": "PHASE0_GOLD_ROWS",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/diagnostics/K2_PRETRAINED_seed101_mention_audit/gold_rows.json",
+      "sha256": "5918e9472b3ecaaa0ff19050712763fd8d26c0f255fff3d696db4d1f61c594b1",
+      "scope": "Existing 360 gold mention rows for the same 64-document subset."
+    },
+    {
+      "id": "PHASE0_NON_GOLD_CONTROL_ROWS",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/diagnostics/K2_PRETRAINED_seed101_mention_audit/control_rows.json",
+      "sha256": "4205497b97b8f099e7a8c42d68da09d3cc9a59a6ef35bd31e366cff8c2a6f0f2",
+      "scope": "Existing 48,964 non-gold candidate rows for the same 64-document subset."
+    },
+    {
+      "id": "PHASE0_AUDIT_RECEIPT",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/receipts/K2_SEED101_MENTION_DECISION_AUDIT_PHASE0_R13_V01.json",
+      "sha256": "92bd97dd7a540a1b023a34d7259d648e3c15a2c43b7270e9f0843e353572c070",
+      "scope": "Existing parity, cohort, and diagnostic execution receipt."
+    },
+    {
+      "id": "IA01_SCORER_SOURCE",
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/src/score_ia01_dev.py",
+      "sha256": "cf7cbab3bccd1f1a1b8865fb1944d4e703cd91de1015c55bc25d8da700cbc8d6",
+      "scope": "Historical exact-span/type and downstream metrics implementation; used to interpret existing predictions, not to change them."
+    },
+    {
+      "id": "IA01_SAMPLER_RUNNER_SOURCE",
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v04.py",
+      "sha256": "570fe88b7de2cf57cbda1076dbb10ef8b29abb7324564e3ce6022bbd1c77fb0e",
+      "scope": "Historical training and sampler wrapper; exposure reconstruction, if possible, will be labeled reconstructed from source and fit inputs."
+    },
+    {
+      "id": "DEV_INPUTS",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/dataset-r13-unique-train-full-dev/dev/input.jsonl",
+      "sha256": "4d68fff05f62024aaad0132598195c5996e18fbc0c8bf5dd1daa06f23d61bd22",
+      "scope": "Existing DEV English inputs, used only to align saved predictions and token-candidate indices."
+    },
+    {
+      "id": "DEV_TARGETS",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/dataset-r13-unique-train-full-dev/dev/targets.jsonl",
+      "sha256": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9",
+      "scope": "Existing developmental DEV labels, used for descriptive analysis only."
+    },
+    {
+      "id": "DEV_SOURCE_MAP",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/dataset-r13-unique-train-full-dev/dev/source_map.jsonl",
+      "sha256": "8f8dba134b40701b851ef7902eccd87af74fe0aac2f26c52ba7d20eb4063f91b",
+      "scope": "Existing document-family and root keys for clustered reporting."
+    },
+    {
+      "id": "PHASE0_DEV_INDEX",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/features/pretrained/dev-index.json",
+      "sha256": "c68d9245dce5d6509a49b86aa775cbed6c84cde697a5b3b18bdb43482e9fdddb",
+      "scope": "Existing cached token offsets and row locations; metadata access only, no feature tensor reads required for the new analysis."
+    },
+    {
+      "id": "R13_CONFIG",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/DEV_PILOT_CONFIG_R13_V06.json",
+      "sha256": "e1834d185b73856ac73ccf5f46cd999b46566727b8b0b1f84eda2d5dba89b1c9",
+      "scope": "Frozen public labels and candidate-width definitions."
+    },
+    {
+      "id": "R13_CANDIDATE_AND_LABEL_SOURCE",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/pilot_tasks.py",
+      "sha256": "e4e5f73bf26aabf6c4948c844a0e5c23f07e6c68d660e6b6f4f11e3424cb7ce5",
+      "scope": "Existing token-span alignment and target preparation definitions; analysis-only reference."
+    },
+    {
+      "id": "R13_NATIVE_DECODER_SOURCE",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/predict_r13.py",
+      "sha256": "2f203784775b2c40d80c30b4393da8f275fea73b1ce83483ce2c1d151245497d",
+      "scope": "Existing candidate enumeration and native decoder semantics; analysis-only reference."
+    },
+    {
+      "id": "PHASE0_AUDIT_SOURCE",
+      "path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/k2_mention_decision_audit_phase0.py",
+      "sha256": "63269b4e80ce4a782cfab718b120716324e953ac18788acf570eb6950c6b269f",
+      "scope": "Previously executed Phase 0 instrumentation; used to verify score-row and decoder provenance."
+    }
+  ],
+  "definitions": {
+    "exact_boundary": "Predicted UTF-8 half-open byte pair equals any accepted gold mention byte pair in the same document, regardless of type.",
+    "exact_typed_mention": "Predicted byte pair and predicted entity type both equal an accepted gold mention.",
+    "wrong_type_exact_boundary": "Predicted byte pair equals a gold boundary but no matching predicted type is correct for that boundary.",
+    "boundary_error_tags": {
+      "truncated": "A non-exact predicted span is a strict subspan of at least one gold span.",
+      "expanded": "A non-exact predicted span is a strict super-span of at least one gold span.",
+      "partial_overlap": "A non-exact predicted span overlaps a gold span but is neither contained by nor contains it.",
+      "disjoint_false_admission": "A predicted span overlaps no gold span in its document."
+    },
+    "overlap_tags": "For boundary-error analysis, relations are evaluated against all gold mentions; gold mentions are not treated as mutually exclusive. Error tags are not summed as a mutually exclusive partition when a predicted span relates to multiple nested gold spans.",
+    "candidate_byte_span_deduplication": "Collapse candidate token spans mapping to the same emitted UTF-8 byte interval. For each score family, retain the candidate token span with the maximum score; break ties by ascending token start and token end. Report token-span coverage separately from deduplicated byte-span coverage.",
+    "candidate_existence_scores": {
+      "native_smax": "max(z_positive_classes) - z_NONE",
+      "marginal_slse": "logsumexp(z_positive_classes) - z_NONE",
+      "conditional_type": "argmax over positive entity-type logits only, evaluated on exact gold-boundary candidates."
+    },
+    "ranking": {
+      "primary_score": "S_max",
+      "tie_break": "descending score, then ascending token start, then ascending token end, matching deterministic enumeration order.",
+      "top_k": [1, 3, 5, 10],
+      "local_boundary_neighborhood": "A candidate is local to a gold span when both token-start and token-end indices differ by at most one from that gold candidate.",
+      "overlapping_gold": "Each gold mention is measured independently; nested and overlapping gold mentions remain simultaneously recoverable.",
+      "admission_budgets": "For descriptive Phase 0 analysis only, rank all non-gold candidates globally by the relevant existence score and admit the top B x 64 candidates for B in {1,2,4,8,16}; report realized total and per-document mean. These are not calibrated thresholds or deployable policies."
+    },
+    "pr_curves": "Binary exact-span existence against the complete saved Phase 0 candidate set. Each accepted gold boundary is positive and each non-gold boundary is negative. Report S_max and S_LSE separately; average precision is non-interpolated and candidate-weighted, with family/root summaries shown separately.",
+    "ia01_error_attribution": "Use locked final predictions and existing targets only. Distinguish exact-span/type outcomes and boundary relations. Because per-span logits were not saved for the IA01 640-document panel, do not attribute a missed gold to a learned existence rejection versus ranking, candidate omission, or downstream suppression unless the existing artifacts directly establish it.",
+    "teaching_exposure": "Reconstruct only from frozen training pack, executed runner source, and receipts. Label reconstructed exposure separately from logged actual exposure. Do not reconstruct optimizer loss contribution when no corresponding telemetry exists."
+  },
+  "aggregation": {
+    "required_strata": ["arm", "seed", "family", "root", "mention_width", "candidate_width", "candidate_vs_emitted"],
+    "paired_unit": "IA01 root for within-seed arm comparison; retain the three paired seeds as separate runs.",
+    "phase0_unit": "Root, with documents nested within root; 16 roots only.",
+    "uncertainty": "Descriptive only for the reused development panels; no confirmatory qualification interval will be claimed.",
+    "family_limitation": "B1 has a small unique-text population; report its observed count and do not generalize from seed or rendering multiplicity."
+  },
+  "outputs": [
+    "IA02-ERROR-ANATOMY.json",
+    "IA02-CANDIDATE-RANKING-ATLAS.json",
+    "IA02-EXISTENCE-PR-CURVES.json",
+    "IA02-TEACHING-EXPOSURE-COMPARISON.json",
+    "IA02-MINIMAL-COUNTEREXAMPLES.jsonl",
+    "IA02-DEVELOPMENT-REPORT.md"
+  ],
+  "prohibitions": [
+    "No new encoder forward or feature extraction.",
+    "No refitting, prediction rerun, threshold deployment, or post-hoc candidate redesign in IA02.",
+    "No fabricated logits, rankings, exposure counts, loss contribution, or availability claims.",
+    "No QUAL or protected-data access.",
+    "No claim of independent qualification from historical DEV/Phase 0 diagnostics."
+  ]
+}

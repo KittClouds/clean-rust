@@ -1,0 +1,96 @@
+{
+  "run_id": "FPI-SEAM-01G-GEOMETRY-V01",
+  "cpu_ceiling_s": 600.0,
+  "avail_ram_floor_mib": 2048.0,
+  "inc_rss_cap_mib": 2048.0,
+  "aggregate_thread_cap": 2,
+  "total_attempts_billed": 2,
+  "succeeded_attempts": 2,
+  "failed_attempts": 0,
+  "cumulative_cpu_s": 33.6719,
+  "cpu_headroom_s": 566.3281,
+  "min_avail_ram_mib_across_attempts": 6969.63,
+  "max_inc_rss_mib_across_attempts": 87.1211,
+  "all_win32_dll_threadpools_le_2": true,
+  "overall_resource_compliant": true,
+  "attempts": [
+    {
+      "stage": "Gates00_06_Reconcile_PopLock_Firewall_Preflight",
+      "status": "succeeded",
+      "error": null,
+      "prior_cum_cpu_s": 0.0,
+      "attempt_cpu_s": 9.1094,
+      "cum_cpu_s": 9.1094,
+      "attempt_wall_s": 8.6147,
+      "eff_threads_est": 1.057,
+      "max_inc_rss_mib": 44.7109,
+      "min_avail_ram_mib": 7364.48,
+      "samples": 13,
+      "threadpools": {
+        "torch_num_threads": 2,
+        "torch_num_interop_threads": 1,
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "-1",
+          "OMP_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "2",
+          "MKL_NUM_THREADS": "2",
+          "BLIS_NUM_THREADS": "2"
+        },
+        "native_dll_pools": {
+          "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll": {
+            "scipy_openblas_get_num_threads64_": 2,
+            "openblas_get_num_threads": 2
+          },
+          "cudnn_engines_precompiled64_9.dll": {},
+          "cudnn_engines_runtime_compiled64_9.dll": {},
+          "libiomp5md.dll": {
+            "omp_get_max_threads": 2
+          },
+          "libiompstubs5md.dll": {
+            "omp_get_max_threads": 1
+          }
+        }
+      },
+      "compliant": true
+    },
+    {
+      "stage": "Gates07_13_19_Eval_Atlas_Verifier",
+      "status": "succeeded",
+      "error": null,
+      "prior_cum_cpu_s": 9.1094,
+      "attempt_cpu_s": 24.5625,
+      "cum_cpu_s": 33.6719,
+      "attempt_wall_s": 13.5991,
+      "eff_threads_est": 1.806,
+      "max_inc_rss_mib": 87.1211,
+      "min_avail_ram_mib": 6969.63,
+      "samples": 39,
+      "threadpools": {
+        "torch_num_threads": 2,
+        "torch_num_interop_threads": 1,
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "-1",
+          "OMP_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "2",
+          "MKL_NUM_THREADS": "2",
+          "BLIS_NUM_THREADS": "2"
+        },
+        "native_dll_pools": {
+          "libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll": {
+            "scipy_openblas_get_num_threads64_": 2,
+            "openblas_get_num_threads": 2
+          },
+          "cudnn_engines_precompiled64_9.dll": {},
+          "cudnn_engines_runtime_compiled64_9.dll": {},
+          "libiomp5md.dll": {
+            "omp_get_max_threads": 2
+          },
+          "libiompstubs5md.dll": {
+            "omp_get_max_threads": 1
+          }
+        }
+      },
+      "compliant": true
+    }
+  ]
+}

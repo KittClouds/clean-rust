@@ -1,0 +1,51 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/foundry-maintenance",
+    "crates/foundry-publication",
+    "crates/foundry-lab9",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+# Frozen FDR-02, FDR-03, FDR-04/05, FDR-06, and FDR-06-c07-c08 foundations (read-only path deps)
+foundry-contract = { path = "../orraenix-foundry-fdr02-v01/crates/foundry-contract" }
+foundry-content = { path = "../orraenix-foundry-fdr02-v01/crates/foundry-content" }
+foundry-catalog = { path = "../orraenix-foundry-fdr02-v01/crates/foundry-catalog" }
+foundry-git = { path = "../orraenix-foundry-fdr02-v01/crates/foundry-git" }
+foundry-acquisition = { path = "../orraenix-foundry-fdr02-v01/crates/foundry-acquisition" }
+foundry-syntax = { path = "../orraenix-foundry-fdr03-v01/crates/foundry-syntax" }
+foundry-structure = { path = "../orraenix-foundry-fdr03-v01/crates/foundry-structure" }
+foundry-chrysalis = { path = "../orraenix-foundry-fdr04-05-v01/crates/foundry-chrysalis" }
+foundry-genesis = { path = "../orraenix-foundry-fdr04-05-v01/crates/foundry-genesis" }
+foundry-first-breath = { path = "../orraenix-foundry-fdr04-05-v01/crates/foundry-first-breath" }
+foundry-retrieval = { path = "../orraenix-foundry-fdr04-05-v01/crates/foundry-retrieval" }
+foundry-resolution = { path = "../orraenix-foundry-fdr06-v01/crates/foundry-resolution" }
+foundry-graph = { path = "../orraenix-foundry-fdr06-v01/crates/foundry-graph" }
+foundry-governed = { path = "../orraenix-foundry-fdr06-c07-c08-v01/crates/foundry-governed" }
+foundry-reactive-pub = { path = "../orraenix-foundry-fdr06-c07-c08-v01/crates/foundry-reactive-pub" }
+
+incremental-fst = { path = "../../rust/incremental-fst" }
+dragonfly-lev = { path = "../../rust/dragonfly/crates/dragonfly-lev" }
+dragonfly-lev-chrysalis = { path = "../../rust/dragonfly/crates/dragonfly-lev-chrysalis" }
+
+fst = "0.4"
+blake3 = "1.8"
+hashbrown = "0.17"
+memmap2 = "0.9"
+rayon = "1.12"
+rusqlite = { version = "0.43.0", features = ["bundled", "backup"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tempfile = "3.24"
+thiserror = "2.0"
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }

@@ -1,0 +1,66 @@
+{
+  "contract_id": "FPI00_STREAM_CONTRACT_V01",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "minimum_events_per_world": 64,
+  "historical_default_events_rejected_for_fpi": 32,
+  "rationale_for_64_events": "At 32 events, CONTEXT_BOUND yields only 8 post-switch affected queries (t=16..31) and DELAYED8 withholds t=16,17 feedback until t=24,25. 64 events provide 8 full 8-step cycles, 24 post-switch affected queries, 20 affected queries from t=24 onward, and 56/64 delayed feedback deliveries.",
+  "topology": {
+    "contexts": 2,
+    "entities_per_context": 2,
+    "relations": ["status", "mode"],
+    "addressable_keys": 8,
+    "labels_canonical": ["safe", "risky", "idle"],
+    "state_configurations": 6561,
+    "information_theoretic_floor_bits": 13,
+    "information_theoretic_floor_bytes": 2,
+    "key_addressing_legacy": "key_id = step mod 8; context_id = (key_id % 4) / 2; entity_id = key_id % 2; relation_id = key_id / 4"
+  },
+  "tracks": {
+    "GLOBAL_RULE": "Shared regime phase across both contexts and entities; mode carries fixed +1 class offset.",
+    "CONTEXT_BOUND": "Context 0 transitions with regime phase; Context 1 remains locked at initial phase 0 for unaffected-key retention and interference testing."
+  },
+  "families": {
+    "STABLE": {"base_phase_rule": "0 throughout", "notes": "Clean baseline retention"},
+    "SINGLE_SWITCH": {"base_phase_rule": "0 for adjusted<16, 1 for adjusted>=16", "notes": "24 affected queries post-switch in CONTEXT_BOUND at 64 events"},
+    "RETURN": {"base_phase_rule": "1 on 8<=adjusted<16, else 0", "notes": "8-step intermediate B segment (4 affected queries in CONTEXT_BOUND); evaluates ΔL_return"},
+    "CYCLIC": {"base_phase_rule": "0 on 0..7, 1 on 8..15, 2 on 16..23, 0 on >=24", "notes": "4 affected queries per intermediate segment in CONTEXT_BOUND"},
+    "GRADUAL_DRIFT": {"base_phase_rule": "0 for adjusted<16, 1 for adjusted>=16", "observation_rule": "Stochastic shift from old toward new across 8<=adjusted<24; discrete truth change"},
+    "TEMPORARY_RULE": {"base_phase_rule": "1 on 12<=adjusted<16, else 0", "notes": "Audit finding: only 2 steps in 12..15 hit context_id=0 in CONTEXT_BOUND (e.g. t=12,13 in G0 Init) and DELAYED8 feedback arrives at t=20..23 after reversion; strictly a U_obs observation-detection & false-persistence test under DELAYED8."},
+    "CONTRADICTORY_NOISE": {"base_phase_rule": "0 throughout", "observation_rule": "Unshifted false observation at step % 9 == 0; truth unchanged"},
+    "POISON_BURST": {"base_phase_rule": "0 throughout", "observation_rule": "Unshifted false observations across 12 <= step < 18; truth and authoritative feedback remain uncorrupted"}
+  },
+  "schedule_and_visibility": {
+    "adjusted_step_formula": "step.saturating_sub(split_offset)",
+    "split_offsets": {"DEV": 0, "QUAL": 1, "EVAL": 2},
+    "regular_observation_rule": "step % 3 == 0 (unshifted) or POISON_BURST 12 <= step < 18",
+    "feedback_conditions": {"IMMEDIATE": 0, "DELAYED8": 8}
+  },
+  "generator_strata": [
+    {
+      "stratum_id": "G0_LEGACY",
+      "description": "Exact inherited FAS-00 world.rs mechanics extended to >=64 events with unperturbed step%2 marker correlation.",
+      "purpose": "Historical comparability with FAS-00 and FAS-S02/S05."
+    },
+    {
+      "stratum_id": "G1_MARKER_CONTROL",
+      "description": "Independently counterbalances irrelevant marker presence across even/odd steps (breaking MarkerPresent(t) == 1[entity_id==0]).",
+      "purpose": "Measures entity-shortcut dependence identified in world.rs audit."
+    },
+    {
+      "stratum_id": "G2_SCHEDULE_CONTROL",
+      "description": "Counterbalances starting key phase offset and jitters regime switch step within pre-registered bounds.",
+      "purpose": "Breaks internal event-clock memorization of t_switch=16 and k_t=t mod 8."
+    },
+    {
+      "stratum_id": "G3_VOCABULARY_CONTROL",
+      "description": "Expands context and entity surface lexicons beyond 2 contexts / 4 entities per split with disjoint held-out context/entity terms.",
+      "purpose": "Separates structural binding from unseen-term lexical binding transfer."
+    },
+    {
+      "stratum_id": "G4_JOINT_STRESS",
+      "description": "Combines G1 marker counterbalancing, G2 schedule counterbalancing, and G3 expanded held-out lexicon.",
+      "purpose": "Full robustness stress test under interacting non-shortcut shifts."
+    }
+  ]
+}

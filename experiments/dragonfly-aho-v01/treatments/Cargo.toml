@@ -1,0 +1,17 @@
+[package]
+name = "dragonfly-da03-treatments"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.96.0"
+publish = false
+
+# DA-03 treatment and benchmark workspace. Standalone; not a member of the production workspace.
+# Daachorse is a reference dependency here only. It is never a dependency of the Dragonfly kernel.
+[workspace]
+
+[dependencies]
+dragonfly-aho = { path = "../../../rust/dragonfly/crates/dragonfly-aho" }
+dragonfly-oracle = { path = "../oracle" }
+daachorse_04 = { package = "daachorse", version = "=0.4.1" }
+daachorse_50 = { package = "daachorse", version = "=5.1.0" }
+serde_json = "1"

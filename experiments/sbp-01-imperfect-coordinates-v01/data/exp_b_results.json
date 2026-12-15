@@ -1,0 +1,360 @@
+{
+  "expedition": "SBP-01-B",
+  "runtime": {
+    "python_version": "3.13.15",
+    "numpy_version": "2.5.3",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": false,
+    "torch_num_threads": 2,
+    "priority_below_normal": true,
+    "priority_class_hex": "0x4000",
+    "pid": 23624,
+    "rss_mib": 490.215,
+    "host_free_ram_gib": 5.947
+  },
+  "train_count": 240,
+  "eval_counts": {
+    "B1_coherent_irrelevant": 100,
+    "B2_orthogonal_valid": 100,
+    "B3_duplicate_vs_independent": 100,
+    "B4_N16": 80,
+    "B4_N64": 80,
+    "B4_N256": 80,
+    "B4_N1024": 80
+  },
+  "results": {
+    "1_fixed_threshold": {
+      "B1_coherent_irrelevant": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B2_orthogonal_valid": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B3_duplicate_vs_independent": {
+        "acc": 0.5,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "B4_N16": {
+        "acc": 0.65,
+        "false_admit_rate": 0.7,
+        "false_reject_rate": 0.0
+      },
+      "B4_N64": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N256": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N1024": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      }
+    },
+    "2_adaptive_logN_threshold": {
+      "B1_coherent_irrelevant": {
+        "acc": 0.59,
+        "false_admit_rate": 0.82,
+        "false_reject_rate": 0.0
+      },
+      "B2_orthogonal_valid": {
+        "acc": 0.57,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.86
+      },
+      "B3_duplicate_vs_independent": {
+        "acc": 0.5,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "B4_N16": {
+        "acc": 0.9625,
+        "false_admit_rate": 0.075,
+        "false_reject_rate": 0.0
+      },
+      "B4_N64": {
+        "acc": 0.9125,
+        "false_admit_rate": 0.175,
+        "false_reject_rate": 0.0
+      },
+      "B4_N256": {
+        "acc": 0.6125,
+        "false_admit_rate": 0.725,
+        "false_reject_rate": 0.05
+      },
+      "B4_N1024": {
+        "acc": 0.5125,
+        "false_admit_rate": 0.975,
+        "false_reject_rate": 0.0
+      }
+    },
+    "3_competitive_topk_4": {
+      "B1_coherent_irrelevant": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B2_orthogonal_valid": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B3_duplicate_vs_independent": {
+        "acc": 0.5,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "B4_N16": {
+        "acc": 0.7625,
+        "false_admit_rate": 0.475,
+        "false_reject_rate": 0.0
+      },
+      "B4_N64": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N256": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N1024": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      }
+    },
+    "4_coherence_gated_only": {
+      "B1_coherent_irrelevant": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B2_orthogonal_valid": {
+        "acc": 0.5,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "B3_duplicate_vs_independent": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N16": {
+        "acc": 0.725,
+        "false_admit_rate": 0.325,
+        "false_reject_rate": 0.225
+      },
+      "B4_N64": {
+        "acc": 0.5,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "B4_N256": {
+        "acc": 0.5,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "B4_N1024": {
+        "acc": 0.5,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 1.0
+      }
+    },
+    "5_provenance_dedup_weighted": {
+      "B1_coherent_irrelevant": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B2_orthogonal_valid": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B3_duplicate_vs_independent": {
+        "acc": 0.5,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "B4_N16": {
+        "acc": 0.8875,
+        "false_admit_rate": 0.225,
+        "false_reject_rate": 0.0
+      },
+      "B4_N64": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N256": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N1024": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      }
+    },
+    "6_address_conditioned_cosine": {
+      "B1_coherent_irrelevant": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B2_orthogonal_valid": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B3_duplicate_vs_independent": {
+        "acc": 0.5,
+        "false_admit_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N16": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N64": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N256": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N1024": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      }
+    },
+    "7_multifeature_analytic": {
+      "B1_coherent_irrelevant": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B2_orthogonal_valid": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B3_duplicate_vs_independent": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N16": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N64": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N256": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N1024": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      }
+    },
+    "8_learned_mlp_admission": {
+      "B1_coherent_irrelevant": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B2_orthogonal_valid": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B3_duplicate_vs_independent": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N16": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N64": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N256": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N1024": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      }
+    },
+    "9_hybrid_learned_plus_provenance": {
+      "B1_coherent_irrelevant": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B2_orthogonal_valid": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B3_duplicate_vs_independent": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N16": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N64": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N256": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "B4_N1024": {
+        "acc": 1.0,
+        "false_admit_rate": 0.0,
+        "false_reject_rate": 0.0
+      }
+    }
+  }
+}

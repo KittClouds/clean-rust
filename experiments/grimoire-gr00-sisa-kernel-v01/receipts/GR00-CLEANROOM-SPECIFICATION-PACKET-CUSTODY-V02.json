@@ -1,0 +1,47 @@
+{
+  "schema": "grimoire.gr00.cleanroom.specification-packet-custody.v02",
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "phase": "H11",
+  "date": "2026-12-07",
+  "authorization": "OWNER_DIRECTION · GRIMOIRE H11 (section 4, freeze the consolidated normative specification packet under amendment 04)",
+  "packet": {
+    "path": "GR00-CLEANROOM-SPECIFICATION-PACKET.md",
+    "sha256": "91d51289c1e07164f0e5bfda899ce9c6f3786c75baed62444815390246500f93",
+    "bytes": 42306,
+    "status": "FROZEN at this hash. Any change requires a further amendment and a new custody receipt."
+  },
+  "governing_sources": [
+    {"path": "GR00-FINAL-READINESS-CONTRACT-AMENDMENT-04.md", "sha256": "96d9ffedcf9271cf9cc270c3ee55a281271feaab84390a93c67a2adf52be2d22", "use": "incorporated, sections 0 to 3"},
+    {"path": "GR00-FINAL-READINESS-CONTRACT-AMENDMENT-03.md", "sha256": "40bfd6762174576eeabb09a76de87d9119021540e56b133a1792ba4a5549669d", "use": "incorporated"},
+    {"path": "GR00-PRETERMINAL-HARDENING-CONTRACT.md", "sha256": "80f8eee44a9549a8f5f9d0754439244b430c3ea5826c1a188b601138c7f760d2", "use": "incorporated, sections 1 to 9 and 15 (A02-C1, A02-C2)"},
+    {"path": "contracts/GR00-K0-CONTRACT-V02-ADDENDUM-01.md", "sha256": "646acfc607d6e0d28f9e418e24d70d7a6101bdf41ecc3dbb8cce9f0c0cfc903e", "use": "incorporated where not superseded (I-01, I-03 to I-13); I-02 superseded"},
+    {"path": "contracts/GR00-K0-CONTRACT-V02.md", "sha256": "6db2560afa8ffc9e09554724a4e4b97c7689bb0e3c1f70287bb8dba566cfdd65", "use": "incorporated where not superseded"},
+    {"path": "contracts/GR00-CANONICALIZATION-CONTRACT-V01.md", "sha256": "edf3be913ffd817f660873abfbfd8f30f701ec063d2cec61d835e7bbf7a9cf75", "use": "section 1 only (identifiers, whitespace); section 2 superseded; section 6 superseded for fixture syntax"},
+    {"path": "contracts/GR00-MATH-CONTRACT-V01.md", "sha256": "9f376ccfc7d927146f3870c23c2c18663815dd353d984c30811cac9345ac833b", "use": "where not superseded; sections 4 and 7 superseded (packet section 0.2)"}
+  ],
+  "harness_output_rules": {
+    "source": "scratch packet 05 and 06 (HARNESS-OUTPUT-SPECIFICATION and OUTCOME-TAXONOMY, held outside the repository)",
+    "status": "Their formats are restated in full in packet sections 11 and 12. The packet does not depend on the scratch copies. The scratch copies are not part of the frozen packet and are superseded."
+  },
+  "excluded_by_design": [
+    "Candidate Rust source (workspace/).",
+    "Regression reference source (reference/gr00_v03_reference.py) and every other implementation.",
+    "All historical differential outputs, receipts with candidate or reference outputs, and defect-injection outputs.",
+    "Development and terminal fixture populations and their expectation files, including multi-context population fixtures.",
+    "Defect-injection locations, mutations and regression workaround details.",
+    "The v01 registry status file (contracts/GR00-SISA-INSTRUCTION-REGISTRY-V01.json). It is historical: it marks VALUE, TYPE and FIND as deferred, which v02 supersedes.",
+    "Hardening section 8 (v02 versus hardening comparison), section 10 coordinate table (summarized as rules in packet section 9.3, not reproduced), and section 11 boundary plan (test design, not semantics).",
+    "Amendment 02 section 15 A02-C3 (observed budget boundary in a regression run). Its normative rule is in packet section 10.2.",
+    "Implementation-status records, custody records, readiness records and matrices."
+  ],
+  "drafter": {
+    "role": "Specification drafting for the packet.",
+    "exposure": "The drafter is the agent that implemented the candidate and the regression reference. The drafter is not the independent author and has prior exposure to the candidate. The packet is drafted from the normative contracts, not from the candidate source. The independent author must not be the drafter.",
+    "note": "Drafter decisions are marked in the packet and listed in its section 14. They need owner confirmation before the independent author begins."
+  },
+  "open_items_before_author_start": [
+    "Confirm or amend each DRAFTER DECISION marker (packet section 14, items 1 to 10).",
+    "Freeze is recorded here. A change to a drafter decision after the independent author starts requires a further amendment."
+  ],
+  "verification": "sha256 of the packet and of each governing source computed at freeze time; packet checked to contain no user account name or user path (grep count 0)."
+}

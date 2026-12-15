@@ -1,0 +1,75 @@
+{
+  "campaign": "fpi-00-portability-atlas-0b2biii-v02",
+  "run_id": "FPI-00-0B2BIII-GAUGE-V02",
+  "authorization": "BOUNDED_COMPREHENSIVE_CROSS_SEED_H0_PORTABILITY_ATLAS_ONLY",
+  "qualification": "HOLD",
+  "new_neural_fits": 0,
+  "dev_confirm_rules_sealed": 54,
+  "dev_confirm_materialized": false,
+  "execution_summary": {
+    "directions_evaluated": ["20261204_to_20261205", "20261205_to_20261204"],
+    "arms_evaluated": 16,
+    "verifier_status": "PASS",
+    "failure_injection_witnesses_passed": "10 / 10",
+    "cum_cpu_s": 50.6407,
+    "cpu_cap_s": 1800.0,
+    "min_avail_ram_mib": 7604.12,
+    "max_inc_rss_mib": 158.6641,
+    "resource_compliant": true
+  },
+  "section_32_dispositions": {
+    "Decision_A_Cross_Seed_Operator_Transport": {
+      "status": "NOT_SUPPORTED",
+      "reason": "Orthogonal Procrustes (G05) and 2-Sided ALS (G06) fail Screen S2 (Pop_C_G_Novel acc 0.4150 vs donor 0.6067/0.5428, CLL 1.0236/1.0481, TV 0.2780/0.2400), fail Screen S4 (held-out action rel_rms_err 0.4961/0.5157 > 0.10), and fail reader compat (full rel_frob 1.3760/1.2554). G07 Nonorthogonal GL rejected for cond > 100 (cond_in 3162.7/2209.2, cond_out 3.47M/6.42M). Even G08 Ridge (66,048 params) reaches only 0.4213/0.4326 acc."
+    },
+    "Decision_B_Cross_Seed_Execution_Compilation": {
+      "status": "SUPPORTED",
+      "arms": ["G09_Reader_Bridge"],
+      "evidence": {
+        "20261204_to_20261205_Pop_C_G_Novel_89": {"coverage": 1.0, "acc": 0.606742, "donor_acc": 0.606742, "tv_vs_donor": 0.0, "cond_exact_acc": 0.986842, "pk_incompat_margin": 0.285942, "pg_incompat_novel_margin": 0.137792},
+        "20261205_to_20261204_Pop_C_G_Novel_89": {"coverage": 0.977528, "accepted_only_acc": 0.532328, "intent_acc": 0.528792, "donor_acc": 0.542837, "tv_vs_donor": 0.007986, "cond_exact_acc": 0.953704, "pk_incompat_margin": 0.210826, "pg_incompat_novel_margin": 0.271346},
+        "indep_normal_eq_max_p_diff": 0.0
+      }
+    },
+    "Decision_C_Joint_Geometry_And_Execution_Preservation": {
+      "status": "SUPPORTED",
+      "arms": ["G10_Hybrid_Bridge"],
+      "evidence": {
+        "probs_diff_vs_G09_max": 2.98e-7,
+        "row_space_diff_vs_G09_max": 1e-8,
+        "null_norm_kept_fraction": {"04_to_05_CGn": 0.906547, "05_to_04_CGn": 0.93051},
+        "gauge_proximity_improvement_mean": {"04_to_05_CGn": 0.996206, "05_to_04_CGn": 0.932713},
+        "note": "H1 adaptive continuation utility of retained nullspace structure remains untested."
+      }
+    },
+    "Decision_D_Raw_Cross_Seed_Compatibility": {
+      "status": "NOT_SUPPORTED",
+      "evidence": "G01 Raw Donor P collapses to chance (Pop_C_G_Novel acc 0.320927/0.327247; PK_Incompat margin -0.000889 / +0.001337)."
+    },
+    "Decision_E_Portable_Execution_Only": {
+      "status": "SUPPORTED",
+      "arms": ["G13_Portable_Soft"],
+      "evidence": "60 B R-Soft (+ 36 B G1 frame metadata) matches/edges donor ceiling at 100% coverage (0.610955/0.549157 Pop_C_G_Novel) with zero resident core/reader dependency, though surpassed economically by Exact GF(3) (30 B RREF, 1.0000 acc in 0.0781 s)."
+    },
+    "Decision_F_Partial_Portability": {
+      "status": "SUPPORTED",
+      "evidence": "Directional & norm-envelope asymmetry: G09 hits 100% coverage on 04->05 Pop_C_G_Novel_89 (max p0=3.9776 <= 4.0) vs 97.7528% (2/89 rejected, p0=4.3892, 4.0614) on 05->04, and 94.4444%–98.1481% across Pop_B; Pop_C_K_216 hits 96.7593% (7/216 rejected) vs 99.5370% (1/216 rejected)."
+    },
+    "Decision_G_Negative_Portability_Result_With_Localized_Failure_Anatomy": {
+      "status": "APPLIES_TO_OPERATOR_AND_RAW_TRANSPORT_ONLY",
+      "note": "Under Section 21 & 32: Cross-seed operator transport (G01, G02, G03, G04, G05, G06, G07, G08) fails cleanly; cross-seed reader compilation (G09, G10) and portable soft (G13) succeed. Sample-level Z/E Gram divergence (0.7138/0.6988) proves exact orthogonal correspondence does not exist."
+    },
+    "Decision_H_Instrument_Or_Resource_Limitation": {
+      "status": "NOT_TRIGGERED",
+      "note": "Populations passed adequacy targets (216 K, 89 novel G1 across 26 orig/26 trans rules), verifier passed 10/10 injections, CPU 50.6407s / 1800s."
+    }
+  },
+  "portability_taxonomy": {
+    "Class_P0_Payload": ["G00_Empty", "G01_Raw_Donor_P", "G02_Signed_Perm", "G03_Orth_In_Only", "G04_Orth_Out_Only", "G05_Orth_Gauge_Both", "G06_Matrix_ALS", "G08_Vec_Ridge", "G09_Reader_Bridge", "G10_Hybrid_Bridge", "G11_Sham_P", "G12_Shuffled_Gauge", "G13_Portable_Soft"],
+    "Class_P1_Compatible_Host_Execution": ["G14_Same_Ckpt_Donor_Ref", "G15_Recip_Self_Acq_Ref"],
+    "Class_P2_Cross_Host_Execution": ["G09_Reader_Bridge", "G10_Hybrid_Bridge", "G13_Portable_Soft"],
+    "Class_P3_Cross_Host_Operator": [],
+    "Class_P4_Adaptive_Continuity": "OUTSIDE_CURRENT_AUTHORIZATION",
+    "Class_P5_Organizational_Coexistence": "OUTSIDE_CURRENT_AUTHORIZATION"
+  }
+}

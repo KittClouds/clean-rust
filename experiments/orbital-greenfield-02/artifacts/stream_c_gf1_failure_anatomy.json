@@ -1,0 +1,223 @@
+{
+  "contract": "orbital.stream-c-gf1-failure-anatomy/v1",
+  "models": {
+    "gemma300_q4": {
+      "model_id": "gemma300_q4",
+      "resolved_split_templates": [
+        [
+          "eval_campaign",
+          "t0"
+        ],
+        [
+          "eval_campaign",
+          "t1"
+        ],
+        [
+          "eval_entity",
+          "t0"
+        ],
+        [
+          "eval_entity",
+          "t1"
+        ],
+        [
+          "eval_template",
+          "t2"
+        ],
+        [
+          "train_dev",
+          "t0"
+        ],
+        [
+          "train_dev",
+          "t1"
+        ]
+      ],
+      "gf1_t2_vs_t3_resolution": "GF-I corpus uses t0/t1 for train_dev/eval_entity/eval_campaign and t2 for eval_template; followup JSON key mixed_template_unseen_t3_odd_entities actually evaluated odd entities under t2.",
+      "role_accessibility_probes": {
+        "train_dev": {
+          "n": 216,
+          "linear_ridge_role_acc": 1.0,
+          "centroid_role_acc": 1.0
+        },
+        "eval_entity": {
+          "n": 108,
+          "linear_ridge_role_acc": 1.0,
+          "centroid_role_acc": 1.0
+        },
+        "eval_template_t2": {
+          "n": 108,
+          "linear_ridge_role_acc": 1.0,
+          "centroid_role_acc": 0.9814814814814815
+        },
+        "eval_campaign": {
+          "n": 108,
+          "linear_ridge_role_acc": 1.0,
+          "centroid_role_acc": 1.0
+        }
+      },
+      "eval_template_t2_taxonomy": {
+        "local_hopf_auto": {
+          "total_queries": 96,
+          "buckets": {
+            "exact_hit": 2,
+            "stayed_source_root": 94,
+            "right_entity_wrong_role": 0,
+            "wrong_entity_right_role": 0,
+            "wrong_entity_wrong_role": 0,
+            "mixed_pool_attracted_to_seen_t0_t1": 5
+          },
+          "mean_participation": 0.06437617650883237,
+          "mean_displacement_l2": 0.47559803879989726,
+          "mean_target_cos": 0.7325721564476076,
+          "mean_margin_108": -0.14813303908231437,
+          "mean_rank_9way": 2.0,
+          "mean_rank_108way": 2.0
+        },
+        "hopf_global": {
+          "total_queries": 96,
+          "buckets": {
+            "exact_hit": 84,
+            "stayed_source_root": 12,
+            "right_entity_wrong_role": 0,
+            "wrong_entity_right_role": 0,
+            "wrong_entity_wrong_role": 0,
+            "mixed_pool_attracted_to_seen_t0_t1": 95
+          },
+          "mean_participation": 1.0,
+          "mean_displacement_l2": 0.7871406181351738,
+          "mean_target_cos": 0.7496990285698132,
+          "mean_margin_108": 0.06073051039880231,
+          "mean_rank_9way": 1.125,
+          "mean_rank_108way": 1.125
+        },
+        "global_procrustes": {
+          "total_queries": 96,
+          "buckets": {
+            "exact_hit": 96,
+            "stayed_source_root": 0,
+            "right_entity_wrong_role": 0,
+            "wrong_entity_right_role": 0,
+            "wrong_entity_wrong_role": 0,
+            "mixed_pool_attracted_to_seen_t0_t1": 96
+          },
+          "mean_participation": 1.0,
+          "mean_displacement_l2": 0.9185378808929766,
+          "mean_target_cos": 0.7604307358160671,
+          "mean_margin_108": 0.15089283120461208,
+          "mean_rank_9way": 1.0,
+          "mean_rank_108way": 1.0
+        }
+      }
+    },
+    "jina_v5_nano_q4f16": {
+      "model_id": "jina_v5_nano_q4f16",
+      "resolved_split_templates": [
+        [
+          "eval_campaign",
+          "t0"
+        ],
+        [
+          "eval_campaign",
+          "t1"
+        ],
+        [
+          "eval_entity",
+          "t0"
+        ],
+        [
+          "eval_entity",
+          "t1"
+        ],
+        [
+          "eval_template",
+          "t2"
+        ],
+        [
+          "train_dev",
+          "t0"
+        ],
+        [
+          "train_dev",
+          "t1"
+        ]
+      ],
+      "gf1_t2_vs_t3_resolution": "GF-I corpus uses t0/t1 for train_dev/eval_entity/eval_campaign and t2 for eval_template; followup JSON key mixed_template_unseen_t3_odd_entities actually evaluated odd entities under t2.",
+      "role_accessibility_probes": {
+        "train_dev": {
+          "n": 216,
+          "linear_ridge_role_acc": 1.0,
+          "centroid_role_acc": 0.9583333333333334
+        },
+        "eval_entity": {
+          "n": 108,
+          "linear_ridge_role_acc": 0.9444444444444444,
+          "centroid_role_acc": 0.8703703703703703
+        },
+        "eval_template_t2": {
+          "n": 108,
+          "linear_ridge_role_acc": 0.9722222222222222,
+          "centroid_role_acc": 0.7870370370370371
+        },
+        "eval_campaign": {
+          "n": 108,
+          "linear_ridge_role_acc": 0.9537037037037037,
+          "centroid_role_acc": 0.9166666666666666
+        }
+      },
+      "eval_template_t2_taxonomy": {
+        "local_hopf_auto": {
+          "total_queries": 96,
+          "buckets": {
+            "exact_hit": 8,
+            "stayed_source_root": 88,
+            "right_entity_wrong_role": 0,
+            "wrong_entity_right_role": 0,
+            "wrong_entity_wrong_role": 0,
+            "mixed_pool_attracted_to_seen_t0_t1": 17
+          },
+          "mean_participation": 0.14323526667412656,
+          "mean_displacement_l2": 0.5378301366352749,
+          "mean_target_cos": 0.7550263981707118,
+          "mean_margin_108": -0.09618510457413194,
+          "mean_rank_9way": 2.4583333333333335,
+          "mean_rank_108way": 2.46875
+        },
+        "hopf_global": {
+          "total_queries": 96,
+          "buckets": {
+            "exact_hit": 57,
+            "stayed_source_root": 39,
+            "right_entity_wrong_role": 0,
+            "wrong_entity_right_role": 0,
+            "wrong_entity_wrong_role": 0,
+            "mixed_pool_attracted_to_seen_t0_t1": 75
+          },
+          "mean_participation": 1.0,
+          "mean_displacement_l2": 0.6527381300672483,
+          "mean_target_cos": 0.7909991820037354,
+          "mean_margin_108": 0.00511478731314112,
+          "mean_rank_9way": 1.4895833333333333,
+          "mean_rank_108way": 1.4895833333333333
+        },
+        "global_procrustes": {
+          "total_queries": 96,
+          "buckets": {
+            "exact_hit": 96,
+            "stayed_source_root": 0,
+            "right_entity_wrong_role": 0,
+            "wrong_entity_right_role": 0,
+            "wrong_entity_wrong_role": 0,
+            "mixed_pool_attracted_to_seen_t0_t1": 96
+          },
+          "mean_participation": 1.0,
+          "mean_displacement_l2": 0.8078666818974813,
+          "mean_target_cos": 0.8172370421447193,
+          "mean_margin_108": 0.11123719580556819,
+          "mean_rank_9way": 1.0,
+          "mean_rank_108way": 1.0
+        }
+      }
+    }
+  }
+}

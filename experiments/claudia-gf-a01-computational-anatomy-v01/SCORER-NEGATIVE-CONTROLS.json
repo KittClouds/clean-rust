@@ -1,0 +1,61 @@
+{
+  "all_passed": true,
+  "controls": {
+    "NC_A01_independent_state_init": {
+      "shared_param_ptrs": 0,
+      "shared_ws_ptr": false,
+      "arm2_unaffected_after_arm1_inplace_zero": true,
+      "passed": true
+    },
+    "NC_A02_execution_order_invariance": {
+      "e1_order_max_diff": 0.0,
+      "e4_order_max_diff": 0.0,
+      "passed": true
+    },
+    "NC_A03_instrumentation_parity": {
+      "hooks_triggered": [
+        "c_readout",
+        "q_readout",
+        "rgcn_layer",
+        "tp_core.reach_edge_net"
+      ],
+      "tp_core_bypass_note": "Confirmed E1_TPToRGCN invokes tp_core.prepare_world/compose_rounds directly rather than tp_core.forward(); hooks must attach to child nets or explicit seam wrappers.",
+      "hooked_vs_unhooked_max_diff": 0.0,
+      "passed": true
+    },
+    "NC_A04_missing_masked_tied_argmax": {
+      "gf_zero_logit_fq_acc": 0.3125,
+      "gf_zero_logit_clause_acc": 0.1689,
+      "bank_zero_logit_mode_acc": 0.5625,
+      "bank_zero_logit_cand_legality": 0.5391,
+      "bank_zero_logit_act_in_opt": 0.2778,
+      "numpy_argmax_zero_tie_always_0": true,
+      "finding": "Zero-filled logits deterministically argmax to class 0 in both gf (fq/clause=0 -> SATISFIED/first class) and bank_abi.evaluate_bank_predictions. A01 diagnostic scorers must explicitly detect exact-tie zero rows and never grant spurious accuracy credit to invalid/missing/tied outputs.",
+      "passed": true
+    },
+    "NC_A05_target_information_firewall": {
+      "gf_target_mutation_max_diff": 0.0,
+      "bank_diagnostic_entry_blocked_under_ordinary": true,
+      "passed": true
+    },
+    "NC_A06_candidate_and_branch_isolation": {
+      "world_state_invariant_to_candidate_order": true,
+      "candidate_rep_perm_equivariance_diff": 0.0,
+      "fq_invariant_to_candidate_order_diff": 0.0,
+      "passed": true
+    },
+    "NC_A07_state_integrity": {
+      "state_dict_hash_unchanged": true,
+      "world_state_hash_unchanged_across_queries": true,
+      "passed": true
+    },
+    "NC_A08_resource_accounting": {
+      "injected_allocation_mib": 64.0,
+      "measured_rss_delta_mib": 63.69,
+      "measured_private_delta_mib": 71.78,
+      "e1_param_bytes": 4317388,
+      "e1_ws_bytes_16roots": 1547776,
+      "passed": true
+    }
+  }
+}

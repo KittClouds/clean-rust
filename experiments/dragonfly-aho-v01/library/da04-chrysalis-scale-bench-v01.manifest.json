@@ -1,0 +1,28 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da04-chrysalis-scale-bench-v01",
+  "title": "DRAGONFLY-I DA-04: Chrysalis-backed store and generation economics at 25k, 100k and 200k surfaces",
+  "summary": "Release measurements of the DA-04 store and generation path with a counting allocator. At 200,000 surfaces: generation build 744 ms (T-BUILD pass); capture-compile-publish about 0.85 s (T-LIFE pass); snapshot acquisition 0.0001 ms with 0 retained bytes; publication validation 103 ms of which structural verification 58 ms (recurrence verifier; exhaustive reference 1,083 ms). Digest share 5.6 percent (T-REUSE bound 5 percent, not cleanly met). Residuals: a single relabel upsert takes 49, 291, 488 ms at 25k, 100k, 200k; bulk load 0.43, 4.2, 18.7 s. Workload is synthetic and Alex-shaped. Ratios are within-run only. AI-only engineering review; no human review.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "experiments/dragonfly-aho-v01/chrysalis-harness/src/main.rs": "6f2f3e457bcb2f9fb6ab439ff1a3c48bb414067f55b27384c07d9a40e5c403fc",
+    "rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs": "37341f57fde874eb60f19b049b8109c92153182803919b53ce8596bef10eecfb",
+    "rust/dragonfly/crates/dragonfly-aho/src/lib.rs": "86ca9302d04c95d66efdf5d45feeb9dc348ded47768adc53697fbbc8fbd9a9c4"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "chrysalis", "dragonfly-i", "da-04", "benchmark", "generation", "publication", "economics"],
+  "artifacts": [
+    {"path": "../benchmarks/DA04-CHRYSALIS-SCALE-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DA04-CHRYSALIS-SCALE-V01.json"}
+  ]
+}

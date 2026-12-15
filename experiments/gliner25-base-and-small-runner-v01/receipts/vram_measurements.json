@@ -1,0 +1,88 @@
+{
+  "vram_runs": [
+    {
+      "label": "Base_FP32_B8",
+      "precision": "fp32",
+      "batch_size": 8,
+      "baseline_gpu_mib": 3707,
+      "peak_gpu_mib": 6809,
+      "delta_gpu_mib": 3102,
+      "peak_process_vram_mib": 0,
+      "stdout": "Fast [Base_FP32_B8]: load=3611.4ms, median=1651.56ms (15.01ms/win, neural=110/110), mentions=2440, blake3=db3640531b5cb8e4"
+    },
+    {
+      "label": "Base_HybridFP16_B8",
+      "precision": "fp16-enc-fp32-head",
+      "batch_size": 8,
+      "baseline_gpu_mib": 3700,
+      "peak_gpu_mib": 5716,
+      "delta_gpu_mib": 2016,
+      "peak_process_vram_mib": 0,
+      "stdout": "Fast [Base_HybridFP16_B8]: load=2845.4ms, median=1137.11ms (10.34ms/win, neural=110/110), mentions=2444, blake3=36dc19b925695ba1"
+    },
+    {
+      "label": "Small_FP32_B8",
+      "precision": "fp32",
+      "batch_size": 8,
+      "baseline_gpu_mib": 3711,
+      "peak_gpu_mib": 5541,
+      "delta_gpu_mib": 1830,
+      "peak_process_vram_mib": 0,
+      "stdout": "Fast [Small_FP32_B8]: load=2529.1ms, median=875.50ms (7.96ms/win, neural=110/110), mentions=1560, blake3=041c31fcd779446b"
+    },
+    {
+      "label": "Small_HybridFP16_B8",
+      "precision": "fp16-enc-fp32-head",
+      "batch_size": 8,
+      "baseline_gpu_mib": 3682,
+      "peak_gpu_mib": 4978,
+      "delta_gpu_mib": 1296,
+      "peak_process_vram_mib": 0,
+      "stdout": "Fast [Small_HybridFP16_B8]: load=2410.0ms, median=709.97ms (6.45ms/win, neural=110/110), mentions=1559, blake3=2bae733c690224cb"
+    },
+    {
+      "label": "Small_HybridFP16_B16",
+      "precision": "fp16-enc-fp32-head",
+      "batch_size": 16,
+      "baseline_gpu_mib": 3680,
+      "peak_gpu_mib": 5762,
+      "delta_gpu_mib": 2082,
+      "peak_process_vram_mib": 0,
+      "stdout": "Fast [Small_HybridFP16_B16]: load=2493.9ms, median=634.46ms (5.77ms/win, neural=110/110), mentions=1556, blake3=c867dcd6e944d86c"
+    }
+  ],
+  "disk_bundles": {
+    "base_fp32_fast": {
+      "encoder_bytes": 735961683,
+      "all_7_heads_bytes": 47432190,
+      "active_4_heads_bytes": 27605101,
+      "tokenizer_bytes": 8341713,
+      "total_bundle_bytes": 791735586,
+      "total_bundle_mib": 755.06
+    },
+    "base_hybrid_fp16_fast": {
+      "encoder_bytes": 369681963,
+      "all_7_heads_bytes": 47432190,
+      "active_4_heads_bytes": 27605101,
+      "tokenizer_bytes": 8341713,
+      "total_bundle_bytes": 425455866,
+      "total_bundle_mib": 405.75
+    },
+    "small_fp32_fast": {
+      "encoder_bytes": 283500529,
+      "all_7_heads_bytes": 37067216,
+      "active_4_heads_bytes": 21682239,
+      "tokenizer_bytes": 8341713,
+      "total_bundle_bytes": 328909458,
+      "total_bundle_mib": 313.67
+    },
+    "small_hybrid_fp16_fast": {
+      "encoder_bytes": 143018234,
+      "all_7_heads_bytes": 37067216,
+      "active_4_heads_bytes": 21682239,
+      "tokenizer_bytes": 8341713,
+      "total_bundle_bytes": 188427163,
+      "total_bundle_mib": 179.7
+    }
+  }
+}

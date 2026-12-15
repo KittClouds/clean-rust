@@ -1,0 +1,64 @@
+{
+  "gate01_status": "PASS",
+  "splits": {
+    "DEV_TRAIN": 135,
+    "DEV_TUNE": 27,
+    "DEV_CONFIRM_SEALED_UNMATERIALIZED": 54
+  },
+  "pool_size": 4000,
+  "train_schedules": {
+    "s20261204": {
+      "updates": 300,
+      "batch_size": 36,
+      "total_episodes": 10800,
+      "unique_rules": 135,
+      "min_rule_freq": 60,
+      "max_rule_freq": 98,
+      "unique_templates_used": 3738
+    },
+    "s20261205": {
+      "updates": 300,
+      "batch_size": 36,
+      "total_episodes": 10800,
+      "unique_rules": 135,
+      "min_rule_freq": 58,
+      "max_rule_freq": 101,
+      "unique_templates_used": 3716
+    }
+  },
+  "tune_counts": {
+    "TUNE_K": 108,
+    "TUNE_R": 108,
+    "queries_per_branch": 1728,
+    "b3_rank4_twins": 1
+  },
+  "overlap_audit": {
+    "TUNE_K_supp_overlap_with_pool": 6,
+    "TUNE_R_supp_overlap_with_pool": 0,
+    "TUNE_K_full_tuple_overlap_with_pool": 0,
+    "TUNE_R_full_tuple_overlap_with_pool": 0
+  },
+  "references": {
+    "TUNE_K_exact_GF3": {
+      "n_queries": 1728,
+      "acc": 1.0,
+      "cll": 0.0,
+      "ident_frac": 1.0
+    },
+    "TUNE_R_exact_GF3": {
+      "n_queries": 1728,
+      "acc": 1.0,
+      "cll": 0.0,
+      "ident_frac": 1.0
+    },
+    "full_family_243_support_free_prior": {
+      "acc": 0.35069,
+      "cll": 1.09861
+    },
+    "tune_27_rule_split_prior": {
+      "acc": 0.4213,
+      "cll": 1.05682
+    }
+  },
+  "cpu_s": 27.3281
+}

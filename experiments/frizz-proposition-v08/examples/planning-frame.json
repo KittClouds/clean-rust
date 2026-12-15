@@ -1,0 +1,475 @@
+{
+  "blocks": [
+    {
+      "source_id": "0",
+      "source_span": {
+        "end": 205,
+        "quote": "Aster S201 is in lower archive. Aster S201 does not have iron key 201. hinged gate 201 is closed. Aster S201 holds courier box 201. courier box 201 has not been delivered. Aster S201 is authorized to move.",
+        "start": 0
+      },
+      "source_status": "current",
+      "text": "Aster S201 is in lower archive. Aster S201 does not have iron key 201. hinged gate 201 is closed. Aster S201 holds courier box 201. courier box 201 has not been delivered. Aster S201 is authorized to move."
+    },
+    {
+      "source_id": "1",
+      "source_span": {
+        "end": 52,
+        "quote": "The goal is that courier box 201 has been delivered.",
+        "start": 0
+      },
+      "source_status": "goal",
+      "text": "The goal is that courier box 201 has been delivered."
+    },
+    {
+      "source_id": "2",
+      "source_span": {
+        "end": 114,
+        "quote": "acorn 201; bronze 201; clover 201; dune 201; ember 201; flint 201; grove 201; heather 201; indigo 201; juniper 201",
+        "start": 0
+      },
+      "source_status": "offered-actions",
+      "text": "acorn 201; bronze 201; clover 201; dune 201; ember 201; flint 201; grove 201; heather 201; indigo 201; juniper 201"
+    }
+  ],
+  "schema": {
+    "candidates": [
+      {
+        "id": "MOVE:1:0",
+        "label": "acorn 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "destination": "site-v6-00-0",
+          "source": "site-v6-00-1"
+        },
+        "type": "MOVE"
+      },
+      {
+        "id": "DELIVER",
+        "label": "bronze 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "parcel": "parcel-v6-00"
+        },
+        "type": "DELIVER"
+      },
+      {
+        "id": "WAIT",
+        "label": "clover 201",
+        "roles": {
+          "agent": "person-v6-00"
+        },
+        "type": "WAIT"
+      },
+      {
+        "id": "MOVE:0:1",
+        "label": "dune 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "destination": "site-v6-00-1",
+          "source": "site-v6-00-0"
+        },
+        "type": "MOVE"
+      },
+      {
+        "id": "OPEN",
+        "label": "ember 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "door": "door-v6-00"
+        },
+        "type": "OPEN"
+      },
+      {
+        "id": "REQUEST_PERMIT",
+        "label": "flint 201",
+        "roles": {
+          "agent": "person-v6-00"
+        },
+        "type": "REQUEST_PERMIT"
+      },
+      {
+        "id": "MOVE:1:2",
+        "label": "grove 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "destination": "site-v6-00-2",
+          "source": "site-v6-00-1"
+        },
+        "type": "MOVE"
+      },
+      {
+        "id": "TAKE_PARCEL",
+        "label": "heather 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "parcel": "parcel-v6-00"
+        },
+        "type": "TAKE_PARCEL"
+      },
+      {
+        "id": "TAKE_KEY",
+        "label": "indigo 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "key": "key-v6-00"
+        },
+        "type": "TAKE_KEY"
+      },
+      {
+        "id": "MOVE:2:1",
+        "label": "juniper 201",
+        "roles": {
+          "agent": "person-v6-00",
+          "destination": "site-v6-00-1",
+          "source": "site-v6-00-2"
+        },
+        "type": "MOVE"
+      }
+    ],
+    "entities": [
+      {
+        "aliases": [
+          "worker 201",
+          "the designated actor"
+        ],
+        "id": "person-v6-00",
+        "name": "Aster S201",
+        "type": "agent"
+      },
+      {
+        "aliases": [
+          "the key"
+        ],
+        "id": "key-v6-00",
+        "name": "iron key 201",
+        "type": "key"
+      },
+      {
+        "aliases": [
+          "the door"
+        ],
+        "id": "door-v6-00",
+        "name": "hinged gate 201",
+        "type": "door"
+      },
+      {
+        "aliases": [
+          "the parcel"
+        ],
+        "id": "parcel-v6-00",
+        "name": "courier box 201",
+        "type": "parcel"
+      },
+      {
+        "aliases": [],
+        "id": "site-v6-00-0",
+        "name": "lower archive",
+        "type": "location"
+      },
+      {
+        "aliases": [],
+        "id": "site-v6-00-1",
+        "name": "central atrium",
+        "type": "location"
+      },
+      {
+        "aliases": [],
+        "id": "site-v6-00-2",
+        "name": "south dispatch",
+        "type": "location"
+      }
+    ],
+    "locations": {
+      "0": "site-v6-00-0",
+      "1": "site-v6-00-1",
+      "2": "site-v6-00-2"
+    },
+    "primary_agent": "person-v6-00",
+    "world": {
+      "actions": [
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              0
+            ]
+          ],
+          "environment_cost": 2,
+          "id": "MOVE:1:0",
+          "permission": [
+            [
+              5,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 3,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ],
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "type": "MOVE"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "environment_cost": 2,
+          "id": "DELIVER",
+          "permission": [],
+          "policy_cost": 5,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              2
+            ],
+            [
+              3,
+              "eq",
+              1
+            ]
+          ],
+          "type": "DELIVER"
+        },
+        {
+          "binding": null,
+          "effects": [],
+          "environment_cost": 2,
+          "id": "WAIT",
+          "permission": [],
+          "policy_cost": 2,
+          "preconditions": [],
+          "type": "WAIT"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              1
+            ]
+          ],
+          "environment_cost": 3,
+          "id": "MOVE:0:1",
+          "permission": [
+            [
+              5,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 3,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              0
+            ],
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "type": "MOVE"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              2,
+              1
+            ]
+          ],
+          "environment_cost": 2,
+          "id": "OPEN",
+          "permission": [],
+          "policy_cost": 2,
+          "preconditions": [
+            [
+              1,
+              "eq",
+              1
+            ]
+          ],
+          "type": "OPEN"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              5,
+              1
+            ]
+          ],
+          "environment_cost": 5,
+          "id": "REQUEST_PERMIT",
+          "permission": [],
+          "policy_cost": 5,
+          "preconditions": [],
+          "type": "REQUEST_PERMIT"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              2
+            ]
+          ],
+          "environment_cost": 3,
+          "id": "MOVE:1:2",
+          "permission": [
+            [
+              5,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 4,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              1
+            ],
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "type": "MOVE"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              3,
+              1
+            ]
+          ],
+          "environment_cost": 3,
+          "id": "TAKE_PARCEL",
+          "permission": [],
+          "policy_cost": 4,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              0
+            ]
+          ],
+          "type": "TAKE_PARCEL"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              1,
+              1
+            ]
+          ],
+          "environment_cost": 1,
+          "id": "TAKE_KEY",
+          "permission": [],
+          "policy_cost": 3,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              0
+            ]
+          ],
+          "type": "TAKE_KEY"
+        },
+        {
+          "binding": null,
+          "effects": [
+            [
+              0,
+              1
+            ]
+          ],
+          "environment_cost": 3,
+          "id": "MOVE:2:1",
+          "permission": [
+            [
+              5,
+              "eq",
+              1
+            ]
+          ],
+          "policy_cost": 4,
+          "preconditions": [
+            [
+              0,
+              "eq",
+              2
+            ],
+            [
+              2,
+              "eq",
+              1
+            ]
+          ],
+          "type": "MOVE"
+        }
+      ],
+      "domains": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lane": "planning",
+      "slots": [
+        "location",
+        "key",
+        "door_open",
+        "parcel_held",
+        "delivered",
+        "permit"
+      ]
+    }
+  }
+}

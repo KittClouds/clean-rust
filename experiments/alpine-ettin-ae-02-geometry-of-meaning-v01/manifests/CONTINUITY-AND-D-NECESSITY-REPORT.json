@@ -1,0 +1,192 @@
+{
+  "schema": "ae02.continuity_and_d_necessity/1",
+  "capsule_roundtrip_and_tamper": {
+    "schema": "ae02.capsule_roundtrip_tamper/1",
+    "all_passed": true,
+    "checks": [
+      {
+        "case": "roundtrip_v1_valid",
+        "expected_ok": true,
+        "actual_ok": true,
+        "stdout": "{\"capability_id\":\"ae02_h3_seam_three_clock_v1\",\"format_version\":1,\"ok\":true}"
+      },
+      {
+        "case": "roundtrip_v2_valid",
+        "expected_ok": true,
+        "actual_ok": true,
+        "stdout": "{\"capability_id\":\"ae02_h3_seam_three_clock_v1\",\"format_version\":2,\"ok\":true}"
+      },
+      {
+        "case": "tamper_payload_byte_fail_closed",
+        "expected_ok": false,
+        "actual_ok": false,
+        "stderr": "ERROR: Sha256Mismatch",
+        "passed": true
+      },
+      {
+        "case": "tamper_hmac_tag_fail_closed",
+        "expected_ok": false,
+        "actual_ok": false,
+        "stderr": "ERROR: HmacMismatch",
+        "passed": true
+      },
+      {
+        "case": "wrong_parent_gen_fail_closed",
+        "expected_ok": false,
+        "actual_ok": false,
+        "stderr": "ERROR: WrongParentGen",
+        "passed": true
+      },
+      {
+        "case": "wrong_schema_id_fail_closed",
+        "expected_ok": false,
+        "actual_ok": false,
+        "stderr": "ERROR: SchemaMismatch",
+        "passed": true
+      },
+      {
+        "case": "truncated_capsule_fail_closed",
+        "expected_ok": false,
+        "actual_ok": false,
+        "stderr": "ERROR: TooShort",
+        "passed": true
+      },
+      {
+        "case": "cross_version_downgrade_fail_closed",
+        "expected_ok": false,
+        "actual_ok": false,
+        "stderr": "ERROR: Sha256Mismatch",
+        "passed": true
+      }
+    ]
+  },
+  "cold_subprocess_continuity_regimes": {
+    "CR0": {
+      "regime": "CR0",
+      "evals": {
+        "A_swap01": false,
+        "B_move10": false,
+        "C_copy10": true,
+        "AoB_swap_then_move": false,
+        "BoC_move_then_copy": true
+      },
+      "score": 0.4
+    },
+    "CR1": {
+      "regime": "CR1",
+      "evals": {
+        "A_swap01": true,
+        "B_move10": true,
+        "C_copy10": true,
+        "AoB_swap_then_move": true,
+        "BoC_move_then_copy": true
+      },
+      "score": 1.0
+    },
+    "CR2": {
+      "regime": "CR2",
+      "evals": {
+        "A_swap01": false,
+        "B_move10": false,
+        "C_copy10": true,
+        "AoB_swap_then_move": false,
+        "BoC_move_then_copy": false
+      },
+      "score": 0.2
+    },
+    "CR3": {
+      "regime": "CR3",
+      "evals": {
+        "A_swap01": true,
+        "B_move10": true,
+        "C_copy10": true,
+        "AoB_swap_then_move": true,
+        "BoC_move_then_copy": true
+      },
+      "score": 1.0
+    }
+  },
+  "ex_horizon_sweep": [
+    {
+      "H": 0,
+      "retain_A": true,
+      "retain_B": true,
+      "compose_AoB": true,
+      "all_ok": true
+    },
+    {
+      "H": 1,
+      "retain_A": true,
+      "retain_B": true,
+      "compose_AoB": true,
+      "all_ok": true
+    },
+    {
+      "H": 2,
+      "retain_A": true,
+      "retain_B": true,
+      "compose_AoB": true,
+      "all_ok": true
+    },
+    {
+      "H": 4,
+      "retain_A": true,
+      "retain_B": true,
+      "compose_AoB": true,
+      "all_ok": true
+    },
+    {
+      "H": 8,
+      "retain_A": true,
+      "retain_B": true,
+      "compose_AoB": true,
+      "all_ok": true
+    },
+    {
+      "H": 16,
+      "retain_A": true,
+      "retain_B": true,
+      "compose_AoB": true,
+      "all_ok": true
+    },
+    {
+      "H": 32,
+      "retain_A": true,
+      "retain_B": true,
+      "compose_AoB": true,
+      "all_ok": true
+    }
+  ],
+  "ex_distractor_sweep": [
+    {
+      "D_conflict_sham": 0,
+      "retain_A": true
+    },
+    {
+      "D_conflict_sham": 1,
+      "retain_A": true
+    },
+    {
+      "D_conflict_sham": 2,
+      "retain_A": true
+    },
+    {
+      "D_conflict_sham": 4,
+      "retain_A": true
+    },
+    {
+      "D_conflict_sham": 8,
+      "retain_A": true
+    }
+  ],
+  "d_necessity_assay": {
+    "pre_shock_Q_eA_eq_Q_eB": true,
+    "cr3_consolidated_A_retains_truth": true,
+    "cr3_fragile_B_updates_on_shock": true,
+    "cr3_post_shock_state_l2_diff": 5.33764,
+    "cr1_stripped_d_A_retains": false,
+    "cr1_stripped_d_B_retains": false,
+    "cr1_post_shock_state_l2_diff": 0.0,
+    "d_necessity_demonstrated": true
+  }
+}

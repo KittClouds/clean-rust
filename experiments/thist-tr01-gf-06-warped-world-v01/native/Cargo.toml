@@ -1,0 +1,25 @@
+[package]
+name = "thist_gf06"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Greenfield VI, The Warped World. Isolated research crate. The GF03 crate is used unmodified by path
+# (preserved generation 5c83f929 carries it).
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+num-bigint = "0.4"
+num-rational = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+thist_gf03 = { path = "../../thist-tr01-gf-03-moving-forest-v01/native" }
+
+[profile.release]
+debug = false
+
+[workspace]

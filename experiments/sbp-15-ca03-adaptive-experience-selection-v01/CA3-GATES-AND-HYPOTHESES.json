@@ -1,0 +1,103 @@
+{
+  "campaign": "sbp-15-ca03-adaptive-experience-selection-v01",
+  "gates": {
+    "Gate_P_prerequisite_repair": {
+      "pass": true,
+      "details": {
+        "parent_stage_p_a002": true
+      }
+    },
+    "Gate_CA3_A_freeze_and_isolation": {
+      "pass": true,
+      "details": {
+        "freeze_drift": 0
+      }
+    },
+    "Gate_CA3_B_exact_witnesses": {
+      "pass": true,
+      "details": {
+        "a1_blind": 3.7011764705882353,
+        "a2_cost": 3
+      }
+    },
+    "Gate_CA3_C_phase_b_complete": {
+      "pass": true,
+      "details": {
+        "cell_arm_rows": 66,
+        "d8_p1_cached_q": 81.34166666666667
+      }
+    },
+    "Gate_CA3_D_stage_c_fair": {
+      "pass": true,
+      "details": {
+        "cell_budget_policy_rows": 128
+      }
+    },
+    "Gate_CA3_E_stage_d_complete": {
+      "pass": true,
+      "details": {
+        "dev_d5_th": "inf",
+        "dev_d6_th": "inf"
+      }
+    },
+    "Gate_CA3_F_stage_e_reciprocal_and_controls": {
+      "pass": true,
+      "details": {
+        "e0_d4_rec": 1.0,
+        "e2_no_inv_esc": 0.5355555555555555,
+        "e3_sham_esc": 0.5188888888888888
+      }
+    },
+    "Gate_CA3_G_preservation_and_costs": {
+      "pass": true,
+      "details": {
+        "total_forks": 20,
+        "prior_maps_exact": 20,
+        "donor_off_selector_escape_100": 20,
+        "selector_invalidated_drops": 20
+      }
+    },
+    "Gate_CA3_H_reproducibility_and_resources": {
+      "pass": true,
+      "details": {
+        "tree_peak_mib": 74.586,
+        "eval_wall_s": 333.6026452999795
+      }
+    }
+  },
+  "all_gates_pass": true,
+  "hypotheses": {
+    "CA3-H1_transported_rank_selection": {
+      "status": "supported",
+      "evidence": "A1 exact GL(3,2) rank=3.0 vs blind 3.701176 (-18.94%); A4 120/120 independent rescue vs 0/120 redundant; ordinary static/pooled rank solver ties at 3.0 when geometry known."
+    },
+    "CA3-H2_selector_acquisition_in_hidden_worlds": {
+      "status": "supported_with_control_caveat",
+      "evidence": "Phase B d=8 p=1 cached=81.34 vs blind=94.17 queries (-13.4%); ordinary zero-cache public-x (40.0) and known-linear controls tie cached d=4."
+    },
+    "CA3-H3_cross_task_cost_reduction": {
+      "status": "supported_when_stable_scoped",
+      "evidence": "Gain holds iff mapping retention p > 0 exceeds validation/update cost; at p=0.0 drift eliminates reuse gain and adaptive drift-repair reverts safely to blind expectation."
+    },
+    "CA3-H4_goal_directed_info_value": {
+      "status": "supported_when_anisotropic_scoped",
+      "evidence": "C1 exact 617x risk-gain contrast (50.0 vs 0.081); heterogeneous goal MSE 0.47576 vs D-opt 0.56061, while deterministic preplanned same-info ties exact-for-exact under known Gaussian covariance."
+    },
+    "CA3-H5_nonmyopic_allocation_and_reset": {
+      "status": "scoped_no_forced_superiority",
+      "evidence": "A3 scout+probe 1.0 vs myopic 0.50; D1 exact [1,0,1]=1.88237 vs known-mode 1.52031; in continuous DEV-calibrated chains D5 b=4 k=30 loss=0.00134 vs D1 0.00163, D6 b=12 k=100 loss=0.00001 (resets=0.00)."
+    },
+    "CA3-H6_reciprocal_enablement_and_inverse_necessity": {
+      "status": "supported",
+      "evidence": "Stage E d=4 full reciprocal B3 recovery=100.0% (all-hyperplane escape=100.0%) vs no-inverse rank-only=53.6%, sham GL=51.9%, stale pi0=53.6%; centralized same-info (100.0%) & raw-forwarding tie on equal info."
+    },
+    "CA3-H7_drift_and_invalidation": {
+      "status": "supported",
+      "evidence": "Stale pi0 escape=53.6%, Phase B p=0.5 drift recovery maintains 100% competence via rank check & adaptive basis update, Stage F invalidation forks 20/20."
+    },
+    "CA3-H8_multi_dimensional_economics": {
+      "status": "supported_scoped_to_amortization",
+      "evidence": "Break-even requires (H-1)*p*(E_blind-d) > calibration + basis wire + validation cost; Stage P-a002 F5 conservative certificate negative economics preserved honestly (33.3% vs F6-U 66.7%)."
+    }
+  }
+}

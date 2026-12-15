@@ -1,0 +1,503 @@
+{
+  "schema": "fob_v4.expedition0_receipt/v1",
+  "run_key": "research:run:genesis-fob-v4:expedition0:20261201T061631Z",
+  "predecessor_run_key": "research:run:genesis-v4-02g:admission-geometry-step0:20261201T052355Z",
+  "authority_status": "proposed",
+  "retention_class": "metadata_only",
+  "hash_source": "client",
+  "generated_utc": "20261201T061631Z",
+  "classification": "Expedition 0 (FOB-0A/0B/0C/0D). Evidence is proposed, not verified or promoted.",
+  "canonical_identity": {
+    "root": "gen-engine",
+    "repository_head": "bf00cfb006c47d7e8bf15ca46ebd4cbb4e55f089",
+    "gen_engine_tracked_by_git": false,
+    "toolchain": {
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)"
+    },
+    "files_compared": 25,
+    "pre_post_identical": true,
+    "pre_manifest_sha256": "d84f8b0187e7d4ceb6b771a33c6010977594c05ecf7ce30cb68702aba1bc15b6",
+    "post_manifest_sha256": "d84f8b0187e7d4ceb6b771a33c6010977594c05ecf7ce30cb68702aba1bc15b6",
+    "canonical_src_modified": false
+  },
+  "isolated_tree": {
+    "path": "gen-engine-fob-v4",
+    "src_and_build": {
+      "scope": [
+        "src",
+        "tests",
+        "examples",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "file_count": 30,
+      "aggregate_sha256": "3d2641ac59eba7c5af10b151af75329b96cad49f83772f363f509a36889790b0"
+    },
+    "fob_obs_rs": {
+      "path": "gen-engine-fob-v4/src/fob_obs.rs",
+      "sha256": "34fef867f0072f4431ee5ecccb57dcc0b7f2d99a4221c2c9c830e63e1682a198",
+      "bytes": 4741,
+      "class": "source"
+    }
+  },
+  "reference_tree": {
+    "path": "gen-engine-fob-v4-ref",
+    "src_and_build": {
+      "scope": [
+        "src",
+        "tests",
+        "examples",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "file_count": 27,
+      "aggregate_sha256": "c5d05f360de7c18ebf088a845ce3f4965dd5c81c330d86ad0933032838fb08c2"
+    }
+  },
+  "corpora": {
+    "scale_dev": {
+      "generator": "SCALE-DEV-V01 (splitmix64, vocabulary 50,000)",
+      "seeds": "101 to 601 per run",
+      "manifest": "gen-engine/fob-v4/bench-dev/SCALE_DEV_V01_MANIFEST.json"
+    },
+    "longprose_dev": {
+      "source": "Python 3.13 pydoc_data.topics (81 topics, PSF licence)",
+      "source_sha256": "b8ae34d3973be1f33fa55d23ae3b1fa7da57bd1b945389c86259538f7114e344",
+      "selection_seed": 20261201,
+      "sections": 101,
+      "sections_sha256": "91c89c5e4dc45114a79005d5227f7592f639342733f3b52b988ad770955cf7a9",
+      "firewall_check": "8-word shingle overlap with S01 and R23 exposed corpora: 0 shared shingles over 16,924 exposed shingles"
+    }
+  },
+  "verification": {
+    "source": "gen-engine/fob-v4/FOB_V4_M1_VERIFICATION_V01.json",
+    "reference_vs_sink_disabled_full_equal": true,
+    "reference_vs_sink_enabled_equal": true,
+    "touched_cap_zero_mutation_control_equal": true,
+    "golden_checked": 7120,
+    "golden_mismatches": 0,
+    "historical_parity_asserts": 7200,
+    "cargo_tests": {
+      "lib_unit": 31,
+      "acq_v01_gates": 11,
+      "entropy_gates": 5,
+      "historical_parity": 1,
+      "v3_math_gates": 6
+    },
+    "telemetry_rs_sha256": "80f71d588d0191bdb75a9cdcacfdbf33a647bece502542cb0e1b3cafe33f80f1",
+    "stage_telemetry_512_byte_assert": "unchanged"
+  },
+  "firewall": {
+    "g0_t2_opened": false,
+    "original_gate4_opened": false,
+    "sealed_or_protected_populations_opened": false,
+    "custody_or_credential_material_opened": false,
+    "exposed_material_used": "S01 and R23 used only for 8-word shingle duplicate checks and as the exposed diagnostic battery already used by prior steps",
+    "external_data": "Python 3.13 bundled pydoc topics only (public licence); no network source"
+  },
+  "scope_confirmations": {
+    "canonical_source_modified": false,
+    "new_retrieval_operator_implemented": false,
+    "h19_arm_implemented": false,
+    "v4_01b_implemented": false,
+    "v4_scale_implemented": false,
+    "neural_computation": false,
+    "promotion": false
+  },
+  "dispositions": [
+    "FOB_BASELINE_CONSOLIDATED",
+    "M1_OBSERVATION_INFRASTRUCTURE_VERIFIED",
+    "M1_TELEMETRY_PARTIALLY_RESOLVED",
+    "BENCH_DEV_PARTIAL",
+    "RESOURCE_LIMIT_IDENTIFIED",
+    "ENGINE_PHYSICS_SPEC_COMPLETE",
+    "BOUND_DERIVATION_UNRESOLVED",
+    "READY_FOR_V4_01B_REVIEW (review recommendation only)",
+    "READY_FOR_V4_SCALE_REVIEW (review recommendation only)"
+  ],
+  "blockers_and_gaps": [
+    "Historical GEN-ACQ v02 lock: four source hashes do not match current bytes; locked bytes not recovered (NOT_RECONCILED)",
+    "Winner-level telemetry (per document per group identity and quality) and acquire-internal split not exported (BLOCKED_BY_TELEMETRY / UNCOMPUTED)",
+    "LONGPROSE-DEV has 101 sections; target 200 to 400 not met; corpus source requires owner confirmation",
+    "100 K x 512 and 1 M x 64 not executed (preflight ceiling); query groups 64 and 128 generated but not executed under cap-32",
+    "Per-candidate coherence ceilings, corpus max impact M_e and the f32 envelope constants (E32) remain open",
+    "Registered link error: V4-02G run was linked to the T2a run with the rationale that V4-02G uses the T2a observation record; V4-02G did not read T2a outputs. Could not be removed with available tools",
+    "The 7,200 historical claim is reproduced by the existing test only, not a separate V4-01A run"
+  ],
+  "outputs": [
+    {
+      "path": "gen-engine/fob-v4/FOB_V4_BASELINE_MANIFEST_V01.json",
+      "sha256": "26797f480d2a11d638faec052a8d3391bdefe5f7fb8c5e9bb3bcee8be7775fe4",
+      "bytes": 26771,
+      "class": "corpus_manifest"
+    },
+    {
+      "path": "gen-engine/fob-v4/FOB_V4_CANONICAL_IDENTITY_POST.json",
+      "sha256": "d84f8b0187e7d4ceb6b771a33c6010977594c05ecf7ce30cb68702aba1bc15b6",
+      "bytes": 13202,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/FOB_V4_CANONICAL_IDENTITY_PRE.json",
+      "sha256": "d84f8b0187e7d4ceb6b771a33c6010977594c05ecf7ce30cb68702aba1bc15b6",
+      "bytes": 13202,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/FOB_V4_EXPEDITION0_FINDINGS_V01.md",
+      "sha256": "41682bb3a8d102f5ec48cb0379c92bce61e89e773c2379fb9ec5646d9505810b",
+      "bytes": 15833,
+      "class": "deliverable"
+    },
+    {
+      "path": "gen-engine/fob-v4/FOB_V4_M1_RESOURCE_MEASUREMENTS_V01.json",
+      "sha256": "2dcd9f010c393ecee5165bda81af5694ecd6fa73c3d906395747764782cd46be",
+      "bytes": 4291,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/FOB_V4_M1_SCHEMA_V01.json",
+      "sha256": "d29a92bd402e401b80d58377afad23ac2eb9265e07c9577feac3ee57f085e110",
+      "bytes": 3880,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/FOB_V4_M1_TELEMETRY_PATCH_V01.diff",
+      "sha256": "fd81b5052147c780332c9093655b62aa77cda6aaed549ce66095594d5bc7163c",
+      "bytes": 8620,
+      "class": "patch"
+    },
+    {
+      "path": "gen-engine/fob-v4/FOB_V4_M1_VERIFICATION_V01.json",
+      "sha256": "2c0f49f54ce6eff519e1b177378a122509566c35875c21972f35d5215f7c3a3e",
+      "bytes": 2608,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/FOB_V4_OOV_RECONCILIATION_V01.json",
+      "sha256": "00eb3e674fc86d81d1ea7232aeedd29df0846dbee50fd0554bd259bfdf6937ae",
+      "bytes": 16875,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/GENESIS_ENGINE_PHYSICS_SPEC_V01.md",
+      "sha256": "97a7c39afd63a9a0a06b2b72193c74d4be7f5ad406270411977c99a4c3f749cf",
+      "bytes": 8837,
+      "class": "design_only"
+    },
+    {
+      "path": "gen-engine/fob-v4/V4_01B_BOUND_DERIVATION_V01.json",
+      "sha256": "c26fe85f36903859724172eb597f6f8038db3503aba4965b9d8912d444f66121",
+      "bytes": 7892,
+      "class": "design_only"
+    },
+    {
+      "path": "gen-engine/fob-v4/V4_01B_EXPERIMENT_LOCK_PROPOSAL_V01.md",
+      "sha256": "74f5daaaf669e2f793f4472ed3b8b99e14f514ec152dc9a3ff4bceab9ec85dd2",
+      "bytes": 4430,
+      "class": "design_only"
+    },
+    {
+      "path": "gen-engine/fob-v4/V4_SCALE_ARCHITECTURE_PROPOSAL_V01.md",
+      "sha256": "51c1e159ddbeed82ef2da9fb102a3f9557ffdbdd30293afd9cd93630c67cad2e",
+      "bytes": 6174,
+      "class": "design_only"
+    },
+    {
+      "path": "gen-engine/fob-v4/branch_diff_stats.json",
+      "sha256": "c26c7c0d588fa1e3e90cd1cb8f6024504ef03134ce472a9e5b8f0591ed844c10",
+      "bytes": 3661,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/fob0a_baseline_manifest.py",
+      "sha256": "5b7d4099d155c7ce4be2aab0fa18e031b944e5266bc2d5785e02ab8533467abf",
+      "bytes": 16562,
+      "class": "script_python"
+    },
+    {
+      "path": "gen-engine/fob-v4/fob0a_canonical_identity.py",
+      "sha256": "2bfd0eaca4e615e8a7fc511301fcb5ae9f2a46e16721b7c39ee840400e5309c4",
+      "bytes": 5676,
+      "class": "script_python"
+    },
+    {
+      "path": "gen-engine/fob-v4/fob0b_build.py",
+      "sha256": "f84058312e467ef9b6d1fa6a886a716f2c6e93d63876268a94d0cde9491519f7",
+      "bytes": 12293,
+      "class": "script_python"
+    },
+    {
+      "path": "gen-engine/fob-v4/fob0c_longprose_prepare.py",
+      "sha256": "aabc82af5ab416f913176f378a74781693301111bc7ca7ae88413a6e139b4a1a",
+      "bytes": 8550,
+      "class": "script_python"
+    },
+    {
+      "path": "gen-engine/fob-v4/fob0c_scale.rs",
+      "sha256": "b11a510307e01d3b45344d66100ed0e3597255515bb9eb0ffb51ffd872e21587",
+      "bytes": 15077,
+      "class": "script_rust"
+    },
+    {
+      "path": "gen-engine/fob-v4/fob0c_summarize.py",
+      "sha256": "6b8f25e047285ce294e17767d8908d37e569aea0a93fa1935ec2d7a1f083b0ba",
+      "bytes": 8456,
+      "class": "script_python"
+    },
+    {
+      "path": "gen-engine/fob-v4/fob0d_longprose.rs",
+      "sha256": "70bf0ac9fc5f9eb36e5b25a05ac88b196293a495567142629cd2cb1af4e7033b",
+      "bytes": 5452,
+      "class": "script_rust"
+    },
+    {
+      "path": "gen-engine/fob-v4/fob_h19_reconcile.py",
+      "sha256": "3b2ec71e5e9192a659938281f1b19a863fa751cf6b80e6cd7b1920023bd48254",
+      "bytes": 5390,
+      "class": "script_python"
+    },
+    {
+      "path": "gen-engine/fob-v4/fob_resource.rs",
+      "sha256": "6f97a8d4c4dc5b5916c1059090bb900c9b09005af6fead4b6cb852e4a9e59271",
+      "bytes": 11342,
+      "class": "script_rust"
+    },
+    {
+      "path": "gen-engine/fob-v4/fob_verify.rs",
+      "sha256": "1f1ae1f1e548e760c83c87d84a87904e299dd42fee51c84fb85991cffc6780e0",
+      "bytes": 11219,
+      "class": "script_rust"
+    },
+    {
+      "path": "gen-engine/fob-v4/patch_m1.py",
+      "sha256": "61df9485181eaac780eb437b98159581f3192b724b3382040d5f21982bde4d4c",
+      "bytes": 8776,
+      "class": "script_python"
+    },
+    {
+      "path": "gen-engine/fob-v4/verify_fob_off.json",
+      "sha256": "287bb33e71b7b2d640d97ca6863ef4874ae9292ca2b36f562bb777b604d24413",
+      "bytes": 329550,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/verify_fob_sink_build.json",
+      "sha256": "f915ff94d39ce97963309ff251c1a0263a80f4c741ea26007a61608a2de8adce",
+      "bytes": 329553,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/verify_obs.json",
+      "sha256": "2565364ad4b1d8856f2e47ebc92faa9c7d2c652ebedc9728ce85ef011c59ced0",
+      "bytes": 13872764,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/verify_obs_cap0.json",
+      "sha256": "fb7c9d6673058695d0df58b5342455fdf6d884874328b4b1332948fb8a4a4fd8",
+      "bytes": 2591770,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/verify_reference.json",
+      "sha256": "287bb33e71b7b2d640d97ca6863ef4874ae9292ca2b36f562bb777b604d24413",
+      "bytes": 329550,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/verify_sink_cap0.json",
+      "sha256": "f915ff94d39ce97963309ff251c1a0263a80f4c741ea26007a61608a2de8adce",
+      "bytes": 329553,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/LONGPROSE_DEV_V01_BASELINE_RESULTS.json",
+      "sha256": "bb035f9b65d995956e53bf6c3c316dd70b44969908fb5b8af032a60a3d942f62",
+      "bytes": 16183,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/LONGPROSE_DEV_V01_MANIFEST.json",
+      "sha256": "4b33cfd5afabbc26ead23a4c3d6b8748b34338ee028b011f3602730f7d977af5",
+      "bytes": 843,
+      "class": "corpus_manifest"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/LONGPROSE_DEV_V01_SECTIONS.json",
+      "sha256": "4532a494f87fef21a7825fae0bd2ee3534796f3d798325ff350d7dde0c8356cb",
+      "bytes": 610125,
+      "class": "corpus_manifest"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/LONGPROSE_DEV_V01_SMOKE_QUERIES.json",
+      "sha256": "cfcdd2491f33e6236080a90d9fe4b235b36be9fd82f2c980a03b9d20d708218c",
+      "bytes": 9213,
+      "class": "corpus_manifest"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/LONGPROSE_DEV_V01_STATS.json",
+      "sha256": "4eea6445f13418294f3455d1ce0f5c2eee422fc4c6bd03827d87fb3a5421ecf9",
+      "bytes": 1202,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S1_docs1k_len64_mixed_g32.json",
+      "sha256": "a27e4dd0921f8d85ec0185be79e64d13084bc7923cad2b44a1902a161d848b73",
+      "bytes": 2357,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S1_docs1k_len64_mixed_g8.json",
+      "sha256": "77184401a2356b13657883090a70f62c59f772156120c784084bbaede3f57b7f",
+      "bytes": 2336,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S2_docs100k_len64_mixed_g8.json",
+      "sha256": "5f4f0245597738ffe4a274186e8ed35e482fa51d6f0825fe5fd9b1ea5096658b",
+      "bytes": 2406,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S2_docs10k_len64_mixed_g8.json",
+      "sha256": "334dba14a5ab312c668ab60b472e287e7903796d6c6405d073cff7444089c18c",
+      "bytes": 2372,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S3_docs100k_len512_mixed_g8.json",
+      "sha256": "67232ce2b5f191fc2d1fb85aec5f5f702342c5f0c3ec76bfef8424c148f3a9ba",
+      "bytes": 149,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S3_docs10k_len1500_mixed_g8.json",
+      "sha256": "62de3d0d7229ede955e8ddb83f1457234201cce843b2f9e90c01331842ee395a",
+      "bytes": 2385,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S3_docs10k_len512_mixed_g8.json",
+      "sha256": "01a5d12ab56b79eb1a072cb457e1a28874e7b131f1a0a62219f3b44dc00d20e0",
+      "bytes": 2419,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S3_docs1M_len64_analytic_dryrun.json",
+      "sha256": "ecfe75f2fc1ec539b2426689ac5bb9d5e059d9737c208044c3250e941755b2c2",
+      "bytes": 154,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S4_docs10k_len64_mixed_g128_generated.json",
+      "sha256": "da9c9cedb904891106fe6d41b93bf6397e45f5d5b55710916433b8111456db09",
+      "bytes": 1838,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S4_docs10k_len64_mixed_g32.json",
+      "sha256": "ed60bb1373b1d893064a5da1488011ad2d2f5b571dd509ba726b3112588cc525",
+      "bytes": 2385,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S4_docs10k_len64_mixed_g64_generated.json",
+      "sha256": "0436e4f42532831d7c0dd50d31985a7609366765e957234e237f3844635a892a",
+      "bytes": 1836,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S4_docs10k_len64_mixed_g8.json",
+      "sha256": "0bd297ebb97c6b6152f7b189479c276139ff48bf98ce92849aa3fda613207988",
+      "bytes": 2387,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S5_docs10k_len64_moderate_g8.json",
+      "sha256": "0ca8e8529d256630a7b900e8833e8f4ad2738dfd4ee1b0aaef75062bf6296dc1",
+      "bytes": 2380,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S5_docs10k_len64_rare_g8.json",
+      "sha256": "d42edb4f67317037f09f7792bcce894e9c9f53be642f6d3663e0eb4df04825a9",
+      "bytes": 2340,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S5_docs10k_len64_ubiquitous_g8.json",
+      "sha256": "d97beefa8200a8e493d3831d4550efda91d364a601a314c5146d7e965b494f71",
+      "bytes": 2401,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S6_docs10k_len64_burst05_g8.json",
+      "sha256": "c226004fe14b9733ae0399ade810f5b998e8978c7b5bcdc871a6df1399d53aca",
+      "bytes": 2399,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S6_docs10k_len64_burst0_g8.json",
+      "sha256": "0761fa14d1ea4d7f21b636340fcc21a1296ff0f730a7aa888d9d8bbf1e05b2dd",
+      "bytes": 2388,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S7_docs10k_len64_id05_g8.json",
+      "sha256": "3a45745ff179ec17d4cfee14762d5511d542b3d71618c3368724fb5a1513befd",
+      "bytes": 2374,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/S7_docs10k_len64_id0_g8.json",
+      "sha256": "62d9786411769f9375e0011f8d9ac4fbcbb1fad1d55b64582854e4e447f027c8",
+      "bytes": 2382,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/SCALE_DEV_V01_BASELINE_RESULTS.json",
+      "sha256": "a39c588b079073e79950ee12023580b7780dbe327ea5c0f4f43061be51f55314",
+      "bytes": 26910,
+      "class": "run_record"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/SCALE_DEV_V01_GENERATOR_CONFIG.json",
+      "sha256": "8bf34def5b1e58ce202701bc9f0531d533b213477a9f1a517eecfc801427610b",
+      "bytes": 773,
+      "class": "corpus_manifest"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/SCALE_DEV_V01_MANIFEST.json",
+      "sha256": "a4526fb255f2a7b57d8f19bfec0a5cf3fe376fc012d3eeabd896c3898077eeb5",
+      "bytes": 3764,
+      "class": "corpus_manifest"
+    },
+    {
+      "path": "gen-engine/fob-v4/bench-dev/SCALE_DEV_V01_RESOURCE_PREFLIGHT.json",
+      "sha256": "55be045682d6efd3f30d6619d49ff5b84b1462c5721af2b5d2e6b0c0fe4e0ebc",
+      "bytes": 5576,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/raw/resource_reference.json",
+      "sha256": "3d598f1c87b75d0050e754a30756842c1630180ad62cdaa509e13ce24ecad139",
+      "bytes": 3890,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/raw/resource_sink_off.json",
+      "sha256": "33d96bc298ceeb8bde45e467936664c7e91ec16bbbb2d123c9a6189e62537d6f",
+      "bytes": 3854,
+      "class": "evidence"
+    },
+    {
+      "path": "gen-engine/fob-v4/raw/resource_sink_on.json",
+      "sha256": "8b3382606fa4aa30fb2903e18cca8e00de2c4d7a36fc5d6fd769ca85236acf4c",
+      "bytes": 3937,
+      "class": "evidence"
+    }
+  ],
+  "output_count": 62
+}

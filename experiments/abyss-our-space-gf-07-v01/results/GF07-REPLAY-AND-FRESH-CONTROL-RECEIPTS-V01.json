@@ -1,0 +1,88 @@
+{
+  "schema": "gf07.replay-and-fresh-controls.v1",
+  "campaign": "abyss-our-space-gf-07-v01",
+  "historical_replays": [
+    {
+      "id": "GF04-V03",
+      "original_verifier_sha256": "26ace0aad00b17affce64d0d7562e8ca528ce7f52785acf491b063723b938da4",
+      "receipt_sha256_expected": "9d78cb6422642f8772eba18e84bdab0c035be7d32f9099f97d75eb7d9729db2b",
+      "receipt_sha256_replayed": "9d78cb6422642f8772eba18e84bdab0c035be7d32f9099f97d75eb7d9729db2b",
+      "fixtures": 28,
+      "bitplane_files": 28,
+      "bitplane_bytes": 15701504,
+      "compatible_intersections": 151424,
+      "interval_checks": 135274496,
+      "invalid_or_mismatched_deliveries": 0,
+      "elapsed_seconds": 46.895122,
+      "status": "PASS_EXACT_HISTORICAL_RECEIPT"
+    },
+    {
+      "id": "GF06-NATIVE-V01",
+      "fixture_files": 13,
+      "copied_fixture_bytes": 6700832,
+      "native_receipts": 90,
+      "all_full_consumer_outputs_equal_historical": true,
+      "python_verifier_mismatches": 0,
+      "manifest_entries_checked": 1172,
+      "manifest_bytes_checked": 280309358,
+      "manifest_mismatches": 0,
+      "status": "PASS_HISTORICAL_REPLAY"
+    },
+    {
+      "id": "GF06-MATHEMATICAL-CONTROLS",
+      "scripts_replayed": 4,
+      "canonical_results_equal": 4,
+      "raw_json_hash_equal": false,
+      "raw_difference": "LF source versus Windows CRLF replay output",
+      "zip_container_received": false,
+      "status": "PASS_CANONICAL_REPLAY"
+    }
+  ],
+  "fresh_controls": [
+    {
+      "receipt": "results/GF07-FRESH-GF06-CONTROL-RECEIPT-V06.json",
+      "seed_base_hex": "0xa6b75520261212",
+      "fixtures": 2,
+      "strategies_verified": 6,
+      "independent_outputs_verified": 6,
+      "mismatches": 0,
+      "status": "PASS",
+      "fixture_sha256": [
+        "1a98b0e4bd9ed9531b0b1c4ecf3f5b6081b03349c042a7a29c6cffdacb873a4b0",
+        "c632f4514f62db1cd668cf417875c757e3c67c1bb536a222b90a30c91da7c905"
+      ]
+    }
+  ],
+  "failed_attempts": [
+    {
+      "attempt": "GF04 verifier V01",
+      "failure": "wrong relative source path; verifier not started",
+      "preserved": "results/GF07-GF04-VERIFIER-REPLAY-STDERR-V01.txt"
+    },
+    {
+      "attempt": "recovered math byte comparison V01",
+      "failure": "raw output hash mismatch due newline convention",
+      "resolution": "V02 canonical JSON comparison; 4/4 equal"
+    },
+    {
+      "attempt": "fresh GF06 generator V01",
+      "failure": "fixture writer passed query array as scalar to struct.pack; before candidate run"
+    },
+    {
+      "attempt": "fresh GF06 harness V02",
+      "failure": "IndexEntry lacked Serialize; compile stopped"
+    },
+    {
+      "attempt": "fresh GF06 harness V03",
+      "failure": "temporary argument borrow; compile stopped"
+    },
+    {
+      "attempt": "fresh GF06 cyclic fixture V04",
+      "failure": "GF06 loader refused cycle under its explicit DAG fixture contract"
+    }
+  ],
+  "measurement_boundary": "Replays verify correctness and receipt identity. Timings in the native economic study are instrumented sequential stage sums, not CPU, wall or physical I/O. Fresh controls are not timing benchmarks.",
+  "source_pins_sha256": "0c919bb0452eeb589c318de543464f98ccc07351cc35b58a73d5573f8dd396bd",
+  "gf06_manifest_status": "PASS",
+  "gf04_receipt_content_matches_historical": true
+}

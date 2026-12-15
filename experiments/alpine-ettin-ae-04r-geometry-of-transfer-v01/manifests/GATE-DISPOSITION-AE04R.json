@@ -1,0 +1,64 @@
+{
+ "schema": "ae04r.gate_disposition/1",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "vocabulary": [
+  "Supported",
+  "Supported within restricted scope",
+  "Falsified",
+  "Inconclusive",
+  "Not admitted",
+  "Resource blocked",
+  "Implementation blocked",
+  "Authority blocked",
+  "Killed by pre-registered rule",
+  "Not executed"
+ ],
+ "gates": {
+  "R00": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "custody 39/39 unchanged; coverage 800 instance-budgets (480 enumerated, 320 by tree recursion only); regression detects defect; compiled re-execution 72/72 optimal walks"
+  },
+  "R01": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "held-out R1 charged saving median 0.585 (threshold 0.20); relabelings-only 0.768; 240/240 hits; identical exact values; kill rule not triggered"
+  },
+  "W1-W5": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "W1 realised_by_construction_in_family; W2 not reproduced in searched family (not_reproduced_in_family); W3 reproduced; W4 reproduced; W5 reproduced",
+   "reconciliation_01": "Literal W1 Supported, literal W2 Supported (constructive engine; ae04.exact cannot express them). W3-W5 unchanged."
+  },
+  "R02": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "value curves insufficient on 3/132 (C0) and 6/132 (C1); local-state tables exact on 132/132 each",
+   "reconciliation_01": "'C0' in the evidence is the C1xC2 hybrid."
+  },
+  "R03": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "factored equals joint exact on 132/132 (C0) and 132/132 (C1); frontier-only regret max 1/16 (C0), 1/8 (C1)",
+   "reconciliation_01": "'C0' in the evidence is the C1xC2 hybrid. Literal C0 Supported (264/264)."
+  },
+  "R04": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "bound valid on 132/132 instances for every lambda on a 41-point grid; gap min 0, max 1/8, mean 0.056"
+  },
+  "R05": {
+   "disposition": "Falsified within restricted scope",
+   "evidence": "separated and monolithic specimens identical on 132/132 (C0) and 132/132 (C1) under matched information; no declared asymmetry admitted",
+   "reconciliation_01": "'C0' in the evidence is the C1xC2 hybrid."
+  },
+  "R09": {
+   "disposition": "Passed (CR3 identical; CR1, CR2, CR0 diverge where the removed state matters; 100 % refusals)",
+   "evidence": "CR3 identical 15/15; CR1 log identical but charged queries diverged 15/15; CR2 and CR0 diverged 15/15 each; refusals tamper 15/15, signature 15/15, stale 15/15, key mismatch 15/15",
+   "reconciliation_01": "Passed within restricted scope: CR3 identical; CR1 and CR2 diverge only in charged queries (logs identical). The declared developmental state is reconstructible by cold DP at small cost in this fixture, so it is not load-bearing for the trajectory, only for cost. First-run 'CR2'/'CR0' are ablations X-AVAIL/X-BUDGET."
+  },
+  "Verification": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "8/8 injected defects detected; 0 clean false alarms"
+  },
+  "Close": {
+   "disposition": "Not executed (registration pending)",
+   "evidence": "Freeze written (51 files). Registration NOT complete: run records a001 to a003 are planned with zero artifacts (CLI pipe timeout on artifact ingestion). See manifests/REGISTRATION-READBACK.json. Readback match not achieved."
+  }
+ }
+}

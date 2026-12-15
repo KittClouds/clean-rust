@@ -1,0 +1,29 @@
+{
+  "run_id": "chimera-first-light-cpu-v08",
+  "status": "SMOKE_COMPLETE",
+  "checks": {
+    "native_gliner_jointie_document_span_type_match": {"passed": true, "matched": 5, "jointie": 5, "native": 5},
+    "native_gliner_query_span_type_match": {"passed": true, "matched": 1, "python": 1, "native": 1, "source": "native Rust GLiNER query occurrences"},
+    "native_request_identity_matched_document_graph": true,
+    "adapter_vs_direct_greasoner_reference": {"passed": true, "bitwise_equal": true, "max_absolute_deviation": 0.0},
+    "v07_v08_same_graph_and_rankings": true,
+    "v07_v08_same_start_node_candidates": true,
+    "v07_v08_same_answer_type_filter_and_request_classification": true
+  },
+  "result_summary": {
+    "graph_nodes": 5,
+    "relation_claims": 2,
+    "directed_edges_with_inverse": 4,
+    "raw_top_rank": "Alice",
+    "raw_second_rank": "Acme",
+    "public_organization_filter_top": "Acme"
+  },
+  "nonclaims": [
+    "One synthetic input only; no task accuracy, generalization, or qualification claim.",
+    "Native entity extraction and Python JointIE agree on spans/types here, not truth.",
+    "JointIE relation claims are not compared with the entity-only native runner.",
+    "No graph-conditioned revision of perception proposals has been implemented yet.",
+    "Repeated Acme mentions remain separate; identity resolution is still open."
+  ],
+  "qualification": "HOLD"
+}

@@ -1,0 +1,22 @@
+{
+  "contract": "linguistic-atlas.gate-disposition/v1",
+  "campaign": "linguistic-atlas-la-00-foundation-v01",
+  "terminal_disposition": "LINGUISTIC_ATLAS_V01_CONSTRUCTED__QUALIFICATION_CUSTODY_PENDING",
+  "qualification": "HOLD",
+  "authority_status": "proposed",
+  "gates": [
+    { "gate_id": "LA-G0", "requirement": "Drive D: storage compliance", "status": "PASS", "evidence": "DRIVE-D-COMPLIANCE-RECEIPT.json (149,904,529 bytes on D:, 0 session C: HF caches)" },
+    { "gate_id": "LA-G1", "requirement": "Verified source provenance and documented license disposition", "status": "PASS", "evidence": "SOURCE-PROVENANCE-LEDGER.json + LICENSE-REVIEW-LEDGER.json (GUM/reddit & CrossNER/conll2003 excluded)" },
+    { "gate_id": "LA-G2", "requirement": "Immutable source revisions and content manifests", "status": "PASS", "evidence": "SOURCE-REVISION-FREEZE.json (6/6 40-hex SHAs pinned, 553 files SHA-256 verified & read-only)" },
+    { "gate_id": "LA-G3", "requirement": "Exact canonical coordinate integrity", "status": "PASS", "evidence": "SOURCE-COORDINATE-RECEIPT.json (513,564/513,564 intervals valid, 0 UTF-8/slice errors)" },
+    { "gate_id": "LA-G4", "requirement": "Preservation of native annotation contracts", "status": "PASS", "evidence": "ANNOTATION-CONTRACT-REGISTRY.json + ONTOLOGY-MAPPING-REGISTRY.json (154 native labels preserved)" },
+    { "gate_id": "LA-G5", "requirement": "No prohibited supervision in primary grounded population", "status": "PASS", "evidence": "GLINER Llama3-8B rejected; model_generated_teacher_count=0; 0 auto-negatives from unannotated/out-of-ontology" },
+    { "gate_id": "LA-G6", "requirement": "Duplicate and partition-firewall evidence", "status": "PASS", "evidence": "INFORMATION-FIREWALL-RECEIPT.json (firewall_pass=true, 0 cross-split norm duplicates, 0 test files)" },
+    { "gate_id": "LA-G7", "requirement": "Measured linguistic coverage and disclosed gaps", "status": "PASS", "evidence": "LINGUISTIC-COVERAGE-ATLAS.md + SUPERVISION-GAP-ATLAS.md (24 genres, G00-G11, ranked gaps)" },
+    { "gate_id": "LA-G8", "requirement": "Reproducible DV acquisition-view construction", "status": "PASS", "evidence": "DV-ACQUISITION-VIEW-MANIFEST.json + S8/S32/S128/S512 (0 shortfalls, 0 text duplication)" },
+    { "gate_id": "LA-G9", "requirement": "Complete label and derivation accounting", "status": "PASS", "evidence": "SUPERVISION-LEDGER.json + NEGATIVE-SUPERVISION-RECEIPT.json" },
+    { "gate_id": "LA-G10", "requirement": "Physical resource accounting", "status": "PASS", "evidence": "RESOURCE-FRONTIER.json + ATLAS-STORAGE-ECONOMICS.md + DATA-ACCESS-ECONOMICS.md" },
+    { "gate_id": "LA-G11", "requirement": "Independent reconstruction and validation receipts", "status": "PASS", "evidence": "INDEPENDENT-RECONSTRUCTION-RECEIPT.json (0 hash/slice mismatches) + NEGATIVE-CONTROL-RECEIPT.json (25/25 PASS)" },
+    { "gate_id": "LA-G12", "requirement": "Verified registration and evidence custody", "status": "PASS", "evidence": "LIBRARY-REGISTRATION-MANIFEST.json + REGISTRATION-READBACK.json (V3 run_key + 36 artifacts + 2 pain signals + Notebook note_676b99c9f635467c + consistent=true)" }
+  ]
+}

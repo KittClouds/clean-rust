@@ -1,0 +1,46 @@
+{
+  "schema": "kammi.live-library-gateway-cutover-verification/v1",
+  "verified_at_utc": "2026-12-03T02:54:38.0058348Z",
+  "disposition": "OPTIMIZED_LIVE_LIBRARY_GATEWAY_ACTIVE",
+  "supplements_receipt": "research:run:local-permissions-cutover:verify-20261203-024948-c86ade:a001",
+  "candidate": {
+    "path": "C:\\Users\\shuga\\AppData\\Local\\KammiLinkV01\\bin\\kammi-link-gateway-live-e13579cd4d1f.exe",
+    "sha256": "e13579cd4d1f895a19d07cf95e2febff4e0d8d76cb8438666b153295fbfe1b41",
+    "task_expected_sha256": "e13579cd4d1f895a19d07cf95e2febff4e0d8d76cb8438666b153295fbfe1b41",
+    "hash_match": true
+  },
+  "persistence": {
+    "task": "KammiLinkGatewayV01",
+    "task_state": "Running",
+    "runner": "C:\\Users\\shuga\\AppData\\Local\\KammiLinkV01\\bin\\Run-KammiLiveLibraryGatewayCandidate-7b4c562fa8f0.ps1",
+    "uses_user_logon_task": true,
+    "windows_service_password_required": false
+  },
+  "health": {
+    "status": "ok",
+    "version": "0.1.0",
+    "library_enabled": true,
+    "live_library_enabled": true,
+    "hybrid_refresh_enabled": true,
+    "hybrid_dirty": false,
+    "hybrid_generation_id": "live-20261203T024337110Z",
+    "watch_targets_active": 5,
+    "watch_targets_total": 5,
+    "queue_pending": 340,
+    "oldest_pending_age_ms": 260133710,
+    "last_reconcile_utc": "2026-12-02T21:51:14.462-05:00"
+  },
+  "operational_anomaly": {
+    "status": "OPEN_SEPARATE_INVESTIGATION",
+    "observation": "340 pending rows, oldest age about 260 million ms, while hybrid_dirty=false",
+    "changed_by_this_verification": false
+  },
+  "controls": {
+    "public_health": "ok",
+    "unauthenticated_supported_mcp_paths_return_401": true,
+    "library_writer_acceptance_receipt": "LOCAL_AGENT_PERMISSIONS_CUTOVER_VERIFY_R05.json",
+    "production_graph_authority_promoted": false,
+    "custody_v02_modified": false,
+    "scorer_modified": false
+  }
+}

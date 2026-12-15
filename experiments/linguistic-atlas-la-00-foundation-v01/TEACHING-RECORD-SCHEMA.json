@@ -1,0 +1,44 @@
+{
+  "contract": "linguistic-atlas.teaching-record-schema/v1",
+  "description": "Structured teaching record inspired by Knowledgator's competing-label design while preserving exact UTF-8 byte intervals, boundary relations, and coverage justification.",
+  "fields": {
+    "teaching_record_id": { "type": "string" },
+    "document_id": { "type": "string" },
+    "annotation_contract_id": { "type": "string" },
+    "record_origin": { "type": "string", "enum": ["natural_contrastive_pair", "deterministic_boundary_contrast", "grounded_multilabel_teaching"] },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "start_byte", "end_byte", "surface_text", "entity_target", "boundary_target", "dv_disposition", "supervision_authority", "coverage_justification"],
+        "properties": {
+          "candidate_id": { "type": "string" },
+          "start_byte": { "type": "integer" },
+          "end_byte": { "type": "integer" },
+          "surface_text": { "type": "string" },
+          "entity_target": { "type": ["boolean", "null"] },
+          "boundary_target": { "type": "string", "enum": ["exact", "partial_prefix", "partial_suffix", "overextended", "nested_valid", "non_entity", "unknown"] },
+          "type_target": { "type": ["string", "null"] },
+          "dv_disposition": { "type": "string" },
+          "supervision_authority": { "type": "string", "enum": ["source_corpus", "deterministic_contract_derived"] },
+          "coverage_justification": { "type": "string" }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["left_candidate_id", "right_candidate_id", "relation"],
+        "properties": {
+          "left_candidate_id": { "type": "string" },
+          "right_candidate_id": { "type": "string" },
+          "relation": {
+            "type": "string",
+            "enum": ["valid_nested_pair", "exact_vs_partial_boundary", "entity_vs_non_entity_same_surface", "surface_context_shift", "conflicting_type_contrast"]
+          }
+        }
+      }
+    }
+  }
+}

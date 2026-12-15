@@ -1,0 +1,30 @@
+{
+  "campaign": "memory-ascent-bc1-03-numerical-successor-v01-20261206",
+  "run_slug": "bc1n-v02-phase-probe-trial-optimization",
+  "title": "Trial change: digest map in source_set_digest and inspect source loop (null result, withdrawn)",
+  "summary": "Null result, kept as a separate attempt. A digest map built once per call replaced an O(sources x entries) lookup. Answers stayed byte-identical (80 of 80). currentness_read_set fell by about 1.3-2.1 ms on exact-backed configurations; metadata_integrity did not fall; per-call totals moved -6.5 to +5.1 ms against the baseline means with no consistent sign. Not material under the owner's rule, so the change was reverted. The suspected R-09 cost was not the dominant phase. Exploratory evidence, ai_only.",
+  "status": "null",
+  "config_sha256": {
+    "cargo_lock": "a3a22fb5dbc8f7cdf52c0f2a05792350d334331d9bcc513fbeceda3a6b3fd421",
+    "workspace_manifest": "00ed4580c1f31a5b537d2a15ed9a506d1038d075febaee33eb02eaeebbe7dbbd",
+    "probe_binary_sha256": "f6337c413d12aec271614167b451169a336bdca50e1ba4f2e1454c8c3147dc47"
+  },
+  "source_sha256": {},
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["bc1-03", "numerical-successor", "phase-probe", "r-09", "trial", "null-result", "withdrawn", "exploratory", "ai-only"],
+  "artifacts": [
+    {"path": "../receipts/PHASE-PROBE-after-optimization.json", "artifact_class": "receipt", "media_type": "application/json", "label": "Phase probe receipt, trial change"},
+    {"path": "../receipts/PHASE-OPTIMIZATION-DECISION.json", "artifact_class": "receipt", "media_type": "application/json", "label": "Optimization decision: baselines, trial, withdrawal"},
+    {"path": "../receipts/build-logs/phase-probe-after-trial-optimization.log", "artifact_class": "log", "media_type": "text/plain", "label": "Phase probe console output, trial change"}
+  ]
+}

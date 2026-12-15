@@ -1,0 +1,154 @@
+{
+ "campaign": "genesis-gen-04-rob-03b",
+ "run_slug": "20261203-rob03b-completion-addendum-v01",
+ "title": "ROB-03B completion addendum v01: mask oracle detects TRUNC64, golden on w1_active, limit-32 refusal, ROB-03A comparison bound, q=4 root cause",
+ "summary": "Completion addendum to ROB-03B V01 (V01 unchanged). Direct mask oracle: 0/170 failures on C128 and 72/170 on the D-TRUNC64 control (detected). Golden on w1_active: C128 7120/0, parent 7120/0 (frozen file sha cc9613ee). Limit 32: 33-token refusal QueryTooLarge, 32 accepted, 0 contract mismatches. ROB-03A replay: parent reproduces registered traces; parent vs C128 differs in exactly the two intentional 33-token acceptance records; 0 unexplained. Resource q=4 width-128 row is a refusal (132 raw tokens from hyphenated IDs); accepted-only statistics reported; V01 width-128 aggregates corrected. Exploratory; AI-only review; no population claim; not canonical.",
+ "status": "succeeded",
+ "review": {
+  "kind": "ai_only",
+  "reviewers": []
+ },
+ "provenance": {
+  "produced_by": {
+   "label": "Claude Code agent (ROB-03B completion addendum)",
+   "basis": "manifest-declared"
+  },
+  "program": "GENESIS Camp III ROB-03B",
+  "classification": "exploratory_capacity_completion_addendum_v01",
+  "parent": "ROB-03B V01 run research:run:genesis-gen-04-rob-03b:20261203-rob03b-capacity-pass-v01:a001",
+  "candidate": "C128 (gen-engine-scale-w1-c128, w1_active, experimental, not canonical)"
+ },
+ "tags": [
+  "GENESIS",
+  "ROB-03B",
+  "addendum",
+  "capacity",
+  "C128",
+  "mask-oracle",
+  "golden",
+  "ai-only-review",
+  "metadata-only"
+ ],
+ "artifacts": [
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/ROB03B_COMPLETION_ADDENDUM_V01.md",
+   "artifact_class": "summary",
+   "media_type": "text/markdown",
+   "label": "ROB-03B completion addendum v01 (B4-R): corrections, results, registration"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/receipts/ROB03B_ADDENDUM_INTEGRITY_V01.json",
+   "artifact_class": "receipt",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum integrity receipt (source diffs, executable and feature identities, golden)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/receipts/ROB03B_ADDENDUM_ROB03A_REPLAY_COMPARISON_V01.json",
+   "artifact_class": "receipt",
+   "media_type": "application/json",
+   "label": "ROB-03A replay comparison bound to executables, hashes and configurations (2 intentional differences)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/analysis_out/rob03b_addendum_resource_accepted_only_v01.json",
+   "artifact_class": "artifact",
+   "media_type": "application/json",
+   "label": "Resource analysis, accepted-only, refused rows separated (q=4 root cause)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/addendum/maskoracle_clean_addendum_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum raw result (ids, digests, counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/addendum/maskoracle_trunc64_addendum_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum raw result (ids, digests, counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/addendum/boundary_limit32_addendum_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum raw result (ids, digests, counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/addendum/boundary_limit128_addendum_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum raw result (ids, digests, counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/addendum/golden_c128_w1h_addendum_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum raw result (ids, digests, counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/addendum/golden_p32_w1h_addendum_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum raw result (ids, digests, counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/addendum/replay_c128_fresh_addendum_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum raw result (ids, digests, counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/addendum/replay_c128_shared_addendum_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum raw result (ids, digests, counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/addendum/replay_p32_fresh_addendum_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum raw result (ids, digests, counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/addendum/replay_p32_shared_addendum_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B addendum raw result (ids, digests, counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/analysis/rob03b_addendum_replay_queries.py",
+   "artifact_class": "design",
+   "media_type": "text/x-python",
+   "label": "Python replica of census query generator (q=4 raw-token root cause)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/analysis/rob03b_addendum_accepted_only.py",
+   "artifact_class": "design",
+   "media_type": "text/x-python",
+   "label": "Accepted-only resource analysis script"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/analysis/rob03b_addendum_golden_build.sh",
+   "artifact_class": "design",
+   "media_type": "text/x-bash",
+   "label": "Golden build and verify script (w1_active, both crates)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-w1-c128/src/bin/rob03b_native.rs",
+   "artifact_class": "design",
+   "media_type": "text/x-rust",
+   "label": "C128 native diagnostics incl. maskoracle and direct mask oracle (addendum source)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine-scale-w1-c128/src/direct_runtime.rs",
+   "artifact_class": "design",
+   "media_type": "text/x-rust",
+   "label": "C128 direct_runtime with diagnostic probes rob03b_probe_group_bit and rob03b_probe_exact_phrase (addendum source)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/receipts/ROB03B_INTEGRITY_RECEIPTS_V01.json",
+   "artifact_class": "receipt",
+   "media_type": "application/json",
+   "label": "ROB-03B V01 integrity receipts (unchanged)"
+  }
+ ]
+}

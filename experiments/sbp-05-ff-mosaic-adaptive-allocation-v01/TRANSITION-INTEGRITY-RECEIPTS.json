@@ -1,0 +1,40 @@
+{
+  "campaign": "sbp-05-ff-mosaic-adaptive-allocation-v01",
+  "stage": "Stage B",
+  "gate": {
+    "gate_name": "Stage_B_Authority_Conversion_And_Migration",
+    "exhaustive_n8_passed": true,
+    "m3_m4q_m6_zero_hazards": true,
+    "all_ablations_visibly_separated": true,
+    "order_invariance_passed": true,
+    "stage_c_unlocked": true
+  },
+  "exhaustive_summary": {
+    "op1_groupOR_to_exact_conservative": true,
+    "op1b_groupOR_to_exact_UNSOUND_optimistic": false,
+    "op2_split_coarser_to_finer_conservative": true,
+    "op3_merge_finer_to_coarser": true,
+    "op4_repartition_intersecting_OR": true,
+    "op5_exact_to_groupOR": true,
+    "op6_sparse_overflow_to_groupOR_conservative": true,
+    "op6b_sparse_overflow_UNSOUND_truncate": false,
+    "op7_bloom_saturated_to_exact_conservative": true,
+    "op8_budget_shrink_exact_to_g4": true,
+    "op9_budget_expand_g4_to_exact_conservative": true
+  },
+  "contract_hazard_status": {
+    "M3_write_through": true,
+    "M4_version_writeback": false,
+    "M4q_quality_writeback": true,
+    "M6_full_contract": true,
+    "Abl_1_no_id_disambig": false,
+    "Abl_2_no_quality_gate": false,
+    "Abl_3_no_rollback_fence": false,
+    "Abl_4_no_inval_fence": false,
+    "Abl_5_no_source_retire": false,
+    "Abl_6_no_prot_check": false,
+    "Abl_7_no_epoch_aba": false,
+    "Joint_no_inval_no_retire": false,
+    "Joint_no_qual_no_rollback": false
+  }
+}

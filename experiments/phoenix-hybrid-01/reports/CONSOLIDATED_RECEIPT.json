@@ -1,0 +1,141 @@
+{
+  "schema": "PHOENIX_HYBRID_01_CONSOLIDATED_RECEIPT_V1",
+  "flight": "PHOENIX-HYBRID-01 · Assembly Flight H0",
+  "disposition": "H0_DEVELOPMENT_ASSEMBLY_COMPLETE_NO_PROMOTION",
+  "production_readiness_claimed": false,
+  "h1_confirmation_claimed": false,
+  "diskann_completion_claimed": false,
+  "repo": {
+    "root": "C:\\code land\\clean-rust",
+    "branch": "loopus-qwen35-08b-2026-10-02",
+    "audited_commit_head": "4daf48d04c9930255f2df05139f97343cc0c0f04",
+    "canonical_workspace_untouched": true,
+    "isolated_experiment_root": "C:\\code land\\clean-rust\\experiments\\phoenix-hybrid-01"
+  },
+  "workstreams": {
+    "A_authorized_corpus": {
+      "status": "completed_verified",
+      "documents": 79,
+      "sections": 364,
+      "spans": 507,
+      "total_span_bytes": 305393,
+      "kammi_v3_daemon_revision": 44,
+      "kammi_v3_authorized_nodes": 25,
+      "kammi_v3_excluded_custody_nodes": 16,
+      "kammi_v3_authorized_edges": 13,
+      "dev_queries": 20,
+      "artifacts": {
+        "authorized_corpus_sha256": "8c74f65593085e6c3016a5be0d0696af4f8c2c4ba6ccca843661650119ea9aef",
+        "kammi_v3_authorized_graph_sha256": "8ebb4d3cfc4ef5df3002330da6c44019f2f15e0a15aa7b08b57ed81711073d32",
+        "corpus_exclusions_sha256": "d731538561059c4f3286f96689dad9e1bbd7b99d9d27c58a872d4bff85a78650"
+      }
+    },
+    "B_embeddings": {
+      "status": "completed_verified_with_documented_blocker",
+      "ort_version": "1.30.0",
+      "models_completed": [
+        {
+          "model_id": "gemma300_q4",
+          "dims": 768,
+          "scheduler": "PadFree",
+          "span_embed_ms": 114806.32,
+          "query_p50_ms": 50.59,
+          "spans_phxe1_bytes": 1606592,
+          "parity_passed": true
+        },
+        {
+          "model_id": "jina_v5_nano_q4f16",
+          "dims": 768,
+          "scheduler": "Padded",
+          "span_embed_ms": 92161.02,
+          "query_p50_ms": 32.31,
+          "spans_phxe1_bytes": 1606592,
+          "parity_passed": true
+        },
+        {
+          "model_id": "bge_small_q",
+          "dims": 384,
+          "scheduler": "Single",
+          "span_embed_ms": 37786.66,
+          "query_p50_ms": 12.70,
+          "spans_phxe1_bytes": 827840,
+          "parity_passed": true
+        }
+      ],
+      "blockers": [
+        "mdbr-leaf-mt absent at D:\\phoenix-models\\mdbr-leaf-mt"
+      ]
+    },
+    "C_semantic_anns": {
+      "status": "completed_verified_with_documented_blocker",
+      "methods_evaluated": 21,
+      "index_builds": 15,
+      "phxann2_diskann_readiness": {
+        "vamana_built": false,
+        "pq_codes": false,
+        "asynchronous_beam_io": false
+      },
+      "blockers": [
+        "vector-wgpu-kernel offline build blocked on missing bit-set v0.10.0 in local Cargo cache; CPU 16x8 hyperplane LSH + f64 exact rescore executed as honest fallback"
+      ]
+    },
+    "D_lexical_and_graph": {
+      "status": "completed_verified",
+      "methods_evaluated": 6,
+      "engines": [
+        "phoenix_qps_revc_adapter (IncumbentL0 & OptInRevC k_lock=8)",
+        "revc_unlocked_k0 (k_lock=0)",
+        "phoenix-qps-experiment V2.01",
+        "wild-bridge (WILD-01 CSR & WILD-02 TypedGraphIndex, 308 accepted inferred edges)",
+        "phoenix-store-overgraph isolated smoke (ok=true)"
+      ]
+    },
+    "E_hybrid_and_nli": {
+      "status": "completed_verified",
+      "methods_evaluated": 13,
+      "traces_emitted": 40,
+      "common_token_budget": 1500,
+      "k_lock_ceiling_removed": true,
+      "top_methods": [
+        {
+          "method_id": "hybrid_nli_modernbert",
+          "recall_at_10": 0.9,
+          "mrr_at_10": 0.904,
+          "ndcg_at_10": 0.820,
+          "warm_p50_ms": 3987.8
+        },
+        {
+          "method_id": "hybrid_obligation_discovery",
+          "recall_at_10": 0.896,
+          "mrr_at_10": 0.917,
+          "ndcg_at_10": 0.819,
+          "warm_p50_ms": 0.847
+        },
+        {
+          "method_id": "hybrid_rrf_3way",
+          "recall_at_10": 0.825,
+          "mrr_at_10": 0.942,
+          "ndcg_at_10": 0.808,
+          "warm_p50_ms": 0.029
+        }
+      ]
+    },
+    "F_geometric_retrieval": {
+      "status": "completed_verified",
+      "methods_evaluated": 7,
+      "top_geometry": {
+        "method_id": "geom_hybrid_interior",
+        "recall_at_10": 0.767,
+        "mrr_at_10": 0.863,
+        "ndcg_at_10": 0.730
+      },
+      "busemann_promotion_ready": "0/507",
+      "siegel_finsler_edges_evaluated": 441
+    }
+  },
+  "verification_runs": {
+    "phoenix_hybrid_01_release_tests": "3 passed; 0 failed; 0 ignored",
+    "wild_bridge_release_tests": "0 tests; compiled and executed cleanly via IPC bridge",
+    "full_h0_flight_binary": "exit code 0 across all 47 methods and 40 query traces"
+  }
+}

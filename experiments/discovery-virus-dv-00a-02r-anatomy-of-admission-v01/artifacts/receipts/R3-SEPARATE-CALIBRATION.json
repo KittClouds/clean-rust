@@ -1,0 +1,175 @@
+{
+  "contract": "dv00a2r.separate-calibration-r3/v1",
+  "natural_language_transfer_claim": false,
+  "calibrated_on": "Split::Calibration (480 docs)",
+  "evaluated_on": "Split::Eval (960 docs, zero threshold tuning on Eval)",
+  "preserved_v01_pooled_margin_failure": [
+    {
+      "cal_target_cov": 1,
+      "eval_actual_cov": 1,
+      "eval_abstention": 0,
+      "eval_exact_f1": 0.9286998202516477,
+      "eval_joint_f1": 0.9286998202516477
+    },
+    {
+      "cal_target_cov": 0.9,
+      "eval_actual_cov": 0.8981528989225244,
+      "eval_abstention": 0.10184710107747563,
+      "eval_exact_f1": 0.9011913104414857,
+      "eval_joint_f1": 0.9011913104414857
+    },
+    {
+      "cal_target_cov": 0.75,
+      "eval_actual_cov": 0.7605182144689584,
+      "eval_abstention": 0.2394817855310416,
+      "eval_exact_f1": 0.6632566069906223,
+      "eval_joint_f1": 0.6632566069906223
+    },
+    {
+      "cal_target_cov": 0.5,
+      "eval_actual_cov": 0.5479733196511031,
+      "eval_abstention": 0.4520266803488969,
+      "eval_exact_f1": 0.05940594059405941,
+      "eval_joint_f1": 0.05940594059405941
+    },
+    {
+      "cal_target_cov": 0.25,
+      "eval_actual_cov": 0.2918163160595177,
+      "eval_abstention": 0.7081836839404823,
+      "eval_exact_f1": 0,
+      "eval_joint_f1": 0
+    }
+  ],
+  "entity_existence_calibration": {
+    "frozen_t_exist": 0.5,
+    "cal_ece_exist": 0.02585867966319877,
+    "cal_brier_exist": 0.015512370022420596,
+    "eval_sweep": [
+      {
+        "tau_exist": 0.1,
+        "eval_admitted_candidates": 1151,
+        "eval_admitted_share_of_all_cands": 0.14763981528989226,
+        "admitted_precision": 0.6776715899218071,
+        "admitted_recall": 0.9948979591836735,
+        "exact_f1": 0.8062015503875968,
+        "joint_typed_f1": 0.8062015503875968,
+        "gold_entities_abstained": 4
+      },
+      {
+        "tau_exist": 0.25,
+        "eval_admitted_candidates": 1026,
+        "eval_admitted_share_of_all_cands": 0.13160595177013854,
+        "admitted_precision": 0.7602339181286549,
+        "admitted_recall": 0.9948979591836735,
+        "exact_f1": 0.861878453038674,
+        "joint_typed_f1": 0.861878453038674,
+        "gold_entities_abstained": 4
+      },
+      {
+        "tau_exist": 0.5,
+        "eval_admitted_candidates": 885,
+        "eval_admitted_share_of_all_cands": 0.11351975371985634,
+        "admitted_precision": 0.8757062146892656,
+        "admitted_recall": 0.9885204081632653,
+        "exact_f1": 0.9286998202516477,
+        "joint_typed_f1": 0.9286998202516477,
+        "gold_entities_abstained": 9
+      },
+      {
+        "tau_exist": 0.7,
+        "eval_admitted_candidates": 803,
+        "eval_admitted_share_of_all_cands": 0.1030015392508979,
+        "admitted_precision": 0.9539227895392279,
+        "admitted_recall": 0.9770408163265306,
+        "exact_f1": 0.9653434152488972,
+        "joint_typed_f1": 0.9653434152488972,
+        "gold_entities_abstained": 18
+      },
+      {
+        "tau_exist": 0.85,
+        "eval_admitted_candidates": 771,
+        "eval_admitted_share_of_all_cands": 0.09889687018984095,
+        "admitted_precision": 0.9844357976653697,
+        "admitted_recall": 0.9681122448979592,
+        "exact_f1": 0.9762057877813505,
+        "joint_typed_f1": 0.9762057877813505,
+        "gold_entities_abstained": 25
+      },
+      {
+        "tau_exist": 0.95,
+        "eval_admitted_candidates": 748,
+        "eval_admitted_share_of_all_cands": 0.09594663930220626,
+        "admitted_precision": 1,
+        "admitted_recall": 0.9540816326530612,
+        "exact_f1": 0.9765013054830287,
+        "joint_typed_f1": 0.9765013054830287,
+        "gold_entities_abstained": 36
+      },
+      {
+        "tau_exist": 0.99,
+        "eval_admitted_candidates": 723,
+        "eval_admitted_share_of_all_cands": 0.09273986659825552,
+        "admitted_precision": 1,
+        "admitted_recall": 0.9221938775510204,
+        "exact_f1": 0.9595222295952224,
+        "joint_typed_f1": 0.9595222295952224,
+        "gold_entities_abstained": 61
+      }
+    ]
+  },
+  "conditional_type_calibration": {
+    "frozen_t_type": 0.25,
+    "cal_ece_type": 0.000000273967226238625,
+    "cal_brier_type": 0.0000000000050661788557388025,
+    "eval_sweep_at_tau_exist_0_50": [
+      {
+        "tau_type": 0,
+        "admitted_pool": 885,
+        "typed_retained": 885,
+        "type_coverage_of_admitted": 1,
+        "conditional_typing_acc": 1,
+        "type_abstention_count": 0
+      },
+      {
+        "tau_type": 0.5,
+        "admitted_pool": 885,
+        "typed_retained": 885,
+        "type_coverage_of_admitted": 1,
+        "conditional_typing_acc": 1,
+        "type_abstention_count": 0
+      },
+      {
+        "tau_type": 0.8,
+        "admitted_pool": 885,
+        "typed_retained": 885,
+        "type_coverage_of_admitted": 1,
+        "conditional_typing_acc": 1,
+        "type_abstention_count": 0
+      },
+      {
+        "tau_type": 0.9,
+        "admitted_pool": 885,
+        "typed_retained": 885,
+        "type_coverage_of_admitted": 1,
+        "conditional_typing_acc": 1,
+        "type_abstention_count": 0
+      },
+      {
+        "tau_type": 0.95,
+        "admitted_pool": 885,
+        "typed_retained": 885,
+        "type_coverage_of_admitted": 1,
+        "conditional_typing_acc": 1,
+        "type_abstention_count": 0
+      },
+      {
+        "tau_type": 0.99,
+        "admitted_pool": 885,
+        "typed_retained": 885,
+        "type_coverage_of_admitted": 1,
+        "conditional_typing_acc": 1,
+        "type_abstention_count": 0
+      }
+    ]
+  }
+}

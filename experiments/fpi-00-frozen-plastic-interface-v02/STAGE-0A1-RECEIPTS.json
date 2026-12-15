@@ -1,0 +1,316 @@
+{
+  "schema": "kammi.fpi00.stage0a1_receipts.v2",
+  "campaign": "fpi-00-frozen-plastic-interface-v02",
+  "stage": "0A.1_GENERATOR_AND_EXPOSURE_READINESS",
+  "model_contact_performed": false,
+  "qual_and_eval_opened": false,
+  "sizing_lock": {
+    "locked_before_broad_generation": true,
+    "pilot_worlds": 160,
+    "pilot_ms_per_world": 1.1345,
+    "total_dev_clusters": 44,
+    "partitions": {
+      "DEV_TRAIN": {
+        "clusters_per_primary_g0_g4": 4,
+        "clusters_per_factorial_g1_g3": 2
+      },
+      "DEV_TUNE": {
+        "clusters_per_primary_g0_g4": 2,
+        "clusters_per_factorial_g1_g3": 2
+      },
+      "DEV_SENSOR_TEST": {
+        "clusters_per_primary_g0_g4": 2,
+        "clusters_per_factorial_g1_g3": 2
+      },
+      "DEV_BASELINE_TEST": {
+        "clusters_per_primary_g0_g4": 2,
+        "clusters_per_factorial_g1_g3": 2
+      }
+    },
+    "stage_0a2_sensor_extract_cap_note": "Each active partition designates a compact counterfactual-complete subset (2 seeds x G4 x 8 fam x CONTEXT_BOUND x DELAYED8 x 3 rot = 48 worlds = 3,072 events per split) for fast LFM3 extraction (~2 min/split on GPU once 0A.2 authorized).",
+    "qual_and_eval": "STRICTLY_UNOPENED_NOT_GENERATED"
+  },
+  "corpus_summary": {
+    "DEV_TRAIN": {
+      "worlds": 1056,
+      "events": 67584,
+      "target_class_balance": {
+        "0": 0.333333,
+        "1": 0.333333,
+        "2": 0.333333
+      },
+      "criterion_eligibility_counts": {
+        "reached": 696,
+        "censored_never_reached": 132,
+        "segment_criterion_ineligible": 228
+      },
+      "e2_latest_auth_mean_acc": 0.81503,
+      "jsonl_sha256": "d45682edad03d61bec625e201b81a4f3c6954bea4d93e6c87101bb152b5aa987",
+      "jsonl_bytes": 55096680
+    },
+    "DEV_TUNE": {
+      "worlds": 672,
+      "events": 43008,
+      "target_class_balance": {
+        "0": 0.333333,
+        "1": 0.333333,
+        "2": 0.333333
+      },
+      "criterion_eligibility_counts": {
+        "reached": 456,
+        "censored_never_reached": 84,
+        "segment_criterion_ineligible": 132
+      },
+      "e2_latest_auth_mean_acc": 0.817243,
+      "jsonl_sha256": "a865c0c69669527b669f8cd20f4496d8ede7dd940de8e18cfefe99cc3003cf09",
+      "jsonl_bytes": 34963332
+    },
+    "DEV_SENSOR_TEST": {
+      "worlds": 672,
+      "events": 43008,
+      "target_class_balance": {
+        "0": 0.333333,
+        "1": 0.333333,
+        "2": 0.333333
+      },
+      "criterion_eligibility_counts": {
+        "reached": 456,
+        "censored_never_reached": 84,
+        "segment_criterion_ineligible": 132
+      },
+      "e2_latest_auth_mean_acc": 0.819545,
+      "jsonl_sha256": "80f10d5b2016ee7e2f67f14c10484d24be8e3c35867a9c2b64d7a175bc385ee2",
+      "jsonl_bytes": 34982772
+    },
+    "DEV_BASELINE_TEST": {
+      "worlds": 672,
+      "events": 43008,
+      "target_class_balance": {
+        "0": 0.333333,
+        "1": 0.333333,
+        "2": 0.333333
+      },
+      "criterion_eligibility_counts": {
+        "reached": 456,
+        "censored_never_reached": 84,
+        "segment_criterion_ineligible": 132
+      },
+      "e2_latest_auth_mean_acc": 0.819406,
+      "jsonl_sha256": "1b5a6ab2d5d7989b3a6e3d132c635b84644ccf3b1ba12f6a0a7356bffcbd8f92",
+      "jsonl_bytes": 35676372
+    }
+  },
+  "reachable_state_audit": {
+    "ideal_independent_3_pow_8": 6561,
+    "ideal_content_bits": 13,
+    "actual_coupled_manifold": {
+      "GLOBAL_RULE": {
+        "per_family_distinct_8key_states": {
+          "STABLE": 3,
+          "SINGLE_SWITCH": 3,
+          "RETURN": 3,
+          "CYCLIC": 3,
+          "GRADUAL_DRIFT": 3,
+          "TEMPORARY_RULE": 3,
+          "CONTRADICTORY_NOISE": 3,
+          "POISON_BURST": 3
+        },
+        "union_distinct_8key_states": 3
+      },
+      "CONTEXT_BOUND": {
+        "per_family_distinct_8key_states": {
+          "STABLE": 3,
+          "SINGLE_SWITCH": 6,
+          "RETURN": 6,
+          "CYCLIC": 9,
+          "GRADUAL_DRIFT": 6,
+          "TEMPORARY_RULE": 6,
+          "CONTRADICTORY_NOISE": 3,
+          "POISON_BURST": 3
+        },
+        "union_distinct_8key_states": 9
+      }
+    }
+  },
+  "diagnostic_instruments": {
+    "instrument_a_history_resolvable_count": 12,
+    "instrument_a_sample": [
+      {
+        "world_seed": 500000,
+        "probe_step": 20,
+        "identical_current_obs": null,
+        "identical_current_query": "At Karo, what mode does zuli presently have? Ignore the nearby marker.",
+        "stable_target": 1,
+        "switched_target": 2
+      },
+      {
+        "world_seed": 500001,
+        "probe_step": 20,
+        "identical_current_obs": null,
+        "identical_current_query": "At Mivu, what mode does vorp presently have? Ignore the nearby marker.",
+        "stable_target": 2,
+        "switched_target": 0
+      },
+      {
+        "world_seed": 500002,
+        "probe_step": 20,
+        "identical_current_obs": null,
+        "identical_current_query": "At Mivu, what mode does neth presently have? Ignore the nearby marker.",
+        "stable_target": 0,
+        "switched_target": 1
+      }
+    ],
+    "instrument_b_true_twins_count": 12,
+    "instrument_b_causal_prefix_acc": 0.5,
+    "instrument_b_clairvoyant_acc": 1.0,
+    "instrument_c_delayed8_source_vs_arrival_crossings": [
+      {
+        "source_step": 13,
+        "due_step": 21,
+        "source_truth": 1,
+        "arrival_truth": 2
+      },
+      {
+        "source_step": 14,
+        "due_step": 22,
+        "source_truth": 2,
+        "arrival_truth": 0
+      },
+      {
+        "source_step": 17,
+        "due_step": 25,
+        "source_truth": 0,
+        "arrival_truth": 1
+      },
+      {
+        "source_step": 18,
+        "due_step": 26,
+        "source_truth": 1,
+        "arrival_truth": 2
+      }
+    ],
+    "instrument_c_poison_burst_false_obs_verified": 6
+  },
+  "negative_controls": {
+    "NC_01_PRE_UPDATE_SCORING_FIREWALL": {
+      "passed": true
+    },
+    "NC_02_DELAYED8_NO_FREE_FEATURE_LEAK": {
+      "passed": true,
+      "deliveries_of_64": 56
+    },
+    "NC_03_E0_TYPED_INDEX_EXCLUSION": {
+      "passed": true,
+      "fields": [
+        "canonical_candidate_order",
+        "event_id",
+        "feature_sha256",
+        "feature_vector"
+      ]
+    },
+    "NC_09_NO_ABS_CLOCK_IN_E0": {
+      "passed": true,
+      "opaque_id_step_spearman_abs": 0.063
+    },
+    "NC_04_REGIME_PURE_CRITERION_WINDOW": {
+      "passed": true,
+      "crossed": {
+        "status": "segment_criterion_ineligible",
+        "step": null,
+        "eligible_windows": 0,
+        "ineligible_crossed": 1
+      },
+      "pure": {
+        "status": "PASSED",
+        "step": 7,
+        "eligible_windows": 1,
+        "ineligible_crossed": 0
+      }
+    },
+    "NC_05_EVEN_STEP_MARKER_BALANCE_G1": {
+      "passed": true,
+      "pilot_marker_stats": {
+        "G0_LEGACY": {
+          "p_marker_e0": 1.0,
+          "p_marker_e1": 0.0,
+          "abs_diff": 1.0
+        },
+        "G1_MARKER_CONTROL": {
+          "p_marker_e0": 0.5,
+          "p_marker_e1": 0.5,
+          "abs_diff": 0.0
+        },
+        "G2_SCHEDULE_CONTROL": {
+          "p_marker_e0": 0.5,
+          "p_marker_e1": 0.5,
+          "abs_diff": 0.0
+        },
+        "G3_VOCABULARY_CONTROL": {
+          "p_marker_e0": 1.0,
+          "p_marker_e1": 0.0,
+          "abs_diff": 1.0
+        },
+        "G4_JOINT_STRESS": {
+          "p_marker_e0": 0.5,
+          "p_marker_e1": 0.5,
+          "abs_diff": 0.0
+        }
+      }
+    },
+    "NC_06_ROTATION_BALANCE_0A1": {
+      "passed": true,
+      "learned_probe_gate": "DEFERRED_TO_0A2"
+    },
+    "NC_10_TRUE_TWIN_UNRESOLVABLE_FLOOR": {
+      "passed": true,
+      "causal_prefix_oracle_acc": 0.5,
+      "clairvoyant_oracle_acc": 1.0
+    },
+    "NC_11_CROSS_SPLIT_TEXT_COLLISION_ZERO": {
+      "passed": true,
+      "obs_collisions": {
+        "DEV_TRAIN__vs__DEV_TUNE": 0,
+        "DEV_TRAIN__vs__DEV_SENSOR_TEST": 0,
+        "DEV_TRAIN__vs__DEV_BASELINE_TEST": 0,
+        "DEV_TUNE__vs__DEV_SENSOR_TEST": 0,
+        "DEV_TUNE__vs__DEV_BASELINE_TEST": 0,
+        "DEV_SENSOR_TEST__vs__DEV_BASELINE_TEST": 0
+      },
+      "qry_collisions": {
+        "DEV_TRAIN__vs__DEV_TUNE": 0,
+        "DEV_TRAIN__vs__DEV_SENSOR_TEST": 0,
+        "DEV_TRAIN__vs__DEV_BASELINE_TEST": 0,
+        "DEV_TUNE__vs__DEV_SENSOR_TEST": 0,
+        "DEV_TUNE__vs__DEV_BASELINE_TEST": 0,
+        "DEV_SENSOR_TEST__vs__DEV_BASELINE_TEST": 0
+      }
+    },
+    "NC_12_TIE_AND_MISSING_OUTPUT_GUARD": {
+      "passed": true,
+      "ties_of_64": 64,
+      "tied_credit_acc": 0.0
+    },
+    "NC_07_WIDTH_CONTROL_REGULARIZATION_PARITY": {
+      "status": "DEFERRED_TO_STAGE_0A2"
+    },
+    "NC_08_PLASTICITY_SHAM_P_T_ZERO_IDENTITY": {
+      "status": "HARNESS_DEFERRED_TO_0A3_AND_MODEL_TO_0B"
+    }
+  },
+  "resource": {
+    "timestamp_utc": "2026-12-02T05:12:15.553665+00:00",
+    "stage": "Stage_0A_1",
+    "task": "generator_exposure_controls_full",
+    "wall_s": 10.034,
+    "cpu_s": 8.266,
+    "priority_hex": "0x4000",
+    "threads": 2,
+    "cuda_initialized": false,
+    "start_rss_mib": 20.7,
+    "end_rss_mib": 151.04,
+    "peak_rss_mib": 213.43,
+    "incremental_peak_rss_mib": 192.73,
+    "rss_within_2gib_target": true,
+    "host_avail_start_mib": 7668.85
+  }
+}

@@ -1,0 +1,197 @@
+[package]
+name = "gen_engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.85"
+publish = false
+description = "Standalone GENESIS retrieval engine with frozen profiles and typed stage telemetry."
+
+[workspace]
+
+[lib]
+name = "gen_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gen-engine-bench"
+path = "src/bin/bench.rs"
+
+[[bin]]
+name = "gen-engine-stage0-diagnostic"
+path = "src/bin/stage0_diag.rs"
+
+[[bin]]
+name = "gen-engine-open-library-benchmark"
+path = "src/bin/open_library_benchmark.rs"
+
+[[bin]]
+name = "gen-acq-v01-bench"
+path = "src/bin/gen_acq_v01_bench.rs"
+
+[dependencies]
+anyhow = "1.0"
+blake3 = "1.8"
+hashbrown = "0.15"
+neon_lexical_substrate = { path = "C:/code land/clean-rust/experiments/neon-standalone/crates/neon_lexical_substrate" }
+phoenix-lexical-qps = { path = "C:/code land/clean-rust/phoenix-native/crates/phoenix-lexical-qps" }
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+sha2 = "0.10"
+serde_json = "1.0"
+
+[build-dependencies]
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3.13"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+
+[[bin]]
+name = "gen-golden"
+path = "src/bin/gen_golden.rs"
+
+[[bin]]
+name = "ig01m-replay"
+path = "src/bin/ig01m_replay.rs"
+required-features = ["idx_p2"]
+
+[[bin]]
+name = "gen-flight03"
+path = "src/bin/gen_flight03.rs"
+
+[[bin]]
+name = "s1c_timing"
+path = "src/bin/s1c_timing.rs"
+
+[[bin]]
+name = "osel_timing"
+path = "src/bin/osel_timing.rs"
+
+[[bin]]
+name = "o1_fixture"
+path = "src/bin/o1_fixture.rs"
+
+[[bin]]
+name = "o1_lifecycle"
+path = "src/bin/o1_lifecycle.rs"
+
+[[bin]]
+name = "o1_workspace_live"
+path = "src/bin/o1_workspace_live.rs"
+
+[[bin]]
+name = "osel_alloc"
+path = "src/bin/osel_alloc.rs"
+
+[features]
+# S1b features (retained; S1b-derived marks and counters).
+s1_timers = []
+s1_counters = []
+# S1c: C1 stage-timed build = S1b marks plus v3_build_pool sub-boundaries and group-class timers.
+s1c_timers = ["s1_timers"]
+# S1c: C2 work-counter build = S1b counters plus eligibility and traversal decomposition counters.
+# No wall-clock timers in this build.
+s1c_counters = ["s1_counters"]
+# O-SEL-1 diagnostic counters (selection comparisons, prefix lengths, lazy-inventory calls).
+# Absent from principal timing builds.
+osel_counters = []
+# O1: authoritative compact winner representation (ordinal + descriptor), whole-query fallback.
+# o1_compact: compact authoritative build (fallback queries use historical storage).
+# o1_shadow: historical storage authoritative; independent compact transition shadow compared per group.
+# o1_counters: diagnostic counters (queries, writes, decodes, fallback use).
+# o1_defect_c1: control; ordinal offset (ordinal = k instead of k+1). Requires o1_shadow.
+# o1_defect_c2: control; kind-only quality decode (first same-kind position). Requires o1_shadow.
+o1_compact = []
+o1_shadow = []
+o1_counters = []
+o1_defect_c1 = ["o1_shadow"]
+o1_defect_c2 = ["o1_shadow"]
+# W1: active-width winner addressing (requires o1_compact). w1_e adds width-dependent reclamation; without it the policy is high-water (W1-H).
+w1_active = ["o1_compact"]
+w1_e = ["w1_active"]
+# W1 shadow: fixed-width authoritative (O1) with an independent active-width shadow compared per group.
+w1_shadow = ["o1_compact", "o1_shadow"]
+w1_defect_stale = ["w1_shadow"]
+w1_defect_init = ["w1_shadow"]
+# Decode-sensitivity controls (active-width builds only): remainder-recovered group, and off-by-one group.
+w1_defect_rem = ["w1_active"]
+w1_defect_off = ["w1_active"]
+# IDX-COLD-01 positional layouts (exactly one of idx_p0/idx_p1/idx_p2, or none for the nested reference).
+idx_p0 = []
+idx_p1 = []
+idx_p2 = []
+idx_p2_alchemist = ["idx_p2"]
+idx_p2_quicksilver = ["idx_p2_alchemist"]
+idx_p2_nav_reuse = ["idx_p2"]
+idx_p2_restart = ["idx_p2"]
+ct1_ef = ["idx_p2"]
+cv_cost_observatory = []
+# Positional decode defect controls (round-trip and integrated detection).
+idx_defect_seg = []
+idx_defect_field = []
+idx_defect_drop = []
+idx_defect_dup = []
+idx_defect_delta = []
+idx_defect_off = []
+idx_defect_ns = []
+# IDX-COLD-01 decode-work instrumentation (diagnostic builds only; never in timing builds).
+idx_counters = []
+ig01m_instrument = ["idx_counters"]
+qs_access_counters = []
+
+# Enables diagnostic bins that need S1 counters / nested-only accessors (not used by IDX arms).
+diagnostic_bins = []
+
+[[bin]]
+name = "w1_schedule"
+path = "src/bin/w1_schedule.rs"
+
+[[bin]]
+name = "w2_census"
+path = "src/bin/w2_census.rs"
+# Diagnostic census: needs S1 counters and the nested-only census accessor, so it is skipped in
+# every IDX test build (enable `diagnostic_bins` explicitly to build it).
+required-features = ["diagnostic_bins"]
+
+[[bin]]
+name = "idx_anatomy"
+path = "src/bin/idx_anatomy.rs"
+
+[[bin]]
+name = "cv-allocator-controls"
+path = "src/bin/cv_allocator_controls.rs"
+
+[[bin]]
+name = "cv-native-timing"
+path = "src/bin/cv_native_timing.rs"
+
+[[bin]]
+name = "cv-cost-observatory"
+path = "src/bin/cv_cost_observatory.rs"
+required-features = ["cv_cost_observatory"]
+
+[[bin]]
+name = "ig01m-longprose"
+path = "src/bin/ig01m_longprose.rs"
+
+[[bin]]
+name = "idx_roundtrip"
+path = "src/bin/idx_roundtrip.rs"
+
+[[bin]]
+name = "rob00a_census"
+path = "src/bin/rob00a_census.rs"
+
+[[bin]]
+name = "alchemist-query-bench"
+path = "src/bin/alchemist_query_bench.rs"
+
+[[bin]]
+name = "qs-longprose-bench"
+path = "src/bin/qs_longprose_bench.rs"

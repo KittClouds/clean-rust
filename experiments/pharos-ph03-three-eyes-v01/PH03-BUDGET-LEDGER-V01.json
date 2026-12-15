@@ -1,0 +1,57 @@
+{
+  "campaign": "pharos-ph03-three-eyes-v01",
+  "document_role": "timed_execution_budget_ledger",
+  "ceiling_seconds": 900.0,
+  "total_measured_seconds": 81.593,
+  "remaining_seconds": 818.407,
+  "within_ceiling": true,
+  "passes": [
+    {
+      "pass_number": 1,
+      "label": "Initial PH-03 release performance and memory screen",
+      "harness": "harnesses/ph03-screen (--release --offline)",
+      "measured_wall_clock_seconds": 41.156,
+      "findings": [
+        "v3_metadata_only_mutation_us measured 71.8 ms due to Generalized path missing entries_epoch fast-path generation reuse",
+        "v3_recognise_1kib_us measured 20.4 us due to UnicodeWord calling char::is_alphanumeric on ASCII bytes"
+      ]
+    },
+    {
+      "pass_number": 2,
+      "label": "Permitted performance correction pass (final screen receipt)",
+      "harness": "harnesses/ph03-screen (--release --offline)",
+      "measured_wall_clock_seconds": 40.437,
+      "receipt_file": "PH03-PERFORMANCE-RECEIPT-V01.json",
+      "findings": [
+        "v3_metadata_only_mutation_us improved to 7.000 us via O(1) entries_epoch reuse in Generalized build_generation",
+        "v3_recognise_1kib_us improved to 11.500 us (0.9914x vs v2 11.600 us) via < 0x80 ASCII fast-path in UnicodeWord",
+        "All 7 release screen cases completed with exit code 0"
+      ]
+    }
+  ],
+  "non_timed_verification_runs": [
+    {
+      "step": "cargo fmt --check (pharos-lexicon, dragonfly-nfa, dragonfly-lev, dragonfly-lev-chrysalis, ph03-screen)",
+      "exit_code": 0,
+      "receipt": "receipts/final-fmt-check.txt"
+    },
+    {
+      "step": "cargo clippy --workspace --all-targets --offline -- -D warnings",
+      "exit_code": 0,
+      "receipt": "receipts/final-clippy.txt"
+    },
+    {
+      "step": "cargo test --workspace --offline",
+      "exit_code": 0,
+      "tests_passed": 136,
+      "tests_failed": 0,
+      "tests_ignored": 0,
+      "receipt": "receipts/final-tests.txt"
+    },
+    {
+      "step": "cargo run -q --offline -p pharos-lexicon --example ph03_three_eyes_demo",
+      "exit_code": 0,
+      "receipt": "receipts/final-demo.txt"
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+ "campaign": "genesis-gen-04-rob-03b",
+ "run_slug": "20261203-rob03b-capacity-pass-v01",
+ "title": "ROB-03B capacity pass v01: W1-H parent vs C128 candidate, metadata and findings only",
+ "summary": "ROB-03B capacity pass on the W1-H parent (w1_active) and an experimental C128 candidate (MAX_GROUPS 128, u128 masks, input limit 128). Exactness: boundary 17 cases 0 mismatches; high-bit coordinate oracle 0 mismatches; ROB-03A replay 982 of 984 identical (2 intended availability differences; comparison receipt pending); fresh vs shared 0 mismatches; K_A=8 closure 0 mismatches over 200 B3 queries. Defect controls: coordinate oracle blind to TRUNC64 (0 oracle mismatches), detected only by downstream digests at widths >= 65, so the oracle is recorded as weak and is not extended. Resource: counters match exactly at widths 8 and 32; retention 5*N*g bytes per workspace (high-water never shrinks; reclaiming returns to 5*N*g); paired interleaved latency at 8 and 32 within noise on one host; latency and visits roughly linear in width for dense regimes. B3 controlled synthetic roots: W3 at widths 24-96 reaches full obligation coverage, W1/W2 primary-only queries fail (structural-depth competition); width 128 and natural-source roots not run (disclosed). Exploratory; AI-only review; no population claim; not canonical.",
+ "status": "succeeded",
+ "review": {
+  "kind": "ai_only",
+  "reviewers": []
+ },
+ "provenance": {
+  "produced_by": {
+   "label": "Claude Code agent (ROB-03B capacity pass)",
+   "basis": "manifest-declared"
+  },
+  "program": "GENESIS Camp III ROB-03B",
+  "classification": "exploratory_capacity_pass_v01",
+  "parent": "W1-H (gen-engine-scale-w1, w1_active)",
+  "candidate": "C128 (gen-engine-scale-w1-c128, w1_active, experimental, not canonical)"
+ },
+ "tags": [
+  "GENESIS",
+  "ROB-03B",
+  "capacity",
+  "W1-H",
+  "C128",
+  "experimental-candidate",
+  "ai-only-review",
+  "metadata-only"
+ ],
+ "artifacts": [
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/ROB03B_PREREGISTRATION_V01.md",
+   "artifact_class": "design",
+   "media_type": "text/markdown",
+   "label": "ROB-03B preregistration v01 (frozen, with deviations)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/ROB03B_CAPACITY_DEPENDENCY_LEDGER_V01.md",
+   "artifact_class": "design",
+   "media_type": "text/markdown",
+   "label": "ROB-03B B0 capacity dependency ledger"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/ROB03B_FINDINGS_V01.md",
+   "artifact_class": "summary",
+   "media_type": "text/markdown",
+   "label": "ROB-03B findings v01 (capacity pass)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/ROB03B_PRUNING_LEDGER_V01.md",
+   "artifact_class": "summary",
+   "media_type": "text/markdown",
+   "label": "ROB-03B pruning ledger v01"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/receipts/ROB03B_PREREG_HASHES_V01.txt",
+   "artifact_class": "receipt",
+   "media_type": "text/plain",
+   "label": "ROB-03B preregistration and ledger hashes"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/receipts/ROB03B_INTEGRITY_RECEIPTS_V01.json",
+   "artifact_class": "receipt",
+   "media_type": "application/json",
+   "label": "ROB-03B integrity receipts (crate source, instrument, raw and analysis hashes)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/instrument/rob03b_b3_worlds_sha256_v01.txt",
+   "artifact_class": "receipt",
+   "media_type": "text/plain",
+   "label": "ROB-03B B3 instrument world-file hash (world file not registered: contains passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/analysis/rob03b_b3_build.py",
+   "artifact_class": "design",
+   "media_type": "text/x-python",
+   "label": "ROB-03B B3 instrument generator"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/analysis/rob03b_b3_analyze.py",
+   "artifact_class": "design",
+   "media_type": "text/x-python",
+   "label": "ROB-03B B3 analysis script"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/analysis_out/rob03b_b3_analysis_v01.json",
+   "artifact_class": "artifact",
+   "media_type": "application/json",
+   "label": "ROB-03B B3 analysis tables v01"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/c128_boundary_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B raw trace (ids, digests and counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/c128_highbit_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B raw trace (ids, digests and counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/c128_kadiag_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B raw trace (ids, digests and counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/c128_kadiag_b3_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B raw trace (ids, digests and counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/b3_c128_fresh_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B raw trace (ids, digests and counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/b3_c128_shared_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B raw trace (ids, digests and counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/b3_p32w1h_fresh_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B raw trace (ids, digests and counts; no passage text)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/defects/c128_defect_trunc64_highbit_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B defect control raw result"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/defects/w1_defect_off_highbit_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B defect control raw result"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/defects/w1_defect_rem_highbit_v01.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B defect control raw result"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/c128_counters_mixed.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/c128_counters_rare.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/c128_counters_ubiquitous.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_c128_mixed_pass1.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_c128_mixed_pass2.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_c128_mixed_pass3.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_c128_rare_pass1.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_c128_rare_pass2.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_c128_rare_pass3.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_c128_ubiquitous_pass1.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_c128_ubiquitous_pass2.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_c128_ubiquitous_pass3.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_p32_mixed_pass1.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_p32_mixed_pass2.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_p32_mixed_pass3.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_p32_rare_pass1.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_p32_rare_pass2.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_p32_rare_pass3.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_p32_ubiquitous_pass1.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_p32_ubiquitous_pass2.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/interleaved_p32_ubiquitous_pass3.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/multiws_c128_mixed.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/multiws_c128_rare.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/multiws_c128_ubiquitous.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/p32_counters_mixed.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/p32_counters_rare.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/p32_counters_ubiquitous.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/schedule_c128E_mixed.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/schedule_c128_mixed.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/timing_c128_mixed.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/timing_c128_rare.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/timing_c128_ubiquitous.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/timing_p32_mixed.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/timing_p32_rare.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03b/raw/resource/timing_p32_ubiquitous.json",
+   "artifact_class": "log",
+   "media_type": "application/json",
+   "label": "ROB-03B resource raw result (counters, timing, schedule, multiws)"
+  },
+  {
+   "path": "C:/code land/clean-rust/experiments/genesis-gen-04/gen-engine/gen-v4-rob-03a/CORRECTION_BUILD_FEATURES_V01.md",
+   "artifact_class": "summary",
+   "media_type": "text/markdown",
+   "label": "ROB-03A build-feature correction (disclosure carried into ROB-03B)"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "native-gliner-smoke-attempt-01",
+  "status": "failed",
+  "authority": "owner-go developmental engineering",
+  "input": "examples/first-light-native-synthetic-v01.jsonl",
+  "model": "D:\\phoenix-models\\gliner2.5-small-v1-onnx-fast",
+  "device": "cpu",
+  "command": "cargo run --offline -p chimera-perception --bin extract_entities --target-dir D:\\phoenix-targets\\ff-ub-greenfield-ii-chimera-v01 -- --input examples/first-light-native-synthetic-v01.jsonl --model-dir D:\\phoenix-models\\gliner2.5-small-v1-onnx-fast --labels person,organization,location --query 'Which organization employs Alice?' --threshold 0.5 --batch-size 1 --device cpu",
+  "failure": {
+    "message": "GLiNER runner failed: graph_optimization_level is not valid",
+    "process_exit": "0xc0000409 (STATUS_STACK_BUFFER_OVERRUN)",
+    "output_file_created": false
+  },
+  "diagnosis": "ONNX Runtime session setup failed before extraction output. The process used the machine default runtime resolution; retry requires the pinned DLL from the inherited runner's documented runtime path.",
+  "cuda_used": false,
+  "preservation": "No second execution under this attempt identity; no unrelated files or targets modified.",
+  "qualification": "HOLD"
+}

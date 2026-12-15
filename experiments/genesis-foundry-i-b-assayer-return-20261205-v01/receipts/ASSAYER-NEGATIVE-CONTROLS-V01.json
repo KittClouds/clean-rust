@@ -1,0 +1,51 @@
+{
+  "receipt": "ASSAYER-NEGATIVE-CONTROLS-V01",
+  "successor_root": "experiments/genesis-foundry-i-b-assayer-return-20261205-v01",
+  "closure_item": "negative controls (small fixtures passed; SCALE100K not run)",
+  "status": "PASS_SMALL_FIXTURES; SCALE100K_NOT_RUN",
+  "mechanism": "Independent verifier (scripts/assayer_verifier_v02.py, --controls small). Each control applies a deliberate mutation to a copy of the artifact and checks that the verifier's outcome matches the expected outcome: 'rejected' for structural or framing defects, 'detected' for logically valid but canonically different content. A control passes when actual equals expected.",
+  "results": [
+    {
+      "fixture": "S01",
+      "documents": 150,
+      "controls_passed": 32,
+      "controls_total": 32,
+      "families": {"byte": 15, "logical": 17},
+      "receipt": "receipts/verifier-v02/s01.json",
+      "receipt_status": "pass"
+    },
+    {
+      "fixture": "LONGPROSE",
+      "documents": 101,
+      "controls_passed": 32,
+      "controls_total": 32,
+      "receipt": "receipts/verifier-v02/longprose.json",
+      "receipt_status": "pass"
+    },
+    {
+      "fixture": "SCALE100K",
+      "documents": 100000,
+      "controls_passed": null,
+      "controls_total": null,
+      "status": "not_run",
+      "reason": "The verifier runs controls only with --controls small. The full SCALE100K run was executed without controls.",
+      "receipt": "receipts/verifier-v02/scale100k-full.json (negative_controls.status: not_run)"
+    }
+  ],
+  "examples_of_controls": [
+    "directory_record_count_zeroed: rejected (directory record counts do not equal document_count)",
+    "directory_records_above_document_count: rejected",
+    "directory_records_below_document_count: rejected",
+    "altered_document_identifier: detected (identifier ordered and consistent; canonical comparison differs)",
+    "changed_exact_impact_bits: detected (one mantissa bit changed in a finite impact; canonical comparison differs)",
+    "changed_metadata_identity_detected: detected (canonical metadata differs)"
+  ],
+  "residuals": [
+    "R-4: negative controls were not run at SCALE100K scale. Absence of controls there is a gap in the evidence, not a pass.",
+    "The control set is an independent verifier's mutations. It is not a fuzzing campaign and does not establish exhaustive detection."
+  ],
+  "not_claimed": [
+    "No claim that SCALE100K mutations are detected.",
+    "No claim of complete malformed-input coverage."
+  ]
+}

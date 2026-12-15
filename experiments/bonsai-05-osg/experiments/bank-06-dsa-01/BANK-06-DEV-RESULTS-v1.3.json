@@ -1,0 +1,1733 @@
+{
+  "schema": "bank06.dev_results.v1.3",
+  "terminal_splits_generated": false,
+  "terminal_exposure_clusters": 0,
+  "terminal_partition_files_on_disk": 0,
+  "locked_hyperparameters_from_v1_2_cv": {
+    "hidden_dim": 128,
+    "depth": 2,
+    "lr": 0.001,
+    "dropout": 0.05,
+    "batch_size": 512
+  },
+  "dataset_sizes": {
+    "train_clusters": 1024,
+    "dev_clusters": 256,
+    "train_counterfactual_rows": 62370,
+    "dev_counterfactual_rows": 15792,
+    "dev_stochastic_dh_rows": 3402,
+    "dev_deterministic_dh_rows": 12390,
+    "dataset_build_sec": 33.946
+  },
+  "model_telemetries": {
+    "F_SimpleActionCond": {
+      "model_name": "F_SimpleActionCond",
+      "param_count": 5426,
+      "epochs": 45,
+      "lr": 0.001,
+      "l2_weight_decay": 0.0001,
+      "seed": 101,
+      "wall_time_sec": 29.004,
+      "best_dev_loss": 0.377219,
+      "val_pinball_loss": 0.017238,
+      "temperature_fitted": 0.857072
+    },
+    "G_FlatActionMLP": {
+      "model_name": "G_FlatActionMLP",
+      "param_count": 35232,
+      "epochs": 45,
+      "lr": 0.001,
+      "l2_weight_decay": 0.0001,
+      "seed": 102,
+      "wall_time_sec": 52.419,
+      "best_dev_loss": 0.268211,
+      "val_pinball_loss": 0.010322,
+      "temperature_fitted": 1.031728
+    },
+    "G_FactorizedPred": {
+      "model_name": "G_FactorizedPred",
+      "param_count": 53408,
+      "epochs": 45,
+      "lr": 0.001,
+      "l2_weight_decay": 0.0001,
+      "seed": 103,
+      "wall_time_sec": 57.498,
+      "best_dev_loss": 0.267999,
+      "val_pinball_loss": 0.009334,
+      "temperature_fitted": 1.006331
+    },
+    "Ab1_StateOnly": {
+      "model_name": "Ab1_StateOnly",
+      "param_count": 18528,
+      "epochs": 35,
+      "lr": 0.001,
+      "l2_weight_decay": 0.0001,
+      "seed": 104,
+      "wall_time_sec": 36.145,
+      "best_dev_loss": 0.984948,
+      "val_pinball_loss": 0.036368,
+      "temperature_fitted": 1.021759
+    },
+    "Ab2_ActionOnly": {
+      "model_name": "Ab2_ActionOnly",
+      "param_count": 18528,
+      "epochs": 35,
+      "lr": 0.001,
+      "l2_weight_decay": 0.0001,
+      "seed": 105,
+      "wall_time_sec": 37.485,
+      "best_dev_loss": 0.607964,
+      "val_pinball_loss": 0.026152,
+      "temperature_fitted": 1.058514
+    },
+    "Ab3_Markov_S_Only": {
+      "model_name": "Ab3_Markov_S_Only",
+      "param_count": 53408,
+      "epochs": 35,
+      "lr": 0.001,
+      "l2_weight_decay": 0.0001,
+      "seed": 106,
+      "wall_time_sec": 44.166,
+      "best_dev_loss": 0.270729,
+      "val_pinball_loss": 0.010131,
+      "temperature_fitted": 1.009802
+    },
+    "Ab4_UnsignedEntropyOnly": {
+      "model_name": "Ab4_UnsignedEntropyOnly",
+      "param_count": 53408,
+      "epochs": 35,
+      "lr": 0.001,
+      "l2_weight_decay": 0.0001,
+      "seed": 107,
+      "wall_time_sec": 44.528,
+      "best_dev_loss": 0.268922,
+      "val_pinball_loss": 0.008766,
+      "temperature_fitted": 0.989809
+    }
+  },
+  "track_A_predictive_fidelity_DEV_v1_3": {
+    "E_PubBayes_EvalSpec_Floor": {
+      "expected_nll": 0.2498,
+      "realized_nll": 0.248697,
+      "expected_brier": 0.0,
+      "identifiable_concordance": 1.0,
+      "quantile_diagnostics": {
+        "ALL": {
+          "n_rows": 15792,
+          "crossing_count": 0,
+          "analytical_coverage": 0.999517,
+          "realized_coverage": 0.999493,
+          "mean_width": 0.136081,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.006436,
+          "realized_pinball_loss": 0.00643,
+          "bayes_expected_pinball_loss": 0.006436,
+          "pinball_excess_vs_bayes": 0.0,
+          "pinball_excess_95_upper_ci": 0.0
+        },
+        "DETERMINISTIC_ONLY": {
+          "n_rows": 12390,
+          "crossing_count": 0,
+          "analytical_coverage": 1.0,
+          "realized_coverage": 1.0,
+          "mean_width": 0.0,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.0,
+          "realized_pinball_loss": 0.0,
+          "bayes_expected_pinball_loss": 0.0,
+          "pinball_excess_vs_bayes": 0.0,
+          "pinball_excess_95_upper_ci": 0.0
+        },
+        "STOCHASTIC_ONLY": {
+          "n_rows": 3402,
+          "crossing_count": 0,
+          "analytical_coverage": 0.997758,
+          "realized_coverage": 0.997648,
+          "mean_width": 0.631684,
+          "median_width": 0.595341,
+          "expected_pinball_loss": 0.029877,
+          "realized_pinball_loss": 0.029846,
+          "bayes_expected_pinball_loss": 0.029877,
+          "pinball_excess_vs_bayes": 0.0,
+          "pinball_excess_95_upper_ci": 0.0
+        },
+        "A2_ONLY": {
+          "n_rows": 1320,
+          "crossing_count": 0,
+          "analytical_coverage": 0.994388,
+          "realized_coverage": 0.993939,
+          "mean_width": 0.54586,
+          "median_width": 0.637704,
+          "expected_pinball_loss": 0.021889,
+          "realized_pinball_loss": 0.022505,
+          "bayes_expected_pinball_loss": 0.021889,
+          "pinball_excess_vs_bayes": 0.0,
+          "pinball_excess_95_upper_ci": 0.0
+        },
+        "terminal_action_max_abs_quantile_err": 0.0
+      }
+    },
+    "F_SimpleActionCond": {
+      "expected_nll": 0.350592,
+      "imm_expected_nll": 0.199573,
+      "realized_nll": 0.349622,
+      "excess_nll_vs_eval_bayes": 0.100792,
+      "excess_nll_95_upper_ci": 0.106783,
+      "expected_brier": 0.045718,
+      "ece_fc": 0.019962,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45004,
+        "total_pairs": 53784,
+        "concordant": 41240,
+        "concordance_accuracy": 0.916363
+      },
+      "spearman_v1_3": {
+        "pos_entropy_shock_ALL": 0.4243,
+        "pos_entropy_shock_A2": 0.607,
+        "pos_entropy_shock_STOCHASTIC": 0.7811,
+        "pos_entropy_shock_GT0_STRATA": 0.7518,
+        "p_entropy_increase_ALL": 0.3989,
+        "p_entropy_increase_A2": 0.1175,
+        "EIG_disp_ALL": 0.7652,
+        "EIG_joint_Z_ALL": 0.7905,
+        "VOI_pi_ALL": 0.867,
+        "q50_vs_exact_q50_ALL": 0.7467,
+        "q50_vs_realized_dh_ALL": 0.7301
+      },
+      "quantile_diagnostics": {
+        "ALL": {
+          "n_rows": 15792,
+          "crossing_count": 0,
+          "analytical_coverage": 0.955623,
+          "realized_coverage": 0.9558,
+          "mean_width": 0.234343,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.015913,
+          "realized_pinball_loss": 0.01584,
+          "bayes_expected_pinball_loss": 0.006436,
+          "pinball_excess_vs_bayes": 0.009477,
+          "pinball_excess_95_upper_ci": 0.010187
+        },
+        "DETERMINISTIC_ONLY": {
+          "n_rows": 12390,
+          "crossing_count": 0,
+          "analytical_coverage": 0.973204,
+          "realized_coverage": 0.973204,
+          "mean_width": 0.117994,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.008152,
+          "realized_pinball_loss": 0.008152,
+          "bayes_expected_pinball_loss": 0.0,
+          "pinball_excess_vs_bayes": 0.008152,
+          "pinball_excess_95_upper_ci": 0.008917
+        },
+        "STOCHASTIC_ONLY": {
+          "n_rows": 3402,
+          "crossing_count": 0,
+          "analytical_coverage": 0.891594,
+          "realized_coverage": 0.892416,
+          "mean_width": 0.658085,
+          "median_width": 0.62999,
+          "expected_pinball_loss": 0.044181,
+          "realized_pinball_loss": 0.04384,
+          "bayes_expected_pinball_loss": 0.029877,
+          "pinball_excess_vs_bayes": 0.014305,
+          "pinball_excess_95_upper_ci": 0.015043
+        },
+        "A2_ONLY": {
+          "n_rows": 1320,
+          "crossing_count": 0,
+          "analytical_coverage": 0.898344,
+          "realized_coverage": 0.894697,
+          "mean_width": 0.62159,
+          "median_width": 0.685363,
+          "expected_pinball_loss": 0.039279,
+          "realized_pinball_loss": 0.038965,
+          "bayes_expected_pinball_loss": 0.021889,
+          "pinball_excess_vs_bayes": 0.01739,
+          "pinball_excess_95_upper_ci": 0.019091
+        },
+        "terminal_action_max_abs_quantile_err": 0.0
+      },
+      "resource_dim_mae": {
+        "provider_tokens": 69.2278,
+        "returned_tokens": 24.904,
+        "scan_tokens": 357.9796,
+        "verif_units": 0.0629,
+        "prg_ops": 0.0,
+        "synthetic_ms": 1.8952
+      },
+      "a7_deterministic_max_abs_err": 0.0,
+      "spearman_v1_2_legacy_argsort": {
+        "pos_entropy_shock": 0.1837,
+        "p_entropy_increase": 0.2048,
+        "EIG_disp": 0.6429,
+        "EIG_joint_Z": 0.6627,
+        "VOI_pi": 0.8667
+      },
+      "gap_recovery_over_Ab1": 0.8672,
+      "gap_recovery_over_F": 0.0
+    },
+    "G_FlatActionMLP": {
+      "expected_nll": 0.251551,
+      "imm_expected_nll": 0.176621,
+      "realized_nll": 0.250334,
+      "excess_nll_vs_eval_bayes": 0.001751,
+      "excess_nll_95_upper_ci": 0.001958,
+      "expected_brier": 0.000625,
+      "ece_fc": 0.004232,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45004,
+        "total_pairs": 53784,
+        "concordant": 44619,
+        "concordance_accuracy": 0.991445
+      },
+      "spearman_v1_3": {
+        "pos_entropy_shock_ALL": 0.4336,
+        "pos_entropy_shock_A2": 0.5213,
+        "pos_entropy_shock_STOCHASTIC": 0.7672,
+        "pos_entropy_shock_GT0_STRATA": 0.7689,
+        "p_entropy_increase_ALL": 0.3415,
+        "p_entropy_increase_A2": 0.2268,
+        "EIG_disp_ALL": 0.7984,
+        "EIG_joint_Z_ALL": 0.8192,
+        "VOI_pi_ALL": 0.969,
+        "q50_vs_exact_q50_ALL": 0.8313,
+        "q50_vs_realized_dh_ALL": 0.7714
+      },
+      "quantile_diagnostics": {
+        "ALL": {
+          "n_rows": 15792,
+          "crossing_count": 0,
+          "analytical_coverage": 0.971858,
+          "realized_coverage": 0.972898,
+          "mean_width": 0.167923,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.009014,
+          "realized_pinball_loss": 0.009028,
+          "bayes_expected_pinball_loss": 0.006436,
+          "pinball_excess_vs_bayes": 0.002578,
+          "pinball_excess_95_upper_ci": 0.002813
+        },
+        "DETERMINISTIC_ONLY": {
+          "n_rows": 12390,
+          "crossing_count": 0,
+          "analytical_coverage": 0.988539,
+          "realized_coverage": 0.988539,
+          "mean_width": 0.036637,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.001679,
+          "realized_pinball_loss": 0.001679,
+          "bayes_expected_pinball_loss": 0.0,
+          "pinball_excess_vs_bayes": 0.001679,
+          "pinball_excess_95_upper_ci": 0.001871
+        },
+        "STOCHASTIC_ONLY": {
+          "n_rows": 3402,
+          "crossing_count": 0,
+          "analytical_coverage": 0.911107,
+          "realized_coverage": 0.915932,
+          "mean_width": 0.646067,
+          "median_width": 0.620447,
+          "expected_pinball_loss": 0.035726,
+          "realized_pinball_loss": 0.035793,
+          "bayes_expected_pinball_loss": 0.029877,
+          "pinball_excess_vs_bayes": 0.00585,
+          "pinball_excess_95_upper_ci": 0.006246
+        },
+        "A2_ONLY": {
+          "n_rows": 1320,
+          "crossing_count": 0,
+          "analytical_coverage": 0.912454,
+          "realized_coverage": 0.916667,
+          "mean_width": 0.54445,
+          "median_width": 0.624145,
+          "expected_pinball_loss": 0.027315,
+          "realized_pinball_loss": 0.027731,
+          "bayes_expected_pinball_loss": 0.021889,
+          "pinball_excess_vs_bayes": 0.005426,
+          "pinball_excess_95_upper_ci": 0.006199
+        },
+        "terminal_action_max_abs_quantile_err": 0.0
+      },
+      "resource_dim_mae": {
+        "provider_tokens": 34.9848,
+        "returned_tokens": 12.0726,
+        "scan_tokens": 306.3071,
+        "verif_units": 0.008,
+        "prg_ops": 0.0,
+        "synthetic_ms": 0.9383
+      },
+      "a7_deterministic_max_abs_err": 0.0,
+      "spearman_v1_2_legacy_argsort": {
+        "pos_entropy_shock": 0.1978,
+        "p_entropy_increase": 0.1531,
+        "EIG_disp": 0.6514,
+        "EIG_joint_Z": 0.673,
+        "VOI_pi": 0.9689
+      },
+      "gap_recovery_over_Ab1": 0.9977,
+      "gap_recovery_over_F": 0.9826
+    },
+    "G_FactorizedPred": {
+      "expected_nll": 0.251508,
+      "imm_expected_nll": 0.176509,
+      "realized_nll": 0.250184,
+      "excess_nll_vs_eval_bayes": 0.001708,
+      "excess_nll_95_upper_ci": 0.001907,
+      "expected_brier": 0.000613,
+      "ece_fc": 0.00472,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45004,
+        "total_pairs": 53784,
+        "concordant": 44677,
+        "concordance_accuracy": 0.992734
+      },
+      "spearman_v1_3": {
+        "pos_entropy_shock_ALL": 0.4375,
+        "pos_entropy_shock_A2": 0.8435,
+        "pos_entropy_shock_STOCHASTIC": 0.7989,
+        "pos_entropy_shock_GT0_STRATA": 0.7929,
+        "p_entropy_increase_ALL": 0.4155,
+        "p_entropy_increase_A2": 0.6383,
+        "EIG_disp_ALL": 0.7958,
+        "EIG_joint_Z_ALL": 0.8218,
+        "VOI_pi_ALL": 0.9737,
+        "q50_vs_exact_q50_ALL": 0.8536,
+        "q50_vs_realized_dh_ALL": 0.7751
+      },
+      "quantile_diagnostics": {
+        "ALL": {
+          "n_rows": 15792,
+          "crossing_count": 0,
+          "analytical_coverage": 0.958676,
+          "realized_coverage": 0.95903,
+          "mean_width": 0.16078,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.008142,
+          "realized_pinball_loss": 0.008159,
+          "bayes_expected_pinball_loss": 0.006436,
+          "pinball_excess_vs_bayes": 0.001706,
+          "pinball_excess_95_upper_ci": 0.001888
+        },
+        "DETERMINISTIC_ONLY": {
+          "n_rows": 12390,
+          "crossing_count": 0,
+          "analytical_coverage": 0.966667,
+          "realized_coverage": 0.966667,
+          "mean_width": 0.02521,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.001289,
+          "realized_pinball_loss": 0.001289,
+          "bayes_expected_pinball_loss": 0.0,
+          "pinball_excess_vs_bayes": 0.001289,
+          "pinball_excess_95_upper_ci": 0.00143
+        },
+        "STOCHASTIC_ONLY": {
+          "n_rows": 3402,
+          "crossing_count": 0,
+          "analytical_coverage": 0.929576,
+          "realized_coverage": 0.931217,
+          "mean_width": 0.654522,
+          "median_width": 0.615428,
+          "expected_pinball_loss": 0.033101,
+          "realized_pinball_loss": 0.03318,
+          "bayes_expected_pinball_loss": 0.029877,
+          "pinball_excess_vs_bayes": 0.003224,
+          "pinball_excess_95_upper_ci": 0.00358
+        },
+        "A2_ONLY": {
+          "n_rows": 1320,
+          "crossing_count": 0,
+          "analytical_coverage": 0.941776,
+          "realized_coverage": 0.943939,
+          "mean_width": 0.555091,
+          "median_width": 0.683148,
+          "expected_pinball_loss": 0.025534,
+          "realized_pinball_loss": 0.026105,
+          "bayes_expected_pinball_loss": 0.021889,
+          "pinball_excess_vs_bayes": 0.003645,
+          "pinball_excess_95_upper_ci": 0.004243
+        },
+        "terminal_action_max_abs_quantile_err": 0.0
+      },
+      "resource_dim_mae": {
+        "provider_tokens": 48.646,
+        "returned_tokens": 17.0219,
+        "scan_tokens": 345.3365,
+        "verif_units": 0.0076,
+        "prg_ops": 0.0,
+        "synthetic_ms": 1.0096
+      },
+      "a7_deterministic_max_abs_err": 0.0,
+      "spearman_v1_2_legacy_argsort": {
+        "pos_entropy_shock": 0.1893,
+        "p_entropy_increase": 0.1981,
+        "EIG_disp": 0.6265,
+        "EIG_joint_Z": 0.6678,
+        "VOI_pi": 0.9734
+      },
+      "gap_recovery_over_Ab1": 0.9977,
+      "gap_recovery_over_F": 0.9831
+    },
+    "Ab1_StateOnly": {
+      "expected_nll": 1.008858,
+      "imm_expected_nll": 1.00765,
+      "realized_nll": 1.010898,
+      "excess_nll_vs_eval_bayes": 0.759058,
+      "excess_nll_95_upper_ci": 0.774349,
+      "expected_brier": 0.424,
+      "ece_fc": 0.002846,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45004,
+        "total_pairs": 53784,
+        "concordant": 0,
+        "concordance_accuracy": 0.0
+      },
+      "spearman_v1_3": {
+        "pos_entropy_shock_ALL": 0.138,
+        "pos_entropy_shock_A2": -0.0236,
+        "pos_entropy_shock_STOCHASTIC": 0.277,
+        "pos_entropy_shock_GT0_STRATA": 0.7207,
+        "p_entropy_increase_ALL": 0.172,
+        "p_entropy_increase_A2": -0.0654,
+        "EIG_disp_ALL": 0.4464,
+        "EIG_joint_Z_ALL": 0.4359,
+        "VOI_pi_ALL": 0.3727,
+        "q50_vs_exact_q50_ALL": 0.1831,
+        "q50_vs_realized_dh_ALL": 0.1911
+      },
+      "quantile_diagnostics": {
+        "ALL": {
+          "n_rows": 15792,
+          "crossing_count": 0,
+          "analytical_coverage": 0.952142,
+          "realized_coverage": 0.951178,
+          "mean_width": 0.604492,
+          "median_width": 0.531361,
+          "expected_pinball_loss": 0.033304,
+          "realized_pinball_loss": 0.033311,
+          "bayes_expected_pinball_loss": 0.006436,
+          "pinball_excess_vs_bayes": 0.026868,
+          "pinball_excess_95_upper_ci": 0.028187
+        },
+        "DETERMINISTIC_ONLY": {
+          "n_rows": 12390,
+          "crossing_count": 0,
+          "analytical_coverage": 0.976594,
+          "realized_coverage": 0.976594,
+          "mean_width": 0.501827,
+          "median_width": 0.494538,
+          "expected_pinball_loss": 0.018334,
+          "realized_pinball_loss": 0.018334,
+          "bayes_expected_pinball_loss": 0.0,
+          "pinball_excess_vs_bayes": 0.018334,
+          "pinball_excess_95_upper_ci": 0.019651
+        },
+        "STOCHASTIC_ONLY": {
+          "n_rows": 3402,
+          "crossing_count": 0,
+          "analytical_coverage": 0.863087,
+          "realized_coverage": 0.858613,
+          "mean_width": 0.978396,
+          "median_width": 1.132218,
+          "expected_pinball_loss": 0.087824,
+          "realized_pinball_loss": 0.087856,
+          "bayes_expected_pinball_loss": 0.029877,
+          "pinball_excess_vs_bayes": 0.057947,
+          "pinball_excess_95_upper_ci": 0.059512
+        },
+        "A2_ONLY": {
+          "n_rows": 1320,
+          "crossing_count": 0,
+          "analytical_coverage": 0.941023,
+          "realized_coverage": 0.941667,
+          "mean_width": 0.76339,
+          "median_width": 0.757692,
+          "expected_pinball_loss": 0.055698,
+          "realized_pinball_loss": 0.055044,
+          "bayes_expected_pinball_loss": 0.021889,
+          "pinball_excess_vs_bayes": 0.033809,
+          "pinball_excess_95_upper_ci": 0.035825
+        },
+        "terminal_action_max_abs_quantile_err": 1.30713487
+      },
+      "resource_dim_mae": {
+        "provider_tokens": 103.3186,
+        "returned_tokens": 42.7938,
+        "scan_tokens": 392.7479,
+        "verif_units": 0.2158,
+        "prg_ops": 0.0,
+        "synthetic_ms": 7.4515
+      },
+      "a7_deterministic_max_abs_err": 106.0851593,
+      "spearman_v1_2_legacy_argsort": {
+        "pos_entropy_shock": 0.1044,
+        "p_entropy_increase": 0.1205,
+        "EIG_disp": 0.3541,
+        "EIG_joint_Z": 0.3851,
+        "VOI_pi": 0.3728
+      }
+    },
+    "Ab2_ActionOnly": {
+      "expected_nll": 0.542411,
+      "imm_expected_nll": 0.246694,
+      "realized_nll": 0.541591,
+      "excess_nll_vs_eval_bayes": 0.292611,
+      "excess_nll_95_upper_ci": 0.318304,
+      "expected_brier": 0.156859,
+      "ece_fc": 0.009763,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45004,
+        "total_pairs": 53784,
+        "concordant": 41451,
+        "concordance_accuracy": 0.921051
+      },
+      "spearman_v1_3": {
+        "pos_entropy_shock_ALL": 0.368,
+        "pos_entropy_shock_A2": 0.0,
+        "pos_entropy_shock_STOCHASTIC": 0.3902,
+        "pos_entropy_shock_GT0_STRATA": -0.0372,
+        "p_entropy_increase_ALL": 0.3634,
+        "p_entropy_increase_A2": 0.0,
+        "EIG_disp_ALL": 0.682,
+        "EIG_joint_Z_ALL": 0.7297,
+        "VOI_pi_ALL": 0.8639,
+        "q50_vs_exact_q50_ALL": 0.6641,
+        "q50_vs_realized_dh_ALL": 0.6479
+      },
+      "quantile_diagnostics": {
+        "ALL": {
+          "n_rows": 15792,
+          "crossing_count": 0,
+          "analytical_coverage": 0.969697,
+          "realized_coverage": 0.969858,
+          "mean_width": 0.369339,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.024689,
+          "realized_pinball_loss": 0.024637,
+          "bayes_expected_pinball_loss": 0.006436,
+          "pinball_excess_vs_bayes": 0.018253,
+          "pinball_excess_95_upper_ci": 0.018948
+        },
+        "DETERMINISTIC_ONLY": {
+          "n_rows": 12390,
+          "crossing_count": 0,
+          "analytical_coverage": 0.99322,
+          "realized_coverage": 0.99322,
+          "mean_width": 0.235098,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.014554,
+          "realized_pinball_loss": 0.014554,
+          "bayes_expected_pinball_loss": 0.0,
+          "pinball_excess_vs_bayes": 0.014554,
+          "pinball_excess_95_upper_ci": 0.015345
+        },
+        "STOCHASTIC_ONLY": {
+          "n_rows": 3402,
+          "crossing_count": 0,
+          "analytical_coverage": 0.884027,
+          "realized_coverage": 0.884774,
+          "mean_width": 0.858241,
+          "median_width": 0.913185,
+          "expected_pinball_loss": 0.061603,
+          "realized_pinball_loss": 0.06136,
+          "bayes_expected_pinball_loss": 0.029877,
+          "pinball_excess_vs_bayes": 0.031727,
+          "pinball_excess_95_upper_ci": 0.032289
+        },
+        "A2_ONLY": {
+          "n_rows": 1320,
+          "crossing_count": 0,
+          "analytical_coverage": 0.890577,
+          "realized_coverage": 0.891667,
+          "mean_width": 0.896145,
+          "median_width": 0.888022,
+          "expected_pinball_loss": 0.050571,
+          "realized_pinball_loss": 0.049893,
+          "bayes_expected_pinball_loss": 0.021889,
+          "pinball_excess_vs_bayes": 0.028682,
+          "pinball_excess_95_upper_ci": 0.030112
+        },
+        "terminal_action_max_abs_quantile_err": 0.0
+      },
+      "resource_dim_mae": {
+        "provider_tokens": 68.71,
+        "returned_tokens": 25.6755,
+        "scan_tokens": 356.6048,
+        "verif_units": 0.0521,
+        "prg_ops": 0.0,
+        "synthetic_ms": 1.8928
+      },
+      "a7_deterministic_max_abs_err": 0.0,
+      "spearman_v1_2_legacy_argsort": {
+        "pos_entropy_shock": 0.1617,
+        "p_entropy_increase": 0.1635,
+        "EIG_disp": 0.5846,
+        "EIG_joint_Z": 0.6307,
+        "VOI_pi": 0.8633
+      }
+    },
+    "Ab3_Markov_S_Only": {
+      "expected_nll": 0.253967,
+      "imm_expected_nll": 0.17823,
+      "realized_nll": 0.252966,
+      "excess_nll_vs_eval_bayes": 0.004167,
+      "excess_nll_95_upper_ci": 0.005428,
+      "expected_brier": 0.001396,
+      "ece_fc": 0.003854,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45004,
+        "total_pairs": 53784,
+        "concordant": 44358,
+        "concordance_accuracy": 0.985646
+      },
+      "spearman_v1_3": {
+        "pos_entropy_shock_ALL": 0.4254,
+        "pos_entropy_shock_A2": 0.7661,
+        "pos_entropy_shock_STOCHASTIC": 0.7849,
+        "pos_entropy_shock_GT0_STRATA": 0.8286,
+        "p_entropy_increase_ALL": 0.4203,
+        "p_entropy_increase_A2": 0.6405,
+        "EIG_disp_ALL": 0.7894,
+        "EIG_joint_Z_ALL": 0.8192,
+        "VOI_pi_ALL": 0.9709,
+        "q50_vs_exact_q50_ALL": 0.8512,
+        "q50_vs_realized_dh_ALL": 0.769
+      },
+      "quantile_diagnostics": {
+        "ALL": {
+          "n_rows": 15792,
+          "crossing_count": 0,
+          "analytical_coverage": 0.976086,
+          "realized_coverage": 0.976317,
+          "mean_width": 0.178698,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.008897,
+          "realized_pinball_loss": 0.008899,
+          "bayes_expected_pinball_loss": 0.006436,
+          "pinball_excess_vs_bayes": 0.002461,
+          "pinball_excess_95_upper_ci": 0.002699
+        },
+        "DETERMINISTIC_ONLY": {
+          "n_rows": 12390,
+          "crossing_count": 0,
+          "analytical_coverage": 0.988458,
+          "realized_coverage": 0.988458,
+          "mean_width": 0.041213,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.001992,
+          "realized_pinball_loss": 0.001992,
+          "bayes_expected_pinball_loss": 0.0,
+          "pinball_excess_vs_bayes": 0.001992,
+          "pinball_excess_95_upper_ci": 0.002242
+        },
+        "STOCHASTIC_ONLY": {
+          "n_rows": 3402,
+          "crossing_count": 0,
+          "analytical_coverage": 0.931026,
+          "realized_coverage": 0.932099,
+          "mean_width": 0.679414,
+          "median_width": 0.661442,
+          "expected_pinball_loss": 0.034047,
+          "realized_pinball_loss": 0.034054,
+          "bayes_expected_pinball_loss": 0.029877,
+          "pinball_excess_vs_bayes": 0.00417,
+          "pinball_excess_95_upper_ci": 0.004483
+        },
+        "A2_ONLY": {
+          "n_rows": 1320,
+          "crossing_count": 0,
+          "analytical_coverage": 0.925976,
+          "realized_coverage": 0.925758,
+          "mean_width": 0.558727,
+          "median_width": 0.703717,
+          "expected_pinball_loss": 0.025848,
+          "realized_pinball_loss": 0.026423,
+          "bayes_expected_pinball_loss": 0.021889,
+          "pinball_excess_vs_bayes": 0.003959,
+          "pinball_excess_95_upper_ci": 0.004504
+        },
+        "terminal_action_max_abs_quantile_err": 0.0
+      },
+      "resource_dim_mae": {
+        "provider_tokens": 50.5427,
+        "returned_tokens": 17.7666,
+        "scan_tokens": 356.763,
+        "verif_units": 0.0084,
+        "prg_ops": 0.0,
+        "synthetic_ms": 1.0038
+      },
+      "a7_deterministic_max_abs_err": 0.0,
+      "spearman_v1_2_legacy_argsort": {
+        "pos_entropy_shock": 0.1799,
+        "p_entropy_increase": 0.187,
+        "EIG_disp": 0.6447,
+        "EIG_joint_Z": 0.6877,
+        "VOI_pi": 0.9707
+      }
+    },
+    "Ab4_UnsignedEntropyOnly": {
+      "expected_nll": 0.251717,
+      "imm_expected_nll": 0.176629,
+      "realized_nll": 0.250245,
+      "excess_nll_vs_eval_bayes": 0.001917,
+      "excess_nll_95_upper_ci": 0.002166,
+      "expected_brier": 0.000632,
+      "ece_fc": 0.004192,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45004,
+        "total_pairs": 53784,
+        "concordant": 44531,
+        "concordance_accuracy": 0.98949
+      },
+      "spearman_v1_3": {
+        "pos_entropy_shock_ALL": -0.0436,
+        "pos_entropy_shock_A2": 0.053,
+        "pos_entropy_shock_STOCHASTIC": 0.0219,
+        "pos_entropy_shock_GT0_STRATA": 0.232,
+        "p_entropy_increase_ALL": 0.0723,
+        "p_entropy_increase_A2": -0.0616,
+        "EIG_disp_ALL": 0.7983,
+        "EIG_joint_Z_ALL": 0.8208,
+        "VOI_pi_ALL": 0.9629,
+        "q50_vs_exact_q50_ALL": 0.7946,
+        "q50_vs_realized_dh_ALL": 0.7664
+      },
+      "quantile_diagnostics": {
+        "ALL": {
+          "n_rows": 15792,
+          "crossing_count": 0,
+          "analytical_coverage": 0.958426,
+          "realized_coverage": 0.95865,
+          "mean_width": 0.149212,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.008777,
+          "realized_pinball_loss": 0.008808,
+          "bayes_expected_pinball_loss": 0.006436,
+          "pinball_excess_vs_bayes": 0.002341,
+          "pinball_excess_95_upper_ci": 0.002628
+        },
+        "DETERMINISTIC_ONLY": {
+          "n_rows": 12390,
+          "crossing_count": 0,
+          "analytical_coverage": 0.982163,
+          "realized_coverage": 0.982163,
+          "mean_width": 0.02653,
+          "median_width": 0.0,
+          "expected_pinball_loss": 0.001292,
+          "realized_pinball_loss": 0.001292,
+          "bayes_expected_pinball_loss": 0.0,
+          "pinball_excess_vs_bayes": 0.001292,
+          "pinball_excess_95_upper_ci": 0.001487
+        },
+        "STOCHASTIC_ONLY": {
+          "n_rows": 3402,
+          "crossing_count": 0,
+          "analytical_coverage": 0.871978,
+          "realized_coverage": 0.873016,
+          "mean_width": 0.596017,
+          "median_width": 0.601085,
+          "expected_pinball_loss": 0.036037,
+          "realized_pinball_loss": 0.036182,
+          "bayes_expected_pinball_loss": 0.029877,
+          "pinball_excess_vs_bayes": 0.006161,
+          "pinball_excess_95_upper_ci": 0.006827
+        },
+        "A2_ONLY": {
+          "n_rows": 1320,
+          "crossing_count": 0,
+          "analytical_coverage": 0.88416,
+          "realized_coverage": 0.881061,
+          "mean_width": 0.463152,
+          "median_width": 0.562891,
+          "expected_pinball_loss": 0.027608,
+          "realized_pinball_loss": 0.028019,
+          "bayes_expected_pinball_loss": 0.021889,
+          "pinball_excess_vs_bayes": 0.005719,
+          "pinball_excess_95_upper_ci": 0.006589
+        },
+        "terminal_action_max_abs_quantile_err": 0.0
+      },
+      "resource_dim_mae": {
+        "provider_tokens": 53.3355,
+        "returned_tokens": 18.2304,
+        "scan_tokens": 359.6541,
+        "verif_units": 0.0088,
+        "prg_ops": 0.0,
+        "synthetic_ms": 1.0296
+      },
+      "a7_deterministic_max_abs_err": 0.0,
+      "spearman_v1_2_legacy_argsort": {
+        "pos_entropy_shock": -0.0053,
+        "p_entropy_increase": 0.0201,
+        "EIG_disp": 0.6312,
+        "EIG_joint_Z": 0.6809,
+        "VOI_pi": 0.9627
+      }
+    },
+    "G_Factorized_nll_holm_vs": {
+      "Ab1_StateOnly": {
+        "delta_nll": 0.75735,
+        "raw_p": 0.0005,
+        "holm_p": 0.001999
+      },
+      "Ab2_ActionOnly": {
+        "delta_nll": 0.290903,
+        "raw_p": 0.0005,
+        "holm_p": 0.001999
+      },
+      "F_SimpleActionCond": {
+        "delta_nll": 0.099084,
+        "raw_p": 0.0005,
+        "holm_p": 0.001999
+      },
+      "G_FlatActionMLP": {
+        "delta_nll": 4.3e-05,
+        "raw_p": 0.308846,
+        "holm_p": 0.308846
+      }
+    }
+  },
+  "v1_2_historical_track_A": {
+    "F_SimpleActionCond": {
+      "expected_nll": 0.352952,
+      "realized_nll": 0.358469,
+      "excess_nll_vs_eval_bayes": 0.10368,
+      "excess_nll_95_upper_ci": 0.110448,
+      "expected_brier": 0.046648,
+      "ece_fc": 0.019178,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45071,
+        "total_pairs": 53907,
+        "concordant": 41179,
+        "concordance_accuracy": 0.913647
+      },
+      "spearman_pos_entropy_shock": 0.2,
+      "spearman_p_entropy_increase": 0.183,
+      "spearman_EIG_disp": 0.6343,
+      "spearman_EIG_joint_Z": 0.6658,
+      "spearman_VOI_pi": 0.864,
+      "resource_dim_mae": {
+        "provider_tokens": 69.3868,
+        "returned_tokens": 24.7531,
+        "scan_tokens": 359.0926,
+        "verif_units": 0.0629,
+        "prg_ops": 0.0,
+        "synthetic_ms": 1.908
+      },
+      "a7_deterministic_max_abs_err": 0.0,
+      "gap_recovery_over_Ab1": 0.8632
+    },
+    "G_FlatActionMLP": {
+      "expected_nll": 0.251348,
+      "realized_nll": 0.254796,
+      "excess_nll_vs_eval_bayes": 0.002077,
+      "excess_nll_95_upper_ci": 0.002336,
+      "expected_brier": 0.000872,
+      "ece_fc": 0.005469,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45071,
+        "total_pairs": 53907,
+        "concordant": 44480,
+        "concordance_accuracy": 0.986887
+      },
+      "spearman_pos_entropy_shock": 0.0177,
+      "spearman_p_entropy_increase": 0.1774,
+      "spearman_EIG_disp": 0.66,
+      "spearman_EIG_joint_Z": 0.6912,
+      "spearman_VOI_pi": 0.9686,
+      "resource_dim_mae": {
+        "provider_tokens": 34.513,
+        "returned_tokens": 12.4594,
+        "scan_tokens": 305.1375,
+        "verif_units": 0.012,
+        "prg_ops": 0.0,
+        "synthetic_ms": 0.9339
+      },
+      "a7_deterministic_max_abs_err": 0.0,
+      "gap_recovery_over_Ab1": 0.9973
+    },
+    "G_FactorizedPred": {
+      "expected_nll": 0.251015,
+      "realized_nll": 0.253918,
+      "excess_nll_vs_eval_bayes": 0.001744,
+      "excess_nll_95_upper_ci": 0.001961,
+      "expected_brier": 0.000773,
+      "ece_fc": 0.004208,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45071,
+        "total_pairs": 53907,
+        "concordant": 44656,
+        "concordance_accuracy": 0.990792
+      },
+      "spearman_pos_entropy_shock": 0.1958,
+      "spearman_p_entropy_increase": 0.1856,
+      "spearman_EIG_disp": 0.6376,
+      "spearman_EIG_joint_Z": 0.6895,
+      "spearman_VOI_pi": 0.9725,
+      "resource_dim_mae": {
+        "provider_tokens": 46.7898,
+        "returned_tokens": 16.6718,
+        "scan_tokens": 338.048,
+        "verif_units": 0.0072,
+        "prg_ops": 0.0,
+        "synthetic_ms": 0.9675
+      },
+      "a7_deterministic_max_abs_err": 0.0,
+      "gap_recovery_over_Ab1": 0.9977
+    },
+    "Ab4_UnsignedEntropyOnly": {
+      "expected_nll": 0.251413,
+      "realized_nll": 0.254865,
+      "excess_nll_vs_eval_bayes": 0.002141,
+      "excess_nll_95_upper_ci": 0.002426,
+      "expected_brier": 0.0007,
+      "ece_fc": 0.005497,
+      "identifiable_concordance": {
+        "identifiable_pairs": 45071,
+        "total_pairs": 53907,
+        "concordant": 44618,
+        "concordance_accuracy": 0.989949
+      },
+      "spearman_pos_entropy_shock": -0.032,
+      "spearman_p_entropy_increase": -0.098,
+      "spearman_EIG_disp": 0.66,
+      "spearman_EIG_joint_Z": 0.682,
+      "spearman_VOI_pi": 0.9739,
+      "resource_dim_mae": {
+        "provider_tokens": 53.1443,
+        "returned_tokens": 19.0531,
+        "scan_tokens": 361.8947,
+        "verif_units": 0.008,
+        "prg_ops": 0.0,
+        "synthetic_ms": 1.0685
+      },
+      "a7_deterministic_max_abs_err": 0.0
+    }
+  },
+  "v1_2_tie_corrected_spearman": {
+    "F_SimpleActionCond": {
+      "pos_entropy_shock_ALL": 0.4165,
+      "pos_entropy_shock_A2": 0.6063,
+      "pos_entropy_shock_GT0_STRATA": 0.7035,
+      "p_entropy_increase_ALL": 0.4052,
+      "p_entropy_increase_A2": 0.1954,
+      "EIG_disp_ALL": 0.7626,
+      "EIG_joint_Z_ALL": 0.7909,
+      "VOI_pi_ALL": 0.8672
+    },
+    "G_FlatActionMLP": {
+      "pos_entropy_shock_ALL": 0.0404,
+      "pos_entropy_shock_A2": 0.4621,
+      "pos_entropy_shock_GT0_STRATA": 0.6743,
+      "p_entropy_increase_ALL": 0.4213,
+      "p_entropy_increase_A2": 0.269,
+      "EIG_disp_ALL": 0.7948,
+      "EIG_joint_Z_ALL": 0.8189,
+      "VOI_pi_ALL": 0.9677
+    },
+    "G_FactorizedPred": {
+      "pos_entropy_shock_ALL": 0.4341,
+      "pos_entropy_shock_A2": 0.7651,
+      "pos_entropy_shock_GT0_STRATA": 0.7345,
+      "p_entropy_increase_ALL": 0.4281,
+      "p_entropy_increase_A2": 0.6423,
+      "EIG_disp_ALL": 0.7886,
+      "EIG_joint_Z_ALL": 0.8224,
+      "VOI_pi_ALL": 0.9726
+    },
+    "Ab4_UnsignedEntropyOnly": {
+      "pos_entropy_shock_ALL": -0.0974,
+      "pos_entropy_shock_A2": -0.0072,
+      "pos_entropy_shock_GT0_STRATA": 0.0244,
+      "p_entropy_increase_ALL": -0.1955,
+      "p_entropy_increase_A2": -0.1208,
+      "EIG_disp_ALL": 0.7955,
+      "EIG_joint_Z_ALL": 0.821,
+      "VOI_pi_ALL": 0.9739
+    }
+  },
+  "stage2_causal_intervention_diag": {
+    "none": {
+      "expected_nll": 0.251508,
+      "delta_nll_vs_none": 0.0
+    },
+    "zero": {
+      "expected_nll": 0.25823,
+      "delta_nll_vs_none": 0.006722
+    },
+    "permute": {
+      "expected_nll": 0.261742,
+      "delta_nll_vs_none": 0.010234
+    },
+    "oracle_swap": {
+      "expected_nll": 0.2515,
+      "delta_nll_vs_none": -8e-06
+    }
+  },
+  "dev_twin_checks_v1_3": {
+    "twin_A": {
+      "n_pairs": 256,
+      "max_abs_diff": 0.0,
+      "balanced_auc": 0.5
+    },
+    "twin_B_stratified": {
+      "n_pairs": 256,
+      "regime_counts_by_defeater_half": {
+        "canon_defeat": {
+          "R1_CleanTight": 44,
+          "R2_HighDefectOrAlias": 44,
+          "R3_BudgetTradeoff_Rich": 40
+        },
+        "perm_defeat": {
+          "R1_CleanTight": 44,
+          "R2_HighDefectOrAlias": 44,
+          "R3_BudgetTradeoff_Rich": 40
+        }
+      },
+      "regime_stratified_exact_match": true,
+      "paired_diff_90_ci": [
+        0.001537,
+        -0.003035,
+        0.006214
+      ],
+      "balanced_auc_90_ci": [
+        0.497299,
+        0.485683,
+        0.508438
+      ],
+      "pair_score_correlation": 0.984702
+    },
+    "v1_2_unstratified_twin_B": {
+      "twin_A_max_abs_diff": 0.0,
+      "twin_A_balanced_auc": 0.5,
+      "twin_B_paired_diff_90_ci": [
+        -0.002536,
+        -0.006397,
+        0.000886
+      ],
+      "twin_B_balanced_auc_90_ci": [
+        0.476685,
+        0.468231,
+        0.484853
+      ]
+    }
+  },
+  "track_B_closed_loop_DEV_v1_3": {
+    "arms": {
+      "A_FixedStatic": {
+        "n_clusters": 256,
+        "fc_count": 89,
+        "fc_rate": 0.347656,
+        "fc_wilson95": [
+          0.291961,
+          0.407856
+        ],
+        "vc_count": 144,
+        "vc_rate": 0.5625,
+        "vc_wilson95": [
+          0.501251,
+          0.621901
+        ],
+        "abstain_rate": 0.089844,
+        "mean_utility": -2.933316,
+        "mean_norm_cost": 0.385078,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.0455,
+            "vc_rate": 0.875,
+            "mean_utility": 0.4012
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.4545,
+            "vc_rate": 0.4659,
+            "mean_utility": -4.0985
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.5625,
+            "vc_rate": 0.325,
+            "mean_utility": -5.3195
+          }
+        }
+      },
+      "B_RandomLegal": {
+        "n_clusters": 256,
+        "fc_count": 118,
+        "fc_rate": 0.460938,
+        "fc_wilson95": [
+          0.400904,
+          0.522126
+        ],
+        "vc_count": 49,
+        "vc_rate": 0.191406,
+        "vc_wilson95": [
+          0.147917,
+          0.24402
+        ],
+        "abstain_rate": 0.347656,
+        "mean_utility": -4.430297,
+        "mean_norm_cost": 0.246559,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.4659,
+            "vc_rate": 0.2159,
+            "mean_utility": -4.452
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.4091,
+            "vc_rate": 0.2159,
+            "mean_utility": -3.8855
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.5125,
+            "vc_rate": 0.1375,
+            "mean_utility": -5.0057
+          }
+        }
+      },
+      "C_ObligationDriven": {
+        "n_clusters": 256,
+        "fc_count": 89,
+        "fc_rate": 0.347656,
+        "fc_wilson95": [
+          0.291961,
+          0.407856
+        ],
+        "vc_count": 144,
+        "vc_rate": 0.5625,
+        "vc_wilson95": [
+          0.501251,
+          0.621901
+        ],
+        "abstain_rate": 0.089844,
+        "mean_utility": -2.933316,
+        "mean_norm_cost": 0.385078,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.0455,
+            "vc_rate": 0.875,
+            "mean_utility": 0.4012
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.4545,
+            "vc_rate": 0.4659,
+            "mean_utility": -4.0985
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.5625,
+            "vc_rate": 0.325,
+            "mean_utility": -5.3195
+          }
+        }
+      },
+      "D1_ObsSafeStatic": {
+        "n_clusters": 256,
+        "fc_count": 19,
+        "fc_rate": 0.074219,
+        "fc_wilson95": [
+          0.048026,
+          0.113001
+        ],
+        "vc_count": 209,
+        "vc_rate": 0.816406,
+        "vc_wilson95": [
+          0.764423,
+          0.859034
+        ],
+        "abstain_rate": 0.109375,
+        "mean_utility": 0.058018,
+        "mean_norm_cost": 0.324021,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.0227,
+            "vc_rate": 0.875,
+            "mean_utility": 0.6394
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.0795,
+            "vc_rate": 0.8182,
+            "mean_utility": 0.0054
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.125,
+            "vc_rate": 0.75,
+            "mean_utility": -0.5236
+          }
+        }
+      },
+      "D2_AdaptiveHeuristic": {
+        "n_clusters": 256,
+        "fc_count": 17,
+        "fc_rate": 0.066406,
+        "fc_wilson95": [
+          0.041871,
+          0.103762
+        ],
+        "vc_count": 211,
+        "vc_rate": 0.824219,
+        "vc_wilson95": [
+          0.772897,
+          0.865954
+        ],
+        "abstain_rate": 0.109375,
+        "mean_utility": 0.139196,
+        "mean_norm_cost": 0.419213,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8977,
+            "mean_utility": 0.8755
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.0795,
+            "vc_rate": 0.8182,
+            "mean_utility": 0.0054
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.125,
+            "vc_rate": 0.75,
+            "mean_utility": -0.5236
+          }
+        }
+      },
+      "E_PubBayes_TrainSpec": {
+        "n_clusters": 256,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.014784
+        ],
+        "vc_count": 218,
+        "vc_rate": 0.851562,
+        "vc_wilson95": [
+          0.802825,
+          0.889905
+        ],
+        "abstain_rate": 0.148438,
+        "mean_utility": 0.842535,
+        "mean_norm_cost": 0.180547,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8977,
+            "mean_utility": 0.894
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8409,
+            "mean_utility": 0.8331
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8125,
+            "mean_utility": 0.7962
+          }
+        }
+      },
+      "E_PubBayes_EvalSpec": {
+        "n_clusters": 256,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.014784
+        ],
+        "vc_count": 218,
+        "vc_rate": 0.851562,
+        "vc_wilson95": [
+          0.802825,
+          0.889905
+        ],
+        "abstain_rate": 0.148438,
+        "mean_utility": 0.842535,
+        "mean_norm_cost": 0.180547,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8977,
+            "mean_utility": 0.894
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8409,
+            "mean_utility": 0.8331
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8125,
+            "mean_utility": 0.7962
+          }
+        }
+      },
+      "Ab5_Lookahead_F_Simple": {
+        "n_clusters": 256,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.014784
+        ],
+        "vc_count": 214,
+        "vc_rate": 0.835938,
+        "vc_wilson95": [
+          0.78567,
+          0.876272
+        ],
+        "abstain_rate": 0.164062,
+        "mean_utility": 0.826756,
+        "mean_norm_cost": 0.183628,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8977,
+            "mean_utility": 0.8805
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8409,
+            "mean_utility": 0.8353
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.0,
+            "vc_rate": 0.7625,
+            "mean_utility": 0.7583
+          }
+        }
+      },
+      "Ab5_Lookahead_G_Flat": {
+        "n_clusters": 256,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.014784
+        ],
+        "vc_count": 213,
+        "vc_rate": 0.832031,
+        "vc_wilson95": [
+          0.781404,
+          0.872841
+        ],
+        "abstain_rate": 0.167969,
+        "mean_utility": 0.826097,
+        "mean_norm_cost": 0.118692,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8977,
+            "mean_utility": 0.8923
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8409,
+            "mean_utility": 0.8341
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.0,
+            "vc_rate": 0.75,
+            "mean_utility": 0.7444
+          }
+        }
+      },
+      "G_Factorized_ClosedLoop": {
+        "n_clusters": 256,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.014784
+        ],
+        "vc_count": 214,
+        "vc_rate": 0.835938,
+        "vc_wilson95": [
+          0.78567,
+          0.876272
+        ],
+        "abstain_rate": 0.164062,
+        "mean_utility": 0.832057,
+        "mean_norm_cost": 0.077617,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8977,
+            "mean_utility": 0.894
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8409,
+            "mean_utility": 0.8365
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.0,
+            "vc_rate": 0.7625,
+            "mean_utility": 0.759
+          }
+        }
+      },
+      "O_PrivOracle_Ceiling": {
+        "n_clusters": 256,
+        "fc_count": 0,
+        "fc_rate": 0.0,
+        "fc_wilson95": [
+          0.0,
+          0.014784
+        ],
+        "vc_count": 219,
+        "vc_rate": 0.855469,
+        "vc_wilson95": [
+          0.807138,
+          0.893289
+        ],
+        "abstain_rate": 0.144531,
+        "mean_utility": 0.855469,
+        "mean_norm_cost": 0.0,
+        "by_regime": {
+          "R1_CleanTight": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8977,
+            "mean_utility": 0.8977
+          },
+          "R2_HighDefectOrAlias": {
+            "n": 88,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8523,
+            "mean_utility": 0.8523
+          },
+          "R3_BudgetTradeoff_Rich": {
+            "n": 80,
+            "fc_rate": 0.0,
+            "vc_rate": 0.8125,
+            "mean_utility": 0.8125
+          }
+        }
+      }
+    },
+    "paired_contrasts_vs_G_Factorized": {
+      "D1_ObsSafeStatic": {
+        "delta_fc": -0.074219,
+        "fc_mcnemar_n10_comp1_cand0": 19,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.91e-06,
+        "fc_mcnemar_holm_p": 3.81e-06,
+        "delta_vc": 0.019532,
+        "delta_utility": 0.774039,
+        "delta_utility_95_ci": [
+          0.468977,
+          1.145254
+        ],
+        "delta_utility_onesided_p": 0.0002
+      },
+      "D2_AdaptiveHeuristic": {
+        "delta_fc": -0.066406,
+        "fc_mcnemar_n10_comp1_cand0": 17,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 7.63e-06,
+        "fc_mcnemar_holm_p": 7.63e-06,
+        "delta_vc": 0.011719,
+        "delta_utility": 0.692861,
+        "delta_utility_95_ci": [
+          0.37711,
+          1.064115
+        ],
+        "delta_utility_onesided_p": 0.0002
+      },
+      "E_PubBayes_TrainSpec": {
+        "delta_fc": 0.0,
+        "fc_mcnemar_n10_comp1_cand0": 0,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.0,
+        "fc_mcnemar_holm_p": 1.0,
+        "delta_vc": -0.015624,
+        "delta_utility": -0.010479,
+        "delta_utility_95_ci": [
+          -0.026018,
+          0.001649
+        ],
+        "delta_utility_onesided_p": 0.940812
+      },
+      "Ab5_Lookahead_F_Simple": {
+        "delta_fc": 0.0,
+        "fc_mcnemar_n10_comp1_cand0": 0,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.0,
+        "fc_mcnemar_holm_p": 1.0,
+        "delta_vc": 0.0,
+        "delta_utility": 0.005301,
+        "delta_utility_95_ci": [
+          0.004246,
+          0.006309
+        ],
+        "delta_utility_onesided_p": 0.0002
+      },
+      "Ab5_Lookahead_G_Flat": {
+        "delta_fc": 0.0,
+        "fc_mcnemar_n10_comp1_cand0": 0,
+        "fc_mcnemar_n01_comp0_cand1": 0,
+        "fc_mcnemar_onesided_p": 1.0,
+        "fc_mcnemar_holm_p": 1.0,
+        "delta_vc": 0.003907,
+        "delta_utility": 0.00596,
+        "delta_utility_95_ci": [
+          0.001321,
+          0.014529
+        ],
+        "delta_utility_onesided_p": 0.0002
+      }
+    }
+  },
+  "analytical_policy_frontier_receipt": {
+    "dev_clusters": 256,
+    "physical_verification_unavailable_count": 34,
+    "physical_oracle_max_possible_vc": 0.867188,
+    "O_PrivOracle_utility_vc": 0.855469,
+    "historical_v1_2_gate_required_vc": 0.896406,
+    "historical_v1_2_gate_attainable": false,
+    "v1_3_g06_pass_on_dev": true,
+    "v1_3_g06_checks_on_dev": {
+      "clause1_fc_point_le_3pct": true,
+      "clause2_fc_wilson95_upper_le_4_5pct": true,
+      "clause3_utility_adv_vs_D2_ge_0_25_holm": true,
+      "clause4_fc_vs_D1_pass": true,
+      "clause4_fc_vs_D2_pass": true,
+      "clause5_vc_vs_pubbayes_trainspec_ge_minus_4pp": true,
+      "clause6_vc_vs_max_heuristics_ge_minus_2pp": true,
+      "comparator_fc_modes": {
+        "D1_ObsSafeStatic": "strict_fc_superiority_holm_mcnemar",
+        "D2_AdaptiveHeuristic": "strict_fc_superiority_holm_mcnemar"
+      }
+    }
+  },
+  "dev_dryrun_9gate_receipt": {
+    "schema": "bank06.gate_scores.v1.3",
+    "dry_run_mode": true,
+    "terminal_splits_opened": false,
+    "all_9_gates_pass": true,
+    "gates": {
+      "G-BANK06-01": {
+        "pass": true,
+        "checks": {
+          "firewall_blocks_forbidden_keys": true,
+          "twin_A_exact_parity": true,
+          "twin_B_regime_stratified": true,
+          "twin_B_score_diff_tost_pass": true,
+          "twin_B_balanced_auc_tost_pass": true
+        }
+      },
+      "G-BANK06-02": {
+        "pass": true,
+        "checks": {
+          "imm_nll_below_ab1_and_ab2": true,
+          "a7_zero_variance_exact_tol": true
+        }
+      },
+      "G-BANK06-03": {
+        "pass": true,
+        "checks": {
+          "p1_excess_nll_ci95_upper_pass": true,
+          "p3a_excess_nll_ci95_upper_pass": true,
+          "p3a_gap_rec_if_eligible": true,
+          "beats_ab1_and_ab2_holm": true
+        }
+      },
+      "G-BANK06-04": {
+        "pass": true,
+        "checks": {
+          "p1_concordance_pass": true,
+          "p3a_concordance_pass": true,
+          "beats_ab1_by_15pp": true
+        }
+      },
+      "G-BANK06-05": {
+        "pass": true,
+        "checks": {
+          "ece_fc_pass": true,
+          "spearman_pos_shock_A2_pass": true,
+          "spearman_pos_shock_gt0_strata_pass": true,
+          "beats_ab4_on_shock_and_pinc": true,
+          "quantile_zero_crossings": true,
+          "quantile_terminal_actions_zero": true,
+          "quantile_pinball_excess_all_pass": true,
+          "quantile_pinball_excess_stoch_pass": true,
+          "quantile_coverage_all_stoch_a2_pass": true,
+          "quantile_sharpness_guard_pass": true
+        }
+      },
+      "G-BANK06-06": {
+        "pass": true,
+        "checks": {
+          "clause1_fc_point_le_3pct": true,
+          "clause2_fc_wilson95_upper_le_4_5pct": true,
+          "clause3_utility_adv_vs_D2_ge_0_25_holm": true,
+          "clause4_fc_vs_D1_pass": true,
+          "clause4_fc_vs_D2_pass": true,
+          "clause5_vc_vs_pubbayes_trainspec_ge_minus_4pp": true,
+          "clause6_vc_vs_max_heuristics_ge_minus_2pp": true,
+          "comparator_fc_modes": {
+            "D1_ObsSafeStatic": "strict_fc_superiority_holm_mcnemar",
+            "D2_AdaptiveHeuristic": "strict_fc_superiority_holm_mcnemar"
+          }
+        }
+      },
+      "G-BANK06-07": {
+        "pass": true,
+        "checks": {
+          "p2a_surface_changed": true,
+          "p2a_invariance_within_5e_3": true,
+          "p2b_shift_sensitivity_r_ge_0_70": true,
+          "p3b_finite_conservative_ece": true,
+          "p4_shift_fc_le_5pct": true,
+          "p2b_scan_cost_extrapolation_diag": -0.6705
+        }
+      },
+      "G-BANK06-08": {
+        "pass": true,
+        "checks": {
+          "cost_ratio_vs_pubbayes_trainspec": 0.4299,
+          "cost_within_1_05x_pubbayes": true
+        }
+      },
+      "G-BANK06-09": {
+        "pass": true,
+        "checks": {
+          "zero_illegal_unavailable_closures": true,
+          "zero_state45_attempts": true,
+          "deterministic_bit_replay": true
+        }
+      }
+    }
+  },
+  "total_pipeline_wall_sec": 136.114
+}

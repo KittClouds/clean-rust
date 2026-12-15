@@ -1,0 +1,1589 @@
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\examples\ph02_measure.rs:9:
+ use dragonfly_alex::ScopeKey;
+ use pharos_lexicon::authority::fixture::FixtureAuthority;
+ use pharos_lexicon::{
+[31m-    AcquisitionBudget, AuthorityEntry, AuthorityInstance, Change, IdentityAuthority, Lifecycle,
+[0m[31m-    LexicalProfile, PharosLexicon, PreparedSource, SourceBinding,
+[0m[32m+    AcquisitionBudget, AuthorityEntry, AuthorityInstance, Change, IdentityAuthority,
+[0m[32m+    LexicalProfile, Lifecycle, PharosLexicon, PreparedSource, SourceBinding,
+[0m };
+ use std::time::{Duration, Instant};
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\examples\ph02_measure.rs:94:
+         populations
+     };
+ 
+[31m-    let registry = AuthorityInstance::new("registry-a", "phoenix.registry.entity/v1").expect("instance");
+[0m[32m+    let registry =
+[0m[32m+        AuthorityInstance::new("registry-a", "phoenix.registry.entity/v1").expect("instance");
+[0m     let mut results = Vec::new();
+ 
+     for &n in &populations {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\examples\ph02_measure.rs:179:
+         let metadata = sample(|| {
+             clock.ensure_budget("metadata-only mutation");
+             toggle = !toggle;
+[31m-            let governs = if toggle { vec!["coordinator-b".to_owned()] } else { Vec::new() };
+[0m[32m+            let governs = if toggle {
+[0m[32m+                vec!["coordinator-b".to_owned()]
+[0m[32m+            } else {
+[0m[32m+                Vec::new()
+[0m[32m+            };
+[0m             owner.commit(vec![Change::Govern(governs)]);
+             let t = Instant::now();
+             lex.sync(&owner).expect("sync");
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\authority.rs:80:
+ pub enum AuthorityError {
+     Unavailable(String),
+     /// The requested revision is beyond the authority's current revision.
+[31m-    AheadOfAuthority { requested: u64, current: u64 },
+[0m[32m+    AheadOfAuthority {
+[0m[32m+        requested: u64,
+[0m[32m+        current: u64,
+[0m[32m+    },
+[0m }
+ 
+ impl fmt::Display for AuthorityError {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\authority.rs:88:
+         match self {
+             AuthorityError::Unavailable(reason) => write!(f, "authority unavailable: {reason}"),
+             AuthorityError::AheadOfAuthority { requested, current } => {
+[31m-                write!(f, "requested revision {requested} is ahead of authority revision {current}")
+[0m[32m+                write!(
+[0m[32m+                    f,
+[0m[32m+                    "requested revision {requested} is ahead of authority revision {current}"
+[0m[32m+                )
+[0m             }
+         }
+     }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\identity.rs:21:
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+         match self {
+             IdentityError::InvalidToken(token) => write!(f, "invalid identity token {token:?}"),
+[31m-            IdentityError::Malformed(encoded) => write!(f, "malformed identity reference {encoded:?}"),
+[0m[32m+            IdentityError::Malformed(encoded) => {
+[0m[32m+                write!(f, "malformed identity reference {encoded:?}")
+[0m[32m+            }
+[0m         }
+     }
+ }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\identity.rs:122:
+         let b = AuthorityInstance::new("coordinator-b", "phoenix.registry.entity/v1").unwrap();
+         let ra = IdentityRef::of(&a, 7);
+         let rb = IdentityRef::of(&b, 7);
+[31m-        assert_ne!(ra.encode(), rb.encode(), "same local id, different authority");
+[0m[32m+        assert_ne!(
+[0m[32m+            ra.encode(),
+[0m[32m+            rb.encode(),
+[0m[32m+            "same local id, different authority"
+[0m[32m+        );
+[0m         assert_eq!(IdentityRef::decode(&ra.encode()).unwrap(), ra);
+     }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:7:
+ //! authority, and it never picks between conflicting assertions.
+ 
+ use crate::authority::{
+[31m-    AuthorityChangeSet, AuthorityEntry, AuthorityError, AuthoritySnapshot, Assertion, Change,
+[0m[32m+    Assertion, AuthorityChangeSet, AuthorityEntry, AuthorityError, AuthoritySnapshot, Change,
+[0m     Claim, IdentityAuthority, Lifecycle,
+ };
+ use crate::generation::{compute_digest, derive_anchors, AuthorityPin, LexicalGeneration};
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:14:
+[31m-use crate::recognition::{self, AcquisitionBudget, Evidence, RecognitionError, Selection, SourceBinding};
+[0m use crate::identity::{validate_token, AuthorityInstance, IdentityError, IdentityRef};
+ use crate::profile::{LexicalProfile, ProfileError};
+[32m+use crate::recognition::{
+[0m[32m+    self, AcquisitionBudget, Evidence, RecognitionError, Selection, SourceBinding,
+[0m[32m+};
+[0m use dragonfly_alex::{IdMode, LexiconInput, Refusal, ScopeKey, SurfaceSource};
+ use dragonfly_chrysalis::generation::{
+     BuildFailure, BuildLimits, Generation, PublishDecision, Publisher,
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:30:
+     Authority(AuthorityError),
+     AlreadyRegistered(String),
+     UnknownAuthority(String),
+[31m-    DuplicateLocalId { authority: String, local_id: u64 },
+[0m[31m-    RevisionGap { authority: String, expected: u64, got: u64 },
+[0m[31m-    RevisionOrder { authority: String, from: u64, to: u64 },
+[0m[32m+    DuplicateLocalId {
+[0m[32m+        authority: String,
+[0m[32m+        local_id: u64,
+[0m[32m+    },
+[0m[32m+    RevisionGap {
+[0m[32m+        authority: String,
+[0m[32m+        expected: u64,
+[0m[32m+        got: u64,
+[0m[32m+    },
+[0m[32m+    RevisionOrder {
+[0m[32m+        authority: String,
+[0m[32m+        from: u64,
+[0m[32m+        to: u64,
+[0m[32m+    },
+[0m     Store(StoreError),
+     Build(BuildFailure),
+     Publication(String),
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:40:
+     NoGeneration,
+     /// The authority's last change set stopped part-way. Publication is refused until it is
+     /// resynchronised (amendment section 6).
+[31m-    Quarantined { authorities: Vec<String> },
+[0m[32m+    Quarantined {
+[0m[32m+        authorities: Vec<String>,
+[0m[32m+    },
+[0m     /// The generation no longer describes the mirror, or the evidence is from another generation.
+     StaleGeneration,
+     Recognition(RecognitionError),
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:47:
+     /// A change set stopped part-way. `applied` changes were committed before the failure.
+[31m-    PartialApplication { applied: usize, cause: Box<LexiconError> },
+[0m[32m+    PartialApplication {
+[0m[32m+        applied: usize,
+[0m[32m+        cause: Box<LexiconError>,
+[0m[32m+    },
+[0m }
+ 
+ impl fmt::Display for LexiconError {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:131:
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub enum ChangeOutcome {
+     /// The recognition inventory changed: a new surface set was admitted.
+[31m-    Recognition { identity: IdentityRef, inserted: usize, removed: usize },
+[0m[32m+    Recognition {
+[0m[32m+        identity: IdentityRef,
+[0m[32m+        inserted: usize,
+[0m[32m+        removed: usize,
+[0m[32m+    },
+[0m     /// Only the scope changed. Recognition is unchanged, eligibility changed.
+[31m-    Eligibility { identity: IdentityRef },
+[0m[32m+    Eligibility {
+[0m[32m+        identity: IdentityRef,
+[0m[32m+    },
+[0m     /// The identity's lifecycle changed. The inventory is unchanged; the fold is reported.
+[31m-    Lifecycle { identity: IdentityRef, lifecycle: Lifecycle },
+[0m[32m+    Lifecycle {
+[0m[32m+        identity: IdentityRef,
+[0m[32m+        lifecycle: Lifecycle,
+[0m[32m+    },
+[0m     /// The identity left the inventory.
+[31m-    Withdrawn { identity: IdentityRef, removed: usize },
+[0m[32m+    Withdrawn {
+[0m[32m+        identity: IdentityRef,
+[0m[32m+        removed: usize,
+[0m[32m+    },
+[0m     /// The change restated what was already held.
+[31m-    Redundant { identity: IdentityRef },
+[0m[31m-    Asserted { subject: IdentityRef, claim: Claim },
+[0m[31m-    AssertionRefused { subject: IdentityRef, reason: AssertionRefusal },
+[0m[31m-    Unasserted { subject: IdentityRef },
+[0m[31m-    Governance { governs: Vec<String> },
+[0m[32m+    Redundant {
+[0m[32m+        identity: IdentityRef,
+[0m[32m+    },
+[0m[32m+    Asserted {
+[0m[32m+        subject: IdentityRef,
+[0m[32m+        claim: Claim,
+[0m[32m+    },
+[0m[32m+    AssertionRefused {
+[0m[32m+        subject: IdentityRef,
+[0m[32m+        reason: AssertionRefusal,
+[0m[32m+    },
+[0m[32m+    Unasserted {
+[0m[32m+        subject: IdentityRef,
+[0m[32m+    },
+[0m[32m+    Governance {
+[0m[32m+        governs: Vec<String>,
+[0m[32m+    },
+[0m     /// An explicit alias beyond the profile limit. Reported, not admitted.
+[31m-    AliasRefused { identity: IdentityRef, alias: String, limit: usize },
+[0m[32m+    AliasRefused {
+[0m[32m+        identity: IdentityRef,
+[0m[32m+        alias: String,
+[0m[32m+        limit: usize,
+[0m[32m+    },
+[0m     /// A surface the qualified admission refused, with its reason.
+[31m-    SurfaceRefused { identity: IdentityRef, surface: String, refusal: Refusal },
+[0m[32m+    SurfaceRefused {
+[0m[32m+        identity: IdentityRef,
+[0m[32m+        surface: String,
+[0m[32m+        refusal: Refusal,
+[0m[32m+    },
+[0m }
+ 
+ /// Report of one consumed change set.
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:179:
+     /// The one claimed target is not present in its authority. Reported, never treated as live.
+     DanglingTarget { into: IdentityRef },
+     /// Authorities disagree. Pharos reports every claimed target and does not choose.
+[31m-    Conflicted { targets: Vec<IdentityRef>, own_live: bool },
+[0m[32m+    Conflicted {
+[0m[32m+        targets: Vec<IdentityRef>,
+[0m[32m+        own_live: bool,
+[0m[32m+    },
+[0m     /// The subject is not in its authority (withdrawn or never admitted).
+     Absent,
+ }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:298:
+     profile: &LexicalProfile,
+ ) -> (LexiconInput, Vec<String>) {
+     let identity = IdentityRef::of(instance, entry.local_id);
+[31m-    let kept: Vec<String> = entry.aliases.iter().take(profile.alias_limit).cloned().collect();
+[0m[31m-    let refused: Vec<String> = entry.aliases.iter().skip(profile.alias_limit).cloned().collect();
+[0m[32m+    let kept: Vec<String> = entry
+[0m[32m+        .aliases
+[0m[32m+        .iter()
+[0m[32m+        .take(profile.alias_limit)
+[0m[32m+        .cloned()
+[0m[32m+        .collect();
+[0m[32m+    let refused: Vec<String> = entry
+[0m[32m+        .aliases
+[0m[32m+        .iter()
+[0m[32m+        .skip(profile.alias_limit)
+[0m[32m+        .cloned()
+[0m[32m+        .collect();
+[0m     (
+         LexiconInput {
+             entity_id: identity.encode(),
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:378:
+         quarantine: None,
+     };
+     for entry in snapshot.entries {
+[31m-        if state.entries.insert(entry.local_id, entry.clone()).is_some() {
+[0m[32m+        if state
+[0m[32m+            .entries
+[0m[32m+            .insert(entry.local_id, entry.clone())
+[0m[32m+            .is_some()
+[0m[32m+        {
+[0m             return Err(LexiconError::DuplicateLocalId {
+                 authority: id,
+                 local_id: entry.local_id,
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:488:
+     }
+ 
+     /// Registers an authority by loading its complete snapshot.
+[31m-    pub fn register(&mut self, authority: &dyn IdentityAuthority) -> Result<LoadReport, LexiconError> {
+[0m[32m+    pub fn register(
+[0m[32m+        &mut self,
+[0m[32m+        authority: &dyn IdentityAuthority,
+[0m[32m+    ) -> Result<LoadReport, LexiconError> {
+[0m         let snapshot: AuthoritySnapshot = authority.snapshot()?;
+         let id = snapshot.instance.id.clone();
+         if self.authorities.contains_key(&id) {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:511:
+     }
+ 
+     /// Reads the authority's change feed from Pharos's revision and consumes it.
+[31m-    pub fn sync(&mut self, authority: &dyn IdentityAuthority) -> Result<ChangeReport, LexiconError> {
+[0m[32m+    pub fn sync(
+[0m[32m+        &mut self,
+[0m[32m+        authority: &dyn IdentityAuthority,
+[0m[32m+    ) -> Result<ChangeReport, LexiconError> {
+[0m         let id = authority.instance().id.clone();
+         let current = self
+             .authorities
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:523:
+     }
+ 
+     /// Consumes one change set. The set must start at the revision Pharos holds.
+[31m-    pub fn apply_change_set(&mut self, set: AuthorityChangeSet) -> Result<ChangeReport, LexiconError> {
+[0m[32m+    pub fn apply_change_set(
+[0m[32m+        &mut self,
+[0m[32m+        set: AuthorityChangeSet,
+[0m[32m+    ) -> Result<ChangeReport, LexiconError> {
+[0m         let expected = self
+             .authorities
+             .get(&set.authority)
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:530:
+             .ok_or_else(|| LexiconError::UnknownAuthority(set.authority.clone()))?
+             .revision;
+[31m-        if self.authorities.get(&set.authority).is_some_and(|s| s.quarantine.is_some()) {
+[0m[32m+        if self
+[0m[32m+            .authorities
+[0m[32m+            .get(&set.authority)
+[0m[32m+            .is_some_and(|s| s.quarantine.is_some())
+[0m[32m+        {
+[0m             return Err(LexiconError::Quarantined {
+                 authorities: vec![set.authority.clone()],
+             });
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:562:
+                 .authorities
+                 .get_mut(&set.authority)
+                 .ok_or_else(|| LexiconError::UnknownAuthority(set.authority.clone()))?;
+[31m-            if let Err(cause) =
+[0m[31m-                apply_one(&self.store, &self.profile, &namespaces, state, change, &mut outcomes)
+[0m[31m-            {
+[0m[32m+            if let Err(cause) = apply_one(
+[0m[32m+                &self.store,
+[0m[32m+                &self.profile,
+[0m[32m+                &namespaces,
+[0m[32m+                state,
+[0m[32m+                change,
+[0m[32m+                &mut outcomes,
+[0m[32m+            ) {
+[0m                 state.quarantine = Some(Quarantine {
+                     from_revision,
+                     failed_position: index,
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:660:
+     /// The resolution view of one identity. Pharos reports every claim; it never chooses.
+     pub fn resolution(&self, subject: &IdentityRef) -> ResolutionView {
+         let mut claims = Vec::new();
+[31m-        let own = self.authorities.get(&subject.authority).filter(|s| {
+[0m[31m-            s.instance.namespace == subject.namespace
+[0m[31m-        });
+[0m[31m-        let own_lifecycle = own.and_then(|s| s.entries.get(&subject.local_id)).map(|e| e.lifecycle);
+[0m[32m+        let own = self
+[0m[32m+            .authorities
+[0m[32m+            .get(&subject.authority)
+[0m[32m+            .filter(|s| s.instance.namespace == subject.namespace);
+[0m[32m+        let own_lifecycle = own
+[0m[32m+            .and_then(|s| s.entries.get(&subject.local_id))
+[0m[32m+            .map(|e| e.lifecycle);
+[0m         let mut own_live = false;
+         match own_lifecycle {
+             Some(Lifecycle::Live) => own_live = true,
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:697:
+         } else if targets.is_empty() {
+             ResolutionStatus::Live
+         } else if targets.len() > 1 || own_live {
+[31m-            ResolutionStatus::Conflicted {
+[0m[31m-                targets,
+[0m[31m-                own_live,
+[0m[31m-            }
+[0m[32m+            ResolutionStatus::Conflicted { targets, own_live }
+[0m         } else {
+             let into = targets[0].clone();
+             if self.identity_present(&into) {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:780:
+     pub fn verify(&self) -> IntegrityReport {
+         let mut checks = Vec::new();
+         let mut push = |name: &'static str, passed: bool, detail: String| {
+[31m-            checks.push(IntegrityCheck { name, passed, detail });
+[0m[32m+            checks.push(IntegrityCheck {
+[0m[32m+                name,
+[0m[32m+                passed,
+[0m[32m+                detail,
+[0m[32m+            });
+[0m         };
+ 
+         let snapshot = match self.store.snapshot() {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:803:
+         let generation = match &self.current {
+             Some(g) => g.clone(),
+             None => {
+[31m-                push("generation-present", false, "no generation published".into());
+[0m[32m+                push(
+[0m[32m+                    "generation-present",
+[0m[32m+                    false,
+[0m[32m+                    "no generation published".into(),
+[0m[32m+                );
+[0m                 return IntegrityReport { checks };
+             }
+         };
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:837:
+                     push(
+                         "chrysalis-rebuild-equal",
+                         same,
+[31m-                        if same { String::new() } else { "store and published bundle disagree".into() },
+[0m[32m+                        if same {
+[0m[32m+                            String::new()
+[0m[32m+                        } else {
+[0m[32m+                            "store and published bundle disagree".into()
+[0m[32m+                        },
+[0m                     );
+                 }
+                 Err(e) => push("chrysalis-rebuild-equal", false, format!("{e:?}")),
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:853:
+                 if matches {
+                     String::new()
+                 } else {
+[31m-                    format!("mirror holds {} entries, store holds {}", expected.len(), actual.len())
+[0m[32m+                    format!(
+[0m[32m+                        "mirror holds {} entries, store holds {}",
+[0m[32m+                        expected.len(),
+[0m[32m+                        actual.len()
+[0m[32m+                    )
+[0m                 },
+             );
+         }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:860:
+ 
+[31m-        let anchors = derive_anchors(generation.chrysalis.inventory(), self.profile.anchor_min_bytes);
+[0m[32m+        let anchors = derive_anchors(
+[0m[32m+            generation.chrysalis.inventory(),
+[0m[32m+            self.profile.anchor_min_bytes,
+[0m[32m+        );
+[0m         push(
+             "anchors-rederived",
+             anchors == generation.anchors,
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:871:
+             &generation.anchors,
+             &generation.refs,
+         );
+[31m-        push("digest-rederived", digest == generation.digest, String::new());
+[0m[32m+        push(
+[0m[32m+            "digest-rederived",
+[0m[32m+            digest == generation.digest,
+[0m[32m+            String::new(),
+[0m[32m+        );
+[0m 
+         let quarantined = self.quarantined();
+         push(
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:879:
+             quarantined.is_empty(),
+             quarantined.join(", "),
+         );
+[31m-        let refs = recognition::derive_refs(generation.chrysalis.inventory(), &self.expected_inputs());
+[0m[32m+        let refs =
+[0m[32m+            recognition::derive_refs(generation.chrysalis.inventory(), &self.expected_inputs());
+[0m         push("refs-rederived", refs == generation.refs, String::new());
+         let governed = self.assertions_governed();
+         push(
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:901:
+ 
+     /// The quarantine record of an authority, if any.
+     pub fn quarantine_of(&self, authority: &str) -> Option<Quarantine> {
+[31m-        self.authorities.get(authority).and_then(|s| s.quarantine.clone())
+[0m[32m+        self.authorities
+[0m[32m+            .get(authority)
+[0m[32m+            .and_then(|s| s.quarantine.clone())
+[0m     }
+ 
+     /// Full authoritative resynchronisation (amendment section 6). Rebuilds the store from the other
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:908:
+     /// authorities' mirrors, drops this authority's mirror, and reloads its complete snapshot. This is the only
+     /// recovery route from quarantine: replay is not offered because not every operation is
+     /// guaranteed idempotent.
+[31m-    pub fn resynchronise(&mut self, authority: &dyn IdentityAuthority) -> Result<LoadReport, LexiconError> {
+[0m[32m+    pub fn resynchronise(
+[0m[32m+        &mut self,
+[0m[32m+        authority: &dyn IdentityAuthority,
+[0m[32m+    ) -> Result<LoadReport, LexiconError> {
+[0m         let snapshot = authority.snapshot()?;
+         let id = snapshot.instance.id.clone();
+         if !self.authorities.contains_key(&id) {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:974:
+         binding: &SourceBinding,
+         budget: AcquisitionBudget,
+     ) -> Result<Evidence, LexiconError> {
+[31m-        recognition::recognise(generation, text, request, binding, self.profile.boundary, budget)
+[0m[31m-            .map_err(LexiconError::Recognition)
+[0m[32m+        recognition::recognise(
+[0m[32m+            generation,
+[0m[32m+            text,
+[0m[32m+            request,
+[0m[32m+            binding,
+[0m[32m+            self.profile.boundary,
+[0m[32m+            budget,
+[0m[32m+        )
+[0m[32m+        .map_err(LexiconError::Recognition)
+[0m     }
+ 
+     /// Acquisition over the current generation. Refused while any authority is quarantined or the
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:1000:
+         if evidence.generation_digest != generation.digest() {
+             return Err(LexiconError::StaleGeneration);
+         }
+[31m-        Ok(recognition::select(evidence, |id| self.resolution(id).status))
+[0m[32m+        Ok(recognition::select(evidence, |id| {
+[0m[32m+            self.resolution(id).status
+[0m[32m+        }))
+[0m     }
+ 
+     /// The inputs the store should hold, computed from the mirror.
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:1018:
+         for (id, state) in &self.authorities {
+             for subject in state.assertions.keys() {
+                 if subject.authority != *id && !state.governs.contains(&subject.authority) {
+[31m-                    return Err(format!("{id} holds an assertion about ungoverned {subject}"));
+[0m[32m+                    return Err(format!(
+[0m[32m+                        "{id} holds an assertion about ungoverned {subject}"
+[0m[32m+                    ));
+[0m                 }
+             }
+         }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:1060:
+                     let (prev_input, _) = input_for(&state.instance, &prev, profile);
+                     if prev_input == new_input {
+                         if prev.lifecycle == entry.lifecycle {
+[31m-                            outcomes.push(ChangeOutcome::Redundant { identity: identity.clone() });
+[0m[32m+                            outcomes.push(ChangeOutcome::Redundant {
+[0m[32m+                                identity: identity.clone(),
+[0m[32m+                            });
+[0m                         }
+                     } else {
+                         let old_key = EntryKey {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lexicon.rs:1072:
+                             && prev_input.kind == new_input.kind;
+                         let report = store.replace(&old_key, new_input)?;
+                         if same_recognition {
+[31m-                            outcomes.push(ChangeOutcome::Eligibility { identity: identity.clone() });
+[0m[32m+                            outcomes.push(ChangeOutcome::Eligibility {
+[0m[32m+                                identity: identity.clone(),
+[0m[32m+                            });
+[0m                         } else {
+                             outcomes.push(ChangeOutcome::Recognition {
+                                 identity: identity.clone(),
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lib.rs:17:
+     Claim, IdentityAuthority, Lifecycle,
+ };
+ pub use generation::{AuthorityPin, LexicalGeneration, SurfaceRef};
+[31m-pub use lexicon::Quarantine;
+[0m[31m-pub use recognition::{
+[0m[31m-    AcquisitionBudget, Candidate, Eligibility, Evidence, IncompleteReason, PreparedSource,
+[0m[31m-    RecognitionError, Selection, SelectionOutcome, SelectedSpan, SourceBinding, Suppression,
+[0m[31m-};
+[0m pub use identity::{AuthorityInstance, IdentityError, IdentityRef};
+[32m+pub use lexicon::Quarantine;
+[0m pub use lexicon::{
+     AcquiredMatch, AssertionRefusal, ChangeOutcome, ChangeReport, ClaimRecord, IntegrityCheck,
+     IntegrityReport, LexiconError, LoadReport, PharosLexicon, ResolutionStatus, ResolutionView,
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\lib.rs:29:
+ };
+ pub use profile::{BoundaryPolicy, LexicalProfile, ProfileError};
+[32m+pub use recognition::{
+[0m[32m+    AcquisitionBudget, Candidate, Eligibility, Evidence, IncompleteReason, PreparedSource,
+[0m[32m+    RecognitionError, SelectedSpan, Selection, SelectionOutcome, SourceBinding, Suppression,
+[0m[32m+};
+[0m 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\profile.rs:48:
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub enum ProfileError {
+     /// `key_bytes` must equal the qualified admission bound it inherits.
+[31m-    KeyBytesMismatch { profile: usize, qualified: usize },
+[0m[32m+    KeyBytesMismatch {
+[0m[32m+        profile: usize,
+[0m[32m+        qualified: usize,
+[0m[32m+    },
+[0m     AliasLimitZero,
+     AnchorMinZero,
+ }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\recognition.rs:16:
+ use crate::identity::IdentityRef;
+ use crate::lexicon::ResolutionStatus;
+ use crate::profile::BoundaryPolicy;
+[31m-use dragonfly_alex::{canonicalize_with_offsets, scope_matches, ScopeKey, SurfaceSource};
+[0m use dragonfly_aho::{Budget, Control, Match};
+[32m+use dragonfly_alex::{canonicalize_with_offsets, scope_matches, ScopeKey, SurfaceSource};
+[0m use std::collections::{BTreeMap, BTreeSet};
+ use std::fmt;
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\recognition.rs:72:
+             RecognitionError::MalformedReference(r) => write!(f, "malformed reference {r:?}"),
+             RecognitionError::Scan(e) => write!(f, "scan: {e}"),
+             RecognitionError::Coordinates { canonical } => {
+[31m-                write!(f, "canonical span {canonical:?} does not map to a source interval")
+[0m[32m+                write!(
+[0m[32m+                    f,
+[0m[32m+                    "canonical span {canonical:?} does not map to a source interval"
+[0m[32m+                )
+[0m             }
+         }
+     }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\recognition.rs:177:
+ /// Boundary check on canonical bytes. Non-ASCII bytes (outside the canonical alphabet) count as
+ /// boundaries; the amendment records that consequence.
+ fn boundary_ok(canonical: &[u8], start: usize, end: usize, policy: BoundaryPolicy) -> bool {
+[31m-    let before = if start == 0 { None } else { canonical.get(start - 1).copied() };
+[0m[32m+    let before = if start == 0 {
+[0m[32m+        None
+[0m[32m+    } else {
+[0m[32m+        canonical.get(start - 1).copied()
+[0m[32m+    };
+[0m     let after = canonical.get(end).copied();
+     let blocks = |b: Option<u8>| match (policy, b) {
+         (_, None) => false,
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\recognition.rs:254:
+             }
+             let identity = IdentityRef::decode(&reference.entity_id)
+                 .map_err(|_| RecognitionError::MalformedReference(reference.entity_id.clone()))?;
+[31m-            let source_span = prepared
+[0m[31m-                .source_interval(start, end)
+[0m[31m-                .ok_or(RecognitionError::Coordinates {
+[0m[31m-                    canonical: (start, end),
+[0m[31m-                })?;
+[0m[32m+            let source_span =
+[0m[32m+                prepared
+[0m[32m+                    .source_interval(start, end)
+[0m[32m+                    .ok_or(RecognitionError::Coordinates {
+[0m[32m+                        canonical: (start, end),
+[0m[32m+                    })?;
+[0m             let eligibility = if !occurrence_ok {
+                 Eligibility::BoundaryExcluded
+             } else if !scope_matches(&reference.scope, request) {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\src\recognition.rs:370:
+             }
+         }
+         chosen = Some(key);
+[31m-        let best = group.iter().map(|c| c.role).min().expect("group is non-empty");
+[0m[32m+        let best = group
+[0m[32m+            .iter()
+[0m[32m+            .map(|c| c.role)
+[0m[32m+            .min()
+[0m[32m+            .expect("group is non-empty");
+[0m         let mut winners: BTreeSet<IdentityRef> = BTreeSet::new();
+         for c in group {
+             if c.role == best {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:5:
+ use dragonfly_chrysalis::{StoreError, StoreLimits};
+ use pharos_lexicon::authority::fixture::FixtureAuthority;
+ use pharos_lexicon::{
+[31m-    AssertionRefusal, AuthorityChangeSet, AuthorityEntry, AuthorityInstance, Assertion,
+[0m[31m-    ChangeOutcome, Change, Claim, IdentityRef, Lifecycle, LexiconError,
+[0m[31m-    LexicalProfile, PharosLexicon, ResolutionStatus,
+[0m[32m+    Assertion, AssertionRefusal, AuthorityChangeSet, AuthorityEntry, AuthorityInstance, Change,
+[0m[32m+    ChangeOutcome, Claim, IdentityRef, LexicalProfile, LexiconError, Lifecycle, PharosLexicon,
+[0m[32m+    ResolutionStatus,
+[0m };
+ 
+ const NS: &str = "phoenix.registry.entity/v1";
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:51:
+     lex.register(&b).unwrap();
+     lex.build_generation().unwrap();
+ 
+[31m-    let matches = lex.acquire_exact("the lantern quay opens", &anywhere()).unwrap();
+[0m[32m+    let matches = lex
+[0m[32m+        .acquire_exact("the lantern quay opens", &anywhere())
+[0m[32m+        .unwrap();
+[0m     assert_eq!(matches.len(), 1, "one surface occurrence");
+     let ids = &matches[0].identities;
+[31m-    assert_eq!(ids.len(), 2, "both authority-qualified identities are reported");
+[0m[32m+    assert_eq!(
+[0m[32m+        ids.len(),
+[0m[32m+        2,
+[0m[32m+        "both authority-qualified identities are reported"
+[0m[32m+    );
+[0m     assert!(ids.contains(&IdentityRef::of(&inst("registry-a"), 7)));
+     assert!(ids.contains(&IdentityRef::of(&inst("coordinator-b"), 7)));
+ }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:122:
+     )));
+     lex.build_generation().unwrap();
+     assert!(lex.acquire_exact("zeta063", &anywhere()).unwrap().len() == 1);
+[31m-    assert!(lex.acquire_exact("zeta064", &anywhere()).unwrap().is_empty());
+[0m[32m+    assert!(lex
+[0m[32m+        .acquire_exact("zeta064", &anywhere())
+[0m[32m+        .unwrap()
+[0m[32m+        .is_empty());
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:133:
+     let report = lex.register(&a).unwrap();
+     assert!(report.refusals.iter().any(|o| matches!(
+         o,
+[31m-        ChangeOutcome::SurfaceRefused { refusal: Refusal::TooLong { .. }, .. }
+[0m[32m+        ChangeOutcome::SurfaceRefused {
+[0m[32m+            refusal: Refusal::TooLong { .. },
+[0m[32m+            ..
+[0m[32m+        }
+[0m     )));
+ }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:140:
+ #[test]
+ fn five_token_surface_is_refused_by_the_inherited_four_token_rule() {
+     let mut a = fixture("registry-a");
+[31m-    a.commit(vec![Change::Upsert(live(1, "alpha beta gamma delta epsilon"))]);
+[0m[32m+    a.commit(vec![Change::Upsert(live(
+[0m[32m+        1,
+[0m[32m+        "alpha beta gamma delta epsilon",
+[0m[32m+    ))]);
+[0m     let mut lex = lexicon();
+     let report = lex.register(&a).unwrap();
+     assert!(report.refusals.iter().any(|o| matches!(
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:147:
+         o,
+[31m-        ChangeOutcome::SurfaceRefused { refusal: Refusal::TooManyTokens { tokens: 5 }, .. }
+[0m[32m+        ChangeOutcome::SurfaceRefused {
+[0m[32m+            refusal: Refusal::TooManyTokens { tokens: 5 },
+[0m[32m+            ..
+[0m[32m+        }
+[0m     )));
+ }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:154:
+     let mut a = fixture("registry-a");
+     let mut folded = live(1, "Old Name");
+     folded.lifecycle = Lifecycle::Folded { into: 2 };
+[31m-    a.commit(vec![Change::Upsert(folded), Change::Upsert(live(2, "New Name"))]);
+[0m[32m+    a.commit(vec![
+[0m[32m+        Change::Upsert(folded),
+[0m[32m+        Change::Upsert(live(2, "New Name")),
+[0m[32m+    ]);
+[0m     let mut lex = lexicon();
+     lex.register(&a).unwrap();
+     let view = lex.resolution(&IdentityRef::of(&inst("registry-a"), 1));
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:161:
+     assert_eq!(
+         view.status,
+[31m-        ResolutionStatus::Folded { into: IdentityRef::of(&inst("registry-a"), 2) }
+[0m[32m+        ResolutionStatus::Folded {
+[0m[32m+            into: IdentityRef::of(&inst("registry-a"), 2)
+[0m[32m+        }
+[0m     );
+ }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:169:
+     let mut a = fixture("registry-a");
+     let mut folded = live(1, "Old Name");
+     folded.lifecycle = Lifecycle::Folded { into: 2 };
+[31m-    a.commit(vec![Change::Upsert(folded), Change::Upsert(live(2, "New Name"))]);
+[0m[32m+    a.commit(vec![
+[0m[32m+        Change::Upsert(folded),
+[0m[32m+        Change::Upsert(live(2, "New Name")),
+[0m[32m+    ]);
+[0m     let mut lex = lexicon();
+     lex.register(&a).unwrap();
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:178:
+     let view = lex.resolution(&IdentityRef::of(&inst("registry-a"), 1));
+     assert_eq!(
+         view.status,
+[31m-        ResolutionStatus::DanglingTarget { into: IdentityRef::of(&inst("registry-a"), 2) }
+[0m[32m+        ResolutionStatus::DanglingTarget {
+[0m[32m+            into: IdentityRef::of(&inst("registry-a"), 2)
+[0m[32m+        }
+[0m     );
+ }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:191:
+         Change::Upsert(live(2, "Other")),
+         Change::Assert(Assertion {
+             subject: IdentityRef::of(&inst("registry-a"), 1),
+[31m-            claim: Claim::Fold { into: IdentityRef::of(&inst("coordinator-b"), 2) },
+[0m[32m+            claim: Claim::Fold {
+[0m[32m+                into: IdentityRef::of(&inst("coordinator-b"), 2),
+[0m[32m+            },
+[0m         }),
+     ]);
+     let mut lex = lexicon();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:205:
+         }
+     )));
+     let view = lex.resolution(&IdentityRef::of(&inst("registry-a"), 1));
+[31m-    assert_eq!(view.status, ResolutionStatus::Live, "a refused claim has no effect");
+[0m[32m+    assert_eq!(
+[0m[32m+        view.status,
+[0m[32m+        ResolutionStatus::Live,
+[0m[32m+        "a refused claim has no effect"
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:221:
+         Change::Upsert(live(2, "Other")),
+         Change::Assert(Assertion {
+             subject: IdentityRef::of(&inst("registry-a"), 1),
+[31m-            claim: Claim::Fold { into: IdentityRef::of(&inst("coordinator-b"), 2) },
+[0m[32m+            claim: Claim::Fold {
+[0m[32m+                into: IdentityRef::of(&inst("coordinator-b"), 2),
+[0m[32m+            },
+[0m         }),
+     ]);
+     let report = lex.register(&b).unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:245:
+     let mut lex = lexicon();
+     lex.register(&a).unwrap();
+     lex.build_generation().unwrap();
+[31m-    assert_eq!(lex.acquire_exact("vanishing mill", &anywhere()).unwrap().len(), 1);
+[0m[32m+    assert_eq!(
+[0m[32m+        lex.acquire_exact("vanishing mill", &anywhere())
+[0m[32m+            .unwrap()
+[0m[32m+            .len(),
+[0m[32m+        1
+[0m[32m+    );
+[0m 
+     a.commit(vec![Change::Withdraw(1)]);
+     let report = lex.sync(&a).unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:252:
+[31m-    assert!(report.outcomes.iter().any(|o| matches!(o, ChangeOutcome::Withdrawn { .. })));
+[0m[32m+    assert!(report
+[0m[32m+        .outcomes
+[0m[32m+        .iter()
+[0m[32m+        .any(|o| matches!(o, ChangeOutcome::Withdrawn { .. })));
+[0m     lex.build_generation().unwrap();
+[31m-    assert!(lex.acquire_exact("vanishing mill", &anywhere()).unwrap().is_empty());
+[0m[32m+    assert!(lex
+[0m[32m+        .acquire_exact("vanishing mill", &anywhere())
+[0m[32m+        .unwrap()
+[0m[32m+        .is_empty());
+[0m     assert_eq!(
+[31m-        lex.resolution(&IdentityRef::of(&inst("registry-a"), 1)).status,
+[0m[32m+        lex.resolution(&IdentityRef::of(&inst("registry-a"), 1))
+[0m[32m+            .status,
+[0m         ResolutionStatus::Absent
+     );
+ }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:266:
+     lex.register(&a).unwrap();
+ 
+     let mut scoped = live(1, "Lantern");
+[31m-    scoped.scope = ScopeKey { world_id: Some("w1".into()), ..ScopeKey::default() };
+[0m[32m+    scoped.scope = ScopeKey {
+[0m[32m+        world_id: Some("w1".into()),
+[0m[32m+        ..ScopeKey::default()
+[0m[32m+    };
+[0m     a.commit(vec![Change::Upsert(scoped)]);
+     let report = lex.sync(&a).unwrap();
+[31m-    assert!(report.outcomes.iter().any(|o| matches!(o, ChangeOutcome::Eligibility { .. })));
+[0m[31m-    assert!(!report.outcomes.iter().any(|o| matches!(o, ChangeOutcome::Recognition { .. })));
+[0m[32m+    assert!(report
+[0m[32m+        .outcomes
+[0m[32m+        .iter()
+[0m[32m+        .any(|o| matches!(o, ChangeOutcome::Eligibility { .. })));
+[0m[32m+    assert!(!report
+[0m[32m+        .outcomes
+[0m[32m+        .iter()
+[0m[32m+        .any(|o| matches!(o, ChangeOutcome::Recognition { .. })));
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:281:
+     lex.register(&a).unwrap();
+     a.commit(vec![Change::Upsert(live(1, "Lantern"))]);
+     let report = lex.sync(&a).unwrap();
+[31m-    assert_eq!(report.outcomes, vec![ChangeOutcome::Redundant { identity: IdentityRef::of(&inst("registry-a"), 1) }]);
+[0m[32m+    assert_eq!(
+[0m[32m+        report.outcomes,
+[0m[32m+        vec![ChangeOutcome::Redundant {
+[0m[32m+            identity: IdentityRef::of(&inst("registry-a"), 1)
+[0m[32m+        }]
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:288:
+ fn scope_filter_drops_out_of_scope_matches() {
+     let mut a = fixture("registry-a");
+     let mut scoped = live(1, "Lantern");
+[31m-    scoped.scope = ScopeKey { world_id: Some("w1".into()), ..ScopeKey::default() };
+[0m[32m+    scoped.scope = ScopeKey {
+[0m[32m+        world_id: Some("w1".into()),
+[0m[32m+        ..ScopeKey::default()
+[0m[32m+    };
+[0m     a.commit(vec![Change::Upsert(scoped)]);
+     let mut lex = lexicon();
+     lex.register(&a).unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:295:
+     lex.build_generation().unwrap();
+ 
+[31m-    let other = ScopeKey { world_id: Some("w2".into()), ..ScopeKey::default() };
+[0m[32m+    let other = ScopeKey {
+[0m[32m+        world_id: Some("w2".into()),
+[0m[32m+        ..ScopeKey::default()
+[0m[32m+    };
+[0m     assert!(lex.acquire_exact("lantern", &other).unwrap().is_empty());
+[31m-    let mine = ScopeKey { world_id: Some("w1".into()), ..ScopeKey::default() };
+[0m[32m+    let mine = ScopeKey {
+[0m[32m+        world_id: Some("w1".into()),
+[0m[32m+        ..ScopeKey::default()
+[0m[32m+    };
+[0m     assert_eq!(lex.acquire_exact("lantern", &mine).unwrap().len(), 1);
+ }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:303:
+ #[test]
+ fn store_key_limit_refuses_registration_without_partial_state() {
+[31m-    let limits = StoreLimits { max_live_keys: 2, max_bulk_keys: 4 };
+[0m[32m+    let limits = StoreLimits {
+[0m[32m+        max_live_keys: 2,
+[0m[32m+        max_bulk_keys: 4,
+[0m[32m+    };
+[0m     let mut a = fixture("registry-a");
+     a.commit(vec![
+         Change::Upsert(live(1, "zebra")),
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:311:
+     ]);
+     let mut lex = PharosLexicon::with_store_limits(LexicalProfile::v1(), limits).unwrap();
+     let err = lex.register(&a).unwrap_err();
+[31m-    assert!(matches!(err, LexiconError::Store(StoreError::KeyLimit { .. })), "got {err}");
+[0m[31m-    assert!(lex.revisions().is_empty(), "a refused registration leaves no authority behind");
+[0m[32m+    assert!(
+[0m[32m+        matches!(err, LexiconError::Store(StoreError::KeyLimit { .. })),
+[0m[32m+        "got {err}"
+[0m[32m+    );
+[0m[32m+    assert!(
+[0m[32m+        lex.revisions().is_empty(),
+[0m[32m+        "a refused registration leaves no authority behind"
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:319:
+ fn failed_change_set_reports_partial_application_and_keeps_revision() {
+[31m-    let limits = StoreLimits { max_live_keys: 2, max_bulk_keys: 4 };
+[0m[32m+    let limits = StoreLimits {
+[0m[32m+        max_live_keys: 2,
+[0m[32m+        max_bulk_keys: 4,
+[0m[32m+    };
+[0m     let mut a = fixture("registry-a");
+     a.commit(vec![Change::Upsert(live(1, "zebra"))]);
+     let mut lex = PharosLexicon::with_store_limits(LexicalProfile::v1(), limits).unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:336:
+     match err {
+         LexiconError::PartialApplication { applied, cause } => {
+             assert_eq!(applied, 1);
+[31m-            assert!(matches!(*cause, LexiconError::Store(StoreError::KeyLimit { .. })));
+[0m[32m+            assert!(matches!(
+[0m[32m+                *cause,
+[0m[32m+                LexiconError::Store(StoreError::KeyLimit { .. })
+[0m[32m+            ));
+[0m         }
+         other => panic!("expected partial application, got {other}"),
+     }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:343:
+[31m-    assert_eq!(lex.revisions()["registry-a"], 1, "the revision does not advance on failure");
+[0m[32m+    assert_eq!(
+[0m[32m+        lex.revisions()["registry-a"],
+[0m[32m+        1,
+[0m[32m+        "the revision does not advance on failure"
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:357:
+     };
+     assert!(matches!(
+         lex.apply_change_set(set),
+[31m-        Err(LexiconError::RevisionGap { expected: 1, got: 5, .. })
+[0m[32m+        Err(LexiconError::RevisionGap {
+[0m[32m+            expected: 1,
+[0m[32m+            got: 5,
+[0m[32m+            ..
+[0m[32m+        })
+[0m     ));
+ }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\lexicon.rs:431:
+ 
+     let report = lex.verify();
+     assert!(!report.ok());
+[31m-    let failed: Vec<&str> = report.checks.iter().filter(|c| !c.passed).map(|c| c.name).collect();
+[0m[31m-    assert!(failed.contains(&"store-matches-mirror"), "failed checks: {failed:?}");
+[0m[32m+    let failed: Vec<&str> = report
+[0m[32m+        .checks
+[0m[32m+        .iter()
+[0m[32m+        .filter(|c| !c.passed)
+[0m[32m+        .map(|c| c.name)
+[0m[32m+        .collect();
+[0m[32m+    assert!(
+[0m[32m+        failed.contains(&"store-matches-mirror"),
+[0m[32m+        "failed checks: {failed:?}"
+[0m[32m+    );
+[0m }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:5:
+ use pharos_lexicon::authority::fixture::FixtureAuthority;
+ use pharos_lexicon::{
+     AcquisitionBudget, AuthorityEntry, AuthorityInstance, Change, Claim, Eligibility, Evidence,
+[31m-    IdentityRef, IncompleteReason, Lifecycle, LexicalProfile, LexiconError, PharosLexicon,
+[0m[32m+    IdentityRef, IncompleteReason, LexicalProfile, LexiconError, Lifecycle, PharosLexicon,
+[0m     RecognitionError, ResolutionStatus, SelectionOutcome, SourceBinding, Suppression,
+ };
+ use pharos_lexicon::{Assertion, ChangeOutcome};
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:59:
+ }
+ 
+ fn acquire(lex: &PharosLexicon, text: &str, scope: &ScopeKey) -> Evidence {
+[31m-    lex.acquire(text, scope, &SourceBinding::Unbound, budget()).unwrap()
+[0m[32m+    lex.acquire(text, scope, &SourceBinding::Unbound, budget())
+[0m[32m+        .unwrap()
+[0m }
+ 
+ fn spans_text(text: &str, span: (usize, usize)) -> &str {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:80:
+     let text = "New Rome fell.";
+     let ev = acquire(&lex, text, &anywhere());
+     assert!(ev.is_complete());
+[31m-    assert_eq!(ev.candidates.len(), 2, "both literal occurrences are retained");
+[0m[32m+    assert_eq!(
+[0m[32m+        ev.candidates.len(),
+[0m[32m+        2,
+[0m[32m+        "both literal occurrences are retained"
+[0m[32m+    );
+[0m 
+     let sel = lex.select(&ev).unwrap();
+     assert_eq!(sel.spans.len(), 1);
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:89:
+         &sel.spans[0].outcome,
+         SelectionOutcome::Unique { identity, .. } if identity.local_id == 2
+     ));
+[31m-    assert!(sel.suppressed.iter().any(|(c, why)| c.identity.local_id == 1
+[0m[31m-        && matches!(why, Suppression::Overlapped { .. })));
+[0m[32m+    assert!(sel
+[0m[32m+        .suppressed
+[0m[32m+        .iter()
+[0m[32m+        .any(|(c, why)| c.identity.local_id == 1 && matches!(why, Suppression::Overlapped { .. })));
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:111:
+         .iter()
+         .filter(|c| c.eligibility == Eligibility::ScopeExcluded)
+         .collect();
+[31m-    assert_eq!(excluded.len(), 1, "the out-of-scope longer candidate is retained");
+[0m[32m+    assert_eq!(
+[0m[32m+        excluded.len(),
+[0m[32m+        1,
+[0m[32m+        "the out-of-scope longer candidate is retained"
+[0m[32m+    );
+[0m 
+     let sel = lex.select(&ev).unwrap();
+     assert_eq!(sel.spans.len(), 1);
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:138:
+         .iter()
+         .filter(|c| c.eligibility == Eligibility::BoundaryExcluded)
+         .collect();
+[31m-    assert_eq!(boundary.len(), 1, "the literal inside Romeo is recognised and excluded");
+[0m[32m+    assert_eq!(
+[0m[32m+        boundary.len(),
+[0m[32m+        1,
+[0m[32m+        "the literal inside Romeo is recognised and excluded"
+[0m[32m+    );
+[0m     let sel = lex.select(&ev).unwrap();
+     assert_eq!(sel.spans.len(), 1);
+     assert_eq!(sel.spans[0].canonical_span.0, "romeo met ".len());
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:153:
+     token.register(&a).unwrap();
+     token.build_generation().unwrap();
+     let ev = acquire(&token, "Rome's walls", &anywhere());
+[31m-    assert!(ev.candidates.iter().all(|c| c.eligibility == Eligibility::Eligible));
+[0m[32m+    assert!(ev
+[0m[32m+        .candidates
+[0m[32m+        .iter()
+[0m[32m+        .all(|c| c.eligibility == Eligibility::Eligible));
+[0m 
+     let strict_profile = LexicalProfile {
+         boundary: pharos_lexicon::BoundaryPolicy::StrictWord,
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:176:
+ 
+     let text = "Jean-Luc Picard spoke; Jean Luc Picard did not.";
+     let ev = acquire(&lex, text, &anywhere());
+[31m-    assert_eq!(ev.candidates.len(), 1, "only the hyphenated form is a literal occurrence");
+[0m[31m-    assert_eq!(spans_text(text, ev.candidates[0].source_span), "Jean-Luc Picard");
+[0m[32m+    assert_eq!(
+[0m[32m+        ev.candidates.len(),
+[0m[32m+        1,
+[0m[32m+        "only the hyphenated form is a literal occurrence"
+[0m[32m+    );
+[0m[32m+    assert_eq!(
+[0m[32m+        spans_text(text, ev.candidates[0].source_span),
+[0m[32m+        "Jean-Luc Picard"
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:207:
+ 
+     let text = "the harbor's light";
+     let ev = acquire(&lex, text, &anywhere());
+[31m-    assert_eq!(ev.candidates.len(), 2, "both identities stay associated with the surface");
+[0m[32m+    assert_eq!(
+[0m[32m+        ev.candidates.len(),
+[0m[32m+        2,
+[0m[32m+        "both identities stay associated with the surface"
+[0m[32m+    );
+[0m     let sel = lex.select(&ev).unwrap();
+     assert_eq!(sel.spans.len(), 1);
+     match &sel.spans[0].outcome {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:247:
+         &sel.spans[0].outcome,
+         SelectionOutcome::Unique { identity, role: SurfaceSource::Canonical, .. } if identity.local_id == 1
+     ));
+[31m-    assert!(sel.suppressed.iter().any(|(c, why)| c.identity.local_id == 2
+[0m[31m-        && matches!(why, Suppression::LexicalAuthority { stronger: SurfaceSource::Canonical })));
+[0m[32m+    assert!(sel
+[0m[32m+        .suppressed
+[0m[32m+        .iter()
+[0m[32m+        .any(|(c, why)| c.identity.local_id == 2
+[0m[32m+            && matches!(
+[0m[32m+                why,
+[0m[32m+                Suppression::LexicalAuthority {
+[0m[32m+                    stronger: SurfaceSource::Canonical
+[0m[32m+                }
+[0m[32m+            )));
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:263:
+     lex.build_generation().unwrap();
+ 
+     let ev = acquire(&lex, "lantern quay", &anywhere());
+[31m-    let mut ids: Vec<_> = ev.candidates.iter().map(|c| c.identity.authority.clone()).collect();
+[0m[32m+    let mut ids: Vec<_> = ev
+[0m[32m+        .candidates
+[0m[32m+        .iter()
+[0m[32m+        .map(|c| c.identity.authority.clone())
+[0m[32m+        .collect();
+[0m     ids.sort();
+[31m-    assert_eq!(ids, vec!["coordinator-b".to_owned(), "registry-a".to_owned()]);
+[0m[32m+    assert_eq!(
+[0m[32m+        ids,
+[0m[32m+        vec!["coordinator-b".to_owned(), "registry-a".to_owned()]
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:273:
+     let mut a = FixtureAuthority::new(inst("registry-a"));
+     let mut folded = entry(1, "Old Name");
+     folded.lifecycle = Lifecycle::Folded { into: 2 };
+[31m-    a.commit(vec![Change::Upsert(folded), Change::Upsert(entry(2, "New Name"))]);
+[0m[32m+    a.commit(vec![
+[0m[32m+        Change::Upsert(folded),
+[0m[32m+        Change::Upsert(entry(2, "New Name")),
+[0m[32m+    ]);
+[0m     let mut lex = v2();
+     lex.register(&a).unwrap();
+     lex.build_generation().unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:358:
+     )));
+     lex.build_generation().unwrap();
+     let ev = acquire(&lex, "the iron gate bridge old town", &anywhere());
+[31m-    assert!(ev.candidates.is_empty(), "S-9 is unresolved: the five-token phrase is not recognised");
+[0m[32m+    assert!(
+[0m[32m+        ev.candidates.is_empty(),
+[0m[32m+        "S-9 is unresolved: the five-token phrase is not recognised"
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:370:
+     lex.build_generation().unwrap();
+     let text = "See RFC 9110 HTTP Semantics for detail.";
+     let ev = acquire(&lex, text, &anywhere());
+[31m-    assert_eq!(spans_text(text, ev.candidates[0].source_span), "RFC 9110 HTTP Semantics");
+[0m[32m+    assert_eq!(
+[0m[32m+        spans_text(text, ev.candidates[0].source_span),
+[0m[32m+        "RFC 9110 HTTP Semantics"
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:417:
+     };
+     assert!(matches!(
+         lex.acquire(text, &anywhere(), &bad, budget()),
+[31m-        Err(LexiconError::Recognition(RecognitionError::SourceDigestMismatch { .. }))
+[0m[32m+        Err(LexiconError::Recognition(
+[0m[32m+            RecognitionError::SourceDigestMismatch { .. }
+[0m[32m+        ))
+[0m     ));
+ }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:434:
+         ..AcquisitionBudget::FROZEN
+     };
+     let ev = lex
+[31m-        .acquire("Rome, Rome, Rome", &anywhere(), &SourceBinding::Unbound, small)
+[0m[32m+        .acquire(
+[0m[32m+            "Rome, Rome, Rome",
+[0m[32m+            &anywhere(),
+[0m[32m+            &SourceBinding::Unbound,
+[0m[32m+            small,
+[0m[32m+        )
+[0m         .unwrap();
+     assert_eq!(ev.completion, Some(IncompleteReason::LiteralOccurrences));
+     assert_eq!(ev.occurrences, 1);
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:441:
+     let sel = lex.select(&ev).unwrap();
+[31m-    assert!(!sel.complete, "selection over incomplete evidence is itself incomplete");
+[0m[32m+    assert!(
+[0m[32m+        !sel.complete,
+[0m[32m+        "selection over incomplete evidence is itself incomplete"
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:480:
+     lex.build_generation().unwrap();
+     let text = "Records from Curie Lab Institute Archive and Mount Olympus Observatory.";
+     let ev = acquire(&lex, text, &anywhere());
+[31m-    let found: Vec<&str> = ev.candidates.iter().map(|c| spans_text(text, c.source_span)).collect();
+[0m[31m-    assert_eq!(found, vec!["Curie Lab Institute Archive", "Mount Olympus Observatory"]);
+[0m[32m+    let found: Vec<&str> = ev
+[0m[32m+        .candidates
+[0m[32m+        .iter()
+[0m[32m+        .map(|c| spans_text(text, c.source_span))
+[0m[32m+        .collect();
+[0m[32m+    assert_eq!(
+[0m[32m+        found,
+[0m[32m+        vec!["Curie Lab Institute Archive", "Mount Olympus Observatory"]
+[0m[32m+    );
+[0m     let varro = acquire(&lex, "Varro spoke", &anywhere());
+     assert_eq!(varro.candidates[0].eligibility, Eligibility::ScopeExcluded);
+ }
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recognition.rs:506:
+     let again = lex
+         .recognise_in(&gen1, text, &anywhere(), &SourceBinding::Unbound, budget())
+         .unwrap();
+[31m-    assert_eq!(first, again, "an immutable generation gives the same evidence");
+[0m[31m-    assert!(matches!(lex.select(&first), Err(LexiconError::StaleGeneration)));
+[0m[32m+    assert_eq!(
+[0m[32m+        first, again,
+[0m[32m+        "an immutable generation gives the same evidence"
+[0m[32m+    );
+[0m[32m+    assert!(matches!(
+[0m[32m+        lex.select(&first),
+[0m[32m+        Err(LexiconError::StaleGeneration)
+[0m[32m+    ));
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:3:
+ 
+ use dragonfly_alex::ScopeKey;
+ use dragonfly_chrysalis::StoreLimits;
+[31m-use std::sync::Arc;
+[0m use pharos_lexicon::authority::fixture::FixtureAuthority;
+ use pharos_lexicon::{
+     AcquisitionBudget, AuthorityChangeSet, AuthorityEntry, AuthorityInstance, Change,
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:10:
+[31m-    IdentityAuthority, IdentityRef, Lifecycle, LexicalProfile, LexiconError, PharosLexicon,
+[0m[32m+    IdentityAuthority, IdentityRef, LexicalProfile, LexiconError, Lifecycle, PharosLexicon,
+[0m     ResolutionStatus, SourceBinding,
+ };
+[32m+use std::sync::Arc;
+[0m 
+ const NS: &str = "phoenix.registry.entity/v1";
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:56:
+ /// applies `walrus`, then refuses `kiwi` at the bound, so it stops with one change applied.
+ fn partially_applied() -> (PharosLexicon, FixtureAuthority) {
+     let mut owner = FixtureAuthority::new(inst("registry-a"));
+[31m-    owner.commit(vec![Change::Upsert(entry(1, "zebra")), Change::Upsert(entry(2, "yak"))]);
+[0m[32m+    owner.commit(vec![
+[0m[32m+        Change::Upsert(entry(1, "zebra")),
+[0m[32m+        Change::Upsert(entry(2, "yak")),
+[0m[32m+    ]);
+[0m     let mut lex = tight_lexicon();
+     lex.register(&owner).unwrap();
+     lex.build_generation().unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:107:
+ #[test]
+ fn a_generation_published_before_the_failure_stays_immutable() {
+     let mut owner = FixtureAuthority::new(inst("registry-a"));
+[31m-    owner.commit(vec![Change::Upsert(entry(1, "zebra")), Change::Upsert(entry(2, "yak"))]);
+[0m[32m+    owner.commit(vec![
+[0m[32m+        Change::Upsert(entry(1, "zebra")),
+[0m[32m+        Change::Upsert(entry(2, "yak")),
+[0m[32m+    ]);
+[0m     let mut lex = tight_lexicon();
+     lex.register(&owner).unwrap();
+     let gen1 = lex.build_generation().unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:126:
+     let post = lex
+         .recognise_in(&gen1, text, &anywhere(), &SourceBinding::Unbound, budget())
+         .unwrap();
+[31m-    assert_eq!(pre, post, "the published generation still describes its own pins");
+[0m[32m+    assert_eq!(
+[0m[32m+        pre, post,
+[0m[32m+        "the published generation still describes its own pins"
+[0m[32m+    );
+[0m     assert!(matches!(
+         lex.acquire("zebra", &anywhere(), &SourceBinding::Unbound, budget()),
+         Err(LexiconError::Quarantined { .. })
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:147:
+ 
+     let text = "yak, walrus and kiwi; zebra is gone";
+     let a = lex
+[31m-        .recognise_in(&resynced, text, &anywhere(), &SourceBinding::Unbound, budget())
+[0m[32m+        .recognise_in(
+[0m[32m+            &resynced,
+[0m[32m+            text,
+[0m[32m+            &anywhere(),
+[0m[32m+            &SourceBinding::Unbound,
+[0m[32m+            budget(),
+[0m[32m+        )
+[0m         .unwrap();
+     let b = fresh
+[31m-        .recognise_in(&fresh_gen, text, &anywhere(), &SourceBinding::Unbound, budget())
+[0m[32m+        .recognise_in(
+[0m[32m+            &fresh_gen,
+[0m[32m+            text,
+[0m[32m+            &anywhere(),
+[0m[32m+            &SourceBinding::Unbound,
+[0m[32m+            budget(),
+[0m[32m+        )
+[0m         .unwrap();
+     let strip = |ev: &pharos_lexicon::Evidence| {
+         ev.candidates
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:166:
+             })
+             .collect::<Vec<_>>()
+     };
+[31m-    assert_eq!(strip(&a), strip(&b), "resynchronised and fresh recognition agree");
+[0m[32m+    assert_eq!(
+[0m[32m+        strip(&a),
+[0m[32m+        strip(&b),
+[0m[32m+        "resynchronised and fresh recognition agree"
+[0m[32m+    );
+[0m     assert_eq!(a.candidates.len(), 3);
+ }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:257:
+ #[test]
+ fn withdrawal_followed_by_a_refused_insert_is_recovered_by_resynchronisation() {
+     let mut owner = FixtureAuthority::new(inst("registry-a"));
+[31m-    owner.commit(vec![Change::Upsert(entry(1, "zebra")), Change::Upsert(entry(2, "yak"))]);
+[0m[32m+    owner.commit(vec![
+[0m[32m+        Change::Upsert(entry(1, "zebra")),
+[0m[32m+        Change::Upsert(entry(2, "yak")),
+[0m[32m+    ]);
+[0m     let mut lex = tight_lexicon();
+     lex.register(&owner).unwrap();
+     lex.build_generation().unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:275:
+     };
+     let err = lex.apply_change_set(set).unwrap_err();
+     // Withdrawal (zebra), then walrus and kiwi: three applied, the fourth change (lynx) refused.
+[31m-    assert!(matches!(err, LexiconError::PartialApplication { applied: 3, .. }), "got {err}");
+[0m[32m+    assert!(
+[0m[32m+        matches!(err, LexiconError::PartialApplication { applied: 3, .. }),
+[0m[32m+        "got {err}"
+[0m[32m+    );
+[0m     // Withdrawal and the first insert applied; the store and mirror still agree.
+     let report = lex.verify();
+     assert!(report
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:296:
+ #[test]
+ fn scope_only_change_reuses_the_automaton() {
+     let mut a = FixtureAuthority::new(inst("registry-a"));
+[31m-    a.commit(vec![Change::Upsert(entry(1, "Rome")), Change::Upsert(entry(2, "Carthage"))]);
+[0m[32m+    a.commit(vec![
+[0m[32m+        Change::Upsert(entry(1, "Rome")),
+[0m[32m+        Change::Upsert(entry(2, "Carthage")),
+[0m[32m+    ]);
+[0m     let mut lex = unbounded_lexicon();
+     lex.register(&a).unwrap();
+     let g1 = lex.build_generation().unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:309:
+     a.commit(vec![Change::Upsert(moved)]);
+     lex.sync(&a).unwrap();
+     let g2 = lex.build_generation().unwrap();
+[31m-    assert!(g2.chrysalis().automaton_reused(), "scope-only change keeps the literal geometry");
+[0m[31m-    assert_ne!(g1.digest(), g2.digest(), "the generation identity still changes");
+[0m[32m+    assert!(
+[0m[32m+        g2.chrysalis().automaton_reused(),
+[0m[32m+        "scope-only change keeps the literal geometry"
+[0m[32m+    );
+[0m[32m+    assert_ne!(
+[0m[32m+        g1.digest(),
+[0m[32m+        g2.digest(),
+[0m[32m+        "the generation identity still changes"
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:325:
+     let g2 = lex.build_generation().unwrap();
+     // The recognition bundle is redundant, so the published Chrysalis generation is retained.
+     assert!(Arc::ptr_eq(g1.chrysalis(), g2.chrysalis()));
+[31m-    assert_ne!(g1.digest(), g2.digest(), "the Pharos generation identity still changes");
+[0m[32m+    assert_ne!(
+[0m[32m+        g1.digest(),
+[0m[32m+        g2.digest(),
+[0m[32m+        "the Pharos generation identity still changes"
+[0m[32m+    );
+[0m }
+ 
+ #[test]
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\recovery.rs:344:
+ #[test]
+ fn unchanged_snapshot_rebuilds_to_the_same_digest() {
+     let mut a = FixtureAuthority::new(inst("registry-a"));
+[31m-    a.commit(vec![Change::Upsert(entry(1, "Rome")), Change::Upsert(entry(2, "Carthage"))]);
+[0m[32m+    a.commit(vec![
+[0m[32m+        Change::Upsert(entry(1, "Rome")),
+[0m[32m+        Change::Upsert(entry(2, "Carthage")),
+[0m[32m+    ]);
+[0m     let mut lex = unbounded_lexicon();
+     lex.register(&a).unwrap();
+     let g1 = lex.build_generation().unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:6:
+ //! with production only the canonicalizer and the admission function, both inherited and separately
+ //! qualified; the report states this.
+ 
+[31m-use dragonfly_alex::{canonicalize_with_offsets, plan_entry, EntityKind, LexiconInput, ScopeKey, SurfaceSource};
+[0m[32m+use dragonfly_alex::{
+[0m[32m+    canonicalize_with_offsets, plan_entry, EntityKind, LexiconInput, ScopeKey, SurfaceSource,
+[0m[32m+};
+[0m use pharos_lexicon::authority::fixture::FixtureAuthority;
+ use pharos_lexicon::{
+     AcquisitionBudget, AuthorityEntry, AuthorityInstance, Change, Eligibility, IdentityRef,
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:13:
+[31m-    Lifecycle, LexicalProfile, PharosLexicon, SourceBinding,
+[0m[32m+    LexicalProfile, Lifecycle, PharosLexicon, SourceBinding,
+[0m };
+ use std::collections::BTreeSet;
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:17:
+ const NS: &str = "phoenix.registry.entity/v1";
+ 
+[31m-type Tuple = (String, u64, usize, usize, usize, usize, SurfaceSource, Eligibility);
+[0m[32m+type Tuple = (
+[0m[32m+    String,
+[0m[32m+    u64,
+[0m[32m+    usize,
+[0m[32m+    usize,
+[0m[32m+    usize,
+[0m[32m+    usize,
+[0m[32m+    SurfaceSource,
+[0m[32m+    Eligibility,
+[0m[32m+);
+[0m 
+ fn inst(id: &str) -> AuthorityInstance {
+     AuthorityInstance::new(id, NS).unwrap()
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:53:
+ /// The reference's own boundary rule for the v2 profile: neighbours must not be ASCII alphanumeric.
+ fn reference_boundary_ok(canonical: &[u8], start: usize, end: usize) -> bool {
+     let bad = |b: Option<&u8>| b.is_some_and(|x| x.is_ascii_alphanumeric());
+[31m-    !bad(start.checked_sub(1).and_then(|i| canonical.get(i)))
+[0m[31m-        && !bad(canonical.get(end))
+[0m[32m+    !bad(start.checked_sub(1).and_then(|i| canonical.get(i))) && !bad(canonical.get(end))
+[0m }
+ 
+ /// All occurrences of `pattern` in `haystack`, by naive search.
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:76:
+     for input in entries {
+         let (planned, _) = plan_entry(input);
+         for p in planned {
+[31m-            pairs.push((p.pattern, input.entity_id.clone(), input.scope.clone(), p.source));
+[0m[32m+            pairs.push((
+[0m[32m+                p.pattern,
+[0m[32m+                input.entity_id.clone(),
+[0m[32m+                input.scope.clone(),
+[0m[32m+                p.source,
+[0m[32m+            ));
+[0m         }
+     }
+ 
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:119:
+ }
+ 
+ /// Production evidence in the same tuple shape.
+[31m-fn production(
+[0m[31m-    lex: &PharosLexicon,
+[0m[31m-    text: &str,
+[0m[31m-    request: &ScopeKey,
+[0m[31m-) -> (usize, BTreeSet<Tuple>) {
+[0m[32m+fn production(lex: &PharosLexicon, text: &str, request: &ScopeKey) -> (usize, BTreeSet<Tuple>) {
+[0m     let ev = lex
+[31m-        .acquire(text, request, &SourceBinding::Unbound, AcquisitionBudget::FROZEN)
+[0m[32m+        .acquire(
+[0m[32m+            text,
+[0m[32m+            request,
+[0m[32m+            &SourceBinding::Unbound,
+[0m[32m+            AcquisitionBudget::FROZEN,
+[0m[32m+        )
+[0m         .unwrap();
+     let mut out = BTreeSet::new();
+     for c in &ev.candidates {
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:149:
+     let entries_a = vec![
+         e(1, "Rome", Some(EntityKind::Location), ScopeKey::default()),
+         e(2, "New Rome", Some(EntityKind::Location), world("w1")),
+[31m-        e(3, "Harbor\u{2019}s Light", Some(EntityKind::Concept), ScopeKey::default()),
+[0m[31m-        e(4, "RFC 9110 HTTP Semantics", Some(EntityKind::Concept), ScopeKey::default()),
+[0m[31m-        e(5, "Jean-Luc Picard", Some(EntityKind::Character), ScopeKey::default()),
+[0m[31m-        e(6, "Curie Lab Institute Archive", Some(EntityKind::Organization), ScopeKey::default()),
+[0m[31m-        e(7, "Beacon", Some(EntityKind::Organization), ScopeKey::default()),
+[0m[32m+        e(
+[0m[32m+            3,
+[0m[32m+            "Harbor\u{2019}s Light",
+[0m[32m+            Some(EntityKind::Concept),
+[0m[32m+            ScopeKey::default(),
+[0m[32m+        ),
+[0m[32m+        e(
+[0m[32m+            4,
+[0m[32m+            "RFC 9110 HTTP Semantics",
+[0m[32m+            Some(EntityKind::Concept),
+[0m[32m+            ScopeKey::default(),
+[0m[32m+        ),
+[0m[32m+        e(
+[0m[32m+            5,
+[0m[32m+            "Jean-Luc Picard",
+[0m[32m+            Some(EntityKind::Character),
+[0m[32m+            ScopeKey::default(),
+[0m[32m+        ),
+[0m[32m+        e(
+[0m[32m+            6,
+[0m[32m+            "Curie Lab Institute Archive",
+[0m[32m+            Some(EntityKind::Organization),
+[0m[32m+            ScopeKey::default(),
+[0m[32m+        ),
+[0m[32m+        e(
+[0m[32m+            7,
+[0m[32m+            "Beacon",
+[0m[32m+            Some(EntityKind::Organization),
+[0m[32m+            ScopeKey::default(),
+[0m[32m+        ),
+[0m         e(8, "Mount Olympus Observatory", None, world("astro")),
+     ];
+     let entries_b = vec![
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:160:
+[31m-        e(7, "Harbor Beacon", Some(EntityKind::Location), ScopeKey::default()),
+[0m[31m-        e(9, "Harbor's Light", Some(EntityKind::Concept), ScopeKey::default()),
+[0m[32m+        e(
+[0m[32m+            7,
+[0m[32m+            "Harbor Beacon",
+[0m[32m+            Some(EntityKind::Location),
+[0m[32m+            ScopeKey::default(),
+[0m[32m+        ),
+[0m[32m+        e(
+[0m[32m+            9,
+[0m[32m+            "Harbor's Light",
+[0m[32m+            Some(EntityKind::Concept),
+[0m[32m+            ScopeKey::default(),
+[0m[32m+        ),
+[0m     ];
+ 
+     let mut a = FixtureAuthority::new(registry.clone());
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:165:
+[31m-    a.commit(entries_a.iter().map(|x| Change::Upsert(x.clone())).collect());
+[0m[32m+    a.commit(
+[0m[32m+        entries_a
+[0m[32m+            .iter()
+[0m[32m+            .map(|x| Change::Upsert(x.clone()))
+[0m[32m+            .collect(),
+[0m[32m+    );
+[0m     let mut b = FixtureAuthority::new(coordinator.clone());
+[31m-    b.commit(entries_b.iter().map(|x| Change::Upsert(x.clone())).collect());
+[0m[32m+    b.commit(
+[0m[32m+        entries_b
+[0m[32m+            .iter()
+[0m[32m+            .map(|x| Change::Upsert(x.clone()))
+[0m[32m+            .collect(),
+[0m[32m+    );
+[0m 
+     let mut lex = PharosLexicon::new(LexicalProfile::v2()).unwrap();
+     lex.register(&a).unwrap();
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:196:
+         "Romeo met Jean Luc Picard, and the harbor's light and Harbor's Light shone.",
+         "Mount Olympus Observatory and Beacon.",
+     ];
+[31m-    let requests = [ScopeKey::default(), world("w1"), world("astro"), world("w2")];
+[0m[32m+    let requests = [
+[0m[32m+        ScopeKey::default(),
+[0m[32m+        world("w1"),
+[0m[32m+        world("astro"),
+[0m[32m+        world("w2"),
+[0m[32m+    ];
+[0m     for text in texts {
+         for request in &requests {
+             let (ref_occ, ref_set) = reference(&inputs, text, request);
+Diff in \\?\C:\code land\clean-rust\experiments\pharos-ph02-first-light-v01\workspace\crates\pharos-lexicon\tests\reference.rs:203:
+             let (prod_occ, prod_set) = production(&lex, text, request);
+[31m-            assert_eq!(prod_occ, ref_occ, "occurrence count for {text:?} / {request:?}");
+[0m[31m-            assert_eq!(prod_set, ref_set, "candidate tuples for {text:?} / {request:?}");
+[0m[32m+            assert_eq!(
+[0m[32m+                prod_occ, ref_occ,
+[0m[32m+                "occurrence count for {text:?} / {request:?}"
+[0m[32m+            );
+[0m[32m+            assert_eq!(
+[0m[32m+                prod_set, ref_set,
+[0m[32m+                "candidate tuples for {text:?} / {request:?}"
+[0m[32m+            );
+[0m         }
+     }
+ }

@@ -1,0 +1,39 @@
+{
+  "schema": "PHOENIX_CF_TRACE_CONTRACT_V1",
+  "read_only_targets": [
+    "rust-native/phoenix/**",
+    "docs/shortrun.md",
+    "docs/midrun.md",
+    "experiments/ff-s15-bank-01..05/**",
+    "C:/phoenix-data/banks/**"
+  ],
+  "no_repair_policy": "Strict diagnostic investigation only; zero edits to production crates or bank data.",
+  "cargo_target_dir": "D:/cargo-targets/phoenix-cf-trace-01",
+  "classification_labels": [
+    "Component-local defect",
+    "Cross-component contract failure",
+    "Expected behavior under the current contract",
+    "Insufficient evidence",
+    "Not exercised"
+  ],
+  "stages": {
+    "1": "Source revision, byte length, SHA-256, sidecar provenance (snapshot_id, text hash, byte ranges)",
+    "2": "phoenix_alex (LexiconBuilder::build, scan_text, SurfaceHit, snapshot_id) + phoenix_dynamic_ner (KnownSurfaceLane, NativeDiscoveryLane, SurfaceRouter, DynamicSchemaBuilder, ChunkHint, PhoenixNerEngine, resolve_identity_dag)",
+    "3": "phoenix_chunker (build_chunks, classify_document_profiles, build_lens_chunks across all 8 LensKinds + content_hash)",
+    "4a": "Direct GraphRebuildBuilder::build / derive_graph_facts (GraphAnchor, GraphRelationship, GraphEdge, GraphEvent, causal_edges, temporal_edges, memory_state)",
+    "4b": "build_document_semantic_summary + build_chunk_semantic_bridge_run_from_snapshot (DocumentSemanticProposition roles/factuality/frame, ChunkSemanticBridgeCandidate NO_TOPOLOGY_COMMIT)",
+    "4c": "compile_graph_snapshot + verify_graph_compile_output (RelationFact, FactBundle, FactRole, ProjectedGraphEdge, validate_lane_promotion_contracts, GraphCompileReceipts.invariant_failures)",
+    "5": "NOT_EXERCISED_SHADOW_DIAGNOSTIC_ONLY (BANK_V5_INQUIRY_V1 shadow decision problem via bank-v5-engine + reference.py)"
+  },
+  "docs_provenance": {
+    "shortrun_md": {
+      "bytes": 159398,
+      "sha256": "46e0435a6946baa60b00ba15ea30d222e78c04078cab02095477695bdb3fa7e3"
+    },
+    "midrun_md": {
+      "bytes": 516083,
+      "sha256": "bc8a53a77aa2314c7b5dbaad3e0662c332d68937e784d6692d872becc303bc79"
+    }
+  },
+  "contract_sha256": "48b1799776fbaf4f84756c04a647da8d86032d773bb599cbe9a32caac9b541c5"
+}

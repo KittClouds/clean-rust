@@ -1,0 +1,91 @@
+{
+  "contract": "dv00a3bm.atlas-adapter-validation/v1",
+  "all_12_fixtures_pass": true,
+  "positive_examples_ingested": 7,
+  "results": [
+    {
+      "fixture_id": "FIX01_pos_unicode_offsets",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "detail": "accepted=true, observations=1, masked_examples=1"
+    },
+    {
+      "fixture_id": "FIX02_pos_nested_entities",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "detail": "accepted=true, observations=2, masked_examples=2"
+    },
+    {
+      "fixture_id": "FIX03_pos_explicit_common_nonentity",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "detail": "accepted=true, observations=1, masked_examples=1"
+    },
+    {
+      "fixture_id": "FIX04_pos_unsupported_ontology_entity_only",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "detail": "accepted=true, observations=1, masked_examples=1"
+    },
+    {
+      "fixture_id": "FIX05_pos_missing_annotation_masked",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "detail": "accepted=true, observations=1, masked_examples=1"
+    },
+    {
+      "fixture_id": "FIX06_pos_calibration_partition",
+      "expected_accept": true,
+      "actual_accept": true,
+      "pass": true,
+      "detail": "accepted=true, observations=1, masked_examples=1"
+    },
+    {
+      "fixture_id": "FIX07_neg_forbidden_eval_partition",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "detail": "rejected_fail_closed: forbidden_partition: eval"
+    },
+    {
+      "fixture_id": "FIX08_neg_invalid_utf8_split",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "detail": "rejected_fail_closed: invalid_utf8_byte_interval: [12, 22) at o8"
+    },
+    {
+      "fixture_id": "FIX09_neg_unsupported_contract_version",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "detail": "rejected_fail_closed: unsupported_contract_version: dv-acquisition-v99"
+    },
+    {
+      "fixture_id": "FIX10_neg_missing_provenance_root",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "detail": "rejected_fail_closed: missing provenance root_id"
+    },
+    {
+      "fixture_id": "FIX11_neg_prohibited_model_generated_supervision",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "detail": "rejected_fail_closed: prohibited_supervision_authority: model_generated at o11"
+    },
+    {
+      "fixture_id": "FIX12_neg_duplicate_document_id",
+      "expected_accept": false,
+      "actual_accept": false,
+      "pass": true,
+      "detail": "rejected_fail_closed: duplicate_document_id: fix_01_uni"
+    }
+  ]
+}

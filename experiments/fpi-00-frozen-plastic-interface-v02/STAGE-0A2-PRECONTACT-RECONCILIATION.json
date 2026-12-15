@@ -1,0 +1,102 @@
+{
+  "schema": "kammi.fpi00.stage0a2_precontact_reconciliation.v1",
+  "timestamp_utc": "2026-12-02T05:32:10.742467+00:00",
+  "gate": "Gate_0A2_00_PRECONTACT_RECONCILIATION",
+  "status": "PASS_READY_FOR_FROZEN_MODEL_CONTACT",
+  "model_weights_loaded": false,
+  "cpu_resource_preflight": {
+    "priority_hex": "0x4000",
+    "priority_set_ok": true,
+    "threads": 2,
+    "cuda_initialized": false,
+    "host_avail_ram_mib": 6243.51,
+    "rss_mib": 20.69,
+    "peak_rss_mib": 20.69
+  },
+  "items": {
+    "01_e0_model_schema_reconciled": {
+      "passed": true,
+      "model_keys": [
+        "canonical_candidate_order",
+        "feature_vector"
+      ]
+    },
+    "02_feedback_routing_separated": {
+      "passed": true,
+      "e0_feedback_keys": [
+        "source_event_id",
+        "target_index"
+      ]
+    },
+    "03_restored_negative_controls": {
+      "NC_01_early_feedback_abort": true,
+      "NC_09_handle_recoding_invariance": true,
+      "NC_13_prefix_extension_invariance": true,
+      "NC_14_arm_order_and_isolation": true,
+      "NC_15_feedback_misassociation_abort": true,
+      "NC_16_allocation_injection_detected": true
+    },
+    "04_instruments_verified": {
+      "instrument_a_public_history_sufficiency": "24/24",
+      "instrument_b_prescore_source_steps": "0..7 (due<=15; step 8 delivered after t=16 score)",
+      "instrument_b_twins_verified": "12/12"
+    },
+    "05_06_semantic_identifiability_contract": "SEMANTIC-IDENTIFIABILITY-CONTRACT.md locked before contact",
+    "07_population_and_uncertainty": {
+      "manifest": "EXTRACTION-POPULATION-MANIFEST.json",
+      "disposition": "LIMITED_DEVELOPMENTAL_DISPOSITION (n_seed_clusters=2 per G4 active split; 16 paired seed x family strata per split; single test template [2] in DEV_TUNE and [3] in DEV_SENSOR_TEST; no IID event CIs).",
+      "partitions": {
+        "DEV_TRAIN": {
+          "g4_worlds": 48,
+          "g4_events": 3072,
+          "g4_vis_actual": 1080,
+          "g4_poison_nonmod3_vis": 24,
+          "g0_worlds": 4,
+          "g0_events": 256
+        },
+        "DEV_TUNE": {
+          "g4_worlds": 48,
+          "g4_events": 3072,
+          "g4_vis_actual": 1080,
+          "g4_poison_nonmod3_vis": 24,
+          "g0_worlds": 4,
+          "g0_events": 256
+        },
+        "DEV_SENSOR_TEST": {
+          "g4_worlds": 48,
+          "g4_events": 3072,
+          "g4_vis_actual": 1080,
+          "g4_poison_nonmod3_vis": 24,
+          "g0_worlds": 4,
+          "g0_events": 256
+        }
+      }
+    },
+    "08_sensor_candidates_and_controls": {
+      "count_surfaces": 10,
+      "surfaces": [
+        "Sensor_M_final",
+        "Sensor_F_final",
+        "Sensor_L14F",
+        "Sensor_L14Q",
+        "Sensor_L15F",
+        "Sensor_L15Q",
+        "Sensor_MF_final",
+        "Sensor_L14F_L15Q",
+        "Sensor_L15F_L15Q",
+        "Sensor_L14Q_L15Q"
+      ],
+      "count_width_controls": 6
+    },
+    "09_visible_eligibility_corrected": "observation is not None (1080/3072 G4 events including 24 poison steps 12..17 per split)",
+    "10_substrate_hashes_verified_unloaded": {
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "model.safetensors": "61a3f541d65b03a2180d08964bf0d55e349463a2706032814d455ae046bc8b59"
+    }
+  },
+  "elapsed_s": 5.849
+}

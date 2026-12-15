@@ -1,0 +1,101 @@
+{
+  "contract": "dv00a3br.hypothesis-disposition/v1",
+  "evaluated_utc": "2026-12-06T10:44:05.084346+00:00",
+  "primary_terminal_disposition": "SUPERVISION_CORRECTED__REPRESENTATIONAL_RESIDUALS_REMAIN",
+  "secondary_findings": [
+    "WEIGHTED_RISK_SUFFICIENT__ADDITIONAL_NEGATIVE_ACQUISITION_UNNECESSARY",
+    "RESPONSIBILITY_SPECIFIC_ACQUISITION_SUPPORTED__SHARED_EXECUTION_RETAINED"
+  ],
+  "summary_counts": {
+    "SUPPORTED_WITHIN_SCOPE": 9,
+    "PARTIALLY_SUPPORTED": 4,
+    "NOT_SUPPORTED": 1,
+    "TOTAL": 14
+  },
+  "hypotheses": [
+    {
+      "id": "AG-H01",
+      "claim": "Corrected negative supervision improves admission ranking.",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "On fixed 24,930 positives and frozen Parent ABI, corrected negative geometry lifted exposed AP from 0.3452 (AG0) to 0.3789 (AG4 1:8, +0.0337) and 0.3906 (GE6 source+family weighted risk, +0.0454), and lifted fresh AG_NATURAL_FRESH AP from 0.3310 (AG0) to 0.3711 (AT21, +0.0401)."
+    },
+    {
+      "id": "AG-H02",
+      "claim": "Additional distinct negatives outperform equivalent reweighting of existing negatives.",
+      "disposition": "NOT_SUPPORTED",
+      "evidence": "Uniform distinct negative acquisition (GE1 AG4/AG5: 199k-216k negs, AP=0.3789, selAP=0.3682) beat exact reweighting of the original 10,822 negatives (GE2_1_TO_4: AP=0.3769, selAP=0.3654) by only +0.0020 AP (+0.0028 selAP). Only when combined with source+boundary family weighting (GE6) did the full pool add +0.0137 AP (0.3906)."
+    },
+    {
+      "id": "AG-H03",
+      "claim": "Appropriate statistical weighting recovers competence without additional label expenditure.",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Reweighting the exact same 10,822 AG0 negatives (GE2_1_TO_4, alpha_-=9.21, 0 new negatives) captured 94% of GE1's AP gain (0.3452 -> 0.3769, +0.0317 AP; eF1 0.4169 -> 0.4296; ECE 0.0527 -> 0.0182; GE2_1_TO_8 ECE=0.0045). Repetition (GE3_8X: AP=0.3710) exactly matched matched-ratio reweighting (GE2_1_TO_3_5: AP=0.3711), adding zero new information."
+    },
+    {
+      "id": "AG-H04",
+      "claim": "Admission and conditional typing benefit from distinct supervision distributions.",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Factorized AT21 (AP=0.3906, jF1=0.2526 exposed; AP=0.3711, jF1=0.2580 fresh) outperformed matched M1_JOINT_GEOM (AP=0.3554, jF1=0.1929 exposed; AP=0.3249, jF1=0.1795 fresh) by +0.0462 AP and +0.0785 jF1 on fresh data. Moreover, Stage R5 revealed orthogonal feature sensitivity: RF3 directional context boosted admission (+0.0305 AP) while RF1 character affixes boosted conditional typing (+15.67 pp oracle type acc)."
+    },
+    {
+      "id": "AG-H05",
+      "claim": "Geometry-corrected admission can exercise the stronger large-population type learner.",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Swapping 4,096-doc type head W_t (oracle acc 60.96% vs S512 58.59%) onto fixed geometry-corrected admission (AT20 -> AT21) raised jF1 +0.0083 (0.2443 -> 0.2526) and admitted conditional typing +1.95 pp (57.58% -> 59.53%); likewise AT00 -> AT01 raised jF1 +0.0057 (0.2589 -> 0.2646)."
+    },
+    {
+      "id": "AG-H06",
+      "claim": "Source-conditioned negatives reduce corpus-dependent admission errors.",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "Source+family-weighted empirical risk on the full lawful pool (GE6) achieved the highest Parent-ABI AP on both exposed (0.3906 vs 0.3788 uniform AG5, +0.0118) and AG_DEV_SELECT (0.3819 vs 0.3680). However, at fixed 40k equal-quota sampling (BG3: AP=0.3481), equal-source weighting trailed representative mixture (BG1: AP=0.3693) because oversampling tiny sources reduced CrossNER/Few-NERD coverage."
+    },
+    {
+      "id": "AG-H07",
+      "claim": "Boundary-focused supervision adds competence beyond ordinary background negatives.",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "At matched 40,000 negative budget, pure ordinary background (BG0, 0 boundary negatives) collapsed to AP=0.2487, eF1=0.3117. Adding boundary contrasts (BG2: 20k boundary + 20k background) jumped +0.1273 AP to 0.3760 (highest Stage R4 AP; selAP=0.3738 vs BG0 0.2379), and representative mixture (BG1) reached eF1=0.4299."
+    },
+    {
+      "id": "AG-H08",
+      "claim": "BC3 provides value beyond matched simpler boundary policies.",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "BC3 beat matched-recall BC0 (+0.0068 eF1: 0.4216 vs 0.4148; +0.0138 P: 0.4919 vs 0.4781; +4 nested spans retained: 199 vs 195) at tiny cost (868 pair evals, 0.04ms Shortrun). HOWEVER, simpler zero-parameter unary BC1_UNARY_BOUNDARY_QUALITY beat BOTH BC0 and BC3 (eF1=0.4299, jF1=0.2561, 204/794 nested spans retained = 0 nested loss!)."
+    },
+    {
+      "id": "AG-H09",
+      "claim": "Independent ontology support improves end-to-end epistemic recognition.",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "On the 6-channel end-to-end path, U4 (61.4 KiB shared-map weights) improved supported-type joint Precision +4.70 pp (0.2638 -> 0.3108), joint F1 +0.53 pp (0.2490 -> 0.2543), cut OOO forced into supported types from 231 to 176, and scored 0.5106 oracle OOO AP. However, end-to-end OOO precision among all admitted spans remained low (0.0706, admitted OOO AP=0.2370) due to non-entity FPs leaking into the admitted set."
+    },
+    {
+      "id": "AG-H10",
+      "claim": "Compact feature refinements improve residual ranking where supervision correction is insufficient.",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "On AG_DEV_SELECT (min_df>=6 compact budget), RF3_DIR_CTX_BACKOFF (+9,620 features, +577 KiB) improved admission AP +0.0305 (0.3614 -> 0.3919) and transferred on fresh AG_NATURAL_FRESH to eF1=0.4483 (+0.0204 over AT21, 95% CI [+0.0129, +0.0279]) and AP=0.3789. RF1_CHAR_AFFIXES (+8,546 features) did not lift admission AP (0.3579) but jumped conditional typing +15.67 pp (45.86% -> 61.53%). RF2 and RF4 gave negligible admission gain."
+    },
+    {
+      "id": "AG-H11",
+      "claim": "Corrected acquisition transfers to fresh natural-language populations.",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "On untouched 1,500-doc AG_NATURAL_FRESH (0 doc/root overlap, frozen finalists), AT21 improved AP +0.0401 over AG0 (0.3711 vs 0.3310) and +0.0462 over M1_JOINT_GEOM (0.3249), while RF3_DIR_CTX_BACKOFF reached AP=0.3789, eF1=0.4483, novel_R=0.4541. However, AG-G8 (P>=0.80, novel_R>=0.60) remains unreached (retrospective oracle max novel_R at P>=0.80 is <0.002)."
+    },
+    {
+      "id": "AG-H12",
+      "claim": "Mixed acquisition can reduce established-source regression.",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "Adding weighted DEV_S32 acquisition replay (0 DEV eval leakage) lifted DEV_ORIGINAL eF1 from 0.5359 (pure natural) to 0.7704 (+0.2345 eF1), but remained -0.1901 below the 0.9605 AG-G10 retention floor \u2014 motivating the separate Memory of Recognition continual-learning expedition."
+    },
+    {
+      "id": "AG-H13",
+      "claim": "The surviving recognition mechanism exposes economically useful A5 opportunities.",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Stage R7.5 proves 5-channel scoring over all P6 candidates consumes 46.1%-76.7% of runtime while 89.6%-96.8% of candidates are rejected (91.55% on Shortrun); admitted-only U4 costs just 0.29-3.20 ms (2.49 ms Shortrun) and BC3 costs 0.01-0.04 ms. Exact-equivalent SipHash removal + deferring W_t until q>=tau targets the dominant bottleneck without approximate quality loss."
+    },
+    {
+      "id": "AG-H14",
+      "claim": "Useful additional linguistic competence can be acquired without disproportionate execution-state growth.",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Complete 11-component active execution state for the 6-channel Parent-ABI AT21+U4 mechanism is 793,100 B (774.51 KiB; serialized generation 553,100 B = 540.14 KiB), cleanly separated from 61,682,688 B (58.83 MiB) training-only cache; adding compact RF3 adds only ~577 KiB."
+    }
+  ]
+}

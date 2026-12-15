@@ -1,0 +1,109 @@
+{
+ "schema": "fob_v4.m1_verification/v1",
+ "reference_clone_vs_instrumented_sink_disabled": {
+  "full_document_equal": true,
+  "batteries": [
+   "CONTROLS",
+   "R23",
+   "S01"
+  ],
+  "arms": [
+   "T0",
+   "T1",
+   "V3-0",
+   "V3-A",
+   "V3-AB"
+  ],
+  "queries": {
+   "CONTROLS": 2,
+   "R23": 60,
+   "S01": 40
+  }
+ },
+ "reference_clone_vs_instrumented_sink_enabled": {
+  "batteries_equal": true,
+  "note": "sink-enabled outputs include menu, delivery, group counts and f64 candidate score bits"
+ },
+ "sink_mutation_control_touched_cap_zero": {
+  "batteries_equal_to_reference": true,
+  "effect": "all touched rows truncated (touched_total > 0, kept 0); outputs unchanged"
+ },
+ "observation_cross_validation": {
+  "frozen_coverage_vs_G0_ledger_rows": {
+   "matched_rows": 10358,
+   "cov_equal": 10358,
+   "source": "G0_ADMISSION_LEDGER_R23.json GEN profile"
+  },
+  "acq_coverage_vs_G0_ledger_rows": {
+   "matched_rows": 10311,
+   "cov_equal": 10311,
+   "source": "G0_ADMISSION_LEDGER_R23.json GEN-ACQ v02 profile"
+  },
+  "acq_oov_vs_engine_counter": {
+   "queries": 59,
+   "equal": 59
+  }
+ },
+ "golden_parity": {
+  "checked": 7120,
+  "mismatches": 0,
+  "source": "gen-golden verify on the patched tree (this session)"
+ },
+ "historical_parity_test": {
+  "test": "tests/historical_parity.rs",
+  "asserts": {
+   "query_count": 7200,
+   "checks": 7200
+  },
+  "result": "passed (1 test)"
+ },
+ "cargo_test_suite_on_patched_tree": {
+  "gen_engine_lib_unit": {
+   "passed": 31,
+   "failed": 0
+  },
+  "acq_v01_gates": {
+   "passed": 11,
+   "failed": 0
+  },
+  "entropy_gates": {
+   "passed": 5,
+   "failed": 0
+  },
+  "historical_parity": {
+   "passed": 1,
+   "failed": 0
+  },
+  "v3_math_gates": {
+   "passed": 6,
+   "failed": 0
+  }
+ },
+ "stage_telemetry_abi": {
+  "telemetry_rs_identical_to_canonical": true,
+  "sha256": "80f71d588d0191bdb75a9cdcacfdbf33a647bece502542cb0e1b3cafe33f80f1",
+  "compile_time_assertion": "size_of::<StageTelemetry>() <= 512 (telemetry.rs:128)",
+  "result": "unchanged"
+ },
+ "canonical_unchanged_during_build": "see FOB_V4_EXPEDITION0_RECEIPT (before and after hashes)",
+ "H19_reconciliation": {
+  "exact_frozen_oov_equals_reconstruction": "59 of 59 queries",
+  "crossings_exact_real_0_2": {
+   "grade0": 1100,
+   "contextual": 10,
+   "strong": 2
+  },
+  "crossings_exact_f32_floor": {
+   "grade0": 945,
+   "contextual": 10,
+   "strong": 2
+  },
+  "boundary_rows": {
+   "grade0": 155
+  }
+ },
+ "not_verified": [
+  "the historical 7,200/7,200 claim is reproduced by the existing test, not by a separate run of V4-01A binaries",
+  "instrumented sink-on latency overhead is measured, not zero"
+ ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "genesis.gen_v3_math_01.lock/v1",
+  "campaign": "GEN Engineering Flight 03 / GEN-V3-MATH-01 / Decision-Surface Stability and Witness Utility",
+  "authorization": "OWNER:GO (supplied in session)",
+  "recorded_utc_date": "2026-11-30",
+  "status": "LOCKED_BEFORE_COMPARATIVE_MEASUREMENT",
+  "exposure": "NEON S01, GEN-04 Dev V02, GEN-00 G-E and unobservable: previously exposed developmental material; Gate 4 untouched; no new annotation",
+  "part_a": {
+    "cases": "all V02 queries where native GEN-ACQ v02 is incomplete and V3-B (tiered, K_R 24; identical candidate scoring to v02) is complete (Flight 02 recorded 32)",
+    "controls": "first 16 both-complete + first 16 both-incomplete V02 queries by SHA-256(query_id)",
+    "arms": [
+      "GEN (frozen, native LegacyForMenuDepth)",
+      "GEN-K24 control: frozen GEN with ExactLimit(24) pool (K_A=K_R=24)",
+      "GEN-ACQ v02 native",
+      "V3-B"
+    ],
+    "replays": {
+      "R1": "native v02 pool, native normalization (must reproduce native menu)",
+      "R2": "retained K24 subset, subset normalization",
+      "R3": "retained K24 subset, full-pool normalization (max_v2, m_pool from native pool)",
+      "R4": "native pool, subset normalization"
+    },
+    "packing": "frozen reference pack_cost_normalized_density (alpha 0.10, beta 0.25) with original V02 budgets (24 items, 32768 bytes, 1500 tokens)",
+    "attribution_rule": "if retained subset fits the menu (|subset| <= menu capacity) and R3 completes: candidate removal relieving menu oversubscription, never normalization; normalization only if the subset exceeds the menu and R3 fails while R2 succeeds; R4 tests whether normalization alone suffices without removal"
+  },
+  "part_b": {
+    "common_input": "frozen V3-AB inventory, structural scores and M01.3 menu (continuous gamma 0.25, K_R 24)",
+    "coefficients": {
+      "a": 0.6,
+      "b": 0.4,
+      "c": 0.25,
+      "eta": 0.1,
+      "tau_stop": 0.12
+    },
+    "arms": {
+      "V3-ABC": "bounded S_hat + weighted Jaccard (Flight 02 path, unchanged)",
+      "V3-ABC-WU": "same through the Flight-03 path (must equal V3-ABC)",
+      "V3-ABC-R": "relative r(d)=S(d)/max finite positive menu S + Jaccard",
+      "V3-ABC-N": "bounded S_hat + R=0",
+      "V3-ABC-RN": "relative + R=0"
+    },
+    "references": [
+      "GEN (frozen)",
+      "V3-AB fixed delivery",
+      "V3-AB-Ratio"
+    ],
+    "relative_denominator": "max finite positive structural score over the actual menu; empty menu -> EmptyMenu; invalid/zero -> InvalidDenominator (deliver nothing); no absolute entry threshold"
+  },
+  "part_c": {
+    "miss_reasons_order": [
+      "Delivered",
+      "AbsentFromMenu",
+      "PhysicalPackingLoss (selected not delivered)",
+      "NoValidRelevanceDenominator",
+      "ResourceInfeasible",
+      "ItemLimit",
+      "RedundancyPenalty (U<tau<=U+cR)",
+      "CoverageSaturation (dF=0)",
+      "InsufficientRelevance (dF>0 and a*rel<tau)",
+      "UtilityThreshold"
+    ],
+    "evaluated_against": "final selected set",
+    "witnesses": "S01: all grade>0 passages; V02/G-E: union of witness alternatives",
+    "ranked_prefix": "first k menu items (k = realized delivered count) through the frozen reference packer"
+  },
+  "metrics": "delivered precision/evidence recall, complete sets, per-query delivered counts/bytes/tokens, M05.2 margins and delivery, multi-witness retention, insufficient/zero-overlap, runtime (11 sweeps), allocations, scratch stability; comparisons vs frozen GEN and V3-AB; R x N factorial",
+  "identity_checks": "V3-AB, V3-AB-Ratio, V3-ABC must reproduce Flight-02 S01 deliveries and Gate-3 completeness; V3-ABC-WU must equal V3-ABC",
+  "source_sha256_at_lock": {
+    "src/v3_math.rs": "d45bb1822b1e0a2ec765ee1467e1ebb5ea06c1493cef2e1508c48cc98d2b128a",
+    "src/direct_runtime.rs": "e18bb73cfec2c5d3b6d5ee3a0730ffc3f398fcced284043a14f386d8136dc890",
+    "src/pipeline.rs": "8e79b83911b12042edef6fed86058502a5c0a5ef679931e0474f6d81ae3976de",
+    "src/lib.rs": "9da43808ffbb25422dc2aea759e21afee91693ca1660a76e65c1f1d4abc3be89",
+    "src/engine.rs": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+    "src/pack_eval.rs": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+    "src/acq_v01.rs": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+    "src/telemetry.rs": "80f71d588d0191bdb75a9cdcacfdbf33a647bece502542cb0e1b3cafe33f80f1",
+    "src/bin/gen_flight03.rs": "5e712ecaf6289bd745d13f5f409273a59c2bca64742069b458a07ce20a2da7e3",
+    "src/bin/gen_golden.rs": "51a87cd5ea8ed9388b4fb1e8c45a3be577fd9aee8b21843cd05fa18664707290",
+    "results/GEN_ACQ_GOLDEN_OUTPUTS_PRE_V3_V01.json": "cc9613ee9ab3143bb39fc6c17d3c0d40bd2ad8170cd0fcb7ef779562719c4e8f",
+    "results/GEN_V3_MATH_RESULTS_V01.json": "5f45c09ab6343ced0c2bc92ba758c911279e6ba45d51a9f40a64cc98bf3b923e",
+    "Cargo.toml": "cbe77184ed71a6264685267d23453add674ca114c850a4fb22ff6984c02635db"
+  }
+}

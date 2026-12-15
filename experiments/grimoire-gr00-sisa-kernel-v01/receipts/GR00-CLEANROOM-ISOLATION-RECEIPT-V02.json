@@ -1,0 +1,56 @@
+{
+  "schema": "grimoire.gr00.cleanroom.isolation-receipt.v02",
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "phase": "H11",
+  "date": "2026-12-07",
+  "authorization": "OWNER_GO__GRIMOIRE__GR00__CLEANROOM_CLOSURE (section 6, enforced boundary)",
+  "attempt_identity": "GR00-CLEANROOM-ISOLATION-V02-A01",
+  "mechanism": {
+    "kind": "Windows AppContainer (named profile, no capabilities)",
+    "profile_name": "GR00CleanroomK0Impl",
+    "network_capability": "none (internetClient not granted)",
+    "launch": "CreateProcessW with PROC_THREAD_ATTRIBUTE_SECURITY_CAPABILITIES; no inherited handles; minimal environment",
+    "elevation": "none. The session is not elevated and no administrator rights were used.",
+    "grants": [
+      {"path_class": "Python runtime directory (read and execute, recursive)", "access": "RX", "principal": "AppContainer profile SID only"},
+      {"path_class": "frozen specification packet directory (read and execute, recursive)", "access": "RX", "principal": "AppContainer profile SID only"},
+      {"path_class": "implementer work directory (modify, recursive)", "access": "M", "principal": "AppContainer profile SID only"}
+    ],
+    "no_grant": [
+      "repository (experiments/grimoire-gr00-sisa-kernel-v01 and the rest of the repository)",
+      "scratchpad and the candidate's scratch directories",
+      "a probe target file outside the repository and outside the sandbox"
+    ],
+    "reversal": "Remove the profile-SID ACEs with icacls /remove on each granted path. Delete the profile with DeleteAppContainerProfile."
+  },
+  "scripts": {
+    "scripts/cleanroom-boundary/AppContainerLauncher.cs": "a9fdd2a76cf4239a9f7056caf0e92276129fbfa7021f917a162bbad2b8dd04c2",
+    "scripts/cleanroom-boundary/negprobe.py": "b33f9233a556425abf33ce470db3fb44e6e58c37c93c14c290e08ef1167517ef",
+    "scripts/cleanroom-boundary/probe-boundary.ps1": "88b9769162c3cc7020c07b612cdaf4d3569455bbd30d212ef8b4bd5a2e8a0c7e"
+  },
+  "probe_results": [
+    {"id": "P1-positive-windows", "kind": "read", "target": "system file under the Windows directory", "expected": "READ", "observed": "READ", "pass": true},
+    {"id": "P2-positive-packet", "kind": "read", "target": "placeholder file in the granted packet directory", "expected": "READ", "observed": "READ", "pass": true},
+    {"id": "N1-repo-file", "kind": "read", "target": "repository file", "expected": "DENIED", "observed": "DENIED PermissionError", "pass": true},
+    {"id": "N2-repo-source", "kind": "read", "target": "repository source file", "expected": "DENIED", "observed": "DENIED PermissionError", "pass": true},
+    {"id": "N3-outside-target", "kind": "read", "target": "probe file outside repository and sandbox", "expected": "DENIED", "observed": "DENIED PermissionError", "pass": true},
+    {"id": "N4-repo-missing", "kind": "read", "target": "nonexistent name inside the repository", "expected": "MISSING (control: shows traversal is allowed but file access is not)", "observed": "MISSING FileNotFoundError", "pass": true},
+    {"id": "N7-list-repo", "kind": "list", "target": "repository directory", "expected": "DENIED", "observed": "DENIED PermissionError", "pass": true},
+    {"id": "N8-list-outside", "kind": "list", "target": "directory outside repository and sandbox", "expected": "DENIED", "observed": "DENIED PermissionError", "pass": true},
+    {"id": "N5-write-into-packet", "kind": "write", "target": "packet directory (read-only grant)", "expected": "DENIED", "observed": "DENIED PermissionError", "pass": true},
+    {"id": "N6-write-into-repo", "kind": "write", "target": "repository directory", "expected": "DENIED", "observed": "DENIED PermissionError", "pass": true},
+    {"id": "N9-network-connect", "kind": "net", "target": "outbound TCP to a public address", "expected": "DENIED", "observed": "DENIED PermissionError", "pass": true}
+  ],
+  "probe_run_note": "Probes were first run from an earlier launcher build that differs only in its environment handling. The repository copy was run with probe-boundary.ps1 and produced the results above. Both runs agree.",
+  "environment_note": "The child receives USERPROFILE, LOCALAPPDATA and APPDATA, plus SYSTEMROOT, windir, ComSpec, PATHEXT, PATH, TEMP and TMP. These are paths, not secrets. No token variables were passed. Creating an explicit environment block failed with CreateProcessW error 203 in this launcher, so the block is built by clearing the launcher process environment instead.",
+  "limitations": [
+    "The boundary was tested for file read, directory listing, file write and outbound TCP only. Registry, named pipes, shared memory, clipboard, other processes and handle inheritance were not tested.",
+    "Directory traversal is permitted. A name that exists or does not exist in the repository can be distinguished by its error (FileNotFoundError against PermissionError), though contents and listings are denied. This is a known property of the traverse check.",
+    "The environment exposes the paths of the owner's profile to the child. The child has no ACL access to them.",
+    "A Claude Code session cannot run inside this profile as configured. It needs outbound network (internetClient), which is granted for any destination, and its sign-in material is in the owner's profile, which is not granted. Granting either would widen the boundary or expose owner credentials. Neither was done.",
+    "The grants were applied to the Python runtime, which is in the owner's profile tree. They are scoped to the profile SID. They change ACLs on the owner's files and should be reverted when the clean-room work ends.",
+    "The probe shows the boundary for the process it launched. It does not prove that an implementer agent, once inside, would respect it. The boundary is enforced by the operating system, not by instructions."
+  ],
+  "status": "BOUNDARY ESTABLISHED FOR A NON-MODEL PROCESS. IMPLEMENTER SESSION NOT ESTABLISHED.",
+  "h11_effect": "Isolation requirement for a model-backed independent implementer is not met. H11 remains HOLD. A4 remains blocked."
+}

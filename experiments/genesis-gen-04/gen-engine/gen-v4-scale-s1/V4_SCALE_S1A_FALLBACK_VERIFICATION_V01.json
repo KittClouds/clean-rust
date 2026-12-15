@@ -1,0 +1,52 @@
+{
+  "schema": "genesis_v4_scale_s1a.fallback_verification/v1",
+  "generated_utc": "20261201T163950Z",
+  "policy": "Whole-query fallback whenever any active group contains an additive expansion. The compact comparison is skipped for that query; the authoritative path runs unchanged.",
+  "rule_level_fail_closed": {
+    "additive_group_fail_closed": {
+      "observed_mode": 2,
+      "observed_fallback_group_plus_one": 1,
+      "pass": true
+    },
+    "mixed_additive_and_max_fail_closed": {
+      "observed_mode": 2,
+      "observed_fallback_group_plus_one": 2,
+      "pass": true
+    }
+  },
+  "engine_level": {
+    "additive_profile": {
+      "queries": 5,
+      "fallback_queries": 2,
+      "supported_queries": 3,
+      "additive_groups_seen": 2,
+      "authoritative_outputs_equal_to_unobserved": 5,
+      "authoritative_outputs_different": 0
+    },
+    "alternating_lifecycle": {
+      "queries": 6,
+      "supported_queries": 4,
+      "fallback_queries": 2,
+      "authoritative_outputs_equal_to_unobserved": 6
+    }
+  },
+  "fallback_in_historical_corpora": {
+    "R23_titled": 0,
+    "S01": 0,
+    "LONGPROSE_DEV_V01": 0,
+    "SCALE_10K_RARE_G8": 0,
+    "SCALE_10K_MODERATE_G8": 0,
+    "SCALE_10K_MIXED_G8": 0,
+    "SCALE_10K_UBIQUITOUS_G8": 0
+  },
+  "additive_groups_in_historical_corpora": {
+    "R23_titled": 0,
+    "S01": 0,
+    "LONGPROSE_DEV_V01": 0,
+    "SCALE_10K_RARE_G8": 0,
+    "SCALE_10K_MODERATE_G8": 0,
+    "SCALE_10K_MIXED_G8": 0,
+    "SCALE_10K_UBIQUITOUS_G8": 0
+  },
+  "statement": "Fallback was triggered only by the genuine additive configurations (compound identifiers under the fragment-credit profile). None of the historical corpora (R23, S01, LONGPROSE, SCALE) triggers fallback. Fallback results are not reported as successful reconstructions."
+}

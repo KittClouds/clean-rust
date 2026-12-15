@@ -1,0 +1,52 @@
+{
+  "schema": "rob01bn.freeze_record/v1",
+  "flight": "ROB-01B-N natural-source transfer",
+  "frozen_before": "every verifier arm, typed witness and budget run in this flight",
+  "frozen_verifier": {
+    "path": "gen-engine/gen-v4-rob-01b/analysis/rob01b_verify.py",
+    "sha256": "b1368a41a086fdb7b93952c493a9a7b1832d020db78b9a62899e40f949c3a149",
+    "changed_in_this_flight": false
+  },
+  "preregistration": {
+    "path": "gen-engine/gen-v4-rob-01bn/ROB01BN_PREREGISTRATION_V01.md",
+    "sha256": "5d0061233e3592eb5af2dc35cdb8dd97883e2721701ef20432d5fa245ec847a2"
+  },
+  "reference_ledger": {
+    "path": "gen-engine/gen-v4-rob-01bn/inputs/rob01bn_reference_ledger.json",
+    "sha256": "00d85bf33ebb0f05f75438d53d73704a53ea1a4b61619407f794895cffa14970",
+    "reference_counts": {"SAME": 1, "NOT_SAME": 0, "CONFLICT": 1, "UNRESOLVED": 26, "total": 28}
+  },
+  "candidate_lines": {
+    "path": "gen-engine/gen-v4-rob-01bn/sources/kep_candidate_lines.json",
+    "sha256": "a41fe37cc8c1579cf71db3ab1a5e6562778f39759407427520c7360169834260",
+    "rule": "all lines of keps/**/README.md with >=2 distinct frozen-grammar identifier strings, verbatim"
+  },
+  "jira_source": {
+    "path": "gen-engine/gen-v4-rob-01bn/sources/spark_20527_source.json",
+    "sha256": "07c57470f795939d343ebb116735a642561fd45dcccc46d9f35bab5877a6f579"
+  },
+  "corpus": {
+    "repository": "kubernetes/enhancements",
+    "commit": "7f857a9c6d3eb0b168712b58306700fc469158b2",
+    "keps_README_files_in_commit_tree": 689,
+    "keps_README_files_on_disk": 689,
+    "README_set_identical": true,
+    "note": "git clone exited with code 128 at checkout; only keps/ README files were used, and that set matches the commit tree exactly. Other keps files were not extracted and are not used."
+  },
+  "runner": {
+    "path": "gen-engine/gen-v4-rob-01bn/analysis/rob01bn_run.py",
+    "sha256": "45de9d61c398960cc0ef5e65c6519187b3fc137a8a8dc1f3964059055af9237e",
+    "role": "builds packets, invokes the frozen verifier, scores; contains no verifier logic"
+  },
+  "packets": {
+    "transfer": {"path": "gen-engine/gen-v4-rob-01bn/inputs/rob01bn_transfer_packets.json", "sha256": "93be829f7e450029e0aa9aa66b5b208c7bac11b8fd86a1f502daee207a4eb4fd"},
+    "controls": {"path": "gen-engine/gen-v4-rob-01bn/inputs/rob01bn_controls_packets.json", "sha256": "998e7ff63708d0287bca512853c18bdf98d12c1fa88e6272f52b631e6cb1a4ec"}
+  },
+  "outputs": {
+    "transfer_runs": {"path": "gen-engine/gen-v4-rob-01bn/raw/rob01bn/transfer_runs.json", "sha256": "a7c585e5f334e9438b0dc939ec47e9647ecc85624af9227c66ea0de807b74f32", "rows": 672},
+    "controls_runs": {"path": "gen-engine/gen-v4-rob-01bn/raw/rob01bn/controls_runs.json", "sha256": "a46daca4f36dc1581b4f70d885e7c494757c89326f419b6c6237d9d3a9df45fd"},
+    "analysis_transfer": {"path": "gen-engine/gen-v4-rob-01bn/raw/rob01bn/analysis_transfer.json", "sha256": "6cc0682fe5e90ab98095f8551a9aba77d45b33d9f3a32fce1180e5031e7ebba6"}
+  },
+  "amendments": [],
+  "native_isolation": "offline; no engine build; no native route used"
+}

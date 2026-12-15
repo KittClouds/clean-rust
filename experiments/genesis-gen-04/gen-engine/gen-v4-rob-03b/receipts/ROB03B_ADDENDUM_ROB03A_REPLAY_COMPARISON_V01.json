@@ -1,0 +1,130 @@
+{
+ "schema": "rob03b.rob03a_replay_comparison/addendum-v01",
+ "instrument": {
+  "path": "gen-engine/gen-v4-rob-03a/instrument/rob03a_worlds_v02.json",
+  "sha256": "0dea4409a0fb9ce3833acd03adc6d1fad3e51dd358d3d1d8d3f5a7ee0189d090",
+  "queries": 984
+ },
+ "parent": {
+  "crate": "gen-engine-scale-w1",
+  "features": [
+   "w1_active"
+  ],
+  "harness": "rob03a_run.exe",
+  "exe_sha256": "c4af14a58bed2c8ccff16998d8d96fe313b577e9e3248a08566587c483b2df44",
+  "max_groups": 32,
+  "input_limit": 32,
+  "build": "cargo build --release --features w1_active --bin rob03a_run"
+ },
+ "candidate": {
+  "crate": "gen-engine-scale-w1-c128",
+  "features": [
+   "w1_active"
+  ],
+  "harness": "rob03a_run.exe",
+  "exe_sha256": "0aae3a6546d86c0430f6347eb0c9459d427d94b1db91acf77f03d1654ed84653",
+  "max_groups": 128,
+  "input_limit": 128,
+  "build": "cargo build --release --features w1_active --bin rob03a_run"
+ },
+ "traces": {
+  "parent_fresh_sha256": "46a79fe6ec3942731f8e1a71b9fcec45d40b39a0f5d823e2ffa9cb79489df574",
+  "parent_shared_sha256": "9ae219d853afc91f8ff4765c7a85ded71d559a3bf50724876759862c83486f0d",
+  "candidate_fresh_sha256": "0c994f05fbba60e69416d2e0e972397dda58396cdab697f7a0604051b9b20b43",
+  "candidate_shared_sha256": "e68f5e5fe25277dc9550dc9ad13f30232c48d8ded7bcc08330789dc336fe7d0c",
+  "rob03a_registered_fresh_sha256": "46a79fe6ec3942731f8e1a71b9fcec45d40b39a0f5d823e2ffa9cb79489df574",
+  "rob03a_registered_shared_sha256": "9ae219d853afc91f8ff4765c7a85ded71d559a3bf50724876759862c83486f0d"
+ },
+ "parent_reproduces_registered_traces": true,
+ "parity_mismatches": {
+  "parent_fresh": 0,
+  "parent_shared": 0,
+  "candidate_fresh": 0,
+  "candidate_shared": 0
+ },
+ "fresh_vs_shared_record_differences": {
+  "parent": 0,
+  "candidate": 0
+ },
+ "parent_vs_candidate": {
+  "fresh_differences": 2,
+  "shared_differences": 2,
+  "fresh_detail": [
+   {
+    "qid": "bnd:raw33:orig",
+    "parent_refusal": "QueryTooLarge",
+    "candidate_refusal": null,
+    "parent_group_count": 0,
+    "candidate_group_count": 33,
+    "differing_fields": [
+     "delivered",
+     "group_count",
+     "inventory",
+     "menu",
+     "refusal",
+     "scored",
+     "selected",
+     "touched"
+    ]
+   },
+   {
+    "qid": "bnd:raw33oov:orig",
+    "parent_refusal": "QueryTooLarge",
+    "candidate_refusal": null,
+    "parent_group_count": 0,
+    "candidate_group_count": 33,
+    "differing_fields": [
+     "group_count",
+     "refusal"
+    ]
+   }
+  ],
+  "shared_detail": [
+   {
+    "qid": "bnd:raw33:orig",
+    "parent_refusal": "QueryTooLarge",
+    "candidate_refusal": null,
+    "parent_group_count": 0,
+    "candidate_group_count": 33,
+    "differing_fields": [
+     "delivered",
+     "group_count",
+     "inventory",
+     "menu",
+     "refusal",
+     "scored",
+     "selected",
+     "touched"
+    ]
+   },
+   {
+    "qid": "bnd:raw33oov:orig",
+    "parent_refusal": "QueryTooLarge",
+    "candidate_refusal": null,
+    "parent_group_count": 0,
+    "candidate_group_count": 33,
+    "differing_fields": [
+     "group_count",
+     "refusal"
+    ]
+   }
+  ]
+ },
+ "intentional_acceptance_differences": {
+  "expected_qids": [
+   "bnd:raw33:orig",
+   "bnd:raw33oov:orig"
+  ],
+  "observed_qids_fresh": [
+   "bnd:raw33:orig",
+   "bnd:raw33oov:orig"
+  ],
+  "observed_qids_shared": [
+   "bnd:raw33:orig",
+   "bnd:raw33oov:orig"
+  ],
+  "reason": "33-raw-token queries: parent refuses QueryTooLarge (limit 32), candidate accepts (limit 128)"
+ },
+ "unexplained_differences": 0,
+ "source_identity_note": "Candidate executable rebuilt from the final candidate source (after the addendum probes were added); its traces are byte-identical to the pre-addendum traces (see ROB03B_INTEGRITY_V02.json)."
+}

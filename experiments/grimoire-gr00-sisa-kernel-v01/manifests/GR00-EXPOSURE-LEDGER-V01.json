@@ -1,0 +1,22 @@
+{
+  "schema": "grimoire.gr00.v02.exposure-ledger.v01",
+  "scope": "effects of the GR-00 SISA-K0 v02 implementation run, as observed in this experiment",
+  "network": "none; no crate or script opens a socket; cargo runs --offline",
+  "credentials": "none read, written, printed or stored by any file in this experiment",
+  "push_merge_tag": "none performed",
+  "production_integration": "none",
+  "cross_project_runtime_dependency": "none; see dependency manifest",
+  "custody_or_phoenix_writes": "none",
+  "library_writes": "four v02 attempts registered through the local V03 CLI in the research namespace, metadata-only, proposed_research_only: two failed defect-injection attempts, one incomplete gate attempt (attempt 1) and its complete retry (attempt 2). Recorded in manifests/library/LIBRARY-REGISTRATION-SANITIZED-V02.json. No custody or Phoenix write.",
+  "machine_identity_fields": "excluded from every receipt and manifest",
+  "filesystem_writes": {
+    "inside_experiment": "contracts/, reference/, scripts/, fixtures/, receipts/, artifacts/ (git-ignored), manifests/, workspace/ (excluding target/)",
+    "scratch_outside_repo": "session scratchpad only (defect-injection copies, replay outputs)"
+  },
+  "kernel_source_scan": {
+    "method": "ripgrep over workspace/crates/grimoire-k0/src and examples for network, process, env, file-write and unsafe APIs",
+    "findings": "only std::process::ExitCode in examples/k0_fixture_run.rs (exit status); no network, no env reads, no file writes, no unsafe; crate declares #![forbid(unsafe_code)]"
+  },
+  "source_manifest_sha256": "73aae0c503be51cd6adb9c26c9f215cd3a03fb8b6aa27bd81f5b9f147cd714a2",
+  "external_package_count": 10
+}

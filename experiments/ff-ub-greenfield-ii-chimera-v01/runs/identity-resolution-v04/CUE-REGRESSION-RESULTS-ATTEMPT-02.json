@@ -1,0 +1,80 @@
+{
+  "format": "CHIMERA_IDENTITY_CUE_REGRESSION_V01",
+  "classification": "hand-authored synthetic rule regression; no model contact",
+  "status": "PASS",
+  "case_count": 4,
+  "resource": {
+    "device": "CPU",
+    "cuda_used": false,
+    "wall_seconds": 0.001058399910107255,
+    "cpu_user_seconds": 0.0,
+    "cpu_system_seconds": 0.0,
+    "rss_start_bytes": 22257664,
+    "rss_end_bytes": 22290432,
+    "peak_working_set_bytes": 22290432,
+    "host_available_memory_start_bytes": 7815266304,
+    "host_available_memory_end_bytes": 7815258112
+  },
+  "cases": [
+    {
+      "case": "bare_in_work_context_does_not_bind_acme_to_paris",
+      "status": "PASS",
+      "expected_text_status": "DEFERRED",
+      "actual_text_status": "DEFERRED",
+      "text_reason": "NO_UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+      "text_selected": null,
+      "expected_resolver_status": "DEFERRED",
+      "actual_resolver_status": "DEFERRED",
+      "resolver_reason": "INSUFFICIENT_RELATIONAL_EVIDENCE",
+      "resolver_selected": null,
+      "all_hypotheses_retained": true,
+      "raw_scores_are_probabilities": false
+    },
+    {
+      "case": "explicit_text_without_graph_still_defers",
+      "status": "PASS",
+      "expected_text_status": "SELECTED",
+      "actual_text_status": "SELECTED",
+      "text_reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+      "text_selected": "explicit_text_without_graph_still_defers:cand:0",
+      "expected_resolver_status": "DEFERRED",
+      "actual_resolver_status": "DEFERRED",
+      "resolver_reason": "TEXT_ONLY_SUPPORT",
+      "resolver_selected": null,
+      "all_hypotheses_retained": true,
+      "raw_scores_are_probabilities": false
+    },
+    {
+      "case": "explicit_graph_and_text_with_matching_raw_rank_selects",
+      "status": "PASS",
+      "expected_text_status": "SELECTED",
+      "actual_text_status": "SELECTED",
+      "text_reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+      "text_selected": "explicit_graph_and_text_with_matching_raw_rank_selects:cand:0",
+      "expected_resolver_status": "SELECTED",
+      "actual_resolver_status": "SELECTED",
+      "resolver_reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+      "resolver_selected": "explicit_graph_and_text_with_matching_raw_rank_selects:cand:0",
+      "all_hypotheses_retained": true,
+      "raw_scores_are_probabilities": false
+    },
+    {
+      "case": "raw_rank_disagreement_defers_without_probability_claim",
+      "status": "PASS",
+      "expected_text_status": "SELECTED",
+      "actual_text_status": "SELECTED",
+      "text_reason": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN",
+      "text_selected": "raw_rank_disagreement_defers_without_probability_claim:cand:0",
+      "expected_resolver_status": "DEFERRED",
+      "actual_resolver_status": "DEFERRED",
+      "resolver_reason": "GRAPH_MODEL_DISAGREES_WITH_SUPPORTED_TARGET",
+      "resolver_selected": null,
+      "all_hypotheses_retained": true,
+      "raw_scores_are_probabilities": false
+    }
+  ],
+  "nonclaims": [
+    "No model behavior or task accuracy is measured.",
+    "Synthetic score vectors are rank fixtures, not probabilities."
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "campaign": "sbp-07-pathways-of-influence-v01",
+  "stage": "Stage A",
+  "runtime": {
+    "priority_class_hex": "0x4000",
+    "cuda_visible_devices": "-1",
+    "omp_threads": "2",
+    "rss_mib": 28.57,
+    "peak_rss_mib": 28.57,
+    "host_avail_phys_gib": 5.166,
+    "host_total_phys_gib": 31.888
+  },
+  "A1_insufficient_message": {
+    "static_classes": 3,
+    "static_min_bits": 2,
+    "dynamic_classes": 4,
+    "dynamic_min_bits": 2,
+    "witness_01_vs_10": [
+      "SHIFT_APP_0",
+      "READ_SUM"
+    ],
+    "protocols": {
+      "Full_State_2b": {
+        "tx_payload_bits": 2,
+        "decoder_bytes": 0,
+        "imm_sum_acc": 1.0,
+        "future_shift0_acc": 1.0
+      },
+      "Sum_Only_2b": {
+        "tx_payload_bits": 2,
+        "decoder_bytes": 3,
+        "imm_sum_acc": 1.0,
+        "future_shift0_acc": 0.75
+      },
+      "Sum_Plus_Newest_2b": {
+        "tx_payload_bits": 2,
+        "decoder_bytes": 4,
+        "imm_sum_acc": 1.0,
+        "future_shift0_acc": 1.0
+      },
+      "Packed_2Bit_Direct": {
+        "tx_payload_bits": 2,
+        "decoder_bytes": 0,
+        "imm_sum_acc": 1.0,
+        "future_shift0_acc": 1.0
+      },
+      "Sum_Plus_Receiver_Local_b1": {
+        "tx_payload_bits": 2,
+        "decoder_bytes": 2,
+        "imm_sum_acc": 1.0,
+        "future_shift0_acc": 1.0
+      },
+      "No_Message_0b": {
+        "tx_payload_bits": 0,
+        "decoder_bytes": 0,
+        "imm_sum_acc": 0.5,
+        "future_shift0_acc": 0.5
+      }
+    }
+  },
+  "A2_functional_bandwidth": {
+    "by_source_size": [
+      {
+        "n_source_bits": 2,
+        "source_universe": 4,
+        "parity_oneway": {
+          "sender_bits": 1,
+          "ctrl_bits": 0,
+          "total_bits": 1,
+          "rounds": 1,
+          "exact_acc": 1.0,
+          "decoder_bytes": 1
+        },
+        "indexed_oneway_exact": {
+          "sender_bits": 2,
+          "ctrl_bits": 0,
+          "total_bits": 2,
+          "rounds": 1,
+          "exact_acc": 1.0,
+          "decoder_bytes": 2
+        },
+        "indexed_oneway_truncated_half": {
+          "sender_bits": 1,
+          "ctrl_bits": 0,
+          "total_bits": 1,
+          "rounds": 1,
+          "exact_acc": 0.75,
+          "exact_zero_error_possible": false
+        },
+        "indexed_interactive": {
+          "sender_bits": 1,
+          "ctrl_bits": 1,
+          "total_bits": 2,
+          "rounds": 2,
+          "exact_acc": 1.0,
+          "latency_rounds_2x": true,
+          "saves_total_bits_vs_oneway": false
+        }
+      },
+      {
+        "n_source_bits": 4,
+        "source_universe": 16,
+        "parity_oneway": {
+          "sender_bits": 1,
+          "ctrl_bits": 0,
+          "total_bits": 1,
+          "rounds": 1,
+          "exact_acc": 1.0,
+          "decoder_bytes": 1
+        },
+        "indexed_oneway_exact": {
+          "sender_bits": 4,
+          "ctrl_bits": 0,
+          "total_bits": 4,
+          "rounds": 1,
+          "exact_acc": 1.0,
+          "decoder_bytes": 2
+        },
+        "indexed_oneway_truncated_half": {
+          "sender_bits": 2,
+          "ctrl_bits": 0,
+          "total_bits": 2,
+          "rounds": 1,
+          "exact_acc": 0.625,
+          "exact_zero_error_possible": false
+        },
+        "indexed_interactive": {
+          "sender_bits": 1,
+          "ctrl_bits": 2,
+          "total_bits": 3,
+          "rounds": 2,
+          "exact_acc": 1.0,
+          "latency_rounds_2x": true,
+          "saves_total_bits_vs_oneway": true
+        }
+      },
+      {
+        "n_source_bits": 8,
+        "source_universe": 256,
+        "parity_oneway": {
+          "sender_bits": 1,
+          "ctrl_bits": 0,
+          "total_bits": 1,
+          "rounds": 1,
+          "exact_acc": 1.0,
+          "decoder_bytes": 1
+        },
+        "indexed_oneway_exact": {
+          "sender_bits": 8,
+          "ctrl_bits": 0,
+          "total_bits": 8,
+          "rounds": 1,
+          "exact_acc": 1.0,
+          "decoder_bytes": 2
+        },
+        "indexed_oneway_truncated_half": {
+          "sender_bits": 4,
+          "ctrl_bits": 0,
+          "total_bits": 4,
+          "rounds": 1,
+          "exact_acc": 0.53125,
+          "exact_zero_error_possible": false
+        },
+        "indexed_interactive": {
+          "sender_bits": 1,
+          "ctrl_bits": 3,
+          "total_bits": 4,
+          "rounds": 2,
+          "exact_acc": 1.0,
+          "latency_rounds_2x": true,
+          "saves_total_bits_vs_oneway": true
+        }
+      }
+    ]
+  },
+  "A3_c5_confusability": {
+    "cartesian_full_rows": 4,
+    "cartesian_full_bits": 2,
+    "c5_chromatic": {
+      "n_nodes": 5,
+      "edges_count": 5,
+      "chromatic_number_chi": 3,
+      "min_fixed_bits_ceil_log2_chi": 2,
+      "witness_valid_coloring": [
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      "verified_2_color_impossible": true
+    },
+    "c5_best_1bit_2color_edge_success": 0.8,
+    "c5_3color_decoded_exact": "10/10",
+    "c5_decoder_table_bytes": 15,
+    "nonconfusability_not_transitive_witness": "0 and 2 nonconfusable, 2 and 4 nonconfusable, wait 0 and 4 ARE edge-confusable in C5!"
+  },
+  "A4_functional_bottlenecks": {
+    "cut_matrix": [
+      {
+        "N_outcomes": 4,
+        "cut_bits_b": 1,
+        "max_transcripts_2powb": 2,
+        "theoretical_bound_min1_2b_over_N": 0.5,
+        "exact_achieved_acc": 0.5,
+        "saturated_exact": false
+      },
+      {
+        "N_outcomes": 4,
+        "cut_bits_b": 2,
+        "max_transcripts_2powb": 4,
+        "theoretical_bound_min1_2b_over_N": 1.0,
+        "exact_achieved_acc": 1.0,
+        "saturated_exact": true
+      },
+      {
+        "N_outcomes": 4,
+        "cut_bits_b": 4,
+        "max_transcripts_2powb": 16,
+        "theoretical_bound_min1_2b_over_N": 1.0,
+        "exact_achieved_acc": 1.0,
+        "saturated_exact": true
+      },
+      {
+        "N_outcomes": 4,
+        "cut_bits_b": 8,
+        "max_transcripts_2powb": 256,
+        "theoretical_bound_min1_2b_over_N": 1.0,
+        "exact_achieved_acc": 1.0,
+        "saturated_exact": true
+      },
+      {
+        "N_outcomes": 16,
+        "cut_bits_b": 1,
+        "max_transcripts_2powb": 2,
+        "theoretical_bound_min1_2b_over_N": 0.125,
+        "exact_achieved_acc": 0.125,
+        "saturated_exact": false
+      },
+      {
+        "N_outcomes": 16,
+        "cut_bits_b": 2,
+        "max_transcripts_2powb": 4,
+        "theoretical_bound_min1_2b_over_N": 0.25,
+        "exact_achieved_acc": 0.25,
+        "saturated_exact": false
+      },
+      {
+        "N_outcomes": 16,
+        "cut_bits_b": 4,
+        "max_transcripts_2powb": 16,
+        "theoretical_bound_min1_2b_over_N": 1.0,
+        "exact_achieved_acc": 1.0,
+        "saturated_exact": true
+      },
+      {
+        "N_outcomes": 16,
+        "cut_bits_b": 8,
+        "max_transcripts_2powb": 256,
+        "theoretical_bound_min1_2b_over_N": 1.0,
+        "exact_achieved_acc": 1.0,
+        "saturated_exact": true
+      },
+      {
+        "N_outcomes": 256,
+        "cut_bits_b": 1,
+        "max_transcripts_2powb": 2,
+        "theoretical_bound_min1_2b_over_N": 0.0078125,
+        "exact_achieved_acc": 0.0078125,
+        "saturated_exact": false
+      },
+      {
+        "N_outcomes": 256,
+        "cut_bits_b": 2,
+        "max_transcripts_2powb": 4,
+        "theoretical_bound_min1_2b_over_N": 0.015625,
+        "exact_achieved_acc": 0.015625,
+        "saturated_exact": false
+      },
+      {
+        "N_outcomes": 256,
+        "cut_bits_b": 4,
+        "max_transcripts_2powb": 16,
+        "theoretical_bound_min1_2b_over_N": 0.0625,
+        "exact_achieved_acc": 0.0625,
+        "saturated_exact": false
+      },
+      {
+        "N_outcomes": 256,
+        "cut_bits_b": 8,
+        "max_transcripts_2powb": 256,
+        "theoretical_bound_min1_2b_over_N": 1.0,
+        "exact_achieved_acc": 1.0,
+        "saturated_exact": true
+      }
+    ]
+  },
+  "A5_multihop_survival": {
+    "relays": {
+      "Lossless_Relay_4b": {
+        "bits_per_hop": 4,
+        "first_loss_interface": "NONE",
+        "imm_sum_acc": 1.0,
+        "future_shift0_acc": 1.0,
+        "witness_lost_pair": "NONE"
+      },
+      "OutputOnly_Hop1": {
+        "bits_per_hop": 2,
+        "first_loss_interface": "Hop_1 (S -> H1)",
+        "imm_sum_acc": 1.0,
+        "future_shift0_acc": 0.75,
+        "witness_lost_pair": "('SHIFT_APP_0', 'READ_SUM') on (0,1) vs (1,0)"
+      },
+      "Truncated_Hop2": {
+        "bits_per_hop": 2,
+        "first_loss_interface": "Hop_2 (H1 -> H2)",
+        "imm_sum_acc": 1.0,
+        "future_shift0_acc": 0.75,
+        "witness_lost_pair": "('SHIFT_APP_0', 'READ_SUM') on (0,1) vs (1,0)"
+      },
+      "Task_Conditioned_2b": {
+        "bits_per_hop": 2,
+        "first_loss_interface": "NONE",
+        "imm_sum_acc": 1.0,
+        "future_shift0_acc": 1.0,
+        "witness_lost_pair": "NONE"
+      },
+      "Receiver_SideInfo_SumPlusLocalB1": {
+        "bits_per_hop": 2,
+        "first_loss_interface": "NONE",
+        "imm_sum_acc": 1.0,
+        "future_shift0_acc": 1.0,
+        "witness_lost_pair": "NONE"
+      }
+    }
+  },
+  "gate": {
+    "gate_name": "Stage_A_Interface_Sufficiency",
+    "a1_static3_dynamic4_both_2bits_and_closure": true,
+    "a2_parity_vs_oneway_vs_interactive_exact": true,
+    "a3_c5_chromatic_3_exact": true,
+    "a4_cut_bounds_exact": true,
+    "a5_multihop_loss_locations_exact": true,
+    "order_invariance_passed": true,
+    "passed": true
+  }
+}

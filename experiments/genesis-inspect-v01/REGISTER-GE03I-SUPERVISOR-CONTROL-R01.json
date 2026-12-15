@@ -1,0 +1,66 @@
+{
+  "campaign": "genesis-standalone",
+  "run_slug": "ge03i-supervisor-memory-cap-r01-20261204-083233b3",
+  "title": "GE-03I supervisor commit cap R04 — bounded small-scale control",
+  "summary": "Small-scale Windows Job Object control only. A 128 MiB configured job limit stopped a bounded 256 MiB chunked request after 71,303,168 bytes of additional touched allocations and OutOfMemoryException; peak job accounting exceeded the configured limit by 638,976 bytes. This supports the small-scale limit path but does not qualify the 3.5 GiB build cap or the complete GE-03I resource envelope. The main GE-03I attempt remains failed before Cargo because G: capacity is below its gate.",
+  "status": "succeeded",
+  "config_sha256": {
+    "job_limit_control_r04": "216e6acf762d8926e202500aec1838de3cc3892001e27f35e41fb0a540d4ce26"
+  },
+  "source_sha256": {
+    "win_job_runner": "18b7628c83f3686f25f1438e2f65d799a3af5b7d90bb3fa409bb5cb0797ce626"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Codex GE-03I engineering",
+      "basis": "manifest_declared"
+    },
+    "parent_run": "research:run:genesis-standalone:ge03i-inspector-v0-a001-20261204-a2882deb:a001",
+    "retention": "metadata_only",
+    "scope": "small_scale_commit_cap_control_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "genesis",
+    "engineering",
+    "ge-03i",
+    "resource-control",
+    "bounded-smoke",
+    "metadata-only"
+  ],
+  "artifacts": [
+    {
+      "path": "GE03I-RESOURCE-ENFORCEMENT-ADDENDUM-R01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Resource enforcement addendum R01"
+    },
+    {
+      "path": "GE03I-SUPERVISOR-CONTROL-ERRATUM-R01.md",
+      "artifact_class": "design",
+      "media_type": "text/markdown",
+      "label": "Supervisor control erratum R01"
+    },
+    {
+      "path": "receipts/ge03i-a001/supervisor-smoke/GE03I-SUPERVISOR-MEMORY-CHUNK-CONTROL-R04.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Chunked memory cap control R04"
+    },
+    {
+      "path": "receipts/ge03i-a001/supervisor-smoke/GE03I-SUPERVISOR-MEMORY-CONTROL-R03.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Prior bulk allocation control"
+    },
+    {
+      "path": "scripts/WinJobRunner.cs",
+      "artifact_class": "artifact",
+      "media_type": "text/plain",
+      "label": "Windows Job Object supervisor helper"
+    }
+  ]
+}

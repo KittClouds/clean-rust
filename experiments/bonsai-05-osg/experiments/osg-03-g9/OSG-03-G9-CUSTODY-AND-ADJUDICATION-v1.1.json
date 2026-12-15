@@ -1,0 +1,35 @@
+{
+  "schema": "bonsai05.osg03.g9.custody_and_adjudication_procedure.v1.1",
+  "experiment_id": "BONSAI-05 · OSG-03-G9",
+  "date": "2026-11-25",
+  "strict_eight_step_execution_sequence": [
+    "1_Seal_Executable_Instrument_and_Amendment_v1_1",
+    "2_Explicit_Owner_Execution_GO_Authorization",
+    "3_Independent_Fresh_Source_Curation_and_Contamination_Audit",
+    "4_Seal_Fresh_Source_Packet_and_Gold_Adjudication_Targets_Before_Inference",
+    "5_Execute_Frozen_Comparison_Arms_Via_run_g9_qualification_py_Zero_Edits",
+    "6_Seal_Arm_Predictions_and_Merkle_Receipts_Before_Unblinding",
+    "7_Independent_Blinded_Scoring_Via_score_g9_blind_adjudication_py",
+    "8_Freeze_Terminal_Closeout_Preserving_All_Passes_Failures_and_Boundaries"
+  ],
+  "source_curation_custody": {
+    "prohibited_opened_hashes_count": 50,
+    "prohibited_opened_families_count": 25,
+    "max_8word_shingle_jaccard_vs_opened": 0.30,
+    "post_inference_corpus_replacement_permitted": false,
+    "exposure_disclosure_rule": "Explicitly log curator_identity, orchestrator_identity, reviewer_1_identity, and reviewer_2_identity; document exact exposure boundaries without overclaiming air-gapping."
+  },
+  "reviewer_calibration_and_kappa_spec": {
+    "calibration_required_pre_fresh": true,
+    "calibration_corpus": "Opened DEV calibration subset (strictly documented as calibration only, >= 6 families spanning Supported/Contradicted/Superseded/Insufficient/Unavailable).",
+    "min_calibration_kappa": 0.75,
+    "kappa_definition": {
+      "metric": "unweighted_cohens_kappa",
+      "unit": "documentary_family (N = 36)",
+      "variable": "8-class semantic_adjudication_class (SupportedCurrentAssertion, ContradictedCurrentAssertion, HistoricallyValidAssertion, SupersededAssertion, ConditionalOrProspectiveAssertion, UnresolvedIdentity, InsufficientEvidence, UnavailableVerification)",
+      "degenerate_marginal_handling": "When pe > 0.999999 (degenerate single-class stratum), report raw agreement po and Brennan-Prediger G-index alongside non-applicable kappa; require non-degenerate pooled kappa >= 0.75 across N=36.",
+      "disagreement_handling": "Preserve reviewer_1_class and reviewer_2_class verbatim without post-unblinding override; log disagreement_count and apply blinded 3rd-reviewer adjudication for consensus alongside a safety-conservative sensitivity check.",
+      "unsupported_and_uncertain_handling": "Preserve unsupported_interpretation and adjudication_confidence == 'uncertain' flags verbatim; report counts and sensitivity impact without hiding them."
+    }
+  }
+}

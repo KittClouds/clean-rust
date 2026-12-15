@@ -1,0 +1,94 @@
+{
+  "campaign": "pharos-ph03-three-eyes-v01",
+  "document_role": "candidate_custody_and_admission_receipt",
+  "generated_at_utc": "2026-12-07T09:51:00Z",
+  "authority_status": "proposed",
+  "production_promoted": false,
+  "rust_dir_modified": false,
+  "toolchain": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "unsafe_code": "forbid"
+  },
+  "lockfiles_and_crates": {
+    "ph03_workspace_cargo_lock_sha256": "635ccbfa3f060a47cf6eedbdc4267161ac213254b72891d13b6c01017285549b",
+    "ph02_speed_lab_cargo_lock_sha256": "db9077f2eab476c818ca86acc376cc66cb9ce9a9f49b3db6c5a058443d93f929",
+    "thompson_lev_speed_lab_cargo_lock_sha256": "a7f32534b8d0ae2c4bcfc9aaeabf92f98d387367cda6961c1bd1b291a4ee047",
+    "rust_dragonfly_aho_cargo_toml_sha256": "87cae13a21b74f4397d3c8c3eea7fbd6a1e6b920273646c30ecb72dccc88b0d2",
+    "rust_dragonfly_alex_cargo_toml_sha256": "1bca6526b502f0052add401d61ec866ebaf343bbedbf149d89d362a66fd94491",
+    "rust_dragonfly_chrysalis_cargo_toml_sha256": "3dd91ddaed8b4587c5b86b790110bc372d8439ab7885da9b12e862b36d1ae2e6",
+    "rust_incremental_fst_cargo_toml_sha256": "7081a881f85666396b4bdf7ae37a6c6f1e23f665a5de9dd4d7c772ae77a27a1f"
+  },
+  "clerical_count_reconciliation": {
+    "reported_freeze_count_typo": 33,
+    "verified_file_inventory_count": 32,
+    "breakdown": {
+      "dragonfly-nfa": 13,
+      "dragonfly-lev": 10,
+      "dragonfly-lev-chrysalis": 9
+    },
+    "workspace_copy_verified_files": 32,
+    "workspace_copy_sha256_mismatches": 0
+  },
+  "candidates": [
+    {
+      "candidate_id": "ph02-speed-lab-attempt-ii",
+      "source_experiment": "experiments/pharos-ph02-speed-lab-v01",
+      "outcome": "ADMITTED",
+      "verified_tests": [
+        "ph02_speed_lab_coherence_currency_and_quarantine_controls",
+        "ph02_speed_lab_publisher_replacement_and_digest_separation",
+        "ph02_speed_lab_private_bulk_envelope_preserves_public_limits_and_atomicity"
+      ],
+      "controls_verified": [
+        "Generation snapshot immutability and Current vs Historical tagging",
+        "Quarantine enforcement blocks sync and rebuild after partial mutation failures",
+        "Publisher replacement preserves StoreError::KeyLimit atomicity and incarnation separation",
+        "O(1) generation metadata fingerprint separated from lazy cryptographic canonical seal",
+        "Private bulk up to 16,384 keys accepted atomically while public 4,096 ceiling stays enforced and >=4,097 private failure leaves no partial state"
+      ]
+    },
+    {
+      "candidate_id": "dragonfly-nfa-thompson-attempt-ii",
+      "source_experiment": "experiments/dragonfly-thompson-levenshtein-speed-lab-v01",
+      "frozen_inventory_crate": "dragonfly-nfa",
+      "file_count": 13,
+      "sha256_mismatches": 0,
+      "outcome": "ADMITTED",
+      "verified_tests": [
+        "dragonfly-nfa unit tests: 27 passed, 1 doc-test passed",
+        "admission::thompson_candidate_admission_controls"
+      ],
+      "controls_verified": [
+        "CompiledProgram packed byte footprint small (324 bytes in 25k screen)",
+        "Deterministic scratch/output reuse across immutable concurrent scans",
+        "Explicit limit exhaustion reporting (CompiledProgram, ScanLimits)",
+        "Cross-region boundary isolation (matches never cross sentence/clause regions)",
+        "Capture ambiguity preserved (leftmost/inner ambiguities emitted without silent collapse)"
+      ]
+    },
+    {
+      "candidate_id": "dragonfly-lev-and-chrysalis-osa-attempt-ii",
+      "source_experiment": "experiments/dragonfly-thompson-levenshtein-speed-lab-v01",
+      "frozen_inventory_crates": [
+        "dragonfly-lev",
+        "dragonfly-lev-chrysalis"
+      ],
+      "file_count": 19,
+      "sha256_mismatches": 0,
+      "outcome": "ADMITTED",
+      "verified_tests": [
+        "dragonfly-lev unit + oracle: 22 passed",
+        "dragonfly-lev-chrysalis dictionary + logical_model: 11 passed",
+        "admission::levenshtein_and_osa_candidate_admission_controls"
+      ],
+      "controls_verified": [
+        "Levenshtein vs Restricted OSA adjacent-transposition semantics distinguished cleanly",
+        "Unrestricted Damerau multi-edit refused/excluded under Restricted OSA",
+        "Tied candidates preserved without silent single-winner tie-breaking",
+        "Explicit completeness status and work-budget truncation reporting (Truncated / Complete)",
+        "Oversized query keys rejected with typed refusal; live removal/snapshot consistency upheld"
+      ]
+    }
+  ]
+}

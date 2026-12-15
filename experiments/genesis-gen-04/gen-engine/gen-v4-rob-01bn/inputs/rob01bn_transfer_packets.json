@@ -1,0 +1,2689 @@
+{
+ "schema": "rob01bn.transfer_packets/v1",
+ "frozen_verifier_sha256": "b1368a41a086fdb7b93952c493a9a7b1832d020db78b9a62899e40f949c3a149",
+ "roots": [
+  {
+   "root": "D01",
+   "passages": [
+    {
+     "pid": "p115",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-api-machinery/6404-apiserver-write-throughput/README.md#L115",
+       "text": "Currently, while `LIST` requests with `resourceVersion=\"\"` use the consistent read-from-cache mechanism ([KEP-2340](/keps/sig-api-machinery/2340-Consistent-reads-from-cache)) and historical `LIST`s use B-tree cache snapshots ([KEP-4988](/keps/sig-api-machinery/4988-snapshottable-api-server-cache)), many `GET` paths still bypass the watch cache and hit etcd directly:"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D02",
+   "passages": [
+    {
+     "pid": "p1",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-apps/3973-consider-terminating-pods-deployment/README.md#L1",
+       "text": "# KEP-3973: Consider Terminating Pods in Deployments"
+      }
+     ]
+    },
+    {
+     "pid": "p89",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-apps/3973-consider-terminating-pods-deployment/README.md#L89",
+       "text": "improve these scenarios in future efforts ([KEP-5882](https://github.com/kubernetes/enhancements/issues/5882))."
+      }
+     ]
+    },
+    {
+     "pid": "p166",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-apps/3973-consider-terminating-pods-deployment/README.md#L166",
+       "text": "by [KEP-5882](https://github.com/kubernetes/enhancements/issues/5882)."
+      }
+     ]
+    },
+    {
+     "pid": "p340",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-apps/3973-consider-terminating-pods-deployment/README.md#L340",
+       "text": "(`.status.terminatingReplicas`) is planned to be used by [KEP-5882](https://github.com/kubernetes/enhancements/issues/5882)"
+      }
+     ]
+    },
+    {
+     "pid": "p625",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-apps/3973-consider-terminating-pods-deployment/README.md#L625",
+       "text": "- 2026-02-03: [KEP-3973](https://github.com/kubernetes/enhancements/issues/3973) was split into a [KEP-5882](https://github.com/kubernetes/enhancements/issues/5882), which focuses on the DeploymentPodReplacementPolicy feature."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D03",
+   "passages": [
+    {
+     "pid": "p381",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-architecture/3935-oldest-node-newest-control-plane/README.md#L381",
+       "text": "* sig-storage: in-tree volume plugin cleanups would be delayed by one release for AzureFile and vSphere plugins (from v1.29 to v1.30). [KEP-1885](/keps/sig-storage/1885-csi-migration-azurefile) and [KEP-1491](/keps/sig-storage/1491-csi-migration-vsphere)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D04",
+   "passages": [
+    {
+     "pid": "p355",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/2570-memory-qos/README.md#L355",
+       "text": "- Verified feature interactions with In-Place Pod Resize ([KEP-1287](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/1287-in-place-update-pod-resources/README.md)), DRA ([KEP-4381](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/4381-dra-structured-parameters/README.md)), and Swap ([KEP-2400](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/2400-node-swap/README.md))"
+      }
+     ]
+    },
+    {
+     "pid": "p385",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/2570-memory-qos/README.md#L385",
+       "text": "  - Per-container `memory.high` is set to `max` in the container resource config so that it is cleared when the container runtime applies the config. This takes effect on newly created containers, restarted containers, and existing containers updated via InPlacePodResize ([KEP-1287](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/1287-in-place-update-pod-resources/README.md)). For already-running containers with no restart or resize, stale `memory.high` values persist until the next container restart or InPlacePodResize update ([kubernetes/kubernetes#139377](https://github.com/kubernetes/kubernetes/pull/139377))"
+      }
+     ]
+    },
+    {
+     "pid": "p448",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/2570-memory-qos/README.md#L448",
+       "text": "- **In-Place Pod Resize (KEP-1287)**: When container memory requests/limits are resized in-place, memory.min/memory.low and memory.high are recalculated during the next cgroup reconciliation cycle. When MemoryQoS is disabled, InPlacePodResize clears stale `memory.high` to `max` on already-running containers that were created while MemoryQoS was enabled."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D05",
+   "passages": [
+    {
+     "pid": "p355",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/2570-memory-qos/README.md#L355",
+       "text": "- Verified feature interactions with In-Place Pod Resize ([KEP-1287](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/1287-in-place-update-pod-resources/README.md)), DRA ([KEP-4381](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/4381-dra-structured-parameters/README.md)), and Swap ([KEP-2400](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/2400-node-swap/README.md))"
+      }
+     ]
+    },
+    {
+     "pid": "p385",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/2570-memory-qos/README.md#L385",
+       "text": "  - Per-container `memory.high` is set to `max` in the container resource config so that it is cleared when the container runtime applies the config. This takes effect on newly created containers, restarted containers, and existing containers updated via InPlacePodResize ([KEP-1287](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/1287-in-place-update-pod-resources/README.md)). For already-running containers with no restart or resize, stale `memory.high` values persist until the next container restart or InPlacePodResize update ([kubernetes/kubernetes#139377](https://github.com/kubernetes/kubernetes/pull/139377))"
+      }
+     ]
+    },
+    {
+     "pid": "p448",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/2570-memory-qos/README.md#L448",
+       "text": "- **In-Place Pod Resize (KEP-1287)**: When container memory requests/limits are resized in-place, memory.min/memory.low and memory.high are recalculated during the next cgroup reconciliation cycle. When MemoryQoS is disabled, InPlacePodResize clears stale `memory.high` to `max` on already-running containers that were created while MemoryQoS was enabled."
+      }
+     ]
+    },
+    {
+     "pid": "p449",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/2570-memory-qos/README.md#L449",
+       "text": "- **Swap (KEP-2400)**: When swap is enabled, memory.high triggers reclaim which may push pages to swap rather than throttle allocations. This is expected behavior."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D06",
+   "passages": [
+    {
+     "pid": "p355",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/2570-memory-qos/README.md#L355",
+       "text": "- Verified feature interactions with In-Place Pod Resize ([KEP-1287](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/1287-in-place-update-pod-resources/README.md)), DRA ([KEP-4381](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/4381-dra-structured-parameters/README.md)), and Swap ([KEP-2400](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/2400-node-swap/README.md))"
+      }
+     ]
+    },
+    {
+     "pid": "p449",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/2570-memory-qos/README.md#L449",
+       "text": "- **Swap (KEP-2400)**: When swap is enabled, memory.high triggers reclaim which may push pages to swap rather than throttle allocations. This is expected behavior."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D07",
+   "passages": [
+    {
+     "pid": "p26",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5419-pod-level-resources-in-place-resize/README.md#L26",
+       "text": "    - [Extended Metrics (From KEP-1287)](#extended-metrics-from-kep-1287)"
+      }
+     ]
+    },
+    {
+     "pid": "p85",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5419-pod-level-resources-in-place-resize/README.md#L85",
+       "text": "This KEP proposes extending the existing \"In-Place Pod Resize\" (IPPR) functionality to support resources specified at the Pod level, building upon the foundations laid by KEP-2837: Pod Level Resource Specifications. Currently, IPPR primarily focuses on dynamically adjusting container-level resource allocations. With the introduction of pod-level resource limits and requests (as proposed in ([KEP#2387](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/2837-pod-level-resource-spec/README.md)), it becomes essential to enable the in-place resizing of these aggregate pod-level resources without requiring a full pod restart. This enhancement will provide greater flexibility and efficiency in managing the overall resource consumption of multi-container pods"
+      }
+     ]
+    },
+    {
+     "pid": "p89",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5419-pod-level-resources-in-place-resize/README.md#L89",
+       "text": "The ability to specify resource requirements at the pod level, as introduced by KEP-2837, offers a more simplified and efficient way to manage resource consumption for multi-container pods. However, without the ability to resize these pod-level allocations in-place, operators would still be forced to recreate pods to adjust their overall resource footprint, negating some of the benefits of dynamic resource management."
+      }
+     ]
+    },
+    {
+     "pid": "p91",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5419-pod-level-resources-in-place-resize/README.md#L91",
+       "text": "Enabling in-place resizing for pod-level resources complements KEP-2837 by allowing:"
+      }
+     ]
+    },
+    {
+     "pid": "p353",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5419-pod-level-resources-in-place-resize/README.md#L353",
+       "text": "Consistent with [KEP-1287 (Swap)](../1287-in-place-update-pod-resources/README.md#swap), when swap is enabled and configured (`MemorySwap.SwapBehavior: LimitedSwap`), burstable pods and containers are allocated swap based on their memory requests (as defined in [KEP-2837 (Node Swap Support)](../2837-pod-level-resource-spec/README.md#node-swap-support)). Because in-place resizing of swap is not currently supported, resizing memory requests for pods or containers with swap enabled is forbidden for now and will be surfaced as resizes being marked `Infeasible` (`reason_detail=\"swap_limitation\"`)."
+      }
+     ]
+    },
+    {
+     "pid": "p463",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5419-pod-level-resources-in-place-resize/README.md#L463",
+       "text": "The Kubelet will record the following metrics. These are categorized by whether they are new additions or existing metrics (from KEP-1287) that have been extended."
+      }
+     ]
+    },
+    {
+     "pid": "p475",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5419-pod-level-resources-in-place-resize/README.md#L475",
+       "text": "#### Extended Metrics (From KEP-1287)"
+      }
+     ]
+    },
+    {
+     "pid": "p477",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5419-pod-level-resources-in-place-resize/README.md#L477",
+       "text": "The following existing pod-level resize metrics from KEP-1287 (`pkg/kubelet/metrics/metrics.go`) are extended with two independent boolean labels (`container_resources` and `pod_resources`) so operators can distinguish container-only, pod-only, or mixed (`true` + `true`) resizes:"
+      }
+     ]
+    },
+    {
+     "pid": "p1108",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5419-pod-level-resources-in-place-resize/README.md#L1108",
+       "text": "Consistent with [KEP-1287](../1287-in-place-update-pod-resources/README.md#swap), resizing memory requests for pods or containers with swap enabled is currently disallowed (`Infeasible`). When that restriction is relaxed in the future, pod-level resources (`pod.spec.resources`) will be included."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D08",
+   "passages": [
+    {
+     "pid": "p638",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L638",
+       "text": "This follows the alpha pattern used by KEP-3857 (recursive read-only mounts) and KEP-4639 (OCI volume source). A dedicated metric can be considered at beta if there is demand."
+      }
+     ]
+    },
+    {
+     "pid": "p673",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+       "text": "None planned for alpha. The dominant pattern for SecurityContext-adjacent alpha features (KEP-3857, KEP-4639, KEP-2400) is to defer dedicated metrics until beta. If beta uptake reveals a need for fleet-wide visibility, candidates to consider are: a per-feature label on existing pod-startup counters, or a dedicated `kubelet_writable_cgroup_pods` gauge (matching the KEP-127 pattern, which added `started_user_namespaced_pods_total` at beta)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D09",
+   "passages": [
+    {
+     "pid": "p638",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L638",
+       "text": "This follows the alpha pattern used by KEP-3857 (recursive read-only mounts) and KEP-4639 (OCI volume source). A dedicated metric can be considered at beta if there is demand."
+      }
+     ]
+    },
+    {
+     "pid": "p673",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+       "text": "None planned for alpha. The dominant pattern for SecurityContext-adjacent alpha features (KEP-3857, KEP-4639, KEP-2400) is to defer dedicated metrics until beta. If beta uptake reveals a need for fleet-wide visibility, candidates to consider are: a per-feature label on existing pod-startup counters, or a dedicated `kubelet_writable_cgroup_pods` gauge (matching the KEP-127 pattern, which added `started_user_namespaced_pods_total` at beta)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D10",
+   "passages": [
+    {
+     "pid": "p638",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L638",
+       "text": "This follows the alpha pattern used by KEP-3857 (recursive read-only mounts) and KEP-4639 (OCI volume source). A dedicated metric can be considered at beta if there is demand."
+      }
+     ]
+    },
+    {
+     "pid": "p673",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+       "text": "None planned for alpha. The dominant pattern for SecurityContext-adjacent alpha features (KEP-3857, KEP-4639, KEP-2400) is to defer dedicated metrics until beta. If beta uptake reveals a need for fleet-wide visibility, candidates to consider are: a per-feature label on existing pod-startup counters, or a dedicated `kubelet_writable_cgroup_pods` gauge (matching the KEP-127 pattern, which added `started_user_namespaced_pods_total` at beta)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D11",
+   "passages": [
+    {
+     "pid": "p638",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L638",
+       "text": "This follows the alpha pattern used by KEP-3857 (recursive read-only mounts) and KEP-4639 (OCI volume source). A dedicated metric can be considered at beta if there is demand."
+      }
+     ]
+    },
+    {
+     "pid": "p673",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+       "text": "None planned for alpha. The dominant pattern for SecurityContext-adjacent alpha features (KEP-3857, KEP-4639, KEP-2400) is to defer dedicated metrics until beta. If beta uptake reveals a need for fleet-wide visibility, candidates to consider are: a per-feature label on existing pod-startup counters, or a dedicated `kubelet_writable_cgroup_pods` gauge (matching the KEP-127 pattern, which added `started_user_namespaced_pods_total` at beta)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D12",
+   "passages": [
+    {
+     "pid": "p638",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L638",
+       "text": "This follows the alpha pattern used by KEP-3857 (recursive read-only mounts) and KEP-4639 (OCI volume source). A dedicated metric can be considered at beta if there is demand."
+      }
+     ]
+    },
+    {
+     "pid": "p673",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+       "text": "None planned for alpha. The dominant pattern for SecurityContext-adjacent alpha features (KEP-3857, KEP-4639, KEP-2400) is to defer dedicated metrics until beta. If beta uptake reveals a need for fleet-wide visibility, candidates to consider are: a per-feature label on existing pod-startup counters, or a dedicated `kubelet_writable_cgroup_pods` gauge (matching the KEP-127 pattern, which added `started_user_namespaced_pods_total` at beta)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D13",
+   "passages": [
+    {
+     "pid": "p638",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L638",
+       "text": "This follows the alpha pattern used by KEP-3857 (recursive read-only mounts) and KEP-4639 (OCI volume source). A dedicated metric can be considered at beta if there is demand."
+      }
+     ]
+    },
+    {
+     "pid": "p673",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+       "text": "None planned for alpha. The dominant pattern for SecurityContext-adjacent alpha features (KEP-3857, KEP-4639, KEP-2400) is to defer dedicated metrics until beta. If beta uptake reveals a need for fleet-wide visibility, candidates to consider are: a per-feature label on existing pod-startup counters, or a dedicated `kubelet_writable_cgroup_pods` gauge (matching the KEP-127 pattern, which added `started_user_namespaced_pods_total` at beta)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D14",
+   "passages": [
+    {
+     "pid": "p673",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+       "text": "None planned for alpha. The dominant pattern for SecurityContext-adjacent alpha features (KEP-3857, KEP-4639, KEP-2400) is to defer dedicated metrics until beta. If beta uptake reveals a need for fleet-wide visibility, candidates to consider are: a per-feature label on existing pod-startup counters, or a dedicated `kubelet_writable_cgroup_pods` gauge (matching the KEP-127 pattern, which added `started_user_namespaced_pods_total` at beta)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D15",
+   "passages": [
+    {
+     "pid": "p124",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5554-in-place-update-pod-resources-alongside-static-cpu-manager-policy/README.md#L124",
+       "text": "This proposal enhances [KEP-1287 (In-place Resource Resize)](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/1287-in-place-update-pod-resources#summary) and [KEP-3570 (CPU Manager)](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/3570-cpumanager) features to support In-place cpu resource resizing of [Pods with Guaranteed Quality of Service](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#guaranteed) (QoS) class if all four following conditions are satisfied:"
+      }
+     ]
+    },
+    {
+     "pid": "p197",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5554-in-place-update-pod-resources-alongside-static-cpu-manager-policy/README.md#L197",
+       "text": "[KEP-3570](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/3570-cpumanager) introduced the CPU Manager in `kubelet` for assigning pod containers to sets of CPUs on the local node. According to this KEP _“Kubernetes ships with two CPU Manager policies, only one policy is active at a time on a given node, chosen by the operator via Kubelet configuration. The policies are __none__ (default) and __static__ (allows pods with certain resource characteristics to be granted increased CPU affinity and exclusivity on the node).”_"
+      }
+     ]
+    },
+    {
+     "pid": "p616",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/5554-in-place-update-pod-resources-alongside-static-cpu-manager-policy/README.md#L616",
+       "text": "Should the node not be able to resize, could be either during allocation or feasibility checks (kubelet decides if it is capable of performing the resize) or during the actuation (kubelet actually performs the resize) as per [KEP-1287 (In-place Resource Resize)](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/1287-in-place-update-pod-resources#summary).  "
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D16",
+   "passages": [
+    {
+     "pid": "p1",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6035-exec-session-identity/README.md#L1",
+       "text": "# KEP-6035: Exec Session Identity Propagation"
+      }
+     ]
+    },
+    {
+     "pid": "p513",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6035-exec-session-identity/README.md#L513",
+       "text": "- 2026-04-28: KEP-6035 created (exec session identity propagation via audit ID)"
+      }
+     ]
+    },
+    {
+     "pid": "p514",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6035-exec-session-identity/README.md#L514",
+       "text": "- 2026-05-18: KEP-6090 created (CRI exec environment variable injection primitive)"
+      }
+     ]
+    },
+    {
+     "pid": "p516",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6035-exec-session-identity/README.md#L516",
+       "text": "- 2026-06-15: KEP-6035 and KEP-6090 merged into this KEP per reviewer feedback; CRI primitive and audit ID propagation are presented as a single coherent proposal"
+      }
+     ]
+    },
+    {
+     "pid": "p534",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6035-exec-session-identity/README.md#L534",
+       "text": "KEP-6090 was initially proposed as a standalone KEP for the CRI `ExecRequest.envs` primitive, with KEP-6035 as the first consumer. Reviewers noted that KEP-6035 implicitly depended on KEP-6090 without stating it, and requested that the two be compressed into one. Landing a CRI-only change with no user-visible consumer in the same release is also harder to justify to SIGs. The merged KEP presents a coherent end-to-end story with a clear motivation, from the structural gap in the API server through to the CRI contract and runtime injection."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D17",
+   "passages": [
+    {
+     "pid": "p146",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L146",
+       "text": "This KEP depends on [KEP-1287](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/1287-in-place-update-pod-resources/README.md), which allows Pods (without exclusive CPUs) to update their resource requests and limits in-place, and [KEP-5554](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/5554-in-place-update-pod-resources-alongside-static-cpu-manager-policy/README.md), which extends this feature to support guaranteed QoS Pods with exclusive CPUs to resize without restarts. The scale-down delay feature only applies to in-place resize enabled by KEP-1287 and exclusive CPUs resize enabled by KEP-5554."
+      }
+     ]
+    },
+    {
+     "pid": "p148",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L148",
+       "text": "> **Note:** This KEP was originally considered as part of KEP-5554 but was separated to keep KEP-5554 focused on the core scaling functionality. This KEP introduces two complementary features: configurable scale-down delay and exposure of assigned CPU sets via the Downward API. These features are independent of the basic scaling mechanism and can be implemented and adopted separately."
+      }
+     ]
+    },
+    {
+     "pid": "p173",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L173",
+       "text": "* **Scale-down delay for PodLevelResourceManagers:** The scale-down delay introduced by this KEP does not apply to resources managed by `PodLevelResourceManagers` (KEP-5526). `PodLevelResourceManagers` does not support In-Place scaling for pod-level resources. Additionally, KEP-5554 (which enables In-Place scaling of exclusive CPU at the container level) excludes scaling for pods that define pod-level resources."
+      }
+     ]
+    },
+    {
+     "pid": "p360",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L360",
+       "text": "The actual resources are used by the scheduler to calculate the available CPU number for the node (see [KEP-1287](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/1287-in-place-update-pod-resources#scheduler-and-api-server-interaction)). The actual resources reflect the container resource current state, reported by the runtime."
+      }
+     ]
+    },
+    {
+     "pid": "p1109",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L1109",
+       "text": "This section summarizes the alternatives considered during the design phase. These discussions originated in the context of KEP-5554 (which enables in-place scaling of pods with exclusive CPUs) and continued during the design of this KEP (which adds configurable scale-down delay and Downward API exposure)."
+      }
+     ]
+    },
+    {
+     "pid": "p1122",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L1122",
+       "text": "* **Why Rejected**: This approach was discussed as a potential implementation detail for determining which CPUs to remove. However, KEP-5554 established the principle of preserving the *Original CPUSet* allocated during pod creation. The \"never-remove-promised-CPUs\" requirement means that the initial CPUs must remain in the actuated set throughout the pod's lifetime. LIFO would add tracking complexity without providing additional guarantees. This was rejected during SIG Node meetings as an unnecessary complication."
+      }
+     ]
+    },
+    {
+     "pid": "p1169",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L1169",
+       "text": "  1. **Scope Focus**: The initial implementation focuses exclusively on exclusive CPUs, which is the only resource type currently supporting in-place vertical scaling with guaranteed QoS pods (via KEP-5554). Non-exclusive resources like general CPU and memory requests are not distinguishable at the container level for the purposes of selective resource removal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D18",
+   "passages": [
+    {
+     "pid": "p146",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L146",
+       "text": "This KEP depends on [KEP-1287](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/1287-in-place-update-pod-resources/README.md), which allows Pods (without exclusive CPUs) to update their resource requests and limits in-place, and [KEP-5554](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/5554-in-place-update-pod-resources-alongside-static-cpu-manager-policy/README.md), which extends this feature to support guaranteed QoS Pods with exclusive CPUs to resize without restarts. The scale-down delay feature only applies to in-place resize enabled by KEP-1287 and exclusive CPUs resize enabled by KEP-5554."
+      }
+     ]
+    },
+    {
+     "pid": "p148",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L148",
+       "text": "> **Note:** This KEP was originally considered as part of KEP-5554 but was separated to keep KEP-5554 focused on the core scaling functionality. This KEP introduces two complementary features: configurable scale-down delay and exposure of assigned CPU sets via the Downward API. These features are independent of the basic scaling mechanism and can be implemented and adopted separately."
+      }
+     ]
+    },
+    {
+     "pid": "p173",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L173",
+       "text": "* **Scale-down delay for PodLevelResourceManagers:** The scale-down delay introduced by this KEP does not apply to resources managed by `PodLevelResourceManagers` (KEP-5526). `PodLevelResourceManagers` does not support In-Place scaling for pod-level resources. Additionally, KEP-5554 (which enables In-Place scaling of exclusive CPU at the container level) excludes scaling for pods that define pod-level resources."
+      }
+     ]
+    },
+    {
+     "pid": "p1109",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L1109",
+       "text": "This section summarizes the alternatives considered during the design phase. These discussions originated in the context of KEP-5554 (which enables in-place scaling of pods with exclusive CPUs) and continued during the design of this KEP (which adds configurable scale-down delay and Downward API exposure)."
+      }
+     ]
+    },
+    {
+     "pid": "p1122",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L1122",
+       "text": "* **Why Rejected**: This approach was discussed as a potential implementation detail for determining which CPUs to remove. However, KEP-5554 established the principle of preserving the *Original CPUSet* allocated during pod creation. The \"never-remove-promised-CPUs\" requirement means that the initial CPUs must remain in the actuated set throughout the pod's lifetime. LIFO would add tracking complexity without providing additional guarantees. This was rejected during SIG Node meetings as an unnecessary complication."
+      }
+     ]
+    },
+    {
+     "pid": "p1169",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L1169",
+       "text": "  1. **Scope Focus**: The initial implementation focuses exclusively on exclusive CPUs, which is the only resource type currently supporting in-place vertical scaling with guaranteed QoS pods (via KEP-5554). Non-exclusive resources like general CPU and memory requests are not distinguishable at the container level for the purposes of selective resource removal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D19",
+   "passages": [
+    {
+     "pid": "p1",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/4671-gang-scheduling/README.md#L1",
+       "text": "# KEP-4671: Gang Scheduling using Workload Object"
+      }
+     ]
+    },
+    {
+     "pid": "p1894",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/4671-gang-scheduling/README.md#L1894",
+       "text": "- 2025-09: Initial KEP-4671 proposal."
+      }
+     ]
+    },
+    {
+     "pid": "p1895",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/4671-gang-scheduling/README.md#L1895",
+       "text": "- 2026-01: KEP-5832 created for PodGroup API alpha release."
+      }
+     ]
+    },
+    {
+     "pid": "p1898",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/4671-gang-scheduling/README.md#L1898",
+       "text": "- 2026-02: KEP-5832 updated to sync with API decision of keeping Workload API in alpha release."
+      }
+     ]
+    },
+    {
+     "pid": "p1899",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/4671-gang-scheduling/README.md#L1899",
+       "text": "- 2026-03: KEP-5832 merged into KEP-4671 as a single consolidated KEP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D20",
+   "passages": [
+    {
+     "pid": "p86",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L86",
+       "text": "lifecycle introduced in KEP-4671, rather than fundamentally altering the scheduling"
+      }
+     ]
+    },
+    {
+     "pid": "p105",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L105",
+       "text": "function efficiently. While the [KEP-4671: Workload API](https://kep.k8s.io/4671)"
+      }
+     ]
+    },
+    {
+     "pid": "p141",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L141",
+       "text": "  ([KEP-4671](https://kep.k8s.io/4671))."
+      }
+     ]
+    },
+    {
+     "pid": "p146",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L146",
+       "text": "- To define the required changes to the Workload API (KEP-4671) to support"
+      }
+     ]
+    },
+    {
+     "pid": "p155",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L155",
+       "text": "- To define the required changes to the Workload API (KEP-4671) to support"
+      }
+     ]
+    },
+    {
+     "pid": "p219",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L219",
+       "text": "The Workload API (KEP-4671) and PodGroup API (KEP-5832) will be extended to allow specifying group-level"
+      }
+     ]
+    },
+    {
+     "pid": "p224",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L224",
+       "text": "// PodGroupTemplate (definition from KEP-4671, with additions)"
+      }
+     ]
+    },
+    {
+     "pid": "p233",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L233",
+       "text": "// PodGroup (definition from KEP-5832, with additions)"
+      }
+     ]
+    },
+    {
+     "pid": "p441",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L441",
+       "text": "  More details on this optimization can be found in [KEP-4671](https://kep.k8s.io/4671)."
+      }
+     ]
+    },
+    {
+     "pid": "p585",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L585",
+       "text": "the `Workload` and `PodGroup` API e2e tests added by [KEP-4671](https://kep.k8s.io/4671):"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D21",
+   "passages": [
+    {
+     "pid": "p1",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1",
+       "text": "# KEP-6089: Workload Aware Scheduling Controller APIs"
+      }
+     ]
+    },
+    {
+     "pid": "p116",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L116",
+       "text": "(KEP-6089) was established — we intentionally bypassed the user-facing API design challenge. "
+      }
+     ]
+    },
+    {
+     "pid": "p135",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L135",
+       "text": "In v1.37, this KEP (KEP-6089) addressed this gap by introducing standardized API building blocks under `scheduling.k8s.io/v1alpha3`"
+      }
+     ]
+    },
+    {
+     "pid": "p150",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L150",
+       "text": "3. **Kubeflow Trainer (TrainJob)** (out-of-tree): [KEP-3015](https://github.com/kubeflow/trainer/pull/3219) adopts KEP-6089's"
+      }
+     ]
+    },
+    {
+     "pid": "p239",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L239",
+       "text": "and Kubeflow Trainer / TrainJob ([KEP-3015](https://github.com/kubeflow/trainer/pull/3219))."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D22",
+   "passages": [
+    {
+     "pid": "p93",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L93",
+       "text": "In v1.37, this KEP and the reusable building blocks entered Alpha alongside the core `Job` integration ([KEP-5547])."
+      }
+     ]
+    },
+    {
+     "pid": "p115",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L115",
+       "text": "For example, in the first alpha release of [KEP-5547] (Job Integration), in v1.36 — before this KEP "
+      }
+     ]
+    },
+    {
+     "pid": "p155",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L155",
+       "text": "5. **Core Deployment** (in-tree): [KEP-6276](https://github.com/kubernetes/enhancements/pull/6295) embeds the building"
+      }
+     ]
+    },
+    {
+     "pid": "p175",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L175",
+       "text": "  - Standard `Job` (`batch/v1`) serves as the reference in-tree implementation for single-level workloads (targeting **Beta** promotion in v1.38 in [KEP-5547], unblocked by this KEP)."
+      }
+     ]
+    },
+    {
+     "pid": "p548",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L548",
+       "text": "details are covered in [KEP-5547]."
+      }
+     ]
+    },
+    {
+     "pid": "p1291",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1291",
+       "text": "  (enabled by default in `v1` types like `batch/v1.JobSpec` under [KEP-5547]), we bypass the intermediate"
+      }
+     ]
+    },
+    {
+     "pid": "p1317",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1317",
+       "text": "Job-specific test plans are tracked in [KEP-5547]."
+      }
+     ]
+    },
+    {
+     "pid": "p1342",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1342",
+       "text": "  `workloadbuilder` — covered in [KEP-5547]"
+      }
+     ]
+    },
+    {
+     "pid": "p1365",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1365",
+       "text": "  the alpha phase ([KEP-5547])."
+      }
+     ]
+    },
+    {
+     "pid": "p1427",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1427",
+       "text": "[KEP-5547] for Job integration)."
+      }
+     ]
+    },
+    {
+     "pid": "p1456",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1456",
+       "text": "  - When integrating workloads (such as `Job` in [KEP-5547]) graduate their scheduling"
+      }
+     ]
+    },
+    {
+     "pid": "p1472",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1472",
+       "text": "    (e.g., `WorkloadWithJob` in [KEP-5547]). Disabling an integration's gate stops that controller"
+      }
+     ]
+    },
+    {
+     "pid": "p1485",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1485",
+       "text": "in [KEP-5547] for Job integration, and corresponding metrics in [KEP-6276] for Deployment)."
+      }
+     ]
+    },
+    {
+     "pid": "p1490",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1490",
+       "text": "controller integration KEPs (e.g. [KEP-5547] for Job)."
+      }
+     ]
+    },
+    {
+     "pid": "p1509",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1509",
+       "text": "SLIs are owned and defined by each integrating controller's KEP (e.g., [KEP-5547] for Job)."
+      }
+     ]
+    },
+    {
+     "pid": "p1518",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1518",
+       "text": "each controller's integration KEP (e.g., [KEP-5547] for Job)."
+      }
+     ]
+    },
+    {
+     "pid": "p1526",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1526",
+       "text": "kube-scheduler. These signals are detailed in the respective controller KEPs (e.g., [KEP-5547] for"
+      }
+     ]
+    },
+    {
+     "pid": "p1534",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1534",
+       "text": "are measured under the respective integrating controller KEPs (such as [KEP-5547])."
+      }
+     ]
+    },
+    {
+     "pid": "p1540",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1540",
+       "text": "controllers and kube-scheduler, and are specified in their dedicated KEPs (e.g., [KEP-5547] for"
+      }
+     ]
+    },
+    {
+     "pid": "p1541",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1541",
+       "text": "Job, [KEP-6276] for Deployment)."
+      }
+     ]
+    },
+    {
+     "pid": "p1563",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1563",
+       "text": "[KEP-5547])."
+      }
+     ]
+    },
+    {
+     "pid": "p1613",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1613",
+       "text": "Refer to the troubleshooting guide of the relevant integrating controller KEP (e.g., [KEP-5547]"
+      }
+     ]
+    },
+    {
+     "pid": "p1696",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1696",
+       "text": "[KEP-5547]: https://kep.k8s.io/5547"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D23",
+   "passages": [
+    {
+     "pid": "p73",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L73",
+       "text": "[KEP-5004 (DRA Extended Resource)](/keps/sig-scheduling/5004-dra-extended-resource) lets a `DeviceClass` declare an `extendedResourceName`, so that a container's classic `resources.requests`/`resources.limits` entry (e.g. `nvidia.com/gpu: 1`) is satisfied by devices published through a DRA driver."
+      }
+     ]
+    },
+    {
+     "pid": "p76",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L76",
+       "text": "[KEP-5075 (DRA Consumable Capacity)](/keps/sig-scheduling/5075-dra-consumable-capacity) lets any `DeviceRequest` carry a `Capacity` field (a `CapacityRequirements` map of capacity name to requested quantity), so that a device advertising `allowMultipleAllocations: true` is only partially consumed by the allocation instead of being handed out with the default capacity consumption."
+      }
+     ]
+    },
+    {
+     "pid": "p90",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L90",
+       "text": "KEP-5004 preserved that simplicity while letting the devices behind the name be managed by a DRA driver instead of (or alongside) a device plugin."
+      }
+     ]
+    },
+    {
+     "pid": "p97",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L97",
+       "text": "That is a reasonable ask for a workload owner who is choosing to adopt DRA directly, but it is friction that KEP-5004 specifically set out to avoid for extended-resource consumers who are not."
+      }
+     ]
+    },
+    {
+     "pid": "p98",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L98",
+       "text": "KEP-5004's own Goals state that \"cluster administrators [can] specify devices advertised by DRA drivers to satisfy extended resource requests\" and \"application operators [can] use existing extended resource requests in pod's spec to request DRA resources.\""
+      }
+     ]
+    },
+    {
+     "pid": "p109",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L109",
+       "text": "- Reuse the existing `CapacityRequirements` type and existing `DeviceRequest.Capacity` allocation semantics from KEP-5075 unchanged, rather than defining new capacity-request semantics for the extended-resource path."
+      }
+     ]
+    },
+    {
+     "pid": "p114",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L114",
+       "text": "  The mapping from extended resource name to capacity amount is a fixed, administrator-declared property of the `DeviceClass`, exactly as the mapping from extended resource name to `DeviceClass` itself already is in KEP-5004."
+      }
+     ]
+    },
+    {
+     "pid": "p117",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L117",
+       "text": "  That existing KEP-5004 behavior is unchanged."
+      }
+     ]
+    },
+    {
+     "pid": "p118",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L118",
+       "text": "- Changing `DeviceRequest.Capacity` semantics, `CapacityRequestPolicy` evaluation, or any other part of the KEP-5075 allocation algorithm."
+      }
+     ]
+    },
+    {
+     "pid": "p121",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L121",
+       "text": "  Selectors are evaluated dynamically against whatever `ResourceSlice`s exist at scheduling time, the same reason KEP-5004 does not statically validate that a class's selectors match any devices at all."
+      }
+     ]
+    },
+    {
+     "pid": "p122",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L122",
+       "text": "  This is handled the same way KEP-5075 already handles an unsatisfiable capacity request: the pod stays unschedulable with an explanatory event."
+      }
+     ]
+    },
+    {
+     "pid": "p182",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L182",
+       "text": "  This is the same semantics KEP-5075 already defines for `Count > 1` combined with `Capacity`."
+      }
+     ]
+    },
+    {
+     "pid": "p184",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L184",
+       "text": "- As with any extended resource, a pod that requests fractional quantities (e.g. `500m`) will have them rejected the same way KEP-5004 already rejects non-integer extended resource quantities."
+      }
+     ]
+    },
+    {
+     "pid": "p190",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L190",
+       "text": "  This is not a new failure mode introduced by this KEP. KEP-5075 already has the identical risk for hand-written `ResourceClaim`s with a bad `capacity.requests` entry, and it is mitigated the same way."
+      }
+     ]
+    },
+    {
+     "pid": "p193",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L193",
+       "text": "  This is called out in Notes/Constraints/Caveats and Design Details, and will be documented in the user-facing docs for this feature with a worked example, rather than relying on the reader to infer it from KEP-5075."
+      }
+     ]
+    },
+    {
+     "pid": "p195",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L195",
+       "text": "  Mitigated by validation requiring `DRAConsumableCapacity` to be enabled whenever `extendedResourceCapacityRequests` is set, matching how KEP-5075 itself gates `Capacity`, `AllowMultipleAllocations`, and `RequestPolicy` (see [Validation](#validation))."
+      }
+     ]
+    },
+    {
+     "pid": "p199",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L199",
+       "text": "  No `ResourceClaim` is created in that case either: the synthesized claim is only staged and created at `PreBind`, after a device has actually been allocated for it (unchanged from KEP-5004's existing behavior), so an unsatisfiable pod never leaves behind a persisted, unallocated `ResourceClaim` with an out-of-date spec."
+      }
+     ]
+    },
+    {
+     "pid": "p244",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L244",
+       "text": "`CapacityRequirements` is the existing type introduced by KEP-5075 (`Requests map[QualifiedName]resource.Quantity`), no new type is introduced."
+      }
+     ]
+    },
+    {
+     "pid": "p249",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L249",
+       "text": "  Otherwise it is dropped on write, following the standard feature-gate-drop-on-disable pattern also used by `ExtendedResourceName` and by the KEP-5075 fields."
+      }
+     ]
+    },
+    {
+     "pid": "p289",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L289",
+       "text": "The synthesized `DeviceRequest` simply now carries a `Capacity` value the existing KEP-5075 allocation code already knows how to honor."
+      }
+     ]
+    },
+    {
+     "pid": "p294",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L294",
+       "text": "- **KEP-5004 (DRA Extended Resource):** this KEP is purely additive to it. Any `DeviceClass` that does not set `extendedResourceCapacityRequests` behaves exactly as it does today."
+      }
+     ]
+    },
+    {
+     "pid": "p295",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L295",
+       "text": "- **KEP-5075 (DRA Consumable Capacity):** this KEP does not change `CapacityRequirements`, `CapacityRequestPolicy`, `Device.Capacity`, or the allocation algorithm. It only changes how one more `DeviceRequest.Capacity` value can originate (from a `DeviceClass`, via the extended-resource synthesis path, instead of only from a hand-written `ResourceClaim`)."
+      }
+     ]
+    },
+    {
+     "pid": "p306",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L306",
+       "text": "None. This KEP builds entirely on the existing `DynamicResources` scheduler plugin test scaffolding introduced for KEP-5004 and KEP-5075."
+      }
+     ]
+    },
+    {
+     "pid": "p312",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L312",
+       "text": "- `pkg/scheduler/framework/plugins/dynamicresources`: `createResourceRequestAndMappings`/`createRequestsAndMappings` produce a `DeviceRequest` with the expected `Capacity` value when the resolved class sets `extendedResourceCapacityRequests`, and an unset `Capacity` when it does not (regression coverage for the KEP-5004 behavior staying unchanged)."
+      }
+     ]
+    },
+    {
+     "pid": "p355",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L355",
+       "text": "- **Downgrade:** on downgrade to a version without this feature, or with the gate disabled, `ExtendedResourceCapacityRequests` is dropped from `DeviceClass` objects on next write, following the same drop-on-disable pattern KEP-5075 already documents for its own fields."
+      }
+     ]
+    },
+    {
+     "pid": "p356",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L356",
+       "text": "  `DeviceClass` objects that relied on it revert to KEP-5004's behavior of requesting devices with the default capacity consumption for their extended resource."
+      }
+     ]
+    },
+    {
+     "pid": "p358",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L358",
+       "text": "- Already-allocated `ResourceClaim`s (and their `ConsumedCapacity`/`ShareID` allocation results) are unaffected by this KEP's downgrade path in exactly the way KEP-5075 already documents, since this KEP does not touch `ResourceClaimStatus`."
+      }
+     ]
+    },
+    {
+     "pid": "p436",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L436",
+       "text": "    field (`ConsumedCapacity`, introduced by KEP-5075) reflects the capacity amount requested through"
+      }
+     ]
+    },
+    {
+     "pid": "p455",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L455",
+       "text": "None identified beyond what KEP-5004 and KEP-5075 already expose."
+      }
+     ]
+    },
+    {
+     "pid": "p470",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L470",
+       "text": "Synthesized `ResourceClaim` creation during scheduling is unchanged in frequency from KEP-5004, one per container per extended resource same as today, only its content differs by one additional populated field."
+      }
+     ]
+    },
+    {
+     "pid": "p474",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L474",
+       "text": "No. `ExtendedResourceCapacityRequests` reuses the existing `CapacityRequirements` type from KEP-5075."
+      }
+     ]
+    },
+    {
+     "pid": "p482",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L482",
+       "text": "`DeviceClass` objects that opt in grow by the size of one `CapacityRequirements` map entry per referenced capacity name (comparable to the per-device growth KEP-5075 already documented as small, on the order of tens to low hundreds of bytes). Synthesized `ResourceClaim`s gain one additional populated field (`Capacity`) they did not have before, which is already accounted for in KEP-5075's own object-size analysis for `DeviceRequest.Capacity`."
+      }
+     ]
+    },
+    {
+     "pid": "p495",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L495",
+       "text": "No new exhaustion vector beyond what KEP-5075 already analyzed for `Capacity`-bearing `DeviceRequest`s in general."
+      }
+     ]
+    },
+    {
+     "pid": "p511",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L511",
+       "text": "Same triage path as any other `DynamicResources` scheduling latency regression: check `scheduler_plugin_execution_duration_seconds{plugin=\"DynamicResources\"}`, and since this KEP adds no new computation to the hot path (a single field copy), a regression localized to this feature would point at an issue in the underlying KEP-5075 capacity-aware allocation algorithm rather than in this KEP's own, minimal addition."
+      }
+     ]
+    },
+    {
+     "pid": "p521",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L521",
+       "text": "  This is an inherent property of building on top of KEP-5075 rather than a drawback specific to this KEP's design."
+      }
+     ]
+    },
+    {
+     "pid": "p528",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L528",
+       "text": "- **Let the extended resource *quantity* itself encode the capacity amount** (e.g. `nvidia.com/gpu.shared: 2` meaning \"2 shares of one device,\" rather than \"2 independent 1-share devices\"). Rejected: this would special-case extended-resource quantity semantics in a way that diverges from every other extended resource in Kubernetes (where quantity has always meant \"how many,\" not \"how much of one\"), and it would not compose with `Count`-based allocation the way the rest of DRA already does. Keeping `Count` meaning \"how many independent allocations\" and `extendedResourceCapacityRequests` meaning \"how big is each one\" keeps this KEP's addition consistent with both KEP-5004 and KEP-5075's existing semantics, at the cost of the naming subtlety called out in Risks and Mitigations."
+      }
+     ]
+    },
+    {
+     "pid": "p529",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L529",
+       "text": "- **Put the capacity mapping on the pod/container instead of the `DeviceClass`** (e.g. a pod annotation or a new Pod API field requesting a specific share count alongside the extended resource). Rejected: this reintroduces exactly the DRA-awareness-in-the-pod-spec problem that KEP-5004 exists to avoid, and duplicates functionality `ResourceClaim`/`ResourceClaimTemplate` already provide for workloads willing to be DRA-aware."
+      }
+     ]
+    },
+    {
+     "pid": "p536",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L536",
+       "text": "  Fields the scheduler must understand and act on at allocation time, like `Capacity`, are a different category, and are better served by their own explicit, reviewed field each time, as KEP-5075 did for `Capacity` itself and as this KEP proposes to do again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D24",
+   "passages": [
+    {
+     "pid": "p73",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L73",
+       "text": "[KEP-5004 (DRA Extended Resource)](/keps/sig-scheduling/5004-dra-extended-resource) lets a `DeviceClass` declare an `extendedResourceName`, so that a container's classic `resources.requests`/`resources.limits` entry (e.g. `nvidia.com/gpu: 1`) is satisfied by devices published through a DRA driver."
+      }
+     ]
+    },
+    {
+     "pid": "p76",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L76",
+       "text": "[KEP-5075 (DRA Consumable Capacity)](/keps/sig-scheduling/5075-dra-consumable-capacity) lets any `DeviceRequest` carry a `Capacity` field (a `CapacityRequirements` map of capacity name to requested quantity), so that a device advertising `allowMultipleAllocations: true` is only partially consumed by the allocation instead of being handed out with the default capacity consumption."
+      }
+     ]
+    },
+    {
+     "pid": "p90",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L90",
+       "text": "KEP-5004 preserved that simplicity while letting the devices behind the name be managed by a DRA driver instead of (or alongside) a device plugin."
+      }
+     ]
+    },
+    {
+     "pid": "p97",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L97",
+       "text": "That is a reasonable ask for a workload owner who is choosing to adopt DRA directly, but it is friction that KEP-5004 specifically set out to avoid for extended-resource consumers who are not."
+      }
+     ]
+    },
+    {
+     "pid": "p98",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L98",
+       "text": "KEP-5004's own Goals state that \"cluster administrators [can] specify devices advertised by DRA drivers to satisfy extended resource requests\" and \"application operators [can] use existing extended resource requests in pod's spec to request DRA resources.\""
+      }
+     ]
+    },
+    {
+     "pid": "p109",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L109",
+       "text": "- Reuse the existing `CapacityRequirements` type and existing `DeviceRequest.Capacity` allocation semantics from KEP-5075 unchanged, rather than defining new capacity-request semantics for the extended-resource path."
+      }
+     ]
+    },
+    {
+     "pid": "p114",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L114",
+       "text": "  The mapping from extended resource name to capacity amount is a fixed, administrator-declared property of the `DeviceClass`, exactly as the mapping from extended resource name to `DeviceClass` itself already is in KEP-5004."
+      }
+     ]
+    },
+    {
+     "pid": "p117",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L117",
+       "text": "  That existing KEP-5004 behavior is unchanged."
+      }
+     ]
+    },
+    {
+     "pid": "p118",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L118",
+       "text": "- Changing `DeviceRequest.Capacity` semantics, `CapacityRequestPolicy` evaluation, or any other part of the KEP-5075 allocation algorithm."
+      }
+     ]
+    },
+    {
+     "pid": "p121",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L121",
+       "text": "  Selectors are evaluated dynamically against whatever `ResourceSlice`s exist at scheduling time, the same reason KEP-5004 does not statically validate that a class's selectors match any devices at all."
+      }
+     ]
+    },
+    {
+     "pid": "p122",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L122",
+       "text": "  This is handled the same way KEP-5075 already handles an unsatisfiable capacity request: the pod stays unschedulable with an explanatory event."
+      }
+     ]
+    },
+    {
+     "pid": "p182",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L182",
+       "text": "  This is the same semantics KEP-5075 already defines for `Count > 1` combined with `Capacity`."
+      }
+     ]
+    },
+    {
+     "pid": "p184",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L184",
+       "text": "- As with any extended resource, a pod that requests fractional quantities (e.g. `500m`) will have them rejected the same way KEP-5004 already rejects non-integer extended resource quantities."
+      }
+     ]
+    },
+    {
+     "pid": "p190",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L190",
+       "text": "  This is not a new failure mode introduced by this KEP. KEP-5075 already has the identical risk for hand-written `ResourceClaim`s with a bad `capacity.requests` entry, and it is mitigated the same way."
+      }
+     ]
+    },
+    {
+     "pid": "p193",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L193",
+       "text": "  This is called out in Notes/Constraints/Caveats and Design Details, and will be documented in the user-facing docs for this feature with a worked example, rather than relying on the reader to infer it from KEP-5075."
+      }
+     ]
+    },
+    {
+     "pid": "p195",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L195",
+       "text": "  Mitigated by validation requiring `DRAConsumableCapacity` to be enabled whenever `extendedResourceCapacityRequests` is set, matching how KEP-5075 itself gates `Capacity`, `AllowMultipleAllocations`, and `RequestPolicy` (see [Validation](#validation))."
+      }
+     ]
+    },
+    {
+     "pid": "p199",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L199",
+       "text": "  No `ResourceClaim` is created in that case either: the synthesized claim is only staged and created at `PreBind`, after a device has actually been allocated for it (unchanged from KEP-5004's existing behavior), so an unsatisfiable pod never leaves behind a persisted, unallocated `ResourceClaim` with an out-of-date spec."
+      }
+     ]
+    },
+    {
+     "pid": "p244",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L244",
+       "text": "`CapacityRequirements` is the existing type introduced by KEP-5075 (`Requests map[QualifiedName]resource.Quantity`), no new type is introduced."
+      }
+     ]
+    },
+    {
+     "pid": "p249",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L249",
+       "text": "  Otherwise it is dropped on write, following the standard feature-gate-drop-on-disable pattern also used by `ExtendedResourceName` and by the KEP-5075 fields."
+      }
+     ]
+    },
+    {
+     "pid": "p289",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L289",
+       "text": "The synthesized `DeviceRequest` simply now carries a `Capacity` value the existing KEP-5075 allocation code already knows how to honor."
+      }
+     ]
+    },
+    {
+     "pid": "p294",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L294",
+       "text": "- **KEP-5004 (DRA Extended Resource):** this KEP is purely additive to it. Any `DeviceClass` that does not set `extendedResourceCapacityRequests` behaves exactly as it does today."
+      }
+     ]
+    },
+    {
+     "pid": "p295",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L295",
+       "text": "- **KEP-5075 (DRA Consumable Capacity):** this KEP does not change `CapacityRequirements`, `CapacityRequestPolicy`, `Device.Capacity`, or the allocation algorithm. It only changes how one more `DeviceRequest.Capacity` value can originate (from a `DeviceClass`, via the extended-resource synthesis path, instead of only from a hand-written `ResourceClaim`)."
+      }
+     ]
+    },
+    {
+     "pid": "p306",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L306",
+       "text": "None. This KEP builds entirely on the existing `DynamicResources` scheduler plugin test scaffolding introduced for KEP-5004 and KEP-5075."
+      }
+     ]
+    },
+    {
+     "pid": "p312",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L312",
+       "text": "- `pkg/scheduler/framework/plugins/dynamicresources`: `createResourceRequestAndMappings`/`createRequestsAndMappings` produce a `DeviceRequest` with the expected `Capacity` value when the resolved class sets `extendedResourceCapacityRequests`, and an unset `Capacity` when it does not (regression coverage for the KEP-5004 behavior staying unchanged)."
+      }
+     ]
+    },
+    {
+     "pid": "p355",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L355",
+       "text": "- **Downgrade:** on downgrade to a version without this feature, or with the gate disabled, `ExtendedResourceCapacityRequests` is dropped from `DeviceClass` objects on next write, following the same drop-on-disable pattern KEP-5075 already documents for its own fields."
+      }
+     ]
+    },
+    {
+     "pid": "p356",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L356",
+       "text": "  `DeviceClass` objects that relied on it revert to KEP-5004's behavior of requesting devices with the default capacity consumption for their extended resource."
+      }
+     ]
+    },
+    {
+     "pid": "p358",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L358",
+       "text": "- Already-allocated `ResourceClaim`s (and their `ConsumedCapacity`/`ShareID` allocation results) are unaffected by this KEP's downgrade path in exactly the way KEP-5075 already documents, since this KEP does not touch `ResourceClaimStatus`."
+      }
+     ]
+    },
+    {
+     "pid": "p436",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L436",
+       "text": "    field (`ConsumedCapacity`, introduced by KEP-5075) reflects the capacity amount requested through"
+      }
+     ]
+    },
+    {
+     "pid": "p455",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L455",
+       "text": "None identified beyond what KEP-5004 and KEP-5075 already expose."
+      }
+     ]
+    },
+    {
+     "pid": "p470",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L470",
+       "text": "Synthesized `ResourceClaim` creation during scheduling is unchanged in frequency from KEP-5004, one per container per extended resource same as today, only its content differs by one additional populated field."
+      }
+     ]
+    },
+    {
+     "pid": "p474",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L474",
+       "text": "No. `ExtendedResourceCapacityRequests` reuses the existing `CapacityRequirements` type from KEP-5075."
+      }
+     ]
+    },
+    {
+     "pid": "p482",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L482",
+       "text": "`DeviceClass` objects that opt in grow by the size of one `CapacityRequirements` map entry per referenced capacity name (comparable to the per-device growth KEP-5075 already documented as small, on the order of tens to low hundreds of bytes). Synthesized `ResourceClaim`s gain one additional populated field (`Capacity`) they did not have before, which is already accounted for in KEP-5075's own object-size analysis for `DeviceRequest.Capacity`."
+      }
+     ]
+    },
+    {
+     "pid": "p495",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L495",
+       "text": "No new exhaustion vector beyond what KEP-5075 already analyzed for `Capacity`-bearing `DeviceRequest`s in general."
+      }
+     ]
+    },
+    {
+     "pid": "p511",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L511",
+       "text": "Same triage path as any other `DynamicResources` scheduling latency regression: check `scheduler_plugin_execution_duration_seconds{plugin=\"DynamicResources\"}`, and since this KEP adds no new computation to the hot path (a single field copy), a regression localized to this feature would point at an issue in the underlying KEP-5075 capacity-aware allocation algorithm rather than in this KEP's own, minimal addition."
+      }
+     ]
+    },
+    {
+     "pid": "p521",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L521",
+       "text": "  This is an inherent property of building on top of KEP-5075 rather than a drawback specific to this KEP's design."
+      }
+     ]
+    },
+    {
+     "pid": "p528",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L528",
+       "text": "- **Let the extended resource *quantity* itself encode the capacity amount** (e.g. `nvidia.com/gpu.shared: 2` meaning \"2 shares of one device,\" rather than \"2 independent 1-share devices\"). Rejected: this would special-case extended-resource quantity semantics in a way that diverges from every other extended resource in Kubernetes (where quantity has always meant \"how many,\" not \"how much of one\"), and it would not compose with `Count`-based allocation the way the rest of DRA already does. Keeping `Count` meaning \"how many independent allocations\" and `extendedResourceCapacityRequests` meaning \"how big is each one\" keeps this KEP's addition consistent with both KEP-5004 and KEP-5075's existing semantics, at the cost of the naming subtlety called out in Risks and Mitigations."
+      }
+     ]
+    },
+    {
+     "pid": "p529",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L529",
+       "text": "- **Put the capacity mapping on the pod/container instead of the `DeviceClass`** (e.g. a pod annotation or a new Pod API field requesting a specific share count alongside the extended resource). Rejected: this reintroduces exactly the DRA-awareness-in-the-pod-spec problem that KEP-5004 exists to avoid, and duplicates functionality `ResourceClaim`/`ResourceClaimTemplate` already provide for workloads willing to be DRA-aware."
+      }
+     ]
+    },
+    {
+     "pid": "p536",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L536",
+       "text": "  Fields the scheduler must understand and act on at allocation time, like `Capacity`, are a different category, and are better served by their own explicit, reviewed field each time, as KEP-5075 did for `Capacity` itself and as this KEP proposes to do again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D25",
+   "passages": [
+    {
+     "pid": "p73",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L73",
+       "text": "[KEP-5004 (DRA Extended Resource)](/keps/sig-scheduling/5004-dra-extended-resource) lets a `DeviceClass` declare an `extendedResourceName`, so that a container's classic `resources.requests`/`resources.limits` entry (e.g. `nvidia.com/gpu: 1`) is satisfied by devices published through a DRA driver."
+      }
+     ]
+    },
+    {
+     "pid": "p76",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L76",
+       "text": "[KEP-5075 (DRA Consumable Capacity)](/keps/sig-scheduling/5075-dra-consumable-capacity) lets any `DeviceRequest` carry a `Capacity` field (a `CapacityRequirements` map of capacity name to requested quantity), so that a device advertising `allowMultipleAllocations: true` is only partially consumed by the allocation instead of being handed out with the default capacity consumption."
+      }
+     ]
+    },
+    {
+     "pid": "p90",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L90",
+       "text": "KEP-5004 preserved that simplicity while letting the devices behind the name be managed by a DRA driver instead of (or alongside) a device plugin."
+      }
+     ]
+    },
+    {
+     "pid": "p97",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L97",
+       "text": "That is a reasonable ask for a workload owner who is choosing to adopt DRA directly, but it is friction that KEP-5004 specifically set out to avoid for extended-resource consumers who are not."
+      }
+     ]
+    },
+    {
+     "pid": "p98",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L98",
+       "text": "KEP-5004's own Goals state that \"cluster administrators [can] specify devices advertised by DRA drivers to satisfy extended resource requests\" and \"application operators [can] use existing extended resource requests in pod's spec to request DRA resources.\""
+      }
+     ]
+    },
+    {
+     "pid": "p109",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L109",
+       "text": "- Reuse the existing `CapacityRequirements` type and existing `DeviceRequest.Capacity` allocation semantics from KEP-5075 unchanged, rather than defining new capacity-request semantics for the extended-resource path."
+      }
+     ]
+    },
+    {
+     "pid": "p114",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L114",
+       "text": "  The mapping from extended resource name to capacity amount is a fixed, administrator-declared property of the `DeviceClass`, exactly as the mapping from extended resource name to `DeviceClass` itself already is in KEP-5004."
+      }
+     ]
+    },
+    {
+     "pid": "p117",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L117",
+       "text": "  That existing KEP-5004 behavior is unchanged."
+      }
+     ]
+    },
+    {
+     "pid": "p118",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L118",
+       "text": "- Changing `DeviceRequest.Capacity` semantics, `CapacityRequestPolicy` evaluation, or any other part of the KEP-5075 allocation algorithm."
+      }
+     ]
+    },
+    {
+     "pid": "p121",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L121",
+       "text": "  Selectors are evaluated dynamically against whatever `ResourceSlice`s exist at scheduling time, the same reason KEP-5004 does not statically validate that a class's selectors match any devices at all."
+      }
+     ]
+    },
+    {
+     "pid": "p122",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L122",
+       "text": "  This is handled the same way KEP-5075 already handles an unsatisfiable capacity request: the pod stays unschedulable with an explanatory event."
+      }
+     ]
+    },
+    {
+     "pid": "p182",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L182",
+       "text": "  This is the same semantics KEP-5075 already defines for `Count > 1` combined with `Capacity`."
+      }
+     ]
+    },
+    {
+     "pid": "p184",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L184",
+       "text": "- As with any extended resource, a pod that requests fractional quantities (e.g. `500m`) will have them rejected the same way KEP-5004 already rejects non-integer extended resource quantities."
+      }
+     ]
+    },
+    {
+     "pid": "p190",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L190",
+       "text": "  This is not a new failure mode introduced by this KEP. KEP-5075 already has the identical risk for hand-written `ResourceClaim`s with a bad `capacity.requests` entry, and it is mitigated the same way."
+      }
+     ]
+    },
+    {
+     "pid": "p193",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L193",
+       "text": "  This is called out in Notes/Constraints/Caveats and Design Details, and will be documented in the user-facing docs for this feature with a worked example, rather than relying on the reader to infer it from KEP-5075."
+      }
+     ]
+    },
+    {
+     "pid": "p195",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L195",
+       "text": "  Mitigated by validation requiring `DRAConsumableCapacity` to be enabled whenever `extendedResourceCapacityRequests` is set, matching how KEP-5075 itself gates `Capacity`, `AllowMultipleAllocations`, and `RequestPolicy` (see [Validation](#validation))."
+      }
+     ]
+    },
+    {
+     "pid": "p199",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L199",
+       "text": "  No `ResourceClaim` is created in that case either: the synthesized claim is only staged and created at `PreBind`, after a device has actually been allocated for it (unchanged from KEP-5004's existing behavior), so an unsatisfiable pod never leaves behind a persisted, unallocated `ResourceClaim` with an out-of-date spec."
+      }
+     ]
+    },
+    {
+     "pid": "p244",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L244",
+       "text": "`CapacityRequirements` is the existing type introduced by KEP-5075 (`Requests map[QualifiedName]resource.Quantity`), no new type is introduced."
+      }
+     ]
+    },
+    {
+     "pid": "p249",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L249",
+       "text": "  Otherwise it is dropped on write, following the standard feature-gate-drop-on-disable pattern also used by `ExtendedResourceName` and by the KEP-5075 fields."
+      }
+     ]
+    },
+    {
+     "pid": "p289",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L289",
+       "text": "The synthesized `DeviceRequest` simply now carries a `Capacity` value the existing KEP-5075 allocation code already knows how to honor."
+      }
+     ]
+    },
+    {
+     "pid": "p294",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L294",
+       "text": "- **KEP-5004 (DRA Extended Resource):** this KEP is purely additive to it. Any `DeviceClass` that does not set `extendedResourceCapacityRequests` behaves exactly as it does today."
+      }
+     ]
+    },
+    {
+     "pid": "p295",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L295",
+       "text": "- **KEP-5075 (DRA Consumable Capacity):** this KEP does not change `CapacityRequirements`, `CapacityRequestPolicy`, `Device.Capacity`, or the allocation algorithm. It only changes how one more `DeviceRequest.Capacity` value can originate (from a `DeviceClass`, via the extended-resource synthesis path, instead of only from a hand-written `ResourceClaim`)."
+      }
+     ]
+    },
+    {
+     "pid": "p306",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L306",
+       "text": "None. This KEP builds entirely on the existing `DynamicResources` scheduler plugin test scaffolding introduced for KEP-5004 and KEP-5075."
+      }
+     ]
+    },
+    {
+     "pid": "p312",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L312",
+       "text": "- `pkg/scheduler/framework/plugins/dynamicresources`: `createResourceRequestAndMappings`/`createRequestsAndMappings` produce a `DeviceRequest` with the expected `Capacity` value when the resolved class sets `extendedResourceCapacityRequests`, and an unset `Capacity` when it does not (regression coverage for the KEP-5004 behavior staying unchanged)."
+      }
+     ]
+    },
+    {
+     "pid": "p355",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L355",
+       "text": "- **Downgrade:** on downgrade to a version without this feature, or with the gate disabled, `ExtendedResourceCapacityRequests` is dropped from `DeviceClass` objects on next write, following the same drop-on-disable pattern KEP-5075 already documents for its own fields."
+      }
+     ]
+    },
+    {
+     "pid": "p356",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L356",
+       "text": "  `DeviceClass` objects that relied on it revert to KEP-5004's behavior of requesting devices with the default capacity consumption for their extended resource."
+      }
+     ]
+    },
+    {
+     "pid": "p358",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L358",
+       "text": "- Already-allocated `ResourceClaim`s (and their `ConsumedCapacity`/`ShareID` allocation results) are unaffected by this KEP's downgrade path in exactly the way KEP-5075 already documents, since this KEP does not touch `ResourceClaimStatus`."
+      }
+     ]
+    },
+    {
+     "pid": "p436",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L436",
+       "text": "    field (`ConsumedCapacity`, introduced by KEP-5075) reflects the capacity amount requested through"
+      }
+     ]
+    },
+    {
+     "pid": "p455",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L455",
+       "text": "None identified beyond what KEP-5004 and KEP-5075 already expose."
+      }
+     ]
+    },
+    {
+     "pid": "p470",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L470",
+       "text": "Synthesized `ResourceClaim` creation during scheduling is unchanged in frequency from KEP-5004, one per container per extended resource same as today, only its content differs by one additional populated field."
+      }
+     ]
+    },
+    {
+     "pid": "p474",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L474",
+       "text": "No. `ExtendedResourceCapacityRequests` reuses the existing `CapacityRequirements` type from KEP-5075."
+      }
+     ]
+    },
+    {
+     "pid": "p482",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L482",
+       "text": "`DeviceClass` objects that opt in grow by the size of one `CapacityRequirements` map entry per referenced capacity name (comparable to the per-device growth KEP-5075 already documented as small, on the order of tens to low hundreds of bytes). Synthesized `ResourceClaim`s gain one additional populated field (`Capacity`) they did not have before, which is already accounted for in KEP-5075's own object-size analysis for `DeviceRequest.Capacity`."
+      }
+     ]
+    },
+    {
+     "pid": "p495",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L495",
+       "text": "No new exhaustion vector beyond what KEP-5075 already analyzed for `Capacity`-bearing `DeviceRequest`s in general."
+      }
+     ]
+    },
+    {
+     "pid": "p511",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L511",
+       "text": "Same triage path as any other `DynamicResources` scheduling latency regression: check `scheduler_plugin_execution_duration_seconds{plugin=\"DynamicResources\"}`, and since this KEP adds no new computation to the hot path (a single field copy), a regression localized to this feature would point at an issue in the underlying KEP-5075 capacity-aware allocation algorithm rather than in this KEP's own, minimal addition."
+      }
+     ]
+    },
+    {
+     "pid": "p521",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L521",
+       "text": "  This is an inherent property of building on top of KEP-5075 rather than a drawback specific to this KEP's design."
+      }
+     ]
+    },
+    {
+     "pid": "p528",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L528",
+       "text": "- **Let the extended resource *quantity* itself encode the capacity amount** (e.g. `nvidia.com/gpu.shared: 2` meaning \"2 shares of one device,\" rather than \"2 independent 1-share devices\"). Rejected: this would special-case extended-resource quantity semantics in a way that diverges from every other extended resource in Kubernetes (where quantity has always meant \"how many,\" not \"how much of one\"), and it would not compose with `Count`-based allocation the way the rest of DRA already does. Keeping `Count` meaning \"how many independent allocations\" and `extendedResourceCapacityRequests` meaning \"how big is each one\" keeps this KEP's addition consistent with both KEP-5004 and KEP-5075's existing semantics, at the cost of the naming subtlety called out in Risks and Mitigations."
+      }
+     ]
+    },
+    {
+     "pid": "p529",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L529",
+       "text": "- **Put the capacity mapping on the pod/container instead of the `DeviceClass`** (e.g. a pod annotation or a new Pod API field requesting a specific share count alongside the extended resource). Rejected: this reintroduces exactly the DRA-awareness-in-the-pod-spec problem that KEP-5004 exists to avoid, and duplicates functionality `ResourceClaim`/`ResourceClaimTemplate` already provide for workloads willing to be DRA-aware."
+      }
+     ]
+    },
+    {
+     "pid": "p536",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L536",
+       "text": "  Fields the scheduler must understand and act on at allocation time, like `Capacity`, are a different category, and are better served by their own explicit, reviewed field each time, as KEP-5075 did for `Capacity` itself and as this KEP proposes to do again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D26",
+   "passages": [
+    {
+     "pid": "p1",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-storage/6011-controller-get-node-info/README.md#L1",
+       "text": "# KEP-6011: CSI ControllerGetNodeInfo"
+      }
+     ]
+    },
+    {
+     "pid": "p105",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-storage/6011-controller-get-node-info/README.md#L105",
+       "text": "4. **Dynamic updates**: [KEP-4876](https://kep.k8s.io/4876) made `CSINode.Spec.Drivers[*].Allocatable.Count` mutable and introduced periodic and failure-triggered updates via `NodeGetInfo`. This KEP moves the update source to the controller side while preserving those refresh mechanisms."
+      }
+     ]
+    },
+    {
+     "pid": "p281",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-storage/6011-controller-get-node-info/README.md#L281",
+       "text": "4. Skip the KEP-4876 `NodeGetInfo` calls (periodic and after `RESOURCE_EXHAUSTED`) for this driver, as external-attacher takes over. kubelet retains the existing KEP-4876 Pod failure behavior for `RESOURCE_EXHAUSTED`."
+      }
+     ]
+    },
+    {
+     "pid": "p312",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-storage/6011-controller-get-node-info/README.md#L312",
+       "text": "2. Call `ControllerGetNodeInfo` after `ControllerPublishVolume` returns `RESOURCE_EXHAUSTED` if `CSIDriver.Spec.NodeAllocatableUpdatePeriodSeconds` is set (capacity correction, building on KEP-4876)"
+      }
+     ]
+    },
+    {
+     "pid": "p313",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-storage/6011-controller-get-node-info/README.md#L313",
+       "text": "3. Call `ControllerGetNodeInfo` periodically if `CSIDriver.Spec.NodeAllocatableUpdatePeriodSeconds` is set (periodic refresh, building on KEP-4876)"
+      }
+     ]
+    },
+    {
+     "pid": "p375",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-storage/6011-controller-get-node-info/README.md#L375",
+       "text": "**Integration with KEP-4876**: When a driver supports `ControllerGetNodeInfo`, external-attacher takes over the responsibilities that KEP-4876 assigns to kubelet:"
+      }
+     ]
+    },
+    {
+     "pid": "p377",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-storage/6011-controller-get-node-info/README.md#L377",
+       "text": "| Responsibility | KEP-4876 (kubelet) | KEP-6011 (external-attacher) |"
+      }
+     ]
+    },
+    {
+     "pid": "p409",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-storage/6011-controller-get-node-info/README.md#L409",
+       "text": "The reported limit may therefore be temporarily stale; periodic and failure-triggered updates from KEP-4876, when configured, allow it to be refreshed."
+      }
+     ]
+    },
+    {
+     "pid": "p881",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-storage/6011-controller-get-node-info/README.md#L881",
+       "text": "However, reactive error handling remains necessary as a complement to proactive reporting. Out-of-band volume attachments (manually attached disks, network interfaces) can always occur, so the CO must handle violations after the fact. The existing `RESOURCE_EXHAUSTED` → re-query mechanism (KEP-4876) serves this purpose and is unchanged by this KEP."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D27",
+   "passages": [
+    {
+     "pid": "p1",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6035-exec-session-identity/README.md#L1",
+       "text": "# KEP-6035: Exec Session Identity Propagation"
+      }
+     ]
+    },
+    {
+     "pid": "p513",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6035-exec-session-identity/README.md#L513",
+       "text": "- 2026-04-28: KEP-6035 created (exec session identity propagation via audit ID)"
+      }
+     ]
+    },
+    {
+     "pid": "p514",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6035-exec-session-identity/README.md#L514",
+       "text": "- 2026-05-18: KEP-6090 created (CRI exec environment variable injection primitive)"
+      }
+     ]
+    },
+    {
+     "pid": "p516",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6035-exec-session-identity/README.md#L516",
+       "text": "- 2026-06-15: KEP-6035 and KEP-6090 merged into this KEP per reviewer feedback; CRI primitive and audit ID propagation are presented as a single coherent proposal"
+      }
+     ]
+    },
+    {
+     "pid": "p534",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "keps/sig-node/6035-exec-session-identity/README.md#L534",
+       "text": "KEP-6090 was initially proposed as a standalone KEP for the CRI `ExecRequest.envs` primitive, with KEP-6035 as the first consumer. Reviewers noted that KEP-6035 implicitly depended on KEP-6090 without stating it, and requested that the two be compressed into one. Landing a CRI-only change with no user-visible consumer in the same release is also harder to justify to SIGs. The merged KEP presents a coherent end-to-end story with a clear motivation, from the structural gap in the API server through to the CRI contract and runtime injection."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "D28",
+   "passages": [
+    {
+     "pid": "s296",
+     "title": "Natural source passage",
+     "sentences": [
+      {
+       "sid": "jira:SPARK-20527#S296",
+       "text": "For this issue, I think it duplicates SPARK-12467 in this case."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "did": "D01",
+   "a": "KEP-2340",
+   "b": "KEP-4988",
+   "cand_sid": "keps/sig-api-machinery/6404-apiserver-write-throughput/README.md#L115",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D02",
+   "a": "KEP-3973",
+   "b": "KEP-5882",
+   "cand_sid": "keps/sig-apps/3973-consider-terminating-pods-deployment/README.md#L625",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D03",
+   "a": "KEP-1885",
+   "b": "KEP-1491",
+   "cand_sid": "keps/sig-architecture/3935-oldest-node-newest-control-plane/README.md#L381",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D04",
+   "a": "KEP-1287",
+   "b": "KEP-4381",
+   "cand_sid": "keps/sig-node/2570-memory-qos/README.md#L355",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D05",
+   "a": "KEP-1287",
+   "b": "KEP-2400",
+   "cand_sid": "keps/sig-node/2570-memory-qos/README.md#L355",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D06",
+   "a": "KEP-4381",
+   "b": "KEP-2400",
+   "cand_sid": "keps/sig-node/2570-memory-qos/README.md#L355",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D07",
+   "a": "KEP-1287",
+   "b": "KEP-2837",
+   "cand_sid": "keps/sig-node/5419-pod-level-resources-in-place-resize/README.md#L353",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D08",
+   "a": "KEP-3857",
+   "b": "KEP-4639",
+   "cand_sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L638",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D09",
+   "a": "KEP-3857",
+   "b": "KEP-4639",
+   "cand_sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D10",
+   "a": "KEP-3857",
+   "b": "KEP-2400",
+   "cand_sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D11",
+   "a": "KEP-3857",
+   "b": "KEP-127",
+   "cand_sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D12",
+   "a": "KEP-4639",
+   "b": "KEP-2400",
+   "cand_sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D13",
+   "a": "KEP-4639",
+   "b": "KEP-127",
+   "cand_sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D14",
+   "a": "KEP-2400",
+   "b": "KEP-127",
+   "cand_sid": "keps/sig-node/5474-enable-writable-cgroups/README.md#L673",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D15",
+   "a": "KEP-1287",
+   "b": "KEP-3570",
+   "cand_sid": "keps/sig-node/5554-in-place-update-pod-resources-alongside-static-cpu-manager-policy/README.md#L124",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D16",
+   "a": "KEP-6035",
+   "b": "KEP-6090",
+   "cand_sid": "keps/sig-node/6035-exec-session-identity/README.md#L516",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D17",
+   "a": "KEP-1287",
+   "b": "KEP-5554",
+   "cand_sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L146",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D18",
+   "a": "KEP-5526",
+   "b": "KEP-5554",
+   "cand_sid": "keps/sig-node/6122-configurable-scaling-delay-with-pod-resource-exposure/README.md#L173",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D19",
+   "a": "KEP-4671",
+   "b": "KEP-5832",
+   "cand_sid": "keps/sig-scheduling/4671-gang-scheduling/README.md#L1899",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D20",
+   "a": "KEP-4671",
+   "b": "KEP-5832",
+   "cand_sid": "keps/sig-scheduling/5732-topology-aware-workload-scheduling/README.md#L219",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D21",
+   "a": "KEP-3015",
+   "b": "KEP-6089",
+   "cand_sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L150",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D22",
+   "a": "KEP-5547",
+   "b": "KEP-6276",
+   "cand_sid": "keps/sig-scheduling/6089-was-controller-apis/README.md#L1485",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D23",
+   "a": "KEP-5004",
+   "b": "KEP-5075",
+   "cand_sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L306",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D24",
+   "a": "KEP-5004",
+   "b": "KEP-5075",
+   "cand_sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L455",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D25",
+   "a": "KEP-5004",
+   "b": "KEP-5075",
+   "cand_sid": "keps/sig-scheduling/6406-dra-extended-resource-capacity/README.md#L528",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D26",
+   "a": "KEP-4876",
+   "b": "KEP-6011",
+   "cand_sid": "keps/sig-storage/6011-controller-get-node-info/README.md#L377",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D27",
+   "a": "KEP-6090",
+   "b": "KEP-6035",
+   "cand_sid": "keps/sig-node/6035-exec-session-identity/README.md#L534",
+   "scope": null,
+   "time": null
+  },
+  {
+   "did": "D28",
+   "a": "SPARK-20527",
+   "b": "SPARK-12467",
+   "cand_sid": "jira:SPARK-20527#S296",
+   "scope": null,
+   "time": null
+  }
+ ],
+ "typed_witnesses": {
+  "D02": {
+   "sid": "typed:D02",
+   "cand_sid": "keps/sig-apps/3973-consider-terminating-pods-deployment/README.md#L625",
+   "text": "KEP-3973 is a fork of KEP-5882"
+  }
+ }
+}

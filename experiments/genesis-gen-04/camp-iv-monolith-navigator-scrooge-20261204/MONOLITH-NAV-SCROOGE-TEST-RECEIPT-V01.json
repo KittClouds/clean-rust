@@ -1,0 +1,49 @@
+{
+  "schema": "genesis.monolith.nav-scrooge-test-receipt/v1",
+  "classification": "developmental_only",
+  "run_identity": "research:run:genesis-camp-iv:navigator-scrooge-20261204:a001",
+  "source_tree_sha256": "71a9c86654f9bac409ab2b7c8cc0bfd676c23122f28582d52af74fa40f247a21",
+  "feature_qualification": "o1_compact,w1_active,idx_p2,idx_p2_restart,ig01m_instrument",
+  "test_run": {
+    "command": "cargo test --offline --locked --no-default-features --features o1_compact,w1_active,idx_p2,idx_p2_restart,ig01m_instrument --lib --test ig01m_allocator --test ig01m_persistence --test idx_entropy_boundary --test ig01m_capacity_parity --bin idx_anatomy --bin ig01m-longprose -- --test-threads=1",
+    "status": "passed",
+    "passed_tests": {
+      "library_unit_tests": 62,
+      "idx_entropy_boundary": 2,
+      "allocator_positive_and_zero_allocation_controls": 1,
+      "capacity_treatment_exact_parity": 1,
+      "persistence_and_restart": 6
+    },
+    "failure_specific_restart_access_regression": "passed",
+    "stream_comparator_partial_prefix_regression": "passed"
+  },
+  "allocator_controls": {
+    "positive_control": "exact allocate, reallocate growth, deallocate call and byte deltas observed",
+    "negative_control": "zero alloc, realloc, free calls and unchanged live bytes observed"
+  },
+  "capacity_parity_scope": [
+    "ordered posting identities and impact bits",
+    "occurrence records",
+    "per-query candidate scores and score bits",
+    "candidate/menu order",
+    "packed outputs and delivery"
+  ],
+  "preserved_failed_attempts": [
+    {
+      "attempt": "initial restart test expectation",
+      "outcome": "failed before the restart suite passed",
+      "handling": "corrected the stale expected header-visit assertion; failed supervisor entry preserved"
+    },
+    {
+      "attempt": "initial P2-versus-R0 stream comparison",
+      "outcome": "failed with a false safety-cap diagnosis on a partial length prefix",
+      "handling": "repaired exact-read validation, added regression, then reran successfully"
+    },
+    {
+      "attempt": "initial four-pair summary invocation",
+      "outcome": "argument parser rejected paths before analysis and wrote no report",
+      "handling": "repeated with one explicit --pair per pair; corrected report passed"
+    }
+  ],
+  "no_source_text_or_protected_material_in_receipt": true
+}

@@ -1,0 +1,29 @@
+{
+  "cpu_embed_plus_cpu_retrieval_5040": {
+    "cpu_4doc_concurrent_ms": 695.5367,
+    "cpu_4doc_isolated_ms": 680.7642000000001,
+    "retrieval_concurrent_p50_ms": 3.5490999999999997,
+    "retrieval_concurrent_p95_ms": 5.186999999999999,
+    "retrieval_isolated_p50_ms": 3.375,
+    "retrieval_isolated_p95_ms": 3.5187
+  },
+  "cpu_embed_plus_gpu_g5": {
+    "cpu_4doc_concurrent_ms": 678.8414,
+    "cpu_4doc_isolated_ms": 680.7642000000001,
+    "cpu_slowdown_ratio": 0.9971755271502232,
+    "gpu_q32_concurrent_batch_per_s": 206.8609719807229,
+    "gpu_q32_concurrent_p50_ms": 4.6433,
+    "gpu_q32_isolated_batch_per_s": 99.2349777098393,
+    "gpu_q32_isolated_p50_ms": 5.5059000000000005,
+    "gpu_throughput_retention": 2.084557045859167
+  },
+  "frozen_runtime_selection_policy": {
+    "rule": "1) If gpu_busy_with_gen or free_vram_mib < 220 -> C01 CPU (zero VRAM); 2) Else if free_vram_mib < 450 or cold_load_budget_ms < 400 -> C01 GPU G5 HostPinned (~200 MiB VRAM, ~170ms load); 3) Else -> Sovereign CUDA FP16 for bulk batches (M > 32) or C01 GPU G5 for compact VRAM residency."
+  },
+  "gpu_generation_arms": "DEFERRED (no independent local LLM generative workload active in this session; not fabricated)",
+  "process_memory_end": {
+    "peak_working_set_bytes": 4082335744,
+    "private_usage_bytes": 3949383680,
+    "working_set_bytes": 3414982656
+  }
+}

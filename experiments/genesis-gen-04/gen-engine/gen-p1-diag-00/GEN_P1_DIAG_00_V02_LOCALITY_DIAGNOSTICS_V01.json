@@ -1,0 +1,33 @@
+{
+ "schema": "genesis.gp1_diag00.locality_diagnostics/v1",
+ "C1_max_local_group_coverage": {
+  "status": "BLOCKED_BY_TELEMETRY",
+  "reason": "The engine's dense index keeps per-occurrence positions internally (DensePos: field, pos, seg). No window or position summary is exported by the frozen ledger, the R23 raw run or the S01 records. Computing windows would need an additive read-only accessor, which is Stage B."
+ },
+ "C2_local_concentration": {
+  "status": "BLOCKED_BY_TELEMETRY",
+  "reason": "as C1"
+ },
+ "C3_minimum_covering_span": {
+  "status": "BLOCKED_BY_TELEMETRY",
+  "reason": "as C1"
+ },
+ "C4_local_anchor_configuration": {
+  "status": "BLOCKED_BY_TELEMETRY",
+  "reason": "as C1"
+ },
+ "windows_32_64_128": "not computed; no window size was selected",
+ "existing_feature_collision_audit_R23_GEN-ACQ_v02_cap_losses": {
+  "lost_strong_pairs_to_slot_cap": 6,
+  "exact_feature_collisions_with_admitted_tier2": 0,
+  "dominated_on_all_four_existing_features_by_an_admitted_tier2_competitor": 6,
+  "features": [
+   "cov_visible",
+   "cov_uniform",
+   "matched_groups",
+   "min_winner_df"
+  ],
+  "reading": "On every lost pair, some admitted Tier-2 competitor is at least as good on all four existing features. No collision exists. The existing features rank the competitor first. Whether local structure reverses that ordering is untested (n = 6)."
+ },
+ "null_hypothesis_status": "not tested: positional features are not exported in the frozen records"
+}

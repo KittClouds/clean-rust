@@ -1,0 +1,116 @@
+{
+  "campaign": "lexicon-chrysalis-v02",
+  "run_slug": "chrysalis-v02-n1-fix-20261205t234123z",
+  "title": "Chrysalis V02 N1 fix pass: bulk-finish semantics pinned per call (tests and contracts; no behaviour change)",
+  "summary": "Fix pass on V02 candidate (base 2ea87fc2). N1 from the terminal reconciliation is withdrawn as a defect: a failed finish leaves the buffer unchanged, and the keys it leaves buffered were committed by earlier Ok bulk_insert calls (V01 behaviour). Two injected-failure tests added (set and map); doc comments and the mutation-outcome and shell contracts state the per-call guarantee. No behaviour change; benchmarks not re-run. Tests: all-features release 52 passed, no-default release 43 passed, all-features debug 52 passed; clippy -D warnings clean in both feature sets. Cross-call all-or-nothing not implemented (owner decision). AI-only review, no human review; metadata-only.",
+  "status": "succeeded",
+  "config_sha256": {
+    "Cargo.toml": "cb8155565ea4188df6f096d5c7f219a4389e83c716b43b36c22feb8d1d1d4da6",
+    "Cargo.lock": "ab5377e035c4ba553690683ff088d66fde0ba458fa60682999097092e9740e93"
+  },
+  "source_sha256": {
+    "examples/bench_trace.rs": "3614dbfbf85784d6707f92e8db42de47a1db75de8d7822efbcfd4a7550a2b92a",
+    "examples/demo.rs": "4822b88bf0095247c5f96430081d2c27b6fd8e02d30e1ef55ebb1da587afdca7",
+    "src/checkpoint.rs": "7f1497e548f1018a9f6f8a6c1e112f3dad941485e1f759165b2af899b187efcc",
+    "src/core.rs": "ffc4fab03aeea4987a3b1c119be3613bbbe7d4ef342fbf6bf25200ae78e74ea5",
+    "src/error.rs": "48e33db9264945452888dd36a3e5132d6ff35cbb2943396d1e4cb6e5d563c699",
+    "src/lib.rs": "6e70f0f3e159b0e66258d34476f508d95f850b320256bacfc135c37c955d9a72",
+    "src/map/arena.rs": "d3a748e2a3b5e072529f40cc9a3acb3f17a156ddf7ad91e30e98a4c8fe70fa12",
+    "src/map/mod.rs": "c7ccdc4b4ee4cd2cc0e447669bc64dfcfd46fa78fb856a3e5ac4209a8f78d28c",
+    "src/map/snapshot.rs": "2e314fe38d9bbaa5363f487c27f50620033bcb041a9f6739acf04b05ee707ecc",
+    "src/map/stream.rs": "1db6f449858a4491711ed3607d2d57c2443b9722c0852357173e364054c6439c",
+    "src/metrics.rs": "6c1eec7f18d75d1f0d5d8520e333472a948b3d82c3ea4bcf1d875f07ce0e8fbe",
+    "src/rollback_tests.rs": "153d84926a047210f5350b15c0b754c39f9a5f748ab32178ef116e86742cc7be",
+    "src/set/arena.rs": "d743c636c8928347f2f5ee53ab0bdf71e16b99fefd0771b6c2a22f7fb60d74b8",
+    "src/set/mod.rs": "05967308cf5e97ca0047da3c12879e9e22b58009e5ec060bd2d8236cadbd3e06",
+    "src/set/snapshot.rs": "53b19c415e5fbb4aed0c407759fa2bdabdcf08c990fdd3b6de56288a72bb0148",
+    "src/set/stream.rs": "10d4017380ffe7a0505f5f552d37322483ffd52ad47d3ce056a4b863c19bd055",
+    "src/types.rs": "54e9dbdf5842d6455f18b53a039d71f4973e3772fb6471dfedc2fdb9a4782fb1",
+    "tests/e2e.rs": "a25e043b2c15bfd0a2ece30dc942963933a66b26498f5a7d94200c8471fdf9aa",
+    "tests/v02_contracts.rs": "5f815b0450f11c671061a649b4175844eed464faf9d38e73da8314a68181d2ab",
+    "tests/v02_differential.rs": "4f5d1aa497517c141c90a52189024f89c99c856adbf24f0679ed177d0f45c857"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), Chrysalis V02 builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "rust",
+    "incremental-fst",
+    "chrysalis",
+    "v02",
+    "verification",
+    "standalone-crate",
+    "n1-fix",
+    "bulk-finish"
+  ],
+  "artifacts": [
+    {
+      "path": "./receipts/n1-fix-test-all-features-release.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "cargo test --all-features --release (52 passed)"
+    },
+    {
+      "path": "./receipts/n1-fix-test-no-default-features-release.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "cargo test --no-default-features --release (43 passed)"
+    },
+    {
+      "path": "./receipts/n1-fix-test-all-features-debug.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "cargo test --all-features debug, overflow checks on (52 passed)"
+    },
+    {
+      "path": "./receipts/n1-fix-clippy-all-features.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "clippy --all-targets --all-features -D warnings (exit 0)"
+    },
+    {
+      "path": "./receipts/n1-fix-clippy-no-default-features.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "clippy --all-targets --no-default-features -D warnings (exit 0)"
+    },
+    {
+      "path": "./receipts/v02-n1-fix-source-manifest.sha256.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "sha256 manifest of V02 N1-fix crate sources (22 entries)"
+    },
+    {
+      "path": "./v02/N1-FIX-PASS-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "N1 fix pass: withdrawn as a defect, pinned per call, verification and owner decision"
+    },
+    {
+      "path": "./v02/CHRYSALIS-MUTATION-OUTCOME-CONTRACT-V01.md",
+      "artifact_class": "design",
+      "media_type": "text/markdown",
+      "label": "mutation outcome contract, bulk section now per call"
+    },
+    {
+      "path": "./v02/CHRYSALIS-SHELL-CONTRACT-V01.md",
+      "artifact_class": "design",
+      "media_type": "text/markdown",
+      "label": "shell contract, S1 scoped per call with new evidence"
+    },
+    {
+      "path": "./v02/TERMINAL-GATE-RECONCILIATION-V01.md",
+      "artifact_class": "design",
+      "media_type": "text/markdown",
+      "label": "terminal gate reconciliation with section 14 addendum on N1"
+    }
+  ]
+}

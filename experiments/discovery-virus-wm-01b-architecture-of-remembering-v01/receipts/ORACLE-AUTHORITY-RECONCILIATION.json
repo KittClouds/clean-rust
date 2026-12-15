@@ -1,0 +1,474 @@
+{
+  "contract": "wm01b.oracle-authority-reconciliation/v1",
+  "generation_id": "DVRVGEN2:4c5ae2d2d9e1cd5f",
+  "generation_sha256": "4c5ae2d2d9e1cd5f6ad3945892b9097e812480f0ec79912a02b9cd832cced61a",
+  "treatment_classifications": [
+    {
+      "treatment_id": "L0_BASELINE_FROZEN_OFFICIAL",
+      "authority_class": "OPERATIONAL_TARGET_BLIND",
+      "source_ref": "src/consumers/mod.rs:1611-1617",
+      "uses_gold_target_mask": false,
+      "uses_gold_links_or_clusters": false,
+      "uses_gold_labels": false,
+      "notes": "Frozen DVRVGEN2 / DV7CAP01 output with deferral ON (tau_defer=0.40); gold used post-hoc for scoring only."
+    },
+    {
+      "treatment_id": "L0_BASELINE_OA10_NO_DEFERRAL",
+      "authority_class": "OPERATIONAL_TARGET_BLIND",
+      "source_ref": "src/consumers/mod.rs:299-307,1611-1617",
+      "uses_gold_target_mask": false,
+      "uses_gold_links_or_clusters": false,
+      "uses_gold_labels": false,
+      "notes": "Diagnostic comparator disabling deferral (EntityTypeUnknown -> EntityTyped(best_type))."
+    },
+    {
+      "treatment_id": "OPERATIONAL_ANCHOR_FRONTIER",
+      "authority_class": "OPERATIONAL_TARGET_BLIND",
+      "source_ref": "src/bin/wm01a_rv01_run.rs:872-928",
+      "uses_gold_target_mask": false,
+      "uses_gold_links_or_clusters": false,
+      "uses_gold_labels": false,
+      "notes": "Thresholding on operational (q, best_type_prob) only; unannotated_pred counts EntityTyped only (102 vs 138 in W2)."
+    },
+    {
+      "treatment_id": "L1_ENLARGED_LOCAL_WINDOW_W1_W3_W5",
+      "authority_class": "EVALUATOR_ADDRESSED",
+      "source_ref": "src/consumers/mod.rs:1653-1723",
+      "uses_gold_target_mask": true,
+      "uses_gold_links_or_clusters": true,
+      "uses_gold_labels": false,
+      "notes": "Masks targets via !c.is_gold_entity, retrieves witnesses via evaluator-only identity_cluster_id + doc.relations filtered to |sd|<=W, and reads operational orig_disps[wi]. Also repairs EntityOutOfOntology on gold OOO spans into EntityTyped."
+    },
+    {
+      "treatment_id": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+      "authority_class": "EVALUATOR_ADDRESSED",
+      "source_ref": "src/consumers/mod.rs:1653-1723",
+      "uses_gold_target_mask": true,
+      "uses_gold_links_or_clusters": true,
+      "uses_gold_labels": false,
+      "notes": "Same evaluator-addressed target mask and gold cluster/edge addressing as L1, restricted to w.start_byte < c.start_byte and excluding OmniscientWriterGold edges."
+    },
+    {
+      "treatment_id": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+      "authority_class": "EVALUATOR_ADDRESSED",
+      "source_ref": "src/consumers/mod.rs:1653-1723",
+      "uses_gold_target_mask": true,
+      "uses_gold_links_or_clusters": true,
+      "uses_gold_labels": false,
+      "notes": "Evaluator-addressed bidirectional repair over gold cluster/edge links (Identity/Apposition/Copular; excludes Bridging; double-counts cluster+edge witnesses)."
+    },
+    {
+      "treatment_id": "MINIMUM_WITNESS_L3_CURVE_K0",
+      "authority_class": "OPERATIONAL_TARGET_BLIND",
+      "source_ref": "src/bin/wm01a_rv01_run.rs:948-950",
+      "uses_gold_target_mask": false,
+      "uses_gold_links_or_clusters": false,
+      "uses_gold_labels": false,
+      "notes": "max_k=0 skips repair loop, reproducing L0_BASELINE_FROZEN."
+    },
+    {
+      "treatment_id": "MINIMUM_WITNESS_L3_CURVE_K1_K2_K3_ALL",
+      "authority_class": "EVALUATOR_ADDRESSED",
+      "source_ref": "src/bin/wm01a_rv01_run.rs:982-1037",
+      "uses_gold_target_mask": true,
+      "uses_gold_links_or_clusters": true,
+      "uses_gold_labels": false,
+      "notes": "Evaluator-addressed like L3, but deduplicates cluster+edge witnesses via BTreeSet<usize> before nearest-k sorting."
+    },
+    {
+      "treatment_id": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+      "authority_class": "PRIVILEGED_ORACLE",
+      "source_ref": "src/consumers/mod.rs:1666-1675",
+      "uses_gold_target_mask": true,
+      "uses_gold_links_or_clusters": true,
+      "uses_gold_labels": true,
+      "notes": "Directly assigns gold_mapped_type / EntityOutOfOntology on all AccessibleExact gold entities."
+    },
+    {
+      "treatment_id": "W1_OUTCOME_AND_ACCESSIBILITY_CENSUS",
+      "authority_class": "OPERATIONAL_TARGET_BLIND",
+      "source_ref": "src/consumers/mod.rs:1248-1300",
+      "uses_gold_target_mask": false,
+      "uses_gold_links_or_clusters": false,
+      "uses_gold_labels": false,
+      "notes": "Generator is target-blind L0; evaluator classifies outcomes post-hoc."
+    },
+    {
+      "treatment_id": "W1_WITNESS_REACHABILITY_AND_DISTANCE",
+      "authority_class": "EVALUATOR_ADDRESSED",
+      "source_ref": "src/consumers/mod.rs:1342-1444",
+      "uses_gold_target_mask": true,
+      "uses_gold_links_or_clusters": true,
+      "uses_gold_labels": false,
+      "notes": "Includes Bridging edges in addition to Identity/Apposition/Copular; evaluates operational EntityTyped witnesses on target failure opportunities."
+    },
+    {
+      "treatment_id": "W1_CUE_FIDELITY_AND_SURFACE_TWINS",
+      "authority_class": "PRIVILEGED_ORACLE",
+      "source_ref": "src/bin/wm01a_rv01_run.rs:774-823; src/consumers/mod.rs:1369-1455",
+      "uses_gold_target_mask": true,
+      "uses_gold_links_or_clusters": true,
+      "uses_gold_labels": true,
+      "notes": "Diagnostic oracle-stratified measurements reading c.gold_mapped_type to measure cue agreement and surface twin label diversity."
+    }
+  ],
+  "pred_admitted_minus_exact_tp_invariance": {
+    "da_reg_326": [
+      {
+        "tier": "L0_BASELINE_FROZEN",
+        "pred_admitted": 13446,
+        "exact_tp": 6346,
+        "pred_adm_minus_exact_tp": 7100,
+        "unannotated_pred": 0
+      },
+      {
+        "tier": "L1_ENLARGED_LOCAL_WINDOW",
+        "pred_admitted": 14485,
+        "exact_tp": 7385,
+        "pred_adm_minus_exact_tp": 7100,
+        "unannotated_pred": 0
+      },
+      {
+        "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+        "pred_admitted": 14810,
+        "exact_tp": 7710,
+        "pred_adm_minus_exact_tp": 7100,
+        "unannotated_pred": 0
+      },
+      {
+        "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+        "pred_admitted": 15539,
+        "exact_tp": 8439,
+        "pred_adm_minus_exact_tp": 7100,
+        "unannotated_pred": 0
+      },
+      {
+        "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+        "pred_admitted": 19587,
+        "exact_tp": 12487,
+        "pred_adm_minus_exact_tp": 7100,
+        "unannotated_pred": 0
+      }
+    ],
+    "da_select_redocred_154": [
+      {
+        "tier": "L0_BASELINE_FROZEN",
+        "pred_admitted": 3056,
+        "exact_tp": 1888,
+        "pred_adm_minus_exact_tp": 1168,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L1_ENLARGED_LOCAL_WINDOW",
+        "pred_admitted": 3343,
+        "exact_tp": 2175,
+        "pred_adm_minus_exact_tp": 1168,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+        "pred_admitted": 3257,
+        "exact_tp": 2089,
+        "pred_adm_minus_exact_tp": 1168,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+        "pred_admitted": 3448,
+        "exact_tp": 2280,
+        "pred_adm_minus_exact_tp": 1168,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+        "pred_admitted": 4376,
+        "exact_tp": 3208,
+        "pred_adm_minus_exact_tp": 1168,
+        "unannotated_pred": 138
+      }
+    ],
+    "da_select_craft_6": [
+      {
+        "tier": "L0_BASELINE_FROZEN",
+        "pred_admitted": 1284,
+        "exact_tp": 422,
+        "pred_adm_minus_exact_tp": 862,
+        "unannotated_pred": 0
+      },
+      {
+        "tier": "L1_ENLARGED_LOCAL_WINDOW",
+        "pred_admitted": 1286,
+        "exact_tp": 424,
+        "pred_adm_minus_exact_tp": 862,
+        "unannotated_pred": 0
+      },
+      {
+        "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+        "pred_admitted": 1299,
+        "exact_tp": 437,
+        "pred_adm_minus_exact_tp": 862,
+        "unannotated_pred": 0
+      },
+      {
+        "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+        "pred_admitted": 1309,
+        "exact_tp": 447,
+        "pred_adm_minus_exact_tp": 862,
+        "unannotated_pred": 0
+      },
+      {
+        "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+        "pred_admitted": 1992,
+        "exact_tp": 1130,
+        "pred_adm_minus_exact_tp": 862,
+        "unannotated_pred": 0
+      }
+    ],
+    "da_select_160_clean": [
+      {
+        "tier": "L0_BASELINE_FROZEN",
+        "pred_admitted": 4340,
+        "exact_tp": 2310,
+        "pred_adm_minus_exact_tp": 2030,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L1_ENLARGED_LOCAL_WINDOW",
+        "pred_admitted": 4629,
+        "exact_tp": 2599,
+        "pred_adm_minus_exact_tp": 2030,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+        "pred_admitted": 4556,
+        "exact_tp": 2526,
+        "pred_adm_minus_exact_tp": 2030,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+        "pred_admitted": 4757,
+        "exact_tp": 2727,
+        "pred_adm_minus_exact_tp": 2030,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+        "pred_admitted": 6368,
+        "exact_tp": 4338,
+        "pred_adm_minus_exact_tp": 2030,
+        "unannotated_pred": 138
+      }
+    ],
+    "combined_486": [
+      {
+        "tier": "L0_BASELINE_FROZEN",
+        "pred_admitted": 17786,
+        "exact_tp": 8656,
+        "pred_adm_minus_exact_tp": 9130,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L1_ENLARGED_LOCAL_WINDOW",
+        "pred_admitted": 19114,
+        "exact_tp": 9984,
+        "pred_adm_minus_exact_tp": 9130,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L2_CAUSAL_OPERATIONAL_DISCOURSE",
+        "pred_admitted": 19366,
+        "exact_tp": 10236,
+        "pred_adm_minus_exact_tp": 9130,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L3_BIDIRECTIONAL_OPERATIONAL_DISCOURSE",
+        "pred_admitted": 20296,
+        "exact_tp": 11166,
+        "pred_adm_minus_exact_tp": 9130,
+        "unannotated_pred": 138
+      },
+      {
+        "tier": "L4_PRIVILEGED_GOLD_ORACLE_UPPER_BOUND",
+        "pred_admitted": 25955,
+        "exact_tp": 16825,
+        "pred_adm_minus_exact_tp": 9130,
+        "unannotated_pred": 138
+      }
+    ]
+  },
+  "l3_double_counting_and_edge_ablation": {
+    "da_reg_326": {
+      "main_l3_double_counted_cluster_plus_edge_repair_ooo": {
+        "exact_tp": 8439,
+        "joint_tp": 5493,
+        "pred_admitted": 15539,
+        "pred_typed": 13950,
+        "exact_f1": 0.4694070530648571,
+        "joint_f1": 0.37331792850346607
+      },
+      "dedup_witnesses_repair_ooo_matches_k_curve_all": {
+        "exact_tp": 8439,
+        "joint_tp": 5473,
+        "pred_admitted": 15539,
+        "pred_typed": 13950,
+        "exact_f1": 0.4694070530648571,
+        "joint_f1": 0.3719586788092973
+      },
+      "dedup_witnesses_preserve_hit_ooo": {
+        "exact_tp": 8439,
+        "joint_tp": 5447,
+        "pred_admitted": 15539,
+        "pred_typed": 13877,
+        "exact_f1": 0.4694070530648571,
+        "joint_f1": 0.37111224663600756
+      },
+      "dedup_witnesses_with_bridging_edges": {
+        "exact_tp": 8454,
+        "joint_tp": 5476,
+        "pred_admitted": 15554,
+        "pred_typed": 13966,
+        "exact_f1": 0.47004531428094853,
+        "joint_f1": 0.37196033147670154
+      }
+    },
+    "da_select_redocred_154": {
+      "main_l3_double_counted_cluster_plus_edge_repair_ooo": {
+        "exact_tp": 2280,
+        "joint_tp": 1248,
+        "pred_admitted": 3448,
+        "pred_typed": 3127,
+        "exact_f1": 0.6687197536295644,
+        "joint_f1": 0.42441761605169187
+      },
+      "dedup_witnesses_repair_ooo_matches_k_curve_all": {
+        "exact_tp": 2280,
+        "joint_tp": 1250,
+        "pred_admitted": 3448,
+        "pred_typed": 3127,
+        "exact_f1": 0.6687197536295644,
+        "joint_f1": 0.4250977724876722
+      },
+      "dedup_witnesses_preserve_hit_ooo": {
+        "exact_tp": 2280,
+        "joint_tp": 1240,
+        "pred_admitted": 3448,
+        "pred_typed": 3115,
+        "exact_f1": 0.6687197536295644,
+        "joint_f1": 0.42255920940535013
+      },
+      "dedup_witnesses_with_bridging_edges": {
+        "exact_tp": 2280,
+        "joint_tp": 1250,
+        "pred_admitted": 3448,
+        "pred_typed": 3127,
+        "exact_f1": 0.6687197536295644,
+        "joint_f1": 0.4250977724876722
+      }
+    },
+    "da_select_craft_6": {
+      "main_l3_double_counted_cluster_plus_edge_repair_ooo": {
+        "exact_tp": 447,
+        "joint_tp": 0,
+        "pred_admitted": 1309,
+        "pred_typed": 431,
+        "exact_f1": 0.20887850467289718,
+        "joint_f1": 0
+      },
+      "dedup_witnesses_repair_ooo_matches_k_curve_all": {
+        "exact_tp": 447,
+        "joint_tp": 0,
+        "pred_admitted": 1309,
+        "pred_typed": 431,
+        "exact_f1": 0.20887850467289718,
+        "joint_f1": 0
+      },
+      "dedup_witnesses_preserve_hit_ooo": {
+        "exact_tp": 447,
+        "joint_tp": 0,
+        "pred_admitted": 1309,
+        "pred_typed": 430,
+        "exact_f1": 0.20887850467289718,
+        "joint_f1": 0
+      },
+      "dedup_witnesses_with_bridging_edges": {
+        "exact_tp": 447,
+        "joint_tp": 0,
+        "pred_admitted": 1309,
+        "pred_typed": 431,
+        "exact_f1": 0.20887850467289718,
+        "joint_f1": 0
+      }
+    },
+    "da_select_160_clean": {
+      "main_l3_double_counted_cluster_plus_edge_repair_ooo": {
+        "exact_tp": 2727,
+        "joint_tp": 1248,
+        "pred_admitted": 4757,
+        "pred_typed": 3558,
+        "exact_f1": 0.4913956212271376,
+        "joint_f1": 0.39543726235741444
+      },
+      "dedup_witnesses_repair_ooo_matches_k_curve_all": {
+        "exact_tp": 2727,
+        "joint_tp": 1250,
+        "pred_admitted": 4757,
+        "pred_typed": 3558,
+        "exact_f1": 0.4913956212271376,
+        "joint_f1": 0.3960709759188846
+      },
+      "dedup_witnesses_preserve_hit_ooo": {
+        "exact_tp": 2727,
+        "joint_tp": 1240,
+        "pred_admitted": 4757,
+        "pred_typed": 3545,
+        "exact_f1": 0.4913956212271376,
+        "joint_f1": 0.3937132878234641
+      },
+      "dedup_witnesses_with_bridging_edges": {
+        "exact_tp": 2727,
+        "joint_tp": 1250,
+        "pred_admitted": 4757,
+        "pred_typed": 3558,
+        "exact_f1": 0.4913956212271376,
+        "joint_f1": 0.3960709759188846
+      }
+    },
+    "combined_486": {
+      "main_l3_double_counted_cluster_plus_edge_repair_ooo": {
+        "exact_tp": 11166,
+        "joint_tp": 6741,
+        "pred_admitted": 20296,
+        "pred_typed": 17508,
+        "exact_f1": 0.474593560726809,
+        "joint_f1": 0.3772243984331281
+      },
+      "dedup_witnesses_repair_ooo_matches_k_curve_all": {
+        "exact_tp": 11166,
+        "joint_tp": 6723,
+        "pred_admitted": 20296,
+        "pred_typed": 17508,
+        "exact_f1": 0.474593560726809,
+        "joint_f1": 0.3762171236709569
+      },
+      "dedup_witnesses_preserve_hit_ooo": {
+        "exact_tp": 11166,
+        "joint_tp": 6687,
+        "pred_admitted": 20296,
+        "pred_typed": 17422,
+        "exact_f1": 0.474593560726809,
+        "joint_f1": 0.375105177539687
+      },
+      "dedup_witnesses_with_bridging_edges": {
+        "exact_tp": 11181,
+        "joint_tp": 6726,
+        "pred_admitted": 20311,
+        "pred_typed": 17524,
+        "exact_f1": 0.47507966857871253,
+        "joint_f1": 0.37621657903568634
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "binding_contract": {
+    "rule": "prediction_commit_before_truth_open=true",
+    "seal_root": "c7f5756b42474481f6e1e5cc2abf18d88e532d6c2583a969d7b2f3be1f3f7d0a"
+  },
+  "bound_source_hashes": {
+    "gf1_p0_audit.py": "2ba1f8625a0afefc7427d0ed4483a7fb5bb7009213f8c4676d8a77392597a656",
+    "gf1_p0_execute.py": "3f84ad694aaa9faf769cb23e6e7e12a9a765f01288dca748c5d3364572ce6bb3"
+  },
+  "campaign": "ff-ub-greenfield-00-v01",
+  "coexisting_stop_conditions": [
+    "INFORMATION_BOUNDARY_FAILURE",
+    "HOST_TOTAL_MEMORY_BELOW_FLOOR"
+  ],
+  "confirmed_accesses": [
+    {
+      "function": "prepare_population",
+      "operation": "core.load_jsonl on population/escrow/DEV-A-TRUTH.jsonl before model phase",
+      "source": "gf1_p0_execute.py:110",
+      "use": "read all 32 escrow rows to count construction cells and build preparation receipt"
+    },
+    {
+      "function": "audit_population",
+      "operation": "read_jsonl on population/escrow/DEV-A-TRUTH.jsonl before any prediction commit",
+      "source": "gf1_p0_audit.py:323",
+      "use": "validate join, construction cells, valid candidate IDs, hidden graph edges, and support; source lines 340 onward consume those fields"
+    }
+  ],
+  "correction_scope": "This correction supersedes earlier closeout wording that implied no DEV-A truth artifact was read. Earlier receipts remain immutable.",
+  "population_audit_disposition": "Its integrity findings about public row identity and generated support remain descriptive. Its PASS does not establish compliance with the sealed truth-access ordering because it consumed escrow before prediction commit.",
+  "qualification": "HOLD",
+  "recorded_at_utc": "2026-12-04T05:09:21Z",
+  "required_next": "Do not resume this identity. A new owner authorization and versioned contract must keep escrowed outcomes unread by preparation/auditing until prediction commit, or explicitly define a separately authorized precommit audit boundary.",
+  "resource_gate": {
+    "measurement": "Windows GlobalMemoryStatusEx total physical memory",
+    "observed_bytes": 34239672320,
+    "required_bytes": 34359738368,
+    "shortfall_bytes": 120066048
+  },
+  "run_identity": "GF1-P0-FIRST-LIGHT-20261203-01",
+  "schema": "ff-gf1-p0-boundary-incident-correction-v1",
+  "scope_assessment": {
+    "DEV_B_DEV_C_TERMINAL_access": false,
+    "construction_truth_exposed_to_runtime_policy": false,
+    "cuda_context_initialized_by_model_stage": false,
+    "escrow_artifact_read_before_prediction_commit": true,
+    "historical_R1_truth_access": false,
+    "model_or_tokenizer_contact": false,
+    "predictions_committed": false,
+    "task_scoring_performed": false
+  },
+  "status": "CONFIRMED_PRECOMMIT_ESCROW_TRUTH_ACCESS",
+  "supersedes_interpretation_in": [
+    "attempt-01/GF1-P0-RESOURCE-STOP-CLOSEOUT-v01.json",
+    "attempt-01/NEGATIVE-DATA-LEDGER-GF1-P0-v01.md",
+    "attempt-01/SCIENTIST-HANDOFF-GF1-P0-v01.md",
+    "PROJECT-HISTORY-v08.md",
+    "PROJECT-HISTORY-v09.md",
+    "INHERITANCE-MANIFEST-v09.json",
+    "attempt-01/EXECUTION-IDENTITY.json"
+  ]
+}

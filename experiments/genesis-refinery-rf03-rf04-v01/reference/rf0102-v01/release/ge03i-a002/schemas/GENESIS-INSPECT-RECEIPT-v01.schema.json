@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "genesis.inspect.receipt/v1",
+  "title": "GENESIS Inspector Receipt v1",
+  "type": "object",
+  "required": ["schema"],
+  "oneOf": [
+    { "required": ["deterministic", "execution"] },
+    { "required": ["request_id", "disposition", "failed_stage", "reason", "elapsed_ms"] }
+  ],
+  "properties": {
+    "schema": { "const": "genesis.inspect.receipt/v1" },
+    "request_id": { "type": ["string", "null"] },
+    "disposition": { "enum": ["completed", "valid_empty", "refused_access", "incomplete", "completed_with_unresolved_correspondence", "unsupported", "invalid_request_or_internal_failure"] },
+    "failed_stage": { "type": "string" },
+    "reason": { "type": "string" },
+    "elapsed_ms": { "type": "integer" },
+    "deterministic": {
+      "type": "object",
+      "required": ["request_id", "request_sha256", "executable_version", "source_identity", "index_sha256", "retrieval_query", "retrieval_candidate_limit", "retrieval_hit_count", "retrieval_coverage", "hits", "anchors", "semantic_state", "stages", "disposition"],
+      "properties": {
+        "request_id": { "type": "string" },
+        "request_sha256": { "$ref": "#/$defs/digest" },
+        "executable_version": { "type": "string" },
+        "source_identity": {
+          "type": "object",
+          "required": ["namespace", "graph_namespace", "document_id", "revision", "content_blake3", "fixture_id", "fixture_manifest_sha256", "byte_len", "structural_artifact_sha256", "pgg2_sha256", "graph_generation_blake3", "node_mapping_sha256", "topology_revision", "review_authority"],
+          "properties": {
+            "namespace": { "type": "integer" },
+            "graph_namespace": { "type": "integer" },
+            "document_id": { "type": "integer" },
+            "revision": { "type": "integer" },
+            "content_blake3": { "$ref": "#/$defs/digest" },
+            "fixture_id": { "type": "string" },
+            "fixture_manifest_sha256": { "$ref": "#/$defs/digest" },
+            "byte_len": { "type": "integer" },
+            "structural_artifact_sha256": { "$ref": "#/$defs/digest" },
+            "pgg2_sha256": { "$ref": "#/$defs/digest" },
+            "graph_generation_blake3": { "$ref": "#/$defs/digest" },
+            "node_mapping_sha256": { "$ref": "#/$defs/digest" },
+            "topology_revision": { "type": "integer" },
+            "review_authority": { "enum": ["available", "unavailable"] }
+          }
+        },
+        "index_sha256": { "$ref": "#/$defs/digest" },
+        "retrieval_query": { "type": "string" },
+        "retrieval_candidate_limit": { "type": "integer", "minimum": 1, "maximum": 128 },
+        "positional_profile": { "type": "string" },
+        "winner_retention": { "type": "string" },
+        "retrieval_hit_count": { "type": "integer", "minimum": 0, "maximum": 128 },
+        "retrieval_coverage": { "type": "object" },
+        "hits": { "type": "array", "maxItems": 128 },
+        "anchors": { "type": "array", "maxItems": 4096 },
+        "correspondence": { "type": ["object", "null"] },
+        "graph": { "type": ["object", "null"] },
+        "reverse_resolution": { "type": ["object", "null"] },
+        "independent_topology_oracle": { "type": ["object", "null"] },
+        "semantic_state": { "type": "object" },
+        "stages": { "type": "array" },
+        "disposition": { "enum": ["completed", "valid_empty", "refused_access", "incomplete", "completed_with_unresolved_correspondence"] }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": ["executable_sha256", "input_file_bytes", "input_file_breakdown", "input_file_measurement_scope", "admitted_source_bytes", "source_bytes_returned", "cooperative_deadline_ms", "hard_deadline_ms", "elapsed_ms", "memory_measurement"],
+      "properties": {
+        "executable_sha256": { "$ref": "#/$defs/digest" },
+        "input_file_bytes": { "type": "integer" },
+        "input_file_breakdown": {
+          "type": "object",
+          "required": ["request", "manifest", "workspace", "source_revisions", "index", "structural", "pgg2", "sidecars", "total"],
+          "properties": {
+            "request": { "type": "integer", "maximum": 65536 },
+            "manifest": { "type": "integer" },
+            "workspace": { "type": "integer" },
+            "source_revisions": { "type": "integer" },
+            "index": { "type": "integer" },
+            "structural": { "type": "integer" },
+            "pgg2": { "type": "integer" },
+            "sidecars": { "type": "integer" },
+            "total": { "type": "integer" }
+          }
+        },
+        "input_file_measurement_scope": { "const": "unique_file_lengths_not_cumulative_io" },
+        "admitted_source_bytes": { "type": "integer", "maximum": 1048576 },
+        "source_bytes_returned": { "type": "integer", "maximum": 1048576 },
+        "cooperative_deadline_ms": { "const": 5000 },
+        "hard_deadline_ms": { "const": 10000 },
+        "elapsed_ms": { "type": "integer" },
+        "memory_measurement": { "type": "string" }
+      }
+    }
+  },
+  "$defs": { "digest": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" } },
+  "additionalProperties": false
+}

@@ -1,0 +1,117 @@
+{
+  "contract": "wm01b.hypothesis-disposition/v1",
+  "campaign": "discovery-virus-wm-01b-architecture-of-remembering-v01",
+  "qualification": "HOLD",
+  "bootstrap_seed": 20261206,
+  "bootstrap_iters": 2000,
+  "hypotheses": [
+    {
+      "id": "WB-H01",
+      "statement": "Target-blind discourse evidence can improve recognition",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Strictly target-blind DR7_SP7_RG3_OFFLINE lifts clean DA-SELECT (160) Joint Typed F1 34.60% -> 35.39% (+0.78 pp [+0.32, +1.28], P>0=1.000, ReDocRED 37.17% -> 38.02%, CRAFT Exact P 32.87% unchanged) and DA-REG (326) 28.89% -> 29.74% (+0.84 pp [+0.64, +1.05]), with zero evaluator perturbation change (WB-NC08..11)."
+    },
+    {
+      "id": "WB-H02",
+      "statement": "Exact surface association supplies useful situational knowledge",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "AQ0_EXACT_SURFACE contributes +1.03 pp [+0.79, +1.27] of the +1.11 pp AQ0..7 unrestricted frontier on DA-REG (130,528 directed edges, r=177, f=174) and DR3_EXACT_SURFACE achieves +0.67 pp [+0.19, +1.16] on DA-SELECT."
+    },
+    {
+      "id": "WB-H03",
+      "statement": "Explicit alias and structural acquisition extends useful witness accessibility",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Adding deterministic AQ2 aliases (55,996 DA-REG edges: parentheticals, acronyms, surnames) increases DA-REG Joint F1 gain from +1.03 pp to +1.11 pp (+0.08 pp, r=177->188, f=174->189); DR4_SOFT_STRUCT_ALIAS reaches +1.23 pp DA-REG and +0.76 pp [+0.27, +1.27] DA-SELECT (vs +0.67 pp DR3)."
+    },
+    {
+      "id": "WB-H04",
+      "statement": "A single selected witness captures most operational benefit",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Stage B0 reconciled k=1 retains 94.27% Joint F1 (95.46% TP) of deduplicated k=all on DA-REG and 95.54% (97.01% TP) on Re-DocRED. Target-blind Stage B2 k_read=1/R=1 captures +0.66 pp [+0.43, +0.88] of +0.93 pp (+71% of DR7_SP7 gain) on DA-REG."
+    },
+    {
+      "id": "WB-H05",
+      "statement": "Read cardinality can be reduced without equivalent loss of retained capability",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "In the 4x4 k_read x R grid on DA-REG, bounded (k_read=4, R=4) achieves +0.93 pp [+0.71, +1.15] (149/18/56/158), outperforming (k_read=all, R=all) (+0.84 pp) and (k_read=all, R=4) (+0.91 pp) because top-4 reliability/proximity selection avoids diluting consensus with noisy peripheral AQ5/AQ6 edges."
+    },
+    {
+      "id": "WB-H06",
+      "statement": "Competing bindings reduce harmful propagation",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Under tight R=2 on DA-REG, EvictionPolicy::COMPETING_PRESERVING cuts total recognition damage D=l+a from 102 (HIGHEST_CONFIDENCE: l=32, a=70) and 80 (MOST_RECENT/NEAREST_ELIGIBLE) to 58 (l=13, a=45; 43.1% reduction) while retaining minority hypotheses for ambiguous surfaces."
+    },
+    {
+      "id": "WB-H07",
+      "statement": "Contradiction-aware abstention improves the correction frontier",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Replacing naive SP1 (D=184, 95% CI [-0.48, +1.55] pp on DA-SELECT) with weighted hypothesis balance SP4 (D=62, +0.79 pp [+0.30, +1.32]), ultra-safe SP6 (l=3 DA-SELECT, l=1 DA-REG), and SP7_RG3 (D=24, 7.7x damage reduction, +0.78 pp [+0.32, +1.28]) turns noisy repair into statistically consistent positive gain."
+    },
+    {
+      "id": "WB-H08",
+      "statement": "Confidence gating alone is insufficient",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "SP3 confidence-weighted reaches high point gain (+1.05 pp DA-REG, +0.85 pp DA-SELECT) but incurs higher damage D=99 DA-REG / D=59 DA-SELECT (l=20, a=39) vs D=74/D=24 for conflict-aware SP7_RG3; in 4A_SECTION_SAME_ENTITY SP7 outperforms SP3 (26.67% vs 26.09%, 6 vs 8 ints) and halves wasted interventions in 1_CAP (0 vs 6) and 3_DIALOGUE (0 vs 28). Note that SP3 maintains positive 95% CIs on DA-SELECT (+0.85 [+0.29, +1.44]), so confidence weighting works reasonably well when paired with Pass-1 margin thresholds, though strictly noisier per net TP than SP7_RG3."
+    },
+    {
+      "id": "WB-H09",
+      "statement": "Remote memory contributes beyond matched enlarged-local access",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Holding AQ0..AQ7 and SP7 identical, DR7 remote memory exceeds matched DR1_LOCAL_W3 in BOTH modes and BOTH corpora with 95% CIs excluding zero: DA-REG Offline +0.63 pp [+0.45, +0.81], DA-REG Causal +0.40 pp [+0.25, +0.55]; DA-SELECT Offline +0.44 pp [+0.13, +0.80] (DR7_RG3), DA-SELECT Causal +0.21 pp [+0.03, +0.40] (DR7_SP7) / +0.23 pp [+0.05, +0.44] (DR7_RG3)."
+    },
+    {
+      "id": "WB-H10",
+      "statement": "The useful memory responsibility varies across linguistic environments",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Long-narrative LitBank yields ~1.5x-2x larger exact gain (+1.18 pp DR7, +1.65 pp DR4) than GUM (+0.77..+0.96 pp); encyclopedic ReDocRED (154) shows strong Offline-Causal sensitivity (+0.85 pp offline vs +0.23 pp causal on DR7_RG3); biomedical CRAFT_clean_6 (zero K=4 types, 66.1% Pass-1 OOO) suffers +17 exact FPs under admission rescue alpha_e=1.25 unless RG3 OOO damping & typing-only gating protect it (32.87% unchanged)."
+    },
+    {
+      "id": "WB-H11",
+      "statement": "Situational correction is beneficial when selectively exercised",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "SP7_RG3 modifies only rho=0.00208 (0.21%) of 45,152 DA-SELECT candidates (rho=0.00157 DA-REG) while capturing +0.78 pp [+0.32, +1.28] Joint F1, improving verified-only precision (33.63% -> 34.36%) and recall (36.89% -> 37.80%) on deferred/low-margin spans without disturbing confident predictions."
+    },
+    {
+      "id": "WB-H12",
+      "statement": "Causal and offline memory possess distinct capability frontiers",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Causal prefix-only captures ~68-73% of Offline DR7 gain on DA-REG (+0.64 pp vs +0.93 pp DR7_SP7; +0.60 pp vs +0.84 pp RG3) and +0.21 pp over Causal W=3 on DA-SELECT, whereas encyclopedic ReDocRED abstracts require Offline symmetric pass (+0.78 pp vs +0.21 pp causal RG3, gap +0.57 pp) to catch backward long-form/appositive clarifications."
+    },
+    {
+      "id": "WB-H13",
+      "statement": "Direction-selective updates preserve unrelated associations better than global decay",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Verified exactly in AM-A/B/D and natural text: AM2/AM3/AM4 preserve orthogonal keys within <= 1.790e-16 across 64 writes (WB-NC37) whereas AM1 global decay (delta=0.01..0.10) erodes targets by exact (1-delta)^T (6.79e-2..5.22e-1 error, (0.95)^10=0.5987, WB-NC38); on DA-REG/DA-SELECT AM3/AM4 cut damage D roughly in half relative to AM0/AM1 (DA-SELECT AM3_D1024 D=111, AM4_D512 D=117 vs AM0 D=166) and outperform AM1 (+0.96 vs +0.72 pp DA-SELECT, +1.34 vs +0.74 pp DA-REG)."
+    },
+    {
+      "id": "WB-H14",
+      "statement": "Associative memory supplies useful transfer beyond exact lookup",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "True synthetically in AM-E (unseen surface transfer: CLEAN 0.8056, NOISY AM3 0.8611 vs Exact 0.0000) and visible via uncovered changes on DA-SELECT (AM3_D1024 modifies 119 exact_uncovered spans), BUT on natural text nonorthogonal feature overlap turns unlinked shifts noisy: standalone AM3_D1024 yields +0.18 pp [-0.45, +0.81] over DR7 on DA-SELECT (95% CI includes 0) while causing 4.6x higher damage D=111 vs 24."
+    },
+    {
+      "id": "WB-H15",
+      "statement": "Exact-plus-associative organization improves the capability-cost frontier",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "Frozen AM6_EXACT_PLUS_ASSOC (theta_read=0.40, D512) adds 0 uncovered overrides on DA-SELECT (35.39%, identical to DR7) and increases cost (+16,672 B matrix, 85.10 ms vs 67.03 ms p50). Conversely, standalone compact AM3_D128_F32 achieves a stronger compute/byte Pareto point (4,384 B, 46.49 ms p50 / 54.08 ms p95 PASSING <=50/100ms, 35.36% J_F1 [-0.04 vs DR7]) at higher damage (D=144 vs 24)."
+    },
+    {
+      "id": "WB-H16",
+      "statement": "Entity and regime information provide distinguishable responsibilities",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Stage B5 2x2 factorial demonstrates strong asymmetry: Entity marginal is +1.15 pp [+0.66, +1.65] (at RG3) / +0.72 pp (at RG0) on DA-SELECT and +0.93 pp DA-REG; Regime-without-Entity fails (DR2+RG3 -0.36 pp DA-SELECT); Entity+Regime RG3 cuts damage D on both corpora (DA-REG 74->63, DA-SELECT 31->24), boosting DA-SELECT to +0.78 pp while automatically damping high-OOO CRAFT_clean_6 (mean_rg3_gain 0.515 vs 0.791 ReDocRED) using zero source labels."
+    },
+    {
+      "id": "WB-H17",
+      "statement": "Useful situational memory can be exercised within the inherited economic envelope",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "RESCUE-B6-001..004 eliminated the 12.88 GiB OOM (Peak WS bounded at 77 MiB W1 / 306 MiB W7B_EK01) and accelerated DR7 ~4.0x over DIAG_ALL_HEADS (266.93 -> 67.03 ms p50) with 19/19 workload bit-exactness. On the busy 55.9%-CPU desktop host (PROVISIONAL_PARTIAL_ISOLATION), WM_FAST_E3_AM3_D128_F32 (46.49 / 54.08 ms) passes <=50/100ms, and DR7 passes p95<=100ms (80.92 ms Offline / 83.15 ms Causal) but misses p50<=50ms (+15-17 ms over 50ms) and stretch 45/55ms."
+    },
+    {
+      "id": "WB-H18",
+      "statement": "Some discourse mechanisms are functionally redundant relative to the exact incumbent",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "Multiple mechanisms are empirically redundant or dominated vs DR7_SP7_RG3: (1) DR_UNRESTRICTED_REF (35.31% vs 35.39%, 2x TP loss l=17 vs 6); (2) DR1_LOCAL_W5 (adds only +0.03..+0.11 pp over W3); (3) DR2_OBS_DOC_STATS (-0.38 pp); (4) AQ6 contextual heuristic & AQ5 super-entity (+0.00 pp cumulative above AQ0..2 on DA-REG); (5) AM0/AM1/AM2/AM5 dominated by AM3/DR7; (6) frozen AM6 residual contributes 0 overrides on DA-SELECT."
+    }
+  ]
+}

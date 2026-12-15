@@ -1,0 +1,30 @@
+{
+  "campaign": "fpi-00-rule-diversity-0b2bid-v01",
+  "run_id": "FPI-00-0B2BI-DIVERSITY-V01",
+  "authorization_executed": "BOUNDED_RULE_DIVERSITY_AND_CURRICULUM_DEVELOPMENT_ONLY",
+  "qualification_status": "HOLD",
+  "decision": "Decision_E_No_Useful_Acquisition_Improvement",
+  "confirmation_materialized": false,
+  "confirm_rules_remaining_sealed": 54,
+  "primary_endpoint": "fixed_update_600",
+  "screens_at_u600": {
+    "D0_s20261204": {"TUNE_orig_r5_acc": 0.32422, "gain_over_A2": -0.00911, "TUNE_fr_acc": 0.33449, "passes_pilot_acq_screen": false, "passes_P_signal_screen": false},
+    "D1_s20261204": {"TUNE_orig_r5_acc": 0.32812, "gain_over_A2": -0.01368, "TUNE_fr_acc": 0.32986, "passes_pilot_acq_screen": false, "passes_P_signal_screen": false},
+    "D2_s20261204": {"TUNE_orig_r5_acc": 0.31576, "gain_over_A2": -0.01171, "TUNE_fr_acc": 0.30613, "passes_pilot_acq_screen": false, "passes_P_signal_screen": false},
+    "D0_s20261205": {"TUNE_orig_r5_acc": 0.33268, "gain_over_A2": -0.00716, "TUNE_fr_acc": 0.34028, "passes_pilot_acq_screen": false, "passes_P_signal_screen": false},
+    "D1_s20261205": {"TUNE_orig_r5_acc": 0.32292, "gain_over_A2": -0.01237, "TUNE_fr_acc": 0.34144, "passes_pilot_acq_screen": false, "passes_P_signal_screen": false},
+    "D2_s20261205": {"TUNE_orig_r5_acc": 0.33008, "gain_over_A2": 0.00716, "TUNE_fr_acc": 0.32465, "passes_pilot_acq_screen": false, "passes_P_signal_screen": false}
+  },
+  "empirical_distinctions": {
+    "1_offline_trained_selection": "PASS on high-frequency S2 anchors (D0 L4=0.9948/0.9792, D1 L4=0.9965/0.9965, ~3223-3255 training eps/rule vs D2 0.3507/0.5946 at 123-196 eps/rule)",
+    "2_ordering_D0_vs_D1": "NO useful accuracy gain (S135 diff +0.0007 / +0.0238; TUNE r5 -0.0039 / +0.0098, CIs include 0); D0 slightly reduced OOD NLL drift on s20261205",
+    "3_novel_unseen_acquisition_E1_and_E2": "FAIL across all 6 fits (E1 0.326-0.348; TUNE 0.306-0.341; zero P-causal gain over CI-B)",
+    "4_gate01_query_preservation_correction": "Recurrent reset Q2 alone rescues L4 P0 (0.669->0.927, 0.563->0.683) whereas M read-only Q1 alone fails (0.629, 0.578)"
+  },
+  "cumulative_cpu_seconds_incl_killed_task3582": 1927.485,
+  "measured_clean_cpu_seconds": 1607.485,
+  "billed_killed_task3582_cpu_seconds": 320.0,
+  "cpu_budget_cap_seconds": 2400.0,
+  "remaining_cpu_budget_seconds": 472.515,
+  "recommendation": "Decision E (HOLD): Stop broad training and curriculum tuning on unchanged PlasticCTM W64 for E2-OP. Neither diversity progression (2->6->18->54->135) nor 600 steps induces compositional GF(3) meta-acquisition; escalate to Scientist 1 & Owner DESIGN_ONLY architectural/algorithmic review."
+}

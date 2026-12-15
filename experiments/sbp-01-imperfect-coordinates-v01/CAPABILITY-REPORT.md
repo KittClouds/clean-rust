@@ -1,0 +1,8 @@
+# CAPABILITY REPORT · `SBP-01` (DISPOSITION 1 OF 3)
+
+**Disposition:** `EXPLORATORY_CAPABILITIES_ESTABLISHED` (`proposed`, CPU-only synthetic instruments)
+
+1. **Multifeature & Learned Admission Without Oracle Relevance (`Exp B`):** `7_multifeature_analytic`, `8_learned_mlp_admission`, and `9_hybrid_learned_plus_provenance` all achieved **`1.0000` (`FAR=0.0, FRR=0.0`)** across all `7` tests (`B1_coherent_irrelevant`, `B2_orthogonal_valid`, `B3_duplicate_vs_independent`, and `B4_N16..B4_N1024`), breaking SBP-00 `Iter4`'s `0.9000` $N=1024$ scalar-only ceiling whenever query-address coordinates are observed cleanly.
+2. **Learned & Hybrid Address Discovery Under Noise & Alias Shift (`Exp C`):** Balanced-loss learned & hybrid comparators (`7_`, `8_`) achieved **`0.9917` retrieval**, **`0.0050` false merge**, **`0.0067` false split**, and **`1.0000` unrelated preservation** on both `DEV_STANDARD` and `DEV_ROLE_PERM` (zero overlap, `8,092` peak bytes).
+3. **Selective Temporal Revision Under Delayed Feedback (`Exp D`):** `7_addr_conditioned_bounded_fixed` reached **`0.8737` cumulative accuracy**, **`1.0000` stale rejection**, **`1.0000` uninvolved preservation**, `0` false overwrites, `0` wrong-address writes, and **`0.9375` conflict accuracy** across `13` stream regimes (`1.36` step lag).
+4. **Pareto-Optimal Hybrid Integration (`Exp E`, 3 Seeds):** `P5_CosineDefer_LearnedAliasBridge` combined deterministic cosine-margin deferral (**`0.7000` defer accuracy**) with a learned alias bridge on unmatched candidates (**`0.67` false splits** vs `43.33` pure cosine and `183.33` `SBP-00`), achieving **`0.8317 ± 0.0125` query accuracy** in **`150.27 ms`** (`3,156` bytes).

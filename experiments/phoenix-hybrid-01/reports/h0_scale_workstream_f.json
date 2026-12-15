@@ -1,0 +1,592 @@
+{
+  "coordinate_honesty_note": "All manifold evaluations use mathematical 768-d semantic directions + corpus heading/byte structural depth ONLY. Display UI coordinates are excluded.",
+  "curvature_sweep": [
+    {
+      "curvature": 0.25,
+      "max_poincare_radius": 0.3560283,
+      "mean_poincare_radius": 0.18633366,
+      "p95_poincare_radius": 0.3066486
+    },
+    {
+      "curvature": 1.0,
+      "max_poincare_radius": 0.34509262,
+      "mean_poincare_radius": 0.18394375,
+      "p95_poincare_radius": 0.2996054
+    },
+    {
+      "curvature": 2.0,
+      "max_poincare_radius": 0.3317072,
+      "mean_poincare_radius": 0.18089065,
+      "p95_poincare_radius": 0.29079702
+    }
+  ],
+  "busemann_summary": {
+    "prototype_count": 5,
+    "spans_evaluated": 5040,
+    "promotion_ready_count": 0,
+    "mean_margin": 0.016941432,
+    "mean_entropy": 0.99980325
+  },
+  "cone_summary": {
+    "parent_child_edges_checked": 4200,
+    "strong_parent_child_count": 3040,
+    "weak_parent_child_count": 1160,
+    "v15_cones_queries_run": 28,
+    "v15_cones_total_hits": 0,
+    "v15_cones_aperture_rejected": 10748
+  },
+  "siegel_finsler_audit": {
+    "projection_space": "siegel_finsler_v1",
+    "target_count": 4096,
+    "directed_edge_count": 6275,
+    "distance_evaluations": 10488,
+    "asymmetric_pair_count": 5238,
+    "hierarchy_violation_count": 1739,
+    "parent_pairs": 3505,
+    "backbone_pairs": 1739,
+    "bridge_pairs": 0,
+    "estimated_bytes": 246808
+  },
+  "method_summaries": [
+    {
+      "method_id": "geom_sphere_cosine",
+      "category": "geometry_sphere",
+      "query_count": 24,
+      "recall_at_5": 0.47222222222222215,
+      "recall_at_10": 0.5833333333333333,
+      "recall_at_20": 0.6666666666666666,
+      "doc_recall_at_10": 0.8958333333333334,
+      "mrr_at_10": 0.5746527777777777,
+      "ndcg_at_10": 0.4775972914049,
+      "packed_budget_1500_recall": 0.5694444444444443,
+      "packed_budget_1500_ndcg": 0.4719451258452146,
+      "mean_packed_spans": 7.916666666666667,
+      "mean_packed_tokens": 1398.1666666666667,
+      "superseded_trap_rate_top10": 0.04,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 0.4566209018230438,
+      "abstention_max_top1_score": 0.513786792755127,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 9.803700000000001,
+        "warm_mean_ms": 8.76295892857143,
+        "warm_p50_ms": 8.226799999999999,
+        "warm_p95_ms": 11.269,
+        "warm_max_ms": 12.0663
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7278439529169315
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.6,
+          "ndcg_at_10": 0.5414391053934993
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.4666666666666666,
+          "mrr_at_10": 0.38,
+          "ndcg_at_10": 0.3267145423148935
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.4333333333333333,
+          "mrr_at_10": 0.42000000000000004,
+          "ndcg_at_10": 0.3194087501484903
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.7,
+          "mrr_at_10": 0.5583333333333333,
+          "ndcg_at_10": 0.5226294385530916
+        }
+      },
+      "notes": "AnnMetric::Sphere(Cosine) over mathematical 768-d unit Gemma directions."
+    },
+    {
+      "method_id": "geom_poincare_c25",
+      "category": "geometry_poincare",
+      "query_count": 24,
+      "recall_at_5": 0.14583333333333334,
+      "recall_at_10": 0.14583333333333334,
+      "recall_at_20": 0.15972222222222224,
+      "doc_recall_at_10": 0.2986111111111111,
+      "mrr_at_10": 0.2638888888888889,
+      "ndcg_at_10": 0.16498086761996836,
+      "packed_budget_1500_recall": 0.14583333333333334,
+      "packed_budget_1500_ndcg": 0.16498086761996836,
+      "mean_packed_spans": 7.625,
+      "mean_packed_tokens": 1387.875,
+      "superseded_trap_rate_top10": 0.0,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 0.7506116715310107,
+      "abstention_max_top1_score": 0.7584749940286805,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 3.9676,
+        "warm_mean_ms": 3.9073053571428575,
+        "warm_p50_ms": 3.7854,
+        "warm_p95_ms": 5.3314,
+        "warm_max_ms": 5.8228
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.20833333333333331,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.2706064796970537
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.2,
+          "mrr_at_10": 0.4,
+          "ndcg_at_10": 0.23463936301137825
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.06666666666666667,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.09385574520455128
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.26666666666666666,
+          "mrr_at_10": 0.26666666666666666,
+          "ndcg_at_10": 0.24692787260227567
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        }
+      },
+      "notes": "Poincare ball retrieval with curvature c=0.25 and structural section depth."
+    },
+    {
+      "method_id": "geom_poincare_c100",
+      "category": "geometry_poincare",
+      "query_count": 24,
+      "recall_at_5": 0.14583333333333334,
+      "recall_at_10": 0.14583333333333334,
+      "recall_at_20": 0.15972222222222224,
+      "doc_recall_at_10": 0.2986111111111111,
+      "mrr_at_10": 0.2638888888888889,
+      "ndcg_at_10": 0.16498086761996836,
+      "packed_budget_1500_recall": 0.14583333333333334,
+      "packed_budget_1500_ndcg": 0.16498086761996836,
+      "mean_packed_spans": 7.625,
+      "mean_packed_tokens": 1387.875,
+      "superseded_trap_rate_top10": 0.0,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 0.7500161115268786,
+      "abstention_max_top1_score": 0.7578886613717463,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 3.8532,
+        "warm_mean_ms": 3.8497910714285717,
+        "warm_p50_ms": 3.8213,
+        "warm_p95_ms": 4.344200000000001,
+        "warm_max_ms": 4.9897
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.20833333333333331,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.2706064796970537
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.2,
+          "mrr_at_10": 0.4,
+          "ndcg_at_10": 0.23463936301137825
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.06666666666666667,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.09385574520455128
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.26666666666666666,
+          "mrr_at_10": 0.26666666666666666,
+          "ndcg_at_10": 0.24692787260227567
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        }
+      },
+      "notes": "Poincare ball retrieval with curvature c=1 and structural section depth."
+    },
+    {
+      "method_id": "geom_poincare_c200",
+      "category": "geometry_poincare",
+      "query_count": 24,
+      "recall_at_5": 0.14583333333333334,
+      "recall_at_10": 0.14583333333333334,
+      "recall_at_20": 0.15972222222222224,
+      "doc_recall_at_10": 0.2986111111111111,
+      "mrr_at_10": 0.24305555555555555,
+      "ndcg_at_10": 0.1555519348895135,
+      "packed_budget_1500_recall": 0.14583333333333334,
+      "packed_budget_1500_ndcg": 0.1555519348895135,
+      "mean_packed_spans": 7.625,
+      "mean_packed_tokens": 1388.4583333333333,
+      "superseded_trap_rate_top10": 0.0,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 0.7492298121476338,
+      "abstention_max_top1_score": 0.757113786989979,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 4.1557,
+        "warm_mean_ms": 4.155360714285714,
+        "warm_p50_ms": 3.9658,
+        "warm_p95_ms": 6.2162,
+        "warm_max_ms": 6.4256
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.20833333333333331,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.2706064796970537
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.2,
+          "mrr_at_10": 0.3,
+          "ndcg_at_10": 0.18938048590519488
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.06666666666666667,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.09385574520455128
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.26666666666666666,
+          "mrr_at_10": 0.26666666666666666,
+          "ndcg_at_10": 0.24692787260227567
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        }
+      },
+      "notes": "Poincare ball retrieval with curvature c=2 and structural section depth."
+    },
+    {
+      "method_id": "geom_hybrid_interior",
+      "category": "geometry_hybrid_interior",
+      "query_count": 24,
+      "recall_at_5": 0.4861111111111111,
+      "recall_at_10": 0.611111111111111,
+      "recall_at_20": 0.7013888888888887,
+      "doc_recall_at_10": 0.9166666666666666,
+      "mrr_at_10": 0.6253968253968254,
+      "ndcg_at_10": 0.5255666201632924,
+      "packed_budget_1500_recall": 0.611111111111111,
+      "packed_budget_1500_ndcg": 0.5255666201632924,
+      "mean_packed_spans": 7.958333333333333,
+      "mean_packed_tokens": 1393.375,
+      "superseded_trap_rate_top10": 0.06000000000000001,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 0.6639265171016357,
+      "abstention_max_top1_score": 0.6861380348649497,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 13.013399999999999,
+        "warm_mean_ms": 12.856035714285712,
+        "warm_p50_ms": 12.299,
+        "warm_p95_ms": 17.3611,
+        "warm_max_ms": 17.9558
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7278439529169315
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.7333333333333333,
+          "mrr_at_10": 0.6333333333333333,
+          "ndcg_at_10": 0.5786950962833937
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.5333333333333333,
+          "mrr_at_10": 0.41500000000000004,
+          "ndcg_at_10": 0.3883669779957749
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.4333333333333333,
+          "mrr_at_10": 0.325,
+          "ndcg_at_10": 0.2872471835472091
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.7,
+          "mrr_at_10": 0.8285714285714286,
+          "ndcg_at_10": 0.6861353566238806
+        }
+      },
+      "notes": "HybridPointMetric combining angular direction (0.72) and Poincare hierarchy interior (0.28)."
+    },
+    {
+      "method_id": "geom_cos_plus_depth_ctrl",
+      "category": "geometry_control",
+      "query_count": 24,
+      "recall_at_5": 0.5347222222222222,
+      "recall_at_10": 0.625,
+      "recall_at_20": 0.7013888888888887,
+      "doc_recall_at_10": 0.9166666666666666,
+      "mrr_at_10": 0.6952380952380951,
+      "ndcg_at_10": 0.5536614183243292,
+      "packed_budget_1500_recall": 0.611111111111111,
+      "packed_budget_1500_ndcg": 0.5477752944551698,
+      "mean_packed_spans": 8.0,
+      "mean_packed_tokens": 1414.5416666666667,
+      "superseded_trap_rate_top10": 0.06000000000000001,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 0.5274542629768472,
+      "abstention_max_top1_score": 0.5615308877949302,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 3.8246,
+        "warm_mean_ms": 3.9241875000000013,
+        "warm_p50_ms": 3.901,
+        "warm_p95_ms": 4.3282,
+        "warm_max_ms": 4.4275
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.7278439529169315
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.8,
+          "mrr_at_10": 0.64,
+          "ndcg_at_10": 0.6146672940847353
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.5333333333333333,
+          "mrr_at_10": 0.74,
+          "ndcg_at_10": 0.4764406169115949
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.4333333333333333,
+          "mrr_at_10": 0.32857142857142857,
+          "ndcg_at_10": 0.298056378003025
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.7,
+          "mrr_at_10": 0.8285714285714286,
+          "ndcg_at_10": 0.6861353566238806
+        }
+      },
+      "notes": "Ordinary Euclidean control: 0.72*cos(q,d) + 0.28*exp(-|ln(1+dq)-ln(1+dd)|) using identical structural depths."
+    },
+    {
+      "method_id": "geom_lorentz_h4",
+      "category": "geometry_lorentz_h4",
+      "query_count": 24,
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.013888888888888888,
+      "recall_at_20": 0.013888888888888888,
+      "doc_recall_at_10": 0.07638888888888888,
+      "mrr_at_10": 0.006944444444444444,
+      "ndcg_at_10": 0.006965018956925095,
+      "packed_budget_1500_recall": 0.013888888888888888,
+      "packed_budget_1500_ndcg": 0.006965018956925095,
+      "mean_packed_spans": 9.458333333333334,
+      "mean_packed_tokens": 1415.9583333333333,
+      "superseded_trap_rate_top10": 0.0,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 0.7140102535486221,
+      "abstention_max_top1_score": 0.7165329456329346,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 4.0766,
+        "warm_mean_ms": 2.924098214285714,
+        "warm_p50_ms": 2.9114,
+        "warm_p95_ms": 3.3127,
+        "warm_max_ms": 3.4223
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.06666666666666667,
+          "mrr_at_10": 0.03333333333333333,
+          "ndcg_at_10": 0.03343209099324045
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        }
+      },
+      "notes": "Lorentz H4 hyperboloid multi-tree forest over 4D orthogonal sketch + hierarchy level."
+    },
+    {
+      "method_id": "geom_lorentz_full_769d",
+      "category": "geometry_lorentz_full",
+      "query_count": 24,
+      "recall_at_5": 0.22916666666666666,
+      "recall_at_10": 0.3194444444444445,
+      "recall_at_20": 0.3611111111111111,
+      "doc_recall_at_10": 0.798611111111111,
+      "mrr_at_10": 0.3278935185185185,
+      "ndcg_at_10": 0.2441817519370997,
+      "packed_budget_1500_recall": 0.2708333333333333,
+      "packed_budget_1500_ndcg": 0.2297307725093888,
+      "mean_packed_spans": 8.833333333333334,
+      "mean_packed_tokens": 1403.125,
+      "superseded_trap_rate_top10": 0.06000000000000001,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 0.6483917591773556,
+      "abstention_max_top1_score": 0.6675023981306692,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 6.9228,
+        "warm_mean_ms": 7.20292142857143,
+        "warm_p50_ms": 7.0749,
+        "warm_p95_ms": 9.2599,
+        "warm_max_ms": 9.397
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.5416666666666666,
+          "mrr_at_10": 0.7083333333333333,
+          "ndcg_at_10": 0.49255421643483505
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.26666666666666666,
+          "mrr_at_10": 0.425,
+          "ndcg_at_10": 0.2577411508057986
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.2,
+          "mrr_at_10": 0.24,
+          "ndcg_at_10": 0.17058557301213134
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.3333333333333333,
+          "mrr_at_10": 0.3,
+          "ndcg_at_10": 0.2549742077127894
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.3,
+          "mrr_at_10": 0.042222222222222223,
+          "ndcg_at_10": 0.09472810461949122
+        }
+      },
+      "notes": "Full-dimensional Lorentz hyperboloid metric (d+1=769D, c=1.0, zero 4D folding loss)."
+    },
+    {
+      "method_id": "geom_hopf_v15cones",
+      "category": "geometry_hopf_cones",
+      "query_count": 24,
+      "recall_at_5": 0.2986111111111111,
+      "recall_at_10": 0.3680555555555555,
+      "recall_at_20": 0.4305555555555555,
+      "doc_recall_at_10": 0.6041666666666666,
+      "mrr_at_10": 0.39375,
+      "ndcg_at_10": 0.3154173542225949,
+      "packed_budget_1500_recall": 0.3333333333333333,
+      "packed_budget_1500_ndcg": 0.3021462600707668,
+      "mean_packed_spans": 8.375,
+      "mean_packed_tokens": 1412.0416666666667,
+      "superseded_trap_rate_top10": 0.0,
+      "abstention_probe_count": 4,
+      "abstention_mean_top1_score": 0.48565439879894257,
+      "abstention_max_top1_score": 0.49781307578086853,
+      "anns_fidelity_vs_exact": null,
+      "latency_ms": {
+        "cold_first_ms": 21.8331,
+        "warm_mean_ms": 17.828187500000002,
+        "warm_p50_ms": 17.5533,
+        "warm_p95_ms": 23.169800000000002,
+        "warm_max_ms": 23.7213
+      },
+      "by_regime": {
+        "contradiction_defeater": {
+          "query_count": 4,
+          "recall_at_10": 0.6666666666666666,
+          "mrr_at_10": 0.6875,
+          "ndcg_at_10": 0.5584527892874246
+        },
+        "cross_campaign_synthesis": {
+          "query_count": 5,
+          "recall_at_10": 0.5333333333333333,
+          "mrr_at_10": 0.6,
+          "ndcg_at_10": 0.48767160268269494
+        },
+        "multi_hop_obligation": {
+          "query_count": 5,
+          "recall_at_10": 0.13333333333333333,
+          "mrr_at_10": 0.13999999999999999,
+          "ndcg_at_10": 0.09552474070064358
+        },
+        "revision_supersession": {
+          "query_count": 5,
+          "recall_at_10": 0.26666666666666666,
+          "mrr_at_10": 0.3,
+          "ndcg_at_10": 0.20667416400826916
+        },
+        "vocabulary_gap": {
+          "query_count": 5,
+          "recall_at_10": 0.3,
+          "mrr_at_10": 0.3,
+          "ndcg_at_10": 0.2773705614469083
+        }
+      },
+      "notes": "Hopf anchor+fiber orbital scoring with v15cones Aperture/ConeExecutor validation."
+    }
+  ]
+}

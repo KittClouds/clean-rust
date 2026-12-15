@@ -1,0 +1,63 @@
+{
+  "schema": "kammi.v3.chatgpt-writer-gateway-qualification/1",
+  "disposition": "CHATGPT_WRITER_GATEWAY_SYNTHETIC_QUALIFICATION_PASS_NOT_DEPLOYED",
+  "decision": "D-W7_APPROVED",
+  "observed_utc": "2026-11-29",
+  "environment": "offline Windows build; temporary V03 graph and synthetic credentials",
+  "checks": {
+    "offline_unit_tests": "PASS",
+    "synthetic_v03_mcp_end_to_end": "PASS",
+    "gateway_release_build": "PASS",
+    "v03_kammid_and_mcp_release_build": "PASS",
+    "gateway_and_v03_clippy_warnings_denied": "PASS",
+    "authenticated_actor_binding": "PASS",
+    "public_tool_allowlist": "PASS",
+    "run_create_and_readback": "PASS",
+    "metadata_only_artifact_hash_and_readback": "PASS",
+    "typed_actor_owned_link": "PASS",
+    "separate_failed_attempt_preserved": "PASS",
+    "foreign_writer_read_denied": "ACCESS_DENIED",
+    "custody_namespace_write_denied_by_v03": "ACCESS_DENIED",
+    "phoenix_namespace_write_denied_by_v03": "ACCESS_DENIED",
+    "gateway_generic_upsert_hidden": "PASS",
+    "oversized_artifact_rejected": "PASS",
+    "submitted_body_absent_from_graph_and_audit": "PASS",
+    "temporary_inbound_and_upstream_buffers_zeroized_when_uniquely_owned": "IMPLEMENTED",
+    "concurrent_audit_writer_rejected": "PASS",
+    "real_credentials_or_research_corpus_used": false,
+    "live_v02_modified": false,
+    "v03_cutover_performed": false,
+    "public_ingress_created": false,
+    "chatgpt_native_connection_tested": false
+  },
+  "test_counts": {
+    "gateway_unit_tests_passed": 6,
+    "gateway_integration_tests_passed": 1,
+    "gateway_tests_failed": 0,
+    "v03_graph_tests_passed": 17,
+    "v03_mcp_tests_passed": 4,
+    "v03_http_stdio_e2e_tests_passed": 1,
+    "v03_tests_failed": 0,
+    "total_test_failures": 0
+  },
+  "resolved_development_failures": [
+    {
+      "stage": "windows_audit_open_test",
+      "observed": "create-only options rejected the append-only access mask",
+      "repair": "set Rust append mode while retaining FILE_APPEND_DATA | SYNCHRONIZE",
+      "final_status": "PASS"
+    },
+    {
+      "stage": "synthetic_failed_retry_test",
+      "observed": "omitted hash maps serialized as null and failed V03 map deserialization",
+      "repair": "default optional config/source hash maps to empty objects",
+      "final_status": "PASS"
+    }
+  ],
+  "limitations": [
+    "This qualifies candidate code against synthetic V03, not a deployed service.",
+    "D-W5 deployment and token issuance remain separate.",
+    "Gate 4 ingress and OAuth remain undecided and unconfigured.",
+    "No native ChatGPT writer call or live Library write is claimed."
+  ]
+}

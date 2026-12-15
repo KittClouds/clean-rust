@@ -1,0 +1,114 @@
+{
+  "schema": "genesis.atlas.qualification-receipt/v1",
+  "campaign": "MONOLITH-IV-ATLAS-I-V01",
+  "stage": "ATLAS-00",
+  "supervisor_path": "scripts/atlas_supervisor.py",
+  "supervisor_sha256": "a863270a34f22fd2c57552fcb0d8ef631c05c9006ba84468fff4e399adcaa9aa",
+  "child_sha256": "33fa1e3d5a0d15578f6e6b9582fb11256b23b7adb93e29d784cf6e45876d844c",
+  "synthetic_only": true,
+  "work_root": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\work\\20261206T001716Z",
+  "tests_total": 12,
+  "tests_passed": 12,
+  "all_passed": true,
+  "results": [
+    {
+      "test": "T1 fresh ledger, successful child charged",
+      "passed": true,
+      "observed": {
+        "rc": 0,
+        "output_high_water": 300000
+      }
+    },
+    {
+      "test": "T2 failed invocation (exit 1) retained and charged",
+      "passed": true,
+      "observed": {
+        "rc": 1,
+        "cumulative_high_water": 600000
+      }
+    },
+    {
+      "test": "T3 crossing recorded, overshoot measured",
+      "passed": true,
+      "observed": {
+        "rc": 0,
+        "stop_reason": "output_ceiling_crossed_at_exit",
+        "high_water": 1300000,
+        "overshoot": 251424
+      }
+    },
+    {
+      "test": "T4 post-crossing admission refused (exit 3), no child launched, refusal charged in ledger",
+      "passed": true,
+      "observed": {
+        "rc": 3,
+        "stop_reason": "admission_refused: output ceiling already reached (1300000 >= 1048576)"
+      }
+    },
+    {
+      "test": "T5 relocated output root refused (exit 4), ledger unchanged",
+      "passed": true,
+      "observed": {
+        "rc": 4,
+        "stderr_tail": "A\\out-relocated differs from ledger header C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\work\\20261206T001716Z\\A\\out"
+      }
+    },
+    {
+      "test": "T6 deleted output still charged (high-water), admission still refused",
+      "passed": true,
+      "observed": {
+        "rc": 3
+      }
+    },
+    {
+      "test": "T7 nonempty output root at creation refused (exit 4), no ledger created",
+      "passed": true,
+      "observed": {
+        "rc": 4
+      }
+    },
+    {
+      "test": "T8a malformed 63-character digest refused (exit 4) and recorded",
+      "passed": true,
+      "observed": {
+        "rc": 4,
+        "stop_reason": "admission_refused: expected digest for C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\synthetic_child.py is not 64 lowercase hex characters (length 63)"
+      }
+    },
+    {
+      "test": "T8b wrong 64-hex digest refused (exit 4)",
+      "passed": true,
+      "observed": {
+        "rc": 4
+      }
+    },
+    {
+      "test": "T8c correct digest recomputed from bytes, child runs and binding is recorded",
+      "passed": true,
+      "observed": {
+        "rc": 0
+      }
+    },
+    {
+      "test": "T9 streaming child stopped by sampled cumulative output ceiling; overshoot bounded",
+      "passed": true,
+      "observed": {
+        "rc": 124,
+        "stop_reason": "cumulative_output_ceiling",
+        "high_water": 2555904,
+        "overshoot": 458752,
+        "wall_seconds": 2.01
+      }
+    },
+    {
+      "test": "T10 supervisor fault exits 1 and appends a charged ledger row",
+      "passed": true,
+      "observed": {
+        "rc": 1,
+        "stop_reason": "supervisor_error: FileNotFoundError: [WinError 2] CreateProcessW(suspended)"
+      }
+    }
+  ],
+  "generated_utc": "2026-12-06T00:17:21+00:00",
+  "synthetic_output_bytes_on_disk": 2570849
+}

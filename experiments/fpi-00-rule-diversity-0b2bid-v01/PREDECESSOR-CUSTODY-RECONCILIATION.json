@@ -1,0 +1,94 @@
+{
+  "gate00_status": "PASS",
+  "confirmation_materialized": false,
+  "all_0b2bil_checkpoints_verified": true,
+  "all_0b2bip_checkpoints_verified": true,
+  "l4_population_reconciliation": {
+    "train_distinct_operand_pairs": 72,
+    "train_individual_worlds": 144,
+    "train_batch_size": 36,
+    "train_batches_per_epoch": 4,
+    "train_epochs": 30,
+    "train_total_optimizer_updates": 120,
+    "train_total_world_presentations": 4320,
+    "diag_distinct_operand_pairs": 36,
+    "diag_individual_worlds": 72,
+    "diag_individual_queries": 1152,
+    "diag_paired_query_slots": 576,
+    "checkpoint_selection_warning": "0B.2B-I-L ckpt_best selected directly on the same 72-world diagnostic set (epoch 30 = last120 in all 4 L4 fits); not an independent final test.",
+    "operand_holdout_scope": "Within-episode support/query disjointness ONLY (offline L4 train covers 81/81 domain points across episodes, diagnostic covers 81/81)."
+  },
+  "predecessor_0b2bil_failure_log_reconciliation": {
+    "reported_total_cpu_s": 452.547,
+    "measured_clean_cpu_s": 448.547,
+    "estimated_dev_failure_cpu_s": 4.0,
+    "reconciled_invocations": [
+      "1) ValueError in generate_support_points_exact_rank(8, 5) arg order (<1.5s)",
+      "2) RuntimeError retain_grad on frozen z_src tensor (<1.5s)",
+      "3) RuntimeError retain_grad on unused P0 Pb tensor (<1.5s)"
+    ],
+    "note": "NEGATIVE-DATA-LEDGER.md prose grouped (2) and (3) together under retain_grad checks; all 3 short exits fall inside the conservative 4.0 CPU-s estimate with zero omitted reruns."
+  },
+  "checkpoint_hashes": {
+    "L3_P0_MatchedFixedP_W64_s20261204": {
+      "best_sha256": "31fa2930f86f568e36b473bb96e206b9ddb1cc2c086309f66a137ad1e956e224",
+      "last_sha256": "96d8934ce4cbe60d05f1c923ba6624d33b98e17fbc6627d846d4cac3dee4a72c",
+      "matches_loc_receipt": true
+    },
+    "L3_P0_MatchedFixedP_W64_s20261205": {
+      "best_sha256": "f5fdc5715b56fc683b01238a0901ef6b8ae08d443b75090a21df051fe611eaac",
+      "last_sha256": "4c6bb8a288f887b8e84a8eaa55142250c3d89c23ccc894de1562865fba4d3a88",
+      "matches_loc_receipt": true
+    },
+    "L3_P1_PlasticCTM_FastP_T4_W64_s20261204": {
+      "best_sha256": "3d94cdd99bc4de5af0a4aea7cde8f10a1de76de783672e7bcb2cc5d44e98aacf",
+      "last_sha256": "d3ed671f74082737c530d753137e5070e72c40e98f76545e95e00548f62a126d",
+      "matches_loc_receipt": true
+    },
+    "L3_P1_PlasticCTM_FastP_T4_W64_s20261205": {
+      "best_sha256": "3e015d2dc76b999071af77dc6c0414d12289a61d7ed5c53e5889baecf50d9d6b",
+      "last_sha256": "ebcc3ed532950db281986b9be0af92bdbcf92d5fc094f1f3a7ebc02682d9aad1",
+      "matches_loc_receipt": true
+    },
+    "L4_P0_MatchedFixedP_W64_s20261204": {
+      "best_sha256": "c0c7c447bb3658bc9753e9135fb96764da631eab525fb4d322b9a07d0d435c9e",
+      "last_sha256": "fd3a6afb3af6d5adb4aadfa39a9789735923abc11439e2376b2949be187c015b",
+      "matches_loc_receipt": true
+    },
+    "L4_P0_MatchedFixedP_W64_s20261205": {
+      "best_sha256": "597b5658e7dde54b9eb8677835767b70e9265e0ccf56df0d002de8422a038609",
+      "last_sha256": "750ef17a2a3bb96d82a972a42be080b237df65ef3fc8a9c8520c9aa7b29cb0c5",
+      "matches_loc_receipt": true
+    },
+    "L4_P1_PlasticCTM_FastP_T4_W64_s20261204": {
+      "best_sha256": "2c64b588a91e5bd97dd612e2eff3b57862b4f9a24757707d0b9540232ae393cb",
+      "last_sha256": "cf559904d96641e90be027980c5639d4b33871a95bbba1bf4c1a6568b9636b94",
+      "matches_loc_receipt": true
+    },
+    "L4_P1_PlasticCTM_FastP_T4_W64_s20261205": {
+      "best_sha256": "9fd9c897456dc7717601ebdeace0e15aca8ad1f91775c1c67ec83ba1de5a281c",
+      "last_sha256": "8aa12240404744100add0d698374723c9dfedfefaead503dd5e590bc7692edff",
+      "matches_loc_receipt": true
+    }
+  },
+  "source_hashes": {
+    "run_0b2bil_gate00_04.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\fpi-00-failure-localization-0b2bil-v01\\scripts\\run_0b2bil_gate00_04.py",
+      "sha256": "c2a4bb0be2036a22866a8e0c1a29dd2802472b4d57a4de089d4e0e2db23c14ea"
+    },
+    "run_0b2bil_microfits.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\fpi-00-failure-localization-0b2bil-v01\\scripts\\run_0b2bil_microfits.py",
+      "sha256": "b0161cb31bec087157b507ad88e852cbc8772a71901412487437d4ba081f6cfc"
+    },
+    "e2op_pilot_models.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\fpi-00-acquisition-pilot-0b2bip-v01\\scripts\\e2op_pilot_models.py",
+      "sha256": "73bcb872e5881115fddb9e7091fe444d4a8320ff6da07b74bea5cc867342b176"
+    },
+    "e2op_pilot_env.py": {
+      "path": "C:\\code land\\clean-rust\\experiments\\fpi-00-acquisition-pilot-0b2bip-v01\\scripts\\e2op_pilot_env.py",
+      "sha256": "ecd89fad6f4a941ef85d199ecd8a3e6423f385c6331aeae0e27c67834e83f403"
+    }
+  },
+  "cpu_s": 0.0,
+  "wall_s": 0.658
+}

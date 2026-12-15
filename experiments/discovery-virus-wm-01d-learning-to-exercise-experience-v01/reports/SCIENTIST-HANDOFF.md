@@ -1,0 +1,32 @@
+# Scientist Handoff (`DV-WM-01D` · `Q01..Q38`)
+
+- **Q01 (Did D0 reconcile parent WM-01C?):** Yes (`0` disp/prob diffs across `486` docs + `24/24` workloads; exact `1,210` shortrun & `17,787` 486-doc identities).
+- **Q02 (Is `DA-FRESH` / `Atlas-Q` / `SciER` / `M1_LLM` untouched?):** Yes, path-panicked in `verify_path_allowed` & stripped on load (`WD-NC01..NC18`).
+- **Q03 (Did cross-bank component closure remove leakage?):** Yes (`union(la02, bankv2)` quarantined `16` `DA-ACQ` + `1` `DA-CAL` + `4` `DA-SELECT`; `0` cross-fold/split overlaps).
+- **Q04 (How is `DA-SELECT (160)` labeled?):** `EXPOSED_DEVELOPMENTAL_SELECT` (opened single-pass only after freeze manifests).
+- **Q05 (How is `DA-REG (326)` labeled?):** `BASE_EXPOSED_DIAGNOSTIC` (`GUM/LitBank` trained parent).
+- **Q06 (Are `CRAFT` `0 K=4` rules enforced?):** Yes (`type_sup=false`, `mapped_type=None`; `0` CRAFT added exact/joint FPs on `WM01D_FROZEN`).
+- **Q07 (What is the biggest bottleneck in `DA-ACQ/CAL`?):** `LO01` unproposed (`6,919 ACQ / 4,277 CAL`) + `LO02` rejected (`7,051 / 3,164`) + `LO10` singletons (`3,812 / 1,562`) outside Phase D's `L1..L4` scope.
+- **Q08 (What witness recall did bounded `P_learned <= 24` reach?):** `98.65%` (`DA-ACQ`) and `97.76%` (`DA-CAL`) vs `DD4` (`90.92% / 92.24%`).
+- **Q09 (Did `L1` improve calibration?):** Yes (`REL2` `OOF NLL_Rt 0.7002->0.5655`, `OOF ECE 0.1223->0.0223`, `420 B`).
+- **Q10 (Did `L1` write-gate help prospectively on `DA-CAL`?):** No (`29.329% -> 29.256%`, `-0.074 pp`, `d=31 vs 23`; honest negative finding).
+- **Q11 (Did `L2` grouped null ranker abstain reliably?):** Yes (`97.54%` null abstention, `0.52%` shared-type negative FP).
+- **Q12 (Where did `L2` fail?):** `44.46%` FP on same-surface homonyms; downstream `DA-CAL` dropped `-0.235 pp` (`d=30 vs 23`).
+- **Q13 (Which mechanism produced the strongest Phase D gain?):** `L3` (`REC7` utility-cost recruitment) + `L4` (`INT1` scalar gating).
+- **Q14 (How did `REC7` compare to FIREFLY `CA-3` EIG `REC6` on `DA-CAL`?):** `REC7 (lam=0.001)` cut postings `92.6%` (`3,337` vs `DD4 44,836`; `REC6 43,478`), cut damage `23 -> 6`, and lifted `U(lam=2)` from `+22` (`REC6 +13`) to `+52`.
+- **Q15 (Why did `CI_UNIFIED_2ND_STAGE_KM` and `CI1` get rejected for primary freeze?):** Huge collateral damage (`d=315` `DA-CAL` / `d=200` `DA-SELECT`, `CRAFT +117/+24 FP`, `U=-262`).
+- **Q16 (How did `INT5` dense vs `INT6` low-rank `UV^T` compare?):** `UV^T` (`r=4`, `271` params) matched dense (`735` params) within `5.77e-15` max diff, though both additive residual heads added damage (`d=81..105` on `CAL`).
+- **Q17 (Did FIREFLY `C dw=0` constraint pass?):** Yes (`1.95e-13` residual; infeasible conflict rejected; scope limited strictly to contracted rows `C`).
+- **Q18 (Does `AT2` stay lossless under arbitrary additive `L4`?):** No (`351` diffs observed on `DA-CAL`).
+- **Q19 (What is the frozen `DA-SELECT (160)` headline result?):** `FROZEN_BASE_E3 = 34.605%`; `DD4_OFF = 35.414%` (`d=15, U=+5`); `AM3_D128 = 35.208%` (`d=32`); **`WM01D_FROZEN_OFF = 35.292%` (`d=4, CRAFT +FP=0, U=+16, postings=2,360`)**.
+- **Q20 (What did `B=2,000` grouped bootstrap show on `DA-SELECT`?):** vs `FROZEN_BASE`: `+0.685 pp` (`CI [+0.333, +1.084], P=1.000`); vs `DD4`: `-0.119 pp` (`CI [-0.376, +0.094], P=0.162`); vs `AM3`: `+0.081 pp` (`CI [-0.315, +0.461], P=0.674`).
+- **Q21 (How did `WM01D_FULL_MODULAR` (`L1+L2+L3+L4_Add`) perform on `DA-SELECT`?):** Negatively: `34.537%` (`-0.068 pp` vs base, `d=74, U=-76, bootstrap -0.890 pp vs DD4`).
+- **Q22 (How did strictly causal `WM01D_FROZEN_CAU` perform after rescue?):** `34.843%`, `d=6`, `CRAFT +FP=0`, `postings=1,455`, `U(lam=2)=+1` (beating `DD4_CAU` `d=10`, `postings=2,346`, `U=-1`).
+- **Q23 (How did `AG2` 10x duplicates & `LC05` 5x duplicate storm behave?):** Strictly bounded/idempotent (`AG2 mean_abs_dup_diff=0.0`, `LC05 delta=0.000 pp`).
+- **Q24 (How did `LC02` misleading high-confidence attack behave?):** Degraded `DA-CAL` (`-3.26` to `-10.87 pp`), showing dependence on source calibration.
+- **Q25 (Were `LC11`/`LC13`/`LC15` invariance defects caught and rescued?):** Yes: pre-fix `41`/`467`/`458` -> post-fix `LC11=0`, `LC13_mem=0`, `LC14=0`, `LC15_space=0` (`raw_idf=82` parent Pass-1 disclosed).
+- **Q26 (What is the physical benchmark host isolation status?):** `PROVISIONAL_PARTIAL_ISOLATION` (`median_host_cpu_pct = 20.31%`, `72` samples).
+- **Q27 (Did non-arena `WM01D_FROZEN` beat `DD4_OFF` wall latency?):** No (`894.6 ms`, `2.44M` allocs vs zero-copy `DD4_OFF` `494.9 ms`, `265k` allocs).
+- **Q28..Q30 (`.wm01dgen` format, lifecycle, fail-closed safety):** `WM1D` v1 (`5,479 B`, `payload_sha256=97a28ff...`), `NaN`/`Inf`/tamper/production-consumer rejected (`58/58` `WD-NC` tests `PASS`).
+- **Q31..Q35 (Artifact hygiene, parent immutability, no secrets):** Leaf JSONs `<=40/dir`, `<=2 MiB`; bulk under `D:\Kinetic-Kammi\Research-Banks\DV-WM-01D`; `wm-01a/b/c` & `DVRVGEN2` untouched; zero tokens printed.
+- **Q36..Q38 (Terminal disposition & WM-01E priority):** `Qualification: HOLD`; ready as research instrument; recommend `DemandScratchArena` integration + contextual `L2` homonym modeling for `WM-01E`.

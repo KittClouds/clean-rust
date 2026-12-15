@@ -5,8 +5,8 @@ mod entities;
 mod palette;
 
 pub use documents::{
-    commit_document, open_document, ContentHash, DocumentLease, DocumentLeaseToken,
-    DocumentRevision, MAX_DOCUMENT_BYTES,
+    commit_document, list_document_revisions, open_document, open_document_revision, ContentHash,
+    DocumentLease, DocumentLeaseToken, DocumentRevision, MAX_DOCUMENT_BYTES,
 };
 pub use entities::{
     EntityRegistry, EntitySourceMask, EntityTag, EntityTagResult, ManualEntityMention,

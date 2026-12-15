@@ -1,0 +1,458 @@
+{
+ "schema": "genesis_camp_ii.projection/v1",
+ "status": "projection from measured census inputs; no implementation; no timing",
+ "layout_constants": {
+  "score_f32": 4,
+  "quality_f32": 4,
+  "ordinal_u8": 1,
+  "map_u32": 4,
+  "touched_u32": 4,
+  "per_document_scalar_D": 43,
+  "O2G_hot_bytes_per_document": 13,
+  "window_block_docs": 2048
+ },
+ "measured_index_live_bytes": {
+  "10000": 31678843,
+  "100000": 249740044
+ },
+ "index_component_share": {
+  "10K_mixed": {
+   "postings_lexical": 0.2406,
+   "postings_alias": 0.0007,
+   "postings_morph": 0.0,
+   "postings_stem": 0.0296,
+   "postings_compound": 0.0014,
+   "doc_pos_terms_lexical": 0.3007,
+   "doc_pos_terms_alias": 0.0108,
+   "doc_pos_terms_morph": 0.0,
+   "doc_pos_terms_stem": 0.031,
+   "positions_lexical": 0.2257,
+   "positions_alias": 0.0002,
+   "positions_morph": 0.0,
+   "dictionaries": 0.1381,
+   "doc_external_ids": 0.0035,
+   "doc_helpers": 0.0,
+   "doc_temporal": 0.0176
+  },
+  "100K_mixed": {
+   "postings_lexical": 0.2415,
+   "postings_alias": 0.0008,
+   "postings_morph": 0.0,
+   "postings_stem": 0.0189,
+   "postings_compound": 0.0017,
+   "doc_pos_terms_lexical": 0.3653,
+   "doc_pos_terms_alias": 0.0132,
+   "doc_pos_terms_morph": 0.0,
+   "doc_pos_terms_stem": 0.0379,
+   "positions_lexical": 0.2741,
+   "positions_alias": 0.0002,
+   "positions_morph": 0.0,
+   "dictionaries": 0.0206,
+   "doc_external_ids": 0.0043,
+   "doc_helpers": 0.0,
+   "doc_temporal": 0.0214
+  }
+ },
+ "index_listed_bytes": {
+  "10K_mixed": 22706171,
+  "100K_mixed": 186909216
+ },
+ "crossovers": {
+  "W2_persistent_touched_fraction_crossover": "f* = 1 - 4/(5g)  (dense map 4N vs saved untouched slots)",
+  "W2_hot_touched_fraction_crossover": "f* = 1 - 4/13 = 0.692 (group-local hot state; independent of width)",
+  "O2G_vs_W1H_width_crossover": "O2G smaller iff 13 < 5g, i.e. g >= 3",
+  "window_vs_W1H_bound": "window state (13+43)W + 12E + 8S < (5g+43)N  (retained inventory); drop 12E with lazy inventory"
+ },
+ "cases": [
+  {
+   "population": "10K_moderate",
+   "N": 10000,
+   "width": 1,
+   "touched_fraction": 0.0346,
+   "touched_mean": 345.6,
+   "posting_visits_mean": 346,
+   "candidates_mean": 24,
+   "eligible_mean": 1868.5,
+   "log2_df_per_group": 8.43,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 480000,
+    "O2G_group_local_hot": 560120,
+    "W2_sparse_dense_map_persistent": 57992.0,
+    "W2_sparse_hot_state": 60760.0,
+    "Window_block_W_inventory_retained": 137302.0,
+    "Window_block_W_inventory_lazy": 114880
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.01493,
+    "O2G_group_local_hot": 0.01737,
+    "W2_sparse_dense_map_persistent": 0.00183,
+    "W2_sparse_hot_state": 0.00191,
+    "Window_block_W_inventory_retained": 0.00432,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 0.2365
+  },
+  {
+   "population": "10K_moderate",
+   "N": 10000,
+   "width": 8,
+   "touched_fraction": 0.2428,
+   "touched_mean": 2428.1,
+   "posting_visits_mean": 2929,
+   "candidates_mean": 24,
+   "eligible_mean": 1868.5,
+   "log2_df_per_group": 8.52,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 830000,
+    "O2G_group_local_hot": 560960,
+    "W2_sparse_dense_map_persistent": 251236.0,
+    "W2_sparse_hot_state": 185680.0,
+    "Window_block_W_inventory_retained": 137302.0,
+    "Window_block_W_inventory_lazy": 114880
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.02553,
+    "O2G_group_local_hot": 0.0174,
+    "W2_sparse_dense_map_persistent": 0.00787,
+    "W2_sparse_hot_state": 0.00583,
+    "Window_block_W_inventory_retained": 0.00432,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 0.4089
+  },
+  {
+   "population": "10K_moderate",
+   "N": 10000,
+   "width": 32,
+   "touched_fraction": 0.6181,
+   "touched_mean": 6180.9,
+   "posting_visits_mean": 12435,
+   "candidates_mean": 23.4,
+   "eligible_mean": 1868.5,
+   "log2_df_per_group": 8.6,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 2030000,
+    "O2G_group_local_hot": 563744.0,
+    "W2_sparse_dense_map_persistent": 1319467.0,
+    "W2_sparse_hot_state": 410860.0,
+    "Window_block_W_inventory_retained": 137297.2,
+    "Window_block_W_inventory_lazy": 114875.2
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.06022,
+    "O2G_group_local_hot": 0.01748,
+    "W2_sparse_dense_map_persistent": 0.03999,
+    "W2_sparse_hot_state": 0.0128,
+    "Window_block_W_inventory_retained": 0.00432,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 1.0
+  },
+  {
+   "population": "10K_ubiquitous",
+   "N": 10000,
+   "width": 1,
+   "touched_fraction": 0.6654,
+   "touched_mean": 6653.8,
+   "posting_visits_mean": 6654,
+   "candidates_mean": 24,
+   "eligible_mean": 6593.0,
+   "log2_df_per_group": 12.7,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 480000,
+    "O2G_group_local_hot": 560120,
+    "W2_sparse_dense_map_persistent": 386008.0,
+    "W2_sparse_hot_state": 439240.0,
+    "Window_block_W_inventory_retained": 193996.0,
+    "Window_block_W_inventory_lazy": 114880
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.01493,
+    "O2G_group_local_hot": 0.01737,
+    "W2_sparse_dense_map_persistent": 0.01204,
+    "W2_sparse_hot_state": 0.01368,
+    "Window_block_W_inventory_retained": 0.00609,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 0.2365
+  },
+  {
+   "population": "10K_ubiquitous",
+   "N": 10000,
+   "width": 8,
+   "touched_fraction": 1.0,
+   "touched_mean": 9999.6,
+   "posting_visits_mean": 54117,
+   "candidates_mean": 24,
+   "eligible_mean": 6593.0,
+   "log2_df_per_group": 12.72,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 830000,
+    "O2G_group_local_hot": 560960,
+    "W2_sparse_dense_map_persistent": 910000.0,
+    "W2_sparse_hot_state": 640000.0,
+    "Window_block_W_inventory_retained": 193996.0,
+    "Window_block_W_inventory_lazy": 114880
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.02553,
+    "O2G_group_local_hot": 0.0174,
+    "W2_sparse_dense_map_persistent": 0.02792,
+    "W2_sparse_hot_state": 0.0198,
+    "Window_block_W_inventory_retained": 0.00609,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 0.4089
+  },
+  {
+   "population": "10K_ubiquitous",
+   "N": 10000,
+   "width": 32,
+   "touched_fraction": 1.0,
+   "touched_mean": 10000,
+   "posting_visits_mean": 211596,
+   "candidates_mean": 24,
+   "eligible_mean": 6593.0,
+   "log2_df_per_group": 12.69,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 2030000,
+    "O2G_group_local_hot": 563840,
+    "W2_sparse_dense_map_persistent": 2110000.0,
+    "W2_sparse_hot_state": 640000.0,
+    "Window_block_W_inventory_retained": 193996.0,
+    "Window_block_W_inventory_lazy": 114880
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.06022,
+    "O2G_group_local_hot": 0.01749,
+    "W2_sparse_dense_map_persistent": 0.06245,
+    "W2_sparse_hot_state": 0.0198,
+    "Window_block_W_inventory_retained": 0.00609,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 1.0
+  },
+  {
+   "population": "10K_mixed",
+   "N": 10000,
+   "width": 1,
+   "touched_fraction": 0.1732,
+   "touched_mean": 1731.8,
+   "posting_visits_mean": 1732,
+   "candidates_mean": 17.4,
+   "eligible_mean": 1210.6,
+   "log2_df_per_group": 10.76,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 480000,
+    "O2G_group_local_hot": 560087.0,
+    "W2_sparse_dense_map_persistent": 130064.0,
+    "W2_sparse_hot_state": 143920.0,
+    "Window_block_W_inventory_retained": 129354.4,
+    "Window_block_W_inventory_lazy": 114827.2
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.01493,
+    "O2G_group_local_hot": 0.01737,
+    "W2_sparse_dense_map_persistent": 0.00409,
+    "W2_sparse_hot_state": 0.00452,
+    "Window_block_W_inventory_retained": 0.00407,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 0.2365
+  },
+  {
+   "population": "10K_mixed",
+   "N": 10000,
+   "width": 8,
+   "touched_fraction": 0.8722,
+   "touched_mean": 8722.0,
+   "posting_visits_mean": 18883,
+   "candidates_mean": 23.6,
+   "eligible_mean": 1210.6,
+   "log2_df_per_group": 11.2,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 830000,
+    "O2G_group_local_hot": 560944.0,
+    "W2_sparse_dense_map_persistent": 798814.0,
+    "W2_sparse_hot_state": 563320.0,
+    "Window_block_W_inventory_retained": 129404.0,
+    "Window_block_W_inventory_lazy": 114876.8
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.02553,
+    "O2G_group_local_hot": 0.0174,
+    "W2_sparse_dense_map_persistent": 0.0246,
+    "W2_sparse_hot_state": 0.01747,
+    "Window_block_W_inventory_retained": 0.00407,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 0.4089
+  },
+  {
+   "population": "10K_mixed",
+   "N": 10000,
+   "width": 32,
+   "touched_fraction": 0.9723,
+   "touched_mean": 9722.9,
+   "posting_visits_mean": 67663,
+   "candidates_mean": 23.4,
+   "eligible_mean": 1210.6,
+   "log2_df_per_group": 11.05,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 2030000,
+    "O2G_group_local_hot": 563744.0,
+    "W2_sparse_dense_map_persistent": 2052661.0,
+    "W2_sparse_hot_state": 623380.0,
+    "Window_block_W_inventory_retained": 129402.4,
+    "Window_block_W_inventory_lazy": 114875.2
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.06022,
+    "O2G_group_local_hot": 0.01748,
+    "W2_sparse_dense_map_persistent": 0.06085,
+    "W2_sparse_hot_state": 0.0193,
+    "Window_block_W_inventory_retained": 0.00407,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 1.0
+  },
+  {
+   "population": "10K_rare",
+   "N": 10000,
+   "width": 1,
+   "touched_fraction": 0.0015,
+   "touched_mean": 15.2,
+   "posting_visits_mean": 21,
+   "candidates_mean": 15.2,
+   "eligible_mean": 108.0,
+   "log2_df_per_group": 4.39,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 480000,
+    "O2G_group_local_hot": 560076.0,
+    "W2_sparse_dense_map_persistent": 40780.0,
+    "W2_sparse_hot_state": 40900.0,
+    "Window_block_W_inventory_retained": 116105.6,
+    "Window_block_W_inventory_lazy": 114809.6
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.01493,
+    "O2G_group_local_hot": 0.01737,
+    "W2_sparse_dense_map_persistent": 0.00129,
+    "W2_sparse_hot_state": 0.00129,
+    "Window_block_W_inventory_retained": 0.00365,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 0.2365
+  },
+  {
+   "population": "10K_rare",
+   "N": 10000,
+   "width": 8,
+   "touched_fraction": 0.0111,
+   "touched_mean": 110.8,
+   "posting_visits_mean": 171,
+   "candidates_mean": 24,
+   "eligible_mean": 108.0,
+   "log2_df_per_group": 4.42,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 830000,
+    "O2G_group_local_hot": 560960,
+    "W2_sparse_dense_map_persistent": 49657.0,
+    "W2_sparse_hot_state": 46660.0,
+    "Window_block_W_inventory_retained": 116176.0,
+    "Window_block_W_inventory_lazy": 114880
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.02553,
+    "O2G_group_local_hot": 0.0174,
+    "W2_sparse_dense_map_persistent": 0.00157,
+    "W2_sparse_hot_state": 0.00147,
+    "Window_block_W_inventory_retained": 0.00365,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 0.4089
+  },
+  {
+   "population": "10K_rare",
+   "N": 10000,
+   "width": 32,
+   "touched_fraction": 0.0357,
+   "touched_mean": 357.5,
+   "posting_visits_mean": 674,
+   "candidates_mean": 13.6,
+   "eligible_mean": 108.0,
+   "log2_df_per_group": 4.4,
+   "state_bytes": {
+    "R0_fixed_width_32": 2030000,
+    "W1H_active_width_g": 2030000,
+    "O2G_group_local_hot": 562176.0,
+    "W2_sparse_dense_map_persistent": 113899.0,
+    "W2_sparse_hot_state": 61420.0,
+    "Window_block_W_inventory_retained": 116092.8,
+    "Window_block_W_inventory_lazy": 114796.8
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.06022,
+    "W1H_active_width_g": 0.06022,
+    "O2G_group_local_hot": 0.01744,
+    "W2_sparse_dense_map_persistent": 0.00358,
+    "W2_sparse_hot_state": 0.00194,
+    "Window_block_W_inventory_retained": 0.00365,
+    "Window_block_W_inventory_lazy": 0.00361
+   },
+   "state_bytes_W1H_vs_R0_ratio": 1.0
+  },
+  {
+   "population": "100K_mixed",
+   "N": 100000,
+   "width": 8,
+   "touched_fraction": 0.8372,
+   "touched_mean": 83716.8,
+   "posting_visits_mean": 185939,
+   "candidates_mean": 24,
+   "eligible_mean": 11683.0,
+   "log2_df_per_group": 14.5,
+   "state_bytes": {
+    "R0_fixed_width_32": 20300000,
+    "W1H_active_width_g": 8300000,
+    "O2G_group_local_hot": 5600960,
+    "W2_sparse_dense_map_persistent": 7683640.0,
+    "W2_sparse_hot_state": 5423200.0,
+    "Window_block_W_inventory_retained": 255076.0,
+    "Window_block_W_inventory_lazy": 114880
+   },
+   "share_of_live": {
+    "R0_fixed_width_32": 0.07517,
+    "W1H_active_width_g": 0.03217,
+    "O2G_group_local_hot": 0.02194,
+    "W2_sparse_dense_map_persistent": 0.02985,
+    "W2_sparse_hot_state": 0.02125,
+    "Window_block_W_inventory_retained": 0.00102,
+    "Window_block_W_inventory_lazy": 0.00046
+   },
+   "state_bytes_W1H_vs_R0_ratio": 0.4089
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "genesis.refinery.rf03-rf04.resource-passport/v1",
+  "authorization": {
+    "process_group_commit_bytes": 17179869184,
+    "additional_temporary_disk_bytes": 34359738368,
+    "diagnostic_output_bytes": 2147483648,
+    "approved": "Owner-approved continuation caps"
+  },
+  "containment": {
+    "runner": "WinJobRunner process group",
+    "job_limit_readback_all_events": true,
+    "target_root": "D:\\genesis-refinery-rf03-rf04-v01\\target",
+    "temp_root": "D:\\genesis-refinery-rf03-rf04-v01\\tmp",
+    "target_drive": "D:",
+    "c_test_target_is_junction_to_d": true
+  },
+  "execution_ledger": {
+    "event_count": 33,
+    "completed_count": 25,
+    "noncompleted_count": 8,
+    "all_elapsed_milliseconds": 709699.0,
+    "failed_attempt_labels": [
+      {
+        "run_label": "compile-all-core-targets",
+        "status": "command_failed",
+        "exit_code": 101
+      },
+      {
+        "run_label": "s01-candidate-01",
+        "status": "command_failed",
+        "exit_code": 101
+      },
+      {
+        "run_label": "build-lifecycle-example",
+        "status": "command_failed",
+        "exit_code": 101
+      },
+      {
+        "run_label": "inspect-rustc-invocation",
+        "status": "command_failed",
+        "exit_code": 101
+      },
+      {
+        "run_label": "s01-parent-baseline-02",
+        "status": "command_failed",
+        "exit_code": 1
+      },
+      {
+        "run_label": "workspace-regression-all-targets",
+        "status": "command_failed",
+        "exit_code": 101
+      },
+      {
+        "run_label": "full-workspace-regression-all-targets",
+        "status": "command_failed",
+        "exit_code": 101
+      },
+      {
+        "run_label": "w1h-idxp1-golden-bounded-reopen",
+        "status": "command_failed",
+        "exit_code": 1
+      }
+    ]
+  },
+  "observed_maxima": {
+    "process_group_commit_bytes": 407232512.0,
+    "sampled_process_group_private_bytes": 405909504.0,
+    "sampled_process_group_working_set_bytes": 407429120.0,
+    "d_volume_growth_bytes": 582053888.0,
+    "diagnostic_output_bytes": 128103.0,
+    "process_memory_samples_max": 370.0
+  },
+  "final_observation": {
+    "d_volume_growth_from_baseline_bytes": 579522560,
+    "attempt_file_tree_bytes": 29874599,
+    "attempt_file_tree_growth_from_baseline_bytes": 17614189,
+    "d_free_bytes": 346378436608,
+    "c_free_bytes": 211712520192,
+    "target_bytes": 205796993,
+    "temp_bytes": 0
+  },
+  "measurement_limits": "Commit is the enforced process-group ceiling with Job Object readback. Private bytes and working set are sampled process-group observations. D volume growth is a volume-wide free-space delta, not exact per-file attribution. Allocator-live bytes and physical device I/O were unavailable."
+}

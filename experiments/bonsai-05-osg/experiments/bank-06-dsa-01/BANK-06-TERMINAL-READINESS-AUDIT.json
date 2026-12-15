@@ -1,0 +1,85 @@
+{
+  "schema": "bonsai05.bank06.terminal_readiness_audit.v1",
+  "audit_date": "2026-11-25",
+  "eng_idx_01": {
+    "disposition": ["ENG_IDX_01_STANDALONE_CLOSEOUT_ACCEPTED", "DUAL_SCIENTIST_CLOSEOUT_CONCURRENCE"],
+    "bound_closeout_manifest": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/eng-idx-01/ENG-IDX-01-CLOSEOUT-MANIFEST.json",
+    "bound_closeout_sha256": "a28a7f1d7a01f1e19c15b424a31e2de772e81e1bb396b1e63760c0a06eec7b2e",
+    "negative_findings_preserved": ["ND-IDX-01", "ND-IDX-02", "ND-IDX-03"],
+    "scaling_caveat": "alpha=1.18 up to 240KB falsifies O(N^2) on tested fixture; not an asymptotic complexity proof."
+  },
+  "bank_06": {
+    "disposition": [
+      "BANK_06_DEV_RESULTS_ACCEPTED_AS_DEVELOPMENTAL_EVIDENCE",
+      "BANK_06_TERMINAL_READINESS_CONDITIONAL",
+      "TERMINAL_EXECUTION_NOT_AUTHORIZED"
+    ],
+    "bound_executable_commitment_manifest": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/BANK-06-EXECUTABLE-COMMITMENT-MANIFEST.json",
+    "bound_executable_commitment_sha256": "6934f6f78e855ef7bbedc0a3283afffb19785194d03b901bea44dcf9b9f804e9",
+    "terminal_splits_generated": false,
+    "terminal_exposure_clusters": 0
+  },
+  "audit_bank06_01_twin_b": {
+    "n_pairs": 256,
+    "unique_clusters": 256,
+    "action_horizon_duplication": 0,
+    "surface_balance": { "canon_defeat": 128, "canon_clean": 128, "perm_defeat": 128, "perm_clean": 128 },
+    "regime_counts": {
+      "EVEN_canon_clean_perm_defeat": { "R1_CleanTight": 33, "R2_HighDefectOrAlias": 52, "R3_BudgetTradeoff_Rich": 43 },
+      "ODD_canon_defeat_perm_clean": { "R1_CleanTight": 46, "R2_HighDefectOrAlias": 46, "R3_BudgetTradeoff_Rich": 36 }
+    },
+    "corr_p_canon_p_perm": 0.990614,
+    "paired_cluster_auc_sd": 0.005224,
+    "paired_cluster_auc_90_ci": [0.467405, 0.484559],
+    "unpaired_auc_sd": 0.025469,
+    "unpaired_auc_90_ci": [0.435680, 0.520051],
+    "leakage_detected": false,
+    "explanation": "Zero TRAIN surface overlap; slight unseen-token mean shrinkage (~0.404) interacted with RNG regime imbalance between EVEN and ODD pairs."
+  },
+  "audit_bank06_02_uncertainty": {
+    "dev_rows": 15789,
+    "rows_with_pos_shock_gt_0": 1131,
+    "a2_rows": 1329,
+    "a2_rows_with_pos_shock_gt_0": 627,
+    "g_factorized": {
+      "ece_fc": 0.0042,
+      "ece_vc": 0.0037,
+      "ece_macro6": 0.0020,
+      "r_exp_dH": 0.6310,
+      "r_shock_all": 0.1958,
+      "r_shock_a2": 0.7037,
+      "r_shock_nz": 0.6873,
+      "r_pinc_a2": 0.6204,
+      "mae_shock_nz": 0.0149,
+      "mae_eig_disp": 0.0223,
+      "mae_voi": 0.0973
+    },
+    "ab4_unsigned": {
+      "r_shock_all": -0.0320,
+      "r_shock_a2": 0.0306,
+      "r_shock_nz": 0.0420,
+      "r_pinc_a2": -0.1654,
+      "mae_shock_nz": 0.0367
+    },
+    "defects_identified": [
+      "DEFECT-01: metrics.py:spearman_corr lacks average-rank tie handling across 92.84% exact-zero rows.",
+      "DEFECT-02: models.py unc_head lacks explicit [q05, q95] 90% prediction-interval output head."
+    ]
+  },
+  "audit_bank06_03_policy_frontier": {
+    "dev_total_clusters": 256,
+    "oracle_verification_unavailable": 34,
+    "physical_vc_ceiling": 0.867188,
+    "max_vc_pubbayes_at_fc_cap_0_0001": { "fc_rate": 0.0, "vc_rate": 0.855469, "utility": 0.8193 },
+    "max_vc_pubbayes_at_fc_cap_0_0450": { "fc_rate": 0.007813, "vc_rate": 0.855469, "utility": 0.7411 },
+    "d1_obs_safe_static": { "fc_rate": 0.074219, "vc_rate": 0.816406, "utility": 0.0580 },
+    "registered_d1_plus_8pp_target": 0.896406,
+    "mathematically_unattainable_on_dev_by_pp": 2.9219,
+    "original_thresholds_preserved": true
+  },
+  "additional_findings": {
+    "DEFECT-03": "Executable commitment 6934f6f7... lacks terminal P1..P4 generator & terminal gate scorer script (must be pre-committed in additive successor before terminal GO).",
+    "history_scope": "Lossless over registered 12 features/step across last 4 steps ONLY, not arbitrary unbounded histories.",
+    "prior_dev_iteration_preserved": "Pre-Fix A/B/C commitment 7ee97fcd... showed 34.0% VC (66.0% Abstain), DEV_TWIN_A 4.17e-7 float32 rounding, and A7 cost err 58.48."
+  }
+}

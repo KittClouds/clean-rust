@@ -1,0 +1,24 @@
+{
+  "campaign": "dragonfly-aho-v01",
+  "run_slug": "da06-lifecycle-attempt-01-failed",
+  "title": "DRAGONFLY-I DA-06: lifecycle benchmark attempt 01 (failed), kept as evidence",
+  "summary": "Failed execution, kept as evidence. The first lifecycle harness added a new entity on each renewal. At 200,000 live keys the renewal was refused with KeyLimit { keys: 200001, max: 200000 }, which is the designed refusal, and the harness panicked because it did not expect it. No timing from this attempt is used. The corrected harness (attempt 02, da06-lifecycle-200000-v01) replaces existing labels on renewal. AI-only engineering review; no human review.",
+  "status": "failed",
+  "config_sha256": {},
+  "source_sha256": {},
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-I builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "dragonfly-chrysalis", "dragonfly-i", "da-06", "failed-attempt", "key-limit"],
+  "artifacts": [
+    {"path": "../receipts/DA06-LIFECYCLE-ATTEMPT-01-FAILED.log.txt", "artifact_class": "log", "media_type": "text/plain", "label": "DA06-LIFECYCLE-ATTEMPT-01-FAILED.log.txt"}
+  ]
+}

@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/genesis-types",
+    "crates/genesis-core",
+    "crates/genesis-binding",
+    "crates/genesis-verify",
+    "crates/genesis-selection",
+    "crates/genesis-graph",
+    "crates/genesis-coordinates",
+    "crates/genesis-phoenix-adapter",
+    "crates/genesis-compose",
+    "crates/living-tms",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.85"
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

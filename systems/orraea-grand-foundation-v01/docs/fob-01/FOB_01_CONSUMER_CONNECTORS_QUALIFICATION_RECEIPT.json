@@ -1,0 +1,101 @@
+{
+  "schema": "fob-01.consumer-connectors-qualification-receipt/v1",
+  "verified_utc": "2026-11-27T21:20:06Z",
+  "status": "CHATGPT_AND_GEMINI_FINALIZED_PERMANENT_ROUTES_LIVE_VERIFIED",
+  "raw_secrets_recorded": false,
+  "permanent_gateway": {
+    "loopback_bind": "127.0.0.1:4196",
+    "public_origin": "https://kammi-link.kittcloudworx.dpdns.org",
+    "binary_sha256": "241418b21f8dd406be3fcb8585db0c678e17bde6d8d762e69570ece59f30a76a",
+    "generation_id": "gen-0004-p4-c2",
+    "generation_doc_count": 403,
+    "generation_span_count": 5182
+  },
+  "chatgpt_site": {
+    "finalized_connectors": [
+      {
+        "name": "Kammi Lab Library Permanent",
+        "app_id": "asdk_app_6b09f2c4a1448191822f133ff3b86c2d",
+        "version_id": "asdk_app_v_6b09f2c4a18481919c41fe1e2e4ebf67",
+        "mcp_url": "https://kammi-link.kittcloudworx.dpdns.org/mcp/library/v1",
+        "auth_mode": "OAuth 2.1 PKCE S256",
+        "agent_bound": "scientist_1_chatgpt",
+        "tools_exposed_count": 9,
+        "read_tools": 9,
+        "write_tools": 0,
+        "library_search_hybrid_exp_exposed": true
+      },
+      {
+        "name": "Kammi Lab Library (Permanent)",
+        "app_id": "asdk_app_6b093bba12e481918424661168d2672b",
+        "mcp_url": "https://kammi-link.kittcloudworx.dpdns.org/mcp/v1",
+        "tools_exposed_count": 11,
+        "read_tools": 10,
+        "write_tools": 1,
+        "library_search_hybrid_exp_exposed": true
+      }
+    ],
+    "live_smoke_test": {
+      "connector": "@Kammi Lab Library Permanent",
+      "chat_url": "https://chatgpt.com/c/6b09f3ce-2f30-83e8-bc39-89d69adff5f8",
+      "query": "What computational bottlenecks did FOB-01 Package 04 resolve?",
+      "fallback_fts5": false,
+      "server_telemetry_ts_utc": "2026-11-27T21:19:22.227622400+00:00",
+      "status": "OK",
+      "generation_id": "gen-0004-p4-c2",
+      "actual_backend_used": "hybrid_rrf_3way_tq4_rerank64",
+      "c2_configuration_id": "C2_ctrl_r2a_i0_revpack_tq4_rerank64",
+      "packing_mode_used": "revised",
+      "admitted_spans": 8,
+      "budget_tokens_used": 1499,
+      "t_e2e_wall_ms": 46.5329,
+      "wrapper_wall_ms": 46.637,
+      "mcp_handler_wall_ms": 47.739,
+      "containment_ok": true,
+      "redacted_by_policy_count": 0
+    }
+  },
+  "gemini_app_site": {
+    "finalized_connectors": [
+      {
+        "name": "Kammi Link L0",
+        "mcp_url": "https://kammi-link.kittcloudworx.dpdns.org/mcp/v1",
+        "status": "Account linked",
+        "last_synced_local": "11/27/2026, 4:12:01 PM",
+        "tools_exposed_count": 11,
+        "library_search_hybrid_exp_exposed": true
+      },
+      {
+        "name": "Kammi Lab Library",
+        "mcp_url": "https://kammi-link.kittcloudworx.dpdns.org/mcp/library/v1",
+        "status": "Account linked",
+        "last_synced_local": "11/27/2026, 4:11:57 PM",
+        "tools_exposed_count": 9,
+        "library_search_hybrid_exp_exposed": true
+      }
+    ],
+    "live_smoke_test": {
+      "connector": "@Kammi Link L0",
+      "chat_url": "https://gemini.google.com/app/ad9771f91551070c",
+      "query": "What computational bottlenecks did FOB-01 Package 04 resolve?",
+      "fallback_fts5": false,
+      "server_telemetry_ts_utc": "2026-11-27T21:15:31.259813600+00:00",
+      "status": "OK",
+      "generation_id": "gen-0004-p4-c2",
+      "actual_backend_used": "hybrid_rrf_3way_tq4_rerank64",
+      "c2_configuration_id": "C2_ctrl_r2a_i0_revpack_tq4_rerank64",
+      "packing_mode_used": "revised",
+      "admitted_spans": 8,
+      "budget_tokens_used": 1499,
+      "t_e2e_wall_ms": 174.6561,
+      "wrapper_wall_ms": 174.9305,
+      "mcp_handler_wall_ms": 176.9446,
+      "containment_ok": true,
+      "redacted_by_policy_count": 0
+    }
+  },
+  "retrieval_scope_note": {
+    "fob01_docs_in_gen0004_snapshot": 0,
+    "explanation": "Both Scientist 1 and Scientist 2 noted that none of the 8 returned spans directly cited FOB-01 Package 04 because verified candidate generation gen-0004-p4-c2 (403 docs) was frozen prior to docs/fob-01 artifacts being indexed into an incremental generation, whereas SQLite FTS5 library_search scans the current 8,160-file workspace."
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "campaign": "genesis-gen-04-rob-04",
+  "run_slug": "20261203-rob04r-geometry-of-delivery-v01",
+  "title": "ROB-04R Geometry of Delivery: bounded 2x2 rescue (256/128 windows x budget 1500/1536), 384 invocations, mechanical only",
+  "summary": "Developmental, mechanical only; Stage 7 deferred; no semantic claim. Four arms G00 (256, 1500), G01 (256, 1536), G10 (128, 1500), G11 (128, 1536), each 96 invocations run once, 384 total, no retries. Reference integrity passed: parent source 42/42 matches RG01 POST_BUILD manifest; 256 packet rebuild byte-identical; G00 reproduces RG01 Pass A/B/C delivery identities 96/96 and Pass C stage fields 96/96; upstream fields of G01 equal G00 and G11 equal G10. Results over 78 quote-formulation evaluations: fully delivered G00 50, G01 53, G10 62, G11 63. Historical losses recovered (of 28): G01 3 (0 lost), G10 16 (4 lost), G11 16 (3 lost). Geometry effect at 1500 is +12; capacity effect at 256 is +3. The 128 geometry raises structural depth-cap binding (19 to 41 of 96 queries) and swaps three eligibility losses. Oracle opportunity: 18 (G00) to 3 (G11) quote-forms, not a native policy. Min-df, visible coverage and packing-objective terms were not observable through existing interfaces (unavailable). Documentary correction CENSUS_CLOSEOUT_V01_CORRECTION_02 verifies delivery-stage counts (18 evaluations, 19 instances, 18 missing, 17 unique pairs) and shared-window roots (7). Hashes: rescue_run.exe 91047b5207c0a33addb7d64afa02b287172251ddb08ed0336c554bbf9d4631da; rescue_packet.exe 58bf2352dd639866b95cd0ff6a9381ed28537d21748f472f6a997c1ae8af1c11; Cargo.lock fde129f4a2baec8ed0ac2e3efde5bd90bf90aaf3630303256269fb9942e6ad07; RG01 census Cargo.lock 0666e2a116b7b8b6d7e554ad76c5410d02b1f7e172dc6ef1d96e7cb2a9e6326c. Proposed authority, metadata-only retention, AI-only review.",
+  "status": "succeeded",
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Code agent (ROB-04R bounded rescue expedition under owner directive)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "genesis",
+    "rob-04",
+    "rob-04r",
+    "geometry-of-delivery",
+    "developmental",
+    "exploratory",
+    "ai-only",
+    "metadata-only",
+    "proposed-authority",
+    "stage7-deferred"
+  ],
+  "artifacts": [
+    {
+      "path": "contracts/ROB04R_EXPERIMENTAL_CONTRACT_V01.md",
+      "label": "ROB-04R experimental contract V01 (frozen arms, parity conditions, boundaries)",
+      "media_type": "text/markdown",
+      "artifact_class": "summary"
+    },
+    {
+      "path": "receipts/ROB04R_REFERENCE_INTEGRITY_V01.json",
+      "label": "ROB-04R reference-integrity receipt (parent, packet rebuild, G00 vs RG01, upstream parity)",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "outputs/ROB04R_EXECUTION_RECEIPT_V01.json",
+      "label": "ROB-04R four-arm execution receipt (invocations, hashes, no retries)",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "outputs/arm_G00.json",
+      "label": "ROB-04R arm G00 record (256, budget 1500): per-query stage sets, metadata only",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "outputs/arm_G01.json",
+      "label": "ROB-04R arm G01 record (256, budget 1536): per-query stage sets, metadata only",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "outputs/arm_G10.json",
+      "label": "ROB-04R arm G10 record (128, budget 1500): per-query stage sets, metadata only",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "outputs/arm_G11.json",
+      "label": "ROB-04R arm G11 record (128, budget 1536): per-query stage sets, metadata only",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "outputs/arm_summary.json",
+      "label": "ROB-04R arm summary: mechanical delivery, need-level completeness, stage counts",
+      "media_type": "application/json",
+      "artifact_class": "summary"
+    },
+    {
+      "path": "outputs/paired_rescue_ledger.json",
+      "label": "ROB-04R paired rescue and regression ledger against G00 (root and formulation distributions)",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "outputs/factorial_analysis.json",
+      "label": "ROB-04R geometry-capacity factorial analysis (descriptive)",
+      "media_type": "application/json",
+      "artifact_class": "summary"
+    },
+    {
+      "path": "outputs/oracle_feasibility.json",
+      "label": "ROB-04R oracle feasibility (offline upper bound; not a native policy)",
+      "media_type": "application/json",
+      "artifact_class": "summary"
+    },
+    {
+      "path": "outputs/resource_economics.json",
+      "label": "ROB-04R resource economics (single unisolated run per arm)",
+      "media_type": "application/json",
+      "artifact_class": "summary"
+    },
+    {
+      "path": "outputs/negative_data_ledger_rescue.json",
+      "label": "ROB-04R negative-data ledger: every non-fully-delivered evaluation in every arm",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "outputs/evidence_journey_comparison.json",
+      "label": "ROB-04R mechanical evidence-journey comparison across arms (78 evaluations each)",
+      "media_type": "application/json",
+      "artifact_class": "receipt"
+    },
+    {
+      "path": "outputs/diagnostics.json",
+      "label": "ROB-04R displacement, depth-cap and regression diagnostics",
+      "media_type": "application/json",
+      "artifact_class": "summary"
+    },
+    {
+      "path": "analysis/ROB04R_CLOSEOUT_V01.md",
+      "label": "ROB-04R scientific closeout V01 (findings, observation refinement, Camp III proposal)",
+      "media_type": "text/markdown",
+      "artifact_class": "summary"
+    },
+    {
+      "path": "analysis/reference_integrity.py",
+      "label": "ROB-04R reference-integrity script (read-only)",
+      "media_type": "text/x-python",
+      "artifact_class": "artifact"
+    },
+    {
+      "path": "analysis/rescue_analysis.py",
+      "label": "ROB-04R mechanical analysis script (read-only, offline)",
+      "media_type": "text/x-python",
+      "artifact_class": "artifact"
+    },
+    {
+      "path": "analysis/diagnostics.py",
+      "label": "ROB-04R diagnostics script (read-only, offline)",
+      "media_type": "text/x-python",
+      "artifact_class": "artifact"
+    },
+    {
+      "path": "../census-w1h32/outputs/CENSUS_CLOSEOUT_V01_CORRECTION_02.md",
+      "label": "RG01 census closeout correction 02 (append-only documentary correction; verified counts)",
+      "media_type": "text/markdown",
+      "artifact_class": "summary"
+    }
+  ]
+}

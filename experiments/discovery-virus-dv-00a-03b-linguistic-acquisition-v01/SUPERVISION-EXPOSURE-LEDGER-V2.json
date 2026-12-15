@@ -1,0 +1,186 @@
+{
+  "contract": "dv00a3bl.supervision-exposure-ledger-v2/v1",
+  "captured_utc": "2026-12-06T09:02:28.454960+00:00",
+  "authority_isolation": {
+    "strict_primary_sources": [
+      "atlas:source:few-nerd:v1",
+      "atlas:source:gum:v12.2.0",
+      "atlas:source:litbank:v1",
+      "atlas:source:crossner:v1",
+      "atlas:source:wnut17:v1"
+    ],
+    "weak_quarantined_lane": "atlas:source:multiconer2:v1 (K1, evaluated separately, never mixed into strict primary)",
+    "eval_partition_strictly_isolated": true,
+    "perturbation_invariance_max_weight_diff": 0,
+    "eval_docs_count": 1540,
+    "eval_supported_typed_entities": 5181,
+    "eval_all_entity_targets": 6825,
+    "eval_ooo_entities": 1450
+  },
+  "stage_l2_matched_s32": {
+    "strict_seed_s32_docs": 149,
+    "strict_seed_s32_pos_examples": 160,
+    "strict_seed_s32_derived_negatives": 450,
+    "k1_weak_pos": 384,
+    "k1_weak_neg": 798
+  },
+  "stage_l4_negative_policies": [
+    {
+      "arm": "N0_INHERITED",
+      "pos_examples": 3022,
+      "neg_examples": 1200,
+      "pos_to_neg_ratio": 2.518,
+      "train_ms": 1199.4
+    },
+    {
+      "arm": "N1_NATURAL_BACKGROUND",
+      "pos_examples": 3022,
+      "neg_examples": 1200,
+      "pos_to_neg_ratio": 2.518,
+      "train_ms": 1209.2
+    },
+    {
+      "arm": "N2_CAND_CONDITIONED_PARTIAL",
+      "pos_examples": 3022,
+      "neg_examples": 1200,
+      "pos_to_neg_ratio": 2.518,
+      "train_ms": 1173.0
+    },
+    {
+      "arm": "N3_HARD_CAP_DISJOINT",
+      "pos_examples": 3022,
+      "neg_examples": 1200,
+      "pos_to_neg_ratio": 2.518,
+      "train_ms": 1194.6
+    },
+    {
+      "arm": "N4_SOURCE_BALANCED_MIXTURE",
+      "pos_examples": 3022,
+      "neg_examples": 1200,
+      "pos_to_neg_ratio": 2.518,
+      "train_ms": 1173.8
+    }
+  ],
+  "stage_l5_strict_seed_ladders_seed0": [
+    {
+      "budget": "S8",
+      "docs_accessed": 39,
+      "pos_used": 32,
+      "neg_used": 104,
+      "pos_to_neg_ratio": 0.308,
+      "retained_bytes": 283528,
+      "train_ms": 7.6
+    },
+    {
+      "budget": "S32",
+      "docs_accessed": 149,
+      "pos_used": 128,
+      "neg_used": 450,
+      "pos_to_neg_ratio": 0.284,
+      "retained_bytes": 341924,
+      "train_ms": 38.2
+    },
+    {
+      "budget": "S128",
+      "docs_accessed": 540,
+      "pos_used": 512,
+      "neg_used": 1808,
+      "pos_to_neg_ratio": 0.283,
+      "retained_bytes": 459704,
+      "train_ms": 143.1
+    },
+    {
+      "budget": "S512",
+      "docs_accessed": 2025,
+      "pos_used": 2048,
+      "neg_used": 7108,
+      "pos_to_neg_ratio": 0.288,
+      "retained_bytes": 706496,
+      "train_ms": 684.9
+    }
+  ],
+  "stage_l5_regime_b_doc_level_seed0": [
+    {
+      "arm": "DOC_REGIME_S8",
+      "docs_accessed": 39,
+      "pos_exposed": 726,
+      "neg_exposed": 839,
+      "pos_to_neg_ratio": 0.865,
+      "train_ms": 132.0
+    },
+    {
+      "arm": "DOC_REGIME_S32",
+      "docs_accessed": 149,
+      "pos_exposed": 2505,
+      "neg_exposed": 2574,
+      "pos_to_neg_ratio": 0.973,
+      "train_ms": 434.7
+    },
+    {
+      "arm": "DOC_REGIME_S128",
+      "docs_accessed": 540,
+      "pos_exposed": 5383,
+      "neg_exposed": 5214,
+      "pos_to_neg_ratio": 1.032,
+      "train_ms": 965.9
+    }
+  ],
+  "stage_l5_4096_diagnostic": {
+    "docs": 4096,
+    "pos_used": 24930,
+    "neg_used": 10822,
+    "pos_to_neg_ratio": 2.304,
+    "train_ms": 4218.2
+  },
+  "stage_l7_selection_policies_64docs": [
+    {
+      "arm": "SG-R_RANDOM",
+      "cost_L_pos_labels": 284,
+      "cost_D_docs": 64,
+      "cost_B_bytes": 334436,
+      "cost_T_ms": 39.5
+    },
+    {
+      "arm": "SG-P_POP_PROPORTIONAL",
+      "cost_L_pos_labels": 339,
+      "cost_D_docs": 64,
+      "cost_B_bytes": 333448,
+      "cost_T_ms": 44.2
+    },
+    {
+      "arm": "SG-S_SOURCE_BALANCED",
+      "cost_L_pos_labels": 264,
+      "cost_D_docs": 64,
+      "cost_B_bytes": 336620,
+      "cost_T_ms": 39.1
+    },
+    {
+      "arm": "SG-D_FEATURE_DIVERSITY",
+      "cost_L_pos_labels": 588,
+      "cost_D_docs": 64,
+      "cost_B_bytes": 363504,
+      "cost_T_ms": 70.6
+    },
+    {
+      "arm": "SG-E_UNCERTAINTY",
+      "cost_L_pos_labels": 426,
+      "cost_D_docs": 64,
+      "cost_B_bytes": 347072,
+      "cost_T_ms": 49.5
+    },
+    {
+      "arm": "SG-G_RESIDUAL_DIRECTED",
+      "cost_L_pos_labels": 355,
+      "cost_D_docs": 64,
+      "cost_B_bytes": 329600,
+      "cost_T_ms": 42.9
+    },
+    {
+      "arm": "SG-X_REDUNDANT",
+      "cost_L_pos_labels": 64,
+      "cost_D_docs": 64,
+      "cost_B_bytes": 301364,
+      "cost_T_ms": 13.8
+    }
+  ]
+}

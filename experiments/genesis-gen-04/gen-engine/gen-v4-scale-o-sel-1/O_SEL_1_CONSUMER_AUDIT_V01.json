@@ -1,0 +1,68 @@
+{
+ "schema": "genesis_v4_scale_o_sel_1.consumer_audit/v1",
+ "scope": "every read of pool_cands, v3_inventory, doc_prerank, doc_tier, pre_cap_candidates, elig buffers and v3_capacity_snapshot in src/",
+ "pool_cands": {
+  "contract": "after v3_build_pool it holds exactly the first min(E, K_A, structural_depth) elements of the full historical order; byte-identical in content and order to the S1c result",
+  "consumers": [
+   "direct_runtime.rs rev_max loop over pool_cands (temporal metadata)",
+   "search_into_impl structural scoring loop (per index ci)",
+   "competitive_scan input (pool order is the envelope visit order)",
+   "legacy non-V3 path (untouched; does not run v3_build_pool)"
+  ],
+  "status": "unchanged consumer code; inputs identical"
+ },
+ "elig_cands_new_buffer": {
+  "contract": "all eligible tuples of the last V3 query, permuted after selection; first P entries sorted",
+  "consumers": [
+   "v3_inventory_into (observation only, copies and sorts)",
+   "v3_capacity_snapshot element 0 (capacity only)"
+  ],
+  "retrieval_reads": 0
+ },
+ "v3_inventory_field": {
+  "status": "REMOVED from DenseScratch in O-SEL-1",
+  "replacement": "elig_cands, with the complete ranked inventory materialized on request by v3_inventory_into",
+  "affected_callers_unchanged_signature": [
+   "gate4_v02_run.rs",
+   "gen_acq_v01_bench.rs",
+   "pipeline.rs forwarder"
+  ],
+  "fob_verify_note": "fob_verify.rs field v3_inventory belongs to a different output struct; not affected"
+ },
+ "doc_prerank": {
+  "contract": "written for the admitted prefix only; value = index in sorted prefix, saturating at u16::MAX as before",
+  "reads": [
+   "v3_finish_scoring for pool_scored documents only (subset of the prefix)"
+  ],
+  "stale_values_for_unadmitted_documents": "never read; not observable through any public accessor"
+ },
+ "doc_tier": {
+  "writes": [
+   "v3_build_pool scan (same query)",
+   "legacy path (not used by V3 engines)"
+  ],
+  "reads": [
+   "tiered selection comparator",
+   "tiered final ranking in search_into_impl",
+   "lazy observation comparator"
+  ],
+  "consistency": "elig_cands and doc_tier are written by the same build; no other write occurs between a build and a later observation of the same query"
+ },
+ "pre_cap_candidates": {
+  "value": "E (eligible before cap), same as S1c"
+ },
+ "v3_capacity_snapshot": {
+  "change": "element 0 now reports elig_cands capacity (initialized with the same n_docs capacity as the removed v3_inventory)",
+  "consumers": [
+   "gen_flight03.rs stability check",
+   "gen_acq_v01_bench.rs"
+  ],
+  "effect": "capacity is reserved once and never grows past n_docs, so the stability check is unchanged in outcome"
+ },
+ "s1c_inventory_counters": {
+  "change": "elig_inventory_records and elig_inventory_bytes_logical are no longer incremented (no full inventory is recorded on the retrieval path)"
+ },
+ "osel_counters_feature": {
+  "change": "new diagnostic feature osel_counters: comparisons, eligible_len, admitted_len, lazy_inventory_calls; absent from principal builds"
+ }
+}

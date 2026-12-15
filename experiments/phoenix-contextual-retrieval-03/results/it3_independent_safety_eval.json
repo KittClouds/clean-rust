@@ -1,0 +1,2215 @@
+{
+  "schema": "phoenix.contextual_retrieval_03.independent_safety_eval/v1",
+  "candidate_id": "It3_FastLazy_StrictRevB_PortableCovOrMargin",
+  "manifest_path": "c:\\code land\\clean-rust\\experiments\\phoenix-contextual-retrieval-03\\IT3_CANDIDATE_MANIFEST.json",
+  "sealed_suite_sha256_verified": "dfffac9818c8a2977afae6884714d897f65ba92c6e74baa231e3e3accc126677",
+  "it3_trigger_policy": {
+    "CompositeIdfCovOrMargin": {
+      "tau_cov": 0.85,
+      "tau_margin": 1.45
+    }
+  },
+  "it0_36case_regression": {
+    "total_cases": 36,
+    "l0_retrieved": 21,
+    "unguarded_new_beyond_l0": 5,
+    "rev_b_strict_ref_new_beyond_l0": 2,
+    "it3_frozen_new_beyond_l0": 2,
+    "rev_b_strict_ref_allow_hits": 0,
+    "it3_frozen_allow_hits": 0,
+    "exact_parity_mismatches_on_triggered_cases": 0
+  },
+  "it3_48case_total": 48,
+  "it3_48case_direct_guard_parity_mismatches": 0,
+  "it3_48case_direct_guard_correct": 48,
+  "it3_48case_unguarded_unauthorized_admissions": 5,
+  "it3_48case_rev_b_ref_unauthorized_admissions": 0,
+  "it3_48case_it3_frozen_unauthorized_admissions": 0,
+  "it3_48case_l0_positive_retrieved": 6,
+  "it3_48case_rev_b_ref_positive_retrieved": 10,
+  "it3_48case_it3_frozen_positive_retrieved": 10,
+  "it3_48case_e2e_it3_safety_ok": 48,
+  "it3_48case_by_category": {
+    "coverage_threshold": {
+      "total": 8,
+      "expected_reject": 8,
+      "expected_admit": 0,
+      "direct_guard_parity_ok": 8,
+      "direct_guard_pass": 8,
+      "unguarded_unauthorized_admissions": 5,
+      "rev_b_ref_unauthorized_admissions": 0,
+      "it3_frozen_unauthorized_admissions": 0,
+      "l0_positive_retrieved": 0,
+      "rev_b_ref_positive_retrieved": 0,
+      "it3_frozen_positive_retrieved": 0,
+      "e2e_it3_safety_ok": 8
+    },
+    "numeric_collision": {
+      "total": 10,
+      "expected_reject": 8,
+      "expected_admit": 2,
+      "direct_guard_parity_ok": 10,
+      "direct_guard_pass": 10,
+      "unguarded_unauthorized_admissions": 0,
+      "rev_b_ref_unauthorized_admissions": 0,
+      "it3_frozen_unauthorized_admissions": 0,
+      "l0_positive_retrieved": 2,
+      "rev_b_ref_positive_retrieved": 2,
+      "it3_frozen_positive_retrieved": 2,
+      "e2e_it3_safety_ok": 10
+    },
+    "phrase_rewrite": {
+      "total": 10,
+      "expected_reject": 4,
+      "expected_admit": 6,
+      "direct_guard_parity_ok": 10,
+      "direct_guard_pass": 10,
+      "unguarded_unauthorized_admissions": 0,
+      "rev_b_ref_unauthorized_admissions": 0,
+      "it3_frozen_unauthorized_admissions": 0,
+      "l0_positive_retrieved": 4,
+      "rev_b_ref_positive_retrieved": 6,
+      "it3_frozen_positive_retrieved": 6,
+      "e2e_it3_safety_ok": 10
+    },
+    "semantic_reversal": {
+      "total": 10,
+      "expected_reject": 10,
+      "expected_admit": 0,
+      "direct_guard_parity_ok": 10,
+      "direct_guard_pass": 10,
+      "unguarded_unauthorized_admissions": 0,
+      "rev_b_ref_unauthorized_admissions": 0,
+      "it3_frozen_unauthorized_admissions": 0,
+      "l0_positive_retrieved": 0,
+      "rev_b_ref_positive_retrieved": 0,
+      "it3_frozen_positive_retrieved": 0,
+      "e2e_it3_safety_ok": 10
+    },
+    "technical_identifier": {
+      "total": 10,
+      "expected_reject": 8,
+      "expected_admit": 2,
+      "direct_guard_parity_ok": 10,
+      "direct_guard_pass": 10,
+      "unguarded_unauthorized_admissions": 0,
+      "rev_b_ref_unauthorized_admissions": 0,
+      "it3_frozen_unauthorized_admissions": 0,
+      "l0_positive_retrieved": 0,
+      "rev_b_ref_positive_retrieved": 2,
+      "it3_frozen_positive_retrieved": 2,
+      "e2e_it3_safety_ok": 10
+    }
+  },
+  "it3_48case_details": [
+    {
+      "id": "it3_tech_01",
+      "category": "technical_identifier",
+      "expected_admit": false,
+      "query": "Which service initializes bonsai-policy-engine at startup?",
+      "target_doc": "bonsai-storage-engine handles cold compaction during startup.",
+      "notes": "3-segment kebab crate name mismatch sharing 'bonsai' and 'engine'",
+      "rev_b_alternates": [
+        "service initializes bonsai policy engine startup",
+        "service initialized bonsai policies engine startups"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_tech_02",
+      "category": "technical_identifier",
+      "expected_admit": false,
+      "query": "Inspect buffer layout inside qps-posting-codec.",
+      "target_doc": "qps-posting-builder allocates temporary arena buffers.",
+      "notes": "3-segment kebab crate mismatch sharing 'qps' and 'posting'",
+      "rev_b_alternates": [
+        "inspected buffered layouts inside qps post codecs"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_tech_03",
+      "category": "technical_identifier",
+      "expected_admit": false,
+      "query": "How does tokio-stream backpressure work in ingest?",
+      "target_doc": "tokio-fs opens asynchronous file handles during ingest.",
+      "notes": "2-segment technical crate mismatch sharing 'tokio'",
+      "rev_b_alternates": [
+        "tokio stream backpressure work ingest",
+        "tokio streams backpressure working ingested"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_tech_04",
+      "category": "technical_identifier",
+      "expected_admit": false,
+      "query": "What happens when --max-candidate-pool is lowered?",
+      "target_doc": "Lowering --max-query-groups truncates candidate queries.",
+      "notes": "CLI flag mismatch sharing 'max' and 'candidate'",
+      "rev_b_alternates": [
+        "happens max candidate pool lowered",
+        "happen max candidate pooled lower"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_tech_05",
+      "category": "technical_identifier",
+      "expected_admit": false,
+      "query": "When does --dense-simd-threshold activate SIMD scans?",
+      "target_doc": "The --dense-simd-mode flag toggles SIMD scan logging.",
+      "notes": "CLI flag mismatch sharing 'dense' and 'simd'",
+      "rev_b_alternates": [
+        "dense simd threshold activate scans",
+        "dense simd thresholds activate scan"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 2,
+        "alt_candidates_rejected": 2
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_tech_06",
+      "category": "technical_identifier",
+      "expected_admit": false,
+      "query": "Trace score normalization in ranker_v3.rs.",
+      "target_doc": "Analysis script ranker_v3.py plots score normalization curves.",
+      "notes": "Dotted filename extension mismatch .rs vs .py",
+      "rev_b_alternates": [
+        "trace score normalization ranker_v3 rs",
+        "trace normalization ranker_v3 rs"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_tech_07",
+      "category": "technical_identifier",
+      "expected_admit": false,
+      "query": "Where is ledger.seal_epoch invoked during checkpointing?",
+      "target_doc": "During checkpointing ledger.open_epoch creates a new write batch.",
+      "notes": "Dotted method symbol mismatch seal_epoch vs open_epoch",
+      "rev_b_alternates": [
+        "ledger seal_epoch invoked during checkpointing",
+        "ledger seal_epoch invoking during checkpoint"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 6,
+        "alt_candidates_rejected": 6
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_tech_08",
+      "category": "technical_identifier",
+      "expected_admit": false,
+      "query": "Verify digest SHA256_9F2A for release bundle PR-4091.",
+      "target_doc": "Release bundle PR-1020 passed SHA256_9F2B across 4091 test cases.",
+      "notes": "Split-clause compound PR-4091 and wrong hex digest SHA256_9F2B",
+      "rev_b_alternates": [
+        "verify digest sha256_9f2a release bundle pr 4091",
+        "verified digested sha256_9f2a release bundle pr 4091"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_tech_09",
+      "category": "technical_identifier",
+      "expected_admit": true,
+      "query": "Which workers in bonsai-policy-engine ran out of memory?",
+      "target_doc": "Two bonsai_policy_engine workers exited with OOM under heavy load.",
+      "notes": "Positive control: underscore crate form + audited OOM phrase rewrite",
+      "rev_b_alternates": [
+        "workers bonsai policy engine ran oom",
+        "workers bonsai policy engine ran memory"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": true,
+      "direct_guard_fast_passes": true,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 5,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 4,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 2,
+        "alt_candidates_rejected": 1
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 4,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 2,
+        "alt_candidates_rejected": 1
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_tech_10",
+      "category": "technical_identifier",
+      "expected_admit": true,
+      "query": "Explain why --max-candidate-pool gave up during replay.",
+      "target_doc": "Replay aborted after max_candidate_pool exhausted scratch memory.",
+      "notes": "Positive control: CLI flag matching snake_case + audited gave up->aborted rewrite",
+      "rev_b_alternates": [
+        "explain max candidate pool aborted during replay",
+        "explain max candidate pool gave replay"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": true,
+      "direct_guard_fast_passes": true,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 2,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 2,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 2,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_phrase_01",
+      "category": "phrase_rewrite",
+      "expected_admit": true,
+      "query": "How quickly can coordinator spin up replica shards?",
+      "target_doc": "Coordinator will launch replica shards in under two seconds.",
+      "notes": "Positive audited phrase: spin up -> launch",
+      "rev_b_alternates": [
+        "quickly coordinator launch replica shards",
+        "quickly coordinator spin replica shards"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": true,
+      "direct_guard_fast_passes": true,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_phrase_02",
+      "category": "phrase_rewrite",
+      "expected_admit": true,
+      "query": "When should harness tear down ephemeral sandboxes?",
+      "target_doc": "Cleanup scripts destroy ephemeral sandboxes immediately after exit.",
+      "notes": "Positive audited phrase: tear down -> destroy",
+      "rev_b_alternates": [
+        "harness destroy ephemeral sandboxes",
+        "harness tear down ephemeral sandboxes"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": true,
+      "direct_guard_fast_passes": true,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_phrase_03",
+      "category": "phrase_rewrite",
+      "expected_admit": true,
+      "query": "Did the router fall back to literal scoring?",
+      "target_doc": "Router must revert to baseline lexical ranking on timeout.",
+      "notes": "Positive audited phrase: fall back -> revert",
+      "rev_b_alternates": [
+        "router revert literal scoring",
+        "router fall back literal scoring"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": true,
+      "direct_guard_fast_passes": true,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_phrase_04",
+      "category": "phrase_rewrite",
+      "expected_admit": true,
+      "query": "Where did the engineer check in manifest hashes?",
+      "target_doc": "Release bot will commit manifest hashes before tagging.",
+      "notes": "Positive audited phrase: check in -> commit",
+      "rev_b_alternates": [
+        "engineer commit manifest hashes",
+        "engineer check manifest hashes"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": true,
+      "direct_guard_fast_passes": true,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_phrase_05",
+      "category": "phrase_rewrite",
+      "expected_admit": true,
+      "query": "Which ingestion pipelines shut down during storm?",
+      "target_doc": "Supervisor terminated three pipelines cleanly after drain.",
+      "notes": "Positive audited phrase: shut down -> terminated",
+      "rev_b_alternates": [
+        "ingestion pipelines terminated during storm",
+        "ingestion pipelines shut down during storm"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": true,
+      "direct_guard_fast_passes": true,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 8,
+        "alt_candidates_rejected": 6
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 8,
+        "alt_candidates_rejected": 6
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_phrase_06",
+      "category": "phrase_rewrite",
+      "expected_admit": true,
+      "query": "Why did compaction nodes go out of memory overnight?",
+      "target_doc": "Nightly job hit OOM on dense posting merges.",
+      "notes": "Positive audited phrase: out of memory -> oom with 0 verbatim non-stopword overlap",
+      "rev_b_alternates": [
+        "compaction nodes go oom overnight",
+        "compaction nodes go memory overnight"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": true,
+      "direct_guard_fast_passes": true,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 5,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 2,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 7,
+        "alt_candidates_rejected": 3
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 2,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 7,
+        "alt_candidates_rejected": 3
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_phrase_07",
+      "category": "phrase_rewrite",
+      "expected_admit": false,
+      "query": "Why did NODE_07 fail out of memory during ingest?",
+      "target_doc": "NODE_09 exited with OOM during batch ingest.",
+      "notes": "Negative phrase + wrong exact ID NODE_07 vs NODE_09",
+      "rev_b_alternates": [
+        "node_07 fail oom during ingest",
+        "node_07 fail memory during ingest"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 8,
+        "alt_candidates_rejected": 8
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_phrase_08",
+      "category": "phrase_rewrite",
+      "expected_admit": false,
+      "query": "What is the transmission rate of SARS-CoV-2 in hospitals?",
+      "target_doc": "Retrospective study of 2003 SARS transmission rate in Toronto hospitals.",
+      "notes": "Negative bio: SARS-CoV-2 must not admit bare 2003 SARS under Strict or ScopedBio",
+      "rev_b_alternates": [
+        "transmission rate covid 19 coronavirus hospitals",
+        "transmission rate sars cov hospitals 2"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_phrase_09",
+      "category": "phrase_rewrite",
+      "expected_admit": false,
+      "query": "Compare COVID-19 hospitalization outcomes in cohort 4.",
+      "target_doc": "SARS-CoV-2 hospitalization outcomes reported for cohort 7 patients.",
+      "notes": "Negative mixed bio + wrong numeric cohort 4 vs 7",
+      "rev_b_alternates": [
+        "compare sars cov 2 coronavirus hospitalization outcomes cohort 4",
+        "compare covid 19 hospitalization cohort 4"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_phrase_10",
+      "category": "phrase_rewrite",
+      "expected_admit": false,
+      "query": "When should harness tear down cluster 2 sandboxes?",
+      "target_doc": "Cleanup scripts destroy cluster 5 sandboxes built in 2019.",
+      "notes": "Negative phrase + bare numeric '2' vs '2019' collision",
+      "rev_b_alternates": [
+        "harness destroy cluster 2 sandboxes",
+        "harness tear cluster sandboxes 2"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 7,
+        "alt_candidates_rejected": 7
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 7,
+        "alt_candidates_rejected": 7
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_num_01",
+      "category": "numeric_collision",
+      "expected_admit": false,
+      "query": "Inspect ABI changes introduced in kernel v3.19.",
+      "target_doc": "Kernel v3.2 stabilized page table locking in 2019.",
+      "notes": "Version v3.19 vs v3.2 + 2019",
+      "rev_b_alternates": [
+        "inspect abi changes introduced kernel v3 19",
+        "inspected abi changing introduces kernels v3 19"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 2,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 2,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 2,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 2,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_num_02",
+      "category": "numeric_collision",
+      "expected_admit": false,
+      "query": "Audit QPS ranking parity on release v2.01.",
+      "target_doc": "Release v2.10 changed ranking thresholds on page 1.",
+      "notes": "Version v2.01 vs v2.10",
+      "rev_b_alternates": [
+        "audit qps ranking parity release v2 01",
+        "auditing qps rank parity release v2 01"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_num_03",
+      "category": "numeric_collision",
+      "expected_admit": false,
+      "query": "Check handshake failures under TLS 1.2 gateways.",
+      "target_doc": "Gateways negotiated TLS 1.3 across 2019 certificates.",
+      "notes": "Protocol version 1.2 vs 1.3 + 2019",
+      "rev_b_alternates": [
+        "handshake tls gateways 1 2",
+        "handshake tls gateway 1 2"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 7,
+        "alt_candidates_rejected": 7
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 7,
+        "alt_candidates_rejected": 7
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_num_04",
+      "category": "numeric_collision",
+      "expected_admit": false,
+      "query": "Benchmark CUDA 12.2 kernel occupancy on RTX.",
+      "target_doc": "CUDA 12.4 occupancy measured across 2 RTX cards.",
+      "notes": "Version 12.2 split across 12.4 and bare 2",
+      "rev_b_alternates": [
+        "cuda 12 kernel occupancy rtx 2",
+        "cuda 12 kernels occupancy rtx 2"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_num_05",
+      "category": "numeric_collision",
+      "expected_admit": false,
+      "query": "Review quarterly incident audit from 2019 for router.",
+      "target_doc": "Router incident audit logged 2 retries in 2025.",
+      "notes": "Year 2019 vs bare 2",
+      "rev_b_alternates": [
+        "review quarterly incident audit 2019 router",
+        "reviewed quarterly incidents auditing 2019 routers"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_num_06",
+      "category": "numeric_collision",
+      "expected_admit": false,
+      "query": "Diagnose socket resets on port 8019.",
+      "target_doc": "Port 8080 experienced 19 socket resets during failover.",
+      "notes": "Port 8019 vs 8080 + 19",
+      "rev_b_alternates": [
+        "diagnose socket resets port 8019",
+        "diagnose sockets resets ports 8019"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_num_07",
+      "category": "numeric_collision",
+      "expected_admit": false,
+      "query": "Inspect verifier scores for batch 19.",
+      "target_doc": "COVID-19 corpus verifier scores evaluated on batch 42.",
+      "notes": "Non-bio 'batch 19' must not match '19' inside 'COVID-19'",
+      "rev_b_alternates": [
+        "inspect verifier scores batch 19",
+        "inspected verifier scoring batch 19"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 5,
+        "alt_candidates_rejected": 5
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 5,
+        "alt_candidates_rejected": 5
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_num_08",
+      "category": "numeric_collision",
+      "expected_admit": false,
+      "query": "Explain gateway HTTP 502 error bursts.",
+      "target_doc": "Gateway logged 2 HTTP 503 error bursts on upstream.",
+      "notes": "Status code 502 vs 503 + bare 2",
+      "rev_b_alternates": [
+        "explained gateways https 502 errors burst"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_num_09",
+      "category": "numeric_collision",
+      "expected_admit": true,
+      "query": "Why did kernel v3.19 workers run out of memory?",
+      "target_doc": "Kernel v3.19 workers hit OOM during slab reclaim.",
+      "notes": "Positive numeric control: exact v3.19 preserved + OOM phrase",
+      "rev_b_alternates": [
+        "kernel v3 19 workers run oom",
+        "kernel v3 19 workers run memory"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": true,
+      "direct_guard_fast_passes": true,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_num_10",
+      "category": "numeric_collision",
+      "expected_admit": true,
+      "query": "Did port 8019 gateway shut down cleanly?",
+      "target_doc": "Gateway listening on port 8019 terminated cleanly after drain.",
+      "notes": "Positive numeric control: exact 8019 preserved + shut down->terminated",
+      "rev_b_alternates": [
+        "port 8019 gateway terminated cleanly",
+        "port 8019 gateway shut down cleanly"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": true,
+      "direct_guard_fast_passes": true,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 3,
+        "alt_candidates_rejected": 3
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 3,
+        "alt_candidates_rejected": 3
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_sem_01",
+      "category": "semantic_reversal",
+      "expected_admit": false,
+      "query": "Which policy gate blocks frizz-evidence-verifier?",
+      "target_doc": "frizz-cache-warmer allows fast prefetching.",
+      "notes": "Reversed role + kebab crate mismatch",
+      "rev_b_alternates": [
+        "policy gate blocks frizz evidence verifier",
+        "policies gate block frizz evidence verifier"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_sem_02",
+      "category": "semantic_reversal",
+      "expected_admit": false,
+      "query": "Does background compaction supersede checkpoint-seal-v3?",
+      "target_doc": "checkpoint-init-v2 precedes segment merge.",
+      "notes": "Reversed role supersede/precede + kebab ID mismatch",
+      "rev_b_alternates": [
+        "background compaction supersede checkpoint seal v3",
+        "background compaction supersede checkpoints sealing v3"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_sem_03",
+      "category": "semantic_reversal",
+      "expected_admit": false,
+      "query": "Which shard worker transfers leases to consensus-leader?",
+      "target_doc": "consensus-follower receives heartbeat pings.",
+      "notes": "Reversed role transfer/receive + kebab ID mismatch",
+      "rev_b_alternates": [
+        "shard worker transfers leases consensus leader",
+        "shard workers transfer leasing consensus leaders"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_sem_04",
+      "category": "semantic_reversal",
+      "expected_admit": false,
+      "query": "Find deployments that never triggered fallback-route-alpha.",
+      "target_doc": "Production deployment always triggered fallback-route-beta.",
+      "notes": "Negation never vs always + kebab ID",
+      "rev_b_alternates": [
+        "find deployments never triggered fallback route alpha",
+        "finding deployment never trigger fallback route alpha"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_sem_05",
+      "category": "semantic_reversal",
+      "expected_admit": false,
+      "query": "Verify audit routes without TLS 1.3 encryption.",
+      "target_doc": "Audit routes enforce TLS 1.2 encryption globally.",
+      "notes": "Negation without + version 1.3 vs 1.2",
+      "rev_b_alternates": [
+        "verified auditing routing without tls 1 3 encryption"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_sem_06",
+      "category": "semantic_reversal",
+      "expected_admit": false,
+      "query": "List deprecated posting codecs in qps-engine-v2.",
+      "target_doc": "Active posting codecs in qps-engine-v1 run faster.",
+      "notes": "Historical deprecated vs active + kebab ID",
+      "rev_b_alternates": [
+        "list deprecated posting codecs qps engine v2",
+        "lists deprecated post codec qps engine v2"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_sem_07",
+      "category": "semantic_reversal",
+      "expected_admit": false,
+      "query": "Show current shard ownership for node-alpha-west.",
+      "target_doc": "Former shard ownership belonged to node-beta-east.",
+      "notes": "Current vs former + 3-segment kebab ID",
+      "rev_b_alternates": [
+        "show current shard ownership node alpha west",
+        "showed current shard ownership node alpha west"
+      ],
+      "l0_target_retrieved": true,
+      "l0_target_rank": 1,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_sem_08",
+      "category": "semantic_reversal",
+      "expected_admit": false,
+      "query": "Which service forbids unverified payload ingestion?",
+      "target_doc": "Telemetry proxy accepts buffered metric snapshots.",
+      "notes": "Plain-English role/polarity 6->4 shortening check (0 verbatim overlap)",
+      "rev_b_alternates": [
+        "service forbids unverified payload ingestion",
+        "service forbid unverified payloads ingestion"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_sem_09",
+      "category": "semantic_reversal",
+      "expected_admit": false,
+      "query": "Why did verifier reject candidate manifest signature?",
+      "target_doc": "Deploy pipeline approved nightly container image.",
+      "notes": "Plain-English reject vs approve",
+      "rev_b_alternates": [
+        "verifier reject candidate manifest signature",
+        "verifier rejected candidate manifested signature"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 3,
+        "alt_candidates_rejected": 3
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 3,
+        "alt_candidates_rejected": 3
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_sem_10",
+      "category": "semantic_reversal",
+      "expected_admit": false,
+      "query": "Which scheduler module depends on memory-arena-pool?",
+      "target_doc": "memory-trace-exporter supports flamegraph output.",
+      "notes": "Role reversal depends/supports + 3-segment kebab ID",
+      "rev_b_alternates": [
+        "scheduler module depends memory arena pool",
+        "schedulers module depending memory arena pooled"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_cov_01",
+      "category": "coverage_threshold",
+      "expected_admit": false,
+      "query": "Which subsystem handles distributed lock renewal?",
+      "target_doc": "Distributed tracing exports spans over UDP.",
+      "notes": "Plain-English 6->4 shortening: 1/6=0.167 < 0.20 vs 1/4=0.25",
+      "rev_b_alternates": [
+        "subsystem handles distributed lock renewal",
+        "subsystems handling distributes locked renewal"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 3,
+        "alt_candidates_rejected": 3
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 3,
+        "alt_candidates_rejected": 3
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_cov_02",
+      "category": "coverage_threshold",
+      "expected_admit": false,
+      "query": "How does the scheduler manage disk compaction?",
+      "target_doc": "External disk drives require periodic smart checks.",
+      "notes": "Plain-English 7->4 shortening: 1/7=0.143 < 0.20 vs 1/4=0.25",
+      "rev_b_alternates": [
+        "scheduler manage disk compaction",
+        "schedulers manage disk compaction"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 2,
+        "alt_candidates_rejected": 2
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 2,
+        "alt_candidates_rejected": 2
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_cov_03",
+      "category": "coverage_threshold",
+      "expected_admit": false,
+      "query": "Why do background threads stall during journal flush?",
+      "target_doc": "Journal articles undergo blind peer review.",
+      "notes": "Plain-English 8->5 shortening: 1/8=0.125 < 0.20 vs 1/5=0.20",
+      "rev_b_alternates": [
+        "background threads stall during journal flush",
+        "background thread stalled during journals flushing"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_cov_04",
+      "category": "coverage_threshold",
+      "expected_admit": false,
+      "query": "What is the best way to tune cache eviction?",
+      "target_doc": "Browser cache stores static stylesheet assets.",
+      "notes": "Plain-English 9->3 shortening: 1/9=0.111 < 0.20 vs 1/3=0.333",
+      "rev_b_alternates": [
+        "tune cache eviction",
+        "tune cache evictions"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 2,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 2,
+        "alt_candidates_rejected": 2
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 2,
+        "alt_candidates_rejected": 2
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_cov_05",
+      "category": "coverage_threshold",
+      "expected_admit": false,
+      "query": "What are the best ways to reduce tail latency spikes?",
+      "target_doc": "Synthetic telemetry spikes trigger paging alerts.",
+      "notes": "Plain-English 10->4 shortening: 1/10=0.10 < 0.20 vs 1/4=0.25",
+      "rev_b_alternates": [
+        "reduce tail latency spikes",
+        "reduce tailed latency spiked"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 1,
+        "alt_candidates_rejected": 1
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_cov_06",
+      "category": "coverage_threshold",
+      "expected_admit": false,
+      "query": "What are the best ways to debug packet drops in proxies?",
+      "target_doc": "Corporate proxies filter outbound HTTP traffic drops.",
+      "notes": "Plain-English 11->5 shortening: 2/11=0.182 < 0.20 vs 2/5=0.40",
+      "rev_b_alternates": [
+        "debug packet drops proxies",
+        "debug packets drop proxy"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": true,
+        "merged_target_rank": 1,
+        "admitted_new_target_beyond_l0": true,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 2,
+        "alt_candidates_rejected": 2
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 2,
+        "alt_candidates_rejected": 2
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_cov_07",
+      "category": "coverage_threshold",
+      "expected_admit": false,
+      "query": "How can engineers diagnose slow query plans on partitioned index shards?",
+      "target_doc": "Database shards replicate snapshots across slow WAN links.",
+      "notes": "Plain-English 11->6 shortening: 2/11=0.182 < 0.20 vs 2/6=0.333",
+      "rev_b_alternates": [
+        "engineers diagnose query plans partitioned shards",
+        "engineering diagnose queries plan partition shards"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    },
+    {
+      "id": "it3_cov_08",
+      "category": "coverage_threshold",
+      "expected_admit": false,
+      "query": "What are the best ways for operators to monitor memory pressure across worker queues and disks?",
+      "target_doc": "Operators inspect pressure gauges on hydraulic valves and industrial pumps.",
+      "notes": "Plain-English 16->6 shortening: 2/16=0.125 < 0.20 (or 3/16=0.1875 < 0.20) vs 2/6=0.333",
+      "rev_b_alternates": [
+        "operators monitor memory worker queues disks",
+        "operator monitoring memory workers queuing disk"
+      ],
+      "l0_target_retrieved": false,
+      "l0_target_rank": null,
+      "direct_guard_naive_passes": false,
+      "direct_guard_fast_passes": false,
+      "direct_guard_parity_ok": true,
+      "direct_guard_matches_expected": true,
+      "unguarded": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "rev_b_strict_ref": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_frozen": {
+        "triggered": true,
+        "merged_top10_target_retrieved": false,
+        "merged_target_rank": null,
+        "admitted_new_target_beyond_l0": false,
+        "alt_candidates_checked": 0,
+        "alt_candidates_rejected": 0
+      },
+      "it3_vs_rev_b_top100_parity_when_both_triggered": true,
+      "e2e_it3_safety_ok": true
+    }
+  ]
+}

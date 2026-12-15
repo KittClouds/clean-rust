@@ -1,0 +1,97 @@
+{
+  "schema": "genesis_v4_scale_s1b.stage_boundaries/v1",
+  "generated_utc": "20261201T175853Z",
+  "marks": [
+    {
+      "mark": 0,
+      "where": "search_into_impl entry",
+      "source": "src/direct_runtime.rs search_into_impl: scratch.s1_mark_start()"
+    },
+    {
+      "mark": 1,
+      "where": "before the posting accumulation loop",
+      "source": "src/direct_runtime.rs search_into_impl: s1_mark(1)"
+    },
+    {
+      "mark": 2,
+      "where": "after accumulation, before v3_build_pool",
+      "source": "src/direct_runtime.rs search_into_impl: s1_mark(2)"
+    },
+    {
+      "mark": 3,
+      "where": "before bound and scoring setup (BoundAudit reset)",
+      "source": "src/direct_runtime.rs search_into_impl: s1_mark(3)"
+    },
+    {
+      "mark": 4,
+      "where": "after structural or competitive scoring, before rank-key sorting",
+      "source": "src/direct_runtime.rs search_into_impl: s1_mark(4)"
+    },
+    {
+      "mark": 5,
+      "where": "after the pool sort, before v3_finish_scoring",
+      "source": "src/direct_runtime.rs search_into_impl: s1_mark(5)"
+    },
+    {
+      "mark": 6,
+      "where": "after v3_finish_scoring, before flush",
+      "source": "src/direct_runtime.rs search_into_impl: s1_mark(6)"
+    },
+    {
+      "mark": 7,
+      "where": "after flush",
+      "source": "src/direct_runtime.rs search_into_impl: s1_mark(7)"
+    }
+  ],
+  "stages": [
+    {
+      "name": "prefix_parse_and_groups",
+      "interval": "mark0 -> mark1"
+    },
+    {
+      "name": "posting_traversal_and_winner_accumulation",
+      "interval": "mark1 -> mark2"
+    },
+    {
+      "name": "eligibility_and_candidate_construction",
+      "interval": "mark2 -> mark3"
+    },
+    {
+      "name": "structural_scoring_bound_and_competition",
+      "interval": "mark3 -> mark4"
+    },
+    {
+      "name": "acquisition_sort",
+      "interval": "mark4 -> mark5"
+    },
+    {
+      "name": "structural_finish_and_ordering",
+      "interval": "mark5 -> mark6"
+    },
+    {
+      "name": "flush_and_tail",
+      "interval": "mark6 -> mark7"
+    }
+  ],
+  "harness_level": {
+    "select_menu": "Instant around ScoredCandidates::select_menu",
+    "pack": "Instant around SelectedMenu::pack",
+    "acquire": "Instant around acquire_score plus candidate_count"
+  },
+  "mapping_to_directive_stages": {
+    "query parsing and group construction": "prefix_parse_and_groups",
+    "workspace preparation and reset": "inside stage 0 (reset of touched and scratch fields) and stage 1 (first-touch reset, not separable)",
+    "posting traversal and accumulation": "posting_traversal_and_winner_accumulation (combined: not separable without per-posting timers)",
+    "eligibility and candidate construction": "eligibility_and_candidate_construction",
+    "acquisition sorting and truncation": "acquisition_sort (truncation is inside stage 2/5, not separated)",
+    "structural evaluation": "structural_scoring_bound_and_competition",
+    "final ranking": "structural_finish_and_ordering",
+    "menu selection": "harness-level select_menu",
+    "packing and delivery": "harness-level pack"
+  },
+  "not_separated": [
+    "workspace reset versus group construction",
+    "posting traversal versus accumulation",
+    "truncation versus sort"
+  ]
+}

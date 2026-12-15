@@ -1,0 +1,40 @@
+# DV-WM-01D-R Scientist Handoff (`Q01..Q33`)
+
+- **Q01–Q05 (R0 Reconciliation & Seams):**
+  - `Q01` Utility sign? Solved both side-by-side (`U_event=(r+f)-2*(l+a)` vs legacy `r-l-2*a`); both confirm `WDR_CAND_OFF` beats `DD4` and `WM01D_PARENT` on `DA-SELECT`.
+  - `Q02` D4 `44,836` vs D6 `9,513`? Reconciled: raw acquired edges vs post-eligibility `WitnessReadBundle` retained postings.
+  - `Q03` `CAL_TUNE`/`CAL_FREEZE` counts? Audited `GROUPED-FOLD-MANIFEST.json`: exact `69` / `94` (`163` total).
+  - `Q04` Causal D7-vs-D8 seam? Discovered `wm01d_d6_d7_frontier.rs` evaluated global regime + pre-read writes in `CausalPrefixOnly` `(14,5,5,14,2346)`, whereas post-D8 `wm01d_d4_d5.rs` enforced strict prefix-only causal telemetry + post-read writes `(12,7,7,13,3294)`.
+  - `Q05` Parent generation SHA? `wm01d_parent_frozen.wm01dgen` `6cf6247936c94b3ab99a0b8d2aba0c44a5bcdfd5703699d3284ae149ee15fcc4` matches `wm01d_cand.wm01dgen` byte-for-byte.
+- **Q06–Q11 (R1 Native Zero-Copy Arena):**
+  - `Q06` Does `NR4` match D8 with zero diffs? Yes, `0` disposition, `0` intervened, and `0` postings diffs across all `163` `DA-CAL` docs (Offline & Causal).
+  - `Q07` Zero-evidence & disabled parity? `0` diffs (`NR8`, `NR9`, `WDR_ZERO_EVID`, `WDR_DISABLED`).
+  - `Q08` Latency speedup? `W1_shortrun` `184.80 ms -> 37.75 ms` (`NR4`), and `WDR_CAND_OFF` `33.04 ms` solo mean vs `55.00 ms` `WM01D_D8_COPY`.
+  - `Q09` Heap allocations? `28`-workload single-shot alloc calls dropped `87.9%` (`2,329,199 -> 281,021`).
+  - `Q10` Arena reuse growth? Verified `0` bytes capacity growth across repeated docs after warmup.
+  - `Q11` Future candidate leakage in Causal mode? Verified `0` diffs on prefix candidates when mutating future candidates.
+- **Q12–Q17 (R2 4-World Integrity & Authority):**
+  - `Q12` Was `LC02` fixed cleanly? Yes: `W0..W3 + NM` strictly separates `target_doc` from `witness_source_doc`; `E_prop = D_W1 - D_W0`.
+  - `Q13` Was `AG2` duplicate bug fixed? Yes: post-dup features, logits, and dispositions are genuinely recomputed (`EI0` suffers `7` flips / `0.3423` diff; `EI1..EI5` have `0` flips / `0.000` diff).
+  - `Q14` What did `EI5` cut `W1 E_prop` to? Mean `+2.87 -> +0.03` on `CAL_TUNE` (`max +48 -> +4`), and `+10.96 -> +1.08` on `DA-SELECT` (`max +124 -> +12`).
+  - `Q15` Are NaNs and bounds verified? `857` synthetic NaNs rejected on `CAL_TUNE`, `0` `2kb` violations, `0` `b_g` monotonicity violations, operational twins exact `0.000` diff.
+  - `Q16` Clean cost of `EI5`? Clean `CAL_FREEZE` `D_ev = 0` (`r=10,l=0,a=0,f=10`); `W2` recovery `+0.283 pp` vs unconstrained `EI0 +0.477 pp` on `DA-SELECT`.
+  - `Q17` Any source-stratum leaks in authority? Zero (`EI1..EI5` inspect only candidate/witness spans, types, confidences, rule tiers, and regime observables).
+- **Q18–Q25 (R3 Counterfactual Consequence & Certified Stopping):**
+  - `Q18` Are predictors strictly pre-action? Yes (`D_PRE_ACTION = 40`: `34` target base + `6` pre-action doc telemetry, zero witness features).
+  - `Q19` Did empirical quantile matching fix `REC3`? Yes: max budget deviation across `10%..100%` is `0.0139 pp`.
+  - `Q20` Consequence Vectors vs direct utility & EIG at `35%` budget (`CAL_FREEZE`)? Consequence Vectors `U_cost = +37.92` (`regret = 12.99`) vs Uncertainty `-13.47` (`regret = 64.38`) vs Random `-1.37`.
+  - `Q21` Are `STOP_CERTIFIED` exits sound? Yes: `0` false certificates (`0` diffs) across `CS1..CS6` & `CS7B`, stopping `~56%` on `DA-CAL` and `2,302` (`53.0%`) on `DA-SELECT`.
+  - `Q22` Causal continuation trap resolved? Yes: skipping Pass-1 writes on `STOP_CERTIFIED` (`CS7A`) broke causal evaluation (`76` diffs); keeping Pass-1 writes (`CS7B`) yields `0` diffs.
+  - `Q23` Factorial `MIN0..MIN8` winner? `MIN8` achieves `+0.795 pp` vs frozen (`+0.010 pp` vs DD4) with `-90.8%` postings (`877`) and `CRAFT +JFP = 0`.
+  - `Q24` Active vs diagnostic parameters? `6,752 B` active runtime vs `12,736 B` inactive diagnostic in `wm01dr_cand.wm01drgen`.
+  - `Q25` Any refitting after `FINAL-POLICY-FREEZE.json`? None (`sha256` verified identical before single-pass `DA-SELECT` load).
+- **Q26–Q33 (R4 Single-Pass `DA-SELECT`, Benchmark & Custody):**
+  - `Q26` Headline `DA-SELECT (160)` `WDR_CAND_OFF`? `35.531%` Joint F1 (`+0.926 pp` vs frozen; `+0.119 pp` mean CI `[-0.043, +0.302]` vs `DD4`), `r=31, l=4, a=4, f=32`, `U_event = +47`, `postings = 1,052`, `CRAFT +JFP = 0`.
+  - `Q27` Headline `DA-SELECT (160)` `WDR_CAND_CAU`? `34.877%` Joint F1 (`+0.272 pp` vs frozen), `r=14, l=6, a=6, f=14`, `U_event = +4`, `postings = 617`, `CRAFT +JFP = 0`.
+  - `Q28` `DA-REG (326)` diagnostic? `WDR_CAND_OFF` `29.781%`, `U_event = +221` (vs `DD4 +156`, `WM01D_PARENT +148`).
+  - `Q29` `28`-workload roster complete? Yes: all `24` inherited WM-01C (restoring `WC_S5`) + `4` Phase D/D-R workloads.
+  - `Q30` Total 28-workload latency? `WDR_CAND_OFF = 407.25 ms` vs `DD4 = 527.67 ms` vs `WM01D_D8_COPY = 946.77 ms` (`+10.1%` above `RV_E3 = 369.72 ms`).
+  - `Q31` CPU isolation honest status? `PROVISIONAL_PARTIAL_ISOLATION` (`23.44%` median host busy > `15%`).
+  - `Q32` Sealed sources accessed? Zero (`DA-FRESH`, `Atlas-Q`, `SciER`, `GUM_court_mental`, `.parquet`, `M1_LLM` untouched; `WM-01A..D` untouched).
+  - `Q33` Next step? WM-01E planning review under `Qualification: HOLD`.

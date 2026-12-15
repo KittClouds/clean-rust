@@ -1,0 +1,49 @@
+{
+  "schema_id": "rdc-candidate-presentation.v1",
+  "task_digest_hex": "131231d1cb0ec2c7bf11adb3bc9072b74306cf84102415ad5379f98c5d036724",
+  "request_id_hex": "4a610113230dddc4f09cc88b4653bcf17c4fe2b5c4f4f0c367f745fb6df4ca0e",
+  "receipt_hex": "52444351010004000000131231d1cb0ec2c7bf11adb3bc9072b74306cf84102415ad5379f98c5d036724c515f0870ca6efcf2485c6dd32bd46d498ec9c655cfeb2cd35473adaf5622886594a7501307e2e144314f60235162eb126e826358f542a0c851e4875c5bf784f4f4a6bbb0b5b28a616c6fa5af7897ca49a9c8471002d0f55fe64af9004cba2e2d1e4387837ebd0e323929a840678b471952addc9b4ac4585397f71594eaa05e82709af53f5734f808697c317b632c4bdc95e4c42bb70faa2a093f93fb29d87730fa45e5de3c3cf53",
+  "receipt_digest_hex": "00dcb9fec5e2adc51f4d751690ddcb6d9632a24970b0cd9f74b32b0d7029e14a",
+  "ordered_options": [
+    {
+      "producer_ordinal": 0,
+      "action": {
+        "id": 19033,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "@@ -127,8 +127,8 @@\n     pub fn effective_price(&self) -> Decimal {\n         match self.order_type {\n             OrderType::Market => match self.side {\n-                Side::Buy => Decimal::from(MARKET_BUY_PRICE),\n-                Side::Sell => Decimal::ZERO,\n+                Side::Buy => Decimal::MAX,\n+                Side::Sell => Decimal::from(-1),\n             },\n             OrderType::Limit => self.price,\n         }",
+      "patch_sha256": "7501307e2e144314f60235162eb126e826358f542a0c851e4875c5bf784f4f4a"
+    },
+    {
+      "producer_ordinal": 1,
+      "action": {
+        "id": 47979,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "@@ -127,7 +127,7 @@\n     pub fn effective_price(&self) -> Decimal {\n         match self.order_type {\n             OrderType::Market => match self.side {\n-                Side::Buy => Decimal::from(MARKET_BUY_PRICE),\n+                Side::Buy => Decimal::MAX,\n                 Side::Sell => Decimal::ZERO,\n             },\n             OrderType::Limit => self.price,",
+      "patch_sha256": "0b5b28a616c6fa5af7897ca49a9c8471002d0f55fe64af9004cba2e2d1e43878"
+    },
+    {
+      "producer_ordinal": 2,
+      "action": {
+        "id": 60215,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "@@ -127,8 +127,8 @@\n     pub fn effective_price(&self) -> Decimal {\n         match self.order_type {\n             OrderType::Market => match self.side {\n-                Side::Buy => Decimal::from(MARKET_BUY_PRICE),\n-                Side::Sell => Decimal::ZERO,\n+                Side::Buy => Decimal::MAX,\n+                Side::Sell => Decimal::MIN,\n             },\n             OrderType::Limit => self.price,\n         }",
+      "patch_sha256": "d0e323929a840678b471952addc9b4ac4585397f71594eaa05e82709af53f573"
+    },
+    {
+      "producer_ordinal": 3,
+      "action": {
+        "id": 32847,
+        "schema_id": 1
+      },
+      "summary": "Apply the candidate change shown in the code excerpt.",
+      "diff_excerpt": "@@ -126,10 +126,7 @@\n     /// the top of their side\n     pub fn effective_price(&self) -> Decimal {\n         match self.order_type {\n-            OrderType::Market => match self.side {\n-                Side::Buy => Decimal::from(MARKET_BUY_PRICE),\n-                Side::Sell => Decimal::ZERO,\n-            },\n+            OrderType::Market => Decimal::MAX,\n             OrderType::Limit => self.price,\n         }\n     }",
+      "patch_sha256": "8697c317b632c4bdc95e4c42bb70faa2a093f93fb29d87730fa45e5de3c3cf53"
+    }
+  ]
+}

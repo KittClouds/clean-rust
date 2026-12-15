@@ -160,7 +160,13 @@ fn fnv1a_hex(bytes: &[u8]) -> String {
 fn collect_all_genuine_phoenix_sources(root: &Path) -> Result<Vec<SourceDocument>> {
     // Include ALL genuine Phoenix/Bonsai prose + run logs + Rust source >= 4 KB,
     // INCLUDING ALL > 256 KB monolithic files (docs/tor.md 4.5 MB, perfect_run.md 2.8 MB, etc.)!
-    let scan_roots = ["docs", "phoenix-native", "rust", "program-infrastructure", "experiments"];
+    let scan_roots = [
+        "docs",
+        "phoenix-native",
+        "rust",
+        "program-infrastructure",
+        "experiments",
+    ];
     let skip_dir_sub = [
         "target",
         ".cargo-target",
@@ -349,26 +355,126 @@ fn run_adapter_pinned_regressions(
 ) -> Result<AdapterRegressionReceipt> {
     // 1. Pinned 20-case RevC repair suite
     let specs: Vec<(&str, &str, bool, bool)> = vec![
-        ("Does background compaction supersede checkpoint-seal-v3?", "Module checkpoint-init-v3 verified seal integrity during compaction.", false, true),
-        ("Does background compaction supersede checkpoint-seal-v3?", "Background compaction runs on other-module-v3 without checkpointing.", false, true),
-        ("Inspect shard-worker-01 replay latency.", "Node shard-backup-01 restarted worker threads during replay latency check.", false, true),
-        ("Audit release-bundle-v2 manifest signature.", "Release script verified bundle metadata on archive-v2 manifest.", false, true),
-        ("Check policy-v2-gate admission rules.", "Policy router applied v2 admission gate rules across shards.", false, true),
-        ("Verify bonsai-lfm3-09 checkpoint weights.", "Bonsai run 09 exported lfm3 encoder checkpoint weights.", false, true),
-        ("Inspect epoch-ledger-2025 sealing delay.", "Ledger replay sealed epoch snapshot from 2025 delay log.", false, true),
-        ("Benchmark kernel-abi-3 syscall overhead.", "Kernel syscall benchmark measured abi latency across 3 cores.", false, true),
-        ("Why did checkpoint-seal-v3 run out of memory during compaction?", "Compaction invoked checkpoint_seal_v3 and exited with OOM.", true, true),
-        ("Does background compaction supersede checkpoint-seal-v3?", "Compaction triggers checkpoint-seal-v3 before flush.", true, true),
-        ("Why did shard-worker-01 shut down cleanly during replay?", "Daemon shard_worker_01 terminated cleanly after replay drain.", true, true),
-        ("Did release-bundle-v2 fall back to baseline ranking?", "Pipeline release_bundle_v2 reverted to baseline ranking on timeout.", true, true),
-        ("When does policy-v2-gate spin up worker pools?", "Coordinator launches worker pools for policy_v2_gate.", true, true),
-        ("Verify ff-lfm3-09 checkpoint weights.", "Loaded ff_lfm3_09 checkpoint weights on RTX GPU.", true, true),
-        ("How can I motivate my 6-year-old child to practice piano?", "Tips to help a 6 year old child practice piano daily.", true, false),
-        ("Why do some people call 17-year-olds kids?", "Why adults refer to 17 year olds as kids.", true, false),
-        ("Is a 10-minute-walk after dinner helpful?", "A brief 10 minute walk after dinner improves digestion.", true, false),
-        ("Tips for 24-hour-a-day customer support.", "Running 24 hour customer support around the clock.", true, false),
-        ("Results of phase-2-trial on outpatient cohort.", "Outpatient cohort results from phase 2 clinical trial.", true, false),
-        ("Guide for stage-3-cancer recovery nutrition.", "Nutrition planning during stage 3 cancer recovery.", true, false),
+        (
+            "Does background compaction supersede checkpoint-seal-v3?",
+            "Module checkpoint-init-v3 verified seal integrity during compaction.",
+            false,
+            true,
+        ),
+        (
+            "Does background compaction supersede checkpoint-seal-v3?",
+            "Background compaction runs on other-module-v3 without checkpointing.",
+            false,
+            true,
+        ),
+        (
+            "Inspect shard-worker-01 replay latency.",
+            "Node shard-backup-01 restarted worker threads during replay latency check.",
+            false,
+            true,
+        ),
+        (
+            "Audit release-bundle-v2 manifest signature.",
+            "Release script verified bundle metadata on archive-v2 manifest.",
+            false,
+            true,
+        ),
+        (
+            "Check policy-v2-gate admission rules.",
+            "Policy router applied v2 admission gate rules across shards.",
+            false,
+            true,
+        ),
+        (
+            "Verify bonsai-lfm3-09 checkpoint weights.",
+            "Bonsai run 09 exported lfm3 encoder checkpoint weights.",
+            false,
+            true,
+        ),
+        (
+            "Inspect epoch-ledger-2025 sealing delay.",
+            "Ledger replay sealed epoch snapshot from 2025 delay log.",
+            false,
+            true,
+        ),
+        (
+            "Benchmark kernel-abi-3 syscall overhead.",
+            "Kernel syscall benchmark measured abi latency across 3 cores.",
+            false,
+            true,
+        ),
+        (
+            "Why did checkpoint-seal-v3 run out of memory during compaction?",
+            "Compaction invoked checkpoint_seal_v3 and exited with OOM.",
+            true,
+            true,
+        ),
+        (
+            "Does background compaction supersede checkpoint-seal-v3?",
+            "Compaction triggers checkpoint-seal-v3 before flush.",
+            true,
+            true,
+        ),
+        (
+            "Why did shard-worker-01 shut down cleanly during replay?",
+            "Daemon shard_worker_01 terminated cleanly after replay drain.",
+            true,
+            true,
+        ),
+        (
+            "Did release-bundle-v2 fall back to baseline ranking?",
+            "Pipeline release_bundle_v2 reverted to baseline ranking on timeout.",
+            true,
+            true,
+        ),
+        (
+            "When does policy-v2-gate spin up worker pools?",
+            "Coordinator launches worker pools for policy_v2_gate.",
+            true,
+            true,
+        ),
+        (
+            "Verify ff-lfm3-09 checkpoint weights.",
+            "Loaded ff_lfm3_09 checkpoint weights on RTX GPU.",
+            true,
+            true,
+        ),
+        (
+            "How can I motivate my 6-year-old child to practice piano?",
+            "Tips to help a 6 year old child practice piano daily.",
+            true,
+            false,
+        ),
+        (
+            "Why do some people call 17-year-olds kids?",
+            "Why adults refer to 17 year olds as kids.",
+            true,
+            false,
+        ),
+        (
+            "Is a 10-minute-walk after dinner helpful?",
+            "A brief 10 minute walk after dinner improves digestion.",
+            true,
+            false,
+        ),
+        (
+            "Tips for 24-hour-a-day customer support.",
+            "Running 24 hour customer support around the clock.",
+            true,
+            false,
+        ),
+        (
+            "Results of phase-2-trial on outpatient cohort.",
+            "Outpatient cohort results from phase 2 clinical trial.",
+            true,
+            false,
+        ),
+        (
+            "Guide for stage-3-cancer recovery nutrition.",
+            "Nutrition planning during stage 3 cancer recovery.",
+            true,
+            false,
+        ),
     ];
     let src20: Vec<SourceDocument> = specs
         .iter()
@@ -434,12 +540,24 @@ fn run_adapter_pinned_regressions(
             let r_off = ad.search(q, &cfg_off, &mut sc)?;
             let r_on = ad.search(q, &cfg_on, &mut sc)?;
             let naive = ad.search_revc_naive_reference_ids(q, cfg_on.output_k, &mut sc)?;
-            let on_ids: Vec<u64> = r_on.candidates.iter().map(|c| c.candidate_chunk_id).collect();
+            let on_ids: Vec<u64> = r_on
+                .candidates
+                .iter()
+                .map(|c| c.candidate_chunk_id)
+                .collect();
             if on_ids != naive {
                 par_mis += 1;
             }
-            let l0_has = r_off.candidates.iter().take(10).any(|c| c.candidate_chunk_id == i as u64);
-            let on_has = r_on.candidates.iter().take(10).any(|c| c.candidate_chunk_id == i as u64);
+            let l0_has = r_off
+                .candidates
+                .iter()
+                .take(10)
+                .any(|c| c.candidate_chunk_id == i as u64);
+            let on_has = r_on
+                .candidates
+                .iter()
+                .take(10)
+                .any(|c| c.candidate_chunk_id == i as u64);
             if *exp_admit {
                 if on_has {
                     pos_ret += 1;
@@ -452,7 +570,8 @@ fn run_adapter_pinned_regressions(
     };
 
     let mut it3_items = Vec::new();
-    for line in BufReader::new(File::open(it3_dir.join("phoenix_it3_safety_suite.jsonl"))?).lines() {
+    for line in BufReader::new(File::open(it3_dir.join("phoenix_it3_safety_suite.jsonl"))?).lines()
+    {
         let l = line?;
         if !l.trim().is_empty() {
             let c: It3SafetyCase = serde_json::from_str(&l)?;
@@ -462,7 +581,11 @@ fn run_adapter_pinned_regressions(
     let (u48, p48, m48) = run_suite(&it3_items)?;
 
     let mut it0_items = Vec::new();
-    for line in BufReader::new(File::open(it0_artifacts.join("phoenix_dev_adversarial_suite.jsonl"))?).lines() {
+    for line in BufReader::new(File::open(
+        it0_artifacts.join("phoenix_dev_adversarial_suite.jsonl"),
+    )?)
+    .lines()
+    {
         let l = line?;
         if !l.trim().is_empty() {
             let c: It0AdvCase = serde_json::from_str(&l)?;
@@ -472,7 +595,8 @@ fn run_adapter_pinned_regressions(
     }
     let (u36, p36, m36) = run_suite(&it0_items)?;
 
-    let all_passed = r20_pass == 20 && u48 == 0 && p48 == 10 && m48 == 0 && u36 == 0 && p36 == 8 && m36 == 0;
+    let all_passed =
+        r20_pass == 20 && u48 == 0 && p48 == 10 && m48 == 0 && u36 == 0 && p36 == 8 && m36 == 0;
     Ok(AdapterRegressionReceipt {
         revc_20case_pass: r20_pass,
         revc_20case_total: specs.len(),
@@ -497,7 +621,9 @@ fn main() -> Result<()> {
     assert_eq!(default_cfg.mode, RetrievalMode::IncumbentL0);
     let chunk_cfg = default_cfg.chunking;
 
-    eprintln!("=== 1. Collecting ALL Genuine Phoenix/Bonsai Sources (Including Monolithic >256KB) ===");
+    eprintln!(
+        "=== 1. Collecting ALL Genuine Phoenix/Bonsai Sources (Including Monolithic >256KB) ==="
+    );
     let sources = collect_all_genuine_phoenix_sources(&root)?;
     let mut mono_gt256 = 0usize;
     let mut mono_gt_u16 = 0usize;
@@ -600,7 +726,9 @@ fn main() -> Result<()> {
         vocab_econ.shared_vocab_df_vec_mb
     );
 
-    eprintln!("\n=== 4. Staging Integration Comparison (Feature Flag OFF vs ON, 80 Phoenix Queries) ===");
+    eprintln!(
+        "\n=== 4. Staging Integration Comparison (Feature Flag OFF vs ON, 80 Phoenix Queries) ==="
+    );
     let queries = staging_phoenix_queries();
     let cfg_off = PhoenixRetrievalConfig::default();
     let cfg_on = PhoenixRetrievalConfig {
@@ -638,21 +766,39 @@ fn main() -> Result<()> {
         let r_off = adapter.search(q, &cfg_off, &mut scratch)?;
         off_tot.push(r_off.latency_us.total_us);
         off_l0.push(r_off.latency_us.l0_search_us);
-        if r_off.candidates.iter().take(10).any(|c| c.source_provenance.was_chunked) {
+        if r_off
+            .candidates
+            .iter()
+            .take(10)
+            .any(|c| c.source_provenance.was_chunked)
+        {
             off_mono10 += 1;
         }
         if r_off.downstream_boundary.establishes_proposition_truth
             || r_off.downstream_boundary.establishes_entailment
             || r_off.downstream_boundary.establishes_governing_authority
-            || r_off.downstream_boundary.establishes_documentary_completeness
+            || r_off
+                .downstream_boundary
+                .establishes_documentary_completeness
         {
             off_contract_ok = false;
         }
-        off_baseline_ids.push(r_off.candidates.iter().map(|c| c.candidate_chunk_id).collect());
+        off_baseline_ids.push(
+            r_off
+                .candidates
+                .iter()
+                .map(|c| c.candidate_chunk_id)
+                .collect(),
+        );
 
         let r_on = adapter.search(q, &cfg_on, &mut scratch)?;
-        let on_ids: Vec<u64> = r_on.candidates.iter().map(|c| c.candidate_chunk_id).collect();
-        let naive_ids = adapter.search_revc_naive_reference_ids(q, cfg_on.output_k, &mut scratch)?;
+        let on_ids: Vec<u64> = r_on
+            .candidates
+            .iter()
+            .map(|c| c.candidate_chunk_id)
+            .collect();
+        let naive_ids =
+            adapter.search_revc_naive_reference_ids(q, cfg_on.output_k, &mut scratch)?;
         if on_ids != naive_ids {
             revc_naive_par_mis += 1;
         }
@@ -702,13 +848,20 @@ fn main() -> Result<()> {
         {
             on_new_alt10 += 1;
         }
-        if r_on.candidates.iter().take(10).any(|c| c.source_provenance.was_chunked) {
+        if r_on
+            .candidates
+            .iter()
+            .take(10)
+            .any(|c| c.source_provenance.was_chunked)
+        {
             on_mono10 += 1;
         }
         if r_on.downstream_boundary.establishes_proposition_truth
             || r_on.downstream_boundary.establishes_entailment
             || r_on.downstream_boundary.establishes_governing_authority
-            || r_on.downstream_boundary.establishes_documentary_completeness
+            || r_on
+                .downstream_boundary
+                .establishes_documentary_completeness
         {
             on_contract_ok = false;
         }
@@ -807,8 +960,11 @@ fn main() -> Result<()> {
                         for (qi, q) in qs.iter().enumerate() {
                             let resp = ad.search(q, &cfg, &mut sc).unwrap();
                             lats.push(resp.latency_us.total_us);
-                            let got: Vec<u64> =
-                                resp.candidates.iter().map(|c| c.candidate_chunk_id).collect();
+                            let got: Vec<u64> = resp
+                                .candidates
+                                .iter()
+                                .map(|c| c.candidate_chunk_id)
+                                .collect();
                             if got != exp[qi] {
                                 mis += 1;
                             }

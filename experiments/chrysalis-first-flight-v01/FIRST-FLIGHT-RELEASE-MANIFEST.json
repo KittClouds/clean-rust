@@ -1,0 +1,78 @@
+{
+  "schema": "ff-release-manifest/v01",
+  "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
+  "as_of": "2026-12-06",
+  "status": "local release package. Not published, not deployed. Terminal disposition CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED, within the restricted contract, accepted by the owner on 2026-12-06 (FIRST-FLIGHT-OWNER-ACCEPTANCE.md). The earlier CHRYSALIS_PRODUCTION_BLOCKED record at 29a141b3 is kept, not moved.",
+  "crate": {
+    "name": "incremental-fst",
+    "version": "0.1.0",
+    "publish": false,
+    "repository_path": "rust/incremental-fst",
+    "branch": "lexicon-chrysalis-first-flight-v01"
+  },
+  "identities": {
+    "release_candidate_commit": "e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3",
+    "candidate_crate_tree": "e3b5bd3fecba8e971a09fd8816357b1e911f1ebc",
+    "candidate_src_tree": "5cd86e4e0f069fc92f02d87c1a47cee86a7695af",
+    "release_commit": "The final release commit, tagged chrysalis-first-flight-v01-scoped. It cannot name its own hash here. Its hash is reported in the owner handoff and by git rev-parse. The earlier BLOCKED record is 29a141b3fd4149a97fac5d169634ffe0f6eea882.",
+    "release_tag": "chrysalis-first-flight-v01-scoped (annotated; local only; not pushed). It marks the final release commit, which adds the cargo-audit receipt and this disposition.",
+    "earlier_blocked_record": "Tag chrysalis-first-flight-v01 marks 29a141b3fd4149a97fac5d169634ffe0f6eea882, the commit at which the disposition was CHRYSALIS_PRODUCTION_BLOCKED. It is kept unchanged."
+  },
+  "package": {
+    "path": "experiments/chrysalis-first-flight-v01/release/incremental-fst-0.1.0.crate",
+    "bytes": 73370,
+    "sha256": "d6e0d2b79e4097737b24ac719ab5e22a682a513207930a2440b22c06464396ea",
+    "files_in_package": 35,
+    "format": "gzip-compressed tar, as produced by cargo package",
+    "produced_by": "cargo package --locked --no-verify, on a clean git-archive export of e19c5d36 under toolchain 1.96.0",
+    "reproducible": true,
+    "reproduction_evidence": "Two packaging passes on the same export gave byte-identical output (cmp identical, same sha256). Receipt: receipts/ff07-candidate-release-v01.json.",
+    "verification_note": "--no-verify skips the build of the packaged crate. The same tree was built and tested from the export (98 of 98 tests passed, clippy 0 diagnostics)."
+  },
+  "source_manifest": {
+    "file": "experiments/chrysalis-first-flight-v01/FIRST-FLIGHT-SOURCE-MANIFEST.sha256",
+    "rust/incremental-fst/Cargo.toml": "7081a881f85666396b4bdf7ae37a6c6f1e23f665a5de9dd4d7c772ae77a27a1f",
+    "rust/incremental-fst/Cargo.lock": "ab5377e035c4ba553690683ff088d66fde0ba458fa60682999097092e9740e93"
+  },
+  "toolchain": {
+    "channel": "1.96.0",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "pinned_in": "rust/incremental-fst/rust-toolchain.toml",
+    "declared_rust_version": "1.96.0"
+  },
+  "features": {
+    "default": ["serde"],
+    "outside_contract": ["mmap (unsafe constructors)", "pulse (experiment-only)"],
+    "note": "A consumer that enables mmap or pulse is outside the qualified configuration."
+  },
+  "history": [
+    "08c04d90: starting state (FFQ-00)",
+    "72972a17: bulk_insert rewrites the buffer once (FFQ-04 correction)",
+    "5a24e3df: README brought up to the qualified configuration; timing run",
+    "6a178115: FF-G4 search and enumeration oracle (test only)",
+    "f3736728: README points to the release contract by path",
+    "e19c5d36: declared rust-version 1.96.0 (was 1.85, unverified)"
+  ],
+  "library": {
+    "candidate_run_key": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff07-candidate-release-v01:a002",
+    "candidate_run_status": "succeeded",
+    "candidate_receipt_sha256": "fbb69ce48904a9688292afe484a32a600f0ee1b0a278f1ba7a4e914239276d65",
+    "candidate_artifact_sha256": "d6e0d2b79e4097737b24ac719ab5e22a682a513207930a2440b22c06464396ea",
+    "rejected_attempt": "research:run:lexicon-chrysalis-first-flight-v01:chrysalis-ff07-candidate-release-v01:a001 (planned; never completed; rejected during validation; kept on record)",
+    "provenance": "AI-only review. No human has reviewed this release. Retention: metadata only. No source text, parsed payloads or secrets were uploaded."
+  },
+  "consumption": {
+    "in_repository": "Path dependency: incremental-fst = { path = \"rust/incremental-fst\" } with the toolchain pinned by rust-toolchain.toml.",
+    "from_package_file": "Unpack the .crate (gzip tar) into a directory of your choice, then depend on that directory by path. Cargo cannot add a .crate file directly, and nothing is published to a registry.",
+    "not_done": ["No registry publication.", "No push to any remote.", "No deployment into a downstream system.", "Owner acceptance is recorded on 2026-12-06 (FIRST-FLIGHT-OWNER-ACCEPTANCE.md). The adoption act itself belongs to the owner."]
+  },
+  "advisory_check": {
+    "approval": "A-1, given by the owner in chat (\"Yes, install it\")",
+    "receipt": "experiments/chrysalis-first-flight-v01/receipts/ff07-advisory-cargo-audit-v01.json",
+    "tool": "cargo-audit 0.23.0",
+    "advisory_database_commit": "7720381ba9643c278c87f0a39c94c5e129d1522d (2026-12-05)",
+    "result": "0 vulnerabilities, 0 warnings, 0 yanked crates across the 15 packages in Cargo.lock"
+  },
+  "approvals_pending": []
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "ff-gate-matrix/v02",
+  "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
+  "branch": "lexicon-chrysalis-first-flight-v01",
+  "as_of": "2026-12-06",
+  "release_candidate_commit": "e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3",
+  "status_vocabulary": ["PASS", "PASS_SCOPED", "FAIL", "PARTIAL", "NOT_APPLICABLE"],
+  "supersedes": "FF-GATE-MATRIX-V01.json, which used the earlier lowercase vocabulary and was written before FFQ-07. That file stays on record unchanged.",
+  "terminal_disposition": "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED",
+  "terminal_disposition_history": [
+    "CHRYSALIS_PRODUCTION_BLOCKED, recorded at commit 29a141b3 and tag chrysalis-first-flight-v01, before the advisory check. Blocker: approval A-1.",
+    "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED, recorded after the cargo-audit run (receipts/ff07-advisory-cargo-audit-v01.json). FF-G13 moved from PARTIAL to PASS_SCOPED. No other gate changed.",
+    "CHRYSALIS_PRODUCTION_QUALIFIED_SCOPED, accepted by the owner on 2026-12-06 (FIRST-FLIGHT-OWNER-ACCEPTANCE.md). D-1 to D-7 resolved. No gate changed."
+  ],
+  "terminal_disposition_file": "FIRST-FLIGHT-TERMINAL-DISPOSITION.json",
+  "counts": {"PASS": 8, "PASS_SCOPED": 11, "PARTIAL": 0, "FAIL": 0, "NOT_APPLICABLE": 0},
+  "gates": [
+    {
+      "id": "FF-G0",
+      "name": "Protected source and candidate lineage",
+      "status": "PASS",
+      "evidence": "Lineage 08c04d90 (start) to 72972a17 (bulk), 5a24e3df (timing), 6a178115 (G4 test), f3736728 (README), e19c5d36 (rust-version). FIRST-FLIGHT-SOURCE-MANIFEST.sha256 covers the candidate: Cargo.lock ab5377e0, Cargo.toml 7081a881, crate tree e3b5bd3f, src tree 5cd86e4e.",
+      "scope_or_note": ""
+    },
+    {
+      "id": "FF-G1",
+      "name": "Public API and operating contract",
+      "status": "PASS",
+      "evidence": "CHRYSALIS-PRODUCTION-CONTRACT.md (release contract, sections 1 to 9), CHRYSALIS-PRODUCTION-GUIDE.md, CHRYSALIS-CHANGELOG.md. Every 'to verify' item in FFQ-00-PRODUCTION-CONTRACT-V01.md has been tested in FFQ-01 to FFQ-07.",
+      "scope_or_note": "Owner decisions D-1 to D-7 remain open (contract section 9). Owner adoption is pending."
+    },
+    {
+      "id": "FF-G2",
+      "name": "Independent set and map correctness",
+      "status": "PASS",
+      "evidence": "receipts/ff01-independent-oracle-v01.json (4 of 4, BTreeSet and BTreeMap models; debug 390.95 s, release 56.01 s). tests/g4_search_enumeration.rs (2 of 2). tests/v02_differential.rs (3 of 3). receipts/ff07-final-matrix-v01.json: default 98 of 98.",
+      "scope_or_note": ""
+    },
+    {
+      "id": "FF-G3",
+      "name": "Mutation, bulk and rollback integrity",
+      "status": "PASS",
+      "evidence": "Model checks in the FFQ-01 oracle. Rollback suite (7 tests, src/rollback_tests.rs) and arena-refusal suite (18 tests, src/arena_failure_tests.rs) pass in the default run. tests/ff04_bulk_equivalence.rs (2 of 2).",
+      "scope_or_note": "A panic inside a mutation is outside the no-change guarantee. That case needs a damaged base, which the digest rule excludes (R-PANIC)."
+    },
+    {
+      "id": "FF-G4",
+      "name": "Search, enumeration and cardinality correctness",
+      "status": "PASS",
+      "evidence": "tests/g4_search_enumeration.rs (commit 6a178115): match-all, match-none and unanchored substring automata are checked against the BTreeSet and BTreeMap models. Cardinality is checked each step and by stream count. Each seed must produce both hits and misses. Passes in the default and release runs. receipts/ff07-g4-search-v01.json.",
+      "scope_or_note": "Closes the FFQ-01 search gap, which covered only a byte-prefix automaton."
+    },
+    {
+      "id": "FF-G5",
+      "name": "Representation limits and arithmetic safety",
+      "status": "PASS_SCOPED",
+      "evidence": "Arena refusal at a lowered u32 limit: 18 tests. Key lengths correct to 65,536 bytes (FFQ-02). Envelope of 200,000 logical keys and 256-byte keys (contract section 2).",
+      "scope_or_note": "The production 2^32 arena limit is not reached at full size (G-SIZE, outside the envelope). The f32 deletes-ratio boundary (exact below 2^24) is not run beyond the envelope (G-F32)."
+    },
+    {
+      "id": "FF-G6",
+      "name": "Trusted-base admission and malformed-input handling",
+      "status": "PASS_SCOPED",
+      "evidence": "receipts/ff02-persistence-and-malformed-input-v01.json: buffer validator gave 0 panics and 0 inconsistent containers across 2,478 candidates. FFQ-02 decision D-03 applies to base admission.",
+      "scope_or_note": "from_data checks only the FST header. Of 126 damaged bodies it admitted 87, and 71 of those panicked on read (R-F14). External FST files are not qualified. Only bytes from this crate, under the consumer digest rule, are in contract."
+    },
+    {
+      "id": "FF-G7",
+      "name": "Persistence, checkpoint and recovery",
+      "status": "PASS_SCOPED",
+      "evidence": "In-process round trips for set and map, including repeated round trips and point-in-time checkpoint restore (ff02 suite, 9 of 9). Checkpoints are coherent under concurrent writes (ff03 suite).",
+      "scope_or_note": "Durable storage and interruption belong to the consumer (R-DUR). The crate writes nothing."
+    },
+    {
+      "id": "FF-G8",
+      "name": "Qualified concurrency and snapshot behaviour",
+      "status": "PASS_SCOPED",
+      "evidence": "receipts/ff03-concurrency-v01.json: 8 of 8 in debug and release. Four concurrent writers lost no updates. Four readers saw only prefix-consistent snapshots. A live stream never blocked a writer. receipts/ff07-performance-v01.json supplementary: a full-range search held the shared lock for 210 to 218 ms per call, and the writer waited 199 to 205 ms.",
+      "scope_or_note": "Correction: the earlier matrix gave about 250 ms. The receipt values are 210 to 218 ms. Multiple writers are serialised, and one writer is recommended (D-2). Full-range search blocking is an owner decision (D-3)."
+    },
+    {
+      "id": "FF-G9",
+      "name": "Retained consolidation-policy behaviour",
+      "status": "PASS_SCOPED",
+      "evidence": "Retained policy P0 is recorded in contract section 5. tests/e2e.rs sets explicit rebuild_adds_count and rebuild_dels_ratio thresholds (for example lines 70, 172 and 304). The FFQ-07 workloads ran with rebuild counts (W0 40, W3 20, W4 4, W5 21). Tombstone residue stayed within the 3/7 bound (W5 peak 80,000 against 85,714).",
+      "scope_or_note": "Covered by existing tests and workloads. There is no separate policy oracle, and the decision on the residue bound is D-6."
+    },
+    {
+      "id": "FF-G10",
+      "name": "Resource and capacity qualification",
+      "status": "PASS_SCOPED",
+      "evidence": "receipts/ff07-performance-v01.json, T-MEM: peak live heap at base 200,000 is at most 55.7 MiB, against the 2 GiB ceiling.",
+      "scope_or_note": "The allocator counts heap only. Process working set and page-file use were not measured (G-WS)."
+    },
+    {
+      "id": "FF-G11",
+      "name": "Absolute operational performance",
+      "status": "PASS_SCOPED",
+      "evidence": "receipts/ff07-performance-v01.json against the unamended FFQ-04-TARGETS-V01.md: T-LAT p99 24.8 us (limit 1 ms). T-PAUSE max 1,077.4 ms (limit 2.0 s). T-BULK median 8.36 ms, max 14.28 ms (limits 50 ms and 100 ms). T-MEM pass. T-BULK failed in FFQ-04 (66.01 ms median) and passes after the bulk correction in 72972a17.",
+      "scope_or_note": "One host, one run per measurement (G-HOST). The T-BULK pass covers bulk_insert alone. The bulk-then-finish arm has a maximum of 1,336 ms (D-1). Rebuild pause figure D-4."
+    },
+    {
+      "id": "FF-G12",
+      "name": "Sustained-operation stability",
+      "status": "PASS_SCOPED",
+      "evidence": "receipts/ff07-performance-v01.json, T-SUST: 30 minutes, 48,540,000 operations, 0 errors. Live heap ratio at end 1.000. Throughput ratio 0.966 (last full minute) and 1.012 (partial minute 30). Mean throughput in minutes 12 to 29 is 3.3% above minutes 1 to 11.",
+      "scope_or_note": "The FFQ-04 late decline of about 11% was not reproduced. Its cause is unestablished. Host load was recorded but carries no phase markers (G-LOAD). Owner decision D-5 (accept, or require a repeat run)."
+    },
+    {
+      "id": "FF-G13",
+      "name": "Dependency and unsafe-code integrity",
+      "status": "PASS_SCOPED",
+      "evidence": "Unsafe code is confined to the opt-in mmap feature: persisted_from_mmap, and from_persisted_mmap in set and map. Without mmap, forbid(unsafe_code) applies. Locked dependencies are recorded (14 external crates). receipts/ff07-advisory-github-db-v01.json: a GitHub Advisory Database lookup returned 0 advisories for all 14 crates. The lookup was checked against a control crate that does return advisories. receipts/ff07-advisory-cargo-audit-v01.json (the authoritative check): cargo-audit 0.23.0 against the RustSec advisory database at commit 7720381b (1,617 advisories). Result: 0 vulnerabilities, 0 warnings, 0 yanked crates across the 15 packages in Cargo.lock (exit 0 for plain, --deny warnings and --deny yanked). Positive control: the same tool reports RUSTSEC-2020-0071 for time 0.2.22.",
+      "scope_or_note": "Closed under approval A-1 (installing cargo-audit, with the owner's permission). The result holds for the advisory database dated 2026-12-05 and this lockfile only, so re-run the audit when the lockfile changes or before adoption. Transitive dependencies were checked by the advisory tool, not reviewed line by line. The proc-macro crates (serde_derive, syn, quote, proc-macro2, unicode-ident) are used at build time only."
+    },
+    {
+      "id": "FF-G14",
+      "name": "Toolchain and clean-checkout reproduction",
+      "status": "PASS_SCOPED",
+      "evidence": "rust-toolchain.toml pins 1.96.0 (ac68faa20). Clean export of e19c5d36 (git archive into an empty directory): cargo test --locked 98 passed, 0 failed. cargo clippy --locked --all-targets 0 diagnostics. Declared rust-version 1.96.0 matches the verified compiler (R-MSRV closed). FFQ-05 clean checkout of 9be14d2a also passed.",
+      "scope_or_note": "Windows x86-64 only. Compilers other than 1.96.0 are out of contract."
+    },
+    {
+      "id": "FF-G15",
+      "name": "Supported feature and build verification",
+      "status": "PASS_SCOPED",
+      "evidence": "receipts/ff07-final-matrix-v01.json at 6a178115: default 98 of 98. no-default 81 of 81. mmap 99 of 99. pulse 98 of 98. all-features 99 of 99. release default 98 of 98. clippy default and all-features 0 diagnostics. Candidate e19c5d36 re-run in receipts/ff07-candidate-release-v01.json: test 98 of 98, clippy 0.",
+      "scope_or_note": "cargo fmt --check exits 1 on 23 hunks in baseline lines that FFQ did not add. The FFQ-added files are formatted (D-7, owner decision). The mmap and pulse configurations are outside the contract (contract section 8)."
+    },
+    {
+      "id": "FF-G16",
+      "name": "Consumer compatibility and smoke test",
+      "status": "PASS",
+      "evidence": "experiments/chrysalis-first-flight-v01/consumer-smoke uses the public API only. It was first run at 9be14d2a (receipts/ff06-consumer-and-docs-v01.json). It was re-run against e19c5d36 for this release: 1 unit and 6 integration tests pass, with cargo test --locked --offline, exit 0. The bulk correction came after the first run, so the re-run is the one that counts.",
+      "scope_or_note": "One consumer, Windows x86-64, Rust 1.96.0."
+    },
+    {
+      "id": "FF-G17",
+      "name": "Documentation and release packaging",
+      "status": "PASS",
+      "evidence": "CHRYSALIS-PRODUCTION-CONTRACT.md, CHRYSALIS-PRODUCTION-GUIDE.md, CHRYSALIS-CHANGELOG.md. Crate README, which points at the contract (f3736728). release/incremental-fst-0.1.0.crate: 73,370 bytes, 35 files, sha256 d6e0d2b79e4097737b24ac719ab5e22a682a513207930a2440b22c06464396ea. Two packaging passes gave byte-identical output (receipts/ff07-candidate-release-v01.json).",
+      "scope_or_note": "publish = false. Nothing is published."
+    },
+    {
+      "id": "FF-G18",
+      "name": "Final reproducible release identity",
+      "status": "PASS",
+      "evidence": "Candidate e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3. Crate tree e3b5bd3f, src tree 5cd86e4e. Package sha256 d6e0d2b7. Library run key ...:chrysalis-ff07-candidate-release-v01:a002 reads back with the matching receipt hash (fbb69ce4) and artifact hash (d6e0d2b7). Annotated tag chrysalis-first-flight-v01 names the release commit that carries these documents.",
+      "scope_or_note": "Library attempt a001 of the same run was rejected during validation. Its record remains planned, with no artifact hash. It is disclosed and not overwritten."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+[package]
+name = "memory-ascent-adapter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Native same-process Memory Ascent persistence and passport adapter for Confluence Physical Edition."
+
+[[bin]]
+name = "ma-crash-helper"
+path = "src/bin/crash_helper.rs"
+required-features = ["test-fault-injection"]
+
+[features]
+default = []
+test-fault-injection = ["memory-ascent-bc1-02/test-fault-injection"]
+
+[dependencies]
+blake3 = "1.8"
+genesis-core = { path = "../genesis-core" }
+genesis-types = { path = "../genesis-types" }
+memory-ascent-bc1-02 = { path = "../../../../memory-ascent-bc1-02-20261204" }
+rusqlite = { version = "=0.43.0", features = ["bundled", "backup", "blob"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+
+[dev-dependencies]
+tempfile = "3.13"

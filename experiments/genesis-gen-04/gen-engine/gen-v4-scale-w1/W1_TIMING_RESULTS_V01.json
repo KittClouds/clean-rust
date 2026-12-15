@@ -1,0 +1,263 @@
+{
+ "schema": "genesis_w1.timing_results/v1",
+ "protocol": {
+  "design": "six blocks; four-arm order rotated by block index (each arm in each position); five timed sweeps per process; continuous admission",
+  "statistic": "mean over five arms of per-arm acquisition p50 within a process",
+  "reduction_pct": "(reference - comparison) / reference * 100; positive = comparison faster",
+  "reference": "W1-R0 (O1 fixed-width compact)",
+  "threshold_pct": 3.6,
+  "classifier": "as O1 V02 (stated there): resolved only when all six blocks share a sign and |median| exceeds max(threshold, both contemporaneous spreads)"
+ },
+ "scale": {
+  "scale10k_moderate": {
+   "reference_r0_mean_us": 206.6,
+   "comparisons": {
+    "h": {
+     "median_reduction_pct": 8.67,
+     "positive_blocks": 6,
+     "negative_blocks": 0,
+     "reference_spread_pct": 24.3,
+     "comparison_spread_pct": 26.9,
+     "disposition": "NO_RESOLVABLE_IMPROVEMENT",
+     "block_reductions_pct": [
+      10.92,
+      8.21,
+      9.12,
+      7.66,
+      5.67,
+      9.88
+     ]
+    },
+    "e": {
+     "median_reduction_pct": 0.24,
+     "positive_blocks": 3,
+     "negative_blocks": 3,
+     "reference_spread_pct": 24.3,
+     "comparison_spread_pct": 38.5,
+     "disposition": "NO_RESOLVABLE_IMPROVEMENT",
+     "block_reductions_pct": [
+      -1.63,
+      -6.44,
+      18.21,
+      2.11,
+      -5.93,
+      10.6
+     ]
+    },
+    "osel": {
+     "median_reduction_pct": -2.66,
+     "positive_blocks": 3,
+     "negative_blocks": 3,
+     "reference_spread_pct": 24.3,
+     "comparison_spread_pct": 35.1,
+     "disposition": "NO_RESOLVABLE_REGRESSION",
+     "block_reductions_pct": [
+      -10.33,
+      2.62,
+      8.26,
+      -18.71,
+      -6.46,
+      1.13
+     ]
+    }
+   }
+  },
+  "scale10k_ubiquitous": {
+   "reference_r0_mean_us": 1224.6,
+   "comparisons": {
+    "h": {
+     "median_reduction_pct": 5.71,
+     "positive_blocks": 6,
+     "negative_blocks": 0,
+     "reference_spread_pct": 5.0,
+     "comparison_spread_pct": 11.4,
+     "disposition": "NO_RESOLVABLE_IMPROVEMENT",
+     "block_reductions_pct": [
+      2.83,
+      5.69,
+      7.98,
+      11.1,
+      5.73,
+      5.58
+     ]
+    },
+    "e": {
+     "median_reduction_pct": 9.38,
+     "positive_blocks": 6,
+     "negative_blocks": 0,
+     "reference_spread_pct": 5.0,
+     "comparison_spread_pct": 10.3,
+     "disposition": "NO_RESOLVABLE_IMPROVEMENT",
+     "block_reductions_pct": [
+      12.52,
+      12.89,
+      8.74,
+      10.01,
+      6.85,
+      3.62
+     ]
+    },
+    "osel": {
+     "median_reduction_pct": 4.54,
+     "positive_blocks": 5,
+     "negative_blocks": 1,
+     "reference_spread_pct": 5.0,
+     "comparison_spread_pct": 7.5,
+     "disposition": "MEASUREMENT_INCONCLUSIVE",
+     "block_reductions_pct": [
+      1.5,
+      4.45,
+      6.67,
+      4.64,
+      4.79,
+      -1.65
+     ]
+    }
+   }
+  },
+  "scale10k_mixed": {
+   "reference_r0_mean_us": 646.7,
+   "comparisons": {
+    "h": {
+     "median_reduction_pct": 4.81,
+     "positive_blocks": 5,
+     "negative_blocks": 1,
+     "reference_spread_pct": 18.1,
+     "comparison_spread_pct": 13.5,
+     "disposition": "MEASUREMENT_INCONCLUSIVE",
+     "block_reductions_pct": [
+      -1.01,
+      13.27,
+      4.17,
+      7.86,
+      5.45,
+      1.15
+     ]
+    },
+    "e": {
+     "median_reduction_pct": 5.05,
+     "positive_blocks": 3,
+     "negative_blocks": 3,
+     "reference_spread_pct": 18.1,
+     "comparison_spread_pct": 13.9,
+     "disposition": "MEASUREMENT_INCONCLUSIVE",
+     "block_reductions_pct": [
+      -2.81,
+      10.38,
+      -0.28,
+      14.35,
+      12.66,
+      -0.61
+     ]
+    },
+    "osel": {
+     "median_reduction_pct": 5.68,
+     "positive_blocks": 4,
+     "negative_blocks": 2,
+     "reference_spread_pct": 18.1,
+     "comparison_spread_pct": 10.4,
+     "disposition": "MEASUREMENT_INCONCLUSIVE",
+     "block_reductions_pct": [
+      -2.51,
+      8.53,
+      2.82,
+      16.6,
+      8.86,
+      -7.72
+     ]
+    }
+   }
+  },
+  "scale10k_rare": {
+   "reference_r0_mean_us": 59.2,
+   "comparisons": {
+    "h": {
+     "median_reduction_pct": 13.18,
+     "positive_blocks": 5,
+     "negative_blocks": 1,
+     "reference_spread_pct": 42.5,
+     "comparison_spread_pct": 55.8,
+     "disposition": "MEASUREMENT_INCONCLUSIVE",
+     "block_reductions_pct": [
+      14.51,
+      15.53,
+      1.67,
+      -4.75,
+      42.68,
+      11.84
+     ]
+    },
+    "e": {
+     "median_reduction_pct": -0.63,
+     "positive_blocks": 3,
+     "negative_blocks": 3,
+     "reference_spread_pct": 42.5,
+     "comparison_spread_pct": 71.6,
+     "disposition": "NO_RESOLVABLE_REGRESSION",
+     "block_reductions_pct": [
+      6.04,
+      -7.3,
+      -33.91,
+      -73.03,
+      38.32,
+      7.63
+     ]
+    },
+    "osel": {
+     "median_reduction_pct": -2.53,
+     "positive_blocks": 1,
+     "negative_blocks": 5,
+     "reference_spread_pct": 42.5,
+     "comparison_spread_pct": 56.0,
+     "disposition": "NO_RESOLVABLE_REGRESSION",
+     "block_reductions_pct": [
+      -2.57,
+      -2.35,
+      -21.01,
+      -44.89,
+      31.66,
+      -2.5
+     ]
+    }
+   }
+  }
+ },
+ "schedule": {
+  "population": "10K mixed, 500 queries, widths cycle 8,1,3,8,2,5,1,8,4,6,1,7,2,8,3",
+  "reference_r0_mean_us": 253.1,
+  "comparisons": {
+   "h": {
+    "median_reduction_pct": 10.13,
+    "positive_blocks": 5,
+    "negative_blocks": 1,
+    "reference_spread_pct": 29.4,
+    "comparison_spread_pct": 17.7,
+    "disposition": "MEASUREMENT_INCONCLUSIVE",
+    "block_reductions_pct": [
+     16.69,
+     10.68,
+     9.08,
+     20.24,
+     9.57,
+     -1.33
+    ]
+   },
+   "e": {
+    "median_reduction_pct": 8.81,
+    "positive_blocks": 5,
+    "negative_blocks": 1,
+    "reference_spread_pct": 29.4,
+    "comparison_spread_pct": 25.4,
+    "disposition": "MEASUREMENT_INCONCLUSIVE",
+    "block_reductions_pct": [
+     23.89,
+     0.66,
+     -11.91,
+     24.44,
+     16.97,
+     0.45
+    ]
+   }
+  }
+ }
+}

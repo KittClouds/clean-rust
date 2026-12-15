@@ -1,0 +1,921 @@
+{
+ "summary": {
+  "definition": "serve = mutation + maintenance/immunity + repair + 8 rankings, summed over 40 edits; build = one-time construction",
+  "stateless_over_immune_serve_n100k_central_mixed": [
+   4.098821981504591,
+   6.692812548249116
+  ],
+  "immune_over_lower_front_serve_n100k_central_mixed": [
+   9.472696112430139,
+   50.393366381946954
+  ],
+  "immune_over_lower_front_lifecycle_n100k_central_mixed": [
+   5.160346586126252,
+   7.738497723356475
+  ],
+  "immune_over_lower_front_serve_all": [
+   0.22237960339943338,
+   61.89095518342242
+  ],
+  "immune_over_lower_front_lifecycle_all": [
+   1.125909930959645,
+   7.738497723356475
+  ],
+  "breakeven_edits_lower_front_vs_immune_all": [
+   -5.127101616478481,
+   7.3527941501296326
+  ],
+  "breakeven_edits_lower_scan_vs_immune_all": [
+   4.497480078988635,
+   18540.75651889094
+  ],
+  "workloads": 15
+ },
+ "rows": [
+  {
+   "n": 10000,
+   "load": "remote",
+   "wells": 32,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 1253.8389,
+     "serve_per_edit": 31.3459725,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 25.598699999999997,
+     "serve_total_40_edits": 24.321000000000005,
+     "serve_per_edit": 0.6080250000000001,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 51.064499999999995,
+     "serve_total_40_edits": 1.5769999999999997,
+     "serve_per_edit": 0.039424999999999995,
+     "cache_bytes": 1024000
+    },
+    "witness_adaptive": {
+     "build": 58.1504,
+     "serve_total_40_edits": 2.6736999999999993,
+     "serve_per_edit": 0.06684249999999999,
+     "cache_bytes": 2560000
+    },
+    "lower_bound_front_build": {
+     "build": 22.6323,
+     "serve_total_40_edits": 1.1780999999999997,
+     "serve_per_edit": 0.029452499999999993,
+     "cache_bytes": 1024000
+    },
+    "witness_front_build": {
+     "build": 20.3809,
+     "serve_total_40_edits": 2.157199999999999,
+     "serve_per_edit": 0.05392999999999998,
+     "cache_bytes": 2560000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 51.5537560133218,
+   "ratio_serve_immune_over_lower_bound_front_build": 20.644257703081244,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 2.0965502469509123,
+   "breakeven_edits_vs_immune_lower_bound_front_build": -5.127101616478481,
+   "ratio_serve_immune_over_witness_front_build": 11.27433710365289,
+   "ratio_lifecycle_immune_over_witness_front_build": 2.2149027646518564,
+   "breakeven_edits_vs_immune_witness_front_build": -9.41679675867856,
+   "ratio_serve_immune_over_lower_bound_transport": 15.422320862396962,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 0.9482955462895245,
+   "breakeven_edits_vs_immune_lower_bound_transport": 44.78684488216671,
+   "ratio_serve_immune_over_witness_adaptive": 9.096383289075069,
+   "ratio_lifecycle_immune_over_witness_adaptive": 0.820722378136298,
+   "breakeven_edits_vs_immune_witness_adaptive": 60.149210294124416
+  },
+  {
+   "n": 10000,
+   "load": "central",
+   "wells": 32,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 784.903,
+     "serve_per_edit": 19.622575,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 18.7282,
+     "serve_total_40_edits": 174.01379999999997,
+     "serve_per_edit": 4.350344999999999,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 51.9528,
+     "serve_total_40_edits": 9.6902,
+     "serve_per_edit": 0.24225500000000003,
+     "cache_bytes": 1024000
+    },
+    "witness_adaptive": {
+     "build": 54.3975,
+     "serve_total_40_edits": 21.358299999999993,
+     "serve_per_edit": 0.5339574999999999,
+     "cache_bytes": 2560000
+    },
+    "lower_bound_front_build": {
+     "build": 20.2857,
+     "serve_total_40_edits": 11.005299999999997,
+     "serve_per_edit": 0.2751324999999999,
+     "cache_bytes": 1024000
+    },
+    "witness_front_build": {
+     "build": 22.205099999999998,
+     "serve_total_40_edits": 18.9356,
+     "serve_per_edit": 0.47339000000000003,
+     "cache_bytes": 2560000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 4.510579046029684,
+   "ratio_serve_immune_over_lower_bound_front_build": 15.811817942264183,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 6.159662522770125,
+   "breakeven_edits_vs_immune_lower_bound_front_build": 0.382188658873617,
+   "ratio_serve_immune_over_witness_front_build": 9.189769534633175,
+   "ratio_lifecycle_immune_over_witness_front_build": 4.6849470232640655,
+   "breakeven_edits_vs_immune_witness_front_build": 0.8968120599800613,
+   "ratio_serve_immune_over_lower_bound_transport": 17.957709851189858,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 3.126745940333857,
+   "breakeven_edits_vs_immune_lower_bound_transport": 8.087602754564776,
+   "ratio_serve_immune_over_witness_adaptive": 8.147361915508258,
+   "ratio_lifecycle_immune_over_witness_adaptive": 2.5442540373146345,
+   "breakeven_edits_vs_immune_witness_adaptive": 9.346351752802882
+  },
+  {
+   "n": 10000,
+   "load": "mixed",
+   "wells": 32,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 1166.6217000000001,
+     "serve_per_edit": 29.165542500000004,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 29.4789,
+     "serve_total_40_edits": 219.45109999999997,
+     "serve_per_edit": 5.486277499999999,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 70.1531,
+     "serve_total_40_edits": 5.886400000000001,
+     "serve_per_edit": 0.14716,
+     "cache_bytes": 1024000
+    },
+    "witness_adaptive": {
+     "build": 76.9929,
+     "serve_total_40_edits": 10.1275,
+     "serve_per_edit": 0.2531875,
+     "cache_bytes": 2560000
+    },
+    "lower_bound_front_build": {
+     "build": 28.5563,
+     "serve_total_40_edits": 6.585999999999999,
+     "serve_per_edit": 0.16465,
+     "cache_bytes": 1024000
+    },
+    "witness_front_build": {
+     "build": 29.5454,
+     "serve_total_40_edits": 9.2011,
+     "serve_per_edit": 0.2300275,
+     "cache_bytes": 2560000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 5.316089552524459,
+   "ratio_serve_immune_over_lower_bound_front_build": 33.32084725174612,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 7.083486282912615,
+   "breakeven_edits_vs_immune_lower_bound_front_build": -0.17336801570572147,
+   "ratio_serve_immune_over_witness_front_build": 23.850528741128777,
+   "ratio_lifecycle_immune_over_witness_front_build": 6.424580284670872,
+   "breakeven_edits_vs_immune_witness_front_build": 0.012651605231866937,
+   "ratio_serve_immune_over_lower_bound_transport": 37.28103764609948,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 3.2736932778358616,
+   "breakeven_edits_vs_immune_lower_bound_transport": 7.618150377848025,
+   "ratio_serve_immune_over_witness_adaptive": 21.66883238706492,
+   "ratio_lifecycle_immune_over_witness_adaptive": 2.8573101133603607,
+   "breakeven_edits_vs_immune_witness_adaptive": 9.07953044950498
+  },
+  {
+   "n": 10000,
+   "load": "remote",
+   "wells": 1000,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 1171.514,
+     "serve_per_edit": 29.28785,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 27.491999999999997,
+     "serve_total_40_edits": 11.138999999999996,
+     "serve_per_edit": 0.2784749999999999,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 2725.113,
+     "serve_total_40_edits": 2.4445,
+     "serve_per_edit": 0.0611125,
+     "cache_bytes": 1024000
+    },
+    "witness_adaptive": {
+     "build": 2913.2657000000004,
+     "serve_total_40_edits": 3.7438000000000002,
+     "serve_per_edit": 0.09359500000000001,
+     "cache_bytes": 2560000
+    },
+    "lower_bound_front_build": {
+     "build": 29.0732,
+     "serve_total_40_edits": 2.5371000000000006,
+     "serve_per_edit": 0.06342750000000001,
+     "cache_bytes": 1024000
+    },
+    "witness_front_build": {
+     "build": 29.1503,
+     "serve_total_40_edits": 4.2297,
+     "serve_per_edit": 0.1057425,
+     "cache_bytes": 2560000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 105.17227758326604,
+   "ratio_serve_immune_over_lower_bound_front_build": 4.390445784557169,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 1.2221016567384682,
+   "breakeven_edits_vs_immune_lower_bound_front_build": 7.3527941501296326,
+   "ratio_serve_immune_over_witness_front_build": 2.6335201078090633,
+   "ratio_lifecycle_immune_over_witness_front_build": 1.1573097663271419,
+   "breakeven_edits_vs_immune_witness_front_build": 9.600393672296773,
+   "ratio_serve_immune_over_lower_bound_transport": 4.556760073634688,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 0.014163221123661003,
+   "breakeven_edits_vs_immune_lower_bound_transport": 12410.701017884874,
+   "ratio_serve_immune_over_witness_adaptive": 2.975319194401409,
+   "ratio_lifecycle_immune_over_witness_adaptive": 0.01324335762362104,
+   "breakeven_edits_vs_immune_witness_adaptive": 15608.901449588931
+  },
+  {
+   "n": 10000,
+   "load": "central",
+   "wells": 1000,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 1222.2477999999999,
+     "serve_per_edit": 30.556194999999995,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 30.8009,
+     "serve_total_40_edits": 314.44129999999996,
+     "serve_per_edit": 7.8610324999999985,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 2539.9175999999998,
+     "serve_total_40_edits": 86.78179999999998,
+     "serve_per_edit": 2.1695449999999994,
+     "cache_bytes": 1024000
+    },
+    "witness_adaptive": {
+     "build": 2690.4586999999997,
+     "serve_total_40_edits": 49.9413,
+     "serve_per_edit": 1.2485325,
+     "cache_bytes": 2560000
+    },
+    "lower_bound_front_build": {
+     "build": 28.6265,
+     "serve_total_40_edits": 85.57899999999998,
+     "serve_per_edit": 2.1394749999999996,
+     "cache_bytes": 1024000
+    },
+    "witness_front_build": {
+     "build": 27.872700000000002,
+     "serve_total_40_edits": 52.9765,
+     "serve_per_edit": 1.3244125,
+     "cache_bytes": 2560000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 3.88704600826927,
+   "ratio_serve_immune_over_lower_bound_front_build": 3.674281073627877,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 3.022991011816419,
+   "breakeven_edits_vs_immune_lower_bound_front_build": -0.38003637995423445,
+   "ratio_serve_immune_over_witness_front_build": 5.935486489292422,
+   "ratio_lifecycle_immune_over_witness_front_build": 4.270199334068859,
+   "breakeven_edits_vs_immune_witness_front_build": -0.44796852195783127,
+   "ratio_serve_immune_over_lower_bound_transport": 3.6233553579206705,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 0.13143574784385303,
+   "breakeven_edits_vs_immune_lower_bound_transport": 440.8542933635539,
+   "ratio_serve_immune_over_witness_adaptive": 6.296217759649829,
+   "ratio_lifecycle_immune_over_witness_adaptive": 0.12598241132681362,
+   "breakeven_edits_vs_immune_witness_adaptive": 402.2166805293006
+  },
+  {
+   "n": 10000,
+   "load": "mixed",
+   "wells": 1000,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 1140.9446,
+     "serve_per_edit": 28.523615,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 25.8275,
+     "serve_total_40_edits": 201.97869999999995,
+     "serve_per_edit": 5.049467499999999,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 2642.0066,
+     "serve_total_40_edits": 10.891599999999999,
+     "serve_per_edit": 0.27229,
+     "cache_bytes": 1024000
+    },
+    "witness_adaptive": {
+     "build": 2863.728,
+     "serve_total_40_edits": 11.008199999999999,
+     "serve_per_edit": 0.275205,
+     "cache_bytes": 2560000
+    },
+    "lower_bound_front_build": {
+     "build": 31.135800000000003,
+     "serve_total_40_edits": 8.811399999999995,
+     "serve_per_edit": 0.2202849999999999,
+     "cache_bytes": 1024000
+    },
+    "witness_front_build": {
+     "build": 27.194300000000002,
+     "serve_total_40_edits": 10.596899999999998,
+     "serve_per_edit": 0.26492249999999995,
+     "cache_bytes": 2560000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 5.648836238672693,
+   "ratio_serve_immune_over_lower_bound_front_build": 22.922430033819833,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 5.702682540954059,
+   "breakeven_edits_vs_immune_lower_bound_front_build": 1.0992129620282527,
+   "ratio_serve_immune_over_witness_front_build": 19.060168539855997,
+   "ratio_lifecycle_immune_over_witness_front_build": 6.028022396748449,
+   "breakeven_edits_vs_immune_witness_front_build": 0.28566979723254804,
+   "ratio_serve_immune_over_lower_bound_transport": 18.544447096845275,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 0.08587069040191589,
+   "breakeven_edits_vs_immune_lower_bound_transport": 547.6411751499711,
+   "ratio_serve_immune_over_witness_adaptive": 18.348022383314255,
+   "ratio_lifecycle_immune_over_witness_adaptive": 0.07924421030354019,
+   "breakeven_edits_vs_immune_witness_adaptive": 594.4165198289788
+  },
+  {
+   "n": 100000,
+   "load": "remote",
+   "wells": 32,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 17863.172,
+     "serve_per_edit": 446.5793,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 482.2287,
+     "serve_total_40_edits": 0.03139999999999999,
+     "serve_per_edit": 0.0007849999999999998,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 1220.1698999999999,
+     "serve_total_40_edits": 0.04979999999999997,
+     "serve_per_edit": 0.0012449999999999991,
+     "cache_bytes": 10240000
+    },
+    "witness_adaptive": {
+     "build": 1052.4389,
+     "serve_total_40_edits": 0.041999999999999975,
+     "serve_per_edit": 0.0010499999999999993,
+     "cache_bytes": 25600000
+    },
+    "lower_bound_front_build": {
+     "build": 428.188,
+     "serve_total_40_edits": 0.1412,
+     "serve_per_edit": 0.0035299999999999997,
+     "cache_bytes": 10240000
+    },
+    "witness_front_build": {
+     "build": 467.22229999999996,
+     "serve_total_40_edits": 0.07239999999999999,
+     "serve_per_edit": 0.0018099999999999998,
+     "cache_bytes": 25600000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 568890.8280254778,
+   "ratio_serve_immune_over_lower_bound_front_build": 0.22237960339943338,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 1.125909930959645,
+   "breakeven_edits_vs_immune_lower_bound_front_build": null,
+   "ratio_serve_immune_over_witness_front_build": 0.4337016574585634,
+   "ratio_lifecycle_immune_over_witness_front_build": 1.032025614670999,
+   "breakeven_edits_vs_immune_witness_front_build": null,
+   "ratio_serve_immune_over_lower_bound_transport": 0.6305220883534138,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 0.3952239912205975,
+   "breakeven_edits_vs_immune_lower_bound_transport": null,
+   "ratio_serve_immune_over_witness_adaptive": 0.7476190476190478,
+   "ratio_lifecycle_immune_over_witness_adaptive": 0.45821268585491665,
+   "breakeven_edits_vs_immune_witness_adaptive": null
+  },
+  {
+   "n": 100000,
+   "load": "central",
+   "wells": 32,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 15009.977499999999,
+     "serve_per_edit": 375.2494375,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 420.78110000000004,
+     "serve_total_40_edits": 3662.0222999999996,
+     "serve_per_edit": 91.5505575,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 968.6476,
+     "serve_total_40_edits": 237.96960000000007,
+     "serve_per_edit": 5.949240000000001,
+     "cache_bytes": 10240000
+    },
+    "witness_adaptive": {
+     "build": 1114.8362,
+     "serve_total_40_edits": 361.16880000000003,
+     "serve_per_edit": 9.02922,
+     "cache_bytes": 25600000
+    },
+    "lower_bound_front_build": {
+     "build": 481.341,
+     "serve_total_40_edits": 237.74009999999996,
+     "serve_per_edit": 5.943502499999999,
+     "cache_bytes": 10240000
+    },
+    "witness_front_build": {
+     "build": 530.1797,
+     "serve_total_40_edits": 342.797,
+     "serve_per_edit": 8.569925000000001,
+     "cache_bytes": 25600000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 4.098821981504591,
+   "ratio_serve_immune_over_lower_bound_front_build": 15.403469166539429,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 5.677806578423491,
+   "breakeven_edits_vs_immune_lower_bound_front_build": 0.7074171632232881,
+   "ratio_serve_immune_over_witness_front_build": 10.682772311309607,
+   "ratio_lifecycle_immune_over_witness_front_build": 4.67687556838573,
+   "breakeven_edits_vs_immune_witness_front_build": 1.3183630529690167,
+   "ratio_serve_immune_over_lower_bound_transport": 15.388613923795305,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 3.3836774413625124,
+   "breakeven_edits_vs_immune_lower_bound_transport": 6.400211071517679,
+   "ratio_serve_immune_over_witness_adaptive": 10.139365028208417,
+   "ratio_lifecycle_immune_over_witness_adaptive": 2.766117594452593,
+   "breakeven_edits_vs_immune_witness_adaptive": 8.410613800339823
+  },
+  {
+   "n": 100000,
+   "load": "mixed",
+   "wells": 32,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 14486.91,
+     "serve_per_edit": 362.17275,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 389.9413,
+     "serve_total_40_edits": 2164.5474,
+     "serve_per_edit": 54.113685,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 851.6196,
+     "serve_total_40_edits": 76.26780000000002,
+     "serve_per_edit": 1.9066950000000005,
+     "cache_bytes": 10240000
+    },
+    "witness_adaptive": {
+     "build": 945.0355999999999,
+     "serve_total_40_edits": 100.6703,
+     "serve_per_edit": 2.5167574999999998,
+     "cache_bytes": 25600000
+    },
+    "lower_bound_front_build": {
+     "build": 428.3426,
+     "serve_total_40_edits": 66.6801,
+     "serve_per_edit": 1.6670025,
+     "cache_bytes": 10240000
+    },
+    "witness_front_build": {
+     "build": 416.631,
+     "serve_total_40_edits": 110.2344,
+     "serve_per_edit": 2.7558599999999998,
+     "cache_bytes": 25600000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 6.692812548249116,
+   "ratio_serve_immune_over_lower_bound_front_build": 32.46166997350034,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 5.160346586126252,
+   "breakeven_edits_vs_immune_lower_bound_front_build": 0.732196931617172,
+   "ratio_serve_immune_over_witness_front_build": 19.63586140079685,
+   "ratio_lifecycle_immune_over_witness_front_build": 4.848465471446787,
+   "breakeven_edits_vs_immune_witness_front_build": 0.5196812754434204,
+   "ratio_serve_immune_over_lower_bound_transport": 28.38088157780871,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 2.7530158292913556,
+   "breakeven_edits_vs_immune_lower_bound_transport": 8.843227698053461,
+   "ratio_serve_immune_over_witness_adaptive": 21.50135044794741,
+   "ratio_lifecycle_immune_over_witness_adaptive": 2.4428366522556675,
+   "breakeven_edits_vs_immune_witness_adaptive": 10.75828207018722
+  },
+  {
+   "n": 100000,
+   "load": "remote",
+   "wells": 1000,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 19814.036900000003,
+     "serve_per_edit": 495.3509225000001,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 487.4214,
+     "serve_total_40_edits": 93.15230000000003,
+     "serve_per_edit": 2.328807500000001,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 32045.133200000004,
+     "serve_total_40_edits": 25.0694,
+     "serve_per_edit": 0.626735,
+     "cache_bytes": 10240000
+    },
+    "witness_adaptive": {
+     "build": 34216.7254,
+     "serve_total_40_edits": 32.885000000000005,
+     "serve_per_edit": 0.8221250000000001,
+     "cache_bytes": 25600000
+    },
+    "lower_bound_front_build": {
+     "build": 491.56309999999996,
+     "serve_total_40_edits": 23.3389,
+     "serve_per_edit": 0.5834725,
+     "cache_bytes": 10240000
+    },
+    "witness_front_build": {
+     "build": 616.1410000000001,
+     "serve_total_40_edits": 36.9193,
+     "serve_per_edit": 0.9229825,
+     "cache_bytes": 25600000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 212.70582583575495,
+   "ratio_serve_immune_over_lower_bound_front_build": 3.991289221000134,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 1.1275421342313683,
+   "breakeven_edits_vs_immune_lower_bound_front_build": 2.3730114849011614,
+   "ratio_serve_immune_over_witness_front_build": 2.5231328871349135,
+   "ratio_lifecycle_immune_over_witness_front_build": 0.8890047366223301,
+   "breakeven_edits_vs_immune_witness_front_build": 91.5616097309409,
+   "ratio_serve_immune_over_lower_bound_transport": 3.715777003039563,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 0.018103212731184926,
+   "breakeven_edits_vs_immune_lower_bound_transport": 18540.75651889094,
+   "ratio_serve_immune_over_witness_adaptive": 2.832668389843394,
+   "ratio_lifecycle_immune_over_witness_adaptive": 0.01695124975786586,
+   "breakeven_edits_vs_immune_witness_adaptive": 22386.47093863504
+  },
+  {
+   "n": 100000,
+   "load": "central",
+   "wells": 1000,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 19122.4101,
+     "serve_per_edit": 478.06025250000005,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 442.8277,
+     "serve_total_40_edits": 4401.9041,
+     "serve_per_edit": 110.0476025,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 30633.9779,
+     "serve_total_40_edits": 432.70990000000006,
+     "serve_per_edit": 10.817747500000001,
+     "cache_bytes": 10240000
+    },
+    "witness_adaptive": {
+     "build": 33897.3115,
+     "serve_total_40_edits": 254.48659999999995,
+     "serve_per_edit": 6.362164999999999,
+     "cache_bytes": 25600000
+    },
+    "lower_bound_front_build": {
+     "build": 449.6689,
+     "serve_total_40_edits": 464.6939,
+     "serve_per_edit": 11.6173475,
+     "cache_bytes": 10240000
+    },
+    "witness_front_build": {
+     "build": 472.9852,
+     "serve_total_40_edits": 246.09569999999994,
+     "serve_per_edit": 6.152392499999999,
+     "cache_bytes": 25600000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 4.344122376496117,
+   "ratio_serve_immune_over_lower_bound_front_build": 9.472696112430139,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 5.298478678266438,
+   "breakeven_edits_vs_immune_lower_bound_front_build": 0.06950302018419025,
+   "ratio_serve_immune_over_witness_front_build": 17.886960641734092,
+   "ratio_lifecycle_immune_over_witness_front_build": 6.737394638072016,
+   "breakeven_edits_vs_immune_witness_front_build": 0.2902684348970468,
+   "ratio_serve_immune_over_lower_bound_transport": 10.17287586902911,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 0.15594619649153582,
+   "breakeven_edits_vs_immune_lower_bound_transport": 304.25470439314864,
+   "ratio_serve_immune_over_witness_adaptive": 17.29719403693554,
+   "ratio_lifecycle_immune_over_witness_adaptive": 0.1418587620427517,
+   "breakeven_edits_vs_immune_witness_adaptive": 322.6536397649863
+  },
+  {
+   "n": 100000,
+   "load": "mixed",
+   "wells": 1000,
+   "shape": 0,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 19381.3862,
+     "serve_per_edit": 484.53465500000004,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 432.2466,
+     "serve_total_40_edits": 3402.393799999999,
+     "serve_per_edit": 85.05984499999997,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 31754.9583,
+     "serve_total_40_edits": 76.1823,
+     "serve_per_edit": 1.9045575,
+     "cache_bytes": 10240000
+    },
+    "witness_adaptive": {
+     "build": 34419.7718,
+     "serve_total_40_edits": 113.24880000000002,
+     "serve_per_edit": 2.8312200000000005,
+     "cache_bytes": 25600000
+    },
+    "lower_bound_front_build": {
+     "build": 467.3807,
+     "serve_total_40_edits": 67.51670000000001,
+     "serve_per_edit": 1.6879175000000004,
+     "cache_bytes": 10240000
+    },
+    "witness_front_build": {
+     "build": 464.4851,
+     "serve_total_40_edits": 89.56639999999999,
+     "serve_per_edit": 2.2391599999999996,
+     "cache_bytes": 25600000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 5.696397107236678,
+   "ratio_serve_immune_over_lower_bound_front_build": 50.393366381946954,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 7.1689269755283895,
+   "breakeven_edits_vs_immune_lower_bound_front_build": 0.4214140305200454,
+   "ratio_serve_immune_over_witness_front_build": 37.98739036067096,
+   "ratio_lifecycle_immune_over_witness_front_build": 6.921090187464522,
+   "breakeven_edits_vs_immune_witness_front_build": 0.38925662109652936,
+   "ratio_serve_immune_over_lower_bound_transport": 44.66121133124097,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 0.12046820590525742,
+   "breakeven_edits_vs_immune_lower_bound_transport": 376.67733035015976,
+   "ratio_serve_immune_over_witness_adaptive": 30.043530704078087,
+   "ratio_lifecycle_immune_over_witness_adaptive": 0.11104271602583177,
+   "breakeven_edits_vs_immune_witness_adaptive": 413.32960632626424
+  },
+  {
+   "n": 100000,
+   "load": "remote",
+   "wells": 32,
+   "shape": 1,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 16029.909,
+     "serve_per_edit": 400.747725,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 406.8943,
+     "serve_total_40_edits": 2748.9858,
+     "serve_per_edit": 68.724645,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 765.2203,
+     "serve_total_40_edits": 57.28429999999999,
+     "serve_per_edit": 1.4321074999999996,
+     "cache_bytes": 10240000
+    },
+    "witness_adaptive": {
+     "build": 812.0749000000001,
+     "serve_total_40_edits": 104.75780000000002,
+     "serve_per_edit": 2.6189450000000005,
+     "cache_bytes": 25600000
+    },
+    "lower_bound_front_build": {
+     "build": 383.2,
+     "serve_total_40_edits": 44.416599999999995,
+     "serve_per_edit": 1.110415,
+     "cache_bytes": 10240000
+    },
+    "witness_front_build": {
+     "build": 376.88129999999995,
+     "serve_total_40_edits": 93.8238,
+     "serve_per_edit": 2.3455950000000003,
+     "cache_bytes": 25600000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 5.831208367827873,
+   "ratio_serve_immune_over_lower_bound_front_build": 61.89095518342242,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 7.380162743915928,
+   "breakeven_edits_vs_immune_lower_bound_front_build": -0.35043362913398557,
+   "ratio_serve_immune_over_witness_front_build": 29.299450672430662,
+   "ratio_lifecycle_immune_over_witness_front_build": 6.704580213811152,
+   "breakeven_edits_vs_immune_witness_front_build": -0.45214566945444407,
+   "ratio_serve_immune_over_lower_bound_transport": 47.988468044472924,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 3.8369148330599003,
+   "breakeven_edits_vs_immune_lower_bound_transport": 5.324899510588376,
+   "ratio_serve_immune_over_witness_adaptive": 26.24134718369419,
+   "ratio_lifecycle_immune_over_witness_adaptive": 3.4421548227937326,
+   "breakeven_edits_vs_immune_witness_adaptive": 6.1292838590318235
+  },
+  {
+   "n": 100000,
+   "load": "central",
+   "wells": 32,
+   "shape": 1,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 11239.2765,
+     "serve_per_edit": 280.9819125,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 389.3291,
+     "serve_total_40_edits": 2296.3298999999997,
+     "serve_per_edit": 57.408247499999995,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 722.1607,
+     "serve_total_40_edits": 83.02830000000003,
+     "serve_per_edit": 2.075707500000001,
+     "cache_bytes": 10240000
+    },
+    "witness_adaptive": {
+     "build": 811.2382,
+     "serve_total_40_edits": 94.22770000000003,
+     "serve_per_edit": 2.355692500000001,
+     "cache_bytes": 25600000
+    },
+    "lower_bound_front_build": {
+     "build": 379.5713,
+     "serve_total_40_edits": 89.3381,
+     "serve_per_edit": 2.2334525,
+     "cache_bytes": 10240000
+    },
+    "witness_front_build": {
+     "build": 371.70930000000004,
+     "serve_total_40_edits": 105.14070000000002,
+     "serve_per_edit": 2.6285175000000005,
+     "cache_bytes": 25600000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 4.8944520123175685,
+   "ratio_serve_immune_over_lower_bound_front_build": 25.703813938286128,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 5.72745822540559,
+   "breakeven_edits_vs_immune_lower_bound_front_build": -0.17685249215697102,
+   "ratio_serve_immune_over_witness_front_build": 21.840542244820508,
+   "ratio_lifecycle_immune_over_witness_front_build": 5.632083464401802,
+   "breakeven_edits_vs_immune_witness_front_build": -0.3216481716868624,
+   "ratio_serve_immune_over_lower_bound_transport": 27.657195197300187,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 3.3354392571185145,
+   "breakeven_edits_vs_immune_lower_bound_transport": 6.015115156470316,
+   "ratio_serve_immune_over_witness_adaptive": 24.370009031314563,
+   "ratio_lifecycle_immune_over_witness_adaptive": 2.966052062258777,
+   "breakeven_edits_vs_immune_witness_adaptive": 7.663751482560621
+  },
+  {
+   "n": 100000,
+   "load": "mixed",
+   "wells": 32,
+   "shape": 1,
+   "edits": 40,
+   "queries": 8,
+   "ms": {
+    "stateless_front": {
+     "build": 0.0,
+     "serve_total_40_edits": 15234.3898,
+     "serve_per_edit": 380.85974500000003,
+     "cache_bytes": 0
+    },
+    "front_immune_control": {
+     "build": 364.9251,
+     "serve_total_40_edits": 2925.5561000000007,
+     "serve_per_edit": 73.13890250000001,
+     "cache_bytes": 0
+    },
+    "lower_bound_transport": {
+     "build": 686.3533000000001,
+     "serve_total_40_edits": 66.8157,
+     "serve_per_edit": 1.6703925000000002,
+     "cache_bytes": 10240000
+    },
+    "witness_adaptive": {
+     "build": 791.6682000000001,
+     "serve_total_40_edits": 81.9375,
+     "serve_per_edit": 2.0484375,
+     "cache_bytes": 25600000
+    },
+    "lower_bound_front_build": {
+     "build": 361.45660000000004,
+     "serve_total_40_edits": 63.7527,
+     "serve_per_edit": 1.5938174999999999,
+     "cache_bytes": 10240000
+    },
+    "witness_front_build": {
+     "build": 393.462,
+     "serve_total_40_edits": 73.77920000000003,
+     "serve_per_edit": 1.8444800000000008,
+     "cache_bytes": 25600000
+    }
+   },
+   "ratio_serve_stateless_over_immune": 5.207348373869842,
+   "ratio_serve_immune_over_lower_bound_front_build": 45.88913253870033,
+   "ratio_lifecycle_immune_over_lower_bound_front_build": 7.738497723356475,
+   "breakeven_edits_vs_immune_lower_bound_front_build": -0.048479920039230996,
+   "ratio_serve_immune_over_witness_front_build": 39.65285744491671,
+   "ratio_lifecycle_immune_over_witness_front_build": 7.042360990426358,
+   "breakeven_edits_vs_immune_witness_front_build": 0.4002683379615,
+   "ratio_serve_immune_over_lower_bound_transport": 43.78545910616817,
+   "ratio_lifecycle_immune_over_lower_bound_transport": 4.3688484257849165,
+   "breakeven_edits_vs_immune_lower_bound_transport": 4.497480078988635,
+   "ratio_serve_immune_over_witness_adaptive": 35.70472738367659,
+   "ratio_lifecycle_immune_over_witness_adaptive": 3.7665518894851533,
+   "breakeven_edits_vs_immune_witness_adaptive": 6.002817677448022
+  }
+ ]
+}

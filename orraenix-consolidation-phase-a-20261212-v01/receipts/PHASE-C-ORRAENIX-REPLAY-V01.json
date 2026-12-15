@@ -1,0 +1,57 @@
+{
+  "schema": "orraenix-consolidation/phase-c-replay-v1",
+  "captured_utc": "2026-12-13T00:34:53.347208+00:00",
+  "gateway_lifecycle": {
+    "alive_before_stop": true,
+    "unexpected_exit": false,
+    "shutdown_mode": "harness_terminate_after_completion",
+    "exit_code": 1,
+    "windows_terminate_exit_code_1_expected": true,
+    "clean_lifecycle": true
+  },
+  "orraenix_workbench_accessible": true,
+  "orraenix_library_write_denied": true,
+  "comparisons": [
+    {
+      "responsibility": "identity_discovery",
+      "gateway_op": "connector_whoami",
+      "orraenix_op": "orraenix_workspace_discover",
+      "gateway_ok": true,
+      "orraenix_ok": true,
+      "equivalent": false,
+      "disposition": "KEEP_BOTH_DISTINCT_IDENTITY_CONTRACTS",
+      "reason": "Gateway returns OAuth connection_id/scopes; Workbench returns ORR\u00c6NIX workspace domains/profile."
+    },
+    {
+      "responsibility": "library_record_and_archive_search",
+      "gateway_op": "library_search / library_get_record / library_trace_lineage",
+      "orraenix_op": "orraenix_archive_search / orraenix_record_current / orraenix_research_graph",
+      "orraenix_fob01_hits": 0,
+      "orraenix_wild02_hits": 0,
+      "orraenix_records_listed": 0,
+      "equivalent": true,
+      "disposition": "CONSOLIDATE_INTO_ORRAENIX_WORKBENCH_R02",
+      "reason": "Kammi V3 daemon is retired/disabled (2026-12-12) and all 24,254 records are migrated into ORR\u00c6NIX Workbench R02."
+    },
+    {
+      "responsibility": "hybrid_3way_tq4_wild02_retrieval",
+      "gateway_op": "library_search_hybrid_exp",
+      "orraenix_op": null,
+      "gateway_fob01_hits": 5,
+      "gateway_wild02_hits": 5,
+      "equivalent": false,
+      "disposition": "KEEP_IN_OPTIMIZED_GATEWAY_UNIQUE",
+      "reason": "ORR\u00c6NIX Workbench R02 does not host 3-way QPS + EmbeddingGemma 300M TQ4 + WILD-02 typed proof-graph fusion or live FS watching."
+    },
+    {
+      "responsibility": "read_only_write_denial_boundary",
+      "gateway_op": "/mcp/library/v1 denies write tools",
+      "orraenix_op": "website-agent.json denies library domain publish",
+      "orraenix_write_denied": true,
+      "equivalent": true,
+      "disposition": "EQUIVALENT_LEAST_PRIVILEGE_ENFORCED",
+      "reason": "Both surfaces independently enforce fail-closed read-only access boundaries on Library archives."
+    }
+  ],
+  "status": "PASS"
+}

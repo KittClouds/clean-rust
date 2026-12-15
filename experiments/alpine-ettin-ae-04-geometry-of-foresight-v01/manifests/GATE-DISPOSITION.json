@@ -1,0 +1,60 @@
+{
+ "schema": "ae04.gates/1",
+ "qualification": "HOLD",
+ "authority": "proposed",
+ "gates": {
+  "G0": {
+   "disposition": "Supported",
+   "evidence": "PREDECESSOR-ADMISSION-RECEIPT.json; AE-02R and AE-03 readback hashes match local files (24/24, 62/62)"
+  },
+  "G1": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "ANALYTICAL-WITNESS-VERIFICATION.json (47/47 checks), zero-value witness (13/13), enumerator agrees with DP on witnesses and 3 atlas spot-checks; full atlas not enumerated"
+  },
+  "G2": {
+   "disposition": "Supported",
+   "evidence": "witnesses A2 (1/4), A3 (1/8, entropy greedy picks A), A4 (1/4 feedback gap); random atlas shows both gaps nonzero in several cells"
+  },
+  "G3": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "ZERO-VALUE-AND-STOP-WITNESS.json: feedback gap exactly 0 on four position-code fixtures; positive feedback gaps in random noisy/partial territories (atlas) confirm the boundary"
+  },
+  "G4": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "APPROXIMATE-PLANNING-REGRET.json: receding-horizon depth-1 and depth-2 regret reported vs exact DP on 240 instances; ECE2, DRD and BINOCULARS not implemented"
+  },
+  "G5": {
+   "disposition": "Not executed",
+   "evidence": "No metareasoning certificate was constructed. Only the stop-myopia witness (cost contract) was run; it shows that naive one-step stopping loses value (not a certificate)."
+  },
+  "G6": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "POLICY-EQUIVALENCE-VERIFICATION.json: belief-state compilation 0 mismatches over 72 instances; posterior-blind control loses value in 52/72"
+  },
+  "G7": {
+   "disposition": "Not executed",
+   "evidence": "No novel-target artifact was built or evaluated; no lifecycle charges accounted (D4, D5 not run)"
+  },
+  "G8": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "EVIDENCE-DEPENDENCE-VERIFICATION.json: replays 9/10, independent 6561/6562, shared latent 9/10, derived excluded; exact under the declared model only"
+  },
+  "G9": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "static independent-model retraction exact (incremental equals recomputation); ancestral retraction invalidates derived support; Markov-switching and continuity (E4 regime, E5) not run"
+  },
+  "G10": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "F1 decision-sufficiency witness exact (aware 0, blind 1/8); elicitation cost not measured, so the economic half of G10 is Not executed"
+  },
+  "G11": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "COMPLETE-PHYSICAL-EXPENDITURE-LEDGER.json records measured and not-measured components; memory, energy and most lifecycle costs are not measured"
+  },
+  "G12": {
+   "disposition": "Supported within restricted scope",
+   "evidence": "INDEPENDENT-VERIFICATION-RECEIPT.json: 10/10 injected defects detected; Library registration and readback recorded in REGISTRATION-READBACK.json"
+  }
+ },
+ "note": "'Not executed' is a label added for stages with no run; it is outside the precommitted set and is used so that unexecuted work is not presented as a result."
+}

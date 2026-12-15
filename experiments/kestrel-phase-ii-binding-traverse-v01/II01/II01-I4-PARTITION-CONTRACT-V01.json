@@ -1,0 +1,41 @@
+{
+  "development_only": true,
+  "method": {
+    "candidate_population": "all mentions marked resolved by the locked native prediction",
+    "edge_score": "class-1 minus class-0 logit for every candidate pair",
+    "encoder_forward_passes": 0,
+    "objective": "maximize sum of within-cluster pair margins",
+    "search": "positive-margin connected components; exact set-partition search at component size <=8; signed-agglomerative fallback above 8",
+    "tie_rule": "within exact search, fewer clusters then lexicographic membership order; fallback ties use earliest source byte span",
+    "training_updates": 0
+  },
+  "notes": [
+    "I4 was selected for a downstream developmental comparison after the predeclared partition-atlas analysis showed modest paired-root gains over I0.",
+    "All partition assignments are generated from locked predictions and scores only; no target data or score atlas is read."
+  ],
+  "output_directory": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\partition-i4\\attempt-001",
+  "pair_files": [
+    {
+      "bytes": 342170,
+      "name": "seed-101-pairwise.jsonl.gz",
+      "sha256": "f4dc831eb473031dc899afc078b4c8609100b9f08e3dce735c3c9961fd8701b8"
+    },
+    {
+      "bytes": 363873,
+      "name": "seed-202-pairwise.jsonl.gz",
+      "sha256": "a1c225a437d6549fc6618b423863020078822d4fcc130837d39e84468cd3787f"
+    },
+    {
+      "bytes": 329935,
+      "name": "seed-303-pairwise.jsonl.gz",
+      "sha256": "bdfa1aef1e792b5b555cd7b51c3a2287820c9785015c29e28768e90bbd06668f"
+    }
+  ],
+  "parent_execution_contract_sha256": "21af889e55c2c21d03f116e172c3f6eeed212802db7260df65b6dd352dc58cd8",
+  "prediction_manifest_sha256": "d38051873483e02b32c32eb545714f08ab79d4278e78397d876531b458dfc3d2",
+  "schema": "kestrel.ii01.i4-partition-contract.v1",
+  "script_path": "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II01\\src\\apply_i4_partitions.py",
+  "script_sha256": "f13e4f085fc53cf0658d86d1ca64eab3c89aceba9fbd8c8a8e00874656157504",
+  "status": "FROZEN_BEFORE_PARTITION_GENERATION",
+  "target_access": false
+}

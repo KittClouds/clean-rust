@@ -1,0 +1,78 @@
+{
+  "schema": "ff-gf1-p0r-host-resource-contract-v02",
+  "campaign": "ff-ub-greenfield-00-v01",
+  "stage": "GF1-P0R-FIRST-LIGHT-RECOVERY",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "measurement_semantics": {
+    "api": "Windows GlobalMemoryStatusEx",
+    "structure": "MEMORYSTATUSEX",
+    "total_field": "ullTotalPhys",
+    "available_field": "ullAvailPhys",
+    "unit": "bytes, unsigned 64-bit",
+    "installed_module_inventory_is_not_a_substitute": true,
+    "measurement_points": [
+      "after contract and custodian preflight, before tokenizer/model/CUDA loading",
+      "immediately before tokenizer/model loading"
+    ],
+    "admission_rule": "Both snapshots independently satisfy total and available physical-memory floors. Record timestamp, return status, both raw byte values, and process identity. API failure or a missing snapshot is a stop.",
+    "sampled_fields_are_os_visible_memory_not_installed_dimms": true
+  },
+  "host_memory": {
+    "os_visible_total_physical_floor_bytes": 33822867456,
+    "os_visible_total_physical_floor_gib": 31.5,
+    "available_physical_admission_floor_bytes": 8589934592,
+    "available_physical_admission_floor_gib": 8.0,
+    "process_peak_working_set_ceiling_bytes": 8589934592,
+    "process_peak_working_set_ceiling_gib": 8.0,
+    "working_set_semantics": "Query PROCESS_MEMORY_COUNTERS_EX.PeakWorkingSetSize for each P0R-owned process at close, sample WorkingSetSize during execution, and record every PID/process identity. No unmonitored child process is allowed. Any P0R-owned process above the ceiling stops the run."
+  },
+  "historical_resource_stop": {
+    "source": "gf1-p0/attempt-01/GF1-P0-BOUNDARY-INCIDENT-CORRECTION-v01.json",
+    "measurement": "GlobalMemoryStatusEx ullTotalPhys",
+    "observed_bytes": 34239672320,
+    "old_required_bytes": 34359738368,
+    "old_shortfall_bytes": 120066048,
+    "disposition": "Preserved failure under GF1-P0 v01. The new proposed floor does not retroactively change that result. P0R must take fresh measurements under its own grant."
+  },
+  "execution_limits": {
+    "max_encoder_input_rows": 8192,
+    "max_four_sequence_encoder_batches": 2048,
+    "max_cumulative_cpu_seconds": 300,
+    "max_concurrent_cpu_threads": 2,
+    "max_gpu_wall_seconds": 1800,
+    "max_total_stage_wall_seconds": 2700,
+    "process_working_set_ceiling_bytes": 8589934592,
+    "minimum_free_disk_bytes": 34359738368,
+    "dependency_installation": false,
+    "accounting_scope": "All P0R-owned builder, auditor, predictor, verifier, and evaluator processes within the authorized phase, including failed and repeated requests. Custodian service resource use is separately receipted."
+  },
+  "gpu_allocation": {
+    "required_device_class": "NVIDIA GeForce RTX 3080 or owner-approved equivalent",
+    "minimum_total_vram_bytes": 12884901888,
+    "minimum_free_vram_bytes": 7516192768,
+    "torch_cuda_caching_allocator_reserved_peak_ceiling_bytes": 4294967296,
+    "allocator_metric": "PyTorch max_memory_reserved for the authorized extractor/predictor process and bound CUDA device",
+    "metric_limitation": "This excludes CUDA context, driver, and other allocations outside PyTorch's caching allocator. Device-wide nvidia-smi values are diagnostic only; total_gpu_memory_claimed=false.",
+    "physical_gpu_uuid": null,
+    "lease_or_allocation_id": null,
+    "approved_interval_utc": null,
+    "driver_cuda_torch_versions": null,
+    "binding_status": "UNBOUND; exact owner-approved allocation, physical UUID, versions, start/end interval, and live admission snapshot must be bound before contract seal and execution. Do not infer or query them during this design-only preparation."
+  },
+  "storage_arithmetic": {
+    "max_feature_cache_bytes": 50331648,
+    "feature_index_bytes": 16777216,
+    "parity_temporary_bytes": 5308416,
+    "population_receipt_log_cap_bytes": 16777216,
+    "temporary_working_file_cap_bytes": 536870912,
+    "fixed_free_space_reserve_bytes": 4294967296,
+    "arithmetic_required_bytes": 4921032704,
+    "minimum_free_disk_bytes": 34359738368,
+    "calculation": "sum of the six preceding byte allocations; the preflight floor remains 32 GiB free disk"
+  },
+  "authorization": {
+    "current": "DESIGN_ONLY",
+    "required": "A new OWNER:GO bound to the sealed P0R contract, new execution identity, verified custody boundary, and exact GPU allocation before any P0R population generation or model-facing work.",
+    "no_contact_in_preparation": true
+  }
+}

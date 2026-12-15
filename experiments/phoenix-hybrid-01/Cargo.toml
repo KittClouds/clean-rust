@@ -1,0 +1,49 @@
+[workspace]
+
+[package]
+name = "phoenix-hybrid-01"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1.0"
+blake3 = "1.8"
+bytemuck = { version = "1.21", features = ["derive"] }
+hashbrown = { version = "0.15", features = ["serde"] }
+memmap2 = "0.9"
+ort = { version = "=2.0.0-rc.9", default-features = false, features = ["ndarray", "half", "load-dynamic"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tokenizers = { version = "0.22.2", default-features = false, features = ["onig"] }
+
+# Workstream B: Embeddings & exact embedding page store (.phxe1)
+kammi-core = { path = "../../program-infrastructure/kammi-ledger-rs/crates/kammi-core" }
+kammi-embed = { path = "../../program-infrastructure/kammi-ledger-rs/crates/kammi-embed" }
+kammi-jcs = { path = "../../program-infrastructure/kammi-ledger-rs/crates/kammi-jcs" }
+phoenix-embed = { path = "../../rust-native/phoenix/crates/phoenix-embed" }
+phoenix-memory-embeddings = { path = "../../phoenix-native/crates/phoenix-memory-embeddings" }
+
+# Workstream C & F: TurboQuant (.phxq1), PHXANN2 & manifolds, OverGraph & graph rebuild
+phoenix-turboquant = { path = "../../rust-native/phoenix-spikes/phoenix-turboquant" }
+phoenix-hyperbolic = { path = "../../rust-native/phoenix/crates/phoenix-hyperbolic" }
+phoenix-graph-rebuild = { path = "../../rust-native/phoenix/crates/phoenix-graph-rebuild" }
+phoenix-store-overgraph = { path = "../../rust-native/phoenix/crates/phoenix-store-overgraph" }
+
+# Workstream D & E: QPS V2.01, Frozen/Unlocked RevC, optional neural NLI reranker
+phoenix-lexical-qps = { path = "../../phoenix-native/crates/phoenix-lexical-qps" }
+phoenix-qps-experiment = { path = "../../rust-native/phoenix/crates/phoenix-qps-experiment" }
+qps_alt_eval = { path = "../phoenix-contextual-retrieval-02/qps_alt_eval" }
+qps_it3_revc = { path = "../phoenix-contextual-retrieval-03/rev_c" }
+phoenix-qps-revc-adapter = { path = "../phoenix-qps-revc-integration/phoenix-qps-revc-adapter" }
+phoenix-rel-post = { path = "../../rust-native/phoenix/crates/phoenix-rel-post" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[patch.crates-io]
+esaxx-rs = { path = "../../rust-native/phoenix-gliner-smoke/vendor/esaxx-rs" }
+scirs2-text = { path = "../../rust-native/phoenix/vendor/scirs2-text" }

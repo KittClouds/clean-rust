@@ -1,0 +1,39 @@
+{
+  "contract": "wm01d.base-recognition-exposure-audit/v1",
+  "frozen_base_generation": "DVRVGEN2 (DV7)",
+  "dv7_training_sources": [
+    "atlas:source:few-nerd:v1",
+    "atlas:source:crossner:v1",
+    "atlas:source:wnut17:v1",
+    "atlas:source:gum:v12.2.0 (163 acq + 33 cal + 30 dev = 226)",
+    "atlas:source:litbank:v1 (70 acq + 20 cal + 10 dev = 100)",
+    "atlas:source:multiconer2:v1 (1024 kb_weak_k1)"
+  ],
+  "phase_d_populations_classified": {
+    "DA-ACQ_clean_475": {
+      "docs": 475,
+      "base_exposure_class": "BASE_UNSEEN_OBSERVATION",
+      "upper_stage_class": "UPPER_STAGE_OOF_PREDICTION (5-fold grouped CV)",
+      "overlap_with_dv7_sources": 0
+    },
+    "DA-CAL_clean_163": {
+      "docs": 163,
+      "base_exposure_class": "BASE_UNSEEN_OBSERVATION",
+      "upper_stage_class": "PROSPECTIVE_CALIBRATION_AND_FREEZE",
+      "overlap_with_dv7_sources": 0
+    },
+    "DA-REG_326": {
+      "docs": 326,
+      "base_exposure_class": "BASE_EXPOSED_OBSERVATION (GUM/LitBank used in DV7 training/cal/dev)",
+      "upper_stage_class": "UNEXPOSED_TO_PHASE_D_FITTING__HISTORICAL_REGRESSION_ONLY",
+      "overlap_with_dv7_sources": 326
+    },
+    "DA-SELECT_clean_160": {
+      "docs": 160,
+      "base_exposure_class": "BASE_UNSEEN_OBSERVATION",
+      "upper_stage_class": "EXPOSED_DEVELOPMENTAL_SELECT (used in WM-01A/B/C comparisons; single-pass frozen eval in Phase D)",
+      "overlap_with_dv7_sources": 0
+    }
+  },
+  "reconciliation_note": "Out-of-fold cross-fitting removes leakage within Phase D upper-stage parameters only; it never turns GUM/LitBank DA-REG base DVRVGEN2 predictions into unseen base predictions. Conversely, Re-DocRED + CRAFT (DA-ACQ/DA-CAL/DA-SELECT) have zero training overlap with DVRVGEN2 (Base-unseen)."
+}

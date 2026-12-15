@@ -1,0 +1,95 @@
+{
+  "schema": "kestrel.ii02.record-conditioned-view-contract.v1",
+  "status": "FROZEN_BEFORE_ROLE_VIEW_INFERENCE",
+  "freeze_date": "2026-12-03",
+  "development_only": true,
+  "scope": "A bounded D3 gold-upstream role-view diagnostic on the historical 64-document, 16-root Phase 0 continuity subset.",
+  "question": "Does the frozen role head retain more useful participant-role information in individual member-mention vectors than in the current mean-pooled entity vector when record context is fixed?",
+  "interpretation_limit": "This is a post-proposal role-representation diagnostic under D3 gold mentions, types and resolved identity. It is not native extraction, not an operationally qualified interface, and not evidence of role improvement on unseen populations.",
+  "authority": {
+    "optimizer_updates": 0,
+    "encoder_forwards": 0,
+    "backbone_updates": 0,
+    "semantic_record_targets_available_to_inference": false,
+    "protected_or_qual_data": false,
+    "production_integration": false,
+    "remaining_ii02_optimizer_updates_preserved": 500
+  },
+  "population": {
+    "documents": 64,
+    "source_roots": 16,
+    "gold_mentions": 360,
+    "root_selection_source": "Existing Phase 0 K2_PRETRAINED_seed101_subset16 lock; two locked roots per family.",
+    "seeds": [101, 202, 303],
+    "seed_unit": "Repeated model seeds, not independent data samples.",
+    "upstream": "Previously committed IA05 D3 predictions, containing gold mention boundaries, types and resolved partition."
+  },
+  "frozen_view_conditions": {
+    "mean_baseline": "Existing mean-pooled cluster vector passed to the unchanged role head.",
+    "first_member": "Member mention vector with earliest byte start, then earliest byte end, then lexicographically smallest mention_id.",
+    "hash_member": "Member chosen by SHA256(document_id || NUL || node_id || NUL || role_slot), first 8 digest bytes interpreted unsigned big-endian modulo member count; member ordering is the same deterministic byte/id order.",
+    "max_role_confidence": "For each fixed condition and role slot, run the unchanged role head on each member; choose the member with maximum softmax probability among role classes. Ties keep the first deterministic member. No gold record labels are used to choose a member."
+  },
+  "intervention_boundary": {
+    "changed": "Only the node vector supplied to role_logits for participant-role assignment.",
+    "held_fixed": ["record candidate enumeration", "tuple projection", "predicate scoring", "record admission", "record kind", "polarity", "modality", "attribution", "temporal fields", "evidence", "mention set", "gold D3 partition", "model parameters"],
+    "parity_gate": "Mean-baseline predictions must match the already locked D3 prediction objects exactly on the selected documents.",
+    "seam_gate": "For each alternative, non-record prediction fields and ordered record lists after removing participant role labels must exactly match the mean baseline. Any violation is an instrumentation failure, not a scientific result."
+  },
+  "primary_measurements": [
+    "Role-slot accuracy among one-to-one records matched on record kind, predicate and unordered participant identities.",
+    "Exact complete-record TP, FP, FN and F1 using the accepted R13 v04 scorer.",
+    "Complete-document exact count, false record emissions and record count.",
+    "Per-family and per-seed values; all 16 roots retained in the row-level output."
+  ],
+  "uncertainty": {
+    "method": "5000 paired bootstrap resamples of the 16 source roots; all three model seeds for each sampled root remain together.",
+    "primary_interval": "Percentile 95% interval for complete-record F1 difference versus mean baseline.",
+    "seed_interpretation": "Show all three seeds separately and as descriptive repeats; do not use seed count as independent sample size."
+  },
+  "scoring_boundary": "Only after prediction manifest and all prediction/trace hashes are committed may the scoring process read target semantic records.",
+  "outputs": {
+    "predictions": "D:/kestrel-heavy/kestrel-phase-ii-binding-traverse-v01/runs/II02/role_views/attempt-001",
+    "scores": "D:/kestrel-heavy/kestrel-phase-ii-binding-traverse-v01/runs/II02/scores/II02-RECORD-CONDITIONED-VIEW-SCORES-V01.json"
+  },
+  "code_hashes": {
+    "runner": "14707f9a005bff0bbcfff7297409f901ccab00c9c4c7d68c7c7186d1d8824f64",
+    "scorer_script": "5c5850b28fa53af43977da2d7dab4706cad743cc598f9059f3f6c3a545ebdf0a",
+    "d3_builder": "be0342e3a259bf6deee2b850f5e1bf92d57a6d79aba0b2de4d053ae8a3150554",
+    "predictor": "2f203784775b2c40d80c30b4393da8f275fea73b1ce83483ce2c1d151245497d",
+    "model": "ba905d4069c3b10bf116e05a8348d6eedcf13dece8123c610d871608aa2c3e08",
+    "metric_scorer": "5bab47d85f4d99e85b962ba15181c8b9bddc4331e6e4a17fd78a987d50cd45b9"
+  },
+  "input_paths": {
+    "inputs": "C:/code land/clean-rust/experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/dataset-r13-unique-train-full-dev/dev/input.jsonl",
+    "targets": "C:/code land/clean-rust/experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/dataset-r13-unique-train-full-dev/dev/targets.jsonl",
+    "source_map": "C:/code land/clean-rust/experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/dataset-r13-unique-train-full-dev/dev/source_map.jsonl",
+    "feature_cache": "C:/code land/clean-rust/experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/features/pretrained/features.f32.npy",
+    "dev_index": "C:/code land/clean-rust/experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/features/pretrained/dev-index.json",
+    "feature_cache_receipt": "C:/code land/clean-rust/experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/features/pretrained/FEATURE_CACHE_RECEIPT.json",
+    "phase0_lock": "C:/code land/clean-rust/experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/diagnostics/K2_PRETRAINED_seed101_subset16/PHASE0_DIAGNOSTIC_LOCK.json",
+    "d3_manifest": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA05/oracle/D1-D3/IA05-ORACLE-PREDICTION-MANIFEST.json",
+    "d3_predictions_seed_101": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA05/oracle/D1-D3/D3_gold_resolved_partition/seed-101/predictions.jsonl",
+    "d3_predictions_seed_202": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA05/oracle/D1-D3/D3_gold_resolved_partition/seed-202/predictions.jsonl",
+    "d3_predictions_seed_303": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA05/oracle/D1-D3/D3_gold_resolved_partition/seed-303/predictions.jsonl",
+    "p2_checkpoint_seed_101": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA03/P2-factorized/seed-101/checkpoint.pt",
+    "p2_checkpoint_seed_202": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA03/P2-factorized/seed-202/checkpoint.pt",
+    "p2_checkpoint_seed_303": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA03/P2-factorized/seed-303/checkpoint.pt"
+  },
+  "hashes": {
+    "inputs": "4d68fff05f62024aaad0132598195c5996e18fbc0c8bf5dd1daa06f23d61bd22",
+    "targets": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9",
+    "source_map": "8f8dba134b40701b851ef7902eccd87af74fe0aac2f26c52ba7d20eb4063f91b",
+    "feature_cache": "719cb7e4a76deecb6eff2044eb2f50ec1edbbbfa05a49ff813aa04e7beb409d8",
+    "dev_index": "c68d9245dce5d6509a49b86aa775cbed6c84cde697a5b3b18bdb43482e9fdddb",
+    "feature_cache_receipt": "5fcb91c4a545bb06b6a4a6d616a1f6ae62f17067064431faab01139471ee5032",
+    "phase0_lock": "19ec41be7b811fa4bed7e502530b2b9fa316de5d7b7fab07bdf51307b5132915",
+    "d3_manifest": "e68d0fb00c65d10bc84a8a88150bb1baf4b98584b656440695cf7f2a693c430f",
+    "d3_predictions_seed_101": "64bbcbea5465adfc34cbc2aba4fc48d5b6738e8d6c7ec0d0299542cd051c3a1f",
+    "d3_predictions_seed_202": "f895d2eef9d7be6d3b82d2db78b18e4db155eaf59cb8e69ee3241fb663db42d3",
+    "d3_predictions_seed_303": "249381f0febc1188b28b5155aa6f1b13f94d4b0f322af40ad7053f013f04a8bc",
+    "p2_checkpoint_seed_101": "690bb83fbbdc7bcd09aeef0e79ad90d334ee1b405dea21633ec86b4ed6eb248a",
+    "p2_checkpoint_seed_202": "5260a4119cd0094caad39a8228b4744f026fcb89654b3e3970db9eee67d1101f",
+    "p2_checkpoint_seed_303": "bb9a437dfa1d563519918f2b20f8cf0eaa6c90dd78e0f7917f81c8fb88216d15"
+  }
+}

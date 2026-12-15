@@ -225,6 +225,35 @@ pub(super) fn render_full(
                     },
                 )),
         )
+        .child(
+            div()
+                .mt_3()
+                .grid()
+                .grid_cols(3)
+                .gap_3()
+                .child(summary_card(
+                    "WORKSPACE",
+                    shell.kernel.workspace_path().display().to_string(),
+                    "Phoenix document and graph storage".to_owned(),
+                    BLUE,
+                ))
+                .child(summary_card(
+                    "KAMMI MODEL",
+                    format!(
+                        "{} · {}",
+                        shell.kammi.settings.backend.label(),
+                        shell.kammi.settings.active_model_label()
+                    ),
+                    "Conversation model provider; separate from Phoenix analysis".to_owned(),
+                    BLUE,
+                ))
+                .child(summary_card(
+                    "LIBRARY MCP",
+                    phoenix_mcp_client::DEFAULT_MCP_ENDPOINT.to_owned(),
+                    "Read-only Library tool endpoint".to_owned(),
+                    READY,
+                )),
+        )
         .when_some(control.last_error.as_ref(), |page, error| {
             page.child(
                 div()

@@ -1,0 +1,87 @@
+{
+  "authority": {
+    "backbone_updates": 0,
+    "max_optimizer_updates_total": 500,
+    "new_encoder_forwards": 0,
+    "pilot_updates_seed101": 50,
+    "production_or_canonical_promotion": false,
+    "protected_or_qual_contact": false
+  },
+  "campaign": "kestrel-phase-ii-binding-traverse-v01",
+  "candidate_interface": {
+    "inventory": "Enumerate same native entity tuples; retain predicate sigmoid >=0.5; use predicted record counts, sort and cap at 1000. No below-threshold proposal rescue.",
+    "label": "After prediction commit, label valid iff predicate and all ordered role-to-gold-entity assignments match one gold record, one-to-one with multiplicity. Exclude unresolved or ambiguously mapped participants from binary fit; report coverage. Attributes/evidence remain outside this observer.",
+    "proposal_source": "Native P2 prediction path over cached final-layer features; no gold mentions, partitions, records or hypotheses as model inputs."
+  },
+  "comparison": {
+    "DEV": "no fit, calibration, threshold selection; predictions sealed before target scoring. Report candidate binding P/R/F1 and native exact-record/doc metrics plus false-emission burden.",
+    "R0": "locked native P2 decoder score >=0.5.",
+    "R1": "raw predicate score threshold selected on train_calibration candidate F1 (ties higher precision then higher threshold).",
+    "RCAO1": "learned score threshold selected on same calibration rule."
+  },
+  "continuation": "Continue past 50 updates only if numerically stable and calibration candidate F1 exceeds R1 without reduced candidate recall at selected operating point. Otherwise preserve null/negative pilot and stop this fit. Any continuation must have new versioned contract.",
+  "correction_scope": "Implementation-only: normalize DEV source_map counterfactual_root_id/family_id fields to the same internal root/family metadata structure. Frozen selected documents and all scoring rules unchanged.",
+  "features": {
+    "architecture": "MLP Linear(351,64), GELU, Linear(64,1), no dropout; parameter count 22,593; exact input dimension asserted in code.",
+    "normalization": "TRAIN-fit mean/std; standard-deviation floor 1e-6.",
+    "vector": "tuple_hidden[256], predicate_embedding[32], role_logits[36; four participant slots by nine role classes; zero padded], per-slot role top1-top2 margins[4], predicate logit[1], margin vs best other predicate[1], rank percentile[1], count logits[2], predicate one-hot[12], arity one-hot[4], slot one-hot[2]."
+  },
+  "hypothesis": "Predicate, role, tuple and participant features jointly contain information for filtering invalid predicate/participant-role candidates that the scalar threshold does not use.",
+  "inputs": {
+    "feature_cache_sha256": "719cb7e4a76deecb6eff2044eb2f50ec1edbbbfa05a49ff813aa04e7beb409d8",
+    "parent_p2_checkpoint_sha256": {
+      "101": "690bb83fbbdc7bcd09aeef0e79ad90d334ee1b405dea21633ec86b4ed6eb248a"
+    },
+    "parent_split_rule": "P2 checkpoints trained on train_fit only; train_validation/calibration roots disjoint; DEV evaluation only.",
+    "selection_manifest": "experiments/kestrel-phase-ii-binding-traverse-v01/II02/II02-RCAO-PILOT-SELECTION-V01.json",
+    "selection_sha256": "b560040d3a68d13ee5866824ac360eff6a987324cae0966260fded8906459e6c",
+    "source_hashes": {
+      "dev_index": "c68d9245dce5d6509a49b86aa775cbed6c84cde697a5b3b18bdb43482e9fdddb",
+      "dev_source_map": "8f8dba134b40701b851ef7902eccd87af74fe0aac2f26c52ba7d20eb4063f91b",
+      "feature_cache_receipt": "5fcb91c4a545bb06b6a4a6d616a1f6ae62f17067064431faab01139471ee5032",
+      "ia03_contract": "d605d2b533aa4a919abc07e5cc8e995c6a6bb296607d847245085ef28f2fe28a",
+      "ia03_inference": "9c712248763975c0bff44b0a6d1a828c4b1e3e7b87a414314b804f38ffd7ac60",
+      "phase0_lock": "19ec41be7b811fa4bed7e502530b2b9fa316de5d7b7fab07bdf51307b5132915",
+      "pilot_tasks": "e4e5f73bf26aabf6c4948c844a0e5c23f07e6c68d660e6b6f4f11e3424cb7ce5",
+      "predict_r13": "2f203784775b2c40d80c30b4393da8f275fea73b1ce83483ce2c1d151245497d",
+      "r13_model": "ba905d4069c3b10bf116e05a8348d6eedcf13dece8123c610d871608aa2c3e08",
+      "selection": "b560040d3a68d13ee5866824ac360eff6a987324cae0966260fded8906459e6c",
+      "train_index": "d0b69f3dc0baf00c2c7114abe16e2d7dcae6d1ed512d8c08680758b722af156b"
+    }
+  },
+  "limitations": [
+    "Development only; DEV is exposed.",
+    "Native candidates only; no below-threshold rescue.",
+    "P2 predicted partition only; no partition updates or I5 alternatives.",
+    "Training labels joined only after candidate outputs commit.",
+    "Candidate target is predicate plus ordered participant binding; all other fields unchanged.",
+    "Unresolved/ambiguous participants excluded rather than labeled negative."
+  ],
+  "optimization": {
+    "batch_size": 1024,
+    "learning_rate": 0.001,
+    "loss": "weighted binary cross entropy; class weights from fit labels; equal total weight by selected source-root component within each class.",
+    "optimizer": "AdamW",
+    "pilot_updates": 50,
+    "seed": 101,
+    "weight_decay": 0.0001
+  },
+  "population": {
+    "calibration": "Different selected connected components in train_calibration under the same rule.",
+    "evaluation": "Exact 64-document/16-root Phase0 continuity lock; candidate predictions committed before target reads.",
+    "fit": "Selected connected components in train_validation, two per family where present; all component documents.",
+    "unit": "source-root connected component, with documents and seed repeats nested."
+  },
+  "preserved_failure_receipt": {
+    "path": "experiments/kestrel-phase-ii-binding-traverse-v01/II02/receipts/II02-RCAO-EXTRACTION-ATTEMPT-DEV-R01.json",
+    "sha256": "b179235c10fd4a2c35df65ca4b9108c3a78c5fc3de776ac087c86d7905b4f7f2"
+  },
+  "question": "Can a compact post-proposal compatibility readout improve selection among native P2 record candidates beyond raw predicate scores using only TRAIN-side roots and cached features?",
+  "schema": "kestrel.ii02.rcao-pilot-contract.v4",
+  "status": "FROZEN_BEFORE_RCAO_PILOT_MODEL_CONTACT",
+  "supersedes": {
+    "contract": "II02-RCAO-PILOT-CONTRACT-V03.json",
+    "reason": "DEV metadata adapter expected TRAIN source_map field names and failed before feature forward.",
+    "sha256": "b782c2567139d04dce66ab80bc6c560116cf050439e2421cd477316c7d995e93"
+  }
+}

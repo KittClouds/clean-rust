@@ -1,0 +1,94 @@
+{
+ "receipt": "ROB04_RG01_CENSUS_READINESS_V01",
+ "date": "2026-12-03",
+ "status": "PREFLIGHT_ONLY. Census execution NOT authorised. Harness incomplete. No workload run (workload_invocations=0).",
+ "reference": {
+  "reference_id": "ROB04-NATIVE-W1H32-R0-RG01",
+  "accepted_by": "owner directive RG01 acceptance; bounded functional parity only",
+  "rebuild_receipt_sha256": "adb1563e158817a0d7b8a70704175be57c54dd321bee6777ddc53dd51c4f0a88",
+  "rebuilt_gen_golden_sha256": "13a09b2219417d2ef1dc976611ad47cca831f51cd98f9c32b6a306aecac33647",
+  "golden_reverify_2026_12_03": {
+   "checked": 7120,
+   "mismatches": 0,
+   "executable": "rebuilt gen-golden.exe"
+  },
+  "historical_identity": "unresolved and preserved (eaff24f1…; G0 gen-golden 99b9a286… unmatched)",
+  "scientific_parent_modified": false
+ },
+ "source_manifest": {
+  "scope": "gen-engine-scale-w1, 42 files (Cargo.toml, Cargo.lock, build.rs, src/**)",
+  "pre_build_match": true,
+  "post_build_match": true,
+  "pre_post_identical": true
+ },
+ "census_crate": {
+  "path": "gen-v4-rob-04/census-w1h32",
+  "depends_on": "gen-engine-scale-w1 by path, default-features=false, features=[w1_active]",
+  "toolchain": "rustc/cargo 1.96.0 (matches RG01 rebuild)",
+  "build": "cargo build --release --offline (not --locked)",
+  "cargo_lock_sha256": "0666e2a116b7b8b6d7e554ad76c5410d02b1f7e172dc6ef1d96e7cb2a9e6326c",
+  "cargo_lock_declaration": "Seeded from parent Cargo.lock (d5b9e168…). Cargo added the census root package and pruned parent dev-only packages (tempfile subtree). No version of a retained package changed. Parent lock unchanged.",
+  "idx_layout": "IDX-R0 NestedIdx (pos_store.rs PosSel = NestedIdx when no idx_p0/p1/p2 feature)",
+  "census_executable_sha256": "7394ee3f547102a3ca2b0641e38e00c1129906b30bb1ee17fe741a5e30bccd1f",
+  "modes": [
+   "preflight"
+  ],
+  "unauthorised_modes": "refused (exit 2)"
+ },
+ "packets": {
+  "scope": "development partition only",
+  "runtime_packet_dev_v01_sha256": "be8adbfb506ffed8c95567995c8b280d67a47d176e74cdf322dab7bd0c2a4e65",
+  "evaluator_packet_dev_v01_sha256": "85ece81784692fc100483f9734fd9ebb012bc5c2e7d577fba0fbbdc4be761516",
+  "packet_manifest_dev_v01_sha256": "fc990519cab4194c3f071d4019c8354d5645d994c41c51ef1ccfc6f70c88f193",
+  "counts": {
+   "dev_roots": 12,
+   "dev_needs": 48,
+   "dev_formulations": 96,
+   "passages_total": 91
+  },
+  "chunk_rule": "paragraph split on blank lines",
+  "chunk_rule_problem": "6 roots are single passages of 16k to 61k chars (pep0582, pep0665, pep0751, sqlite-atomiccommit, go-memory-model, nodejs-event-loop). arxiv-2310.11511 has a 117k-char passage. RFC roots are 2k to 3k chars. Granularity is uneven; owner decision required before Pass A.",
+  "runtime_contains_expected_outcomes": false
+ },
+ "native_configuration": {
+  "arm": "FrozenProfile::Gen (OPT-GEN, incumbent), no AcqV01 overlay; proposed, not confirmed",
+  "pool": "CandidatePoolPolicy::ExactLimit(150)",
+  "menu_depth": 24,
+  "delivery_budget": {
+   "items": 24,
+   "bytes": 32768
+  },
+  "token_limit_1500_and_raw_query_token_limit_32": "NOT BOUND: no engine field located yet; the golden arms set tokens=None. Must be bound or declared before Pass A.",
+  "multi_field": "not specified in contract; proposed True (S01 golden precedent)"
+ },
+ "instrumentation": {
+  "counting_allocator": "NOT WRITTEN",
+  "monotonic_timer": "NOT WRITTEN",
+  "overhead_disclosure": "NOT WRITTEN",
+  "stage_observation_runner": "NOT WRITTEN (needs workspace-level binding of touched/tiers/inventory/selected/menu/packed accessors)",
+  "frozen": false
+ },
+ "evaluator_contract": {
+  "status": "NOT FROZEN",
+  "blocker": "Phase I independence required (contract §5.3); second judge not operationally appointed (owner files missing); census evaluator identity undecided"
+ },
+ "remaining_blockers": [
+  "Passage segmentation granularity (owner decision)",
+  "Bind or declare token limit 1500 and raw query-token limit 32",
+  "Confirm multi_field setting",
+  "Write and freeze counting allocator, timers and overhead disclosure",
+  "Write and freeze stage observation runner (Pass A/B/C, 288 invocations, not executed)",
+  "Freeze evaluator contract and evaluator identity (Phase I)",
+  "Second judge: owner files and checks still missing",
+  "Separate owner authorisation required for census execution after preflight"
+ ],
+ "not_claimed": [
+  "Any G1, G2 or G3 status",
+  "Any census result",
+  "B1 audit",
+  "V04",
+  "protected evaluation",
+  "canonical or production change"
+ ],
+ "amendment_registration": "research:run:genesis-gen-04-rob-04:20261203-round3-amendment-1-rg01:a001 (11 artifact receipts)"
+}

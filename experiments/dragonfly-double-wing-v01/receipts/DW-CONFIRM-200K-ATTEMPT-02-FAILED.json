@@ -1,0 +1,19 @@
+{
+  "schema": "dragonfly-double-wing-attempt/v01",
+  "directive": "DRAGONFLY-I-DW-01-V01",
+  "attempt": "DW-CONFIRM-200K-ATTEMPT-02",
+  "status": "failed",
+  "stage": "construction, before any scan (dw_bench build of the Double Wing automaton)",
+  "patterns": 200000,
+  "workloads_requested": ["W0", "W2"],
+  "error": "PackingExhausted { blocks: 524290, max_blocks: 524289 }",
+  "process_seconds": null,
+  "process_seconds_note": "not recorded; the refusal occurred in construction, as in attempt 01",
+  "code_state": "correction C1 (lazy pattern-id arbitration) plus a close-when-exhausted rule in commit, which is a no-op",
+  "retained": false,
+  "superseded_by": "receipts/DW-CONFIRM-200K-V02.json",
+  "notes": [
+    "The close-when-exhausted rule was reverted. Every used base in a block has at least one occupied slot in that block, so a block with all bases used is already full and the rule never fires differently from the existing free-slot rule.",
+    "The real cause was the probe window of the placer. It is corrected by the cursor reset in correction C2."
+  ]
+}

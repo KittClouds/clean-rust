@@ -1,0 +1,44 @@
+{
+  "schema": "grimoire.gr00.cleanroom.bonsai-context-measure-16k.v02",
+  "phase": "H11",
+  "date": "2026-12-07",
+  "authorization": "Owner: \"Try larger context\" (load and tokenize only; no generation, no author run, no LoRA)",
+  "server": {
+    "binary": "sandbox copy runtime/llama-server.exe (Prism b10685-7dffb15)",
+    "model": "model/Ternary-Bonsai-2-27B-PTQ1_0.gguf (publisher LFS hash 53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3)",
+    "flags": [
+      "-m",
+      "--host 127.0.0.1",
+      "--port 8092",
+      "--ctx-size 16384",
+      "--n-gpu-layers 99",
+      "--flash-attn on",
+      "--jinja",
+      "--reasoning off",
+      "--parallel 1"
+    ],
+    "lora": "not loaded",
+    "n_ctx_reported_by_props": 16384,
+    "healthy_after_seconds": 10,
+    "gpu_memory_while_running_mib": {
+      "used": 10933,
+      "total": 12288
+    },
+    "gpu_memory_after_stop_mib": {
+      "used": 3881,
+      "total": 12288,
+      "note": "Other processes also use the GPU; the baseline before start was not sampled, so this does not show the server released its full share."
+    },
+    "stopped": "by PID, verified no longer answering"
+  },
+  "counts": {
+    "specification_packet_tokens": 10959,
+    "amendment_04_tokens": 2817,
+    "packet_plus_amendment_tokens_sum": 13776
+  },
+  "result": "At 16384 context the server loads and reports n_ctx 16384, with 10,933 MiB GPU memory in use. The packet (10,959 tokens) fits, leaving 5,425 tokens for an author prompt and output. The packet plus amendment (13,776) also fits, leaving 2,608 tokens. Not measured: generation speed, quality, or output-length headroom under load.",
+  "headroom_tokens": {
+    "packet_only": 5425,
+    "packet_plus_amendment": 2608
+  }
+}

@@ -1,0 +1,605 @@
+{
+ "batch": 2,
+ "passages": [
+  {
+   "passage_id": "rfc3986-P0150",
+   "text": "or simply a DNS registered name on its own. Such references are primarily intended for human interpretation rather than for machines, with the assumption that context-based heuristics are sufficient to complete the URI (e.g., most registered names beginning with \"www\" are likely to have a URI prefix of \"http://\"). Although there is no standard set of heuristics for disambiguating a URI suffix, many client implementations allow them to be entered by the user and heuristically resolved."
+  },
+  {
+   "passage_id": "rfc3986-P0151",
+   "text": "Although this practice of using suffix references is common, it should be avoided whenever possible and should never be used in situations where long-term references are expected. The heuristics noted above will change over time, particularly when a new URI scheme becomes popular, and are often incorrect when used out of context. Furthermore, they can lead to security issues along the lines of those described in [RFC1535]."
+  },
+  {
+   "passage_id": "rfc3986-P0152",
+   "text": "As a URI suffix has the same syntax as a relative-path reference, a suffix reference cannot be used in contexts where a relative reference is expected. As a result, suffix references are limited to places where there is no defined base URI, such as dialog boxes and off-line advertisements."
+  },
+  {
+   "passage_id": "rfc3986-P0153",
+   "text": "This section defines the process of resolving a URI reference within a context that allows relative references so that the result is a string matching the <URI> syntax rule of Section 3."
+  },
+  {
+   "passage_id": "rfc3986-P0154",
+   "text": "The term \"relative\" implies that a \"base URI\" exists against which the relative reference is applied. Aside from fragment-only references (Section 4.4), relative references are only usable when a base URI is known. A base URI must be established by the parser prior to parsing URI references that might be relative. A base URI must conform to the <absolute-URI> syntax rule (Section 4.3). If the base URI is obtained from a URI reference, then that reference must be converted to absolute form and stripped of any fragment component prior to its use as a base URI."
+  },
+  {
+   "passage_id": "rfc3986-P0155",
+   "text": "The base URI of a reference can be established in one of four ways, discussed below in order of precedence. The order of precedence can be thought of in terms of layers, where the innermost defined base URI has the highest precedence. This can be visualized graphically as follows:"
+  },
+  {
+   "passage_id": "rfc3986-P0156",
+   "text": ".----------------------------------------------------------. | .----------------------------------------------------. | | | .----------------------------------------------. | | | | | .----------------------------------------. | | | | | | | .----------------------------------. | | | | | | | | | <relative-reference> | | | | | | | | | `----------------------------------' | | | | | | | | (5.1.1) Base URI embedded in content | | | | | | | `----------------------------------------' | | | | | | (5.1.2) Base URI of the encapsulating entity | | | | | | (message, representation, or none) | | | | | `----------------------------------------------' | | | | (5.1.3) URI used to retrieve the entity | | | `----------------------------------------------------' | | (5.1.4) Default Base URI (application-dependent) | `----------------------------------------------------------'"
+  },
+  {
+   "passage_id": "rfc3986-P0157",
+   "text": "Within certain media types, a base URI for relative references can be embedded within the content itself so that it can be readily obtained by a parser. This can be useful for descriptive documents, such as tables of contents, which may be transmitted to others through protocols other than their usual retrieval context (e.g., email or USENET news)."
+  },
+  {
+   "passage_id": "rfc3986-P0158",
+   "text": "It is beyond the scope of this specification to specify how, for each media type, a base URI can be embedded. The appropriate syntax, when available, is described by the data format specification associated with each media type."
+  },
+  {
+   "passage_id": "rfc3986-P0159",
+   "text": "If no base URI is embedded, the base URI is defined by the representation's retrieval context. For a document that is enclosed within another entity, such as a message or archive, the retrieval context is that entity. Thus, the default base URI of a representation is the base URI of the entity in which the representation is encapsulated."
+  },
+  {
+   "passage_id": "rfc3986-P0160",
+   "text": "A mechanism for embedding a base URI within MIME container types (e.g., the message and multipart types) is defined by MHTML [RFC2557]. Protocols that do not use the MIME message header syntax, but that do allow some form of tagged metadata to be included within messages, may define their own syntax for defining a base URI as part of a message."
+  },
+  {
+   "passage_id": "rfc3986-P0161",
+   "text": "If no base URI is embedded and the representation is not encapsulated within some other entity, then, if a URI was used to retrieve the representation, that URI shall be considered the base URI. Note that if the retrieval was the result of a redirected request, the last URI used (i.e., the URI that resulted in the actual retrieval of the representation) is the base URI."
+  },
+  {
+   "passage_id": "rfc3986-P0162",
+   "text": "If none of the conditions described above apply, then the base URI is defined by the context of the application. As this definition is necessarily application-dependent, failing to define a base URI by using one of the other methods may result in the same content being interpreted differently by different types of applications."
+  },
+  {
+   "passage_id": "rfc3986-P0163",
+   "text": "A sender of a representation containing relative references is responsible for ensuring that a base URI for those references can be established. Aside from fragment-only references, relative references can only be used reliably in situations where the base URI is well defined."
+  },
+  {
+   "passage_id": "rfc3986-P0164",
+   "text": "This section describes an algorithm for converting a URI reference that might be relative to a given base URI into the parsed components of the reference's target. The components can then be recomposed, as described in Section 5.3, to form the target URI. This algorithm provides definitive results that can be used to test the output of other implementations. Applications may implement relative reference resolution by using some other algorithm, provided that the results match what would be given by this one."
+  },
+  {
+   "passage_id": "rfc3986-P0165",
+   "text": "The base URI (Base) is established according to the procedure of Section 5.1 and parsed into the five main components described in Section 3. Note that only the scheme component is required to be present in a base URI; the other components may be empty or undefined. A component is undefined if its associated delimiter does not appear in the URI reference; the path component is never undefined, though it may be empty."
+  },
+  {
+   "passage_id": "rfc3986-P0166",
+   "text": "Normalization of the base URI, as described in Sections 6.2.2 and 6.2.3, is optional. A URI reference must be transformed to its target URI before it can be normalized."
+  },
+  {
+   "passage_id": "rfc3986-P0167",
+   "text": "For each URI reference (R), the following pseudocode describes an algorithm for transforming R into its target URI (T):"
+  },
+  {
+   "passage_id": "rfc3986-P0168",
+   "text": "-- The URI reference is parsed into the five URI components -- (R.scheme, R.authority, R.path, R.query, R.fragment) = parse(R);"
+  },
+  {
+   "passage_id": "rfc3986-P0169",
+   "text": "-- A non-strict parser may ignore a scheme in the reference -- if it is identical to the base URI's scheme. -- if ((not strict) and (R.scheme == Base.scheme)) then undefine(R.scheme); endif;"
+  },
+  {
+   "passage_id": "rfc3986-P0170",
+   "text": "if defined(R.scheme) then T.scheme = R.scheme; T.authority = R.authority; T.path = remove_dot_segments(R.path); T.query = R.query; else if defined(R.authority) then T.authority = R.authority; T.path = remove_dot_segments(R.path); T.query = R.query; else if (R.path == \"\") then T.path = Base.path; if defined(R.query) then T.query = R.query; else T.query = Base.query; endif; else if (R.path starts-with \"/\") then T.path = remove_dot_segments(R.path); else T.path = merge(Base.path, R.path); T.path = remove_dot_segments(T.path); endif; T.query = R.query; endif; T.authority = Base.authority; endif; T.scheme = Base.scheme; endif;"
+  },
+  {
+   "passage_id": "rfc3986-P0171",
+   "text": "The pseudocode above refers to a \"merge\" routine for merging a relative-path reference with the path of the base URI. This is accomplished as follows:"
+  },
+  {
+   "passage_id": "rfc3986-P0172",
+   "text": "o If the base URI has a defined authority component and an empty path, then return a string consisting of \"/\" concatenated with the reference's path; otherwise,"
+  },
+  {
+   "passage_id": "rfc3986-P0173",
+   "text": "o return a string consisting of the reference's path component appended to all but the last segment of the base URI's path (i.e., excluding any characters after the right-most \"/\" in the base URI path, or excluding the entire base URI path if it does not contain any \"/\" characters)."
+  },
+  {
+   "passage_id": "rfc3986-P0174",
+   "text": "The pseudocode also refers to a \"remove_dot_segments\" routine for interpreting and removing the special \".\" and \"..\" complete path segments from a referenced path. This is done after the path is extracted from a reference, whether or not the path was relative, in order to remove any invalid or extraneous dot-segments prior to forming the target URI. Although there are many ways to accomplish this removal process, we describe a simple method using two string buffers."
+  },
+  {
+   "passage_id": "rfc3986-P0175",
+   "text": "1. The input buffer is initialized with the now-appended path components and the output buffer is initialized to the empty string."
+  },
+  {
+   "passage_id": "rfc3986-P0176",
+   "text": "2. While the input buffer is not empty, loop as follows:"
+  },
+  {
+   "passage_id": "rfc3986-P0177",
+   "text": "A. If the input buffer begins with a prefix of \"../\" or \"./\", then remove that prefix from the input buffer; otherwise,"
+  },
+  {
+   "passage_id": "rfc3986-P0178",
+   "text": "B. if the input buffer begins with a prefix of \"/./\" or \"/.\", where \".\" is a complete path segment, then replace that prefix with \"/\" in the input buffer; otherwise,"
+  },
+  {
+   "passage_id": "rfc3986-P0179",
+   "text": "C. if the input buffer begins with a prefix of \"/../\" or \"/..\", where \"..\" is a complete path segment, then replace that prefix with \"/\" in the input buffer and remove the last segment and its preceding \"/\" (if any) from the output buffer; otherwise,"
+  },
+  {
+   "passage_id": "rfc3986-P0180",
+   "text": "D. if the input buffer consists only of \".\" or \"..\", then remove that from the input buffer; otherwise,"
+  },
+  {
+   "passage_id": "rfc3986-P0181",
+   "text": "E. move the first path segment in the input buffer to the end of the output buffer, including the initial \"/\" character (if any) and any subsequent characters up to, but not including, the next \"/\" character or the end of the input buffer."
+  },
+  {
+   "passage_id": "rfc3986-P0182",
+   "text": "3. Finally, the output buffer is returned as the result of remove_dot_segments."
+  },
+  {
+   "passage_id": "rfc3986-P0183",
+   "text": "Note that dot-segments are intended for use in URI references to express an identifier relative to the hierarchy of names in the base URI. The remove_dot_segments algorithm respects that hierarchy by removing extra dot-segments rather than treat them as an error or leaving them to be misinterpreted by dereference implementations."
+  },
+  {
+   "passage_id": "rfc3986-P0184",
+   "text": "The following illustrates how the above steps are applied for two examples of merged paths, showing the state of the two buffers after each step."
+  },
+  {
+   "passage_id": "rfc3986-P0185",
+   "text": "1 : /a/b/c/./../../g 2E: /a /b/c/./../../g 2E: /a/b /c/./../../g 2E: /a/b/c /./../../g 2B: /a/b/c /../../g 2C: /a/b /../g 2C: /a /g 2E: /a/g"
+  },
+  {
+   "passage_id": "rfc3986-P0186",
+   "text": "1 : mid/content=5/../6 2E: mid /content=5/../6 2E: mid/content=5 /../6 2C: mid /6 2E: mid/6"
+  },
+  {
+   "passage_id": "rfc3986-P0187",
+   "text": "Some applications may find it more efficient to implement the remove_dot_segments algorithm by using two segment stacks rather than strings."
+  },
+  {
+   "passage_id": "rfc3986-P0188",
+   "text": "Note: Beware that some older, erroneous implementations will fail to separate a reference's query component from its path component prior to merging the base and reference paths, resulting in an interoperability failure if the query component contains the strings \"/../\" or \"/./\"."
+  },
+  {
+   "passage_id": "rfc3986-P0189",
+   "text": "Parsed URI components can be recomposed to obtain the corresponding URI reference string. Using pseudocode, this would be:"
+  },
+  {
+   "passage_id": "rfc3986-P0190",
+   "text": "if defined(scheme) then append scheme to result; append \":\" to result; endif;"
+  },
+  {
+   "passage_id": "rfc3986-P0191",
+   "text": "if defined(authority) then append \"//\" to result; append authority to result; endif;"
+  },
+  {
+   "passage_id": "rfc3986-P0192",
+   "text": "if defined(query) then append \"?\" to result; append query to result; endif;"
+  },
+  {
+   "passage_id": "rfc3986-P0193",
+   "text": "if defined(fragment) then append \"#\" to result; append fragment to result; endif;"
+  },
+  {
+   "passage_id": "rfc3986-P0194",
+   "text": "Note that we are careful to preserve the distinction between a component that is undefined, meaning that its separator was not present in the reference, and a component that is empty, meaning that the separator was present and was immediately followed by the next component separator or the end of the reference."
+  },
+  {
+   "passage_id": "rfc3986-P0195",
+   "text": "Within a representation with a well defined base URI of"
+  },
+  {
+   "passage_id": "rfc3986-P0196",
+   "text": "a relative reference is transformed to its target URI as follows."
+  },
+  {
+   "passage_id": "rfc3986-P0197",
+   "text": "\"g:h\" = \"g:h\" \"g\" = \"http://a/b/c/g\" \"./g\" = \"http://a/b/c/g\" \"g/\" = \"http://a/b/c/g/\" \"/g\" = \"http://a/g\" \"//g\" = \"http://g\" \"?y\" = \"http://a/b/c/d;p?y\" \"g?y\" = \"http://a/b/c/g?y\" \"#s\" = \"http://a/b/c/d;p?q#s\" \"g#s\" = \"http://a/b/c/g#s\" \"g?y#s\" = \"http://a/b/c/g?y#s\" \";x\" = \"http://a/b/c/;x\" \"g;x\" = \"http://a/b/c/g;x\" \"g;x?y#s\" = \"http://a/b/c/g;x?y#s\" \"\" = \"http://a/b/c/d;p?q\" \".\" = \"http://a/b/c/\" \"./\" = \"http://a/b/c/\" \"..\" = \"http://a/b/\" \"../\" = \"http://a/b/\" \"../g\" = \"http://a/b/g\" \"../..\" = \"http://a/\" \"../../\" = \"http://a/\" \"../../g\" = \"http://a/g\""
+  },
+  {
+   "passage_id": "rfc3986-P0198",
+   "text": "Although the following abnormal examples are unlikely to occur in normal practice, all URI parsers should be capable of resolving them consistently. Each example uses the same base as that above."
+  },
+  {
+   "passage_id": "rfc3986-P0199",
+   "text": "Parsers must be careful in handling cases where there are more \"..\" segments in a relative-path reference than there are hierarchical levels in the base URI's path. Note that the \"..\" syntax cannot be used to change the authority component of a URI."
+  },
+  {
+   "passage_id": "rfc3986-P0200",
+   "text": "Similarly, parsers must remove the dot-segments \".\" and \"..\" when they are complete components of a path, but not when they are only part of a segment."
+  },
+  {
+   "passage_id": "rfc3986-P0201",
+   "text": "\"/./g\" = \"http://a/g\" \"/../g\" = \"http://a/g\" \"g.\" = \"http://a/b/c/g.\" \".g\" = \"http://a/b/c/.g\" \"g..\" = \"http://a/b/c/g..\" \"..g\" = \"http://a/b/c/..g\""
+  },
+  {
+   "passage_id": "rfc3986-P0202",
+   "text": "Less likely are cases where the relative reference uses unnecessary or nonsensical forms of the \".\" and \"..\" complete path segments."
+  },
+  {
+   "passage_id": "rfc3986-P0203",
+   "text": "\"./../g\" = \"http://a/b/g\" \"./g/.\" = \"http://a/b/c/g/\" \"g/./h\" = \"http://a/b/c/g/h\" \"g/../h\" = \"http://a/b/c/h\" \"g;x=1/./y\" = \"http://a/b/c/g;x=1/y\" \"g;x=1/../y\" = \"http://a/b/c/y\""
+  },
+  {
+   "passage_id": "rfc3986-P0204",
+   "text": "Some applications fail to separate the reference's query and/or fragment components from the path component before merging it with the base path and removing dot-segments. This error is rarely noticed, as typical usage of a fragment never includes the hierarchy (\"/\") character and the query component is not normally used within relative references."
+  },
+  {
+   "passage_id": "rfc3986-P0205",
+   "text": "\"g?y/./x\" = \"http://a/b/c/g?y/./x\" \"g?y/../x\" = \"http://a/b/c/g?y/../x\" \"g#s/./x\" = \"http://a/b/c/g#s/./x\" \"g#s/../x\" = \"http://a/b/c/g#s/../x\""
+  },
+  {
+   "passage_id": "rfc3986-P0206",
+   "text": "Some parsers allow the scheme name to be present in a relative reference if it is the same as the base URI scheme. This is considered to be a loophole in prior specifications of partial URI [RFC1630]. Its use should be avoided but is allowed for backward compatibility."
+  },
+  {
+   "passage_id": "rfc3986-P0207",
+   "text": "\"http:g\" = \"http:g\" ; for strict parsers / \"http://a/b/c/g\" ; for backward compatibility"
+  },
+  {
+   "passage_id": "rfc3986-P0208",
+   "text": "One of the most common operations on URIs is simple comparison: determining whether two URIs are equivalent without using the URIs to access their respective resource(s). A comparison is performed every time a response cache is accessed, a browser checks its history to color a link, or an XML parser processes tags within a namespace. Extensive normalization prior to comparison of URIs is often used by spiders and indexing engines to prune a search space or to reduce duplication of request actions and response storage."
+  },
+  {
+   "passage_id": "rfc3986-P0209",
+   "text": "URI comparison is performed for some particular purpose. Protocols or implementations that compare URIs for different purposes will often be subject to differing design trade-offs in regards to how much effort should be spent in reducing aliased identifiers. This section describes various methods that may be used to compare URIs, the trade-offs between them, and the types of applications that might use them."
+  },
+  {
+   "passage_id": "rfc3986-P0210",
+   "text": "Because URIs exist to identify resources, presumably they should be considered equivalent when they identify the same resource. However, this definition of equivalence is not of much practical use, as there is no way for an implementation to compare two resources unless it has full knowledge or control of them. For this reason, determination of equivalence or difference of URIs is based on string comparison, perhaps augmented by reference to additional rules provided by URI scheme definitions. We use the terms \"different\" and \"equivalent\" to describe the possible outcomes of such comparisons, but there are many application-dependent versions of equivalence."
+  },
+  {
+   "passage_id": "rfc3986-P0211",
+   "text": "Even though it is possible to determine that two URIs are equivalent, URI comparison is not sufficient to determine whether two URIs identify different resources. For example, an owner of two different domain names could decide to serve the same resource from both, resulting in two different URIs. Therefore, comparison methods are designed to minimize false negatives while strictly avoiding false positives."
+  },
+  {
+   "passage_id": "rfc3986-P0212",
+   "text": "In testing for equivalence, applications should not directly compare relative references; the references should be converted to their respective target URIs before comparison. When URIs are compared to select (or avoid) a network action, such as retrieval of a representation, fragment components (if any) should be excluded from the comparison."
+  },
+  {
+   "passage_id": "rfc3986-P0213",
+   "text": "A variety of methods are used in practice to test URI equivalence. These methods fall into a range, distinguished by the amount of processing required and the degree to which the probability of false negatives is reduced. As noted above, false negatives cannot be eliminated. In practice, their probability can be reduced, but this reduction requires more processing and is not cost-effective for all applications."
+  },
+  {
+   "passage_id": "rfc3986-P0214",
+   "text": "If this range of comparison practices is considered as a ladder, the following discussion will climb the ladder, starting with practices that are cheap but have a relatively higher chance of producing false negatives, and proceeding to those that have higher computational cost and lower risk of false negatives."
+  },
+  {
+   "passage_id": "rfc3986-P0215",
+   "text": "If two URIs, when considered as character strings, are identical, then it is safe to conclude that they are equivalent. This type of equivalence test has very low computational cost and is in wide use in a variety of applications, particularly in the domain of parsing."
+  },
+  {
+   "passage_id": "rfc3986-P0216",
+   "text": "Testing strings for equivalence requires some basic precautions. This procedure is often referred to as \"bit-for-bit\" or \"byte-for-byte\" comparison, which is potentially misleading. Testing strings for equality is normally based on pair comparison of the characters that make up the strings, starting from the first and proceeding until both strings are exhausted and all characters are found to be equal, until a pair of characters compares unequal, or until one of the strings is exhausted before the other."
+  },
+  {
+   "passage_id": "rfc3986-P0217",
+   "text": "This character comparison requires that each pair of characters be put in comparable form. For example, should one URI be stored in a byte array in EBCDIC encoding and the second in a Java String object (UTF-16), bit-for-bit comparisons applied naively will produce errors. It is better to speak of equality on a character-for- character basis rather than on a byte-for-byte or bit-for-bit basis. In practical terms, character-by-character comparisons should be done codepoint-by-codepoint after conversion to a common character encoding."
+  },
+  {
+   "passage_id": "rfc3986-P0218",
+   "text": "False negatives are caused by the production and use of URI aliases. Unnecessary aliases can be reduced, regardless of the comparison method, by consistently providing URI references in an already- normalized form (i.e., a form identical to what would be produced after normalization is applied, as described below)."
+  },
+  {
+   "passage_id": "rfc3986-P0219",
+   "text": "Protocols and data formats often limit some URI comparisons to simple string comparison, based on the theory that people and implementations will, in their own best interest, be consistent in providing URI references, or at least consistent enough to negate any efficiency that might be obtained from further normalization."
+  },
+  {
+   "passage_id": "rfc3986-P0220",
+   "text": "Implementations may use logic based on the definitions provided by this specification to reduce the probability of false negatives. This processing is moderately higher in cost than character-for- character string comparison. For example, an application using this approach could reasonably consider the following two URIs equivalent:"
+  },
+  {
+   "passage_id": "rfc3986-P0221",
+   "text": "Web user agents, such as browsers, typically apply this type of URI normalization when determining whether a cached response is available. Syntax-based normalization includes such techniques as case normalization, percent-encoding normalization, and removal of dot-segments."
+  },
+  {
+   "passage_id": "rfc3986-P0222",
+   "text": "For all URIs, the hexadecimal digits within a percent-encoding triplet (e.g., \"%3a\" versus \"%3A\") are case-insensitive and therefore should be normalized to use uppercase letters for the digits A-F."
+  },
+  {
+   "passage_id": "rfc3986-P0223",
+   "text": "When a URI uses components of the generic syntax, the component syntax equivalence rules always apply; namely, that the scheme and host are case-insensitive and therefore should be normalized to lowercase. For example, the URI <HTTP://www.EXAMPLE.com/> is equivalent to <http://www.example.com/>. The other generic syntax components are assumed to be case-sensitive unless specifically defined otherwise by the scheme (see Section 6.2.3)."
+  },
+  {
+   "passage_id": "rfc3986-P0224",
+   "text": "The percent-encoding mechanism (Section 2.1) is a frequent source of variance among otherwise identical URIs. In addition to the case normalization issue noted above, some URI producers percent-encode octets that do not require percent-encoding, resulting in URIs that are equivalent to their non-encoded counterparts. These URIs should be normalized by decoding any percent-encoded octet that corresponds to an unreserved character, as described in Section 2.3."
+  },
+  {
+   "passage_id": "rfc3986-P0225",
+   "text": "The complete path segments \".\" and \"..\" are intended only for use within relative references (Section 4.1) and are removed as part of the reference resolution process (Section 5.2). However, some deployed implementations incorrectly assume that reference resolution is not necessary when the reference is already a URI and thus fail to remove dot-segments when they occur in non-relative paths. URI normalizers should remove dot-segments by applying the remove_dot_segments algorithm to the path, as described in Section 5.2.4."
+  },
+  {
+   "passage_id": "rfc3986-P0226",
+   "text": "The syntax and semantics of URIs vary from scheme to scheme, as described by the defining specification for each scheme. Implementations may use scheme-specific rules, at further processing cost, to reduce the probability of false negatives. For example, because the \"http\" scheme makes use of an authority component, has a default port of \"80\", and defines an empty path to be equivalent to \"/\", the following four URIs are equivalent:"
+  },
+  {
+   "passage_id": "rfc3986-P0227",
+   "text": "In general, a URI that uses the generic syntax for authority with an empty path should be normalized to a path of \"/\". Likewise, an explicit \":port\", for which the port is empty or the default for the scheme, is equivalent to one where the port and its \":\" delimiter are elided and thus should be removed by scheme-based normalization. For example, the second URI above is the normal form for the \"http\" scheme."
+  },
+  {
+   "passage_id": "rfc3986-P0228",
+   "text": "Another case where normalization varies by scheme is in the handling of an empty authority component or empty host subcomponent. For many scheme specifications, an empty authority or host is considered an error; for others, it is considered equivalent to \"localhost\" or the end-user's host. When a scheme defines a default for authority and a URI reference to that default is desired, the reference should be normalized to an empty authority for the sake of uniformity, brevity, and internationalization. If, however, either the userinfo or port subcomponents are non-empty, then the host should be given explicitly even if it matches the default."
+  },
+  {
+   "passage_id": "rfc3986-P0229",
+   "text": "Normalization should not remove delimiters when their associated component is empty unless licensed to do so by the scheme"
+  },
+  {
+   "passage_id": "rfc3986-P0230",
+   "text": "specification. For example, the URI \"http://example.com/?\" cannot be assumed to be equivalent to any of the examples above. Likewise, the presence or absence of delimiters within a userinfo subcomponent is usually significant to its interpretation. The fragment component is not subject to any scheme-based normalization; thus, two URIs that differ only by the suffix \"#\" are considered different regardless of the scheme."
+  },
+  {
+   "passage_id": "rfc3986-P0231",
+   "text": "Some schemes define additional subcomponents that consist of case- insensitive data, giving an implicit license to normalizers to convert this data to a common case (e.g., all lowercase). For example, URI schemes that define a subcomponent of path to contain an Internet hostname, such as the \"mailto\" URI scheme, cause that subcomponent to be case-insensitive and thus subject to case normalization (e.g., \"mailto:Joe@Example.COM\" is equivalent to \"mailto:Joe@example.com\", even though the generic syntax considers the path component to be case-sensitive)."
+  },
+  {
+   "passage_id": "rfc3986-P0232",
+   "text": "Substantial effort to reduce the incidence of false negatives is often cost-effective for web spiders. Therefore, they implement even more aggressive techniques in URI comparison. For example, if they observe that a URI such as"
+  },
+  {
+   "passage_id": "rfc3986-P0233",
+   "text": "redirects to a URI differing only in the trailing slash"
+  },
+  {
+   "passage_id": "rfc3986-P0234",
+   "text": "they will likely regard the two as equivalent in the future. This kind of technique is only appropriate when equivalence is clearly indicated by both the result of accessing the resources and the common conventions of their scheme's dereference algorithm (in this case, use of redirection by HTTP origin servers to avoid problems with relative references)."
+  },
+  {
+   "passage_id": "rfc3986-P0235",
+   "text": "A URI does not in itself pose a security threat. However, as URIs are often used to provide a compact set of instructions for access to network resources, care must be taken to properly interpret the data within a URI, to prevent that data from causing unintended access, and to avoid including data that should not be revealed in plain text."
+  },
+  {
+   "passage_id": "rfc3986-P0236",
+   "text": "There is no guarantee that once a URI has been used to retrieve information, the same information will be retrievable by that URI in the future. Nor is there any guarantee that the information retrievable via that URI in the future will be observably similar to that retrieved in the past. The URI syntax does not constrain how a given scheme or authority apportions its namespace or maintains it over time. Such guarantees can only be obtained from the person(s) controlling that namespace and the resource in question. A specific URI scheme may define additional semantics, such as name persistence, if those semantics are required of all naming authorities for that scheme."
+  },
+  {
+   "passage_id": "rfc3986-P0237",
+   "text": "It is sometimes possible to construct a URI so that an attempt to perform a seemingly harmless, idempotent operation, such as the retrieval of a representation, will in fact cause a possibly damaging remote operation. The unsafe URI is typically constructed by specifying a port number other than that reserved for the network protocol in question. The client unwittingly contacts a site running a different protocol service, and data within the URI contains instructions that, when interpreted according to this other protocol, cause an unexpected operation. A frequent example of such abuse has been the use of a protocol-based scheme with a port component of \"25\", thereby fooling user agent software into sending an unintended or impersonating message via an SMTP server."
+  },
+  {
+   "passage_id": "rfc3986-P0238",
+   "text": "Applications should prevent dereference of a URI that specifies a TCP port number within the \"well-known port\" range (0 - 1023) unless the protocol being used to dereference that URI is compatible with the protocol expected on that well-known port. Although IANA maintains a registry of well-known ports, applications should make such restrictions user-configurable to avoid preventing the deployment of new services."
+  },
+  {
+   "passage_id": "rfc3986-P0239",
+   "text": "When a URI contains percent-encoded octets that match the delimiters for a given resolution or dereference protocol (for example, CR and LF characters for the TELNET protocol), these percent-encodings must not be decoded before transmission across that protocol. Transfer of the percent-encoding, which might violate the protocol, is less harmful than allowing decoded octets to be interpreted as additional operations or parameters, perhaps triggering an unexpected and possibly harmful remote operation."
+  },
+  {
+   "passage_id": "rfc3986-P0240",
+   "text": "When a URI is dereferenced, the data within it is often parsed by both the user agent and one or more servers. In HTTP, for example, a typical user agent will parse a URI into its five major components, access the authority's server, and send it the data within the authority, path, and query components. A typical server will take that information, parse the path into segments and the query into key/value pairs, and then invoke implementation-specific handlers to respond to the request. As a result, a common security concern for server implementations that handle a URI, either as a whole or split into separate components, is proper interpretation of the octet data represented by the characters and percent-encodings within that URI."
+  },
+  {
+   "passage_id": "rfc3986-P0241",
+   "text": "Percent-encoded octets must be decoded at some point during the dereference process. Applications must split the URI into its components and subcomponents prior to decoding the octets, as otherwise the decoded octets might be mistaken for delimiters. Security checks of the data within a URI should be applied after decoding the octets. Note, however, that the \"%00\" percent-encoding (NUL) may require special handling and should be rejected if the application is not expecting to receive raw data within a component."
+  },
+  {
+   "passage_id": "rfc3986-P0242",
+   "text": "Special care should be taken when the URI path interpretation process involves the use of a back-end file system or related system functions. File systems typically assign an operational meaning to special characters, such as the \"/\", \"\\\", \":\", \"[\", and \"]\" characters, and to special device names like \".\", \"..\", \"...\", \"aux\", \"lpt\", etc. In some cases, merely testing for the existence of such a name will cause the operating system to pause or invoke unrelated system calls, leading to significant security concerns regarding denial of service and unintended data transfer. It would be impossible for this specification to list all such significant characters and device names. Implementers should research the reserved names and characters for the types of storage device that may be attached to their applications and restrict the use of data obtained from URI components accordingly."
+  },
+  {
+   "passage_id": "rfc3986-P0243",
+   "text": "Although the URI syntax for IPv4address only allows the common dotted-decimal form of IPv4 address literal, many implementations that process URIs make use of platform-dependent system routines, such as gethostbyname() and inet_aton(), to translate the string literal to an actual IP address. Unfortunately, such system routines often allow and process a much larger set of formats than those described in Section 3.2.2."
+  },
+  {
+   "passage_id": "rfc3986-P0244",
+   "text": "For example, many implementations allow dotted forms of three numbers, wherein the last part is interpreted as a 16-bit quantity and placed in the right-most two bytes of the network address (e.g., a Class B network). Likewise, a dotted form of two numbers means that the last part is interpreted as a 24-bit quantity and placed in the right-most three bytes of the network address (Class A), and a single number (without dots) is interpreted as a 32-bit quantity and stored directly in the network address. Adding further to the confusion, some implementations allow each dotted part to be interpreted as decimal, octal, or hexadecimal, as specified in the C language (i.e., a leading 0x or 0X implies hexadecimal; a leading 0 implies octal; otherwise, the number is interpreted as decimal)."
+  },
+  {
+   "passage_id": "rfc3986-P0245",
+   "text": "These additional IP address formats are not allowed in the URI syntax due to differences between platform implementations. However, they can become a security concern if an application attempts to filter access to resources based on the IP address in string literal format. If this filtering is performed, literals should be converted to numeric form and filtered based on the numeric value, and not on a prefix or suffix of the string form."
+  },
+  {
+   "passage_id": "rfc3986-P0246",
+   "text": "URI producers should not provide a URI that contains a username or password that is intended to be secret. URIs are frequently displayed by browsers, stored in clear text bookmarks, and logged by user agent history and intermediary applications (proxies). A password appearing within the userinfo component is deprecated and should be considered an error (or simply ignored) except in those rare cases where the 'password' parameter is intended to be public."
+  },
+  {
+   "passage_id": "rfc3986-P0247",
+   "text": "Because the userinfo subcomponent is rarely used and appears before the host in the authority component, it can be used to construct a URI intended to mislead a human user by appearing to identify one (trusted) naming authority while actually identifying a different authority hidden behind the noise. For example"
+  },
+  {
+   "passage_id": "rfc3986-P0248",
+   "text": "might lead a human user to assume that the host is 'cnn.example.com', whereas it is actually '10.0.0.1'. Note that a misleading userinfo subcomponent could be much longer than the example above."
+  },
+  {
+   "passage_id": "rfc3986-P0249",
+   "text": "A misleading URI, such as that above, is an attack on the user's preconceived notions about the meaning of a URI rather than an attack on the software itself. User agents may be able to reduce the impact of such attacks by distinguishing the various components of the URI when they are rendered, such as by using a different color or tone to render userinfo if any is present, though there is no panacea. More information on URI-based semantic attacks can be found in [Siedzik]."
+  },
+  {
+   "passage_id": "rfc3986-P0250",
+   "text": "URI scheme names, as defined by <scheme> in Section 3.1, form a registered namespace that is managed by IANA according to the procedures defined in [BCP35]. No IANA actions are required by this document."
+  },
+  {
+   "passage_id": "rfc3986-P0251",
+   "text": "This specification is derived from RFC 2396 [RFC2396], RFC 1808 [RFC1808], and RFC 1738 [RFC1738]; the acknowledgements in those documents still apply. It also incorporates the update (with corrections) for IPv6 literals in the host syntax, as defined by Robert M. Hinden, Brian E. Carpenter, and Larry Masinter in [RFC2732]. In addition, contributions by Gisle Aas, Reese Anschultz, Daniel Barclay, Tim Bray, Mike Brown, Rob Cameron, Jeremy Carroll, Dan Connolly, Adam M. Costello, John Cowan, Jason Diamond, Martin Duerst, Stefan Eissing, Clive D.W. Feather, Al Gilman, Tony Hammond, Elliotte Harold, Pat Hayes, Henry Holtzman, Ian B. Jacobs, Michael Kay, John C. Klensin, Graham Klyne, Dan Kohn, Bruce Lilly, Andrew Main, Dave McAlpin, Ira McDonald, Michael Mealling, Ray Merkert, Stephen Pollei, Julian Reschke, Tomas Rokicki, Miles Sabin, Kai Schaetzl, Mark Thomson, Ronald Tschalaer, Norm Walsh, Marc Warne, Stuart Williams, and Henry Zongaro are gratefully acknowledged."
+  },
+  {
+   "passage_id": "rfc3986-P0252",
+   "text": "[ASCII] American National Standards Institute, \"Coded Character Set -- 7-bit American Standard Code for Information Interchange\", ANSI X3.4, 1986."
+  },
+  {
+   "passage_id": "rfc3986-P0253",
+   "text": "[RFC2234] Crocker, D. and P. Overell, \"Augmented BNF for Syntax Specifications: ABNF\", RFC 2234, November 1997."
+  },
+  {
+   "passage_id": "rfc3986-P0254",
+   "text": "[STD63] Yergeau, F., \"UTF-8, a transformation format of ISO 10646\", STD 63, RFC 3629, November 2003."
+  },
+  {
+   "passage_id": "rfc3986-P0255",
+   "text": "[UCS] International Organization for Standardization, \"Information Technology - Universal Multiple-Octet Coded Character Set (UCS)\", ISO/IEC 10646:2003, December 2003."
+  },
+  {
+   "passage_id": "rfc3986-P0256",
+   "text": "[BCP19] Freed, N. and J. Postel, \"IANA Charset Registration Procedures\", BCP 19, RFC 2978, October 2000."
+  },
+  {
+   "passage_id": "rfc3986-P0257",
+   "text": "[BCP35] Petke, R. and I. King, \"Registration Procedures for URL Scheme Names\", BCP 35, RFC 2717, November 1999."
+  },
+  {
+   "passage_id": "rfc3986-P0258",
+   "text": "[RFC0952] Harrenstien, K., Stahl, M., and E. Feinler, \"DoD Internet host table specification\", RFC 952, October 1985."
+  },
+  {
+   "passage_id": "rfc3986-P0259",
+   "text": "[RFC1034] Mockapetris, P., \"Domain names - concepts and facilities\", STD 13, RFC 1034, November 1987."
+  },
+  {
+   "passage_id": "rfc3986-P0260",
+   "text": "[RFC1123] Braden, R., \"Requirements for Internet Hosts - Application and Support\", STD 3, RFC 1123, October 1989."
+  },
+  {
+   "passage_id": "rfc3986-P0261",
+   "text": "[RFC1535] Gavron, E., \"A Security Problem and Proposed Correction With Widely Deployed DNS Software\", RFC 1535, October 1993."
+  },
+  {
+   "passage_id": "rfc3986-P0262",
+   "text": "[RFC1630] Berners-Lee, T., \"Universal Resource Identifiers in WWW: A Unifying Syntax for the Expression of Names and Addresses of Objects on the Network as used in the World-Wide Web\", RFC 1630, June 1994."
+  },
+  {
+   "passage_id": "rfc3986-P0263",
+   "text": "[RFC1736] Kunze, J., \"Functional Recommendations for Internet Resource Locators\", RFC 1736, February 1995."
+  },
+  {
+   "passage_id": "rfc3986-P0264",
+   "text": "[RFC1737] Sollins, K. and L. Masinter, \"Functional Requirements for Uniform Resource Names\", RFC 1737, December 1994."
+  },
+  {
+   "passage_id": "rfc3986-P0265",
+   "text": "[RFC1738] Berners-Lee, T., Masinter, L., and M. McCahill, \"Uniform Resource Locators (URL)\", RFC 1738, December 1994."
+  },
+  {
+   "passage_id": "rfc3986-P0266",
+   "text": "[RFC1808] Fielding, R., \"Relative Uniform Resource Locators\", RFC 1808, June 1995."
+  },
+  {
+   "passage_id": "rfc3986-P0267",
+   "text": "[RFC2046] Freed, N. and N. Borenstein, \"Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types\", RFC 2046, November 1996."
+  },
+  {
+   "passage_id": "rfc3986-P0268",
+   "text": "[RFC2141] Moats, R., \"URN Syntax\", RFC 2141, May 1997."
+  },
+  {
+   "passage_id": "rfc3986-P0269",
+   "text": "[RFC2396] Berners-Lee, T., Fielding, R., and L. Masinter, \"Uniform Resource Identifiers (URI): Generic Syntax\", RFC 2396, August 1998."
+  },
+  {
+   "passage_id": "rfc3986-P0270",
+   "text": "[RFC2518] Goland, Y., Whitehead, E., Faizi, A., Carter, S., and D. Jensen, \"HTTP Extensions for Distributed Authoring -- WEBDAV\", RFC 2518, February 1999."
+  },
+  {
+   "passage_id": "rfc3986-P0271",
+   "text": "[RFC2557] Palme, J., Hopmann, A., and N. Shelness, \"MIME Encapsulation of Aggregate Documents, such as HTML (MHTML)\", RFC 2557, March 1999."
+  },
+  {
+   "passage_id": "rfc3986-P0272",
+   "text": "[RFC2718] Masinter, L., Alvestrand, H., Zigmond, D., and R. Petke, \"Guidelines for new URL Schemes\", RFC 2718, November 1999."
+  },
+  {
+   "passage_id": "rfc3986-P0273",
+   "text": "[RFC2732] Hinden, R., Carpenter, B., and L. Masinter, \"Format for Literal IPv6 Addresses in URL's\", RFC 2732, December 1999."
+  },
+  {
+   "passage_id": "rfc3986-P0274",
+   "text": "[RFC3305] Mealling, M. and R. Denenberg, \"Report from the Joint W3C/IETF URI Planning Interest Group: Uniform Resource Identifiers (URIs), URLs, and Uniform Resource Names (URNs): Clarifications and Recommendations\", RFC 3305, August 2002."
+  },
+  {
+   "passage_id": "rfc3986-P0275",
+   "text": "[RFC3490] Faltstrom, P., Hoffman, P., and A. Costello, \"Internationalizing Domain Names in Applications (IDNA)\", RFC 3490, March 2003."
+  },
+  {
+   "passage_id": "rfc3986-P0276",
+   "text": "[RFC3513] Hinden, R. and S. Deering, \"Internet Protocol Version 6 (IPv6) Addressing Architecture\", RFC 3513, April 2003."
+  },
+  {
+   "passage_id": "rfc3986-P0277",
+   "text": "[Siedzik] Siedzik, R., \"Semantic Attacks: What's in a URL?\", April 2001, <http://www.giac.org/practical/gsec/ Richard_Siedzik_GSEC.pdf>."
+  },
+  {
+   "passage_id": "rfc3986-P0278",
+   "text": "URI = scheme \":\" hier-part [ \"?\" query ] [ \"#\" fragment ]"
+  },
+  {
+   "passage_id": "rfc3986-P0279",
+   "text": "hier-part = \"//\" authority path-abempty / path-absolute / path-rootless / path-empty"
+  },
+  {
+   "passage_id": "rfc3986-P0280",
+   "text": "absolute-URI = scheme \":\" hier-part [ \"?\" query ]"
+  },
+  {
+   "passage_id": "rfc3986-P0281",
+   "text": "relative-ref = relative-part [ \"?\" query ] [ \"#\" fragment ]"
+  },
+  {
+   "passage_id": "rfc3986-P0282",
+   "text": "relative-part = \"//\" authority path-abempty / path-absolute / path-noscheme / path-empty"
+  },
+  {
+   "passage_id": "rfc3986-P0283",
+   "text": "scheme = ALPHA *( ALPHA / DIGIT / \"+\" / \"-\" / \".\" )"
+  },
+  {
+   "passage_id": "rfc3986-P0284",
+   "text": "authority = [ userinfo \"@\" ] host [ \":\" port ] userinfo = *( unreserved / pct-encoded / sub-delims / \":\" ) host = IP-literal / IPv4address / reg-name port = *DIGIT"
+  },
+  {
+   "passage_id": "rfc3986-P0285",
+   "text": "IP-literal = \"[\" ( IPv6address / IPvFuture ) \"]\""
+  },
+  {
+   "passage_id": "rfc3986-P0286",
+   "text": "IPvFuture = \"v\" 1*HEXDIG \".\" 1*( unreserved / sub-delims / \":\" )"
+  },
+  {
+   "passage_id": "rfc3986-P0287",
+   "text": "IPv6address = 6( h16 \":\" ) ls32 / \"::\" 5( h16 \":\" ) ls32 / [ h16 ] \"::\" 4( h16 \":\" ) ls32 / [ *1( h16 \":\" ) h16 ] \"::\" 3( h16 \":\" ) ls32 / [ *2( h16 \":\" ) h16 ] \"::\" 2( h16 \":\" ) ls32 / [ *3( h16 \":\" ) h16 ] \"::\" h16 \":\" ls32 / [ *4( h16 \":\" ) h16 ] \"::\" ls32 / [ *5( h16 \":\" ) h16 ] \"::\" h16 / [ *6( h16 \":\" ) h16 ] \"::\""
+  },
+  {
+   "passage_id": "rfc3986-P0288",
+   "text": "h16 = 1*4HEXDIG ls32 = ( h16 \":\" h16 ) / IPv4address IPv4address = dec-octet \".\" dec-octet \".\" dec-octet \".\" dec-octet"
+  },
+  {
+   "passage_id": "rfc3986-P0289",
+   "text": "dec-octet = DIGIT ; 0-9 / %x31-39 DIGIT ; 10-99 / \"1\" 2DIGIT ; 100-199 / \"2\" %x30-34 DIGIT ; 200-249 / \"25\" %x30-35 ; 250-255"
+  },
+  {
+   "passage_id": "rfc3986-P0290",
+   "text": "reg-name = *( unreserved / pct-encoded / sub-delims )"
+  },
+  {
+   "passage_id": "rfc3986-P0291",
+   "text": "path = path-abempty ; begins with \"/\" or is empty / path-absolute ; begins with \"/\" but not \"//\" / path-noscheme ; begins with a non-colon segment / path-rootless ; begins with a segment / path-empty ; zero characters"
+  },
+  {
+   "passage_id": "rfc3986-P0292",
+   "text": "path-abempty = *( \"/\" segment ) path-absolute = \"/\" [ segment-nz *( \"/\" segment ) ] path-noscheme = segment-nz-nc *( \"/\" segment ) path-rootless = segment-nz *( \"/\" segment ) path-empty = 0<pchar>"
+  },
+  {
+   "passage_id": "rfc3986-P0293",
+   "text": "segment = *pchar segment-nz = 1*pchar segment-nz-nc = 1*( unreserved / pct-encoded / sub-delims / \"@\" ) ; non-zero-length segment without any colon \":\""
+  },
+  {
+   "passage_id": "rfc3986-P0294",
+   "text": "pchar = unreserved / pct-encoded / sub-delims / \":\" / \"@\""
+  },
+  {
+   "passage_id": "rfc3986-P0295",
+   "text": "query = *( pchar / \"/\" / \"?\" )"
+  },
+  {
+   "passage_id": "rfc3986-P0296",
+   "text": "fragment = *( pchar / \"/\" / \"?\" )"
+  },
+  {
+   "passage_id": "rfc3986-P0297",
+   "text": "unreserved = ALPHA / DIGIT / \"-\" / \".\" / \"_\" / \"~\" reserved = gen-delims / sub-delims gen-delims = \":\" / \"/\" / \"?\" / \"#\" / \"[\" / \"]\" / \"@\" sub-delims = \"!\" / \"$\" / \"&\" / \"'\" / \"(\" / \")\" / \"*\" / \"+\" / \",\" / \";\" / \"=\""
+  },
+  {
+   "passage_id": "rfc3986-P0298",
+   "text": "Appendix B. Parsing a URI Reference with a Regular Expression"
+  },
+  {
+   "passage_id": "rfc3986-P0299",
+   "text": "As the \"first-match-wins\" algorithm is identical to the \"greedy\" disambiguation method used by POSIX regular expressions, it is natural and commonplace to use a regular expression for parsing the potential five components of a URI reference."
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+  "campaign": "dragonfly-thompson-levenshtein-speed-lab-v01",
+  "run_slug": "thompson-levenshtein-speed-lab-v01",
+  "title": "Thompson & Levenshtein/OSA Speed Lab v01: 2-attempt optimization (Thompson W1 2.45x / W2 2.54x; Levenshtein/OSA W0 10.82x / W4 200k 12.53x / PF-A2 2.31x; 61/61 tests, 0 allocs)",
+  "summary": "Exploratory 2-attempt optimization of Thompson (dragonfly-nfa) and Levenshtein/OSA (dragonfly-lev + dragonfly-lev-chrysalis) in isolated workspace dragonfly-thompson-levenshtein-speed-lab-v01 with zero changes to rust/ or prior registered bundles. Thompson Attempt 2 (lookahead dead-consumer pruning, precompiled static epsilon closures, inline Thread1 engine, dense O(1) dispatch): PF-3 W1 32.28 ms (6.20M tok/s) -> 13.17 ms (15.18M tok/s, 2.45x); PF-4 sustained 5.47M -> 10.38M tok/s (1.90x); DIAG W2 423.62 ms -> 166.94 ms (2.54x); 0 steady-state allocs; 28/28 tests pass. Levenshtein/OSA Attempt 1 & 2 (exact frontier + OSA next-step transposition lookahead pruning, 5-way monomorphic unrolled DP with sentinel-padded query, compact 16B EditState / 20B ByteState, 5-way monomorphized fst::Automaton): PF-A2 18.09 -> 41.70 Mtps (2.31x); W0 1,609.6 -> 148.8 us/q (10.82x); W1 4,724.8 -> 1,679.9 us/q (2.81x); W2 1,701.4 -> 789.6 us/q (2.15x); W3 2,296.8 -> 502.4 us/q (4.57x); W4 (200k) 3,795.5 -> 302.8 us/q (12.53x); PF-B1 ratio 0.2245 -> 0.0191; all 8/8 gates PASS, 0 mismatches, 0 allocs, 33/33 tests pass. Workspace clippy -D warnings clean, cargo fmt --check exit 0. Review ai_only, proposed exploratory evidence.",
+  "status": "succeeded",
+  "provenance": {
+    "produced_by": {"label": "antigravity", "basis": "manifest_declared"},
+    "retention": "metadata_only"
+  },
+  "review": {"kind": "ai_only", "reviewers": []},
+  "tags": ["dragonfly", "thompson", "dragonfly-nfa", "levenshtein", "osa", "dragonfly-lev", "chrysalis", "speed-lab", "performance", "exploratory"],
+  "artifacts": [
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\dragonfly-thompson-levenshtein-speed-lab-v01\\THOMPSON-LEVENSHTEIN-SPEED-LAB-REPORT-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Consolidated Thompson and Levenshtein/OSA 2-attempt optimization report"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\dragonfly-thompson-levenshtein-speed-lab-v01\\receipts\\thompson-attempt1-screen.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "Thompson Attempt 1 dn-perf-screen release output"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\dragonfly-thompson-levenshtein-speed-lab-v01\\receipts\\thompson-attempt2-screen.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "Thompson Attempt 2 dn-perf-screen release output"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\dragonfly-thompson-levenshtein-speed-lab-v01\\receipts\\lev-attempt1-screen.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Levenshtein/OSA Attempt 1 dragonfly-lev-harness screen receipt JSON"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\dragonfly-thompson-levenshtein-speed-lab-v01\\receipts\\lev-attempt2-screen.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Levenshtein/OSA Attempt 2 dragonfly-lev-harness screen receipt JSON"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\dragonfly-thompson-levenshtein-speed-lab-v01\\receipts\\final-tests.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "Final cargo test output across all 3 crates (61/61 passed)"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\dragonfly-thompson-levenshtein-speed-lab-v01\\receipts\\final-clippy.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "Final cargo clippy -D warnings output across all 3 crates (clean)"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\dragonfly-thompson-levenshtein-speed-lab-v01\\receipts\\final-fmt-check.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "Final cargo fmt --check exit receipt (exit=0)"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+    "schema":  "kammi.v3.worker-route-qualification/1",
+    "receipt_id":  "KAMMI-V3-WORKER-ROUTE-V03-QUALIFICATION-r1",
+    "generated_utc":  "2026-11-29T12:19:08.2523969Z",
+    "synthetic":  true,
+    "verdict":  "PASS",
+    "scope":  "Side-by-side V03 on loopback; live V02 (127.0.0.1:4193, D:\\kammi-v3-data) untouched; scratch data dir; synthetic tokens.",
+    "connection":  {
+                       "name":  "kammi_v3_worker (V03 candidate)",
+                       "transport":  "stdio kammi-mcp -\u003e HTTP /mcp",
+                       "addr":  "127.0.0.1:4197",
+                       "auth":  "per-writer bearer token file (worker-token-dir)"
+                   },
+    "binaries":  {
+                     "kammid_sha256":  "78cd86beb6b868cbc51f9d8c88b19827f3e70c296e7596732f3975425de51537",
+                     "kammi_mcp_sha256":  "269eb204acb26cc0274e5857863913b9decb57e15ae7897e532fc0388c8ba121"
+                 },
+    "hash_root":  "C:\\code land\\clean-rust\\experiments",
+    "permitted_namespaces":  [
+                                 "research",
+                                 "agent"
+                             ],
+    "worker_tools":  [
+                         "graph_stats",
+                         "graph_verify_consistency",
+                         "graph_upsert_node",
+                         "graph_get_node",
+                         "graph_search_nodes",
+                         "graph_link",
+                         "graph_traverse",
+                         "graph_shortest_path",
+                         "graph_supersede",
+                         "graph_contradictions",
+                         "graph_record_pain",
+                         "graph_query_pain",
+                         "graph_export_phoenix_snapshot",
+                         "graph_checkpoint",
+                         "graph_list_pending_promotions",
+                         "graph_panel_status",
+                         "research_hash_artifact",
+                         "research_register_run",
+                         "research_set_run_status",
+                         "research_register_artifact",
+                         "research_get_run",
+                         "research_request_promotion",
+                         "phoenix_status",
+                         "phoenix_read"
+                     ],
+    "custody_only_tools_hidden_from_worker":  [
+                                                  "research_submit_signed_grant",
+                                                  "scorer_record_receipt",
+                                                  "scorer_verify_claim",
+                                                  "custody_promote_claim",
+                                                  "custody_execute_signed_grant",
+                                                  "phoenix_sync_workspace"
+                                              ],
+    "checks":  {
+                   "1_authenticate":  {
+                                          "pass":  true,
+                                          "principal_role":  "worker",
+                                          "principal_actor":  "qual-agent-a",
+                                          "server_version":  "0.3.0",
+                                          "worker_tool_count":  24
+                                      },
+                   "1b_wrong_token_rejected":  {
+                                                   "pass":  true,
+                                                   "jsonrpc_code":  -32001
+                                               },
+                   "2_register_run":  {
+                                          "pass":  true,
+                                          "run_key":  "research:run:synthetic-acceptance:worker-route-v03:a001",
+                                          "content_sha256":  "602633391caff20dbdcffb09702869ae576d421ef23ba31d04ae2619a3a842ac",
+                                          "write_receipt":  {
+                                                                "content_sha256":  "602633391caff20dbdcffb09702869ae576d421ef23ba31d04ae2619a3a842ac",
+                                                                "durable":  true,
+                                                                "evidence_sha256":  null,
+                                                                "graph_revision":  2,
+                                                                "identity_sha256":  "96b9755fefd829941b3cf4b0514c8437a54faae627d699c7d49339504da2c865",
+                                                                "key":  "research:run:synthetic-acceptance:worker-route-v03:a001",
+                                                                "operation":  "research_register_run",
+                                                                "schema":  "kammi.v3.write-receipt/1",
+                                                                "written_by":  "qual-agent-a",
+                                                                "written_ms":  1795954746823
+                                                            }
+                                      },
+                   "3_register_and_link_receipt":  {
+                                                       "pass":  true,
+                                                       "artifact_key":  "research:artifact:sha256:7d24654511a89701d1ff99547f1118ddbfb640e72d9edc0dd2f6a953ebcb8f62",
+                                                       "server_sha256":  "7d24654511a89701d1ff99547f1118ddbfb640e72d9edc0dd2f6a953ebcb8f62",
+                                                       "local_sha256":  "7d24654511a89701d1ff99547f1118ddbfb640e72d9edc0dd2f6a953ebcb8f62",
+                                                       "bytes":  81,
+                                                       "link_kind":  "produced",
+                                                       "retention_class":  "metadata_only",
+                                                       "write_receipt":  {
+                                                                             "content_sha256":  "a7f0b273c8d830f15f8dde04ac8d5c4870c8abdeefb5314c34956d9415e30ebf",
+                                                                             "durable":  true,
+                                                                             "evidence_sha256":  "7d24654511a89701d1ff99547f1118ddbfb640e72d9edc0dd2f6a953ebcb8f62",
+                                                                             "graph_revision":  4,
+                                                                             "identity_sha256":  "a40e894c40633538482f42530feac0048ef6958882c683788d509badef460c49",
+                                                                             "key":  "research:artifact:sha256:7d24654511a89701d1ff99547f1118ddbfb640e72d9edc0dd2f6a953ebcb8f62",
+                                                                             "operation":  "research_register_artifact",
+                                                                             "schema":  "kammi.v3.write-receipt/1",
+                                                                             "written_by":  "qual-agent-a",
+                                                                             "written_ms":  1795954746899
+                                                                         }
+                                                   },
+                   "4_read_back":  {
+                                       "pass":  true,
+                                       "run_content_sha256":  "602633391caff20dbdcffb09702869ae576d421ef23ba31d04ae2619a3a842ac",
+                                       "artifact_sha256":  "7d24654511a89701d1ff99547f1118ddbfb640e72d9edc0dd2f6a953ebcb8f62",
+                                       "written_by":  "qual-agent-a",
+                                       "graph_revision":  4,
+                                       "identity_sha256":  "a40e894c40633538482f42530feac0048ef6958882c683788d509badef460c49"
+                                   },
+                   "5_failed_attempt_preserves_success":  {
+                                                              "pass":  true,
+                                                              "failed_attempt_key":  "research:run:synthetic-acceptance:worker-route-v03:a002",
+                                                              "successful_attempt_content_sha256_after":  "602633391caff20dbdcffb09702869ae576d421ef23ba31d04ae2619a3a842ac",
+                                                              "attempts_in_series":  [
+                                                                                         "research:run:synthetic-acceptance:worker-route-v03:a001",
+                                                                                         "research:run:synthetic-acceptance:worker-route-v03:a002"
+                                                                                     ],
+                                                              "retried_by":  [
+                                                                                 "research:run:synthetic-acceptance:worker-route-v03:a002"
+                                                                             ]
+                                                          },
+                   "6_denials":  {
+                                     "pass":  true,
+                                     "results":  {
+                                                     "custody_namespace_write":  {
+                                                                                     "jsonrpc_code":  -32003,
+                                                                                     "code":  "ACCESS_DENIED",
+                                                                                     "rule":  "authority_boundary",
+                                                                                     "access_denied":  true
+                                                                                 },
+                                                     "phoenix_namespace_write":  {
+                                                                                     "jsonrpc_code":  -32003,
+                                                                                     "code":  "ACCESS_DENIED",
+                                                                                     "rule":  "authority_boundary",
+                                                                                     "access_denied":  true
+                                                                                 },
+                                                     "custody_promote_claim":  {
+                                                                                   "jsonrpc_code":  -32003,
+                                                                                   "code":  "ACCESS_DENIED",
+                                                                                   "rule":  "capability",
+                                                                                   "access_denied":  true
+                                                                               },
+                                                     "custody_grant_execution":  {
+                                                                                     "jsonrpc_code":  -32003,
+                                                                                     "code":  "ACCESS_DENIED",
+                                                                                     "rule":  "capability",
+                                                                                     "access_denied":  true
+                                                                                 },
+                                                     "grant_relay_via_worker":  {
+                                                                                    "jsonrpc_code":  -32003,
+                                                                                    "code":  "ACCESS_DENIED",
+                                                                                    "rule":  "capability",
+                                                                                    "access_denied":  true
+                                                                                },
+                                                     "phoenix_sync_workspace":  {
+                                                                                    "jsonrpc_code":  -32003,
+                                                                                    "code":  "ACCESS_DENIED",
+                                                                                    "rule":  "capability",
+                                                                                    "access_denied":  true
+                                                                                },
+                                                     "reserved_run_key_overwrite":  {
+                                                                                        "jsonrpc_code":  -32003,
+                                                                                        "code":  "ACCESS_DENIED",
+                                                                                        "rule":  "authority_boundary",
+                                                                                        "access_denied":  true
+                                                                                    },
+                                                     "client_supplied_written_by":  {
+                                                                                        "jsonrpc_code":  -32003,
+                                                                                        "code":  "ACCESS_DENIED",
+                                                                                        "rule":  "server_stamped_provenance",
+                                                                                        "access_denied":  true
+                                                                                    },
+                                                     "elevated_authority_write":  {
+                                                                                      "jsonrpc_code":  -32003,
+                                                                                      "code":  "ACCESS_DENIED",
+                                                                                      "rule":  "authority_boundary",
+                                                                                      "access_denied":  true
+                                                                                  },
+                                                     "sealed_path_artifact":  {
+                                                                                  "jsonrpc_code":  -32003,
+                                                                                  "code":  "ACCESS_DENIED",
+                                                                                  "rule":  "artifact_allowlist",
+                                                                                  "access_denied":  true
+                                                                              },
+                                                     "credential_file_artifact":  {
+                                                                                      "jsonrpc_code":  -32003,
+                                                                                      "code":  "ACCESS_DENIED",
+                                                                                      "rule":  "artifact_allowlist",
+                                                                                      "access_denied":  true
+                                                                                  },
+                                                     "terminal_run_status_change":  {
+                                                                                        "jsonrpc_code":  -32003,
+                                                                                        "code":  "ACCESS_DENIED",
+                                                                                        "rule":  "authority_boundary",
+                                                                                        "access_denied":  true
+                                                                                    },
+                                                     "cross_writer_artifact_attach":  {
+                                                                                          "jsonrpc_code":  -32003,
+                                                                                          "code":  "ACCESS_DENIED",
+                                                                                          "rule":  "authority_boundary",
+                                                                                          "access_denied":  true
+                                                                                      },
+                                                     "cross_writer_status_change":  {
+                                                                                        "jsonrpc_code":  -32003,
+                                                                                        "code":  "ACCESS_DENIED",
+                                                                                        "rule":  "authority_boundary",
+                                                                                        "access_denied":  true
+                                                                                    }
+                                                 }
+                                 },
+                   "durability_after_hard_restart":  {
+                                                         "pass":  true,
+                                                         "run_content_sha256":  "602633391caff20dbdcffb09702869ae576d421ef23ba31d04ae2619a3a842ac",
+                                                         "artifact_sha256":  "7d24654511a89701d1ff99547f1118ddbfb640e72d9edc0dd2f6a953ebcb8f62",
+                                                         "failed_attempt_present":  true
+                                                     },
+                   "7_no_content_or_secrets_uploaded":  {
+                                                            "pass":  true,
+                                                            "note":  "Only a synthetic probe file was hashed in place; artifact nodes hold hash/bytes/media/path only; tokens were synthetic, file-referenced, never printed, deleted after the run."
+                                                        }
+               }
+}

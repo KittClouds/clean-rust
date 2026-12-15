@@ -1,0 +1,32 @@
+{
+  "campaign": "dragonfly-nfa-v01",
+  "run_slug": "dn02-release-qualification-v01",
+  "title": "DRAGONFLY-II DN-02 release qualification: DRAGONFLY_II_PRODUCTION_QUALIFIED_SCOPED (proposed, pending owner acceptance)",
+  "summary": "Qualification of dragonfly-nfa 0.1.0 on release commit 9139f07e and local tag dragonfly-ii-v0.1.0. Proposed disposition DRAGONFLY_II_PRODUCTION_QUALIFIED_SCOPED: gates PASS 8, PASS_SCOPED 4, PARTIAL 0, FAIL 0 over 12 gates. PF-1 to PF-4 pass in screen A2; PF-5 not exercised and not claimed. Disclosed: oracle located in src/oracle.rs under cfg(test), not tests/; match normalization and generation recorded on the buffer, not per match; common-anchor throughput about 0.47 M tokens/s; clean reproduction needs the tracked sibling rust/incremental-fst. Timed budget 27.72 s of 900 s. Review: AI-only, exploratory; no human adjudication. No remote push, publication or deployment.",
+  "status": "succeeded",
+  "config_sha256": {},
+  "source_sha256": {
+    "release/DRAGONFLY-II-SOURCE-MANIFEST.sha256": "b01658df4bc841bd89706fc922f4651dc8db93bec96031ffd8568dbd6539cb4f",
+    "release/packages/dragonfly-nfa-0.1.0.crate": "3e27c7a06e436a921c09b321c6f13301342130eb5abc74703f34c0ec232a7fdf",
+    "release/packages/dragonfly-ii-v0.1.0-source.tar": "b471dec663659d1b6a0a289efbd15cf34bd853e95b4d88132145eb5eda0401bb",
+    "rust/dragonfly/Cargo.lock": "0e93973509245a4bec131533a0344b5aaa66fc3f644d0d4e5b3489522aa04583"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session), DRAGONFLY-II builder",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["rust", "dragonfly-ii", "dn-02", "release", "qualification", "scoped"],
+  "artifacts": [
+    {"path": "../release/DRAGONFLY-II-QUALIFICATION-REPORT.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "DRAGONFLY-II-QUALIFICATION-REPORT.md"},
+    {"path": "../release/DRAGONFLY-II-TERMINAL-DISPOSITION.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-II-TERMINAL-DISPOSITION.json"},
+    {"path": "../release/DRAGONFLY-II-OWNER-HANDOFF.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "DRAGONFLY-II-OWNER-HANDOFF.md"},
+    {"path": "../release/DRAGONFLY-II-RELEASE-MANIFEST.json", "artifact_class": "receipt", "media_type": "application/json", "label": "DRAGONFLY-II-RELEASE-MANIFEST.json"}
+  ]
+}

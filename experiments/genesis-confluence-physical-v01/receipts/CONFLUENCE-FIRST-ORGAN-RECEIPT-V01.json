@@ -1,0 +1,29 @@
+{
+  "receipt": "CONFLUENCE-FIRST-ORGAN-RECEIPT-V01",
+  "milestone": "GENESIS-PHYSICAL-PREVIEW-V01",
+  "directive": "GENESIS-CONFLUENCE-PHYSICAL-V01",
+  "flight": "CF-02 · The First Organ",
+  "status": "PASS",
+  "profile": "P0_VELOCITY",
+  "format": "GNRF_V1",
+  "test_executed": "cargo test --manifest-path workspace/Cargo.toml -p memory-ascent-adapter --test preview_vertical_slice",
+  "result": "1 passed; 0 failed",
+  "steps_verified": [
+    "1_persist_synthetic_population_with_equal_content_distinct_identities",
+    "2_pin_population_and_source_revisions",
+    "3_construct_p0_velocity_generation_out_of_transaction",
+    "4_persist_gnrf_v1_in_memory_ascent_5_tables_without_raw_source_duplication",
+    "5_bind_generation_passport_and_typed_depends_on_relations",
+    "6_close_db_and_in_process_state",
+    "7_reopen_db_verify_current_and_reactivate_with_zero_source_builds",
+    "8_execute_bounded_queries_preserving_equal_content_distinct_doc_ids_and_score_bits",
+    "9_resolve_authorized_utf8_slices_and_enforce_denied_plus_revoked_permissions",
+    "10_publish_successor_generation_atomically_over_updated_source_and_population",
+    "11_verify_stale_rejection_under_require_current_and_allow_historical_activation",
+    "12_exercise_held_historical_reader_alongside_current_reader"
+  ],
+  "notes": [
+    "Uses existing Memory Ascent 5-table schema only (commit_log, payload, resource, revision, relation).",
+    "Equal-content distinct documents (src:alpha, src:beta) deduplicated payload storage while preserving independent resource IDs, doc_ids, and permission checks."
+  ]
+}

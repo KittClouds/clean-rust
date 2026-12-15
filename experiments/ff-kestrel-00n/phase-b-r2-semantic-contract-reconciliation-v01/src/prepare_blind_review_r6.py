@@ -1,0 +1,136 @@
+"""Prepare a fresh, input-only R6 validation panel from unreviewed DEV roots."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+FAMILIES = [f"B{i}" for i in range(1, 9)]
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def canonical(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def main() -> None:
+    dev = ROOT / "data" / "dev"
+    manifest = json.loads((dev / "split_manifest.json").read_text(encoding="utf-8"))
+    texts = (dev / "model_input.txt").read_text(encoding="utf-8").splitlines()
+    alignment = [json.loads(line) for line in (dev / "input_alignment.jsonl").read_text(encoding="utf-8").splitlines()]
+    by_doc = {row["document_id"]: texts[row["sequence_index"]] for row in alignment}
+    blind_dir = ROOT / "validation" / "blind-key-local"
+
+    excluded_doc_ids: set[str] = set()
+    exclusion_files = []
+    for name in (
+        "R2_FRESH_BLIND_INPUT_ONLY.jsonl",
+        "R2_FRESH_BLIND_INPUT_ONLY_R2.jsonl",
+        "R2_FRESH_BLIND_INPUT_ONLY_R3.jsonl",
+        "R2_FRESH_BLIND_INPUT_ONLY_R4.jsonl",
+        "R2_FRESH_BLIND_INPUT_ONLY_R5.jsonl",
+    ):
+        path = blind_dir / name
+        if path.exists():
+            rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+            excluded_doc_ids.update(str(row["document_id"]) for row in rows)
+            exclusion_files.append({"path": str(path.relative_to(ROOT)), "sha256": sha(path), "documents": len(rows)})
+
+    chosen: list[tuple[str, dict[str, Any]]] = []
+    crosswalk: list[dict[str, Any]] = []
+    for family in FAMILIES:
+        pool = []
+        for root in manifest["roots"]:
+            if root["family_id"] != family:
+                continue
+            ids = [d["document_id"] for state in root["states"] for d in state["documents"]]
+            if not any(doc_id in excluded_doc_ids for doc_id in ids):
+                pool.append(root)
+        ordered = sorted(
+            pool,
+            key=lambda root: hashlib.sha256(("R6-blind-selection|" + root["counterfactual_root_id"]).encode()).hexdigest(),
+        )
+        if len(ordered) < 8:
+            raise ValueError(f"insufficient unreviewed roots in {family}: {len(ordered)}")
+        for root in ordered[:8]:
+            chosen.append((family, root))
+            crosswalk.append({
+                "family_id": family,
+                "counterfactual_root_id": root["counterfactual_root_id"],
+                "document_ids": [d["document_id"] for s in root["states"] for d in s["documents"]],
+            })
+
+    doc_ids = [d["document_id"] for _family, root in chosen for state in root["states"] for d in state["documents"]]
+    packets = [{"document_id": doc_id, "text": by_doc[doc_id]} for doc_id in doc_ids]
+    packets.sort(key=lambda row: hashlib.sha256(("R6-blind-packet|" + row["document_id"]).encode()).hexdigest())
+
+    packet_path = blind_dir / "R2_FRESH_BLIND_INPUT_ONLY_R6.jsonl"
+    key_path = blind_dir / "R2_FRESH_BLIND_SELECTION_KEY_R6.json"
+    packet_path.write_text("\n".join(canonical(row) for row in packets) + "\n", encoding="utf-8")
+    key_path.write_text(json.dumps({
+        "selected_root_count": len(chosen),
+        "per_family_roots": 8,
+        "selection": "sha256 over opaque root ID after excluding all previously reviewed document IDs; no labels used",
+        "roots": crosswalk,
+    }, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+
+    policy = ROOT / "ANNOTATION_POLICY_v06.md"
+    schema = ROOT / "SEMANTIC_OUTPUT_SCHEMA_v04.json"
+    scoring = ROOT / "SCORING_SPECIFICATION_v05.md"
+    sources = [
+        policy, schema, scoring,
+        ROOT / "src" / "generator_r5.py", ROOT / "src" / "dataset_writer_r5.py",
+        ROOT / "src" / "audit_dataset_r5.py", ROOT / "src" / "audit_tokenizer_r5.py",
+        ROOT / "src" / "audit_schema_r5.js", ROOT / "src" / "audit_semantic_repairs_r6.py",
+        ROOT / "src" / "prepare_blind_review_r6.py",
+        dev / "model_input.txt", dev / "input_alignment.jsonl", dev / "gold_annotations.jsonl",
+        dev / "split_manifest.json", packet_path, key_path,
+    ]
+    freeze = {
+        "schema": "ff-kestrel-00n.phase-b-r2-preblind-freeze.v1",
+        "release_id": "FF-KESTREL-00N-PB-R2-TEACHING-20261129-06",
+        "status": "policy_and_review_scope_frozen_before_independent_blind_contact",
+        "training_updates": 0,
+        "model_forward_executed": False,
+        "qual_generated": False,
+        "blind_sample": {
+            "counterfactual_roots": len(chosen),
+            "roots_per_family": 8,
+            "latent_states": len(chosen) * 2,
+            "rendered_documents": len(packets),
+            "family_coverage": FAMILIES,
+            "selection_is_label_blind": True,
+            "counterfactual_siblings_kept_together": True,
+            "meaning_preserving_and_meaning_changing_views": True,
+            "previously_reviewed_document_ids_excluded": len(excluded_doc_ids),
+        },
+        "previous_panel_exclusion_files": exclusion_files,
+        "policy_schema_scoring_hashes": {p.name: sha(p) for p in (policy, schema, scoring)},
+        "dev_manifest_sha256": sha(dev / "split_manifest.json"),
+        "dev_gold_sha256": sha(dev / "gold_annotations.jsonl"),
+        "blind_packet_sha256": sha(packet_path),
+        "blind_selection_key_sha256": sha(key_path),
+        "source_hashes": {str(p.relative_to(ROOT)): sha(p) for p in sources},
+        "review_boundary": "validator receives only public policy/schema and input-only packet; no generator code, control key, annotations, gold, QUAL, or hidden structures",
+    }
+    freeze_path = ROOT / "receipts" / "PREBLIND_FREEZE_R2_R6.json"
+    freeze_path.write_text(json.dumps(freeze, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "packet": str(packet_path),
+        "documents": len(packets),
+        "roots": len(chosen),
+        "families": FAMILIES,
+        "excluded_prior_documents": len(excluded_doc_ids),
+        "freeze": str(freeze_path),
+        "freeze_sha256": sha(freeze_path),
+    }, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

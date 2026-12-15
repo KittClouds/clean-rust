@@ -1,0 +1,48 @@
+{
+  "schema": "genesis.ig01m.qualification-attempts/v1",
+  "attempt_id": "genesis-camp-iv-ig01m-20261204-a001",
+  "gate": "M-Q",
+  "status": "failed",
+  "dependent_measurements_started": false,
+  "check_launches_used": 2,
+  "check_launches_max": 12,
+  "repair_policy": "one isolated instrumentation repair was applied after attempt 1; attempt 2 remained unsuccessful; stop rule applied",
+  "attempts": [
+    {
+      "sequence": 1,
+      "exit_code": 101,
+      "wall_seconds": 73.08016530005261,
+      "failure_phase": "library compilation",
+      "failure": "The occ tracing closure returned a slice borrowed from its captured mutable buffer; Rust rejected the escaping borrow.",
+      "compiler_diagnostic_excerpt": "error: captured variable cannot escape `FnMut` closure body; `Ok(&buf[..])` returns a reference to a captured variable which escapes the closure body",
+      "job_peak_commit_bytes": 484237312,
+      "sampled_disk_peak_growth_bytes": 417458858,
+      "stop_reason": null,
+      "resource_ledger_line": 1
+    },
+    {
+      "sequence": 2,
+      "exit_code": 101,
+      "wall_seconds": 11.249709800002165,
+      "failure_phase": "synthetic integration-test compilation",
+      "failures": [
+        "The test imports private DensePos through gen_engine::pos_store; the type is defined in direct_runtime.",
+        "AccessEvent lacks a Serialize implementation required by the test's JSONL persistence control."
+      ],
+      "compiler_diagnostic_excerpts": [
+        "error[E0603]: struct DensePos is private",
+        "error[E0277]: the trait bound AccessEvent: serde::Serialize is not satisfied"
+      ],
+      "job_peak_commit_bytes": 313114624,
+      "sampled_disk_peak_growth_bytes": 495873847,
+      "stop_reason": null,
+      "resource_ledger_line": 2
+    }
+  ],
+  "cumulative_supervised_seconds": 84.32987510005478,
+  "cumulative_supervised_seconds_max": 5400,
+  "synthetic_test_body_executed": false,
+  "controls_qualified": 0,
+  "parent_engine_modified": false,
+  "production_integration": false
+}

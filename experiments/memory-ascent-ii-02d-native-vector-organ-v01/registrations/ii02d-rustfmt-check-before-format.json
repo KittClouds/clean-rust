@@ -1,0 +1,40 @@
+{
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01",
+  "run_slug": "ii02d-rustfmt-check-before-format",
+  "title": "II-02D rustfmt check before formatting the first-breath package",
+  "summary": "rustfmt --check over the organ and first-breath packages failed on the inherited-probe source (inherited.rs and inherited_probe.rs were written after the previous format pass). The package was then formatted and the check was rerun clean. The failing log is preserved.",
+  "status": "failed",
+  "config_sha256": {
+    "cargo_lock": "35aa83d464a3aab6652245c5d9a510c34219ba84fb8647ad3b177ac7139cfbee",
+    "workspace_manifest": "32f23bbe0d3496a9e980ab74de402cf8dea22f78bc396954699bc81facc1a340"
+  },
+  "source_sha256": {
+    "first_breath_inherited_rs": "cd228fb871610839f10cbbf3caed35283df82495685b2f1119ff8626ceb73041",
+    "first_breath_inherited_probe_rs": "cabd61d1ea751f5a8347548a2ee6b5922ffb2905f87f0d31dd5d8176b8cf881f"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "ii-02d",
+    "first-breath",
+    "rustfmt",
+    "failure-preserved"
+  ],
+  "artifacts": [
+    {
+      "path": "../receipts/build-logs/fmt-check-final-04-before-format.log",
+      "artifact_class": "log",
+      "media_type": "text/plain",
+      "label": "rustfmt --check before formatting (exit 1)"
+    }
+  ]
+}

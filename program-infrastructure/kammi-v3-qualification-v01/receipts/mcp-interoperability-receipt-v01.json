@@ -1,0 +1,147 @@
+{
+  "schema": "kammi.v3.phase1_5.qualification/v01",
+  "generated_ms": 1795426417509,
+  "declared_protocol_version": "2025-03-26",
+  "supported_protocol_versions": [
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "client_profiles_tested": [
+    {
+      "client_profile": "antigravity-codex-stdio-client",
+      "transport": "stdio (kammi-mcp.exe -> HTTP /mcp)",
+      "negotiated_protocol_version": "2025-03-26",
+      "initialize_ok": true,
+      "initialized_notification_status": "no_stdout_reply_per_jsonrpc_spec",
+      "tools_discovered": 17,
+      "resources_discovered": 3,
+      "sample_tool_call_ok": true,
+      "sample_resource_read_ok": true
+    },
+    {
+      "client_profile": "claude-code-streamable-http-client",
+      "transport": "Streamable HTTP POST /mcp",
+      "negotiated_protocol_version": "2025-03-26",
+      "initialize_ok": true,
+      "initialized_notification_status": "HTTP 202 Accepted (empty body)",
+      "tools_discovered": 18,
+      "resources_discovered": 3,
+      "sample_tool_call_ok": true,
+      "sample_resource_read_ok": true
+    },
+    {
+      "client_profile": "mcp-2024-11-05-compat-client",
+      "transport": "Streamable HTTP POST /mcp",
+      "negotiated_protocol_version": "2024-11-05",
+      "initialize_ok": true,
+      "initialized_notification_status": "HTTP 202 Accepted",
+      "tools_discovered": 11,
+      "resources_discovered": 3,
+      "sample_tool_call_ok": true,
+      "sample_resource_read_ok": true
+    }
+  ],
+  "access_control_checks": [
+    {
+      "id": "QA-01",
+      "priority": "A",
+      "title": "MCP protocol version negotiation (2025-03-26, 2024-11-05, reject 1999-01-01)",
+      "passed": true,
+      "measured_ms": 27,
+      "evidence": {
+        "negotiated_2024_11_05": true,
+        "negotiated_2025_03_26": true,
+        "rejected_1999_01_01_code": -32602
+      }
+    },
+    {
+      "id": "QA-02",
+      "priority": "A",
+      "title": "initialize / notifications/initialized (HTTP 202 & stdio silent) / ping lifecycle",
+      "passed": true,
+      "measured_ms": 27,
+      "evidence": {
+        "http_notification_status": 202,
+        "stdio_notification_silent": true
+      }
+    },
+    {
+      "id": "QA-03",
+      "priority": "A",
+      "title": "Role-filtered tool discovery (11/14/17/18) and resource discovery/read",
+      "passed": true,
+      "measured_ms": 6,
+      "evidence": {
+        "custody_tools": 18,
+        "reader_tools": 11,
+        "reviewer_tools": 14,
+        "unknown_resource_error_code": -32002,
+        "worker_tools": 17
+      }
+    },
+    {
+      "id": "QA-04",
+      "priority": "A",
+      "title": "GET /mcp (HTTP 405 Method Not Allowed) vs POST /mcp & GET /health (HTTP 200)",
+      "passed": true,
+      "measured_ms": 1,
+      "evidence": {
+        "get_health_status": 200,
+        "get_mcp_rpc_code": -32600,
+        "get_mcp_status": 405
+      }
+    },
+    {
+      "id": "QA-05",
+      "priority": "A",
+      "title": "Malformed JSON-RPC handling (-32700 Parse error, -32600 Invalid Request, -32601 Method not found)",
+      "passed": true,
+      "measured_ms": 3,
+      "evidence": {
+        "invalid_jsonrpc_version_code": -32600,
+        "missing_method_code": -32600,
+        "syntax_error_code": -32700,
+        "unknown_method_code": -32601
+      }
+    },
+    {
+      "id": "QA-06",
+      "priority": "A",
+      "title": "Localhost-only binding enforcement (rejects 0.0.0.0 and LAN bind addresses)",
+      "passed": true,
+      "measured_ms": 25,
+      "evidence": {
+        "bind_0_0_0_0_rejected": true,
+        "bind_192_168_1_50_rejected": true,
+        "stderr_excerpt": "Error: non-loopback bind address '0.0.0.0:4193' is forbidden; kammid must bind to 127.0.0.1 or [::1]"
+      }
+    },
+    {
+      "id": "QA-07",
+      "priority": "A",
+      "title": "Host & Origin header validation (blocks DNS rebinding & cross-origin HTTP 403 / -32004)",
+      "passed": true,
+      "measured_ms": 1,
+      "evidence": {
+        "external_host_status": 403,
+        "external_origin_status": 403,
+        "null_origin_status": 403,
+        "rpc_error_code": -32004
+      }
+    },
+    {
+      "id": "QA-08",
+      "priority": "A",
+      "title": "Unauthenticated (401), invalid token (401), role escalation (-32003), and hidden-tool invocation denial (-32003)",
+      "passed": true,
+      "measured_ms": 4,
+      "evidence": {
+        "forged_token_http_status": 401,
+        "hidden_custody_tool_rpc_code": -32003,
+        "reader_mutation_rpc_code": -32003,
+        "unauthenticated_http_status": 401
+      }
+    }
+  ],
+  "all_passed": true
+}

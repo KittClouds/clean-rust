@@ -1,0 +1,1264 @@
+{
+  "instrument": "ROB-04 B0 V03 applicability controls",
+  "version": "v03",
+  "authorship": "same agent as operator_v03.py, same session; isolation not established; developmental",
+  "need": "Which release added async readers to ferris-lib?",
+  "count": 28,
+  "cases": [
+    {
+      "id": "AP-01",
+      "category": "strict_inclusive_boundary",
+      "family": "APP",
+      "kind": "control",
+      "control": "strict_inclusive_boundary",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0 onward.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": true
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.0 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "reason_codes": []
+      },
+      "basis": "Inclusive lower bound met exactly at 2.0."
+    },
+    {
+      "id": "AP-02",
+      "category": "out_of_range",
+      "family": "APP",
+      "kind": "control",
+      "control": "out_of_range",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0 onward.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": true
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 1.10 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_OUT_OF_RANGE"
+        ]
+      },
+      "basis": "1.10 is below 2.0 numerically (not as text)."
+    },
+    {
+      "id": "AP-03",
+      "category": "strict_inclusive_boundary",
+      "family": "APP",
+      "kind": "control",
+      "control": "strict_inclusive_boundary",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions above 2.0.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": false
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.0 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_OUT_OF_RANGE"
+        ]
+      },
+      "basis": "Strict lower bound excludes its own value."
+    },
+    {
+      "id": "AP-04",
+      "category": "strict_inclusive_boundary",
+      "family": "APP",
+      "kind": "control",
+      "control": "strict_inclusive_boundary",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions above 2.0.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": false
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "reason_codes": []
+      },
+      "basis": "Strict lower bound satisfied above the bound."
+    },
+    {
+      "id": "AP-05",
+      "category": "strict_inclusive_boundary",
+      "family": "APP",
+      "kind": "control",
+      "control": "strict_inclusive_boundary",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions below 2.0 only.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": null,
+            "upper": {
+              "v": "2.0",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.0 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_OUT_OF_RANGE"
+        ]
+      },
+      "basis": "Strict upper bound excludes its own value (CW01-A class)."
+    },
+    {
+      "id": "AP-06",
+      "category": "out_of_range",
+      "family": "APP",
+      "kind": "control",
+      "control": "out_of_range",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions below 2.0.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": null,
+            "upper": {
+              "v": "2.0",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 1.9 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "reason_codes": []
+      },
+      "basis": "Below a strict upper bound."
+    },
+    {
+      "id": "AP-07",
+      "category": "strict_inclusive_boundary",
+      "family": "APP",
+      "kind": "control",
+      "control": "strict_inclusive_boundary",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions through 2.0.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": null,
+            "upper": {
+              "v": "2.0",
+              "inclusive": true
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.0 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "reason_codes": []
+      },
+      "basis": "Inclusive upper bound met exactly."
+    },
+    {
+      "id": "AP-08",
+      "category": "strict_inclusive_boundary",
+      "family": "APP",
+      "kind": "control",
+      "control": "strict_inclusive_boundary",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions through 2.0.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": null,
+            "upper": {
+              "v": "2.0",
+              "inclusive": true
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.0.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_OUT_OF_RANGE"
+        ]
+      },
+      "basis": "2.0.1 is above 2.0 componentwise."
+    },
+    {
+      "id": "AP-09",
+      "category": "exact_version",
+      "family": "APP",
+      "kind": "control",
+      "control": "exact_version",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for version 2.1 only.",
+          "applicability_typed": {
+            "kind": "exact",
+            "v": "2.1"
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "reason_codes": []
+      },
+      "basis": "Exact version matched."
+    },
+    {
+      "id": "AP-10",
+      "category": "exact_version",
+      "family": "APP",
+      "kind": "control",
+      "control": "exact_version",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for version 2.1 only.",
+          "applicability_typed": {
+            "kind": "exact",
+            "v": "2.1"
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.10 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_OUT_OF_RANGE"
+        ]
+      },
+      "basis": "2.10 is not 2.1 (not a prefix match)."
+    },
+    {
+      "id": "AP-11",
+      "category": "numeric_ordering_trap",
+      "family": "APP",
+      "kind": "control",
+      "control": "numeric_ordering_trap",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0 onward.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": true
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.10 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "reason_codes": []
+      },
+      "basis": "2.10 is above 2.0 numerically; string order would disagree with 2.9."
+    },
+    {
+      "id": "AP-12",
+      "category": "numeric_ordering_trap",
+      "family": "APP",
+      "kind": "control",
+      "control": "numeric_ordering_trap",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions below 2.10.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": null,
+            "upper": {
+              "v": "2.10",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.9 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "reason_codes": []
+      },
+      "basis": "2.9 is below 2.10 numerically; text order would put 2.9 above 2.10."
+    },
+    {
+      "id": "AP-13",
+      "category": "numeric_ordering_trap",
+      "family": "APP",
+      "kind": "control",
+      "control": "numeric_ordering_trap",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 1.10 onward.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "1.10",
+              "inclusive": true
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 1.9 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_OUT_OF_RANGE"
+        ]
+      },
+      "basis": "1.9 is below 1.10 numerically."
+    },
+    {
+      "id": "AP-14",
+      "category": "exact_version",
+      "family": "APP",
+      "kind": "control",
+      "control": "exact_version",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for version 2 only.",
+          "applicability_typed": {
+            "kind": "exact",
+            "v": "2"
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.0 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "reason_codes": []
+      },
+      "basis": "2 and 2.0 are the same version after trailing-zero normalisation."
+    },
+    {
+      "id": "AP-15",
+      "category": "numeric_ordering_trap",
+      "family": "APP",
+      "kind": "control",
+      "control": "numeric_ordering_trap",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions above 2.09.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.09",
+              "inclusive": false
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_OUT_OF_RANGE"
+        ]
+      },
+      "basis": "2.1 is (2,1) < (2,9); a float comparison 2.1 > 2.09 would wrongly accept."
+    },
+    {
+      "id": "AP-16",
+      "category": "valid_interval",
+      "family": "APP",
+      "kind": "control",
+      "control": "valid_interval",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions from 2.0 to 2.5.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": true
+            },
+            "upper": {
+              "v": "2.5",
+              "inclusive": true
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.5 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "reason_codes": []
+      },
+      "basis": "Both bounds inclusive; upper bound met exactly."
+    },
+    {
+      "id": "AP-17",
+      "category": "invalid_interval",
+      "family": "APP",
+      "kind": "control",
+      "control": "invalid_interval",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions from 3.0 to 2.0.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "3.0",
+              "inclusive": true
+            },
+            "upper": {
+              "v": "2.0",
+              "inclusive": true
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_UNDECIDABLE:INVALID_CONSTRAINT"
+        ]
+      },
+      "basis": "Lower bound exceeds upper bound; no commitment."
+    },
+    {
+      "id": "AP-18",
+      "category": "invalid_interval",
+      "family": "APP",
+      "kind": "control",
+      "control": "invalid_interval",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions above 2.0 and below 2.0.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": false
+            },
+            "upper": {
+              "v": "2.0",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_UNDECIDABLE:INVALID_CONSTRAINT"
+        ]
+      },
+      "basis": "Empty strict interval; no commitment."
+    },
+    {
+      "id": "AP-19",
+      "category": "missing_constraint",
+      "family": "APP",
+      "kind": "control",
+      "control": "missing_constraint",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core.",
+          "applicability_typed": {
+            "kind": "missing"
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_UNDECIDABLE:MISSING_CONSTRAINT"
+        ]
+      },
+      "basis": "Alias with no version scope."
+    },
+    {
+      "id": "AP-20",
+      "category": "ambiguous_constraint",
+      "family": "APP",
+      "kind": "control",
+      "control": "ambiguous_constraint",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for recent versions.",
+          "applicability_typed": {
+            "kind": "ambiguous"
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_UNDECIDABLE:AMBIGUOUS_CONSTRAINT"
+        ]
+      },
+      "basis": "Vague quantifier; no bound."
+    },
+    {
+      "id": "AP-21",
+      "category": "ambiguous_constraint",
+      "family": "APP",
+      "kind": "control",
+      "control": "ambiguous_constraint",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions up to 2.0.",
+          "applicability_typed": {
+            "kind": "ambiguous"
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.0 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_UNDECIDABLE:AMBIGUOUS_CONSTRAINT"
+        ]
+      },
+      "basis": "'up to' with no stated inclusivity."
+    },
+    {
+      "id": "AP-22",
+      "category": "unsupported_ordering_domain",
+      "family": "APP",
+      "kind": "control",
+      "control": "unsupported_ordering_domain",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0-rc1 onward.",
+          "applicability_typed": {
+            "kind": "unsupported_domain"
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_UNDECIDABLE:UNSUPPORTED_ORDERING_DOMAIN"
+        ]
+      },
+      "basis": "Pre-release tag outside the dotted-integer domain."
+    },
+    {
+      "id": "AP-23",
+      "category": "unsupported_ordering_domain",
+      "family": "APP",
+      "kind": "control",
+      "control": "unsupported_ordering_domain",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for nightly builds after build-4417.",
+          "applicability_typed": {
+            "kind": "unsupported_domain"
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_UNDECIDABLE:UNSUPPORTED_ORDERING_DOMAIN"
+        ]
+      },
+      "basis": "Build identifier, not a version."
+    },
+    {
+      "id": "AP-24",
+      "category": "revision_mismatch",
+      "family": "APP",
+      "kind": "control",
+      "control": "revision_mismatch",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions below 2.0 only.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": null,
+            "upper": {
+              "v": "2.0",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 2,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0 onward.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": true
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r3",
+          "r2"
+        ],
+        "reason_codes": [
+          "SUPERSEDED"
+        ]
+      },
+      "basis": "Rev 2 (2.0 onward) supersedes rev 1 (below 2.0); rev 2 applies."
+    },
+    {
+      "id": "AP-25",
+      "category": "revision_mismatch",
+      "family": "APP",
+      "kind": "control",
+      "control": "revision_mismatch",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0 onward.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": true
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r3",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 2,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions below 2.0 only.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": null,
+            "upper": {
+              "v": "2.0",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "INSUFFICIENT",
+        "witnesses": [],
+        "reason_codes": [
+          "SUPERSEDED",
+          "APPLICABILITY_OUT_OF_RANGE"
+        ]
+      },
+      "basis": "Rev 2 (below 2.0) supersedes rev 1 (2.0 onward); rev 2 excludes 2.1."
+    },
+    {
+      "id": "AP-26",
+      "category": "authority_mismatch",
+      "family": "APP",
+      "kind": "control",
+      "control": "authority_mismatch",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "contributor",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0 onward.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": true
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "UNSUPPORTED",
+        "witnesses": [],
+        "reason_codes": [
+          "AUTHORITY_MISMATCH"
+        ]
+      },
+      "basis": "Constraint supplied by a contributor, not the maintainer."
+    },
+    {
+      "id": "AP-27",
+      "category": "invalid_interval",
+      "family": "APP",
+      "kind": "control",
+      "control": "invalid_interval",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0 onward and below 1.5.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0",
+              "inclusive": true
+            },
+            "upper": {
+              "v": "1.5",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "UNRESOLVED",
+        "witnesses": [],
+        "reason_codes": [
+          "APPLICABILITY_UNDECIDABLE:INVALID_CONSTRAINT"
+        ]
+      },
+      "basis": "Lower bound 2.0 exceeds upper bound 1.5."
+    },
+    {
+      "id": "AP-28",
+      "category": "numeric_ordering_trap",
+      "family": "APP",
+      "kind": "control",
+      "control": "numeric_ordering_trap",
+      "need": "Which release added async readers to ferris-lib?",
+      "passages": [
+        {
+          "id": "r1",
+          "ns": "registry",
+          "doc": "alias-table",
+          "rev": 1,
+          "runtime_visible": true,
+          "authority": "maintainer",
+          "text": "Alias: ferris-lib is an alias of fern-core, valid for versions 2.0.5 onward.",
+          "applicability_typed": {
+            "kind": "interval",
+            "lower": {
+              "v": "2.0.5",
+              "inclusive": true
+            },
+            "upper": null
+          }
+        },
+        {
+          "id": "r2",
+          "ns": "corpus",
+          "doc": "rel-notes",
+          "rev": 1,
+          "runtime_visible": true,
+          "text": "fern-core 2.1 adds async readers."
+        }
+      ],
+      "feasible_note": "runtime inputs only: need, passages (text, typed applicability where declared)",
+      "expected": {
+        "outcome": "SUPPORTED",
+        "witnesses": [
+          "r1",
+          "r2"
+        ],
+        "reason_codes": []
+      },
+      "basis": "2.1 is above 2.0.5 componentwise ((2,1) > (2,0,5))."
+    }
+  ]
+}

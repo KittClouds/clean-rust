@@ -1,0 +1,54 @@
+{
+  "schema": "ff-receipt/v01",
+  "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
+  "work_package": "FFQ-07",
+  "receipt": "ff07-final-matrix-v01",
+  "status": "verified",
+  "verified_commit": "6a178115af6ca4450cffbc322c1104a3ce4242b8",
+  "verified_commit_note": "FF-G4 test commit. The crate source tree is 5cd86e4e, the same as the timing run at 5a24e3df. The release candidate e19c5d36 adds a README wording change and a rust-version change, and is verified separately in receipts/ff07-candidate-release-v01.json.",
+  "method": "git archive of the verified commit into a clean directory, then the commands below. No file from the working tree is used.",
+  "toolchain": {
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "commands": [
+    "cargo test --locked --no-fail-fast",
+    "cargo test --locked --no-fail-fast --no-default-features",
+    "cargo test --locked --no-fail-fast --features mmap",
+    "cargo test --locked --no-fail-fast --features pulse",
+    "cargo test --locked --no-fail-fast --all-features",
+    "cargo test --locked --no-fail-fast --release",
+    "cargo clippy --locked --all-targets",
+    "cargo clippy --locked --all-targets --all-features",
+    "cargo fmt --check"
+  ],
+  "results": {
+    "default": {"exit": 0, "passed": 98, "failed": 0, "binaries": {"unit": 29, "e2e": 18, "ff01_independent_oracle": 4, "ff02_malformed_and_persistence": 9, "ff03_concurrency": 8, "ff04_bulk_equivalence": 2, "g4_search_enumeration": 2, "v02_contracts": 21, "v02_differential": 3, "doctests": 2}},
+    "no_default_features": {"exit": 0, "passed": 81, "failed": 0},
+    "mmap": {"exit": 0, "passed": 99, "failed": 0},
+    "pulse": {"exit": 0, "passed": 98, "failed": 0},
+    "all_features": {"exit": 0, "passed": 99, "failed": 0},
+    "release_default": {"exit": 0, "passed": 98, "failed": 0},
+    "clippy_default": {"exit": 0, "diagnostics": 0},
+    "clippy_all_features": {"exit": 0, "diagnostics": 0},
+    "fmt_check": {"exit": 1, "hunks": 23, "new_hunks_in_ffq_files": 0, "note": "The 23 hunks are the pre-FFQ baseline in protected lines of arena_failure_tests.rs, core.rs, map/arena.rs, predicate_differential_tests.rs, rollback_tests.rs, types.rs, v02_contracts.rs and v02_differential.rs. The FFQ-added files are formatted. The count matches the FFQ-05 baseline. Decision D-7 in the residual ledger."}
+  },
+  "logs_sha256": {
+    "ffq07-final-status.txt": "0ca9a9dbcc6a740ee8e854cee2f1c9d7414a3a9f477ba3f91e6e0a3c06f09dfe",
+    "ffq07-final-default.log": "21fe1260321c0766e14dc7937645f6433933886b543b1f2969cc0e20f8bf61dc",
+    "ffq07-final-nodefault.log": "8dca3b09550b3616e5fad4659c0abc9b3c802a7c5555211ee7b808068e224a70",
+    "ffq07-final-mmap.log": "bbc8b0f2802c7e75846ab1ff824112ebc03097b7af421f79dd230d382e44fa71",
+    "ffq07-final-pulse.log": "e6daf791e2500a3c4a4a3f6cfca0b55c8f26da69fafb9e4f01b4d3a46c2b0c92",
+    "ffq07-final-allfeatures.log": "9508e0057d041b39f167ff571cce5738fad346b0cad99c8af5580c748a347dac",
+    "ffq07-final-release.log": "a54d61749a0e3e4655bd31d61c688c9b0affc7ae00eb163e622bc907faf93321",
+    "ffq07-final-clippy.log": "34569cb328432cb6c96cf1d2a41277be1939a4e6404680003af820d302c492b4",
+    "ffq07-final-clippy-allfeatures.log": "547431b1454ca6ab35d7cd5a84de42eab450dafe9343bf760788a93bec64baf5",
+    "ffq07-final-fmt.log": "ce1c3ea5cbc7620c2231eb04ae379c262ab9f24066ab1d47bd35107d6423293c"
+  },
+  "evidence_location": "Logs are in the session scratchpad and are not committed. This receipt and its hashes are the record.",
+  "review": {"kind": "ai_only", "reviewers": []},
+  "notes": [
+    "The per-feature counts differ from the FFQ-05 receipt (mmap 78, pulse 77 there; 99 and 98 here). Default and all-features agree after the two bulk tests and the two G4 tests are added. The gap is recorded as residual X-1. The frozen logs are the record.",
+    "The default run's ff01 oracle took about 390 s in the debug profile. The release run passed the same oracle in 56.01 s."
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "hm00-s3-examination-receipt-v02",
+  "gates": {
+    "v02_packet_integrity": {
+      "pass": true,
+      "zip_sha256": "9e6a1570f3c5ed340c5c6ffe6a7e446cc897743e537351bd92e24f259cc00f30",
+      "files_verified": 7
+    },
+    "native_donor_parity": {
+      "pass": true,
+      "torch_version": "2.9.0+cpu",
+      "rust_bridge": {
+        "schema": "hm00-native-donor-parity-v1",
+        "chiasma_quotient_states": 16,
+        "chiasma_cells_verified": 16,
+        "chiasma_transitions_verified": 64,
+        "grimoire_k0_canonical": "(or (and (rel P@1 (u (ref e1)) (v (ref e2))) (rel R@1 (u (ref e0)) (v (ref e1)))) (and (rel P@1 (u (ref e2)) (v (ref e2))) (rel R@1 (u (ref e0)) (v (ref e2)))))",
+        "grimoire_k0_id_tag": "07eb0fadb296371cae0eb2f3f4afdc90589739501abb350af1f0850bb9fc6d04",
+        "grimoire_k0_unsupported_rejected": true,
+        "grimoire_forge_bd_and_top_bot": [
+          0,
+          1
+        ],
+        "grimoire_forge_bd_or_top_bot": [
+          1,
+          0
+        ],
+        "status": "PASS"
+      },
+      "h3_restore_max_abs_err": 0.0,
+      "h3_trainable_grad_tensors": 27
+    },
+    "bitset_and_belnap_boundaries": {
+      "pass": true,
+      "sizes_tested": [
+        63,
+        64,
+        65,
+        129
+      ],
+      "comp_pair_nodes": 15,
+      "comp_all16_nodes": 240
+    },
+    "menagerie_w01_to_w09": {
+      "W01_W08_W09_packet_parity": {
+        "pass": true,
+        "ledger_cases": 870
+      },
+      "W02_silent_eye": {
+        "pass": true
+      },
+      "W03_labyrinth": {
+        "pass": true,
+        "exact_seq_opt_cost": 3
+      },
+      "W04_false_familiar": {
+        "pass": true
+      },
+      "W05_dormant_seed": {
+        "pass": true,
+        "expanded_nodes": 7,
+        "call_nodes": 3
+      },
+      "W06_broken_memory": {
+        "pass": true
+      },
+      "W07_divided_mind": {
+        "pass": true,
+        "matched_value": "(Fraction(2, 1), 'OBS:obs_coarse')"
+      }
+    },
+    "v01_eden_and_h0_ho_baseline": {
+      "pass": true,
+      "preflight_lifetimes": 12,
+      "h0_certified_correct": "372/372",
+      "h0_certified_abstain": "12/12",
+      "h0_illegal_commits": 0,
+      "ho_mean_obj0_cost": 2.8333333333333335
+    }
+  },
+  "preflight": {
+    "H1": {
+      "sample_transitions": 509,
+      "sample_cpu_s": 6.0,
+      "sample_wall_s": 6.132,
+      "cpu_ms_per_trans": 11.788,
+      "est_max_trans_within_1800s": 152700,
+      "est_lifetimes_at_24k_trans": 141.5,
+      "est_cpu_s_at_24k_trans": 282.9
+    },
+    "H2": {
+      "sample_transitions": 547,
+      "sample_cpu_s": 6.672,
+      "sample_wall_s": 6.794,
+      "cpu_ms_per_trans": 12.197,
+      "est_max_trans_within_1800s": 147574,
+      "est_lifetimes_at_24k_trans": 131.6,
+      "est_cpu_s_at_24k_trans": 292.7
+    },
+    "H3": {
+      "sample_transitions": 522,
+      "sample_cpu_s": 32.438,
+      "sample_wall_s": 32.85,
+      "cpu_ms_per_trans": 62.141,
+      "est_max_trans_within_1800s": 28966,
+      "est_lifetimes_at_24k_trans": 137.9,
+      "est_cpu_s_at_24k_trans": 1491.4
+    },
+    "H4-P": {
+      "sample_transitions": 440,
+      "sample_cpu_s": 5.094,
+      "sample_wall_s": 5.142,
+      "cpu_ms_per_trans": 11.577,
+      "est_max_trans_within_1800s": 155484,
+      "est_lifetimes_at_24k_trans": 163.6,
+      "est_cpu_s_at_24k_trans": 277.8
+    },
+    "H4-M": {
+      "sample_transitions": 391,
+      "sample_cpu_s": 7.188,
+      "sample_wall_s": 7.225,
+      "cpu_ms_per_trans": 18.382,
+      "est_max_trans_within_1800s": 97920,
+      "est_lifetimes_at_24k_trans": 184.1,
+      "est_cpu_s_at_24k_trans": 441.2
+    },
+    "peak_python_traced_mb": 63.47
+  },
+  "s3_total_cpu_s": 63.938,
+  "s3_total_wall_s": 65.124,
+  "status": "PASS_AUTHORIZED_FOR_S4"
+}

@@ -1,0 +1,76 @@
+{
+  "hypotheses": [
+    {
+      "id": "GA-H01",
+      "statement": "Independent admission improves unfamiliar entity recognition over algebraic factorization & joint refit",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "M4_BC3=0.8813 vs M1_JOINT=0.6923 vs M0_ALG=0.5310"
+    },
+    {
+      "id": "GA-H02",
+      "statement": "Conditional typing can remain uncertain without vetoing valid entity admission",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "M4 eF1=0.8813, unk_flagged=15/72"
+    },
+    {
+      "id": "GA-H03",
+      "statement": "Local pair compatibility distinguishes valid nesting from invalid partials beyond unary/flat",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "BC3 nested=1.0000, BC4 flat nested=0.0000, BC2=0.7713"
+    },
+    {
+      "id": "GA-H04",
+      "statement": "Counterfactual supervision + feature invariance reduces spurious orthography dependence",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "M3_ORD=0.8889, M3_INV=0.8889 vs M2_PARENT=0.8854"
+    },
+    {
+      "id": "GA-H05",
+      "statement": "Diverse supervision improves generalization over source-only & redundant at S32",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "SG0=0.3303, SG2=0.5234, SG4=0.5687, SG5=0.4412"
+    },
+    {
+      "id": "GA-H06",
+      "statement": "Small informative acquisition increments outperform matched redundant increments",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "+32 informative=0.5605 vs +32 redundant=0.4575"
+    },
+    {
+      "id": "GA-H07",
+      "statement": "Regularized group-balanced learning helps underserved lowercase/nested groups",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "M4 lowercase=0.7500, nested=1.0000"
+    },
+    {
+      "id": "GA-H08",
+      "statement": "Shared+specialized residuals outperform ordinary pooled under observable modes",
+      "disposition": "NOT_SUPPORTED",
+      "evidence": "M5_SHARED_LOCAL=0.8670 vs pooled M4=0.8813"
+    },
+    {
+      "id": "GA-H09",
+      "statement": "Calibration failures separated from ranking failures via PR/CAL-O + AP",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "M4 AP=0.7769, ECE=0.0398"
+    },
+    {
+      "id": "GA-H10",
+      "statement": "Ambiguous public twins & unsupported ontology distinguished cleanly",
+      "disposition": "PARTIALLY_SUPPORTED",
+      "evidence": "GM10 admitted=72/72, abstained=0; OOO flagged=8/72"
+    },
+    {
+      "id": "GA-H11",
+      "statement": "Independent recognition shares single-traversal kernel within 50/100ms Shortrun",
+      "disposition": "NOT_SUPPORTED",
+      "evidence": "M2_K4=61.79/79.62ms; M2_BC3=69.90/79.61ms"
+    },
+    {
+      "id": "GA-H12",
+      "statement": "Acquisition mechanism operates via fail-closed corpus-independent Atlas adapter",
+      "disposition": "SUPPORTED_WITHIN_SCOPE",
+      "evidence": "12/12 dv-acquisition-v1 fixtures verified"
+    }
+  ]
+}

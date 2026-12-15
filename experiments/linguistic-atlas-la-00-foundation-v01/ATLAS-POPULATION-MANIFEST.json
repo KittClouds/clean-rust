@@ -1,0 +1,85 @@
+{
+  "contract": "linguistic-atlas.atlas-population-manifest/v1",
+  "generated_at_utc": "2026-12-06T06:35:12Z",
+  "populations": {
+    "atlas_a_natural": {
+      "contract": "linguistic-atlas.atlas-a-natural/v1",
+      "generated_at_utc": "2026-12-06T06:35:12Z",
+      "total_documents": 175791,
+      "total_observations": 513564,
+      "partition_document_counts": {
+        "acquisition": 128367,
+        "calibration": 22546,
+        "developmental_evaluation": 24878
+      },
+      "source_document_counts": {
+        "atlas:source:gum:v12.2.0": 227,
+        "atlas:source:litbank:v1": 100,
+        "atlas:source:wnut17:v1": 4403,
+        "atlas:source:crossner:v1": 2821,
+        "atlas:source:multiconer-v2:en:v1": 17649,
+        "atlas:source:few-nerd:v1": 150591
+      },
+      "dv_disposition_counts": {
+        "UNANNOTATED": 57446,
+        "ENTITY_TYPED": 386271,
+        "ENTITY_OUT_OF_ONTOLOGY": 68406,
+        "ENTITY_TYPE_UNKNOWN": 1441
+      },
+      "dv_class_counts": {
+        "Person": 109816,
+        "Place": 141131,
+        "Organization": 86994,
+        "NamedArtifact": 48330
+      },
+      "physical_data_ref": "normalized/documents/documents.parquet + normalized/annotations/observations.parquet"
+    },
+    "atlas_b_contrastive": {
+      "contract": "linguistic-atlas.atlas-b-contrastive/v1",
+      "generated_at_utc": "2026-12-06T06:35:12Z",
+      "total_teaching_records": 9500,
+      "contrast_family_counts": {
+        "valid_nested_pair": 4000,
+        "exact_vs_partial_boundary": 3000,
+        "entity_vs_common_nominal_same_surface": 1000,
+        "conflicting_type_contrast": 1500,
+        "gum_grounded_non_entity": 3500
+      },
+      "proposed_unvalidated_transforms": [
+        {
+          "transform_id": "lowercase_entity_surface_transform_v1",
+          "status": "PROPOSED_UNVALIDATED",
+          "rationale": "Case normalization on named entities requires independent validation where casing distinguishes common nouns from proper names."
+        }
+      ]
+    },
+    "atlas_c_mechanistic": {
+      "contract": "linguistic-atlas.atlas-c-mechanistic/v1",
+      "generated_at_utc": "2026-12-06T06:35:12Z",
+      "mutation_policy": "READ_ONLY_IMMUTABLE_REFERENCES",
+      "referenced_populations": [
+        {
+          "population_id": "atlas:c:dev_original:dv00a2",
+          "source_path": "C:\\code land\\clean-rust\\experiments\\discovery-virus-dv-00a-03a-accessibility-ridge-v01\\POPULATION-MANIFEST.json",
+          "docs": 3840,
+          "corpus_sha256": "1d2026af5b866d1b87c6a35b61383d871bdf71d7df5bea818c373f4c5b08d5d2",
+          "gold_sha256": "57edb85e5d09d5c25e116121a0c68e65c5cfcb5074a41b8480c64313e2d331ed"
+        },
+        {
+          "population_id": "atlas:c:r5_exposed:dv00a2r",
+          "docs": 480,
+          "r5_exposed_sha256": "7d8f1ceec24af501e0cc205ff21588e78683eb1a57cfc1510227ed89b6826c1b"
+        },
+        {
+          "population_id": "atlas:c:ar_fresh:dv00a3a",
+          "docs": 960,
+          "ar_fresh_panel_sha256": "0c4b62703bee7c8c015678c4b465fe8585e4cd367ba583685e762c0c2d5ab6ba"
+        }
+      ]
+    },
+    "atlas_q_qualification": {
+      "status": "RESERVED_UNINSTANTIATED",
+      "qualification": "HOLD"
+    }
+  }
+}

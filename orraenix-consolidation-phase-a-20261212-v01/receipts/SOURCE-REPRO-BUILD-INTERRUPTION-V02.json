@@ -1,0 +1,21 @@
+{
+  "schema": "orraenix-consolidation/source-repro-build-interruption-v2",
+  "status": "INTERRUPTED_RESOURCE_ENVELOPE",
+  "supersedes": "SOURCE-REPRO-BUILD-INTERRUPTION-V01.json",
+  "supersession_scope": "Corrected aggregate execution accounting only; original build start, stop, command and partial log are retained.",
+  "start_utc": "2026-12-12T22:46:31Z",
+  "stopped_utc": "2026-12-12T23:02:10.1163539Z",
+  "elapsed_wall_seconds": 939.116,
+  "approved_aggregate_seconds": 5400,
+  "accounted_aggregate_seconds_estimate": 5600.684,
+  "minimum_estimated_overrun_seconds": 200.684,
+  "estimate_basis": "Receipt-measured wall durations plus 720 seconds for the first interrupted audit compile and 67.330 seconds estimated from the three warm-run throughputs.",
+  "estimate_limit": "Warm-run setup and short command overhead were not fully timed; aggregate may be higher.",
+  "command": "cargo build --locked --release --manifest-path program-infrastructure/kammi-link-v01/Cargo.toml --package kammi-link-mcp --bin kammi-link-gateway",
+  "known_process_pids": [44160, 7552, 35636],
+  "hard_job_commit_cap_bytes": 17179869184,
+  "diagnostic_log": "C:\\code land\\clean-rust\\orraenix-consolidation-phase-a-20261212-v01\\receipts\\SOURCE-REPRO-BUILD-V01.log",
+  "diagnostic_log_bytes": 4948,
+  "diagnostic_log_sha256": "c1dc0a83ec0019fd7ab1e714c083c8dc4981aa0ed9d36450b427507d603a9649",
+  "result": "No executable was produced or compared with the deployed binary. The wrapper was terminated, which closed the Job Object and stopped the compiler child tree."
+}

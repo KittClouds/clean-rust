@@ -1,0 +1,213 @@
+{
+  "receipt": "FIRST-BREATH-GATE-MATRIX",
+  "version": "v02",
+  "supersedes": "memory-ascent-ii-02d-native-vector-organ-v01/receipts/FIRST-BREATH-GATE-MATRIX.json (v01, kept unchanged as history)",
+  "campaign": "memory-ascent-ii-02d-native-vector-organ-v01 with the BC1-03 numerical successor memory-ascent-bc1-03-numerical-successor-v01-20261206",
+  "directive": "MEMORY-ASCENT-II-02D-V01 · THE FIRST BREATH; owner GO: integrate the numerical MCP surface into a successor of BC1-03 and keep the sibling server as an independent diagnostic and consumer harness",
+  "permitted_dispositions": ["PASS", "PASS_SCOPED", "PARTIAL", "FAIL", "NOT_APPLICABLE"],
+  "summary": {
+    "PASS": ["FB-G1", "FB-G5", "FB-G6", "FB-G7", "FB-G10", "FB-G13"],
+    "PASS_SCOPED": ["FB-G0", "FB-G2", "FB-G3", "FB-G4", "FB-G8", "FB-G9", "FB-G11", "FB-G12", "FB-G14", "FB-G15"],
+    "PARTIAL": [],
+    "FAIL": [],
+    "NOT_APPLICABLE": []
+  },
+  "verification_basis": {
+    "repository_head_at_verification": "9be14d2ad466cb20c4b69f492c64b8f8db1e603f (branch lexicon-chrysalis-first-flight-v01)",
+    "v01_tag": "memory-ascent-ii-02d-first-breath-v01 -> b421e1f45c9faf5da2aafa2f0baaa1e5906b625b",
+    "test_summary": "receipts/TEST-SUMMARY-v02.json",
+    "lockfiles": {
+      "ii_02d_workspace": {"sha256": "e2c7bda383bbd81d42cd74e5ecd6d6f37442e8b225b68f61d3c0779f66b240fe", "v01_sha256": "35aa83d464a3aab6652245c5d9a510c34219ba84fb8647ad3b177ac7139cfbee", "change": "one added rusqlite dev-dependency line in memory-ascent-vector, for the G2-1 controls"},
+      "successor_workspace": {"sha256": "a3a22fb5dbc8f7cdf52c0f2a05792350d334331d9bcc513fbeceda3a6b3fd421", "note": "seeded from the II-02D lockfile, then extended by cargo for the gateway and core crates"}
+    },
+    "rust_version_declarations": {
+      "ii_02d_workspace": "1.89 (restored from 1.85). Declaration only: compatibility with 1.89 is not established; the qualified toolchain is 1.96.0.",
+      "bc1_03_core": "1.85 (inherited from the protected BC1-03 original; not changed)",
+      "successor_gateway": "no rust-version declared"
+    }
+  },
+  "gates": [
+    {
+      "gate": "FB-G0",
+      "responsibility": "Source inheritance and numerical implementation correspondence",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "receipts/R-11-PROVENANCE.json: the two unclassified engine test files are classified as newly introduced in commit b421e1f4; neither exists in the vendor copy or in any earlier commit on any ref",
+        "receipts/PORT-DELTA-src.diff: the BC1-03 port differs from the protected original only by four visibility changes in mcp.rs and one re-export in lib.rs; receipts/PORT-DELTA-tests.diff is empty",
+        "README.md, section 'Residual dispositions', F-08: rust-version 1.89 restored as a declaration only"
+      ],
+      "scope": "Source correspondence and targeted regression evidence only. No digest-level comparison against the predecessor fixture was made.",
+      "residuals": ["R-04", "R-11 (classified; owner to confirm)", "R-16 (retained and documented)", "F-08 (declaration restored; compatibility not established; owner to confirm)"]
+    },
+    {
+      "gate": "FB-G1",
+      "responsibility": "Numerical space and occurrence identity",
+      "disposition": "PASS",
+      "evidence": [
+        "v01 evidence unchanged: test identity_is_content_addressed; test rebuilding_is_deterministic_and_republication_leaves_the_store_unchanged",
+        "organ suite, 28 passed, including the identity and rebuild tests (receipts/build-logs/v02-organ-fault-injection.log)"
+      ],
+      "scope": "NumericalSpaceId, GenerationId and RepresentationId are durable and content-addressed. ActivationId is process-local by design.",
+      "residuals": []
+    },
+    {
+      "gate": "FB-G2",
+      "responsibility": "Representation and generation integrity",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "receipts/CONTROLS-G2-1-AND-INTERRUPTION.json: a_corrupted_quantized_payload_is_refused_at_activation_and_the_prior_activation_survives: ok",
+        "receipts/CONTROLS-G2-1-AND-INTERRUPTION.json: a_corrupted_exact_page_is_refused_at_refined_activation_and_the_prior_activation_survives: ok",
+        "v01 engine-boundary tamper control: stored_representation_is_refused_under_a_foreign_authority_or_after_tampering"
+      ],
+      "scope": "G2-1 is closed for activation: a store-level corruption of the quantized payload or an exact page is refused at activation, the prior activation keeps answering bit-identically, and the store integrity check reports exactly the corrupted payload. Post-activation per-call digest rechecks run on the same code path but are not attacked separately by these controls.",
+      "residuals": []
+    },
+    {
+      "gate": "FB-G3",
+      "responsibility": "Approximate acquisition parity",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "v01 evidence unchanged: approximate_acquisition_is_bit_identical_to_the_engine; wire_answers_match_native_answers_bitwise; receipts/final-02/INHERITED-POPULATION-PROBE-final-02.json",
+        "successor composite: numerical_answers_are_byte_identical_to_the_sibling_server, gateway suite 11 of 11 passing",
+        "receipts/PHASE-PROBE-before-optimization.json: 80 of 80 measured answers identical to acquire in every configuration and mode"
+      ],
+      "scope": "Parity is against the engine's direct search, not against predecessor digests (R-04). Approximate recall is reported and not gated: mean 0.594 at 2 bits and 0.875 at 4 bits on the inherited population.",
+      "residuals": ["R-04", "R-06"]
+    },
+    {
+      "gate": "FB-G4",
+      "responsibility": "Exact-backed shortlist refinement parity",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "v01 evidence unchanged: refined_rerank_is_bitwise_identical_to_the_engine_rerank; refined_scores_are_exact_f32_inner_products_over_the_shortlist",
+        "receipts/PHASE-PROBE-before-optimization.json: shortlist_exact_refined answers identical to acquire, 80 of 80 in each exact configuration"
+      ],
+      "scope": "Refined results are exact only over the depth-D shortlist. Top-10 equals the brute-force top-10 for 9 of 16 queries at 2 bits and 16 of 16 at 4 bits.",
+      "residuals": ["R-05"]
+    },
+    {
+      "gate": "FB-G5",
+      "responsibility": "Compressed-only retention and restoration",
+      "disposition": "PASS",
+      "evidence": [
+        "v01 evidence unchanged: receipts/FIRST-BREATH-LIFECYCLE-RECEIPT.json in the II-02D folder; test reopened_store_and_backup_restore_the_same_numerical_answers"
+      ],
+      "scope": "Compressed-only restoration is exercised in the standalone consumer. Exact-backed restoration is exercised in the same run.",
+      "residuals": []
+    },
+    {
+      "gate": "FB-G6",
+      "responsibility": "Publication and revision eligibility",
+      "disposition": "PASS",
+      "evidence": [
+        "v01 evidence unchanged: refused_publication_leaves_the_store_and_active_pointer_unchanged; revision_replacement_keeps_previous_attempts_readable"
+      ],
+      "scope": "Covers the refusals exercised by the tests above. The full admission and eligibility rule set is not enumerated here.",
+      "residuals": []
+    },
+    {
+      "gate": "FB-G7",
+      "responsibility": "Activation, release and historical access",
+      "disposition": "PASS",
+      "evidence": [
+        "v01 evidence unchanged: profile_requirements_are_enforced_without_fallback; failed_activation_leaves_the_previous_activation_intact; acquisition_rechecks_currentness_on_every_call; retirement_makes_generations_stale_and_keeps_history; release_returns_to_dormancy_without_touching_the_store"
+      ],
+      "scope": "Release returns the organ to dormancy and leaves the store unchanged. The organ claims no reduction of operating-system working set on release.",
+      "residuals": []
+    },
+    {
+      "gate": "FB-G8",
+      "responsibility": "Resource admission and malformed-input safety",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "v01 evidence unchanged: admission_refuses_out_of_envelope_inputs; acquisition_admission_is_checked_before_any_work; wire_frames_are_bounded_and_structured; oversized_responses_are_refused_with_a_structured_error",
+        "successor gateway: an oversized frame is discarded with a structured refusal and the session continues (composite test an_oversized_frame_is_discarded_and_the_session_continues)",
+        "successor Job-object ceiling of 256 MiB: see FB-G15"
+      ],
+      "scope": "The 256 MiB activation budget is checked in admission code. The 256 MiB Job-object limit is enforced by the successor gateway itself (FB-G15). The sibling first-breath-mcp is a harness and is not Job-bound.",
+      "residuals": []
+    },
+    {
+      "gate": "FB-G9",
+      "responsibility": "Permissions and completeness semantics",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "v01 evidence unchanged: permission_removes_denied_occurrences_before_scores_leave_the_organ; receipts/FIRST-BREATH-CROSS-ORGAN-RECEIPT.json in the II-02D folder"
+      ],
+      "scope": "Refined results under permission are restricted to the shortlist (R-07). The lexical engine returns candidates with no permission filter; the consumer filters them before reading evidence (R-08).",
+      "residuals": ["R-07", "R-08"]
+    },
+    {
+      "gate": "FB-G10",
+      "responsibility": "Cross-organ source correspondence",
+      "disposition": "PASS",
+      "evidence": [
+        "v01 evidence unchanged: receipts/FIRST-BREATH-CROSS-ORGAN-RECEIPT.json in the II-02D folder (120 of 120 evidence items; 12 of 12 byte comparisons)"
+      ],
+      "scope": "Synthetic 12-topic fixture with 60 sources. No semantic claim.",
+      "residuals": ["R-14"]
+    },
+    {
+      "gate": "FB-G11",
+      "responsibility": "Integrated resource and lifecycle economics",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "receipts/PHASE-OPTIMIZATION-DECISION.json: four acquisition phases measured per call on the integrated path, two baseline runs and one trial run",
+        "receipts/PHASE-PROBE-before-optimization.json, receipts/PHASE-PROBE-before-optimization-rerun.json, receipts/PHASE-PROBE-after-optimization.json",
+        "receipts/PHASE-OPTIMIZATION-DECISION.json: R-09 suspicion not supported. In the two baseline runs, currentness_read_set is 8% to 17% of per-call total and metadata_integrity is 82% to 91%"
+      ],
+      "scope": "Single-host runs on a shared machine, not benchmarks (R-12). The historical comparison values are not a matched benchmark. No optimization is adopted: a trial change was measured, found not material, and withdrawn.",
+      "residuals": ["R-03", "R-09 (measured; the per-call integrity cost is inherent to the current verification contract)", "R-12"]
+    },
+    {
+      "gate": "FB-G12",
+      "responsibility": "Native and bounded gateway interface",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "successor composite: one gateway process exposes the 8 inherited tools and the 6 numerical tools (14 tools); tools_list merges the two rosters exactly once each (test tools_list_merges_the_two_rosters_exactly_once_each)",
+        "receipts/build-logs/v02-gateway-tests.log: 11 passed",
+        "sibling first-breath-mcp kept as an independent diagnostic and consumer harness; its own suite is unchanged in v01 and was exercised by the composite comparisons"
+      ],
+      "scope": "The numerical tools cannot build or publish generations. The inherited protected gateway binary is not modified; the successor is a separate versioned gateway (0.4.0).",
+      "residuals": ["R-15"]
+    },
+    {
+      "gate": "FB-G13",
+      "responsibility": "Recovery and backup restoration",
+      "disposition": "PASS",
+      "evidence": [
+        "receipts/CONTROLS-G2-1-AND-INTERRUPTION.json: interrupted_publication_leaves_no_partial_state_and_replays_cleanly, ok, with the stronger control: hook marker, abnormal termination, unchanged durable state (evidence correction b)",
+        "v01 evidence unchanged: test reopened_store_and_backup_restore_the_same_numerical_answers"
+      ],
+      "scope": "Recovery and backup restoration are demonstrated in process. Cross-host restore is not claimed.",
+      "residuals": ["R-13"]
+    },
+    {
+      "gate": "FB-G14",
+      "responsibility": "Reproducible release and consumer documentation",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "receipts/FIRST-BREATH-RELEASE-MANIFEST-v02.json: base commit, source, lockfile and executable hashes, receipt hashes",
+        "receipts/TEST-SUMMARY-v02.json: commands run with --locked; fmt, clippy and tests with exit codes",
+        "README.md"
+      ],
+      "scope": "No clean-checkout rebuild or independent builder reproduction was performed. The successor workspace is untracked in this branch's index, so the manifest hashes are the authority for what was built. One command, cargo fmt --all, failed on a Windows path-length error; the per-package check was run instead and is recorded.",
+      "residuals": ["R-18"]
+    },
+    {
+      "gate": "FB-G15",
+      "responsibility": "Successor gateway integration: Job-object ceiling, fail-closed startup, local-process authority",
+      "disposition": "PASS_SCOPED",
+      "evidence": [
+        "receipts/JOB-SELF-TEST.json: process_in_job true; limit read back 268435456; 1 MiB commit succeeds; 320 MiB commit refused with Win32 error 1455",
+        "test the_gateway_enforces_the_256_mib_ceiling_on_itself_and_proves_it_with_a_commit_probe: ok",
+        "src/main.rs: the ceiling is applied before any store is opened or any frame is read; any failure returns 'fail closed'",
+        "src/job.rs: non-Windows builds refuse to start",
+        "no network code in the gateway, the ported core or the organ crates (search for TcpListener, TcpStream, UdpSocket, std::net, tokio, hyper: no matches)",
+        "--numerical-store must already exist; the gateway never creates one (test a_numerical_store_that_does_not_exist_is_refused_and_never_created)"
+      ],
+      "scope": "Enforcement is by the gateway process on itself, on Windows. The fail-closed branch is shown by construction and by the non-Windows refusal; no injected failure of each step was run. The historical limit applies to the gateway process only.",
+      "residuals": ["R-02 (closed for the gateway path; not a property of the sibling harness)", "R-17 (preserved: local-process authority)"]
+    }
+  ]
+}

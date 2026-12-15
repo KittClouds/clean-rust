@@ -1,0 +1,114 @@
+{
+  "schema": "abyss.wild_body.attempt_ledger.v2",
+  "campaign": "abyss-wild-body-01-v01",
+  "history_reconstruction": {
+    "A001": {
+      "status": "EXACT",
+      "bytes": 3182,
+      "sha256": "d679a25f073b6e2607824ff261fdf9f9f3f236483cd730b1b363566447e4f2b3"
+    },
+    "A000": {
+      "status": "PRESERVED_HASH_MISMATCH_NOT_USED",
+      "bytes": 3182,
+      "sha256": "9b62bfe7256fb4993a16e695d4b19bfe076169f048d38b0ede435638795b0ce5",
+      "expected_sha256": "d679a25f073b6e2607824ff261fdf9f9f3f236483cd730b1b363566447e4f2b3"
+    }
+  },
+  "rust_checks": [
+    {
+      "exit": 101,
+      "status": "FAILED_COMPILE",
+      "diagnostics": "five type/ownership errors; corrected",
+      "evidence": "results/WB-00-CARGO-ALL-TARGETS-V001.stderr.txt",
+      "attempt": "V001"
+    },
+    {
+      "status": "INTERRUPTED_UNVERIFIED",
+      "cause": "WMI process-tree sampler exhausted system process inventory",
+      "evidence": "results/WB-00-CARGO-ALL-TARGETS-V002-WMI-SAMPLER-FAILURE.json",
+      "attempt": "V002"
+    },
+    {
+      "exit": 101,
+      "status": "FAILED_TEST_ASSERTION",
+      "cause": "conditional fixture permitted branch-independent sufficiency; answer contract strengthened to encode branch",
+      "evidence": "results/WB-00-CARGO-ALL-TARGETS-V003.stdout.txt",
+      "attempt": "V003"
+    },
+    {
+      "tests": 9,
+      "exit": 0,
+      "status": "PASS",
+      "attempt": "V004"
+    },
+    {
+      "tests": 9,
+      "exit": 0,
+      "status": "PASS",
+      "attempt": "V005"
+    },
+    {
+      "tests": 9,
+      "exit": 0,
+      "status": "PASS",
+      "attempt": "V006"
+    },
+    {
+      "tests": 9,
+      "exit": 0,
+      "status": "PASS",
+      "attempt": "V007"
+    }
+  ],
+  "native_runs": [
+    {
+      "exit": 0,
+      "status": "PASS",
+      "report": "results/WB-PE-01-TO-05-NATIVE-RECEIPT-V01.json",
+      "attempt": "V001"
+    },
+    {
+      "exit": 0,
+      "status": "PASS",
+      "report": "results/WB-PE-01-TO-05-NATIVE-RECEIPT-V02.json",
+      "attempt": "V002"
+    },
+    {
+      "exit": 0,
+      "status": "PASS",
+      "report": "results/WB-PE-01-TO-05-NATIVE-RECEIPT-V03.json",
+      "attempt": "V003"
+    },
+    {
+      "exit": 0,
+      "status": "PASS",
+      "report": "results/WB-PE-01-TO-05-NATIVE-RECEIPT-V04.json",
+      "attempt": "V004"
+    }
+  ],
+  "independent_verification": [
+    {
+      "exit": 0,
+      "status": "PASS",
+      "attempt": "V001"
+    },
+    {
+      "exit": 0,
+      "status": "PASS",
+      "attempt": "V002"
+    },
+    {
+      "exit": 0,
+      "status": "PASS",
+      "attempt": "V003"
+    },
+    {
+      "exit": 0,
+      "status": "PASS",
+      "receipt": "results/WB-05-INDEPENDENT-PARITY-RECEIPT-V04.json",
+      "attempt": "V004"
+    }
+  ],
+  "resource_policy": "V03; 1 GiB sampled configured-process-family threshold; 900 s wall guard; no hard OS caps; sampler process names and scope in each run receipt",
+  "full_history_census": false
+}

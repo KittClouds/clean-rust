@@ -1,0 +1,57 @@
+{
+  "schema": "grimoire.gr00.v02.gate-e-checks.v01",
+  "scope": "GR-00 SISA-K0 v02 development gate E checks; terminal gate is not run",
+  "checks": [
+    {
+      "check": "build example runner",
+      "exit": 0,
+      "pass": true
+    },
+    {
+      "check": "cargo fmt --check",
+      "exit": 0,
+      "pass": true
+    },
+    {
+      "check": "cargo clippy --all-targets -D warnings",
+      "exit": 0,
+      "pass": true
+    },
+    {
+      "check": "cargo test -p grimoire-k0 --offline",
+      "exit": 0,
+      "passed": 70,
+      "failed": 0,
+      "pass": true
+    },
+    {
+      "check": "deterministic replay: two runs of the Rust runner on the development population",
+      "run_1_stdout_sha256": "3a62dd7c114e8641703730c1e37121e758fa8eaac8acf56c10ccd9172d33fcbe",
+      "run_2_stdout_sha256": "3a62dd7c114e8641703730c1e37121e758fa8eaac8acf56c10ccd9172d33fcbe",
+      "pass": true
+    },
+    {
+      "check": "no unsafe code in kernel source; crate forbids it",
+      "unsafe_hits": [],
+      "forbid_present": true,
+      "pass": true
+    },
+    {
+      "check": "external crates are the sha2 0.10 closure only",
+      "external_crates": [
+        "block-buffer",
+        "cfg-if",
+        "cpufeatures",
+        "crypto-common",
+        "digest",
+        "generic-array",
+        "libc",
+        "sha2",
+        "typenum",
+        "version_check"
+      ],
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

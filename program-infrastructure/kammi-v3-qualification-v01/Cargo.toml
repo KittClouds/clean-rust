@@ -1,0 +1,29 @@
+[package]
+name = "kammi-v3-qualification-v01"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "Phase 1.5 qualification suite and failure-injection harness for standalone Kammi V3 daemon (kammid + kammi-mcp)."
+
+[workspace]
+
+[dependencies]
+anyhow = "1.0"
+kammi-v3-core = { path = "../kammi-v3/crates/kammi-v3-core" }
+kammi-v3-graph = { path = "../kammi-v3/crates/kammi-v3-graph" }
+kammi-v3-mcp = { path = "../kammi-v3/crates/kammi-v3-mcp" }
+kammi-v3-phoenix-bridge = { path = "../kammi-v3/crates/kammi-v3-phoenix-bridge" }
+mentedb-core = "0.48.1"
+mentedb-graph = "0.48.1"
+mentedb-storage = "0.48.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tempfile = "3.15"
+tokio = { version = "1.44", features = ["full"] }
+uuid = { version = "1.12", features = ["v4", "serde"] }
+
+[[bin]]
+name = "run-qualification-v01"
+path = "src/bin/run_qualification_v01.rs"

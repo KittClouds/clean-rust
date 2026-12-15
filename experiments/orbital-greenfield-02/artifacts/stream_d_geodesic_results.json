@@ -1,0 +1,565 @@
+{
+  "contract": "orbital.stream-d-geodesic-recruitment/v1",
+  "runs": [
+    {
+      "model_id": "gemma300_q4",
+      "dataset": "h0_scale",
+      "note": "Exposed DEV dataset (never confirmatory H1).",
+      "typed_channel_census": {
+        "ast_parent": {
+          "edge_count": 4200,
+          "raw_mean_cos": 0.4723440814252146,
+          "centered_mean_cos": 0.16862227605704558,
+          "shuffled_centered_cos": -0.007078222380318402,
+          "excess_coherence": 0.175700498437364
+        },
+        "ast_sibling": {
+          "edge_count": 2062,
+          "raw_mean_cos": 0.6465740200560453,
+          "centered_mean_cos": 0.3779983353618263,
+          "shuffled_centered_cos": 0.004316695584703345,
+          "excess_coherence": 0.373681639777123
+        },
+        "v3_kind_9": {
+          "edge_count": 8,
+          "raw_mean_cos": 0.6454794959281909,
+          "centered_mean_cos": 0.3933680821353227,
+          "shuffled_centered_cos": 0.13346205953020537,
+          "excess_coherence": 0.2599060226051173
+        }
+      },
+      "policies": {
+        "ordinary_cosine": {
+          "n_queries": 24,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.5746527777777778,
+          "ndcg_at_10": 0.47759729140490004,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 0.0
+        },
+        "static_seeded_graph_only_pool": {
+          "n_queries": 24,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.5751157407407407,
+          "ndcg_at_10": 0.4778312497143742,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 22.583333333333332
+        },
+        "static_seeded_graph_boost_003": {
+          "n_queries": 24,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.5542824074074074,
+          "ndcg_at_10": 0.4650915171291325,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 22.583333333333332
+        },
+        "graph_free_rf_alpha_0.12": {
+          "n_queries": 24,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.5740079365079365,
+          "ndcg_at_10": 0.48371750635213234,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9928086358538663,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.12": {
+          "n_queries": 24,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.5723214285714285,
+          "ndcg_at_10": 0.48193169512056283,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9928086358538663,
+          "mean_extra_scans_per_query": 5062.583333333333
+        },
+        "angle_matched_spherical_log_alpha_0.12": {
+          "n_queries": 24,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.548015873015873,
+          "ndcg_at_10": 0.4718266844129171,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9928086358538663,
+          "mean_extra_scans_per_query": 5062.583333333333
+        },
+        "graph_free_rf_alpha_0.20": {
+          "n_queries": 24,
+          "recall_at_10": 0.5833333333333334,
+          "mrr_at_10": 0.5948412698412698,
+          "ndcg_at_10": 0.48820892455075277,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9800665778412417,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.20": {
+          "n_queries": 24,
+          "recall_at_10": 0.5694444444444444,
+          "mrr_at_10": 0.5704861111111111,
+          "ndcg_at_10": 0.4671406277679699,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9800665778412417,
+          "mean_extra_scans_per_query": 5062.583333333333
+        },
+        "angle_matched_spherical_log_alpha_0.20": {
+          "n_queries": 24,
+          "recall_at_10": 0.5694444444444444,
+          "mrr_at_10": 0.5496527777777778,
+          "ndcg_at_10": 0.4599240938072661,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9800665778412417,
+          "mean_extra_scans_per_query": 5062.583333333333
+        },
+        "clipped_spherical_log_a020_max80deg": {
+          "n_queries": 24,
+          "recall_at_10": 0.5694444444444444,
+          "mrr_at_10": 0.5496527777777778,
+          "ndcg_at_10": 0.4599240938072661,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9800665778412417,
+          "mean_extra_scans_per_query": 5062.583333333333
+        },
+        "graph_free_rf_alpha_0.30": {
+          "n_queries": 24,
+          "recall_at_10": 0.5972222222222222,
+          "mrr_at_10": 0.5779431216931216,
+          "ndcg_at_10": 0.483641052525597,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 0.9553364891256061,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.30": {
+          "n_queries": 24,
+          "recall_at_10": 0.5694444444444444,
+          "mrr_at_10": 0.5601851851851851,
+          "ndcg_at_10": 0.4621818278852145,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9553364891256061,
+          "mean_extra_scans_per_query": 5062.583333333333
+        },
+        "angle_matched_spherical_log_alpha_0.30": {
+          "n_queries": 24,
+          "recall_at_10": 0.5694444444444444,
+          "mrr_at_10": 0.5636574074074073,
+          "ndcg_at_10": 0.4633033702636915,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9553364891256061,
+          "mean_extra_scans_per_query": 5062.583333333333
+        }
+      }
+    },
+    {
+      "model_id": "jina_v5_nano_q4f16",
+      "dataset": "h0_scale",
+      "note": "Exposed DEV dataset (never confirmatory H1).",
+      "typed_channel_census": {
+        "ast_parent": {
+          "edge_count": 4200,
+          "raw_mean_cos": 0.4144952527470061,
+          "centered_mean_cos": 0.16617991135030083,
+          "shuffled_centered_cos": -0.004316771583976434,
+          "excess_coherence": 0.17049668293427728
+        },
+        "ast_sibling": {
+          "edge_count": 2062,
+          "raw_mean_cos": 0.5442869765062145,
+          "centered_mean_cos": 0.333543664627255,
+          "shuffled_centered_cos": 0.002415008865637293,
+          "excess_coherence": 0.3311286557616177
+        },
+        "v3_kind_9": {
+          "edge_count": 8,
+          "raw_mean_cos": 0.569628348613457,
+          "centered_mean_cos": 0.37519936717214014,
+          "shuffled_centered_cos": 0.08542454359714874,
+          "excess_coherence": 0.2897748235749914
+        }
+      },
+      "policies": {
+        "ordinary_cosine": {
+          "n_queries": 24,
+          "recall_at_10": 0.5555555555555555,
+          "mrr_at_10": 0.5594246031746032,
+          "ndcg_at_10": 0.4648278707735794,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 0.0
+        },
+        "static_seeded_graph_only_pool": {
+          "n_queries": 24,
+          "recall_at_10": 0.625,
+          "mrr_at_10": 0.5594246031746032,
+          "ndcg_at_10": 0.49379057350042865,
+          "total_new_gold_recovered_vs_cosine": 5,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 26.208333333333332
+        },
+        "static_seeded_graph_boost_003": {
+          "n_queries": 24,
+          "recall_at_10": 0.611111111111111,
+          "mrr_at_10": 0.563640873015873,
+          "ndcg_at_10": 0.4869601038853739,
+          "total_new_gold_recovered_vs_cosine": 4,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 26.208333333333332
+        },
+        "graph_free_rf_alpha_0.12": {
+          "n_queries": 24,
+          "recall_at_10": 0.5694444444444443,
+          "mrr_at_10": 0.5582010582010581,
+          "ndcg_at_10": 0.4656510747509186,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9928086358538663,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.12": {
+          "n_queries": 24,
+          "recall_at_10": 0.5625,
+          "mrr_at_10": 0.5649801587301587,
+          "ndcg_at_10": 0.4696535059344662,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9928086358538663,
+          "mean_extra_scans_per_query": 5066.208333333333
+        },
+        "angle_matched_spherical_log_alpha_0.12": {
+          "n_queries": 24,
+          "recall_at_10": 0.5625,
+          "mrr_at_10": 0.5580357142857143,
+          "ndcg_at_10": 0.46453329360492557,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9928086358538663,
+          "mean_extra_scans_per_query": 5066.208333333333
+        },
+        "graph_free_rf_alpha_0.20": {
+          "n_queries": 24,
+          "recall_at_10": 0.5694444444444443,
+          "mrr_at_10": 0.5543816137566138,
+          "ndcg_at_10": 0.4616272470497622,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9800665778412417,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.20": {
+          "n_queries": 24,
+          "recall_at_10": 0.548611111111111,
+          "mrr_at_10": 0.5608134920634921,
+          "ndcg_at_10": 0.4627276552653908,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9800665778412417,
+          "mean_extra_scans_per_query": 5066.208333333333
+        },
+        "angle_matched_spherical_log_alpha_0.20": {
+          "n_queries": 24,
+          "recall_at_10": 0.548611111111111,
+          "mrr_at_10": 0.5399801587301587,
+          "ndcg_at_10": 0.4473497283308682,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9800665778412417,
+          "mean_extra_scans_per_query": 5066.208333333333
+        },
+        "clipped_spherical_log_a020_max80deg": {
+          "n_queries": 24,
+          "recall_at_10": 0.548611111111111,
+          "mrr_at_10": 0.5399801587301587,
+          "ndcg_at_10": 0.4473497283308682,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9800665778412417,
+          "mean_extra_scans_per_query": 5066.208333333333
+        },
+        "graph_free_rf_alpha_0.30": {
+          "n_queries": 24,
+          "recall_at_10": 0.5694444444444444,
+          "mrr_at_10": 0.4720899470899471,
+          "ndcg_at_10": 0.41797962046266157,
+          "total_new_gold_recovered_vs_cosine": 3,
+          "mean_cos_q_to_steered_q": 0.9553364891256061,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.30": {
+          "n_queries": 24,
+          "recall_at_10": 0.548611111111111,
+          "mrr_at_10": 0.48194444444444445,
+          "ndcg_at_10": 0.42404759142557996,
+          "total_new_gold_recovered_vs_cosine": 3,
+          "mean_cos_q_to_steered_q": 0.9553364891256061,
+          "mean_extra_scans_per_query": 5066.208333333333
+        },
+        "angle_matched_spherical_log_alpha_0.30": {
+          "n_queries": 24,
+          "recall_at_10": 0.548611111111111,
+          "mrr_at_10": 0.48194444444444445,
+          "ndcg_at_10": 0.42746459567215006,
+          "total_new_gold_recovered_vs_cosine": 3,
+          "mean_cos_q_to_steered_q": 0.9553364891256061,
+          "mean_extra_scans_per_query": 5066.208333333333
+        }
+      }
+    },
+    {
+      "model_id": "gemma300_q4",
+      "dataset": "h0",
+      "note": "Exposed DEV dataset (never confirmatory H1).",
+      "typed_channel_census": {
+        "v3_kind_9": {
+          "edge_count": 8,
+          "raw_mean_cos": 0.6454794941750006,
+          "centered_mean_cos": 0.40347889066606046,
+          "shuffled_centered_cos": 0.22687108956988078,
+          "excess_coherence": 0.17660780109617968
+        }
+      },
+      "policies": {
+        "ordinary_cosine": {
+          "n_queries": 20,
+          "recall_at_10": 0.7708333333333333,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7176013773733481,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 0.0
+        },
+        "static_seeded_graph_only_pool": {
+          "n_queries": 20,
+          "recall_at_10": 0.7708333333333333,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7176013773733481,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 0.35
+        },
+        "static_seeded_graph_boost_003": {
+          "n_queries": 20,
+          "recall_at_10": 0.7708333333333333,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7181491777050961,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 0.35
+        },
+        "graph_free_rf_alpha_0.12": {
+          "n_queries": 20,
+          "recall_at_10": 0.8125,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7368338827616172,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9928086358538663,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.12": {
+          "n_queries": 20,
+          "recall_at_10": 0.7708333333333333,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7157859645667471,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9982021589634666,
+          "mean_extra_scans_per_query": 127.1
+        },
+        "angle_matched_spherical_log_alpha_0.12": {
+          "n_queries": 20,
+          "recall_at_10": 0.7708333333333333,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7157859645667471,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9982021589634666,
+          "mean_extra_scans_per_query": 127.1
+        },
+        "graph_free_rf_alpha_0.20": {
+          "n_queries": 20,
+          "recall_at_10": 0.8125,
+          "mrr_at_10": 0.8833333333333334,
+          "ndcg_at_10": 0.7474688549198388,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9800665778412417,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.20": {
+          "n_queries": 20,
+          "recall_at_10": 0.7708333333333333,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7157859645667471,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9950166444603106,
+          "mean_extra_scans_per_query": 127.1
+        },
+        "angle_matched_spherical_log_alpha_0.20": {
+          "n_queries": 20,
+          "recall_at_10": 0.7708333333333333,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7157859645667471,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9950166444603104,
+          "mean_extra_scans_per_query": 127.1
+        },
+        "clipped_spherical_log_a020_max80deg": {
+          "n_queries": 20,
+          "recall_at_10": 0.7708333333333333,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7157859645667471,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9950166444603104,
+          "mean_extra_scans_per_query": 127.1
+        },
+        "graph_free_rf_alpha_0.30": {
+          "n_queries": 20,
+          "recall_at_10": 0.8125,
+          "mrr_at_10": 0.8333333333333333,
+          "ndcg_at_10": 0.7121098213684243,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9553364891256061,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.30": {
+          "n_queries": 20,
+          "recall_at_10": 0.7708333333333333,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7123171703860756,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9888341222814014,
+          "mean_extra_scans_per_query": 127.1
+        },
+        "angle_matched_spherical_log_alpha_0.30": {
+          "n_queries": 20,
+          "recall_at_10": 0.7708333333333333,
+          "mrr_at_10": 0.8583333333333334,
+          "ndcg_at_10": 0.7123171703860756,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 0.9888341222814014,
+          "mean_extra_scans_per_query": 127.1
+        }
+      }
+    },
+    {
+      "model_id": "jina_v5_nano_q4f16",
+      "dataset": "h0",
+      "note": "Exposed DEV dataset (never confirmatory H1).",
+      "typed_channel_census": {
+        "v3_kind_9": {
+          "edge_count": 8,
+          "raw_mean_cos": 0.569628348613457,
+          "centered_mean_cos": 0.4015046931593315,
+          "shuffled_centered_cos": 0.24439486537924068,
+          "excess_coherence": 0.15710982778009083
+        }
+      },
+      "policies": {
+        "ordinary_cosine": {
+          "n_queries": 20,
+          "recall_at_10": 0.7291666666666666,
+          "mrr_at_10": 0.8925000000000001,
+          "ndcg_at_10": 0.6966957492022413,
+          "total_new_gold_recovered_vs_cosine": 0,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 0.0
+        },
+        "static_seeded_graph_only_pool": {
+          "n_queries": 20,
+          "recall_at_10": 0.7249999999999999,
+          "mrr_at_10": 0.8875,
+          "ndcg_at_10": 0.6934996783021505,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 0.65
+        },
+        "static_seeded_graph_boost_003": {
+          "n_queries": 20,
+          "recall_at_10": 0.7541666666666667,
+          "mrr_at_10": 0.8925000000000001,
+          "ndcg_at_10": 0.708555634840706,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 1.0,
+          "mean_extra_scans_per_query": 0.65
+        },
+        "graph_free_rf_alpha_0.12": {
+          "n_queries": 20,
+          "recall_at_10": 0.7458333333333332,
+          "mrr_at_10": 0.8425,
+          "ndcg_at_10": 0.6853656358539497,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 0.9928086358538663,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.12": {
+          "n_queries": 20,
+          "recall_at_10": 0.7541666666666667,
+          "mrr_at_10": 0.8925000000000001,
+          "ndcg_at_10": 0.7091411918734829,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 0.9974830225488531,
+          "mean_extra_scans_per_query": 178.1
+        },
+        "angle_matched_spherical_log_alpha_0.12": {
+          "n_queries": 20,
+          "recall_at_10": 0.7541666666666667,
+          "mrr_at_10": 0.8925000000000001,
+          "ndcg_at_10": 0.7091411918734829,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 0.9974830225488531,
+          "mean_extra_scans_per_query": 178.1
+        },
+        "graph_free_rf_alpha_0.20": {
+          "n_queries": 20,
+          "recall_at_10": 0.7333333333333332,
+          "mrr_at_10": 0.8125,
+          "ndcg_at_10": 0.67176355233126,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 0.9800665778412417,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.20": {
+          "n_queries": 20,
+          "recall_at_10": 0.7374999999999999,
+          "mrr_at_10": 0.8675,
+          "ndcg_at_10": 0.6995572367107445,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 0.9930233022444346,
+          "mean_extra_scans_per_query": 178.1
+        },
+        "angle_matched_spherical_log_alpha_0.20": {
+          "n_queries": 20,
+          "recall_at_10": 0.7374999999999999,
+          "mrr_at_10": 0.8675,
+          "ndcg_at_10": 0.6995572367107445,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 0.9930233022444346,
+          "mean_extra_scans_per_query": 178.1
+        },
+        "clipped_spherical_log_a020_max80deg": {
+          "n_queries": 20,
+          "recall_at_10": 0.7374999999999999,
+          "mrr_at_10": 0.8675,
+          "ndcg_at_10": 0.6995572367107445,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 0.9930233022444346,
+          "mean_extra_scans_per_query": 178.1
+        },
+        "graph_free_rf_alpha_0.30": {
+          "n_queries": 20,
+          "recall_at_10": 0.7333333333333332,
+          "mrr_at_10": 0.8166666666666667,
+          "ndcg_at_10": 0.6727126222749794,
+          "total_new_gold_recovered_vs_cosine": 1,
+          "mean_cos_q_to_steered_q": 0.9553364891256063,
+          "mean_extra_scans_per_query": 1.0
+        },
+        "angle_matched_proj_euclid_alpha_0.30": {
+          "n_queries": 20,
+          "recall_at_10": 0.7541666666666667,
+          "mrr_at_10": 0.8675,
+          "ndcg_at_10": 0.7063398353823669,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9843677711939621,
+          "mean_extra_scans_per_query": 178.1
+        },
+        "angle_matched_spherical_log_alpha_0.30": {
+          "n_queries": 20,
+          "recall_at_10": 0.7541666666666667,
+          "mrr_at_10": 0.8675,
+          "ndcg_at_10": 0.7063398353823669,
+          "total_new_gold_recovered_vs_cosine": 2,
+          "mean_cos_q_to_steered_q": 0.9843677711939621,
+          "mean_extra_scans_per_query": 178.1
+        }
+      }
+    }
+  ]
+}

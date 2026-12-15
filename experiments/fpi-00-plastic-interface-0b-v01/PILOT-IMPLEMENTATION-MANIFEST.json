@@ -1,0 +1,77 @@
+{
+  "schema": "kammi.fpi00.0b1.pilot_implementation_manifest.v1",
+  "campaign": "fpi-00-plastic-interface-0b-v01",
+  "authorization": "TRAIN_ONLY_PILOT",
+  "qualification": "HOLD",
+  "seed": 20261204,
+  "width": 64,
+  "population": {
+    "split": "DEV_TRAIN_ONLY",
+    "clusters": [
+      "dev_train_0b_pilot_c00",
+      "dev_train_0b_pilot_c01",
+      "dev_train_0b_pilot_c02",
+      "dev_train_0b_pilot_c03"
+    ],
+    "fresh_words": [
+      "sitas",
+      "safas",
+      "rituz",
+      "rozan",
+      "nekan",
+      "fegiv",
+      "narir",
+      "kagor",
+      "kewon",
+      "rekev",
+      "vuraz",
+      "rinov",
+      "mifis",
+      "wudat",
+      "rutet",
+      "vawen"
+    ],
+    "excluded_prior_tokens_count": 194,
+    "timing_worlds": 384,
+    "timing_events": 24576,
+    "fixture_worlds": 32,
+    "zero_tune_confirm_qual_eval_contact": true
+  },
+  "models_implemented_and_verified": {
+    "PlasticCTM_FastP_W64_T4": {
+      "gru_obs": 23424,
+      "gru_fb": 16512,
+      "proj_z": 1680,
+      "m_write_obs": 776,
+      "m_write_fb": 680,
+      "out_head": 315,
+      "w_e": 64,
+      "w_g": 6,
+      "fixed_trainable_total": 43457,
+      "retained_M_elements": 96,
+      "mutable_P_elements": 512,
+      "total_accounted_elements": 44065,
+      "pilot_ckpt_path": "D:\\codex-runs\\fpi-00-plastic-interface-0b-v01\\pilot\\plastic_ctm_w64_t4_pilot_seed20261204.pt",
+      "pilot_ckpt_sha256": "3d98eec9afc4d43855e1342e64c65093ef763638c8ac2a3bb0e73950b18593a5"
+    },
+    "CTM_Base_W64_T1": {
+      "fixed_params": 41931,
+      "T_within": 1
+    },
+    "CTM_Base_W64_T4": {
+      "fixed_params": 41931,
+      "T_within": 4,
+      "identical_param_delta_vs_T1": 0
+    },
+    "Exact_B6_Frozen_Control": {
+      "fixed_trunk": 6272,
+      "readout_plus_bias": 219,
+      "total": 6491,
+      "lr": 0.0
+    }
+  },
+  "source_file_hashes": {
+    "fpi_0b1_models.py": "9e949ac6d86a40b1514ecc597655e8093cdedeaa00467a9b3410b8f177af56d5",
+    "run_fpi_0b1_pilot.py": "94db2ae37eac04b80bd718fd99880746b89809107530d05b1ac7de328d980345"
+  }
+}

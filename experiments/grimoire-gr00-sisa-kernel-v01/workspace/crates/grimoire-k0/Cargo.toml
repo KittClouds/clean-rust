@@ -1,0 +1,20 @@
+[package]
+name = "grimoire-k0"
+description = "GRIMOIRE GR-00 SISA-K0 v02 kernel: typed signatures, immutable registry generations, static validation, canonical identities, guarded admission, four-valued evaluation, budgets. Development scope."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+sha2 = "0.10"
+
+# Defect injection (contract section 26) is applied to scratch copies by
+# scripts/defect_inject_v02.py. No defect switch exists in this source tree.
+
+[lib]
+name = "grimoire_k0"
+path = "src/lib.rs"
+
+[[example]]
+name = "k0_fixture_run"
+path = "examples/k0_fixture_run.rs"

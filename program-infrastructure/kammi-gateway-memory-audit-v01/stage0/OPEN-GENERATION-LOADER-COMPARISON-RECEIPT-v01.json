@@ -1,0 +1,83 @@
+{
+  "schema": "kammi-gateway-stage0-loader-comparison-receipt/v1",
+  "disposition": "STAGE0_LOADER_OVERLAP_MEASURED__WILD02_AND_QPS_PRESSURE_LOCALIZED__NO_SERVING_CHANGE",
+  "generation_id": "live-20261202T085007880Z",
+  "generation_span_count": 10002,
+  "manifest_sha256": "d82137e36d49a4f66659dd8c7125ec4978a366db7ee37cf0049b8342d86aa1d1",
+  "manifest_hashed_data_files": 10,
+  "method": {
+    "profile": "cargo dev, unoptimized",
+    "process_memory_sampling_ms": 25,
+    "allocator_metric": "requested bytes through Rust global allocator",
+    "mode_repeats": 3,
+    "phase_bracket_repeats": 1,
+    "phase_checkpoint_pause_ms": 150,
+    "embedder_loaded": false,
+    "retrieval_queries_run": 0,
+    "source_text_exported": false,
+    "live_gateway_touched": false
+  },
+  "repeated_mode_medians": {
+    "concurrent": {
+      "allocator_peak_requested_bytes": 259681020,
+      "live_requested_bytes_after_open": 174772682,
+      "process_peak_private_bytes": 293801984,
+      "process_peak_working_set_bytes": 290177024,
+      "open_ms": 10890.2913
+    },
+    "sequential_diagnostic": {
+      "allocator_peak_requested_bytes": 183774978,
+      "live_requested_bytes_after_open": 174772682,
+      "process_peak_private_bytes": 216522752,
+      "process_peak_working_set_bytes": 291438592,
+      "open_ms": 12810.6886
+    },
+    "delta_sequential_minus_concurrent": {
+      "allocator_peak_requested_bytes": -75906042,
+      "process_peak_private_bytes": -77279232,
+      "process_peak_working_set_bytes": 1261568,
+      "open_ms": 1920.3973
+    },
+    "cumulative_requested_allocations_one_repeat": {
+      "concurrent_bytes": 486409910,
+      "sequential_bytes": 486407917
+    }
+  },
+  "phase_bracket_private_bytes": {
+    "after_snapshot": 29220864,
+    "qps_loader_interval_peak": 144748544,
+    "after_qps_before_wild02": 71094272,
+    "wild02_loader_interval_peak": 216543232,
+    "after_wild02": 214441984,
+    "concurrent_loader_interval_peak": 293502976,
+    "concurrent_after_loaders": 224301056
+  },
+  "interpretation": {
+    "concurrent_overlap_reduces_private_peak_when_removed": true,
+    "working_set_peak_reduced": false,
+    "qps_has_temporary_high_water": true,
+    "wild02_has_largest_retained_stage_footprint": true,
+    "exact_inner_field_attribution_complete": false,
+    "allocator_fragmentation_proven": false,
+    "query_parity_verified": false
+  },
+  "source_restoration": {
+    "generation_rs_sha256_after_restore": "CA5864C9591323DAE10F21670A243FFD347CEE01F895FDB545BDCC285822E6D1",
+    "temporary_example_removed": true,
+    "production_binary_modified": false
+  },
+  "retention": {
+    "class": "metadata_only",
+    "corpus_text_retained": false,
+    "parsed_documents_retained": false,
+    "mention_payloads_retained": false,
+    "model_outputs_retained": false
+  },
+  "limitations": [
+    "The mode comparison measures one scratch generation and a dev-profile build; timings are descriptive, not performance-qualified.",
+    "Private Bytes and Working Set are distinct. Sequential loading lowered Private Bytes peak but did not lower sampled Working Set peak.",
+    "The global allocator counter attributes bytes to the process, not individual fields or loader-owned objects.",
+    "No retrieval queries were run, so exact retrieval-output parity is not claimed.",
+    "The QPS and WILD-02 stage boundaries localize pressure but do not identify the owning inner allocation."
+  ]
+}

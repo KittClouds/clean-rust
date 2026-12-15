@@ -1,0 +1,76 @@
+[package]
+name = "genesis-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+autobins = false
+description = "Standalone GENESIS retrieval kernel extracted from the frozen W1/IDX experiment."
+
+[lib]
+name = "genesis_core"
+path = "src/lib.rs"
+
+[[example]]
+name = "native_lifecycle_rf03"
+path = "examples/native_lifecycle_rf03.rs"
+required-features = ["refinery_diagnostics"]
+
+[[example]]
+name = "native_host_rf03"
+path = "examples/native_host_rf03.rs"
+required-features = ["refinery_diagnostics"]
+
+[[bin]]
+name = "genesis-refinery-golden"
+path = "src/bin/genesis-refinery-golden.rs"
+required-features = ["refinery_diagnostics"]
+
+
+
+[features]
+default = ["o1_compact", "w1_active", "idx_p1"]
+o1_compact = []
+w1_active = ["o1_compact"]
+w1_e = ["w1_active"]
+idx_p1 = []
+idx_p0 = []
+idx_p2 = []
+o1_shadow = ["o1_compact"]
+o1_counters = ["o1_compact"]
+o1_defect_c1 = ["o1_shadow"]
+o1_defect_c2 = ["o1_shadow"]
+w1_shadow = ["o1_compact", "o1_shadow"]
+w1_defect_stale = ["w1_shadow"]
+w1_defect_init = ["w1_shadow"]
+w1_defect_rem = ["w1_active"]
+w1_defect_off = ["w1_active"]
+idx_defect_seg = []
+idx_defect_field = []
+idx_defect_drop = []
+idx_defect_dup = []
+idx_defect_delta = []
+idx_defect_off = []
+idx_defect_ns = []
+idx_counters = []
+s1_timers = []
+s1_counters = []
+s1c_timers = ["s1_timers"]
+s1c_counters = ["s1_counters"]
+osel_counters = []
+diagnostic_bins = []
+refinery_diagnostics = []
+
+[dependencies]
+blake3 = "1.8"
+genesis-types = { path = "../genesis-types" }
+hashbrown = "0.15"
+memmap2 = "0.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+anyhow = "1.0"
+
+[dev-dependencies]
+tempfile = "3.13"

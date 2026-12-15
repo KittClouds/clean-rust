@@ -1,0 +1,340 @@
+[
+ {
+  "id": "C01",
+  "claim": "Every exact arm returned the exhaustive ranking bit-for-bit, with a valid floor, on every development query.",
+  "source": "results/s2/search-dev.json, results/s2/planner-dev.json",
+  "observed": {
+   "search_dev_rows": 448,
+   "planner_dev_rows": 448,
+   "mismatches": [
+    0,
+    0
+   ]
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C02",
+  "claim": "The single competitive ball beats the relaxed scan in at least 70 % of development queries with rho_ecc = U_k/(ecc e) below 0.75, and in at most 10 % of queries with rho_ecc of 1 or more.",
+  "source": "results/s2/census-dev.json",
+  "observed": {
+   "ball_beats_relaxed_rho_below_0.75": 0.9219330855018587,
+   "ball_beats_relaxed_rho_at_least_1": 0.036036036036036036
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C03",
+  "claim": "Going from 32 to 1024 wells multiplies the exhaustive arm's time by at least 10 and the relaxed scan's by at most 1.6 (irr8191, all scales).",
+  "source": "results/s2/search-dev.json",
+  "observed": {
+   "exhaustive_w1024_over_w32": [
+    17.826124650804353,
+    18.400433789954338,
+    17.871462555501438,
+    17.73031719572885
+   ],
+   "relaxed_w1024_over_w32": [
+    1.0093811985822518,
+    1.2114184081814137,
+    1.0804061771470594,
+    1.380209338738391
+   ]
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C04",
+  "claim": "Real GF02 span queries sit mostly in the weak regime: the median competitive-ball fraction is above one half.",
+  "source": "results/s2/census-dev.json",
+  "observed": 0.8861877356618377,
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C05",
+  "claim": "The First Breath angle interval held on every audited row (development quick set and confirmation) and the FOX live payload scores equal the GF07 re-encoding bit-for-bit.",
+  "source": "results/s3/fb-quick.json, results/confirm/fb.json",
+  "observed": {
+   "row_checks": 1187032,
+   "violations": 0
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C06",
+  "claim": "The First Breath frontier pays only in the middle regime: on bin8191 diffuse at e = 0.05 it takes under 0.6 of the relaxed scan's time (confirmation), while on FOX it is never faster than the relaxed scan.",
+  "source": "results/confirm/fb.json",
+  "observed": {
+   "bin8191_diffuse_e0.05": 0.41963925651647904,
+   "fox_all_scales": [
+    1.3336471099364602,
+    1.344974354359759,
+    1.2333344834725002,
+    1.3130537507383344
+   ]
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C07",
+  "claim": "Post-filtering a First Breath top-512 by an admitted scope of 0.1 % loses more than half of the exact top-10 on average.",
+  "source": "results/s3/scope-dev.json",
+  "observed": {
+   "mean_recall_postfilter512_at_0.1pct": 0.11800000000000001,
+   "n": 50
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C08",
+  "claim": "The exact scoped scan's cost follows the admitted set: at 0.1 % admitted its median time is at most a tenth of its time at 50 %.",
+  "source": "results/s3/scope-dev.json",
+  "observed": {
+   "0.001": 0.08755,
+   "0.01": 0.09605,
+   "0.1": 0.31185,
+   "0.5": 1.5201500000000001
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C09",
+  "claim": "Admissible A* over the typed product graph settles fewer states than Dijkstra for every automaton and agrees on every typed distance (development and confirmation).",
+  "source": "results/s4/typed-dev.json, results/confirm/typed.json",
+  "observed": [
+   [
+    "dep+",
+    0.506544502617801
+   ],
+   [
+    "up*.dep.down*",
+    0.7184579439252337
+   ],
+   [
+    "dep_any+",
+    0.10457224504375781
+   ],
+   [
+    "dep+",
+    0.43513513513513513
+   ],
+   [
+    "up*.dep.down*",
+    0.6979166666666666
+   ],
+   [
+    "dep_any+",
+    0.08541480820695807
+   ]
+  ],
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C10",
+  "claim": "Using semantic similarity as authority (a beam that refuses intermediates below cosine 0.3) loses more than half of the planted bridge targets for every automaton.",
+  "source": "results/s4/typed-dev.json, results/confirm/typed.json",
+  "observed": [
+   [
+    "dep+",
+    18,
+    360
+   ],
+   [
+    "up*.dep.down*",
+    14,
+    89
+   ],
+   [
+    "dep_any+",
+    250,
+    7438
+   ],
+   [
+    "dep+",
+    16,
+    416
+   ],
+   [
+    "up*.dep.down*",
+    19,
+    91
+   ],
+   [
+    "dep_any+",
+    253,
+    8333
+   ]
+  ],
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C11",
+  "claim": "On the 24 non-abstention GF02 development queries, recruited and multi-hypothesis anchors raise document recall@10 by at most 0.05 over semantic order alone (structure adds little here; n = 24, no inference).",
+  "source": "results/s4/typed-dev.json",
+  "observed": {
+   "doc_recall10": {
+    "unanchored@0.0": 0.9375,
+    "recruited1@0.25": 0.9583333333333334,
+    "union3@0.25": 0.9583333333333334,
+    "recruited1@0.05": 0.9583333333333334,
+    "union3@0.05": 0.9583333333333334,
+    "recruited1@0.01": 0.9375,
+    "union3@0.01": 0.9375
+   },
+   "best_gain_over_unanchored": 0.02083333333333337
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C12",
+  "claim": "The component union over three recruited hypotheses computed through the certified search organs equals the direct union in every check.",
+  "source": "results/s4/typed-dev.json",
+  "observed": 84,
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C13",
+  "claim": "Occurrences crowd: an occurrence top-10 holds a median of fewer than 10 distinct documents on the development queries.",
+  "source": "results/s4/typed-dev.json",
+  "observed": 7.0,
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C14",
+  "claim": "The stale-outsider sequence reproduces: A = 1.079444 wins over B = 3.605551; a remote decrease takes B to 2.098889; after A's well is removed (A = 2.6) B wins; the outsider frontier returns B and the stale control returns A.",
+  "source": "results/confirm/persist.json",
+  "observed": {
+   "A": 1.0794442896335716,
+   "B": 3.6055513622517896,
+   "B_after_remote_decrease": 2.098888583552192,
+   "A_after_removal": 2.5999999888097713,
+   "frontier_ok": true,
+   "stale_ok": false
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C15",
+  "claim": "In the confirmation lifecycle runs the stateless, immune and frontier engines returned no wrong read and no invalid floor, while both broken engines (stale frontier, latest-entry-only reader) returned wrong rankings.",
+  "source": "results/confirm/persist.json",
+  "observed": {
+   "core_wrong_or_floor": 0,
+   "stale_wrong": 20588,
+   "latest_only_wrong": 1688,
+   "cells": 48
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C16",
+  "claim": "A certified ranking survives a one-edge structural move of the query in more than 20 % of moves (as first read from the confirmation; tested on the post-hoc move-kind split).",
+  "source": "results/posthoc/motion-a008.json",
+  "observed": {
+   "structural_moves": [
+    1950,
+    0
+   ],
+   "share": 0.0
+  },
+  "evidence_matches": false,
+  "verdict": "rejected"
+ },
+ {
+  "id": "C21",
+  "claim": "Query-motion reuse is sound but almost never fires: post hoc, no one-edge or combined move and under 1 % of semantic moves kept the certificate; only null moves were reused.",
+  "source": "results/posthoc/motion-a008.json",
+  "observed": {
+   "null": [
+    1890,
+    1890
+   ],
+   "structural": [
+    1950,
+    0
+   ],
+   "semantic": [
+    5713,
+    47
+   ],
+   "both": [
+    1967,
+    0
+   ],
+   "wrong_or_floor": 0
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C17",
+  "claim": "The Search Study II companion archive replays: identical work counters and controls; U differs by at most 7 ulp in 27 of 320 rows.",
+  "source": "results/s0/companion-replay/replay-compare.txt",
+  "observed": "rows 320 non-timing fields differing 27 fields ['U']\nmax ulps in U 7.0\nwork counters (visits, route_tests/evals, dots, pool) identical: all",
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C18",
+  "claim": "GF06's 9-50x is the per-edit serve ratio of immunity over the front-built lower-bound cache on n = 100k central and mixed loads; the lifecycle ratio on the same loads is 5-8x.",
+  "source": "results/s0/gf06-timing.json",
+  "observed": {
+   "immune_over_lower_front_serve_n100k_central_mixed": [
+    9.472696112430139,
+    50.393366381946954
+   ],
+   "immune_over_lower_front_lifecycle_n100k_central_mixed": [
+    5.160346586126252,
+    7.738497723356475
+   ]
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C19",
+  "claim": "The 444 spans GF06 refused are exactly the depth-0 spans whose hybrid rows have Poincaré radius 0; their canonical anchors are unit vectors.",
+  "source": "results/s0/origin-spans.json",
+  "observed": {
+   "hybrid_zero_rows": 444,
+   "depth_zero": 444,
+   "canonical_zero_rows": 0,
+   "canonical_norm_over_origin_spans": {
+    "min": 0.9999999712163573,
+    "max": 1.0000000297091334
+   }
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ },
+ {
+  "id": "C20",
+  "claim": "All seven frozen confirmation criteria passed.",
+  "source": "results/confirm/verdict.json",
+  "observed": {
+   "K1": true,
+   "K2": true,
+   "K3": true,
+   "K4": true,
+   "K5": true,
+   "K6": true,
+   "K7": true
+  },
+  "evidence_matches": true,
+  "verdict": "held"
+ }
+]

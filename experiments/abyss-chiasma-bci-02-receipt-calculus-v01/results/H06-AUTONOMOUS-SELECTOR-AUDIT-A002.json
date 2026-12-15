@@ -1,0 +1,71 @@
+{
+  "schema": "CHIASMA_BCI02_H06_AUTONOMOUS_SELECTOR_AUDIT_V02",
+  "audit_id": "H06-A001",
+  "audit_scope": "Source and receipt audit of inherited BCI-01 Stage E only; no execution or mutation.",
+  "disposition": "AUTONOMOUS_SELECTOR_NOT_ESTABLISHED",
+  "scientific_classification": "UNAVAILABLE_EVIDENCE",
+  "evidence": {
+    "choice_source": "The oracle derives available receipt values by enumerating worlds in ref_cell; it chooses one by trajectory/step, or constructs a final unavailable receipt.",
+    "capability_row_is_policy_documentation_not_per_step_execution_trace": true,
+    "reference_cell_used_to_choose_receipt": true,
+    "per_step_selector_authority_fallback_trace_present": false,
+    "capability_table_missing_lawful_observation": {
+      "reason": "runtime refuses; no broader observation or fallback is attempted",
+      "status": "NEEDS_ACQUISITION"
+    },
+    "runtime_contract": "CompiledBody.advance accepts state, operation, and caller-supplied receipt; it advances a compiled transition table and has no observation selector.",
+    "aggregate_receipt": {
+      "invalid_modeled_evidence": 128,
+      "unknown": 0,
+      "trajectories": 128,
+      "steps": 4096,
+      "established": 3968,
+      "mismatches": 0
+    },
+    "compiled_runtime_selects_observation": false
+  },
+  "source_locations": {
+    "oracle_ref_cell_initial": 121,
+    "runtime_advance_receipt_parameter": 153,
+    "oracle_ex_post_invalid_choice": 127,
+    "oracle_available_from_ref_cell": 126
+  },
+  "source_hashes": [
+    {
+      "sha256": "08473910d86946758d7ebf9db3973f97a5b0f2be8ba0b4ee6ced1a1228c08c16",
+      "lines": [
+        121,
+        126,
+        127
+      ],
+      "file": "scripts/stage_e_independent_oracle.py"
+    },
+    {
+      "sha256": "36f58287c1646ce11bbca15f4b648e7475fe56e75d66904c0e524b3da22df0db",
+      "lines": [
+        153
+      ],
+      "file": "src/runtime.rs"
+    },
+    {
+      "file": "results/stage-e-a006/CAPABILITY-NEGOTIATION-V01.json",
+      "sha256": "e00ea4dbb35e3b1b0adf16f6fa7e96e04bf02f3f986b2912705254589ce4290d"
+    },
+    {
+      "file": "results/stage-e-a006/STAGE-E-INDEPENDENT-ORACLE-RECEIPT-V01.json",
+      "sha256": "386a3a520cc6b72df84da229f39daa4127a683f9161802473dc60fb64b6646fe"
+    },
+    {
+      "file": "results/stage-e-a006/STAGE-E-LIFECYCLE-RECEIPT-V01.json",
+      "sha256": "5310f4c300ab623be661b3a4831f7739792e67ced6ecd1b31536b6b603cbf3c1"
+    }
+  ],
+  "conclusion": "The inherited Stage E run does not demonstrate an autonomous observation selector. Its test driver uses hidden reference state to choose receipts and includes one modeled invalid-evidence step per trajectory. The compiled runtime consumes externally selected receipts. This is a boundary finding about the inherited evidence, not a negative result about whether a lawful autonomous selector can be built.",
+  "limitations": [
+    "No raw per-step selector, authority, source-generation, or fallback trace was preserved in the inspected receipts.",
+    "The 128 invalid steps are modeled negative controls; they do not evidence that lawful observation refusal was executed end-to-end.",
+    "No claim is made about Living Eye V02 or production behavior."
+  ],
+  "inherited_receipt_hash_match": true,
+  "timestamp_utc": "2026-12-15T01:51:12.7469998Z"
+}

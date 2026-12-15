@@ -1,0 +1,8 @@
+# CRYSTALLIS C01 · Reusable Computational Organ Inventory
+
+| Organ | Source Path | Mechanism & Contract | Measured Economics |
+|---|---|---|---|
+| **SM 8.6 Paired-LUT Tensor Core MMA (`G5`)** | `crates/crystallis-cuda/src/arith.rs` (`crystallis_q4_mma`, `MAKE_MATSET` fragment layout) | Offline `[ng, N/8, 32, 8]` fragment-native packing + `1 KiB` shared `u16` pair LUT `L[u]` + `mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32`. Gate A: `1,632/1,632` cells + `5/5` edge controls passed (`0` failures). | `45.79 TFLOP/s` (`GATEUP`), `36.80 TFLOP/s` (`QKV` — beats cuBLAS FP16 `33.50 TFLOP/s`!). |
+| **Integrated `TensorCrystalEngine`** | `crates/crystallis-cuda/src/tensor_crystal.rs` | Complete end-to-end EuroBert/Jina varlen engine supporting `G1`, `G2`, `G2b`, `G3`, `G5`, CUDA Graphs, and per-stage CUDA event attribution. | **`G5 Host`: `4.920 ms` Q32 (`100.8k tok/s`), `0.996 ms` SQ, `196.0 MiB` VRAM, `323 ms` load, `min_cos=0.999998` vs `G1`**. **`G3`: `4.166 ms` Q32 (`119.1k tok/s`), `214 MiB` VRAM**. |
+| **Audited & Multi-Row CPU Crystal (`P2`, `P3`, `P5`)** | `crates/crystallis-cpu/src/c01_kernels.rs` | `audit_integer_safety()` formal bounds verifier + finite-safe `P2`, `4×2` AVX2 `P3_i8_m4n2`, and projection-local `P5_proj_local_f32` (`<= 18 MiB` transient scratch). | `P3_i8_m4n2`: **`840.1 tok/s`** (`D24`) at `55.76 MiB`. `P5_proj_local_f32`: **`936.4 tok/s`** (`D24`, `+54.3%` over ORT Q4F16 `606.7 tok/s`), `cos_fp16=0.97239`. |
+| **Frozen Arithmetic Protocol & Seams** | `crates/crystallis-cli/src/{exp_arith.rs, exp_c01_full.rs}` | Four-boundary error decomposition (`Y0, YQ, YA, YK`), paired bootstrap CI, bidirectional coexistence harness, and 8-arm ORRÆA index matrix. | Reusable qualification suite for any future C02 / neural kernel pass. |

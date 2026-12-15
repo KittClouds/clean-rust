@@ -1,0 +1,66 @@
+[workspace]
+members = ["."]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["KittClouds"]
+
+[workspace.dependencies]
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+itoa = "1.0"
+daachorse = "=0.4.1"
+bincode = "1.3"
+rmp-serde = "1.3"
+fst = "0.4"
+roaring = "0.10"
+heed3 = "0.22"
+thiserror = "1.0"
+lz4_flex = "0.11"
+smallvec = { version = "1.15", features = ["serde"] }
+rustc-hash = "1.1"
+rustling = { version = "0.8.0", default-features = false, features = ["parallel"] }
+zerocopy = { version = "0.7", features = ["derive"] }
+memchr = "2.7"
+memmap2 = "0.9"
+wide = "0.7.33"
+stop-words = "0.9"
+openrouter-rs = "0.4.7"
+compact_str = { version = "0.8", features = ["serde"] }
+slotmap = { version = "1.0", features = ["serde"] }
+hashbrown = "0.15"
+nohash-hasher = "0.2"
+rowan = "0.16"
+aho-corasick = "1.1"
+regex-automata = "0.4"
+bstr = "1.11"
+arc-swap = "1.7"
+overgraph = "0.4.1"
+bm25_turbo = "0.2.0"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+blake3 = "1.8"
+
+[package]
+name = "phoenix-counterfactual-trace"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow.workspace = true
+compact_str.workspace = true
+hashbrown.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+phoenix-types = { path = "../../rust-native/phoenix/crates/phoenix-types" }
+phoenix-alex = { path = "../../rust-native/phoenix/crates/phoenix-alex" }
+phoenix-dynamic-ner = { path = "../../rust-native/phoenix/crates/phoenix-dynamic-ner" }
+phoenix-chunker = { path = "../../rust-native/phoenix/crates/phoenix-chunker" }
+phoenix-graph-rebuild = { path = "../../rust-native/phoenix/crates/phoenix-graph-rebuild" }
+
+[patch.crates-io]
+esaxx-rs = { path = "../../rust-native/phoenix-gliner-smoke/vendor/esaxx-rs" }
+scirs2-text = { path = "../../rust-native/phoenix/vendor/scirs2-text" }

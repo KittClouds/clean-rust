@@ -1,0 +1,53 @@
+{
+  "schema": "kestrel-phase-i.ia01-execution-config.v4",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "experiment": "IA01_MENTION_NEGATIVE_SAMPLING",
+  "parent_execution_config_path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01_EXECUTION_V03.json",
+  "parent_execution_config_sha256": "c4503e977ad5839fbaff882699d3198c94b2466b000f04b5d10ec2cb4576caed",
+  "parent_execution_freeze_path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_EXECUTION_FREEZE_V04.json",
+  "parent_execution_freeze_sha256": "9e2ac8913f29e512ac9ef58eef959d6767ec7b19db14f1b757cc432d78c6f5bd",
+  "execution_status": "FROZEN_BEFORE_FRESH_FITS",
+  "only_change": "Read the final-layer feature slice directly from the frozen 25-layer memory-mapped cache. The legacy runner copied all 25 layers to the device and immediately retained only the last layer. The optimized slice is bitwise equal on nine sampled TRAIN documents. Sampler, targets, losses, optimizer, seeds, minibatch order, model and update count remain unchanged.",
+  "scientific_contract_unchanged": true,
+  "input_equivalence": {
+    "cache_shape": [25, 134695, 768],
+    "sampled_train_document_slices": 9,
+    "legacy_all_layer_copy_then_last_layer_matches_direct_final_layer": true,
+    "comparison": "NumPy float32 array equality over each sampled token-by-hidden tensor"
+  },
+  "training": {
+    "arms": ["uniform_control", "overlap_curriculum"],
+    "seeds": [101, 202, 303],
+    "updates_per_fit": 600,
+    "optimizer_updates_total": 3600,
+    "train_documents": 1957,
+    "backbone_updates": 0,
+    "parameter_limit_exclusive": 10000000,
+    "fit_output_path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/{arm}/seed-{seed}",
+    "resume_from_partial_state": false
+  },
+  "runner": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v03.py",
+    "sha256": "a008b539ddaace4451545816de91bcc02ae9550888a2b2d8d7cf33a1858fe200"
+  },
+  "validation": {
+    "test_path": "experiments/kestrel-phase-i-perception-slope-v01/tests/test_ia01_final_layer_slice.py",
+    "test_sha256": "374ac247bddbc1eb48fed6615950d44598ec433a2a38de66694f4709cdd6bd51",
+    "unit_test": "synthetic 25-layer cache slices are bitwise identical for short, interior and terminal ranges",
+    "data_check": "Nine TRAIN feature-index rows spanning lengths 27-54 and different cache positions match bit-for-bit against the legacy all-layer-copy-then-select path.",
+    "resource_rationale": "The cache contains 25 layers. This R13 K2 fit consumes only the final layer; direct slicing avoids reading, copying and transferring the other 24 layers for every document."
+  },
+  "preserved_partial_attempts": [
+    "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT01.json",
+    "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT02.json",
+    "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT03.json"
+  ],
+  "restart_rule": "Discard all partial optimizer states. Restart control and treatment from their registered initializations, paired by seed, under this exact runner.",
+  "boundaries": {
+    "dev_targets_used_for_fitting": false,
+    "gold_upstream_diagnostic": false,
+    "qual_or_protected_contact": false,
+    "backbone_weight_modification": false,
+    "production_integration": false
+  }
+}

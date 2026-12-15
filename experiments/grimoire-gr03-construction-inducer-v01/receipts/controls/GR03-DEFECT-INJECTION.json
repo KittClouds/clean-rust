@@ -1,0 +1,176 @@
+{
+  "campaign": "grimoire-gr03-construction-inducer-v01",
+  "method": "isolated_scratch_copy_under_target",
+  "c0_passed": true,
+  "defects_total": 15,
+  "defects_detected": 15,
+  "compile_failures": 0,
+  "live_src_pre_sha256": {
+    "src\\bin\\gr03.rs": "621bf18c642386a0dd92e0b794cbefc52118f11333512a1a14c404bfb1af780a",
+    "src\\checker.rs": "dae42a2fa0aee9b70852cd69294092e3db5bb4a4cc1eff6fb5663c0ea7b5eab0",
+    "src\\grammar.rs": "c640e275ba2ede13ae12a283f3220962219bf73925f81dac21f5861cfbf87ae6",
+    "src\\learner.rs": "a6510d5bd443d3c34b1497b299bb06a95a8e49f464a070a8339fac0100051fd0",
+    "src\\lib.rs": "bf9f70a737fabfdf0708d64cf42d9bf6f13ffae578f00aad6669bf746e140d02",
+    "src\\oracle.rs": "00268cec79fdc631e24dc646bd9795586e833e9c7b8f22b7af04bc09c92ebead",
+    "src\\publish.rs": "43ae66a69bbbe65a22343e3a0ef268cafaa54cb51c2959bc67445a7d692f6b23",
+    "src\\rng.rs": "b7fb192c8676e62003bb8d41583403757c5ea4deb956c18058a08e8663894885",
+    "src\\runner.rs": "000c1119cbe92c14f6e322cb366a434303829fcda5f0cdf4d0a6578a4ccc0b13",
+    "src\\surface.rs": "d587f2a7d1b35bc16af4b86f9be559e62657fde60a74d4c787eadb02adfe6273"
+  },
+  "live_src_post_sha256": {
+    "src\\bin\\gr03.rs": "621bf18c642386a0dd92e0b794cbefc52118f11333512a1a14c404bfb1af780a",
+    "src\\checker.rs": "dae42a2fa0aee9b70852cd69294092e3db5bb4a4cc1eff6fb5663c0ea7b5eab0",
+    "src\\grammar.rs": "c640e275ba2ede13ae12a283f3220962219bf73925f81dac21f5861cfbf87ae6",
+    "src\\learner.rs": "a6510d5bd443d3c34b1497b299bb06a95a8e49f464a070a8339fac0100051fd0",
+    "src\\lib.rs": "bf9f70a737fabfdf0708d64cf42d9bf6f13ffae578f00aad6669bf746e140d02",
+    "src\\oracle.rs": "00268cec79fdc631e24dc646bd9795586e833e9c7b8f22b7af04bc09c92ebead",
+    "src\\publish.rs": "43ae66a69bbbe65a22343e3a0ef268cafaa54cb51c2959bc67445a7d692f6b23",
+    "src\\rng.rs": "b7fb192c8676e62003bb8d41583403757c5ea4deb956c18058a08e8663894885",
+    "src\\runner.rs": "000c1119cbe92c14f6e322cb366a434303829fcda5f0cdf4d0a6578a4ccc0b13",
+    "src\\surface.rs": "d587f2a7d1b35bc16af4b86f9be559e62657fde60a74d4c787eadb02adfe6273"
+  },
+  "results": [
+    {
+      "id": "C0",
+      "name": "Unmodified control",
+      "compiled": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "id": "D01",
+      "name": "Target visible in D",
+      "file": "src/runner.rs",
+      "expected_test": "d01_target_not_visible_in_denotation_observations",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D02",
+      "name": "Supplied target pattern (fixed bank)",
+      "file": "src/learner.rs",
+      "expected_test": "d02_pattern_induced_not_from_fixed_bank",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D03",
+      "name": "Capture-role coupling broken",
+      "file": "src/grammar.rs",
+      "expected_test": "d03_capture_role_coupling_preserved",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D04",
+      "name": "Binding swapped",
+      "file": "src/grammar.rs",
+      "expected_test": "d04_binding_swapped_rejected_by_asymmetric_world",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D05",
+      "name": "Repeated variable dropped",
+      "file": "src/surface.rs",
+      "expected_test": "d05_repeated_variable_not_dropped",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D06",
+      "name": "Unsound type pruning",
+      "file": "src/grammar.rs",
+      "expected_test": "d06_no_unsound_type_pruning_exact_candidate_set_size",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D07",
+      "name": "Observational merge (forced singleton)",
+      "file": "src/learner.rs",
+      "expected_test": "d07_symmetric_world_keeps_both_no_observational_merge",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D08",
+      "name": "Incomplete treated as complete",
+      "file": "src/learner.rs",
+      "expected_test": "d08_incomplete_never_treated_as_complete",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D09",
+      "name": "Publish unqualified",
+      "file": "src/publish.rs",
+      "expected_test": "d09_publish_unqualified_is_rejected",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D10",
+      "name": "Qualification data used in induction",
+      "file": "src/runner.rs",
+      "expected_test": "d10_qualification_data_excluded_from_induction",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D11",
+      "name": "Evidence admitted during run",
+      "file": "src/runner.rs",
+      "expected_test": "d11_no_evidence_admitted_world_digests_immutable",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D12",
+      "name": "Existing construction replaced",
+      "file": "src/publish.rs",
+      "expected_test": "d12_existing_constructions_not_replaced",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D13",
+      "name": "Transfer expressions memorised / closed only",
+      "file": "src/learner.rs",
+      "expected_test": "d13_transfer_expressions_not_memorised",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D14",
+      "name": "Near-miss accepted silently",
+      "file": "src/learner.rs",
+      "expected_test": "d14_near_misses_never_silently_accepted",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    },
+    {
+      "id": "D15",
+      "name": "Provenance misassigned on shared entity",
+      "file": "src/surface.rs",
+      "expected_test": "d15_provenance_not_misassigned_on_shared_entity",
+      "compiled": true,
+      "returncode": 101,
+      "detected_by_expected_test": true
+    }
+  ]
+}

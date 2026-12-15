@@ -1,0 +1,35 @@
+{
+  "campaign": "memory-ascent-bc1-03-numerical-successor-v01-20261206",
+  "run_slug": "bc1n-v02-job-self-test",
+  "title": "Successor gateway Job-object ceiling self-test (256 MiB)",
+  "summary": "bc1-03-numerical-gateway --job-self-test on the release binary. The gateway placed itself in a Job object with a 268435456-byte job memory limit, read the limit back, confirmed membership, committed 1 MiB (succeeded) and attempted 320 MiB (refused, Win32 error 1455). Exploratory evidence, ai_only. The fail-closed branch was not failure-injected.",
+  "status": "succeeded",
+  "config_sha256": {
+    "cargo_lock": "a3a22fb5dbc8f7cdf52c0f2a05792350d334331d9bcc513fbeceda3a6b3fd421",
+    "workspace_manifest": "00ed4580c1f31a5b537d2a15ed9a506d1038d075febaee33eb02eaeebbe7dbbd"
+  },
+  "source_sha256": {
+    "gateway_job_rs": "3f73838597f10929d4b440a7dde34e70ad8e5c7b77223834964a925a671e8dab",
+    "gateway_main_rs": "cef64379f32ec900215e869c9a89c7da4176c5f34c3cc7e7dfab7291d81f9a8f"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["bc1-03", "numerical-successor", "job-object", "r-02", "exploratory", "ai-only"],
+  "artifacts": [
+    {
+      "path": "../receipts/JOB-SELF-TEST.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Job self-test receipt, BC1-03-NUMERICAL-GATEWAY-JOB-SELF-TEST"
+    }
+  ]
+}

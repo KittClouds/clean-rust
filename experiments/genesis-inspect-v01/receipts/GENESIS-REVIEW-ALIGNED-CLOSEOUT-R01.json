@@ -1,0 +1,82 @@
+{
+  "run_id": "genesis-standalone-review-aligned-r01",
+  "scope": "Standalone crate boundaries and review-aligned verifier and graph contracts",
+  "status": "succeeded",
+  "recorded_utc": "2026-12-03T22:20:56Z",
+  "upstream_run": "research:run:genesis-standalone:20261203-extraction-r02:a001",
+  "checks": [
+    {
+      "check": "frozen source modules",
+      "result": "passed",
+      "byte_identical": "13/13"
+    },
+    {
+      "profile": "W1-H / IDX-P1",
+      "checked": 7120,
+      "mismatches": 0
+    },
+    {
+      "profile": "W1-E / IDX-P1",
+      "checked": 7120,
+      "mismatches": 0
+    },
+    {
+      "suite": "cargo test --workspace --locked --offline",
+      "passed": 81,
+      "failed": 0
+    },
+    {
+      "suite": "genesis-types without default features",
+      "result": "passed"
+    },
+    {
+      "suite": "clippy mutable non-core crates, all targets, warnings denied",
+      "result": "passed",
+      "scope": [
+        "genesis-types",
+        "genesis-binding",
+        "genesis-verify",
+        "genesis-selection",
+        "genesis-graph"
+      ]
+    },
+    {
+      "suite": "ROB-02A frozen development and audit decisions",
+      "checked": 2442,
+      "mismatches": 0
+    },
+    {
+      "suite": "independent exhaustive small-graph oracle",
+      "result": "passed",
+      "cases": "cycles, parallel and reversed edges, and bounded reachability"
+    }
+  ],
+  "contract_changes": [
+    "Separated local typed-observation assessment from bundle-level polarity and revision reduction.",
+    "Preserved ROB-02A responsibility order and reason precedence; revision ambiguity remains UNRESOLVED with revision_ambiguous reason.",
+    "Kept binding-aware reservation in genesis-selection, outside the default verifier and unqualified for native retrieval utility.",
+    "Kept source-span existence distinct from extraction accuracy, entailment, truth, completeness, and authority.",
+    "Preserved unknown operand order, source entity-kind information, operand-specific granularity, actual authority identity, and restricted equivalence rules.",
+    "Applied deterministic canonical BFS, canonical neighbor ordering, explicit edge-budget accounting, provider truncation reporting, and paired topology-authority snapshots.",
+    "Rejected non-BFS frontier policies while traversal correctness depends on shallowest-first depth dominance and visited state (node, automaton_state).",
+    "Namespaced shared node IDs by substrate; cross-substrate identity remains an explicit mapping rather than implied by shared integer types."
+  ],
+  "scientific_disposition": {
+    "h6_individual_false_bearing_reduction_sum": 348,
+    "h6_combined_false_bearing_reduction": 340,
+    "h6_false_bearing_interaction": -8,
+    "h6_exact_state_reason_interaction": 56,
+    "h6_scope_evidence_contribution": 48,
+    "h6_remaining_higher_order_contribution": 8,
+    "interpretation": "The constructed-population ablation does not establish general responsibility independence; retain frozen ordered checks and reason precedence."
+  },
+  "preserved_deviation": "A workspace-wide formatting pass temporarily changed five copied genesis-core files. The freeze verifier detected the changes; the files were restored byte-for-byte from the pinned source, then the 13-module freeze and both golden profiles passed again. No frozen source edit is included in this closeout.",
+  "boundaries": [
+    "This is a standalone development workspace, not production integration or promotion.",
+    "No Phoenix .pgg2 or Kammi V3 graph adapter is implemented; no living-tms authority persistence or graph publication is included.",
+    "The core maps the source bundle for validation, then materializes owned query arrays; zero-copy mmap serving and any memory ceiling remain unqualified.",
+    "The 2,442-decision verifier result is pinned-instrument compatibility, not general semantic accuracy.",
+    "Binding-aware selection utility on native retrieval remains unqualified.",
+    "No corpus text, parsed documents, model outputs, or semantic payloads are retained in this workspace or receipt."
+  ]
+}

@@ -1,0 +1,27 @@
+[package]
+name = "genesis-ig01-diagnostic"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+anyhow = "1.0"
+gen_engine = { path = "../../gen-engine-scale-w1", default-features = false }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[features]
+default = ["w1"]
+w1 = ["gen_engine/o1_compact", "gen_engine/w1_active", "gen_engine/idx_counters"]
+layout-p0 = ["w1", "gen_engine/idx_p0"]
+layout-p1 = ["w1", "gen_engine/idx_p1"]
+layout-p2 = ["w1", "gen_engine/idx_p2"]
+defect-field = ["gen_engine/idx_defect_field"]
+defect-delta = ["gen_engine/idx_defect_delta"]
+defect-segment = ["gen_engine/idx_defect_seg"]
+defect-drop = ["gen_engine/idx_defect_drop"]
+defect-duplicate = ["gen_engine/idx_defect_dup"]
+defect-offset = ["gen_engine/idx_defect_off"]
+defect-namespace = ["gen_engine/idx_defect_ns"]

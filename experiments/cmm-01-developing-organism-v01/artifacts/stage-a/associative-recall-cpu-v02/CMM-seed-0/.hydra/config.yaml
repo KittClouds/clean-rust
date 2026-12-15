@@ -1,0 +1,53 @@
+device: -1
+seed: 0
+max_parameters: null
+training:
+  epochs: 80
+  batch_size: 32
+  learning_rate: 0.0001
+  max_grad_norm: 50
+  weight_decay: 0.0
+  warmup_epochs: 0
+  loss: ce
+  use_scheduler: false
+  compile: false
+  num_workers: 0
+evaluation:
+  episodes: 5
+  evaluation_interval: 20
+logging:
+  plot_interval: 10
+  wandb:
+    enabled: false
+    project: cmm
+    entity: null
+    tags: []
+checkpoint:
+  enabled: false
+  checkpoint_every: 1000
+  load_checkpoint: false
+  path: null
+model:
+  model: CMM
+  d_model: 64
+  memory_length: 10
+  dropout: 0.0
+  memory_transformer_layers: 1
+  num_long_term_memory_tokens: 32
+  synapse_type: mlp
+  synapse_depth: 8
+  num_heads: 4
+  memory_update_gate: false
+  memory_update_gate_init: 0.0
+  d_input: 64
+  backbone:
+    type: linear
+    mode: vector
+    pretrained: false
+    freeze: false
+task:
+  bits_per_vector: 6
+  num_vectors_per_item: 3
+  min_items: 2
+  max_items: 6
+  num_samples: 1600

@@ -1,0 +1,260 @@
+{
+ "schema": "genesis_v4_scale_o_sel_1.allocation/v1",
+ "method": "counting global allocator in the osel_alloc binary; allocation calls and requested bytes per query after a full warm-up; retrieval measured around acquire_score, observation around v3_inventory_into with a reused output buffer; 200 queries per regime; SCALE 10K seeds as in the timing matrix",
+ "caveat": "allocation counts come from the pre-LF-normalization candidate build; the source change is line endings only",
+ "regimes": {
+  "moderate": [
+   {
+    "arm": "V3-AB_continuous",
+    "queries": 200,
+    "retrieval_alloc_calls_total": {
+     "sel0": 7000,
+     "sel1": 7000
+    },
+    "retrieval_alloc_bytes_total": {
+     "sel0": 313348,
+     "sel1": 313348
+    },
+    "observation_alloc_calls_per_query_mean": {
+     "sel0": 0.0,
+     "sel1": 1.0
+    },
+    "observation_alloc_bytes_total": {
+     "sel0": 0,
+     "sel1": 4484364
+    },
+    "observation_alloc_bytes_max_per_query": {
+     "sel0": 0,
+     "sel1": 55872
+    },
+    "osel_retrieval_diagnostics": {
+     "eligible_len_sum": 373697,
+     "admitted_len_sum": 30000,
+     "comparisons_sum": 1026329,
+     "lazy_inventory_calls_retrieval": 0
+    }
+   },
+   {
+    "arm": "V3-B_tiered",
+    "queries": 200,
+    "retrieval_alloc_calls_total": {
+     "sel0": 7000,
+     "sel1": 7000
+    },
+    "retrieval_alloc_bytes_total": {
+     "sel0": 313348,
+     "sel1": 313348
+    },
+    "observation_alloc_calls_per_query_mean": {
+     "sel0": 0.0,
+     "sel1": 1.0
+    },
+    "observation_alloc_bytes_total": {
+     "sel0": 0,
+     "sel1": 4484364
+    },
+    "observation_alloc_bytes_max_per_query": {
+     "sel0": 0,
+     "sel1": 55872
+    },
+    "osel_retrieval_diagnostics": {
+     "eligible_len_sum": 373697,
+     "admitted_len_sum": 30000,
+     "comparisons_sum": 1023877,
+     "lazy_inventory_calls_retrieval": 0
+    }
+   }
+  ],
+  "ubiquitous": [
+   {
+    "arm": "V3-AB_continuous",
+    "queries": 200,
+    "retrieval_alloc_calls_total": {
+     "sel0": 7037,
+     "sel1": 7037
+    },
+    "retrieval_alloc_bytes_total": {
+     "sel0": 300406,
+     "sel1": 300406
+    },
+    "observation_alloc_calls_per_query_mean": {
+     "sel0": 0.0,
+     "sel1": 1.0
+    },
+    "observation_alloc_bytes_total": {
+     "sel0": 0,
+     "sel1": 15823212
+    },
+    "observation_alloc_bytes_max_per_query": {
+     "sel0": 0,
+     "sel1": 117696
+    },
+    "osel_retrieval_diagnostics": {
+     "eligible_len_sum": 1318601,
+     "admitted_len_sum": 30000,
+     "comparisons_sum": 2973125,
+     "lazy_inventory_calls_retrieval": 0
+    }
+   },
+   {
+    "arm": "V3-B_tiered",
+    "queries": 200,
+    "retrieval_alloc_calls_total": {
+     "sel0": 7037,
+     "sel1": 7037
+    },
+    "retrieval_alloc_bytes_total": {
+     "sel0": 300406,
+     "sel1": 300406
+    },
+    "observation_alloc_calls_per_query_mean": {
+     "sel0": 0.0,
+     "sel1": 1.0
+    },
+    "observation_alloc_bytes_total": {
+     "sel0": 0,
+     "sel1": 15823212
+    },
+    "observation_alloc_bytes_max_per_query": {
+     "sel0": 0,
+     "sel1": 117696
+    },
+    "osel_retrieval_diagnostics": {
+     "eligible_len_sum": 1318601,
+     "admitted_len_sum": 30000,
+     "comparisons_sum": 2962858,
+     "lazy_inventory_calls_retrieval": 0
+    }
+   }
+  ],
+  "mixed": [
+   {
+    "arm": "V3-AB_continuous",
+    "queries": 200,
+    "retrieval_alloc_calls_total": {
+     "sel0": 7038,
+     "sel1": 7038
+    },
+    "retrieval_alloc_bytes_total": {
+     "sel0": 307631,
+     "sel1": 307631
+    },
+    "observation_alloc_calls_per_query_mean": {
+     "sel0": 0.0,
+     "sel1": 1.0
+    },
+    "observation_alloc_bytes_total": {
+     "sel0": 0,
+     "sel1": 2905500
+    },
+    "observation_alloc_bytes_max_per_query": {
+     "sel0": 0,
+     "sel1": 61680
+    },
+    "osel_retrieval_diagnostics": {
+     "eligible_len_sum": 242125,
+     "admitted_len_sum": 28746,
+     "comparisons_sum": 729560,
+     "lazy_inventory_calls_retrieval": 0
+    }
+   },
+   {
+    "arm": "V3-B_tiered",
+    "queries": 200,
+    "retrieval_alloc_calls_total": {
+     "sel0": 7038,
+     "sel1": 7038
+    },
+    "retrieval_alloc_bytes_total": {
+     "sel0": 307631,
+     "sel1": 307631
+    },
+    "observation_alloc_calls_per_query_mean": {
+     "sel0": 0.0,
+     "sel1": 1.0
+    },
+    "observation_alloc_bytes_total": {
+     "sel0": 0,
+     "sel1": 2905500
+    },
+    "observation_alloc_bytes_max_per_query": {
+     "sel0": 0,
+     "sel1": 61680
+    },
+    "osel_retrieval_diagnostics": {
+     "eligible_len_sum": 242125,
+     "admitted_len_sum": 28746,
+     "comparisons_sum": 728359,
+     "lazy_inventory_calls_retrieval": 0
+    }
+   }
+  ],
+  "rare": [
+   {
+    "arm": "V3-AB_continuous",
+    "queries": 200,
+    "retrieval_alloc_calls_total": {
+     "sel0": 7139,
+     "sel1": 7139
+    },
+    "retrieval_alloc_bytes_total": {
+     "sel0": 336457,
+     "sel1": 336457
+    },
+    "observation_alloc_calls_per_query_mean": {
+     "sel0": 0.0,
+     "sel1": 1.0
+    },
+    "observation_alloc_bytes_total": {
+     "sel0": 0,
+     "sel1": 259200
+    },
+    "observation_alloc_bytes_max_per_query": {
+     "sel0": 0,
+     "sel1": 1716
+    },
+    "osel_retrieval_diagnostics": {
+     "eligible_len_sum": 21600,
+     "admitted_len_sum": 21600,
+     "comparisons_sum": 136233,
+     "lazy_inventory_calls_retrieval": 0
+    }
+   },
+   {
+    "arm": "V3-B_tiered",
+    "queries": 200,
+    "retrieval_alloc_calls_total": {
+     "sel0": 7139,
+     "sel1": 7139
+    },
+    "retrieval_alloc_bytes_total": {
+     "sel0": 336457,
+     "sel1": 336457
+    },
+    "observation_alloc_calls_per_query_mean": {
+     "sel0": 0.0,
+     "sel1": 1.0
+    },
+    "observation_alloc_bytes_total": {
+     "sel0": 0,
+     "sel1": 259200
+    },
+    "observation_alloc_bytes_max_per_query": {
+     "sel0": 0,
+     "sel1": 1716
+    },
+    "osel_retrieval_diagnostics": {
+     "eligible_len_sum": 21600,
+     "admitted_len_sum": 21600,
+     "comparisons_sum": 136241,
+     "lazy_inventory_calls_retrieval": 0
+    }
+   }
+  ]
+ },
+ "interpretation": {
+  "retrieval": "identical allocation calls and bytes on both builds for every regime and admission mode; zero lazy-inventory calls on the retrieval path",
+  "observation": "reference performs no allocation in the accessor; candidate performs one temporary copy of the eligible tuples per call (12 bytes per eligible candidate). Maximum per-query bytes equal 12 x E_max, consistent with the per-query eligible counts.",
+  "comparisons": "candidate performs about 5.1k comparator calls per moderate query and about 14.9k per ubiquitous query (selection plus 150-element prefix sort). A reference comparator count was not instrumented; the full-sort cost is not counted directly."
+ }
+}

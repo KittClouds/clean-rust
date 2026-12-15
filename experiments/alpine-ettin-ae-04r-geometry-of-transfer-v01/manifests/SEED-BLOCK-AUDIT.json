@@ -1,0 +1,87 @@
+{
+ "schema": "ae04r.seed_block_audit/1",
+ "predecessor_rule": "base + 1000*ti + i",
+ "predecessor_bases": {
+  "dev": 5000,
+  "heldout": 6000
+ },
+ "predecessor_i_superset": 200,
+ "plans": {
+  "precommitted_dev_7000": {
+   "block": 7000,
+   "seeds": 60,
+   "overlap_with_predecessor": 48,
+   "overlapping_predecessor_splits": [
+    "dev",
+    "heldout"
+   ],
+   "first_overlaps": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007
+   ]
+  },
+  "precommitted_heldout_8000": {
+   "block": 8000,
+   "seeds": 60,
+   "overlap_with_predecessor": 36,
+   "overlapping_predecessor_splits": [
+    "dev",
+    "heldout"
+   ],
+   "first_overlaps": [
+    8000,
+    8001,
+    8002,
+    8003,
+    8004,
+    8005,
+    8006,
+    8007
+   ]
+  },
+  "component_library_7500": {
+   "block": 7500,
+   "seeds": 60,
+   "overlap_with_predecessor": 0,
+   "overlapping_predecessor_splits": [],
+   "first_overlaps": []
+  },
+  "amended_dev_30000": {
+   "block": 30000,
+   "seeds": 60,
+   "overlap_with_predecessor": 0,
+   "overlapping_predecessor_splits": [],
+   "first_overlaps": []
+  },
+  "amended_heldout_40000": {
+   "block": 40000,
+   "seeds": 60,
+   "overlap_with_predecessor": 0,
+   "overlapping_predecessor_splits": [],
+   "first_overlaps": []
+  }
+ },
+ "pairwise_overlap_among_plans": {
+  "precommitted_dev_7000|precommitted_heldout_8000": 48,
+  "component_library_7500|precommitted_dev_7000": 0,
+  "component_library_7500|precommitted_heldout_8000": 0,
+  "amended_dev_30000|precommitted_dev_7000": 0,
+  "amended_dev_30000|precommitted_heldout_8000": 0,
+  "amended_dev_30000|component_library_7500": 0,
+  "amended_dev_30000|amended_heldout_40000": 0,
+  "amended_heldout_40000|precommitted_dev_7000": 0,
+  "amended_heldout_40000|precommitted_heldout_8000": 0,
+  "amended_heldout_40000|component_library_7500": 0
+ },
+ "clean_blocks": [
+  "component_library_7500",
+  "amended_dev_30000",
+  "amended_heldout_40000"
+ ]
+}

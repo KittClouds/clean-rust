@@ -1,0 +1,44 @@
+{
+  "confirmed_generator_defects": 0,
+  "confirmed_renderer_defects": 0,
+  "confirmed_schema_limitations": 0,
+  "documents_by_primary_classification": {
+    "annotation_policy_ambiguity": 32,
+    "scoring_or_alignment_defect": 64,
+    "validator_error": 48
+  },
+  "documents_by_witness_class": {
+    "B1-ALT-EVIDENCE": 16,
+    "B2-ANTECEDENT-CUE": 16,
+    "B3-ROLE-NOMINALS": 16,
+    "B7-MINIMAL-REPLACEMENT-CUE": 16,
+    "B8-ENTITY-TYPE-ROLE": 32,
+    "PERIOD-NORMALIZATION": 48
+  },
+  "documents_with_any_raw_difference": 144,
+  "documents_with_no_raw_difference": 112,
+  "genuine_linguistic_ambiguity_witnesses": 0,
+  "ledger": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-12\\validation\\adjudication-local\\R12_ENGLISH_FIRST_ADJUDICATION_LEDGER_V01.jsonl",
+  "limitations": [
+    "R12 is 64/960 roots and 256/3,840 documents (6.67%), all from DEV; it is a family-stratified semantic review sample, not an itemwise census.",
+    "TRAIN has not received independent English-first review. This sample cannot establish zero semantic defects across all accepted TRAIN/DEV rows.",
+    "Review is agent annotation plus coordinator adjudication, not human gold adjudication.",
+    "The R12 blind reviewer for partition A had previously read the full 256-row input-only packet before assignment was narrowed; the receipt discloses this. Partitions B and C used separate reviewers and disjoint inputs.",
+    "No model forward, feature extraction, training, QUAL generation, protected access, or Phase C activity occurred."
+  ],
+  "policy_clarification_required": [
+    "B8-ENTITY-TYPE-ROLE"
+  ],
+  "quarantine_adjudication": {
+    "adjudicated_quarantined_documents": 0,
+    "reason": "The 16 B3 signer cases explicitly state that the signer identity is not resolved by the document. Policy v9 and schema v5 support an unresolved participant with candidates. This explicit unknown is observable and is not itself a text-interpretation ambiguity; retain the record rather than quarantine it.",
+    "review_receipt_reported_quarantined_documents": 16
+  },
+  "review_units": {
+    "documents": 256,
+    "latent_states": 128,
+    "roots": 64
+  },
+  "schema": "ff-kestrel-00n.r12-english-first-adjudication.v1",
+  "status": "R12_panel_adjudicated_with_prospective_policy_clarification_required"
+}

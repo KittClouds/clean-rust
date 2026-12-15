@@ -1,0 +1,101 @@
+{
+ "schema": "fob_v4.scale_dev_manifest/v1",
+ "developmental_only": true,
+ "classification": "DEVELOPMENTAL_ONLY, not V4-FRONTIER",
+ "generator": {
+  "schema": "fob_v4.scale_dev_generator/v1",
+  "source": "fob-v4/fob0c_scale.rs",
+  "source_sha256": "b11a510307e01d3b45344d66100ed0e3597255515bb9eb0ffb51ffd872e21587",
+  "seed_policy": "fixed per run (see run JSON corpus.seed)",
+  "vocabulary_size": 50000,
+  "regimes": {
+   "mixed": "log-uniform over [1, V]",
+   "ubiquitous": "log-uniform over [1, 100]",
+   "moderate": "log-uniform over [100, 5000]",
+   "rare": "uniform over [5000, V]"
+  },
+  "bursts": "with probability burst_rate, one term repeated 4 times",
+  "identifiers": "with probability identifier_rate, one compound token c<d>-<n>",
+  "queries": "groups sampled from a random document's words (non-OOV by construction)",
+  "execution_limit": "groups > 32 are generated and preserved but not executed (cap-32 reference)"
+ },
+ "runs": {
+  "S1_docs1k_len64_mixed_g32": {
+   "sha256": "a27e4dd0921f8d85ec0185be79e64d13084bc7923cad2b44a1902a161d848b73",
+   "status": "EXECUTED"
+  },
+  "S1_docs1k_len64_mixed_g8": {
+   "sha256": "77184401a2356b13657883090a70f62c59f772156120c784084bbaede3f57b7f",
+   "status": "EXECUTED"
+  },
+  "S2_docs100k_len64_mixed_g8": {
+   "sha256": "5f4f0245597738ffe4a274186e8ed35e482fa51d6f0825fe5fd9b1ea5096658b",
+   "status": "EXECUTED"
+  },
+  "S2_docs10k_len64_mixed_g8": {
+   "sha256": "334dba14a5ab312c668ab60b472e287e7903796d6c6405d073cff7444089c18c",
+   "status": "EXECUTED"
+  },
+  "S3_docs100k_len512_mixed_g8": {
+   "sha256": "67232ce2b5f191fc2d1fb85aec5f5f702342c5f0c3ec76bfef8424c148f3a9ba",
+   "status": "SKIPPED_RESOURCE"
+  },
+  "S3_docs10k_len1500_mixed_g8": {
+   "sha256": "62de3d0d7229ede955e8ddb83f1457234201cce843b2f9e90c01331842ee395a",
+   "status": "EXECUTED"
+  },
+  "S3_docs10k_len512_mixed_g8": {
+   "sha256": "01a5d12ab56b79eb1a072cb457e1a28874e7b131f1a0a62219f3b44dc00d20e0",
+   "status": "EXECUTED"
+  },
+  "S3_docs1M_len64_analytic_dryrun": {
+   "sha256": "ecfe75f2fc1ec539b2426689ac5bb9d5e059d9737c208044c3250e941755b2c2",
+   "status": "SKIPPED_RESOURCE"
+  },
+  "S4_docs10k_len64_mixed_g128_generated": {
+   "sha256": "da9c9cedb904891106fe6d41b93bf6397e45f5d5b55710916433b8111456db09",
+   "status": "EXECUTED"
+  },
+  "S4_docs10k_len64_mixed_g32": {
+   "sha256": "ed60bb1373b1d893064a5da1488011ad2d2f5b571dd509ba726b3112588cc525",
+   "status": "EXECUTED"
+  },
+  "S4_docs10k_len64_mixed_g64_generated": {
+   "sha256": "0436e4f42532831d7c0dd50d31985a7609366765e957234e237f3844635a892a",
+   "status": "EXECUTED"
+  },
+  "S4_docs10k_len64_mixed_g8": {
+   "sha256": "0bd297ebb97c6b6152f7b189479c276139ff48bf98ce92849aa3fda613207988",
+   "status": "EXECUTED"
+  },
+  "S5_docs10k_len64_moderate_g8": {
+   "sha256": "0ca8e8529d256630a7b900e8833e8f4ad2738dfd4ee1b0aaef75062bf6296dc1",
+   "status": "EXECUTED"
+  },
+  "S5_docs10k_len64_rare_g8": {
+   "sha256": "d42edb4f67317037f09f7792bcce894e9c9f53be642f6d3663e0eb4df04825a9",
+   "status": "EXECUTED"
+  },
+  "S5_docs10k_len64_ubiquitous_g8": {
+   "sha256": "d97beefa8200a8e493d3831d4550efda91d364a601a314c5146d7e965b494f71",
+   "status": "EXECUTED"
+  },
+  "S6_docs10k_len64_burst05_g8": {
+   "sha256": "c226004fe14b9733ae0399ade810f5b998e8978c7b5bcdc871a6df1399d53aca",
+   "status": "EXECUTED"
+  },
+  "S6_docs10k_len64_burst0_g8": {
+   "sha256": "0761fa14d1ea4d7f21b636340fcc21a1296ff0f730a7aa888d9d8bbf1e05b2dd",
+   "status": "EXECUTED"
+  },
+  "S7_docs10k_len64_id05_g8": {
+   "sha256": "3a45745ff179ec17d4cfee14762d5511d542b3d71618c3368724fb5a1513befd",
+   "status": "EXECUTED"
+  },
+  "S7_docs10k_len64_id0_g8": {
+   "sha256": "62d9786411769f9375e0011f8d9ac4fbcbb1fad1d55b64582854e4e447f027c8",
+   "status": "EXECUTED"
+  }
+ },
+ "no_retrieval_quality_claims": true
+}

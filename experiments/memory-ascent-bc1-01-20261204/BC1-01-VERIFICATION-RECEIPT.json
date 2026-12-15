@@ -1,0 +1,101 @@
+{
+  "directive": "MEMORY-ASCENT-BC1-01-V01",
+  "workspace": "C:\\code land\\clean-rust\\experiments\\memory-ascent-bc1-01-20261204",
+  "status": "CLOSED_BOUNDED_ENGINEERING_REVIEW_READY",
+  "disposition": "BC1_01_BEDROCK_ESTABLISHED__READY_FOR_COORDINATE_FOUNDRY_REVIEW",
+  "database": {
+    "authoritative_count": 1,
+    "engine": "SQLite, rusqlite bundled build",
+    "journal_mode": "wal",
+    "foreign_keys": true,
+    "synchronous": "FULL (PRAGMA value 2)",
+    "busy_timeout_ms": 2000,
+    "persistent_application_tables": ["commit_log", "payload", "relation", "resource", "revision"],
+    "explicit_indexes": ["relation_from", "relation_to", "revision_by_resource"]
+  },
+  "build": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "edition": "2024",
+    "target_directory": "G:\\memory-ascent-bc1-01-target",
+    "cargo_build_jobs": 1,
+    "release_profile": {"opt_level": 3, "lto": false, "codegen_units": 16},
+    "direct_dependency_pins": {
+      "rusqlite": "0.43.0 (bundled, backup)",
+      "sha2": "0.10.9",
+      "thiserror": "2.0.21",
+      "serde": "1.0.228",
+      "serde_json": "1.0.145",
+      "tempfile_dev": "3.24.0"
+    },
+    "lockfile": "Cargo.lock"
+  },
+  "gates": {
+    "B0_workspace_and_construction_integrity": {
+      "status": "PASS",
+      "evidence": ["isolated new workspace", "pinned lockfile", "build/test commands recorded", "standalone synthetic smoke and report", "parent contract preserved"]
+    },
+    "B1_identity_and_byte_preservation": {
+      "status": "PASS",
+      "evidence": ["64 revision families and 69 resources", "261 history revisions before final cutover", "262 committed revisions after final cutover", "empty/all-byte/NUL/invalid-UTF8/multibyte-CRLF/1MiB fixtures", "identical content in distinct resource identities", "binary and UTF-8 bounded reads", "reopen parity"]
+    },
+    "B2_transaction_and_revision_integrity": {
+      "status": "PASS",
+      "evidence": ["atomic revision publication", "stale-head rejection", "invalid ownership and dangling endpoint rejection", "fault-injected staged transaction abort", "idempotent replay", "conflicting idempotency-key rejection", "immutable history enforcement", "same-length payload tamper detection"]
+    },
+    "B3_concurrent_state_consistency": {
+      "status": "PASS",
+      "evidence": ["two competing writer connections against one expected head: exactly one commits", "pinned reader observes one coherent snapshot", "bounded busy handling returns typed conflict"]
+    },
+    "B4_interruption_and_recovery": {
+      "status": "PASS",
+      "evidence": ["child process abort before commit rolls back", "child process abort after commit but before acknowledgement replays original receipt", "integrity_check and foreign_key_check", "SQLite online backup, isolated restore, identity/revision/relation/payload/receipt parity"]
+    },
+    "B5_computational_economics": {
+      "status": "PASS",
+      "evidence": ["final descriptive run results/bc1-final-g-b2ef7ea6280c4d1da0b8b8fff303eb8e/BC1-01-ECONOMICS.json", "report SHA-256 7c1e0255b9823bbf8068950839bc309b538aaae1ff9bcaadc861feba8b141cdd", "single generated workload; timing values are not a statistical benchmark"]
+    },
+    "B6_regression_and_closeout": {
+      "status": "PASS",
+      "commands": [
+        "cargo fmt --all --check",
+        "cargo test --features test-fault-injection -- --test-threads=1",
+        "cargo clippy --all-targets --features test-fault-injection -- -D warnings"
+      ],
+      "results": {"integration_tests_passed": 8, "integration_tests_failed": 0, "clippy_warnings": 0}
+    }
+  },
+  "economics_summary": {
+    "population": {"families": 64, "resources": 69, "history_revisions_before_final_cutover": 261, "relations_before_final_cutover": 255, "payload_bytes_before_final_cutover": 1063337, "history_transactions": 5},
+    "final_counts": {"resources": 69, "revisions": 262, "payload_rows": 261, "relations": 256, "commits": 6},
+    "timings": {
+      "open_ms": 13.263,
+      "history_ingest_ms": 36.3042,
+      "idempotent_replay_ms": 0.0991,
+      "resource_lookup_p50_p95_us": [6.7, 7.0],
+      "revision_lookup_p50_p95_us": [16.0, 31.9],
+      "4KiB_range_from_1MiB_payload_p50_p95_us": [266.3, 461.7],
+      "forward_reverse_relation_p50_us": [15.9, 14.4],
+      "atomic_publication_ms": 1.3446,
+      "close_reopen_ms": 8.4145,
+      "online_backup_ms": 11.7961,
+      "restore_open_integrity_ms": 7.7408,
+      "integrity_check_ms": 3.2164,
+      "full_checkpoint_ms": 0.0148
+    },
+    "footprint": {
+      "database_plus_wal_before_checkpoint_bytes": 1932288,
+      "database_bytes_after_checkpoint": 1347584,
+      "wal_bytes_after_checkpoint": 0,
+      "peak_process_working_set_bytes": 12161024,
+      "current_working_set_bytes_at_sample": 10055680
+    },
+    "all_source_and_restored_integrity_checks": true
+  },
+  "limitations": [
+    "Power-loss durability was not tested; only process interruption was tested.",
+    "Economics are one synthetic run, not a scaling study or database comparison.",
+    "No legacy corpus, real workload, retrieval index, semantic inference, external MCP, production migration, or application integration was exercised.",
+    "Registration of metadata-only research evidence is a separate Library step and does not confer verification or authority."
+  ],
+  "next_boundary": "Stop at BC1-01; BC1-02 is not started or authorized by this receipt."
+}

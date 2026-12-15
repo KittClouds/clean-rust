@@ -1,0 +1,88 @@
+{
+  "schema": "wtns.contextual-replay.v1",
+  "method": "fresh processes, stdout capture, file cache not cleared",
+  "binary_sha256": "e717f5ffd54ba9e1d344065b2ae72fd16441e00a8a39f1e055d6e0786868793d",
+  "runs_per_contextual_request": 30,
+  "byte_exact_original_replay": [
+    {
+      "entry_point": "wtns",
+      "request": "examples/cutover.json",
+      "output_sha256": "8527f1f08fbd20cd066b4c7a4bf5c268cc1e0eb8590889fad9d0c8ec6a889e1c"
+    },
+    {
+      "entry_point": "wtns",
+      "request": "examples/insufficient.json",
+      "output_sha256": "ae3059595ca6e6630a8528f29bebc6aa4f3b1d07c1e75c145ae3732478fffd0f"
+    },
+    {
+      "entry_point": "wtns",
+      "request": "examples/bank-v5-dev-probe.json",
+      "output_sha256": "fc673c6f51baa7ec5ccd29c28aa95fd1a938d8440ba09ffe00497765c3da47d0"
+    },
+    {
+      "entry_point": "wtns-markdown",
+      "request": "examples/cutover.json",
+      "output_sha256": "9f424db5b550d6d98c64ae7046468ee0eb71ba5679364f88e3fd9df0972f3414"
+    },
+    {
+      "entry_point": "wtns-markdown",
+      "request": "wtns01/bank-v5.json",
+      "output_sha256": "75fa6e1aa168c2fc5d7ee21d10d5583e677c3f0465c1f2a8b0d3aa92ca092960"
+    },
+    {
+      "entry_point": "wtns-markdown",
+      "request": "wtns002/demo/request.json",
+      "output_sha256": "97267395238b6919f918ddc40a95ee87df9d8e341a7adb2c29feb105368ad67e"
+    }
+  ],
+  "byte_exact_contextual_replay": [
+    {
+      "request": "examples/cutover.json",
+      "outcome": "SUPPORTED_CHANGE",
+      "current_state": {
+        "value": "V2",
+        "authority": "ReleaseBoard",
+        "effective_from": "2026-08-11",
+        "source_id": "synthetic-release-record",
+        "version_id": "v2"
+      },
+      "spans": 2,
+      "interpretations": 2,
+      "unresolved_spans": 0,
+      "output_bytes": 5708,
+      "output_sha256": "7bd92b52eabbafb890a0261470e3c3cf09997b87a023c7ac3e4dbb79237683d7",
+      "first_process_ms": 64.711,
+      "p50_ms": 12.685,
+      "p95_ms": 13.937,
+      "peak_working_set_bytes": 5488640
+    },
+    {
+      "request": "wtns002/demo/request.json",
+      "outcome": "INSUFFICIENT_EVIDENCE",
+      "current_state": null,
+      "spans": 7,
+      "interpretations": 5,
+      "unresolved_spans": 1,
+      "output_bytes": 11461,
+      "output_sha256": "55de8395e43664017cdaa82b6fac9280783fddebc162e22ff4c26b410997e1c8",
+      "first_process_ms": 19.203,
+      "p50_ms": 13.402,
+      "p95_ms": 15.291,
+      "peak_working_set_bytes": 5496832
+    },
+    {
+      "request": "wtns01/bank-v5.json",
+      "outcome": "AUTHORITY_UNRESOLVED",
+      "current_state": null,
+      "spans": 198,
+      "interpretations": 2,
+      "unresolved_spans": 167,
+      "output_bytes": 263885,
+      "output_sha256": "efb7d5a69d52d56491cb49ef25f5d0cef2b410dbb7e3b654a0f3cab128ca4d1f",
+      "first_process_ms": 36.077,
+      "p50_ms": 33.502,
+      "p95_ms": 35.795,
+      "peak_working_set_bytes": 5529600
+    }
+  ]
+}

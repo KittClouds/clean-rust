@@ -1,0 +1,763 @@
+{
+  "schema": "neon.standalone.s02b_semantic_failure_ledger.v1",
+  "stage": "NEON-S02-B",
+  "analyzed_arm": "B3_RRF_3Way",
+  "queries_with_visible_semantic_inversion": 11,
+  "total_visible_semantic_inversions_in_top10": 22,
+  "inversions_by_failure_axis": {
+    "missing_decision_surface_information": 4,
+    "modality": 2,
+    "negation_scope": 3,
+    "predicate_direction": 8,
+    "temporal_or_operational_scope": 5
+  },
+  "affected_queries_by_stratum": {
+    "high_overlap_distractor": 3,
+    "identifier_cross_notation": 2,
+    "low_zero_lexical_overlap": 1,
+    "polarity_modality": 1,
+    "reversed_relational_role": 4
+  },
+  "s02d_conditional_trigger_assessment": {
+    "residual_ranking_headroom_after_best_s02b_pp": 14.4117,
+    "visible_semantic_inversions_persist": true,
+    "recommended_next_branch": "NEON-S02-D (Relational Semantic Discrimination over Frozen Inventory) pending owner authorization"
+  },
+  "query_failure_records": [
+    {
+      "query_id": "Q05",
+      "primary_stratum": "low_zero_lexical_overlap",
+      "requested_operation": "status_distinction",
+      "query_text": "Which evaluation partition remained strictly untouched rather than run and refuted?",
+      "best_arm_norm_dcg10_pct": 44.9396,
+      "oracle_fixed_pool_norm_dcg10_pct": 80.2504,
+      "residual_ranking_gap_pp": 35.3108,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-088",
+          "distractor_rank": 1,
+          "distractor_tag": "modality_difference",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 1.331512,
+          "distractor_char_cos": 0.172692,
+          "failure_axis": "modality",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-016",
+              "grade": 2,
+              "rank": 2,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-011",
+              "grade": 2,
+              "rank": 3,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-026",
+              "grade": 2,
+              "rank": 4,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-087",
+              "grade": 3,
+              "rank": 5,
+              "relation_tag": "equivalence"
+            },
+            {
+              "doc_id": "DOC-009",
+              "grade": 2,
+              "rank": 15,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-066",
+              "grade": 1,
+              "rank": 20,
+              "relation_tag": "support"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-134",
+          "distractor_rank": 6,
+          "distractor_tag": "modality_difference",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 0.211734,
+          "distractor_char_cos": 0.133098,
+          "failure_axis": "modality",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-009",
+              "grade": 2,
+              "rank": 15,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-066",
+              "grade": 1,
+              "rank": 20,
+              "relation_tag": "support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q10",
+      "primary_stratum": "high_overlap_distractor",
+      "requested_operation": "spec_lookup",
+      "query_text": "Does the active primary RevC trigger retain the top1_to_top10_ratio < 1.45 rule?",
+      "best_arm_norm_dcg10_pct": 50.3232,
+      "oracle_fixed_pool_norm_dcg10_pct": 68.8482,
+      "residual_ranking_gap_pp": 18.525,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-028",
+          "distractor_rank": 2,
+          "distractor_tag": "scope_difference",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 3.612723,
+          "distractor_char_cos": 0.200849,
+          "failure_axis": "temporal_or_operational_scope",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-140",
+              "grade": 3,
+              "rank": 3,
+              "relation_tag": "contradiction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q11",
+      "primary_stratum": "high_overlap_distractor",
+      "requested_operation": "methodology_check",
+      "query_text": "Did independent arm-blinded human review confirm the 27W 13T 7L Gate B outcome?",
+      "best_arm_norm_dcg10_pct": 73.8074,
+      "oracle_fixed_pool_norm_dcg10_pct": 82.6183,
+      "residual_ranking_gap_pp": 8.8109,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-144",
+          "distractor_rank": 3,
+          "distractor_tag": "scope_difference",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 0.732112,
+          "distractor_char_cos": 0.172419,
+          "failure_axis": "temporal_or_operational_scope",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-099",
+              "grade": 3,
+              "rank": 4,
+              "relation_tag": "contradiction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q13",
+      "primary_stratum": "high_overlap_distractor",
+      "requested_operation": "mechanism_lookup",
+      "query_text": "How many net @10 hits did decoupled RevC gain vs the Iteration 1 +3 inline ceiling?",
+      "best_arm_norm_dcg10_pct": 67.1054,
+      "oracle_fixed_pool_norm_dcg10_pct": 100.0,
+      "residual_ranking_gap_pp": 32.8946,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-027",
+          "distractor_rank": 5,
+          "distractor_tag": "unrelated",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 0.961109,
+          "distractor_char_cos": 0.042121,
+          "failure_axis": "missing_decision_surface_information",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-028",
+              "grade": 1,
+              "rank": 8,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-102",
+              "grade": 2,
+              "rank": 10,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-025",
+              "grade": 2,
+              "rank": 12,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-018",
+              "grade": 2,
+              "rank": 13,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-147",
+              "grade": 1,
+              "rank": 14,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-019",
+              "grade": 1,
+              "rank": 17,
+              "relation_tag": "support"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-023",
+          "distractor_rank": 6,
+          "distractor_tag": "unrelated",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 0.86261,
+          "distractor_char_cos": 0.019065,
+          "failure_axis": "missing_decision_surface_information",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-028",
+              "grade": 1,
+              "rank": 8,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-102",
+              "grade": 2,
+              "rank": 10,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-025",
+              "grade": 2,
+              "rank": 12,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-018",
+              "grade": 2,
+              "rank": 13,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-147",
+              "grade": 1,
+              "rank": 14,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-019",
+              "grade": 1,
+              "rank": 17,
+              "relation_tag": "support"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-057",
+          "distractor_rank": 7,
+          "distractor_tag": "unrelated",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 0.756444,
+          "distractor_char_cos": 0.023448,
+          "failure_axis": "missing_decision_surface_information",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-028",
+              "grade": 1,
+              "rank": 8,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-102",
+              "grade": 2,
+              "rank": 10,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-025",
+              "grade": 2,
+              "rank": 12,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-018",
+              "grade": 2,
+              "rank": 13,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-147",
+              "grade": 1,
+              "rank": 14,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-019",
+              "grade": 1,
+              "rank": 17,
+              "relation_tag": "support"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-050",
+          "distractor_rank": 9,
+          "distractor_tag": "unrelated",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 0.365944,
+          "distractor_char_cos": 0.02754,
+          "failure_axis": "missing_decision_surface_information",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-102",
+              "grade": 2,
+              "rank": 10,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-025",
+              "grade": 2,
+              "rank": 12,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-018",
+              "grade": 2,
+              "rank": 13,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-147",
+              "grade": 1,
+              "rank": 14,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-019",
+              "grade": 1,
+              "rank": 17,
+              "relation_tag": "support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q16",
+      "primary_stratum": "reversed_relational_role",
+      "requested_operation": "relation_direction",
+      "query_text": "Which direction does dependency flow between Neon candidate discovery and Frizz evidence grounding?",
+      "best_arm_norm_dcg10_pct": 53.5928,
+      "oracle_fixed_pool_norm_dcg10_pct": 100.0,
+      "residual_ranking_gap_pp": 46.4072,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-114",
+          "distractor_rank": 1,
+          "distractor_tag": "role_reversal",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 8.003593,
+          "distractor_char_cos": 0.391941,
+          "failure_axis": "predicate_direction",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-113",
+              "grade": 3,
+              "rank": 2,
+              "relation_tag": "equivalence"
+            },
+            {
+              "doc_id": "DOC-010",
+              "grade": 2,
+              "rank": 6,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-016",
+              "grade": 1,
+              "rank": 8,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-009",
+              "grade": 2,
+              "rank": 11,
+              "relation_tag": "support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "primary_stratum": "reversed_relational_role",
+      "requested_operation": "relation_direction",
+      "query_text": "Given Node Alpha is immediately inside Node Beta, what is the valid outgoing traversal edge?",
+      "best_arm_norm_dcg10_pct": 91.7319,
+      "oracle_fixed_pool_norm_dcg10_pct": 100.0,
+      "residual_ranking_gap_pp": 8.2681,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-116",
+          "distractor_rank": 2,
+          "distractor_tag": "role_reversal",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 13.308375,
+          "distractor_char_cos": 0.464338,
+          "failure_axis": "predicate_direction",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-095",
+              "grade": 1,
+              "rank": 19,
+              "relation_tag": "support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q18",
+      "primary_stratum": "reversed_relational_role",
+      "requested_operation": "relation_direction",
+      "query_text": "Does Trigger T4 gate whether A123 alternates execute, or does A123 run first to gate T4?",
+      "best_arm_norm_dcg10_pct": 85.9854,
+      "oracle_fixed_pool_norm_dcg10_pct": 96.8306,
+      "residual_ranking_gap_pp": 10.8452,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-118",
+          "distractor_rank": 2,
+          "distractor_tag": "role_reversal",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 11.58863,
+          "distractor_char_cos": 0.426288,
+          "failure_axis": "predicate_direction",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-140",
+              "grade": 1,
+              "rank": 3,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-047",
+              "grade": 1,
+              "rank": 5,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-121",
+              "grade": 1,
+              "rank": 6,
+              "relation_tag": "scope_difference"
+            },
+            {
+              "doc_id": "DOC-128",
+              "grade": 1,
+              "rank": 8,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-045",
+              "grade": 1,
+              "rank": 12,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-050",
+              "grade": 1,
+              "rank": 13,
+              "relation_tag": "support"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-022",
+          "distractor_rank": 10,
+          "distractor_tag": "scope_difference",
+          "distractor_tier": "partial_entity_inspectable",
+          "distractor_bm25f": 0.068043,
+          "distractor_char_cos": 0.066159,
+          "failure_axis": "predicate_direction",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-045",
+              "grade": 1,
+              "rank": 12,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-050",
+              "grade": 1,
+              "rank": 13,
+              "relation_tag": "support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "primary_stratum": "reversed_relational_role",
+      "requested_operation": "relation_direction",
+      "query_text": "At what pipeline stage does FastQueryGuardPlan filter A123 candidates relative to M1 merge?",
+      "best_arm_norm_dcg10_pct": 85.9209,
+      "oracle_fixed_pool_norm_dcg10_pct": 94.9697,
+      "residual_ranking_gap_pp": 9.0488,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-122",
+          "distractor_rank": 2,
+          "distractor_tag": "role_reversal",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 2.240698,
+          "distractor_char_cos": 0.232686,
+          "failure_axis": "predicate_direction",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-027",
+              "grade": 1,
+              "rank": 6,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-028",
+              "grade": 1,
+              "rank": 11,
+              "relation_tag": "support"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-019",
+          "distractor_rank": 3,
+          "distractor_tag": "scope_difference",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 0.44633,
+          "distractor_char_cos": 0.043336,
+          "failure_axis": "predicate_direction",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-027",
+              "grade": 1,
+              "rank": 6,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-028",
+              "grade": 1,
+              "rank": 11,
+              "relation_tag": "support"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-022",
+          "distractor_rank": 8,
+          "distractor_tag": "scope_difference",
+          "distractor_tier": "partial_entity_inspectable",
+          "distractor_bm25f": 0.013331,
+          "distractor_char_cos": 0.041124,
+          "failure_axis": "predicate_direction",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-028",
+              "grade": 1,
+              "rank": 11,
+              "relation_tag": "support"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-018",
+          "distractor_rank": 10,
+          "distractor_tag": "scope_difference",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 0.013304,
+          "distractor_char_cos": 0.030004,
+          "failure_axis": "predicate_direction",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-028",
+              "grade": 1,
+              "rank": 11,
+              "relation_tag": "support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q24",
+      "primary_stratum": "polarity_modality",
+      "requested_operation": "failure_identification",
+      "query_text": "Which FF-UB model variant failed historical nonregression despite strong mixed-surface accuracy?",
+      "best_arm_norm_dcg10_pct": 78.3227,
+      "oracle_fixed_pool_norm_dcg10_pct": 100.0,
+      "residual_ranking_gap_pp": 21.6773,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-131",
+          "distractor_rank": 3,
+          "distractor_tag": "contradiction",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 2.406338,
+          "distractor_char_cos": 0.189573,
+          "failure_axis": "negation_scope",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-067",
+              "grade": 3,
+              "rank": 7,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-068",
+              "grade": 1,
+              "rank": 12,
+              "relation_tag": "support"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-070",
+          "distractor_rank": 5,
+          "distractor_tag": "contradiction",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 1.472031,
+          "distractor_char_cos": 0.108343,
+          "failure_axis": "negation_scope",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-067",
+              "grade": 3,
+              "rank": 7,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-068",
+              "grade": 1,
+              "rank": 12,
+              "relation_tag": "support"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-066",
+          "distractor_rank": 6,
+          "distractor_tag": "contradiction",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 0.743476,
+          "distractor_char_cos": 0.110542,
+          "failure_axis": "negation_scope",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-067",
+              "grade": 3,
+              "rank": 7,
+              "relation_tag": "support"
+            },
+            {
+              "doc_id": "DOC-068",
+              "grade": 1,
+              "rank": 12,
+              "relation_tag": "support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q27",
+      "primary_stratum": "identifier_cross_notation",
+      "requested_operation": "identifier_lookup",
+      "query_text": "Find compaction crash logs involving compound identifier checkpoint-seal-v3.",
+      "best_arm_norm_dcg10_pct": 50.0,
+      "oracle_fixed_pool_norm_dcg10_pct": 100.0,
+      "residual_ranking_gap_pp": 50.0,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-133",
+          "distractor_rank": 1,
+          "distractor_tag": "scope_difference",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 4.292537,
+          "distractor_char_cos": 0.270768,
+          "failure_axis": "temporal_or_operational_scope",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-135",
+              "grade": 3,
+              "rank": 3,
+              "relation_tag": "alias"
+            }
+          ]
+        },
+        {
+          "distractor_doc_id": "DOC-035",
+          "distractor_rank": 2,
+          "distractor_tag": "scope_difference",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 3.818663,
+          "distractor_char_cos": 0.229726,
+          "failure_axis": "temporal_or_operational_scope",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-135",
+              "grade": 3,
+              "rank": 3,
+              "relation_tag": "alias"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "Q32",
+      "primary_stratum": "identifier_cross_notation",
+      "requested_operation": "flag_lookup",
+      "query_text": "How does passing --coverage-floor 0.20 interact with lexical query group scoring?",
+      "best_arm_norm_dcg10_pct": 89.2557,
+      "oracle_fixed_pool_norm_dcg10_pct": 96.0209,
+      "residual_ranking_gap_pp": 6.7652,
+      "inversions": [
+        {
+          "distractor_doc_id": "DOC-032",
+          "distractor_rank": 2,
+          "distractor_tag": "scope_difference",
+          "distractor_tier": "hard_identity_eligible",
+          "distractor_bm25f": 4.950474,
+          "distractor_char_cos": 0.13299,
+          "failure_axis": "temporal_or_operational_scope",
+          "outranked_visible_relevant_docs": [
+            {
+              "doc_id": "DOC-020",
+              "grade": 2,
+              "rank": 3,
+              "relation_tag": "alias"
+            },
+            {
+              "doc_id": "DOC-147",
+              "grade": 2,
+              "rank": 5,
+              "relation_tag": "support"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

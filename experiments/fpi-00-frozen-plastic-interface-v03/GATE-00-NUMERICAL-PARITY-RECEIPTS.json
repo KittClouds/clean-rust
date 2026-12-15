@@ -1,0 +1,150 @@
+{
+  "schema": "kammi.fpi00.gate00_parity_receipts.v1",
+  "timestamp_utc": "2026-12-02T08:13:02.344033+00:00",
+  "immutable_v02_refs": {
+    "fpi_v02_sensor_eval.py": {
+      "bytes": 36969,
+      "sha256": "94e0088cbe3bed82bab5ca29c1b210ac68368215e016a1452ad5d8bd1eb8ee80",
+      "verified": true
+    },
+    "stage0a2_eval_summary.json": {
+      "bytes": 121039,
+      "sha256": "54a44ae3cbaf49643fe3023f15995f0c4784c3ca9b2488651611d5fd32ced915",
+      "verified": true
+    },
+    "SENSOR-TRAINING-AND-SELECTION-LEDGER.jsonl": {
+      "bytes": 61098,
+      "sha256": "0392d75eaae2f642dcfd1664ffb5a42d0fc33077d6cad5015e95cc34e1953dd5",
+      "verified": true
+    },
+    "lfm3_unique_features_f32.npz": {
+      "bytes": 44245968,
+      "sha256": "bca26c6a3720dc5d576e9acd6263c017ac0c06b43b2ba91edbaf9d1be891442c",
+      "verified": true
+    }
+  },
+  "r03_tolerance": 1e-12,
+  "selected_sensor_match": true,
+  "selected_sensor": "Sensor_L14Q_L15Q",
+  "confirm_gates_ok": false,
+  "nc07_max_metric_diff": 0.0,
+  "nc06_max_metric_diff": 0.0,
+  "tune_max_metric_diff": 0.0,
+  "confirm_max_metric_diff": 0.0,
+  "selection_ledger_v02_sha256": "0392d75eaae2f642dcfd1664ffb5a42d0fc33077d6cad5015e95cc34e1953dd5",
+  "selection_ledger_v03_sha256": "0392d75eaae2f642dcfd1664ffb5a42d0fc33077d6cad5015e95cc34e1953dd5",
+  "selection_ledger_bit_identical": true,
+  "confirm_raw_probability_parity_scope": "Elementwise logits/probs on DEV_SENSOR_TEST confirmation fixtures vs direct inline v02 reference",
+  "confirm_raw_probability_parity": {
+    "max_prob_diff": 0.0,
+    "max_logit_diff": 0.0,
+    "per_file": {
+      "confirm_observed_value_raw.npz": {
+        "max_prob_diff": 0.0,
+        "max_logit_diff": 0.0
+      },
+      "confirm_observed_value_or_noobs_raw.npz": {
+        "max_prob_diff": 0.0,
+        "max_logit_diff": 0.0
+      },
+      "confirm_roleswap_binding_raw.npz": {
+        "max_prob_diff": 0.0,
+        "max_logit_diff": 0.0
+      }
+    }
+  },
+  "rng_continuity_chain_verified": true,
+  "rng_chain": [
+    {
+      "step": "nc07",
+      "rng_in": null,
+      "rng_out": "4ab5bee2a1d3ec7aa94650f8b7da685b292d5ce5384392b2e6f751bde0c94dde"
+    },
+    {
+      "step": "Sensor_M_final",
+      "rng_in": "4ab5bee2a1d3ec7aa94650f8b7da685b292d5ce5384392b2e6f751bde0c94dde",
+      "rng_out": "ad7727a75451e19af870c109e2fab6085ff759f518f534343189b84fc4b67445"
+    },
+    {
+      "step": "Sensor_F_final",
+      "rng_in": "ad7727a75451e19af870c109e2fab6085ff759f518f534343189b84fc4b67445",
+      "rng_out": "42d9832c98714a4dbb371f6dcde25e50584ea0fccec048f9bb7efe65cbd330de"
+    },
+    {
+      "step": "Sensor_L14F",
+      "rng_in": "42d9832c98714a4dbb371f6dcde25e50584ea0fccec048f9bb7efe65cbd330de",
+      "rng_out": "70e5ebe4a6aa555fd261f42cd72506d40ea9dfcdba0d78384492d49b03a2879b"
+    },
+    {
+      "step": "Sensor_L14Q",
+      "rng_in": "70e5ebe4a6aa555fd261f42cd72506d40ea9dfcdba0d78384492d49b03a2879b",
+      "rng_out": "eb0ed2e2fb49a79ce10b3d39d469de0a0ba07c7a92be05aa7e77390b8d89e82e"
+    },
+    {
+      "step": "Sensor_L15F",
+      "rng_in": "eb0ed2e2fb49a79ce10b3d39d469de0a0ba07c7a92be05aa7e77390b8d89e82e",
+      "rng_out": "a4f369afab036ce7f75e6f0ce1f59bde13f5404cf5e7fa9a126ae6c4e4dc4c6c"
+    },
+    {
+      "step": "Sensor_L15Q",
+      "rng_in": "a4f369afab036ce7f75e6f0ce1f59bde13f5404cf5e7fa9a126ae6c4e4dc4c6c",
+      "rng_out": "1d62a96d99fce9b723f10dc3ee7b683d5245ea1aac82e2258f14a6e6e887874a"
+    },
+    {
+      "step": "Sensor_MF_final",
+      "rng_in": "1d62a96d99fce9b723f10dc3ee7b683d5245ea1aac82e2258f14a6e6e887874a",
+      "rng_out": "5012382c37ab8de6f5265ba3f0348b71a992302aaf7b5198a417f1f4bd1381e9"
+    },
+    {
+      "step": "Sensor_L14F_L15Q",
+      "rng_in": "5012382c37ab8de6f5265ba3f0348b71a992302aaf7b5198a417f1f4bd1381e9",
+      "rng_out": "4455eface4ac18c59829121ebdd7d66d9cd71b8bafdc507b3e1bf9bfdea3b1cd"
+    },
+    {
+      "step": "Sensor_L15F_L15Q",
+      "rng_in": "4455eface4ac18c59829121ebdd7d66d9cd71b8bafdc507b3e1bf9bfdea3b1cd",
+      "rng_out": "bf9f683ff4507253a5cd206bf75199a0173cbbb09ad9e9b036e542ed3894ba4e"
+    },
+    {
+      "step": "Sensor_L14Q_L15Q",
+      "rng_in": "bf9f683ff4507253a5cd206bf75199a0173cbbb09ad9e9b036e542ed3894ba4e",
+      "rng_out": "794336ae1823b19705aa632a775fe68241c68ce37721855481920391038a1fcb"
+    },
+    {
+      "step": "Control_MM_final",
+      "rng_in": "794336ae1823b19705aa632a775fe68241c68ce37721855481920391038a1fcb",
+      "rng_out": "fcaabc7abf9d833b49dae2de2af9f88fb15ac7ac1e7ba47766b9022fd5491bf4"
+    },
+    {
+      "step": "Control_FF_final",
+      "rng_in": "fcaabc7abf9d833b49dae2de2af9f88fb15ac7ac1e7ba47766b9022fd5491bf4",
+      "rng_out": "b4012193449d7b399bfdfc5d7b51b62af6101c2fd91ccd58de0b3a0a6f66c346"
+    },
+    {
+      "step": "Control_L14F_L14F",
+      "rng_in": "b4012193449d7b399bfdfc5d7b51b62af6101c2fd91ccd58de0b3a0a6f66c346",
+      "rng_out": "7d621963cea040554d19b14f57337dcea82bec5dbfd53fa7df1d32389aeaf385"
+    },
+    {
+      "step": "Control_L14Q_L14Q",
+      "rng_in": "7d621963cea040554d19b14f57337dcea82bec5dbfd53fa7df1d32389aeaf385",
+      "rng_out": "7ac52c26a626adb9d06062fb9c26cd4f6dfd365c015db344233cdce771cc1dcc"
+    },
+    {
+      "step": "Control_L15F_L15F",
+      "rng_in": "7ac52c26a626adb9d06062fb9c26cd4f6dfd365c015db344233cdce771cc1dcc",
+      "rng_out": "380c20c880664c29f0e3cfb441dc565827b5f51ec191f700d4fb84d939bf25be"
+    },
+    {
+      "step": "Control_L15Q_L15Q",
+      "rng_in": "380c20c880664c29f0e3cfb441dc565827b5f51ec191f700d4fb84d939bf25be",
+      "rng_out": "3aff6f4b4ffdeb0e43f1e2545aabc66b36e641f696072cd9fb74954622852644"
+    },
+    {
+      "step": "confirm_Sensor_L14Q_L15Q",
+      "rng_in": "3aff6f4b4ffdeb0e43f1e2545aabc66b36e641f696072cd9fb74954622852644",
+      "rng_out": "e6fd93fd59b1c17efe50cbd5944a7e83f508a7fc47d92842316c36e9553a63ac"
+    }
+  ],
+  "r03_all_passed": true
+}

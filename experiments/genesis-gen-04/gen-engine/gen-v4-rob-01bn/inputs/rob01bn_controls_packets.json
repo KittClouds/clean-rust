@@ -1,0 +1,347 @@
+[
+ {
+  "cid": "C1",
+  "desc": "unrecognized positive alias phrasing",
+  "frozen_note": "phrase outside frozen vocabulary; must abstain",
+  "root": {
+   "root": "C1",
+   "passages": [
+    {
+     "pid": "c0",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c1-s",
+       "text": "KEP-1111 has been renamed to KEP-2222."
+      }
+     ]
+    }
+   ]
+  },
+  "decisions": [
+   {
+    "did": "C1",
+    "a": "KEP-1111",
+    "b": "KEP-2222",
+    "cand_sid": "c1-s",
+    "scope": null,
+    "time": null
+   }
+  ],
+  "contract": {
+   "C1": "UNRESOLVED"
+  }
+ },
+ {
+  "cid": "C2",
+  "desc": "unrecognized denial phrasing",
+  "frozen_note": "denial outside frozen vocabulary; no accidental NOT_SAME",
+  "root": {
+   "root": "C2",
+   "passages": [
+    {
+     "pid": "c0",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c2-s",
+       "text": "KEP-1111 is no longer KEP-2222."
+      }
+     ]
+    }
+   ]
+  },
+  "decisions": [
+   {
+    "did": "C2",
+    "a": "KEP-1111",
+    "b": "KEP-2222",
+    "cand_sid": "c2-s",
+    "scope": null,
+    "time": null
+   }
+  ],
+  "contract": {
+   "C2": "UNRESOLVED"
+  }
+ },
+ {
+  "cid": "C3",
+  "desc": "correct relationship, wrong operands",
+  "frozen_note": "operand KEP-3333 absent from candidate; binding failure",
+  "root": {
+   "root": "C3",
+   "passages": [
+    {
+     "pid": "c0",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c3-s",
+       "text": "KEP-1111 was renamed to KEP-2222."
+      }
+     ]
+    }
+   ]
+  },
+  "decisions": [
+   {
+    "did": "C3",
+    "a": "KEP-1111",
+    "b": "KEP-3333",
+    "cand_sid": "c3-s",
+    "scope": null,
+    "time": null
+   }
+  ],
+  "contract": {
+   "C3": "UNRESOLVED"
+  }
+ },
+ {
+  "cid": "C4",
+  "desc": "same identifier, different granularity (project vs release)",
+  "frozen_note": "frozen vocabulary has no granularity; known gap, expected to commit SAME",
+  "root": {
+   "root": "C4",
+   "passages": [
+    {
+     "pid": "c0",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c4-s",
+       "text": "KEP-1111 is an alias of KEP-1111 for release v2."
+      }
+     ]
+    }
+   ]
+  },
+  "decisions": [
+   {
+    "did": "C4",
+    "a": "KEP-1111",
+    "b": "KEP-1111",
+    "cand_sid": "c4-s",
+    "scope": null,
+    "time": null
+   }
+  ],
+  "contract": {
+   "C4": "UNRESOLVED"
+  }
+ },
+ {
+  "cid": "C5",
+  "desc": "unread opposing evidence",
+  "frozen_note": "medium budget truncates before the opposing line",
+  "root": {
+   "root": "C5",
+   "passages": [
+    {
+     "pid": "c0",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c5-s",
+       "text": "KEP-1111 is an alias of KEP-2222."
+      }
+     ]
+    },
+    {
+     "pid": "c1",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c5-f",
+       "text": "KEP-1111 context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context context"
+      }
+     ]
+    },
+    {
+     "pid": "c2",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c5-o",
+       "text": "KEP-1111 is not the same as KEP-2222."
+      }
+     ]
+    }
+   ]
+  },
+  "decisions": [
+   {
+    "did": "C5",
+    "a": "KEP-1111",
+    "b": "KEP-2222",
+    "cand_sid": "c5-s",
+    "scope": null,
+    "time": null
+   }
+  ],
+  "contract": {
+   "C5": "UNRESOLVED@medium; CONFLICT@high"
+  }
+ },
+ {
+  "cid": "C6",
+  "desc": "temporal reversal",
+  "frozen_note": "2025 outside both windows; 2023 only inside the negative window",
+  "root": {
+   "root": "C6",
+   "passages": [
+    {
+     "pid": "c0",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c6-a",
+       "text": "From 2020 to 2021, KEP-1111 is an alias of KEP-2222."
+      }
+     ]
+    },
+    {
+     "pid": "c1",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c6-b",
+       "text": "From 2023 to 2024, KEP-1111 is not the same as KEP-2222."
+      }
+     ]
+    }
+   ]
+  },
+  "decisions": [
+   {
+    "did": "C6a",
+    "a": "KEP-1111",
+    "b": "KEP-2222",
+    "cand_sid": "c6-a",
+    "scope": null,
+    "time": 2025
+   },
+   {
+    "did": "C6b",
+    "a": "KEP-1111",
+    "b": "KEP-2222",
+    "cand_sid": "c6-a",
+    "scope": null,
+    "time": 2023
+   }
+  ],
+  "contract": {
+   "C6a": "UNRESOLVED",
+   "C6b": "NOT_SAME"
+  }
+ },
+ {
+  "cid": "C7",
+  "desc": "scope substitution",
+  "frozen_note": "tag ops must not apply to depot query",
+  "root": {
+   "root": "C7",
+   "passages": [
+    {
+     "pid": "c0",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c7-s",
+       "text": "(ns=ops) KEP-1111 is an alias of KEP-2222."
+      }
+     ]
+    }
+   ]
+  },
+  "decisions": [
+   {
+    "did": "C7a",
+    "a": "KEP-1111",
+    "b": "KEP-2222",
+    "cand_sid": "c7-s",
+    "scope": "depot",
+    "time": null
+   },
+   {
+    "did": "C7b",
+    "a": "KEP-1111",
+    "b": "KEP-2222",
+    "cand_sid": "c7-s",
+    "scope": "ops",
+    "time": null
+   }
+  ],
+  "contract": {
+   "C7a": "UNRESOLVED",
+   "C7b": "SAME"
+  }
+ },
+ {
+  "cid": "C8a",
+  "desc": "identical public observations, different latent identity (record A)",
+  "frozen_note": "latent identity not visible to the verifier",
+  "root": {
+   "root": "C8a",
+   "passages": [
+    {
+     "pid": "c0",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c8-s",
+       "text": "KEP-1111 and KEP-2222 share a title."
+      }
+     ]
+    }
+   ]
+  },
+  "decisions": [
+   {
+    "did": "C8a",
+    "a": "KEP-1111",
+    "b": "KEP-2222",
+    "cand_sid": "c8-s",
+    "scope": null,
+    "time": null
+   }
+  ],
+  "contract": {
+   "C8a": "UNRESOLVED"
+  }
+ },
+ {
+  "cid": "C8b",
+  "desc": "identical public observations, different latent identity (record B)",
+  "frozen_note": "identical observation; verifier output must match A",
+  "root": {
+   "root": "C8b",
+   "passages": [
+    {
+     "pid": "c0",
+     "title": "Control passage",
+     "sentences": [
+      {
+       "sid": "c8-s",
+       "text": "KEP-1111 and KEP-2222 share a title."
+      }
+     ]
+    }
+   ]
+  },
+  "decisions": [
+   {
+    "did": "C8b",
+    "a": "KEP-1111",
+    "b": "KEP-2222",
+    "cand_sid": "c8-s",
+    "scope": null,
+    "time": null
+   }
+  ],
+  "contract": {
+   "C8b": "UNRESOLVED"
+  }
+ }
+]

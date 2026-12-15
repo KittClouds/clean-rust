@@ -1,0 +1,14 @@
+[package]
+name = "ffq-consumer-smoke"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+description = "FFQ-06 consumer smoke test: uses only the public API of incremental-fst."
+
+# This package is its own workspace, so cargo does not search upward for a parent workspace.
+[workspace]
+
+[dependencies]
+incremental-fst = { path = "../../../rust/incremental-fst" }
+serde_json = "1"

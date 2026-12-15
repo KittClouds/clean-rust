@@ -1,0 +1,1976 @@
+{
+  "created_utc": "2026-12-04T13:58:23.917019+00:00",
+  "python_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "host_page_size_bytes": 4096,
+  "boundary_receipts": {
+    "restore_and_corruption": {
+      "supported_backup_receipt": {
+        "backup": "complete"
+      },
+      "backup_bytes": 18280448,
+      "restored_database_sha256": "d37d5c55209083037f4b1bb13b91ce74db13a795f1fe0fa08fdcbcc06651115e",
+      "restored_mcp_resource_coordinate_payload": "PASS",
+      "corrupt_representation": {
+        "expected": "INVALID",
+        "observed": "INVALID",
+        "result": "PASS"
+      },
+      "wrong_generation_identity": "REFUSED",
+      "corrupt_fixture_sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285"
+    },
+    "interruption_before_commit": {
+      "stage": "before-commit",
+      "child_exit_code_nonzero": 3221226505,
+      "gateway_retry_replayed": false,
+      "external_state_and_payload": "PASS",
+      "database_sha256_after_recovery": "a590879ab08c1595b737b230d08a9ee772be653a95dde47ce4719308bb85a94e"
+    },
+    "interruption_after_commit_before_ack": {
+      "stage": "after-commit-before-ack",
+      "child_exit_code_nonzero": 3221226505,
+      "gateway_retry_replayed": true,
+      "external_state_and_payload": "PASS",
+      "database_sha256_after_recovery": "22f66943aff4136a48ddb3cc0c88b1b0198f600154d8bfc5ad9c9f1a7291b741"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "fixture_database_sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285",
+      "gateway_pid": 12744,
+      "job_commit_limit_enforced": 268435456,
+      "job_process_only": true,
+      "sampler_period_ms": 100,
+      "phase_latencies_ns": {
+        "initialize": 363200,
+        "tools_list": 658800,
+        "first_resource_get": 351300,
+        "first_revision_get": 424200,
+        "first_payload_read": 642000,
+        "first_coordinate_resolve": 3180200,
+        "first_authorized_mutation": 3490900,
+        "maximum_generation_inspect_256_16m": 32201700,
+        "maximum_generation_resolve_64_16m": 32717900,
+        "excessive_relation_limit": 303600,
+        "excessive_coordinate_batch": 276800
+      },
+      "sqlite_snapshots": {
+        "database_open_initialized": {
+          "latency_ns": 513000,
+          "sqlite_memory": {
+            "cache_used_bytes": 18184,
+            "schema_used_bytes": 17888,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 95,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_resource_get": {
+          "latency_ns": 442100,
+          "sqlite_memory": {
+            "cache_used_bytes": 26888,
+            "schema_used_bytes": 17896,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 95,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_payload_read": {
+          "latency_ns": 402200,
+          "sqlite_memory": {
+            "cache_used_bytes": 44296,
+            "schema_used_bytes": 17904,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 95,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_coordinate_resolve": {
+          "latency_ns": 483300,
+          "sqlite_memory": {
+            "cache_used_bytes": 53000,
+            "schema_used_bytes": 17912,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 96,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_authorized_mutation": {
+          "latency_ns": 460200,
+          "sqlite_memory": {
+            "cache_used_bytes": 87816,
+            "schema_used_bytes": 17984,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 96,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "initialized_idle_end": {
+          "latency_ns": 590700,
+          "sqlite_memory": {
+            "cache_used_bytes": 87816,
+            "schema_used_bytes": 17984,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 96,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "ordinary_recovery_end": {
+          "latency_ns": 557200,
+          "sqlite_memory": {
+            "cache_used_bytes": 87816,
+            "schema_used_bytes": 17984,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 98,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_slow_reader_drain": {
+          "latency_ns": 584200,
+          "sqlite_memory": {
+            "cache_used_bytes": 1275912,
+            "schema_used_bytes": 17992,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 98,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "post_stress_recovery_end": {
+          "latency_ns": 563700,
+          "sqlite_memory": {
+            "cache_used_bytes": 1284616,
+            "schema_used_bytes": 17992,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18358760,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 78312
+          },
+          "transport_memory": {
+            "active_request_bytes": 98,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        }
+      },
+      "ordinary_resource_get_1000": {
+        "count": 1000,
+        "p50_ns": 240300,
+        "p95_ns": 299900,
+        "min_ns": 186600,
+        "max_ns": 489000
+      },
+      "matched_native_vs_mcp": {
+        "native_dispatch_only": {
+          "database_open": "included before timed operations",
+          "lane": "direct_native_dispatch",
+          "operations": [
+            {
+              "iterations": 100,
+              "max_ns": 28800,
+              "min_ns": 6500,
+              "operation": "resource_get",
+              "p50_ns": 6700,
+              "p95_ns": 7200
+            },
+            {
+              "iterations": 100,
+              "max_ns": 46500,
+              "min_ns": 15000,
+              "operation": "revision_get",
+              "p50_ns": 15400,
+              "p95_ns": 17400
+            },
+            {
+              "iterations": 3,
+              "max_ns": 23450600,
+              "min_ns": 22108800,
+              "operation": "range_verified_16m",
+              "p50_ns": 22293500,
+              "p95_ns": 23450600
+            },
+            {
+              "iterations": 100,
+              "max_ns": 142300,
+              "min_ns": 25300,
+              "operation": "relation_trace",
+              "p50_ns": 25900,
+              "p95_ns": 77300
+            },
+            {
+              "iterations": 3,
+              "max_ns": 2520600,
+              "min_ns": 2360500,
+              "operation": "coordinate_resolve_64",
+              "p50_ns": 2411300,
+              "p95_ns": 2520600
+            },
+            {
+              "iterations": 100,
+              "max_ns": 342800,
+              "min_ns": 134700,
+              "operation": "system_status",
+              "p50_ns": 140400,
+              "p95_ns": 258100
+            }
+          ],
+          "serialization": "excluded"
+        },
+        "mcp_round_trip_includes_client_json_parse": {
+          "resource_get": {
+            "count": 100,
+            "p50_ns": 240900,
+            "p95_ns": 305900,
+            "min_ns": 192900,
+            "max_ns": 489000
+          },
+          "revision_get": {
+            "count": 100,
+            "p50_ns": 256000,
+            "p95_ns": 333800,
+            "min_ns": 209500,
+            "max_ns": 447100
+          },
+          "range_verified_16m": {
+            "count": 3,
+            "p50_ns": 28649700,
+            "p95_ns": 29570800,
+            "min_ns": 27067900,
+            "max_ns": 29570800
+          },
+          "relation_trace": {
+            "count": 100,
+            "p50_ns": 253300,
+            "p95_ns": 298200,
+            "min_ns": 204300,
+            "max_ns": 461500
+          },
+          "coordinate_resolve_64": {
+            "count": 3,
+            "p50_ns": 3918600,
+            "p95_ns": 3957800,
+            "min_ns": 3708900,
+            "max_ns": 3957800
+          },
+          "system_status": {
+            "count": 100,
+            "p50_ns": 341600,
+            "p95_ns": 403800,
+            "min_ns": 297300,
+            "max_ns": 545500
+          }
+        },
+        "wire_bytes": {
+          "resource_get": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 127,
+              "p95_ns": 128,
+              "min_ns": 127,
+              "max_ns": 128
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 295,
+              "p95_ns": 296,
+              "min_ns": 295,
+              "max_ns": 296
+            }
+          },
+          "revision_get": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 171,
+              "p95_ns": 171,
+              "min_ns": 171,
+              "max_ns": 171
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 897,
+              "p95_ns": 897,
+              "min_ns": 897,
+              "max_ns": 897
+            }
+          },
+          "range_verified_16m": {
+            "count": 3,
+            "request_bytes": {
+              "count": 3,
+              "p50_ns": 248,
+              "p95_ns": 248,
+              "min_ns": 248,
+              "max_ns": 248
+            },
+            "response_bytes": {
+              "count": 3,
+              "p50_ns": 525399,
+              "p95_ns": 525399,
+              "min_ns": 525399,
+              "max_ns": 525399
+            }
+          },
+          "relation_trace": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 207,
+              "p95_ns": 207,
+              "min_ns": 207,
+              "max_ns": 207
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 765,
+              "p95_ns": 765,
+              "min_ns": 765,
+              "max_ns": 765
+            }
+          },
+          "coordinate_resolve_64": {
+            "count": 3,
+            "request_bytes": {
+              "count": 3,
+              "p50_ns": 406,
+              "p95_ns": 406,
+              "min_ns": 406,
+              "max_ns": 406
+            },
+            "response_bytes": {
+              "count": 3,
+              "p50_ns": 35259,
+              "p95_ns": 35259,
+              "min_ns": 35259,
+              "max_ns": 35259
+            }
+          },
+          "system_status": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 99,
+              "p95_ns": 99,
+              "min_ns": 99,
+              "max_ns": 99
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 2749,
+              "p95_ns": 2749,
+              "min_ns": 2749,
+              "max_ns": 2749
+            }
+          }
+        },
+        "comparison_database_sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285"
+      },
+      "stress_roundtrips": {
+        "count": 43,
+        "p50_ns": 6780100,
+        "p95_ns": 20293900,
+        "min_ns": 391300,
+        "max_ns": 27262100
+      },
+      "initialized_idle_median": {
+        "working_set_bytes": 6295552,
+        "private_commit_bytes": 1232896
+      },
+      "post_workload_idle_median": {
+        "working_set_bytes": 8544256,
+        "private_commit_bytes": 3817472
+      },
+      "retained_increase_bytes": {
+        "working_set_bytes": 2248704,
+        "private_commit_bytes": 2584576
+      },
+      "sampled_phase_maxima": {
+        "initialized_idle_5s": {
+          "working_set_bytes": 6295552,
+          "private_commit_bytes": 1232896,
+          "peak_job_commit_lifetime_bytes": 2977792
+        },
+        "ordinary_1000_small": {
+          "working_set_bytes": 6307840,
+          "private_commit_bytes": 1245184,
+          "peak_job_commit_lifetime_bytes": 2977792
+        },
+        "stress_payload_size_probes": {
+          "working_set_bytes": 25341952,
+          "private_commit_bytes": 21372928,
+          "peak_job_commit_lifetime_bytes": 39526400
+        },
+        "slow_reader_blocked": {
+          "working_set_bytes": 8925184,
+          "private_commit_bytes": 4616192,
+          "peak_job_commit_lifetime_bytes": 39526400
+        },
+        "post_stress_recovery_5s": {
+          "working_set_bytes": 8544256,
+          "private_commit_bytes": 3817472,
+          "peak_job_commit_lifetime_bytes": 39526400
+        }
+      },
+      "lifetime_counters_at_close": {
+        "working_set_bytes": 8544256,
+        "peak_working_set_lifetime_bytes": 42315776,
+        "private_commit_bytes": 3817472,
+        "process_commit_charge_bytes": 3817472,
+        "peak_process_commit_charge_lifetime_bytes": 38240256,
+        "job_commit_limit_bytes": 268435456,
+        "peak_job_commit_lifetime_bytes": 39526400,
+        "handle_count": 55,
+        "cpu_100ns": 6718750,
+        "thread_count": 4
+      },
+      "slow_reader_sample": {
+        "working_set_bytes": 8925184,
+        "peak_working_set_lifetime_bytes": 42315776,
+        "private_commit_bytes": 4616192,
+        "process_commit_charge_bytes": 4616192,
+        "peak_process_commit_charge_lifetime_bytes": 38240256,
+        "job_commit_limit_bytes": 268435456,
+        "peak_job_commit_lifetime_bytes": 39526400,
+        "handle_count": 55,
+        "cpu_100ns": 6562500,
+        "thread_count": 4,
+        "event": "sample",
+        "phase": "slow_reader_stalled",
+        "time_ns": 792094413506600
+      },
+      "loaded_modules_after_max_workload": [
+        "bc1-03-gateway.exe",
+        "bcryptprimitives.dll",
+        "KERNEL32.DLL",
+        "KERNELBASE.dll",
+        "ntdll.dll",
+        "ucrtbase.dll",
+        "VCRUNTIME140.dll"
+      ],
+      "direct_child_processes_after_max_workload": [
+        {
+          "pid": 55032,
+          "parent_pid": 12744,
+          "image": "conhost.exe",
+          "image_path": "C:\\Windows\\System32\\conhost.exe",
+          "in_gateway_job": true
+        }
+      ],
+      "windows_console_host_processes_after_max_workload": [
+        {
+          "pid": 55032,
+          "parent_pid": 12744,
+          "image": "conhost.exe",
+          "image_path": "C:\\Windows\\System32\\conhost.exe",
+          "in_gateway_job": true
+        }
+      ],
+      "application_child_processes_after_max_workload": [],
+      "application_queue_observed": 0,
+      "persistent_snapshots_observed": 0,
+      "timeseries_file": "bc1-03-release-v03-run-1-memory.jsonl"
+    },
+    {
+      "run": 2,
+      "fixture_database_sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285",
+      "gateway_pid": 52216,
+      "job_commit_limit_enforced": 268435456,
+      "job_process_only": true,
+      "sampler_period_ms": 100,
+      "phase_latencies_ns": {
+        "initialize": 396300,
+        "tools_list": 689200,
+        "first_resource_get": 375700,
+        "first_revision_get": 415100,
+        "first_payload_read": 479900,
+        "first_coordinate_resolve": 3017500,
+        "first_authorized_mutation": 13238300,
+        "maximum_generation_inspect_256_16m": 30023700,
+        "maximum_generation_resolve_64_16m": 31820200,
+        "excessive_relation_limit": 346200,
+        "excessive_coordinate_batch": 276200
+      },
+      "sqlite_snapshots": {
+        "database_open_initialized": {
+          "latency_ns": 532200,
+          "sqlite_memory": {
+            "cache_used_bytes": 18184,
+            "schema_used_bytes": 17888,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 95,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_resource_get": {
+          "latency_ns": 447100,
+          "sqlite_memory": {
+            "cache_used_bytes": 26888,
+            "schema_used_bytes": 17896,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 95,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_payload_read": {
+          "latency_ns": 419300,
+          "sqlite_memory": {
+            "cache_used_bytes": 44296,
+            "schema_used_bytes": 17904,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 95,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_coordinate_resolve": {
+          "latency_ns": 455800,
+          "sqlite_memory": {
+            "cache_used_bytes": 53000,
+            "schema_used_bytes": 17912,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 96,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_authorized_mutation": {
+          "latency_ns": 548900,
+          "sqlite_memory": {
+            "cache_used_bytes": 87816,
+            "schema_used_bytes": 17984,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 96,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "initialized_idle_end": {
+          "latency_ns": 558500,
+          "sqlite_memory": {
+            "cache_used_bytes": 87816,
+            "schema_used_bytes": 17984,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 96,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "ordinary_recovery_end": {
+          "latency_ns": 541700,
+          "sqlite_memory": {
+            "cache_used_bytes": 87816,
+            "schema_used_bytes": 17984,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 98,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_slow_reader_drain": {
+          "latency_ns": 734100,
+          "sqlite_memory": {
+            "cache_used_bytes": 1275912,
+            "schema_used_bytes": 17992,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 98,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "post_stress_recovery_end": {
+          "latency_ns": 500300,
+          "sqlite_memory": {
+            "cache_used_bytes": 1284616,
+            "schema_used_bytes": 17992,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18358760,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 78312
+          },
+          "transport_memory": {
+            "active_request_bytes": 98,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        }
+      },
+      "ordinary_resource_get_1000": {
+        "count": 1000,
+        "p50_ns": 240200,
+        "p95_ns": 286500,
+        "min_ns": 197100,
+        "max_ns": 500500
+      },
+      "matched_native_vs_mcp": {
+        "native_dispatch_only": {
+          "database_open": "included before timed operations",
+          "lane": "direct_native_dispatch",
+          "operations": [
+            {
+              "iterations": 100,
+              "max_ns": 20500,
+              "min_ns": 6700,
+              "operation": "resource_get",
+              "p50_ns": 6800,
+              "p95_ns": 7000
+            },
+            {
+              "iterations": 100,
+              "max_ns": 50600,
+              "min_ns": 15200,
+              "operation": "revision_get",
+              "p50_ns": 15600,
+              "p95_ns": 19300
+            },
+            {
+              "iterations": 3,
+              "max_ns": 23347000,
+              "min_ns": 21851100,
+              "operation": "range_verified_16m",
+              "p50_ns": 21949300,
+              "p95_ns": 23347000
+            },
+            {
+              "iterations": 100,
+              "max_ns": 128700,
+              "min_ns": 25500,
+              "operation": "relation_trace",
+              "p50_ns": 26100,
+              "p95_ns": 71900
+            },
+            {
+              "iterations": 3,
+              "max_ns": 2484800,
+              "min_ns": 2369200,
+              "operation": "coordinate_resolve_64",
+              "p50_ns": 2454000,
+              "p95_ns": 2484800
+            },
+            {
+              "iterations": 100,
+              "max_ns": 258300,
+              "min_ns": 132700,
+              "operation": "system_status",
+              "p50_ns": 135300,
+              "p95_ns": 154100
+            }
+          ],
+          "serialization": "excluded"
+        },
+        "mcp_round_trip_includes_client_json_parse": {
+          "resource_get": {
+            "count": 100,
+            "p50_ns": 247600,
+            "p95_ns": 289900,
+            "min_ns": 203500,
+            "max_ns": 413000
+          },
+          "revision_get": {
+            "count": 100,
+            "p50_ns": 248700,
+            "p95_ns": 298700,
+            "min_ns": 215700,
+            "max_ns": 435600
+          },
+          "range_verified_16m": {
+            "count": 3,
+            "p50_ns": 28279800,
+            "p95_ns": 28574700,
+            "min_ns": 26264700,
+            "max_ns": 28574700
+          },
+          "relation_trace": {
+            "count": 100,
+            "p50_ns": 248500,
+            "p95_ns": 277600,
+            "min_ns": 212200,
+            "max_ns": 352300
+          },
+          "coordinate_resolve_64": {
+            "count": 3,
+            "p50_ns": 3775800,
+            "p95_ns": 3828500,
+            "min_ns": 3654100,
+            "max_ns": 3828500
+          },
+          "system_status": {
+            "count": 100,
+            "p50_ns": 326600,
+            "p95_ns": 381400,
+            "min_ns": 294100,
+            "max_ns": 602300
+          }
+        },
+        "wire_bytes": {
+          "resource_get": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 127,
+              "p95_ns": 128,
+              "min_ns": 127,
+              "max_ns": 128
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 295,
+              "p95_ns": 296,
+              "min_ns": 295,
+              "max_ns": 296
+            }
+          },
+          "revision_get": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 171,
+              "p95_ns": 171,
+              "min_ns": 171,
+              "max_ns": 171
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 897,
+              "p95_ns": 897,
+              "min_ns": 897,
+              "max_ns": 897
+            }
+          },
+          "range_verified_16m": {
+            "count": 3,
+            "request_bytes": {
+              "count": 3,
+              "p50_ns": 248,
+              "p95_ns": 248,
+              "min_ns": 248,
+              "max_ns": 248
+            },
+            "response_bytes": {
+              "count": 3,
+              "p50_ns": 525399,
+              "p95_ns": 525399,
+              "min_ns": 525399,
+              "max_ns": 525399
+            }
+          },
+          "relation_trace": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 207,
+              "p95_ns": 207,
+              "min_ns": 207,
+              "max_ns": 207
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 765,
+              "p95_ns": 765,
+              "min_ns": 765,
+              "max_ns": 765
+            }
+          },
+          "coordinate_resolve_64": {
+            "count": 3,
+            "request_bytes": {
+              "count": 3,
+              "p50_ns": 406,
+              "p95_ns": 406,
+              "min_ns": 406,
+              "max_ns": 406
+            },
+            "response_bytes": {
+              "count": 3,
+              "p50_ns": 35259,
+              "p95_ns": 35259,
+              "min_ns": 35259,
+              "max_ns": 35259
+            }
+          },
+          "system_status": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 99,
+              "p95_ns": 99,
+              "min_ns": 99,
+              "max_ns": 99
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 2749,
+              "p95_ns": 2749,
+              "min_ns": 2749,
+              "max_ns": 2749
+            }
+          }
+        },
+        "comparison_database_sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285"
+      },
+      "stress_roundtrips": {
+        "count": 43,
+        "p50_ns": 6320600,
+        "p95_ns": 21206000,
+        "min_ns": 397700,
+        "max_ns": 30112300
+      },
+      "initialized_idle_median": {
+        "working_set_bytes": 6328320,
+        "private_commit_bytes": 1298432
+      },
+      "post_workload_idle_median": {
+        "working_set_bytes": 8638464,
+        "private_commit_bytes": 4427776
+      },
+      "retained_increase_bytes": {
+        "working_set_bytes": 2310144,
+        "private_commit_bytes": 3129344
+      },
+      "sampled_phase_maxima": {
+        "initialized_idle_5s": {
+          "working_set_bytes": 6328320,
+          "private_commit_bytes": 1298432,
+          "peak_job_commit_lifetime_bytes": 2969600
+        },
+        "ordinary_1000_small": {
+          "working_set_bytes": 6332416,
+          "private_commit_bytes": 1298432,
+          "peak_job_commit_lifetime_bytes": 2969600
+        },
+        "stress_payload_size_probes": {
+          "working_set_bytes": 18665472,
+          "private_commit_bytes": 20832256,
+          "peak_job_commit_lifetime_bytes": 39522304
+        },
+        "slow_reader_blocked": {
+          "working_set_bytes": 8945664,
+          "private_commit_bytes": 4653056,
+          "peak_job_commit_lifetime_bytes": 39522304
+        },
+        "post_stress_recovery_5s": {
+          "working_set_bytes": 8638464,
+          "private_commit_bytes": 4427776,
+          "peak_job_commit_lifetime_bytes": 39522304
+        }
+      },
+      "lifetime_counters_at_close": {
+        "working_set_bytes": 8638464,
+        "peak_working_set_lifetime_bytes": 42340352,
+        "private_commit_bytes": 4427776,
+        "process_commit_charge_bytes": 4427776,
+        "peak_process_commit_charge_lifetime_bytes": 38240256,
+        "job_commit_limit_bytes": 268435456,
+        "peak_job_commit_lifetime_bytes": 39522304,
+        "handle_count": 55,
+        "cpu_100ns": 6875000,
+        "thread_count": 4
+      },
+      "slow_reader_sample": {
+        "working_set_bytes": 8945664,
+        "peak_working_set_lifetime_bytes": 42340352,
+        "private_commit_bytes": 4653056,
+        "process_commit_charge_bytes": 4653056,
+        "peak_process_commit_charge_lifetime_bytes": 38240256,
+        "job_commit_limit_bytes": 268435456,
+        "peak_job_commit_lifetime_bytes": 39522304,
+        "handle_count": 55,
+        "cpu_100ns": 6875000,
+        "thread_count": 4,
+        "event": "sample",
+        "phase": "slow_reader_stalled",
+        "time_ns": 792114713291900
+      },
+      "loaded_modules_after_max_workload": [
+        "bc1-03-gateway.exe",
+        "bcryptprimitives.dll",
+        "KERNEL32.DLL",
+        "KERNELBASE.dll",
+        "ntdll.dll",
+        "ucrtbase.dll",
+        "VCRUNTIME140.dll"
+      ],
+      "direct_child_processes_after_max_workload": [
+        {
+          "pid": 44068,
+          "parent_pid": 52216,
+          "image": "conhost.exe",
+          "image_path": "C:\\Windows\\System32\\conhost.exe",
+          "in_gateway_job": true
+        }
+      ],
+      "windows_console_host_processes_after_max_workload": [
+        {
+          "pid": 44068,
+          "parent_pid": 52216,
+          "image": "conhost.exe",
+          "image_path": "C:\\Windows\\System32\\conhost.exe",
+          "in_gateway_job": true
+        }
+      ],
+      "application_child_processes_after_max_workload": [],
+      "application_queue_observed": 0,
+      "persistent_snapshots_observed": 0,
+      "timeseries_file": "bc1-03-release-v03-run-2-memory.jsonl"
+    },
+    {
+      "run": 3,
+      "fixture_database_sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285",
+      "gateway_pid": 33092,
+      "job_commit_limit_enforced": 268435456,
+      "job_process_only": true,
+      "sampler_period_ms": 100,
+      "phase_latencies_ns": {
+        "initialize": 356100,
+        "tools_list": 734400,
+        "first_resource_get": 336100,
+        "first_revision_get": 382600,
+        "first_payload_read": 443600,
+        "first_coordinate_resolve": 3982800,
+        "first_authorized_mutation": 3719500,
+        "maximum_generation_inspect_256_16m": 33684100,
+        "maximum_generation_resolve_64_16m": 37052400,
+        "excessive_relation_limit": 346500,
+        "excessive_coordinate_batch": 266200
+      },
+      "sqlite_snapshots": {
+        "database_open_initialized": {
+          "latency_ns": 514100,
+          "sqlite_memory": {
+            "cache_used_bytes": 18184,
+            "schema_used_bytes": 17888,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 95,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_resource_get": {
+          "latency_ns": 681600,
+          "sqlite_memory": {
+            "cache_used_bytes": 26888,
+            "schema_used_bytes": 17896,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 95,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_payload_read": {
+          "latency_ns": 428200,
+          "sqlite_memory": {
+            "cache_used_bytes": 44296,
+            "schema_used_bytes": 17904,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 95,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_coordinate_resolve": {
+          "latency_ns": 687800,
+          "sqlite_memory": {
+            "cache_used_bytes": 53000,
+            "schema_used_bytes": 17912,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18280448,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 0
+          },
+          "transport_memory": {
+            "active_request_bytes": 96,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_first_authorized_mutation": {
+          "latency_ns": 467300,
+          "sqlite_memory": {
+            "cache_used_bytes": 87816,
+            "schema_used_bytes": 17984,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 96,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "initialized_idle_end": {
+          "latency_ns": 577500,
+          "sqlite_memory": {
+            "cache_used_bytes": 87816,
+            "schema_used_bytes": 17984,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 96,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "ordinary_recovery_end": {
+          "latency_ns": 524000,
+          "sqlite_memory": {
+            "cache_used_bytes": 87816,
+            "schema_used_bytes": 17984,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 98,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "after_slow_reader_drain": {
+          "latency_ns": 543100,
+          "sqlite_memory": {
+            "cache_used_bytes": 1275912,
+            "schema_used_bytes": 17992,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18325800,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 45352
+          },
+          "transport_memory": {
+            "active_request_bytes": 98,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        },
+        "post_stress_recovery_end": {
+          "latency_ns": 625000,
+          "sqlite_memory": {
+            "cache_used_bytes": 1284616,
+            "schema_used_bytes": 17992,
+            "statement_used_bytes": 0,
+            "status": "available"
+          },
+          "sqlite_settings": {
+            "busy_timeout_ms": 2000,
+            "cache_size_pages": -2000,
+            "cached_prepared_statements": 0,
+            "connection_count": 1,
+            "foreign_keys": true,
+            "journal_mode": "wal",
+            "mmap_size_bytes": 0,
+            "page_size_bytes": 4096,
+            "synchronous": 2
+          },
+          "persistent_footprint": {
+            "database_and_wal_bytes": 18358760,
+            "database_bytes": 18280448,
+            "shared_memory_bytes": 32768,
+            "wal_bytes": 78312
+          },
+          "transport_memory": {
+            "active_request_bytes": 98,
+            "active_request_capacity_bytes": 65536,
+            "persistent_payload_snapshots": 0,
+            "queued_requests": 0,
+            "request_buffer_retained_capacity_bytes": 0,
+            "response_buffer_capacity_bytes": 65536
+          }
+        }
+      },
+      "ordinary_resource_get_1000": {
+        "count": 1000,
+        "p50_ns": 249500,
+        "p95_ns": 307500,
+        "min_ns": 193400,
+        "max_ns": 501900
+      },
+      "matched_native_vs_mcp": {
+        "native_dispatch_only": {
+          "database_open": "included before timed operations",
+          "lane": "direct_native_dispatch",
+          "operations": [
+            {
+              "iterations": 100,
+              "max_ns": 20800,
+              "min_ns": 6600,
+              "operation": "resource_get",
+              "p50_ns": 6800,
+              "p95_ns": 7100
+            },
+            {
+              "iterations": 100,
+              "max_ns": 50600,
+              "min_ns": 15500,
+              "operation": "revision_get",
+              "p50_ns": 16100,
+              "p95_ns": 20700
+            },
+            {
+              "iterations": 3,
+              "max_ns": 23478300,
+              "min_ns": 22233000,
+              "operation": "range_verified_16m",
+              "p50_ns": 23478200,
+              "p95_ns": 23478300
+            },
+            {
+              "iterations": 100,
+              "max_ns": 139100,
+              "min_ns": 25300,
+              "operation": "relation_trace",
+              "p50_ns": 26100,
+              "p95_ns": 73900
+            },
+            {
+              "iterations": 3,
+              "max_ns": 3312900,
+              "min_ns": 2504300,
+              "operation": "coordinate_resolve_64",
+              "p50_ns": 2557500,
+              "p95_ns": 3312900
+            },
+            {
+              "iterations": 100,
+              "max_ns": 281400,
+              "min_ns": 133600,
+              "operation": "system_status",
+              "p50_ns": 170500,
+              "p95_ns": 210300
+            }
+          ],
+          "serialization": "excluded"
+        },
+        "mcp_round_trip_includes_client_json_parse": {
+          "resource_get": {
+            "count": 100,
+            "p50_ns": 243100,
+            "p95_ns": 291900,
+            "min_ns": 193400,
+            "max_ns": 369900
+          },
+          "revision_get": {
+            "count": 100,
+            "p50_ns": 250600,
+            "p95_ns": 299300,
+            "min_ns": 205200,
+            "max_ns": 372500
+          },
+          "range_verified_16m": {
+            "count": 3,
+            "p50_ns": 27488000,
+            "p95_ns": 28909300,
+            "min_ns": 26396900,
+            "max_ns": 28909300
+          },
+          "relation_trace": {
+            "count": 100,
+            "p50_ns": 249100,
+            "p95_ns": 319800,
+            "min_ns": 206000,
+            "max_ns": 451900
+          },
+          "coordinate_resolve_64": {
+            "count": 3,
+            "p50_ns": 3784300,
+            "p95_ns": 3812900,
+            "min_ns": 3617100,
+            "max_ns": 3812900
+          },
+          "system_status": {
+            "count": 100,
+            "p50_ns": 322400,
+            "p95_ns": 393800,
+            "min_ns": 288600,
+            "max_ns": 474200
+          }
+        },
+        "wire_bytes": {
+          "resource_get": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 127,
+              "p95_ns": 128,
+              "min_ns": 127,
+              "max_ns": 128
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 295,
+              "p95_ns": 296,
+              "min_ns": 295,
+              "max_ns": 296
+            }
+          },
+          "revision_get": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 171,
+              "p95_ns": 171,
+              "min_ns": 171,
+              "max_ns": 171
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 897,
+              "p95_ns": 897,
+              "min_ns": 897,
+              "max_ns": 897
+            }
+          },
+          "range_verified_16m": {
+            "count": 3,
+            "request_bytes": {
+              "count": 3,
+              "p50_ns": 248,
+              "p95_ns": 248,
+              "min_ns": 248,
+              "max_ns": 248
+            },
+            "response_bytes": {
+              "count": 3,
+              "p50_ns": 525399,
+              "p95_ns": 525399,
+              "min_ns": 525399,
+              "max_ns": 525399
+            }
+          },
+          "relation_trace": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 207,
+              "p95_ns": 207,
+              "min_ns": 207,
+              "max_ns": 207
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 765,
+              "p95_ns": 765,
+              "min_ns": 765,
+              "max_ns": 765
+            }
+          },
+          "coordinate_resolve_64": {
+            "count": 3,
+            "request_bytes": {
+              "count": 3,
+              "p50_ns": 406,
+              "p95_ns": 406,
+              "min_ns": 406,
+              "max_ns": 406
+            },
+            "response_bytes": {
+              "count": 3,
+              "p50_ns": 35259,
+              "p95_ns": 35259,
+              "min_ns": 35259,
+              "max_ns": 35259
+            }
+          },
+          "system_status": {
+            "count": 100,
+            "request_bytes": {
+              "count": 100,
+              "p50_ns": 99,
+              "p95_ns": 99,
+              "min_ns": 99,
+              "max_ns": 99
+            },
+            "response_bytes": {
+              "count": 100,
+              "p50_ns": 2749,
+              "p95_ns": 2749,
+              "min_ns": 2749,
+              "max_ns": 2749
+            }
+          }
+        },
+        "comparison_database_sha256": "b645a964cc457d534a6201803be0a7fbb6741e5a4d270eb08624559a5d936285"
+      },
+      "stress_roundtrips": {
+        "count": 43,
+        "p50_ns": 6513400,
+        "p95_ns": 26801500,
+        "min_ns": 428300,
+        "max_ns": 27583900
+      },
+      "initialized_idle_median": {
+        "working_set_bytes": 6328320,
+        "private_commit_bytes": 1314816
+      },
+      "post_workload_idle_median": {
+        "working_set_bytes": 8626176,
+        "private_commit_bytes": 3993600
+      },
+      "retained_increase_bytes": {
+        "working_set_bytes": 2297856,
+        "private_commit_bytes": 2678784
+      },
+      "sampled_phase_maxima": {
+        "initialized_idle_5s": {
+          "working_set_bytes": 6328320,
+          "private_commit_bytes": 1314816,
+          "peak_job_commit_lifetime_bytes": 2973696
+        },
+        "ordinary_1000_small": {
+          "working_set_bytes": 6340608,
+          "private_commit_bytes": 1314816,
+          "peak_job_commit_lifetime_bytes": 2973696
+        },
+        "stress_payload_size_probes": {
+          "working_set_bytes": 20971520,
+          "private_commit_bytes": 20742144,
+          "peak_job_commit_lifetime_bytes": 39407616
+        },
+        "slow_reader_blocked": {
+          "working_set_bytes": 8929280,
+          "private_commit_bytes": 4681728,
+          "peak_job_commit_lifetime_bytes": 39407616
+        },
+        "post_stress_recovery_5s": {
+          "working_set_bytes": 8626176,
+          "private_commit_bytes": 3993600,
+          "peak_job_commit_lifetime_bytes": 39407616
+        }
+      },
+      "lifetime_counters_at_close": {
+        "working_set_bytes": 8626176,
+        "peak_working_set_lifetime_bytes": 42332160,
+        "private_commit_bytes": 3993600,
+        "process_commit_charge_bytes": 3993600,
+        "peak_process_commit_charge_lifetime_bytes": 38141952,
+        "job_commit_limit_bytes": 268435456,
+        "peak_job_commit_lifetime_bytes": 39407616,
+        "handle_count": 55,
+        "cpu_100ns": 7031250,
+        "thread_count": 4
+      },
+      "slow_reader_sample": {
+        "working_set_bytes": 8929280,
+        "peak_working_set_lifetime_bytes": 42332160,
+        "private_commit_bytes": 4681728,
+        "process_commit_charge_bytes": 4681728,
+        "peak_process_commit_charge_lifetime_bytes": 38141952,
+        "job_commit_limit_bytes": 268435456,
+        "peak_job_commit_lifetime_bytes": 39407616,
+        "handle_count": 55,
+        "cpu_100ns": 6875000,
+        "thread_count": 4,
+        "event": "sample",
+        "phase": "slow_reader_stalled",
+        "time_ns": 792135189636000
+      },
+      "loaded_modules_after_max_workload": [
+        "bc1-03-gateway.exe",
+        "bcryptprimitives.dll",
+        "KERNEL32.DLL",
+        "KERNELBASE.dll",
+        "ntdll.dll",
+        "ucrtbase.dll",
+        "VCRUNTIME140.dll"
+      ],
+      "direct_child_processes_after_max_workload": [
+        {
+          "pid": 13308,
+          "parent_pid": 33092,
+          "image": "conhost.exe",
+          "image_path": "C:\\Windows\\System32\\conhost.exe",
+          "in_gateway_job": true
+        }
+      ],
+      "windows_console_host_processes_after_max_workload": [
+        {
+          "pid": 13308,
+          "parent_pid": 33092,
+          "image": "conhost.exe",
+          "image_path": "C:\\Windows\\System32\\conhost.exe",
+          "in_gateway_job": true
+        }
+      ],
+      "application_child_processes_after_max_workload": [],
+      "application_queue_observed": 0,
+      "persistent_snapshots_observed": 0,
+      "timeseries_file": "bc1-03-release-v03-run-3-memory.jsonl"
+    }
+  ]
+}

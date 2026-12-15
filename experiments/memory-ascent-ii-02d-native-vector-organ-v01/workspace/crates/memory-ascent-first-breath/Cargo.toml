@@ -1,0 +1,50 @@
+[package]
+name = "memory-ascent-first-breath"
+version.workspace = true
+edition = "2021"
+rust-version.workspace = true
+publish = false
+description = "First Breath three-organ exercise, evidence consumer and bounded gateway for the II-02D native numerical organ"
+
+[lib]
+name = "memory_ascent_first_breath"
+path = "src/lib.rs"
+
+[[bin]]
+name = "first-breath-exercise"
+path = "src/bin/first_breath_exercise.rs"
+
+[[bin]]
+name = "first-breath-gateway"
+path = "src/bin/first_breath_gateway.rs"
+
+[[bin]]
+name = "first-breath-scale"
+path = "src/bin/first_breath_scale.rs"
+
+[[bin]]
+name = "first-breath-consumer"
+path = "src/bin/first_breath_consumer.rs"
+
+[[bin]]
+name = "first-breath-mcp"
+path = "src/bin/first_breath_mcp.rs"
+
+[[bin]]
+name = "first-breath-inherited"
+path = "src/bin/first_breath_inherited.rs"
+
+[dependencies]
+blake3 = "=1.8.2"
+dragonfly-lev-chrysalis = { path = "../../../../pharos-ph06-reborn-lighthouse-v01/workspace/crates/dragonfly-lev-chrysalis" }
+genesis-graph = { path = "../genesis-graph" }
+genesis-types = { path = "../genesis-types" }
+memory-ascent-bc1-02 = { path = "../../../../memory-ascent-bc1-02-20261204" }
+memory-ascent-graph = { path = "../memory-ascent-graph" }
+memory-ascent-vector = { path = "../memory-ascent-vector" }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+sha2 = "=0.10.9"
+
+[dev-dependencies]
+tempfile = "=3.24.0"

@@ -1,0 +1,85 @@
+{
+  "schema": "memory-ascent-ii-02a-verification-receipt/v1",
+  "identity": "II-02A-DEV-V03",
+  "scope": "II-02A only",
+  "status": "PASS_WITH_DECLARED_SCOPE_LIMITS",
+  "checks": {
+    "parent_bc1_01": {
+      "status": "PASS",
+      "declared_bc1_02_parent_manifest_sha256": "9d2c803c456ee1aff24590ea4659fb117444440f9d1947f12ad9eac45598b0a4",
+      "bc1_02_pin_receipt": "28/28 file hashes and lengths matched; mismatches 0; parent_modified false"
+    },
+    "parent_bc1_02": {
+      "status": "PASS",
+      "manifest_sha256": "8a85cc8a95ba35a03d459be791e040cc25edc83e3c85c468686971c4a461ca07",
+      "pin_receipt": "Owner-supplied BC1-01 manifest digest matched; BC1-02 closeout states 24 frozen-source hashes and all 28 BC1-01 parent files verify."
+    },
+    "parent_bc1_03": {
+      "status": "PASS",
+      "basis": "BC1-03 closeout reports all 24 frozen BC1-02 source hashes and 28/28 BC1-02 parent files verify; source directories had no modifications during this investigation."
+    },
+    "turboquant_parent_tests": {
+      "status": "PASS",
+      "command": "cargo test --release --offline",
+      "unit_tests": 8,
+      "allocation_tests": 1,
+      "contract_tests": 11,
+      "substantive_passed": 20,
+      "failed": 0,
+      "archived_binaries": "runs/ii-02a-dev-v01/bin/parent-tests/"
+    },
+    "probe_tests": {
+      "status": "PASS",
+      "command": "cargo test --release --offline",
+      "passed": 4,
+      "failed": 0
+    },
+    "format": {
+      "status": "PASS",
+      "command": "cargo fmt --check"
+    },
+    "clippy": {
+      "status": "PASS",
+      "command": "cargo clippy --release --all-targets --offline -- -D warnings",
+      "warnings": 0
+    },
+    "numerical_probe": {
+      "status": "PASS_EXPLORATORY",
+      "cases": 16,
+      "queries_per_case": 32,
+      "bits": [
+        2,
+        4
+      ],
+      "geometries": [
+        "isotropic",
+        "clustered",
+        "anisotropic",
+        "near_tied"
+      ]
+    },
+    "integrity": {
+      "status": "PASS",
+      "controls": {
+        "invalid_dimension_rejected": true,
+        "non_finite_input_rejected": true,
+        "wrong_authority_rejected": true,
+        "code_corruption_rejected": true,
+        "replay_matches_within_process": true
+      }
+    },
+    "fresh_process_replay": {
+      "status": "PASS",
+      "source_pages_opened": 8,
+      "quantized_artifacts_opened": 16,
+      "digests_matched": 16,
+      "expected": 16
+    },
+    "production_or_sqlite_integration": {
+      "status": "NOT_TESTED_BY_SCOPE",
+      "note": "No authoritative SQLite vector generation was published and no production integration was attempted."
+    }
+  },
+  "final_disposition": "II_02A_VECTOR_ANATOMY_COMPLETE__READY_FOR_PERSISTENT_GEOMETRY",
+  "qualification": "No production qualification or deployment authorization."
+}

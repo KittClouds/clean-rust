@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "rp02-projection-synthetic"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[features]
+default = []
+# Build ONLY in the separately granted synthetic signer closure.
+synthetic-signing = []
+synthetic-fixtures = []
+
+[dependencies]
+kammi-jcs = { path = "../../crates/kammi-jcs" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+ed25519-dalek = "2.1"
+hashbrown = "0.15"
+memchr = "2.7"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_NetworkManagement_WindowsFirewall", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Isolation", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_JobObjects", "Win32_System_Memory", "Win32_System_SystemInformation", "Win32_System_Diagnostics_Debug", "Win32_System_WindowsProgramming", "Win32_System_Environment", "Win32_System_LibraryLoader", "Win32_System_SystemServices", "Win32_System_IO", "Win32_System_Ioctl", "Win32_UI_Shell"] }
+
+[[bin]]
+name = "collector"
+path = "src/bin/collector.rs"
+
+[[bin]]
+name = "verifier"
+path = "src/bin/verifier.rs"
+
+[[bin]]
+name = "signer"
+path = "src/bin/signer.rs"
+required-features = ["synthetic-signing"]
+
+[[bin]]
+name = "synthetic-fixtures"
+path = "src/bin/synthetic-fixtures.rs"
+required-features = ["synthetic-fixtures"]
+
+[[bin]]
+name = "boundary"
+path = "src/bin/boundary.rs"
+
+[[bin]]
+name = "consumer-probe"
+path = "src/bin/consumer-probe.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,41 @@
+{
+  "schema": "wtns008.qual.v01.1.curator_selection_plan",
+  "protocol_version": "WTNS-008-QUAL-v01.1",
+  "precommitted_sample_size": 10,
+  "candidate_repositories": [
+    {
+      "repository_id": "clean-rust",
+      "root_commit": "e77577cb9090794efba7580133ffea7b4555b66f",
+      "head_commit": "4daf48d04c9930255f2df05139f97343cc0c0f04"
+    },
+    {
+      "repository_id": "northstar-singular-authority",
+      "root_commit": "93b2fddd8a59721e6c4b09669dedea1f83e4135a",
+      "head_commit": "30ae1b6fe3d024eb97a641ec0679ed53f92d12fb"
+    },
+    {
+      "repository_id": "turbovec-review-20260810",
+      "root_commit": "8202f194a0cbbd52213a004290401e180e5c123d",
+      "head_commit": "8202f194a0cbbd52213a004290401e180e5c123d"
+    }
+  ],
+  "exclusion_rules": [
+    "Exclude all 15 previously opened WTNS-003/004/005 families (30 SHA-256 hashes, paths, source_ids, and commit ancestry).",
+    "Exclude all derivative directories of opened families (s15-lepori-minicpm-causal, loopus-qwen35-08b, northstar-rl, gpui-animated-gradient-text, phoenix-gliner25-eval, ff-wtns-00).",
+    "Exclude all BONSAI-05 OSG and Neon standalone experiment trees to maintain strict cross-program independence.",
+    "Enforce 8-word shingle Jaccard < 0.35 against all 30 opened source files."
+  ],
+  "selection_procedure": "Enumerate authentic Markdown technical documents across three independent local git repositories (clean-rust, northstar-singular-authority, turbovec-review-20260810) after applying exclusions above; deterministically select 10 non-overlapping families fulfilling all 9 WTNS-008-QUAL-v01.1 §2.2 composition strata: >=2 distinct repos (3), >=4 true successive git revisions (5), >=5 large budget-constrained pairs with combined tokens >=8192 (5), >=2 adverse_table families (8), >=2 cross_heading families (9), >=2 lexically_reachable genuine same-revision conflict families (2), >=1 lexical_gap genuine same-revision conflict family (1), and >=2 non-conflict negative_control families with sealed positive_target_obligation (2). No WTNS-004/005/006/007/008 menu or proposer inference is run before sealing packet.json and reference.json.",
+  "families_planned": [
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10"
+  ]
+}

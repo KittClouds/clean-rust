@@ -1,0 +1,39 @@
+{
+  "campaign": "fpi-00-structured-acq-0b2bis-v01",
+  "design_status": "PROSPECTIVE_DESIGN_ONLY_NOT_EXECUTED",
+  "qualification_status": "HOLD",
+  "hardware_envelope": {
+    "device": "cpu_only",
+    "cuda_visible_devices": "-1",
+    "threads": 2,
+    "priority": "BelowNormal"
+  },
+  "baseline_measured_anchor": {
+    "source": "0B.2B-I-D_MATCHED-TRAINING-SCHEDULE-LOCK.json",
+    "model": "PlasticCTM_FastP_T4_W64",
+    "batch_size": 36,
+    "k_supp": 8,
+    "k_qry": 16,
+    "measured_cpu_s_per_train_step": 0.3635,
+    "measured_one_diag_forward_cpu_s": 0.6562
+  },
+  "factorial_arms": {
+    "Arm00_A0_B0": {"fixed_params": 43457, "fixed_bytes": 173828, "active_state_floats": 384, "alloc_state_floats": 608, "eval_overhead_factor": 1.0},
+    "Arm01_A0_B1": {"fixed_params_train": 48272, "fixed_params_eval": 43457, "active_state_floats": 384, "alloc_state_floats": 608, "eval_overhead_factor": 1.02},
+    "Arm10_A1_B0": {"fixed_params": 44717, "fixed_bytes": 178868, "active_state_floats": 384, "alloc_state_floats": 608, "eval_overhead_factor": 1.08},
+    "Arm11_A1_B1": {"fixed_params_train": 49532, "fixed_params_eval": 44717, "active_state_floats": 384, "alloc_state_floats": 608, "eval_overhead_factor": 1.1}
+  },
+  "proposed_pilot_budget_projection": {
+    "arms": 4,
+    "seeds_per_arm": 2,
+    "basis_branches": ["B0_canonical_pilot", "B2_arbitrary_rank5"],
+    "updates_per_fit": 300,
+    "total_fits_for_single_branch": 8,
+    "projected_train_cpu_s_single_branch": 916.0,
+    "projected_diag_plus_bootstrap_cpu_s": 220.0,
+    "recommended_cpu_cap_single_branch_s": 1500.0,
+    "recommended_cpu_cap_both_branches_s": 2800.0,
+    "estimated_peak_inc_rss_mib": 250.0,
+    "execution_authorized": false
+  }
+}

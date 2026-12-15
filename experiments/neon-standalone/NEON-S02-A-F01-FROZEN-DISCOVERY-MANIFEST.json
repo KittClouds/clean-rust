@@ -1,0 +1,123 @@
+{
+  "schema": "neon.standalone.s02a_f01_frozen_discovery_manifest.v1",
+  "stage": "NEON-S02-A-F01",
+  "status": "DISCOVERY_FROZEN_FOR_S02_B",
+  "frozen_utc": "2026-11-24T10:13:37.479841+00:00",
+  "frozen_config_id": "F01_MultiEnt_B20",
+  "frozen_metrics_summary": {
+    "config_id": "F01_MultiEnt_B20",
+    "norm_oracle_dcg10_full_ci95": [
+      92.7691,
+      89.7439,
+      95.6323
+    ],
+    "norm_oracle_dcg10_hard_only_ci95": [
+      90.7687,
+      86.2519,
+      94.5617
+    ],
+    "delta_vs_cell_A_pp_ci95": [
+      11.2471,
+      4.1424,
+      19.5509
+    ],
+    "headroom_recovered_pct_of_18_48pp": 60.87,
+    "remaining_discovery_headroom_hd_pct": 7.2309,
+    "meets_86_14_target": true,
+    "delta_vs_s02a_experimental_91_55_pp": 1.2222,
+    "delta_vs_s02a_experimental_93_55_pp": -0.7782,
+    "delta_vs_s02a_experimental_93_99_pp": -1.2216,
+    "realized_pool_size_stats": {
+      "mean": 13.575,
+      "median": 13,
+      "min": 3,
+      "max": 20,
+      "total_candidates_40q": 543,
+      "total_hard_identity_eligible_40q": 506,
+      "total_partial_entity_inspectable_40q": 37,
+      "queries_with_budget_underfill": 30,
+      "mean_new_added_beyond_E": 5.35
+    },
+    "new_relevant_beyond_E": 31,
+    "new_irrelevant_beyond_E": 183,
+    "marginal_precision_micro": 0.14486,
+    "recovered_from_s01_guard_excluded_of_24": 18,
+    "recovered_from_s01_posting_unreachable_of_45": 13,
+    "recovered_by_char_despite_a123_reject_total": 67,
+    "recovered_by_char_despite_a123_reject_relevant": 18,
+    "recovered_authentic_80": 20,
+    "recovered_controlled_70": 11,
+    "authentic_vs_controlled_norm10": {
+      "authentic_80": 73.4374,
+      "controlled_70": 95.5062
+    },
+    "by_stratum_norm10": {
+      "complementary_evidence": 87.7772,
+      "high_overlap_distractor": 88.3637,
+      "identifier_cross_notation": 97.4165,
+      "low_zero_lexical_overlap": 95.869,
+      "ordinary_lexical": 81.6599,
+      "polarity_modality": 96.3038,
+      "reversed_relational_role": 95.5934
+    },
+    "complementary_q37_q40_joint_full_of_4": 3,
+    "semantic_distractors_total": {
+      "role_reversal": 6,
+      "contradiction": 9,
+      "modality_difference": 2,
+      "scope_difference": 23
+    },
+    "semantic_distractors_new_beyond_E": {
+      "role_reversal": 1,
+      "contradiction": 0,
+      "modality_difference": 0,
+      "scope_difference": 10
+    },
+    "l0_docs_failing_strict_revb_audit": 170,
+    "safety_gate_key": "F01_MultiEnt_k10",
+    "passes_safety_gates": true
+  },
+  "route_contract": {
+    "L0": "Unmodified QpsIndex V2.01 (pool=256, coverage_floor=0.20)",
+    "A123": "Frozen gen_a123_combined_rev_b with StrictRevB + OrigCovMode::RewriteCredit across ALL A1/A2/A3 routes",
+    "CharNgram_3_5_TFIDF": "char_wb 3-5 gram sublinear TF, smooth IDF, L2 cosine, NO OrigCov, MultiEntity_AnchorInspectable (StrictRevB -> hard_identity_eligible; K>=2 verbatim non-numeric anchor + 0 conflict -> partial_entity_inspectable)"
+  },
+  "index_parameters": {
+    "qps_fields": {
+      "title": {
+        "weight": 2.0,
+        "b": 0.35,
+        "k1_like": 0.35
+      },
+      "body": {
+        "weight": 1.0,
+        "b": 0.75,
+        "k1_like": 0.1
+      }
+    },
+    "qps_maximum_query_groups": 128,
+    "qps_maximum_candidate_pool": 256,
+    "qps_coverage_floor": 0.2,
+    "char_ngram_analyzer": "char_wb",
+    "char_ngram_range": [
+      3,
+      5
+    ],
+    "char_ngram_sublinear_tf": true,
+    "char_ngram_smooth_idf": true,
+    "char_ngram_vocab_size": 33921,
+    "char_ngram_sparse_index_bytes": 1415143
+  },
+  "artifacts": {
+    "composition_results": {
+      "path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\results\\s02a_f01_composition_results.json",
+      "bytes": 45108,
+      "sha256": "cba2cb461863a840bfaae187e2a284ce8ec3e227cf90bffd76c4b222c1620f11"
+    },
+    "frozen_discovery_inventory": {
+      "path": "c:\\code land\\clean-rust\\experiments\\neon-standalone\\results\\s02a_f01_frozen_discovery_inventory.json",
+      "bytes": 531166,
+      "sha256": "7aaee3ae7ca7ff863bcbb43c56a6482c2e764a252cae6621e0a8f10359fd2e4e"
+    }
+  }
+}

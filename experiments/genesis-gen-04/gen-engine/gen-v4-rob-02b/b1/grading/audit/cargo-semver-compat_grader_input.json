@@ -1,0 +1,1947 @@
+{
+ "root": "cargo-semver-compat",
+ "information_needs": [
+  {
+   "id": "cargo-semver-compat-N1",
+   "need": "Which changes to a crate's public API count as breaking under semantic versioning?"
+  },
+  {
+   "id": "cargo-semver-compat-N2",
+   "need": "Does adding a new public item or a new Cargo feature require a major version bump?"
+  }
+ ],
+ "passages": [
+  {
+   "passage_id": "cargo-semver-compat-P0000",
+   "text": "Press ← or → to navigate between chapters"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0001",
+   "text": "Press S or / to search in the book"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0002",
+   "text": "This chapter provides details on what is conventionally considered a"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0003",
+   "text": "compatible or breaking SemVer change for new releases of a package. See the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0004",
+   "text": "SemVer compatibility section for details on what SemVer is, and how Cargo"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0005",
+   "text": "These are only guidelines, and not necessarily hard-and-fast rules that all"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0006",
+   "text": "projects will obey. The Change categories section details how this guide"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0007",
+   "text": "classifies the level and severity of a change. Most of this guide focuses on"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0008",
+   "text": "changes that will cause cargo and rustc to fail to build something that"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0009",
+   "text": "previously worked. Almost every change carries some risk that it will"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0010",
+   "text": "negatively affect the runtime behavior, and for those cases it is usually a"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0011",
+   "text": "judgment call by the project maintainers whether or not it is a"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0012",
+   "text": "All of the policies listed below are categorized by the level of change:"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0013",
+   "text": "Major change: a change that requires a major SemVer bump."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0014",
+   "text": "Minor change: a change that requires only a minor SemVer bump."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0015",
+   "text": "Possibly-breaking change: a change that some projects may consider major"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0016",
+   "text": "The “Possibly-breaking” category covers changes that have the potential to"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0017",
+   "text": "break during an update, but may not necessarily cause a breakage. The impact"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0018",
+   "text": "of these changes should be considered carefully. The exact nature will depend"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0019",
+   "text": "on the change and the principles of the project maintainers."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0020",
+   "text": "Some projects may choose to only bump the patch number on a minor change. It"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0021",
+   "text": "is encouraged to follow the SemVer spec, and only apply bug fixes in patch"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0022",
+   "text": "releases. However, a bug fix may require an API change that is marked as a"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0023",
+   "text": "“minor change”, and shouldn’t affect compatibility. This guide does not take a"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0024",
+   "text": "stance on how each individual “minor change” should be treated, as the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0025",
+   "text": "difference between minor and patch changes are conventions that depend on the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0026",
+   "text": "Some changes are marked as “minor”, even though they carry the potential risk"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0027",
+   "text": "of breaking a build. This is for situations where the potential is extremely"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0028",
+   "text": "low, and the potentially breaking code is unlikely to be written in idiomatic"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0029",
+   "text": "This guide uses the terms “major” and “minor” assuming this relates to a"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0030",
+   "text": "“1.0.0” release or later. Initial development releases starting with “0.y.z”"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0031",
+   "text": "can treat changes in “y” as a major release, and “z” as a minor release."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0032",
+   "text": "“0.0.z” releases are always major changes. This is because Cargo uses the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0033",
+   "text": "convention that only changes in the left-most non-zero component are"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0034",
+   "text": "Major: Changing the alignment, layout, or size of a well-defined type"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0035",
+   "text": "Major: adding a private struct field when all current fields are public"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0036",
+   "text": "Major: adding a public field when no private field exists"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0037",
+   "text": "Minor: adding or removing private fields when at least one already exists"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0038",
+   "text": "Minor: going from a tuple struct with all private fields (with at least one field) to a normal struct, or vice versa"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0039",
+   "text": "Major: adding new fields to an enum variant"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0040",
+   "text": "Major: adding a trait item that makes the trait non-object safe"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0041",
+   "text": "Major: adding a type parameter without a default"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0042",
+   "text": "Minor: generalizing a type to use generics (with identical types)"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0043",
+   "text": "Major: generalizing a type to use generics (with possibly different types)"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0044",
+   "text": "Minor: changing a generic type to a more generic type"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0045",
+   "text": "Minor: generalizing a function to use generics (supporting original type)"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0046",
+   "text": "Major: generalizing a function to use generics with type mismatch"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0047",
+   "text": "Major: switching from no_std support to requiring std"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0048",
+   "text": "Major: adding non_exhaustive to an existing enum, variant, or struct with no private fields"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0049",
+   "text": "Possibly-breaking: changing the minimum version of Rust required"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0050",
+   "text": "Major: removing a feature from a feature list if that changes functionality or public items"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0051",
+   "text": "All of the examples below contain three parts: the original code, the code"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0052",
+   "text": "after it has been modified, and an example usage of the code that could appear"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0053",
+   "text": "in another project. In a minor change, the example usage should successfully"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0054",
+   "text": "build with both the before and after versions."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0055",
+   "text": "The absence of a publicly exposed item will cause any uses of that item to"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0056",
+   "text": "This includes adding any sort of cfg attribute which can change which"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0057",
+   "text": "items or behavior is available based on conditional compilation."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0058",
+   "text": "Mark items to be removed as deprecated, and then remove them at a later"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0059",
+   "text": "Mark renamed items as deprecated, and use a pub use item to re-export"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0060",
+   "text": "Adding new, public items is a minor change."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0061",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0062",
+   "text": "// `foo` is not used since it didn't previously exist."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0063",
+   "text": "Note that in some rare cases this can be a breaking change due to glob"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0064",
+   "text": "imports. For example, if you add a new trait, and a project has used a glob"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0065",
+   "text": "import that brings that trait into scope, and the new trait introduces an"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0066",
+   "text": "associated item that conflicts with any types it is implemented on, this can"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0067",
+   "text": "cause a compile-time error due to the ambiguity. Example:"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0068",
+   "text": "123i32.foo(); // Error: multiple applicable items in scope"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0069",
+   "text": "This is not considered a major change because conventionally glob imports are"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0070",
+   "text": "a known forwards-compatibility hazard. Glob imports of items from external"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0071",
+   "text": "Major: Changing the alignment, layout, or size of a well-defined type"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0072",
+   "text": "It is a breaking change to change the alignment, layout, or size of a type that was previously well-defined."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0073",
+   "text": "In general, types that use the the default representation do not have a well-defined alignment, layout, or size."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0074",
+   "text": "The compiler is free to alter the alignment, layout, or size, so code should not make any assumptions about it."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0075",
+   "text": "It may be possible for external crates to break if they make assumptions about the alignment, layout, or size of a type even if it is not well-defined."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0076",
+   "text": "This is not considered a SemVer breaking change since those assumptions should not be made."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0077",
+   "text": "Some examples of changes that are not a breaking change are (assuming no other rules in this guide are violated):"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0078",
+   "text": "Adding, removing, reordering, or changing fields of a default representation struct, union, or enum in such a way that the change follows the other rules in this guide (for example, using non_exhaustive to allow those changes, or changes to private fields that are already private)."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0079",
+   "text": "Adding variants to a default representation enum, if the enum uses non_exhaustive."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0080",
+   "text": "This may change the alignment or size of the enumeration, but those are not well-defined."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0081",
+   "text": "Adding, removing, reordering, or changing private fields of a repr(C) struct, union, or enum, following the other rules in this guide (for example, using non_exhaustive, or adding private fields when other private fields already exist)."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0082",
+   "text": "Adding variants to a repr(C) enum, if the enum uses non_exhaustive."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0083",
+   "text": "Adding repr(C) to a default representation struct, union, or enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0084",
+   "text": "Adding repr(transparent) to a default representation struct or enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0085",
+   "text": "Types that use the repr attribute can be said to have an alignment and layout that is defined in some way that code may make some assumptions about that may break as a result of changing that type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0086",
+   "text": "In some cases, types with a repr attribute may not have an alignment, layout, or size that is well-defined."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0087",
+   "text": "In these cases, it may be safe to make changes to the types, though care should be exercised."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0088",
+   "text": "For example, types with private fields that do not otherwise document their alignment, layout, or size guarantees cannot be relied upon by external crates since the public API does not fully define the alignment, layout, or size of the type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0089",
+   "text": "A common example where a type with private fields is well-defined is a type with a single private field with a generic type, using repr(transparent),"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0090",
+   "text": "and the prose of the documentation discusses that it is transparent to the generic type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0091",
+   "text": "Adding repr(align) to a struct, union, or enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0092",
+   "text": "Changing the value N of repr(packed(N)) if that changes the alignment or layout."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0093",
+   "text": "Changing the value N of repr(align(N)) if that changes the alignment."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0094",
+   "text": "Removing repr(align) from a struct, union, or enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0095",
+   "text": "Changing the order of public fields of a repr(C) type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0096",
+   "text": "Removing repr(C) from a struct, union, or enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0097",
+   "text": "Changing the primitive representation of a repr(<int>) enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0098",
+   "text": "Minor: repr(C) add, remove, or change a private field"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0099",
+   "text": "It is usually safe to add, remove, or change a private field of a repr(C) struct, union, or enum, assuming it follows the other guidelines in this guide (see struct-add-private-field-when-public, struct-add-public-field-when-no-private, struct-private-fields-with-private, enum-fields-new)."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0100",
+   "text": "For example, adding private fields can only be done if there are already other private fields, or it is non_exhaustive."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0101",
+   "text": "Public fields may be added if there are private fields, or it is non_exhaustive, and the addition does not alter the layout of the other fields."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0102",
+   "text": "However, this may change the size and alignment of the type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0103",
+   "text": "Care should be taken if the size or alignment changes."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0104",
+   "text": "Code should not make assumptions about the size or alignment of types with private fields or non_exhaustive unless it has a documented size or alignment."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0105",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0106",
+   "text": "// NOTE: Users should not make assumptions about the size or alignment"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0107",
+   "text": "It is usually safe to add variants to a repr(C) enum, if the enum uses non_exhaustive."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0108",
+   "text": "Note that this may be a breaking change since it changes the size and alignment of the type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0109",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0110",
+   "text": "// NOTE: Users should not make assumptions about the size or alignment"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0111",
+   "text": "// since they are not specified. For example, this raised the size from 8"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0112",
+   "text": "let f = updated_crate::Example::Variant2 { f1: 123 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0113",
+   "text": "It is safe to add repr(C) to a struct, union, or enum with the default representation."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0114",
+   "text": "This is safe because users should not make assumptions about the alignment, layout, or size of types with the default representation."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0115",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0116",
+   "text": "let f = updated_crate::Example { f1: 123, f2: 456 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0117",
+   "text": "It is safe to add repr(<int>) primitive representation to an enum with the default representation."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0118",
+   "text": "This is safe because users should not make assumptions about the alignment, layout, or size of an enum with the default representation."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0119",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0120",
+   "text": "let x = updated_crate::E::Variant3 { f1: 1.23 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0121",
+   "text": "Minor: Adding repr(transparent) to a default representation struct or enum"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0122",
+   "text": "It is safe to add repr(transparent) to a struct or enum with the default representation."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0123",
+   "text": "This is safe because users should not make assumptions about the alignment, layout, or size of a struct or enum with the default representation."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0124",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0125",
+   "text": "Major: Adding repr(packed) to a struct or union"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0126",
+   "text": "It is a breaking change to add repr(packed) to a struct or union."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0127",
+   "text": "Making a type repr(packed) makes changes that can break code, such as being invalid to take a reference to a field, or causing truncation of disjoint closure captures."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0128",
+   "text": "let f = updated_crate::Example { f1: 1, f2: 2 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0129",
+   "text": "let x = &f.f2; // Error: error[E0793]: reference to field of packed struct is unaligned"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0130",
+   "text": "// Without repr(packed), the closure precisely captures `&f.0`."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0131",
+   "text": "// With repr(packed), the closure captures `&f` to avoid undefined behavior."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0132",
+   "text": "f.1 = 789; // Error: cannot assign to `f.1` because it is borrowed"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0133",
+   "text": "Major: Adding repr(align) to a struct, union, or enum"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0134",
+   "text": "It is a breaking change to add repr(align) to a struct, union, or enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0135",
+   "text": "Making a type repr(align) would break any use of that type in a repr(packed) type because that combination is not allowed."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0136",
+   "text": "pub struct Packed { // Error: packed type cannot transitively contain a `#[repr(align)]` type"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0137",
+   "text": "Major: Removing repr(packed) from a struct or union"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0138",
+   "text": "It is a breaking change to remove repr(packed) from a struct or union."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0139",
+   "text": "This may change the alignment or layout that extern crates are relying on."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0140",
+   "text": "If any fields are public, then removing repr(packed) may change the way disjoint closure captures work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0141",
+   "text": "In some cases, this can cause code to break, similar to those outlined in the edition guide."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0142",
+   "text": "let p = Packed { a: 1, b: 2 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0143",
+   "text": "// Some assumption about the size of the type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0144",
+   "text": "// Without `packed`, this fails since the size is 4."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0145",
+   "text": "const _: () = assert!(std::mem::size_of::<Packed>() == 3); // Error: assertion failed"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0146",
+   "text": "// When the structure was packed, the closure captures `p` which is Send."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0147",
+   "text": "// When `packed` is removed, this ends up capturing `p.a` which is not Send."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0148",
+   "text": "*(p.a) += 1; // Error: cannot be sent between threads safely"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0149",
+   "text": "Major: Changing the value N of repr(packed(N)) if that changes the alignment or layout"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0150",
+   "text": "It is a breaking change to change the value of N of repr(packed(N)) if that changes the alignment or layout."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0151",
+   "text": "This may change the alignment or layout that external crates are relying on."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0152",
+   "text": "If the value N is lowered below the alignment of a public field, then that would break any code that attempts to take a reference of that field."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0153",
+   "text": "Note that some changes to N may not change the alignment or layout, for example increasing it when the current value is already equal to the natural alignment of the type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0154",
+   "text": "let p = Packed { a: 1, b: 2 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0155",
+   "text": "let x = &p.b; // Error: error[E0793]: reference to field of packed struct is unaligned"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0156",
+   "text": "Major: Changing the value N of repr(align(N)) if that changes the alignment"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0157",
+   "text": "It is a breaking change to change the value N of repr(align(N)) if that changes the alignment."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0158",
+   "text": "This may change the alignment that external crates are relying on."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0159",
+   "text": "This change should be safe to make if the type is not well-defined as discussed in type layout (such as having any private fields and having an undocumented alignment or layout)."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0160",
+   "text": "Note that some changes to N may not change the alignment or layout, for example decreasing it when the current value is already equal to or less than the natural alignment of the type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0161",
+   "text": "let p = Packed { a: 1, b: 2 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0162",
+   "text": "// Some assumption about the size of the type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0163",
+   "text": "// The alignment has changed from 8 to 4."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0164",
+   "text": "const _: () = assert!(std::mem::align_of::<Packed>() == 8); // Error: assertion failed"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0165",
+   "text": "Major: Removing repr(align) from a struct, union, or enum"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0166",
+   "text": "It is a breaking change to remove repr(align) from a struct, union, or enum, if their layout was well-defined."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0167",
+   "text": "This may change the alignment or layout that external crates are relying on."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0168",
+   "text": "This change should be safe to make if the type is not well-defined as discussed in type layout (such as having any private fields and having an undocumented alignment)."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0169",
+   "text": "let p = Packed { a: 1, b: 2 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0170",
+   "text": "// Some assumption about the size of the type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0171",
+   "text": "// The alignment has changed from 8 to 4."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0172",
+   "text": "const _: () = assert!(std::mem::align_of::<Packed>() == 8); // Error: assertion failed"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0173",
+   "text": "Major: Changing the order of public fields of a repr(C) type"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0174",
+   "text": "It is a breaking change to change the order of public fields of a repr(C) type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0175",
+   "text": "External crates may be relying on the specific ordering of the fields."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0176",
+   "text": "// This C function is assuming a specific layout defined in a C header."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0177",
+   "text": "let p = SpecificLayout { a: 1, b: 2 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0178",
+   "text": "unsafe { assert_eq!(c_fn_get_b(&p), 2) } // Error: value not equal to 2"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0179",
+   "text": "// This simulates what would normally be something included from a build script."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0180",
+   "text": "// This definition would be in a C header."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0181",
+   "text": "Major: Removing repr(C) from a struct, union, or enum"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0182",
+   "text": "It is a breaking change to remove repr(C) from a struct, union, or enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0183",
+   "text": "External crates may be relying on the specific layout of the type."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0184",
+   "text": "// This C function is assuming a specific layout defined in a C header."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0185",
+   "text": "fn c_fn_get_b(x: &SpecificLayout) -> u32; // Error: is not FFI-safe"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0186",
+   "text": "let p = SpecificLayout { a: 1, b: 2 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0187",
+   "text": "// This simulates what would normally be something included from a build script."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0188",
+   "text": "// This definition would be in a C header."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0189",
+   "text": "It is a breaking change to remove repr(<int>) from an enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0190",
+   "text": "External crates may be assuming that the discriminant is a specific size."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0191",
+   "text": "For example, std::mem::transmute of an enum may fail."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0192",
+   "text": "let i: u16 = unsafe { std::mem::transmute(e) }; // Error: cannot transmute between types of different sizes"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0193",
+   "text": "Major: Changing the primitive representation of a repr(<int>) enum"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0194",
+   "text": "It is a breaking change to change the primitive representation of a repr(<int>) enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0195",
+   "text": "External crates may be assuming that the discriminant is a specific size."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0196",
+   "text": "For example, std::mem::transmute of an enum may fail."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0197",
+   "text": "let i: u16 = unsafe { std::mem::transmute(e) }; // Error: cannot transmute between types of different sizes"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0198",
+   "text": "Major: Removing repr(transparent) from a struct or enum"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0199",
+   "text": "It is a breaking change to remove repr(transparent) from a struct or enum."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0200",
+   "text": "External crates may be relying on the type having the alignment, layout, or size of the transparent field."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0201",
+   "text": "fn c_fn() -> Transparent<f64>; // Error: is not FFI-safe"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0202",
+   "text": "Major: adding a private struct field when all current fields are public"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0203",
+   "text": "When a private field is added to a struct that previously had all public fields,"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0204",
+   "text": "this will break any code that attempts to construct it with a struct literal."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0205",
+   "text": "let x = updated_crate::Foo { f1: 123 }; // Error: cannot construct `Foo`"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0206",
+   "text": "Do not add new fields to all-public field structs."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0207",
+   "text": "a struct to prevent users from using struct literal syntax, and instead"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0208",
+   "text": "Major: adding a public field when no private field exists"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0209",
+   "text": "When a public field is added to a struct that has all public fields, this will"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0210",
+   "text": "break any code that attempts to construct it with a struct literal."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0211",
+   "text": "let x = updated_crate::Foo { f1: 123 }; // Error: missing field `f2`"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0212",
+   "text": "Do not add new fields to all-public field structs."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0213",
+   "text": "a struct to prevent users from using struct literal syntax, and instead"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0214",
+   "text": "Minor: adding or removing private fields when at least one already exists"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0215",
+   "text": "It is safe to add or remove private fields from a struct when the struct"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0216",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0217",
+   "text": "This is safe because existing code cannot use a struct literal to construct"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0218",
+   "text": "Note that for tuple structs, this is a major change if the tuple contains"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0219",
+   "text": "public fields, and the addition or removal of a private field changes the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0220",
+   "text": "let y = x.0; // Error: is private"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0221",
+   "text": "Minor: going from a tuple struct with all private fields (with at least one field) to a normal struct, or vice versa"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0222",
+   "text": "Changing a tuple struct to a normal struct (or vice-versa) is safe if all"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0223",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0224",
+   "text": "This is safe because existing code cannot use a struct literal to construct"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0225",
+   "text": "It is a breaking change to add a new enum variant if the enum does not use the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0226",
+   "text": "match x { // Error: `E::Variant2` not covered"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0227",
+   "text": "When introducing the enum, mark it as #[non_exhaustive]"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0228",
+   "text": "to force users to use wildcard patterns to catch new variants."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0229",
+   "text": "Major: adding new fields to an enum variant"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0230",
+   "text": "It is a breaking change to add new fields to an enum variant because all"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0231",
+   "text": "fields are public, and constructors and matching will fail to compile."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0232",
+   "text": "let x = E::Variant1 { f1: 1 }; // Error: missing f2"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0233",
+   "text": "E::Variant1 { f1 } => {} // Error: missing f2"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0234",
+   "text": "When introducing the enum, mark the variant as non_exhaustive"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0235",
+   "text": "so that it cannot be constructed or matched without wildcards."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0236",
+   "text": "When introducing the enum, use an explicit struct as a value, where you can"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0237",
+   "text": "It is a breaking change to add a non-defaulted item to a trait. This will"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0238",
+   "text": "impl Trait for Foo {} // Error: not all trait items implemented"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0239",
+   "text": "Always provide a default implementation or value for new associated trait"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0240",
+   "text": "When introducing the trait, use the sealed trait technique to prevent"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0241",
+   "text": "users outside of the crate from implementing the trait."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0242",
+   "text": "It is a breaking change to make any change to a trait item signature. This can"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0243",
+   "text": "// For sealed traits or normal functions, this would be a minor change"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0244",
+   "text": "// because generalizing with generics strictly expands the possible uses."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0245",
+   "text": "// But in this case, trait implementations must use the same signature."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0246",
+   "text": "fn f(&self, x: i32) {} // Error: trait declaration has 1 type parameter"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0247",
+   "text": "Introduce new items with default implementations to cover the new"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0248",
+   "text": "When introducing the trait, use the sealed trait technique to prevent"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0249",
+   "text": "users outside of the crate from implementing the trait."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0250",
+   "text": "It is usually safe to add a defaulted trait item. However, this can sometimes"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0251",
+   "text": "cause a compile error. For example, this can introduce an ambiguity if a"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0252",
+   "text": "method of the same name exists in another trait."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0253",
+   "text": "x.foo(); // Error: multiple applicable items in scope"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0254",
+   "text": "Note that this ambiguity does not exist for name collisions on inherent"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0255",
+   "text": "implementations, as they take priority over trait items."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0256",
+   "text": "See trait-object-safety for a special case to consider"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0257",
+   "text": "Some projects may deem this acceptable breakage, particularly if the new"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0258",
+   "text": "item name is unlikely to collide with any existing code. Choose names"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0259",
+   "text": "carefully to help avoid these collisions. Additionally, it may be acceptable"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0260",
+   "text": "to require downstream users to add disambiguation syntax to select the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0261",
+   "text": "Major: adding a trait item that makes the trait non-object safe"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0262",
+   "text": "It is a breaking change to add a trait item that changes the trait to not be"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0263",
+   "text": "// An associated const makes the trait not object-safe."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0264",
+   "text": "let obj: Box<dyn Trait> = Box::new(Foo); // Error: the trait `updated_crate::Trait` is not dyn compatible"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0265",
+   "text": "It is safe to do the converse (making a non-object safe trait into a safe"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0266",
+   "text": "Major: adding a type parameter without a default"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0267",
+   "text": "It is a breaking change to add a type parameter without a default to a trait."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0268",
+   "text": "impl Trait for Foo {} // Error: missing generics"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0269",
+   "text": "It is safe to add a type parameter to a trait as long as it has a default."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0270",
+   "text": "External implementors will use the default without needing to specify the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0271",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0272",
+   "text": "Usually adding inherent items to an implementation should be safe because"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0273",
+   "text": "inherent items take priority over trait items. However, in some cases the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0274",
+   "text": "collision can cause problems if the name is the same as an implemented trait"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0275",
+   "text": "x.foo(1); // Error: this method takes 0 arguments but 1 argument was supplied"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0276",
+   "text": "Note that if the signatures match, there would not be a compile-time error,"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0277",
+   "text": "but possibly a silent change in runtime behavior (because it is now executing"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0278",
+   "text": "Some projects may deem this acceptable breakage, particularly if the new"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0279",
+   "text": "item name is unlikely to collide with any existing code. Choose names"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0280",
+   "text": "carefully to help avoid these collisions. Additionally, it may be acceptable"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0281",
+   "text": "to require downstream users to add disambiguation syntax to select the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0282",
+   "text": "It is a breaking change to tighten generic bounds on a type since this can"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0283",
+   "text": "let s = Foo { f1: 1.23 }; // Error: the trait bound `{float}: Eq` is not satisfied"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0284",
+   "text": "It is safe to loosen the generic bounds on a type, as it only expands what is"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0285",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0286",
+   "text": "let s = Foo { f1: 123 };"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0287",
+   "text": "It is safe to add a type parameter to a type as long as it has a default. All"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0288",
+   "text": "existing references will use the default without needing to specify the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0289",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0290",
+   "text": "Minor: generalizing a type to use generics (with identical types)"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0291",
+   "text": "A struct or enum field can change from a concrete type to a generic type"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0292",
+   "text": "parameter, provided that the change results in an identical type for all"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0293",
+   "text": "existing use cases. For example, the following change is permitted:"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0294",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0295",
+   "text": "because existing uses of Foo are shorthand for Foo<u8> which yields the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0296",
+   "text": "Major: generalizing a type to use generics (with possibly different types)"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0297",
+   "text": "Changing a struct or enum field from a concrete type to a generic type"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0298",
+   "text": "parameter can break if the type can change."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0299",
+   "text": "pub struct Foo<T = u8>(pub T, pub u8);"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0300",
+   "text": "pub struct Foo<T = u8>(pub T, pub T);"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0301",
+   "text": "let s: Foo<f32> = Foo(3.14, 123); // Error: mismatched types"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0302",
+   "text": "Minor: changing a generic type to a more generic type"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0303",
+   "text": "It is safe to change a generic type to a more generic one. For example, the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0304",
+   "text": "following adds a generic parameter that defaults to the original type, which"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0305",
+   "text": "is safe because all existing users will be using the same type for both"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0306",
+   "text": "fields, the defaulted parameter does not need to be specified."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0307",
+   "text": "pub struct Foo<T, U = T>(pub T, pub U);"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0308",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0309",
+   "text": "It is a breaking change to capture additional generic parameters in an RPIT (return-position impl trait)."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0310",
+   "text": "pub fn f<'a, 'b>(x: &'a str, y: &'b str) -> impl Iterator<Item = char> + use<'a> {"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0311",
+   "text": "pub fn f<'a, 'b>(x: &'a str, y: &'b str) -> impl Iterator<Item = char> + use<'a, 'b> {"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0312",
+   "text": "drop(b); // Error: cannot move out of `b` because it is borrowed"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0313",
+   "text": "Adding generic parameters to an RPIT places additional constraints on how the resulting type may be used."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0314",
+   "text": "Note that there are implicit captures when the use<> syntax is not specified. In Rust 2021 and earlier editions, the lifetime parameters are only captured if they appear syntactically within a bound in the RPIT type signature. Starting in Rust 2024, all lifetime parameters are unconditionally captured. This means that starting in Rust 2024, the default is maximally compatible, requiring you to be explicit when you want to capture less, which is a SemVer commitment."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0315",
+   "text": "See the edition guide and the reference for more information on RPIT capturing."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0316",
+   "text": "It is a minor change to capture fewer generic parameters in an RPIT."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0317",
+   "text": "All in-scope type and const generic parameters must be either implicitly captured (no + use<…> specified) or explicitly captured (must be listed in + use<…>), and thus currently it is not allowed to change what is captured of those kinds of generics."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0318",
+   "text": "Changing the arity of a function is a breaking change."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0319",
+   "text": "updated_crate::foo(); // Error: this function takes 1 argument"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0320",
+   "text": "Introduce a new function with the new signature and possibly"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0321",
+   "text": "Introduce functions that take a struct argument, where the struct is built"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0322",
+   "text": "with the builder pattern. This allows new fields to be added to the struct"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0323",
+   "text": "Usually, adding a non-defaulted type parameter is safe, but in some"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0324",
+   "text": "foo::<u8>(); // Error: function takes 2 generic arguments but 1 generic argument was supplied"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0325",
+   "text": "However, such explicit calls are rare enough (and can usually be written in"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0326",
+   "text": "other ways) that this breakage is usually acceptable. One should take into"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0327",
+   "text": "account how likely it is that the function in question is being called with"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0328",
+   "text": "Minor: generalizing a function to use generics (supporting original type)"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0329",
+   "text": "The type of a parameter to a function, or its return value, can be"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0330",
+   "text": "generalized to use generics, including by introducing a new type parameter,"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0331",
+   "text": "as long as it can be instantiated to the original type. For example, the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0332",
+   "text": "pub fn bar<T: Iterator<Item = u8>>(t: T) {}"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0333",
+   "text": "pub fn foo<T: Add>(x: T) -> T {"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0334",
+   "text": "pub fn bar<T: IntoIterator<Item = u8>>(t: T) {}"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0335",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0336",
+   "text": "because all existing uses are instantiations of the new signature."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0337",
+   "text": "Perhaps somewhat surprisingly, generalization applies to trait objects as"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0338",
+   "text": "pub fn foo<T: Trait + ?Sized>(t: &T) {}"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0339",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0340",
+   "text": "(The use of ?Sized is essential; otherwise you couldn’t recover the original"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0341",
+   "text": "Introducing generics in this way can potentially create type inference"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0342",
+   "text": "failures. These are usually rare, and may be acceptable breakage for some"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0343",
+   "text": "projects, as this can be fixed with additional type annotations."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0344",
+   "text": "let x = foo(); // Error: type annotations needed"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0345",
+   "text": "Major: generalizing a function to use generics with type mismatch"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0346",
+   "text": "It is a breaking change to change a function parameter or return type if the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0347",
+   "text": "generic type constrains or changes the types previously allowed. For example,"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0348",
+   "text": "the following adds a generic constraint that may not be satisfied by existing"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0349",
+   "text": "pub fn foo<T: Copy + IntoIterator<Item = u8>>(x: T) {}"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0350",
+   "text": "foo(vec![1, 2, 3]); // Error: `Copy` is not implemented for `Vec<u8>`"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0351",
+   "text": "A previously unsafe function can be made safe without breaking code."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0352",
+   "text": "Note however that it may cause the unused_unsafe lint to"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0353",
+   "text": "trigger as in the example below, which will cause local crates that have"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0354",
+   "text": "specified #![deny(warnings)] to stop compiling. Per introducing new"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0355",
+   "text": "lints, it is allowed for updates to introduce new warnings."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0356",
+   "text": "Going the other way (making a safe function unsafe) is a breaking change."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0357",
+   "text": "// Example use of the library that will trigger a lint."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0358",
+   "text": "unsafe { foo() }; // The `unused_unsafe` lint will trigger here"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0359",
+   "text": "Making a previously unsafe associated function or method on structs / enums"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0360",
+   "text": "safe is also a minor change, while the same is not true for associated"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0361",
+   "text": "function on traits (see any change to trait item signatures)."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0362",
+   "text": "Major: switching from no_std support to requiring std"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0363",
+   "text": "If your library specifically supports a no_std environment, it is a"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0364",
+   "text": "breaking change to make a new release that requires std."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0365",
+   "text": "// This will fail to link for no_std targets because they don't have a `std` crate."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0366",
+   "text": "A common idiom to avoid this is to include a std Cargo feature that"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0367",
+   "text": "optionally enables std support, and when the feature is off, the library"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0368",
+   "text": "Major: adding non_exhaustive to an existing enum, variant, or struct with no private fields"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0369",
+   "text": "be used outside the crate where they are defined:"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0370",
+   "text": "Non-exhaustive structs and enum variants cannot be constructed"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0371",
+   "text": "using struct literal syntax, including functional update syntax."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0372",
+   "text": "Pattern matching on non-exhaustive structs requires .. and"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0373",
+   "text": "matching on enums does not count towards exhaustiveness."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0374",
+   "text": "Casting enum variants to their discriminant with as is not allowed."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0375",
+   "text": "Structs with private fields cannot be constructed using struct literal syntax"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0376",
+   "text": "Adding #[non_exhaustive] to such a struct is not"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0377",
+   "text": "let foo = Foo { bar: 0 }; // Error: cannot create non-exhaustive struct using struct expression"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0378",
+   "text": "let bar_x = Bar::X; // Error: unit variant `X` is private"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0379",
+   "text": "let bar_y = Bar::Y(0); // Error: tuple variant `Y` is private"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0380",
+   "text": "let bar_z = Bar::Z { a: 0 }; // Error: cannot create non-exhaustive variant using struct expression"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0381",
+   "text": "Possibly-breaking: changing the minimum version of Rust required"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0382",
+   "text": "Introducing the use of new features in a new release of Rust can break"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0383",
+   "text": "projects that are using older versions of Rust. This also includes using new"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0384",
+   "text": "features in a new release of Cargo, and requiring the use of a nightly-only"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0385",
+   "text": "feature in a crate that previously worked on stable."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0386",
+   "text": "It is generally recommended to treat this as a minor change, rather than as"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0387",
+   "text": "is usually relatively easy to update to a newer version of Rust. Rust also has"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0388",
+   "text": "a rapid 6-week release cycle, and some projects will provide compatibility"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0389",
+   "text": "within a window of releases (such as the current stable release plus N"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0390",
+   "text": "previous releases). Just keep in mind that some large projects may not be able"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0391",
+   "text": "Document your package’s minimum-supported Rust version by setting"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0392",
+   "text": "attempt to select older versions of your package when needed."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0393",
+   "text": "Be sure to consider the support expectations when doing so."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0394",
+   "text": "Use Cargo features to make the new features opt-in."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0395",
+   "text": "Provide a large window of support for older releases."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0396",
+   "text": "Copy the source of new standard library items if possible so that you"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0397",
+   "text": "can continue to use an older version but take advantage of the new feature."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0398",
+   "text": "Provide a separate branch of older minor releases that can receive backports"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0399",
+   "text": "Keep an eye out for the [cfg(version(..))] and"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0400",
+   "text": "mechanism for new features. These are currently unstable and only available"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0401",
+   "text": "There is a very wide range of assumptions a library makes about the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0402",
+   "text": "environment that it runs in, such as the host platform, operating system"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0403",
+   "text": "version, available services, filesystem support, etc. It can be a breaking"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0404",
+   "text": "change if you make a new release that restricts what was previously supported,"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0405",
+   "text": "for example requiring a newer version of an operating system. These changes"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0406",
+   "text": "can be difficult to track, since you may not always know if a change breaks in"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0407",
+   "text": "Some projects may deem this acceptable breakage, particularly if the breakage"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0408",
+   "text": "is unlikely for most users, or the project doesn’t have the resources to"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0409",
+   "text": "support all environments. Another notable situation is when a vendor"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0410",
+   "text": "discontinues support for some hardware or OS, the project may deem it"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0411",
+   "text": "Document the platforms and environments you specifically support."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0412",
+   "text": "Test your code on a wide range of environments in CI."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0413",
+   "text": "Some changes to a library may cause new lints to be triggered in users of that library."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0414",
+   "text": "This should generally be considered a compatible change."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0415",
+   "text": "// Example use of the library that will safely work."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0416",
+   "text": "Beware that it may be possible for this to technically cause a project to fail if they have explicitly denied the warning, and the updated crate is a direct dependency."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0417",
+   "text": "Denying warnings should be done with care and the understanding that new lints may be introduced over time."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0418",
+   "text": "However, library authors should be cautious about introducing new warnings and may want to consider the potential impact on their users."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0419",
+   "text": "The following lints are examples of those that may be introduced when updating a dependency:"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0420",
+   "text": "deprecated — Introduced when a dependency adds the #[deprecated] attribute to an item you are using."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0421",
+   "text": "unused_must_use — Introduced when a dependency adds the #[must_use] attribute to an item where you are not consuming the result."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0422",
+   "text": "unused_unsafe — Introduced when a dependency removes the unsafe qualifier from a function, and that is the only unsafe function called in an unsafe block."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0423",
+   "text": "Additionally, updating rustc to a new version may introduce new lints."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0424",
+   "text": "Transitive dependencies which introduce new lints should not usually cause a failure because Cargo uses --cap-lints to suppress all lints in dependencies."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0425",
+   "text": "If you build with warnings denied, understand you may need to deal with resolving new warnings whenever you update your dependencies."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0426",
+   "text": "If using RUSTFLAGS to pass -Dwarnings, also add the -A flag to allow lints that are likely to cause issues, such as -Adeprecated."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0427",
+   "text": "For example #[cfg_attr(feature = \"deprecated\", deprecated=\"use bar instead\")]."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0428",
+   "text": "Then, when you plan to remove an item in a future SemVer breaking change, you can communicate with your users that they should enable the deprecated feature before updating to remove the use of the deprecated items."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0429",
+   "text": "This allows users to choose when to respond to deprecations without needing to immediately respond to them."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0430",
+   "text": "A downside is that it can be difficult to communicate to users that they need to take these manual steps to prepare for a major update."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0431",
+   "text": "It is usually safe to add new Cargo features. If the feature introduces new"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0432",
+   "text": "changes that cause a breaking change, this can cause difficulties for projects"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0433",
+   "text": "that have stricter backwards-compatibility needs. In that scenario, avoid"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0434",
+   "text": "adding the feature to the “default” list, and possibly document the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0435",
+   "text": "It is usually a breaking change to remove Cargo features. This will cause"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0436",
+   "text": "an error for any project that enabled the feature."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0437",
+   "text": "Clearly document your features. If there is an internal or experimental"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0438",
+   "text": "feature, mark it as such, so that users know the status of the feature."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0439",
+   "text": "Leave the old feature in Cargo.toml, but otherwise remove its"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0440",
+   "text": "functionality. Document that the feature is deprecated, and remove it in a"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0441",
+   "text": "Major: removing a feature from a feature list if that changes functionality or public items"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0442",
+   "text": "If removing a feature from another feature, this can break existing users if"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0443",
+   "text": "they are expecting that functionality to be available through that feature."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0444",
+   "text": "default = [] # This may cause packages to fail if they are expecting std to be enabled."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0445",
+   "text": "Removing an optional dependency can break a project using your library because"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0446",
+   "text": "another project may be enabling that dependency via Cargo features."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0447",
+   "text": "When there is an optional dependency, cargo implicitly defines a feature of"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0448",
+   "text": "the same name to provide a mechanism to enable the dependency and to check"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0449",
+   "text": "when it is enabled. This problem can be avoided by using the dep: syntax in"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0450",
+   "text": "the [features] table, which disables this implicit feature. Using dep:"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0451",
+   "text": "makes it possible to hide the existence of optional dependencies under more"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0452",
+   "text": "semantically-relevant names which can be more safely modified."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0453",
+   "text": "curl = { version = \"0.4.31\", optional = true }"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0454",
+   "text": "# This example shows how to avoid breaking changes with optional dependencies."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0455",
+   "text": "curl = { version = \"0.4.31\", optional = true }"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0456",
+   "text": "# Here, one optional dependency was replaced with another."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0457",
+   "text": "hyper = { version = \"0.14.27\", optional = true }"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0458",
+   "text": "Use the dep: syntax in the [features] table to avoid exposing optional"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0459",
+   "text": "dependencies in the first place. See optional dependencies for"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0460",
+   "text": "Clearly document your features. If the optional dependency is not included"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0461",
+   "text": "in the documented list of features, then you may decide to consider it safe"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0462",
+   "text": "Leave the optional dependency, and just don’t use it within your library."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0463",
+   "text": "Replace the optional dependency with a Cargo feature that does nothing,"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0464",
+   "text": "Use high-level features which enable optional dependencies, and document"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0465",
+   "text": "those as the preferred way to enable the extended functionality. For"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0466",
+   "text": "example, if your library has optional support for something like"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0467",
+   "text": "“networking”, create a generic feature name “networking” that enables the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0468",
+   "text": "optional dependencies necessary to implement “networking”. Then document the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0469",
+   "text": "It is usually safe to change the features on a dependency, as long as the"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0470",
+   "text": "rand = { version = \"0.7.3\", features = [\"small_rng\"] }"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0471",
+   "text": "It is usually safe to add new dependencies, as long as the new dependency"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0472",
+   "text": "does not introduce new requirements that result in a breaking change."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0473",
+   "text": "For example, adding a new dependency that requires nightly in a project"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0474",
+   "text": "that previously worked on stable is a major change."
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0475",
+   "text": "Cargo projects may also include executable binaries which have their own"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0476",
+   "text": "interfaces (such as a CLI interface, OS-level interaction, etc.). Since these"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0477",
+   "text": "are part of the Cargo package, they often use and share the same version as"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0478",
+   "text": "the package. You will need to decide if and how you want to employ a SemVer"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0479",
+   "text": "contract with your users in the changes you make to your application. The"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0480",
+   "text": "potential breaking and compatible changes to an application are too numerous"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0481",
+   "text": "to list, so you are encouraged to use the spirit of the SemVer spec to guide"
+  },
+  {
+   "passage_id": "cargo-semver-compat-P0482",
+   "text": "your decisions on how to apply versioning to your application, or at least"
+  }
+ ]
+}

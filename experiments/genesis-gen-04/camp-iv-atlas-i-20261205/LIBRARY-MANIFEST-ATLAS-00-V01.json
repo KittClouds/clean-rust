@@ -1,0 +1,69 @@
+{
+  "campaign": "genesis-camp-iv-atlas-i",
+  "run_slug": "atlas-00-supervisor-qualification-v01-20261205",
+  "title": "ATLAS-00 aggregate supervisor: 12/12 synthetic qualification; partial stage, bridge not admitted",
+  "summary": "Corrected aggregate-accounting Windows Job Object supervisor for ATLAS-I (campaign-wide output baseline and high-water mark, failed and refused invocations charged, pre-launch admission refusal, digest binding recomputed from file bytes, relocated root refused). Qualified with 12 synthetic-child tests, all passing after one supervisor bug (duplicated keyword) was caught by T1 and fixed. Output ceiling is a sampled early-stop safeguard; commit limit is hard with readback. NOT a scientific result. Stage ATLAS-00 is partial: independent verification tooling, native-harness binding, streaming posting comparison and Convergence exactness controls remain open. The 100K bridge is not admitted: host free memory about 5.7 GB against the 4 GiB reserve screen. Proposed authority, metadata-only retention, AI-only review.",
+  "status": "succeeded",
+  "source_sha256": {
+    "supervisor": "a863270a34f22fd2c57552fcb0d8ef631c05c9006ba84468fff4e399adcaa9aa",
+    "synthetic_child": "33fa1e3d5a0d15578f6e6b9582fb11256b23b7adb93e29d784cf6e45876d844c"
+  },
+  "config_sha256": {
+    "qualifier": "030bca8bc636862e1ec277f6443bf970673c0523a8ab28185c6a1e3f14c752ed",
+    "status_note": "716c0b6f60eb20ffa134250afd357c7a3d6ea44b9a768d9f597e70637d4b9edd"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Code under owner directive MONOLITH-IV-ATLAS-I-V01 (ATLAS-00 partial)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": [
+    "MONOLITH",
+    "Camp IV",
+    "ATLAS-I",
+    "ATLAS-00",
+    "instrument",
+    "synthetic-only",
+    "partial",
+    "proposed-evidence",
+    "metadata-only"
+  ],
+  "artifacts": [
+    {
+      "path": "scripts/atlas_supervisor.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "ATLAS-I aggregate-accounting supervisor"
+    },
+    {
+      "path": "qualification/synthetic_child.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "Synthetic child for supervisor qualification"
+    },
+    {
+      "path": "qualification/qualify_atlas_supervisor.py",
+      "artifact_class": "artifact",
+      "media_type": "text/x-python",
+      "label": "Synthetic qualification driver (12 tests)"
+    },
+    {
+      "path": "receipts/ATLAS-00-SUPERVISOR-QUALIFICATION-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "ATLAS-00 synthetic qualification receipt (12/12)"
+    },
+    {
+      "path": "ATLAS-00-STATUS-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "ATLAS-00 status and 100K bridge admission decision"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "dragonfly-i-terminal-disposition/v01",
+  "campaign": "dragonfly-aho-v01",
+  "directive": "DRAGONFLY-I-DA-01-V01",
+  "phase": "DA-06 terminal qualification",
+  "date": "2026-12-06",
+  "disposition": "DRAGONFLY_I_PRODUCTION_QUALIFIED_SCOPED",
+  "basis": "Every required responsibility inside the declared scope is demonstrated. The capabilities outside the scope are listed in the owner handoff, section 14, and in the qualification report, section 8. The W2 leftmost T-SCAN miss (3.105x against a 2.0x bound) is accepted by the owner as a scoped limitation and is not recorded as PASS.",
+  "scope": {
+    "components": ["dragonfly-aho 0.1.0 (R2 kernel)", "dragonfly-alex 0.1.0 (alex-surface-v1 profile)", "dragonfly-chrysalis 0.1.0 (store, generations, publisher)"],
+    "consumer_limits": "200,000 live keys (StoreLimits::CONSUMER); 256 bytes and 4 meaningful tokens per surface; 64 MiB total pattern bytes; 2^26 states; 1 GiB input per scan",
+    "host": "AMD Ryzen 7 5800X3D, Windows 11 Pro 10.0.26300, x86_64-pc-windows-msvc",
+    "toolchain": "rustc 1.96.0"
+  },
+  "conditions": [
+    "W2 leftmost-longest scan speed is 3.105x Daachorse 0.4.1 at 25,000 surfaces against the 2.0x bound (T-SCAN partial). Accepted by the owner as a scoped limitation.",
+    "Overlapping delivery is 1.72x (W0) and 2.12x (W2) against Daachorse Standard. Not gated, and not at parity.",
+    "Dragonfly is not a drop-in replacement for the R05 Alex lineage. Consumer-side filters are required for D1, D3 and D6. D4 and D7 need review before adoption (qualification report, R05 section).",
+    "Identifiers are stable within one store under D-01 Option A and are not durable across stores.",
+    "A process kill during publication was not injected (R-DA04-06). In-process failures are tested.",
+    "Streaming scans are deferred and not supported.",
+    "Sustained operation (1,132 s) and the 60-second concurrency run were measured on one host and one configuration only.",
+    "The construction-memory measure is open (R-DA06-MEM-01). The process working set after renewals is 1.66 GiB, against the 1.5 GiB reading.",
+    "The source archive is the package of record for dragonfly-alex and dragonfly-chrysalis, because Cargo cannot package them while their dragonfly-aho path dependency is unpublished.",
+    "The R05 compatibility harness uses absolute paths into the staged R05 checkout and is bound to this host."
+  ],
+  "release_identity": {
+    "commit": "4906b5a56aea0cbe99c1bc709138aad7d74a823b",
+    "tag": "dragonfly-i-v0.1.0",
+    "tag_object": "876f3ddc65565a14bb0e04157624eef339e5dd74",
+    "failed_candidate_commit": "f4b3574c022a32a618ceb6d60bbc00c1f9cda90f",
+    "release_manifest": "release/DRAGONFLY-I-RELEASE-MANIFEST.json",
+    "source_manifest_sha256": "3a45fc2c51bd8846a6b9b8661b74e92f78ffc45c48bf6e0811b03835d81dc643",
+    "dragonfly_aho_crate_sha256": "a203aa2dcc7d97e1a25d7f9c96d09c96b9708150984b03e12c340dd3b23e9386",
+    "source_archive_sha256": "bdd6fa853b5a3eb796f17b9878817f26bfacdaa2b8a75f47d2aa78b92978e16c",
+    "rust_dragonfly_cargo_lock_sha256": "177e6be2ca95fc4b0cd99974779239e37670a3817acee997dd124eafed70756e"
+  },
+  "gates": {
+    "final_counts": {
+      "PASS": 14,
+      "PASS_SCOPED": 6,
+      "PARTIAL": 1,
+      "NOT_APPLICABLE": 1,
+      "NOT_EXECUTED": 0,
+      "total": 22
+    },
+    "changed_from_committed_matrix": {
+      "DA-G19": "NOT_EXECUTED -> PASS (clean-checkout attempt 02 exit 0)",
+      "DA-G21": "NOT_EXECUTED -> PASS (package and source hashes recomputed and matched)"
+    },
+    "partial": ["T-SCAN (W0 and W2 leftmost-longest, <= 2.0x): W0 passes, W2 misses, accepted by the owner as a scoped limitation"]
+  },
+  "open_owner_decisions": [
+    "R-DA04-03: T-REUSE digest bound. Ratio of medians 4.59% (range 4.44 to 4.92%), per-round maximum 5.53%.",
+    "R-DA06-MEM-01: construction-memory measure. Heap peak 177 MB above baseline; working set 1.66 GiB after renewals.",
+    "R-DA06-R05-01: whether an R05-compatible adapter is wanted.",
+    "R-DA04-02: bulk-load time, about 18 s at 200,000. Not gated."
+  ],
+  "not_done": [
+    "No remote push. The tag is local only.",
+    "No public crate publication.",
+    "No downstream deployment.",
+    "No change to protected Alex or Chrysalis production source, or to rust/incremental-fst.",
+    "No DF II or DF III work."
+  ],
+  "review": {
+    "kind": "ai_only",
+    "reviewers": [],
+    "human_review": false,
+    "label": "Exploratory AI-only qualification. No human adjudication or independent verification is claimed."
+  },
+  "owner_decision_pending": "Adoption and deployment decision. Retained by the owner."
+}

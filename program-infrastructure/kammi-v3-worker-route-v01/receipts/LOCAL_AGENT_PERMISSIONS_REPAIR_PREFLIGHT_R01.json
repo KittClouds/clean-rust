@@ -1,0 +1,53 @@
+{
+  "schema": "kammi-local-permissions-repair-preflight/1",
+  "status": "ready_pending_elevated_compatibility_and_live_smoke",
+  "created_utc": "2026-12-03T02:15:52.6917852Z",
+  "observed_failure": "local owner identity probe did not answer; rollback failed when GetFullPath received a missing process image path",
+  "fixes": [
+    "inspect named-pipe client SID and process chain while impersonating that client, then revert by RAII",
+    "return a bounded error on named-pipe EOF and cap MCP response wait at 15 seconds",
+    "cap deployment identity probes at 20 seconds and terminate only their child CLI/adapter processes",
+    "guard missing rollback process paths and preserve unexpected listeners",
+    "leave scheduled-task action/principal unchanged; add visible stage progress"
+  ],
+  "validation": {
+    "workspace_tests": "PASS 43 tests",
+    "rustfmt": "PASS",
+    "powershell_parse": "PASS",
+    "deployment_static_safeguards": "PASS",
+    "candidate_hashes": "PASS",
+    "live_v03": "healthy version 0.3.0",
+    "live_gateway": "healthy library_enabled",
+    "public_gateway": "healthy",
+    "graph_data_modified": false,
+    "v02_binary_modified": false,
+    "gateway_modified": false
+  },
+  "candidate_release": {
+    "target_dir": "D:\\phoenix-target-overgraph\\kammi-v3-custody-v03",
+    "files": {
+      "kammid.exe": {
+        "path": "D:\\phoenix-target-overgraph\\kammi-v3-custody-v03\\release\\kammid.exe",
+        "bytes": 5488640,
+        "sha256": "3a01b21419561eba2a7df2becfd307784887b1d180b4c9b8e21f61efdb53ae42"
+      },
+      "kammi-local-mcp.exe": {
+        "path": "D:\\phoenix-target-overgraph\\kammi-v3-custody-v03\\release\\kammi-local-mcp.exe",
+        "bytes": 681472,
+        "sha256": "16f3d6ab7ea84a641ee801824ef9594448ff4fdf63c2b30d9f00a978e7a10e81"
+      },
+      "kammi.exe": {
+        "path": "D:\\phoenix-target-overgraph\\kammi-v3-custody-v03\\release\\kammi.exe",
+        "bytes": 608768,
+        "sha256": "3ad623f7820c76372213efbe5d384a64bd2b259ac08f1b8a7ebe535f1a149632"
+      }
+    }
+  },
+  "source_sha256": {
+    "C:\\code land\\clean-rust\\program-infrastructure\\kammi-v3-custody-v03\\crates\\kammi-v3-mcp\\src\\bin\\kammi_local_mcp.rs": "5ea7b530986fc49a52ab57f3ae5c87544585bc756d91321f37bb6dc70bba180e",
+    "C:\\code land\\clean-rust\\program-infrastructure\\kammi-v3-worker-route-v01\\scripts\\Deploy-KammiV3LocalPermissionsV02.ps1": "b476f80a4df1d3c8a3a34e0dce446364e8364a2b3307c80ab10a6f0458579b95",
+    "C:\\code land\\clean-rust\\program-infrastructure\\kammi-v3-custody-v03\\crates\\kammid\\src\\local_permissions.rs": "502ae2dcdb479c2d8032811a5ac3ae5845612b276a71818014919c80618d35fb"
+  },
+  "deployment_script_sha256": "b476f80a4df1d3c8a3a34e0dce446364e8364a2b3307c80ab10a6f0458579b95",
+  "remaining": "Run the deployment script in an elevated PowerShell. It first checks the copied V02 graph on a compatibility port; rollback and live identity checks are bounded. Final success requires server-returned local-owner identity."
+}

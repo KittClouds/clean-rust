@@ -1,0 +1,87 @@
+{
+  "schema": "kestrel-phase-i.ia01-execution-freeze.v6",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "experiment": "IA01_MENTION_NEGATIVE_SAMPLING",
+  "frozen_at_utc": "2026-12-02T09:20:32Z",
+  "status": "FROZEN_BEFORE_REMAINING_FITS",
+  "prior_model_contact": true,
+  "new_runner_model_contact_before_freeze": false,
+  "parent_freeze": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_EXECUTION_FREEZE_V05.json",
+    "sha256": "96659c9dc1e5bd60057f34404d07f71dae496c5084204682b44b164e8456d387"
+  },
+  "scientific_contract": {
+    "precontact_freeze_path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PRECONTACT_FREEZE_V02.json",
+    "precontact_freeze_sha256": "19cbc12c0ab0cbc289d6e0a438defc2c55c25ee0ac083d850214f78025a8e1f3",
+    "candidate_config_path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01.json",
+    "candidate_config_sha256": "0f1b470b8669e918e6809feea4558f94e1a6a304888a9f3b49059a0304e68c2e",
+    "arms": ["uniform_control", "overlap_curriculum"],
+    "paired_seeds": [101, 202, 303],
+    "updates_per_fit": 600,
+    "trainable_parameters_per_fit": 1609082,
+    "only_scientific_intervention": "structured partial-overlap mention-negative sampling",
+    "optimizer_update_budget_and_minibatch_order_unchanged": true
+  },
+  "execution_change": "Preserve the final scalar loss before cleanup so the post-training receipt can be serialized. The only remaining fits use the V04 runner, which also reads only the final feature layer; that slice was verified bitwise equal to the prior all-layer copy-and-select path on nine TRAIN documents. No scientific inputs or optimizer behavior change.",
+  "execution_config": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01_EXECUTION_V05.json",
+    "sha256": "67d69778308a9c1055f96d0525508c03254057ab9f1980c6b24f12d25a1b2b59",
+    "runner_path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v04.py",
+    "runner_sha256": "570fe88b7de2cf57cbda1076dbb10ef8b29abb7324564e3ce6022bbd1c77fb0e",
+    "feature_cache_shape": [25, 134695, 768],
+    "feature_input_equivalence_check": "9 sampled TRAIN document tensors, lengths 27 through 54, exact elementwise equality",
+    "one_gpu_fit_at_a_time": true,
+    "resume_partial_state": false
+  },
+  "completed_fit": {
+    "arm_seed": "uniform_control:101",
+    "runner_version": "V05; final-layer-only data path",
+    "updates": 600,
+    "last_logged_loss": 0.04838765040040016,
+    "checkpoint_path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-101/checkpoint.pt",
+    "checkpoint_sha256": "00601fe4de6c591da7458c114911b2749378b00000c0a5ca7d0a3632a0dfb02d",
+    "fit_receipt_path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-101/TRAINING_RECEIPT.json",
+    "fit_receipt_sha256": "7a2a35323c1c4328f8660792613a41658ce565d8e7ff4cbe7a724123ad086183",
+    "fit_receipt_status": "Reconstructed after the frozen runner raised UnboundLocalError during telemetry serialization, after completing updates and saving the checkpoint. Missing elapsed time, peak VRAM and per-task mean losses are explicitly null.",
+    "checkpoint_strict_load": true
+  },
+  "remaining_fits": [
+    "overlap_curriculum:101",
+    "uniform_control:202",
+    "overlap_curriculum:202",
+    "uniform_control:303",
+    "overlap_curriculum:303"
+  ],
+  "preserved_interrupted_attempts": [
+    "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT01.json",
+    "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT02.json",
+    "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT03.json"
+  ],
+  "prediction_and_scoring_gate": "Do not generate any DEV predictions until all six candidate checkpoints and fit receipts are available. After that, commit all six prediction files and locks before the scorer opens DEV labels.",
+  "boundaries": {
+    "dev_targets_during_fit": false,
+    "gold_upstream_diagnostic": false,
+    "qual_or_protected_contact": false,
+    "backbone_weight_modification": false,
+    "production_integration": false
+  },
+  "artifacts": [
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01_EXECUTION_V05.json", "sha256": "67d69778308a9c1055f96d0525508c03254057ab9f1980c6b24f12d25a1b2b59"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01_EXECUTION_V04.json", "sha256": "2a93261e51c5fb797abce6583cfac366a918fdff5ab9068b12d4151a4bd99050"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01.json", "sha256": "0f1b470b8669e918e6809feea4558f94e1a6a304888a9f3b49059a0304e68c2e"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/protocols/IA01_MENTION_NEGATIVE_SAMPLING.md", "sha256": "5e51e979b6adcfda4bdd02d3e1f783ddc5e8b5e42249a0e52e08d43ee443f928"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v04.py", "sha256": "570fe88b7de2cf57cbda1076dbb10ef8b29abb7324564e3ce6022bbd1c77fb0e"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v03.py", "sha256": "a008b539ddaace4451545816de91bcc02ae9550888a2b2d8d7cf33a1858fe200"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/tests/test_ia01_final_layer_slice.py", "sha256": "374ac247bddbc1eb48fed6615950d44598ec433a2a38de66694f4709cdd6bd51"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_EXECUTION_FREEZE_V05.json", "sha256": "96659c9dc1e5bd60057f34404d07f71dae496c5084204682b44b164e8456d387"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PRECONTACT_FREEZE_V02.json", "sha256": "19cbc12c0ab0cbc289d6e0a438defc2c55c25ee0ac083d850214f78025a8e1f3"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT01.json", "sha256": "e2d335d9adfb34619da7f5ca4f5b36e9446908e1032e855a0aa5810522cb5a1a"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT02.json", "sha256": "dd9f0e3bc71a42a1e41a093ea2ed2c1775fd8cf314ce7805d74e66aeb5882a98"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT03.json", "sha256": "067514b38191ea7540f3316887725dabf5d22a4f79533797b6f8951dedb01e42"},
+    {"path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-101/TRAINING_RECEIPT.json", "sha256": "7a2a35323c1c4328f8660792613a41658ce565d8e7ff4cbe7a724123ad086183"},
+    {"path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/uniform_control/seed-101/checkpoint.pt", "sha256": "00601fe4de6c591da7458c114911b2749378b00000c0a5ca7d0a3632a0dfb02d"},
+    {"path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/runs/IA01/attempts/uniform_control_seed101_v05.log", "sha256": "45652801e26e1be5b0a168caced4f26953e7d67f61ff7f3e7fb66cb136c68ddc"},
+    {"path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/train_r13.py", "sha256": "6196fc1a970081f6e2f457a5030f85e8f9e63b04682f4c93ed5b64ccc1709e19"},
+    {"path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/r13_model.py", "sha256": "ba905d4069c3b10bf116e05a8348d6eedcf13dece8123c610d871608aa2c3e08"}
+  ]
+}

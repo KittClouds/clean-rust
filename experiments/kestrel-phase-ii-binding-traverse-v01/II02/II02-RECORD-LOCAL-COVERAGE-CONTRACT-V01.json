@@ -1,0 +1,29 @@
+{
+  "schema": "kestrel.ii02.record-local-binding-coverage-contract.v1",
+  "status": "FROZEN_BEFORE_POST_SCORE_COVERAGE_ANALYSIS",
+  "development_only": true,
+  "freeze_date": "2026-12-03",
+  "script_path": "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II02\\src\\analyze_record_local_coverage.py",
+  "script_sha256": "dc192b272d153fcca68975e62aaf9aa818c2b56381a63ef571f7590d6052e44c",
+  "inputs": {
+    "dev_input_sha256": "4d68fff05f62024aaad0132598195c5996e18fbc0c8bf5dd1daa06f23d61bd22",
+    "dev_targets_sha256": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9",
+    "dev_source_map_sha256": "8f8dba134b40701b851ef7902eccd87af74fe0aac2f26c52ba7d20eb4063f91b",
+    "i5_hypothesis_manifest_sha256": "04fc0d91d53d1d61922d4a374c0efe9817dc9afb60ddd9b9cc0cd7ed1418ad29"
+  },
+  "population": {
+    "documents_per_seed": 640,
+    "roots": 160,
+    "families": 8,
+    "gold_records_per_seed": 1200,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "repeats_not_independent": true
+  },
+  "decision_rule": "For each gold record, exact-span align predicted resolved occurrences to resolved gold mentions. Score strict within-record equivalence of resolved participants under each local component menu K=1,2,4 and each global document hypothesis K=1,2,4. Local score allows independently combining retained alternatives only across components touched by the record; global score uses the locked top-K complete document hypotheses. Do not assign a resolved identity to unresolved gold participants.",
+  "exposure": "DEV targets were already exposed by the N1-R score replay; this is developmental post-score analysis, not independent qualification.",
+  "forbidden": "No model execution, feature extraction, training, thresholds, or modification of locked predictions."
+}

@@ -1,0 +1,25 @@
+{
+  "campaign": "discovery-virus-wm-01d-r-integrity-and-economy-of-learned-competence-v01",
+  "attempts_and_rescues": [
+    {
+      "attempt_id": "R0_CAUSAL_SEAM_14",
+      "stage": "R0",
+      "issue_observed": "wm01dr_r0_reconcile parity check flagged DA_SELECT_DD4_SP7_CAU=(14,5,5,14,2346) in D7 summary vs (12,7,7,13,3294) in post-D8 wm01d_d4_d5.rs.",
+      "root_cause": "wm01d_d6_d7_frontier.rs called global evaluate_regime_hook and pre-read writes even in CausalPrefixOnly; Stage D8 fixed strict prefix-only regime telemetry & post-read streaming writes.",
+      "resolution": "Documented as Phase D Seam #14 in PHASE-D-TERMINAL-RECONCILIATION.md; preserved 100% exact Offline parity assertions and anchored Causal replay on authoritative post-D8 wm01d_d4_d5.rs."
+    },
+    {
+      "attempt_id": "R1_R3_EI5_NATIVE_ALIGNMENT",
+      "stage": "R1-R3 (pre-SELECT freeze)",
+      "issue_observed": "First integrated WDR_CAND run on DA-CAL got (19,5,6,20) JointF1=28.951% while R2 EI5 got D_ev=2 and R3 MIN8 got (30,3,3,33) JointF1=29.339%.",
+      "root_cause": "compute_zero_alloc_ei5_delta in wm01dr_generation.rs omitted SP7's is_frozen_confident check (preserve_tp_floor=0.68 / margin>=0.35), has_local_conflict (has_aq7 && second_sup > 0.0), and used simplified scaling instead of EI5's (p_gk - 0.25) formulation.",
+      "resolution": "Aligned zero-alloc EI5 subset logic in wm01dr_generation.rs directly with wm01dr_r2_integrity::eval_group_subset_delta strictly on DA-CAL before DA-SELECT was ever opened -> DA-CAL rose cleanly to JointF1=29.236%, U_event=+37, CRAFT +JFP=0, postings=803."
+    },
+    {
+      "attempt_id": "R4_SINGLE_PASS_EVAL_AND_BENCH",
+      "stage": "R4",
+      "issue_observed": "None on evaluation or benchmark correctness; host median CPU busy sampled at 23.44% (> 15.0% CLEAN_ISOLATED cutoff).",
+      "resolution": "Recorded exact PROVISIONAL_PARTIAL_ISOLATION classification honestly in BENCHMARK-RAW-OBSERVATIONS.json and COMPLETE-PHYSICAL-EXPENDITURE-LEDGER.json."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "receipt": "ASSAYER-NONEMPTY-CHANNEL-RECEIPT-V01",
+  "successor_root": "experiments/genesis-foundry-i-b-assayer-return-20261205-v01",
+  "closure_item": "CR-04A nonempty lexical channels",
+  "status": "PASS_ON_SYNTHETIC_FIXTURE_WITH_DOCUMENTED_LIMITS",
+  "claim": "Under every supported configuration, the alias, stem and compound lexical channels are populated where the construction tables make them reachable, and the morph channel is empty because no supported construction sets its quality.",
+  "test": {
+    "name": "refinery_tests::supported_configurations_populate_every_reachable_lexical_channel",
+    "source": "workspace/crates/genesis-core/src/refinery_tests.rs:581-612",
+    "assertions": [
+      "alias > 0 for every supported configuration",
+      "morph == 0 for every supported configuration (unreachable through supported construction)",
+      "stem > 0 and compound > 0 exactly when the configuration is a GEN-ACQ descendant"
+    ]
+  },
+  "reachability_basis": {
+    "alias": "Set by profile.rs for the GEN and GEN+META profiles via cfg.m04_compound_alias_quality = Some(0.85) (profile.rs:59,66,75,85).",
+    "stem": "Set only by acq_v01.rs for GEN-ACQ descendants (STEM_DEFAULT, quality 0.80).",
+    "compound": "Set only by acq_v01.rs for GEN-ACQ descendants (COMPOUND_DEFAULT, COMPOUND_R1 or COMPOUND_V02).",
+    "morph": "m04_morph_quality is declared (engine.rs:57), defaults to None (engine.rs:90), is serialised (refinery_config.rs:107,140), and is assigned by no profile or acq constructor. A textual search of workspace/crates finds no assignment. morph_canonical_stem paths are therefore unreachable under supported configurations."
+  },
+  "run_evidence": {
+    "log": "receipts/resource/logs/20261205T230710837Z-cr04a-lexical-1.stderr.log",
+    "stdout": "receipts/resource/logs/20261205T230710837Z-cr04a-lexical-1.stdout.log",
+    "result": "test ok; 1 passed; 0 failed; finished in 0.02s",
+    "configurations": [
+      {"configuration": "genesis.w1h.idx-p1.gen/v1", "alias": 1, "morph": 0, "stem": 0, "compound": 0},
+      {"configuration": "genesis.w1h.idx-p1.gen-acq-v01/v1", "alias": 1, "morph": 0, "stem": 12, "compound": 3},
+      {"configuration": "genesis.w1h.idx-p1.gen-acq-v01-1/v1", "alias": 1, "morph": 0, "stem": 12, "compound": 3},
+      {"configuration": "genesis.w1h.idx-p1.gen-acq-v02/v1", "alias": 1, "morph": 0, "stem": 12, "compound": 3},
+      {"configuration": "genesis.w1h.idx-p1.gen-acq-v02-meta/v1", "alias": 1, "morph": 0, "stem": 12, "compound": 3}
+    ],
+    "build_profile": "test (unoptimized + debuginfo), default features"
+  },
+  "limits": [
+    "The fixture is synthetic and tiny (alias=1 per configuration). The receipt shows the channels are wired and populated, not that they are populated at corpus scale.",
+    "The morph channel is empty by construction, not by measurement. It is documented as unreachable and is not a validated lexical channel.",
+    "The pre-final run (cr04a) predates the CR-03B thread-local counter change. The final-code rerun is recorded at receipts/resource/logs/cr05-nonempty-channel-final-default-v2.log: test ok (1 passed), with identical per-configuration counts (alias 1, morph 0, stem 0/12, compound 0/3). The default lib suite on final code also passed (64 passed, 0 failed; see ASSAYER-NATIVE-REQUALIFICATION-V01).",
+    "The no-rebuild assertion in lexical_channels_persist_in_v1_and_v2_and_answer_identically_without_rebuild is inert in default builds because the build counter is compiled out. Its real evidence requires the refinery_diagnostics feature run recorded separately."
+  ],
+  "not_claimed": [
+    "No claim of corpus-scale channel population.",
+    "No claim that the morph channel is useful or validated.",
+    "No claim about retrieval quality of any channel."
+  ]
+}

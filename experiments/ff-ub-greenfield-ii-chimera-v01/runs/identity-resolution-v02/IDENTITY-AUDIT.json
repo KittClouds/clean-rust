@@ -1,0 +1,152 @@
+{
+  "format": "CHIMERA_IDENTITY_RESOLUTION_AUDIT_V01",
+  "classification": "independent post-run developmental fixture audit; not qualification",
+  "status": "PASS",
+  "result_sha256": "498075f12e6df302e1066f5078d7c47ce0e2b041c4ed48b7298133b18aef847f",
+  "input_sha256": "4fdefdf805bbbe56d1909e7ba2282fdd7a1432f138338d53dd0f5181253b04dd",
+  "oracle_sha256": "c26ac2dfa97f05090202c1fdca4e8258deaee5239009f149a9b2c27b633024a0",
+  "check_count": 14,
+  "checks_passed": 14,
+  "checks": [
+    {
+      "check": "result_completed",
+      "status": "PASS",
+      "observed": "SMOKE_COMPLETE"
+    },
+    {
+      "check": "runtime_input_excludes_expected_identity",
+      "status": "PASS",
+      "observed": [
+        "answer_types",
+        "data_classification",
+        "documents",
+        "entity_types",
+        "no_self_loops",
+        "query",
+        "relation_admission_threshold",
+        "relations",
+        "start_surface"
+      ]
+    },
+    {
+      "check": "sidecar_candidate_span_matches_input",
+      "status": "PASS",
+      "observed": "Acme"
+    },
+    {
+      "check": "sidecar_target_span_matches_input",
+      "status": "PASS",
+      "observed": "Paris"
+    },
+    {
+      "check": "union_baseline_remains_ambiguous",
+      "status": "PASS",
+      "observed": {
+        "status": "AMBIGUOUS_NO_AUTOMATIC_RESOLUTION",
+        "union_start_node_indices": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "check": "two_distinct_same_name_candidates_retained",
+      "status": "PASS",
+      "observed": {
+        "candidate_count": 2,
+        "retained_ids": [
+          "e:5e87e03cd4b74b2c6e191802ff328c0a1b16fe4b6a8c828ba4d0c3099e57b25a",
+          "e:d416a06e4d669d51ab5fd52619272112d952b5be7f41c7587e76cd13bf51510b"
+        ]
+      }
+    },
+    {
+      "check": "resolver_selected_expected_occurrence",
+      "status": "PASS",
+      "observed": {
+        "status": "SELECTED",
+        "reason": "UNIQUE_PUBLIC_GRAPH_AND_GFM_AGREEMENT",
+        "selected_span": {
+          "start": 16,
+          "end": 20
+        }
+      }
+    },
+    {
+      "check": "deterministic_public_text_matcher_agrees",
+      "status": "PASS",
+      "observed": "UNIQUE_LOCAL_TEXT_RELATION_PATTERN"
+    },
+    {
+      "check": "selected_candidate_has_expected_graph_and_text_target",
+      "status": "PASS",
+      "observed": {
+        "expected_target_id": "e:46e01042f513ac03454e518a7c2b8c7c5e2adbafbcdb8bf0d360f63ac4daa537",
+        "text_targets": [
+          "e:46e01042f513ac03454e518a7c2b8c7c5e2adbafbcdb8bf0d360f63ac4daa537"
+        ],
+        "graph_targets": [
+          "e:46e01042f513ac03454e518a7c2b8c7c5e2adbafbcdb8bf0d360f63ac4daa537"
+        ]
+      }
+    },
+    {
+      "check": "raw_gfm_ranks_supported_target_first",
+      "status": "PASS",
+      "observed": {
+        "available": true,
+        "supported_target_rank": 1,
+        "supported_target_margin_raw": null,
+        "best_answer_target_id": "e:46e01042f513ac03454e518a7c2b8c7c5e2adbafbcdb8bf0d360f63ac4daa537",
+        "agrees_with_supported_target": true,
+        "raw_scores_are_probabilities": false
+      }
+    },
+    {
+      "check": "selection_reenters_graph_reasoner",
+      "status": "PASS",
+      "observed": {
+        "status": "SELECTED_START_RECOMPUTED",
+        "active_start_node_indices": [
+          2
+        ],
+        "additional_gfm_forward": true
+      }
+    },
+    {
+      "check": "feedback_reference_parity_exact",
+      "status": "PASS",
+      "observed": {
+        "status": "PASS_EXACT",
+        "bitwise_equal": true,
+        "max_absolute_deviation": 0.0,
+        "reference": "separately assembled PyG Data and direct GraphReasoner.forward call"
+      }
+    },
+    {
+      "check": "feedback_answer_target_is_expected",
+      "status": "PASS",
+      "observed": [
+        {
+          "canonical_node_id": "e:46e01042f513ac03454e518a7c2b8c7c5e2adbafbcdb8bf0d360f63ac4daa537",
+          "name": "Paris",
+          "score_raw": -4.298676013946533
+        }
+      ]
+    },
+    {
+      "check": "request_and_graph_bindings_present",
+      "status": "PASS",
+      "observed": {
+        "request_id_sha256": "729efb4ef583011ada0af376fbc33bbef5f7874ad238ad0c253197ec0b7e6b45",
+        "graph_snapshot_sha256": "a08ecff2099d90df6c00f111b9568f0bd792518614fc17dd37bf3b826436aaf0"
+      }
+    }
+  ],
+  "limitations": [
+    "One reused synthetic development fixture; no estimate of general identity accuracy.",
+    "The deterministic text matcher and resolver are hand-coded rules, not learned policies.",
+    "The G-reasoner score vector is raw and uncalibrated; the fixture has limited answer-type diversity.",
+    "Source-backed extraction is proposed evidence and does not prove the relation is true."
+  ]
+}

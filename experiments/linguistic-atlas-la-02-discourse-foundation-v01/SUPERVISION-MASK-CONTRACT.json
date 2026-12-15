@@ -1,0 +1,11 @@
+{
+  "contract": "la02.supervision-mask-contract/v1",
+  "masks": {
+    "M_entity": "entity_supervision_available == true (in-ontology OR verified OOO entity; NEVER true for Re-DocRED TIME/NUM or coref-only nominals/pronouns)",
+    "M_type": "type_supervision_available == true (mapped into K=4 DV ontology Person/Organization/Place/NamedArtifact; strictly false for CRAFT bio entities & Re-DocRED MISC)",
+    "M_identity": "identity_supervision_available == true (valid coreference clusters in all 5 partitions)",
+    "M_boundary": "exact UTF-8 half-open byte intervals + nesting_depth + CONTAINMENT edges (strictly distinct from IDENTITY)",
+    "M_discourse": "explicit APPOSITION, COPULAR, BRIDGING, SEMANTIC_RELATION edges with native type preserved"
+  },
+  "missing_annotation_rule": "PARTIALLY_ANNOTATED (Re-DocRED) and coref-only nominal/pronominal mentions NEVER generate implicit negative entity authority."
+}

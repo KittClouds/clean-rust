@@ -1,0 +1,69 @@
+{
+  "artifact": "BC1-03-MCP-COMPATIBILITY-RECEIPT",
+  "status": "PASS for scoped MCP 2025-11-25 stdio lifecycle/tools surface; not protocol-wide certification",
+  "protocol_version": "2025-11-25",
+  "transport": "UTF-8 newline-delimited JSON-RPC over stdin/stdout; diagnostics stderr; EOF orderly shutdown",
+  "probe": {
+    "path": "results/protocol-optional-metadata-probe.json",
+    "sha256": "dc1ef316e66a13c3845c1717cd1ca675f1971745f97aaa7aa7a4d22cf762d666",
+    "initialize": "PASS",
+    "clientInfo_description": "PASS",
+    "_meta_initialize_ping_tools_list": "PASS",
+    "ping": "PASS",
+    "tools_list_count": 8,
+    "system_status_call": true,
+    "orderly_exit_code": 0
+  },
+  "methods": [
+    "initialize",
+    "notifications/initialized",
+    "ping",
+    "tools/list",
+    "tools/call"
+  ],
+  "tools": [
+    "resource_get",
+    "revision_get",
+    "payload_read",
+    "relation_trace",
+    "generation_inspect",
+    "coordinate_resolve",
+    "changeset_apply",
+    "system_status"
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "bounds": {
+    "frame_bytes": 1048576,
+    "response_bytes": 1048576,
+    "json_depth": 64,
+    "request_id_bytes": 128,
+    "stdout_protocol_only": true,
+    "large_unsigned_results": "decimal strings",
+    "structuredContent_and_text": "both emitted"
+  },
+  "references": [
+    {
+      "topic": "Lifecycle and EOF shutdown",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle"
+    },
+    {
+      "topic": "stdio framing and stdout/stderr separation",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports"
+    },
+    {
+      "topic": "tools/list, tools/call, input schemas and structured content",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+    }
+  ],
+  "scope_limits": [
+    "stdio only; no HTTP",
+    "no resources/prompts/sampling/tasks",
+    "no cross-vendor client matrix",
+    "strict unknown-field rejection remains intentional"
+  ],
+  "v03_correction": "v04 accepts valid optional clientInfo.description and _meta on initialize, ping and tools/list; v03 results remain archived but are not attributed to v04"
+}

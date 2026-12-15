@@ -1,0 +1,89 @@
+{
+  "schema": "memory-ascent-ii-02c-failure-receipt/v1",
+  "run_identity": "ii-02c-dev-v03",
+  "status": "INSTRUMENTATION_DEFECT__PRIMARY_EVIDENCE_PRESERVED",
+  "candidate_executable_sha256": "d417110f2b4a9fc7048ce6079028c22fe0f7fd8a9a925e849d60f1105dea775c",
+  "frozen_candidate_manifest_sha256": "88358b81b3382e71ba9d1e107f34b49becd9991e5b10b760d4c533ffed8845d1",
+  "failed_phase": "R1 compressed-only publication replay assertion",
+  "observed_error": "compressed-only publication retry was not idempotent",
+  "diagnosis": "The idempotency API correctly returns the original committed revision and relation counts on replay. The instrument incorrectly required revisions_created == 0. A read-only SQLite inspection after exit found 9 resources, 9 revisions, 8 relations and 1 commit, confirming one committed state; the next candidate will compare database counts before and after replay.",
+  "completed_responsibilities": [
+    "All 8 numerical cases",
+    "All 7 selective-integrity controls",
+    "SQLite selective corruption scope",
+    "C0 exact reranking parity"
+  ],
+  "preserved_outputs": [
+    {
+      "path": "compressed-only-passport.json",
+      "bytes": 8791,
+      "sha256": "b3147562948876106ba69dcc66637136aad468814bd0040d25263724daf8cdbd"
+    },
+    {
+      "path": "compressed-only.sqlite",
+      "bytes": 9936896,
+      "sha256": "8c836c51a97c4654ea2d5b82d87983ce4803abad9ac8119a59c62bf7512df57d"
+    },
+    {
+      "path": "compressed-only.sqlite-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "compressed-only.sqlite-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "control-directory-corruption.sqlite",
+      "bytes": 52563968,
+      "sha256": "12a8e16d797a91883e69cb330d89de85915f4fe8c9e27283c57c0de4424668ce"
+    },
+    {
+      "path": "control-requested-corruption.sqlite",
+      "bytes": 52563968,
+      "sha256": "1f67b6527daf9f14c5ec1df9d408aa452a265b5f3e620cd34c898a9de0b96179"
+    },
+    {
+      "path": "control-stale-generation.sqlite",
+      "bytes": 52563968,
+      "sha256": "7092c1568ca5c1d756bcabdf410040da9860ed79896d4ecb01da7f4bc4658901"
+    },
+    {
+      "path": "control-untouched-corruption.sqlite",
+      "bytes": 52563968,
+      "sha256": "725e0fab16ba29521e522cfd46c89b2baf265e358b8fa17b93dfb8f0375e4c3c"
+    },
+    {
+      "path": "II-02C-CANDIDATE-TRACES.json",
+      "bytes": 1519847,
+      "sha256": "273ecbbcddaa9f5a4a6e43dfa321a102bf0b802953f61806c4ae0b676abd6599"
+    },
+    {
+      "path": "II-02C-INTEGRITY-RECEIPT.json",
+      "bytes": 8147,
+      "sha256": "6b0674006702cfd35d808d6252d723716e88e129faff4eb9008ca1e80c32fb37"
+    },
+    {
+      "path": "II-02C-NUMERICAL-RECEIPT.json",
+      "bytes": 46039,
+      "sha256": "af0cf733515713e55c377c7b0e9fd04aa8493799c166d368da36114c48a24cdc"
+    },
+    {
+      "path": "integrity-directory-backup.sqlite",
+      "bytes": 52563968,
+      "sha256": "11ca16407889331c444747f978086baed141f2bda8a965f300353785ce7bd9e9"
+    },
+    {
+      "path": "integrity-directory.sqlite",
+      "bytes": 52563968,
+      "sha256": "d863be6304ea9cbad430dbce68d22376e82984d38d1d68db520686a22f2fa362"
+    }
+  ],
+  "execution_log": {
+    "path": "II-02C-EXECUTION-LOG.txt",
+    "bytes": 262,
+    "sha256": "5f9f79d0a253b18c11638c839385880ac88c03bc2a795df5a8913a6cdae4b0f1"
+  },
+  "immutable_scope": "No parent source, frozen artifact or production data was modified."
+}

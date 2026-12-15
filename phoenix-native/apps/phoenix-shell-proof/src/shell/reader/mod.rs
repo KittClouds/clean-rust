@@ -24,11 +24,35 @@ pub(super) struct ReaderPanel {
     selected_voice: Option<phoenix_reader_session::VoiceChoice>,
     studio: Option<studio::StudioInputs>,
     voice_book: Option<[u8; 32]>,
-    voice_details: Vec<(String, bool, bool)>,
-    cpu_voices: bool,
+    voice_details: Vec<VoiceDetail>,
+    voice_tab: VoiceTab,
     notice: String,
     audition: Option<audition::Audition>,
     audition_then_listen: bool,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+enum VoiceTab {
+    #[default]
+    Breeze,
+    Qwen,
+    Cpu,
+}
+impl VoiceTab {
+    fn for_spec(spec: &worker::voices::VoiceSpec) -> Self {
+        if spec.supertonic_style.is_some() {
+            Self::Cpu
+        } else if spec.qwen {
+            Self::Qwen
+        } else {
+            Self::Breeze
+        }
+    }
+}
+struct VoiceDetail {
+    description: String,
+    reference: bool,
+    tab: VoiceTab,
 }
 impl PhoenixShell {
     pub(super) fn take_reader_for_shutdown(&mut self) -> Option<Bridge> {
@@ -189,17 +213,25 @@ impl PhoenixShell {
             self.reader.selected_voice = library
                 .selected(self.reader_book_key())?
                 .or_else(|| choices.first().map(|(_, c)| *c));
+            self.reader.voice_tab = self
+                .reader
+                .selected_voice
+                .and_then(|choice| {
+                    config.voices.iter().find(|voice| {
+                        phoenix_reader_session::VoiceChoice::of(&voice.profile).ok() == Some(choice)
+                    })
+                })
+                .map(VoiceTab::for_spec)
+                .unwrap_or_default();
         }
         self.reader.voice_book = Some(book);
         self.reader.voice_details = config
             .voices
             .iter()
-            .map(|v| {
-                (
-                    v.profile.description.clone(),
-                    v.profile.reference.is_some(),
-                    v.supertonic_style.is_some(),
-                )
+            .map(|v| VoiceDetail {
+                description: v.profile.description.clone(),
+                reference: v.profile.reference.is_some(),
+                tab: VoiceTab::for_spec(v),
             })
             .collect();
         self.reader.voice_choices = choices;
@@ -211,3 +243,22 @@ mod audition;
 mod cast_panel;
 mod studio;
 mod transport;
+
+#[cfg(test)]
+mod tests {
+    use super::{worker::voices::VoiceSpec, VoiceTab};
+
+    #[test]
+    fn saved_qwen_profiles_have_a_distinct_catalog_tab() {
+        let mut spec = VoiceSpec::default();
+        spec.qwen = true;
+        assert_eq!(VoiceTab::for_spec(&spec), VoiceTab::Qwen);
+
+        spec.qwen = false;
+        spec.supertonic_style = Some("F1".into());
+        assert_eq!(VoiceTab::for_spec(&spec), VoiceTab::Cpu);
+
+        spec.supertonic_style = None;
+        assert_eq!(VoiceTab::for_spec(&spec), VoiceTab::Breeze);
+    }
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "claudia_gf_a02_cs.candidate_symmetry_group.v1",
+  "campaign": "claudia-gf-a02-first-transplant-v01",
+  "status": "STATIC_SOURCE_AUDIT_ONLY__RUNTIME_UNVERIFIED",
+  "execution_authorized": false,
+  "audited_sources": [
+    "experiments/claudia-gf-v01/src/models/tp_lineage.py",
+    "experiments/claudia-gf-v01/src/models/hybrid_lineage.py"
+  ],
+  "candidate_group": {
+    "symbol": "S4_reach x S4_cont",
+    "order": 576,
+    "factors": {
+      "reach": {
+        "group": "S4",
+        "order": 24,
+        "c_trans": 4,
+        "independent_of_cont": true,
+        "static_evidence": "upstream_net[0].weight[:, 0:16] and [:, 16:32] are disjoint input slices; gate_edge_net modulates E_reach_base only; reach_edge_net, raw_gamma_r, and E_reach compose diagonal-by-channel."
+      },
+      "cont": {
+        "group": "S4",
+        "order": 24,
+        "c_trans": 4,
+        "independent_of_reach": true,
+        "static_evidence": "cont_edge_net, raw_gamma_c, E_cont, T_cont, and upstream_net[0].weight[:, 16:32] form an isolated 4-channel sector."
+      }
+    },
+    "diagonal_subgroup": {
+      "symbol": "diag(S4)",
+      "order": 24,
+      "note": "Fallback hypothesis if runtime verification finds unexpected shared coupling."
+    }
+  },
+  "coherent_action": {
+    "composer_4901_parameters": {
+      "reach_edge_net.2.weight": {"axis": 0, "group": "pi_r", "shape": [4, 48]},
+      "reach_edge_net.2.bias": {"axis": 0, "group": "pi_r", "shape": [4]},
+      "cont_edge_net.2.weight": {"axis": 0, "group": "pi_c", "shape": [4, 48]},
+      "cont_edge_net.2.bias": {"axis": 0, "group": "pi_c", "shape": [4]},
+      "gate_edge_net.2.weight": {"axis": 0, "group": "pi_r", "shape": [4, 32]},
+      "gate_edge_net.2.bias": {"axis": 0, "group": "pi_r", "shape": [4]},
+      "raw_gamma_r": {"axis": 1, "group": "pi_r", "shape": [1, 4, 1, 1]},
+      "raw_gamma_c": {"axis": 1, "group": "pi_c", "shape": [1, 4, 1, 1]},
+      "upstream_net.0.weight_col_0_16": {
+        "axis": 1,
+        "blocks": [[0, 4], [4, 8], [8, 12], [12, 16]],
+        "group": "pi_r",
+        "note": "sr_u, sr_u_sat, open_r, open_r_sat"
+      },
+      "upstream_net.0.weight_col_16_32": {
+        "axis": 1,
+        "blocks": [[16, 20], [20, 24], [24, 28], [28, 32]],
+        "group": "pi_c",
+        "note": "sc_u, sc_u_sat, open_c, open_c_sat"
+      },
+      "upstream_net.0.weight_col_32_34": {"group": "I", "note": "gu_kind fixed"},
+      "upstream_net.0.bias": {"group": "I"},
+      "upstream_net.2": {"group": "I", "note": "semantic slots up_S, up_P, up_Pnc"},
+      "raw_cap_step": {"group": "I", "note": "shared scalar per-channel Frobenius norm bound"},
+      "raw_cap_total": {"group": "I", "note": "shared scalar per-channel Frobenius norm bound"}
+    },
+    "seam_tensors": {
+      "tp_node": {
+        "0:39": {"group": "I", "semantics": "deterministic_public_projections"},
+        "39:59": {"group": "I", "semantics": "upstream_memory_M1_up_derived"},
+        "59:63": {"group": "pi_r", "semantics": "r_max_out"},
+        "63:67": {"group": "pi_c", "semantics": "c_max_out"}
+      },
+      "tp_edge": {
+        "0:4": {"group": "pi_r", "semantics": "s_r"},
+        "4:8": {"group": "pi_c", "semantics": "s_c"},
+        "8:12": {"group": "pi_r", "semantics": "or_tot"},
+        "12:16": {"group": "pi_r", "semantics": "or_unblk"},
+        "16:20": {"group": "pi_c", "semantics": "oc_tot"},
+        "20:24": {"group": "pi_c", "semantics": "oc_unblk"},
+        "24": {"group": "I", "semantics": "s_r_sat_max_symmetric"},
+        "25": {"group": "I", "semantics": "s_c_sat_max_symmetric"}
+      }
+    },
+    "indexing_convention": {
+      "rule": "UNIFORM_GATHER_INDEXING",
+      "output_and_state_gather": "z_new[..., i] = z[..., perm[i]]  (i.e. z_new = P z with P[i, perm[i]] = 1)",
+      "linear_output_row_gather": "V_new = V[perm, :], c_new = c[perm]",
+      "linear_input_weight_compensation": "W_new = W[:, perm]  (since W @ P^T has column i equal to W[:, perm[i]], guaranteeing W_new @ z_new == W @ z algebraically)",
+      "warning": "Use identical gather array perm (NOT inv_perm) on both output/state slices and linear input column weights; verified explicitly via non-involutive 3-cycles and 4-cycles."
+    },
+    "non_maximality_disclaimer": "Equivariance of G = S4_reach x S4_cont does not imply maximality of the full model parameter symmetry group (e.g., hidden-layer unit permutations, O(D_ID) entity conjugation, and R-GCN internal symmetries are held fixed).",
+    "recipient_e1_columns": {
+      "f_node_ep_offset": 34,
+      "d_edge_ep_offset": 39,
+      "node_in_weight_cols_reach": [93, 97],
+      "node_in_weight_cols_cont": [97, 101],
+      "edge_in_weight_cols_reach": [[39, 43], [47, 51], [51, 55]],
+      "edge_in_weight_cols_cont": [[43, 47], [55, 59], [59, 63]],
+      "action": "gather_same_perm_W_new=W[:,perm]"
+    }
+  },
+  "ruled_out_transformations": [
+    {
+      "candidate": "general_O4_or_GL4_channel_mixing",
+      "static_disposition": "NOT_A_SYMMETRY",
+      "obstructions": ["channelwise_bilinear_einsum", "sigmoid_edge_and_gate_nets", "per_channel_frobenius_cap", "channel_max_s_r_sat"]
+    },
+    {
+      "candidate": "positive_channel_scaling",
+      "static_disposition": "NOT_A_SYMMETRY",
+      "obstructions": ["additive_I_ent_in_open_frontier_pair", "fixed_0.25_saturation_knee", "frobenius_cap_reference_ratio", "sigmoid_bounded_base_edge_subtraction"]
+    }
+  ],
+  "orthogonal_symmetries": {
+    "entity_basis_conjugation": {
+      "group": "O(D_ID=64)",
+      "action": "U' = U Q, M' = Q^T M Q, T' = Q^T T Q",
+      "disjoint_from": "S4_reach x S4_cont"
+    }
+  },
+  "runtime_gate_required": "Gate CS-00 (SYMMETRY-REPARAMETERIZATION-RECEIPTS.json) before claiming EXACT_SYMMETRY_VERIFIED"
+}

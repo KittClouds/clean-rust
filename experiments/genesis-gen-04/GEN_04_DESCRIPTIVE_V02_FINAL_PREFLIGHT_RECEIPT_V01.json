@@ -1,0 +1,135 @@
+{
+  "schema": "genesis_gen.gen04_final_preflight_receipt/v1",
+  "status": "DEV_PREFLIGHT_PASS__GATE1_CUSTODY_BINDING_PENDING__GATE2_CLOSED",
+  "recorded_date": "2026-11-29",
+  "authority": "Owner-authorized isolated development and release preparation only",
+  "scientific_contract": {
+    "branch": "C_DESCRIPTIVE_ONLY",
+    "scientist_1_concurrence": {
+      "note_id": "note_ba297007691d48d0",
+      "revision": 1,
+      "stored_content_sha256": "85a0e1eadacceaa50d54c9c4890bb397c33e82557c4a1dd7d1bb2c95d47b5ac6"
+    },
+    "scientist_2_concurrence": {
+      "note_id": "note_8394be2f2c0a46ca",
+      "revision": 1,
+      "stored_content_sha256": "0768e282efda0c78a9edad789109ac2db9902c4e6a588ae20260113113990702"
+    },
+    "contract": "H1 paired family-macro completeness POOLED-ORD; H2 weighted fractional CVaR_0.20 GEN-POOLED; 120 worlds; 1/18 crossed-cell masses; descriptive only; no confirmatory classes"
+  },
+  "sequencing_addendum": {
+    "path": "experiments/genesis-gen-04/GENESIS_RELEASE_SEQUENCING_ADDENDUM_V01.md",
+    "sha256": "057f29a452c8430172e3d584d85c3307bb5344e377a4e773404e0c7708f2d2e7",
+    "disposition": "APPEND_ONLY_GATE1_CONSTRUCTION_THEN_SEPARATE_GATE2_EVALUATION_GO"
+  },
+  "gate1_package": {
+    "path": "experiments/genesis-gen-04/GEN04_GATE1_PREPARATION_PACKAGE_V01.md",
+    "sha256": "8cef9d2d38336a22b6bb4e6d86c299161cde2c8b4598aa1adbd235c27913eaa0",
+    "disposition": "PREPARED_FOR_CUSTODIAN_AND_OWNER_GATE1_BINDING_NOT_AUTHORIZED_OR_STARTED"
+  },
+  "source_manifest": {
+    "path": "experiments/genesis-gen-04/GEN_04_DESCRIPTIVE_V02_FINAL_SOURCE_MANIFEST_V01.json",
+    "sha256": "47472e102c1f2958775e443127aa0a3e7cb744273d3c5ac47192ec799644a2d0",
+    "source_file_count": 55,
+    "all_listed_sha256_values_verified": true,
+    "modified_v02_sources": [
+      "experiments/genesis-gen-04/descriptive-v02/src/gates.rs",
+      "experiments/genesis-gen-04/descriptive-v02/src/runner_tests.rs",
+      "experiments/genesis-gen-04/descriptive-v02/src/track2.rs"
+    ]
+  },
+  "executable": {
+    "path": "D:/codex-targets/genesis-gen04-descriptive-v02-finalprep-v01/release/genesis-gen04-descriptive-v02.exe",
+    "sha256": "027a5b97705d6e552a096be90b208837b290e4074dc853c659e83f7ff39d32e8",
+    "bytes": 1792512,
+    "build": "cargo build --release --locked",
+    "version_output": "genesis-gen04-descriptive-v02",
+    "target_note": "Requested G: drive was not mounted. Tests ran on C: in an isolated target directory; release candidate was built on D:."
+  },
+  "development_checks": [
+    {
+      "name": "cargo_test_descriptive_v02",
+      "result": "PASS",
+      "passed": 18,
+      "failed": 0,
+      "ignored": 0,
+      "coverage": [
+        "unequal crossed-cell sizes with 6/7 world counts",
+        "multiple families and repeated queries within a world",
+        "equal target-cell H1 weighting with unequal family/query counts",
+        "fractional weighted CVaR boundary and tied-utility order invariance",
+        "distinct annotator identities and independent third-human adjudicator",
+        "missing/malformed/mismatched release grant, artifact, source, and private-root bindings",
+        "private input/output containment and create-new behavior"
+      ]
+    },
+    {
+      "name": "cargo_clippy_all_targets",
+      "result": "PASS_WITH_INHERITED_WARNINGS",
+      "exit_code": 0,
+      "warnings": "Existing lints originate in imported frozen GEN-02/GEN-03 sources. No V02-owned source warnings were emitted. A separate -D warnings run fails only by promoting those inherited lints."
+    },
+    {
+      "name": "rustfmt_owned_sources",
+      "result": "PASS",
+      "scope": "V02-owned changed Rust sources; historical imported modules were not rewritten"
+    },
+    {
+      "name": "frozen_arm_identity_check",
+      "result": "PASS",
+      "arm_count": 6,
+      "historical_lock_sha256": "7740049de61a0cd9e7ed905009e835b1ee993a281fe64247b140bdfe581ae851",
+      "historical_v02_1_executable_sha256": "5db90b5be671face27145552655057bb74a9fffdcae634f4fc6f72d1d1e263f9"
+    },
+    {
+      "name": "full_synthetic_runner",
+      "result": "PASS_FIXTURE_ONLY",
+      "report_path": "experiments/genesis-gen-04/results/gen04_descriptive_v02_finalprep_synthetic_report.json",
+      "report_sha256": "60807ba889acb29fc4e10c327902b3eaff7b22b5f35656759c30c1b9d8693aa9",
+      "report_bytes": 13590793,
+      "world_records": 120,
+      "crossed_cells": 18,
+      "track1_cases": 4320,
+      "track2_fixture_cases": 2160,
+      "prospective_inputs_opened": false,
+      "confirmatory_classifications_emitted": false,
+      "interpretation": "Generated plumbing fixture only; not independent worlds, not human adjudication, not generalization evidence."
+    }
+  ],
+  "historical_integrity": {
+    "v02_1_lock_sha256": "7740049de61a0cd9e7ed905009e835b1ee993a281fe64247b140bdfe581ae851",
+    "v02_1_executable_sha256": "5db90b5be671face27145552655057bb74a9fffdcae634f4fc6f72d1d1e263f9",
+    "v01_estimator_source_sha256": "1aee353ad17b8a326ec94397793cc5ef6af422f8c423b3629e1749e18f9bbba8",
+    "historical_forecast_custody_manifest_sha256": "cee12b49d961844f3ee1c93e283d7cd0e8db67e528706bf48a7d69ce2a92a891",
+    "notes": "Historical lock, binary, estimator, and forecast manifest remain unchanged."
+  },
+  "forecast_custody": {
+    "scientist_1_original_note": "note_c16d138b0154449d",
+    "scientist_2_original_note": "note_90ca95f5aee94739",
+    "authorized_custodian_verification": "PENDING",
+    "append_only_custody_receipt": null,
+    "applicability_map": null,
+    "numerical_forecast_bodies_opened_by_this_run": false,
+    "numerical_forecast_bodies_sent_to_constructors": false
+  },
+  "release_state": {
+    "gate1_custodian_identity_and_acceptance_bound": false,
+    "owner_gate1_grant_recorded": false,
+    "prospective_inputs_constructed": false,
+    "track1_input_hash_bound": false,
+    "track2_input_hash_bound": false,
+    "track2_human_adjudication_complete": false,
+    "forecast_custody_complete": false,
+    "final_execution_lock_created": false,
+    "owner_evaluation_go_recorded": false,
+    "prospective_input_bytes_read": false,
+    "gate2_execution_authorized": false,
+    "status": "HARD_STOP_MAINTAINED"
+  },
+  "limitations": [
+    "No real prospective input, human judgment, forecast body, or outcome was opened or generated for evaluation.",
+    "A local unit test confirms root equality and containment; the real private destination and its access controls remain unbound pending the custodian.",
+    "The release runner's final lock schema is now v2 to bind the canonical private root in both lock and grant.",
+    "The Library's connected MCP is read-only in this session; final V3 registration remains a Chief-owned custody action."
+  ]
+}

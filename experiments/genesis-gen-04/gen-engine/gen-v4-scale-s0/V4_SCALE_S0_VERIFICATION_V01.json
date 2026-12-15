@@ -1,0 +1,93 @@
+{
+  "schema": "genesis_v4_scale_s0.verification/v1",
+  "generated_utc": "20261201T161356Z",
+  "canonical_gen_engine": {
+    "path": "experiments/genesis-gen-04/gen-engine (src, tests, examples, bin, Cargo)",
+    "aggregate_sha256": "d206894787dd1613349269ce31ff4a4b5764897e4ad7aace894b4d04f81b1d80",
+    "file_count": 25,
+    "expected_aggregate_sha256": "d206894787dd1613349269ce31ff4a4b5764897e4ad7aace894b4d04f81b1d80",
+    "unchanged": true
+  },
+  "s0_tree_identities": {
+    "fob_cap32_reference": {
+      "file_count": 27,
+      "aggregate_sha256": "c5d05f360de7c18ebf088a845ce3f4965dd5c81c330d86ad0933032838fb08c2"
+    },
+    "s0_tree_with_diagnostics": {
+      "file_count": 30,
+      "aggregate_sha256": "46f3a1948b77b565c5fcb295a79f6b10f26fcc93db50dbf17dd0374b57e70143"
+    },
+    "s0_bound_audit_tree": {
+      "file_count": 33,
+      "aggregate_sha256": "60b54b0b9c7c90e5dcca7dd8e0d50713f012c5c9bfca4e1fe491542739be714b"
+    }
+  },
+  "golden_parity": {
+    "command": "gen-golden verify (S0 tree build)",
+    "result": "{\"checked\":7120,\"mismatches\":0,\"examples\":[]}",
+    "expected_checked": 7120,
+    "expected_mismatches": 0,
+    "passed": true
+  },
+  "unit_and_gate_tests": {
+    "command": "cargo test --release (S0 tree)",
+    "results": {
+      "lib_unit": "31 passed",
+      "acq_v01_gates": "11 passed",
+      "entropy_gates": "5 passed",
+      "historical_parity": "1 passed",
+      "v3_math_gates": "6 passed"
+    },
+    "not_run_in_S0_tree": [
+      "v401b_controls (V4-01B only)"
+    ],
+    "historical_parity_assertion_count_7200": "NOT COUNTED in this session; the single historical parity test passed"
+  },
+  "observation_parity_and_snapshot_equivalence": {
+    "description": "Observed (counters on) and unobserved runs on the same R23 sequence; and S0 tree digests against the V4-01B verifier snapshots (score bits).",
+    "arms": {
+      "A0_V3-A_K_R10": {
+        "queries_compared": 59,
+        "snapshot_digest_equal_to_V4_01B_verifier": 59,
+        "observation_parity_mismatches": 0
+      },
+      "A1_V3-AB_K_R24": {
+        "queries_compared": 59,
+        "snapshot_digest_equal_to_V4_01B_verifier": 59,
+        "observation_parity_mismatches": 0
+      },
+      "A2_exhaustive": {
+        "queries_compared": 59,
+        "snapshot_digest_equal_to_V4_01B_verifier": 59,
+        "observation_parity_mismatches": 0
+      }
+    }
+  },
+  "counter_identities": "candidate_count == snapshot length; audit.evaluated == candidate_count (A2, S0-A); S0-C totals: singleton + multi postings = P; singleton + multi groups = groups; W = additive + initial + replacements (see physical coordinates consistency checks)",
+  "timing_reconciliation": {
+    "result": true,
+    "cause": "INPUT_DIFFERENCE (title field in the timing harness)"
+  },
+  "posting_integrity": "Strictly increasing unique document ids in every family and regime (see raw/s0c_highwater.json posting_integrity)",
+  "high_water": "Growth observed; no shrink policy applied (raw/s0c_highwater.json)",
+  "not_run": [
+    "Historical 7,200/7,200 parity assertion count (not recounted)",
+    "S01 battery and LONGPROSE under the S0 counters (not run in S0)",
+    "R23 timing re-run and any 100K timing (not run)",
+    "Hardware counters (NOT_MEASURED)",
+    "Full regime matrix (1K, 100K timed, rare and moderate densities, supported widths beyond the synthetic queries)",
+    "1M-document regime (analytical only)"
+  ],
+  "firewall": {
+    "original_gate4_opened": false,
+    "g0_t2_opened": false,
+    "sealed_or_protected_populations_opened": false,
+    "custody_or_credential_material_opened": false,
+    "populations_used": [
+      "R23 (exposed; gate4-v02 frozen question set and corpus)",
+      "SCALE-DEV synthetic generator (10K mixed, 10K ubiquitous)"
+    ]
+  },
+  "canonical_preservation_statement": "Canonical gen-engine/src was not modified (identity above). S0 edits are confined to gen-engine-scale-s0 (measurement-only accessors and counters, see the diagnostic patch).",
+  "no_new_retrieval_realization": "No retrieval realization was implemented. Counters are disabled by default and are read-only to retrieval."
+}

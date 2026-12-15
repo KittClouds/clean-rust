@@ -1,0 +1,273 @@
+{
+  "campaign": "sbp-05-ff-mosaic-adaptive-allocation-v01",
+  "stage": "Stage 0",
+  "runtime_env": {
+    "priority_class_hex": "0x4000",
+    "cuda_visible_devices": "-1",
+    "omp_threads": "2",
+    "rss_mib": 29.8,
+    "peak_rss_mib": 29.8,
+    "host_avail_phys_gib": 5.214,
+    "host_total_phys_gib": 31.888
+  },
+  "parent_anchors": {
+    "all_present": true,
+    "anchors": {
+      "SBP-00": {
+        "path": "C:\\code land\\clean-rust\\experiments\\sbp-00-selective-bounded-propagation-v01\\RESULTS.json",
+        "exists": true,
+        "size_bytes": 14725,
+        "sha256": "32cc9082f9f263cba42a0aecb0c5dcab5ccb6a797547d4776eb018b30cabcd3a"
+      },
+      "SBP-01": {
+        "path": "C:\\code land\\clean-rust\\experiments\\sbp-01-imperfect-coordinates-v01\\RESULTS.json",
+        "exists": true,
+        "size_bytes": 32820,
+        "sha256": "b9a418723ae15ff6e2a661842d082389eec796ad22bff276582b03dae15d8d21"
+      },
+      "SBP-02": {
+        "path": "C:\\code land\\clean-rust\\experiments\\sbp-02-atlas-selective-change-v01\\RESULTS.json",
+        "exists": true,
+        "size_bytes": 14299,
+        "sha256": "f6d3bcab6a912efd8ef99c2e7e09ec6f69bc1ee7fbe9beda45e56a4e3279c951"
+      },
+      "SBP-02R": {
+        "path": "C:\\code land\\clean-rust\\experiments\\sbp-02r-robust-selective-change-v01\\RESULTS.json",
+        "exists": true,
+        "size_bytes": 2251,
+        "sha256": "0e8557b2706f0951e164d78f96f7ba55f38aaab52bbb9f39f3d445a7535031b7"
+      },
+      "SBP-03": {
+        "path": "C:\\code land\\clean-rust\\experiments\\sbp-03-authority-of-change-v01\\RESULTS.json",
+        "exists": true,
+        "size_bytes": 1590,
+        "sha256": "64ff500410f7cb1aac475d41d6f9623f23dc94d0d18ae3e9b8eb715efd46b663"
+      },
+      "SBP-04": {
+        "path": "C:\\code land\\clean-rust\\experiments\\sbp-04-ff-mosaic-memory-frontiers-v01\\RESULTS.json",
+        "exists": true,
+        "size_bytes": 1725,
+        "sha256": "fa9376d4404c140fcfb44b1f2a4b8343fc427ef100309c36eca3f687752b290f"
+      }
+    }
+  },
+  "dtype_nbytes_accounting": {
+    "all_modes_matched": true,
+    "modes": {
+      "CFG_0_NOOP_FALLBACK": {
+        "all_matched": true,
+        "arrays": {
+          "meta": {
+            "dtype": "uint32",
+            "shape": [
+              16
+            ],
+            "actual_nbytes": 64,
+            "declared_nbytes": 64,
+            "exact_match": true
+          }
+        }
+      },
+      "CFG_1_LOWRANK_INT8": {
+        "all_matched": true,
+        "arrays": {
+          "factors_int8": {
+            "dtype": "int8",
+            "shape": [
+              384
+            ],
+            "actual_nbytes": 384,
+            "declared_nbytes": 384,
+            "exact_match": true
+          },
+          "scales_fp32": {
+            "dtype": "float32",
+            "shape": [
+              4
+            ],
+            "actual_nbytes": 16,
+            "declared_nbytes": 16,
+            "exact_match": true
+          },
+          "codebook_fp32": {
+            "dtype": "float32",
+            "shape": [
+              100
+            ],
+            "actual_nbytes": 400,
+            "declared_nbytes": 400,
+            "exact_match": true
+          },
+          "scratch_fp32": {
+            "dtype": "float32",
+            "shape": [
+              64
+            ],
+            "actual_nbytes": 256,
+            "declared_nbytes": 256,
+            "exact_match": true
+          }
+        }
+      },
+      "CFG_2_DENSE_DELTA": {
+        "all_matched": true,
+        "arrays": {
+          "matrix_fp32": {
+            "dtype": "float32",
+            "shape": [
+              16,
+              16
+            ],
+            "actual_nbytes": 1024,
+            "declared_nbytes": 1024,
+            "exact_match": true
+          },
+          "codebook_fp32": {
+            "dtype": "float32",
+            "shape": [
+              100
+            ],
+            "actual_nbytes": 400,
+            "declared_nbytes": 400,
+            "exact_match": true
+          },
+          "scratch_fp32": {
+            "dtype": "float32",
+            "shape": [
+              64
+            ],
+            "actual_nbytes": 256,
+            "declared_nbytes": 256,
+            "exact_match": true
+          }
+        }
+      },
+      "CFG_3_SPARSE_2048": {
+        "all_matched": true,
+        "arrays": {
+          "keys_fp32": {
+            "dtype": "float32",
+            "shape": [
+              24,
+              8
+            ],
+            "actual_nbytes": 768,
+            "declared_nbytes": 768,
+            "exact_match": true
+          },
+          "vals_fp32": {
+            "dtype": "float32",
+            "shape": [
+              24,
+              8
+            ],
+            "actual_nbytes": 768,
+            "declared_nbytes": 768,
+            "exact_match": true
+          },
+          "id_meta_u32": {
+            "dtype": "uint32",
+            "shape": [
+              24,
+              2
+            ],
+            "actual_nbytes": 192,
+            "declared_nbytes": 192,
+            "exact_match": true
+          },
+          "group_or_u8": {
+            "dtype": "uint8",
+            "shape": [
+              64
+            ],
+            "actual_nbytes": 64,
+            "declared_nbytes": 64,
+            "exact_match": true
+          },
+          "ctrl_state_u64": {
+            "dtype": "uint64",
+            "shape": [
+              16
+            ],
+            "actual_nbytes": 128,
+            "declared_nbytes": 128,
+            "exact_match": true
+          },
+          "scratch_fp32": {
+            "dtype": "float32",
+            "shape": [
+              32
+            ],
+            "actual_nbytes": 128,
+            "declared_nbytes": 128,
+            "exact_match": true
+          }
+        }
+      },
+      "CFG_7_DENSE_DUAL_GROUP_OR": {
+        "all_matched": true,
+        "arrays": {
+          "dual_basis_fp64": {
+            "dtype": "float64",
+            "shape": [
+              16,
+              16
+            ],
+            "actual_nbytes": 2048,
+            "declared_nbytes": 2048,
+            "exact_match": true
+          },
+          "codebook_fp32": {
+            "dtype": "float32",
+            "shape": [
+              148
+            ],
+            "actual_nbytes": 592,
+            "declared_nbytes": 592,
+            "exact_match": true
+          },
+          "group_or_u8": {
+            "dtype": "uint8",
+            "shape": [
+              64
+            ],
+            "actual_nbytes": 64,
+            "declared_nbytes": 64,
+            "exact_match": true
+          },
+          "dual_solver_scratch_fp64": {
+            "dtype": "float64",
+            "shape": [
+              512
+            ],
+            "actual_nbytes": 4096,
+            "declared_nbytes": 4096,
+            "exact_match": true
+          }
+        }
+      }
+    }
+  },
+  "oracle_isolation_probe": {
+    "forbidden_fields_count": 10,
+    "all_blocked": true,
+    "field_probes": {
+      "true_target_idx": true,
+      "K_clean": true,
+      "true_sup_mask": true,
+      "future_phases": true,
+      "eval_loss_reward": true,
+      "oracle_alloc": true,
+      "true_alias_map": true,
+      "hidden_epoch": true,
+      "oracle_next_regime": true,
+      "hidden_revocation_set": true
+    }
+  },
+  "comparator_order_reversal": {
+    "policies_checked": 3,
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "all_passed": true
+}

@@ -1,0 +1,250 @@
+{
+  "schema": "kammi.lane0a.v3_graph_payload.v1",
+  "payload_id": "LANE_0A_POST_NOV22_CLOSEOUTS_AND_CANONICAL_RECORDS_V01",
+  "created_utc": "2026-11-26T06:08:00Z",
+  "nodes": [
+    {
+      "namespace": "research",
+      "id": "bank-06-dsa-01-v1-3",
+      "kind": "experiment",
+      "title": "BANK-06 (DSA-01) v1.3 Sealed Terminal Closeout",
+      "summary": "53,021-param factorized consequence predictor passed 9/9 executable gates on synthetic partitions (0/512 P1+P3a FC, 0/128 P4 FC, 0.4806x cost vs TrainSpec), with BANK_06_SPECIFICATION_COVERAGE_PARTIAL, OOD extrapolation failure (r=-0.6943), OOD coverage drop (63.22% P4), and ND-BANK06-AUDIT-01.",
+      "tags": ["lane0a", "post-nov22", "bank-06", "frozen", "synthetic-pass"],
+      "evidence_sha256": "32858abc096dcd80f7fa4ffd3ca364cc88d0eecea4358349159b722f376bddf2",
+      "source_uri": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/BANK-06-TERMINAL-CLOSEOUT-MANIFEST-v1.3.json",
+      "metadata": {
+        "date": "2026-11-26",
+        "disposition": "BANK_06_V1_3_EXECUTABLE_9_OF_9_PASS_PRESERVED / BANK_06_SPECIFICATION_COVERAGE_PARTIAL",
+        "library_registration_sha256": "51c9656564597fb629a16924fe4288c6fb54d193ca1fde4d45c1d0da4a80f2a5",
+        "v1_ingested": true,
+        "v1_seal_root": "sha256:ed21d9ea0e40ea2cdac7d803267e220817d1d93662d573d73a090ebd48dd6adf",
+        "custody_state": "V1_SEALED_AND_QUEUED_FOR_V3_GRAPH"
+      }
+    },
+    {
+      "namespace": "research",
+      "id": "eng-idx-01",
+      "kind": "experiment",
+      "title": "ENG-IDX-01 Standalone Documentary Section-Index Closeout",
+      "summary": "5/5 Rust tests pass; disproved O(N^2) menu_v07 scaling (alpha~1.18, 26.6x Python overhead); persistent index beats transient per-query at Q=2, with ND-IDX-01..03 (no crossover vs RAM direct scan <=Q=32, 16.1x JSON bloat, 93% churn overhead).",
+      "tags": ["lane0a", "post-nov22", "eng-idx-01", "closed", "workspace-only-pending-v3"],
+      "evidence_sha256": "a28a7f1d7a01f1e19c15b424a31e2de772e81e1bb396b1e63760c0a06eec7b2e",
+      "source_uri": "experiments/bonsai-05-osg/experiments/bank-06-dsa-01/eng-idx-01/ENG-IDX-01-CLOSEOUT-MANIFEST.json",
+      "metadata": {
+        "date": "2026-11-25",
+        "disposition": "ENG_IDX_01_STANDALONE_COMPLETE",
+        "report_sha256": "48508c2a7c709ce1fa95a1c30120183e32c6e18841c44a4b7f0ffa43e56fde3c",
+        "v1_ingested": false,
+        "custody_state": "WORKSPACE_ONLY_PENDING_V3_INGESTION"
+      }
+    },
+    {
+      "namespace": "research",
+      "id": "osg-03-g9",
+      "kind": "experiment",
+      "title": "BONSAI-05 OSG-03-G9 Fresh Qualification Closeout",
+      "summary": "36 fresh documentary families (72 slices): passes G9-A/B/D/H/G1; FAILS G9-C (1/3 Stratum B, 1/3 Stratum D), G9-E (5/33 FC > 2/33, 25/33 comp < 27/33 despite p=0.0156 vs A), G9-F (4.19% vs Arm E), and G9-G2 (RELIABILITY_MEMORY_BENEFIT_NOT_DEMONSTRATED). Discovered BBT-G9-01..05.",
+      "tags": ["lane0a", "post-nov22", "osg-03-g9", "frozen", "fail", "workspace-only-pending-v3"],
+      "evidence_sha256": "f275492d5951f8dc6be5e55db8e82eee4457949378751a74d2c2b4ee3355c6ca",
+      "source_uri": "experiments/bonsai-05-osg/experiments/osg-03-g9/OSG-03-G9-CLOSEOUT-MANIFEST.json",
+      "metadata": {
+        "date": "2026-11-25",
+        "disposition": "G9_FRESH_QUALIFICATION_COMPLETE_MIXED_NO_RESCUE",
+        "report_sha256": "b1f23855bc626c9cf77e327e09ba34e3eeaf166d69116f69dd22d103a547cd5a",
+        "bbt_registry_sha256": "8247ae5a93f1846e5f4e53501c601bc1da66c9b4ea2ff9ed4ae3bef480bd3b67",
+        "v1_ingested": false,
+        "custody_state": "WORKSPACE_ONLY_PENDING_V3_INGESTION"
+      }
+    },
+    {
+      "namespace": "research",
+      "id": "wtns-008-qual-v01-1",
+      "kind": "experiment",
+      "title": "WTNS-008-QUAL-v01.1 Fresh-Source Qualification Closeout",
+      "summary": "Frozen source.zip passed 3/7 gates (Gate 1, 3, 7; 0/10 unsupported kappa=1.0; 38/38 authority controls; 3.216x proposer speedup) and FAILED 4/7 (Gate 2 span_iou, Gate 4 0/2 reachable conflicts, Gate 5 matched neg-control abstention, Gate 6 menu_v07 >1s p95 & 15.72 MiB RAM).",
+      "tags": ["lane0a", "post-nov22", "wtns-008", "frozen", "qual-fail", "workspace-only-pending-v3"],
+      "evidence_sha256": "e58cffb0dac0fe4db17bcfb7865d512f36e92146cf0f007bd65c35541f7dc45a",
+      "source_uri": "experiments/ff-wtns-00/wtns008-qualification/v01.1/run-v01.1/WTNS-008-QUAL-v01.1-CLOSEOUT-MANIFEST.json",
+      "metadata": {
+        "date": "2026-11-24",
+        "disposition": "QUALIFICATION_FAIL",
+        "gates_passed": "3/7",
+        "report_sha256": "03120276649d899e309e41ae4f7c5d0aefbabbc150bca9b2be0eda68382e0fda",
+        "v1_ingested": false,
+        "custody_state": "WORKSPACE_ONLY_PENDING_V3_INGESTION"
+      }
+    },
+    {
+      "namespace": "research",
+      "id": "neon-s02-d3a-v2-d3b-v2",
+      "kind": "experiment",
+      "title": "Neon Standalone S02-D3a-v2 & D3b-v2 Closeout",
+      "summary": "LFM3-Frozen V2-B achieved 94.70% W11-W12 compat and +6.81 pp zero-shot D3b body_only transfer over random (80.24% vs 73.43%), but missed 83.16% target, suffered 384->1024 mean-pool dilution (41.7-45.0%), and ran 372.25ms GPU (~725x slower than 0.514ms CPU B3); frozen CPU stack retained.",
+      "tags": ["lane0a", "post-nov22", "neon", "frozen", "workspace-only-pending-v3"],
+      "evidence_sha256": "0f849ceb2665949c29c6c6664114da57290a1ce86dad546e47b0c0bf066d5998",
+      "source_uri": "experiments/neon-standalone/NEON-S02-D3a-V2-AND-D3b-CLOSEOUT-MANIFEST.json",
+      "metadata": {
+        "date": "2026-11-24",
+        "report_sha256": "ef77aadcc3758cc4b6380068983fa88cdd82e56327e932285fc1f7834f798d3e",
+        "parent_d3_sha256": "26f4cfe79c492103d0458352180431371cdfe25e408f35ccbc6d0fbda6fdbed4",
+        "v1_ingested": false,
+        "custody_state": "WORKSPACE_ONLY_PENDING_V3_INGESTION"
+      }
+    },
+    {
+      "namespace": "research",
+      "id": "phoenix-qps-revc-owner-closeout",
+      "kind": "experiment",
+      "title": "Phoenix QPS It3 RevC Owner Closeout",
+      "summary": "Candidate It3_RevC_FastLazy_StrictRevC_T4IdfCov085 merged default-off with shadow qualification pass, but Gate C NO-GO retained DisabledIncumbentL0 (blinded review disagreed on 34/47 = 72.3% proxy cards; true @10 -0.1180 dDCG).",
+      "tags": ["lane0a", "post-nov22", "qps-revc", "gate-c-no-go", "frozen", "workspace-only-pending-v3"],
+      "evidence_sha256": "32455ad7ec495b05aff938c3009fb7f10c964971b37d5997e866cecdc147acfd",
+      "source_uri": "experiments/phoenix-qps-revc-integration/custody/owner-closeout-v01/OWNER-CLOSEOUT.md",
+      "metadata": {
+        "date": "2026-11-23",
+        "disposition": "GATE_C_NO_GO / DISABLED_INCUMBENT_L0_RETAINED",
+        "registration_receipt_sha256": "077362b7924d295dd60b20d433f6b57124f7c581b279e371a62fbc81cbe19508",
+        "v1_ingested": false,
+        "custody_state": "WORKSPACE_ONLY_PENDING_V3_INGESTION"
+      }
+    },
+    {
+      "namespace": "research",
+      "id": "v1-custody-terminal-anchor-bank06-v04",
+      "kind": "receipt",
+      "title": "V1 Custody Ledger Terminal Anchor (BANK-06 v04 Seal)",
+      "summary": "Designated final V1 kammi-ledgerd freeze point prior to V1 deprecation: seal_root sha256:ed21d9ea0e40ea2cdac7d803267e220817d1d93662d573d73a090ebd48dd6adf (event sha256:b384fb2a34a2a968980ac895c7371d144ebb0a728836b57e3e38cc5bc000ee93, 147 closure members, parent sha256:28cc6971...) linking V1 history into V3.",
+      "tags": ["lane0a", "v1-terminal-anchor", "custody-cutover", "bank-06"],
+      "evidence_sha256": "a56b512ea059a5d5ce18600ecb21b1fbe78a8fb20244a804cbd7dbcced0183dd",
+      "source_uri": "program-infrastructure/kammi-v3-qualification-v01/bank-06-lineage-registration-v01/BANK-06-DSA01-REGISTRATION-EXECUTION-RECEIPT-v04.json",
+      "metadata": {
+        "seal_root": "sha256:ed21d9ea0e40ea2cdac7d803267e220817d1d93662d573d73a090ebd48dd6adf",
+        "seal_event_id": "sha256:b384fb2a34a2a968980ac895c7371d144ebb0a728836b57e3e38cc5bc000ee93",
+        "parent_seal_root": "sha256:28cc6971a5935969028df8fe5ae02ff1bd645bbcc0523862a0742695b504435c",
+        "seal_closure_count": 147,
+        "imported_count": 143,
+        "direct_member_count": 142
+      }
+    },
+    {
+      "namespace": "research",
+      "id": "fas-s12-v02",
+      "kind": "receipt",
+      "title": "FAS-S12 v02 Observer-Plane Causal Dependence Receipt",
+      "summary": "Verified on D:/codex-runs/fas-s12-observer-plane-causal-dependence-v01/run-v02 (51 entries, 798,131,146 bytes, root ea753bd8...): S12_COMPLETE=true, parameter_delta=0 on LiquidAI/LFM2.5-1.2B-Base, 21,272 rows & 5,318 quartets byte-exact replay, selective_causal_dependence_by_site 0..5 all true (paired follow-up on S11 panel, all_sites_gate=false).",
+      "tags": ["lane0a", "fas-s12", "v02", "d-drive-verified"],
+      "evidence_sha256": "5688678c9c6053b6c9c0dd9158b6848d9ea63bf4efc700aff71b848c72c8cf7c",
+      "source_uri": "program-infrastructure/kammi-v3-qualification-v01/lane-0a-v3-registration-v01/FAS-S12-V02-EXTERNAL-RECEIPT-BINDING-v01.json",
+      "metadata": {
+        "binding_receipt_sha256": "1d44859e5c8a9b7acfab35952265cc0e1eb869dd4447cd6d7c779b14c46ada0b",
+        "seal_sha256": "d3ca3b2b9a2913be4847f691b5becafdbd94eceb9129f697bcdd9854b8be5e2b",
+        "tree_root_sha256": "ea753bd876981aeba199d15e621aa140928af685e9c3080eac13dbf78801182c",
+        "disposition_sha256": "7da7f2e9536e707d464d8dfc431b63710d7e6d7e457d114129f1d9443ebacec0",
+        "verification_sha256": "a89dab9f0030de81c51cd74801ff76cc918b77bb624a952ec3925932ea67479a"
+      }
+    },
+    {
+      "namespace": "research",
+      "id": "blackbox-theory-canonical-registry-v01",
+      "kind": "note",
+      "title": "Canonical Blackbox Theory Registry v01 (BBT-G9-01..05 + BBT-1..9 Gap Record)",
+      "summary": "Commits BBT-G9-01..05 verbatim from OSG-03-G9-CAPABILITY-AND-BBT-REGISTRY.json and explicitly records that BBT-1..BBT-9 have zero full definitions on disk (partial labels only for BBT-1 and BBT-8 in chat 7367a869).",
+      "tags": ["lane0a", "bbt", "canonical-doc", "partial"],
+      "evidence_sha256": "8247ae5a93f1846e5f4e53501c601bc1da66c9b4ea2ff9ed4ae3bef480bd3b67",
+      "source_uri": "docs/blackbox-theory-canonical-registry-v01.json",
+      "metadata": {
+        "canonical_doc_sha256": "26be17240a071c10dfa02ab1c48068fb8b3a6f7e87941e27147274cab5f3e8e3",
+        "bbt_g9_count": 5,
+        "bbt_1_to_9_committed_definitions": 0
+      }
+    }
+  ],
+  "pain_signals": [
+    {
+      "id": "pain-bbt-g9-03-nonmonotonic-acquisition",
+      "title": "Targeted acquisition without semantic conflict binding increases false closures",
+      "lesson": "In OSG-03-G9, TargetedPublicSpanRead lifted identifiable false closures from 3/33 (Arm D) to 5/33 (Arms E/F/G and VerifyAll). Never acquire positive keyword spans to satisfy coverage gates without pairing tail-section contradiction and semantic-identity verification.",
+      "targets": ["research:osg-03-g9", "research:blackbox-theory-canonical-registry-v01"],
+      "tags": ["bbt-g9-03", "false-closure", "non-monotonic"]
+    },
+    {
+      "id": "pain-bank06-audit-01-spec-scorer-gap",
+      "title": "Cryptographic integrity + passing runner did not enforce all registered spec clauses",
+      "lesson": "BANK-06 v1.3 passed 9/9 deterministic gates yet left 5 v1.1 spec clauses uncoded/unmeasured (ND-BANK06-AUDIT-01). Pre-terminal admission must verify 1-to-1 requirement-to-predicate coverage with deliberate failure-injection tests.",
+      "targets": ["research:bank-06-dsa-01-v1-3"],
+      "tags": ["nd-bank06-audit-01", "scorer-coverage", "gate-0"]
+    },
+    {
+      "id": "pain-wtns008-conflict-and-menu-scale",
+      "title": "WTNS-008-QUAL failed 0/2 reachable conflicts and >1s menu_v07 p95 on 30k+ token docs",
+      "lesson": "Menu admission of conflict sections (2/2) did not translate into proposer conflict recovery (0/2), and menu_v07 exceeded 1,000 ms p95 / 15.72 MiB RAM on 30k-39k-token sources.",
+      "targets": ["research:wtns-008-qual-v01-1"],
+      "tags": ["wtns-008", "conflicts", "latency"]
+    },
+    {
+      "id": "pain-neon-d3b-dilution-and-economics",
+      "title": "Mean-pool dilution on 384->1024 tokens and ~725x GPU slowdown over CPU B3",
+      "lesson": "Neon S02-D3b-v2 transferred +6.81 pp over random init on body_only text yet missed 83.16% DEV, collapsed on padded 1024-token prompts (41.7-45.0%), and cost 372.25ms GPU vs 0.514ms CPU B3.",
+      "targets": ["research:neon-s02-d3a-v2-d3b-v2"],
+      "tags": ["neon", "dilution", "economics"]
+    },
+    {
+      "id": "pain-qps-revc-proxy-divergence",
+      "title": "Automated proxy disagreed with blinded review on 34/47 (72.3%) QPS RevC cards",
+      "lesson": "Gate C stayed NO-GO (DisabledIncumbentL0 retained) because proxy wins vanished under blinded adjudication (-0.1180 dDCG @10). Never promote retrieval changes on proxy telemetry alone.",
+      "targets": ["research:phoenix-qps-revc-owner-closeout"],
+      "tags": ["qps-revc", "proxy-collapse", "blind-review"]
+    },
+    {
+      "id": "pain-eng-idx-01-json-bloat-and-churn",
+      "title": "Persistent JSON snapshots expanded text 16.1x and churn dominated at R=16 (93%)",
+      "lesson": "ENG-IDX-01 beat transient indexing at Q=2 but never beat RAM scan up to Q=32 because JSON serialization expanded 123 KB to 1.99 MB; future section indexing must use compact binary encoding.",
+      "targets": ["research:eng-idx-01"],
+      "tags": ["eng-idx-01", "nd-idx-01", "nd-idx-02", "nd-idx-03"]
+    },
+    {
+      "id": "pain-bbt-1-to-9-missing-on-disk",
+      "title": "BBT-1..9 referenced in synthesis discussions without canonical definitions on disk",
+      "lesson": "Only BBT-G9-01..05 exist on disk; BBT-1 and BBT-8 have partial prompt labels only and BBT-2..7,9 are absent. Never treat chat-only proposition numbers as committed workspace ground truth.",
+      "targets": ["research:blackbox-theory-canonical-registry-v01"],
+      "tags": ["bbt-1-9", "custody-gap"]
+    }
+  ],
+  "links": [
+    {
+      "source_key": "research:bank-06-dsa-01-v1-3",
+      "target_key": "research:osg-03-g9",
+      "kind": "derived_from",
+      "weight": 1.0,
+      "rationale": "BANK-06 DSA-01 explicitly inherits OSG-03-G9 closeout and BBT-G9-01..05 boundaries."
+    },
+    {
+      "source_key": "research:eng-idx-01",
+      "target_key": "research:osg-03-g9",
+      "kind": "derived_from",
+      "weight": 0.9,
+      "rationale": "ENG-IDX-01 investigated OSG-03-G9 AMD-03 scan costs and menu_v07 scaling."
+    },
+    {
+      "source_key": "research:wtns-008-qual-v01-1",
+      "target_key": "research:neon-s02-d3a-v2-d3b-v2",
+      "kind": "relates_to",
+      "weight": 0.8,
+      "rationale": "WTNS-008-QUAL bound frozen NEON-STANDALONE peer lineage (0f849ceb...)."
+    },
+    {
+      "source_key": "research:osg-03-g9",
+      "target_key": "research:blackbox-theory-canonical-registry-v01",
+      "kind": "produced",
+      "weight": 1.0,
+      "rationale": "OSG-03-G9 produced BBT-G9-01..05 in the canonical registry."
+    },
+    {
+      "source_key": "research:bank-06-dsa-01-v1-3",
+      "target_key": "research:v1-custody-terminal-anchor-bank06-v04",
+      "kind": "verified_by",
+      "weight": 1.0,
+      "rationale": "BANK-06 v1.3 was registered and sealed in V1 kammi-ledgerd as the designated V1 terminal freeze anchor (sha256:ed21d9ea...)."
+    }
+  ]
+}

@@ -75,11 +75,11 @@ fn set_insert_contains_remove_and_rebuild() {
     assert_eq!(set.len().unwrap(), 0);
 
     assert_eq!(
-        set.insert(b"apple".to_vec()).unwrap().change_type,
+        set.insert(b"apple").unwrap().change_type,
         FstChangeType::BuffersModified
     );
     assert_eq!(
-        set.insert(b"banana".to_vec()).unwrap().change_type,
+        set.insert(b"banana").unwrap().change_type,
         FstChangeType::BuffersModified
     );
     assert!(set.contains(b"apple").unwrap());
@@ -88,17 +88,17 @@ fn set_insert_contains_remove_and_rebuild() {
 
     // Duplicates only touch the buffer's view, so they are a no-op.
     assert_eq!(
-        set.insert(b"apple".to_vec()).unwrap().change_type,
+        set.insert(b"apple").unwrap().change_type,
         FstChangeType::NoChange
     );
 
     assert_eq!(
-        set.insert(b"cherry".to_vec()).unwrap().change_type,
+        set.insert(b"cherry").unwrap().change_type,
         FstChangeType::BuffersModified
     );
     // Fourth live entry trips the threshold.
     assert_eq!(
-        set.insert(b"date".to_vec()).unwrap().change_type,
+        set.insert(b"date").unwrap().change_type,
         FstChangeType::FstRebuilt
     );
 
@@ -173,7 +173,7 @@ fn set_delete_ratio_triggers_rebuild() {
             .with_rebuild_dels_ratio(0.3),
     );
     for key in [b"a", b"b", b"c", b"d"] {
-        set.insert(key.to_vec()).unwrap();
+        set.insert(key).unwrap();
     }
     set.force_rebuild().unwrap();
 
@@ -195,10 +195,10 @@ fn set_stream_merges_persisted_and_buffered_keys_in_order() {
     set.force_rebuild().unwrap();
 
     // Interleave inserts and a tombstone that sits between persisted keys.
-    set.insert(b"a".to_vec()).unwrap();
-    set.insert(b"e".to_vec()).unwrap();
+    set.insert(b"a").unwrap();
+    set.insert(b"e").unwrap();
     set.remove(b"d").unwrap();
-    set.insert(b"i".to_vec()).unwrap();
+    set.insert(b"i").unwrap();
 
     assert_eq!(
         set_keys(&set),
@@ -225,7 +225,7 @@ fn set_persistence_round_trip_with_pending_buffer() {
     set.force_rebuild().unwrap();
 
     // Leave the buffer non-empty on purpose.
-    set.insert(b"delta".to_vec()).unwrap();
+    set.insert(b"delta").unwrap();
     set.remove(b"beta").unwrap();
 
     let bytes = set.persisted_fst_as_bytes();
@@ -283,7 +283,7 @@ fn set_search_sees_persisted_and_buffered_keys_and_hides_tombstones() {
     .unwrap();
     set.force_rebuild().unwrap();
 
-    set.insert(b"apricot".to_vec()).unwrap();
+    set.insert(b"apricot").unwrap();
     set.remove(b"app").unwrap();
 
     let matches = set.search(Str::new("ap").starts_with()).unwrap();
@@ -306,20 +306,20 @@ fn map_insert_update_remove_and_rebuild() {
     );
 
     assert_eq!(
-        map.insert(b"a".to_vec(), 1).unwrap().change_type,
+        map.insert(b"a", 1).unwrap().change_type,
         FstChangeType::BuffersModified
     );
     assert_eq!(
-        map.insert(b"a".to_vec(), 1).unwrap().change_type,
+        map.insert(b"a", 1).unwrap().change_type,
         FstChangeType::NoChange
     );
     assert_eq!(
-        map.insert(b"a".to_vec(), 2).unwrap().change_type,
+        map.insert(b"a", 2).unwrap().change_type,
         FstChangeType::BuffersModified
     );
-    map.insert(b"b".to_vec(), 20).unwrap();
+    map.insert(b"b", 20).unwrap();
     assert_eq!(
-        map.insert(b"c".to_vec(), 30).unwrap().change_type,
+        map.insert(b"c", 30).unwrap().change_type,
         FstChangeType::FstRebuilt
     );
 
@@ -330,7 +330,7 @@ fn map_insert_update_remove_and_rebuild() {
     assert_eq!(map.len().unwrap(), 3);
 
     // Update a persisted value through the buffer, then fold it in.
-    map.insert(b"a".to_vec(), 7).unwrap();
+    map.insert(b"a", 7).unwrap();
     assert_eq!(map.get(b"a").unwrap(), Some(7));
     map.force_rebuild().unwrap();
     assert_eq!(map.get(b"a").unwrap(), Some(7));
@@ -362,8 +362,8 @@ fn map_persistence_round_trip_with_pending_buffer() {
     .unwrap();
     map.force_rebuild().unwrap();
 
-    map.insert(b"four".to_vec(), 4).unwrap();
-    map.insert(b"two".to_vec(), 22).unwrap();
+    map.insert(b"four", 4).unwrap();
+    map.insert(b"two", 22).unwrap();
     map.remove(b"three").unwrap();
 
     let bytes = map.persisted_fst_as_bytes();
@@ -419,8 +419,8 @@ fn map_search_merges_and_filters() {
     .unwrap();
     map.force_rebuild().unwrap();
 
-    map.insert(b"apricot".to_vec(), 5).unwrap();
-    map.insert(b"apple".to_vec(), 10).unwrap();
+    map.insert(b"apricot", 5).unwrap();
+    map.insert(b"apple", 10).unwrap();
     map.remove(b"app").unwrap();
 
     let matches = map.search(Str::new("ap").starts_with()).unwrap();
@@ -495,12 +495,12 @@ fn minimum_rebuild_interval_defers_then_allows() {
     );
 
     assert_eq!(
-        set.insert(b"a".to_vec()).unwrap().change_type,
+        set.insert(b"a").unwrap().change_type,
         FstChangeType::FstRebuilt
     );
     // Inside the window: due, but deferred.
     assert_eq!(
-        set.insert(b"b".to_vec()).unwrap().change_type,
+        set.insert(b"b").unwrap().change_type,
         FstChangeType::BuffersModified
     );
     assert_eq!(set.get_metrics().unwrap().num_rebuilds, 1);
@@ -509,7 +509,7 @@ fn minimum_rebuild_interval_defers_then_allows() {
 
     // The deferred rebuild now runs; it carries both pending entries.
     assert_eq!(
-        set.insert(b"c".to_vec()).unwrap().change_type,
+        set.insert(b"c").unwrap().change_type,
         FstChangeType::FstRebuilt
     );
     assert_eq!(
@@ -537,12 +537,13 @@ fn mmap_round_trip() {
     ));
     std::fs::write(&path, set.persisted_fst_as_bytes()).unwrap();
 
-    let mapped = IncrementalFstSet::from_persisted_mmap(&path, None).expect("mmap set");
+    // SAFETY: the file is written above and not touched again while `mapped` is alive.
+    let mapped = unsafe { IncrementalFstSet::from_persisted_mmap(&path, None) }.expect("mmap set");
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         assert!(mapped.contains(b"aa").unwrap());
         assert!(!mapped.contains(b"zz").unwrap());
         assert_eq!(mapped.len().unwrap(), 3);
-        mapped.insert(b"dd".to_vec()).unwrap();
+        mapped.insert(b"dd").unwrap();
         assert_eq!(
             set_keys(&mapped),
             vec![
@@ -706,7 +707,7 @@ fn randomized_map_matches_btreemap() {
 fn empty_key_round_trips_through_buffer_and_fst() {
     let set = set_with_options(FstConfigOptions::new());
     set.insert(Vec::new()).unwrap();
-    set.insert(b"a".to_vec()).unwrap();
+    set.insert(b"a").unwrap();
     assert!(set.contains(b"").unwrap());
     assert_eq!(set_keys(&set), vec![Vec::new(), b"a".to_vec()]);
 

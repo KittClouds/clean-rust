@@ -1,0 +1,1235 @@
+{
+  "schema": "memory-ascent-ii-02c-numerical-receipt/v1",
+  "status": "MEASURED_DEVELOPMENT",
+  "source_experiment": "II-02A-DEV-V03; exact pinned 4096x768 artifacts",
+  "source_manifest_sha256": "1844488578205bdccbac2281fe5f67c7d44c441cd76278dfdaf1b007feef8aa3",
+  "source_numerical_receipt_sha256": "c7dc575584d0909f80043e52b1caea8a99ff6a762756b4656359476e3873f7d7",
+  "source_assets_verified": 12,
+  "independent_reference": "f64 row-wise dot product with descending score and row-index tie break; f32 exact kernel is the executable reranking contract",
+  "tie_policy": "Stable row-index tie break; all queries retained; f64 top-10 boundary gaps <= 1e-6 are counted as numerically ambiguous, not removed",
+  "f64_ambiguity_epsilon": 1e-6,
+  "exact_kernel_contract": "Existing TurboQuant f32 exact scan/rerank kernel, SIMD Auto dispatch; quantized candidate IDs and ordering preserved",
+  "cases": [
+    {
+      "geometry": "isotropic",
+      "bits": 2,
+      "rows": 4096,
+      "dimension": 768,
+      "queries": 32,
+      "exact_payload_bytes": 12976512,
+      "quantized_payload_bytes": 836096,
+      "exact_f32_vs_independent_f64_top10_positions": 320,
+      "exact_f32_vs_independent_f64_denominator": 320,
+      "f64_queries_with_top10_tie": 0,
+      "exact_scan": {
+        "samples": 32,
+        "p50_us": 297.8,
+        "p95_us": 328.40000000000003,
+        "mean_us": 302.56562499999995
+      },
+      "depths": [
+        {
+          "candidate_depth": 10,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 199,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 0,
+          "raw_top10_correct_positions": 199,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 199,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 0,
+          "refinement_changed_query_count": 0,
+          "refinement_improved_query_count": 0,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 27,
+          "top1_refined_agreements": 31,
+          "quantized_score_mae": 0.01593101716386151,
+          "quantized_score_abs_error_p95": 0.034238470583015435,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 138.4,
+            "p95_us": 143.29999999999998,
+            "mean_us": 139.509375
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 1.1,
+            "p95_us": 1.1,
+            "mean_us": 1.0718750000000006
+          }
+        },
+        {
+          "candidate_depth": 32,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 294,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 12,
+          "raw_top10_correct_positions": 199,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 294,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 12,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 27,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.014923704925496661,
+          "quantized_score_abs_error_p95": 0.03325462913086656,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 143.3,
+            "p95_us": 145.20000000000002,
+            "mean_us": 143.88437499999998
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 3.1999999999999997,
+            "p95_us": 3.4,
+            "mean_us": 3.2375
+          }
+        },
+        {
+          "candidate_depth": 64,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 314,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 26,
+          "raw_top10_correct_positions": 199,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 314,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 26,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 27,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.013931292370718096,
+          "quantized_score_abs_error_p95": 0.03243341611653232,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 150.45,
+            "p95_us": 165.0,
+            "mean_us": 153.61875
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 6.3,
+            "p95_us": 6.7,
+            "mean_us": 6.309375000000001
+          }
+        },
+        {
+          "candidate_depth": 128,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 319,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 31,
+          "raw_top10_correct_positions": 199,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 319,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 31,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 27,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.01313822724210716,
+          "quantized_score_abs_error_p95": 0.030836662958608915,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 161.6,
+            "p95_us": 172.9,
+            "mean_us": 162.66875
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 12.0,
+            "p95_us": 15.0,
+            "mean_us": 12.181250000000004
+          }
+        }
+      ]
+    },
+    {
+      "geometry": "isotropic",
+      "bits": 4,
+      "rows": 4096,
+      "dimension": 768,
+      "queries": 32,
+      "exact_payload_bytes": 12976512,
+      "quantized_payload_bytes": 1622528,
+      "exact_f32_vs_independent_f64_top10_positions": 320,
+      "exact_f32_vs_independent_f64_denominator": 320,
+      "f64_queries_with_top10_tie": 0,
+      "exact_scan": {
+        "samples": 32,
+        "p50_us": 297.8,
+        "p95_us": 328.40000000000003,
+        "mean_us": 302.56562499999995
+      },
+      "depths": [
+        {
+          "candidate_depth": 10,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 277,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 6,
+          "raw_top10_correct_positions": 277,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 6,
+          "refined_top10_correct_positions": 277,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 6,
+          "refinement_changed_query_count": 0,
+          "refinement_improved_query_count": 0,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 30,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0029459148988274994,
+          "quantized_score_abs_error_p95": 0.007412980702668839,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 207.45,
+            "p95_us": 254.4,
+            "mean_us": 211.003125
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 1.3,
+            "p95_us": 1.4,
+            "mean_us": 1.321875
+          }
+        },
+        {
+          "candidate_depth": 32,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 277,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 6,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 26,
+          "refinement_improved_query_count": 26,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 30,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.003057514657373707,
+          "quantized_score_abs_error_p95": 0.0075101399496964455,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 217.05,
+            "p95_us": 296.0,
+            "mean_us": 225.73125
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 3.5999999999999996,
+            "p95_us": 4.300000000000001,
+            "mean_us": 3.7406249999999996
+          }
+        },
+        {
+          "candidate_depth": 64,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 277,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 6,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 26,
+          "refinement_improved_query_count": 26,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 30,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0030305271217716053,
+          "quantized_score_abs_error_p95": 0.007365790079901541,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 217.75,
+            "p95_us": 280.2,
+            "mean_us": 224.33124999999993
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 6.6000000000000005,
+            "p95_us": 8.1,
+            "mean_us": 6.83125
+          }
+        },
+        {
+          "candidate_depth": 128,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 277,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 6,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 26,
+          "refinement_improved_query_count": 26,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 30,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0029948579931769075,
+          "quantized_score_abs_error_p95": 0.007305802289344299,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 236.55,
+            "p95_us": 323.5,
+            "mean_us": 249.29999999999998
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 12.3,
+            "p95_us": 15.6,
+            "mean_us": 13.087500000000002
+          }
+        }
+      ]
+    },
+    {
+      "geometry": "clustered",
+      "bits": 2,
+      "rows": 4096,
+      "dimension": 768,
+      "queries": 32,
+      "exact_payload_bytes": 12976512,
+      "quantized_payload_bytes": 836096,
+      "exact_f32_vs_independent_f64_top10_positions": 320,
+      "exact_f32_vs_independent_f64_denominator": 320,
+      "f64_queries_with_top10_tie": 0,
+      "exact_scan": {
+        "samples": 32,
+        "p50_us": 310.25,
+        "p95_us": 421.3,
+        "mean_us": 322.93125000000003
+      },
+      "depths": [
+        {
+          "candidate_depth": 10,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 219,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 0,
+          "raw_top10_correct_positions": 219,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 219,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 0,
+          "refinement_changed_query_count": 0,
+          "refinement_improved_query_count": 0,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 28,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.012916400953456092,
+          "quantized_score_abs_error_p95": 0.03118387614350948,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 143.25,
+            "p95_us": 219.29999999999998,
+            "mean_us": 154.96875
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 1.1,
+            "p95_us": 1.4,
+            "mean_us": 1.1093750000000004
+          }
+        },
+        {
+          "candidate_depth": 32,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 307,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 20,
+          "raw_top10_correct_positions": 219,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 307,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 20,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 28,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.012826144570738602,
+          "quantized_score_abs_error_p95": 0.030422388304404024,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 148.05,
+            "p95_us": 238.0,
+            "mean_us": 160.80625000000003
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 3.3000000000000003,
+            "p95_us": 3.9,
+            "mean_us": 3.3718749999999997
+          }
+        },
+        {
+          "candidate_depth": 64,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 318,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 30,
+          "raw_top10_correct_positions": 219,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 318,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 30,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 28,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.012240118083730035,
+          "quantized_score_abs_error_p95": 0.02906952796724399,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 154.25,
+            "p95_us": 187.70000000000002,
+            "mean_us": 158.64999999999995
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 6.3999999999999995,
+            "p95_us": 7.5,
+            "mean_us": 6.449999999999999
+          }
+        },
+        {
+          "candidate_depth": 128,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 219,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 28,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.011994994135831766,
+          "quantized_score_abs_error_p95": 0.029036907556857033,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 166.95,
+            "p95_us": 252.8,
+            "mean_us": 176.79062499999998
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 12.2,
+            "p95_us": 15.2,
+            "mean_us": 12.603124999999999
+          }
+        }
+      ]
+    },
+    {
+      "geometry": "clustered",
+      "bits": 4,
+      "rows": 4096,
+      "dimension": 768,
+      "queries": 32,
+      "exact_payload_bytes": 12976512,
+      "quantized_payload_bytes": 1622528,
+      "exact_f32_vs_independent_f64_top10_positions": 320,
+      "exact_f32_vs_independent_f64_denominator": 320,
+      "f64_queries_with_top10_tie": 0,
+      "exact_scan": {
+        "samples": 32,
+        "p50_us": 310.25,
+        "p95_us": 421.3,
+        "mean_us": 322.93125000000003
+      },
+      "depths": [
+        {
+          "candidate_depth": 10,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 292,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 10,
+          "raw_top10_correct_positions": 292,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 10,
+          "refined_top10_correct_positions": 292,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 10,
+          "refinement_changed_query_count": 0,
+          "refinement_improved_query_count": 0,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 26,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0030869535432768874,
+          "quantized_score_abs_error_p95": 0.007579631660428521,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 255.35000000000002,
+            "p95_us": 337.3,
+            "mean_us": 272.76250000000005
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 1.3,
+            "p95_us": 1.4,
+            "mean_us": 1.3124999999999998
+          }
+        },
+        {
+          "candidate_depth": 32,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 292,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 10,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 22,
+          "refinement_improved_query_count": 22,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 26,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0031104609456614647,
+          "quantized_score_abs_error_p95": 0.007650110174180921,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 264.2,
+            "p95_us": 428.5,
+            "mean_us": 287.13125
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 3.95,
+            "p95_us": 4.199999999999999,
+            "mean_us": 3.8187499999999988
+          }
+        },
+        {
+          "candidate_depth": 64,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 292,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 10,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 22,
+          "refinement_improved_query_count": 22,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 26,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0030957875830198316,
+          "quantized_score_abs_error_p95": 0.007471895442131546,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 267.05,
+            "p95_us": 434.7,
+            "mean_us": 286.25
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 7.65,
+            "p95_us": 8.2,
+            "mean_us": 7.3375
+          }
+        },
+        {
+          "candidate_depth": 128,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 292,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 10,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 22,
+          "refinement_improved_query_count": 22,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 26,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.00313109797118112,
+          "quantized_score_abs_error_p95": 0.007518485422185195,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 283.85,
+            "p95_us": 1244.3,
+            "mean_us": 365.509375
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 14.850000000000001,
+            "p95_us": 23.4,
+            "mean_us": 14.821874999999999
+          }
+        }
+      ]
+    },
+    {
+      "geometry": "anisotropic",
+      "bits": 2,
+      "rows": 4096,
+      "dimension": 768,
+      "queries": 32,
+      "exact_payload_bytes": 12976512,
+      "quantized_payload_bytes": 836096,
+      "exact_f32_vs_independent_f64_top10_positions": 320,
+      "exact_f32_vs_independent_f64_denominator": 320,
+      "f64_queries_with_top10_tie": 0,
+      "exact_scan": {
+        "samples": 32,
+        "p50_us": 419.15,
+        "p95_us": 687.8000000000001,
+        "mean_us": 450.2125
+      },
+      "depths": [
+        {
+          "candidate_depth": 10,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 241,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 0,
+          "raw_top10_correct_positions": 241,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 241,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 0,
+          "refinement_changed_query_count": 0,
+          "refinement_improved_query_count": 0,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 25,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.01111031722301907,
+          "quantized_score_abs_error_p95": 0.028803021658874634,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 155.3,
+            "p95_us": 247.5,
+            "mean_us": 184.20312499999997
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 1.1,
+            "p95_us": 1.4,
+            "mean_us": 1.1593750000000003
+          }
+        },
+        {
+          "candidate_depth": 32,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 314,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 27,
+          "raw_top10_correct_positions": 241,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 314,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 27,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 25,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0116167911812071,
+          "quantized_score_abs_error_p95": 0.028723223541166715,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 158.45,
+            "p95_us": 260.3,
+            "mean_us": 183.12187499999996
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 3.3000000000000003,
+            "p95_us": 4.199999999999999,
+            "mean_us": 3.503125
+          }
+        },
+        {
+          "candidate_depth": 64,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 319,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 31,
+          "raw_top10_correct_positions": 241,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 319,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 31,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 25,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.01167592871813419,
+          "quantized_score_abs_error_p95": 0.02822366858469051,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 161.65,
+            "p95_us": 294.7,
+            "mean_us": 182.01874999999998
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 6.550000000000001,
+            "p95_us": 11.1,
+            "mean_us": 7.3500000000000005
+          }
+        },
+        {
+          "candidate_depth": 128,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 241,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 25,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.011428876513972445,
+          "quantized_score_abs_error_p95": 0.02771827464282317,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 185.55,
+            "p95_us": 276.0,
+            "mean_us": 206.78124999999997
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 12.4,
+            "p95_us": 15.9,
+            "mean_us": 13.559375000000001
+          }
+        }
+      ]
+    },
+    {
+      "geometry": "anisotropic",
+      "bits": 4,
+      "rows": 4096,
+      "dimension": 768,
+      "queries": 32,
+      "exact_payload_bytes": 12976512,
+      "quantized_payload_bytes": 1622528,
+      "exact_f32_vs_independent_f64_top10_positions": 320,
+      "exact_f32_vs_independent_f64_denominator": 320,
+      "f64_queries_with_top10_tie": 0,
+      "exact_scan": {
+        "samples": 32,
+        "p50_us": 419.15,
+        "p95_us": 687.8000000000001,
+        "mean_us": 450.2125
+      },
+      "depths": [
+        {
+          "candidate_depth": 10,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 292,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 7,
+          "raw_top10_correct_positions": 292,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 7,
+          "refined_top10_correct_positions": 292,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 7,
+          "refinement_changed_query_count": 0,
+          "refinement_improved_query_count": 0,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 26,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0031899431169242856,
+          "quantized_score_abs_error_p95": 0.007955298357742002,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 263.6,
+            "p95_us": 414.4,
+            "mean_us": 273.92499999999995
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 1.4,
+            "p95_us": 1.4,
+            "mean_us": 1.3624999999999996
+          }
+        },
+        {
+          "candidate_depth": 32,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 292,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 7,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 25,
+          "refinement_improved_query_count": 25,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 26,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0030465493153799764,
+          "quantized_score_abs_error_p95": 0.007927776915381463,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 276.7,
+            "p95_us": 719.1,
+            "mean_us": 320.24375
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 4.1,
+            "p95_us": 4.300000000000001,
+            "mean_us": 3.9468749999999986
+          }
+        },
+        {
+          "candidate_depth": 64,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 292,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 7,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 25,
+          "refinement_improved_query_count": 25,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 26,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0030545516424179153,
+          "quantized_score_abs_error_p95": 0.007757097113201855,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 271.3,
+            "p95_us": 404.5,
+            "mean_us": 299.14374999999995
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 8.0,
+            "p95_us": 8.3,
+            "mean_us": 7.984374999999997
+          }
+        },
+        {
+          "candidate_depth": 128,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 292,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 7,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 25,
+          "refinement_improved_query_count": 25,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 26,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.003021932270225613,
+          "quantized_score_abs_error_p95": 0.007643011865879568,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 299.55,
+            "p95_us": 572.8000000000001,
+            "mean_us": 331.43125000000003
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 15.2,
+            "p95_us": 28.6,
+            "mean_us": 15.534375000000002
+          }
+        }
+      ]
+    },
+    {
+      "geometry": "near_tied",
+      "bits": 2,
+      "rows": 4096,
+      "dimension": 768,
+      "queries": 32,
+      "exact_payload_bytes": 12976512,
+      "quantized_payload_bytes": 836096,
+      "exact_f32_vs_independent_f64_top10_positions": 320,
+      "exact_f32_vs_independent_f64_denominator": 320,
+      "f64_queries_with_top10_tie": 0,
+      "exact_scan": {
+        "samples": 32,
+        "p50_us": 300.0,
+        "p95_us": 424.0,
+        "mean_us": 326.22187500000007
+      },
+      "depths": [
+        {
+          "candidate_depth": 10,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 198,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 0,
+          "raw_top10_correct_positions": 198,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 198,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 0,
+          "refinement_changed_query_count": 0,
+          "refinement_improved_query_count": 0,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 25,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.014085299796185021,
+          "quantized_score_abs_error_p95": 0.03158209376266016,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 139.95,
+            "p95_us": 217.0,
+            "mean_us": 149.109375
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 1.1,
+            "p95_us": 1.3,
+            "mean_us": 1.0781250000000004
+          }
+        },
+        {
+          "candidate_depth": 32,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 293,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 12,
+          "raw_top10_correct_positions": 198,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 293,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 12,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 25,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.01383583008451756,
+          "quantized_score_abs_error_p95": 0.03267875185734098,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 144.5,
+            "p95_us": 237.2,
+            "mean_us": 157.71875000000003
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 3.3000000000000003,
+            "p95_us": 4.1,
+            "mean_us": 3.3749999999999996
+          }
+        },
+        {
+          "candidate_depth": 64,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 314,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 26,
+          "raw_top10_correct_positions": 198,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 314,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 26,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 25,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.013417976679192782,
+          "quantized_score_abs_error_p95": 0.031451617657900555,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 152.25,
+            "p95_us": 257.59999999999997,
+            "mean_us": 166.15937500000004
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 6.25,
+            "p95_us": 8.0,
+            "mean_us": 6.512499999999999
+          }
+        },
+        {
+          "candidate_depth": 128,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 198,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 0,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 32,
+          "refinement_improved_query_count": 32,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 25,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.012637862887411467,
+          "quantized_score_abs_error_p95": 0.03028581138601845,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 164.1,
+            "p95_us": 248.20000000000002,
+            "mean_us": 175.428125
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 12.1,
+            "p95_us": 14.7,
+            "mean_us": 12.384374999999999
+          }
+        }
+      ]
+    },
+    {
+      "geometry": "near_tied",
+      "bits": 4,
+      "rows": 4096,
+      "dimension": 768,
+      "queries": 32,
+      "exact_payload_bytes": 12976512,
+      "quantized_payload_bytes": 1622528,
+      "exact_f32_vs_independent_f64_top10_positions": 320,
+      "exact_f32_vs_independent_f64_denominator": 320,
+      "f64_queries_with_top10_tie": 0,
+      "exact_scan": {
+        "samples": 32,
+        "p50_us": 300.0,
+        "p95_us": 424.0,
+        "mean_us": 326.22187500000007
+      },
+      "depths": [
+        {
+          "candidate_depth": 10,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 275,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 7,
+          "raw_top10_correct_positions": 275,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 7,
+          "refined_top10_correct_positions": 275,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 7,
+          "refinement_changed_query_count": 0,
+          "refinement_improved_query_count": 0,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 27,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.003004637256117333,
+          "quantized_score_abs_error_p95": 0.007873066551198404,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 275.8,
+            "p95_us": 549.8000000000001,
+            "mean_us": 300.0968749999999
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 1.35,
+            "p95_us": 1.4,
+            "mean_us": 1.3437499999999996
+          }
+        },
+        {
+          "candidate_depth": 32,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 275,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 7,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 25,
+          "refinement_improved_query_count": 25,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 27,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.003183155762788893,
+          "quantized_score_abs_error_p95": 0.007772247710661345,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 269.85,
+            "p95_us": 431.0,
+            "mean_us": 298.56562500000007
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 4.0,
+            "p95_us": 4.5,
+            "mean_us": 4.0125
+          }
+        },
+        {
+          "candidate_depth": 64,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 275,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 7,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 25,
+          "refinement_improved_query_count": 25,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 27,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.003112870544361298,
+          "quantized_score_abs_error_p95": 0.007699938749692339,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 297.25,
+            "p95_us": 664.4,
+            "mean_us": 348.13125
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 7.85,
+            "p95_us": 8.8,
+            "mean_us": 7.809375
+          }
+        },
+        {
+          "candidate_depth": 128,
+          "query_count": 32,
+          "acquisition_exact_top10_positions": 320,
+          "acquisition_exact_top10_positions_denominator": 320,
+          "complete_acquisition_queries": 32,
+          "raw_top10_correct_positions": 275,
+          "raw_top10_positions_denominator": 320,
+          "raw_top10_exact_queries": 7,
+          "refined_top10_correct_positions": 320,
+          "refined_top10_positions_denominator": 320,
+          "refined_top10_exact_queries": 32,
+          "refinement_changed_query_count": 25,
+          "refinement_improved_query_count": 25,
+          "refinement_worsened_query_count": 0,
+          "top1_raw_agreements": 27,
+          "top1_refined_agreements": 32,
+          "quantized_score_mae": 0.0031068913784646525,
+          "quantized_score_abs_error_p95": 0.0076909446575334425,
+          "direct_search_prefix_equivalent_queries": 32,
+          "search": {
+            "samples": 32,
+            "p50_us": 317.5,
+            "p95_us": 592.1999999999999,
+            "mean_us": 365.28125
+          },
+          "exact_refinement": {
+            "samples": 32,
+            "p50_us": 15.299999999999999,
+            "p95_us": 15.9,
+            "mean_us": 15.662499999999998
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic vector geometry only; no semantic retrieval claim.",
+    "Results are development replays over II-02A opened fixtures, not independent qualification.",
+    "Exact reranking is evaluated only within the approximate candidate population; omitted exact neighbors remain unrecoverable."
+  ]
+}

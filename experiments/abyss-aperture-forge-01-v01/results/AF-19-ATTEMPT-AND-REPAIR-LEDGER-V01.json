@@ -1,0 +1,32 @@
+{
+  "attempts": [
+    {
+      "effect": "No result accepted.",
+      "failure": "Candidate probability encoded as array; verifier expected named rational fields.",
+      "id": "AF-POLICY-001",
+      "repair": "Normalized rationals and reran exhaustive reference and independent check.",
+      "result": "96 world-policy rows; zero mismatch.",
+      "stage": "finite-world parity",
+      "status": "failed then repaired"
+    },
+    {
+      "effect": "Control was not active.",
+      "failure": "Initial verifier stated refusal contract without invoking absent proof.",
+      "id": "AF-AUTH-001",
+      "repair": "Invoked verifier with empty proof for each query.",
+      "result": "Missing proof rejected; 6,933 proofs pass.",
+      "stage": "missing-proof negative control",
+      "status": "repaired"
+    },
+    {
+      "effect": "No historical replay.",
+      "failure": "Expected mathematical archive absent on execution host.",
+      "id": "AF-SOURCE-001",
+      "repair": "Pinned current notes and ran separately identified controls; archive remains unavailable.",
+      "stage": "historical source archive",
+      "status": "limited"
+    }
+  ],
+  "predecessor_attempts": "Retained unchanged in source/predecessor-wbii/WBII-ATTEMPT-LEDGER-V01.json",
+  "schema": "abyss.aperture_forge.attempt_lineage.v1"
+}

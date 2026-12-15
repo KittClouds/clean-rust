@@ -1,0 +1,61 @@
+{
+  "schema": "ff-receipt/v01",
+  "campaign": "LEXICON-CHRYSALIS-FIRST-FLIGHT-V01",
+  "work_package": "FFQ-07",
+  "receipt": "ff07-advisory-cargo-audit-v01",
+  "status": "verified",
+  "date": "2026-12-06",
+  "closes": "FF-G13 advisory check and residual R-ADV (approval A-1). This is the authoritative advisory record. The GitHub advisory lookup (ff07-advisory-github-db-v01.json) stays on record as supplementary evidence.",
+  "audited_lockfile": {
+    "path": "rust/incremental-fst/Cargo.lock",
+    "commit": "e19c5d36c0cd7d1008ba5ae73b1671be2640ccd3",
+    "blob_sha256": "ab5377e035c4ba553690683ff088d66fde0ba458fa60682999097092e9740e93",
+    "packages_scanned": 15,
+    "external_packages": 14,
+    "note": "15 includes the crate itself. The working tree of rust/incremental-fst was clean at the time of the run, so the audited file is the committed file."
+  },
+  "tool": {
+    "name": "cargo-audit",
+    "version": "0.23.0",
+    "install": "cargo install cargo-audit --locked, under rustc 1.96.0 (ac68faa20 2026-05-25). Installed with the owner's permission (approval A-1).",
+    "toolchain_for_run": "cargo 1.96.0 (30a34c682 2026-05-25)"
+  },
+  "advisory_database": {
+    "source": "https://github.com/RustSec/advisory-db.git",
+    "commit": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+    "commit_date": "2026-12-05T00:15:37+01:00",
+    "advisories_loaded": 1617
+  },
+  "commands_and_results": [
+    {"command": "cargo audit -f Cargo.lock", "exit": 0, "result": "No vulnerabilities reported.", "log_sha256": "ed1b9bd2a9016cd17191811132d9cd27487c9dead18eb4baf7868a5864b484c4"},
+    {"command": "cargo audit -f Cargo.lock --deny warnings", "exit": 0, "result": "No warnings of any kind (unmaintained, unsound or yanked included).", "log_sha256": "ed1b9bd2a9016cd17191811132d9cd27487c9dead18eb4baf7868a5864b484c4"},
+    {"command": "cargo audit -f Cargo.lock --deny yanked", "exit": 0, "result": "No yanked crates reported.", "log_sha256": "ed1b9bd2a9016cd17191811132d9cd27487c9dead18eb4baf7868a5864b484c4"}
+  ],
+  "result_summary": {
+    "vulnerabilities": 0,
+    "warnings": 0,
+    "yanked": 0
+  },
+  "positive_control": {
+    "purpose": "Shows that this tool and database report a known advisory on this machine. The empty result above is therefore a real empty result, not a tool fault.",
+    "lockfile": "A scratch crate in the session scratchpad that depends on time = \"=0.2.22\". The lockfile is not committed.",
+    "command": "cargo audit -f Cargo.lock",
+    "exit": 1,
+    "result": "RUSTSEC-2020-0071 reported for time 0.2.22 (\"1 vulnerability found\"). Also reported: RUSTSEC-2020-0056 for stdweb 0.4.20, an unmaintained-crate warning.",
+    "log_sha256": "c6ac67aa0483b603f0ef7e595f3faf4f91ebad71a4a74a88468e2c2f868ce3d3"
+  },
+  "logs": {
+    "policy": "The logs are in the session scratchpad and are not committed. Their hashes are recorded here.",
+    "ff07-cargo-audit-v01.log": "ed1b9bd2a9016cd17191811132d9cd27487c9dead18eb4baf7868a5864b484c4",
+    "ff07-cargo-audit-deny-warnings-v01.log": "ed1b9bd2a9016cd17191811132d9cd27487c9dead18eb4baf7868a5864b484c4",
+    "ff07-cargo-audit-deny-yanked-v01.log": "ed1b9bd2a9016cd17191811132d9cd27487c9dead18eb4baf7868a5864b484c4",
+    "control-audit.log": "c6ac67aa0483b603f0ef7e595f3faf4f91ebad71a4a74a88468e2c2f868ce3d3"
+  },
+  "limits": [
+    "The result is true for the advisory database at commit 7720381b (2026-12-05). A new advisory published later is not covered. Re-run the audit when the lockfile changes and before any adoption decision.",
+    "cargo-audit checks advisories and yanked status. It does not review the source code of any dependency.",
+    "The check covers the versions in this Cargo.lock, which includes the dev-dependency serde_json and its transitive crates. A consumer that resolves its own Cargo.lock must run cargo audit against that lockfile.",
+    "The three runs produced identical output, so each run's log has the same hash. This is consistent with a deterministic check. It is not separate evidence of three independent scans."
+  ],
+  "review": {"kind": "ai_only", "reviewers": [], "note": "Tool output, not a human review."}
+}

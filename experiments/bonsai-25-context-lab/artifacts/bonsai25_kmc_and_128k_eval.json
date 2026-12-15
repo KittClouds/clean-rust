@@ -1,0 +1,280 @@
+{
+  "perplexity_checks": [
+    {
+      "label": "f16_kv_ref",
+      "returncode": 0,
+      "wall_s": 8.23,
+      "ppl_line": "0.06.529.901 I perplexity: 1.09 seconds per pass - ETA 0.06.591.920 I Final estimate: PPL = 4.6321 +/- 0.64979",
+      "stdout_tail": "0.00 minutes\n[1]16.3160,[2]4.6321,\n\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "q4_0_rot_uncal",
+      "returncode": 0,
+      "wall_s": 8.63,
+      "ppl_line": "0.07.055.842 I perplexity: 1.03 seconds per pass - ETA 0.07.133.343 I Final estimate: PPL = 4.4717 +/- 0.61703",
+      "stdout_tail": "0.00 minutes\n[1]15.5011,[2]4.4717,\n\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "q4_0_rot_kmc",
+      "returncode": 0,
+      "wall_s": 7.95,
+      "ppl_line": "0.06.396.768 I perplexity: 1.00 seconds per pass - ETA 0.06.466.825 I Final estimate: PPL = 4.6947 +/- 0.66179",
+      "stdout_tail": "0.00 minutes\n[1]16.4476,[2]4.6947,\n\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "q4_0_norot_uncal",
+      "returncode": 0,
+      "wall_s": 7.74,
+      "ppl_line": "0.06.118.572 I perplexity: 0.98 seconds per pass - ETA 0.06.183.258 I Final estimate: PPL = 4.6740 +/- 0.65342",
+      "stdout_tail": "0.00 minutes\n[1]16.6623,[2]4.6740,\n\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "q4_0_norot_kmc",
+      "returncode": 0,
+      "wall_s": 7.63,
+      "ppl_line": "0.06.105.637 I perplexity: 0.98 seconds per pass - ETA 0.06.170.799 I Final estimate: PPL = 4.8757 +/- 0.69540",
+      "stdout_tail": "0.00 minutes\n[1]17.1624,[2]4.8757,\n\n",
+      "stderr_tail": ""
+    }
+  ],
+  "arms": [
+    {
+      "arm": "B25-B1_q4_heretic_bias_mtp",
+      "vram_loaded": {
+        "used_mib": 10983,
+        "free_mib": 1109,
+        "total_mib": 12288
+      },
+      "thinking_off": {
+        "arm": "B25-B1_q4_heretic_bias_mtp",
+        "enable_thinking": false,
+        "tasks": [
+          {
+            "name": "tool_calling",
+            "pass": true,
+            "finish_reason": "tool_calls",
+            "wall_s": 1.621,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 373,
+              "prompt_ms": 853.651,
+              "prompt_per_token_ms": 2.288608579088472,
+              "prompt_per_second": 436.94671475813885,
+              "predicted_n": 63,
+              "predicted_ms": 759.191,
+              "predicted_per_token_ms": 12.245016129032258,
+              "predicted_per_second": 81.66587854703229,
+              "draft_n": 48,
+              "draft_n_accepted": 47
+            },
+            "usage": {
+              "completion_tokens": 63,
+              "prompt_tokens": 373,
+              "total_tokens": 436,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          },
+          {
+            "name": "strict_json_math",
+            "pass": true,
+            "exact_json_answer": true,
+            "finish_reason": "stop",
+            "wall_s": 0.724,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 62,
+              "prompt_ms": 197.973,
+              "prompt_per_token_ms": 3.1931129032258068,
+              "prompt_per_second": 313.1740186793148,
+              "predicted_n": 36,
+              "predicted_ms": 413.053,
+              "predicted_per_token_ms": 11.801514285714285,
+              "predicted_per_second": 84.73488874309109,
+              "draft_n": 30,
+              "draft_n_accepted": 25
+            },
+            "usage": {
+              "completion_tokens": 36,
+              "prompt_tokens": 62,
+              "total_tokens": 98,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "snippet": "{\n  \"answer\": 3072,\n  \"formula\": \"(24 / 4) * 256 * 2\"\n}"
+          },
+          {
+            "name": "needle_20000",
+            "hits_of_3": 3,
+            "pass": true,
+            "expected": {
+              "alpha": "ZETA-2951-FOX",
+              "beta": "435003",
+              "gamma": "node_kestrel_74"
+            },
+            "finish_reason": "stop",
+            "wall_s": 24.456,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 27188,
+              "prompt_ms": 23766.899,
+              "prompt_per_token_ms": 0.8741687141385907,
+              "prompt_per_second": 1143.943936480733,
+              "predicted_n": 47,
+              "predicted_ms": 538.384,
+              "predicted_per_token_ms": 11.704,
+              "predicted_per_second": 85.44087491455912,
+              "draft_n": 36,
+              "draft_n_accepted": 34
+            },
+            "usage": {
+              "completion_tokens": 47,
+              "prompt_tokens": 27188,
+              "total_tokens": 27235,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "snippet": "{\n  \"alpha\": \"ZETA-2951-FOX\",\n  \"beta\": \"435003\",\n  \"gamma\": \"node_kestrel_74\"\n}"
+          }
+        ]
+      },
+      "deep_42k_needle": {
+        "hits_of_3": 3,
+        "pass": true,
+        "expected": {
+          "alpha": "ZETA-7810-FOX",
+          "beta": "238157",
+          "gamma": "node_kestrel_13"
+        },
+        "wall_s": 40.479,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 42477,
+          "prompt_ms": 39532.85,
+          "prompt_per_token_ms": 0.9306883725310168,
+          "prompt_per_second": 1074.4735074754287,
+          "predicted_n": 47,
+          "predicted_ms": 522.626,
+          "predicted_per_token_ms": 11.361434782608695,
+          "predicted_per_second": 88.01705234718519,
+          "draft_n": 36,
+          "draft_n_accepted": 34
+        },
+        "usage": {
+          "completion_tokens": 47,
+          "prompt_tokens": 42477,
+          "total_tokens": 42524,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "snippet": "{\n  \"alpha\": \"ZETA-7810-FOX\",\n  \"beta\": \"238157\",\n  \"gamma\": \"node_kestrel_13\"\n}"
+      },
+      "slot_park_restore": {
+        "save_ms": 23950.89,
+        "restore_ms": 2332.78,
+        "file_bytes": 1430844808,
+        "save_resp": {
+          "id_slot": 0,
+          "filename": "B25-B1_42k_slot0.bin",
+          "n_saved": 42523,
+          "n_written": 1430844808,
+          "timings": {
+            "save_ms": 23874.484
+          }
+        },
+        "restore_resp": {
+          "id_slot": 0,
+          "filename": "B25-B1_42k_slot0.bin",
+          "n_restored": 42523,
+          "n_read": 1430844808,
+          "timings": {
+            "restore_ms": 2330.93
+          }
+        }
+      }
+    },
+    {
+      "arm": "B25-TIERED_4k_q4_pcie_128k",
+      "vram_loaded": {
+        "used_mib": 10392,
+        "free_mib": 1700,
+        "total_mib": 12288
+      },
+      "vram_after_95k": {
+        "used_mib": 10528,
+        "free_mib": 1564,
+        "total_mib": 12288
+      },
+      "needle_42k": {
+        "hits_of_3": 3,
+        "expected": {
+          "alpha": "ZETA-7810-FOX",
+          "beta": "238157",
+          "gamma": "node_kestrel_13"
+        },
+        "wall_s": 58.781,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 42477,
+          "prompt_ms": 57464.222,
+          "prompt_per_token_ms": 1.3528314617322317,
+          "prompt_per_second": 739.1903783192262,
+          "predicted_n": 47,
+          "predicted_ms": 1194.788,
+          "predicted_per_token_ms": 25.973652173913045,
+          "predicted_per_second": 38.500554073191225,
+          "draft_n": 36,
+          "draft_n_accepted": 34
+        },
+        "usage": {
+          "completion_tokens": 47,
+          "prompt_tokens": 42477,
+          "total_tokens": 42524,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "snippet": "{\n  \"alpha\": \"ZETA-7810-FOX\",\n  \"beta\": \"238157\",\n  \"gamma\": \"node_kestrel_13\"\n}"
+      },
+      "needle_95k": {
+        "hits_of_3": 3,
+        "expected": {
+          "alpha": "ZETA-1891-FOX",
+          "beta": "645883",
+          "gamma": "node_kestrel_48"
+        },
+        "wall_s": 165.686,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 97070,
+          "prompt_ms": 162621.513,
+          "prompt_per_token_ms": 1.6753014628618523,
+          "prompt_per_second": 596.9074952586377,
+          "predicted_n": 47,
+          "predicted_ms": 1974.366,
+          "predicted_per_token_ms": 42.921,
+          "predicted_per_second": 23.298618391929356,
+          "draft_n": 36,
+          "draft_n_accepted": 34
+        },
+        "usage": {
+          "completion_tokens": 47,
+          "prompt_tokens": 97070,
+          "total_tokens": 97117,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "snippet": "{\n  \"alpha\": \"ZETA-1891-FOX\",\n  \"beta\": \"645883\",\n  \"gamma\": \"node_kestrel_48\"\n}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kammi:proposal:rp02-metadata-projection:v1",
+  "title": "RP02 metadata projection proposed wire formats; design only",
+  "description": "No implementation or collection authorization. Validate payload, envelope and bounded receipt separately. Registry membership, approved identity release, ordering, byte limits and signature checks are mandatory external invariants bound before authorization. A receipt is finalized before the payload to avoid self-reference.",
+  "oneOf": [
+    {"$ref": "#/$defs/payload"},
+    {"$ref": "#/$defs/envelope"},
+    {"$ref": "#/$defs/receipt"}
+  ],
+  "$defs": {
+    "identity": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "registryKey": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "evidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "identity"],
+      "properties": {
+        "kind": {"enum": ["ARTIFACT", "EVENT", "SEAL"]},
+        "identity": {"$ref": "#/$defs/identity"}
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/evidenceRef"}
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_key", "approved_artifact_id", "custodian_key", "metadata_status", "coverage_status", "evidence_refs"],
+      "properties": {
+        "source_key": {"$ref": "#/$defs/registryKey"},
+        "approved_artifact_id": {
+          "oneOf": [{"$ref": "#/$defs/identity"}, {"type": "null"}]
+        },
+        "custodian_key": {
+          "oneOf": [{"$ref": "#/$defs/registryKey"}, {"type": "null"}]
+        },
+        "metadata_status": {
+          "enum": ["REGISTERED_IDENTITY_RECORDED", "REGISTERED_SEAL_RECORDED", "EXPLICIT_CUSTODY_RECORD_UNAVAILABLE", "SOURCE_BINDING_UNRESOLVED", "INTEGRITY_REFUSAL"]
+        },
+        "coverage_status": {
+          "enum": ["VERIFIED_METADATA_ONLY", "IN_SCOPE_UNRESOLVED", "OUT_OF_SCOPE_BY_AUTHORITY"]
+        },
+        "evidence_refs": {"$ref": "#/$defs/evidenceRefs"}
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_key", "from_ref", "to_ref", "relationship", "evidence_refs"],
+      "properties": {
+        "source_key": {"$ref": "#/$defs/registryKey"},
+        "from_ref": {"$ref": "#/$defs/evidenceRef"},
+        "to_ref": {"$ref": "#/$defs/evidenceRef"},
+        "relationship": {
+          "enum": ["DECLARED_SOURCE_REFERENCE", "REGISTERED_SEAL_PARENT", "REGISTERED_ARTIFACT_MEMBER"]
+        },
+        "evidence_refs": {"$ref": "#/$defs/evidenceRefs"}
+      }
+    },
+    "obligation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["obligation_key", "source_key", "requirement", "status", "evidence_refs"],
+      "properties": {
+        "obligation_key": {"$ref": "#/$defs/registryKey"},
+        "source_key": {
+          "oneOf": [{"$ref": "#/$defs/registryKey"}, {"type": "null"}]
+        },
+        "requirement": {
+          "enum": ["SOURCE_REGISTRY_COVERAGE", "REGISTERED_IDENTITY", "SEAL_LINEAGE", "CUSTODIAN_BINDING", "APPROVED_METADATA_ACCESS", "SEPARATE_CONTENT_AUTHORITY", "CROSS_REGISTRY_REVIEW", "HISTORY_CLOSURE_RULING", "TRUSTED_BOUNDARY", "RUNTIME_SOURCE_CLOSURE", "SIGNING_BINDING", "RESOURCE_BINDING", "INDEPENDENT_AUDIT", "EXACT_COLLECTION_GRANT"]
+        },
+        "status": {"enum": ["UNRESOLVED", "METADATA_REQUIREMENT_DOCUMENTED", "EXPLICIT_OWNER_DISPOSITION_RECORDED"]},
+        "evidence_refs": {"$ref": "#/$defs/evidenceRefs"}
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["collection_grant_id", "policy_id", "source_field_manifest_id", "registry_manifest_id", "custody_snapshot_id", "collector_manifest_id", "verifier_manifest_id", "audit_receipt_id", "library_acceptance_id", "collection_receipt_id", "signature_scheme_manifest_id", "signer_key"],
+      "properties": {
+        "collection_grant_id": {"$ref": "#/$defs/identity"},
+        "policy_id": {"$ref": "#/$defs/identity"},
+        "source_field_manifest_id": {"$ref": "#/$defs/identity"},
+        "registry_manifest_id": {"$ref": "#/$defs/identity"},
+        "custody_snapshot_id": {"$ref": "#/$defs/evidenceRef"},
+        "collector_manifest_id": {"$ref": "#/$defs/identity"},
+        "verifier_manifest_id": {"$ref": "#/$defs/identity"},
+        "audit_receipt_id": {"$ref": "#/$defs/identity"},
+        "library_acceptance_id": {"$ref": "#/$defs/identity"},
+        "collection_receipt_id": {"$ref": "#/$defs/identity"},
+        "signature_scheme_manifest_id": {"$ref": "#/$defs/identity"},
+        "signer_key": {"$ref": "#/$defs/registryKey"}
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "bindings", "sources", "relationships", "obligations", "rp02_state", "historical_completeness", "semantic_overlap_measured", "capacity_claim_authorized"],
+      "properties": {
+        "schema": {"const": "RP02_CHIEF_METADATA_PROJECTION_PAYLOAD_V1"},
+        "bindings": {"$ref": "#/$defs/bindings"},
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/source"}
+        },
+        "relationships": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/relationship"}
+        },
+        "obligations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/obligation"}
+        },
+        "rp02_state": {"const": "PAUSED"},
+        "historical_completeness": {"const": "UNRESOLVED"},
+        "semantic_overlap_measured": {"const": false},
+        "capacity_claim_authorized": {"const": false}
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "collection_grant_id", "source_field_manifest_id", "registry_manifest_id", "custody_snapshot_id", "collector_manifest_id", "status", "refusal_code", "scope"],
+      "properties": {
+        "schema": {"const": "RP02_CHIEF_METADATA_COLLECTION_RECEIPT_V1"},
+        "collection_grant_id": {"$ref": "#/$defs/identity"},
+        "source_field_manifest_id": {"$ref": "#/$defs/identity"},
+        "registry_manifest_id": {"$ref": "#/$defs/identity"},
+        "custody_snapshot_id": {"$ref": "#/$defs/evidenceRef"},
+        "collector_manifest_id": {"$ref": "#/$defs/identity"},
+        "status": {"enum": ["COMPLETE_METADATA_ONLY", "REFUSED"]},
+        "refusal_code": {"enum": ["NONE", "SOURCE_NOT_AUTHORIZED", "FIELD_NOT_AUTHORIZED", "MANIFEST_INCOMPLETE", "UNKNOWN_LAYOUT", "DUPLICATE_KEY", "MALFORMED_INPUT", "INTEGRITY_MISMATCH", "SOURCE_UNAVAILABLE", "RESOURCE_LIMIT", "INCOMPLETE_BATCH", "OUTPUT_SCHEMA_FAILURE", "ISOLATION_FAILURE", "UNRESOLVED_BINDING"]},
+        "scope": {"const": "METADATA_ONLY"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "COMPLETE_METADATA_ONLY"}}},
+          "then": {"properties": {"refusal_code": {"const": "NONE"}}},
+          "else": {"properties": {"refusal_code": {"not": {"const": "NONE"}}}}
+        }
+      ]
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "payload_artifact_id", "signature_artifact_id", "signature_scheme_manifest_id", "signer_key", "collection_receipt_id"],
+      "properties": {
+        "schema": {"const": "RP02_CHIEF_METADATA_PROJECTION_ENVELOPE_V1"},
+        "payload_artifact_id": {"$ref": "#/$defs/identity"},
+        "signature_artifact_id": {"$ref": "#/$defs/identity"},
+        "signature_scheme_manifest_id": {"$ref": "#/$defs/identity"},
+        "signer_key": {"$ref": "#/$defs/registryKey"},
+        "collection_receipt_id": {"$ref": "#/$defs/identity"}
+      }
+    }
+  }
+}

@@ -254,11 +254,30 @@ fn fnv1a_hex(bytes: &[u8]) -> String {
 }
 
 fn collect_all_genuine_phoenix_sources(root: &Path) -> Result<Vec<SourceDocument>> {
-    let scan_roots = ["docs", "phoenix-native", "rust", "program-infrastructure", "experiments"];
+    let scan_roots = [
+        "docs",
+        "phoenix-native",
+        "rust",
+        "program-infrastructure",
+        "experiments",
+    ];
     let skip_dir_sub = [
-        "target", ".cargo-target", "site-packages", ".kammi-dev", "node_modules", "__pycache__",
-        "cache", "artifacts", "results", "validation", "held_out", "heldout", ".venv", "venv",
-        "dist", "phoenix-qps-revc-integration",
+        "target",
+        ".cargo-target",
+        "site-packages",
+        ".kammi-dev",
+        "node_modules",
+        "__pycache__",
+        "cache",
+        "artifacts",
+        "results",
+        "validation",
+        "held_out",
+        "heldout",
+        ".venv",
+        "venv",
+        "dist",
+        "phoenix-qps-revc-integration",
     ];
     let mut paths = Vec::new();
     let mut stack: Vec<PathBuf> = scan_roots
@@ -837,11 +856,17 @@ fn verify_chunk_boundaries(
     (split_stats, probe_results)
 }
 
-fn apply_source_cap(cands: &[RetrievedCandidate], max_per_source: usize, k: usize) -> Vec<RetrievedCandidate> {
+fn apply_source_cap(
+    cands: &[RetrievedCandidate],
+    max_per_source: usize,
+    k: usize,
+) -> Vec<RetrievedCandidate> {
     let mut counts: HashMap<&str, usize> = HashMap::new();
     let mut out = Vec::with_capacity(k);
     for c in cands {
-        let cnt = counts.entry(c.source_provenance.source_uri.as_str()).or_insert(0);
+        let cnt = counts
+            .entry(c.source_provenance.source_uri.as_str())
+            .or_insert(0);
         if *cnt < max_per_source {
             *cnt += 1;
             out.push(c.clone());
@@ -981,8 +1006,14 @@ fn run_part3_judged_staging_diagnostic(
             sum_u8 += u8_set.len() as f64;
             sum_u10 += u10_set.len() as f64;
 
-            let found8 = rel_uris.iter().filter(|u| u8_set.contains(u.as_str())).count();
-            let found10 = rel_uris.iter().filter(|u| u10_set.contains(u.as_str())).count();
+            let found8 = rel_uris
+                .iter()
+                .filter(|u| u8_set.contains(u.as_str()))
+                .count();
+            let found10 = rel_uris
+                .iter()
+                .filter(|u| u10_set.contains(u.as_str()))
+                .count();
             tot_found_src += found10;
             tot_possible_src += rel_uris.len();
             sum_r8 += found8 as f64 / rel_uris.len() as f64;
@@ -1136,8 +1167,11 @@ fn run_part4_steady_state(
                         lats.push(resp.latency_us.total_us);
                         // Spot-check exact determinism every 16th query to avoid distorting alloc metrics
                         if i % 16 == 0 {
-                            let got: Vec<u64> =
-                                resp.candidates.iter().map(|c| c.candidate_chunk_id).collect();
+                            let got: Vec<u64> = resp
+                                .candidates
+                                .iter()
+                                .map(|c| c.candidate_chunk_id)
+                                .collect();
                             if got != exp[qi] {
                                 mis += 1;
                             }
@@ -1279,8 +1313,11 @@ fn main() -> Result<()> {
         );
     }
 
-    eprintln!("\n=== PART 3: Source-Aware Diagnostic vs. Frozen Chunk-Level (Judged Staging Set) ===");
-    let (n_judged, diag_metrics, diag_diffs) = run_part3_judged_staging_diagnostic(&adapter, &sources)?;
+    eprintln!(
+        "\n=== PART 3: Source-Aware Diagnostic vs. Frozen Chunk-Level (Judged Staging Set) ==="
+    );
+    let (n_judged, diag_metrics, diag_diffs) =
+        run_part3_judged_staging_diagnostic(&adapter, &sources)?;
     for m in &diag_metrics {
         eprintln!(
             "  {:28}: uniq8={:.2} uniq10={:.2} | srcHit@10={:.3} srcMRR@10={:.3} srcR@8={:.3} srcR@10={:.3} ({}/{}) | rel_chunks@10={} (lost_vs_frozen={}, gain_src_q={}, lose_chk_q={})",
@@ -1300,7 +1337,9 @@ fn main() -> Result<()> {
         );
     }
 
-    eprintln!("\n=== PART 4: Warmed 5-Second Steady-State Concurrency Windows (1/2/4/8 Threads) ===");
+    eprintln!(
+        "\n=== PART 4: Warmed 5-Second Steady-State Concurrency Windows (1/2/4/8 Threads) ==="
+    );
     let steady_rows = run_part4_steady_state(&adapter, &queries)?;
 
     eprintln!("\n=== PART 5: Shared Vocabulary Zero-Mismatch Re-Verification ===");
@@ -1344,7 +1383,8 @@ fn main() -> Result<()> {
 
     let report = SourceGranularityQualReport {
         schema: "phoenix.qps_revc_integration.source_granularity_qual/v1",
-        disposition_basis: "QPS_HELDOUT_CONFIRMED / OPT_IN_ADAPTER_FEASIBLE / SOURCE_GRANULARITY_QUALIFICATION",
+        disposition_basis:
+            "QPS_HELDOUT_CONFIRMED / OPT_IN_ADAPTER_FEASIBLE / SOURCE_GRANULARITY_QUALIFICATION",
         corpus_source_docs: sources.len(),
         corpus_indexed_chunks: adapter.chunk_count(),
         part1_source_concentration_off: conc_off,

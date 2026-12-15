@@ -11,6 +11,7 @@ use graph_render_wgpu::{GraphEvent, GraphInput, GraphRenderer, PhysicalPointer, 
 use phoenix_app_core::{GraphSelectionCommand, GraphSelectionOrigin, KernelCommand, PhoenixKernel};
 use phoenix_scene_archive::{PageKey, PageKind};
 use phoenix_scene_contract::{GraphGeneration, GraphViewState, HighlightPalette, Manifold};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, SyncSender};
 use std::sync::Arc;
 use std::thread::{self, JoinHandle};
@@ -59,6 +60,7 @@ struct GraphRuntimeSignals {
     ready_sender: SyncSender<std::result::Result<Ready, String>>,
     proxy: EventLoopProxy<GraphWake>,
     ui_notifications: async_channel::Sender<()>,
+    shared_research_selection: Arc<AtomicU64>,
 }
 
 pub struct GraphWindow {
@@ -68,6 +70,7 @@ pub struct GraphWindow {
     proxy: EventLoopProxy<GraphWake>,
     viewport: Arc<ViewportMailbox>,
     queue_metrics: Arc<GraphQueueMetrics>,
+    shared_research_selection: Arc<AtomicU64>,
     join: Option<JoinHandle<Result<()>>>,
     node_count: usize,
     edge_count: usize,
@@ -86,8 +89,10 @@ impl GraphWindow {
         let (ready_sender, ready_receiver) = mpsc::sync_channel(1);
         let viewport = Arc::new(ViewportMailbox::new());
         let queue_metrics = Arc::new(GraphQueueMetrics::default());
+        let shared_research_selection = Arc::new(AtomicU64::new(0));
         let thread_viewport = Arc::clone(&viewport);
         let thread_queue_metrics = Arc::clone(&queue_metrics);
+        let thread_research_selection = Arc::clone(&shared_research_selection);
         let thread_kernel = Arc::clone(&kernel);
         let join = thread::Builder::new()
             .name("phoenix-child-graph".into())
@@ -100,6 +105,7 @@ impl GraphWindow {
                     thread_queue_metrics,
                     ready_sender,
                     ui_notifications,
+                    thread_research_selection,
                 )
             })
             .context("spawn embedded graph event loop")?;
@@ -117,6 +123,7 @@ impl GraphWindow {
                     proxy: ready.proxy,
                     viewport,
                     queue_metrics,
+                    shared_research_selection,
                     join: Some(join),
                     node_count: ready.node_count,
                     edge_count: ready.edge_count,
@@ -168,6 +175,21 @@ impl GraphWindow {
         self.proof_handle().send(GraphWindowCommand::ResetCamera)
     }
 
+    pub fn show_research_snapshot(&self, snapshot: graph_model::GraphSnapshot) -> Result<()> {
+        self.proof_handle()
+            .send(GraphWindowCommand::ShowResearchSnapshot(snapshot))
+    }
+
+    pub fn restore_resident_scene(&self) -> Result<()> {
+        self.proof_handle()
+            .send(GraphWindowCommand::RestoreResidentScene)
+    }
+
+    pub fn selected_research_node(&self) -> Option<u64> {
+        let id = self.shared_research_selection.load(Ordering::Relaxed);
+        (id != 0).then_some(id)
+    }
+
     pub fn proof_handle(&self) -> GraphProofHandle {
         GraphProofHandle::new(
             self.parent,
@@ -208,6 +230,7 @@ impl Drop for GraphWindow {
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn run_graph_window(
     parent: ParentWindowHandle,
     kernel: Arc<PhoenixKernel>,
@@ -216,6 +239,7 @@ fn run_graph_window(
     queue_metrics: Arc<GraphQueueMetrics>,
     ready_sender: SyncSender<std::result::Result<Ready, String>>,
     ui_notifications: async_channel::Sender<()>,
+    shared_research_selection: Arc<AtomicU64>,
 ) -> Result<()> {
     let mut builder = EventLoop::<GraphWake>::with_user_event();
     builder.with_any_thread(true);
@@ -232,6 +256,7 @@ fn run_graph_window(
             ready_sender,
             proxy,
             ui_notifications,
+            shared_research_selection,
         },
     );
     event_loop
@@ -247,6 +272,8 @@ struct EmbeddedGraphApp {
     queue_metrics: Arc<GraphQueueMetrics>,
     ready_sender: Option<SyncSender<std::result::Result<Ready, String>>>,
     ui_notifications: async_channel::Sender<()>,
+    shared_research_selection: Arc<AtomicU64>,
+    research_mode: bool,
     proxy: EventLoopProxy<GraphWake>,
     window: Option<Arc<Window>>,
     renderer: Option<GraphRenderer>,
@@ -289,6 +316,8 @@ impl EmbeddedGraphApp {
             queue_metrics,
             ready_sender: Some(signals.ready_sender),
             ui_notifications: signals.ui_notifications,
+            shared_research_selection: signals.shared_research_selection,
+            research_mode: false,
             proxy: signals.proxy,
             window: None,
             renderer: None,
@@ -605,6 +634,28 @@ impl EmbeddedGraphApp {
             };
             match command {
                 GraphWindowCommand::SyncKernelState => {}
+                GraphWindowCommand::ShowResearchSnapshot(mut snapshot) => {
+                    if let Some(renderer) = self.renderer.as_mut() {
+                        let next_rev = renderer.revision().map_or(1, |r| r.0.saturating_add(1));
+                        snapshot.revision = GraphRevision(next_rev);
+                        self.research_mode = true;
+                        self.shared_research_selection.store(0, Ordering::Relaxed);
+                        if let Err(error) = renderer.set_snapshot(&snapshot) {
+                            tracing::error!(%error, "research graph snapshot upload failed");
+                        } else {
+                            window.request_redraw();
+                        }
+                    }
+                }
+                GraphWindowCommand::RestoreResidentScene => {
+                    if self.research_mode {
+                        self.research_mode = false;
+                        self.shared_research_selection.store(0, Ordering::Relaxed);
+                        if let Err(error) = self.recover_renderer(&window) {
+                            tracing::error!(error = %format_args!("{error:#}"), "restore Story Atlas scene failed");
+                        }
+                    }
+                }
                 GraphWindowCommand::InspectCaps {
                     space_only,
                     depth,
@@ -887,16 +938,23 @@ impl ApplicationHandler<GraphWake> for EmbeddedGraphApp {
                     for event in renderer.drain_events() {
                         match event {
                             GraphEvent::SelectionChanged { node, .. } => {
-                                let command = node.map_or(GraphSelectionCommand::Clear, |node| {
-                                    GraphSelectionCommand::GraphNode(node.0)
-                                });
-                                if let Err(error) = self
-                                    .kernel
-                                    .execute(KernelCommand::SetGraphSelection(command))
-                                {
-                                    tracing::error!(%error, "renderer selection was rejected");
-                                } else {
+                                if self.research_mode {
+                                    self.shared_research_selection
+                                        .store(node.map_or(0, |n| n.0), Ordering::Relaxed);
                                     let _ = self.ui_notifications.try_send(());
+                                } else {
+                                    let command = node
+                                        .map_or(GraphSelectionCommand::Clear, |node| {
+                                            GraphSelectionCommand::GraphNode(node.0)
+                                        });
+                                    if let Err(error) = self
+                                        .kernel
+                                        .execute(KernelCommand::SetGraphSelection(command))
+                                    {
+                                        tracing::error!(%error, "renderer selection was rejected");
+                                    } else {
+                                        let _ = self.ui_notifications.try_send(());
+                                    }
                                 }
                             }
                             GraphEvent::HoverChanged(node) => {

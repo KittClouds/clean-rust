@@ -1,0 +1,79 @@
+{
+  "schema": "kammi.local-agent-permissions.cutover-verification/v1",
+  "verified_at_utc": "2026-12-03T02:40:41.2245790Z",
+  "disposition": "LOCAL_PERMISSIONS_V03_DEPLOYED_AND_LIVE_VERIFIED",
+  "installer_receipt": {
+    "path": "D:\\kammi-v3-local-agent-v04-cutovers\\20261203T023550Z\\cutover-receipt.json",
+    "installer_reported_status": "deployed",
+    "installer_reported_graph_revision": 2386,
+    "installer_receipt_unreadable_from_current_codex_context": true
+  },
+  "installed_binaries": [
+    {
+      "file": "kammid.exe",
+      "sha256": "3b75045f059513a8ffedc2caeff55e42c58fd9b35aa481bfabf5c85ed57d8e41",
+      "matches_candidate": true
+    },
+    {
+      "file": "kammi-local-mcp.exe",
+      "sha256": "b524aab2288d82d2dcfb9075a9d01a13ec5704d1332aacb0779e33b0f7b0b1b8",
+      "matches_candidate": true
+    },
+    {
+      "file": "kammi.exe",
+      "sha256": "3ad623f7820c76372213efbe5d384a64bd2b259ac08f1b8a7ebe535f1a149632",
+      "matches_candidate": true
+    }
+  ],
+  "graph": {
+    "status": "ok",
+    "version": "0.3.0",
+    "revision": 2386,
+    "identity_sha256": "7b02a2e5caada03245d8aed3acf7b8e65923c82701bd07e9c252bbcf3fd7e957",
+    "node_count": 2385,
+    "edge_count": 2483,
+    "unchanged_identity_verified": true
+  },
+  "local_identity": {
+    "authenticated": true,
+    "agent_id": "local-owner",
+    "role": "worker",
+    "authority": "proposed_research_only",
+    "principal_matches_current_windows_user": true,
+    "observed_app": "codex",
+    "confidence": "inferred_name_only",
+    "attribution_basis": "launcher_ancestry_name_rule",
+    "permitted_scopes": [
+      "research:read",
+      "research:write"
+    ],
+    "custody_or_scorer_scope_present": false
+  },
+  "task": {
+    "name": "KammiV3LocalGraphDaemon",
+    "state": "Running",
+    "last_task_result": 267009,
+    "last_task_result_meaning": "TASK_RUNNING",
+    "local_health": "ok"
+  },
+  "gateway": {
+    "local_health": "ok",
+    "public_health": "ok",
+    "library_enabled": true,
+    "anonymous_supported_mcp_paths_return_401": [
+      "/mcp/v1",
+      "/mcp/library/v1",
+      "/mcp/notebook/v1",
+      "/mcp/foxglove/v1"
+    ],
+    "protected_resource_metadata_found": true
+  },
+  "integrity": {
+    "existing_graph_history_preserved": true,
+    "writes_performed_by_this_verification": 0,
+    "research_source_text_accessed": false,
+    "credentials_read_or_exposed": false,
+    "custody_v02_or_scorer_modified": false
+  },
+  "diagnostic_note": "A POST to the unregistered base path /mcp returned 404; the four supported MCP paths above returned 401 without authentication."
+}

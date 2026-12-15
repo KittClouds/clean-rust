@@ -1,0 +1,35 @@
+{
+ "schema": "rob02b.b0_receipt/v01",
+ "stage": "B0 native source and interface audit",
+ "status": "complete (read-only); B1-B6 not started",
+ "contract": {
+  "path": "ROB02B_NATIVE_TRACE_CONTRACT_V01.md",
+  "sha256": "4d4efe51a319fe6b6c7635f595d4a74a6f7c921244f1621167aee0a0fa21fe01"
+ },
+ "native_sources_audited_sha256_at_audit_time": {
+  "gen-engine-scale-w1/src/direct_runtime.rs": "05f0eeac99c012dd3359d56bf7d27d79d4aacd681080454972951faf541b2d1d",
+  "gen-engine-scale-w1/src/pipeline.rs": "c64c26c3aab9c035c1882b842cd877e9f5cb61557bc9ea41e9d5ce481f6e9f72",
+  "gen-engine-scale-w1/src/engine.rs": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+  "gen-engine-scale-w1/src/v3_math.rs": "1fbf4e002c125eaf8807e4a70ffb0c68c903642c6a33ec67f8ff62cc9051fd6f",
+  "gen-engine-scale-w1/src/acq_v01.rs": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+  "gen-engine-scale-w1/src/profile.rs": "79b980ff165396d0c3beef02617f588b917ba200135fcb8b74bae7b78d39892a",
+  "gen-engine-scale-w1/src/pack_eval.rs": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+  "gen-engine-scale-w1/src/bin/rob00a_census.rs": "dce9baa2e946bb9e5a7006091fccc205f05eed23c393c983aad6f4e17d98557c"
+ },
+ "native_modified": false,
+ "runtime_executed": false,
+ "verified_configuration": {
+  "acquisition_pool_limit": 150,
+  "structural_depth": 24,
+  "menu_depth": 24,
+  "items": 24,
+  "bytes": 32768,
+  "tokens": 1500,
+  "arm": "V3-AB"
+ },
+ "correction": {
+  "date": "2026-12-03",
+  "summary": "Inventory accessor returns the full eligible set E (pre-cap), not the admitted set. Pre-cap identities are available; the earlier 'unavailable' statement was wrong. Verified on 232 census queries with 0 reconstruction failures and 0 parity mismatches. Supersedes attempt a001 of this run.",
+  "supersedes": "research:run:genesis-gen-04-rob-02b:20261203-rob02b-b0-native-audit-v01-a001:a001"
+ }
+}

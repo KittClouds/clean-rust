@@ -1,0 +1,40 @@
+{
+  "schema": "genesis.refinery.rf04-rf05.resource-passport/v1",
+  "ceilings": {
+    "process_group_commit_bytes": 17179869184,
+    "additional_temporary_disk_bytes": 34359738368,
+    "diagnostic_output_bytes": 2147483648,
+    "supervised_active_execution_ms": 5400000
+  },
+  "observed": {
+    "supervised_launches": 77,
+    "completed_launches": 65,
+    "noncompleted_launches": 12,
+    "cumulative_runner_execution_ms": 1044441,
+    "max_single_invocation_job_commit_bytes": 810852352.0,
+    "peak_sampled_d_volume_growth_bytes": 6809661440.0,
+    "peak_sampled_diagnostic_output_bytes": 3889187.0,
+    "job_limit_readback_matches_every_invocation": true,
+    "runner_private_working_set_sample_count_max": 0.0
+  },
+  "noncompleted_labels": [
+    "s01-control",
+    "longprose-c0-repeat5-b01",
+    "longprose-c1-repeat5-b02",
+    "longprose-c1-repeat5-b03",
+    "longprose-c0-repeat5-b04",
+    "longprose-c0-repeat5-b05",
+    "longprose-c1-repeat5-b06",
+    "scale100k-c0-r01",
+    "scale100k-hashcheck-r02",
+    "workspace-tests-default-r01",
+    "golden-w1h-idxp1-a1p-r01",
+    "scoped-clippy-a1p-r01"
+  ],
+  "measurement_notes": [
+    "Job Object commit was enforced per supervised invocation; the ledger records the maximum single-invocation process-group peak.",
+    "Disk growth and diagnostic-output totals were sampled safeguards, not hard volume quotas.",
+    "The runner supplementary private/working-set sampler returned no samples; process counters inside diagnostic harnesses are reported separately.",
+    "Library doctor and registration operations are not part of the Cargo runner execution ledger."
+  ]
+}

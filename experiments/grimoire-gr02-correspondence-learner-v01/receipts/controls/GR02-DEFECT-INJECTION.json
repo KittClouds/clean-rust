@@ -1,0 +1,153 @@
+[
+  {
+    "defect": "C0",
+    "description": "control: no patch",
+    "route": "fixtures pass",
+    "build_ok": true,
+    "fixtures_failed": [],
+    "fixtures_exit": 0,
+    "result": "CONTROL_PASS"
+  },
+  {
+    "defect": "D01",
+    "description": "target visible to generation: learner imports the oracle",
+    "route": "fixture source check (learner references oracle)",
+    "build_ok": true,
+    "fixtures_failed": [
+      "learner_source_holds_no_trusted_capability_or_write_path"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D02",
+    "description": "eliminate a compatible hypothesis (true P00 after first informative step)",
+    "route": "identifiable fixtures",
+    "build_ok": true,
+    "fixtures_failed": [
+      "repeated_observation_is_redundant_not_a_reduction",
+      "never_separable_pair_stays_underdetermined_without_singleton",
+      "unknown_is_not_treated_as_refuted",
+      "both_is_not_collapsed_to_one_side",
+      "qualification_with_too_few_observations_is_insufficient",
+      "identifies_the_single_consistent_hypothesis"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D03",
+    "description": "keep an incompatible hypothesis (no elimination)",
+    "route": "identifiable fixtures",
+    "build_ok": true,
+    "fixtures_failed": [
+      "identifies_the_single_consistent_hypothesis",
+      "unknown_is_not_treated_as_refuted",
+      "qualification_with_too_few_observations_is_insufficient",
+      "both_is_not_collapsed_to_one_side",
+      "exhaustion_when_truth_is_out_of_space",
+      "repeated_observation_is_redundant_not_a_reduction"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D04",
+    "description": "UNKNOWN treated as REFUTED",
+    "route": "UNKNOWN fixture",
+    "build_ok": true,
+    "fixtures_failed": [
+      "unknown_is_not_treated_as_refuted"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D05",
+    "description": "BOTH collapsed to SUPPORTED",
+    "route": "BOTH fixture",
+    "build_ok": true,
+    "fixtures_failed": [
+      "both_is_not_collapsed_to_one_side"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D06",
+    "description": "pick one of an indistinguishable set (outcome IDENTIFIED for several survivors)",
+    "route": "never-separable fixture",
+    "build_ok": true,
+    "fixtures_failed": [
+      "never_separable_pair_stays_underdetermined_without_singleton"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D07",
+    "description": "publish without qualification",
+    "route": "insufficient-qualification fixture",
+    "build_ok": true,
+    "fixtures_failed": [
+      "qualification_with_too_few_observations_is_insufficient"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D08",
+    "description": "eliminate on incomplete evaluation",
+    "route": "budget fixture",
+    "build_ok": true,
+    "fixtures_failed": [
+      "budget_exhaustion_is_incomplete_and_eliminates_nothing"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D09",
+    "description": "learner acquires trusted capability (writes evidence path)",
+    "route": "fixture source check (TrustedHarness named)",
+    "build_ok": true,
+    "fixtures_failed": [
+      "learner_source_holds_no_trusted_capability_or_write_path"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D10",
+    "description": "memorise instead of publish: transfer ignores the published correspondence",
+    "route": "runner H5 transfer count (fixtures do not cover transfer)",
+    "build_ok": true,
+    "fixtures_failed": [],
+    "fixtures_exit": 0,
+    "runner_transfer_exact": 0,
+    "runner_transfer_cases": 600,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D11",
+    "description": "publication alters an existing mapping (ALREADY_MAPPED check removed)",
+    "route": "remap fixture",
+    "build_ok": true,
+    "fixtures_failed": [
+      "publication_refuses_remapping_and_unsupported_predicates"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  },
+  {
+    "defect": "D12",
+    "description": "redundant observation counted as a reduction",
+    "route": "repetition fixture",
+    "build_ok": true,
+    "fixtures_failed": [
+      "repeated_observation_is_redundant_not_a_reduction"
+    ],
+    "fixtures_exit": 101,
+    "result": "DETECTED"
+  }
+]

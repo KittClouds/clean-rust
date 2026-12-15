@@ -1,0 +1,73 @@
+{
+  "schema": "kammi.fpi00.v04.gate00_custody_preflight.v1",
+  "campaign": "fpi-00-frozen-plastic-interface-v04",
+  "timestamp_utc": "2026-12-02T09:16:40.241157+00:00",
+  "custody_verified": true,
+  "custody": {
+    "lfm3_1_7b_base": {
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "model.safetensors": "61a3f541d65b03a2180d08964bf0d55e349463a2706032814d455ae046bc8b59"
+    },
+    "v03_refs": {
+      "V03-SENSOR-DISPOSITION.json": {
+        "bytes": 2585,
+        "sha256": "f0be6d31682629111c5de46608027b947d39699f22e69ec33344fb1ede4317d7"
+      },
+      "EXP03-EXTRACT-RECEIPT.json": {
+        "bytes": 2174,
+        "sha256": "ca710fbe3546d3200b67fbeb2f1f86a362e1282fda2a48858712e4db5682862d"
+      },
+      "STAGE0A2R-PROBE-SUMMARY.json": {
+        "bytes": 31048,
+        "sha256": "f32ac5e431f975ba4585c489db77a58c8720a927feab1761e4617a5cf0b4d835"
+      },
+      "FRESH-BINDING-CONFIRMATION.md": {
+        "bytes": 4028,
+        "sha256": "37b07b904cceee92abb26ae1590c515597db6d60a2b1457722288acf9d1d1abb"
+      }
+    },
+    "ff_refs": {
+      "ff07_report": "4b060ae8f3a3e140c2077590430774a8f644342cee39b19103e4f282d07ed6e4",
+      "ff09_report": "02e039fc1144b944657c84ee2f095302da6a40bdd1b875b933dcb150f625d613"
+    }
+  },
+  "v03_memory_reconciliation": {
+    "v03_pre_load_rss_mib": 578.72,
+    "v03_peak_load_rss_mib": 4120.61,
+    "v03_inc_load_rss_mib": 3541.89,
+    "v03_post_load_host_rss_delta_mib": 166.63,
+    "v03_gpu_reserved_mib": 3334.0,
+    "v03_gpu_free_gib_end": 2.12
+  },
+  "v04_resource_locks": {
+    "max_gpu_forwards_total": 2400,
+    "gpu_wall_review_s": 300,
+    "gpu_max_reserved_gib": 10.0,
+    "gpu_min_free_gib": 1.0,
+    "preload_host_min_gib": 7.0,
+    "preload_host_min_mib": 7168.0,
+    "phase_a_model_load_inc_rss_cap_mib": 5120.0,
+    "phase_b_post_load_inc_rss_cap_mib": 2048.0,
+    "ongoing_host_min_free_mib": 2048.0,
+    "cpu_threads": 2,
+    "cpu_priority": "0x4000",
+    "max_cum_cpu_s": 7200.0,
+    "max_phase_wall_s": 1800.0,
+    "explicit_load_exception_requires_owner_go": true
+  },
+  "live_host_ram_check": {
+    "avail_mib": 9179.36,
+    "avail_gib": 8.964,
+    "meets_7gib_preload_gate": true
+  },
+  "parameter_budget_lock": {
+    "max_allowed_params_per_candidate": 250000,
+    "R2_DirectRole_RISC": 57390,
+    "R3_OrderedRouter_RISC": 159623,
+    "R4_Antisym_RISC": 227832
+  }
+}

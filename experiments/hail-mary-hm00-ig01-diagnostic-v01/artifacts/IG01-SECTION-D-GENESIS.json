@@ -1,0 +1,23 @@
+{
+  "schema": "hm-ig-01-section-d-genesis-v1",
+  "n_eval_lifetimes": 32,
+  "total_objectives": 1024,
+  "total_synthesize_rule_objectives": 512,
+  "total_bridge_acquire_objectives": 128,
+  "exact_canonical_ast_recurrences": 2,
+  "pct_synthesize_with_exact_reuse": 0.39,
+  "lifetimes_with_any_exact_reuse": "2/32",
+  "reuse_by_epoch": {
+    "1": 2,
+    "2": 0,
+    "3": 0
+  },
+  "mean_upper_bound_synth_savings_per_life": 0.188,
+  "mean_upper_bound_bridge_if_needed_per_life": 16.0,
+  "h0_actual_per_life": {
+    "mean_bridge_disc_used": 2.125,
+    "mean_inv_ok": 4.125,
+    "mean_inv_fail": 3.875
+  },
+  "root_cause_finding": "1) Because secret_cells are sampled freshly per obj_idx inside _make_objective(), ground atoms almost never repeat verbatim across SYNTHESIZE_RULE objectives (exact_ast_recurrences << total_synth), leaving 0 parameterization for unparameterized macro AST reuse. 2) On BRIDGE_ACQUIRE objectives, obs_bridge_cal has cost 6->2 (discounted) yet only splits 2 bits cleanly while 2x obs_probe (cost 3+3=6, or 1+3) often beats or ties even discounted bridge, OR H0 retained only 1 def in Block 1 and paid acq(4)+2*gate+inv_fails balancing out bridge savings."
+}

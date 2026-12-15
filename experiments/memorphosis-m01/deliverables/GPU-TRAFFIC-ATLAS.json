@@ -1,0 +1,150 @@
+{
+  "device": {
+    "cc_major": 8,
+    "cc_minor": 6,
+    "sm_count": 70,
+    "warp_size": 32,
+    "max_threads_per_sm": 1536,
+    "max_regs_per_sm": 65536,
+    "max_smem_per_sm": 102400,
+    "max_blocks_per_sm": 16,
+    "l2_cache_bytes": 32768,
+    "core_clk_khz": 1755000,
+    "mem_clk_khz": 9501000,
+    "bus_width_bits": 384,
+    "peak_mem_bw_gb_s": 912.096
+  },
+  "live_nvidia_smi_snapshot": "NVIDIA GeForce RTX 3080, 1755 MHz, 9501 MHz, 48, 116.42 W, 8 %, 2 %, 3831 MiB, 8261 MiB",
+  "kernel_resources": [
+    {
+      "kernel_name": "gqa_flash_decode_dyn_fp16_f32",
+      "block_size": 256,
+      "dynamic_smem_bytes": 0,
+      "regs_per_thread": 27,
+      "static_smem_bytes": 32,
+      "const_bytes": 0,
+      "local_mem_bytes": 0,
+      "max_threads_per_block": 1024,
+      "active_blocks_per_sm": 6,
+      "active_warps_per_sm": 48,
+      "max_warps_per_sm": 48,
+      "theoretical_occupancy_pct": 100.0
+    },
+    {
+      "kernel_name": "monoid_attn_stage_a_r1_fp16",
+      "block_size": 32,
+      "dynamic_smem_bytes": 0,
+      "regs_per_thread": 38,
+      "static_smem_bytes": 0,
+      "const_bytes": 0,
+      "local_mem_bytes": 0,
+      "max_threads_per_block": 1024,
+      "active_blocks_per_sm": 16,
+      "active_warps_per_sm": 16,
+      "max_warps_per_sm": 48,
+      "theoretical_occupancy_pct": 33.333333333333336
+    },
+    {
+      "kernel_name": "monoid_attn_stage_a_grouped_fp16",
+      "block_size": 64,
+      "dynamic_smem_bytes": 0,
+      "regs_per_thread": 48,
+      "static_smem_bytes": 16384,
+      "const_bytes": 0,
+      "local_mem_bytes": 0,
+      "max_threads_per_block": 1024,
+      "active_blocks_per_sm": 5,
+      "active_warps_per_sm": 10,
+      "max_warps_per_sm": 48,
+      "theoretical_occupancy_pct": 20.833333333333332
+    },
+    {
+      "kernel_name": "monoid_attn_stage_a_grouped_fp16",
+      "block_size": 96,
+      "dynamic_smem_bytes": 0,
+      "regs_per_thread": 48,
+      "static_smem_bytes": 16384,
+      "const_bytes": 0,
+      "local_mem_bytes": 0,
+      "max_threads_per_block": 1024,
+      "active_blocks_per_sm": 5,
+      "active_warps_per_sm": 15,
+      "max_warps_per_sm": 48,
+      "theoretical_occupancy_pct": 31.25
+    },
+    {
+      "kernel_name": "monoid_attn_stage_a_grouped_fp16",
+      "block_size": 192,
+      "dynamic_smem_bytes": 0,
+      "regs_per_thread": 48,
+      "static_smem_bytes": 16384,
+      "const_bytes": 0,
+      "local_mem_bytes": 0,
+      "max_threads_per_block": 1024,
+      "active_blocks_per_sm": 5,
+      "active_warps_per_sm": 30,
+      "max_warps_per_sm": 48,
+      "theoretical_occupancy_pct": 62.5
+    },
+    {
+      "kernel_name": "monoid_attn_stage_a_multirow_fp16",
+      "block_size": 96,
+      "dynamic_smem_bytes": 0,
+      "regs_per_thread": 48,
+      "static_smem_bytes": 16384,
+      "const_bytes": 0,
+      "local_mem_bytes": 288,
+      "max_threads_per_block": 1024,
+      "active_blocks_per_sm": 5,
+      "active_warps_per_sm": 15,
+      "max_warps_per_sm": 48,
+      "theoretical_occupancy_pct": 31.25
+    },
+    {
+      "kernel_name": "monoid_attn_stage_a_multirow_fp16",
+      "block_size": 192,
+      "dynamic_smem_bytes": 0,
+      "regs_per_thread": 48,
+      "static_smem_bytes": 16384,
+      "const_bytes": 0,
+      "local_mem_bytes": 288,
+      "max_threads_per_block": 1024,
+      "active_blocks_per_sm": 5,
+      "active_warps_per_sm": 30,
+      "max_warps_per_sm": 48,
+      "theoretical_occupancy_pct": 62.5
+    },
+    {
+      "kernel_name": "monoid_attn_stage_b_merge_gate_fp16",
+      "block_size": 256,
+      "dynamic_smem_bytes": 0,
+      "regs_per_thread": 34,
+      "static_smem_bytes": 0,
+      "const_bytes": 0,
+      "local_mem_bytes": 0,
+      "max_threads_per_block": 1024,
+      "active_blocks_per_sm": 6,
+      "active_warps_per_sm": 48,
+      "max_warps_per_sm": 48,
+      "theoretical_occupancy_pct": 100.0
+    }
+  ],
+  "profiler_capabilities": [
+    [
+      "cupti64_2025.1.1.dll",
+      "present_loaded_ver_26"
+    ],
+    [
+      "cuFuncGetAttribute_and_cuOccupancyMaxActiveBlocks",
+      "available_live_driver_api"
+    ],
+    [
+      "nvidia_smi_clocks_temp_power_vram",
+      "available_live_nvml_cli"
+    ],
+    [
+      "nsight_compute_dram_l2_pmu_counters",
+      "unavailable (ncu.exe / hardware PMU counters not installed; theoretical occupancy & logical/unique payload reported separately)"
+    ]
+  ]
+}

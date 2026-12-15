@@ -1,0 +1,491 @@
+{
+  "samples": {
+    "A1": {
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "(0, 0)"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "(1, 0)"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "(0, 1)"
+          ]
+        },
+        {
+          "class_id": 3,
+          "states": [
+            "(1, 1)"
+          ]
+        }
+      ]
+    },
+    "A2": {
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "(0, 0)"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "(1, 1)"
+          ]
+        }
+      ]
+    },
+    "A3_exp": {
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "(0, 0, 0)"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "(0, 0, 1)"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "(0, 1, 0)"
+          ]
+        },
+        {
+          "class_id": 3,
+          "states": [
+            "(0, 1, 1)"
+          ]
+        },
+        {
+          "class_id": 4,
+          "states": [
+            "(1, 0, 0)"
+          ]
+        },
+        {
+          "class_id": 5,
+          "states": [
+            "(1, 0, 1)"
+          ]
+        },
+        {
+          "class_id": 6,
+          "states": [
+            "(1, 1, 0)"
+          ]
+        },
+        {
+          "class_id": 7,
+          "states": [
+            "(1, 1, 1)"
+          ]
+        }
+      ]
+    },
+    "A4": {
+      "blocks": [
+        {
+          "class_id": 0,
+          "states": [
+            "(0, 'empty')"
+          ]
+        },
+        {
+          "class_id": 1,
+          "states": [
+            "(0, '0')"
+          ]
+        },
+        {
+          "class_id": 2,
+          "states": [
+            "(0, '1')"
+          ]
+        },
+        {
+          "class_id": 3,
+          "states": [
+            "(1, 'empty')"
+          ]
+        },
+        {
+          "class_id": 4,
+          "states": [
+            "(1, '0')"
+          ]
+        },
+        {
+          "class_id": 5,
+          "states": [
+            "(1, '1')"
+          ]
+        }
+      ]
+    }
+  },
+  "summary": {
+    "a6_xor_null_control": {
+      "I_Y_AB_bits": 1.0,
+      "I_Y_A_bits": 0.0,
+      "I_Y_B_bits": 0.0,
+      "acc_A_only": 0.5,
+      "acc_B_only": 0.5,
+      "acc_neither": 0.5,
+      "acc_simple_xor_combiner": 1.0,
+      "acc_unified_exact": 1.0,
+      "architectural_gain_vs_unified": 0.0,
+      "factorial_interaction_acc": 0.5,
+      "finding": "Complementary information produces Delta_acc=+0.5000 but Delta_architecture=0.0000 against simple XOR / unified rule."
+    },
+    "a7_authority_races": {
+      "atomic_cas": {
+        "all_states_live": true,
+        "class_count": 11,
+        "delivered_stale_reachable": false,
+        "dual_exact_match": true,
+        "global_stale_reachable": true,
+        "liveness_valid_commit_reachable": true,
+        "prepare_revoke_commit_race_stale": false,
+        "reachable_states": 46,
+        "unseen_invalidation_twin_global_stale": true
+      },
+      "commit_verify": {
+        "all_states_live": true,
+        "class_count": 11,
+        "delivered_stale_reachable": false,
+        "dual_exact_match": true,
+        "global_stale_reachable": true,
+        "liveness_valid_commit_reachable": true,
+        "prepare_revoke_commit_race_stale": false,
+        "reachable_states": 46,
+        "unseen_invalidation_twin_global_stale": true
+      },
+      "prepare_only": {
+        "all_states_live": true,
+        "class_count": 25,
+        "delivered_stale_reachable": true,
+        "dual_exact_match": true,
+        "global_stale_reachable": true,
+        "liveness_valid_commit_reachable": true,
+        "prepare_revoke_commit_race_stale": true,
+        "reachable_states": 78,
+        "unseen_invalidation_twin_global_stale": true
+      },
+      "serialized": {
+        "all_states_live": true,
+        "class_count": 6,
+        "delivered_stale_reachable": false,
+        "dual_exact_match": true,
+        "global_stale_reachable": true,
+        "liveness_valid_commit_reachable": true,
+        "prepare_revoke_commit_race_stale": false,
+        "reachable_states": 46,
+        "unseen_invalidation_twin_global_stale": true
+      },
+      "unchecked": {
+        "all_states_live": true,
+        "class_count": 13,
+        "delivered_stale_reachable": true,
+        "dual_exact_match": true,
+        "global_stale_reachable": true,
+        "liveness_valid_commit_reachable": true,
+        "prepare_revoke_commit_race_stale": true,
+        "reachable_states": 78,
+        "unseen_invalidation_twin_global_stale": true
+      }
+    },
+    "a8_circular_deadlock_detected": true,
+    "all_closure_bounds_hold": true,
+    "all_dual_analyzers_match": true,
+    "all_quotient_violations_zero": true,
+    "stage": "Stage A",
+    "worlds": [
+      {
+        "N_A": 2,
+        "N_B": 2,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 4,
+        "class_count_bfs": 4,
+        "class_count_moore": 4,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 6,
+        "dual_exact_match": true,
+        "equivalent_pairs": 0,
+        "max_witness_len": 1,
+        "notes": "Exact additive product: 4 reachable = 4 behavioral classes.",
+        "quotient_violations": 0,
+        "reachable_count": 4,
+        "title": "Additive independent 2x2 bits",
+        "world_id": "A1"
+      },
+      {
+        "N_A": 2,
+        "N_B": 2,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 4,
+        "class_count_bfs": 2,
+        "class_count_moore": 2,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 1,
+        "dual_exact_match": true,
+        "equivalent_pairs": 0,
+        "max_witness_len": 1,
+        "notes": "Reachability invariant collapses 4 -> 2 classes (below bit-additivity).",
+        "quotient_violations": 0,
+        "reachable_count": 2,
+        "title": "Reductive synchronized bits (invariant xA==xB)",
+        "world_id": "A2"
+      },
+      {
+        "N_A": 2,
+        "N_B": 2,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 4,
+        "class_count_bfs": 4,
+        "class_count_moore": 4,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 6,
+        "dual_exact_match": true,
+        "equivalent_pairs": 0,
+        "forbidden_states_exposed": 2,
+        "max_witness_len": 1,
+        "notes": "Independent toggle breaks xA==xB, exposing 2 forbidden states.",
+        "quotient_violations": 0,
+        "reachable_count": 4,
+        "title": "Broken invariant control (independent TOGGLE_A)",
+        "world_id": "A2_broken"
+      },
+      {
+        "N_A": 4,
+        "N_B": 2,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 8,
+        "class_count_bfs": 4,
+        "class_count_moore": 4,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 24,
+        "dual_exact_match": true,
+        "equivalent_pairs": 4,
+        "max_witness_len": 1,
+        "notes": "Latent bit a unobservable in isolated product -> 8 states collapse to 4 classes.",
+        "quotient_violations": 0,
+        "reachable_count": 8,
+        "title": "A3 isolated reference (no conditional interaction)",
+        "world_id": "A3_ref"
+      },
+      {
+        "N_A": 4,
+        "N_B": 2,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 8,
+        "class_count_bfs": 8,
+        "class_count_moore": 8,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 28,
+        "dual_exact_match": true,
+        "equivalent_pairs": 0,
+        "max_witness_len": 3,
+        "notes": "Conditional flip distinguishes hidden a via suffix (TOGGLE_B?), COND_FLIP, READ_X -> expands 4 -> 8 classes.",
+        "quotient_violations": 0,
+        "reachable_count": 8,
+        "title": "A3 expanded contract (x ^= a when b=1)",
+        "world_id": "A3_exp"
+      },
+      {
+        "N_A": 4,
+        "N_B": 2,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 8,
+        "class_count_bfs": 8,
+        "class_count_moore": 8,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 28,
+        "dual_exact_match": true,
+        "equivalent_pairs": 0,
+        "max_witness_len": 3,
+        "notes": "All 8 classes reachable and distinguishable without oracle when SET_A_1 is public.",
+        "quotient_violations": 0,
+        "reachable_count": 8,
+        "title": "A3 reachable from reset (0,0,0) with SET_A_1",
+        "world_id": "A3_pub"
+      },
+      {
+        "N_A": 1,
+        "N_B": 2,
+        "N_Z": 3,
+        "all_states_live": true,
+        "cartesian_bound": 6,
+        "class_count_bfs": 6,
+        "class_count_moore": 6,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 15,
+        "dual_exact_match": true,
+        "equivalent_pairs": 0,
+        "max_witness_len": 2,
+        "naive_omit_z_pair_violations": 12,
+        "notes": "Full Q=(xB,z) closes with 6 classes / 0 violations; omitting z breaks closure on 12 reachable pairs.",
+        "quotient_violations": 0,
+        "reachable_count": 6,
+        "title": "Interface queue pending bit z in {empty,0,1}",
+        "world_id": "A4"
+      },
+      {
+        "AB_on_x0_B_first": 1,
+        "BA_on_x0_A_first": 2,
+        "N_A": 8,
+        "N_B": 1,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 8,
+        "class_count_bfs": 8,
+        "class_count_moore": 8,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 28,
+        "dual_exact_match": true,
+        "equivalent_pairs": 0,
+        "linear_commutator_verified": true,
+        "max_witness_len": 1,
+        "notes": "B(A(0))=2 != A(B(0))=1; [B,A] shift verified=True. Sequential noncommutativity != synergy.",
+        "quotient_violations": 0,
+        "reachable_count": 8,
+        "title": "Noncommuting mod-8 A(x)=x+1, B(x)=2x (x0=0)",
+        "world_id": "A5"
+      },
+      {
+        "N_A": 4,
+        "N_B": 1,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 4,
+        "class_count_bfs": 4,
+        "class_count_moore": 4,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 6,
+        "dual_exact_match": true,
+        "equivalent_pairs": 0,
+        "exact_commutation": true,
+        "max_witness_len": 1,
+        "notes": "Exact commutation AB==BA across all Z_8 verified: True.",
+        "quotient_violations": 0,
+        "reachable_count": 4,
+        "title": "Commuting positive control (x+2, x+4 mod 8)",
+        "world_id": "A5_comm_ctrl"
+      },
+      {
+        "N_A": 78,
+        "N_B": 1,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 78,
+        "class_count_bfs": 13,
+        "class_count_moore": 13,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 2224,
+        "dual_exact_match": true,
+        "equivalent_pairs": 779,
+        "max_witness_len": 3,
+        "notes": "valid_live=True, deliv_stale=True, race_stale=True, unseen_glob_stale=True",
+        "quotient_violations": 0,
+        "reachable_count": 78,
+        "title": "Authority race policy=unchecked",
+        "world_id": "A7_unchecked"
+      },
+      {
+        "N_A": 78,
+        "N_B": 1,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 78,
+        "class_count_bfs": 25,
+        "class_count_moore": 25,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 2471,
+        "dual_exact_match": true,
+        "equivalent_pairs": 532,
+        "max_witness_len": 3,
+        "notes": "valid_live=True, deliv_stale=True, race_stale=True, unseen_glob_stale=True",
+        "quotient_violations": 0,
+        "reachable_count": 78,
+        "title": "Authority race policy=prepare_only",
+        "world_id": "A7_prepare_only"
+      },
+      {
+        "N_A": 46,
+        "N_B": 1,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 46,
+        "class_count_bfs": 11,
+        "class_count_moore": 11,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 472,
+        "dual_exact_match": true,
+        "equivalent_pairs": 563,
+        "max_witness_len": 3,
+        "notes": "valid_live=True, deliv_stale=False, race_stale=False, unseen_glob_stale=True",
+        "quotient_violations": 0,
+        "reachable_count": 46,
+        "title": "Authority race policy=commit_verify",
+        "world_id": "A7_commit_verify"
+      },
+      {
+        "N_A": 46,
+        "N_B": 1,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 46,
+        "class_count_bfs": 11,
+        "class_count_moore": 11,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 472,
+        "dual_exact_match": true,
+        "equivalent_pairs": 563,
+        "max_witness_len": 3,
+        "notes": "valid_live=True, deliv_stale=False, race_stale=False, unseen_glob_stale=True",
+        "quotient_violations": 0,
+        "reachable_count": 46,
+        "title": "Authority race policy=atomic_cas",
+        "world_id": "A7_atomic_cas"
+      },
+      {
+        "N_A": 46,
+        "N_B": 1,
+        "N_Z": 1,
+        "all_states_live": true,
+        "cartesian_bound": 46,
+        "class_count_bfs": 6,
+        "class_count_moore": 6,
+        "closure_bound_holds": true,
+        "distinguished_pairs": 465,
+        "dual_exact_match": true,
+        "equivalent_pairs": 570,
+        "max_witness_len": 2,
+        "notes": "valid_live=True, deliv_stale=False, race_stale=False, unseen_glob_stale=True",
+        "quotient_violations": 0,
+        "reachable_count": 46,
+        "title": "Authority race policy=serialized",
+        "world_id": "A7_serialized"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "kestrel-phase-i.ia01-root-partition-receipt.v1",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "partition_version": "V03",
+  "partition_manifest_path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/TRAIN_ROOT_PARTITION_IA01_V03.json",
+  "partition_manifest_sha256": "02fc3bdf3b23e2150fca928332174f7a42a9bd71473e5f172de0bb676ab6b5a5",
+  "generator_path": "experiments/kestrel-phase-i-perception-slope-v01/src/build_train_root_partition.py",
+  "generator_sha256": "f6d8c0e6ffaf2b7d0ed7deebb364bd3e385463365757e5d511382ab28562a86c",
+  "generator_read_policy": "TRAIN and DEV input text/source-map metadata only; no target annotations and no model contact",
+  "audit": {
+    "train_documents": 2793,
+    "train_roots": 800,
+    "dev_documents": 640,
+    "dev_roots": 160,
+    "connected_root_components": 706,
+    "multi_root_train_documents": 18,
+    "train_dev_root_overlap": 0,
+    "train_internal_exact_duplicate_text_groups": 0,
+    "exact_train_dev_duplicate_rows": 0
+  },
+  "partition_counts": {
+    "train_fit": {
+      "roots": 562,
+      "documents": 1954,
+      "roots_by_family": {"B1": 72, "B2": 70, "B3": 70, "B4": 70, "B5": 70, "B6": 70, "B7": 70, "B8": 70}
+    },
+    "train_calibration": {
+      "roots": 119,
+      "documents": 420,
+      "roots_by_family": {"B1": 14, "B2": 15, "B3": 15, "B4": 15, "B5": 15, "B6": 15, "B7": 15, "B8": 15}
+    },
+    "train_validation": {
+      "roots": 119,
+      "documents": 419,
+      "roots_by_family": {"B1": 14, "B2": 15, "B3": 15, "B4": 15, "B5": 15, "B6": 15, "B7": 15, "B8": 15}
+    }
+  },
+  "preserved_superseded_attempts": [
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/TRAIN_ROOT_PARTITION_IA01_V01_UNSTRATIFIED_SUPERSEDED.json",
+      "sha256": "99e1b43227e9841f4d2bc2d8823b3656e7ba3517415235fd6905d9e5dd02187a",
+      "reason": "B1 received no TRAIN-validation roots"
+    },
+    {
+      "path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/TRAIN_ROOT_PARTITION_IA01_V02_UNSTRATIFIED_SUPERSEDED.json",
+      "sha256": "34a7ea92835815711f2c8075bbb47c415de4088bbb0c52c35bc728159bf70a75",
+      "reason": "cross-family linked components left B1 imbalanced"
+    }
+  ],
+  "model_fitting_started": false,
+  "dev_targets_used_for_training": false
+}

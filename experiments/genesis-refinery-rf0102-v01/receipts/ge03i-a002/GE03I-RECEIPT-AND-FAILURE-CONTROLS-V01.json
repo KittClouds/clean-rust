@@ -1,0 +1,64 @@
+{
+  "schema": "genesis.ge03i.receipt-failure-controls/v1",
+  "status": "passed_with_preserved_harness_failures",
+  "successful_test_controls": [
+    "malformed_requests_produce_machine_readable_failure_receipts",
+    "malformed_manifest_and_corrupt_representation_are_rejected_by_the_cli",
+    "inspection_preserves_all_pinned_fixture_files_and_last_write_times",
+    "completed_receipt_can_be_written_with_create_new_semantics",
+    "bounded receipt size and fallback failure receipt",
+    "valid empty result exit 0",
+    "incomplete graph cutoff exit 5",
+    "access refusal exit 4"
+  ],
+  "corrected_release_controls": [
+    {
+      "control": "permission_revoked",
+      "receipt": "RAW-RELEASE-R02-PERMISSION.json",
+      "receipt_sha256": "622bbb505676e3d0ed001314baa182b03f304673956b9a7457ca01f547710ce0",
+      "disposition": "refused_access",
+      "failed_stage": null,
+      "reason": null,
+      "exit_code": 4,
+      "source_bytes_returned": 0
+    },
+    {
+      "control": "ambiguous_mapping",
+      "receipt": "RAW-RELEASE-R02-AMBIGUOUS.json",
+      "receipt_sha256": "c65f5de459ebf3fe5b1b63644322741911a4b69167ab4b98afe1f48c75f7b3c1",
+      "disposition": "incomplete",
+      "failed_stage": null,
+      "reason": null,
+      "exit_code": 5,
+      "source_bytes_returned": 0
+    },
+    {
+      "control": "budget_cutoff",
+      "receipt": "RAW-RELEASE-R02-BUDGET.json",
+      "receipt_sha256": "4960733575b44a40cc7972c2bb445f868eb6480d43b3ef91c12ffbd9b8df6d72",
+      "disposition": "incomplete",
+      "failed_stage": null,
+      "reason": null,
+      "exit_code": 5,
+      "source_bytes_returned": 0
+    },
+    {
+      "control": "valid_empty",
+      "receipt": "RAW-RELEASE-R02-EMPTY.json",
+      "receipt_sha256": "2b5a37d4f9e3406c116121d340cf1c55d5ede870958a3c260e5ec6abf301f2fc",
+      "disposition": "valid_empty",
+      "failed_stage": null,
+      "reason": null,
+      "exit_code": 0,
+      "source_bytes_returned": 0
+    }
+  ],
+  "earlier_attempts_preserved": [
+    "RAW-RELEASE-PERMISSION-REVOKED.json",
+    "RAW-RELEASE-AMBIGUOUS-CHUNK.json",
+    "RAW-RELEASE-BUDGET-CUTOFF.json",
+    "RAW-RELEASE-VALID-EMPTY.json"
+  ],
+  "earlier_harness_defect": "PowerShell shallow-copy mutation caused early standalone controls to inherit a wrong source namespace. The initial failures remain preserved; request generation was corrected by deep JSON deserialization and rerun as R02.",
+  "default_output_source_text": "Omitted unless request opt-in and explicit allow flag are both present. Raw explicitly permitted source receipts remain local and are excluded from Library registration."
+}

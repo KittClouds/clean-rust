@@ -1,0 +1,84 @@
+{
+  "schema": "grimoire.gr00.cleanroom.lfm3-generation-probe.v02",
+  "phase": "H11",
+  "date": "2026-12-07",
+  "authorization": "Owner: \"try that and if it doesnt work i'll think of next steps\" (bounded synthetic probes only; no packet content; no author run)",
+  "model": {
+    "file": "D:\\phoenix-models\\lamplight-00\\models\\LFM3-1.7B-Q4_K_M.gguf",
+    "bytes": 1099627808,
+    "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4",
+    "read_in_place": true,
+    "copied": false
+  },
+  "runtime": {
+    "file": "D:\\phoenix-models\\lamplight-00\\runtime\\llama-server.exe",
+    "version": "1.1.0-dev build 12849 commit 84250b88e",
+    "note": "Prism b10685 runtime refused this model: unknown model architecture lfm3."
+  },
+  "flags": "--ctx-size 16384 --n-gpu-layers 99 --flash-attn on --jinja --reasoning off --parallel 1 (loopback only, no LoRA)",
+  "n_ctx_reported": 16384,
+  "probes": [
+    {
+      "name": "short_exact",
+      "content": "PHOENIX_READY",
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 25,
+        "total_tokens": 33,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "wall_s": 2.89,
+      "error": null
+    },
+    {
+      "name": "short_arith",
+      "content": "To find \\(17 \\times 23\\), we can use the distributive property",
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 25,
+        "total_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "wall_s": 1.03,
+      "error": null
+    },
+    {
+      "name": "long_needle",
+      "content": "SYNTHETIC-NEEDLE-4471",
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 13043,
+        "total_tokens": 13055,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      },
+      "wall_s": 85.6,
+      "error": null
+    },
+    {
+      "name": "long_decode",
+      "content": "1. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n2. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n3. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n4. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n5. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n6. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n7. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n8. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n9. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n10. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n11. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n12. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n13. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n14. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n15. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n16. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n17. an ordinary synthetic benchmark entry with filler wording for length calibration only. \n18. an ordinary synthetic benchmark entry with filler wording",
+      "finish": "length",
+      "usage": {
+        "completion_tokens": 300,
+        "prompt_tokens": 13045,
+        "total_tokens": 13345,
+        "prompt_tokens_details": {
+          "cached_tokens": 12527
+        }
+      },
+      "wall_s": 27.39,
+      "error": null
+    }
+  ],
+  "filler_prompt_tokens": 13016,
+  "result": "Loads and runs. Exact short answer and 13k-token needle retrieval pass. Fails instruction following: arithmetic answer was a verbose explanation that hit the 16-token cap, and the counting instruction produced a numbered list of filler lines instead of 1 to 120. Decode speed 13-19 tokens/s, slower than Bonsai (33-42). Not a passing author candidate on this probe set."
+}

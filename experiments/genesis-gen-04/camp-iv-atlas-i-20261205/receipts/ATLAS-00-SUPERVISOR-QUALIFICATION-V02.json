@@ -1,0 +1,232 @@
+{
+  "schema": "genesis.atlas.qualification-receipt/v2",
+  "campaign": "MONOLITH-IV-ATLAS-I-V01",
+  "stage": "ATLAS-00",
+  "supervisor_path": "scripts/atlas_supervisor.py",
+  "supervisor_version": "atlas-supervisor/v2",
+  "supervisor_sha256": "0dea96db97f50272491b4ef04049623916157b105912c5ef50edb39ef582692f",
+  "child_sha256": "9ead8f405d516f0d8ae774fd67edfe7187209fbed1e95990c90f27d780fd2419",
+  "harness_sha256": "46ee13abdddcf8df3d6422e6466a74476f058398f5986c6114e720d1af6cb592",
+  "synthetic_only": true,
+  "independent_review": "pending - not yet performed; this receipt does not establish it",
+  "work_root": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\work\\v2-20261206T005838Z",
+  "tests_total": 25,
+  "tests_passed": 25,
+  "all_passed": true,
+  "results": [
+    {
+      "test": "T1 fresh ledger, successful child charged",
+      "passed": true,
+      "observed": {
+        "rc": 0,
+        "output_high_water": 300000
+      }
+    },
+    {
+      "test": "T2 failed invocation (exit 1) retained and charged",
+      "passed": true,
+      "observed": {
+        "rc": 1,
+        "cumulative_high_water": 600000
+      }
+    },
+    {
+      "test": "T3 crossing recorded, overshoot measured",
+      "passed": true,
+      "observed": {
+        "rc": 0,
+        "stop_reason": "output_ceiling_crossed_at_exit",
+        "high_water": 1300000,
+        "overshoot": 251424
+      }
+    },
+    {
+      "test": "T4 post-crossing admission refused (exit 3), no child launched, refusal charged in ledger",
+      "passed": true,
+      "observed": {
+        "rc": 3,
+        "stop_reason": "admission_refused: output ceiling already reached (1300000 >= 1048576)"
+      }
+    },
+    {
+      "test": "T5 relocated output root refused (exit 4), ledger unchanged",
+      "passed": true,
+      "observed": {
+        "rc": 4,
+        "stderr_tail": "ut-relocated differs from ledger header c:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\work\\v2-20261206t005838z\\a\\out"
+      }
+    },
+    {
+      "test": "T6 deleted output still charged (high-water), admission still refused",
+      "passed": true,
+      "observed": {
+        "rc": 3
+      }
+    },
+    {
+      "test": "T7 nonempty output root at creation refused (exit 4), no ledger created",
+      "passed": true,
+      "observed": {
+        "rc": 4
+      }
+    },
+    {
+      "test": "T8a malformed 63-character digest refused (exit 4) and recorded",
+      "passed": true,
+      "observed": {
+        "rc": 4,
+        "stop_reason": "admission_refused: expected digest for C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\synthetic_child.py is not 64 lowercase hex characters (length 63)"
+      }
+    },
+    {
+      "test": "T8b wrong 64-hex digest refused (exit 4)",
+      "passed": true,
+      "observed": {
+        "rc": 4
+      }
+    },
+    {
+      "test": "T8c correct digest recomputed from bytes, child runs and binding is recorded",
+      "passed": true,
+      "observed": {
+        "rc": 0
+      }
+    },
+    {
+      "test": "T9 streaming child stopped by sampled cumulative output ceiling; overshoot bounded",
+      "passed": true,
+      "observed": {
+        "rc": 124,
+        "stop_reason": "cumulative_output_ceiling",
+        "high_water": 2555904,
+        "overshoot": 458752,
+        "wall_seconds": 2.01
+      }
+    },
+    {
+      "test": "T10 supervisor fault exits 1 and appends a charged ledger row",
+      "passed": true,
+      "observed": {
+        "rc": 1,
+        "stop_reason": "supervisor_error: FileNotFoundError: [WinError 2] CreateProcessW(suspended)"
+      }
+    },
+    {
+      "test": "T11a accounting root containing the output root is refused (exit 4), no ledger created",
+      "passed": true,
+      "observed": {
+        "rc": 4,
+        "stderr_tail": "ation\\work\\v2-20261206t005838z\\g\\out is inside c:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\work\\v2-20261206t005838z\\g; nested roots would be charged twice"
+      }
+    },
+    {
+      "test": "T11b accounting root nested inside the output root is refused (exit 4)",
+      "passed": true,
+      "observed": {
+        "rc": 4,
+        "stderr_tail": "rk\\v2-20261206t005838z\\g\\out\\sub is inside c:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\work\\v2-20261206t005838z\\g\\out; nested roots would be charged twice"
+      }
+    },
+    {
+      "test": "T11c identical accounting root is deduplicated (one root in header, run succeeds)",
+      "passed": true,
+      "observed": {
+        "rc": 0,
+        "header_roots": [
+          "c:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\work\\v2-20261206t005838z\\g2\\out"
+        ]
+      }
+    },
+    {
+      "test": "T12a job write counter sees 20 MiB written then deleted; retained growth stays small; exposure recorded",
+      "passed": true,
+      "observed": {
+        "rc": 0,
+        "write_transfer_bytes": 20971520,
+        "retained_high_water": 0,
+        "exposure": 20971520
+      }
+    },
+    {
+      "test": "T12b write-transfer limit stops the child on the monotonic write counter",
+      "passed": true,
+      "observed": {
+        "rc": 124,
+        "stop_reason": "write_transfer_limit",
+        "write_transfer_high_water": 20971520,
+        "retained_high_water": 20971520
+      }
+    },
+    {
+      "test": "T12c documented limitation: the retained-output ceiling does not stop write-then-delete (sampled safeguard)",
+      "passed": true,
+      "observed": {
+        "rc": 0,
+        "stop_reason": null,
+        "retained_high_water": 0,
+        "exposure": 20971520
+      }
+    },
+    {
+      "test": "T13a supervisor killed mid-child: the child dies with it (kill-on-close) and an orphan start row remains",
+      "passed": true,
+      "observed": {
+        "child_pid": 5152,
+        "child_alive_after_supervisor_kill": false,
+        "orphan_start_rows": 1
+      }
+    },
+    {
+      "test": "T13b stale lock from the killed supervisor blocks admission (exit 4), ledger unchanged",
+      "passed": true,
+      "observed": {
+        "rc": 4,
+        "stderr_tail": "alification\\work\\v2-20261206t005838z\\i\\ledger.jsonl.lock exists. Another supervisor may be live. Confirm none is running before removing it; a live invocation would otherwise be reconciled as crashed."
+      }
+    },
+    {
+      "test": "T13c restart reconciles the orphaned invocation as charged (wall >= elapsed since start, write unknown)",
+      "passed": true,
+      "observed": {
+        "rc": 0,
+        "reconciled_wall_seconds": 3.39428,
+        "orphan_index": 2
+      }
+    },
+    {
+      "test": "T14 present ledger lock refuses admission (exit 4) and creates no ledger",
+      "passed": true,
+      "observed": {
+        "rc": 4
+      }
+    },
+    {
+      "test": "T15 ledger placed inside the output root is refused (exit 4), no ledger created",
+      "passed": true,
+      "observed": {
+        "rc": 4,
+        "stderr_tail": "er c:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-atlas-i-20261205\\qualification\\work\\v2-20261206t005838z\\k\\out\\ledger.jsonl lies inside an accounting root; its own growth would be charged"
+      }
+    },
+    {
+      "test": "T16 torn ledger line is refused (exit 4) and the file is left byte-for-byte unchanged",
+      "passed": true,
+      "observed": {
+        "rc": 4,
+        "stderr_tail": "REFUSED: ledger line 4 is not valid JSON (Unterminated string starting at: line 1 column 16 (char 15)); a torn append is not auto-repaired. Inspect the ledger and the lock before continuing."
+      }
+    },
+    {
+      "test": "T17 start receipt precedes finish with same index; binding refusal writes no start row; supervisor hash recorded",
+      "passed": true,
+      "observed": {
+        "start_before_finish": true,
+        "no_start_for_refused_binding": true,
+        "rc_refused": 4,
+        "supervisor_sha_recorded": true
+      }
+    }
+  ],
+  "generated_utc": "2026-12-06T00:58:55+00:00",
+  "synthetic_output_bytes_on_disk": 26269424
+}

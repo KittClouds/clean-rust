@@ -1,0 +1,68 @@
+{
+  "schema": "genesis.ig01m.a002.storage-resource/v1",
+  "attempt_id": "genesis-camp-iv-ig01m-20261204-a002",
+  "recorded_utc": "2026-12-04T11:27:59.785106+00:00",
+  "status": "bounded_compile_only_execution_stopped",
+  "enforcement": {
+    "windows_job_object": true,
+    "job_memory_limit_bytes": 4294967296,
+    "job_limit_flags_readback": 8704,
+    "job_kill_on_close": true,
+    "fixed_scratch_volume_max_bytes": 6442450944,
+    "fixed_output_volume_max_bytes": 805306368,
+    "total_temporary_disk_hard_cap_bytes": 8589934592,
+    "diagnostic_output_hard_cap_bytes": 1073741824
+  },
+  "volumes": {
+    "scratch": {
+      "size_bytes": 6424621056,
+      "disk_number": 4,
+      "label": "IG01M_A002_SCRATCH",
+      "attached": true,
+      "vhdx_max_bytes": 6442450944,
+      "vhdx_file_bytes": 104857600,
+      "drive": "I:",
+      "vhd_path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-ig01m-20261204-a002\\bounded-media\\ig01m-a002-scratch.vhdx",
+      "filesystem": "NTFS"
+    },
+    "diagnostic_output": {
+      "size_bytes": 788459520,
+      "disk_number": 5,
+      "label": "IG01M_A002_OUTPUT",
+      "attached": true,
+      "vhdx_max_bytes": 805306368,
+      "vhdx_file_bytes": 104857600,
+      "drive": "J:",
+      "vhd_path": "C:\\code land\\clean-rust\\experiments\\genesis-gen-04\\camp-iv-ig01m-20261204-a002\\bounded-media\\ig01m-a002-output.vhdx",
+      "filesystem": "NTFS"
+    },
+    "a001_G_H_untouched": true
+  },
+  "observed": {
+    "compile_check_launches": 4,
+    "cumulative_supervised_seconds": 66.447,
+    "peak_job_commit_bytes": 438837248,
+    "peak_temporary_disk_bytes_during_supervised_runs": 613545500,
+    "peak_diagnostic_output_bytes_during_supervised_runs": 1635171,
+    "temporary_output_files_copied_to_attempt_root_bytes": 1640070,
+    "cargo_registry_input_bytes_staged": 198726512,
+    "cargo_registry_packages_staged": 70,
+    "locked_registry_packages_total": 80,
+    "current_VHDX_file_bytes_total_at_receipt_creation": 209715200,
+    "attempt_root_non_VHDX_file_bytes_at_receipt_creation": 2829985
+  },
+  "resource_ceiling_status": {
+    "private_commit": "within cap",
+    "temporary_disk": "within cap",
+    "diagnostic_output": "within cap",
+    "time": "within cap",
+    "release_builds": "0 of 8",
+    "check_test_verifier_launches": "4 of 24"
+  },
+  "accounting_boundary": "Peak values are observed across the four supervised compile checks. Post-run closeout files are separately inventoried; their small sizes remain far below unused disk headroom. VHDX files are counted as backing files, not double-counted with their virtual contents.",
+  "a001_consumption_separate": {
+    "supervised_seconds": 84.3298751,
+    "storage_touched": false
+  },
+  "cleanup": "a002 VHDX remain mounted and preserved. No a001 disk was detached, deleted, read or modified."
+}

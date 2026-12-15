@@ -1,0 +1,305 @@
+{
+  "attempt_id": "A3-assoc-recall-cmm-vs-ctm-cpu-screen-20261212-01",
+  "contrasts_ctm_minus_cmm": {
+    "model_runtime_ratio_cmm_over_ctm": 2.956974952038304,
+    "parameter_ratio_cmm_over_ctm": 2.879933153361615,
+    "test_bit_accuracy_ctm_minus_cmm": 0.0035416682561237867,
+    "test_loss_ctm_minus_cmm": -0.0029964248339334754,
+    "test_vector_accuracy_ctm_minus_cmm": 0.008680556217829372
+  },
+  "limitations": [
+    "Reduced-scale screen: width 64, 1600 generated samples per epoch, and 80 epochs rather than the full upstream script configuration.",
+    "Only associative recall was run; copy, priority-sort, and few-shot regression remain unrun.",
+    "Three seeds per model are descriptive; no inferential test or qualification claim is made.",
+    "Final test metrics come from the upstream task harness; the same seed labels do not establish paired sample streams across architectures.",
+    "This does not establish cross-implementation parity or any of H1-H6.",
+    "Process CPU totals are sampled lower bounds from the launcher and descendant process counters."
+  ],
+  "models": {
+    "CMM": {
+      "model_runtime_seconds": {
+        "max": 1195.7450125999749,
+        "mean": 1165.654338566664,
+        "min": 1138.8859628001228,
+        "sample_sd": 28.574746461964455
+      },
+      "n_seeds": 3,
+      "parameter_count": 44806,
+      "process_tree_cpu_seconds_lower_bound": 13710.796999999999,
+      "runs": [
+        {
+          "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-0\\.hydra\\config.yaml",
+          "model": "CMM",
+          "model_runtime_seconds": 1138.8859628001228,
+          "parameter_count": 44806,
+          "process_tree_cpu_hours_lower_bound": 1.245,
+          "process_tree_cpu_seconds_lower_bound": 4482.0,
+          "run": "CMM-seed-0",
+          "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+          "seed": 0,
+          "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-0\\summary.json",
+          "test_metrics": {
+            "bit_accuracy": 0.797708330154419,
+            "loss": 0.39930122196674345,
+            "vector_accuracy": 0.36291666716337206
+          }
+        },
+        {
+          "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-1\\.hydra\\config.yaml",
+          "model": "CMM",
+          "model_runtime_seconds": 1162.3320402998943,
+          "parameter_count": 44806,
+          "process_tree_cpu_hours_lower_bound": 1.260942,
+          "process_tree_cpu_seconds_lower_bound": 4539.391,
+          "run": "CMM-seed-1",
+          "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+          "seed": 1,
+          "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-1\\summary.json",
+          "test_metrics": {
+            "bit_accuracy": 0.7982986116409302,
+            "loss": 0.39488476753234864,
+            "vector_accuracy": 0.3699999988079071
+          }
+        },
+        {
+          "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-2\\.hydra\\config.yaml",
+          "model": "CMM",
+          "model_runtime_seconds": 1195.7450125999749,
+          "parameter_count": 44806,
+          "process_tree_cpu_hours_lower_bound": 1.302613,
+          "process_tree_cpu_seconds_lower_bound": 4689.406,
+          "run": "CMM-seed-2",
+          "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+          "seed": 2,
+          "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-2\\summary.json",
+          "test_metrics": {
+            "bit_accuracy": 0.8002083325386047,
+            "loss": 0.3942926979064941,
+            "vector_accuracy": 0.3685416650772095
+          }
+        }
+      ],
+      "test_metrics": {
+        "bit_accuracy": {
+          "max": 0.8002083325386047,
+          "mean": 0.7987384247779846,
+          "min": 0.797708330154419,
+          "sample_sd": 0.0013067439216915353
+        },
+        "loss": {
+          "max": 0.39930122196674345,
+          "mean": 0.39615956246852874,
+          "min": 0.3942926979064941,
+          "sample_sd": 0.002736814738433514
+        },
+        "vector_accuracy": {
+          "max": 0.3699999988079071,
+          "mean": 0.3671527770161629,
+          "min": 0.36291666716337206,
+          "sample_sd": 0.003740341472540477
+        }
+      }
+    },
+    "CTM": {
+      "model_runtime_seconds": {
+        "max": 406.7096651000902,
+        "mean": 394.2050093333237,
+        "min": 371.1750058999751,
+        "sample_sd": 19.969106358169874
+      },
+      "n_seeds": 3,
+      "parameter_count": 15558,
+      "process_tree_cpu_seconds_lower_bound": 4579.312,
+      "runs": [
+        {
+          "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-0\\.hydra\\config.yaml",
+          "model": "CTM",
+          "model_runtime_seconds": 371.1750058999751,
+          "parameter_count": 15558,
+          "process_tree_cpu_hours_lower_bound": 0.400786,
+          "process_tree_cpu_seconds_lower_bound": 1442.828,
+          "run": "CTM-seed-0",
+          "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+          "seed": 0,
+          "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-0\\summary.json",
+          "test_metrics": {
+            "bit_accuracy": 0.8007291674613952,
+            "loss": 0.3930447870492935,
+            "vector_accuracy": 0.36812499910593033
+          }
+        },
+        {
+          "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-1\\.hydra\\config.yaml",
+          "model": "CTM",
+          "model_runtime_seconds": 404.7303569999058,
+          "parameter_count": 15558,
+          "process_tree_cpu_hours_lower_bound": 0.435781,
+          "process_tree_cpu_seconds_lower_bound": 1568.812,
+          "run": "CTM-seed-1",
+          "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+          "seed": 1,
+          "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-1\\summary.json",
+          "test_metrics": {
+            "bit_accuracy": 0.8024305558204651,
+            "loss": 0.39382903277873993,
+            "vector_accuracy": 0.37875000059604647
+          }
+        },
+        {
+          "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-2\\.hydra\\config.yaml",
+          "model": "CTM",
+          "model_runtime_seconds": 406.7096651000902,
+          "parameter_count": 15558,
+          "process_tree_cpu_hours_lower_bound": 0.435464,
+          "process_tree_cpu_seconds_lower_bound": 1567.672,
+          "run": "CTM-seed-2",
+          "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+          "seed": 2,
+          "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-2\\summary.json",
+          "test_metrics": {
+            "bit_accuracy": 0.803680555820465,
+            "loss": 0.3926155930757523,
+            "vector_accuracy": 0.380625
+          }
+        }
+      ],
+      "test_metrics": {
+        "bit_accuracy": {
+          "max": 0.803680555820465,
+          "mean": 0.8022800930341084,
+          "min": 0.8007291674613952,
+          "sample_sd": 0.0014814359922291189
+        },
+        "loss": {
+          "max": 0.39382903277873993,
+          "mean": 0.39316313763459526,
+          "min": 0.3926155930757523,
+          "sample_sd": 0.0006153162796299435
+        },
+        "vector_accuracy": {
+          "max": 0.380625,
+          "mean": 0.37583333323399226,
+          "min": 0.36812499910593033,
+          "sample_sd": 0.006741121343188369
+        }
+      }
+    }
+  },
+  "qualification": "HOLD",
+  "resource_use": {
+    "cpu_attempt_budget_hours": 10.75,
+    "gpu_used": false,
+    "process_tree_cpu_hours_lower_bound": 5.080585833333333,
+    "process_tree_cpu_seconds_lower_bound": 18290.109,
+    "ram_guard_fraction": 0.75,
+    "retained_attempt_bytes_at_report_time": 7000188
+  },
+  "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+  "runs": [
+    {
+      "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-0\\.hydra\\config.yaml",
+      "model": "CMM",
+      "model_runtime_seconds": 1138.8859628001228,
+      "parameter_count": 44806,
+      "process_tree_cpu_hours_lower_bound": 1.245,
+      "process_tree_cpu_seconds_lower_bound": 4482.0,
+      "run": "CMM-seed-0",
+      "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+      "seed": 0,
+      "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-0\\summary.json",
+      "test_metrics": {
+        "bit_accuracy": 0.797708330154419,
+        "loss": 0.39930122196674345,
+        "vector_accuracy": 0.36291666716337206
+      }
+    },
+    {
+      "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-1\\.hydra\\config.yaml",
+      "model": "CMM",
+      "model_runtime_seconds": 1162.3320402998943,
+      "parameter_count": 44806,
+      "process_tree_cpu_hours_lower_bound": 1.260942,
+      "process_tree_cpu_seconds_lower_bound": 4539.391,
+      "run": "CMM-seed-1",
+      "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+      "seed": 1,
+      "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-1\\summary.json",
+      "test_metrics": {
+        "bit_accuracy": 0.7982986116409302,
+        "loss": 0.39488476753234864,
+        "vector_accuracy": 0.3699999988079071
+      }
+    },
+    {
+      "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-2\\.hydra\\config.yaml",
+      "model": "CMM",
+      "model_runtime_seconds": 1195.7450125999749,
+      "parameter_count": 44806,
+      "process_tree_cpu_hours_lower_bound": 1.302613,
+      "process_tree_cpu_seconds_lower_bound": 4689.406,
+      "run": "CMM-seed-2",
+      "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+      "seed": 2,
+      "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CMM-seed-2\\summary.json",
+      "test_metrics": {
+        "bit_accuracy": 0.8002083325386047,
+        "loss": 0.3942926979064941,
+        "vector_accuracy": 0.3685416650772095
+      }
+    },
+    {
+      "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-0\\.hydra\\config.yaml",
+      "model": "CTM",
+      "model_runtime_seconds": 371.1750058999751,
+      "parameter_count": 15558,
+      "process_tree_cpu_hours_lower_bound": 0.400786,
+      "process_tree_cpu_seconds_lower_bound": 1442.828,
+      "run": "CTM-seed-0",
+      "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+      "seed": 0,
+      "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-0\\summary.json",
+      "test_metrics": {
+        "bit_accuracy": 0.8007291674613952,
+        "loss": 0.3930447870492935,
+        "vector_accuracy": 0.36812499910593033
+      }
+    },
+    {
+      "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-1\\.hydra\\config.yaml",
+      "model": "CTM",
+      "model_runtime_seconds": 404.7303569999058,
+      "parameter_count": 15558,
+      "process_tree_cpu_hours_lower_bound": 0.435781,
+      "process_tree_cpu_seconds_lower_bound": 1568.812,
+      "run": "CTM-seed-1",
+      "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+      "seed": 1,
+      "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-1\\summary.json",
+      "test_metrics": {
+        "bit_accuracy": 0.8024305558204651,
+        "loss": 0.39382903277873993,
+        "vector_accuracy": 0.37875000059604647
+      }
+    },
+    {
+      "config_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-2\\.hydra\\config.yaml",
+      "model": "CTM",
+      "model_runtime_seconds": 406.7096651000902,
+      "parameter_count": 15558,
+      "process_tree_cpu_hours_lower_bound": 0.435464,
+      "process_tree_cpu_seconds_lower_bound": 1567.672,
+      "run": "CTM-seed-2",
+      "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+      "seed": 2,
+      "summary_path": "artifacts\\stage-a\\associative-recall-cpu-v02\\CTM-seed-2\\summary.json",
+      "test_metrics": {
+        "bit_accuracy": 0.803680555820465,
+        "loss": 0.3926155930757523,
+        "vector_accuracy": 0.380625
+      }
+    }
+  ],
+  "schema": "cmm-stage-a-associative-recall-results-v1",
+  "source_commit": "2bdb6a4d9720aa5014cdb13fc9edcea701952fc7",
+  "status": "COMPLETE_REDUCED_SCALE_SCREEN"
+}

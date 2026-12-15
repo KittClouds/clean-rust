@@ -1,0 +1,115 @@
+{
+ "schema": "genesis_o1.resource_accounting/v2",
+ "lifecycle_reconciliation": {
+  "ref": {
+   "baseline_live_bytes": 85160,
+   "peak_live_bytes": 85160,
+   "peak_minus_baseline": 0,
+   "live_after_compact_after_fallback": 85160,
+   "returned_to_baseline_after_compact_after_fallback": true,
+   "observation_gross_bytes_total": 372,
+   "observation_inventory_lengths": [
+    4,
+    5,
+    5,
+    3,
+    0,
+    4,
+    7,
+    0,
+    3
+   ],
+   "retrieval_digests_match_ref": true,
+   "engine_construction_live_bytes": 15466,
+   "observation_digests_match_ref": true
+  },
+  "shadow": {
+   "baseline_live_bytes": 86440,
+   "peak_live_bytes": 86440,
+   "peak_minus_baseline": 0,
+   "live_after_compact_after_fallback": 86440,
+   "returned_to_baseline_after_compact_after_fallback": true,
+   "observation_gross_bytes_total": 372,
+   "observation_inventory_lengths": [
+    4,
+    5,
+    5,
+    3,
+    0,
+    4,
+    7,
+    0,
+    3
+   ],
+   "retrieval_digests_match_ref": true,
+   "engine_construction_live_bytes": 15466,
+   "observation_digests_match_ref": true
+  },
+  "comp": {
+   "baseline_live_bytes": 82344,
+   "peak_live_bytes": 85416,
+   "peak_minus_baseline": 3072,
+   "live_after_compact_after_fallback": 82344,
+   "returned_to_baseline_after_compact_after_fallback": true,
+   "observation_gross_bytes_total": 372,
+   "observation_inventory_lengths": [
+    4,
+    5,
+    5,
+    3,
+    0,
+    4,
+    7,
+    0,
+    3
+   ],
+   "retrieval_digests_match_ref": true,
+   "engine_construction_live_bytes": 15466,
+   "observation_digests_match_ref": true
+  },
+  "compcnt": {
+   "baseline_live_bytes": 82344,
+   "peak_live_bytes": 85416,
+   "peak_minus_baseline": 3072,
+   "live_after_compact_after_fallback": 82344,
+   "returned_to_baseline_after_compact_after_fallback": true,
+   "observation_gross_bytes_total": 372,
+   "observation_inventory_lengths": [
+    4,
+    5,
+    5,
+    3,
+    0,
+    4,
+    7,
+    0,
+    3
+   ],
+   "retrieval_digests_match_ref": true,
+   "engine_construction_live_bytes": 15466,
+   "observation_digests_match_ref": true
+  }
+ },
+ "exact_checks": {
+  "historical_arrays_bytes_8_docs": 3072,
+  "compact_ordinal_bytes_8_docs": 256,
+  "compact_fallback_live_increase_bytes_measured": 3072,
+  "compact_fallback_live_increase_predicted": 3072,
+  "fallback_increase_matches_prediction": true,
+  "ref_minus_comp_baseline_bytes_measured": 2816,
+  "ref_minus_comp_predicted": 2816,
+  "ref_minus_comp_matches_prediction": true
+ },
+ "projection_10k_bytes": {
+  "historical_arrays": 3840000,
+  "compact_ordinal": 320000,
+  "resident_saving": 3520000
+ },
+ "projection_100k_bytes": {
+  "historical_arrays": 38400000,
+  "compact_ordinal": 3200000,
+  "resident_saving": 35200000
+ },
+ "per_query_allocation_final": "identical reference vs compact on all five populations (see O1_ALLOCATION_RESULTS_V02.json)",
+ "requested_vs_gross": "live = net requested bytes (alloc minus dealloc); gross = all allocation requests; observation gross bytes are the inventory clone and output (36-84 B on this fixture)"
+}

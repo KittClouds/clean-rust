@@ -1,0 +1,17 @@
+{
+  "schema": "genesis.ge03i.direct-api-parity/v1",
+  "status": "passed",
+  "test": "cli_matches_direct_api_for_both_graph_providers_and_explicit_source_read",
+  "test_target": "genesis-inspect/tests/cli_controls.rs",
+  "providers": [
+    "transient_csr",
+    "parent_bound_mmap_sidecar"
+  ],
+  "assertions": [
+    "CLI deterministic projection equals direct API projection for each provider",
+    "reverse source resolution returns the exact pinned UTF-8 slice",
+    "topology oracle reports exact_match"
+  ],
+  "final_test_target_result": "12/12 Inspector CLI integration controls passed in final workspace run",
+  "limitations": "API parity is within the synthetic GE-03C fixture; it is not general semantic or production qualification."
+}

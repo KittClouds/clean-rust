@@ -1,0 +1,763 @@
+{
+  "schema": "CHIASMA-BCI02-FOUNDATION-BCI01-EXECUTABLE-PROVENANCE-SNAPSHOT-V01",
+  "sampled_at_utc": "2026-12-15T00:58:54.0798834Z",
+  "predecessor_workspace": "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01",
+  "target_directory": "D:\\abyss-chiasma-bci01-target",
+  "source_manifest": {
+    "path": "results/SOURCE-MANIFEST-V02.json",
+    "sha256": "7484b8ab29e6241a0562db32735bdabd7ac275df2127c3a51d5cc4532cdde382",
+    "native_source_pins": [
+      {
+        "bytes": 519,
+        "path": "stages/alternative_bodies/Cargo.toml",
+        "sha256": "cff84f1d9e3dab84b570e01039e87e52b9864300ef2f525d2ff9950d00324e1c"
+      },
+      {
+        "bytes": 9196,
+        "path": "stages/alternative_bodies/Cargo.lock",
+        "sha256": "a17284bed74094fcd69d5af0e820f42c3662d398391bbc67b345093e0e29c91a"
+      },
+      {
+        "bytes": 23156,
+        "path": "stages/alternative_bodies/src/bin/stage_e.rs",
+        "sha256": "069b9efbeb1355c8acd3c6a6a2292625c4183c3a9ea5f107a38c725c9ffc9872"
+      },
+      {
+        "bytes": 9157,
+        "path": "scripts/stage_e_independent_oracle.py",
+        "sha256": "08473910d86946758d7ebf9db3973f97a5b0f2be8ba0b4ee6ced1a1228c08c16"
+      }
+    ]
+  },
+  "terminal_manifest": {
+    "path": "results/TERMINAL-ARTIFACT-SHA256-MANIFEST-V01.json",
+    "sha256": "0e173af0574f3e202d9bd87763eff6c3d8e25ef958ae2f7fb564c77c2621b8e2",
+    "declared_local_files": 696,
+    "external_target_excluded": true
+  },
+  "cargo_invocations": {
+    "count": 22,
+    "all_explicitly_target_d": true,
+    "successful": 19,
+    "failed_preserved": 3,
+    "sampled_cpu_seconds_sum": 321.609375,
+    "wall_seconds_sum": 232.7552409,
+    "receipts": [
+      {
+        "file": "STAGE-B-CARGO-GUARD-RECEIPT-001-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "run",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\Cargo.toml",
+          "--release",
+          "--offline",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--jobs",
+          "2",
+          "--bin",
+          "stage_b"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 2.3125,
+        "wall_seconds": 0.7759215,
+        "peak_process_tree_working_set_sampled_bytes": 121597952,
+        "free_space_start_bytes": 396451889152
+      },
+      {
+        "file": "STAGE-B-CARGO-GUARD-RECEIPT-002-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\Cargo.toml",
+          "--release",
+          "--offline",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--jobs",
+          "2",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 0.40625,
+        "wall_seconds": 1.1029165,
+        "peak_process_tree_working_set_sampled_bytes": 46723072,
+        "free_space_start_bytes": 396451864576
+      },
+      {
+        "file": "STAGE-CD-CARGO-GUARD-RECEIPT-001-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 101,
+        "cpu_seconds_sampled_upper_bound": 4.28125,
+        "wall_seconds": 8.9200479,
+        "peak_process_tree_working_set_sampled_bytes": 369557504,
+        "free_space_start_bytes": 395823271936
+      },
+      {
+        "file": "STAGE-CD-CARGO-GUARD-RECEIPT-002-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 101,
+        "cpu_seconds_sampled_upper_bound": 0.265625,
+        "wall_seconds": 1.1412235,
+        "peak_process_tree_working_set_sampled_bytes": 153608192,
+        "free_space_start_bytes": 395807821824
+      },
+      {
+        "file": "STAGE-CD-CARGO-GUARD-RECEIPT-003-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 34.734375,
+        "wall_seconds": 27.6697443,
+        "peak_process_tree_working_set_sampled_bytes": 385564672,
+        "free_space_start_bytes": 395798343680
+      },
+      {
+        "file": "STAGE-CD-CARGO-GUARD-RECEIPT-004-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "run",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--bin",
+          "chiasma-bci01-alternative-bodies",
+          "--",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\results\\stage-cd-a001"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 17.171875,
+        "wall_seconds": 12.0334963,
+        "peak_process_tree_working_set_sampled_bytes": 179535872,
+        "free_space_start_bytes": 395655532544
+      },
+      {
+        "file": "STAGE-CD-CARGO-GUARD-RECEIPT-005-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 34.015625,
+        "wall_seconds": 24.6204523,
+        "peak_process_tree_working_set_sampled_bytes": 426897408,
+        "free_space_start_bytes": 395584151552
+      },
+      {
+        "file": "STAGE-CD-CARGO-GUARD-RECEIPT-006-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "run",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--bin",
+          "chiasma-bci01-alternative-bodies",
+          "--",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\results\\stage-cd-a002"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 15.984375,
+        "wall_seconds": 11.019599,
+        "peak_process_tree_working_set_sampled_bytes": 172343296,
+        "free_space_start_bytes": 395583827968
+      },
+      {
+        "file": "STAGE-CD-CARGO-GUARD-RECEIPT-007-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 12.78125,
+        "wall_seconds": 8.1596713,
+        "peak_process_tree_working_set_sampled_bytes": 256786432,
+        "free_space_start_bytes": 395583815680
+      },
+      {
+        "file": "STAGE-CD-CARGO-GUARD-RECEIPT-012-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "run",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--bin",
+          "chiasma-bci01-alternative-bodies",
+          "--",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\results\\stage-cd-a003"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 17.9375,
+        "wall_seconds": 12.8055297,
+        "peak_process_tree_working_set_sampled_bytes": 177856512,
+        "free_space_start_bytes": 395563311104
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-001-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "run",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--bin",
+          "stage_e",
+          "--",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\results\\stage-e-a001"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 15.390625,
+        "wall_seconds": 11.109316,
+        "peak_process_tree_working_set_sampled_bytes": 209063936,
+        "free_space_start_bytes": 395580162048
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-002-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 13.15625,
+        "wall_seconds": 8.1159807,
+        "peak_process_tree_working_set_sampled_bytes": 225681408,
+        "free_space_start_bytes": 395578011648
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-003-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "run",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--bin",
+          "stage_e",
+          "--",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\results\\stage-e-a002"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 16.1875,
+        "wall_seconds": 11.6317682,
+        "peak_process_tree_working_set_sampled_bytes": 209502208,
+        "free_space_start_bytes": 395590344704
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-004-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 13.125,
+        "wall_seconds": 8.1053426,
+        "peak_process_tree_working_set_sampled_bytes": 236109824,
+        "free_space_start_bytes": 395571482624
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-005-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "run",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--bin",
+          "stage_e",
+          "--",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\results\\stage-e-a003"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 16.421875,
+        "wall_seconds": 11.7700898,
+        "peak_process_tree_working_set_sampled_bytes": 195538944,
+        "free_space_start_bytes": 395571458048
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-013-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "run",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--bin",
+          "stage_e",
+          "--",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\results\\stage-e-a004"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 18.453125,
+        "wall_seconds": 14.3248391,
+        "peak_process_tree_working_set_sampled_bytes": 199430144,
+        "free_space_start_bytes": 395569963008
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-014-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 12.515625,
+        "wall_seconds": 7.5368518,
+        "peak_process_tree_working_set_sampled_bytes": 227581952,
+        "free_space_start_bytes": 395569917952
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-015-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "run",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--bin",
+          "stage_e",
+          "--",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\results\\stage-e-a005"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 17.78125,
+        "wall_seconds": 13.810483,
+        "peak_process_tree_working_set_sampled_bytes": 198676480,
+        "free_space_start_bytes": 395569942528
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-016-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 101,
+        "cpu_seconds_sampled_upper_bound": 0.1875,
+        "wall_seconds": 0.6639864,
+        "peak_process_tree_working_set_sampled_bytes": 37085184,
+        "free_space_start_bytes": 395569901568
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-017-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 14.015625,
+        "wall_seconds": 8.8795801,
+        "peak_process_tree_working_set_sampled_bytes": 228675584,
+        "free_space_start_bytes": 395569893376
+      },
+      {
+        "file": "STAGE-E-CARGO-GUARD-RECEIPT-018-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "run",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target",
+          "--bin",
+          "stage_e",
+          "--",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\results\\stage-e-a006"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 17.078125,
+        "wall_seconds": 13.2080505,
+        "peak_process_tree_working_set_sampled_bytes": 196489216,
+        "free_space_start_bytes": 395569876992
+      },
+      {
+        "file": "STAGE-EF-CARGO-GUARD-RECEIPT-011-V01.json",
+        "target_directory": "D:\\abyss-chiasma-bci01-target",
+        "cargo_arguments": [
+          "test",
+          "--release",
+          "--offline",
+          "--jobs",
+          "2",
+          "--manifest-path",
+          "C:\\code land\\clean-rust\\experiments\\abyss-chiasma-bci-01-first-incarnation-v01\\stages\\alternative_bodies\\Cargo.toml",
+          "--target-dir",
+          "D:\\abyss-chiasma-bci01-target"
+        ],
+        "exit_code": 0,
+        "cpu_seconds_sampled_upper_bound": 27.40625,
+        "wall_seconds": 15.3503504,
+        "peak_process_tree_working_set_sampled_bytes": 394674176,
+        "free_space_start_bytes": 395571449856
+      }
+    ]
+  },
+  "current_release_executables": [
+    {
+      "relative_path": "release\\chiasma-bci01-alternative-bodies.exe",
+      "bytes": 734720,
+      "last_write_utc": "2026-12-14T20:28:09.0088527Z",
+      "sha256": "08cfd0494426d94d28dfc602f4e6d5d9b068de84c0f36d0e73feddad0cd04219"
+    },
+    {
+      "relative_path": "release\\stage_b.exe",
+      "bytes": 617472,
+      "last_write_utc": "2026-12-14T19:53:23.8147392Z",
+      "sha256": "a0a2c27262432282bd94f91416005d03127449122a9c52a9f5c49c42199fc9be"
+    },
+    {
+      "relative_path": "release\\stage_e.exe",
+      "bytes": 635904,
+      "last_write_utc": "2026-12-14T20:34:55.1149870Z",
+      "sha256": "7436697798b6a82f60b78debb71f9cce21a38347d54c2d9f40d8332613a92809"
+    },
+    {
+      "relative_path": "release\\build\\crossbeam-deque-0eec0390f1971a30\\build_script_build-0eec0390f1971a30.exe",
+      "bytes": 148992,
+      "last_write_utc": "2026-12-14T19:51:00.3922930Z",
+      "sha256": "c636799ff2945ec8e1ce0b5ee6a22d129e7d81c828c078dd10956fd6ff385896"
+    },
+    {
+      "relative_path": "release\\build\\crossbeam-deque-0eec0390f1971a30\\build-script-build.exe",
+      "bytes": 148992,
+      "last_write_utc": "2026-12-14T19:51:00.3922930Z",
+      "sha256": "c636799ff2945ec8e1ce0b5ee6a22d129e7d81c828c078dd10956fd6ff385896"
+    },
+    {
+      "relative_path": "release\\build\\crossbeam-epoch-25695d154441fb8f\\build_script_build-25695d154441fb8f.exe",
+      "bytes": 148992,
+      "last_write_utc": "2026-12-14T19:50:59.0838606Z",
+      "sha256": "650c6c1650c665d304babdb647866a32770dae9aee28f110d1876347e764a9cf"
+    },
+    {
+      "relative_path": "release\\build\\crossbeam-epoch-25695d154441fb8f\\build-script-build.exe",
+      "bytes": 148992,
+      "last_write_utc": "2026-12-14T19:50:59.0838606Z",
+      "sha256": "650c6c1650c665d304babdb647866a32770dae9aee28f110d1876347e764a9cf"
+    },
+    {
+      "relative_path": "release\\build\\crossbeam-utils-61dd70a3c4167648\\build_script_build-61dd70a3c4167648.exe",
+      "bytes": 167936,
+      "last_write_utc": "2026-12-14T19:50:57.2942678Z",
+      "sha256": "0cbd995a6357f7a5a27295d723e89856ae662756a6f4112227a28464f315e870"
+    },
+    {
+      "relative_path": "release\\build\\crossbeam-utils-61dd70a3c4167648\\build-script-build.exe",
+      "bytes": 167936,
+      "last_write_utc": "2026-12-14T19:50:57.2942678Z",
+      "sha256": "0cbd995a6357f7a5a27295d723e89856ae662756a6f4112227a28464f315e870"
+    },
+    {
+      "relative_path": "release\\build\\generic-array-89425445b4b38336\\build_script_build-89425445b4b38336.exe",
+      "bytes": 285696,
+      "last_write_utc": "2026-12-14T19:50:56.4930170Z",
+      "sha256": "ac7a47faf7ea562bb2b031a410279a2686f4f4735b503c43a5df3c6c377055b2"
+    },
+    {
+      "relative_path": "release\\build\\generic-array-89425445b4b38336\\build-script-build.exe",
+      "bytes": 285696,
+      "last_write_utc": "2026-12-14T19:50:56.4930170Z",
+      "sha256": "ac7a47faf7ea562bb2b031a410279a2686f4f4735b503c43a5df3c6c377055b2"
+    },
+    {
+      "relative_path": "release\\build\\num-traits-326841e9bf3fbb30\\build_script_build-326841e9bf3fbb30.exe",
+      "bytes": 353280,
+      "last_write_utc": "2026-12-14T20:14:50.2624793Z",
+      "sha256": "f9e1d69c28cf23be3a0aa99ee5c2ef7d11717740874bc4352d21a15a6716b450"
+    },
+    {
+      "relative_path": "release\\build\\num-traits-326841e9bf3fbb30\\build-script-build.exe",
+      "bytes": 353280,
+      "last_write_utc": "2026-12-14T20:14:50.2624793Z",
+      "sha256": "f9e1d69c28cf23be3a0aa99ee5c2ef7d11717740874bc4352d21a15a6716b450"
+    },
+    {
+      "relative_path": "release\\build\\proc-macro2-15824595b774670f\\build_script_build-15824595b774670f.exe",
+      "bytes": 301568,
+      "last_write_utc": "2026-12-14T19:50:56.0487694Z",
+      "sha256": "854afe1bb0bd2ff293b43d80701f25a16e74ec26fcb796112a71f7dc9fe45084"
+    },
+    {
+      "relative_path": "release\\build\\proc-macro2-15824595b774670f\\build-script-build.exe",
+      "bytes": 301568,
+      "last_write_utc": "2026-12-14T19:50:56.0487694Z",
+      "sha256": "854afe1bb0bd2ff293b43d80701f25a16e74ec26fcb796112a71f7dc9fe45084"
+    },
+    {
+      "relative_path": "release\\build\\quote-42a30251dbad0450\\build_script_build-42a30251dbad0450.exe",
+      "bytes": 253440,
+      "last_write_utc": "2026-12-14T19:50:56.9935797Z",
+      "sha256": "d50e2dd715103571c3a0433ac803c63e9cacbc2d5b28da99141297d453292c01"
+    },
+    {
+      "relative_path": "release\\build\\quote-42a30251dbad0450\\build-script-build.exe",
+      "bytes": 253440,
+      "last_write_utc": "2026-12-14T19:50:56.9935797Z",
+      "sha256": "d50e2dd715103571c3a0433ac803c63e9cacbc2d5b28da99141297d453292c01"
+    },
+    {
+      "relative_path": "release\\build\\rayon-core-a8aa354de89fb869\\build_script_build-a8aa354de89fb869.exe",
+      "bytes": 129024,
+      "last_write_utc": "2026-12-14T19:51:05.3071741Z",
+      "sha256": "1837132c717f1b9cb5e96d6432bc1d0fdb153cdb94fe7a6a0a28f10d0386508f"
+    },
+    {
+      "relative_path": "release\\build\\rayon-core-a8aa354de89fb869\\build-script-build.exe",
+      "bytes": 129024,
+      "last_write_utc": "2026-12-14T19:51:05.3071741Z",
+      "sha256": "1837132c717f1b9cb5e96d6432bc1d0fdb153cdb94fe7a6a0a28f10d0386508f"
+    },
+    {
+      "relative_path": "release\\build\\serde-5e79357b1f4c1d15\\build_script_build-5e79357b1f4c1d15.exe",
+      "bytes": 272384,
+      "last_write_utc": "2026-12-14T19:51:05.1186515Z",
+      "sha256": "65918df0f3ba6db83ba7629289977168548e12b143b43ed7552bced66af6cc1e"
+    },
+    {
+      "relative_path": "release\\build\\serde-5e79357b1f4c1d15\\build-script-build.exe",
+      "bytes": 272384,
+      "last_write_utc": "2026-12-14T19:51:05.1186515Z",
+      "sha256": "65918df0f3ba6db83ba7629289977168548e12b143b43ed7552bced66af6cc1e"
+    },
+    {
+      "relative_path": "release\\build\\serde_core-1c5cabb3cb77866a\\build_script_build-1c5cabb3cb77866a.exe",
+      "bytes": 272384,
+      "last_write_utc": "2026-12-14T19:50:58.8149045Z",
+      "sha256": "3c9866a98d187df17c2208d4f5b6ff699f1568b1f299665a6e2317447053aef4"
+    },
+    {
+      "relative_path": "release\\build\\serde_core-1c5cabb3cb77866a\\build-script-build.exe",
+      "bytes": 272384,
+      "last_write_utc": "2026-12-14T19:50:58.8149045Z",
+      "sha256": "3c9866a98d187df17c2208d4f5b6ff699f1568b1f299665a6e2317447053aef4"
+    },
+    {
+      "relative_path": "release\\build\\serde_json-dce9dbec2a911c34\\build_script_build-dce9dbec2a911c34.exe",
+      "bytes": 170496,
+      "last_write_utc": "2026-12-14T19:51:06.5929141Z",
+      "sha256": "5d50210fd92b4ba787657329a700b73f74891d995e45ed7c059ee861969c7553"
+    },
+    {
+      "relative_path": "release\\build\\serde_json-dce9dbec2a911c34\\build-script-build.exe",
+      "bytes": 170496,
+      "last_write_utc": "2026-12-14T19:51:06.5929141Z",
+      "sha256": "5d50210fd92b4ba787657329a700b73f74891d995e45ed7c059ee861969c7553"
+    },
+    {
+      "relative_path": "release\\build\\zmij-214df411c05fb073\\build_script_build-214df411c05fb073.exe",
+      "bytes": 257536,
+      "last_write_utc": "2026-12-14T19:51:04.6254932Z",
+      "sha256": "b8180ad5e0a4b7db69b864b7b299a44a9abdf9dc651b03981dcc647c667f1e22"
+    },
+    {
+      "relative_path": "release\\build\\zmij-214df411c05fb073\\build-script-build.exe",
+      "bytes": 257536,
+      "last_write_utc": "2026-12-14T19:51:04.6254932Z",
+      "sha256": "b8180ad5e0a4b7db69b864b7b299a44a9abdf9dc651b03981dcc647c667f1e22"
+    },
+    {
+      "relative_path": "release\\deps\\chiasma_bci01_alternative_bodies-072f0f463f0bc41a.exe",
+      "bytes": 1081344,
+      "last_write_utc": "2026-12-14T20:19:28.9695641Z",
+      "sha256": "91a4173ba355b4d86ad8e5c10865fd6386db678195ffbbf7a2d8b4606d1917c4"
+    },
+    {
+      "relative_path": "release\\deps\\chiasma_bci01_alternative_bodies-0ab77c42a97518f3.exe",
+      "bytes": 707584,
+      "last_write_utc": "2026-12-14T20:27:49.4967440Z",
+      "sha256": "a5a4c22f8a7350e0063cb148fa13efd7114017d9497909bc48b6bf655306ee3d"
+    },
+    {
+      "relative_path": "release\\deps\\chiasma_bci01_alternative_bodies.exe",
+      "bytes": 734720,
+      "last_write_utc": "2026-12-14T20:28:09.0088527Z",
+      "sha256": "08cfd0494426d94d28dfc602f4e6d5d9b068de84c0f36d0e73feddad0cd04219"
+    },
+    {
+      "relative_path": "release\\deps\\chiasma_bci01-30241c76b83638c0.exe",
+      "bytes": 707584,
+      "last_write_utc": "2026-12-14T19:53:02.1646769Z",
+      "sha256": "c921e1c228e499f38bada56e9eb06d7383125397316e3302e0d741e75591de03"
+    },
+    {
+      "relative_path": "release\\deps\\stage_b_controls-3cf2732cb6810d47.exe",
+      "bytes": 932864,
+      "last_write_utc": "2026-12-14T19:53:10.3256654Z",
+      "sha256": "6cc840c72d631aa01811cdf03fc8cb1c17384de28c17f255c2532e3124e518b3"
+    },
+    {
+      "relative_path": "release\\deps\\stage_b-52cd29a35e018286.exe",
+      "bytes": 707584,
+      "last_write_utc": "2026-12-14T19:53:16.9706918Z",
+      "sha256": "730a8d347a56b7214eadcd41ab07d48fa07ccd966f5588f5ce90d716d2216ef5"
+    },
+    {
+      "relative_path": "release\\deps\\stage_b.exe",
+      "bytes": 617472,
+      "last_write_utc": "2026-12-14T19:53:23.8147392Z",
+      "sha256": "a0a2c27262432282bd94f91416005d03127449122a9c52a9f5c49c42199fc9be"
+    },
+    {
+      "relative_path": "release\\deps\\stage_e-b5818b51d046597f.exe",
+      "bytes": 707584,
+      "last_write_utc": "2026-12-14T20:34:33.8588219Z",
+      "sha256": "1fcca66889e2f5cb459413bb7aa5cf346fd84611e6538b0b39c07cc1bf6896e7"
+    },
+    {
+      "relative_path": "release\\deps\\stage_e.exe",
+      "bytes": 635904,
+      "last_write_utc": "2026-12-14T20:34:55.1149870Z",
+      "sha256": "7436697798b6a82f60b78debb71f9cce21a38347d54c2d9f40d8332613a92809"
+    }
+  ],
+  "provenance_boundary": {
+    "current_executable_count": 36,
+    "build_time_executable_hashes_in_cargo_receipts": false,
+    "terminal_manifest_includes_external_executables": false,
+    "current_hashes_are_not_historical_build_output_custody": true,
+    "native_source_and_lock_pins_available": true,
+    "read_only_snapshot": true
+  },
+  "qualification": "HOLD"
+}

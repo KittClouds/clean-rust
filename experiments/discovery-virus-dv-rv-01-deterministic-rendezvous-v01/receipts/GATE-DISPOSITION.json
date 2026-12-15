@@ -1,0 +1,24 @@
+{
+  "schema": "dv-rv-01.gate-disposition/v1",
+  "campaign": "discovery-virus-dv-rv-01-deterministic-rendezvous-v01",
+  "overall_qualification": "HOLD",
+  "gates": [
+    { "gate": "RV-G0", "responsibility": "Source custody and owner authority", "status": "PASS", "category": "Integrity", "evidence": "DV7CAP01 (877512 B, sha256 4c5ae2d2...) & DVEKGEN1 (552717 B, sha256 875f8916...) physically verified." },
+    { "gate": "RV-G1", "responsibility": "Complete semantic inventory", "status": "PASS", "category": "Semantic parity", "evidence": "3 disjoint namespaces (15343/10465/9315=35123), flags=63, f32 weights -> f64 accumulation, BC1, U4, deferral verified + 600B diff reconciled." },
+    { "gate": "RV-G2", "responsibility": "Lossless generation intake", "status": "PASS", "category": "Integrity", "evidence": "Dv7CapsuleV1, DvEkGen1, PortableRendezvousGenV2 (DVRVGEN2), GenerationLifecycleManager atomic Locate..Activate..Retire/Restore." },
+    { "gate": "RV-G3", "responsibility": "Integrity and failure recovery", "status": "PASS", "category": "Integrity", "evidence": "12/12 Python + 11/11 Rust corruption/truncation/NaN/failing-verifier rejections preserve prior active generation atomically." },
+    { "gate": "RV-G4", "responsibility": "Exact feature identity preservation", "status": "PASS", "category": "Semantic parity", "evidence": "0 overlaps across namespaces; Base/RF3/RF1 keys preserved bit-exact (no zero-padding conflation)." },
+    { "gate": "RV-G5", "responsibility": "Exact operational recognition parity", "status": "PASS", "category": "Semantic parity", "evidence": "0 mismatches & 0.0 logit/q/u/tp delta across REF0/REF1/REF2(E2,E3,E4) over 24 docs (17,104 cands) and all 14 bench workloads." },
+    { "gate": "RV-G6", "responsibility": "Exact diagnostic contract", "status": "PASS", "category": "Documentation/Interface", "evidence": "DiagnosticAllHeads streams/collects all cands incl rejects across DeferralOn & OA10 (max diff 0.0 vs REF1; separate timing measured)." },
+    { "gate": "RV-G7", "responsibility": "Adversarial verification", "status": "PASS", "category": "Semantic parity", "evidence": "20/20 adversarial/edge/BC1-tie/>256B-RF1 checks PASS; 32/32 RV-NC01..RV-NC32 PASS." },
+    { "gate": "RV-G8", "responsibility": "Complete workload exercise", "status": "PASS", "category": "Economic target", "evidence": "All 14 inherited + dual W7B workloads exercised (3 procs x interleaved 5+30 reps; bounded cap only on unoptimized E0/E1/DIAG if >2500ms)." },
+    { "gate": "RV-G9", "responsibility": "Complete physical expenditure", "status": "PASS", "category": "Economic target", "evidence": "CountingAllocator exact alloc_calls/bytes, serialized vs capacity vs live bytes, peak WS, & lifecycle timings reported under QUIET_HOST_ISOLATED (14.45% CPU)." },
+    { "gate": "RV-G10", "responsibility": "Economic target disposition", "status": "PASS_MET_INCLUDING_STRETCH", "category": "Economic target", "evidence": "W1 p50/p95: RV_E2 32.30/40.38 ms, RV_E3 33.83/43.71 ms, RV_E4 31.07/44.80 ms (beats <=50/<=100 ms target & <=45/<=55 ms stretch; timing waiver unnecessary)." },
+    { "gate": "RV-G11", "responsibility": "Reproducible package and consumer interface", "status": "PASS", "category": "Documentation/Interface", "evidence": "Release binaries dvrv01_run & wm01a_rv01_run + DvRv01Consumer trait + DVRVGEN2 877755 B frozen artifact ready." },
+    { "gate": "RV-G12", "responsibility": "Independent scientific verification", "status": "PASS", "category": "Semantic parity", "evidence": "Clean-room Python & Rust REF1 decoders/evaluators authored by independent_verifier report 0 diffs." },
+    { "gate": "RV-G13", "responsibility": "Registration and lineage", "status": "PASS", "category": "Registration", "evidence": "DV-RV-01 (dv-rv-01-rendezvous:a001) & WM-01A continuation (wm-01a-w04-w2-rv01:a001) registered in Kammi V3 with metadata-only artifacts, derived_from lineage, pain records, consistency & live readback." },
+    { "gate": "RV-G14", "responsibility": "WM-01A consumer binding", "status": "PASS", "category": "Scientific authority", "evidence": "W0.4 WA-G1 PASS with 326 DA-REG + 160 clean DA-SELECT (4 tainted CRAFT excluded, 1,285 M1 edges stripped, 0 DA-FRESH reads)." },
+    { "gate": "RV-G15", "responsibility": "Existing WM-01A continuation and terminal handoff", "status": "PASS", "category": "Scientific hypothesis", "evidence": "W1 Discourse Opportunity Atlas & W2 Oracle Sufficiency (B=2000, 2pp) completed on both Official & OA10; stopped before Phase B." },
+    { "gate": "RV-REC-QUALITY", "responsibility": "Production recognition accuracy & retention", "status": "HOLD_UNMET_INHERITED", "category": "Recognition quality", "evidence": "DV VII G9/G10 recognition gaps preserved honestly; deployment strictly withheld." }
+  ]
+}

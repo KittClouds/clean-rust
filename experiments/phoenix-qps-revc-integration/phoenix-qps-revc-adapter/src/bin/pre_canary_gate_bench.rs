@@ -578,17 +578,8 @@ fn benchmark_expansion_scenario(
 
     for pass in 0..measured_passes {
         for r in responses {
-            let (
-                qlat,
-                clats,
-                n_cands,
-                n_chunked,
-                n_unchunked,
-                n_reads,
-                n_refused,
-                b_read,
-                b_extra,
-            ) = run_one(r);
+            let (qlat, clats, n_cands, n_chunked, n_unchunked, n_reads, n_refused, b_read, b_extra) =
+                run_one(r);
             q_lats.push(qlat);
             c_lats.extend(clats);
             if pass == 0 {
@@ -895,7 +886,8 @@ fn verify_boundary_taxonomy_and_fail_closed(
         store.insert(uri, body.as_bytes().to_vec());
 
         if let Some(top1) = resp.candidates.first() {
-            let chunk_slice = &body[top1.source_provenance.byte_start..top1.source_provenance.byte_end];
+            let chunk_slice =
+                &body[top1.source_provenance.byte_start..top1.source_provenance.byte_end];
             let chunk_low = chunk_slice.to_lowercase();
             let intact_before = chunk_low.contains(tok_a) && chunk_low.contains(tok_b);
 
@@ -1077,7 +1069,10 @@ fn main() -> Result<()> {
 
     let default_cfg = PhoenixRetrievalConfig::default();
     let default_is_incumbent = default_cfg.mode == RetrievalMode::IncumbentL0;
-    assert!(default_is_incumbent, "Default mode MUST remain IncumbentL0!");
+    assert!(
+        default_is_incumbent,
+        "Default mode MUST remain IncumbentL0!"
+    );
 
     let adapter = PhoenixQpsRevCAdapter::build(&docs, ChunkingConfig::default())?;
     let mut tmp_cid = 0u64;
@@ -1133,7 +1128,9 @@ fn main() -> Result<()> {
     let fs_store = FilesystemSourceStore::new(&repo_root);
     let exp_cfg = ContextExpansionConfig::default();
 
-    println!("Measuring Downstream Verified Context Expansion SEPARATELY (InMemory vs Filesystem)...");
+    println!(
+        "Measuring Downstream Verified Context Expansion SEPARATELY (InMemory vs Filesystem)..."
+    );
     let expansion_benchmarks = vec![
         benchmark_expansion_scenario(
             "InMem_Top8_Naive_AllVerified",
@@ -1379,6 +1376,9 @@ fn main() -> Result<()> {
     }
     let f = File::create(&out_path)?;
     serde_json::to_writer_pretty(f, &report)?;
-    println!("Wrote pre-canary gate receipt JSON to {}", out_path.display());
+    println!(
+        "Wrote pre-canary gate receipt JSON to {}",
+        out_path.display()
+    );
     Ok(())
 }

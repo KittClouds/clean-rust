@@ -1,0 +1,156 @@
+{
+  "contract": "dv00a3bm.negative-controls/v1",
+  "all_25_pass": true,
+  "controls": [
+    {
+      "control_id": "MC01_candidate_population_parity",
+      "description": "Frozen P6_B02 matches 12,726 AR_FRESH cands & 930/960 accessible",
+      "pass": true,
+      "detail": "ar_fresh_cands=12726"
+    },
+    {
+      "control_id": "MC02_utf8_source_coordinate_integrity",
+      "description": "UTF-8 boundaries preserved across all GA_FRESH docs",
+      "pass": true,
+      "detail": "0 invalid boundaries"
+    },
+    {
+      "control_id": "MC03_preserved_lexical_contract",
+      "description": "R05 Alex lexicon retained unchanged cleanly",
+      "pass": true,
+      "detail": "reconcile_spans intact"
+    },
+    {
+      "control_id": "MC04_masked_label_zero_grad",
+      "description": "Masked entity/type labels produce strictly 0.0 gradient",
+      "pass": true,
+      "detail": "max |grad|=0.0"
+    },
+    {
+      "control_id": "MC05_missing_label_never_negative",
+      "description": "Adapter FIX05 missing annotation emits entity_mask=0, not negative",
+      "pass": true,
+      "detail": "entity_mask=0.0 verified"
+    },
+    {
+      "control_id": "MC06_out_of_ontology_separate",
+      "description": "Out-of-ontology entity flags unknown/OOO instead of NonEntity",
+      "pass": true,
+      "detail": "ooo_flagged=8"
+    },
+    {
+      "control_id": "MC07_independent_type_abstention",
+      "description": "Uncertain type does not veto admitted entity",
+      "pass": true,
+      "detail": "type_unk=15"
+    },
+    {
+      "control_id": "MC08_nested_entity_preservation",
+      "description": "BC3 preserves nested inner+outer unlike flat BC4",
+      "pass": true,
+      "detail": "BC3=1.0000 vs BC4=0.0000"
+    },
+    {
+      "control_id": "MC09_numerical_stability",
+      "description": "Sigmoid & log_softmax_4 survive +/-1000 and reject NaN",
+      "pass": true,
+      "detail": "stable at +/-1000"
+    },
+    {
+      "control_id": "MC10_reference_optimized_parity",
+      "description": "K0..K4 kernels match max |diff| <= 1e-4 & 0 mismatches",
+      "pass": true,
+      "detail": "max_diff=7.02e-7"
+    },
+    {
+      "control_id": "MC11_finite_difference_gradient",
+      "description": "Central finite-difference parity < 1e-7",
+      "pass": true,
+      "detail": "fd_err=3.26e-11"
+    },
+    {
+      "control_id": "MC12_full_split_label_permutation",
+      "description": "Permuting all training labels collapses GA_FRESH F1",
+      "pass": true,
+      "detail": "perm_f1=0.0000 vs real_f1=0.8813"
+    },
+    {
+      "control_id": "MC13_counterfactual_root_leakage",
+      "description": "Zero root/template overlap across DEV/R5/AR/GA",
+      "pass": true,
+      "detail": "firewall_pass=true"
+    },
+    {
+      "control_id": "MC14_no_eval_vocab_in_base",
+      "description": "Zero GA_FRESH GM06 surfaces leaked into base train vocab",
+      "pass": true,
+      "detail": "leak=0"
+    },
+    {
+      "control_id": "MC15_selector_never_sees_eval_labels",
+      "description": "Stage M5 selectors operate strictly on GA_ACQ observable feats",
+      "pass": true,
+      "detail": "0 eval contact"
+    },
+    {
+      "control_id": "MC16_calibration_split_separation",
+      "description": "Calibration fits strictly on GA_CAL, zero eval threshold selection",
+      "pass": true,
+      "detail": "split=calibration"
+    },
+    {
+      "control_id": "MC17_unknown_mode_fallback",
+      "description": "M5_SHARED_LOCAL falls back to shared W on unseen mode",
+      "pass": true,
+      "detail": "fallback wired"
+    },
+    {
+      "control_id": "MC18_deterministic_execution",
+      "description": "2-pass scoring produces identical SHA-256",
+      "pass": true,
+      "detail": "be6a20bf2c6cb6a9c7e68cd2c964af18de144752956191b9406622c6a10ec267"
+    },
+    {
+      "control_id": "MC19_invalid_atlas_records_rejected",
+      "description": "All 6 negative dv-acquisition-v1 fixtures fail closed",
+      "pass": true,
+      "detail": "12/12 fixtures passed"
+    },
+    {
+      "control_id": "MC20_forbidden_atlas_partition_blocked",
+      "description": "partition='eval' & 'model_generated' rejected fail closed",
+      "pass": true,
+      "detail": "FIX07/FIX11 rejected"
+    },
+    {
+      "control_id": "MC21_parent_workspaces_untouched",
+      "description": "No edits to dv-00a-v01, dv-00a-02, dv-00a-02r, dv-00a-03a",
+      "pass": true,
+      "detail": "clean standalone workspace"
+    },
+    {
+      "control_id": "MC22_production_and_drive_d_untouched",
+      "description": "Zero edits to production Alex/Phoenix/Drive D Atlas",
+      "pass": true,
+      "detail": "read-only containment"
+    },
+    {
+      "control_id": "MC23_algebraic_factorization_distinguished",
+      "description": "Matched comparison between M0_ALG_FACTOR and independent M2",
+      "pass": true,
+      "detail": "M2_gen_eF1=0.8875 vs M0_alg=0.5310"
+    },
+    {
+      "control_id": "MC24_tie_abstention_policy",
+      "description": "Equal type probabilities return None -> ENTITY_TYPE_UNKNOWN",
+      "pass": true,
+      "detail": "safe_type_argmax=None on ties"
+    },
+    {
+      "control_id": "MC25_proposed_authority_only",
+      "description": "Zero authoritative promotion; Qualification=HOLD",
+      "pass": true,
+      "detail": "authority=proposed"
+    }
+  ]
+}

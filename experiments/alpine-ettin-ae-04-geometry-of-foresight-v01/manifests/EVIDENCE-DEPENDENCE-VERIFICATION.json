@@ -1,0 +1,102 @@
+{
+ "schema": "ae04.provenance_geometry/1",
+ "status": "exact_verification_run",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "likelihood_ratio": "9",
+ "results": {
+  "S1_four_replays_of_one_capture": {
+   "naive": "6561/6562",
+   "content": "9/10",
+   "capture": "9/10",
+   "dependence": "9/10",
+   "authority": "9/10"
+  },
+  "S2_four_independent_identical_content": {
+   "naive": "6561/6562",
+   "content": "9/10",
+   "capture": "6561/6562",
+   "dependence": "6561/6562",
+   "authority": "6561/6562",
+   "content_undercount": "9/10"
+  },
+  "S3_four_captures_shared_latent_error": {
+   "naive": "6561/6562",
+   "content": "9/10",
+   "capture": "6561/6562",
+   "dependence": "9/10",
+   "authority": "9/10"
+  },
+  "S4_capture_plus_three_derived": {
+   "naive": "6561/6562",
+   "content": "9/10",
+   "capture": "6561/6562",
+   "dependence": "6561/6562",
+   "authority": "9/10"
+  }
+ },
+ "retraction_check": {
+  "exact": "729/730",
+  "incremental": "729/730"
+ },
+ "checks": [
+  {
+   "check": "S1_four_replays_of_one_capture: capture mode equals expected",
+   "match": true,
+   "expected": "9/10",
+   "computed": "9/10"
+  },
+  {
+   "check": "S2_four_independent_identical_content: capture mode equals expected",
+   "match": true,
+   "expected": "6561/6562",
+   "computed": "6561/6562"
+  },
+  {
+   "check": "S3_four_captures_shared_latent_error: dependence mode equals expected",
+   "match": true,
+   "expected": "9/10",
+   "computed": "9/10"
+  },
+  {
+   "check": "S4_capture_plus_three_derived: authority mode equals expected",
+   "match": true,
+   "expected": "9/10",
+   "computed": "9/10"
+  },
+  {
+   "check": "content-only dedup undercounts genuinely independent identical captures (S2)",
+   "match": true,
+   "expected": "not 6561/6562",
+   "computed": "9/10"
+  },
+  {
+   "check": "naive counting overcounts shared latent error (S3)",
+   "match": true,
+   "expected": "not 9/10",
+   "computed": "6561/6562"
+  },
+  {
+   "check": "naive counting overcounts derived consequences (S4)",
+   "match": true,
+   "expected": "not 9/10",
+   "computed": "6561/6562"
+  },
+  {
+   "check": "retraction of one independent capture: incremental division equals recomputation",
+   "match": true,
+   "expected": "729/730",
+   "computed": "729/730"
+  },
+  {
+   "check": "retracting the ancestral capture invalidates derived support (posterior returns to 1/2)",
+   "match": true,
+   "expected": "1/2",
+   "computed": "1/2"
+  }
+ ],
+ "all_match": true,
+ "n_checks": 9,
+ "n_mismatch": 0,
+ "scope_note": "Static independent-group model. Markov-switching retraction is NOT covered here (AE-03: likelihood division not exact under regime switching)."
+}

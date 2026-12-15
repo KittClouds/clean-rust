@@ -1,0 +1,57 @@
+{
+  "campaign": "pharos-ph04-conservation-of-identity-v01",
+  "document_role": "timed_execution_budget_ledger",
+  "ceiling_seconds": 900.0,
+  "total_measured_seconds": 3.102,
+  "remaining_seconds": 896.898,
+  "within_ceiling": true,
+  "passes": [
+    {
+      "pass_number": 1,
+      "label": "Initial PH-04 release operational and cache/memory screen",
+      "harness": "harnesses/ph04-screen (--release --offline)",
+      "measured_wall_clock_seconds": 1.594,
+      "findings": [
+        "All 7 release screen cases succeeded; removed one unused PreparedSource import before final receipt"
+      ]
+    },
+    {
+      "pass_number": 2,
+      "label": "Final clean-tree release screen receipt (post-warning removal)",
+      "harness": "harnesses/ph04-screen (--release --offline)",
+      "measured_wall_clock_seconds": 1.508,
+      "receipt_file": "PH04-PERFORMANCE-RECEIPT-V01.json",
+      "findings": [
+        "v3_recognise_1kib_us = 9.600 us; v3_metadata_only_mutation_us = 4.000 us (automaton_reused = true)",
+        "forward_current_1kib_us = 93.100 us; resolve_verified_interval_us = 66.700 us",
+        "batched 8-ID reverse pass over 32 BC1 sources = 3896.000 us vs 25.813 ms separate (6.63x speedup, 248 identical occurrences)",
+        "previously_empty_source_matched_after_alias = true; cache_hit_us = 436.700 us (24592 estimated bytes)"
+      ]
+    }
+  ],
+  "non_timed_verification_runs": [
+    {
+      "step": "cargo fmt -p pharos-lexicon -- --check",
+      "exit_code": 0,
+      "receipt": "receipts/final-fmt-check.txt"
+    },
+    {
+      "step": "cargo clippy --workspace --all-targets --offline -- -D warnings",
+      "exit_code": 0,
+      "receipt": "receipts/final-clippy.txt"
+    },
+    {
+      "step": "cargo test --workspace --offline",
+      "exit_code": 0,
+      "tests_passed": 143,
+      "tests_failed": 0,
+      "tests_ignored": 0,
+      "receipt": "receipts/final-tests.txt"
+    },
+    {
+      "step": "cargo run -q --offline -p pharos-lexicon --example ph04_conservation_demo",
+      "exit_code": 0,
+      "receipt": "receipts/final-demo.txt"
+    }
+  ]
+}

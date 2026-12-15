@@ -1,0 +1,33 @@
+{
+  "receipt_version": "ff-kestrel-00n.r6-annotation-commit-receipt.v1",
+  "scope_declaration": "Independent English-observable annotation of all 256 R6 input documents under Annotation Policy v6 and Semantic Output Schema v4. No generator/source code, dataset manifests/alignment, gold/targets, R6 selection key, R5 or earlier packets/annotations, adjudication ledgers, QUAL/protected data, or target comparisons were read.",
+  "inputs": {
+    "policy_path": "ANNOTATION_POLICY_v06.md",
+    "policy_sha256": "03b866b6acc9aa33c9917ac6ffc03b4547c67e3b4dbe6465e3dbc0a3c1266881",
+    "schema_path": "SEMANTIC_OUTPUT_SCHEMA_v04.json",
+    "schema_sha256": "c765f9d62c9a77d112cd153854114ae984f5cf5a195c04a32429edcf6a77e2ab",
+    "input_path": "validation/blind-key-local/R2_FRESH_BLIND_INPUT_ONLY_R6.jsonl",
+    "input_sha256": "d54ad72f02b86a5180a32400cbe716dac87d582d3788f50ff1e8341868009e5e"
+  },
+  "output_path": "validation/blind-key-local/R2_FRESH_BLIND_ANNOTATIONS_R6.jsonl",
+  "output_sha256": "921eefdbe94c01184636ab7bca4e348bb18bc5c05ed3ca3640a79dbd5b9a91a0",
+  "counts": {
+    "documents": 256,
+    "mentions": 1436,
+    "entity_clusters": 908,
+    "semantic_records": 480,
+    "unresolved_references": 16,
+    "event_records": 160
+  },
+  "validation": {
+    "schema_v4": "passed against supplied v4 required fields, properties, types, enums, and event_id conditional",
+    "utf8_spans": "passed for every mention and evidence span",
+    "document_coverage": "passed; each input ID occurs exactly once in original order",
+    "cluster_partitions": "passed; each resolved mention occurs exactly once in its referenced cluster",
+    "unresolved_candidates": "passed; unresolved mentions and candidates use valid local clusters",
+    "participant_attribution_refs": "passed; links are valid and document-local",
+    "record_event_ids": "passed; identifiers unique and event_id conditional consistent",
+    "input_preservation": "passed; input read only"
+  },
+  "status": "committed"
+}

@@ -1,0 +1,13 @@
+# TRANSIT · GREENFIELD I · Empirical Hypothesis Verdict Atlas
+
+| Hypothesis | Tested Mechanism | Empirical Evidence | Verdict |
+| --- | --- | --- | --- |
+| **H1:** Corpus anisotropic cones hurt raw dot comparisons | Dispersion `T01` + Cone-Orthogonal SVD `T03` | `R = 0.555..0.869`; uncentered `identity` collapses cross-producer (`-0.014`); centering recovers `0.584..0.704` | **CONFIRMED** |
+| **H2:** Heading levels induce monotone radial warped metric `f(h)` | `h0_scale` `h=1..4` R & pairwise cos | Non-monotonic `[0.649, 0.644, 0.643, 0.685]`; self-level clustering (`1-1 > 1-2`) | **REFUTED** |
+| **H3:** Structural AST edges carry strong continuous operator predictability | Matched within-doc permutation nulls | `ast_parent`/`ast_child` `d_null = -0.0002..+0.0031` (topic confound); only `ast_sibling` gives `+0.024..+0.030` | **REFUTED (parent/child), WEAK LOCAL (sibling)** |
+| **H4:** Heterogeneous spaces (`BGE 384D`, `Gemma`, `Jina`) align via compact spectral channels | `bge384<->gemma768`, `gemma->jina` RRR/CCA | Zero-shot `identity=-0.01`; `RRR` bridges `observatory` (`0.681`, `R@10=0.320`, `dr10=+0.184`) and `h0_scale` 2-hop `384->768->768` (`0.038` R@10, `19x` chance) | **CONFIRMED (role/semantic), LIMITED (unlinked AST)** |
+| **H5:** Station Notch `C_21` & 2-hop composition preserve signal on compatible roles | Real 2-hop & synthetic `P2-01` | Orthogonal synthetic `<1e-12`; `observatory` 2-hop `subspace cos = 0.968..0.970`, `midpoint comp/dir = 0.995..0.997` | **CONFIRMED** |
+| **H6:** Linear affine 2/3/4-hop composition preserves entity retrieval better than shift+rot | `observatory` multi-hop vs `fresh_holdout` | `composed_mean_offset` (`R@10=1.000`) crushes global ridge (`0.042`) on small-N entity lookup, while `affine` crushes wrong-role decoys (`0.917..1.000` vs `identity 0.00..0.04`) | **SPLIT MECHANISM (Shift preserves entity; Affine separates roles)** |
+| **H7:** Shared upstream trunks & unseen-entity residuals inflate naive Fisher | Real `observatory` GLS vs Naive + `P3-01` | Real shared-trunk residual corr **`0.9991`**; naive `95%` coverage drops **`58.3%`** (`24.8%` MC synthetic) vs **`100%`** (`95.1%` MC) GLS | **STRONGLY CONFIRMED** |
+| **H8:** Regularized CCA diagonal `I - s^2` matches empirical noise | Empirical out-of-fold residual cov | Diag relative mismatch **`0.877..0.917`**, off-diag ratio `0.318..0.483` | **REFUTED (Empirical `Omega_hat` required)** |
+| **H9:** Local subspace split bounds outperform `TQ4` & SIMD `f32` on `h0_scale` | Rust `bench-t07` | `0` violations & `98.7% -> 91.2%` pruning, but `3.97..6.81 ms` vs `0.25..0.50 ms` `TQ4`/SIMD | **REFUTED AT N=5,040 REAL TEXT** |

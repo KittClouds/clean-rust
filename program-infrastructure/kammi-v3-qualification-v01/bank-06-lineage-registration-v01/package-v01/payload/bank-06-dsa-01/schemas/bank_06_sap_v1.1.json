@@ -1,0 +1,48 @@
+{
+  "schema": "bank06.statistical_analysis_plan.v1.1",
+  "experiment_id": "BANK-06 (BONSAI-BANK-06 · DSA-01)",
+  "status": "PRE_PROTOCOL_AMENDMENT_V1_1_NO_EXECUTION",
+  "independent_unit": "source_cluster_id",
+  "analytic_power_verified_python": true,
+  "sample_sizes_clusters": {
+    "TRAIN": 1024,
+    "DEV": 256,
+    "P1_PARAM": 256,
+    "P2a_PURE_REPR": 256,
+    "P2b_PRES_SHIFT": 256,
+    "P3a_COMP": 256,
+    "P3b_MECH_NOVELTY": 128,
+    "P4_SHIFT": 128,
+    "TWIN_A_BYTE_IDENTICAL_PAIRS": 256,
+    "TWIN_B_SURFACE_DISTINCT_PAIRS": 512
+  },
+  "bayes_normalized_constants": {
+    "epsilon_bayes_p1_nats": 0.015,
+    "epsilon_bayes_p3a_nats": 0.030,
+    "min_available_gap_denominator_nats": 0.050,
+    "min_gap_recovery_when_eligible": 0.50,
+    "p2a_invariance_delta_rep_nats": 0.005,
+    "p2b_shift_sensitivity_min_corr": 0.70,
+    "counterfactual_identifiable_tie_margin": 0.030
+  },
+  "twin_equivalence_rules": {
+    "twin_A_deterministic_max_abs_diff": 0.0,
+    "twin_A_balanced_auc_exact": 0.5,
+    "twin_B_tost_score_diff_band": [-0.020, 0.020],
+    "twin_B_tost_auc_band": [0.440, 0.560],
+    "twin_B_analytical_auc_tost_power_at_512": 0.9069
+  },
+  "uncertainty_units": {
+    "H_post_disposition": "nats",
+    "H_post_defeater": "nats",
+    "W_credal_provider": "dimensionless_width_0_to_1",
+    "variable_7_must_exclude_bayes_entropy": true
+  },
+  "multiplicity_control": "holm_bonferroni_within_gate_family_fwer_0.05",
+  "mcnemar_alpha_one_sided": 0.01,
+  "degenerate_zero_variance_resource_abs_tol": 1e-6,
+  "tracks": {
+    "track_A": "fixed_shared_continuation_policies_pi1_pi2_pi3_6_outcomes",
+    "track_B": "closed_loop_planner_with_Ab5_cross_factor_attribution"
+  }
+}

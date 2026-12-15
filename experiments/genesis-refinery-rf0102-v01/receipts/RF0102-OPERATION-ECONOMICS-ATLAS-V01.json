@@ -1,0 +1,50 @@
+{
+  "schema": "genesis.refinery.operation-economics/v1",
+  "attempt": "genesis-refinery-rf0102-v01",
+  "fixture": "S01 150 documents; frozen first query Q01; W1-H / IDX-P1; four fresh-process runs with warm filesystem cache",
+  "measures": {
+    "source_acquisition_us": {
+      "n": 4,
+      "min": 544.0,
+      "median": 661.5,
+      "max": 802.0
+    },
+    "source_build_us": {
+      "n": 4,
+      "min": 7105.0,
+      "median": 7176.0,
+      "max": 12269.0
+    },
+    "snapshot_write_us": {
+      "n": 4,
+      "min": 4869.0,
+      "median": 9430.0,
+      "max": 15406.0
+    },
+    "compiled_open_us": {
+      "n": 4,
+      "min": 3378.0,
+      "median": 3454.5,
+      "max": 3740.0
+    },
+    "first_query_us": {
+      "n": 4,
+      "min": 73.0,
+      "median": 81.5,
+      "max": 84.0
+    }
+  },
+  "exact_result_digest": "d6458beef8b1526b097833aa4314a5b0f4c36cf56cfbb9d8a8e2f9aef18b4557",
+  "all_run_digests_match": true,
+  "source_builder_calls_during_open": 0,
+  "artifact_bytes": 372257,
+  "artifact_path": "D:/phoenix-target-overgraph/genesis-refinery-rf0102-v01/artifacts/golden-reopen-source-bound-20261204T222602Z/gen.gnr",
+  "limitations": [
+    "Warm filesystem cache, not cold-start I/O.",
+    "Small synthetic 150-document fixture.",
+    "One query profile and four repeats.",
+    "Not a total one-shot cost win: median snapshot write exceeds median source build.",
+    "No allocator-live byte measurement.",
+    "No controlled scale or concurrency qualification."
+  ]
+}

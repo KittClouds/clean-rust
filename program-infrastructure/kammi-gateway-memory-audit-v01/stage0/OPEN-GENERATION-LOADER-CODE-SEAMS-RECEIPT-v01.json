@@ -1,0 +1,35 @@
+{
+  "schema": "kammi-gateway-stage0-loader-code-seam-receipt/v1",
+  "disposition": "SOURCE_LIFETIMES_IDENTIFIED__FIELD_ALLOCATION_COUNTS_PENDING",
+  "relates_to": "research:kammi-gateway-stage0-loader-20261202-r01",
+  "measurement_receipt_sha256": "e62240934fc4e37484feb2afb05795728bfc7fb6911339f57038484ef87d69c7",
+  "source_files": [
+    {
+      "path": "program-infrastructure/kammi-hybrid-runtime/src/generation.rs",
+      "sha256": "CA5864C9591323DAE10F21670A243FFD347CEE01F895FDB545BDCC285822E6D1",
+      "pointers": ["build_qps_from_feed", "PersistedQpsFeedV1 read and index construction"]
+    },
+    {
+      "path": "program-infrastructure/kammi-hybrid-runtime/src/binary_persist.rs",
+      "sha256": "885D9120BE35768941381BB33188CAD7807E0AC1368884E0A350C4B042FEB28D",
+      "pointers": ["read_versioned_bin mmap/hash/bincode decode", "load_wild02_binary", "PersistedWild02V1::into_runtime"]
+    }
+  ],
+  "observed": {
+    "qps_interval_peak_private_bytes": 144748544,
+    "after_qps_before_wild02_private_bytes": 71094272,
+    "wild02_interval_peak_private_bytes": 216543232,
+    "after_wild02_private_bytes": 214441984
+  },
+  "interpretation_limits": {
+    "field_bytes_attributed": false,
+    "allocator_fragmentation_proven": false,
+    "retrieval_parity_run": false,
+    "serving_code_changed": false
+  },
+  "next_stage0_measurement": [
+    "Separate QPS feed mmap/decode, index construction, and feed drop with allocator snapshots.",
+    "Separate WILD-02 mmap/decode, runtime conversion, and owned field capacities.",
+    "Then compare against the frozen retrieval query set before accepting any candidate change."
+  ]
+}

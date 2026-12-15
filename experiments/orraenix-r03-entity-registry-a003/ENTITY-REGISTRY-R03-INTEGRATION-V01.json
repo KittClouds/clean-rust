@@ -1,0 +1,77 @@
+{
+  "schema": "orraenix.r03.entity_registry_integration/v1",
+  "status": "staged_and_qualified_activation_pending_secure_tunnel_key",
+  "release": "R03-A003",
+  "registry": {
+    "sha256": "d8f8fde2f019a98d34646cd9954015091db2fdf4df4bf08e60d130735ef0c9b7",
+    "revision": 2,
+    "entities": 86,
+    "eligible_surfaces": 56,
+    "registry_has_alias_table": false,
+    "domain_scope_field_present": false
+  },
+  "positive_armd_probe": {
+    "status": "pass",
+    "method": "actual frozen Arm D runtime with in-memory label-only probe",
+    "deterministic_rescued": 43,
+    "canonical_id_checks": {
+      "Ryan": "18168781270491801398",
+      "Quicksave": "17946469585019512273"
+    },
+    "probe_text_retained": false
+  },
+  "permission_controls": {
+    "foxglove_source_permission_and_digest": "pass",
+    "stale_digest": "refused",
+    "stale_revision": "refused",
+    "non_foxglove_registry_access": "empty"
+  },
+  "authorized_foxglove_source": {
+    "status": "pass",
+    "mentions": 26,
+    "exact_registry_ids": 0,
+    "deterministic_rescues": 0,
+    "note": "No registry-eligible exact label in this permitted source revision."
+  },
+  "hall_of_chronicles": {
+    "domain": "foxglove:chronicles",
+    "note_id": "note_6bcab3862ff14c02",
+    "revision": 1,
+    "content_sha256": "2e208df971effd4ebc11f1f849d87f56c46c17ae89d00771e0e696955973c40f",
+    "readback": "verified",
+    "series_catalog_seed": "empty; no series identity inferred"
+  },
+  "activation": {
+    "active_tunnel": "not_running",
+    "reason": "The existing launcher requires a masked CONTROL_PLANE_API_KEY entry; no credential is stored or available to this process.",
+    "updated_server_entrypoint_sha256": "36ceb4891509058b9ffd66ae295bf2653caa692e7b82ffaaa09609deb7c4a551",
+    "a002_rollback_entrypoint_sha256": "a186169b2d4e7a584d9de3d1cbb5e312b2fbda80bb50d45b0ec90ccbf669747c"
+  },
+  "artifacts": {
+    "adapter": {
+      "path": "source/live_instruments.py",
+      "sha256": "87c4aed77faf75f05a7b9dd9031c39a37eb2c26946c19138ff51bb28b2fdcf9b"
+    },
+    "launcher": {
+      "path": "source/serve-workbench-tunnel-r03.py",
+      "sha256": "36ceb4891509058b9ffd66ae295bf2653caa692e7b82ffaaa09609deb7c4a551"
+    },
+    "native_config": {
+      "path": "source/serve-live.json",
+      "sha256": "4b99e2037f8f27e89233821f73b82025ebed2b9a7d771db09df79fbe6cd56b05"
+    },
+    "registry_admission": {
+      "path": "source/entity-registry-admission.json",
+      "sha256": "ef72056f9a11ab46f6a5bfb5000a1f93c58e4f1848153c1a33625f66365121e1"
+    },
+    "armd_receipt": {
+      "path": "ENTITY-REGISTRY-ARMD-LIVE-TEST-V01.json",
+      "sha256": "9dbfae5e5282e8d6e979c7f3f21775106c3afb93677a290749379ed6d5b648cb"
+    },
+    "source_permission_receipt": {
+      "path": "ENTITY-REGISTRY-R03-LIVE-CHECK-V01.json",
+      "sha256": "6357187b03f47b34efb67549820e7fe252a26f04dcc8f9e3f62e9dbb5492b1ee"
+    }
+  },
+  "interpretation": "Exact registered labels resolve to their registry IDs. The registry has no explicit alias mappings or domain permission fields; it does not authorize equivalence between Ryan and Quicksave."
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "genesis.ge03i.test-inventory-reconciliation/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a001",
+  "historical_reports": {
+    "ge03_v01_workspace_tests": 98,
+    "ge03c_a004_workspace_tests": 95,
+    "difference": -3,
+    "reconciliation_status": "unresolved_from_historical_receipts"
+  },
+  "historical_interpretation": "The available records do not establish whether the difference came from targets, features, test consolidation, filtering, or a reporting discrepancy. No explanation is inferred.",
+  "current_inventory": {
+    "status": "static_source_inventory_only; cargo_test_list_not_run_due_capacity_gate",
+    "workspace_members": 11,
+    "static_test_source_scan": {
+      "rust_files_with_test_attributes": 28,
+      "inherited_test_attributes": 115,
+      "inspector_test_attributes": 12,
+      "ignored_test_attributes_found": 0,
+      "meaning": "Source annotations only; cfg/feature selection, target discovery, generated tests, and actual harness identities require locked Cargo test listing."
+    },
+    "inherited_rust_test_entrypoints": [
+      "crates/genesis-compose/tests/composition_pipeline.rs",
+      "crates/genesis-compose/tests/ge03c_correspondence.rs",
+      "crates/genesis-graph/tests/independent_oracle.rs",
+      "crates/genesis-graph/tests/traversal_contract.rs",
+      "crates/genesis-verify/tests/rob02a_frozen_conformance.rs"
+    ],
+    "inherited_examples": [
+      "crates/genesis-compose/examples/ge03_pgg2_smoke.rs",
+      "crates/genesis-phoenix-adapter/examples/pgg2_inspect.rs"
+    ],
+    "new_inspector_integration_target": "crates/genesis-inspect/tests/cli_controls.rs",
+    "new_inspector_test_names": [
+      "cli_matches_direct_api_for_both_graph_providers_and_explicit_source_read",
+      "permission_is_rechecked_before_source_bytes_are_returned",
+      "distinct_documents_with_identical_content_keep_distinct_graph_identity",
+      "selected_document_outside_the_native_top_k_is_incomplete_not_empty",
+      "same_byte_range_paragraph_and_sentence_remain_typed",
+      "ambiguity_missing_mapping_empty_search_and_budget_cutoff_are_explicit",
+      "identity_and_parent_binding_mismatches_fail_closed",
+      "invalid_ranges_limits_operations_and_paths_have_typed_failures",
+      "malformed_requests_produce_machine_readable_failure_receipts",
+      "malformed_manifest_and_corrupt_representation_are_rejected_by_the_cli",
+      "inspection_preserves_all_pinned_fixture_files_and_last_write_times",
+      "completed_receipt_can_be_written_with_create_new_semantics"
+    ],
+    "filtering_or_ignored_status": "not_run; Cargo test listing and execution were blocked before build by the G: capacity gate and failed hard commit-cap supervisor control"
+  },
+  "required_final_reconciliation": [
+    "Record actual test names and targets from locked workspace test listing.",
+    "Record target and feature arguments for every executed test command.",
+    "Record ignored tests and active filters.",
+    "Compare inherited target identities against the current workspace inventory.",
+    "Keep the historical 98-to-95 discrepancy unresolved if source evidence remains insufficient."
+  ]
+}

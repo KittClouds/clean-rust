@@ -1,0 +1,100 @@
+{
+  "arm": "C4_profile_diag",
+  "config": {
+    "batch_size": 8,
+    "cuda_graph": false,
+    "device": "Cuda",
+    "device_id": 0,
+    "intra_threads": 8,
+    "io_binding": true,
+    "model_dir": "D:\\phoenix-models\\gliner2.5-small-v1-onnx-fast",
+    "precision": "Fp16EncFp32Head",
+    "profile_dir": "C:\\Users\\shuga\\AppData\\Local\\Temp\\gliner25_prof_c4",
+    "tf32": false,
+    "threshold": 0.5,
+    "use_abstention": true
+  },
+  "deterministic_rescued_window_hits": 0,
+  "document": "shortrun.md",
+  "document_sha256": "46e0435a6946baa60b00ba15ea30d222e78c04078cab02095477695bdb3fa7e3",
+  "identity_blake3": "2bae733c690224cb23a9155e6581fb415adddef9afb9b783e6ddab5d47709d6f",
+  "invalid_ranges": 0,
+  "label_counts": {
+    "causal trigger": 3,
+    "concept": 60,
+    "creature": 94,
+    "event": 18,
+    "group": 34,
+    "item": 204,
+    "location": 160,
+    "memory": 1,
+    "organization": 111,
+    "person": 871,
+    "temporal expression": 3
+  },
+  "last_stage_timings": {
+    "batches_executed": 16,
+    "decode_ms": 5.4915,
+    "encoder_ms": 1898.3636,
+    "head_ms": 782.6024,
+    "tokenize_ms": 41.4881,
+    "total_ms": 2728.8657000000003,
+    "windows_executed": 110
+  },
+  "load_ms": 3283.3508,
+  "manifest": {
+    "architecture": "boundary",
+    "dynamic_batch": true,
+    "enable_abstention": true,
+    "encoder_fp16_io_bytes": 143018089,
+    "encoder_fp32_bytes": 283500529,
+    "exporter": "export_fast_boundary_v2",
+    "fused_gather_boundary": true,
+    "hidden_size": 384,
+    "length_buckets": [
+      64,
+      128,
+      256,
+      320,
+      384,
+      448,
+      512
+    ],
+    "num_attention_heads": 6,
+    "num_hidden_layers": 12,
+    "overlap_policy": "flat",
+    "pool_size": 192,
+    "source_config_sha256": "1b4e63ac964dc4204165bd1420735cd4c2e4bce97394d0b69fa3f7ea192a8e97",
+    "source_safetensors_sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b"
+  },
+  "median_ms": 2729.2877,
+  "ms_per_window": 24.81170636363636,
+  "overlap_duplicates_removed": 195,
+  "peak_working_set_bytes": 1806868480,
+  "provider_placement": {
+    "op_counts_by_provider": {
+      "CPUExecutionProvider": 14352,
+      "CUDAExecutionProvider": 26032
+    },
+    "op_time_us_by_provider": {
+      "CPUExecutionProvider": 397533,
+      "CUDAExecutionProvider": 1949704
+    },
+    "profile_files": [
+      "C:\\Users\\shuga\\AppData\\Local\\Temp\\gliner25_prof_c4\\ort_profile_encoder_2026-12-10_02-08-24_214.json",
+      "C:\\Users\\shuga\\AppData\\Local\\Temp\\gliner25_prof_c4\\ort_profile_gather_boundary_L128_2026-12-10_02-08-25_975.json",
+      "C:\\Users\\shuga\\AppData\\Local\\Temp\\gliner25_prof_c4\\ort_profile_gather_boundary_L256_2026-12-10_02-08-26_229.json",
+      "C:\\Users\\shuga\\AppData\\Local\\Temp\\gliner25_prof_c4\\ort_profile_gather_boundary_L320_2026-12-10_02-08-26_446.json",
+      "C:\\Users\\shuga\\AppData\\Local\\Temp\\gliner25_prof_c4\\ort_profile_gather_boundary_L384_2026-12-10_02-08-26_639.json"
+    ]
+  },
+  "registry_surfaces": 0,
+  "retained_mentions": 1559,
+  "runner": "gliner25-fast-runner::FastBoundaryEngine",
+  "runs_ms": [
+    2729.2877
+  ],
+  "windows_neural": 110,
+  "windows_skipped_by_routing": 0,
+  "windows_total": 110
+}

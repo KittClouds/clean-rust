@@ -1,0 +1,169 @@
+{
+  "contract": "dv-rv01.wm01a-consumer-authority-receipt/v1",
+  "generated_at_utc": "2026-12-06T13:59:11Z",
+  "elapsed_sec": 2.721,
+  "firewall_enforced": {
+    "da_fresh_accessed": false,
+    "eval_fresh_accessed": false,
+    "ag_natural_fresh_accessed": false,
+    "permitted_strata_read": [
+      "LA-02 DA-REG (326 eligible / 327 raw)",
+      "LA-02 DA-SELECT (164)",
+      "DV-BANKV2-00 views/cross_bank_locked safe_da_reg & safe_da_select (non-fresh IDs only)",
+      "WM-01A W0 receipts & CROSS-BANK-CONSUMER-OVERLAY.json"
+    ]
+  },
+  "cross_bank_w0_reconciliation": {
+    "shared_re_docred_plus_craft": 969,
+    "exact_match_shared_969": 462,
+    "non_fresh_reassignment_shared_969": 474,
+    "exposed_in_la02_promoted_to_v2_fresh_count": 19,
+    "exposed_in_la02_promoted_to_v2_fresh_ids": [
+      "atlas:document:craft-v5:11532192",
+      "atlas:document:craft-v5:11597317",
+      "atlas:document:craft-v5:12546709",
+      "atlas:document:craft-v5:12925238",
+      "atlas:document:craft-v5:14611657",
+      "atlas:document:craft-v5:14723793",
+      "atlas:document:craft-v5:15040800",
+      "atlas:document:craft-v5:15320950",
+      "atlas:document:craft-v5:15550985",
+      "atlas:document:craft-v5:15819996",
+      "atlas:document:craft-v5:15836427",
+      "atlas:document:craft-v5:16098226",
+      "atlas:document:craft-v5:16103912",
+      "atlas:document:craft-v5:16362077",
+      "atlas:document:craft-v5:16433929",
+      "atlas:document:craft-v5:16579849",
+      "atlas:document:craft-v5:17022820",
+      "atlas:document:craft-v5:17244351",
+      "atlas:document:craft-v5:17425782"
+    ],
+    "la02_fresh_exposed_in_v2_nonfresh_count": 14,
+    "la02_fresh_exposed_in_v2_nonfresh_ids": [
+      "atlas:document:craft-v5:15314659",
+      "atlas:document:craft-v5:15345036",
+      "atlas:document:craft-v5:15588329",
+      "atlas:document:craft-v5:15938754",
+      "atlas:document:craft-v5:16221973",
+      "atlas:document:craft-v5:16279840",
+      "atlas:document:craft-v5:16870721",
+      "atlas:document:craft-v5:17002498",
+      "atlas:document:craft-v5:17020410",
+      "atlas:document:craft-v5:17078885",
+      "atlas:document:craft-v5:17194222",
+      "atlas:document:craft-v5:17590087",
+      "atlas:document:craft-v5:17696610",
+      "atlas:document:re-docred:dev_revised:0135_Wayne_Gretzky_Drive"
+    ],
+    "w0_exact_match_component_tainted_count": 6,
+    "w0_exact_match_component_tainted_ids": [
+      "atlas:document:craft-v5:15328533",
+      "atlas:document:craft-v5:16255782",
+      "atlas:document:re-docred:train_revised:0659_Wigram_baronets",
+      "atlas:document:re-docred:train_revised:1179_Exile_Casualty",
+      "atlas:document:re-docred:train_revised:1897_Synn_ve_Svab",
+      "atlas:document:re-docred:train_revised:2483_Groat_Road"
+    ],
+    "v01_2_discrepancy_explanation": "WM-01A W0 flagged 6 EXACT_MATCH shared docs sharing an LA-02 or BankV2 component with any role-conflicted doc; DV-BANKV2-00 V01.2 reported component_quarantined_aux_docs=0 because build_v01_2_crossbank_and_craft.py skipped all already-assigned shared Re-DocRED/CRAFT docs and only checked unshared UNER/FantasyCoref aux docs. Checking ALL shared docs against BankV2 6-gram-merged components touching LA-02 DA-FRESH identifies 4 DA-SELECT CRAFT docs (15040800, 16579849, 17022820 in dv2:comp:0005; 16110338 in dv2:comp:0011) in addition to 0 under LA-02 canonical components."
+  },
+  "da_reg_reconciliation": {
+    "raw_la02_da_reg_rows": 327,
+    "excluded_ids": [
+      "atlas:document:gum:GUM_court_mental"
+    ],
+    "eligible_count": 326,
+    "eligible_by_source": {
+      "atlas:source:gum:v12.2.0": 226,
+      "atlas:source:litbank:v1": 100
+    },
+    "eligible_occurrences": 94157,
+    "eligible_relationships": 167649,
+    "overlap_with_conflicts_or_tainted": 0
+  },
+  "da_select_reconciliation": {
+    "la02_canonical_count": 164,
+    "la02_canonical_by_source": {
+      "atlas:source:craft:v5.0.2": 10,
+      "atlas:source:re-docred:v1": 154
+    },
+    "in_reverse_14_la02_fresh": [],
+    "in_promoted_19_v2_fresh": [
+      "atlas:document:craft-v5:15040800",
+      "atlas:document:craft-v5:16103912",
+      "atlas:document:craft-v5:16433929",
+      "atlas:document:craft-v5:16579849",
+      "atlas:document:craft-v5:17022820"
+    ],
+    "in_w0_tainted_6": [],
+    "in_la02_fresh_components": [],
+    "in_bv2_la02_fresh_6gram_components": [
+      "atlas:document:craft-v5:15040800",
+      "atlas:document:craft-v5:16110338",
+      "atlas:document:craft-v5:16579849",
+      "atlas:document:craft-v5:17022820"
+    ],
+    "in_bv2_v2_fresh_6gram_components": [
+      "atlas:document:craft-v5:15040800",
+      "atlas:document:craft-v5:16103912",
+      "atlas:document:craft-v5:16433929",
+      "atlas:document:craft-v5:16579849",
+      "atlas:document:craft-v5:17022820"
+    ],
+    "conservative_strict_quarantined_ids": [
+      "atlas:document:craft-v5:15040800",
+      "atlas:document:craft-v5:16110338",
+      "atlas:document:craft-v5:16579849",
+      "atlas:document:craft-v5:17022820"
+    ],
+    "conservative_eligible_after_dv2_comp_exclusion": 160,
+    "conservative_eligible_by_source": {
+      "atlas:source:craft:v5.0.2": 6,
+      "atlas:source:re-docred:v1": 154
+    },
+    "la02_da_select_occurrences": 18910,
+    "la02_da_select_relationships": 25652,
+    "bankv2_safe_da_select_total": 273,
+    "bankv2_safe_da_select_by_source": {
+      "atlas:source:craft:v5.0.2": 10,
+      "atlas:source:fantasycoref:v1": 32,
+      "atlas:source:re-docred:v1": 154,
+      "atlas:source:uner:en_ewt:v2": 77
+    }
+  },
+  "semantic_and_leakage_masks": {
+    "craft_da_select_k4_named_entity_positives": 0,
+    "craft_da_select_breakdown": {
+      "CHEBI": 1356,
+      "CL": 756,
+      "COREF_ONLY::common_nominal": 7311,
+      "COREF_ONLY::discourse_referent": 355,
+      "COREF_ONLY::pronominal_mention": 379,
+      "NCBITaxon": 1414,
+      "PR": 1980,
+      "SO": 1161
+    },
+    "craft_v2_full_67_nominal_concepts_cl_so": 15485,
+    "craft_v2_full_67_biomedical_ooo_pr_chebi_ncbi": 35210,
+    "craft_v2_full_67_coref_only": 60228,
+    "redocred_da_select_masks": {
+      "ent=False|typ=False|onto=False|mapped=None": 827,
+      "ent=True|typ=False|onto=False|mapped=None": 617,
+      "ent=True|typ=True|onto=True|mapped=Organization": 614,
+      "ent=True|typ=True|onto=True|mapped=Person": 807,
+      "ent=True|typ=True|onto=True|mapped=Place": 1333
+    },
+    "scier_docs_in_da_reg_or_da_select": 0,
+    "re2_llm_docs_in_la02": 0,
+    "bankv2_safe_da_select_m1_llm_relations_found_and_masked": 1285,
+    "bankv2_safe_da_select_non_llm_relations": 38881,
+    "bankv2_safe_da_select_rel_authority_breakdown": {
+      "D1::CONTAINMENT": 7184,
+      "H1::APPOSITION": 317,
+      "H1::IDENTITY": 25361,
+      "H2::IDENTITY": 1770,
+      "H2::SEMANTIC_RELATION": 4249,
+      "M1_LLM_ASSISTED::SEMANTIC_RELATION": 1285
+    }
+  }
+}

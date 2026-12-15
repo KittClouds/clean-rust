@@ -1,0 +1,173 @@
+{
+ "schema": "fob_v4_01b.scalar_parity/v1",
+ "endpoint": "ordered exact scalar top-k identity (external id and f64 score bits) against A2 on the same admitted inventory",
+ "per_battery": {
+  "CONTROLS": {
+   "queries": 2,
+   "k10_below_k": 2,
+   "k10_compared": 2,
+   "k10_identical": 2,
+   "k24_below_k": 2,
+   "k24_compared": 2,
+   "k24_identical": 2
+  },
+  "R23": {
+   "queries": 60,
+   "k10_compared": 59,
+   "k10_identical": 59,
+   "k24_compared": 59,
+   "k24_identical": 59,
+   "refused": 1,
+   "k24_below_k": 1
+  },
+  "S01": {
+   "queries": 40,
+   "k10_compared": 40,
+   "k10_identical": 40,
+   "k24_compared": 40,
+   "k24_identical": 40,
+   "k24_below_k": 15,
+   "k10_below_k": 1
+  }
+ },
+ "fixed_depth_vs_exhaustive": {
+  "CONTROLS": {
+   "compared": 2,
+   "A0_top10_identical_to_A2": 2,
+   "A1_top24_identical_to_A2": 2
+  },
+  "R23": {
+   "compared": 59,
+   "A0_top10_identical_to_A2": 12,
+   "A1_top24_identical_to_A2": 11
+  },
+  "S01": {
+   "compared": 40,
+   "A0_top10_identical_to_A2": 13,
+   "A1_top24_identical_to_A2": 25
+  }
+ },
+ "historical_preservation": {
+  "compared": 101,
+  "A0_snapshot_equal_reference_V3A": 101,
+  "A1_snapshot_equal_reference_V3AB": 101
+ },
+ "reference_run": "../fob-v4/verify_reference.json",
+ "SCALE_DEV_V01": {
+  "S1_docs1k_len64_mixed_g32": {
+   "k10_parity_identical": 198,
+   "k24_parity_identical": 198,
+   "answered": 198,
+   "refusals": 2,
+   "refusal_reasons": {
+    "QueryTooLarge": 2
+   }
+  },
+  "S1_docs1k_len64_mixed_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S2_docs100k_len64_mixed_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S2_docs10k_len64_mixed_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S3_docs10k_len1500_mixed_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S3_docs10k_len512_mixed_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S4_docs10k_len64_mixed_g32": {
+   "k10_parity_identical": 199,
+   "k24_parity_identical": 199,
+   "answered": 199,
+   "refusals": 1,
+   "refusal_reasons": {
+    "QueryTooLarge": 1
+   }
+  },
+  "S4_docs10k_len64_mixed_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S5_docs10k_len64_moderate_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S5_docs10k_len64_rare_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S5_docs10k_len64_ubiquitous_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S6_docs10k_len64_burst05_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S6_docs10k_len64_burst0_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S7_docs10k_len64_id05_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  },
+  "S7_docs10k_len64_id0_g8": {
+   "k10_parity_identical": 200,
+   "k24_parity_identical": 200,
+   "answered": 200,
+   "refusals": 0,
+   "refusal_reasons": {}
+  }
+ },
+ "LONGPROSE_DEV_V01": {
+  "answered": 36,
+  "refusals": 0,
+  "k10_parity_identical": 36,
+  "k24_parity_identical": 36
+ }
+}

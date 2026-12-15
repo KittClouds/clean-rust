@@ -1,0 +1,169 @@
+{
+  "campaign": "discovery-virus-dv-00a-03b-linguistic-acquisition",
+  "run_slug": "dv-00a-03b-l-l0-hold-v01",
+  "title": "Discovery Virus V \u2014 Camp III-B.2 (DV-00A.3b-L \u00b7 Stage L0 Admission Hold & Mechanism Reconciliation)",
+  "summary": "Executed authorized Stage L0.1-L0.4 in standalone native Rust crate experiments/discovery-virus-dv-00a-03b-linguistic-acquisition-v01 (41/41 tests, Clippy 0 warnings, 12/12 dv-acquisition-v1 fixtures, 24/24 runnable RV-NC controls PASS, 6 natural controls BLOCKED_BY_LA01R). Stage L0.1 verified LA-01R admission overlay V01.1 has NOT completed on Drive D: (0 natural corpus files or labels consumed); halted fail-closed before Stage L1 with terminal disposition ATLAS_ACQUISITION_ADMISSION_HOLD (RV-G0 FAIL; RV-G1..G11 BLOCKED_BY_LA01R; RV-G12 PASS_L0_SCOPE). Completed all six Stage L0.4 parent mechanism reconciliations on controlled data: (1) M4 BC0 vs BC3 produced 0/8590 occurrence diffs (781 == 781, per_occurrence_identical=true); (2) actual M4 pooled ledger = 3,292 examples (128+821 DEV, 368 pos/304 typed/1,831 neg GA_ACQ, 80+16 contrast, 2,024 BC3 pairs); (3) 613/828 GA_FRESH gold are strict novel strings; (4) identifiable gold-oracle type acc = 0.9500 (513/540) vs admitted 0.9412 (464/493); (5) same-model fixed-M4 calibration gives DEV eF1=0.9470 (CAL2_DEV_ONLY) and 0.9426 (CAL4_POOLED) vs 0.9805 frozen parent, proving GA-G7 is learning/representation-induced (-0.0335), not calibration-only; (6) confirmed M10 timed M4_BALANCED+CAL3.",
+  "status": "succeeded",
+  "config_sha256": {
+    "r5_exposed_panel": "7d8f1ceec24af501e0cc205ff21588e78683eb1a57cfc1510227ed89b6826c1b",
+    "ar_fresh_panel": "0c4b62703bee7c8c015678c4b465fe8585e4cd367ba583685e762c0c2d5ab6ba",
+    "ga_population_manifest": "2408ab735525785841019141b437a8bf69929163783272c55d5d30d485791d32",
+    "src_tree": "ee6626ab048a0d6d056dcc078fde13911901e26e72d6c8a069930808e429a610",
+    "cargo_toml": "313e6ffbcf75ba631d4daeeafb69c6695386e1f44422515831df2a46d2eba641",
+    "cargo_lock": "42d26662ef32ba1fb774cb0f40cffcb2aa0a7f88f6d8e57ee8ddc0bac652ebf5"
+  },
+  "source_sha256": {
+    "measured_executable": "4eead241100a2a19752ce87c09be5271d9caff3c492b5609eeb859451b900917"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Antigravity",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": [
+      "Antigravity"
+    ]
+  },
+  "tags": [
+    "discovery-virus",
+    "dv-00a-3b-l",
+    "atlas-acquisition-admission-hold",
+    "la-01r-pending",
+    "l0-reconciliation",
+    "rv-g0-fail",
+    "proposed",
+    "exploratory"
+  ],
+  "artifacts": [
+    {
+      "path": "../ACQUISITION-ADAPTER-FIXTURE-MANIFEST.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "12 positive/negative dv-acquisition-v1 fixture hashes"
+    },
+    {
+      "path": "../ACQUISITION-ADAPTER-VALIDATION-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "12/12 dv-acquisition-v1 fail-closed fixture validation receipt"
+    },
+    {
+      "path": "../ATLAS-ADMISSION-READBACK.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Read-only Drive D: LA-01R admission gate readback receipt"
+    },
+    {
+      "path": "../CROSS-LAB-INHERITANCE.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Dual-branch and cross-lab inheritance summary"
+    },
+    {
+      "path": "../DV00A3BL-EXECUTION-CONTRACT-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "DV-00A.3b-L Execution Contract V01 (RV-H01..H14, RV-G0..G13)"
+    },
+    {
+      "path": "../GATE-DISPOSITION.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "RV-G0..RV-G13 gate and ATLAS_ACQUISITION_ADMISSION_HOLD disposition receipt"
+    },
+    {
+      "path": "../HYPOTHESIS-DISPOSITION.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "RV-H01..RV-H14 disposition receipt (12 NOT_RUN, 2 PARTIALLY_SUPPORTED)"
+    },
+    {
+      "path": "../INDEPENDENT-REPLAY-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "L0.4 deterministic replay hash & 11-component state schema receipt"
+    },
+    {
+      "path": "../INFORMATION-FIREWALL-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Zero-leakage controlled firewall & natural non-consumption receipt"
+    },
+    {
+      "path": "../L1-L11-INSTRUMENT-PREPARATION.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Prepared Stage L1-L11 kernels and RV-NC01..NC30 control status"
+    },
+    {
+      "path": "../MECHANISM-PARENT-RECONCILIATION.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage L0.4 narrow mechanism reconciliation report (BC0 vs BC3, CAL2 vs CAL3 vs CAL4)"
+    },
+    {
+      "path": "../NEGATIVE-CONTROL-RECEIPT.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "24/24 runnable RV-NC PASS + 6 natural controls BLOCKED_BY_LA01R receipt"
+    },
+    {
+      "path": "../NEGATIVE-DATA-LEDGER.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Honest blockers, LA-01R missing overlay, and L0.4e negative findings ledger"
+    },
+    {
+      "path": "../POPULATION-MANIFEST.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Controlled population manifest (zero natural Atlas consumed)"
+    },
+    {
+      "path": "../README.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Workspace README and Stage L0 hold summary"
+    },
+    {
+      "path": "../RENDEZVOUS-RESEARCH-CHARTER.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "DV-00A.3b-L Rendezvous Research Charter"
+    },
+    {
+      "path": "../SCIENTIST-HANDOFF.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Scientist Handoff answering Section 23 A-G honestly under ATLAS_ACQUISITION_ADMISSION_HOLD"
+    },
+    {
+      "path": "../SOURCE-FREEZE.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Frozen rustc, Cargo.toml, Cargo.lock, src tree, and executable hashes"
+    },
+    {
+      "path": "../STAGE-L0-ADMISSION-AUDIT.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "Stage L0.1-L0.3 LA-01R admission prerequisite & dv-acquisition-v1 audit"
+    },
+    {
+      "path": "../SUPERVISION-EXPOSURE-LEDGER.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Zero natural exposure + L0.4 reconciled GA supervision ledger"
+    },
+    {
+      "path": "../artifacts/receipts/STAGE-L0-RECONCILIATION.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "Stage L0.4 BC0/BC3 diff, GA ledger, novel/type denominators & same-model calibration receipt"
+    }
+  ]
+}

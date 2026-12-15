@@ -1,0 +1,33 @@
+{
+  "schema": "ae02.statistical_precommitment/1",
+  "locked_before_candidate_fitting": true,
+  "bootstrap_method": "paired_group_cluster_bootstrap",
+  "bootstrap_resamples": 2000,
+  "required_learned_seeds": [20261207, 20261208, 20261209],
+  "report_individual_seeds_as_well_as_grouped": true,
+  "gate_i_causal_correspondence": {
+    "population": "AE02-SELECT L0 elementary contrasting twins (300 pairs = 600 identifiable episodes)",
+    "both_correct_pair_rate_min": 0.90,
+    "grouped_ci95_lower_bound_min": 0.85,
+    "must_exceed_strongest_invariant_or_empty_baseline": true,
+    "invariant_baseline_chance_upper_bound": 0.50,
+    "same_meaning_invariance_required": true,
+    "zero_hidden_information_violations": true
+  },
+  "gate_ii_functional_composition": {
+    "population": "AE02-SELECT L1 unseen compositions (200) + multiworld_probes (400) + L2 (200)",
+    "positive_gain_over_empty_and_c0_required": true,
+    "multiworld_generalization_reported": true,
+    "attribution_fx0_to_fx4_separated": true,
+    "exact_constructive_reference_retained": true
+  },
+  "separate_estimands_and_denominators": [
+    "both_correct_pair_rate (identifiable contrasting pairs)",
+    "world_exact_match (applicable non-conflict world-scored episodes)",
+    "exact_denotation_set_match (exact reference evaluation population)",
+    "relational_tristate_acc (relational query population)",
+    "conflict_abstention_rate (explicit conflict episodes)",
+    "selective_coverage_and_risk (commitment population)",
+    "clipped_nll (proper predictive log-loss population)"
+  ]
+}

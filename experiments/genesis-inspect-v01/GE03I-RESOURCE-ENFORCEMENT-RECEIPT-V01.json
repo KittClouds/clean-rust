@@ -1,0 +1,60 @@
+{
+  "schema": "genesis.ge03i.resource-enforcement/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a001",
+  "status": "blocked_before_cargo_execution",
+  "timestamp_local": "2026-12-04",
+  "g_volume": {
+    "capacity_bytes": 6961491968,
+    "free_bytes_at_gate": 982736896,
+    "free_gib_at_gate": 0.915,
+    "runner_first_build_minimum_free_bytes": 4294967296,
+    "runner_reserve_free_bytes": 1073741824,
+    "gate_passed": false,
+    "g_target_or_temp_files_created": false
+  },
+  "cargo_execution": {
+    "cargo_builds": 0,
+    "cargo_checks": 0,
+    "cargo_tests": 0,
+    "clippy_runs": 0,
+    "golden_suites": 0,
+    "inspector_cli_invocations": 0,
+    "cumulative_supervised_cargo_seconds": 0,
+    "reason": "G: free space was below both the first-build gate and the configured free-space reserve."
+  },
+  "supervisor_preflight": {
+    "csharp_helper_compilation": "passed_after_one_recorded_compile_repair",
+    "timeout_control": {
+      "status": "passed",
+      "timeout_milliseconds": 1000,
+      "observed_elapsed_milliseconds": 1073,
+      "job_commit_limit_bytes": 268435456,
+      "peak_job_commit_bytes": 8450048,
+      "g_free_bytes_before": 982745088,
+      "g_free_bytes_after": 982745088
+    },
+    "memory_cap_control": {
+      "status": "failed_hard_cap_control",
+      "configured_job_commit_limit_bytes": 134217728,
+      "configuration_readback_matches": true,
+      "allocation_attempt_bytes": 268435456,
+      "allocation_outcome": "OutOfMemoryException",
+      "observed_peak_job_commit_bytes": 325513216,
+      "diagnostic_bytes": 166,
+      "receipt": "receipts/ge03i-a001/supervisor-smoke/GE03I-SUPERVISOR-MEMORY-CONTROL-R03.json",
+      "disposition": "Do not use this supervisor for GE-03I builds until the hard commit-cap control passes."
+    },
+    "interpretation": "The timeout and output supervision path ran. Windows reported the requested memory limit, but the allocation control's measured peak exceeded it. The required aggregate commit boundary is therefore not established."
+  },
+  "shared_lane": {
+    "other_attempt_storage_modified": false,
+    "cleanup_or_reclamation_performed": false,
+    "phea_storage_touched": false
+  },
+  "limits": {
+    "aggregate_experimental_process_group_commit_ceiling_bytes": 4294967296,
+    "peak_new_temporary_disk_ceiling_bytes": 8589934592,
+    "diagnostic_output_ceiling_bytes": 1073741824,
+    "cumulative_execution_ceiling_seconds": 5400
+  }
+}

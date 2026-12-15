@@ -1,0 +1,215 @@
+{
+  "contract": "dv00a2.marginal-feature-utility/v1",
+  "budget": "S32",
+  "ablations": [
+    {
+      "ablation": "standalone_C0_SHAPE",
+      "mask_label": "C0_SHAPE",
+      "feature_dim": 17,
+      "a3_logistic_exact_f1": 0.9086161879895561,
+      "a3_logistic_joint_f1": 0.20365535248041775,
+      "a3_logistic_novel_recall": 0.8979591836734694,
+      "a3_logistic_nonentity_far": 0.125,
+      "a2_cosine_joint_f1": 0.14701927386822053,
+      "a4_bounded_joint_f1": 0.20365535248041775
+    },
+    {
+      "ablation": "standalone_C0_SURFACE",
+      "mask_label": "C0_SURFACE",
+      "feature_dim": 903,
+      "a3_logistic_exact_f1": 0.24680851063829787,
+      "a3_logistic_joint_f1": 0.2170212765957447,
+      "a3_logistic_novel_recall": 0,
+      "a3_logistic_nonentity_far": 0.00390625,
+      "a2_cosine_joint_f1": 0.09794988610478358,
+      "a4_bounded_joint_f1": 0.12744651797906237
+    },
+    {
+      "ablation": "standalone_C1",
+      "mask_label": "C1_WINDOW",
+      "feature_dim": 508,
+      "a3_logistic_exact_f1": 0.9095295536791315,
+      "a3_logistic_joint_f1": 0.9095295536791315,
+      "a3_logistic_novel_recall": 0.9617346938775511,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.40272373540856027,
+      "a4_bounded_joint_f1": 0.4225269915377881
+    },
+    {
+      "ablation": "standalone_C2",
+      "mask_label": "C2_FRAME",
+      "feature_dim": 1048,
+      "a3_logistic_exact_f1": 1,
+      "a3_logistic_joint_f1": 1,
+      "a3_logistic_novel_recall": 1,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.8696844993141288,
+      "a4_bounded_joint_f1": 0.33648027112079404
+    },
+    {
+      "ablation": "standalone_C3",
+      "mask_label": "C3_SENTENCE",
+      "feature_dim": 342,
+      "a3_logistic_exact_f1": 0.14645308924485126,
+      "a3_logistic_joint_f1": 0.14645308924485126,
+      "a3_logistic_novel_recall": 0.08418367346938775,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.11752360965372508,
+      "a4_bounded_joint_f1": 0.22571942446043164
+    },
+    {
+      "ablation": "standalone_C4",
+      "mask_label": "C4_SECTION",
+      "feature_dim": 575,
+      "a3_logistic_exact_f1": 0.01256281407035176,
+      "a3_logistic_joint_f1": 0.01256281407035176,
+      "a3_logistic_novel_recall": 0.007653061224489796,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.21673923560716013,
+      "a4_bounded_joint_f1": 0.17077798861480076
+    },
+    {
+      "ablation": "cumulative_C0_SHAPE",
+      "mask_label": "C0_SHAPE",
+      "feature_dim": 17,
+      "a3_logistic_exact_f1": 0.9086161879895561,
+      "a3_logistic_joint_f1": 0.20365535248041775,
+      "a3_logistic_novel_recall": 0.8979591836734694,
+      "a3_logistic_nonentity_far": 0.125,
+      "a2_cosine_joint_f1": 0.14701927386822053,
+      "a4_bounded_joint_f1": 0.20365535248041775
+    },
+    {
+      "ablation": "cumulative_C0_plus_C1",
+      "mask_label": "C0_SHAPE+C1_WINDOW",
+      "feature_dim": 525,
+      "a3_logistic_exact_f1": 0.7903142709943328,
+      "a3_logistic_joint_f1": 0.7903142709943328,
+      "a3_logistic_novel_recall": 0.9846938775510204,
+      "a3_logistic_nonentity_far": 0.03125,
+      "a2_cosine_joint_f1": 0.8180628272251308,
+      "a4_bounded_joint_f1": 0.574485596707819
+    },
+    {
+      "ablation": "cumulative_C0_to_C2",
+      "mask_label": "C0_SHAPE+C1_WINDOW+C2_FRAME",
+      "feature_dim": 1573,
+      "a3_logistic_exact_f1": 0.927933293627159,
+      "a3_logistic_joint_f1": 0.927933293627159,
+      "a3_logistic_novel_recall": 0.9897959183673469,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.8541810642709052,
+      "a4_bounded_joint_f1": 0.4229642647920328
+    },
+    {
+      "ablation": "cumulative_C0_to_C3",
+      "mask_label": "C0_SHAPE+C1_WINDOW+C2_FRAME+C3_SENTENCE",
+      "feature_dim": 1915,
+      "a3_logistic_exact_f1": 0.9075043630017452,
+      "a3_logistic_joint_f1": 0.9075043630017452,
+      "a3_logistic_novel_recall": 0.9897959183673469,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.8302986161689732,
+      "a4_bounded_joint_f1": 0.3179336413271734
+    },
+    {
+      "ablation": "cumulative_CONTEXT_PLUS_SHAPE",
+      "mask_label": "NO_RAW_SURFACE(C0_SHAPE+C1..C4)",
+      "feature_dim": 2490,
+      "a3_logistic_exact_f1": 0.8970672800460034,
+      "a3_logistic_joint_f1": 0.8970672800460034,
+      "a3_logistic_novel_recall": 0.9897959183673469,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.81972038263429,
+      "a4_bounded_joint_f1": 0.26291079812206575
+    },
+    {
+      "ablation": "context_only_C1_to_C4",
+      "mask_label": "CONTEXT_ONLY(C1+C2+C3+C4)",
+      "feature_dim": 2473,
+      "a3_logistic_exact_f1": 0.9751243781094527,
+      "a3_logistic_joint_f1": 0.9751243781094527,
+      "a3_logistic_novel_recall": 1,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.5461254612546126,
+      "a4_bounded_joint_f1": 0.19830529910206146
+    },
+    {
+      "ablation": "full_ALL",
+      "mask_label": "ALL(C0_SHAPE+C0_SURFACE+C1+C2+C3+C4)",
+      "feature_dim": 3393,
+      "a3_logistic_exact_f1": 0.9286998202516477,
+      "a3_logistic_joint_f1": 0.9286998202516477,
+      "a3_logistic_novel_recall": 0.9872448979591837,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.7619795758051846,
+      "a4_bounded_joint_f1": 0.2657604078164826
+    },
+    {
+      "ablation": "leave_out_C0_SURFACE",
+      "mask_label": "NO_RAW_SURFACE(C0_SHAPE+C1..C4)",
+      "feature_dim": 2490,
+      "a3_logistic_exact_f1": 0.8970672800460034,
+      "a3_logistic_joint_f1": 0.8970672800460034,
+      "a3_logistic_novel_recall": 0.9897959183673469,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.81972038263429,
+      "a4_bounded_joint_f1": 0.26291079812206575
+    },
+    {
+      "ablation": "leave_out_C0_SHAPE",
+      "mask_label": "C0_SURFACE+C1_WINDOW+C2_FRAME+C3_SENTENCE+C4_SECTION",
+      "feature_dim": 3376,
+      "a3_logistic_exact_f1": 0.9727047146401985,
+      "a3_logistic_joint_f1": 0.9727047146401985,
+      "a3_logistic_novel_recall": 1,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.38358974358974357,
+      "a4_bounded_joint_f1": 0.20833888370853867
+    },
+    {
+      "ablation": "leave_out_C1",
+      "mask_label": "C0_SHAPE+C0_SURFACE+C2_FRAME+C3_SENTENCE+C4_SECTION",
+      "feature_dim": 2885,
+      "a3_logistic_exact_f1": 0.9744931327665141,
+      "a3_logistic_joint_f1": 0.9744931327665141,
+      "a3_logistic_novel_recall": 0.9566326530612245,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.8577648766328012,
+      "a4_bounded_joint_f1": 0.30450907671286354
+    },
+    {
+      "ablation": "leave_out_C2",
+      "mask_label": "C0_SHAPE+C0_SURFACE+C1_WINDOW+C3_SENTENCE+C4_SECTION",
+      "feature_dim": 2345,
+      "a3_logistic_exact_f1": 0.8233387358184766,
+      "a3_logistic_joint_f1": 0.8233387358184766,
+      "a3_logistic_novel_recall": 0.9795918367346939,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.6822958771220695,
+      "a4_bounded_joint_f1": 0.3202466598150051
+    },
+    {
+      "ablation": "leave_out_C3",
+      "mask_label": "C0_SHAPE+C0_SURFACE+C1_WINDOW+C2_FRAME+C4_SECTION",
+      "feature_dim": 3051,
+      "a3_logistic_exact_f1": 0.9344660194174756,
+      "a3_logistic_joint_f1": 0.9344660194174756,
+      "a3_logistic_novel_recall": 0.9821428571428571,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.8189090909090908,
+      "a4_bounded_joint_f1": 0.3125378558449425
+    },
+    {
+      "ablation": "leave_out_C4",
+      "mask_label": "C0_SHAPE+C0_SURFACE+C1_WINDOW+C2_FRAME+C3_SENTENCE",
+      "feature_dim": 2818,
+      "a3_logistic_exact_f1": 0.9408897014015845,
+      "a3_logistic_joint_f1": 0.9408897014015845,
+      "a3_logistic_novel_recall": 0.9846938775510204,
+      "a3_logistic_nonentity_far": 0,
+      "a2_cosine_joint_f1": 0.7604084838963079,
+      "a4_bounded_joint_f1": 0.30122869599682917
+    }
+  ]
+}

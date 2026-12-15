@@ -1,0 +1,154 @@
+{
+  "schema": "dragonfly-i-release-manifest/v01",
+  "campaign": "dragonfly-aho-v01",
+  "directive": "DRAGONFLY-I-DA-01-V01",
+  "phase": "DA-06 terminal qualification",
+  "date": "2026-12-06",
+  "disposition": "DRAGONFLY_I_PRODUCTION_QUALIFIED_SCOPED",
+  "release": {
+    "commit": "4906b5a56aea0cbe99c1bc709138aad7d74a823b",
+    "commit_subject": "DRAGONFLY-I DA-06: keep consumer transcripts LF in exports (clean-checkout fix)",
+    "tag": "dragonfly-i-v0.1.0",
+    "tag_object": "876f3ddc65565a14bb0e04157624eef339e5dd74",
+    "tag_kind": "annotated, local, not pushed",
+    "tag_history": "The tag was first created on candidate f4b3574c and moved to 4906b5a before any push. The move was local only.",
+    "failed_candidate": {
+      "commit": "f4b3574c022a32a618ceb6d60bbc00c1f9cda90f",
+      "result": "clean-checkout attempt 01 failed (exit 101)",
+      "cause": "core.autocrlf=true made the export write the two consumer transcripts with CRLF, and the byte-for-byte transcript test failed. The test was not weakened.",
+      "correction": "rust/dragonfly/.gitattributes sets text eol=lf on crates/*/tests/transcripts/*.transcript, commit 4906b5a",
+      "retained_in_history": true
+    },
+    "pushed": false,
+    "published": false,
+    "deployed": false
+  },
+  "toolchain": {
+    "rustc": "1.96.0",
+    "channel_file": "rust/dragonfly/rust-toolchain.toml",
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "host": "AMD Ryzen 7 5800X3D, 8 cores / 16 logical, 31.9 GiB, Windows 11 Pro 10.0.26300",
+  "lockfiles": {
+    "rust/dragonfly/Cargo.lock": "177e6be2ca95fc4b0cd99974779239e37670a3817acee997dd124eafed70756e",
+    "rust/incremental-fst/Cargo.lock": "ab5377e035c4ba553690683ff088d66fde0ba458fa60682999097092e9740e93"
+  },
+  "source_manifest": {
+    "path": "release/DRAGONFLY-I-SOURCE-MANIFEST.sha256",
+    "sha256": "3a45fc2c51bd8846a6b9b8661b74e92f78ffc45c48bf6e0811b03835d81dc643",
+    "bytes": 8074,
+    "entries": 68,
+    "scope": "rust/dragonfly and rust/incremental-fst at commit 4906b5a, SHA-256 of blob contents, generated from git objects",
+    "verification": "Each of the 68 entries was recomputed from the member bytes of the source archive: 0 mismatches. The archive's member set equals the manifest's path set."
+  },
+  "packages": [
+    {
+      "name": "dragonfly-aho",
+      "version": "0.1.0",
+      "kind": "cargo crate",
+      "path": "release/packages/dragonfly-aho-0.1.0.crate",
+      "sha256": "a203aa2dcc7d97e1a25d7f9c96d09c96b9708150984b03e12c340dd3b23e9386",
+      "bytes": 15320,
+      "made_by": "cargo package --locked -p dragonfly-aho, run in a clean export of commit 4906b5a. The package has 7 files and verification build passed."
+    },
+    {
+      "name": "dragonfly-i (source of record for dragonfly-aho, dragonfly-alex, dragonfly-chrysalis and the unchanged incremental-fst)",
+      "version": "0.1.0",
+      "kind": "source archive (tar)",
+      "path": "release/packages/dragonfly-i-v0.1.0-source.tar",
+      "sha256": "bdd6fa853b5a3eb796f17b9878817f26bfacdaa2b8a75f47d2aa78b92978e16c",
+      "bytes": 665600,
+      "made_by": "git -c core.autocrlf=false archive --format=tar --prefix=dragonfly-i-v0.1.0/ 4906b5a56aea0cbe99c1bc709138aad7d74a823b rust/dragonfly rust/incremental-fst",
+      "members_verified_against": "release/DRAGONFLY-I-SOURCE-MANIFEST.sha256 (68 entries, 0 mismatches)"
+    }
+  ],
+  "packages_not_produced": {
+    "dragonfly-alex": "cargo package cannot package it here: the path dependency on dragonfly-aho is unpublished, so Cargo reports no matching package. The source archive is its package of record.",
+    "dragonfly-chrysalis": "as for dragonfly-alex. The source archive is its package of record."
+  },
+  "superseded_artifacts": [
+    {
+      "path": "release/packages/dragonfly-aho-0.1.0-candidate-f4b3574c.crate",
+      "sha256": "7c43765c72d00ddacc14d499cdac7d2a391748d5385f49be718117d06ce30883",
+      "bytes": 15365,
+      "reason": "Packaged from the failed candidate f4b3574c. Kept under this name for traceability."
+    },
+    {
+      "name": "source archive of 4906b5a exported with the default line-ending setting",
+      "sha256": "744cbff563e6df26310dfa21f4fdc965a0a740f2c30090e800fdd2172afb106a",
+      "bytes": 686080,
+      "reason": "Replaced by the core.autocrlf=false archive above, so that member bytes equal the blobs. This earlier file is not retained."
+    }
+  ],
+  "clean_checkout": {
+    "method": "git archive of the tag into a scratch directory on this host, with the default core.autocrlf=true. Other text files were written with CRLF, and the transcripts are LF by rust/dragonfly/.gitattributes. Then cargo test --workspace --locked --no-fail-fast, with a separate target directory.",
+    "attempts": [
+      {
+        "id": "attempt-01",
+        "commit": "f4b3574c022a32a618ceb6d60bbc00c1f9cda90f",
+        "result": "FAILED",
+        "exit_code": 101,
+        "failure": "consumer_transcript test the_standalone_transcript_equals_the_expected_transcript: CRLF in the exported transcript",
+        "log": "receipts/DA06-CLEAN-CHECKOUT-ATTEMPT-01-FAILED.log.txt",
+        "log_sha256": "a037d3f3e5b629918efab8dfdef96ebc6477cda707b4f530d799171b0a1eedcd",
+        "log_bytes": 5037,
+        "library_run_slug": "da06-clean-checkout-attempt-01-failed"
+      },
+      {
+        "id": "attempt-02",
+        "commit": "4906b5a56aea0cbe99c1bc709138aad7d74a823b",
+        "result": "PASS",
+        "exit_code": 0,
+        "tests": {
+          "passed": 86,
+          "failed": 0,
+          "ignored": 1
+        },
+        "transcripts_with_CR_in_export": 0,
+        "log": "receipts/DA06-CLEAN-CHECKOUT-V01.log.txt",
+        "log_sha256": "556d0fb469dbcc1ff2cd286ba9fcea0b7307b5bd09e38832d938d619c75ee0a5",
+        "log_bytes": 12400,
+        "library_run_slug": "da06-clean-checkout-v01"
+      }
+    ]
+  },
+  "gates": {
+    "DA-G19": {
+      "committed_matrix_status": "NOT_EXECUTED",
+      "final_status": "PASS",
+      "basis": "Clean-checkout attempt 02 on 4906b5a exited 0: 86 passed, 0 failed, 1 ignored, with no CR in the exported transcripts. The locked tree (V-06) and advisory audit (V-07) also passed."
+    },
+    "DA-G21": {
+      "committed_matrix_status": "NOT_EXECUTED",
+      "final_status": "PASS",
+      "basis": "The commit and tag exist (4906b5a, tag object 876f3ddc). The package and source hashes in this manifest were recomputed from the files and matched."
+    }
+  },
+  "gate_counts": {
+    "committed_matrix": {
+      "PASS": 12,
+      "PASS_SCOPED": 6,
+      "PARTIAL": 1,
+      "NOT_APPLICABLE": 1,
+      "NOT_EXECUTED": 2,
+      "total": 22
+    },
+    "final": {
+      "PASS": 14,
+      "PASS_SCOPED": 6,
+      "PARTIAL": 1,
+      "NOT_APPLICABLE": 1,
+      "NOT_EXECUTED": 0,
+      "total": 22
+    }
+  },
+  "committed_records_not_edited": "DRAGONFLY-I-GATE-MATRIX.json keeps DA-G19 and DA-G21 as NOT_EXECUTED, and the qualification report keeps its section 1 counts, because both state that the final values are recorded in this manifest. This manifest records them.",
+  "library": {
+    "status": "pending: the release records are registered after the records commit",
+    "review": {
+      "kind": "ai_only",
+      "reviewers": []
+    },
+    "retention": "metadata_only"
+  }
+}

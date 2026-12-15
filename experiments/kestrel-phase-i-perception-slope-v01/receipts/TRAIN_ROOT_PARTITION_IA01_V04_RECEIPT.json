@@ -1,0 +1,55 @@
+{
+  "schema": "kestrel-phase-i.ia01-connected-component-partition-receipt.v1",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "partition_version": "V04",
+  "partition_manifest_path": "D:/kestrel-heavy/kestrel-phase-i-perception-slope-v01/partitions/TRAIN_ROOT_PARTITION_IA01_V04.json",
+  "partition_manifest_sha256": "4286191a378c9f38a1936ad28f9892b23e2ffbe3cbe5e5f6d3cd81af2612d115",
+  "generator_path": "experiments/kestrel-phase-i-perception-slope-v01/src/build_train_root_partition.py",
+  "generator_sha256": "c56f55f411af6a914c0d65ad0a80985eec9d2cf51630dfb637f4b73f936667a6",
+  "unit_of_allocation": "connected source-root component; roots linked by a source-map row are indivisible; exact duplicate training text also joins components",
+  "read_policy": "TRAIN and DEV input text/source-map metadata only; no target annotations and no model contact",
+  "audit": {
+    "train_documents": 2793,
+    "train_root_ids": 800,
+    "connected_train_components": 706,
+    "multi_root_train_documents": 18,
+    "dev_documents": 640,
+    "dev_root_ids": 160,
+    "train_dev_root_id_overlap": 0,
+    "train_duplicate_text_groups": 0,
+    "exact_train_dev_duplicate_rows": 0,
+    "components_by_family": {
+      "B1": 6,
+      "B2": 100,
+      "B3": 100,
+      "B4": 100,
+      "B5": 100,
+      "B6": 100,
+      "B7": 100,
+      "B8": 100
+    }
+  },
+  "partition_counts": {
+    "train_fit": {
+      "components": 494,
+      "documents": 1957,
+      "components_by_family": {"B1": 4, "B2": 70, "B3": 70, "B4": 70, "B5": 70, "B6": 70, "B7": 70, "B8": 70},
+      "documents_by_family": {"B1": 12, "B2": 280, "B3": 280, "B4": 280, "B5": 280, "B6": 265, "B7": 280, "B8": 280}
+    },
+    "train_calibration": {
+      "components": 106,
+      "documents": 419,
+      "components_by_family": {"B1": 1, "B2": 15, "B3": 15, "B4": 15, "B5": 15, "B6": 15, "B7": 15, "B8": 15},
+      "documents_by_family": {"B1": 3, "B2": 60, "B3": 60, "B4": 60, "B5": 60, "B6": 56, "B7": 60, "B8": 60}
+    },
+    "train_validation": {
+      "components": 106,
+      "documents": 417,
+      "components_by_family": {"B1": 1, "B2": 15, "B3": 15, "B4": 15, "B5": 15, "B6": 15, "B7": 15, "B8": 15},
+      "documents_by_family": {"B1": 3, "B2": 60, "B3": 60, "B4": 60, "B5": 60, "B6": 54, "B7": 60, "B8": 60}
+    }
+  },
+  "supersedes": "V03 root-ID allocation, which treated linked root IDs as separate units; V03 was not used for model fitting",
+  "model_contact": false,
+  "dev_targets_read": false
+}

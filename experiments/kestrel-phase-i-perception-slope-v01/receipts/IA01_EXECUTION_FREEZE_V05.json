@@ -1,0 +1,111 @@
+{
+  "schema": "kestrel-phase-i.ia01-execution-freeze.v5",
+  "campaign": "kestrel-phase-i-perception-slope-v01",
+  "experiment": "IA01_MENTION_NEGATIVE_SAMPLING",
+  "frozen_at_utc": "2026-12-02T08:53:30Z",
+  "status": "FROZEN_BEFORE_FRESH_FITS",
+  "prior_model_contact": true,
+  "new_runner_model_contact_before_freeze": false,
+  "parent_freeze": {
+    "path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_EXECUTION_FREEZE_V04.json",
+    "sha256": "9e2ac8913f29e512ac9ef58eef959d6767ec7b19db14f1b757cc432d78c6f5bd"
+  },
+  "scientific_contract": {
+    "precontact_freeze_path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PRECONTACT_FREEZE_V02.json",
+    "precontact_freeze_sha256": "19cbc12c0ab0cbc289d6e0a438defc2c55c25ee0ac083d850214f78025a8e1f3",
+    "candidate_config_path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01.json",
+    "candidate_config_sha256": "0f1b470b8669e918e6809feea4558f94e1a6a304888a9f3b49059a0304e68c2e",
+    "protocol_path": "experiments/kestrel-phase-i-perception-slope-v01/protocols/IA01_MENTION_NEGATIVE_SAMPLING.md",
+    "protocol_sha256": "5e51e979b6adcfda4bdd02d3e1f783ddc5e8b5e42249a0e52e08d43ee443f928",
+    "scientific_intervention": "structured partial-overlap mention-negative sampling",
+    "arms": ["uniform_control", "overlap_curriculum"],
+    "paired_seeds": [101, 202, 303],
+    "updates_per_fit": 600,
+    "optimizer_updates_total": 3600,
+    "trainable_parameters_per_fit": 1609082,
+    "backbone_updates": 0
+  },
+  "execution_intervention": {
+    "config_path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01_EXECUTION_V04.json",
+    "config_sha256": "2a93261e51c5fb797abce6583cfac366a918fdff5ab9068b12d4151a4bd99050",
+    "description": "Copy only the final-layer slice from the 25-layer frozen feature cache. This is bitwise equal to copying all layers and selecting the last layer on nine sampled TRAIN documents. No targets, model weights, optimizer state, sampler, batch order or loss behavior change.",
+    "runner_path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v03.py",
+    "runner_sha256": "a008b539ddaace4451545816de91bcc02ae9550888a2b2d8d7cf33a1858fe200",
+    "test_path": "experiments/kestrel-phase-i-perception-slope-v01/tests/test_ia01_final_layer_slice.py",
+    "test_sha256": "374ac247bddbc1eb48fed6615950d44598ec433a2a38de66694f4709cdd6bd51",
+    "synthetic_test_result": "1 passed",
+    "actual_train_slice_check": {
+      "documents": 9,
+      "length_range": [27, 54],
+      "bitwise_equal": true,
+      "dev_accessed": false
+    }
+  },
+  "model_and_feature_contract": {
+    "ultrabert_revision": "f821af159246ab4ac84669d42533281366bc55ab",
+    "phase_a_checkpoint_sha256": "cade6bc9f5a0e7430a323fa2a0065a7d851b1751fa55b3df5a56212b6e084f44",
+    "feature_cache_sha256": "719cb7e4a76deecb6eff2044eb2f50ec1edbbbfa05a49ff813aa04e7beb409d8",
+    "feature_cache_shape": [25, 134695, 768],
+    "fit_pack_receipt_sha256": "a07a435b577cb14904f0e6d481eac7a4cc034ae715827a20b4df30ff50b5e5b",
+    "partition_manifest_sha256": "4286191a378c9f38a1936ad28f9892b23e2ffbe3cbe5e5f6d3cd81af2612d115",
+    "fit_documents": 1957,
+    "one_gpu_fit_at_a_time": true,
+    "device": "RTX 3080"
+  },
+  "interrupted_attempts": [
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT01.json",
+      "sha256": "e2d335d9adfb34619da7f5ca4f5b36e9446908e1032e855a0aa5810522cb5a1a",
+      "arm_seed": "uniform_control:101",
+      "last_update": 100
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT02.json",
+      "sha256": "dd9f0e3bc71a42a1e41a093ea2ed2c1775fd8cf314ce7805d74e66aeb5882a98",
+      "arm_seed": "uniform_control:101",
+      "last_update": 200
+    },
+    {
+      "path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT03.json",
+      "sha256": "067514b38191ea7540f3316887725dabf5d22a4f79533797b6f8951dedb01e42",
+      "arm_seed": "uniform_control:101",
+      "last_update": 200
+    }
+  ],
+  "restart_plan": [
+    "uniform_control:101",
+    "overlap_curriculum:101",
+    "uniform_control:202",
+    "overlap_curriculum:202",
+    "uniform_control:303",
+    "overlap_curriculum:303"
+  ],
+  "limits": {
+    "resume_partial_optimizer_state": false,
+    "dev_targets_during_fit": false,
+    "gold_upstream_diagnostic": false,
+    "protected_or_qual_contact": false,
+    "backbone_weight_modification": false,
+    "production_integration": false
+  },
+  "artifacts": [
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01_EXECUTION_V04.json", "sha256": "2a93261e51c5fb797abce6583cfac366a918fdff5ab9068b12d4151a4bd99050"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01_EXECUTION_V03.json", "sha256": "c4503e977ad5839fbaff882699d3198c94b2466b000f04b5d10ec2cb4576caed"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/configs/IA01.json", "sha256": "0f1b470b8669e918e6809feea4558f94e1a6a304888a9f3b49059a0304e68c2e"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/protocols/IA01_MENTION_NEGATIVE_SAMPLING.md", "sha256": "5e51e979b6adcfda4bdd02d3e1f783ddc5e8b5e42249a0e52e08d43ee443f928"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v03.py", "sha256": "a008b539ddaace4451545816de91bcc02ae9550888a2b2d8d7cf33a1858fe200"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit_memory_safe_v02.py", "sha256": "1dbd981d9c04ffaf48e12dcae2f39a2e987f1205c04c98931ef57cf2c7df1514"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_fit.py", "sha256": "5188965508f9f9888bb14fe6ba6c4a2a81ffd0b6365020a5e24a98d2f01b29b5"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/src/run_ia01_prediction.py", "sha256": "1b34914f4984dc2986edbe95d0eddf4cce559bb13eacea4066a858c46fd8a279"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/src/score_ia01_dev.py", "sha256": "cf7cbab3bccd1f1a1b8865fb1944d4e703cd91de1015c55bc25d8da700cbc8d6"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/tests/test_ia01_final_layer_slice.py", "sha256": "374ac247bddbc1eb48fed6615950d44598ec433a2a38de66694f4709cdd6bd51"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT01.json", "sha256": "e2d335d9adfb34619da7f5ca4f5b36e9446908e1032e855a0aa5810522cb5a1a"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT02.json", "sha256": "dd9f0e3bc71a42a1e41a093ea2ed2c1775fd8cf314ce7805d74e66aeb5882a98"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PARTIAL_FIT_ATTEMPT03.json", "sha256": "067514b38191ea7540f3316887725dabf5d22a4f79533797b6f8951dedb01e42"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_EXECUTION_FREEZE_V04.json", "sha256": "9e2ac8913f29e512ac9ef58eef959d6767ec7b19db14f1b757cc432d78c6f5bd"},
+    {"path": "experiments/kestrel-phase-i-perception-slope-v01/receipts/IA01_PRECONTACT_FREEZE_V02.json", "sha256": "19cbc12c0ab0cbc289d6e0a438defc2c55c25ee0ac083d850214f78025a8e1f3"},
+    {"path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/train_r13.py", "sha256": "6196fc1a970081f6e2f457a5030f85e8f9e63b04682f4c93ed5b64ccc1709e19"},
+    {"path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/pilot/r13_model.py", "sha256": "ba905d4069c3b10bf116e05a8348d6eedcf13dece8123c610d871608aa2c3e08"},
+    {"path": "experiments/ff-kestrel-00n/phase-b-r2-semantic-contract-reconciliation-v01/revisions/release-13/phase0-capability-anatomy/score_r13_v04_phase0.py", "sha256": "5bab47d85f4d99e85b962ba15181c8b9bddc4331e6e4a17fd78a987d50cd45b9"}
+  ]
+}

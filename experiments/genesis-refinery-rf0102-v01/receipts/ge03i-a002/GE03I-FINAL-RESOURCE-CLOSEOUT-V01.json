@@ -1,0 +1,65 @@
+{
+  "schema": "genesis.ge03i.final-resource-closeout/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a002",
+  "status": "within_current_aggregate_ceilings_historical_invocation_accounting_violation_preserved",
+  "source_ledger": "receipts/ge03i-a002/GE03I-RESOURCE-LEDGER.jsonl",
+  "ledger_sha256": "0463728303926557f00a26bfc73aa4dcf787d3490f734222ecf4b624ee2187df",
+  "supervised_events": 39,
+  "ledger_rows_including_baseline": 40,
+  "recorded_supervised_elapsed_milliseconds": 888371,
+  "recorded_supervised_elapsed_seconds": 888.371,
+  "peak_process_group_commit_bytes": 1505894400,
+  "peak_process_group_commit_gib": 1.402,
+  "peak_d_growth_bytes": 3395342336,
+  "peak_d_growth_gib": 3.162,
+  "d_free_bytes_at_close": 357672370176,
+  "d_free_gib_at_close": 333.11,
+  "diagnostic_counter_components": {
+    "method": "Sum of event-local counters; conservative and not deduplicated against retained receipt/log files.",
+    "sum_bytes": 924365,
+    "sum_mib": 0.882,
+    "resource_event_bytes": 266223,
+    "cli_child_output_bytes": 658142
+  },
+  "ceilings": {
+    "diagnostic_output_bytes": 1073741824,
+    "new_disk_growth_bytes": 8589934592,
+    "process_group_commit_bytes": 4294967296,
+    "cumulative_seconds": 5400,
+    "inspector_invocation_count": "retired by final owner directive; count retained as diagnostic only"
+  },
+  "aggregate_checks": {
+    "disk_within": true,
+    "diagnostic_sum_within": true,
+    "commit_within": true,
+    "time_within": true
+  },
+  "invocation_history": {
+    "original_limit": 128,
+    "historical_conservative_lower_bound": 138,
+    "final_supervised_cli_invocations": 14,
+    "updated_lower_bound": 140,
+    "interpretation": "The pre-continuation overrun remains preserved. The owner retired the invocation cap for continuation; launches are diagnostic, not a current stop condition.",
+    "additional_final_closure_invocations": 2
+  },
+  "continuation_setup_attempts": {
+    "cause": "The nested Windows PowerShell environment selected a bundled utility module without Get-FileHash. Explicit system-module path fixed the launcher environment.",
+    "inspector_processes_started": 0,
+    "failed_nested_shell_setup_attempts": 2
+  },
+  "reported_diagnostic_figure_erratum": {
+    "note": "The old summary omitted nested CLI output. This recomputation preserves that original receipt and reports the complete event-counter sum.",
+    "historical_summary_bytes": 112591,
+    "updated_event_counter_sum_bytes": 924365
+  },
+  "final_read_only_check": {
+    "input_identity_equal_before_after": true,
+    "source_bytes_returned": 0,
+    "input_file_count": 20,
+    "providers": [
+      "transient_csr",
+      "parent_bound_mmap_sidecar"
+    ],
+    "status": "passed"
+  }
+}

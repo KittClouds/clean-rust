@@ -1,0 +1,116 @@
+{
+  "contract": "dv-bankv2.consumer-responsibility-manifest/v1",
+  "generated_at_utc": "2026-12-06T12:26:53Z",
+  "scientific_rule": "DV-BANKV2-00 is a collection of separated scientific responsibilities, NOT a single homogeneous training or evaluation population. For example, DA-FRESH contains 431 cleared operational documents (excluding 10 restricted SciER papers in LA2-X), of which ONLY 133 (Re-DocRED) carry fresh joint general-domain K=4 typing + identity supervision.",
+  "responsibility_definitions": {
+    "atlas:source:re-docred:v1": {
+      "stratum": "joint_general_domain",
+      "typing_supported": true,
+      "identity_supported": true,
+      "relations_supported": true,
+      "discourse_geometry": "reconstructed_sentence_sequence",
+      "coverage_status": "PARTIALLY_ANNOTATED",
+      "note": "Principal fresh joint general-domain supervision (K=4 PER/ORG/LOC + IDENTITY + Wikidata SEMANTIC_RELATION)."
+    },
+    "atlas:source:uner:en_ewt:v2": {
+      "stratum": "typed_recognition_only",
+      "typing_supported": true,
+      "identity_supported": false,
+      "relations_supported": false,
+      "discourse_geometry": "reconstructed_sentence_sequence",
+      "coverage_status": "PARTIALLY_ANNOTATED",
+      "note": "Typed recognition only (PER/ORG/LOC); zero coreference/identity or NamedArtifact supervision."
+    },
+    "atlas:source:fantasycoref:v1": {
+      "stratum": "identity_only_literary",
+      "typing_supported": false,
+      "identity_supported": true,
+      "relations_supported": false,
+      "discourse_geometry": "reconstructed_sentence_sequence",
+      "coverage_status": "COMPLETE_WITHIN_DECLARED_SCOPE",
+      "note": "Literary identity supervision only (OMNISCIENT_WRITER_GOLD vs causal_lexical_support); zero NER typing."
+    },
+    "atlas:source:craft:v5.0.2": {
+      "stratum": "biomedical_ooo_plus_identity",
+      "typing_supported": false,
+      "identity_supported": true,
+      "relations_supported": true,
+      "discourse_geometry": "original_paragraph_geometry",
+      "coverage_status": "COMPLETE_WITHIN_DECLARED_SCOPE",
+      "note": "Biomedical OOO entities (type_supervision_available=false) + IDENTITY + APPOSITION + nested CONTAINMENT."
+    }
+  },
+  "partition_responsibility_breakdown": {
+    "DA-ACQ": {
+      "total_partition_docs": 891,
+      "cleared_operational_docs": 839,
+      "excluded_scier_la2x_docs": 52,
+      "by_responsibility_stratum": {
+        "biomedical_ooo_plus_identity": 17,
+        "identity_only_literary": 107,
+        "joint_general_domain": 459,
+        "typed_recognition_only": 256
+      }
+    },
+    "DA-CAL": {
+      "total_partition_docs": 335,
+      "cleared_operational_docs": 315,
+      "excluded_scier_la2x_docs": 20,
+      "by_responsibility_stratum": {
+        "biomedical_ooo_plus_identity": 20,
+        "identity_only_literary": 32,
+        "joint_general_domain": 152,
+        "typed_recognition_only": 111
+      }
+    },
+    "DA-SELECT": {
+      "total_partition_docs": 283,
+      "cleared_operational_docs": 275,
+      "excluded_scier_la2x_docs": 8,
+      "by_responsibility_stratum": {
+        "biomedical_ooo_plus_identity": 8,
+        "identity_only_literary": 32,
+        "joint_general_domain": 158,
+        "typed_recognition_only": 77
+      }
+    },
+    "DA-FRESH": {
+      "total_partition_docs": 441,
+      "cleared_operational_docs": 431,
+      "excluded_scier_la2x_docs": 10,
+      "by_responsibility_stratum": {
+        "biomedical_ooo_plus_identity": 22,
+        "identity_only_literary": 20,
+        "joint_general_domain": 133,
+        "typed_recognition_only": 256
+      }
+    }
+  },
+  "historical_regression_da_reg": {
+    "partition": "DA-REG",
+    "lane": "LA2-H",
+    "documents": 326,
+    "excluded_gum_doc": [
+      "atlas:document:gum:GUM_court_mental"
+    ],
+    "exposure_status": "EXPOSED_REGRESSION_ONLY"
+  },
+  "stratified_view_files": [
+    "views\\operational\\stratified\\da_acq__biomedical_ooo_plus_identity.json",
+    "views\\operational\\stratified\\da_acq__identity_only_literary.json",
+    "views\\operational\\stratified\\da_acq__joint_general_domain.json",
+    "views\\operational\\stratified\\da_acq__typed_recognition_only.json",
+    "views\\operational\\stratified\\da_cal__biomedical_ooo_plus_identity.json",
+    "views\\operational\\stratified\\da_cal__identity_only_literary.json",
+    "views\\operational\\stratified\\da_cal__joint_general_domain.json",
+    "views\\operational\\stratified\\da_cal__typed_recognition_only.json",
+    "views\\operational\\stratified\\da_fresh__biomedical_ooo_plus_identity.json",
+    "views\\operational\\stratified\\da_fresh__identity_only_literary.json",
+    "views\\operational\\stratified\\da_fresh__joint_general_domain.json",
+    "views\\operational\\stratified\\da_fresh__typed_recognition_only.json",
+    "views\\operational\\stratified\\da_select__biomedical_ooo_plus_identity.json",
+    "views\\operational\\stratified\\da_select__identity_only_literary.json",
+    "views\\operational\\stratified\\da_select__joint_general_domain.json",
+    "views\\operational\\stratified\\da_select__typed_recognition_only.json"
+  ]
+}

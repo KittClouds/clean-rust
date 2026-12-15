@@ -1,0 +1,8 @@
+# NEGATIVE-DATA-LEDGER · `CLAUDIA-GF-A02 / A02-CS`
+
+- **N-01 (`O(4)` Rotation & Positive Scale Are `NOT_A_SYMMETRY`):** Orthogonal channel rotation (`5.486` max logit diff; `s_r_sat` invariance violation `0.0471`) and `2.5x` positive scale (`9.810` max logit diff; `or_tot` linearity violation `1.500`) fail Gate CS-00 symmetry checks.
+- **N-02 (`CTRL_PublicOnly_T5` Bypass Failure):** Bounded `7,798`-param bridge fed only deterministic `0:39` without donor TP state collapses on `DEV_IN` (`0.8867`, `-10.55 pp`), `DEV_DEPTH` (`0.9141`), `DEV_SIZE` (`0.8945`), and `DEV_FRESH` (`0.5039`, `B2=0.095`).
+- **N-03 (`CTRL_RandomDonor_T5` Depth Regression):** Bounded `7,094`-param bridge over an untrained composer achieves `0.9873 DEV_IN` yet regresses below margin on `DEV_EXTRAP_DEPTH` (`0.9688`, `BELOW_MARGIN_REGRESSED`).
+- **N-04 (Channel Redundancy Masks Arbitrary Permutations on `DEV_IN`):** Due to `sv1 ≈ 250` rank-1 channel dominance (`sv4 = 0.254` in `TPv2`) and symmetric `s_r_sat`/`s_c_sat` maxes, uncompensated random permutation probes on `T0` still score `0.9863–0.9893` (`retained insensitive control` per Clarification #6), though failing Gate CS-00 equivalence (`NC_CS03 = 0.7082` max logit diff).
+- **N-05 (`TPv3` Host-Coupled Readout `fq` Does Not Auto-Transfer):** Standalone `TPv3` achieves `0.8902 fq_acc` on `DEV_FRESH`, whereas `TPv3 -> E1` yields `0.800–0.810` (matching native `E1` `0.804`) because `fq` precision depends on `TPv3`'s private FiLM/role-pair readout.
+- **N-06 (A01 `928.1 KiB` State Figure Unreconciled):** Actual `float32` carried composer state `(T_reach, T_cont, M1_up)` measures `131.0 KiB/root` (`4,192.0 KiB = 4.09 MiB` at `B=32`).

@@ -1,0 +1,66 @@
+{
+  "verified_at_utc": "2026-11-27T06:20:26.204Z",
+  "raw_secrets_recorded": false,
+  "tools_exposed_count": 10,
+  "tools_exposed": [
+    "connector_whoami",
+    "board_ping",
+    "board_post_test_message",
+    "board_read_test_messages",
+    "library_search",
+    "library_get_record",
+    "library_read_artifact",
+    "library_list_campaigns",
+    "library_find_pain_signals",
+    "library_trace_lineage"
+  ],
+  "codex_stdio_checks": {
+    "campaigns_returned": 25,
+    "qps_v3_research_hits": 1,
+    "qps_artifact_hits": 10,
+    "pain_signals_count": 7
+  },
+  "antigravity_stdio_checks": {
+    "qps_record_key": "research:phoenix-qps-revc-owner-closeout",
+    "qps_linked_artifact_id": "art_5437053cd3363294",
+    "qps_artifact_sha256": "32455ad7ec495b05aff938c3009fb7f10c964971b37d5997e866cecdc147acfd",
+    "qps_artifact_sha256_matches_canonical": true,
+    "qps_text_is_untrusted_source_material": true,
+    "qps_has_raw_windows_path_leak": false,
+    "bbt_v3_research_hits": 5,
+    "bbt_artifact_hits": 10,
+    "bank_07_p0_artifact_hits": 10,
+    "qps_lineage_hits_count": 1,
+    "qps_lineage_custody_nodes_exposed": 0
+  },
+  "negative_security_checks": {
+    "custody_record_rejected": true,
+    "custody_error_code": -32003,
+    "custody_error_detail": "library_get_record is restricted strictly to the 'research:' namespace; custody records are excluded",
+    "raw_windows_path_rejected": true,
+    "raw_windows_path_detail": "invalid input: artifact_id must be an opaque 'art_*' identifier returned by library_search or library_get_record"
+  },
+  "sqlite_index_audit": {
+    "total_indexed_rows": 8078,
+    "distinct_campaigns": 209,
+    "by_root": [
+      {
+        "root_label": "docs",
+        "c": 205,
+        "bytes": 13977099
+      },
+      {
+        "root_label": "experiments",
+        "c": 6403,
+        "bytes": 282485643
+      },
+      {
+        "root_label": "preservation",
+        "c": 1470,
+        "bytes": 14064472
+      }
+    ],
+    "leaked_blocked_rows": 0,
+    "leaked_samples": {}
+  }
+}

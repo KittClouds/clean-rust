@@ -1,0 +1,55 @@
+{
+  "contract_id": "FPI00_RESOURCE_LIFECYCLE_CONTRACT_V03",
+  "campaign": "fpi-00-frozen-plastic-interface-v03",
+  "target_gate": "Stage_0A2R_Gate_00",
+  "status": "DESIGN_ONLY_PENDING_REVIEW",
+  "execution_authorized": false,
+  "preserved_ancestors": [
+    "fpi-00-frozen-plastic-interface-v01",
+    "fpi-00-frozen-plastic-interface-v02 (original task-1846 & clean-host replay task-1899)"
+  ],
+  "rules": {
+    "R01_observer_lifecycle": {
+      "process_per_surface_independently": true,
+      "retain_only": ["scalar_metrics", "selection_evidence", "winning_surface_checkpoints"],
+      "release_non_selected_objects_per_surface": true,
+      "subprocess_isolation_permitted_for_allocator_reclamation": true
+    },
+    "R02_confirmation_lifecycle": {
+      "load_only_selected_observer": true,
+      "serialize_confirmation_tasks": true,
+      "forbid_concurrent_train_test_pair_query_matrices": true
+    },
+    "R03_numerical_preservation": {
+      "preserve_initially": [
+        "feature_dtype",
+        "solver_svd_newton_cg_and_mlp",
+        "train_only_zscore_normalization",
+        "weighted_ce_plus_l2_objective",
+        "sample_and_pair_ordering",
+        "regularization_grid_and_dup_scaling",
+        "random_seeds",
+        "tie_handling_and_selection_criteria"
+      ],
+      "reference_population": "fpi-00-frozen-plastic-interface-v02 (stage0a2_eval_summary.json)",
+      "max_parity_drift_tolerance": 1e-12
+    },
+    "R04_resource_enforcement": {
+      "instrument": "live_process_tree (parent + R01 worker subprocesses)",
+      "metrics": ["rss_mib", "peak_rss_mib", "inc_peak_rss_mib", "private_mib", "peak_pagefile_mib", "workspace_shape", "host_avail_mib", "commit_total_mib"],
+      "inc_rss_boundary_mib": 2048.0,
+      "min_host_avail_mib": 2048.0,
+      "max_cpu_threads": 2,
+      "priority_class_hex": "0x4000",
+      "cumulative_cpu_cap_s": 7200.0,
+      "wall_review_boundary_s": 1800.0,
+      "on_limit_exceeded": "PAUSE_FLUSH_EVIDENCE_AND_PRESERVE"
+    },
+    "R05_optional_mathematical_optimization": {
+      "trigger": "Only if R01+R02 insufficient or higher sample scale requires",
+      "mechanism": "Upstream multiplicity-weighted unique-row assembly before dense matrix allocation",
+      "requires_separate_ab_parity_control": true,
+      "requires_exact_weighted_moments_preservation": true
+    }
+  }
+}

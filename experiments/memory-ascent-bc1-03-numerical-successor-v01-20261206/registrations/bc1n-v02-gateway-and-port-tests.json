@@ -1,0 +1,43 @@
+{
+  "campaign": "memory-ascent-bc1-03-numerical-successor-v01-20261206",
+  "run_slug": "bc1n-v02-gateway-and-port-tests",
+  "title": "Successor gateway, BC1-03 port and new-code lint runs at the final tree",
+  "summary": "Locked test runs: successor gateway 11 passed (composite protocol 10, job ceiling 1); BC1-03 port 25 passed. Clippy -D warnings clean for memory-ascent-vector and the successor gateway (no-deps). Port clippy report: 0 warnings. rustfmt check clean for the organ crate and both successor packages. Port delta against the protected BC1-03 original: visibility-only in mcp.rs and one re-export in lib.rs; test diff empty. Exploratory evidence, ai_only.",
+  "status": "succeeded",
+  "config_sha256": {
+    "cargo_lock": "a3a22fb5dbc8f7cdf52c0f2a05792350d334331d9bcc513fbeceda3a6b3fd421",
+    "workspace_manifest": "00ed4580c1f31a5b537d2a15ed9a506d1038d075febaee33eb02eaeebbe7dbbd",
+    "ii_02d_cargo_lock": "e2c7bda383bbd81d42cd74e5ecd6d6f37442e8b225b68f61d3c0779f66b240fe",
+    "ii_02d_workspace_manifest": "f583c87d4ce9d521fa9d0779e77740df980b9fea0a07a4deec4a7b207a7ca564"
+  },
+  "source_sha256": {
+    "gateway_composite_rs": "1dda70c6e0199c16ae98445987d746135e6d9a9cdd20487c75c61fa6abe1e935",
+    "gateway_composite_protocol_tests_rs": "941292ee61a6da85ee9624541af95ae218f348517636bdbf83957a63fb1bb3a6",
+    "gateway_job_ceiling_tests_rs": "572d75a62bedbeefe2449e509338fcc3e2cfbcabd0b6e3be555b45a7f3e903d9",
+    "core_mcp_rs": "c3d41ca09222a5e23dde1846f8d54dd4c3bba7c82c6505259f77410de26db1ce",
+    "core_lib_rs": "6ec54810e19f5486fb075e0d22555c9688be76dde76d27da9493251ea50e3c30"
+  },
+  "provenance": {
+    "produced_by": {
+      "label": "Claude Haiku 5.5 (Claude Code session)",
+      "basis": "manifest_declared"
+    },
+    "retention": "metadata_only"
+  },
+  "review": {
+    "kind": "ai_only",
+    "reviewers": []
+  },
+  "tags": ["bc1-03", "numerical-successor", "composite-protocol", "port-delta", "clippy", "exploratory", "ai-only"],
+  "artifacts": [
+    {"path": "../receipts/build-logs/v02-gateway-tests.log", "artifact_class": "log", "media_type": "text/plain", "label": "Successor gateway tests, 11 passed"},
+    {"path": "../receipts/build-logs/v02-core-tests.log", "artifact_class": "log", "media_type": "text/plain", "label": "BC1-03 port tests, 25 passed"},
+    {"path": "../receipts/build-logs/v02-clippy-gateway-deny.log", "artifact_class": "log", "media_type": "text/plain", "label": "Clippy -D warnings, successor gateway: clean"},
+    {"path": "../receipts/build-logs/v02-clippy-vector-deny.log", "artifact_class": "log", "media_type": "text/plain", "label": "Clippy -D warnings, memory-ascent-vector: clean"},
+    {"path": "../receipts/build-logs/v02-clippy-core-report.log", "artifact_class": "log", "media_type": "text/plain", "label": "Clippy report, BC1-03 port: 0 warnings"},
+    {"path": "../receipts/build-logs/v02-fmt-vector.log", "artifact_class": "log", "media_type": "text/plain", "label": "rustfmt check, organ crate: clean"},
+    {"path": "../receipts/build-logs/v02-fmt-successor-per-package.log", "artifact_class": "log", "media_type": "text/plain", "label": "rustfmt check, successor packages: clean"},
+    {"path": "../receipts/PORT-DELTA-src.diff", "artifact_class": "receipt", "media_type": "text/x-diff", "label": "Port delta vs protected BC1-03 src, name-normalized"},
+    {"path": "../receipts/PORT-DELTA-tests.diff", "artifact_class": "receipt", "media_type": "text/x-diff", "label": "Port delta vs protected BC1-03 tests: empty"}
+  ]
+}

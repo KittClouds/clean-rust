@@ -1,0 +1,53 @@
+{
+  "schema": "cmm-stage-a-run-spec-v1",
+  "attempt_id": "A3-assoc-recall-cmm-vs-ctm-cpu-screen-20261212-01",
+  "campaign": "cmm-01-developing-organism-v01",
+  "stage": "A4-reference-benchmark",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "source_repository": "SakanaAI/continuous-memory-machines",
+  "source_commit": "2bdb6a4d9720aa5014cdb13fc9edcea701952fc7",
+  "comparison": ["CMM", "CTM"],
+  "task": "AssociativeRecall",
+  "device": "CPU_ONLY",
+  "width": 64,
+  "seeds": [0, 1, 2],
+  "task_distribution": {
+    "num_samples_per_epoch": 1600,
+    "bits_per_vector": 6,
+    "vectors_per_item": 3,
+    "min_items": 2,
+    "max_items": 6
+  },
+  "training": {
+    "epochs": 80,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "optimizer_and_loss": "upstream defaults",
+    "evaluation_interval": 20,
+    "dataloader_workers": 0,
+    "compile": false,
+    "checkpointing": false,
+    "wandb": false
+  },
+  "resource_guards": {
+    "aggregate_cpu_core_hours_ceiling": 12,
+    "attempt_cpu_core_hours_budget": 10.75,
+    "prior_measured_partial_attempt_core_hours": 0.2563,
+    "prior_preflight_and_smoke_reserve_core_hours": 0.25,
+    "host_ram_ceiling_fraction": 0.75,
+    "cpu_threads": 4,
+    "gpu": "not used; CPU-only Torch wheel and device=-1"
+  },
+  "deviations_from_upstream_run_scripts": [
+    "Width fixed at 64 rather than the script's max-parameter-selected width.",
+    "80 epochs and 1600 generated samples per epoch rather than the 1000-epoch, 6400-sample published script configuration; reduced-scale exploratory screen, not paper reproduction.",
+    "Evaluation interval increased from 10 to 20 to reserve compute for matched seeds.",
+    "CPU execution; original scripts default to device 0.",
+    "DataLoader workers set to 0 for deterministic, single-process resource accounting.",
+    "Checkpoints and external W&B logging disabled; local metrics and summaries retained."
+  ],
+  "primary_outcomes": ["eval_loss", "eval_bit_accuracy", "eval_vector_accuracy", "runtime", "parameter_count"],
+  "interpretation_limit": "One task and three seeds characterize a reduced Stage A reference screen only. Reduced exposure may not reach convergence; no claim about H1-H6 or qualification.",
+  "superseded_unstarted_draft": "superseded-specs/run-spec-120-epochs-v01.json",
+  "superseded_draft_sha256": "4A4D29BD98AB0F749F16A25C1C08654E2E9EC1729DBBDD28A8DCA2BB30C5D7C2"
+}

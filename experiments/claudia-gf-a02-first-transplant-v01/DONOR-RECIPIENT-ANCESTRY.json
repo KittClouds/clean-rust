@@ -1,0 +1,78 @@
+{
+  "schema": "claudia_gf_a02.donor_recipient_ancestry.v1",
+  "design_disposition": "DESIGN_PENDING_REVIEW",
+  "execution_authorized": false,
+  "recipient": {
+    "name": "E1_TPToRGCN_frozen_recipient",
+    "organs": ["ORG-02 (407,489 params)", "ORG-03 (666,957 params)"],
+    "total_recipient_params": 1074446,
+    "checkpoint_id": "gf:runs/hybrid_lineage/e1_tp_to_rgcn/full/e1_tp_to_rgcn_model.pt",
+    "checkpoint_path": "D:\\codex-runs\\claudia-gf-v01\\runs\\hybrid_lineage\\e1_tp_to_rgcn\\full\\e1_tp_to_rgcn_model.pt",
+    "checkpoint_sha256": "f995f456def7b5c1a2537ec2243a7c50757f53e5b7e9d0435091468a49410610",
+    "source_file": "experiments/claudia-gf-v01/src/models/hybrid_lineage.py",
+    "source_sha256": "d41db67bb2f0a6efb07aab17fe2a4a5dfea60ad69a8f2ebc1b6f1eb5a9f4865f",
+    "bytes": 4370409,
+    "native_seam_organ_control": {
+      "organ_id": "ORG-01",
+      "params": 4901,
+      "role": "Native reference / reinit control only (not an independent donor)",
+      "native_tp_rounds": 2
+    }
+  },
+  "independent_donors": [
+    {
+      "donor_id": "DONOR_TPV2",
+      "arch_id": "tp_v2",
+      "checkpoint_id": "gf:runs/tp_lineage/tp_v2/tp_v2_model.pt",
+      "checkpoint_path": "D:\\codex-runs\\claudia-gf-v01\\runs\\tp_lineage\\tp_v2\\tp_v2_model.pt",
+      "checkpoint_sha256": "ea18b6e340bca24cde654af844e6a6751a383c0c6ca5f43e443a6b30adeeccac",
+      "source_file": "experiments/claudia-gf-v01/src/models/tp_lineage.py",
+      "source_sha256": "e96d75629965510b5743bf1254690f068408834d256ad666a8f5b4b0df0c0ac5",
+      "bytes": 4346227,
+      "native_train_rounds": [4, 6],
+      "native_eval_rounds": 6,
+      "composer_subset_keys": [
+        "reach_edge_net.*",
+        "cont_edge_net.*",
+        "gate_edge_net.*",
+        "upstream_net.*",
+        "raw_gamma_r",
+        "raw_gamma_c",
+        "raw_cap_step",
+        "raw_cap_total"
+      ],
+      "expected_composer_params": 4901,
+      "extraction_status": "PENDING_OWNER_GO_VERIFICATION"
+    },
+    {
+      "donor_id": "DONOR_TPV3",
+      "arch_id": "tp_v3",
+      "checkpoint_id": "gf:runs/tp_lineage/tp_v3/tp_v3_model.pt",
+      "checkpoint_path": "D:\\codex-runs\\claudia-gf-v01\\runs\\tp_lineage\\tp_v3\\tp_v3_model.pt",
+      "checkpoint_sha256": "64b15fdc21d997f103affb60183c507717162b51d9d8d91040dfc7262907187e",
+      "source_file": "experiments/claudia-gf-v01/src/models/tp_lineage.py",
+      "source_sha256": "e96d75629965510b5743bf1254690f068408834d256ad666a8f5b4b0df0c0ac5",
+      "bytes": 5378880,
+      "native_train_rounds": [4, 6],
+      "native_eval_rounds": 6,
+      "composer_subset_keys": [
+        "reach_edge_net.*",
+        "cont_edge_net.*",
+        "gate_edge_net.*",
+        "upstream_net.*",
+        "raw_gamma_r",
+        "raw_gamma_c",
+        "raw_cap_step",
+        "raw_cap_total"
+      ],
+      "expected_composer_params": 4901,
+      "structural_divergences_from_e1": [
+        "2.0x logit multiplier in reach/cont/gate/upstream nets",
+        "cap_step = 1.5 + softplus(raw) vs E1 0.5 + softplus(raw)",
+        "cap_total = 4.0 + softplus(raw) vs E1 1.0 + softplus(raw)",
+        "raw_gamma_r/c init 1.8 vs E1 1.4"
+      ],
+      "extraction_status": "PENDING_OWNER_GO_VERIFICATION"
+    }
+  ]
+}

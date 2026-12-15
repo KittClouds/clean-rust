@@ -1,0 +1,526 @@
+{
+  "schema": "genesis_v4_scale_s0.stage_costs/v1",
+  "generated_utc": "20261201T160717Z",
+  "protocol": "historical clean timing protocol (V4-01B timing harness, no instrumentation), read from raw JSON; not re-run in S0-D",
+  "classification": "SINGLE_HOST_DESCRIPTIVE",
+  "stage_definitions": {
+    "acquisition": "acquire_score: posting traversal, winner accumulation, eligibility, pool cap, structural scoring, ordering",
+    "menu_and_pack": "select_menu + pack, derived as end_to_end minus acquisition (difference of p50s)"
+  },
+  "regimes": {
+    "R23_title_stripped_index": {
+      "timing_source": "timing_r23.json",
+      "queries": 60,
+      "repeats": 5,
+      "sweeps_per_repeat": 31,
+      "arms": {
+        "A0_V3-A_K_R10": {
+          "warm_acquire_us": {
+            "p50": 46.1,
+            "p95": 79.5,
+            "p99": 92.2,
+            "mean": 48.46241935483858,
+            "n": 9300
+          },
+          "warm_end_to_end_us": {
+            "p50": 46.400000000000006,
+            "p95": 82.8,
+            "p99": 99.1,
+            "mean": 49.52724731182782,
+            "n": 9300
+          },
+          "menu_and_pack_p50_us_derived": 0.30000000000000426,
+          "menu_and_pack_share_of_p50": 0.006465517241379401,
+          "cold_first_query_us": 121.5,
+          "steady_alloc_calls_per_sweep": 5903,
+          "steady_alloc_bytes_per_sweep": 266160,
+          "allocs_per_query": 98.38333333333334,
+          "alloc_bytes_per_query": 4436.0,
+          "structurally_scored_per_sweep": 590,
+          "structurally_scored_mean_per_query": 9.833333333333334,
+          "structurally_scored_mean_per_query_from_work_probe": 10.0,
+          "work_counts_source": "s0c_work_r23.json"
+        },
+        "A1_V3-AB_K_R24": {
+          "warm_acquire_us": {
+            "p50": 62.5,
+            "p95": 101.0,
+            "p99": 121.0,
+            "mean": 64.00454838709689,
+            "n": 9300
+          },
+          "warm_end_to_end_us": {
+            "p50": 80.1,
+            "p95": 133.29999999999998,
+            "p99": 156.0,
+            "mean": 82.57709677419388,
+            "n": 9300
+          },
+          "menu_and_pack_p50_us_derived": 17.599999999999994,
+          "menu_and_pack_share_of_p50": 0.2197253433208489,
+          "cold_first_query_us": 74.3,
+          "steady_alloc_calls_per_sweep": 5903,
+          "steady_alloc_bytes_per_sweep": 266160,
+          "allocs_per_query": 98.38333333333334,
+          "alloc_bytes_per_query": 4436.0,
+          "structurally_scored_per_sweep": 1401,
+          "structurally_scored_mean_per_query": 23.35,
+          "structurally_scored_mean_per_query_from_work_probe": 23.966101694915253,
+          "work_counts_source": "s0c_work_r23.json"
+        },
+        "A2_exhaustive": {
+          "warm_acquire_us": {
+            "p50": 81.10000000000001,
+            "p95": 158.9,
+            "p99": 213.7,
+            "mean": 85.28926881720427,
+            "n": 9300
+          },
+          "warm_end_to_end_us": {
+            "p50": 107.6,
+            "p95": 224.4,
+            "p99": 303.2,
+            "mean": 118.30611827956996,
+            "n": 9300
+          },
+          "menu_and_pack_p50_us_derived": 26.499999999999986,
+          "menu_and_pack_share_of_p50": 0.24628252788104077,
+          "cold_first_query_us": 123.8,
+          "steady_alloc_calls_per_sweep": 5903,
+          "steady_alloc_bytes_per_sweep": 266160,
+          "allocs_per_query": 98.38333333333334,
+          "alloc_bytes_per_query": 4436.0,
+          "structurally_scored_per_sweep": 3017,
+          "structurally_scored_mean_per_query": 50.28333333333333,
+          "structurally_scored_mean_per_query_from_work_probe": 55.389830508474574,
+          "work_counts_source": "s0c_work_r23.json"
+        },
+        "A3_competitive_k10": {
+          "warm_acquire_us": {
+            "p50": 60.6,
+            "p95": 110.5,
+            "p99": 142.4,
+            "mean": 62.649032258064764,
+            "n": 9300
+          },
+          "warm_end_to_end_us": {
+            "p50": 75.9,
+            "p95": 146.7,
+            "p99": 186.60000000000002,
+            "mean": 78.791129032258,
+            "n": 9300
+          },
+          "menu_and_pack_p50_us_derived": 15.300000000000004,
+          "menu_and_pack_share_of_p50": 0.20158102766798422,
+          "cold_first_query_us": 104.4,
+          "steady_alloc_calls_per_sweep": 5962,
+          "steady_alloc_bytes_per_sweep": 276544,
+          "allocs_per_query": 99.36666666666666,
+          "alloc_bytes_per_query": 4609.066666666667,
+          "structurally_scored_per_sweep": 1466,
+          "structurally_scored_mean_per_query": 24.433333333333334,
+          "structurally_scored_mean_per_query_from_work_probe": null,
+          "work_counts_source": "s0c_work_r23.json"
+        },
+        "A4_competitive_k24": {
+          "warm_acquire_us": {
+            "p50": 80.4,
+            "p95": 143.10000000000002,
+            "p99": 190.5,
+            "mean": 82.19711827957008,
+            "n": 9300
+          },
+          "warm_end_to_end_us": {
+            "p50": 106.3,
+            "p95": 200.4,
+            "p99": 267.0,
+            "mean": 110.88029032258063,
+            "n": 9300
+          },
+          "menu_and_pack_p50_us_derived": 25.89999999999999,
+          "menu_and_pack_share_of_p50": 0.24365004703668855,
+          "cold_first_query_us": 101.5,
+          "steady_alloc_calls_per_sweep": 5962,
+          "steady_alloc_bytes_per_sweep": 289760,
+          "allocs_per_query": 99.36666666666666,
+          "alloc_bytes_per_query": 4829.333333333333,
+          "structurally_scored_per_sweep": 2403,
+          "structurally_scored_mean_per_query": 40.05,
+          "structurally_scored_mean_per_query_from_work_probe": null,
+          "work_counts_source": "s0c_work_r23.json"
+        }
+      },
+      "per_candidate_slopes_vs_A0": {
+        "A1_V3-AB_K_R24": {
+          "delta_acquire_p50_us_vs_A0": 16.4,
+          "delta_mean_structural_evaluations_vs_A0": 13.516666666666667,
+          "slope_us_per_structural_evaluation": 1.2133168927250306,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        },
+        "A2_exhaustive": {
+          "delta_acquire_p50_us_vs_A0": 35.00000000000001,
+          "delta_mean_structural_evaluations_vs_A0": 40.449999999999996,
+          "slope_us_per_structural_evaluation": 0.8652657601977753,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        },
+        "A3_competitive_k10": {
+          "delta_acquire_p50_us_vs_A0": 14.5,
+          "delta_mean_structural_evaluations_vs_A0": 14.6,
+          "slope_us_per_structural_evaluation": 0.9931506849315068,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        },
+        "A4_competitive_k24": {
+          "delta_acquire_p50_us_vs_A0": 34.300000000000004,
+          "delta_mean_structural_evaluations_vs_A0": 30.21666666666666,
+          "slope_us_per_structural_evaluation": 1.1351351351351355,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        }
+      }
+    },
+    "SCALE_10K_MIXED_G8": {
+      "timing_source": "timing_scale_10k_mixed_g8.json",
+      "queries": 200,
+      "repeats": 5,
+      "sweeps_per_repeat": 31,
+      "arms": {
+        "A0_V3-A_K_R10": {
+          "warm_acquire_us": {
+            "p50": 526.4,
+            "p95": 856.4,
+            "p99": 1022.5,
+            "mean": 523.9800032258063,
+            "n": 31000
+          },
+          "warm_end_to_end_us": {
+            "p50": 519.8,
+            "p95": 851.9000000000001,
+            "p99": 1020.4999999999999,
+            "mean": 517.1702709677407,
+            "n": 31000
+          },
+          "menu_and_pack_p50_us_derived": -6.600000000000023,
+          "menu_and_pack_share_of_p50": -0.012697191227395196,
+          "cold_first_query_us": 1583.9,
+          "steady_alloc_calls_per_sweep": 7038,
+          "steady_alloc_bytes_per_sweep": 307631,
+          "allocs_per_query": 35.19,
+          "alloc_bytes_per_query": 1538.155,
+          "structurally_scored_per_sweep": 2000,
+          "structurally_scored_mean_per_query": 10.0,
+          "structurally_scored_mean_per_query_from_work_probe": 10.0,
+          "work_counts_source": "s0c_work_10k_mixed_g8.json"
+        },
+        "A1_V3-AB_K_R24": {
+          "warm_acquire_us": {
+            "p50": 525.1,
+            "p95": 842.1999999999999,
+            "p99": 991.3000000000001,
+            "mean": 519.1739129032246,
+            "n": 31000
+          },
+          "warm_end_to_end_us": {
+            "p50": 521.4,
+            "p95": 843.0,
+            "p99": 994.0000000000001,
+            "mean": 516.8645032258042,
+            "n": 31000
+          },
+          "menu_and_pack_p50_us_derived": -3.7000000000000455,
+          "menu_and_pack_share_of_p50": -0.00709627924817807,
+          "cold_first_query_us": 1530.0,
+          "steady_alloc_calls_per_sweep": 7038,
+          "steady_alloc_bytes_per_sweep": 307631,
+          "allocs_per_query": 35.19,
+          "alloc_bytes_per_query": 1538.155,
+          "structurally_scored_per_sweep": 4800,
+          "structurally_scored_mean_per_query": 24.0,
+          "structurally_scored_mean_per_query_from_work_probe": 24.0,
+          "work_counts_source": "s0c_work_10k_mixed_g8.json"
+        },
+        "A2_exhaustive": {
+          "warm_acquire_us": {
+            "p50": 617.9,
+            "p95": 986.8,
+            "p99": 1186.1000000000001,
+            "mean": 615.6704774193532,
+            "n": 31000
+          },
+          "warm_end_to_end_us": {
+            "p50": 621.2,
+            "p95": 1003.1,
+            "p99": 1193.6,
+            "mean": 623.5376322580677,
+            "n": 31000
+          },
+          "menu_and_pack_p50_us_derived": 3.300000000000068,
+          "menu_and_pack_share_of_p50": 0.005312298776561603,
+          "cold_first_query_us": 1515.2,
+          "steady_alloc_calls_per_sweep": 7038,
+          "steady_alloc_bytes_per_sweep": 307631,
+          "allocs_per_query": 35.19,
+          "alloc_bytes_per_query": 1538.155,
+          "structurally_scored_per_sweep": 28746,
+          "structurally_scored_mean_per_query": 143.73,
+          "structurally_scored_mean_per_query_from_work_probe": 143.73,
+          "work_counts_source": "s0c_work_10k_mixed_g8.json"
+        },
+        "A3_competitive_k10": {
+          "warm_acquire_us": {
+            "p50": 540.6999999999999,
+            "p95": 872.7,
+            "p99": 1037.3,
+            "mean": 535.6483548387089,
+            "n": 31000
+          },
+          "warm_end_to_end_us": {
+            "p50": 537.5999999999999,
+            "p95": 877.5,
+            "p99": 1045.2,
+            "mean": 534.9541000000016,
+            "n": 31000
+          },
+          "menu_and_pack_p50_us_derived": -3.1000000000000227,
+          "menu_and_pack_share_of_p50": -0.005766369047619091,
+          "cold_first_query_us": 1497.2,
+          "steady_alloc_calls_per_sweep": 7238,
+          "steady_alloc_bytes_per_sweep": 342831,
+          "allocs_per_query": 36.19,
+          "alloc_bytes_per_query": 1714.155,
+          "structurally_scored_per_sweep": 9510,
+          "structurally_scored_mean_per_query": 47.55,
+          "structurally_scored_mean_per_query_from_work_probe": null,
+          "work_counts_source": "s0c_work_10k_mixed_g8.json"
+        },
+        "A4_competitive_k24": {
+          "warm_acquire_us": {
+            "p50": 628.3000000000001,
+            "p95": 1004.9,
+            "p99": 1162.7,
+            "mean": 623.9556838709683,
+            "n": 31000
+          },
+          "warm_end_to_end_us": {
+            "p50": 630.0,
+            "p95": 1018.1000000000001,
+            "p99": 1185.5,
+            "mean": 628.8895741935479,
+            "n": 31000
+          },
+          "menu_and_pack_p50_us_derived": 1.6999999999999318,
+          "menu_and_pack_share_of_p50": 0.00269841269841259,
+          "cold_first_query_us": 1397.4,
+          "steady_alloc_calls_per_sweep": 7238,
+          "steady_alloc_bytes_per_sweep": 387631,
+          "allocs_per_query": 36.19,
+          "alloc_bytes_per_query": 1938.155,
+          "structurally_scored_per_sweep": 18397,
+          "structurally_scored_mean_per_query": 91.985,
+          "structurally_scored_mean_per_query_from_work_probe": null,
+          "work_counts_source": "s0c_work_10k_mixed_g8.json"
+        }
+      },
+      "per_candidate_slopes_vs_A0": {
+        "A1_V3-AB_K_R24": {
+          "delta_acquire_p50_us_vs_A0": -1.2999999999999545,
+          "delta_mean_structural_evaluations_vs_A0": 14.0,
+          "slope_us_per_structural_evaluation": -0.09285714285713961,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        },
+        "A2_exhaustive": {
+          "delta_acquire_p50_us_vs_A0": 91.5,
+          "delta_mean_structural_evaluations_vs_A0": 133.73,
+          "slope_us_per_structural_evaluation": 0.6842144619756225,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        },
+        "A3_competitive_k10": {
+          "delta_acquire_p50_us_vs_A0": 14.299999999999955,
+          "delta_mean_structural_evaluations_vs_A0": 37.55,
+          "slope_us_per_structural_evaluation": 0.38082556591211597,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        },
+        "A4_competitive_k24": {
+          "delta_acquire_p50_us_vs_A0": 101.90000000000009,
+          "delta_mean_structural_evaluations_vs_A0": 81.985,
+          "slope_us_per_structural_evaluation": 1.2429102884674037,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        }
+      }
+    },
+    "SCALE_10K_UBIQUITOUS_G8": {
+      "timing_source": "timing_scale_10k_ubiquitous_g8.json",
+      "queries": 200,
+      "repeats": 5,
+      "sweeps_per_repeat": 31,
+      "arms": {
+        "A0_V3-A_K_R10": {
+          "warm_acquire_us": {
+            "p50": 1012.5,
+            "p95": 1340.7,
+            "p99": 1488.5,
+            "mean": 1034.9816032258084,
+            "n": 31000
+          },
+          "warm_end_to_end_us": {
+            "p50": 1003.6000000000001,
+            "p95": 1332.6,
+            "p99": 1492.8999999999999,
+            "mean": 1027.2585935483833,
+            "n": 31000
+          },
+          "menu_and_pack_p50_us_derived": -8.899999999999864,
+          "menu_and_pack_share_of_p50": -0.00886807493025096,
+          "cold_first_query_us": 1574.7,
+          "steady_alloc_calls_per_sweep": 7037,
+          "steady_alloc_bytes_per_sweep": 300406,
+          "allocs_per_query": 35.185,
+          "alloc_bytes_per_query": 1502.03,
+          "structurally_scored_per_sweep": 2000,
+          "structurally_scored_mean_per_query": 10.0,
+          "structurally_scored_mean_per_query_from_work_probe": 10.0,
+          "work_counts_source": "s0c_work_10k_ubiquitous_g8.json"
+        },
+        "A1_V3-AB_K_R24": {
+          "warm_acquire_us": {
+            "p50": 1033.6,
+            "p95": 1358.3,
+            "p99": 1500.7,
+            "mean": 1057.5968741935467,
+            "n": 31000
+          },
+          "warm_end_to_end_us": {
+            "p50": 1031.4,
+            "p95": 1364.3,
+            "p99": 1505.1000000000001,
+            "mean": 1054.4096193548353,
+            "n": 31000
+          },
+          "menu_and_pack_p50_us_derived": -2.199999999999818,
+          "menu_and_pack_share_of_p50": -0.0021330230754312758,
+          "cold_first_query_us": 1384.1000000000001,
+          "steady_alloc_calls_per_sweep": 7037,
+          "steady_alloc_bytes_per_sweep": 300406,
+          "allocs_per_query": 35.185,
+          "alloc_bytes_per_query": 1502.03,
+          "structurally_scored_per_sweep": 4800,
+          "structurally_scored_mean_per_query": 24.0,
+          "structurally_scored_mean_per_query_from_work_probe": 24.0,
+          "work_counts_source": "s0c_work_10k_ubiquitous_g8.json"
+        },
+        "A2_exhaustive": {
+          "warm_acquire_us": {
+            "p50": 1236.8,
+            "p95": 1654.3,
+            "p99": 1834.3000000000002,
+            "mean": 1266.7926580645233,
+            "n": 31000
+          },
+          "warm_end_to_end_us": {
+            "p50": 1250.3,
+            "p95": 1667.7,
+            "p99": 1851.6,
+            "mean": 1278.0198129032153,
+            "n": 31000
+          },
+          "menu_and_pack_p50_us_derived": 13.5,
+          "menu_and_pack_share_of_p50": 0.010797408621930737,
+          "cold_first_query_us": 1526.6,
+          "steady_alloc_calls_per_sweep": 7037,
+          "steady_alloc_bytes_per_sweep": 300406,
+          "allocs_per_query": 35.185,
+          "alloc_bytes_per_query": 1502.03,
+          "structurally_scored_per_sweep": 30000,
+          "structurally_scored_mean_per_query": 150.0,
+          "structurally_scored_mean_per_query_from_work_probe": 150.0,
+          "work_counts_source": "s0c_work_10k_ubiquitous_g8.json"
+        },
+        "A3_competitive_k10": {
+          "warm_acquire_us": {
+            "p50": 1213.3,
+            "p95": 1631.0,
+            "p99": 1826.3000000000002,
+            "mean": 1222.7945354838769,
+            "n": 31000
+          },
+          "warm_end_to_end_us": {
+            "p50": 1224.3,
+            "p95": 1653.6000000000001,
+            "p99": 1848.0,
+            "mean": 1233.0490903225793,
+            "n": 31000
+          },
+          "menu_and_pack_p50_us_derived": 11.0,
+          "menu_and_pack_share_of_p50": 0.008984725965858042,
+          "cold_first_query_us": 1351.3,
+          "steady_alloc_calls_per_sweep": 7237,
+          "steady_alloc_bytes_per_sweep": 335606,
+          "allocs_per_query": 36.185,
+          "alloc_bytes_per_query": 1678.03,
+          "structurally_scored_per_sweep": 24864,
+          "structurally_scored_mean_per_query": 124.32,
+          "structurally_scored_mean_per_query_from_work_probe": null,
+          "work_counts_source": "s0c_work_10k_ubiquitous_g8.json"
+        },
+        "A4_competitive_k24": {
+          "warm_acquire_us": {
+            "p50": 1222.0,
+            "p95": 1642.0,
+            "p99": 1829.1,
+            "mean": 1240.0467451612803,
+            "n": 31000
+          },
+          "warm_end_to_end_us": {
+            "p50": 1230.4,
+            "p95": 1658.5,
+            "p99": 1849.3,
+            "mean": 1250.215596774189,
+            "n": 31000
+          },
+          "menu_and_pack_p50_us_derived": 8.400000000000091,
+          "menu_and_pack_share_of_p50": 0.006827048114434403,
+          "cold_first_query_us": 1632.2,
+          "steady_alloc_calls_per_sweep": 7237,
+          "steady_alloc_bytes_per_sweep": 380406,
+          "allocs_per_query": 36.185,
+          "alloc_bytes_per_query": 1902.03,
+          "structurally_scored_per_sweep": 27165,
+          "structurally_scored_mean_per_query": 135.825,
+          "structurally_scored_mean_per_query_from_work_probe": null,
+          "work_counts_source": "s0c_work_10k_ubiquitous_g8.json"
+        }
+      },
+      "per_candidate_slopes_vs_A0": {
+        "A1_V3-AB_K_R24": {
+          "delta_acquire_p50_us_vs_A0": 21.09999999999991,
+          "delta_mean_structural_evaluations_vs_A0": 14.0,
+          "slope_us_per_structural_evaluation": 1.5071428571428507,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        },
+        "A2_exhaustive": {
+          "delta_acquire_p50_us_vs_A0": 224.29999999999995,
+          "delta_mean_structural_evaluations_vs_A0": 140.0,
+          "slope_us_per_structural_evaluation": 1.6021428571428569,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        },
+        "A3_competitive_k10": {
+          "delta_acquire_p50_us_vs_A0": 200.79999999999995,
+          "delta_mean_structural_evaluations_vs_A0": 114.32,
+          "slope_us_per_structural_evaluation": 1.756473058082575,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        },
+        "A4_competitive_k24": {
+          "delta_acquire_p50_us_vs_A0": 209.5,
+          "delta_mean_structural_evaluations_vs_A0": 125.82499999999999,
+          "slope_us_per_structural_evaluation": 1.6650109278760183,
+          "note": "descriptive difference of p50 and mean counts; not a fitted cost model"
+        }
+      }
+    }
+  },
+  "not_measured": [
+    "sub-stage split inside acquisition (posting traversal, accumulation, eligibility, structural scoring)",
+    "pack-only and select-only timers",
+    "per-posting timing (excluded by design)",
+    "delivery-phase breakdown under matched budgets"
+  ],
+  "caveat": "The R23 timing harness indexed a title-stripped corpus (see S0-A). R23 latencies describe that variant. The 10K regimes are generator corpora with empty titles, consistent with their harness."
+}

@@ -1,0 +1,67 @@
+{
+  "expedition": "SBP-00-E",
+  "runtime": {
+    "python_version": "3.13.15",
+    "numpy_version": "2.5.3",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": false,
+    "torch_num_threads": 2,
+    "priority_below_normal": false,
+    "pid": 32620,
+    "rss_mib": -1.0,
+    "host_free_ram_gib": 10.455
+  },
+  "seed": 20261204,
+  "d": 32,
+  "variants": {
+    "1_unbounded_hebbian": {
+      "spectral_norm_p1": 1.0,
+      "spectral_norm_final": 2.5,
+      "after_burst_core_retention": 1.0,
+      "after_burst_distractor_leak": 2.5,
+      "old_superseded_key0_energy": 1.0,
+      "revised_new_key_energy": 1.0,
+      "final_uninvolved_core_energy": 1.0,
+      "shift_keys_energy": 1.0,
+      "core_to_distractor_snr": 0.4
+    },
+    "2_uniform_decay_lam0_92": {
+      "spectral_norm_p1": 1.0,
+      "spectral_norm_final": 1.0,
+      "after_burst_core_retention": 0.0013,
+      "after_burst_distractor_leak": 0.2309,
+      "old_superseded_key0_energy": 0.0009,
+      "revised_new_key_energy": 0.7787,
+      "final_uninvolved_core_energy": 0.0009,
+      "shift_keys_energy": 0.9221,
+      "core_to_distractor_snr": 0.0
+    },
+    "3_trace_normalized_cov": {
+      "spectral_norm_p1": 1.0,
+      "spectral_norm_final": 0.6,
+      "after_burst_core_retention": 0.0017,
+      "after_burst_distractor_leak": 0.2268,
+      "old_superseded_key0_energy": 0.001,
+      "revised_new_key_energy": 0.6,
+      "final_uninvolved_core_energy": 0.001,
+      "shift_keys_energy": 0.6,
+      "core_to_distractor_snr": 0.0
+    },
+    "4_selective_bounded_cov": {
+      "spectral_norm_p1": 1.0,
+      "spectral_norm_final": 1.0,
+      "after_burst_core_retention": 1.0,
+      "after_burst_distractor_leak": -0.0,
+      "old_superseded_key0_energy": 0.0,
+      "revised_new_key_energy": 1.0,
+      "final_uninvolved_core_energy": 1.0,
+      "shift_keys_energy": 1.0,
+      "core_to_distractor_snr": 10000.0
+    }
+  },
+  "capacity_boundary_K48_in_R32": {
+    "mean_key_energy": 1.2436,
+    "unseen_noise_probe_energy": 0.7059,
+    "diagnosis": "Even selective rank-1 bounded covariance P in R^{d x d} saturates to ~I once K >= d; unseen probes become indistinguishable from stored keys without dynamic sparse slot expansion."
+  }
+}

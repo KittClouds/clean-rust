@@ -1,0 +1,45 @@
+{
+    "schema":  "kammi.v3.reader_gateway_v3only_cutover_receipt.v11",
+    "status":  "READER_GATEWAY_V3ONLY_HARDENED_AND_LIVE",
+    "observed_utc":  "2026-11-26T06:55:14.0447427Z",
+    "account_name":  "DESKTOP-N8K3I16\\KammiV3ReaderGateway",
+    "account_sid":  "S-1-5-21-1437352242-3184704396-2143392977-1014",
+    "task_name":  "KammiV3ReaderGateway-Live-V3Only-v01",
+    "old_synthetic_task_disabled":  "KammiV3ReaderGateway-Synthetic-v01",
+    "binary_path":  "C:\\Program Files\\KammiV3ReaderGateway-v01\\kammi-v3-reader-gateway.exe",
+    "binary_sha256":  "0025e444a8d59a20a27c45af27e6f2280600fe1491ad9d5d164d696652d4a599",
+    "config_path":  "C:\\ProgramData\\KammiV3ReaderGateway-v01\\config\\gateway-config.json",
+    "audit_path":  "C:\\ProgramData\\KammiV3ReaderGateway-v01\\audit\\reader-audit-v3only.jsonl",
+    "v3_only":  true,
+    "v1_reader_configured":  false,
+    "live_kammid_addr":  "127.0.0.1:4193",
+    "gateway_pid":  37804,
+    "job_object_containment":  {
+                                   "mode":  "native_rust_self_bound_job_object",
+                                   "active":  true,
+                                   "active_process_limit":  1,
+                                   "job_memory_limit_bytes":  268435456,
+                                   "kill_on_job_close":  true
+                               },
+    "firewall_egress_isolation":  {
+                                      "ipv4_rule":  "KammiV3ReaderGateway-V3Only-IPv4-NonLoopback-Outbound-Block",
+                                      "ipv4_enabled":  "True",
+                                      "ipv4_action":  "Block",
+                                      "ipv6_rule":  "KammiV3ReaderGateway-V3Only-IPv6-NonLoopback-Outbound-Block",
+                                      "ipv6_enabled":  "True",
+                                      "ipv6_action":  "Block",
+                                      "loopback_v3_roundtrip_verified":  true
+                                  },
+    "request_limits":  {
+                           "max_concurrent_requests":  16,
+                           "rate_limit_per_minute":  120,
+                           "rate_limit_burst":  30
+                       },
+    "live_probes":  {
+                        "unauthenticated_401":  true,
+                        "tools_count":  10,
+                        "search_bank06_hits":  2,
+                        "custody_namespace_blocked":  true
+                    },
+    "raw_tokens_recorded":  false
+}

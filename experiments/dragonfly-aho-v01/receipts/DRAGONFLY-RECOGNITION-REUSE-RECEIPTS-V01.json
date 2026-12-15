@@ -1,0 +1,141 @@
+{
+  "experiment": "dragonfly-aho-v01",
+  "phase": "DA-05",
+  "title": "Recognition conservation, renewal tracking, reuse controls, cancellation horizon and delta disposition",
+  "review": {"kind": "ai_only", "human_review": false},
+  "code": {
+    "crates": [
+      "rust/dragonfly/crates/dragonfly-aho",
+      "rust/dragonfly/crates/dragonfly-alex",
+      "rust/dragonfly/crates/dragonfly-chrysalis"
+    ],
+    "changed_in_da05": [
+      "rust/dragonfly/crates/dragonfly-chrysalis/src/store.rs",
+      "rust/dragonfly/crates/dragonfly-chrysalis/src/generation.rs",
+      "rust/dragonfly/crates/dragonfly-chrysalis/tests/recognition_renewal.rs",
+      "experiments/dragonfly-aho-v01/chrysalis-harness/src/bin/recognition_reuse.rs"
+    ],
+    "protected_read_only": ["rust/incremental-fst", "rust/phoenix"],
+    "profile": "alex-surface-v1",
+    "toolchain": "rustc 1.96.0 (x86_64-pc-windows-msvc)"
+  },
+  "mechanism": {
+    "recognition_fingerprint": "128-bit XOR ledger over surface contributions (identifier, pattern, phrase key, lowest-rank source) and bucket-member contributions (phrase key, entity, scope, counted per surface)",
+    "exactness": "equal fingerprints iff equal inventory and bundle digests, up to 128-bit collision; tested both directions on random sequences",
+    "reuse_paths": "fast path on fingerprint, profile, kernel limits and surface count; derivation path reusing the automaton on equal inventory digest, profile and kernel limits",
+    "publication": "candidates sharing the serving automaton and inventory with equal digests skip revalidation; altered digests are refused",
+    "coherence": "check_coherence derives the fingerprint and members from the surfaces; the build path does not"
+  },
+  "verification": {
+    "commands": [
+      "cargo test -p dragonfly-aho -p dragonfly-alex -p dragonfly-chrysalis",
+      "cargo test -p dragonfly-chrysalis --release --test concurrency -- --ignored --nocapture",
+      "cargo clippy -p dragonfly-aho -p dragonfly-alex -p dragonfly-chrysalis --all-targets -- -D warnings",
+      "cargo fmt -p dragonfly-aho -p dragonfly-alex -p dragonfly-chrysalis -- --check",
+      "cargo run --release --bin recognition_reuse -- 25000 100000 200000 (chrysalis-harness)"
+    ],
+    "suites": [
+      {"crate": "dragonfly-aho", "target": "lib unit tests", "passed": 14, "failed": 0},
+      {"crate": "dragonfly-alex", "target": "lib unit tests", "passed": 11, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "lib unit tests (store poisoning, incoherence)", "passed": 4, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/arena_and_metrics.rs", "passed": 1, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/bulk_finish_failure.rs", "passed": 1, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/cancelled_mutation.rs", "passed": 1, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/concurrency.rs (3 s run; 60 s run ignored by default, passed separately)", "passed": 1, "failed": 0, "ignored": 1},
+      {"crate": "dragonfly-chrysalis", "target": "tests/lexical_consistency.rs", "passed": 14, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/publication.rs", "passed": 9, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/random_sequences.rs", "passed": 2, "failed": 0},
+      {"crate": "dragonfly-chrysalis", "target": "tests/recognition_renewal.rs (DA-05)", "passed": 14, "failed": 0}
+    ],
+    "total_passed": 72,
+    "total_failed": 0,
+    "total_ignored": 1,
+    "clippy": "exit 0, zero warnings, -D warnings, all targets, three crates (final state)",
+    "fmt": "exit 0, three crates (final state)",
+    "acceptance_60s": {
+      "command": "cargo test -p dragonfly-chrysalis --release --test concurrency -- --ignored --nocapture",
+      "duration_s": 60.04,
+      "readers": 8,
+      "writers": 1,
+      "publishers": 1,
+      "mutations": 1235410,
+      "publisher_rounds": 479599,
+      "publications_installed": 14616,
+      "reader_scans": 53115683,
+      "final_revision": 987669,
+      "result": "pass",
+      "not_implemented": "generation-digest cross-check of reader results (directive T-CONC wording); unchanged from DA-04"
+    },
+    "recognition_checks": {
+      "random_sequences": "three seeds, 200 mutations each (upsert, remove, relabel, reconstruct) over eight entities and two worlds; check_coherence after every mutation; fingerprint equality compared with digest equality for every consecutive pair; non-vacuity asserted (unchanged, changed and reuse-path pairs must each occur)",
+      "fresh_compile_scan_equality": "at 25,000, 100,000 and 200,000 live surfaces, the reused automaton of a metadata-only candidate produced the same scan output as a fresh compile of the same snapshot"
+    }
+  },
+  "failure_injection": {
+    "existing_from_da04": "cancelled mutation, failed bulk finish, poisoned store, failed automaton construction, resource refusal, tampered inventory, foreign automaton, out-of-order completion, stale and redundant candidates",
+    "da05_new": "shared candidate with an altered bundle digest is refused as Invalid and the serving generation is kept (test a_shared_candidate_with_an_altered_digest_is_still_refused)",
+    "observed_not_tested": "KeyLimit refusal: hit once in a failed harness run (KeyLimit { keys: 200001, max: 200000 }); no dedicated test (R-DA04-05 stays open)"
+  },
+  "benchmark": {
+    "final": "benchmarks/DA05-RECOGNITION-REUSE-V01.json",
+    "superseded_attempt_02": "benchmarks/DA05-RECOGNITION-REUSE-ATTEMPT-02-SUPERSEDED.json (completed; built the fingerprint derivation into every build and keyed the member ledger by owned strings: build 1,389 ms and renewal upsert 947 ms at 200,000; corrected)",
+    "failed_attempt_01": "benchmarks/DA05-RECOGNITION-REUSE-ATTEMPT-01-FAILED.stderr.txt (panicked at 200,000 when the cancellation added a surface to a full population: KeyLimit; corrected by reserving one slot)",
+    "scales_entries": [25000, 100000, 200000],
+    "workload": "Alex-shaped synthetic, one surface per entry, three-token labels; population scale-1 plus one reserved slot"
+  },
+  "headline_at_200000": {
+    "generation_build_median_ms": 864.0,
+    "unchanged_snapshot_and_reuse_ms": 0.0001,
+    "metadata_only_publication_redundant_ms": 0.0013,
+    "cancellation_publication_redundant_ms": 0.0005,
+    "renewal_upsert_ms": 517.7,
+    "renewal_build_ms": 866.1,
+    "renewal_publication_validated_ms": 107.2,
+    "generation_retained_bytes": 146885625,
+    "coexisting_bytes_during_renewal_publication": 293771466,
+    "scan_before_after_renewal_ms": [50.4, 29.7],
+    "reuse_equals_fresh_compile_on_scan": true
+  },
+  "gates": [
+    {"gate": "T-REUSE recompilation", "bound": "0 recompilations for no-change batches", "measured": "unchanged and metadata-only cases: no automaton compiled (harness assertions and tests)", "outcome": "pass"},
+    {"gate": "T-REUSE digest", "bound": "digest <= 5 percent of build after redundant and cancelled mutations", "measured": "redundant publication 0.0013 ms against an 866 ms build; the fast path computes no digest", "outcome": "pass for the redundant and cancelled path"},
+    {"gate": "T-BUILD", "bound": "200,000 surfaces, construction <= 2.0 s", "measured": "864 ms median of 3", "outcome": "pass"},
+    {"gate": "T-LIFE", "bound": "capture, compile, publish at 200,000 <= 2.0 s", "measured": "snapshot 0.0001 ms + build 866 ms + publication 107 ms", "outcome": "pass"},
+    {"gate": "T-CONC", "bound": "8 readers, 1 publisher, 60 s, 0 panics, 0 inconsistent reads, digest cross-check", "measured": "60.04 s pass; digest cross-check not implemented", "outcome": "partial"},
+    {"gate": "T-REF", "bound": "typed error per limit", "measured": "KeyLimit observed, untested", "outcome": "partial"},
+    {"gate": "T-ORD", "bound": "stream order, stable identifiers, source spans", "measured": "stable identifiers tested on replace and re-admission within a change set; no change in DA-05 scope", "outcome": "pass for DA-05 scope"},
+    {"gate": "T-MEM", "bound": "retained memory <= 2.0 x Daachorse 0.4.1", "measured": "not assessed", "outcome": "deferred to DA-06"},
+    {"gate": "T-CONSUMER", "bound": "examples match transcript", "measured": "not built", "outcome": "pending DA-06"}
+  ],
+  "delta_disposition": {
+    "disposition": "DELTA_NOT_REQUIRED",
+    "report": "reports/DRAGONFLY-DELTA-DISPOSITION-V01.md",
+    "basis": "renewal capture-compile-publish 0.97 s at 200,000, within T-BUILD and T-LIFE; the cases a delta would help are already free; a delta needs global arbitration (directive section 49) that no measurement requires"
+  },
+  "residuals": [
+    {"id": "R-DA04-01", "status": "open", "summary": "single upsert is linear in live surfaces: 518 ms at 200,000 (DA-04 488 ms); catalog copy per change set; mutation-path decision for the owner"},
+    {"id": "R-DA04-02", "status": "open", "summary": "bulk load superlinear: 17.8 s at 200,000 in DA-05 (DA-04 18.7 s)"},
+    {"id": "R-DA04-03", "status": "superseded for the redundant path", "summary": "digest share: the redundant path now verifies nothing new; renewal-path digest share remains as measured in DA-04"},
+    {"id": "R-DA04-04", "status": "open", "summary": "retained generation 735 bytes per surface at 200,000; not split between automaton and inventory"},
+    {"id": "R-DA04-05", "status": "open", "summary": "KeyLimit refusal has no dedicated test (observed once in a harness failure)"},
+    {"id": "R-DA04-06", "status": "open", "summary": "interrupted publication modelled, not injected"},
+    {"id": "R-DA04-07", "status": "owner decision", "summary": "authority split between map and catalog"},
+    {"id": "R-DA05-01", "status": "owner decision", "summary": "identifier retention across change sets: removal and re-admission of a published surface renews recognition; Option A as built, Option B (retain until publication) described in the cancellation horizon report"},
+    {"id": "R-DA05-02", "status": "accepted", "summary": "a full build trusts the ledger's fingerprint instead of re-deriving it; check_coherence derives and compares, and the random test runs it after every mutation"},
+    {"id": "R-DA05-03", "status": "accepted", "summary": "the fast path does not re-run map against catalog; check_coherence does"},
+    {"id": "R-DA05-04", "status": "open", "summary": "per-mutation cost of the ledger not isolated; mutation time is dominated by the catalog copy (R-DA04-01)"},
+    {"id": "R-DA05-05", "status": "accepted", "summary": "scan timings vary about 30 percent between runs on this host; no claim of scan change"},
+    {"id": "R-DA05-06", "status": "accepted", "summary": "fingerprint equality is digest equality up to a 128-bit hash collision; not a cryptographic guarantee"}
+  ],
+  "library": {
+    "registration_route": "local Kammi Library CLI (kammi library register --manifest); readback with kammi library receipt",
+    "retention": "metadata_only; no source text, parsed payloads or credentials registered",
+    "review": "ai_only",
+    "runs": [
+      {"run_key": "research:run:dragonfly-aho-v01:da05-recognition-reuse-attempt-01-failed:a001", "status": "failed", "manifest": "library/da05-recognition-reuse-attempt-01-failed.manifest.json"},
+      {"run_key": "research:run:dragonfly-aho-v01:da05-recognition-reuse-attempt-02-superseded:a001", "status": "null", "manifest": "library/da05-recognition-reuse-attempt-02-superseded.manifest.json"},
+      {"run_key": "research:run:dragonfly-aho-v01:da05-recognition-reuse-bench-v01:a001", "status": "succeeded", "manifest": "library/da05-recognition-reuse-bench-v01.manifest.json"},
+      {"run_key": "research:run:dragonfly-aho-v01:da05-recognition-reuse-verification-v01:a001", "status": "succeeded", "manifest": "library/da05-recognition-reuse-verification-v01.manifest.json"}
+    ]
+  }
+}

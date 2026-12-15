@@ -1,0 +1,86 @@
+{
+  "schema": "kestrel.ii02.scoring-contract.v1",
+  "status": "FROZEN_BEFORE_N1R_TARGET_SCORING",
+  "freeze_date": "2026-12-03",
+  "execution_contract_sha256": "0aa7ab771ed657295a4333722b8e3faa03deb693bd06f254903e978967e098c6",
+  "scoring_script_path": "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II02\\src\\score_n1r.py",
+  "scoring_script_sha256": "37a60e77a091866e32cc3b5fbb990e880b8f8d05097f91803061aa1f9cc6e1bb",
+  "pinned_scorer_path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\score_r13_v02.py",
+  "pinned_scorer_sha256": "56302e8044c841af46d207437457d778479e72624f067c2b24d323bed47cad64",
+  "population": {
+    "documents": 640,
+    "source_roots": 160,
+    "families": 8,
+    "gold_mentions": 3620,
+    "gold_records_per_seed": 1200,
+    "seeds": [101, 202, 303],
+    "seed_document_repeats_are_not_independent": true
+  },
+  "locked_labels": {
+    "input_path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\input.jsonl",
+    "input_sha256": "4d68fff05f62024aaad0132598195c5996e18fbc0c8bf5dd1daa06f23d61bd22",
+    "target_path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\targets.jsonl",
+    "target_sha256": "4226902c60ed7d67303bce051780881485025003f042221ef9639ab8ffc859b9",
+    "source_map_path": "C:\\code land\\clean-rust\\experiments\\ff-kestrel-00n\\phase-b-r2-semantic-contract-reconciliation-v01\\revisions\\release-13\\pilot\\dataset-r13-unique-train-full-dev\\dev\\source_map.jsonl",
+    "source_map_sha256": "8f8dba134b40701b851ef7902eccd87af74fe0aac2f26c52ba7d20eb4063f91b"
+  },
+  "predictions_locked_before_target_open": {
+    "n1r_prediction_manifest_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II02\\predictions\\n1r-attempt-001\\II02-N1R-PREDICTION-MANIFEST-V01.json",
+    "n1r_prediction_manifest_sha256": "2df2ddc93560bea915a603ed97a0b7d1193626c36e4741827e17b1f38a61509a",
+    "n1r_partition_manifest_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II02\\partitions\\n1r-attempt-001\\II02-N1R-PARTITION-MANIFEST-V01.json",
+    "n1r_partition_manifest_sha256": "6910640dd4697f2e000915142a3dd43bd3f2c69aa14ae51155db4793d0e005e9",
+    "parity_gates": {
+      "candidate_score_arrays_bit_identical": "640/640 per seed",
+      "pair_logits_bit_identical": "640/640 per seed",
+      "native_predictions_exact": "640/640 per seed"
+    },
+    "native_prediction_sha256": {
+      "101": "6d4185409de60d496ae3b9f1db81e84cb5dd5a926119b263e14ec5760b20e11b",
+      "202": "f9d4cc386501abea3ee8ac058a5c66e81dc70f4ababd2356036cfb9fe3f88bdc",
+      "303": "3cef8ead11ceb5f52de1014fa6873c0f865d9ceb09da9be4b8cceea1a0262906"
+    },
+    "i4_prediction_manifest_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I4\\attempt-001\\II01-I4-DOWNSTREAM-MANIFEST.json",
+    "i4_prediction_manifest_sha256": "84e2e20b007451bc8faf1d195181a27d4adefcd6cade9d113322410c9f26cfc9"
+  },
+  "methods": {
+    "N0_NATIVE": "Locked IA04-V2 native outputs.",
+    "I4_EXACT": "Existing deterministic additive partition comparator; context only, not an oracle.",
+    "N1R_SINGLETON": "Correct identity among eligible occurrences; each ineligible native-resolved occurrence receives a singleton.",
+    "N1R_PRESERVE": "Correct identity among eligible occurrences; native grouping is preserved only within the ineligible subset."
+  },
+  "metrics": [
+    "exact typed mention and boundary PRF",
+    "coreference pairwise PRF, B3 F1, false merge and false split pair counts",
+    "directed, symmetric, reciprocal relation PRF and event PRF",
+    "exact complete-record PRF and complete-document exactness",
+    "unresolved-participant and schema-validity measures",
+    "identity pair transitions and exact record-instance transitions versus N0",
+    "predicted tuple workload, emitted records, cap losses and unmatched record false emissions",
+    "per-seed, per-family and per-root results"
+  ],
+  "bootstrap": {
+    "unit": "160 source roots; all four document variants and all seeds remain grouped",
+    "resamples": 5000,
+    "random_seed": 5202,
+    "method_comparison": "For each root resample, compute each seed's method-minus-N0 delta, then average across seeds.",
+    "interval": "2.5th and 97.5th empirical percentile",
+    "metrics": ["coreference_pairwise", "directed_relation", "complete_record", "complete_document_exact"]
+  },
+  "historical_comparators": {
+    "G0_D2_gold_typed_mentions_learned_identity": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA05\\scoring\\D1-D3\\IA05-D1-D3-SCORES.json",
+      "sha256": "13054e6a7cfa18eb646bbe348725e895c0caca71f206e69c38c2898a9d2a1440",
+      "reuse_only": true
+    },
+    "G1_D3_gold_typed_mentions_and_resolved_identity": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-i-perception-slope-v01\\runs\\IA05\\scoring\\D1-D3\\IA05-D1-D3-SCORES.json",
+      "sha256": "13054e6a7cfa18eb646bbe348725e895c0caca71f206e69c38c2898a9d2a1440",
+      "reuse_only": true
+    }
+  },
+  "output": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II02\\scores\\II02-N1R-COMPARISON-V01.json",
+  "development_only": true,
+  "targets_opened_before_lock_verification": false,
+  "protected_or_qual_access": false,
+  "training_or_encoder_forwards": false
+}

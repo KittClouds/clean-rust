@@ -1,0 +1,18 @@
+[package]
+name = "dragonfly-alex"
+description = "Dragonfly I: Alex-compatible surface adapter (canonicalization, admission, scope post-filter, source offsets, identifiers)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+dragonfly-aho = { path = "../dragonfly-aho", version = "0.1.0" }
+
+[dev-dependencies]
+# Reference only: the exact path of Alex is compared against Daachorse 0.4.1 leftmost-longest.
+daachorse = "=0.4.1"

@@ -1,0 +1,22 @@
+# PULSE-HYPOTHESIS-LEDGER-V01
+
+Campaign: `LEXICON-CHRYSALIS-PULSE-V01` · Work package: PU-06 · Date: 2026-12-06
+Status: ai-only, exploratory. Not human-adjudicated.
+
+Every primary hypothesis in the directive (section 14) receives one disposition from its permitted list: **Supported within scope**, **Partially supported**, **Not supported**, **Inconclusive**, or **Not executed, with reason**. Negative findings are kept. A hypothesis is not required to succeed.
+
+| ID | Hypothesis | Disposition | Evidence | Negative results kept |
+|---|---|---|---|---|
+| P-H01 | Fixed consolidation thresholds become economically inefficient as the immutable base grows. | **Inconclusive** | Only two base sizes (50,000 and 200,000) were screened, so no growth trend can be estimated. The best fixed threshold (P1, 2,500 adds) beats the inherited one (P0, 10,000) at both sizes, which is a threshold-value effect and not a base effect. The base-proportional policy (P3) is never uniquely best on work. | N-02, N-03 |
+| P-H02 | Logical consolidation and physical reclamation benefit from different policy signals. | **Supported within scope** | The compaction arms change arena bytes but not the work measure: identical merged and span counts in 36 of 36 cells for every arm. Compaction also occurs in W1 with no rebuild at all. The W2 base-50,000 ratio-0.15 identity is not explained, so this support is scoped to the cells that are explained. | N-05, N-06, N-07 |
+| P-H03 | Delayed consolidation allows transient differences to cancel and eliminates future reconstruction work. | **Partially supported** | Deferred policies (P2, P3) at base 200,000 remove all merged-key work in the cancellation horizon, which supports the cancellation half. The summed work proxy falls only about 4% against P0, because span movement dominates. The reconstruction-work claim holds for merged keys, not for the summed proxy. | N-09 |
+| P-H04 | Endpoint buffer measurements conceal important lifecycle and consolidation-phase behaviour. | **Supported within scope** | Totals rank P1 best on work, yet P1 has an 82 ms rebuild pause at W4, base 50,000, where P0 has none. Endpoint work totals do not show that pause. Lifecycle maxima come from the timing pass. | N-01, N-02, N-13 |
+| P-H05 | Pending-entry count alone does not adequately represent resource pressure. | **Supported within scope** | Data capacity is retained after rebuilds. At ratio 0.45 the largest capacity was about 16 times the largest live length, yet the pending count is zero immediately after each rebuild. The residue is not monotone in the ratio, so pending count does not track it. | N-04, N-11 |
+| P-H06 | Different query and mutation workloads favour different consolidation policies. | **Not supported** (under the pre-registered sum) | P1 is best on the work sum in every workload, at both bases and in confirmation. The ranking changed with the scalar measure (merged-only favours P2) and not with the workload. Deletion-ratio effects are workload-specific (W5), but they do not change the best fixed policy. | N-08 |
+| P-H07 | A lightweight bounded adaptive policy can improve behaviour during workload transitions. | **Not executed, with reason** | Under the pre-registered clauses the adaptive gate was not opened (`P5_NOT_REQUIRED`), so no adaptive policy was built or measured. The clauses do not establish that adaptive admission would never help. | N-10 |
+| P-H08 | A simple fixed policy may already satisfy the production requirements. | **Partially supported** | P0, the simple fixed policy, is the only policy that passes the responsiveness gate in every cell, with zero verify mismatches and the research memory ceiling met. It does not establish production sufficiency: large absolute pauses (up to about 1.1 s at base 200,000), unbounded pending residue, and the unexercised bulk, concurrency and failure paths remain. | N-04, N-11, N-12, CN-06 |
+
+## Reading
+
+- Of eight hypotheses, none is unsupported in a way that changes the retained policy. Three are supported within scope (P-H02, P-H04, P-H05). Two are partially supported (P-H03, P-H08). One is inconclusive (P-H01) because the campaign has only two base sizes. One is not supported under the pre-registered sum (P-H06). One is not executed, with reason (P-H07).
+- P-H08 is the hypothesis that bears on the disposition. The campaign supports it only partly, and that is why the terminal disposition is `PULSE_PARTIAL`.

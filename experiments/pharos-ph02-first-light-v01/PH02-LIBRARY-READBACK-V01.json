@@ -1,0 +1,79 @@
+{
+  "receipt": "PH02-LIBRARY-READBACK-V01",
+  "campaign": "pharos-ph02-first-light-v01",
+  "route": "Kammi Library local CLI, library register --manifest and library receipt <run-key>; research namespace; proposed_research_only authority",
+  "retention": "metadata_only",
+  "review": {"kind": "ai_only", "reviewers": []},
+  "method": "For each registered run, library receipt returned the run status and the registered sha256 of each artifact. The sha256 of each local file was computed independently and compared with the registered value. Raw CLI output, which carries machine identity fields, is not in the repository.",
+  "runs": [
+    {
+      "run_key": "research:run:pharos-ph02-first-light-v01:ph02-first-light-v01:a001",
+      "manifest": "PH02-LIBRARY-RUN-MANIFEST.json",
+      "status": "succeeded",
+      "artifacts": [
+        {"file": "PH02-FROZEN-AMENDMENT-V01.md", "sha256": "67037376a5159d4ec864e7724326d7af51333d72ddb55f459d69c1f00c26721c", "verified": true},
+        {"file": "PH02-QUALIFICATION-REPORT-V01.md", "sha256": "cde9ad6dd8ac36a1d852531126f7d63b3527c447bb10e12fa626a7a79f0a9631", "verified": true},
+        {"file": "PH02-SEMANTIC-CHANGE-LEDGER-V01.md", "sha256": "80434c0befb08e7594ce5cc4eb1bac318c65c7ebb348cd1cc805f62870c9e388", "verified": true},
+        {"file": "PH02-NATIVE-CONSUMER-GUIDE-V01.md", "sha256": "96e9536ce380cdb20118d81270370e4ee41eb87e83f9f323eaf01ca8a530c3e9", "verified": true},
+        {"file": "PH02-PERFORMANCE-RECEIPT-V01.json", "sha256": "eb3ea368425e7d1006f6922b2369a6360409c9924aac5cc0b003981fabed3c00", "verified": true},
+        {"file": "PH02-BUDGET-LEDGER-V01.json", "sha256": "3b92ac48fc970c9a005306e178081f08f4cdeb0a2b567c41e9db6fa7542927cf", "verified": true},
+        {"file": "receipts-PH02-test-output-r5.txt", "sha256": "0aa2d408005b1ca775ae4e0d0f81c1a33f55e6785af903930975efa22aa427a6", "verified": true},
+        {"file": "receipts-PH02-clippy-r4.txt", "sha256": "c7730fca817b7ba93051faa57b4f370a34207d285937649c7ce5a4ca86c83254", "verified": true},
+        {"file": "receipts-PH02-fmt-check-r2.txt", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "verified": true, "note": "zero bytes; cargo fmt --check printed nothing and exited 0; see receipts-PH02-fmt-exitcode-r3.txt"}
+      ]
+    },
+    {
+      "run_key": "research:run:pharos-ph02-first-light-v01:ph02-first-light-v01-attempt-test-r1:a001",
+      "manifest": "PH02-LIBRARY-ATTEMPT-TEST-R1-MANIFEST.json",
+      "status": "failed",
+      "artifacts": [
+        {"file": "receipts-PH02-test-output.txt", "sha256": "97b83bca7eee2424e406ac2e2a68254c9272d67d9a495a03492dc7a403f470b7", "verified": true}
+      ]
+    },
+    {
+      "run_key": "research:run:pharos-ph02-first-light-v01:ph02-first-light-v01-attempt-test-r2:a001",
+      "manifest": "PH02-LIBRARY-ATTEMPT-TEST-R2-MANIFEST.json",
+      "status": "failed",
+      "artifacts": [
+        {"file": "receipts-PH02-test-output-r2.txt", "sha256": "3f3e7f4a7729e7bc36719710b7d84e0be81c71fb4f4d84c7e6215cb8a49e0bc7", "verified": true}
+      ]
+    },
+    {
+      "run_key": "research:run:pharos-ph02-first-light-v01:ph02-first-light-v01-attempt-clippy-initial:a001",
+      "manifest": "PH02-LIBRARY-ATTEMPT-CLIPPY-INITIAL-MANIFEST.json",
+      "status": "failed",
+      "artifacts": [
+        {"file": "receipts-PH02-clippy.txt", "sha256": "be1230ef01ea0f6181fd6ea75cfa8a1f40360763845443c26d188257cd837c32", "verified": true}
+      ]
+    },
+    {
+      "run_key": "research:run:pharos-ph02-first-light-v01:ph02-first-light-v01-measure-run-a:a001",
+      "manifest": "PH02-LIBRARY-MEASURE-RUN-A-MANIFEST.json",
+      "status": "succeeded",
+      "artifacts": [
+        {"file": "receipts-PH02-measure.txt", "sha256": "2ae9a7c63cf4ac64b0c3e4bf360eedb30be1e94d95dc5e4f1b0a489db52fe31e", "verified": true}
+      ]
+    },
+    {
+      "run_key": "research:run:pharos-ph02-first-light-v01:ph02-first-light-v01-measure-run-b-resync:a001",
+      "manifest": "PH02-LIBRARY-MEASURE-RUN-B-MANIFEST.json",
+      "status": "succeeded",
+      "artifacts": [
+        {"file": "receipts-PH02-resync-remeasure.txt", "sha256": "2d8c8b1610f85b6a97a8ada29f8026274c38c8e15979a2b4412eba383caf4e2c", "verified": true}
+      ]
+    },
+    {
+      "run_key": "research:run:pharos-ph02-first-light-v01:ph02-first-light-v01-measure-run-c-200k:a001",
+      "manifest": "PH02-LIBRARY-MEASURE-RUN-C-MANIFEST.json",
+      "status": "succeeded",
+      "artifacts": [
+        {"file": "receipts-PH02-resync-200k-r1.json", "sha256": "fa162e29122c0ed117e604795604c9b1ff624955e87a37420f7fa5c7ff7c07d1", "verified": true}
+      ]
+    }
+  ],
+  "totals": {"runs": 7, "succeeded": 4, "failed": 3, "artifacts": 15, "artifacts_verified": 15},
+  "not_verified": [
+    "The registered run-level manifests are not separately hashed here; their artifacts are verified individually.",
+    "Write receipts from the registration step are not copied into the repository; they are held in the session scratchpad with the raw CLI output."
+  ]
+}

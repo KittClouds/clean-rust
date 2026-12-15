@@ -1,0 +1,134 @@
+{
+  "schema": "dragonfly-i-verification-receipts/v01",
+  "campaign": "dragonfly-aho-v01",
+  "phase": "DA-06",
+  "date": "2026-12-06",
+  "host": "AMD Ryzen 7 5800X3D, 8 cores / 16 logical, 31.9 GiB, Windows 11 Pro 10.0.26300, x86_64-pc-windows-msvc, rustc 1.96.0",
+  "note": "Logs under receipts/ named *.txt or *.log.txt are git-ignored by the existing rule *.txt and are kept in the Library, not committed. JSON receipts are committed. Hashes of every file are in DRAGONFLY-I-SOURCE-MANIFEST.sha256. An exit_code of null means the check is a harness run whose receipt records the verdict; the receipt does not store a process exit code.",
+  "checks": [
+    {
+      "id": "V-01",
+      "check": "Workspace tests, debug profile",
+      "command": "cargo test --workspace --locked (in rust/dragonfly)",
+      "exit_code": 0,
+      "result": "86 passed, 0 failed, 1 ignored (the 60-second concurrency run, see V-03)",
+      "log": "receipts/DA06-FINAL-TEST-DEBUG-V01.log.txt"
+    },
+    {
+      "id": "V-02",
+      "check": "Workspace tests, release profile",
+      "command": "cargo test --workspace --locked --release (in rust/dragonfly)",
+      "exit_code": 0,
+      "result": "86 passed, 0 failed, 1 ignored",
+      "log": "receipts/DA06-FINAL-TEST-RELEASE-V01.log.txt"
+    },
+    {
+      "id": "V-03",
+      "check": "60-second concurrency run, 8 readers, 1 writer, 1 publisher",
+      "command": "release test binary for crates/dragonfly-chrysalis tests/concurrency.rs (test sixty_second_run_with_eight_readers_one_writer_and_one_publisher); the log shows 1 passed and 1 filtered out",
+      "exit_code": 0,
+      "result": "60.03 s; 0 panics; 1,173,269 mutations; 156,111 publisher rounds, 23,937 published; 5,631,958 reader scans, each cross-checked twice; final revision 937,876",
+      "log": "receipts/DA06-CONCURRENCY-60S-V01.log.txt",
+      "superseded": "receipts/DA06-CONCURRENCY-60S-ATTEMPT-01-PRE-STREAM-SUPERSEDED.log.txt (kept, not used for the verdict)"
+    },
+    {
+      "id": "V-04",
+      "check": "Clippy, all targets, warnings denied",
+      "command": "cargo clippy --workspace --all-targets --locked -- -D warnings (in rust/dragonfly)",
+      "exit_code": 0,
+      "result": "no warnings",
+      "log": "receipts/DA06-FINAL-CLIPPY-V01.log.txt"
+    },
+    {
+      "id": "V-05",
+      "check": "Formatting",
+      "command": "cargo fmt -p dragonfly-chrysalis (formatted tests/golden_digests.rs only), then cargo fmt --check -p dragonfly-aho -p dragonfly-alex -p dragonfly-chrysalis",
+      "exit_code": 0,
+      "result": "clean",
+      "log": "receipts/DA06-FINAL-FMT-V01.log.txt"
+    },
+    {
+      "id": "V-06",
+      "check": "Locked dependency tree",
+      "command": "cargo tree --locked --workspace (in rust/dragonfly)",
+      "exit_code": 0,
+      "result": "resolved from Cargo.lock without changes",
+      "log": "receipts/DA06-CARGO-TREE-LOCKED-FINAL-V01.txt"
+    },
+    {
+      "id": "V-07",
+      "check": "Advisory audit",
+      "command": "cargo audit (in rust/dragonfly)",
+      "exit_code": 0,
+      "result": "23 crate dependencies scanned; no vulnerabilities reported",
+      "log": "receipts/DA06-CARGO-AUDIT-FINAL-V01.log.txt"
+    },
+    {
+      "id": "V-08",
+      "check": "Shipping kernel benchmark at 200,000 patterns",
+      "command": "da06_shipping (experiments/dragonfly-aho-v01/treatments, release, --locked), construction median of five",
+      "exit_code": null,
+      "result": "T-BUILD 0.663 s PASS; T-MEM 1.882x PASS",
+      "receipt": "benchmarks/DA06-SHIPPING-KERNEL-200000-V01.json"
+    },
+    {
+      "id": "V-09",
+      "check": "Shipping kernel scan benchmark at 25,000 patterns, median of seven",
+      "command": "da06_shipping (same binary), scans W0 and W2, leftmost and overlapping",
+      "exit_code": null,
+      "result": "W0 leftmost 1.645x PASS; W2 leftmost 3.105x (PARTIAL, owner-accepted scoped limitation); T-ALLOC 0 PASS; all engines agree",
+      "receipt": "benchmarks/DA06-SHIPPING-KERNEL-25000-V01.json"
+    },
+    {
+      "id": "V-10",
+      "check": "Publication lifecycle at 200,000 surfaces",
+      "command": "da06_lifecycle (experiments/dragonfly-aho-v01/chrysalis-harness, release, --locked)",
+      "exit_code": null,
+      "result": "initial 1.020 s; renewal 1.104 s; T-LIFE PASS; KeyLimit refusal observed after renewals",
+      "receipt": "benchmarks/DA06-LIFECYCLE-200000-V01.json",
+      "superseded": "receipts/DA06-LIFECYCLE-ATTEMPT-01-FAILED.log.txt (panic on the first renewal design; kept as a failed execution)"
+    },
+    {
+      "id": "V-11",
+      "check": "Accounting by component and reuse, four post-change runs",
+      "command": "da06_accounting (chrysalis-harness, release)",
+      "exit_code": null,
+      "result": "see DRAGONFLY-I-PERFORMANCE-ATLAS.md sections 4 and 5",
+      "receipt": "receipts/DA06-ACCOUNTING-200K-V01.json"
+    },
+    {
+      "id": "V-12",
+      "check": "Bounded R05 Alex compatibility check",
+      "command": "compat-r05 (standalone workspace, release, --locked); absolute-path dependencies into the staged R05 checkout, so this check is bounded to that host",
+      "exit_code": null,
+      "result": "568 common; 590 resolution differences; 36 whole-word divergences; divergences D1 to D8 documented",
+      "receipt": "receipts/DA06-R05-COMPAT-RESULT-V01.json",
+      "report": "reports/DA06-R05-COMPATIBILITY-V01.md"
+    },
+    {
+      "id": "V-13",
+      "check": "Sustained operation, 900 s sampling budget",
+      "command": "da06_sustained 900 (chrysalis-harness, release)",
+      "exit_code": 0,
+      "result": "1,132.1 s; 0 panics; 0 stalled windows; growth ratios 0.994, 1.001, 0.997; final Current and equal to from-scratch derivation",
+      "receipt": "receipts/DA06-SUSTAINED-200000-V01.json",
+      "logs": ["receipts/DA06-SUSTAINED-200000-V01.progress.log.txt", "receipts/DA06-SUSTAINED-200000-V01.stdout.txt"]
+    },
+    {
+      "id": "V-14",
+      "check": "Standalone and Chrysalis-integrated consumer transcripts",
+      "command": "consumer_transcript tests in dragonfly-aho and dragonfly-chrysalis (part of V-01 and V-02)",
+      "exit_code": 0,
+      "result": "outputs equal the expected transcripts",
+      "receipt": "rust/dragonfly/crates/dragonfly-aho/tests/transcripts/standalone_consumer.transcript; rust/dragonfly/crates/dragonfly-chrysalis/tests/transcripts/integrated_consumer.transcript"
+    },
+    {
+      "id": "V-15",
+      "check": "Clean-checkout reproduction",
+      "command": "git archive of the release tag (rust/dragonfly and rust/incremental-fst) into a scratch directory; cargo test --workspace --locked --no-fail-fast with a separate target directory",
+      "exit_code": null,
+      "result": "Attempt 01 on the first candidate commit f4b3574c failed: core.autocrlf=true made git archive write the consumer transcripts with CRLF, so the byte comparison failed. Fixed by rust/dragonfly/.gitattributes (text eol=lf on the transcript fixtures). Attempt 02 on the release commit: recorded in DRAGONFLY-I-RELEASE-MANIFEST.json.",
+      "log": "recorded in DRAGONFLY-I-RELEASE-MANIFEST.json after the tag; this committed file predates that run"
+    }
+  ]
+}

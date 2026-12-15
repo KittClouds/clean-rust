@@ -1,0 +1,194 @@
+{
+ "schema": "ae04.zero_value_and_stop_witness/1",
+ "status": "verification_run",
+ "authority": "proposed",
+ "qualification": "HOLD",
+ "g3_position_code": [
+  {
+   "n": 5,
+   "q": 2,
+   "h_star": 3,
+   "adaptive_dp": "1",
+   "fixed_dp": "1",
+   "adaptive_enum": "1",
+   "feedback_gap": "0",
+   "policies_enumerated": 244
+  },
+  {
+   "n": 5,
+   "q": 3,
+   "h_star": 2,
+   "adaptive_dp": "1",
+   "fixed_dp": "1",
+   "adaptive_enum": "1",
+   "feedback_gap": "0",
+   "policies_enumerated": 13
+  },
+  {
+   "n": 8,
+   "q": 2,
+   "h_star": 4,
+   "adaptive_dp": "1",
+   "fixed_dp": "1",
+   "adaptive_enum": "1",
+   "feedback_gap": "0",
+   "policies_enumerated": 238145
+  },
+  {
+   "n": 11,
+   "q": 3,
+   "h_star": 3,
+   "adaptive_dp": "1",
+   "fixed_dp": "1",
+   "adaptive_enum": "1",
+   "feedback_gap": "0",
+   "policies_enumerated": 4684
+  }
+ ],
+ "stop_myopia_witness_A2": [
+  {
+   "cost": "1/20",
+   "J_star": "1/10",
+   "J_greedy": "3/10",
+   "cost_myopia": "1/5"
+  },
+  {
+   "cost": "1/10",
+   "J_star": "1/5",
+   "J_greedy": "7/20",
+   "cost_myopia": "3/20"
+  },
+  {
+   "cost": "1/5",
+   "J_star": "2/5",
+   "J_greedy": "9/20",
+   "cost_myopia": "1/20"
+  },
+  {
+   "cost": "1/4",
+   "J_star": "1/2",
+   "J_greedy": "1/2",
+   "cost_myopia": "0"
+  }
+ ],
+ "checks": [
+  {
+   "check": "G3 n=5 q=2 feedback gap is zero",
+   "match": true,
+   "detail": {
+    "n": 5,
+    "q": 2,
+    "h_star": 3,
+    "adaptive_dp": "1",
+    "fixed_dp": "1",
+    "adaptive_enum": "1",
+    "feedback_gap": "0",
+    "policies_enumerated": 244
+   }
+  },
+  {
+   "check": "G3 n=5 q=2 enumerator agrees with DP",
+   "match": true,
+   "detail": {}
+  },
+  {
+   "check": "G3 n=5 q=3 feedback gap is zero",
+   "match": true,
+   "detail": {
+    "n": 5,
+    "q": 3,
+    "h_star": 2,
+    "adaptive_dp": "1",
+    "fixed_dp": "1",
+    "adaptive_enum": "1",
+    "feedback_gap": "0",
+    "policies_enumerated": 13
+   }
+  },
+  {
+   "check": "G3 n=5 q=3 enumerator agrees with DP",
+   "match": true,
+   "detail": {}
+  },
+  {
+   "check": "G3 n=8 q=2 feedback gap is zero",
+   "match": true,
+   "detail": {
+    "n": 8,
+    "q": 2,
+    "h_star": 4,
+    "adaptive_dp": "1",
+    "fixed_dp": "1",
+    "adaptive_enum": "1",
+    "feedback_gap": "0",
+    "policies_enumerated": 238145
+   }
+  },
+  {
+   "check": "G3 n=8 q=2 enumerator agrees with DP",
+   "match": true,
+   "detail": {}
+  },
+  {
+   "check": "G3 n=11 q=3 feedback gap is zero",
+   "match": true,
+   "detail": {
+    "n": 11,
+    "q": 3,
+    "h_star": 3,
+    "adaptive_dp": "1",
+    "fixed_dp": "1",
+    "adaptive_enum": "1",
+    "feedback_gap": "0",
+    "policies_enumerated": 4684
+   }
+  },
+  {
+   "check": "G3 n=11 q=3 enumerator agrees with DP",
+   "match": true,
+   "detail": {}
+  },
+  {
+   "check": "G3 n=5 q=3 budget h*-1 cannot reach accuracy 1",
+   "match": true,
+   "detail": {
+    "best_short": "1/2"
+   }
+  },
+  {
+   "check": "G3 n=8 q=2 budget h*-1 cannot reach accuracy 1",
+   "match": true,
+   "detail": {
+    "best_short": "8/9"
+   }
+  },
+  {
+   "check": "stop-myopia witness at c=1/20: greedy J = 1/4 + c = 3/10",
+   "match": true,
+   "detail": {
+    "cost": "1/20",
+    "J_star": "1/10",
+    "J_greedy": "3/10",
+    "cost_myopia": "1/5"
+   }
+  },
+  {
+   "check": "stop-myopia witness at c=1/20: optimal J = 1/10 (B then C)",
+   "match": true,
+   "detail": {
+    "cost": "1/20",
+    "J_star": "1/10",
+    "J_greedy": "3/10",
+    "cost_myopia": "1/5"
+   }
+  },
+  {
+   "check": "stop-myopia gap positive at c=1/20",
+   "match": true,
+   "detail": {}
+  }
+ ],
+ "all_match": true,
+ "n_checks": 13,
+ "n_mismatch": 0
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "gf07.resource-preflight.v1",
+  "observed_date_local": "2026-12-12",
+  "host": {
+    "os": "Windows 11 Pro",
+    "os_version": "10.0.26300",
+    "cpu": "AMD Ryzen 7 5800X3D 8-Core Processor",
+    "logical_processors": 16,
+    "physical_memory_bytes": 34239672320,
+    "free_physical_memory_kib_at_observation": 10598600,
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "1.96.0 (30a34c682 2026-05-25)"
+  },
+  "storage_bytes_free_at_observation": {
+    "C": 112453255168,
+    "D": 248057200640,
+    "G": 245760
+  },
+  "build_storage": "D:\\abyss-gf07-target-20261212",
+  "audit_storage": "C:\\code land\\clean-rust\\experiments\\abyss-our-space-gf-07-v01",
+  "initial_audit_peak_scratch_estimate_bytes": 536870912,
+  "conditional_native_replay_scratch_ceiling_bytes": 8589934592,
+  "stop_conditions": [
+    "Do not build or replay an arm until its exact source, expected test/replay and scratch budget are recorded.",
+    "Stop a replay if D: free space drops below 20 GiB or measured free RAM drops below 2 GiB.",
+    "Do not use G:; it is assigned to another campaign and has only 245760 bytes free.",
+    "No OS hard memory limit is applied; program-level estimates must not be described as enforced caps."
+  ],
+  "current_native_replay_plan": "none; audit begins with source reconciliation and bounded artifact checks",
+  "measurement_limits": [
+    "Host memory and drive readings are point observations.",
+    "Available process-tree and allocator peaks must be recorded per run if a replay is approved within this Owner GO."
+  ]
+}

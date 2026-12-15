@@ -1,0 +1,2211 @@
+{
+  "schema": "gf05r.computational-receipt.v1",
+  "run_id": "gf05r-continuity-reckoning-v01-a001",
+  "run_date": "2026-12-12",
+  "status": "COMPLETE_SYNTHETIC_RECONCILIATION",
+  "qualification": "HOLD",
+  "input_population_manifest_sha256": "33d4a4f801fed8ea61cadd50dfc707cd754aa61fbb91beb4eac981ae5e693a5a",
+  "populations": [
+    {
+      "role": "DEV",
+      "input": {
+        "source_bytes": 40331,
+        "source_sha256": "e502f56e853a476770b73b0aa16fe12f4c8118597ab9a546499258c2c20e5e6a",
+        "mapped_read_only": true,
+        "first_line_bytes": 40330,
+        "parse_ns": 455000,
+        "materialized_vector_values": 10816,
+        "note": "mmap is zero-copy byte acquisition; serde_json allocates typed vectors"
+      },
+      "modeled_working_set_bytes_lower_bound": 132192,
+      "oracle_ns": 590900,
+      "oracle_score_evaluations": 6791,
+      "strategy_results": [
+        {
+          "role": "DEV",
+          "policy": "full_scan",
+          "capacity": null,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 686000,
+            "median_ns": 695600,
+            "p90_ns": 713100,
+            "max_ns": 713100
+          },
+          "phase_median": {
+            "construction": 5900,
+            "mutation_validation": 4900,
+            "score_and_index_update": 668300,
+            "cap_or_refill": 0,
+            "exact_output": 10300,
+            "path_total": 695600
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 6791,
+            "coordinate_products": 434624,
+            "full_scans": 62,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 0,
+            "frontier_map_capacity": 0,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 32896,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 0,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "fixed_unbounded",
+          "capacity": null,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 90100,
+            "median_ns": 95700,
+            "p90_ns": 103000,
+            "max_ns": 103000
+          },
+          "phase_median": {
+            "construction": 18000,
+            "mutation_validation": 5200,
+            "score_and_index_update": 10900,
+            "cap_or_refill": 0,
+            "exact_output": 60800,
+            "path_total": 95700
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 144,
+            "coordinate_products": 9216,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 47,
+            "frontier_map_capacity": 56,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 35640,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 2744,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 10,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 604900,
+            "median_ns": 612000,
+            "p90_ns": 627500,
+            "max_ns": 627500
+          },
+          "phase_median": {
+            "construction": 17300,
+            "mutation_validation": 4900,
+            "score_and_index_update": 11900,
+            "cap_or_refill": 557300,
+            "exact_output": 21600,
+            "path_total": 612000
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 4987,
+            "coordinate_products": 319168,
+            "full_scans": 45,
+            "capacity_rebases": 22,
+            "rising_trims": 0,
+            "refills": 22,
+            "peak_frontier_entries": 11,
+            "frontier_map_capacity": 14,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 33582,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 686,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "rising_boundary",
+          "capacity": 10,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 339500,
+            "median_ns": 341200,
+            "p90_ns": 366000,
+            "max_ns": 366000
+          },
+          "phase_median": {
+            "construction": 17200,
+            "mutation_validation": 5100,
+            "score_and_index_update": 11200,
+            "cap_or_refill": 286600,
+            "exact_output": 20500,
+            "path_total": 341200
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 2575,
+            "coordinate_products": 164800,
+            "full_scans": 23,
+            "capacity_rebases": 0,
+            "rising_trims": 22,
+            "refills": 22,
+            "peak_frontier_entries": 11,
+            "frontier_map_capacity": 14,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 33582,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 686,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 18,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 381100,
+            "median_ns": 432600,
+            "p90_ns": 618000,
+            "max_ns": 618000
+          },
+          "phase_median": {
+            "construction": 18100,
+            "mutation_validation": 5600,
+            "score_and_index_update": 12800,
+            "cap_or_refill": 364800,
+            "exact_output": 31800,
+            "path_total": 432600
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 2916,
+            "coordinate_products": 186624,
+            "full_scans": 26,
+            "capacity_rebases": 23,
+            "rising_trims": 0,
+            "refills": 2,
+            "peak_frontier_entries": 19,
+            "frontier_map_capacity": 28,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 34268,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 1372,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "rising_boundary",
+          "capacity": 18,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 99800,
+            "median_ns": 101100,
+            "p90_ns": 103900,
+            "max_ns": 103900
+          },
+          "phase_median": {
+            "construction": 17400,
+            "mutation_validation": 5100,
+            "score_and_index_update": 10900,
+            "cap_or_refill": 40600,
+            "exact_output": 26600,
+            "path_total": 101100
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 359,
+            "coordinate_products": 22976,
+            "full_scans": 3,
+            "capacity_rebases": 0,
+            "rising_trims": 23,
+            "refills": 2,
+            "peak_frontier_entries": 19,
+            "frontier_map_capacity": 28,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 34268,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 1372,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 34,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 246800,
+            "median_ns": 248400,
+            "p90_ns": 278300,
+            "max_ns": 278300
+          },
+          "phase_median": {
+            "construction": 17700,
+            "mutation_validation": 5200,
+            "score_and_index_update": 11000,
+            "cap_or_refill": 168200,
+            "exact_output": 46700,
+            "path_total": 248400
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 1587,
+            "coordinate_products": 101568,
+            "full_scans": 14,
+            "capacity_rebases": 13,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 35,
+            "frontier_map_capacity": 56,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 35640,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 2744,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "rising_boundary",
+          "capacity": 34,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 92900,
+            "median_ns": 93900,
+            "p90_ns": 108400,
+            "max_ns": 108400
+          },
+          "phase_median": {
+            "construction": 17700,
+            "mutation_validation": 5100,
+            "score_and_index_update": 11100,
+            "cap_or_refill": 15800,
+            "exact_output": 44400,
+            "path_total": 93900
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 144,
+            "coordinate_products": 9216,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 13,
+            "refills": 0,
+            "peak_frontier_entries": 35,
+            "frontier_map_capacity": 56,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 35640,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 2744,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 64,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 292100,
+            "median_ns": 293300,
+            "p90_ns": 303800,
+            "max_ns": 303800
+          },
+          "phase_median": {
+            "construction": 18000,
+            "mutation_validation": 5200,
+            "score_and_index_update": 10800,
+            "cap_or_refill": 173300,
+            "exact_output": 85800,
+            "path_total": 293300
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 1587,
+            "coordinate_products": 101568,
+            "full_scans": 14,
+            "capacity_rebases": 13,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 65,
+            "frontier_map_capacity": 112,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 38384,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 5488,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "rising_boundary",
+          "capacity": 64,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 145100,
+            "median_ns": 147300,
+            "p90_ns": 167900,
+            "max_ns": 167900
+          },
+          "phase_median": {
+            "construction": 18400,
+            "mutation_validation": 5400,
+            "score_and_index_update": 10800,
+            "cap_or_refill": 28200,
+            "exact_output": 84700,
+            "path_total": 147300
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 144,
+            "coordinate_products": 9216,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 13,
+            "refills": 0,
+            "peak_frontier_entries": 65,
+            "frontier_map_capacity": 112,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 38384,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 5488,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 128,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 195700,
+            "median_ns": 229600,
+            "p90_ns": 232200,
+            "max_ns": 232200
+          },
+          "phase_median": {
+            "construction": 24100,
+            "mutation_validation": 5500,
+            "score_and_index_update": 17200,
+            "cap_or_refill": 0,
+            "exact_output": 164900,
+            "path_total": 229600
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 144,
+            "coordinate_products": 9216,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 117,
+            "frontier_map_capacity": 224,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 43872,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 10976,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "DEV",
+          "policy": "rising_boundary",
+          "capacity": 128,
+          "independent_oracle_ns": 590900,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 195200,
+            "median_ns": 197400,
+            "p90_ns": 204700,
+            "max_ns": 204700
+          },
+          "phase_median": {
+            "construction": 18500,
+            "mutation_validation": 5400,
+            "score_and_index_update": 11500,
+            "cap_or_refill": 0,
+            "exact_output": 161500,
+            "path_total": 197400
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 144,
+            "coordinate_products": 9216,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 117,
+            "frontier_map_capacity": 224,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 43872,
+            "source_vector_bytes": 32768,
+            "index_bytes_lower_bound": 10976,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "oracle_trace_sha256": "c1c2a07a57f46530ebeaf0b803e3ac255435cb3ee7bc00cfbbb98a8c7a12767e",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        }
+      ],
+      "exact_mismatch_total": 0
+    },
+    {
+      "role": "SELECT",
+      "input": {
+        "source_bytes": 228995,
+        "source_sha256": "802313259dd97ddd9fd4ff9979db27b12ff9f190509ed969f602b20cb5c66e6b",
+        "mapped_read_only": true,
+        "first_line_bytes": 228994,
+        "parse_ns": 1970100,
+        "materialized_vector_values": 68160,
+        "note": "mmap is zero-copy byte acquisition; serde_json allocates typed vectors"
+      },
+      "modeled_working_set_bytes_lower_bound": 922464,
+      "oracle_ns": 5930700,
+      "oracle_score_evaluations": 62343,
+      "strategy_results": [
+        {
+          "role": "SELECT",
+          "policy": "full_scan",
+          "capacity": null,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 6185000,
+            "median_ns": 6393700,
+            "p90_ns": 7235900,
+            "max_ns": 7235900
+          },
+          "phase_median": {
+            "construction": 113200,
+            "mutation_validation": 7600,
+            "score_and_index_update": 6244600,
+            "cap_or_refill": 0,
+            "exact_output": 19300,
+            "path_total": 6393700
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 62343,
+            "coordinate_products": 3989952,
+            "full_scans": 62,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 0,
+            "frontier_map_capacity": 0,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 263168,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 0,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "fixed_unbounded",
+          "capacity": null,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 327000,
+            "median_ns": 337400,
+            "p90_ns": 341400,
+            "max_ns": 341400
+          },
+          "phase_median": {
+            "construction": 242200,
+            "mutation_validation": 5500,
+            "score_and_index_update": 26800,
+            "cap_or_refill": 0,
+            "exact_output": 62100,
+            "path_total": 337400
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 1040,
+            "coordinate_products": 66560,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 47,
+            "frontier_map_capacity": 56,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 265912,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 2744,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 10,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 5700900,
+            "median_ns": 6143900,
+            "p90_ns": 6659200,
+            "max_ns": 6659200
+          },
+          "phase_median": {
+            "construction": 255300,
+            "mutation_validation": 7500,
+            "score_and_index_update": 34300,
+            "cap_or_refill": 5834300,
+            "exact_output": 28100,
+            "path_total": 6143900
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 43303,
+            "coordinate_products": 2771392,
+            "full_scans": 43,
+            "capacity_rebases": 20,
+            "rising_trims": 0,
+            "refills": 22,
+            "peak_frontier_entries": 11,
+            "frontier_map_capacity": 14,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 263854,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 686,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "rising_boundary",
+          "capacity": 10,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 3019900,
+            "median_ns": 3094300,
+            "p90_ns": 3360400,
+            "max_ns": 3360400
+          },
+          "phase_median": {
+            "construction": 247700,
+            "mutation_validation": 5800,
+            "score_and_index_update": 30100,
+            "cap_or_refill": 2791800,
+            "exact_output": 22100,
+            "path_total": 3094300
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 23183,
+            "coordinate_products": 1483712,
+            "full_scans": 23,
+            "capacity_rebases": 0,
+            "rising_trims": 20,
+            "refills": 22,
+            "peak_frontier_entries": 11,
+            "frontier_map_capacity": 14,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 263854,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 686,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 18,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 3285100,
+            "median_ns": 3295100,
+            "p90_ns": 4023900,
+            "max_ns": 4023900
+          },
+          "phase_median": {
+            "construction": 247000,
+            "mutation_validation": 6500,
+            "score_and_index_update": 30600,
+            "cap_or_refill": 2978700,
+            "exact_output": 31300,
+            "path_total": 3295100
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 25210,
+            "coordinate_products": 1613440,
+            "full_scans": 25,
+            "capacity_rebases": 22,
+            "rising_trims": 0,
+            "refills": 2,
+            "peak_frontier_entries": 19,
+            "frontier_map_capacity": 28,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 264540,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 1372,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "rising_boundary",
+          "capacity": 18,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 555900,
+            "median_ns": 570300,
+            "p90_ns": 607400,
+            "max_ns": 607400
+          },
+          "phase_median": {
+            "construction": 243000,
+            "mutation_validation": 6100,
+            "score_and_index_update": 27600,
+            "cap_or_refill": 263500,
+            "exact_output": 26900,
+            "path_total": 570300
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 3047,
+            "coordinate_products": 195008,
+            "full_scans": 3,
+            "capacity_rebases": 0,
+            "rising_trims": 22,
+            "refills": 2,
+            "peak_frontier_entries": 19,
+            "frontier_map_capacity": 28,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 264540,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 1372,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 34,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 1957400,
+            "median_ns": 2083000,
+            "p90_ns": 2235600,
+            "max_ns": 2235600
+          },
+          "phase_median": {
+            "construction": 254900,
+            "mutation_validation": 6400,
+            "score_and_index_update": 30000,
+            "cap_or_refill": 1687700,
+            "exact_output": 49700,
+            "path_total": 2083000
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 14131,
+            "coordinate_products": 904384,
+            "full_scans": 14,
+            "capacity_rebases": 13,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 35,
+            "frontier_map_capacity": 56,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 265912,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 2744,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "rising_boundary",
+          "capacity": 34,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 344800,
+            "median_ns": 354500,
+            "p90_ns": 379100,
+            "max_ns": 379100
+          },
+          "phase_median": {
+            "construction": 260000,
+            "mutation_validation": 5500,
+            "score_and_index_update": 27200,
+            "cap_or_refill": 15600,
+            "exact_output": 44700,
+            "path_total": 354500
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 1040,
+            "coordinate_products": 66560,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 13,
+            "refills": 0,
+            "peak_frontier_entries": 35,
+            "frontier_map_capacity": 56,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 265912,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 2744,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 64,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 1984400,
+            "median_ns": 2021200,
+            "p90_ns": 2068200,
+            "max_ns": 2068200
+          },
+          "phase_median": {
+            "construction": 271400,
+            "mutation_validation": 5800,
+            "score_and_index_update": 27400,
+            "cap_or_refill": 1624300,
+            "exact_output": 88800,
+            "path_total": 2021200
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 14131,
+            "coordinate_products": 904384,
+            "full_scans": 14,
+            "capacity_rebases": 13,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 65,
+            "frontier_map_capacity": 112,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 268656,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 5488,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "rising_boundary",
+          "capacity": 64,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 391000,
+            "median_ns": 413300,
+            "p90_ns": 447600,
+            "max_ns": 447600
+          },
+          "phase_median": {
+            "construction": 254100,
+            "mutation_validation": 6000,
+            "score_and_index_update": 26300,
+            "cap_or_refill": 26800,
+            "exact_output": 86100,
+            "path_total": 413300
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 1040,
+            "coordinate_products": 66560,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 13,
+            "refills": 0,
+            "peak_frontier_entries": 65,
+            "frontier_map_capacity": 112,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 268656,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 5488,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 256,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 2323900,
+            "median_ns": 2393500,
+            "p90_ns": 2406700,
+            "max_ns": 2406700
+          },
+          "phase_median": {
+            "construction": 262400,
+            "mutation_validation": 6200,
+            "score_and_index_update": 29700,
+            "cap_or_refill": 1672000,
+            "exact_output": 390000,
+            "path_total": 2393500
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 14131,
+            "coordinate_products": 904384,
+            "full_scans": 14,
+            "capacity_rebases": 13,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 257,
+            "frontier_map_capacity": 448,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 285120,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 21952,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "rising_boundary",
+          "capacity": 256,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 778600,
+            "median_ns": 782300,
+            "p90_ns": 844600,
+            "max_ns": 844600
+          },
+          "phase_median": {
+            "construction": 260700,
+            "mutation_validation": 5900,
+            "score_and_index_update": 29800,
+            "cap_or_refill": 115100,
+            "exact_output": 384900,
+            "path_total": 782300
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 1040,
+            "coordinate_products": 66560,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 13,
+            "refills": 0,
+            "peak_frontier_entries": 257,
+            "frontier_map_capacity": 448,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 285120,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 21952,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 1024,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 2073700,
+            "median_ns": 2137600,
+            "p90_ns": 2209900,
+            "max_ns": 2209900
+          },
+          "phase_median": {
+            "construction": 321300,
+            "mutation_validation": 7100,
+            "score_and_index_update": 34800,
+            "cap_or_refill": 0,
+            "exact_output": 1774400,
+            "path_total": 2137600
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 1040,
+            "coordinate_products": 66560,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 1013,
+            "frontier_map_capacity": 1792,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 350976,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 87808,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "SELECT",
+          "policy": "rising_boundary",
+          "capacity": 1024,
+          "independent_oracle_ns": 5930700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 2087000,
+            "median_ns": 2108300,
+            "p90_ns": 2122300,
+            "max_ns": 2122300
+          },
+          "phase_median": {
+            "construction": 323700,
+            "mutation_validation": 6300,
+            "score_and_index_update": 33100,
+            "cap_or_refill": 0,
+            "exact_output": 1729800,
+            "path_total": 2108300
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 1040,
+            "coordinate_products": 66560,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 1013,
+            "frontier_map_capacity": 1792,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 350976,
+            "source_vector_bytes": 262144,
+            "index_bytes_lower_bound": 87808,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "oracle_trace_sha256": "b624d3ffb2f8830f40d327eff83a77c09a2e47bb127aeb402fd29456f4f4fcb4",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        }
+      ],
+      "exact_mismatch_total": 0
+    },
+    {
+      "role": "STRESS",
+      "input": {
+        "source_bytes": 3488649,
+        "source_sha256": "2f0a15ebe15b020d279e958b460254bcfee424172ebbed8f749f4fbc852f3a92",
+        "mapped_read_only": true,
+        "first_line_bytes": 3488648,
+        "parse_ns": 28771200,
+        "materialized_vector_values": 1051200,
+        "note": "mmap is zero-copy byte acquisition; serde_json allocates typed vectors"
+      },
+      "modeled_working_set_bytes_lower_bound": 14469984,
+      "oracle_ns": 118319700,
+      "oracle_score_evaluations": 1014663,
+      "strategy_results": [
+        {
+          "role": "STRESS",
+          "policy": "full_scan",
+          "capacity": null,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 107989600,
+            "median_ns": 111308400,
+            "p90_ns": 121960400,
+            "max_ns": 121960400
+          },
+          "phase_median": {
+            "construction": 3027100,
+            "mutation_validation": 22600,
+            "score_and_index_update": 108437900,
+            "cap_or_refill": 0,
+            "exact_output": 79300,
+            "path_total": 111308400
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 1014663,
+            "coordinate_products": 64938432,
+            "full_scans": 62,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 0,
+            "frontier_map_capacity": 0,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4210688,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 0,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "fixed_unbounded",
+          "capacity": null,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 5346500,
+            "median_ns": 6256100,
+            "p90_ns": 7508900,
+            "max_ns": 7508900
+          },
+          "phase_median": {
+            "construction": 5845700,
+            "mutation_validation": 9700,
+            "score_and_index_update": 332000,
+            "cap_or_refill": 0,
+            "exact_output": 73600,
+            "path_total": 6256100
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 16400,
+            "coordinate_products": 1049600,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 47,
+            "frontier_map_capacity": 56,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4213432,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 2744,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 10,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 102601900,
+            "median_ns": 118643500,
+            "p90_ns": 119606500,
+            "max_ns": 119606500
+          },
+          "phase_median": {
+            "construction": 6166700,
+            "mutation_validation": 20700,
+            "score_and_index_update": 421500,
+            "cap_or_refill": 110999300,
+            "exact_output": 80100,
+            "path_total": 118643500
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 703783,
+            "coordinate_products": 45042112,
+            "full_scans": 43,
+            "capacity_rebases": 20,
+            "rising_trims": 0,
+            "refills": 22,
+            "peak_frontier_entries": 11,
+            "frontier_map_capacity": 14,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4211374,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 686,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "rising_boundary",
+          "capacity": 10,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 58246300,
+            "median_ns": 64317300,
+            "p90_ns": 67165200,
+            "max_ns": 67165200
+          },
+          "phase_median": {
+            "construction": 6319800,
+            "mutation_validation": 13900,
+            "score_and_index_update": 384300,
+            "cap_or_refill": 57211800,
+            "exact_output": 57000,
+            "path_total": 64317300
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 376463,
+            "coordinate_products": 24093632,
+            "full_scans": 23,
+            "capacity_rebases": 0,
+            "rising_trims": 20,
+            "refills": 22,
+            "peak_frontier_entries": 11,
+            "frontier_map_capacity": 14,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4211374,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 686,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 18,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 57222800,
+            "median_ns": 61138600,
+            "p90_ns": 65692700,
+            "max_ns": 65692700
+          },
+          "phase_median": {
+            "construction": 5548000,
+            "mutation_validation": 13700,
+            "score_and_index_update": 366700,
+            "cap_or_refill": 55021000,
+            "exact_output": 60700,
+            "path_total": 61138600
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 409210,
+            "coordinate_products": 26189440,
+            "full_scans": 25,
+            "capacity_rebases": 22,
+            "rising_trims": 0,
+            "refills": 2,
+            "peak_frontier_entries": 19,
+            "frontier_map_capacity": 28,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4212060,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 1372,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "rising_boundary",
+          "capacity": 18,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 9049900,
+            "median_ns": 9446900,
+            "p90_ns": 10296400,
+            "max_ns": 10296400
+          },
+          "phase_median": {
+            "construction": 4533600,
+            "mutation_validation": 8500,
+            "score_and_index_update": 332900,
+            "cap_or_refill": 4430400,
+            "exact_output": 36500,
+            "path_total": 9446900
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 49127,
+            "coordinate_products": 3144128,
+            "full_scans": 3,
+            "capacity_rebases": 0,
+            "rising_trims": 22,
+            "refills": 2,
+            "peak_frontier_entries": 19,
+            "frontier_map_capacity": 28,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4212060,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 1372,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 34,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 33281500,
+            "median_ns": 33720900,
+            "p90_ns": 35795000,
+            "max_ns": 35795000
+          },
+          "phase_median": {
+            "construction": 4640300,
+            "mutation_validation": 10300,
+            "score_and_index_update": 347700,
+            "cap_or_refill": 28610100,
+            "exact_output": 67700,
+            "path_total": 33720900
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 229171,
+            "coordinate_products": 14666944,
+            "full_scans": 14,
+            "capacity_rebases": 13,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 35,
+            "frontier_map_capacity": 56,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4213432,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 2744,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "rising_boundary",
+          "capacity": 34,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 4606300,
+            "median_ns": 4920100,
+            "p90_ns": 5683700,
+            "max_ns": 5683700
+          },
+          "phase_median": {
+            "construction": 4492600,
+            "mutation_validation": 8000,
+            "score_and_index_update": 335400,
+            "cap_or_refill": 17000,
+            "exact_output": 57900,
+            "path_total": 4920100
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 16400,
+            "coordinate_products": 1049600,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 13,
+            "refills": 0,
+            "peak_frontier_entries": 35,
+            "frontier_map_capacity": 56,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4213432,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 2744,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 64,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 32786600,
+            "median_ns": 32933100,
+            "p90_ns": 33553200,
+            "max_ns": 33553200
+          },
+          "phase_median": {
+            "construction": 4539300,
+            "mutation_validation": 10100,
+            "score_and_index_update": 337800,
+            "cap_or_refill": 27966500,
+            "exact_output": 98000,
+            "path_total": 32933100
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 229171,
+            "coordinate_products": 14666944,
+            "full_scans": 14,
+            "capacity_rebases": 13,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 65,
+            "frontier_map_capacity": 112,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4216176,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 5488,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "rising_boundary",
+          "capacity": 64,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 4734700,
+            "median_ns": 4856700,
+            "p90_ns": 5297500,
+            "max_ns": 5297500
+          },
+          "phase_median": {
+            "construction": 4369200,
+            "mutation_validation": 8000,
+            "score_and_index_update": 325900,
+            "cap_or_refill": 31000,
+            "exact_output": 95800,
+            "path_total": 4856700
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 16400,
+            "coordinate_products": 1049600,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 13,
+            "refills": 0,
+            "peak_frontier_entries": 65,
+            "frontier_map_capacity": 112,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4216176,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 5488,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 256,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 33336000,
+            "median_ns": 33998600,
+            "p90_ns": 34609800,
+            "max_ns": 34609800
+          },
+          "phase_median": {
+            "construction": 4554700,
+            "mutation_validation": 11000,
+            "score_and_index_update": 353600,
+            "cap_or_refill": 28495800,
+            "exact_output": 404600,
+            "path_total": 33998600
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 229171,
+            "coordinate_products": 14666944,
+            "full_scans": 14,
+            "capacity_rebases": 13,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 257,
+            "frontier_map_capacity": 448,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4232640,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 21952,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "rising_boundary",
+          "capacity": 256,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 5671100,
+            "median_ns": 5922600,
+            "p90_ns": 6148900,
+            "max_ns": 6148900
+          },
+          "phase_median": {
+            "construction": 5023300,
+            "mutation_validation": 9400,
+            "score_and_index_update": 343800,
+            "cap_or_refill": 124200,
+            "exact_output": 395900,
+            "path_total": 5922600
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 16400,
+            "coordinate_products": 1049600,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 13,
+            "refills": 0,
+            "peak_frontier_entries": 257,
+            "frontier_map_capacity": 448,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4232640,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 21952,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 4096,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 44111900,
+            "median_ns": 46339000,
+            "p90_ns": 50303300,
+            "max_ns": 50303300
+          },
+          "phase_median": {
+            "construction": 5804700,
+            "mutation_validation": 15400,
+            "score_and_index_update": 397000,
+            "cap_or_refill": 31088300,
+            "exact_output": 8939900,
+            "path_total": 46339000
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 229171,
+            "coordinate_products": 14666944,
+            "full_scans": 14,
+            "capacity_rebases": 13,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 4097,
+            "frontier_map_capacity": 7168,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4561920,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 351232,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "STRESS",
+          "policy": "rising_boundary",
+          "capacity": 4096,
+          "independent_oracle_ns": 118319700,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 15160400,
+            "median_ns": 15818300,
+            "p90_ns": 16617300,
+            "max_ns": 16617300
+          },
+          "phase_median": {
+            "construction": 4721200,
+            "mutation_validation": 12400,
+            "score_and_index_update": 392900,
+            "cap_or_refill": 2419100,
+            "exact_output": 8456700,
+            "path_total": 15818300
+          },
+          "counters": {
+            "actions": 62,
+            "score_evaluations": 16400,
+            "coordinate_products": 1049600,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 13,
+            "refills": 0,
+            "peak_frontier_entries": 4097,
+            "frontier_map_capacity": 7168,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 4561920,
+            "source_vector_bytes": 4194304,
+            "index_bytes_lower_bound": 351232,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "oracle_trace_sha256": "fa67ae1325c186506619dc16f6cf85594b15de204a3f1d29246eafeb54f3c3ab",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        }
+      ],
+      "exact_mismatch_total": 0
+    },
+    {
+      "role": "CONTROL-BURST-DELETE",
+      "input": {
+        "source_bytes": 562,
+        "source_sha256": "6ae9ad88aa3d22ebc48620ba1ccf9c4d2933f7f5332d8e23839a0f0c43d2c299",
+        "mapped_read_only": true,
+        "first_line_bytes": 561,
+        "parse_ns": 16200,
+        "materialized_vector_values": 10,
+        "note": "mmap is zero-copy byte acquisition; serde_json allocates typed vectors"
+      },
+      "modeled_working_set_bytes_lower_bound": 1472,
+      "oracle_ns": 4500,
+      "oracle_score_evaluations": 24,
+      "strategy_results": [
+        {
+          "role": "CONTROL-BURST-DELETE",
+          "policy": "full_scan",
+          "capacity": null,
+          "independent_oracle_ns": 4500,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 1800,
+            "median_ns": 2100,
+            "p90_ns": 2600,
+            "max_ns": 2600
+          },
+          "phase_median": {
+            "construction": 400,
+            "mutation_validation": 400,
+            "score_and_index_update": 900,
+            "cap_or_refill": 0,
+            "exact_output": 500,
+            "path_total": 2100
+          },
+          "counters": {
+            "actions": 5,
+            "score_evaluations": 24,
+            "coordinate_products": 24,
+            "full_scans": 5,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 0,
+            "frontier_map_capacity": 0,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 30,
+            "source_vector_bytes": 24,
+            "index_bytes_lower_bound": 0,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "oracle_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "CONTROL-BURST-DELETE",
+          "policy": "fixed_unbounded",
+          "capacity": null,
+          "independent_oracle_ns": 4500,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 2200,
+            "median_ns": 2700,
+            "p90_ns": 3700,
+            "max_ns": 3700
+          },
+          "phase_median": {
+            "construction": 700,
+            "mutation_validation": 300,
+            "score_and_index_update": 600,
+            "cap_or_refill": 0,
+            "exact_output": 1100,
+            "path_total": 2700
+          },
+          "counters": {
+            "actions": 5,
+            "score_evaluations": 6,
+            "coordinate_products": 6,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 6,
+            "frontier_map_capacity": 7,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 373,
+            "source_vector_bytes": 24,
+            "index_bytes_lower_bound": 343,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "oracle_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "CONTROL-BURST-DELETE",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 2,
+          "independent_oracle_ns": 4500,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 2500,
+            "median_ns": 2900,
+            "p90_ns": 3200,
+            "max_ns": 3200
+          },
+          "phase_median": {
+            "construction": 500,
+            "mutation_validation": 300,
+            "score_and_index_update": 300,
+            "cap_or_refill": 1000,
+            "exact_output": 600,
+            "path_total": 2900
+          },
+          "counters": {
+            "actions": 5,
+            "score_evaluations": 24,
+            "coordinate_products": 24,
+            "full_scans": 5,
+            "capacity_rebases": 2,
+            "rising_trims": 0,
+            "refills": 2,
+            "peak_frontier_entries": 3,
+            "frontier_map_capacity": 3,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 177,
+            "source_vector_bytes": 24,
+            "index_bytes_lower_bound": 147,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "oracle_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "CONTROL-BURST-DELETE",
+          "policy": "rising_boundary",
+          "capacity": 2,
+          "independent_oracle_ns": 4500,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 2400,
+            "median_ns": 2500,
+            "p90_ns": 2600,
+            "max_ns": 2600
+          },
+          "phase_median": {
+            "construction": 600,
+            "mutation_validation": 300,
+            "score_and_index_update": 300,
+            "cap_or_refill": 800,
+            "exact_output": 600,
+            "path_total": 2500
+          },
+          "counters": {
+            "actions": 5,
+            "score_evaluations": 15,
+            "coordinate_products": 15,
+            "full_scans": 3,
+            "capacity_rebases": 0,
+            "rising_trims": 2,
+            "refills": 2,
+            "peak_frontier_entries": 3,
+            "frontier_map_capacity": 3,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 177,
+            "source_vector_bytes": 24,
+            "index_bytes_lower_bound": 147,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "oracle_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "CONTROL-BURST-DELETE",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 6,
+          "independent_oracle_ns": 4500,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 2100,
+            "median_ns": 2500,
+            "p90_ns": 2600,
+            "max_ns": 2600
+          },
+          "phase_median": {
+            "construction": 600,
+            "mutation_validation": 300,
+            "score_and_index_update": 400,
+            "cap_or_refill": 0,
+            "exact_output": 1200,
+            "path_total": 2500
+          },
+          "counters": {
+            "actions": 5,
+            "score_evaluations": 6,
+            "coordinate_products": 6,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 6,
+            "frontier_map_capacity": 7,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 373,
+            "source_vector_bytes": 24,
+            "index_bytes_lower_bound": 343,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "oracle_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "CONTROL-BURST-DELETE",
+          "policy": "rising_boundary",
+          "capacity": 6,
+          "independent_oracle_ns": 4500,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 2200,
+            "median_ns": 2500,
+            "p90_ns": 2700,
+            "max_ns": 2700
+          },
+          "phase_median": {
+            "construction": 600,
+            "mutation_validation": 300,
+            "score_and_index_update": 500,
+            "cap_or_refill": 0,
+            "exact_output": 1200,
+            "path_total": 2500
+          },
+          "counters": {
+            "actions": 5,
+            "score_evaluations": 6,
+            "coordinate_products": 6,
+            "full_scans": 1,
+            "capacity_rebases": 0,
+            "rising_trims": 0,
+            "refills": 0,
+            "peak_frontier_entries": 6,
+            "frontier_map_capacity": 7,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 373,
+            "source_vector_bytes": 24,
+            "index_bytes_lower_bound": 343,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "oracle_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "CONTROL-BURST-DELETE",
+          "policy": "fixed_capacity_rescan",
+          "capacity": 3,
+          "independent_oracle_ns": 4500,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 3600,
+            "median_ns": 4100,
+            "p90_ns": 4600,
+            "max_ns": 4600
+          },
+          "phase_median": {
+            "construction": 600,
+            "mutation_validation": 300,
+            "score_and_index_update": 1100,
+            "cap_or_refill": 1500,
+            "exact_output": 700,
+            "path_total": 4100
+          },
+          "counters": {
+            "actions": 5,
+            "score_evaluations": 25,
+            "coordinate_products": 25,
+            "full_scans": 5,
+            "capacity_rebases": 3,
+            "rising_trims": 0,
+            "refills": 1,
+            "peak_frontier_entries": 4,
+            "frontier_map_capacity": 3,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 177,
+            "source_vector_bytes": 24,
+            "index_bytes_lower_bound": 147,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "oracle_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        },
+        {
+          "role": "CONTROL-BURST-DELETE",
+          "policy": "rising_boundary",
+          "capacity": 3,
+          "independent_oracle_ns": 4500,
+          "timing": {
+            "repeats": 5,
+            "min_ns": 3500,
+            "median_ns": 3700,
+            "p90_ns": 3900,
+            "max_ns": 3900
+          },
+          "phase_median": {
+            "construction": 600,
+            "mutation_validation": 300,
+            "score_and_index_update": 1000,
+            "cap_or_refill": 1100,
+            "exact_output": 700,
+            "path_total": 3700
+          },
+          "counters": {
+            "actions": 5,
+            "score_evaluations": 10,
+            "coordinate_products": 10,
+            "full_scans": 2,
+            "capacity_rebases": 0,
+            "rising_trims": 3,
+            "refills": 1,
+            "peak_frontier_entries": 4,
+            "frontier_map_capacity": 3,
+            "exact_mismatches": 0,
+            "candidate_state_bytes_lower_bound": 177,
+            "source_vector_bytes": 24,
+            "index_bytes_lower_bound": 147,
+            "scalar_score_fallbacks": 0
+          },
+          "observed_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "oracle_trace_sha256": "31db2b820c7c9d29c644fae2feb963a6ed3c50ca05890194ceee9e1b2a0ae32d",
+          "matches_independent_oracle": true,
+          "exact_output_contract": "current active identity set; exact score descending, id ascending; top min(k, active_count)"
+        }
+      ],
+      "exact_mismatch_total": 0
+    }
+  ],
+  "inherited_gf05_regression": [
+    {
+      "role": "DEV",
+      "source_bytes": 37058,
+      "source_sha256": "4a7e53c3a011f869f665d7599f92b6880cc4416022f9a9152489f9a0cb7a400f",
+      "updates": 16,
+      "exact_mismatches": 0,
+      "reserve_fallbacks": 0,
+      "frontier_fallbacks": 0,
+      "elapsed_ns": 650800
+    },
+    {
+      "role": "SELECT",
+      "source_bytes": 270699,
+      "source_sha256": "2eaa25ef115401d7989c1ed15aedb82dedd4a198ac96db16cbd4b288382f6abc",
+      "updates": 64,
+      "exact_mismatches": 0,
+      "reserve_fallbacks": 0,
+      "frontier_fallbacks": 0,
+      "elapsed_ns": 9357600
+    },
+    {
+      "role": "STRESS",
+      "source_bytes": 4023304,
+      "source_sha256": "83ded1615ad7a52d01aea4b97da13687a130d015fc391dc9104132637b0db9b5",
+      "updates": 64,
+      "exact_mismatches": 0,
+      "reserve_fallbacks": 2,
+      "frontier_fallbacks": 0,
+      "elapsed_ns": 165203900
+    }
+  ],
+  "deletion_horizon_cells": [
+    {
+      "n": 5,
+      "k": 2,
+      "h": 0,
+      "prefix_len": 2,
+      "predicted_classes": 20,
+      "observed_classes": 20,
+      "equivalence_verified": true
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "h": 1,
+      "prefix_len": 3,
+      "predicted_classes": 120,
+      "observed_classes": 120,
+      "equivalence_verified": true
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "h": 2,
+      "prefix_len": 4,
+      "predicted_classes": 360,
+      "observed_classes": 360,
+      "equivalence_verified": true
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "h": 4,
+      "prefix_len": 6,
+      "predicted_classes": 720,
+      "observed_classes": 720,
+      "equivalence_verified": true
+    }
+  ],
+  "lifecycle": {
+    "child_publication_races": 12,
+    "single_winner_races": 12,
+    "crash_stages": [
+      {
+        "stage": "after-payload-stage",
+        "exit_code": 80,
+        "recovered_lock": true,
+        "expected_visible_generation": "base",
+        "observed_visible_generation": "base",
+        "reclaimed_uncommitted_payload_bytes": 0,
+        "residual_staging_files_after_reclaim": 1,
+        "parent_payload_preserved": true,
+        "valid_generation_only": true
+      },
+      {
+        "stage": "after-manifest-stage",
+        "exit_code": 80,
+        "recovered_lock": true,
+        "expected_visible_generation": "base",
+        "observed_visible_generation": "base",
+        "reclaimed_uncommitted_payload_bytes": 0,
+        "residual_staging_files_after_reclaim": 2,
+        "parent_payload_preserved": true,
+        "valid_generation_only": true
+      },
+      {
+        "stage": "after-payload-rename",
+        "exit_code": 80,
+        "recovered_lock": true,
+        "expected_visible_generation": "base",
+        "observed_visible_generation": "base",
+        "reclaimed_uncommitted_payload_bytes": 35,
+        "residual_staging_files_after_reclaim": 1,
+        "parent_payload_preserved": true,
+        "valid_generation_only": true
+      },
+      {
+        "stage": "after-manifest-rename",
+        "exit_code": 80,
+        "recovered_lock": true,
+        "expected_visible_generation": "base",
+        "observed_visible_generation": "base",
+        "reclaimed_uncommitted_payload_bytes": 35,
+        "residual_staging_files_after_reclaim": 0,
+        "parent_payload_preserved": true,
+        "valid_generation_only": true
+      },
+      {
+        "stage": "before-commit-visibility",
+        "exit_code": 80,
+        "recovered_lock": true,
+        "expected_visible_generation": "base",
+        "observed_visible_generation": "base",
+        "reclaimed_uncommitted_payload_bytes": 35,
+        "residual_staging_files_after_reclaim": 1,
+        "parent_payload_preserved": true,
+        "valid_generation_only": true
+      },
+      {
+        "stage": "after-commit-visibility",
+        "exit_code": 80,
+        "recovered_lock": true,
+        "expected_visible_generation": "crash-5",
+        "observed_visible_generation": "crash-5",
+        "reclaimed_uncommitted_payload_bytes": 0,
+        "residual_staging_files_after_reclaim": 0,
+        "parent_payload_preserved": true,
+        "valid_generation_only": true
+      }
+    ],
+    "reclaim_preserved_history_pin_and_restore": true,
+    "corruption_fails_closed": true,
+    "power_loss_claim": "process-exit fault injection only; no OS crash, power-loss, or filesystem durability claim",
+    "reclamation_limit": "uncommitted payloads can be reclaimed; committed history and orphan manifests/staging are retained conservatively"
+  },
+  "attribution": [
+    "CPU-only synthetic run; immutable GF-05 source and V03 fixtures are regression inputs.",
+    "Source JSON is read-only mmapped and hashed before parse; typed vectors are materialized.",
+    "Exact scores use wide SIMD in the i8 domain and checked i128 fallback outside it.",
+    "Independent Rust scalar oracle controls all new policy outputs; Python control receipt is separate.",
+    "Five repeated warm in-process timings; no cold-cache or physical-I/O assertion."
+  ],
+  "limitations": [
+    "No real ORRAENIX archive census or production source authority test.",
+    "Process-exit fault injection is not OS crash or power-loss durability evidence.",
+    "Reclamation leaves committed history and orphan manifests/staging files conservatively.",
+    "Host peak private bytes and physical reads were not measured; reported state bytes are lower bounds.",
+    "Synthetic disclosure lock does not establish external permission linearization or TOCTOU safety.",
+    "No GF-06 execution; scientific qualification remains HOLD."
+  ]
+}

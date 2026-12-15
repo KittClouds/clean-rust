@@ -175,17 +175,64 @@ impl PhoenixShell {
                             })),
                     )
                     .child(
+                        Button::new("kammi-chat-btn")
+                            .label("CHAT")
+                            .small()
+                            .px_1()
+                            .when(self.kammi.panel != KammiPanel::Chat, |b| b.ghost())
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                this.kammi.panel = KammiPanel::Chat;
+                                cx.notify();
+                            })),
+                    )
+                    .child(
                         Button::new("kammi-history-btn")
-                            .label("HISTORY")
+                            .label("HIST")
                             .small()
                             .px_1()
                             .when(self.kammi.panel != KammiPanel::History, |b| b.ghost())
                             .on_click(cx.listener(|this, _, _, cx| {
-                                if this.kammi.panel == KammiPanel::History {
-                                    this.kammi.panel = KammiPanel::Chat;
+                                this.kammi.panel = if this.kammi.panel == KammiPanel::History {
+                                    KammiPanel::Chat
                                 } else {
-                                    this.kammi.panel = KammiPanel::History;
-                                }
+                                    KammiPanel::History
+                                };
+                                cx.notify();
+                            })),
+                    )
+                    .child(
+                        Button::new("kammi-library-btn")
+                            .label("LIB")
+                            .small()
+                            .px_1()
+                            .when(self.kammi.panel != KammiPanel::Library, |b| b.ghost())
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                this.kammi.panel = if this.kammi.panel == KammiPanel::Library {
+                                    KammiPanel::Chat
+                                } else {
+                                    if this.kammi.library_snapshot.is_none()
+                                        && this.kammi.pain_signals.is_empty()
+                                    {
+                                        this.trigger_pain_signals(cx);
+                                    }
+                                    KammiPanel::Library
+                                };
+                                cx.notify();
+                            })),
+                    )
+                    .child(
+                        Button::new("kammi-board-btn")
+                            .label("BOARD")
+                            .small()
+                            .px_1()
+                            .when(self.kammi.panel != KammiPanel::Board, |b| b.ghost())
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                this.kammi.panel = if this.kammi.panel == KammiPanel::Board {
+                                    KammiPanel::Chat
+                                } else {
+                                    this.trigger_refresh_board(cx);
+                                    KammiPanel::Board
+                                };
                                 cx.notify();
                             })),
                     )
@@ -233,6 +280,8 @@ impl PhoenixShell {
             .child(match self.kammi.panel {
                 KammiPanel::Settings => self.render_kammi_settings(cx).into_any_element(),
                 KammiPanel::History => self.render_kammi_history(cx).into_any_element(),
+                KammiPanel::Library => self.render_kammi_library(cx).into_any_element(),
+                KammiPanel::Board => self.render_kammi_board(cx).into_any_element(),
                 KammiPanel::Chat => self.render_kammi_chat(cx).into_any_element(),
             })
     }
@@ -354,7 +403,23 @@ impl PhoenixShell {
     }
 
     fn render_kammi_history(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        let history_items = self.kammi.history.iter().cloned().collect::<Vec<_>>();
+        let mut history_items = Vec::with_capacity(self.kammi.history.len() + 1);
+        if !self.kammi.session.messages.is_empty() {
+            history_items.push(self.kammi.session.clone());
+        }
+        for s in &self.kammi.history {
+            if s.id != self.kammi.session.id {
+                history_items.push(s.clone());
+            }
+        }
+        let search_query = self
+            .kammi
+            .history_search_input
+            .read(cx)
+            .value()
+            .trim()
+            .to_string();
+        let search_hits = self.kammi.history_search_hits.clone();
 
         div()
             .flex_1()
@@ -369,69 +434,148 @@ impl PhoenixShell {
                     .text_sm()
                     .font_weight(FontWeight::BOLD)
                     .text_color(rgb(TEXT))
-                    .child("CONVERSATION HISTORY"),
+                    .child("CONVERSATION HISTORY (FTS5)"),
             )
-            .when(history_items.is_empty(), |this| {
+            .child(Input::new(&self.kammi.history_search_input).small())
+            .when(!search_query.is_empty(), |this| {
                 this.child(
                     div()
-                        .p_4()
                         .text_xs()
-                        .text_color(rgb(TEXT_MUTED))
-                        .child("No past conversations saved."),
+                        .font_weight(FontWeight::BOLD)
+                        .text_color(rgb(ACCENT))
+                        .child(format!("FTS5 MATCHES ({})", search_hits.len())),
                 )
-            })
-            .children(history_items.into_iter().map(|session| {
-                let s_id = session.id;
-                let title = session.title.clone();
-                let msg_count = session.messages.len();
-                let is_current = session.id == self.kammi.session.id;
-
-                div()
-                    .p_2()
-                    .rounded_md()
-                    .border_1()
-                    .border_color(rgb(if is_current { ACCENT } else { BORDER }))
-                    .bg(rgb(CARD_BG))
-                    .cursor_pointer()
-                    .child(
+                .when(search_hits.is_empty(), |box_el| {
+                    box_el.child(
                         div()
-                            .text_xs()
-                            .font_weight(FontWeight::SEMIBOLD)
-                            .text_color(rgb(TEXT))
-                            .child(title),
-                    )
-                    .child(
-                        div()
-                            .flex()
-                            .items_center()
-                            .justify_between()
+                            .p_2()
                             .text_xs()
                             .text_color(rgb(TEXT_MUTED))
-                            .child(format!("{msg_count} messages"))
-                            .child(
-                                div()
-                                    .px_2()
-                                    .py_1()
-                                    .rounded_sm()
-                                    .text_color(rgb(0xee8888))
-                                    .hover(|this| this.bg(rgb(0x311818)))
-                                    .child("DELETE")
-                                    .on_mouse_down(
-                                        gpui::MouseButton::Left,
-                                        cx.listener(move |this, _, _, cx| {
-                                            cx.stop_propagation();
-                                            this.delete_kammi_history_session(s_id, cx);
-                                        }),
-                                    ),
-                            ),
+                            .child("No matching turns found."),
                     )
-                    .on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(move |this, _, _, cx| {
-                            this.load_kammi_session(s_id, cx);
-                        }),
+                })
+                .children(search_hits.into_iter().enumerate().map(|(idx, hit)| {
+                    let tid = hit.thread_id;
+                    let rev_tag = hit
+                        .doc_revision
+                        .map(|r| format!(" · rev #{r}"))
+                        .unwrap_or_default();
+                    div()
+                        .p_2()
+                        .rounded_md()
+                        .border_1()
+                        .border_color(rgb(BORDER))
+                        .bg(rgb(CARD_BG))
+                        .cursor_pointer()
+                        .child(
+                            div()
+                                .text_xs()
+                                .font_weight(FontWeight::SEMIBOLD)
+                                .text_color(rgb(TEXT))
+                                .child(format!("{} ({}{})", hit.thread_title, hit.role, rev_tag)),
+                        )
+                        .child(
+                            div()
+                                .text_xs()
+                                .text_color(rgb(TEXT_MUTED))
+                                .child(hit.snippet),
+                        )
+                        .on_mouse_down(
+                            gpui::MouseButton::Left,
+                            cx.listener(move |this, _, _, cx| {
+                                let _ = idx;
+                                this.load_kammi_session(tid, cx);
+                            }),
+                        )
+                }))
+            })
+            .when(search_query.is_empty(), |this| {
+                this.when(history_items.is_empty(), |box_el| {
+                    box_el.child(
+                        div()
+                            .p_4()
+                            .text_xs()
+                            .text_color(rgb(TEXT_MUTED))
+                            .child("No past conversations saved."),
                     )
-            }))
+                })
+                .children(history_items.into_iter().map(|session| {
+                    let s_id = session.id;
+                    let title = session.title.clone();
+                    let msg_count = session.messages.len();
+                    let is_current = session.id == self.kammi.session.id;
+
+                    div()
+                        .p_2()
+                        .rounded_md()
+                        .border_1()
+                        .border_color(rgb(if is_current { ACCENT } else { BORDER }))
+                        .bg(rgb(CARD_BG))
+                        .cursor_pointer()
+                        .child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .justify_between()
+                                .gap_2()
+                                .child(
+                                    div()
+                                        .min_w_0()
+                                        .truncate()
+                                        .text_xs()
+                                        .font_weight(FontWeight::SEMIBOLD)
+                                        .text_color(rgb(TEXT))
+                                        .child(title),
+                                )
+                                .when(is_current, |row| {
+                                    row.child(
+                                        div()
+                                            .px_2()
+                                            .py_0p5()
+                                            .rounded_full()
+                                            .bg(rgb(ACCENT_DARK))
+                                            .text_xs()
+                                            .font_weight(FontWeight::BOLD)
+                                            .text_color(rgb(ACCENT))
+                                            .child("ACTIVE"),
+                                    )
+                                }),
+                        )
+                        .child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .justify_between()
+                                .text_xs()
+                                .text_color(rgb(TEXT_MUTED))
+                                .child(format!("{msg_count} messages"))
+                                .when(!is_current, |row| {
+                                    row.child(
+                                        div()
+                                            .px_2()
+                                            .py_1()
+                                            .rounded_sm()
+                                            .text_color(rgb(0xee8888))
+                                            .hover(|this| this.bg(rgb(0x311818)))
+                                            .child("DELETE")
+                                            .on_mouse_down(
+                                                gpui::MouseButton::Left,
+                                                cx.listener(move |this, _, _, cx| {
+                                                    cx.stop_propagation();
+                                                    this.delete_kammi_history_session(s_id, cx);
+                                                }),
+                                            ),
+                                    )
+                                }),
+                        )
+                        .on_mouse_down(
+                            gpui::MouseButton::Left,
+                            cx.listener(move |this, _, _, cx| {
+                                this.load_kammi_session(s_id, cx);
+                            }),
+                        )
+                }))
+            })
             .child(
                 Button::new("back-to-chat-from-history")
                     .label("← RETURN TO CHAT")
@@ -723,6 +867,7 @@ impl PhoenixShell {
         let is_user = message.role == KammiRole::User;
 
         if is_user {
+            let rev_badge = message.doc_revision.map(|rev| format!("rev #{rev}"));
             div()
                 .p_3()
                 .rounded_lg()
@@ -731,10 +876,19 @@ impl PhoenixShell {
                 .border_color(rgb(BORDER))
                 .child(
                     div()
-                        .text_xs()
-                        .font_weight(FontWeight::BOLD)
-                        .text_color(rgb(TEXT_MUTED))
-                        .child("YOU"),
+                        .flex()
+                        .items_center()
+                        .justify_between()
+                        .child(
+                            div()
+                                .text_xs()
+                                .font_weight(FontWeight::BOLD)
+                                .text_color(rgb(TEXT_MUTED))
+                                .child("YOU"),
+                        )
+                        .when_some(rev_badge, |row, tag| {
+                            row.child(div().text_xs().text_color(rgb(TEXT_MUTED)).child(tag))
+                        }),
                 )
                 .child(
                     div()
@@ -750,6 +904,7 @@ impl PhoenixShell {
             let is_streaming = message.state == MessageState::Streaming;
             let is_failed =
                 message.state == MessageState::Failed || message.state == MessageState::Interrupted;
+            let badges = message.tool_badges.clone();
 
             div()
                 .p_3()
@@ -766,6 +921,27 @@ impl PhoenixShell {
                             .child(format!("KAMMI · {model_tag}")),
                     ),
                 )
+                .when(!badges.is_empty(), |card| {
+                    card.child(div().mt_1().flex().flex_wrap().gap_1().children(
+                        badges.into_iter().map(|b| {
+                            let icon = if b.ok { "✓" } else { "✕" };
+                            let color = if b.ok { ACCENT } else { 0xee7777 };
+                            div()
+                                .px_2()
+                                .py_0p5()
+                                .rounded_full()
+                                .bg(rgb(0x10221e))
+                                .border_1()
+                                .border_color(rgb(0x23443e))
+                                .text_xs()
+                                .text_color(rgb(color))
+                                .child(format!(
+                                    "{icon} {} · {} ms ({})",
+                                    b.tool_name, b.latency_ms, b.summary
+                                ))
+                        }),
+                    ))
+                })
                 .child(div().mt_1().text_sm().text_color(rgb(TEXT)).child(format!(
                     "{}{}",
                     message.content,
@@ -813,6 +989,16 @@ impl PhoenixShell {
                                 .on_click(cx.listener(move |this, _, window, cx| {
                                     this.retry_kammi_generation(window, cx);
                                 })),
+                        )
+                        .child(
+                            Button::new(("stage", msg_id as usize))
+                                .label("STAGE")
+                                .small()
+                                .ghost()
+                                .disabled(is_streaming)
+                                .on_click(cx.listener(move |this, _, _, cx| {
+                                    this.stage_message_proposal(msg_id, cx);
+                                })),
                         ),
                 )
         }
@@ -847,6 +1033,11 @@ impl PhoenixShell {
     }
 
     fn load_kammi_session(&mut self, session_id: u64, cx: &mut Context<Self>) {
+        if session_id == self.kammi.session.id {
+            self.kammi.panel = KammiPanel::Chat;
+            cx.notify();
+            return;
+        }
         if let Some(request_id) = self.kammi.active_request_id() {
             if let Err(error) = self.kammi.provider.try_cancel(request_id) {
                 self.kammi.error_banner = Some(format!(
@@ -880,6 +1071,8 @@ impl PhoenixShell {
         self.kammi
             .history
             .retain(|session| session.id != session_id);
+        let _ =
+            super::store::KammiStoreV1::delete_session(self.kernel.workspace_path(), session_id);
         self.save_kammi_history();
         self.status = "KAMMI / CONVERSATION DELETED".into();
         cx.notify();
@@ -997,6 +1190,18 @@ impl PhoenixShell {
             .composer
             .update(cx, |input, cx| input.set_value("", window, cx));
 
+        let (doc_entry_id, doc_revision, doc_content_hash) = self
+            .editor_lease
+            .as_ref()
+            .map(|lease| {
+                (
+                    Some(lease.entry_id.0),
+                    Some(lease.revision.0),
+                    Some(lease.content_hash.to_hex()),
+                )
+            })
+            .unwrap_or((None, None, None));
+
         let Some(user_id) = self.kammi.take_next_identity() else {
             self.kammi.error_banner = Some("Kammi identity space is exhausted".to_string());
             cx.notify();
@@ -1008,6 +1213,10 @@ impl PhoenixShell {
             content: prompt.clone(),
             model: None,
             state: MessageState::Complete,
+            doc_entry_id,
+            doc_revision,
+            doc_content_hash: doc_content_hash.clone(),
+            tool_badges: Vec::new(),
         });
 
         let Some(assistant_req_id) = self.kammi.take_next_identity() else {
@@ -1021,6 +1230,10 @@ impl PhoenixShell {
             content: String::new(),
             model: Some(self.kammi.settings.active_model_label()),
             state: MessageState::Streaming,
+            doc_entry_id,
+            doc_revision,
+            doc_content_hash,
+            tool_badges: Vec::new(),
         });
 
         self.kammi.session.update_title_from_first_message();
@@ -1063,6 +1276,9 @@ impl PhoenixShell {
             llama_cpp: self.kammi.settings.llama_cpp.clone(),
             messages: provider_msgs,
             reasoning: self.kammi.settings.reasoning,
+            workspace_path: Some(self.kernel.workspace_path().to_path_buf()),
+            thread_id: Some(self.kammi.session.id),
+            enable_mcp_tools: true,
         };
 
         self.kammi.generation = GenerationState::Streaming {

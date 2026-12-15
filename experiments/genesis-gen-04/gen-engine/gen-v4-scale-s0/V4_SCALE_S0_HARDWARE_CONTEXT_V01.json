@@ -1,0 +1,29 @@
+{
+  "schema": "genesis_v4_scale_s0.hardware_context/v1",
+  "generated_utc": "20261201T160717Z",
+  "measured_environment": {
+    "cpu": "AMD Ryzen 7 5800X3D 8-Core Processor (8 cores, 16 logical processors)",
+    "cpu_max_clock_mhz": 3401,
+    "cache_reported_by_os": {
+      "L2_kib_total_reported": 4096,
+      "L3_kib_reported": 98304
+    },
+    "ram_bytes": 34239672320,
+    "os": "Microsoft Windows 11 Pro 10.0.26300",
+    "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25), cargo 1.96.0; profile release opt-level=3, lto=thin, codegen-units=1",
+    "thread_configuration": "single-threaded timing; no explicit affinity or priority set by the harness",
+    "process_limits": "not measured; no container limits observed by the harness"
+  },
+  "hardware_counters": {
+    "cache_misses": "NOT_MEASURED",
+    "branch_mispredictions": "NOT_MEASURED",
+    "retired_instructions": "NOT_MEASURED",
+    "cycles": "NOT_MEASURED",
+    "memory_traffic": "NOT_MEASURED"
+  },
+  "reasoning_limits": [
+    "The 5800X3D L3 is 96 MiB. The dense winner payload at 100K documents is 51.2 MB, and the full scratch is 54.7 MB. Both fit in L3 in total size. Per-query working sets were not measured, so cache residency per query is not established.",
+    "Retained allocation (requested live bytes) is not RSS and is not a bandwidth measurement.",
+    "DRAM bandwidth saturation is not inferred from size or latency."
+  ]
+}

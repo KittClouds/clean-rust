@@ -1,0 +1,76 @@
+{
+  "development_only": true,
+  "forbidden_inputs": [
+    "DEV targets",
+    "semantic labels",
+    "source-map oracle fields",
+    "family outcomes"
+  ],
+  "generator_script_path": "C:\\code land\\clean-rust\\experiments\\kestrel-phase-ii-binding-traverse-v01\\II01\\src\\generate_i5_hypotheses.py",
+  "i4_manifest_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\partition-i4\\attempt-001\\II01-I4-PARTITION-MANIFEST.json",
+  "i4_manifest_sha256": "e1f5cf6d8ddffc46a1052b4188f2656767f24974cdc1628f75a91ae92f6d375b",
+  "i4_partition_files": {
+    "101": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\partition-i4\\attempt-001\\seed-101-i4-partitions.jsonl",
+      "sha256": "f5cdb382c787c3e73a67b7ccd3abddcf0f98ad25f529f4373f6157bd73a3bd9c"
+    },
+    "202": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\partition-i4\\attempt-001\\seed-202-i4-partitions.jsonl",
+      "sha256": "f8d638e464cb14ee773d58e323faaf5e0b25635df47268f9df0f1624672c6cb4"
+    },
+    "303": {
+      "path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\partition-i4\\attempt-001\\seed-303-i4-partitions.jsonl",
+      "sha256": "e649ade23f6b82d199b2d38482abff46276a07b2c5adfe85ac54ecfab46bb182"
+    }
+  },
+  "interpretation_limit": "I5 candidates preserve alternatives in the existing additive objective; candidate-menu ranks do not imply posterior probabilities.",
+  "method": {
+    "candidate_population": "Every native-predicted resolved mention occurrence; no target alignment or labels.",
+    "component_rule": "Connected components of strictly positive class-1 minus class-0 pair logits.",
+    "document_composition": "Cartesian composition of per-component retained candidates; retain global top 4 by additive score.",
+    "exact_search": "Enumerate every set partition for positive components of size <=8 and retain top K=4 under the additive within-cluster margin sum.",
+    "larger_components": "Use the locked I4 partition as one fixed candidate; no new fallback search.",
+    "reported_budgets": [
+      1,
+      2,
+      4
+    ],
+    "score_interpretation": "Raw objective over this retained candidate menu; not a calibrated probability.",
+    "tie_rule": "Scores within 1e-12 tie; fewer clusters, then lexicographic sorted membership."
+  },
+  "output_directory": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\I5\\attempt-001",
+  "pair_files": [
+    {
+      "bytes": 342170,
+      "name": "seed-101-pairwise.jsonl.gz",
+      "sha256": "f4dc831eb473031dc899afc078b4c8609100b9f08e3dce735c3c9961fd8701b8"
+    },
+    {
+      "bytes": 363873,
+      "name": "seed-202-pairwise.jsonl.gz",
+      "sha256": "a1c225a437d6549fc6618b423863020078822d4fcc130837d39e84468cd3787f"
+    },
+    {
+      "bytes": 329935,
+      "name": "seed-303-pairwise.jsonl.gz",
+      "sha256": "bdfa1aef1e792b5b555cd7b51c3a2287820c9785015c29e28768e90bbd06668f"
+    }
+  ],
+  "pair_manifest_path": "D:\\kestrel-heavy\\kestrel-phase-ii-binding-traverse-v01\\runs\\II01\\predictions\\IA04-V2\\attempt-003\\II01-NATIVE-PAIR-SCORE-MANIFEST.json",
+  "pair_manifest_sha256": "d38051873483e02b32c32eb545714f08ab79d4278e78397d876531b458dfc3d2",
+  "parent_execution_contract_sha256": "21af889e55c2c21d03f116e172c3f6eeed212802db7260df65b6dd352dc58cd8",
+  "population": {
+    "documents_per_seed": 640,
+    "encoder_forward_passes": 0,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "training_updates": 0
+  },
+  "schema": "kestrel.ii01.i5-hypothesis-generation-contract.v1",
+  "script_sha256": "dce0a19d511d5325edc498f69893a6389abd5bec81742d96b1be2336a741e686",
+  "status": "FROZEN_BEFORE_I5_HYPOTHESIS_GENERATION",
+  "target_access_during_generation": false
+}

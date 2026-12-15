@@ -1,0 +1,103 @@
+{
+  "schema": "genesis.gen_acq_v02.arm_lock/v1",
+  "campaign": "GEN Engineering Flight 01 / NAKED ASCENT / OWNER:GO bounded corrective flight v02",
+  "recorded_utc_date": "2026-11-30",
+  "status": "LOCKED_BEFORE_V02_MEASUREMENT",
+  "authorization": "OWNER:GO GEN-ACQ v02 (supplied in session). Final corrective hill-climb using NEON S01.",
+  "accepted_prior_dispositions": {
+    "GEN-ACQ-v01": "FAILED (Gate 3 regressions; unrelated top-10 270 >= 259)",
+    "GEN-ACQ-v01.1": "post-hoc diagnostic only; preserved separately"
+  },
+  "frozen_policies": {
+    "whole_identifier_transport (M04.1b v02 = COMPOUND_V02)": {
+      "surface_key_quality": 1.0,
+      "separator_normalized_identity_quality": 0.95,
+      "historical_M04.1_alias_retained_quality": 0.85,
+      "scattered_fragment_credit": false,
+      "segment_boundaries": "preserved (cs:/cx:/id: keys)",
+      "note": "each raw compound span forms ONE concept group matched only by whole-identifier keys; hyphenated query fragments no longer form separate literal groups -- historical hyphenated behaviour is verified by a dedicated subset, not assumed"
+    },
+    "visible_only_coverage (M07.1a = VisibleOnly)": {
+      "weights": "max over in-vocabulary expansions of q_e * IDF(df_e), normalized over visible groups only",
+      "unmet_oov_demand": "reported separately at ln(1+2N)",
+      "zero_visible_query": "explicit counter; pool empty; no coverage or evidence manufactured"
+    },
+    "bounded_quality_gated_backfill (M07.1b v02 = TIER2_V02)": {
+      "existential_rarity": "min over hit groups df(e*)/N <= 0.25 (unchanged)",
+      "visible_idf_coverage_min": 0.08,
+      "trigger": "K1 < min(10, K_target)",
+      "slot_bound": "max(0, min(10, K_target) - K1)",
+      "K_target": "min(pool_cap, max(menu_depth, 24))",
+      "rank_key": "(tier, score, doc); Tier-2 provenance reported"
+    },
+    "retained_unchanged": {
+      "M04.2b": "symmetric inflection, q=0.80, MaxImpact (as in v01)",
+      "menu_and_packing": "M01.3 and direct pack unchanged",
+      "frozen_parent": "GEN (and GEN+META variant)"
+    }
+  },
+  "composite": {
+    "id": "GEN-ACQ-v02",
+    "base": "GEN",
+    "operators": [
+      "VisibleOnly coverage",
+      "bounded quality-gated backfill",
+      "M04.2b MaxImpact",
+      "whole-identifier transport"
+    ],
+    "meta_variant": "GEN-ACQ-v02+META"
+  },
+  "arms": {
+    "references": [
+      "SQLite FTS5",
+      "Canonical QPS V2.01",
+      "GEN (frozen)",
+      "GEN-ACQ-v01 (FAILED)",
+      "GEN-ACQ-v01.1 (post-hoc)"
+    ],
+    "individual_corrective_changes": [
+      "W whole-identifier transport",
+      "V VisibleOnly coverage",
+      "B bounded quality-gated backfill"
+    ],
+    "retained_operator_reference": [
+      "M04.2b"
+    ],
+    "composite": [
+      "GEN-ACQ-v02",
+      "GEN-ACQ-v02+META"
+    ]
+  },
+  "targets": {
+    "recall_at_10": ">= 0.70",
+    "ndcg_at_10": ">= 0.77",
+    "warm_p95_us": "<= 75 (median of 11 sweeps)",
+    "unrelated_tag_top10": "< 259",
+    "historical_complete_delivery_regressions": "0 vs frozen GEN on V02 (1,200) and G-E (144)",
+    "M05.2_positive_margins": "48/48 preserved; delivery reported separately",
+    "direct_pack_allocations": 0
+  },
+  "additional_reporting": [
+    "returned-slot relevant precision",
+    "grade-0 counts",
+    "unrelated-tag proportion (unrelated tag is NOT all non-relevant)",
+    "complete evidence delivery (S01 complementary sets; Gate-3 multi-witness subset)",
+    "hyphenated-compound query subset",
+    "corpus-absent / insufficient / zero-overlap behaviour",
+    "Tier-2 provenance"
+  ],
+  "success_rule": "v02 SUCCEEDS only if every target above is met by GEN-ACQ-v02 (the composite). Individual arms are attribution only. No policy is changed after measurement.",
+  "stop_condition": "Final corrective hill-climb on NEON S01. On success freeze v02 and await owner authorization for Gate 4. On failure preserve results, identify remaining boundaries, do not start another tuning cycle.",
+  "source_sha256_at_lock": {
+    "src/acq_v01.rs": "1d5430caf9d4d01ea3dcdf165aed41a7f5b326c15c8bd35e144532e3f12074ad",
+    "src/direct_runtime.rs": "98585d671e9be703110f6c5c515dfb344849e53db7722f2c5ba5eb2708e4c552",
+    "src/engine.rs": "6a20713208505962682120a418804324ba641fb00571f745c52409a34319381a",
+    "src/pack_eval.rs": "80a9e12c38d2e2b9c3b281ec2c4a51566333aaa4210cf89f754291c90330aff6",
+    "src/pipeline.rs": "3a67e79f9734833ea3ff94a9a44a9b2a1d64300ecd06b86ee3d84b9547eb46de",
+    "src/telemetry.rs": "80f71d588d0191bdb75a9cdcacfdbf33a647bece502542cb0e1b3cafe33f80f1",
+    "src/lib.rs": "8de3ee32779fdaf3960428f21a76de315019a42e356cc9ec9eec4e47593b1179",
+    "src/bin/gen_acq_v01_bench.rs": "65e4d3d39e74f43a5cb8f61b5cba02f99afde01535f8597f43c53976ea2fe6c7",
+    "tests/acq_v01_gates.rs": "f4acf28385df831d16d02875a3a7843ac04653d10a2f98deb359f7fd532692e2",
+    "tests/historical_parity.rs": "bf113befb7a33aa26cb6955b575982714c1b055213635914ed7b35ea8461cdfe"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "genesis.ge03i.repair-attempt/v1",
+  "attempt": "genesis-standalone-ge03i-20261204-a001",
+  "repair_attempt": "supervisor-compile-r01",
+  "allowance": {
+    "compile_only_repairs_authorized": 8,
+    "compile_only_repairs_consumed": 1,
+    "runtime_repairs_authorized": 2,
+    "runtime_repairs_consumed": 0
+  },
+  "status": "failed_compile_repaired",
+  "diagnostic": "CS0206: A non ref-returning property or indexer may not be used as an out or ref value.",
+  "affected_source": "scripts/WinJobRunner.cs",
+  "repair": "Read the Win32 exit code into a local uint, then copy it to BoundedProcessResult.ExitCode.",
+  "result": "The failed Add-Type compilation stopped before any child process launched; no G: target or temporary files were created.",
+  "scientific_interpretation": "Supervisor-source compile defect only; no Inspector runtime or scientific qualification was attempted."
+}

@@ -1,0 +1,26 @@
+{
+  "contract": "KAMMI_V3_RESEARCH_READER_GATEWAY_V01",
+  "status": "LOCAL_BUILD_AND_TESTS_PASS_WITH_LIMITS_V3_ONLY_AND_NATIVE_JOB_OBJECT",
+  "observed_date": "2026-11-26",
+  "package_version": "0.1.0",
+  "target_directory": "D:\\cargo-targets\\kammi-v3-reader-gateway",
+  "prior_receipt": "BUILD-RECEIPT-v03.json",
+  "changes_from_v03": [
+    "Added native Rust Win32 Job Object self-containment in src/job.rs (KILL_ON_JOB_CLOSE | ACTIVE_PROCESS=1 | JOB_MEMORY=256 MiB) called directly from main.rs, closing gotcha audit #7 without requiring a PowerShell/csc.exe wrapper.",
+    "Added integration test tests/job_containment.rs verifying IsProcessInJob and child-process spawn denial."
+  ],
+  "results": {
+    "library_unit_tests_passed": 24,
+    "hostile_boundary_tests_passed": 17,
+    "job_containment_tests_passed": 1,
+    "total_tests_passed": 42,
+    "tests_failed": 0,
+    "clippy_warnings": 0,
+    "release_build_exit_code": 0
+  },
+  "release_binary": {
+    "path": "D:\\cargo-targets\\kammi-v3-reader-gateway\\release\\kammi-v3-reader-gateway.exe",
+    "bytes": 1907712,
+    "sha256": "0025e444a8d59a20a27c45af27e6f2280600fe1491ad9d5d164d696652d4a599"
+  }
+}

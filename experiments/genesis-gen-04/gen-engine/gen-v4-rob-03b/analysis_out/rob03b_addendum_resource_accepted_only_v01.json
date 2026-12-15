@@ -1,0 +1,286 @@
+{
+ "schema": "rob03b.resource_accepted_only/addendum-v01",
+ "rule": "a row is refused when its query has more than 128 raw tokens (QueryTooLarge on C128); refused rows are reported separately from accepted-query cost",
+ "refused_rows": [
+  {
+   "regime": "rare",
+   "width_words": 128,
+   "q": 4,
+   "raw_tokens": 132
+  },
+  {
+   "regime": "mixed",
+   "width_words": 128,
+   "q": 4,
+   "raw_tokens": 132
+  },
+  {
+   "regime": "ubiquitous",
+   "width_words": 128,
+   "q": 4,
+   "raw_tokens": 132
+  }
+ ],
+ "counters": {
+  "rare": {
+   "8": {
+    "accepted_n": 12,
+    "candidate_mean": 24,
+    "posting_visits_mean": 164,
+    "touched_mean": 104,
+    "alloc_bytes_mean": 35010,
+    "retained_bytes": 400000,
+    "refused_n": 0,
+    "refused_alloc_bytes": []
+   },
+   "32": {
+    "accepted_n": 12,
+    "candidate_mean": 18.58,
+    "posting_visits_mean": 675,
+    "touched_mean": 338,
+    "alloc_bytes_mean": 140231,
+    "retained_bytes": 1600000,
+    "refused_n": 0,
+    "refused_alloc_bytes": []
+   },
+   "64": {
+    "accepted_n": 12,
+    "candidate_mean": 2.42,
+    "posting_visits_mean": 1342,
+    "touched_mean": 543,
+    "alloc_bytes_mean": 280895,
+    "retained_bytes": 3200000,
+    "refused_n": 0,
+    "refused_alloc_bytes": []
+   },
+   "128": {
+    "accepted_n": 11,
+    "candidate_mean": 2.45,
+    "posting_visits_mean": 2712,
+    "touched_mean": 742,
+    "alloc_bytes_mean": 610318,
+    "retained_bytes": 6400000,
+    "refused_n": 1,
+    "refused_alloc_bytes": [
+     11536
+    ]
+   }
+  },
+  "mixed": {
+   "8": {
+    "accepted_n": 12,
+    "candidate_mean": 24,
+    "posting_visits_mean": 14731,
+    "touched_mean": 7837,
+    "alloc_bytes_mean": 45450,
+    "retained_bytes": 400000,
+    "refused_n": 0,
+    "refused_alloc_bytes": []
+   },
+   "32": {
+    "accepted_n": 12,
+    "candidate_mean": 24,
+    "posting_visits_mean": 59766,
+    "touched_mean": 9944,
+    "alloc_bytes_mean": 139628,
+    "retained_bytes": 1600000,
+    "refused_n": 0,
+    "refused_alloc_bytes": []
+   },
+   "64": {
+    "accepted_n": 12,
+    "candidate_mean": 24,
+    "posting_visits_mean": 125544,
+    "touched_mean": 10000,
+    "alloc_bytes_mean": 279319,
+    "retained_bytes": 3200000,
+    "refused_n": 0,
+    "refused_alloc_bytes": []
+   },
+   "128": {
+    "accepted_n": 11,
+    "candidate_mean": 23.55,
+    "posting_visits_mean": 267816,
+    "touched_mean": 10000,
+    "alloc_bytes_mean": 607774,
+    "retained_bytes": 6400000,
+    "refused_n": 1,
+    "refused_alloc_bytes": [
+     9520
+    ]
+   }
+  },
+  "ubiquitous": {
+   "8": {
+    "accepted_n": 12,
+    "candidate_mean": 24,
+    "posting_visits_mean": 51127,
+    "touched_mean": 9999,
+    "alloc_bytes_mean": 45436,
+    "retained_bytes": 400000,
+    "refused_n": 0,
+    "refused_alloc_bytes": []
+   },
+   "32": {
+    "accepted_n": 12,
+    "candidate_mean": 24,
+    "posting_visits_mean": 208256,
+    "touched_mean": 10000,
+    "alloc_bytes_mean": 139830,
+    "retained_bytes": 1600000,
+    "refused_n": 0,
+    "refused_alloc_bytes": []
+   },
+   "64": {
+    "accepted_n": 12,
+    "candidate_mean": 24,
+    "posting_visits_mean": 412976,
+    "touched_mean": 10000,
+    "alloc_bytes_mean": 279792,
+    "retained_bytes": 3200000,
+    "refused_n": 0,
+    "refused_alloc_bytes": []
+   },
+   "128": {
+    "accepted_n": 11,
+    "candidate_mean": 24,
+    "posting_visits_mean": 828769,
+    "touched_mean": 10000,
+    "alloc_bytes_mean": 608127,
+    "retained_bytes": 6400000,
+    "refused_n": 1,
+    "refused_alloc_bytes": [
+     7888
+    ]
+   }
+  }
+ },
+ "timing": {
+  "rare": {
+   "c128": {
+    "8": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 29.4,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "32": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 60.4,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "64": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 87.0,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "128": {
+     "accepted_n": 11,
+     "accepted_median_us_mean": 189.6,
+     "refused_n": 1,
+     "refused_median_us": 8.4
+    }
+   },
+   "p32": {
+    "8": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 26.4,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "32": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 62.8,
+     "refused_n": 0,
+     "refused_median_us": null
+    }
+   }
+  },
+  "mixed": {
+   "c128": {
+    "8": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 374.7,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "32": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 1272.5,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "64": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 2694.9,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "128": {
+     "accepted_n": 11,
+     "accepted_median_us_mean": 5227.6,
+     "refused_n": 1,
+     "refused_median_us": 8.3
+    }
+   },
+   "p32": {
+    "8": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 316.6,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "32": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 1124.1,
+     "refused_n": 0,
+     "refused_median_us": null
+    }
+   }
+  },
+  "ubiquitous": {
+   "c128": {
+    "8": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 611.9,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "32": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 2149.6,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "64": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 4333.6,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "128": {
+     "accepted_n": 11,
+     "accepted_median_us_mean": 9443.3,
+     "refused_n": 1,
+     "refused_median_us": 14.8
+    }
+   },
+   "p32": {
+    "8": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 666.0,
+     "refused_n": 0,
+     "refused_median_us": null
+    },
+    "32": {
+     "accepted_n": 12,
+     "accepted_median_us_mean": 2347.4,
+     "refused_n": 0,
+     "refused_median_us": null
+    }
+   }
+  }
+ }
+}

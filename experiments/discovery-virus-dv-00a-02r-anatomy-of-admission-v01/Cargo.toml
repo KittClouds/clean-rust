@@ -1,0 +1,24 @@
+[workspace]
+
+[package]
+name = "discovery-virus-dv00a2r"
+version = "0.1.0"
+edition = "2021"
+description = "Discovery Virus DV-00A.2R: The Anatomy of Admission (reconciliation, occurrence residuals, minimal relational controls, separate calibration, R4/R5 verification)"
+publish = false
+
+[lib]
+name = "dv00a2r"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dv00a2r"
+path = "src/bin/dv00a2r.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+[dependencies]

@@ -1,0 +1,8 @@
+# DV-WM-01A · Negative Data & Foundation Blocker Ledger (`W0`)
+
+1. **Primary Foundation Blocker (`WA-G1 FAIL`):** Neither **`DV VII`** (composed `GE6 + RF3 + RF1 + BC1 + U4` generation) nor **`DV-EK-01`** (exact-equivalent flat-table kernel & semantic parity receipt) has been executed or registered on disk, in Kammi V3, or in the Scientist Notebook. Per Section 7 (*"Do not silently waive the engineering dependency. If the composed reference cannot be reproduced, stop at W0 and return the blocker"*) and Section 21 (`WA-G0..WA-G5` fail-closed), W1 and W2 are halted at **`FOUNDATION_RENDEZVOUS_HOLD`**.
+2. **Cross-Bank Role Leakage Proven in `W0.2`:** Auditing all `969` shared `Re-DocRED` (`902`) + `CRAFT` (`67`) roots across `LA-02` and `DV-BANKV2-00` found:
+   - **`19` `CRAFT` articles** exposed in `LA-02` non-fresh splits (`10 DA-ACQ`, `4 DA-CAL`, `5 DA-SELECT`) that were placed into **`Bank V2 DA-FRESH`**.
+   - **`14` documents (`13 CRAFT` + `1 Re-DocRED`)** reserved in **`LA-02 DA-FRESH`** that were placed into `Bank V2` non-fresh splits (`6 DA-ACQ`, `4 DA-CAL`, `4 DA-SELECT`), plus **`6` additional component-tainted documents**.
+   - Resolved conservatively without modifying either bank via [CROSS-BANK-CONSUMER-OVERLAY.json](file:///c:/code%20land/clean-rust/experiments/discovery-virus-wm-01a-discourse-anatomy-v01/contracts/CROSS-BANK-CONSUMER-OVERLAY.json).
+3. **CRAFT Semantic Authority Clarification (`W0.3`):** `60,228` identity spans + `50,695` biological concept annotations (`PR: 20,168`, `SO: 9,442`, `CHEBI: 7,734`, `NCBITaxon: 7,308`, `CL: 6,043`) strictly separated from `K=4` DV named-entity supervision (`CL`/`SO` are nominal biomedical concepts, not named entities).

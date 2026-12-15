@@ -1,0 +1,3 @@
+# Replay attempt A002
+
+The isolated replay launcher stopped the first Pass II script before completion after observing four OS threads, exceeding the two-thread admission ceiling. Peak resident memory was about 17.4 MiB; available RAM stayed above the 6 GiB floor. No generated result file was present. The original archive, frozen extraction, separate expected outputs, and run source copies remain verified. This is a resource refusal, not a scientific negative result. A003 retains the same ceiling and disables Python site initialization before retry.

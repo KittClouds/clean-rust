@@ -1,0 +1,49 @@
+{
+  "schema": "memory-ascent-ii-02b-verification/v1",
+  "identity": "II-02B-DEV-V05",
+  "disposition": "II_02B_PERSISTENT_GEOMETRY_COMPLETE__READY_FOR_SCIENTIFIC_REVIEW",
+  "status": "PASS_WITH_EXPLORATORY_SCOPE_LIMITS",
+  "parents": {
+    "ii02a_evidence_manifest_sha256": "1844488578205bdccbac2281fe5f67c7d44c441cd76278dfdaf1b007feef8aa3",
+    "bc103_package_manifest_sha256": "3c5abc6f6ae43bcf188ccf339dca6acdf88fb186eba19efe70b75a7bddb065fa",
+    "bc101_parent_manifest_sha256": "9d2c803c456ee1aff24590ea4659fb117444440f9d1947f12ad9eac45598b0a4",
+    "bc101_files_checked": 28,
+    "bc101_mismatches": 0,
+    "all_parent_pins_match": true
+  },
+  "gates": [
+    { "id": "SQLite-authoritative-five-table-schema", "status": "PASS", "evidence": "five tables; no schema extension; WAL, foreign keys, synchronous FULL" },
+    { "id": "exact-and-quantized-persistence", "status": "PASS", "evidence": "PHXEM001 and PHXTQ001 stored as immutable payload revisions and reopened" },
+    { "id": "matched-numerical-access", "status": "PASS", "evidence": "P0/P1 candidate identities and P0/P1/P2 exact reranks bit-identical for 16 queries at each width" },
+    { "id": "generation-coordinate-correspondence", "status": "PASS", "evidence": "current and explicit historical reads; unknown generation returns UNAVAILABLE; restored ordinal resolves to pinned source revision" },
+    { "id": "atomic-publication-and-idempotency", "status": "PASS", "evidence": "10/10 publication, stale-read-set, status, backup, and retirement receipts pass" },
+    { "id": "interruption-and-recovery", "status": "PASS", "evidence": "before-commit rollback; after-commit complete state; retry replays original result" },
+    { "id": "parent-regression", "status": "PASS", "evidence": "16/16 BC1-02 tests pass with required test-fault-injection feature" },
+    { "id": "workspace-regression", "status": "PASS", "evidence": "3 root integration + 8 adapter unit + 1 adapter integration tests pass; workspace Clippy has zero warnings" },
+    { "id": "model-gateway-and-production-boundary", "status": "PASS", "evidence": "no model, gateway, production data, production install, or GENESIS started" }
+  ],
+  "run": {
+    "receipt": "runs/ii-02b-dev-v05/II-02B-RUN-RECEIPT.json",
+    "process_receipt": "runs/ii-02b-dev-v05/logs/PROCESS-RECEIPT.json",
+    "exit_code": 0,
+    "executable_sha256": "0CAAB9FBEC6E9CCBB15D9EA3C13169A4EE1169CC1E12553A19D63B32E9D56C97",
+    "executable_bytes": 2647040,
+    "wall_elapsed_ms": 2620.924,
+    "sampled_peak_working_set_bytes": 81870848,
+    "peak_measurement_limit": "5 ms sample of main process only; not heap-only, private committed memory, or child-process aggregate"
+  },
+  "scope_limitations": [
+    "Deterministic synthetic vectors and source text only; no semantic retrieval or real embedding quality claim.",
+    "Little-endian x86-64 execution record only; no cross-endian portability claim.",
+    "Process interruption tested; no power-loss or production access-control qualification.",
+    "P2 hashes the full exact BLOB for every verified batch; no selective integrity tree or optimization was introduced.",
+    "No full-scale or statistical performance qualification; 16 queries per width are descriptive."
+  ],
+  "historical_runs": {
+    "ii-02b-dev-v01": "preserved implementation failure: active-pointer CAS mismatch",
+    "ii-02b-dev-v02": "preserved successful run with source-dedup accounting defect",
+    "ii-02b-dev-v03": "preserved lifecycle/currentness exploratory run",
+    "ii-02b-dev-v04": "preserved restore checks; superseded after exact-vector lifetime confound was found",
+    "ii-02b-dev-v05": "terminal measured candidate"
+  }
+}

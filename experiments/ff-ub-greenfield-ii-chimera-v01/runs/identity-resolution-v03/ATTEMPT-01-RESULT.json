@@ -1,0 +1,166 @@
+{
+  "format": "CHIMERA_IDENTITY_RESOLUTION_ATTEMPT_RESULT_V02",
+  "run_id": "chimera-identity-resolution-v03",
+  "completed_utc": "2026-12-13T21:42:48.778863+00:00",
+  "status": "COMPLETED_NEGATIVE_SAFE_DEFER_ORACLE_UNSUPPORTED",
+  "qualification": "HOLD",
+  "model_pipeline_status": "SMOKE_COMPLETE",
+  "declared_oracle_audit_status": "FAIL",
+  "audit_checks_passed": 10,
+  "audit_check_count": 16,
+  "resolver_status": "DEFERRED",
+  "resolver_reason": "TEXT_ONLY_SUPPORT",
+  "retained_candidate_ids": [
+    "e:28b04dd6552af5ddfc92dc288f4416a46ae32365534cdfe0a7c973eb6bbb65cb",
+    "e:6ca9b0085a9e9b7ba04116587a0acaeb51579f74991583d3244f5189a5a7f94f"
+  ],
+  "public_text_matcher_status": "SELECTED",
+  "public_text_matcher_selected": "e:6ca9b0085a9e9b7ba04116587a0acaeb51579f74991583d3244f5189a5a7f94f",
+  "feedback_status": "UNRESOLVED_UNION_START_RETAINED",
+  "additional_gfm_forward": false,
+  "adapter_reference_parity": "PASS_EXACT",
+  "resource": {
+    "measurement": "psutil process counters and OS-visible available memory; CPU-only process",
+    "start": {
+      "process_rss_bytes": 501936128,
+      "process_peak_working_set_bytes": 501936128,
+      "process_vms_bytes": 929648640,
+      "cpu_user_seconds": 1.625,
+      "cpu_system_seconds": 0.671875,
+      "host_available_memory_bytes": 8540450816,
+      "output_volume_free_bytes": 217363685376
+    },
+    "end": {
+      "process_rss_bytes": 3445403648,
+      "process_peak_working_set_bytes": 3487764480,
+      "process_vms_bytes": 4156694528,
+      "cpu_user_seconds": 26.671875,
+      "cpu_system_seconds": 9.96875,
+      "host_available_memory_bytes": 5910790144,
+      "output_volume_free_bytes": 217127108608
+    },
+    "cpu_user_seconds_delta": 25.046875,
+    "cpu_system_seconds_delta": 9.296875,
+    "peak_working_set_bytes": 3487764480,
+    "cuda_used": false
+  },
+  "timings_ms": {
+    "jointie_extraction": 271.11139986664057,
+    "request_classification": 6617.105700075626,
+    "qwen_embedding_and_load": 3552.8094000183046,
+    "greasoner_load_and_forward": 1364.4516998901963,
+    "candidate_conditioned_identity_scoring": 38.59140002168715,
+    "identity_resolution_and_graph_feedback": 0.6339000537991524,
+    "total": 23769.32860002853
+  },
+  "source_hash_continuity": [
+    {
+      "path": "python\\chimera_neural\\first_light.py",
+      "pass": true,
+      "expected_sha256": "af65b30908fa5ccc3cd0a152e06aa61a9412e18b79e610dc2f4f3ba500d694ff",
+      "actual_sha256": "af65b30908fa5ccc3cd0a152e06aa61a9412e18b79e610dc2f4f3ba500d694ff"
+    },
+    {
+      "path": "python\\chimera_neural\\identity_resolver.py",
+      "pass": true,
+      "expected_sha256": "06dda2efbe6a7ec614fb54e63284a0eedea1d7bfee024c11302d501d9c1a7788",
+      "actual_sha256": "06dda2efbe6a7ec614fb54e63284a0eedea1d7bfee024c11302d501d9c1a7788"
+    },
+    {
+      "path": "python\\chimera_neural\\graph_adapter.py",
+      "pass": true,
+      "expected_sha256": "85a1e1526b0f91b3288973abb9b19ac872c685a2fb223110f9f6a41a9cfde007",
+      "actual_sha256": "85a1e1526b0f91b3288973abb9b19ac872c685a2fb223110f9f6a41a9cfde007"
+    },
+    {
+      "path": "python\\chimera_neural\\qwen_encoder.py",
+      "pass": true,
+      "expected_sha256": "7df3faf2813eb9f9464cef6193a6e1458eeba80f0cd42e7c8226bdb479913ee9",
+      "actual_sha256": "7df3faf2813eb9f9464cef6193a6e1458eeba80f0cd42e7c8226bdb479913ee9"
+    },
+    {
+      "path": "python\\chimera_neural\\gfm_loader.py",
+      "pass": true,
+      "expected_sha256": "7205736a2a471f9c4c0b7a3b6dae0c608c08fea056314bc67d1ba65a551f506f",
+      "actual_sha256": "7205736a2a471f9c4c0b7a3b6dae0c608c08fea056314bc67d1ba65a551f506f"
+    },
+    {
+      "path": "scripts\\run_identity_resolution_stress_v01.py",
+      "pass": true,
+      "expected_sha256": "591b45cc5f350a8bb7e625a0932712d8284276080d56938e8fddb9dc6ca5bf92",
+      "actual_sha256": "591b45cc5f350a8bb7e625a0932712d8284276080d56938e8fddb9dc6ca5bf92"
+    },
+    {
+      "path": "scripts\\audit_identity_resolution_v02.py",
+      "pass": true,
+      "expected_sha256": "2f013445809f1fee97bedb25bcb0a4cbac228117e19ba8ba4ad46195d7d28733",
+      "actual_sha256": "2f013445809f1fee97bedb25bcb0a4cbac228117e19ba8ba4ad46195d7d28733"
+    },
+    {
+      "path": "scripts\\prepare_identity_resolution_attempt_v02.py",
+      "pass": true,
+      "expected_sha256": "07728deef489ab2932af87ffedddce169912ced3e1903cc4d30ce7a2e227e570",
+      "actual_sha256": "07728deef489ab2932af87ffedddce169912ced3e1903cc4d30ce7a2e227e570"
+    },
+    {
+      "path": "runs\\identity-resolution-v03\\IDENTITY-RESOLUTION-EXECUTION-CONTRACT.md",
+      "pass": true,
+      "expected_sha256": "21595b9caecf4cc58966ed655cb554339759f1e6a51bcc35215f64ac7eda6d42",
+      "actual_sha256": "21595b9caecf4cc58966ed655cb554339759f1e6a51bcc35215f64ac7eda6d42"
+    }
+  ],
+  "artifacts": {
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\IDENTITY-RESOLUTION-EXECUTION-CONTRACT.md": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\IDENTITY-RESOLUTION-EXECUTION-CONTRACT.md",
+      "bytes": 1352,
+      "sha256": "21595b9caecf4cc58966ed655cb554339759f1e6a51bcc35215f64ac7eda6d42"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\examples\\first-light-identity-context-swap-v11.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\examples\\first-light-identity-context-swap-v11.json",
+      "bytes": 798,
+      "sha256": "cc59847e1fd97fbc0f19465685915d195553ff32662a43814099779c19faf875"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\ATTEMPT-01-START.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\ATTEMPT-01-START.json",
+      "bytes": 9684,
+      "sha256": "016cc231218baad6e93e10f2653f3d9bf45f20b715c647002ece60d55ce48476"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\result.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\result.json",
+      "bytes": 36389,
+      "sha256": "550b8673efa1c9ffe60b24fe35e8c0c1ceb6360e198dadf3c25916de8b9463f2"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\result.jointie-stage.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\result.jointie-stage.json",
+      "bytes": 7701,
+      "sha256": "b6bf848d002282e017f705e79a0c0974cee52a39f5b7e04016026a8ef9089b88"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\IDENTITY-AUDIT.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\IDENTITY-AUDIT.json",
+      "bytes": 4875,
+      "sha256": "be3ddda84921d2ca8df0f10411870a00e1fb29ae2b9d3a80c45980ac6b65265a"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\DEVELOPMENT-TRUTH-SIDECAR.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\DEVELOPMENT-TRUTH-SIDECAR.json",
+      "bytes": 766,
+      "sha256": "2f45cbad4515ac0746b5f33e556ae5add9883a7b929be5a91040c954e66e50f5"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\TEST-RESULTS.json": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\TEST-RESULTS.json",
+      "bytes": 1448,
+      "sha256": "aa5d078466e99888d6e8a4786623b32d6db3630c31ee5385257d5253ce5ae706"
+    },
+    "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\RESOURCE-LEDGER.jsonl": {
+      "path": "C:\\code land\\clean-rust\\experiments\\ff-ub-greenfield-ii-chimera-v01\\runs\\identity-resolution-v03\\RESOURCE-LEDGER.jsonl",
+      "bytes": 1450,
+      "sha256": "fd3a87634e7dca30e25a560990ac54975513cf2f90095536ebd1c0b3537408e2"
+    }
+  },
+  "semantic_review": "The public sentence 'Alice works for Acme in Paris' does not uniquely assert that Acme is located in Paris; the locative phrase may modify Alice's work context. The sidecar's expected Acme-to-Paris identity was not justified by an unambiguous proposition. Preserve the failed audit and the safe defer.",
+  "nonclaims": [
+    "No task-accuracy or generalization estimate.",
+    "Raw G-reasoner scores are uncalibrated rankings.",
+    "Extracted claims are proposals, not truth.",
+    "No fitting, model updates, CUDA, protected evaluation, deployment, or qualification."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "genesis_v4_scale_s0.memory_accounting/v1",
+  "generated_utc": "20261201T160050Z",
+  "units": "decimal megabytes (10^6 bytes), as used by the FOB record",
+  "dense_scratch_100K": {
+    "total_bytes_measured": 54721256,
+    "winner_payload_bytes_formula": "n x 32 x (4 + 4 + 8)",
+    "winner_payload_bytes": 51200000,
+    "winner_payload_fraction_of_scratch": 0.935651,
+    "non_winner_per_doc_bytes": 35.21256000000005,
+    "per_doc_total_bytes": 547.21256
+  },
+  "fob_expedition0_reconciliation": {
+    "source": "fob-v4/bench-dev/SCALE_DEV_V01_BASELINE_RESULTS.json, row S2_docs100k_len64_mixed_g8",
+    "fob_workspace_retained_mb": 54.72,
+    "s0_measured_scratch_mb": 54.721256,
+    "fob_index_retained_mb": 249.84,
+    "fob_winner_payload_derived_mb": 51.2,
+    "s0_winner_payload_mb": 51.2,
+    "fob_winner_fraction_derived": 0.936,
+    "s0_winner_fraction": 0.935651,
+    "status": "workspace retained reproduced by direct allocation of DenseScratch::with_capacity(100000); the index figure is not re-measured here"
+  },
+  "measured_vs_derived": {
+    "measured": [
+      "layout sizes and alignments",
+      "capacities and requested live bytes of DenseScratch at 200/10K/100K documents"
+    ],
+    "derived": [
+      "winner payload (formula n x 32 x 16)",
+      "fractions",
+      "per-document bytes"
+    ],
+    "not_measured": [
+      "index heap (FOB value only)",
+      "allocator-resident bytes beyond requested bytes",
+      "process RSS",
+      "cache residency"
+    ]
+  },
+  "active_width_note": "Arrays are allocated for G=32. The R23 active count g ranges over the values in active_group_count; bytes touched per query scale with g only for the per-group slices that are read.",
+  "dense_footprint_model_note": "DenseFootprint (direct_runtime.rs:135) is a formula-based accounting model, separate from allocation measurement."
+}

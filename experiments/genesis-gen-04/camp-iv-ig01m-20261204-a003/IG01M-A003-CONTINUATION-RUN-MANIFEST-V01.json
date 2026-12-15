@@ -1,0 +1,48 @@
+{
+  "campaign": "genesis-camp-iv-ig01m",
+  "run_slug": "a003-flex-continuation-closeout-20261204t204911z-r01",
+  "title": "GENESIS Camp IV IG-01M A003 operational-flexibility continuation closeout",
+  "summary": "Append-only A003 continuation. The frozen 36-query LONGPROSE P2 trace and M5 offline replay passed their scoped reconciliation checks. R0-only SCALE anatomy was measured. P1/P2 full-scale comparison reports and P1 golden are missing, so whole-instrument M-QA and global IG-01M qualification remain incomplete. P2-M is supported only for a treatment proposal; P2-R is unevaluable because the matched current P1/P2 memory screen is absent. No treatment, production integration, protected access, or capacity reclamation occurred. Failed attempts and the original resource stop are preserved.",
+  "status": "failed",
+  "config_sha256": {
+    "diagnostic_cargo_manifest": "0766ffccbabc14334d138fc859773d6e1db096a4fab101d1403c765a3b1ae539",
+    "diagnostic_cargo_lock": "d5b9e16816c2a5949c0e669e78690d950b936d53a6badfc5a7897d00aabd75a0",
+    "longprose_sections": "4532a494f87fef21a7825fae0bd2ee3534796f3d798325ff350d7dde0c8356cb",
+    "longprose_queries_corrected_by_a001_erratum": "cfcdd2491f33e6236080a90d9fe4b235b36be9fd82f2c980a03b9d20d708218c"
+  },
+  "source_sha256": {
+    "compiled_diagnostic_source_tree": "411d4f5ed75e4600a685c61330bd17265f641ade3207722cf5edf7a4fc7bfe5a",
+    "m5_replay_adapter": "1c901f1839549ce9ba5dcaec02fdef6aeb4c95a666d8441d3514feed1a0d17f8",
+    "m3_longprose_adapter": "b5a33f1eb36ce65343121fb8e08182fc69aa1eddd2429183d61e83b7bf3ba62e",
+    "a001_source_pin_erratum": "d647f97dc657899dac0b2cc2fbc0d86c35b0d7a3c4a8025c679f97fc74c267e8"
+  },
+  "provenance": {
+    "produced_by": {"label": "Codex current session", "basis": "manifest_declared"},
+    "retention": "metadata_only"
+  },
+  "review": {"kind": "ai_only", "reviewers": ["Codex"]},
+  "tags": [
+    "genesis",
+    "camp-iv",
+    "ig-01m",
+    "a003",
+    "operational-flexibility",
+    "append-only-continuation",
+    "partial-scientific-closeout",
+    "metadata-only"
+  ],
+  "artifacts": [
+    {"path": "IG01M-A003-CONTINUATION-CLOSEOUT-V01.md", "artifact_class": "summary", "media_type": "text/markdown", "label": "A003 continuation scientific closeout"},
+    {"path": "receipts/IG01M-A003-CONTINUATION-RECEIPT-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "Machine-readable qualification, results, triggers, and resource receipt"},
+    {"path": "receipts/IG01M-A003-CONTINUATION-ARTIFACT-INDEX-V01.json", "artifact_class": "artifact", "media_type": "application/json", "label": "Exact D output paths, sizes, and hashes"},
+    {"path": "IG01M-A003-CONSOLIDATION-DIFF.txt", "artifact_class": "design", "media_type": "text/plain", "label": "Append-only continuation delta"},
+    {"path": "observations/continuation-v01/SCALE100K-mixed-seed102-R0-v01.json", "artifact_class": "artifact", "media_type": "application/json", "label": "R0 SCALE100K report mirror"},
+    {"path": "observations/continuation-v01/LONGPROSE-P2-trace-r02.jsonl", "artifact_class": "artifact", "media_type": "application/x-ndjson", "label": "M3 native ordered access trace mirror"},
+    {"path": "observations/continuation-v01/M5-LONGPROSE-restart-query-reuse-r05.json", "artifact_class": "artifact", "media_type": "application/json", "label": "M5 offline replay report mirror"},
+    {"path": "receipts/IG01M-A003-RESOURCE-LEDGER.jsonl", "artifact_class": "receipt", "media_type": "application/x-ndjson", "label": "Append-only supervised execution ledger including failures"},
+    {"path": "receipts/IG01M-A003-FLEX-CONTINUATION-PREFLIGHT-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "Continuation preflight and resource state"},
+    {"path": "receipts/IG01M-A003-RESOURCE-STOP-RECEIPT-V01.json", "artifact_class": "receipt", "media_type": "application/json", "label": "Preserved parent stop receipt, unchanged"},
+    {"path": "diagnostic-source/src/bin/ig01m_replay.rs", "artifact_class": "artifact", "media_type": "text/plain", "label": "Isolated offline M5 replay adapter; metadata-only registration"},
+    {"path": "diagnostic-source/src/bin/ig01m_longprose.rs", "artifact_class": "artifact", "media_type": "text/plain", "label": "Isolated M3 LONGPROSE trace adapter; metadata-only registration"}
+  ]
+}

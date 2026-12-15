@@ -1,0 +1,2201 @@
+{
+  "schema": "gen04_h2_feasibility_qualification/v1",
+  "mode": "SMOKE_DEVELOPMENT_ONLY",
+  "clusters": 120,
+  "clusters_per_stratum": 20,
+  "strata_weights": [
+    0.16666666666666666,
+    0.16666666666666666,
+    0.16666666666666666,
+    0.16666666666666666,
+    0.16666666666666666,
+    0.16666666666666666
+  ],
+  "development_fixed_thresholds": [
+    0.3,
+    0.3
+  ],
+  "h2_alpha": 0.025,
+  "h2_two_sided_tail_alpha": 0.0125,
+  "threshold_grid_intervals": 40,
+  "fixed_rng_seed_policy": "qualification uses scenario seeds frozen in source; development smoke XORs a disjoint fixed seed mask",
+  "runtime_seconds": 1.7747465999999998,
+  "fixtures": [
+    {
+      "fixture_id": "null_continuous_positive",
+      "family": "continuous_uniform",
+      "pairing": "positive",
+      "is_null": true,
+      "true_delta": 0.0,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.0,
+      "empirical_delta_bias": 0.0,
+      "h2a_mean_interval_width": 0.8496870048971419,
+      "h2b_mean_interval_width": 1.3729394157169863
+    },
+    {
+      "fixture_id": "null_continuous_negative",
+      "family": "continuous_uniform",
+      "pairing": "negative",
+      "is_null": true,
+      "true_delta": 0.0,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.005865475106019188,
+      "empirical_delta_bias": 0.005865475106019188,
+      "h2a_mean_interval_width": 0.8303940802894656,
+      "h2b_mean_interval_width": 1.3471299222587974
+    },
+    {
+      "fixture_id": "null_continuous_independent",
+      "family": "continuous_uniform",
+      "pairing": "independent",
+      "is_null": true,
+      "true_delta": 0.0,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.0034357211699091285,
+      "empirical_delta_bias": -0.0034357211699091285,
+      "h2a_mean_interval_width": 0.8284447508593311,
+      "h2b_mean_interval_width": 1.352731031510655
+    },
+    {
+      "fixture_id": "null_tied_atoms_positive",
+      "family": "discrete_tied_atoms_unequal_margins",
+      "pairing": "positive",
+      "is_null": true,
+      "true_delta": -4.5574655160862676e-14,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.029999999999999905,
+      "empirical_delta_bias": -0.02999999999995433,
+      "h2a_mean_interval_width": 1.2580876705115498,
+      "h2b_mean_interval_width": 2.109721074914785
+    },
+    {
+      "fixture_id": "null_tied_atoms_negative",
+      "family": "discrete_tied_atoms_unequal_margins",
+      "pairing": "negative",
+      "is_null": true,
+      "true_delta": -4.5574655160862676e-14,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.03062499999999991,
+      "empirical_delta_bias": -0.030624999999954335,
+      "h2a_mean_interval_width": 1.1947643602296572,
+      "h2b_mean_interval_width": 2.0612835749147855
+    },
+    {
+      "fixture_id": "null_tied_atoms_independent",
+      "family": "discrete_tied_atoms_unequal_margins",
+      "pairing": "independent",
+      "is_null": true,
+      "true_delta": -4.5574655160862676e-14,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.0562499999999999,
+      "empirical_delta_bias": -0.05624999999995432,
+      "h2a_mean_interval_width": 1.2217182137883618,
+      "h2b_mean_interval_width": 2.098783574914786
+    },
+    {
+      "fixture_id": "null_near_atoms_independent",
+      "family": "near_atoms",
+      "pairing": "independent",
+      "is_null": true,
+      "true_delta": 0.0,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.006466527345767014,
+      "empirical_delta_bias": -0.006466527345767014,
+      "h2a_mean_interval_width": 1.086684785942147,
+      "h2b_mean_interval_width": 1.844354758356975
+    },
+    {
+      "fixture_id": "null_constant_positive",
+      "family": "constant",
+      "pairing": "positive",
+      "is_null": true,
+      "true_delta": 0.0,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.0,
+      "empirical_delta_bias": 0.0,
+      "h2a_mean_interval_width": 1.0,
+      "h2b_mean_interval_width": 1.9692944974944666
+    },
+    {
+      "fixture_id": "null_near_degenerate_independent",
+      "family": "near_degenerate",
+      "pairing": "independent",
+      "is_null": true,
+      "true_delta": 0.0,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -7.79518877984664e-6,
+      "empirical_delta_bias": -7.79518877984664e-6,
+      "h2a_mean_interval_width": 0.9994448627438022,
+      "h2b_mean_interval_width": 1.966771086579433
+    },
+    {
+      "fixture_id": "null_unequal_variance_positive",
+      "family": "equal_cvar_unequal_marginal_variance",
+      "pairing": "positive",
+      "is_null": true,
+      "true_delta": 0.0,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.03666666666666664,
+      "empirical_delta_bias": -0.03666666666666664,
+      "h2a_mean_interval_width": 1.05836769808113,
+      "h2b_mean_interval_width": 1.7654563096812743
+    },
+    {
+      "fixture_id": "null_unequal_variance_negative",
+      "family": "equal_cvar_unequal_marginal_variance",
+      "pairing": "negative",
+      "is_null": true,
+      "true_delta": 0.0,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.015833333333333293,
+      "empirical_delta_bias": -0.015833333333333293,
+      "h2a_mean_interval_width": 0.9880236465564816,
+      "h2b_mean_interval_width": 1.7573313096812755
+    },
+    {
+      "fixture_id": "null_unequal_variance_independent",
+      "family": "equal_cvar_unequal_marginal_variance",
+      "pairing": "independent",
+      "is_null": true,
+      "true_delta": 0.0,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.021249999999999984,
+      "empirical_delta_bias": -0.021249999999999984,
+      "h2a_mean_interval_width": 1.022779005652139,
+      "h2b_mean_interval_width": 1.7114979763479414
+    },
+    {
+      "fixture_id": "null_stratified_heterogeneous_independent",
+      "family": "stratified_heterogeneous_location",
+      "pairing": "independent",
+      "is_null": true,
+      "true_delta": 0.0,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.010548429200037207,
+      "empirical_delta_bias": -0.010548429200037207,
+      "h2a_mean_interval_width": 0.7658659834603887,
+      "h2b_mean_interval_width": 1.3443490232854818
+    },
+    {
+      "fixture_id": "null_strict_negative_effect",
+      "family": "strict_negative_effect",
+      "pairing": "independent",
+      "is_null": true,
+      "true_delta": -0.03199999999999972,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.02955071351861178,
+      "empirical_delta_bias": 0.002449286481387942,
+      "h2a_mean_interval_width": 0.8030320478679271,
+      "h2b_mean_interval_width": 1.3260326993935037
+    },
+    {
+      "fixture_id": "alt_continuous_d0.0228_positive",
+      "family": "continuous_uniform_shift",
+      "pairing": "positive",
+      "is_null": false,
+      "true_delta": 0.02280000000000032,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.02279999999999999,
+      "empirical_delta_bias": -3.2959746043559335e-16,
+      "h2a_mean_interval_width": 0.8101937355859402,
+      "h2b_mean_interval_width": 1.364327820031975
+    },
+    {
+      "fixture_id": "alt_continuous_d0.0228_negative",
+      "family": "continuous_uniform_shift",
+      "pairing": "negative",
+      "is_null": false,
+      "true_delta": 0.02280000000000032,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.02015740773582681,
+      "empirical_delta_bias": -0.0026425922641735086,
+      "h2a_mean_interval_width": 0.8518372938285468,
+      "h2b_mean_interval_width": 1.383397684011284
+    },
+    {
+      "fixture_id": "alt_continuous_d0.0228_independent",
+      "family": "continuous_uniform_shift",
+      "pairing": "independent",
+      "is_null": false,
+      "true_delta": 0.02280000000000032,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.02028629394685888,
+      "empirical_delta_bias": -0.00251370605314144,
+      "h2a_mean_interval_width": 0.8407925009486681,
+      "h2b_mean_interval_width": 1.3788194884637155
+    },
+    {
+      "fixture_id": "alt_continuous_d0.0320_positive",
+      "family": "continuous_uniform_shift",
+      "pairing": "positive",
+      "is_null": false,
+      "true_delta": 0.03200000000000036,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.032000000000000015,
+      "empirical_delta_bias": -3.469446951953614e-16,
+      "h2a_mean_interval_width": 0.8526948078746018,
+      "h2b_mean_interval_width": 1.3600765305965805
+    },
+    {
+      "fixture_id": "alt_continuous_d0.0320_negative",
+      "family": "continuous_uniform_shift",
+      "pairing": "negative",
+      "is_null": false,
+      "true_delta": 0.03200000000000036,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.04458672925731588,
+      "empirical_delta_bias": 0.012586729257315521,
+      "h2a_mean_interval_width": 0.8661307967317455,
+      "h2b_mean_interval_width": 1.3923135087385523
+    },
+    {
+      "fixture_id": "alt_continuous_d0.0320_independent",
+      "family": "continuous_uniform_shift",
+      "pairing": "independent",
+      "is_null": false,
+      "true_delta": 0.03200000000000036,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.03202248669129189,
+      "empirical_delta_bias": 0.00002248669129152614,
+      "h2a_mean_interval_width": 0.8887992302566715,
+      "h2b_mean_interval_width": 1.3896040071143505
+    },
+    {
+      "fixture_id": "alt_continuous_d0.0442_positive",
+      "family": "continuous_uniform_shift",
+      "pairing": "positive",
+      "is_null": false,
+      "true_delta": 0.044199999999999795,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.04420000000000001,
+      "empirical_delta_bias": 2.1510571102112408e-16,
+      "h2a_mean_interval_width": 0.8945954413377655,
+      "h2b_mean_interval_width": 1.3851873027893027
+    },
+    {
+      "fixture_id": "alt_continuous_d0.0442_negative",
+      "family": "continuous_uniform_shift",
+      "pairing": "negative",
+      "is_null": false,
+      "true_delta": 0.044199999999999795,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.03786706722411607,
+      "empirical_delta_bias": -0.006332932775883725,
+      "h2a_mean_interval_width": 0.8618804629990169,
+      "h2b_mean_interval_width": 1.3981143974121397
+    },
+    {
+      "fixture_id": "alt_continuous_d0.0442_independent",
+      "family": "continuous_uniform_shift",
+      "pairing": "independent",
+      "is_null": false,
+      "true_delta": 0.044199999999999795,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.044045862655631714,
+      "empirical_delta_bias": -0.0001541373443680813,
+      "h2a_mean_interval_width": 0.8720785629788578,
+      "h2b_mean_interval_width": 1.3915133565288995
+    },
+    {
+      "fixture_id": "alt_unequal_variance_d0.0228_positive",
+      "family": "unequal_variance_shift",
+      "pairing": "positive",
+      "is_null": false,
+      "true_delta": 0.022800000000042064,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.00029999999999993644,
+      "empirical_delta_bias": -0.02250000000004213,
+      "h2a_mean_interval_width": 0.9969016207941568,
+      "h2b_mean_interval_width": 1.7411640362046263
+    },
+    {
+      "fixture_id": "alt_unequal_variance_d0.0228_negative",
+      "family": "unequal_variance_shift",
+      "pairing": "negative",
+      "is_null": false,
+      "true_delta": 0.022800000000042064,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.011783333333333406,
+      "empirical_delta_bias": -0.034583333333375474,
+      "h2a_mean_interval_width": 1.0613511787593872,
+      "h2b_mean_interval_width": 1.7848407028712931
+    },
+    {
+      "fixture_id": "alt_unequal_variance_d0.0228_independent",
+      "family": "unequal_variance_shift",
+      "pairing": "independent",
+      "is_null": false,
+      "true_delta": 0.022800000000042064,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.027616666666666723,
+      "empirical_delta_bias": -0.050416666666708784,
+      "h2a_mean_interval_width": 1.1037202671202668,
+      "h2b_mean_interval_width": 1.7794132028712926
+    },
+    {
+      "fixture_id": "alt_unequal_variance_d0.0320_positive",
+      "family": "unequal_variance_shift",
+      "pairing": "positive",
+      "is_null": false,
+      "true_delta": 0.03200000000004796,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.006166666666666755,
+      "empirical_delta_bias": -0.025833333333381208,
+      "h2a_mean_interval_width": 0.9787239412463281,
+      "h2b_mean_interval_width": 1.7628932028712931
+    },
+    {
+      "fixture_id": "alt_unequal_variance_d0.0320_negative",
+      "family": "unequal_variance_shift",
+      "pairing": "negative",
+      "is_null": false,
+      "true_delta": 0.03200000000004796,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.0004999999999999019,
+      "empirical_delta_bias": -0.032500000000047866,
+      "h2a_mean_interval_width": 1.0557289319796774,
+      "h2b_mean_interval_width": 1.7824244528712925
+    },
+    {
+      "fixture_id": "alt_unequal_variance_d0.0320_independent",
+      "family": "unequal_variance_shift",
+      "pairing": "independent",
+      "is_null": false,
+      "true_delta": 0.03200000000004796,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": -0.009666666666666577,
+      "empirical_delta_bias": -0.041666666666714536,
+      "h2a_mean_interval_width": 1.0056180664434387,
+      "h2b_mean_interval_width": 1.7798202862046264
+    },
+    {
+      "fixture_id": "alt_unequal_variance_d0.0442_positive",
+      "family": "unequal_variance_shift",
+      "pairing": "positive",
+      "is_null": false,
+      "true_delta": 0.04420000000014157,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.021700000000000066,
+      "empirical_delta_bias": -0.022500000000141504,
+      "h2a_mean_interval_width": 1.0102014734492335,
+      "h2b_mean_interval_width": 1.7534596268139666
+    },
+    {
+      "fixture_id": "alt_unequal_variance_d0.0442_negative",
+      "family": "unequal_variance_shift",
+      "pairing": "negative",
+      "is_null": false,
+      "true_delta": 0.04420000000014157,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.019616666666666744,
+      "empirical_delta_bias": -0.024583333333474826,
+      "h2a_mean_interval_width": 1.0509707828274986,
+      "h2b_mean_interval_width": 1.7659307554519699
+    },
+    {
+      "fixture_id": "alt_unequal_variance_d0.0442_independent",
+      "family": "unequal_variance_shift",
+      "pairing": "independent",
+      "is_null": false,
+      "true_delta": 0.04420000000014157,
+      "replications": 20,
+      "h2a_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_false_superiority_or_power": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2a_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2b_interval_coverage": {
+        "count": 20,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "h2a_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_mid_lower_bound": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "h2b_equivalence": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "mean_empirical_delta": 0.03170000000000005,
+      "empirical_delta_bias": -0.012500000000141523,
+      "h2a_mean_interval_width": 1.1103037477985231,
+      "h2b_mean_interval_width": 1.7334037327996348
+    }
+  ]
+}

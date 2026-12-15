@@ -93,7 +93,45 @@ impl PhoenixShell {
             .py_2()
             .border_t_1()
             .border_color(rgb(BORDER));
-        row = row.child(manifold_segment(view.manifold, cx));
+        row = row.child(
+            div()
+                .flex()
+                .flex_wrap()
+                .items_center()
+                .gap_2()
+                .child(manifold_segment(view.manifold, cx))
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap_1()
+                        .child(mode_button(
+                            "graph-mode-atlas",
+                            "Story Atlas",
+                            !self.kammi.graph_view_research,
+                            cx.listener(|this, _, _, cx| {
+                                this.switch_to_story_atlas(cx);
+                            }),
+                        ))
+                        .child(
+                            mode_button(
+                                "graph-mode-research",
+                                &if self.kammi.research_graph_loading {
+                                    "Research Graph…".to_string()
+                                } else if let Some(rg) = self.kammi.research_graph.as_ref() {
+                                    format!("Research Graph ({})", rg.nodes.len())
+                                } else {
+                                    "Research Graph".to_string()
+                                },
+                                self.kammi.graph_view_research,
+                                cx.listener(|this, _, _, cx| {
+                                    this.switch_to_research_graph(cx);
+                                }),
+                            )
+                            .disabled(self.kammi.research_graph_loading),
+                        ),
+                ),
+        );
         row.child(
             div()
                 .flex()
@@ -440,6 +478,24 @@ fn manifold_segment(active: Manifold, cx: &mut Context<PhoenixShell>) -> impl In
         );
     }
     segment
+}
+
+fn mode_button(
+    id: &'static str,
+    label: &str,
+    active: bool,
+    on_click: impl Fn(&gpui::ClickEvent, &mut Window, &mut gpui::App) + 'static,
+) -> Button {
+    let mut btn = Button::new(id)
+        .label(label.to_string())
+        .small()
+        .on_click(on_click);
+    if active {
+        btn = btn.primary();
+    } else {
+        btn = btn.ghost();
+    }
+    btn
 }
 
 fn review_toggle(

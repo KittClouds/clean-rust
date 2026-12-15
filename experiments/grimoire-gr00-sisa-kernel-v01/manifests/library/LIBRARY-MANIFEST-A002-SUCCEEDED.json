@@ -1,0 +1,57 @@
+{
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "run_slug": "gr00-sisa-k0-dev-differential-a002",
+  "title": "GR-00 SISA-K0 development differential attempt 2: Rust kernel vs Python reference, gates G1-G11 (dev scope, HOLD)",
+  "summary": "Attempt 2, retry of attempt 1 (failed, CRLF in the reference writer; fixed to LF). Gates in this pass: G1-G7 Rust tests 10/10 (receipt r2); G8 differential byte-identical over 1,270 lines on the development population (not sealed); G9 120 metamorphic pairs agree in both implementations; G10 format-defect fixture exits 2 in both; G11 fmt, clippy -D warnings and test exit 0 (r2). Disposition HOLD: sealed terminal population (A4) and benchmarks (A5) not run; FIND, TYPE, VALUE deferred. Kernel is std plus sha2; no link to other project crates. Metadata only. Review ai_only; no independent review.",
+  "status": "succeeded",
+  "provenance": {
+    "produced_by": {"label": "claude_code", "basis": "manifest_declared"},
+    "retention": "metadata_only"
+  },
+  "review": {"kind": "ai_only", "reviewers": []},
+  "tags": ["grimoire", "gr-00", "sisa-k0", "differential", "development", "kernel", "hold", "exploratory"],
+  "artifacts": [
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\grimoire-gr00-sisa-kernel-v01\\receipts\\DEV-DIFFERENTIAL-RECEIPT-V01.json",
+      "artifact_class": "receipt",
+      "media_type": "application/json",
+      "label": "GR-00 differential receipt attempt 2: gate PASS, byte-identical, metamorphic 120/120 both"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\grimoire-gr00-sisa-kernel-v01\\receipts\\FORMAT-DEFECT-EXIT-V01.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "GR-00 format-defect exit codes (G10): both implementations exit 2, stdout empty"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\grimoire-gr00-sisa-kernel-v01\\receipts\\GR00-TEST-r2.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "GR-00 cargo test r2 with exit code: 10 of 10 kernel tests passed, exit=0"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\grimoire-gr00-sisa-kernel-v01\\receipts\\GR00-CLIPPY-r2.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "GR-00 cargo clippy -D warnings r2 with exit code: exit=0"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\grimoire-gr00-sisa-kernel-v01\\receipts\\GR00-FMT-CHECK-r2.txt",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "GR-00 cargo fmt --check r2 with exit code: exit=0"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\grimoire-gr00-sisa-kernel-v01\\manifests\\SOURCE-MANIFEST-V01.sha256",
+      "artifact_class": "receipt",
+      "media_type": "text/plain",
+      "label": "GR-00 source manifest: SHA-256 of contracts, kernel, tests, reference, scripts, fixtures, Cargo files"
+    },
+    {
+      "path": "C:\\code land\\clean-rust\\experiments\\grimoire-gr00-sisa-kernel-v01\\GR00-CLOSEOUT-V01.md",
+      "artifact_class": "summary",
+      "media_type": "text/markdown",
+      "label": "GR-00 SISA-K0 closeout (dev scope): disposition GR00_SISA_K0_HOLD, attempts kept, residuals"
+    }
+  ]
+}

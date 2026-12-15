@@ -1,0 +1,31 @@
+{
+  "schema": "genesis.convergence.execution-binding-addendum/v1",
+  "campaign": "MONOLITH-IV-G3C-CONVERGENCE",
+  "recorded_at_utc": "2026-12-05T10:15:07Z",
+  "base_binding": {
+    "path": "experiments/genesis-gen-04/camp-iv-monolith-convergence-20261205/receipts/CV-EXECUTION-BINDING-V01.json",
+    "sha256": "6d9f87f398ba3bfe27cafca1ad7964814f335451f01574aed3c7670f147c5903"
+  },
+  "schedule_runner": {
+    "path": "experiments/genesis-gen-04/camp-iv-monolith-convergence-20261205/scripts/run_cv04_clean_schedule.py",
+    "sha256": "2f0e8f02f5ee1e53cf2c222c93010e71f4bc52da2020ce0a42baeca2eb24605f",
+    "syntax_check": "python run_cv04_clean_schedule.py --help completed successfully",
+    "protocol_change": false,
+    "purpose": "Execute exactly the predeclared six-block order for each of two workloads, refuse overwrite, supervise each invocation, validate identity and row counts, and preserve failed attempts."
+  },
+  "schedule": {
+    "workloads": ["scale", "longprose"],
+    "blocks": {
+      "1": ["CV0", "CV1", "CV2", "CV3"],
+      "2": ["CV1", "CV2", "CV3", "CV0"],
+      "3": ["CV2", "CV3", "CV0", "CV1"],
+      "4": ["CV3", "CV0", "CV1", "CV2"],
+      "5": ["CV0", "CV1", "CV2", "CV3"],
+      "6": ["CV2", "CV3", "CV0", "CV1"]
+    },
+    "attempts": 48,
+    "planned_output_root": "D:/genesis-monolith-convergence-20261205/output/timing",
+    "preexisting_timing_attempts": 0
+  },
+  "authority_and_scope": "Owner GO for Convergence applies. This addendum binds only the execution organization; it does not revise the frozen scientific protocol, outcomes, or acceptance margins."
+}

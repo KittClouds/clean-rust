@@ -1,0 +1,124 @@
+{
+  "schema": "grimoire.gr00.library-registration-sanitized.v01",
+  "campaign": "grimoire-gr00-sisa-kernel-v01",
+  "note": "Sanitized from the local CLI output. Machine identity fields omitted by design.",
+  "runs": [
+    {
+      "run_key": "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-dev-differential-a001:a001",
+      "attempt_key": "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-dev-differential-a001:a001",
+      "attempt_operation": "research_register_run",
+      "attempt_durable": true,
+      "artifact_receipts_durable": true,
+      "artifact_receipt_count": 2,
+      "final_status_receipt_present": true,
+      "readback_retry_of": [],
+      "readback_retried_by": [],
+      "readback_attempts_in_series": [
+        "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-dev-differential-a001:a001"
+      ],
+      "readback_artifacts": [
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 5935,
+          "sha256": "5557c4c01eb23992493a8475d98cb450e7a5e69c9bfbe132a0f870d16bddfb4e",
+          "key": "research:artifact:sha256:5557c4c01eb23992493a8475d98cb450e7a5e69c9bfbe132a0f870d16bddfb4e",
+          "label": "GR-00 differential receipt attempt 1: gate FAIL, 1270 line mismatches (CRLF)"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "text/plain",
+          "bytes": 90143,
+          "sha256": "b46d6f152ca1ca2c53a456a4a219d7b3ae428afad5eee8b556aa488efd072a18",
+          "key": "research:artifact:sha256:b46d6f152ca1ca2c53a456a4a219d7b3ae428afad5eee8b556aa488efd072a18",
+          "label": "GR-00 reference output attempt 1 (CRLF line endings, failed attempt)"
+        }
+      ],
+      "authority_scope": "proposed_research_only; research:read, research:write",
+      "retention": "metadata_only",
+      "review": "ai_only",
+      "attempt_status": "failed",
+      "manifest": "manifests/library/LIBRARY-MANIFEST-A001-FAILED.json"
+    },
+    {
+      "run_key": "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-dev-differential-a002:a001",
+      "attempt_key": "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-dev-differential-a002:a001",
+      "attempt_operation": "research_register_run",
+      "attempt_durable": true,
+      "artifact_receipts_durable": true,
+      "artifact_receipt_count": 7,
+      "final_status_receipt_present": true,
+      "readback_retry_of": [
+        "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-dev-differential-a001:a001"
+      ],
+      "readback_retried_by": [],
+      "readback_attempts_in_series": [
+        "research:run:grimoire-gr00-sisa-kernel-v01:gr00-sisa-k0-dev-differential-a002:a001"
+      ],
+      "readback_artifacts": [
+        {
+          "artifact_class": "receipt",
+          "media_type": "text/plain",
+          "bytes": 11,
+          "sha256": "1b5d8d6341069801a016b6c550c9e2fb6912797d3e814d44ff0961d7a67cfee6",
+          "key": "research:artifact:sha256:1b5d8d6341069801a016b6c550c9e2fb6912797d3e814d44ff0961d7a67cfee6",
+          "label": "GR-00 cargo fmt --check r2 with exit code: exit=0"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "text/plain",
+          "bytes": 1162,
+          "sha256": "28a91a3c44dff7a5ee8b8988afcc34cb24193e8b666579ce73ff4a0e952558b8",
+          "key": "research:artifact:sha256:28a91a3c44dff7a5ee8b8988afcc34cb24193e8b666579ce73ff4a0e952558b8",
+          "label": "GR-00 cargo test r2 with exit code: 10 of 10 kernel tests passed, exit=0"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "application/json",
+          "bytes": 802,
+          "sha256": "8d31a52a20279ebea1ab2a9a106389fa84af913c2c1c7afe86e7668bdf4e9e94",
+          "key": "research:artifact:sha256:8d31a52a20279ebea1ab2a9a106389fa84af913c2c1c7afe86e7668bdf4e9e94",
+          "label": "GR-00 differential receipt attempt 2: gate PASS, byte-identical, metamorphic 120/120 both"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "text/plain",
+          "bytes": 147,
+          "sha256": "944a471c5515e3936582db60f27d9ad94368e3c039df8d9d740b68b9489da1e3",
+          "key": "research:artifact:sha256:944a471c5515e3936582db60f27d9ad94368e3c039df8d9d740b68b9489da1e3",
+          "label": "GR-00 format-defect exit codes (G10): both implementations exit 2, stdout empty"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "text/plain",
+          "bytes": 2671,
+          "sha256": "964a744d7747a2b7d3c276e7232f8a6a0e896036b8f6e982d91fe588d897aff7",
+          "key": "research:artifact:sha256:964a744d7747a2b7d3c276e7232f8a6a0e896036b8f6e982d91fe588d897aff7",
+          "label": "GR-00 source manifest: SHA-256 of contracts, kernel, tests, reference, scripts, fixtures, Cargo files"
+        },
+        {
+          "artifact_class": "receipt",
+          "media_type": "text/plain",
+          "bytes": 223,
+          "sha256": "a471a1446cbc403a12b438d37bed14a8bfef9cb23ade5e88b280b18ce6a184c8",
+          "key": "research:artifact:sha256:a471a1446cbc403a12b438d37bed14a8bfef9cb23ade5e88b280b18ce6a184c8",
+          "label": "GR-00 cargo clippy -D warnings r2 with exit code: exit=0"
+        },
+        {
+          "artifact_class": "summary",
+          "media_type": "text/markdown",
+          "bytes": 3182,
+          "sha256": "c1085605dbf9b16e18ecbf56e31b71effa6146b0724f83c7f30a3d6f4e8d616c",
+          "key": "research:artifact:sha256:c1085605dbf9b16e18ecbf56e31b71effa6146b0724f83c7f30a3d6f4e8d616c",
+          "label": "GR-00 SISA-K0 closeout (dev scope): disposition GR00_SISA_K0_HOLD, attempts kept, residuals"
+        }
+      ],
+      "authority_scope": "proposed_research_only; research:read, research:write",
+      "retention": "metadata_only",
+      "review": "ai_only",
+      "attempt_status": "succeeded",
+      "manifest": "manifests/library/LIBRARY-MANIFEST-A002-SUCCEEDED.json"
+    }
+  ],
+  "lineage": "a002 retry_of a001"
+}

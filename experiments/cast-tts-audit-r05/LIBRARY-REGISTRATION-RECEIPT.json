@@ -1,0 +1,51 @@
+{
+  "campaign": "cast-tts-audit-r05",
+  "recorded_on": "2026-12-06",
+  "route": {
+    "channel": "local V03 CLI, kammi.exe library register --manifest and library receipt",
+    "identity": "local-owner, authenticated Windows sign-in",
+    "authority": "proposed_research_only",
+    "scopes": ["research:read", "research:write"],
+    "custody_or_phoenix_writes_attempted": false
+  },
+  "retention": "metadata_only",
+  "review": {
+    "kind": "ai_only",
+    "statement": "Exploratory engineering evidence reviewed by one AI reviewer (Claude Code, Haiku 5.5). No human adjudication. No independent verification. Owner acceptance is pending."
+  },
+  "evidence_hash_check": {
+    "artifacts_registered": 4,
+    "all_match_local_sha256": true,
+    "method": "each artifact hashed in place by the server; read back with library receipt and compared with sha256sum of the same file"
+  },
+  "runs": [
+    {
+      "run": "CAST-TTS-AUDIT-R05",
+      "run_key": "research:run:cast-tts-audit-r05:cast-tts-audit-r05-audit:a001",
+      "status": "succeeded",
+      "retry_of": null,
+      "artifacts": [
+        {"file": "AUDIT.md", "key": "research:artifact:sha256:0f9b0424632010e94b1f6954c5c975902d996f2a0d3c1f3945ec9aa3fb348604"}
+      ],
+      "note": "Read-only audit of the R05 cast path. No failed or superseded attempts."
+    },
+    {
+      "run": "ALEX-R05-WRITEUP-PROBES",
+      "run_key": "research:run:cast-tts-audit-r05:alex-r05-writeup-probes:a001",
+      "status": "succeeded",
+      "retry_of": null,
+      "artifacts": [
+        {"file": "ALEX-R05-WRITEUP.md", "key": "research:artifact:sha256:0c840a76b08ee098cb7f2b107bb5d26cd861048de979f3b7cd474ff1b9cc1279"},
+        {"file": "receipts/alex-probe-tests.log", "key": "research:artifact:sha256:906c18df83ff89ed3b273cc1824cd047c062476343b68ec63526aa6fe9a2e042"},
+        {"file": "receipts/alex-probe-scratch.patch", "key": "research:artifact:sha256:4801b1143b37f1cf28202c8ffe578d87ba988e182faaa28f3f2b5cb7f1e84b98"}
+      ],
+      "note": "Probe tests ran in a scratch copy; the R05 tree is unchanged. No failed or superseded attempts."
+    }
+  ],
+  "not_registered": [
+    {
+      "item": "cast-tts-audit-r05-handover.md, the hand-over note in the side-session notes folder",
+      "reason": "outside the eligible folders for in-place hashing; it only points at AUDIT.md"
+    }
+  ]
+}

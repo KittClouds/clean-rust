@@ -1,0 +1,138 @@
+{
+  "schema": "genesis.ig01m.a002.measurement-qualification-matrix/v1",
+  "attempt_id": "genesis-camp-iv-ig01m-20261204-a002",
+  "status": "failed_stop_mqc",
+  "rule": "No dependent workload unless M-QC, M-QS and M-QA all pass.",
+  "m_qc": {
+    "status": "failed",
+    "compile_repair_cycles_used": 3,
+    "compile_repair_cycles_max": 3,
+    "check_test_verifier_launches_used": 4,
+    "features": "ig01m_instrumentation,idx_counters",
+    "targets": "--lib --tests",
+    "profile": "R0 default positional representation",
+    "launches": [
+      {
+        "run_id": "mq-qc-r0-check-r1",
+        "status": "failed",
+        "elapsed_seconds": 58.321,
+        "stderr_sha256": "d1417bc2c563eff05dbcca803fd0fe0165a696347cc78bfcdeb479f95ad5cda0"
+      },
+      {
+        "run_id": "mq-qc-r0-check-r2",
+        "status": "failed",
+        "elapsed_seconds": 5.077,
+        "stderr_sha256": "a7f8cdda035c33d42ddeb7184bb719257068c26b88165a8c3df6672e98511c4a"
+      },
+      {
+        "run_id": "mq-qc-r0-check-r3",
+        "status": "failed",
+        "elapsed_seconds": 2.031,
+        "stderr_sha256": "3e3fb7277cc6404a5b79a7275aca0eed03d6603237d14fe32d2a9e1c7ed29fd9"
+      },
+      {
+        "run_id": "mq-qc-r0-check-r4",
+        "status": "failed",
+        "elapsed_seconds": 1.018,
+        "stderr_sha256": "d817861d41b785f12d51fcd6525f059d74af8ff394a668ed3922640e3625a159"
+      }
+    ],
+    "final_diagnostic": {
+      "code": "E0308",
+      "source": "diagnostic-source/tests/ig01m_posting_controls.rs:94",
+      "message": "BTreeMap<u32, usize>::entry was given a u64 exact f32 bit pattern.",
+      "log": "run-evidence/logs/mq-qc-r0-check-r4.stderr.log"
+    },
+    "R0_test_no_run": "not_launched",
+    "P1_compile": "not_launched",
+    "P2_compile": "not_launched",
+    "test_bodies_executed": false
+  },
+  "m_qs": {
+    "status": "not_started_blocked_by_m_qc",
+    "synthetic_test_bodies_executed": 0,
+    "fixture_constructions": 0,
+    "independent_expected_observation_comparisons": 0
+  },
+  "m_qa": {
+    "status": "not_started_blocked_by_m_qc",
+    "accepted_observations": 0,
+    "durable_scientific_observation_set": false,
+    "independent_readback_performed": false
+  },
+  "original_required_controls": [
+    {
+      "id": "posting_census_exact_incidences_df_gaps",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "impact_census_exact_f32_bit_patterns",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "occurrence_census_order_positions_segments_multiplicity",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "stream_geometry_header_boundaries_restart_state",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "request_tracing_selective_repeated_absent_enumeration",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "error_semantics_absence_vs_failed_inspection",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "counter_accounting_exact_event_and_aggregate_reconciliation",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "allocator_alloc_realloc_dealloc_lifecycle",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "restart_replay_positive_opportunity",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "reuse_replay_positive_and_zero_opportunity",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "persistence_complete_output_independent_readback",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "correspondence_valid_binding_and_mismatch",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    },
+    {
+      "id": "supported_domain_typed_refusals",
+      "status": "not_executed",
+      "reason": "M-QC failed and the compile repair allowance was exhausted before runtime qualification."
+    }
+  ],
+  "developmental_workload": {
+    "constructions": 0,
+    "queries": 0,
+    "golden_suites": 0,
+    "golden_checks": 0,
+    "m1_m6_started": false
+  },
+  "scientific_hypothesis_rejected": false
+}

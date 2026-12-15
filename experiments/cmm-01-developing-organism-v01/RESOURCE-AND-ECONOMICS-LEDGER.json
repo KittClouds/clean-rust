@@ -1,0 +1,249 @@
+{
+  "schema": "cmm-01-resource-ledger-v1",
+  "campaign": "cmm-01-developing-organism-v01",
+  "entries": [
+    {
+      "id": "preflight-2026-12-12-a",
+      "kind": "host_preflight",
+      "observed": {
+        "gpu": "NVIDIA GeForce RTX 3080",
+        "gpu_vram_mib_total": 12288,
+        "gpu_vram_mib_used": 4965,
+        "gpu_utilization_percent": 17,
+        "system_ram_gib_total": 31.89,
+        "system_ram_gib_free": 13.42,
+        "drive_c_gib_free": 110.7,
+        "drive_d_gib_free": 243.44,
+        "existing_cuda_embedding_service": "phoenix-embedd.exe --ep cuda --warm"
+      },
+      "decision": "NO_GPU_WORKLOAD_WHILE_EXISTING_CUDA_SERVICE_ACTIVE",
+      "cpu_experiment_started": false,
+      "campaign_bytes_retained": "source checkouts only; measure at next checkpoint",
+      "limitations": [
+        "Snapshot is momentary; recheck before every compute run.",
+        "Windows could not resolve GPU compute process metadata for all listed processes.",
+        "Drive C and D free-space figures are separate from the campaign artifact ceiling."
+      ]
+    },
+    {
+      "id": "dependency-preflight-2026-12-12-a",
+      "kind": "environment_inspection",
+      "observed": {
+        "python": "3.13.15",
+        "installed_torch": "2.11.0+cu128",
+        "installed_torch_cuda_available": true,
+        "uv_available": false,
+        "cmm_locked_torch": "2.6.0",
+        "plastic_rnns_locked_torch": "2.9.0"
+      },
+      "decision": "DO_NOT_USE_GLOBAL_TORCH_AS_SOURCE_PARITY_ENVIRONMENT",
+      "limitations": [
+        "Separate pinned CPU environments are required before parity checks."
+      ]
+    },
+    {
+      "id": "preflight-2026-12-12-b",
+      "kind": "post-smoke-resource-check",
+      "observed": {
+        "gpu_vram_mib_total": 12288,
+        "gpu_vram_mib_used": 4757,
+        "gpu_utilization_percent": 11,
+        "system_ram_gib_total": 31.89,
+        "system_ram_gib_free": 15.1,
+        "system_ram_used_percent": 52.7,
+        "drive_c_gib_free": 111.63,
+        "drive_d_gib_free": 241.37,
+        "aggregate_cpu_utilization_percent_sample": 20.9,
+        "cmm_cpu_environment_bytes": 1410392470,
+        "plastic_cpu_environment_bytes": 652414890,
+        "source_and_campaign_checkout_bytes_excluding_git_metadata": 22126040
+      },
+      "decision": "CPU_SOURCE_SMOKES_ALLOWED_GPU_TRAINING_STILL_HELD",
+      "gpu_training_started": false,
+      "limitations": [
+        "GPU remains in use by existing applications; low utilization does not mean idle ownership.",
+        "CPU utilization is a short host-wide sample, not attribution to a particular application.",
+        "Environment sizes are separately reported and charged against retained-resource planning; no model weights or datasets were downloaded."
+      ]
+    },
+    {
+      "id": "preflight-assoc-recall-2026-12-12-01",
+      "kind": "pre-run-host-preflight",
+      "observed": {
+        "utc": "2026-12-12T18:01:17.0445706Z",
+        "system_ram_gib_total": 31.89,
+        "system_ram_gib_free": 12.1,
+        "system_ram_used_percent": 62.1,
+        "cpu_sample_average_percent": 14.6,
+        "gpu_snapshot": "12288 MiB, 5281 MiB, 22 %",
+        "warm_cuda_embedding_pids": [
+          28040
+        ],
+        "gpu_workload": "not used by this attempt; device=-1 and Torch CPU-only wheel",
+        "C_free_gib": 110.72,
+        "D_free_gib": 241.03,
+        "torch_environment": "2.6.0+cpu",
+        "torchvision_environment": "0.21.0+cpu",
+        "torch_cuda_available": false,
+        "torch_threads_default": 8,
+        "run_spec_sha256": "F5115D9515AE8E8E1CBEF65CC2BC1BB47D643951D55763379B5D775B0995AECB",
+        "source_commit": "2bdb6a4d9720aa5014cdb13fc9edcea701952fc7"
+      },
+      "decision": "PROCEED_CPU_ONLY_WITH_4_THREADS_AND_75_PERCENT_HOST_RAM_GUARD",
+      "cpu_attempt_budget_core_hours": 11.75,
+      "reserve_for_unmetered_preparation_core_hours": 0.25
+    },
+    {
+      "id": "A2-partial-run-2026-12-12-01",
+      "kind": "partial-cpu-run",
+      "observed": {
+        "model": "CMM",
+        "task": "AssociativeRecall",
+        "width": 64,
+        "seed": 0,
+        "requested_epochs": 200,
+        "completed_epochs": 3,
+        "partial_epoch": "epoch 4, 48 percent",
+        "task_samples_per_epoch": 6400,
+        "batch_size": 32,
+        "process_tree_cpu_seconds_lower_bound": 922.816,
+        "wall_seconds": 241.147,
+        "completed_summary": false,
+        "device": "CPU only",
+        "CUDA_used": false,
+        "artifact_root": "C:\\code land\\clean-rust\\experiments\\cmm-01-developing-organism-v01\\artifacts\\stage-a\\associative-recall-cpu-v01",
+        "measurement_correction": "experiments\\cmm-01-developing-organism-v01\\artifacts\\stage-a\\associative-recall-cpu-v01\\measurement-correction.json"
+      },
+      "decision": "INTERRUPTED_TO_REMAIN_WITHIN_AGGREGATE_CPU_CEILING_AND_RECALIBRATE_SCREEN",
+      "limitations": [
+        "No complete benchmark result or model comparison is inferred.",
+        "CPU figure is a process-tree lower bound sampled immediately before terminating the experiment child.",
+        "Initial runner CPU accounting bug is documented in the correction record."
+      ]
+    },
+    {
+      "id": "preflight-A3-2026-12-12-01",
+      "kind": "pre-run-host-preflight",
+      "observed": {
+        "utc": "2026-12-12T18:11:52.5712179Z",
+        "system_ram_gib_total": 31.89,
+        "system_ram_gib_free": 10.4,
+        "system_ram_used_percent": 67.4,
+        "cpu_sample_average_percent": 18.3,
+        "gpu_snapshot": "12288 MiB, 5273 MiB, 10 %",
+        "gpu_used_by_campaign": false,
+        "warm_cuda_embedding_service_pid": 28040,
+        "torch": "2.6.0+cpu",
+        "torchvision": "0.21.0+cpu",
+        "torch_cuda_available": false,
+        "C_free_gib": 110.9,
+        "D_free_gib": 241.03,
+        "active_prior_cmm_training_processes": 0,
+        "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37"
+      },
+      "decision": "PROCEED_CPU_ONLY; current RAM below 75 percent, enforce live 75 percent guard",
+      "attempt_cpu_budget_hours": 10.75
+    },
+    {
+      "id": "A3-associative-recall-screen-complete-2026-12-12",
+      "kind": "completed-reduced-reference-benchmark",
+      "observed": {
+        "attempt_id": "A3-assoc-recall-cmm-vs-ctm-cpu-screen-20261212-01",
+        "source_commit": "2bdb6a4d9720aa5014cdb13fc9edcea701952fc7",
+        "run_spec_sha256": "20E1AA303796FFF04EB0D58F1335585082680F615E20D7D317CA40D3506CFB37",
+        "models": [
+          "CMM",
+          "CTM"
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "width": 64,
+        "samples_per_epoch": 1600,
+        "epochs": 80,
+        "evaluation_interval": 20,
+        "device": "CPU only",
+        "process_tree_cpu_hours_lower_bound": 5.080585833333333,
+        "attempt_cpu_budget_hours": 10.75,
+        "host_ram_guard_fraction": 0.75,
+        "max_live_runner_host_ram_used_percent": 72.0,
+        "gpu_used": false,
+        "warm_cuda_embedding_service_pid": 28040,
+        "postrun_ram_free_gib": 11.17,
+        "postrun_ram_used_percent": 65.0,
+        "postrun_gpu_snapshot": "12288 MiB total; 5054 MiB used; 13 percent utilization",
+        "retained_attempt_bytes_before_correction": 7000188,
+        "retained_attempt_bytes_after_atlas": 7002667,
+        "postrun_C_free_gib": 110.57,
+        "postrun_D_free_gib": 240.6,
+        "summary_metrics": {
+          "CMM_mean_test_loss": 0.39615956246852874,
+          "CMM_mean_test_bit_accuracy": 0.7987384247779846,
+          "CMM_mean_test_vector_accuracy": 0.3671527770161629,
+          "CTM_mean_test_loss": 0.39316313763459526,
+          "CTM_mean_test_bit_accuracy": 0.8022800930341084,
+          "CTM_mean_test_vector_accuracy": 0.37583333323399226
+        }
+      },
+      "decision": "SCREEN_COMPLETE; CTM descriptively better on mean associative-recall test metrics and faster at this reduced scale; no general architecture conclusion",
+      "limitations": [
+        "Reduced-scale run; no paper-reproduction claim.",
+        "Only associative recall executed; copy, priority sort and few-shot regression remain unrun.",
+        "Three seeds are descriptive; no inferential test.",
+        "Cross-implementation parity, reset/restore parity and gradient checks remain pending.",
+        "No H1-H6 conclusion or qualification.",
+        "CPU counter source is the independent process-tree watcher; its totals are lower bounds.",
+        "RAM peak 72.0 percent is the maximum observed on 5-second runner samples."
+      ],
+      "retained_attempt_bytes_after_provenance_and_manifests": 7039366.0,
+      "artifact_manifest_sha256": "51ba5f817af3249a4fb16d89eebe1cb9efc826b097db5fc8fa5bf7cc20451458",
+      "execution_provenance_sha256": "08132de6b182b64f4612943d2a262ba5f4856289f45a79f958a96f9de686b772",
+      "artifact_file_count_including_manifest": 127,
+      "library_registration_status": "prepared dry-run; not registered (local Library pipe unavailable)"
+    },
+    {
+      "id": "owner-reported-colab-pro-option-2026-12-12",
+      "kind": "external-compute-option",
+      "observed": {
+        "date": "2026-12-12",
+        "source": "owner report",
+        "browser_state": "Google Colab open in Codex browser and signed in",
+        "subscription": "Colab Pro reported active",
+        "used_by_A3": false,
+        "verified_by_agent": false
+      },
+      "decision": "Consider Colab Pro for a future heavier run after input and environment portability are prepared; no browser session or remote runtime was used in A3.",
+      "limitations": [
+        "Owner-reported availability only; runtime, quota and hardware were not inspected or measured."
+      ]
+    },
+    {
+      "id": "post-a3-finalization-host-snapshot-2026-12-12",
+      "kind": "post-run-resource-check",
+      "observed": {
+        "ram_total_gib": 31.89,
+        "ram_free_gib": 14.13,
+        "c_free_gib": 110.58,
+        "d_free_gib": 240.6,
+        "gpu": "NVIDIA GeForce RTX 3080",
+        "gpu_vram_mib_total": 12288,
+        "gpu_vram_mib_used": 4765,
+        "gpu_utilization_percent": 5,
+        "cmm_python_processes": 0
+      },
+      "decision": "A3 has exited; host memory is available again. GPU remains mostly occupied by other workloads and was not used by this campaign.",
+      "limitations": [
+        "Momentary Windows host snapshot after campaign finalization."
+      ]
+    }
+  ],
+  "ceilings": {
+    "cpu_core_hours": 12,
+    "gpu_device_hours": 6,
+    "concurrent_accelerators": 1,
+    "max_fraction_usable_ram_or_vram": 0.75,
+    "max_new_retained_artifacts_gib": 10
+  }
+}
