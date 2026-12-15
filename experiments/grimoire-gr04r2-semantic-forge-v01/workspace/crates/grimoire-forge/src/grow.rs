@@ -48,6 +48,11 @@ impl Stream {
         Stream { tasks }
     }
 
+    /// The tasks the primitive levels do not answer, with their set names.
+    pub fn tasks(&self) -> &[(String, Loaded)] {
+        &self.tasks
+    }
+
     pub fn sizes(&self) -> Value {
         let mut out: BTreeMap<&str, usize> = BTreeMap::new();
         self.tasks.iter().for_each(|(s, _)| *out.entry(s).or_insert(0) += 1);
