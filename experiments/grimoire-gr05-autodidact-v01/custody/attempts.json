@@ -18,5 +18,91 @@
   [
    "receipts/stage1-screen-exposed.md"
   ]
- ]
+ ],
+[
+  "wpa-representation-a001",
+  "completed",
+  "WP-A representation screen, exposed data only. Public first-appearance BDD order equals the exhaustive optimum on the 6 pairs instances where computed (m=2,3); linear 4m nodes to m=6 while index order reaches 36-156 at m=4-6. Random terms within 2x of best for every order. Compiled BDDs checked against the scalar evaluator. No fresh test; no predictions frozen for this screen.",
+  [
+    "receipts/screens/representation-screen-a001.json",
+    "sidecar/ad/bdd.py",
+    "sidecar/screens/representation.py"
+  ]
+],
+[
+  "wpb-guards-a001",
+  "completed",
+  "WP-B guard screen, exposed 3-atom equality domains. Single rectangle exact on 0 of 22 (mean coverage 0.633, mean 11.5 counterexamples, max 19; matches handoff reference). Counterexample-only disjunction exact on 22 of 22 with zero false worlds, 3.5 rectangles and 28.3 verifier calls on average. No fresh guard test; G3 not implemented.",
+  [
+    "receipts/screens/guards-screen-a001.json",
+    "sidecar/ad/guards.py",
+    "sidecar/screens/guards.py"
+  ]
+],
+[
+  "wpd-transitions-a001",
+  "completed",
+  "WP-D transition screen, exposed microcensus. 2 bits: 24 of 36 ordered action pairs certified by final state, 18 false (75%); 6 trace-commuting. 3 bits: 63 of 81 certified, 54 false (86%); 9 trace-commuting. Reproduced by a002 from the committed driver. No fresh interface test; no interventions run.",
+  [
+    "receipts/screens/transitions-screen-a001.json",
+    "receipts/screens/transitions-screen-a002.json",
+    "sidecar/ad/transitions.py",
+    "sidecar/screens/transitions.py"
+  ]
+],
+[
+  "wpc-static-exposed-a001",
+  "completed",
+  "WP-C static screen, exposed targets (80: 40 ordinary, 40 composed, sizes 6-9). C2 and C5 minimal 80 of 80; C4 self laws 78 of 80; C3 textbook seven laws 45 of 80; C1 flat capped at 20000 constructions per task incomplete on 45 of 80. No wrong answers in any arm.",
+  [
+    "receipts/screens/discovery-static-exposed-a001.json",
+    "sidecar/ad/discovery.py",
+    "sidecar/ad/census.py",
+    "sidecar/screens/static_screen.py"
+  ]
+],
+[
+  "wpc-static-exposed-a002",
+  "completed",
+  "Replicate of wpc-static-exposed-a001 on the pre-freeze code state. Deterministic fields identical to a001.",
+  [
+    "receipts/screens/discovery-static-exposed-a002.json"
+  ]
+],
+[
+  "wpc-superseded-experience-a001",
+  "superseded",
+  "First developmental loop, superseded before the freeze. Its experience channel was empty by construction: the learner's own normalised answers contain a redex, and the redex guard discarded every pair (experience_added 0 at checkpoints 24, 96, 192 on exposed seed 1001). Fixed in commit bd51a98f: gap pairs (target, exact answer) with the guard applied to census enumeration only. The defect did not change any answer on that stream. Not evidence.",
+  [
+    "receipts/development/superseded-experience-channel-a001.md"
+  ]
+],
+[
+  "stage2-development-a001",
+  "completed",
+  "Stage 2 developmental histories, seeds 2101, 2102, 2103 (192 ordinary tasks each; checkpoints 24, 96, 192). Development only, no pooled prediction. C4 minimal on development 0.891 to 0.896 overall; windows rise from 0.17-0.29 (no rules) to 0.97-0.99 and 0.97-1.00. Zero wrong answers. Acquisition: 41 census rules and 35-36 experience rules per history at checkpoint 192.",
+  [
+    "receipts/development/stage2-development-a001.json"
+  ]
+],
+[
+  "stage3-fresh-eval-a001",
+  "completed",
+  "Stage 3 frozen evaluation (commit f87a1a00 predictions, bd51a98f code). Five developmental histories (seeds 3001-3005), frozen, then four fresh populations of 192 per history: familiar, composed A, composed B, adverse. Predictions F1-F11 checked: 11 of 11 pass. C4 minimal 0.976-0.988 on all populations; C3 0.57-0.71; C2 and C5 exact. Reset drops C4 to 0.345; census-only ablation gives 0.9865; acquisition at 24 only gives 0.9875. Experience-family rules fired 3 times in 3840 targets (firing audit). Term overlap with development 2-3%. Zero wrong answers. Fresh WP-B, WP-D tests, anti-unification and sham arms not run. Return report GR05-AD-DF-01-RETURN-REPORT.md. ANAMNESIS note reopened (read-only).",
+  [
+    "receipts/development/stage3-fresh-eval-a001.json",
+    "receipts/development/prediction-check-stage3-a001.json",
+    "receipts/development/overlap-audit-a001.json",
+    "receipts/development/experience-ledger-stage3-a001.json",
+    "receipts/development/rule-firing-audit-stage3-a001.json",
+    "PREDICTIONS-FROZEN-STAGE2-3.md",
+    "sidecar/screens/development.py",
+    "sidecar/ad/discovery.py",
+    "analysis/check_predictions.py",
+    "analysis/export_experience.py",
+    "analysis/firing.py",
+    "analysis/overlap.py",
+    "GR05-AD-DF-01-RETURN-REPORT.md"
+  ]
+]
 ]
