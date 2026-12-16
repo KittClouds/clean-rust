@@ -4,6 +4,8 @@ Scoring (frozen in the contract): for comparator B, paired mean of size(B output
 assigned targets; positive favours experience. Unsound arms are flagged and excluded from advantage claims. The unit of
 replication is the independent history.
 """
+import json
+import os
 import random
 import statistics
 import sys
@@ -181,6 +183,14 @@ def paired(b, e, targets):
         by.setdefault(f, []).append(x)
     return {"mean": sum(d) / len(d), "gains": sum(x > 0 for x in d), "regressions": sum(x < 0 for x in d),
             "ties": sum(x == 0 for x in d), "per_family": {f: round(sum(v) / len(v), 3) for f, v in by.items()}}
+
+
+def append_row(path, row):
+    """Durable per-unit record, so an interrupted or capped run keeps what it finished."""
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(row, default=str) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
 
 
 # ---- development ---------------------------------------------------------------------------------------------------

@@ -44,8 +44,8 @@ def main(out, stage="exposed", n=3):
             per = {}
             for nm, L in (("exp", E), ("census", C)):
                 a = run_arm(Library(L.library(), sup), flat(T))
-                b = run_arm(Library(L.library(), sup), [("res", t) for t in R])
-                per[nm] = {"main": a["sizes"], "resistant": b["sizes"], "unsound": a["unsound"] + b["unsound"]}
+                r = run_arm(Library(L.library(), sup), [("res", t) for t in R])
+                per[nm] = {"main": a["sizes"], "resistant": r["sizes"], "unsound": a["unsound"] + r["unsound"]}
             out_r[tag] = {"per": per, "laws": len(E.laws), "digest": E.digest(), "gaps": len(E.gaps)}
         d = {k: sum(x != y for x, y in zip(out_r["V4"]["per"][k]["main"] + out_r["V4"]["per"][k]["resistant"],
                                           out_r["V12-renamed"]["per"][k]["main"] + out_r["V12-renamed"]["per"][k]["resistant"]))

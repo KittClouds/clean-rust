@@ -36,6 +36,13 @@ def learn(kind, seed, sup, name, stream_n=HORIZON):
 def main(stage, out, Vs, nseeds):
     base = BASES[stage]
     rows = []
+    target = pathlib.Path(out)
+    snap_dir = target.parent / (target.stem + ".snapshots")
+    partial = target.parent / (target.stem + ".partial.jsonl")
+    if target.exists():
+        raise SystemExit(f"{target} exists; receipts are written once")
+    snap_dir.mkdir()  # fails if an earlier attempt left one
+    open(partial, "x").close()
     for V in Vs:
         run3.configure(V)
         sup = run3.get_support()
@@ -49,6 +56,8 @@ def main(stage, out, Vs, nseeds):
             KA = learn("gr:" + FAM_A, seed, sup, "K_A")
             KB = learn("gr:" + FAM_B, seed + 500, sup, "K_B")
             KO = learn("gaprich", seed + 900, sup, "K_O(generic offline)")
+            for nm, L in (("K_A", KA), ("K_B", KB), ("K_O", KO)):
+                L.save(snap_dir / f"V{V}-{seed}-{nm}-final.pkl", extra={"V": V, "seed": seed, "arm": nm})
             M = {}
             for nm, L in (("census", C), ("K_A", KA), ("K_B", KB), ("K_O", KO)):
                 lib = Library(L.library(), sup, name=nm)
@@ -61,6 +70,7 @@ def main(stage, out, Vs, nseeds):
                          "learning": {n: {"laws": len(L.laws) - len(L.census_laws()), "gaps": len(L.gaps), "tasks": L.tasks_seen,
                                           "stopped": L.stopped_by_budget, "acq": L.acq.as_dict()} for n, L in (("K_A", KA), ("K_B", KB), ("K_O", KO))},
                          "seconds": round(time.perf_counter() - t0, 1)})
+            run3.append_row(partial, rows[-1])
             print(f"V{V} seed {seed} D={D:.3f} D_vs_generic={D_vs_generic:.3f} K_A/H_A={red['K_A']['H_A']:.2f} K_B/H_A={red['K_B']['H_A']:.2f} "
                   f"K_B/H_B={red['K_B']['H_B']:.2f} K_A/H_B={red['K_A']['H_B']:.2f} K_O={red['K_O']['H_A']:.2f}/{red['K_O']['H_B']:.2f}", flush=True)
     pathlib.Path(out).write_text(json.dumps({"stage": stage, "budget": BUDGET, "horizon": HORIZON, "exam_n": EXAM_N, "families": [FAM_A, FAM_B],
