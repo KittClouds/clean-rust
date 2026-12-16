@@ -1,0 +1,490 @@
+STEP 2026-12-16T03:08:26 python -B sidecar/tests/ad3_local_tests.py receipts3/local-comparator-validation-fresh-a002.json 5000
+{
+ "calibration_V5": {
+  "terms": 3000,
+  "hits": 2737,
+  "misses": 263,
+  "bounded_misses": 25,
+  "size_agrees": 2737,
+  "identical_representative": 2737,
+  "tie_sensitivity": 0.0
+ },
+ "calibration_V6": {
+  "terms": 3000,
+  "hits": 2647,
+  "misses": 353,
+  "bounded_misses": 52,
+  "size_agrees": 2647,
+  "identical_representative": 2647,
+  "tie_sensitivity": 0.0
+ },
+ "renaming_control": {
+  "V10-order-preserving": {
+   "pairs": 800,
+   "size_differences": 0
+  },
+  "V10-random": {
+   "pairs": 800,
+   "size_differences": 0
+  },
+  "V12-order-preserving": {
+   "pairs": 800,
+   "size_differences": 0
+  },
+  "V12-random": {
+   "pairs": 800,
+   "size_differences": 0
+  }
+ },
+ "evaluator": {
+  "accepted_equivalent": 382,
+  "rejected_mutants": 373
+ },
+ "absorption": {
+  "term_atoms_written": 2,
+  "essential_atoms": 1,
+  "improved_size": 1
+ },
+ "census_baseline": {
+  "depth": 7,
+  "laws": 41
+ },
+ "size_semantics": {
+  "unit_tree_size": true,
+  "bound": "floor((d+1)/2)",
+  "table_depth": 8,
+  "table_build_constructions": 5816
+ },
+ "counters": {
+  "queries": 26356,
+  "hits": 25222,
+  "bounded_misses": 79,
+  "lookup_misses": 1055,
+  "improvements": 5430,
+  "local_sig_nodes": 263099,
+  "projection_steps": 52667,
+  "lookups": 26277,
+  "verify_nodes": 94079,
+  "build_constructions": 5816
+ },
+ "seconds": 6.9
+}
+STEP 2026-12-16T03:08:33 python -B sidecar/ad3/rename_control.py receipts3/rename-control-fresh-a002.json fresh 10
+{'seed': 5410, 'targets': 310, 'size_differences': {'exp': 0, 'census': 0}, 'laws': {'V4': 99, 'V12-renamed': 99}, 'gaps': {'V4': 58, 'V12-renamed': 58}, 'unsound': {'V4': {'exp': 0, 'census': 0}, 'V12-renamed': {'exp': 0, 'census': 0}}}
+{'seed': 5411, 'targets': 310, 'size_differences': {'exp': 0, 'census': 0}, 'laws': {'V4': 102, 'V12-renamed': 102}, 'gaps': {'V4': 61, 'V12-renamed': 61}, 'unsound': {'V4': {'exp': 0, 'census': 0}, 'V12-renamed': {'exp': 0, 'census': 0}}}
+{'seed': 5412, 'targets': 310, 'size_differences': {'exp': 0, 'census': 0}, 'laws': {'V4': 106, 'V12-renamed': 106}, 'gaps': {'V4': 65, 'V12-renamed': 65}, 'unsound': {'V4': {'exp': 0, 'census': 0}, 'V12-renamed': {'exp': 0, 'census': 0}}}
+{'seed': 5413, 'targets': 310, 'size_differences': {'exp': 0, 'census': 0}, 'laws': {'V4': 103, 'V12-renamed': 103}, 'gaps': {'V4': 62, 'V12-renamed': 62}, 'unsound': {'V4': {'exp': 0, 'census': 0}, 'V12-renamed': {'exp': 0, 'census': 0}}}
+{'seed': 5414, 'targets': 310, 'size_differences': {'exp': 1, 'census': 0}, 'laws': {'V4': 102, 'V12-renamed': 102}, 'gaps': {'V4': 61, 'V12-renamed': 61}, 'unsound': {'V4': {'exp': 0, 'census': 0}, 'V12-renamed': {'exp': 0, 'census': 0}}}
+{'seed': 5415, 'targets': 310, 'size_differences': {'exp': 0, 'census': 0}, 'laws': {'V4': 100, 'V12-renamed': 100}, 'gaps': {'V4': 59, 'V12-renamed': 59}, 'unsound': {'V4': {'exp': 0, 'census': 0}, 'V12-renamed': {'exp': 0, 'census': 0}}}
+{'seed': 5416, 'targets': 310, 'size_differences': {'exp': 1, 'census': 0}, 'laws': {'V4': 103, 'V12-renamed': 103}, 'gaps': {'V4': 62, 'V12-renamed': 62}, 'unsound': {'V4': {'exp': 0, 'census': 0}, 'V12-renamed': {'exp': 0, 'census': 0}}}
+{'seed': 5417, 'targets': 310, 'size_differences': {'exp': 0, 'census': 0}, 'laws': {'V4': 94, 'V12-renamed': 94}, 'gaps': {'V4': 53, 'V12-renamed': 53}, 'unsound': {'V4': {'exp': 0, 'census': 0}, 'V12-renamed': {'exp': 0, 'census': 0}}}
+{'seed': 5418, 'targets': 310, 'size_differences': {'exp': 0, 'census': 0}, 'laws': {'V4': 91, 'V12-renamed': 91}, 'gaps': {'V4': 50, 'V12-renamed': 50}, 'unsound': {'V4': {'exp': 0, 'census': 0}, 'V12-renamed': {'exp': 0, 'census': 0}}}
+{'seed': 5419, 'targets': 310, 'size_differences': {'exp': 0, 'census': 0}, 'laws': {'V4': 94, 'V12-renamed': 94}, 'gaps': {'V4': 53, 'V12-renamed': 53}, 'unsound': {'V4': {'exp': 0, 'census': 0}, 'V12-renamed': {'exp': 0, 'census': 0}}}
+STEP 2026-12-16T03:09:18 python -B sidecar/ad3/profile3.py 4 gaprich 5901 480 receipts3/resume-fresh-V4-5901-a002.json --resume-test
+30 laws 58 gaps 17 cpu 5.25 elapsed 0.271 rssMB 70 acq {'constructions': 5360, 'matches': 1788, 'lookups': 135, 'sig_evals': 2213, 'checks': 45116, 'candidates': 272}
+60 laws 71 gaps 30 cpu 5.375 elapsed 0.4 rssMB 70 acq {'constructions': 5360, 'matches': 3693, 'lookups': 263, 'sig_evals': 4231, 'checks': 70117, 'candidates': 472}
+120 laws 85 gaps 44 cpu 5.531 elapsed 0.555 rssMB 70 acq {'constructions': 5360, 'matches': 7393, 'lookups': 507, 'sig_evals': 7598, 'checks': 98798, 'candidates': 688}
+240 laws 109 gaps 68 cpu 5.734 elapsed 0.758 rssMB 70 acq {'constructions': 5360, 'matches': 14932, 'lookups': 958, 'sig_evals': 13506, 'checks': 140249, 'candidates': 1072}
+480 laws 115 gaps 74 cpu 5.875 elapsed 0.888 rssMB 71 acq {'constructions': 5360, 'matches': 28691, 'lookups': 1835, 'sig_evals': 23938, 'checks': 152901, 'candidates': 1168}
+{'resumed_from': 240, 'uninterrupted_digest': '3fce06ff2daef7c0', 'resumed_digest': '3fce06ff2daef7c0', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:09:24 python -B sidecar/ad3/profile3.py 4 gaprich 5902 480 receipts3/resume-fresh-V4-5902-a002.json --resume-test
+30 laws 60 gaps 19 cpu 5.484 elapsed 0.306 rssMB 71 acq {'constructions': 5360, 'matches': 2072, 'lookups': 134, 'sig_evals': 2313, 'checks': 48804, 'candidates': 304}
+60 laws 71 gaps 30 cpu 5.594 elapsed 0.403 rssMB 71 acq {'constructions': 5360, 'matches': 3835, 'lookups': 261, 'sig_evals': 4091, 'checks': 67958, 'candidates': 480}
+120 laws 86 gaps 45 cpu 5.719 elapsed 0.537 rssMB 72 acq {'constructions': 5360, 'matches': 7604, 'lookups': 496, 'sig_evals': 7348, 'checks': 100513, 'candidates': 712}
+240 laws 100 gaps 59 cpu 5.844 elapsed 0.651 rssMB 72 acq {'constructions': 5360, 'matches': 14222, 'lookups': 946, 'sig_evals': 13032, 'checks': 124420, 'candidates': 936}
+480 laws 114 gaps 73 cpu 5.984 elapsed 0.805 rssMB 72 acq {'constructions': 5360, 'matches': 28214, 'lookups': 1824, 'sig_evals': 23816, 'checks': 151052, 'candidates': 1160}
+{'resumed_from': 240, 'uninterrupted_digest': '18450e7eefbe92e2', 'resumed_digest': '18450e7eefbe92e2', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:09:31 python -B sidecar/ad3/profile3.py 4 gaprich 5903 480 receipts3/resume-fresh-V4-5903-a002.json --resume-test
+30 laws 60 gaps 19 cpu 5.078 elapsed 0.287 rssMB 69 acq {'constructions': 5360, 'matches': 1807, 'lookups': 135, 'sig_evals': 2333, 'checks': 44799, 'candidates': 304}
+60 laws 71 gaps 30 cpu 5.156 elapsed 0.369 rssMB 70 acq {'constructions': 5360, 'matches': 3778, 'lookups': 261, 'sig_evals': 4215, 'checks': 66393, 'candidates': 480}
+120 laws 85 gaps 44 cpu 5.266 elapsed 0.486 rssMB 70 acq {'constructions': 5360, 'matches': 7213, 'lookups': 493, 'sig_evals': 7308, 'checks': 93066, 'candidates': 696}
+240 laws 100 gaps 59 cpu 5.422 elapsed 0.641 rssMB 70 acq {'constructions': 5360, 'matches': 14607, 'lookups': 946, 'sig_evals': 13112, 'checks': 128943, 'candidates': 936}
+480 laws 107 gaps 66 cpu 5.547 elapsed 0.762 rssMB 71 acq {'constructions': 5360, 'matches': 28584, 'lookups': 1811, 'sig_evals': 23495, 'checks': 143400, 'candidates': 1048}
+{'resumed_from': 240, 'uninterrupted_digest': '157e1194839693fe', 'resumed_digest': '157e1194839693fe', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:09:37 python -B sidecar/ad3/profile3.py 4 gaprich 5904 480 receipts3/resume-fresh-V4-5904-a002.json --resume-test
+30 laws 60 gaps 19 cpu 5.188 elapsed 0.269 rssMB 70 acq {'constructions': 5360, 'matches': 1762, 'lookups': 137, 'sig_evals': 2198, 'checks': 42994, 'candidates': 288}
+60 laws 73 gaps 32 cpu 5.281 elapsed 0.367 rssMB 70 acq {'constructions': 5360, 'matches': 3873, 'lookups': 264, 'sig_evals': 4212, 'checks': 68379, 'candidates': 488}
+120 laws 85 gaps 44 cpu 5.391 elapsed 0.48 rssMB 70 acq {'constructions': 5360, 'matches': 7520, 'lookups': 487, 'sig_evals': 7211, 'checks': 94138, 'candidates': 680}
+240 laws 104 gaps 63 cpu 5.516 elapsed 0.616 rssMB 70 acq {'constructions': 5360, 'matches': 14664, 'lookups': 950, 'sig_evals': 13175, 'checks': 125416, 'candidates': 976}
+480 laws 109 gaps 68 cpu 5.656 elapsed 0.751 rssMB 71 acq {'constructions': 5360, 'matches': 28752, 'lookups': 1815, 'sig_evals': 23559, 'checks': 140342, 'candidates': 1056}
+{'resumed_from': 240, 'uninterrupted_digest': 'a9dc52da2b605d06', 'resumed_digest': 'a9dc52da2b605d06', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:09:43 python -B sidecar/ad3/profile3.py 4 gaprich 5905 480 receipts3/resume-fresh-V4-5905-a002.json --resume-test
+30 laws 61 gaps 20 cpu 5.562 elapsed 0.331 rssMB 71 acq {'constructions': 5360, 'matches': 1995, 'lookups': 140, 'sig_evals': 2395, 'checks': 46540, 'candidates': 320}
+60 laws 72 gaps 31 cpu 5.641 elapsed 0.407 rssMB 71 acq {'constructions': 5360, 'matches': 3734, 'lookups': 267, 'sig_evals': 4222, 'checks': 66675, 'candidates': 488}
+120 laws 86 gaps 45 cpu 5.734 elapsed 0.506 rssMB 71 acq {'constructions': 5360, 'matches': 7142, 'lookups': 496, 'sig_evals': 7290, 'checks': 91213, 'candidates': 712}
+240 laws 101 gaps 60 cpu 5.906 elapsed 0.669 rssMB 72 acq {'constructions': 5360, 'matches': 14439, 'lookups': 945, 'sig_evals': 12936, 'checks': 125408, 'candidates': 952}
+480 laws 108 gaps 67 cpu 6.031 elapsed 0.8 rssMB 72 acq {'constructions': 5360, 'matches': 29023, 'lookups': 1825, 'sig_evals': 23573, 'checks': 142544, 'candidates': 1064}
+{'resumed_from': 240, 'uninterrupted_digest': '4929ced135d57262', 'resumed_digest': '4929ced135d57262', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:09:50 python -B sidecar/ad3/profile3.py 10 gaprich 5911 480 receipts3/resume-fresh-V10-5911-a002.json --resume-test
+30 laws 58 gaps 17 cpu 2.953 elapsed 0.248 rssMB 61 acq {'constructions': 5360, 'matches': 1657, 'lookups': 129, 'sig_evals': 2124, 'checks': 40877, 'candidates': 264}
+60 laws 69 gaps 28 cpu 3.047 elapsed 0.357 rssMB 61 acq {'constructions': 5360, 'matches': 3492, 'lookups': 246, 'sig_evals': 3927, 'checks': 64743, 'candidates': 424}
+120 laws 82 gaps 41 cpu 3.156 elapsed 0.469 rssMB 61 acq {'constructions': 5360, 'matches': 6834, 'lookups': 486, 'sig_evals': 7163, 'checks': 91552, 'candidates': 624}
+240 laws 93 gaps 52 cpu 3.25 elapsed 0.563 rssMB 61 acq {'constructions': 5360, 'matches': 13035, 'lookups': 940, 'sig_evals': 12906, 'checks': 112501, 'candidates': 800}
+480 laws 101 gaps 60 cpu 3.391 elapsed 0.698 rssMB 61 acq {'constructions': 5360, 'matches': 24498, 'lookups': 1821, 'sig_evals': 23473, 'checks': 128546, 'candidates': 912}
+{'resumed_from': 240, 'uninterrupted_digest': 'c6c5d8dbe8311269', 'resumed_digest': 'c6c5d8dbe8311269', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:09:53 python -B sidecar/ad3/profile3.py 10 gaprich 5912 480 receipts3/resume-fresh-V10-5912-a002.json --resume-test
+30 laws 56 gaps 15 cpu 2.953 elapsed 0.235 rssMB 60 acq {'constructions': 5360, 'matches': 1637, 'lookups': 131, 'sig_evals': 2068, 'checks': 37421, 'candidates': 240}
+60 laws 70 gaps 29 cpu 3.047 elapsed 0.325 rssMB 60 acq {'constructions': 5360, 'matches': 3327, 'lookups': 260, 'sig_evals': 3993, 'checks': 57981, 'candidates': 448}
+120 laws 79 gaps 38 cpu 3.125 elapsed 0.405 rssMB 60 acq {'constructions': 5360, 'matches': 6379, 'lookups': 492, 'sig_evals': 7025, 'checks': 77938, 'candidates': 592}
+240 laws 90 gaps 49 cpu 3.234 elapsed 0.519 rssMB 60 acq {'constructions': 5360, 'matches': 12518, 'lookups': 952, 'sig_evals': 12807, 'checks': 103494, 'candidates': 760}
+480 laws 103 gaps 62 cpu 3.391 elapsed 0.683 rssMB 60 acq {'constructions': 5360, 'matches': 24978, 'lookups': 1852, 'sig_evals': 23931, 'checks': 131873, 'candidates': 960}
+{'resumed_from': 240, 'uninterrupted_digest': '582d4cbe372e4e97', 'resumed_digest': '582d4cbe372e4e97', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:09:57 python -B sidecar/ad3/profile3.py 10 gaprich 5913 480 receipts3/resume-fresh-V10-5913-a002.json --resume-test
+30 laws 58 gaps 17 cpu 2.75 elapsed 0.256 rssMB 58 acq {'constructions': 5360, 'matches': 1746, 'lookups': 135, 'sig_evals': 2222, 'checks': 40552, 'candidates': 272}
+60 laws 69 gaps 28 cpu 2.828 elapsed 0.346 rssMB 58 acq {'constructions': 5360, 'matches': 3443, 'lookups': 259, 'sig_evals': 4023, 'checks': 60965, 'candidates': 448}
+120 laws 82 gaps 41 cpu 2.922 elapsed 0.458 rssMB 58 acq {'constructions': 5360, 'matches': 6828, 'lookups': 495, 'sig_evals': 7257, 'checks': 89396, 'candidates': 648}
+240 laws 96 gaps 55 cpu 3.078 elapsed 0.609 rssMB 59 acq {'constructions': 5360, 'matches': 13299, 'lookups': 959, 'sig_evals': 13201, 'checks': 119790, 'candidates': 856}
+480 laws 107 gaps 66 cpu 3.219 elapsed 0.745 rssMB 59 acq {'constructions': 5360, 'matches': 25659, 'lookups': 1841, 'sig_evals': 23913, 'checks': 142002, 'candidates': 1032}
+{'resumed_from': 240, 'uninterrupted_digest': '670932ad25f8db70', 'resumed_digest': '670932ad25f8db70', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:10:01 python -B sidecar/ad3/profile3.py 10 gaprich 5914 480 receipts3/resume-fresh-V10-5914-a002.json --resume-test
+30 laws 59 gaps 18 cpu 2.922 elapsed 0.376 rssMB 59 acq {'constructions': 5360, 'matches': 1743, 'lookups': 137, 'sig_evals': 2247, 'checks': 42757, 'candidates': 280}
+60 laws 71 gaps 30 cpu 3.016 elapsed 0.477 rssMB 59 acq {'constructions': 5360, 'matches': 3671, 'lookups': 264, 'sig_evals': 4115, 'checks': 65475, 'candidates': 472}
+120 laws 84 gaps 43 cpu 3.156 elapsed 0.609 rssMB 60 acq {'constructions': 5360, 'matches': 7094, 'lookups': 494, 'sig_evals': 7255, 'checks': 94075, 'candidates': 672}
+240 laws 93 gaps 52 cpu 3.25 elapsed 0.709 rssMB 60 acq {'constructions': 5360, 'matches': 13151, 'lookups': 937, 'sig_evals': 12706, 'checks': 111748, 'candidates': 808}
+480 laws 105 gaps 64 cpu 3.391 elapsed 0.856 rssMB 60 acq {'constructions': 5360, 'matches': 25299, 'lookups': 1812, 'sig_evals': 23397, 'checks': 137286, 'candidates': 992}
+{'resumed_from': 240, 'uninterrupted_digest': '4fd61c0a2a0abea3', 'resumed_digest': '4fd61c0a2a0abea3', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:10:05 python -B sidecar/ad3/profile3.py 10 gaprich 5915 480 receipts3/resume-fresh-V10-5915-a002.json --resume-test
+30 laws 63 gaps 22 cpu 3.531 elapsed 0.299 rssMB 62 acq {'constructions': 5360, 'matches': 1844, 'lookups': 135, 'sig_evals': 2387, 'checks': 47688, 'candidates': 336}
+60 laws 71 gaps 30 cpu 3.594 elapsed 0.354 rssMB 62 acq {'constructions': 5360, 'matches': 3374, 'lookups': 243, 'sig_evals': 3883, 'checks': 61859, 'candidates': 448}
+120 laws 81 gaps 40 cpu 3.688 elapsed 0.456 rssMB 62 acq {'constructions': 5360, 'matches': 6727, 'lookups': 476, 'sig_evals': 6999, 'checks': 85664, 'candidates': 608}
+240 laws 89 gaps 48 cpu 3.812 elapsed 0.595 rssMB 62 acq {'constructions': 5360, 'matches': 12991, 'lookups': 939, 'sig_evals': 12790, 'checks': 107784, 'candidates': 736}
+480 laws 96 gaps 55 cpu 3.953 elapsed 0.736 rssMB 62 acq {'constructions': 5360, 'matches': 25010, 'lookups': 1830, 'sig_evals': 23439, 'checks': 125476, 'candidates': 840}
+{'resumed_from': 240, 'uninterrupted_digest': 'b0b181d615ad7339', 'resumed_digest': 'b0b181d615ad7339', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:10:09 python -B sidecar/ad3/profile3.py 12 gaprich 5921 480 receipts3/resume-fresh-V12-5921-a002.json --resume-test
+30 laws 61 gaps 20 cpu 2.891 elapsed 0.284 rssMB 61 acq {'constructions': 5360, 'matches': 1927, 'lookups': 132, 'sig_evals': 2267, 'checks': 47721, 'candidates': 312}
+60 laws 73 gaps 32 cpu 2.984 elapsed 0.372 rssMB 62 acq {'constructions': 5360, 'matches': 3768, 'lookups': 264, 'sig_evals': 4223, 'checks': 68385, 'candidates': 504}
+120 laws 85 gaps 44 cpu 3.078 elapsed 0.464 rssMB 62 acq {'constructions': 5360, 'matches': 7040, 'lookups': 485, 'sig_evals': 7168, 'checks': 91256, 'candidates': 672}
+240 laws 92 gaps 51 cpu 3.156 elapsed 0.545 rssMB 62 acq {'constructions': 5360, 'matches': 12950, 'lookups': 923, 'sig_evals': 12467, 'checks': 106777, 'candidates': 776}
+480 laws 104 gaps 63 cpu 3.297 elapsed 0.682 rssMB 62 acq {'constructions': 5360, 'matches': 25379, 'lookups': 1813, 'sig_evals': 23294, 'checks': 130925, 'candidates': 952}
+{'resumed_from': 240, 'uninterrupted_digest': 'b71f3581df6180c2', 'resumed_digest': 'b71f3581df6180c2', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:10:13 python -B sidecar/ad3/profile3.py 12 gaprich 5922 480 receipts3/resume-fresh-V12-5922-a002.json --resume-test
+30 laws 58 gaps 17 cpu 3.031 elapsed 0.272 rssMB 61 acq {'constructions': 5360, 'matches': 1647, 'lookups': 131, 'sig_evals': 2107, 'checks': 40111, 'candidates': 264}
+60 laws 64 gaps 23 cpu 3.078 elapsed 0.33 rssMB 61 acq {'constructions': 5360, 'matches': 3100, 'lookups': 248, 'sig_evals': 3678, 'checks': 51349, 'candidates': 352}
+120 laws 72 gaps 31 cpu 3.172 elapsed 0.419 rssMB 61 acq {'constructions': 5360, 'matches': 6170, 'lookups': 484, 'sig_evals': 6804, 'checks': 70389, 'candidates': 472}
+240 laws 88 gaps 47 cpu 3.328 elapsed 0.575 rssMB 61 acq {'constructions': 5360, 'matches': 12750, 'lookups': 951, 'sig_evals': 12923, 'checks': 104955, 'candidates': 720}
+480 laws 99 gaps 58 cpu 3.469 elapsed 0.718 rssMB 61 acq {'constructions': 5360, 'matches': 24605, 'lookups': 1852, 'sig_evals': 23907, 'checks': 129278, 'candidates': 888}
+{'resumed_from': 240, 'uninterrupted_digest': '173eb83b182b8467', 'resumed_digest': '173eb83b182b8467', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:10:17 python -B sidecar/ad3/profile3.py 12 gaprich 5923 480 receipts3/resume-fresh-V12-5923-a002.json --resume-test
+30 laws 58 gaps 17 cpu 3.156 elapsed 0.252 rssMB 62 acq {'constructions': 5360, 'matches': 1644, 'lookups': 134, 'sig_evals': 2227, 'checks': 40669, 'candidates': 272}
+60 laws 68 gaps 27 cpu 3.234 elapsed 0.351 rssMB 62 acq {'constructions': 5360, 'matches': 3406, 'lookups': 258, 'sig_evals': 4000, 'checks': 62014, 'candidates': 424}
+120 laws 82 gaps 41 cpu 3.344 elapsed 0.459 rssMB 62 acq {'constructions': 5360, 'matches': 6822, 'lookups': 495, 'sig_evals': 7161, 'checks': 87633, 'candidates': 608}
+240 laws 91 gaps 50 cpu 3.422 elapsed 0.55 rssMB 62 acq {'constructions': 5360, 'matches': 12768, 'lookups': 940, 'sig_evals': 12660, 'checks': 104465, 'candidates': 736}
+480 laws 100 gaps 59 cpu 3.547 elapsed 0.678 rssMB 62 acq {'constructions': 5360, 'matches': 24614, 'lookups': 1828, 'sig_evals': 23401, 'checks': 124001, 'candidates': 880}
+{'resumed_from': 240, 'uninterrupted_digest': '3421833cd9eb9d48', 'resumed_digest': '3421833cd9eb9d48', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:10:21 python -B sidecar/ad3/profile3.py 12 gaprich 5924 480 receipts3/resume-fresh-V12-5924-a002.json --resume-test
+30 laws 54 gaps 13 cpu 2.922 elapsed 0.295 rssMB 60 acq {'constructions': 5360, 'matches': 1563, 'lookups': 133, 'sig_evals': 1998, 'checks': 34519, 'candidates': 208}
+60 laws 65 gaps 24 cpu 3.031 elapsed 0.411 rssMB 60 acq {'constructions': 5360, 'matches': 3349, 'lookups': 260, 'sig_evals': 3947, 'checks': 57683, 'candidates': 376}
+120 laws 78 gaps 37 cpu 3.172 elapsed 0.555 rssMB 60 acq {'constructions': 5360, 'matches': 6699, 'lookups': 501, 'sig_evals': 7242, 'checks': 86622, 'candidates': 584}
+240 laws 88 gaps 47 cpu 3.328 elapsed 0.698 rssMB 60 acq {'constructions': 5360, 'matches': 12797, 'lookups': 959, 'sig_evals': 12887, 'checks': 110977, 'candidates': 744}
+480 laws 98 gaps 57 cpu 3.469 elapsed 0.853 rssMB 60 acq {'constructions': 5360, 'matches': 24146, 'lookups': 1835, 'sig_evals': 23455, 'checks': 132272, 'candidates': 896}
+{'resumed_from': 240, 'uninterrupted_digest': '7d9df5bff8cf7e0a', 'resumed_digest': '7d9df5bff8cf7e0a', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:10:24 python -B sidecar/ad3/profile3.py 12 gaprich 5925 480 receipts3/resume-fresh-V12-5925-a002.json --resume-test
+30 laws 54 gaps 13 cpu 3.156 elapsed 0.226 rssMB 61 acq {'constructions': 5360, 'matches': 1510, 'lookups': 129, 'sig_evals': 1970, 'checks': 33757, 'candidates': 192}
+60 laws 64 gaps 23 cpu 3.266 elapsed 0.327 rssMB 62 acq {'constructions': 5360, 'matches': 3233, 'lookups': 252, 'sig_evals': 3775, 'checks': 55809, 'candidates': 344}
+120 laws 78 gaps 37 cpu 3.391 elapsed 0.459 rssMB 62 acq {'constructions': 5360, 'matches': 6499, 'lookups': 497, 'sig_evals': 7081, 'checks': 81304, 'candidates': 568}
+240 laws 96 gaps 55 cpu 3.547 elapsed 0.617 rssMB 62 acq {'constructions': 5360, 'matches': 13298, 'lookups': 972, 'sig_evals': 13316, 'checks': 118665, 'candidates': 840}
+480 laws 103 gaps 62 cpu 3.672 elapsed 0.746 rssMB 62 acq {'constructions': 5360, 'matches': 24475, 'lookups': 1854, 'sig_evals': 23934, 'checks': 136719, 'candidates': 944}
+{'resumed_from': 240, 'uninterrupted_digest': '87836a206735dc84', 'resumed_digest': '87836a206735dc84', 'digests_equal': True, 'acq_equal': True, 'gaps_equal': True, 'laws_equal': True, 'stats_equal': True}
+STEP 2026-12-16T03:10:29 python -B sidecar/ad3/screen3.py fresh receipts3/screen-fresh-a002.json --V 4,10,12 --kinds natural,gaprich --seeds 20 --horizon 480
+V4 natural 9100 main(vs census, inference, offline)=(0.025, -0.039, 0.014) resistant=(0.55, -2.95, -0.5) gaps 14 4.86s
+V4 natural 9101 main(vs census, inference, offline)=(0.003, -0.061, -0.011) resistant=(0.562, -2.938, 0.0) gaps 12 4.9s
+V4 natural 9102 main(vs census, inference, offline)=(0.053, -0.011, 0.039) resistant=(1.562, -1.938, 0.863) gaps 22 5.41s
+V4 natural 9103 main(vs census, inference, offline)=(0.05, -0.014, 0.039) resistant=(0.787, -2.712, 0.125) gaps 12 4.65s
+V4 natural 9104 main(vs census, inference, offline)=(0.022, -0.042, 0.003) resistant=(0.925, -2.575, 0.35) gaps 15 4.98s
+V4 natural 9105 main(vs census, inference, offline)=(0.031, -0.033, 0.006) resistant=(0.975, -2.525, -0.037) gaps 17 4.98s
+V4 natural 9106 main(vs census, inference, offline)=(0.008, -0.056, -0.014) resistant=(0.625, -2.875, 0.312) gaps 14 4.84s
+V4 natural 9107 main(vs census, inference, offline)=(0.008, -0.056, -0.003) resistant=(0.438, -3.062, -0.2) gaps 12 4.46s
+V4 natural 9108 main(vs census, inference, offline)=(0.031, -0.033, 0.025) resistant=(0.825, -2.675, 0.45) gaps 10 4.74s
+V4 natural 9109 main(vs census, inference, offline)=(0.033, -0.031, 0.025) resistant=(0.65, -2.85, 0.037) gaps 14 5.24s
+V4 natural 9110 main(vs census, inference, offline)=(0.036, -0.028, 0.031) resistant=(0.975, -2.525, 0.575) gaps 11 5.21s
+V4 natural 9111 main(vs census, inference, offline)=(0.028, -0.036, 0.017) resistant=(0.388, -3.112, 0.113) gaps 11 5.55s
+V4 natural 9112 main(vs census, inference, offline)=(0.031, -0.033, 0.008) resistant=(1.113, -2.388, 0.275) gaps 20 5.22s
+V4 natural 9113 main(vs census, inference, offline)=(0.042, -0.022, -0.006) resistant=(0.875, -2.625, 0.113) gaps 16 4.71s
+V4 natural 9114 main(vs census, inference, offline)=(0.022, -0.042, -0.031) resistant=(0.8, -2.7, -0.037) gaps 13 4.62s
+V4 natural 9115 main(vs census, inference, offline)=(0.011, -0.053, 0.008) resistant=(0.825, -2.675, 0.175) gaps 17 5.15s
+V4 natural 9116 main(vs census, inference, offline)=(0.017, -0.047, -0.003) resistant=(0.637, -2.862, 0.338) gaps 14 4.78s
+V4 natural 9117 main(vs census, inference, offline)=(0.008, -0.056, -0.031) resistant=(1.075, -2.425, 0.113) gaps 25 5.63s
+V4 natural 9118 main(vs census, inference, offline)=(0.017, -0.047, 0.006) resistant=(0.838, -2.663, 0.138) gaps 17 5.24s
+V4 natural 9119 main(vs census, inference, offline)=(0.053, -0.011, -0.003) resistant=(0.762, -2.737, -0.138) gaps 13 5.31s
+V4 gaprich 9150 main(vs census, inference, offline)=(0.064, 0.0, 0.006) resistant=(3.188, -0.312, 0.287) gaps 64 29.92s
+V4 gaprich 9151 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(3.225, -0.275, 0.087) gaps 66 28.77s
+V4 gaprich 9152 main(vs census, inference, offline)=(0.058, -0.006, -0.006) resistant=(3.212, -0.287, 0.037) gaps 63 28.68s
+V4 gaprich 9153 main(vs census, inference, offline)=(0.064, 0.0, 0.028) resistant=(3.212, -0.287, 0.3) gaps 67 29.44s
+V4 gaprich 9154 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(3.275, -0.225, 0.05) gaps 67 30.88s
+V4 gaprich 9155 main(vs census, inference, offline)=(0.058, -0.006, -0.006) resistant=(3.3, -0.2, 0.325) gaps 65 31.87s
+V4 gaprich 9156 main(vs census, inference, offline)=(0.058, -0.006, -0.006) resistant=(3.225, -0.275, -0.087) gaps 70 29.32s
+V4 gaprich 9157 main(vs census, inference, offline)=(0.058, -0.006, -0.006) resistant=(3.138, -0.362, 0.037) gaps 69 31.5s
+V4 gaprich 9158 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(3.225, -0.275, -0.05) gaps 64 28.94s
+V4 gaprich 9159 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(3.1, -0.4, 0.013) gaps 58 29.16s
+V4 gaprich 9160 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(3.138, -0.362, -0.087) gaps 70 31.94s
+V4 gaprich 9161 main(vs census, inference, offline)=(0.064, 0.0, 0.006) resistant=(3.038, -0.463, -0.163) gaps 65 30.87s
+V4 gaprich 9162 main(vs census, inference, offline)=(0.064, 0.0, 0.006) resistant=(2.862, -0.637, -0.45) gaps 68 29.68s
+V4 gaprich 9163 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(3.087, -0.412, 0.0) gaps 68 29.86s
+V4 gaprich 9164 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(3.212, -0.287, 0.113) gaps 67 30.07s
+V4 gaprich 9165 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(3.288, -0.212, 0.287) gaps 66 29.98s
+V4 gaprich 9166 main(vs census, inference, offline)=(0.058, -0.006, -0.006) resistant=(3.212, -0.287, -0.075) gaps 69 30.29s
+V4 gaprich 9167 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(2.975, -0.525, -0.188) gaps 69 29.53s
+V4 gaprich 9168 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(3.225, -0.275, -0.013) gaps 62 30.48s
+V4 gaprich 9169 main(vs census, inference, offline)=(0.064, 0.0, 0.0) resistant=(3.025, -0.475, -0.1) gaps 62 30.07s
+V10 natural 15100 main(vs census, inference, offline)=(0.031, -0.1, -0.006) resistant=(1.087, -2.725, -0.275) gaps 14 5.1s
+V10 natural 15101 main(vs census, inference, offline)=(0.022, -0.108, -0.017) resistant=(0.863, -2.95, -0.05) gaps 13 5.29s
+V10 natural 15102 main(vs census, inference, offline)=(0.031, -0.1, 0.014) resistant=(0.963, -2.85, 0.338) gaps 11 5.02s
+V10 natural 15103 main(vs census, inference, offline)=(-0.003, -0.133, -0.033) resistant=(0.4, -3.413, 0.013) gaps 9 5.11s
+V10 natural 15104 main(vs census, inference, offline)=(0.022, -0.108, 0.019) resistant=(1.025, -2.788, 0.087) gaps 18 5.31s
+V10 natural 15105 main(vs census, inference, offline)=(0.0, -0.131, -0.031) resistant=(0.588, -3.225, -0.438) gaps 13 4.78s
+V10 natural 15106 main(vs census, inference, offline)=(0.036, -0.094, 0.0) resistant=(1.238, -2.575, 0.062) gaps 15 5.21s
+V10 natural 15107 main(vs census, inference, offline)=(0.028, -0.103, 0.006) resistant=(0.6, -3.212, -0.025) gaps 12 4.86s
+V10 natural 15108 main(vs census, inference, offline)=(0.047, -0.083, 0.025) resistant=(1.25, -2.562, 0.65) gaps 13 5.31s
+V10 natural 15109 main(vs census, inference, offline)=(0.019, -0.111, 0.003) resistant=(0.5, -3.312, -0.125) gaps 11 4.9s
+V10 natural 15110 main(vs census, inference, offline)=(0.014, -0.117, -0.006) resistant=(0.637, -3.175, -0.487) gaps 14 5.34s
+V10 natural 15111 main(vs census, inference, offline)=(0.036, -0.094, 0.011) resistant=(0.938, -2.875, -0.625) gaps 14 4.77s
+V10 natural 15112 main(vs census, inference, offline)=(0.044, -0.086, 0.011) resistant=(1.738, -2.075, 0.838) gaps 19 5.11s
+V10 natural 15113 main(vs census, inference, offline)=(0.011, -0.119, -0.033) resistant=(0.525, -3.288, -0.613) gaps 12 4.96s
+V10 natural 15114 main(vs census, inference, offline)=(0.022, -0.108, -0.036) resistant=(1.238, -2.575, 0.3) gaps 12 5.09s
+V10 natural 15115 main(vs census, inference, offline)=(0.033, -0.097, 0.011) resistant=(0.738, -3.075, -0.225) gaps 14 5.16s
+V10 natural 15116 main(vs census, inference, offline)=(0.017, -0.114, -0.033) resistant=(1.012, -2.8, 0.4) gaps 14 5.18s
+V10 natural 15117 main(vs census, inference, offline)=(0.031, -0.1, 0.003) resistant=(1.613, -2.2, 0.55) gaps 14 4.91s
+V10 natural 15118 main(vs census, inference, offline)=(0.039, -0.092, 0.017) resistant=(0.875, -2.938, -0.438) gaps 9 5.17s
+V10 natural 15119 main(vs census, inference, offline)=(0.022, -0.108, -0.022) resistant=(0.637, -3.175, -0.263) gaps 12 5.05s
+V10 gaprich 15150 main(vs census, inference, offline)=(0.094, -0.036, -0.008) resistant=(3.375, -0.438, 0.025) gaps 57 16.04s
+V10 gaprich 15151 main(vs census, inference, offline)=(0.094, -0.036, 0.0) resistant=(3.45, -0.362, 0.163) gaps 61 16.37s
+V10 gaprich 15152 main(vs census, inference, offline)=(0.094, -0.036, -0.017) resistant=(3.15, -0.662, -0.138) gaps 60 15.77s
+V10 gaprich 15153 main(vs census, inference, offline)=(0.103, -0.028, 0.0) resistant=(3.312, -0.5, -0.037) gaps 62 16.39s
+V10 gaprich 15154 main(vs census, inference, offline)=(0.103, -0.028, 0.0) resistant=(3.4, -0.412, 0.138) gaps 58 16.64s
+V10 gaprich 15155 main(vs census, inference, offline)=(0.094, -0.036, 0.011) resistant=(3.425, -0.388, 0.675) gaps 58 15.86s
+V10 gaprich 15156 main(vs census, inference, offline)=(0.094, -0.036, -0.008) resistant=(3.425, -0.388, 0.0) gaps 57 15.71s
+V10 gaprich 15157 main(vs census, inference, offline)=(0.103, -0.028, 0.0) resistant=(3.312, -0.5, -0.087) gaps 58 17.11s
+V10 gaprich 15158 main(vs census, inference, offline)=(0.103, -0.028, -0.008) resistant=(3.225, -0.588, -0.113) gaps 62 20.68s
+V10 gaprich 15159 main(vs census, inference, offline)=(0.111, -0.019, 0.028) resistant=(3.4, -0.412, 0.525) gaps 55 21.59s
+V10 gaprich 15160 main(vs census, inference, offline)=(0.103, -0.028, 0.008) resistant=(3.3, -0.512, 0.338) gaps 57 21.11s
+V10 gaprich 15161 main(vs census, inference, offline)=(0.094, -0.036, 0.0) resistant=(3.375, -0.438, 0.45) gaps 50 19.74s
+V10 gaprich 15162 main(vs census, inference, offline)=(0.103, -0.028, 0.0) resistant=(3.288, -0.525, -0.125) gaps 61 17.89s
+V10 gaprich 15163 main(vs census, inference, offline)=(0.094, -0.036, -0.008) resistant=(3.413, -0.4, 0.037) gaps 56 16.26s
+V10 gaprich 15164 main(vs census, inference, offline)=(0.094, -0.036, 0.0) resistant=(3.35, -0.463, 0.4) gaps 55 15.37s
+V10 gaprich 15165 main(vs census, inference, offline)=(0.094, -0.036, 0.003) resistant=(3.263, -0.55, 0.2) gaps 51 14.5s
+V10 gaprich 15166 main(vs census, inference, offline)=(0.103, -0.028, 0.008) resistant=(3.425, -0.388, 0.225) gaps 55 15.73s
+V10 gaprich 15167 main(vs census, inference, offline)=(0.103, -0.028, 0.0) resistant=(3.275, -0.537, -0.175) gaps 55 15.72s
+V10 gaprich 15168 main(vs census, inference, offline)=(0.103, -0.028, 0.0) resistant=(3.45, -0.362, 0.025) gaps 58 15.94s
+V10 gaprich 15169 main(vs census, inference, offline)=(0.094, -0.036, -0.011) resistant=(3.413, -0.4, 0.312) gaps 53 15.4s
+V12 natural 17100 main(vs census, inference, offline)=(0.072, -0.072, -0.006) resistant=(1.613, -2.525, 0.55) gaps 17 5.58s
+V12 natural 17101 main(vs census, inference, offline)=(0.042, -0.103, -0.003) resistant=(1.025, -3.112, 0.512) gaps 15 5.3s
+V12 natural 17102 main(vs census, inference, offline)=(0.075, -0.069, -0.003) resistant=(1.087, -3.05, -0.15) gaps 20 5.56s
+V12 natural 17103 main(vs census, inference, offline)=(0.078, -0.067, 0.039) resistant=(1.075, -3.062, 0.087) gaps 20 5.92s
+V12 natural 17104 main(vs census, inference, offline)=(0.081, -0.064, 0.031) resistant=(1.337, -2.8, 0.138) gaps 15 5.82s
+V12 natural 17105 main(vs census, inference, offline)=(0.069, -0.075, 0.022) resistant=(1.625, -2.513, 0.113) gaps 18 6.44s
+V12 natural 17106 main(vs census, inference, offline)=(0.05, -0.094, 0.014) resistant=(0.863, -3.275, 0.637) gaps 10 5.19s
+V12 natural 17107 main(vs census, inference, offline)=(0.069, -0.075, 0.044) resistant=(0.825, -3.312, 0.05) gaps 15 5.44s
+V12 natural 17108 main(vs census, inference, offline)=(0.039, -0.106, 0.008) resistant=(1.087, -3.05, 0.562) gaps 13 5.01s
+V12 natural 17109 main(vs census, inference, offline)=(0.069, -0.075, -0.022) resistant=(0.863, -3.275, -1.05) gaps 17 5.59s
+V12 natural 17110 main(vs census, inference, offline)=(0.044, -0.1, -0.022) resistant=(0.925, -3.212, -0.1) gaps 19 5.45s
+V12 natural 17111 main(vs census, inference, offline)=(0.039, -0.106, -0.011) resistant=(1.075, -3.062, 0.338) gaps 14 5.18s
+V12 natural 17112 main(vs census, inference, offline)=(0.053, -0.092, 0.014) resistant=(1.525, -2.612, 0.25) gaps 17 5.5s
+V12 natural 17113 main(vs census, inference, offline)=(0.058, -0.086, 0.008) resistant=(0.738, -3.4, -0.175) gaps 14 5.33s
+V12 natural 17114 main(vs census, inference, offline)=(0.092, -0.053, 0.044) resistant=(1.65, -2.487, 0.688) gaps 21 5.5s
+V12 natural 17115 main(vs census, inference, offline)=(0.05, -0.094, -0.008) resistant=(0.838, -3.3, -0.05) gaps 12 5.02s
+V12 natural 17116 main(vs census, inference, offline)=(0.031, -0.114, -0.022) resistant=(0.875, -3.263, 0.113) gaps 17 5.5s
+V12 natural 17117 main(vs census, inference, offline)=(0.044, -0.1, -0.019) resistant=(1.725, -2.413, 0.537) gaps 19 5.08s
+V12 natural 17118 main(vs census, inference, offline)=(0.031, -0.114, -0.061) resistant=(1.4, -2.737, 0.588) gaps 19 5.42s
+V12 natural 17119 main(vs census, inference, offline)=(0.064, -0.081, -0.022) resistant=(0.963, -3.175, 0.025) gaps 16 4.99s
+V12 gaprich 17150 main(vs census, inference, offline)=(0.156, 0.011, 0.0) resistant=(3.587, -0.55, 0.175) gaps 59 15.73s
+V12 gaprich 17151 main(vs census, inference, offline)=(0.156, 0.011, 0.006) resistant=(3.675, -0.463, 0.025) gaps 55 15.96s
+V12 gaprich 17152 main(vs census, inference, offline)=(0.156, 0.011, 0.0) resistant=(3.562, -0.575, -0.037) gaps 61 15.82s
+V12 gaprich 17153 main(vs census, inference, offline)=(0.156, 0.011, 0.006) resistant=(3.075, -1.062, -0.4) gaps 57 16.65s
+V12 gaprich 17154 main(vs census, inference, offline)=(0.156, 0.011, 0.006) resistant=(3.45, -0.688, -0.013) gaps 59 16.45s
+V12 gaprich 17155 main(vs census, inference, offline)=(0.15, 0.006, -0.006) resistant=(3.212, -0.925, -0.362) gaps 52 16.24s
+V12 gaprich 17156 main(vs census, inference, offline)=(0.156, 0.011, 0.0) resistant=(3.675, -0.463, -0.1) gaps 63 16.3s
+V12 gaprich 17157 main(vs census, inference, offline)=(0.156, 0.011, 0.0) resistant=(3.587, -0.55, 0.362) gaps 62 16.07s
+V12 gaprich 17158 main(vs census, inference, offline)=(0.156, 0.011, 0.0) resistant=(3.575, -0.562, 0.237) gaps 61 16.4s
+V12 gaprich 17159 main(vs census, inference, offline)=(0.15, 0.006, 0.0) resistant=(3.35, -0.787, 0.237) gaps 57 16.48s
+V12 gaprich 17160 main(vs census, inference, offline)=(0.156, 0.011, 0.0) resistant=(3.675, -0.463, 0.425) gaps 55 15.32s
+V12 gaprich 17161 main(vs census, inference, offline)=(0.156, 0.011, 0.0) resistant=(3.675, -0.463, 0.15) gaps 61 16.41s
+V12 gaprich 17162 main(vs census, inference, offline)=(0.156, 0.011, 0.011) resistant=(3.7, -0.438, 0.188) gaps 56 15.17s
+V12 gaprich 17163 main(vs census, inference, offline)=(0.156, 0.011, 0.006) resistant=(3.675, -0.463, 0.1) gaps 60 16.0s
+V12 gaprich 17164 main(vs census, inference, offline)=(0.156, 0.011, 0.019) resistant=(3.675, -0.463, 0.4) gaps 55 15.88s
+V12 gaprich 17165 main(vs census, inference, offline)=(0.156, 0.011, 0.006) resistant=(3.562, -0.575, 0.65) gaps 49 15.13s
+V12 gaprich 17166 main(vs census, inference, offline)=(0.15, 0.006, 0.0) resistant=(3.675, -0.463, 0.175) gaps 57 15.8s
+V12 gaprich 17167 main(vs census, inference, offline)=(0.15, 0.006, 0.008) resistant=(3.775, -0.362, 0.487) gaps 54 15.94s
+V12 gaprich 17168 main(vs census, inference, offline)=(0.136, -0.008, -0.014) resistant=(3.775, -0.362, 0.263) gaps 60 15.64s
+V12 gaprich 17169 main(vs census, inference, offline)=(0.15, 0.006, -0.006) resistant=(3.325, -0.812, -0.237) gaps 55 15.83s
+STEP 2026-12-16T03:36:47 python -B sidecar/ad3/contrast3.py fresh receipts3/contrast-fresh-a002.json --V 4,10,12 --seeds 20
+V4 seed 9800 D=3.517 D_vs_generic=0.750 K_A/H_A=1.63 K_B/H_A=0.30 K_B/H_B=2.25 K_A/H_B=0.07 K_O=1.93/1.20
+V4 seed 9801 D=2.167 D_vs_generic=0.200 K_A/H_A=1.63 K_B/H_A=1.10 K_B/H_B=1.70 K_A/H_B=0.07 K_O=1.70/1.43
+V4 seed 9802 D=1.283 D_vs_generic=0.050 K_A/H_A=1.63 K_B/H_A=1.70 K_B/H_B=1.42 K_A/H_B=0.07 K_O=1.97/1.03
+V4 seed 9803 D=2.400 D_vs_generic=0.233 K_A/H_A=1.63 K_B/H_A=1.17 K_B/H_B=2.00 K_A/H_B=0.07 K_O=1.93/1.47
+V4 seed 9804 D=1.933 D_vs_generic=0.283 K_A/H_A=1.63 K_B/H_A=1.17 K_B/H_B=1.53 K_A/H_B=0.07 K_O=1.87/1.02
+V4 seed 9805 D=3.017 D_vs_generic=0.183 K_A/H_A=1.63 K_B/H_A=0.10 K_B/H_B=1.55 K_A/H_B=0.07 K_O=1.73/1.27
+V4 seed 9806 D=1.683 D_vs_generic=-0.567 K_A/H_A=1.63 K_B/H_A=1.17 K_B/H_B=1.28 K_A/H_B=0.07 K_O=2.07/1.42
+V4 seed 9807 D=2.750 D_vs_generic=0.117 K_A/H_A=1.63 K_B/H_A=0.57 K_B/H_B=1.75 K_A/H_B=0.07 K_O=1.83/1.43
+V4 seed 9808 D=2.100 D_vs_generic=-0.133 K_A/H_A=1.63 K_B/H_A=1.20 K_B/H_B=1.73 K_A/H_B=0.07 K_O=1.87/1.63
+V4 seed 9809 D=3.433 D_vs_generic=-0.100 K_A/H_A=1.63 K_B/H_A=0.17 K_B/H_B=2.03 K_A/H_B=0.07 K_O=2.03/1.73
+V4 seed 9810 D=2.967 D_vs_generic=0.700 K_A/H_A=1.63 K_B/H_A=0.47 K_B/H_B=1.87 K_A/H_B=0.07 K_O=1.33/1.47
+V4 seed 9811 D=2.383 D_vs_generic=0.217 K_A/H_A=1.63 K_B/H_A=1.07 K_B/H_B=1.88 K_A/H_B=0.07 K_O=1.77/1.53
+V4 seed 9812 D=1.800 D_vs_generic=-0.667 K_A/H_A=1.63 K_B/H_A=0.87 K_B/H_B=1.10 K_A/H_B=0.07 K_O=1.63/1.77
+V4 seed 9813 D=2.067 D_vs_generic=0.000 K_A/H_A=1.63 K_B/H_A=0.87 K_B/H_B=1.37 K_A/H_B=0.07 K_O=1.73/1.27
+V4 seed 9814 D=1.767 D_vs_generic=-0.550 K_A/H_A=1.63 K_B/H_A=1.07 K_B/H_B=1.27 K_A/H_B=0.07 K_O=1.67/1.78
+V4 seed 9815 D=1.317 D_vs_generic=-0.450 K_A/H_A=1.63 K_B/H_A=1.90 K_B/H_B=1.65 K_A/H_B=0.07 K_O=1.83/1.90
+V4 seed 9816 D=2.783 D_vs_generic=0.700 K_A/H_A=1.63 K_B/H_A=0.93 K_B/H_B=2.15 K_A/H_B=0.07 K_O=1.73/1.35
+V4 seed 9817 D=2.433 D_vs_generic=-0.467 K_A/H_A=1.63 K_B/H_A=0.70 K_B/H_B=1.57 K_A/H_B=0.07 K_O=1.97/1.70
+V4 seed 9818 D=2.800 D_vs_generic=0.317 K_A/H_A=1.63 K_B/H_A=0.87 K_B/H_B=2.10 K_A/H_B=0.07 K_O=2.00/1.42
+V4 seed 9819 D=1.383 D_vs_generic=0.800 K_A/H_A=1.63 K_B/H_A=1.70 K_B/H_B=1.52 K_A/H_B=0.07 K_O=1.33/1.02
+V10 seed 15800 D=2.000 D_vs_generic=0.017 K_A/H_A=1.67 K_B/H_A=0.83 K_B/H_B=1.30 K_A/H_B=0.13 K_O=1.93/1.02
+V10 seed 15801 D=1.817 D_vs_generic=0.050 K_A/H_A=1.67 K_B/H_A=0.97 K_B/H_B=1.25 K_A/H_B=0.13 K_O=1.67/1.20
+V10 seed 15802 D=2.800 D_vs_generic=0.117 K_A/H_A=1.67 K_B/H_A=0.17 K_B/H_B=1.43 K_A/H_B=0.13 K_O=1.87/1.12
+V10 seed 15803 D=1.867 D_vs_generic=-0.450 K_A/H_A=1.67 K_B/H_A=1.03 K_B/H_B=1.37 K_A/H_B=0.13 K_O=2.03/1.45
+V10 seed 15804 D=1.317 D_vs_generic=-0.383 K_A/H_A=1.67 K_B/H_A=1.67 K_B/H_B=1.45 K_A/H_B=0.13 K_O=1.90/1.60
+V10 seed 15805 D=1.867 D_vs_generic=-0.067 K_A/H_A=1.67 K_B/H_A=0.90 K_B/H_B=1.23 K_A/H_B=0.13 K_O=1.83/1.13
+V10 seed 15806 D=2.183 D_vs_generic=-0.100 K_A/H_A=1.67 K_B/H_A=1.03 K_B/H_B=1.68 K_A/H_B=0.13 K_O=1.70/1.75
+V10 seed 15807 D=2.067 D_vs_generic=-0.217 K_A/H_A=1.67 K_B/H_A=0.97 K_B/H_B=1.50 K_A/H_B=0.13 K_O=1.83/1.55
+V10 seed 15808 D=1.117 D_vs_generic=-0.233 K_A/H_A=1.67 K_B/H_A=1.83 K_B/H_B=1.42 K_A/H_B=0.13 K_O=1.93/1.38
+V10 seed 15809 D=1.850 D_vs_generic=0.250 K_A/H_A=1.67 K_B/H_A=1.20 K_B/H_B=1.52 K_A/H_B=0.13 K_O=1.87/1.07
+V10 seed 15810 D=1.517 D_vs_generic=0.383 K_A/H_A=1.67 K_B/H_A=1.67 K_B/H_B=1.65 K_A/H_B=0.13 K_O=1.73/1.20
+V10 seed 15811 D=2.233 D_vs_generic=0.350 K_A/H_A=1.67 K_B/H_A=1.03 K_B/H_B=1.73 K_A/H_B=0.13 K_O=1.77/1.28
+V10 seed 15812 D=2.933 D_vs_generic=0.250 K_A/H_A=1.67 K_B/H_A=0.17 K_B/H_B=1.57 K_A/H_B=0.13 K_O=1.73/1.25
+V10 seed 15813 D=1.017 D_vs_generic=-0.050 K_A/H_A=1.67 K_B/H_A=1.77 K_B/H_B=1.25 K_A/H_B=0.13 K_O=1.83/1.13
+V10 seed 15814 D=1.750 D_vs_generic=-0.533 K_A/H_A=1.67 K_B/H_A=1.00 K_B/H_B=1.22 K_A/H_B=0.13 K_O=1.73/1.68
+V10 seed 15815 D=1.950 D_vs_generic=-0.717 K_A/H_A=1.67 K_B/H_A=0.93 K_B/H_B=1.35 K_A/H_B=0.13 K_O=1.83/1.90
+V10 seed 15816 D=1.967 D_vs_generic=-0.350 K_A/H_A=1.67 K_B/H_A=0.93 K_B/H_B=1.37 K_A/H_B=0.13 K_O=1.77/1.62
+V10 seed 15817 D=1.717 D_vs_generic=-0.683 K_A/H_A=1.67 K_B/H_A=0.93 K_B/H_B=1.12 K_A/H_B=0.13 K_O=1.90/1.57
+V10 seed 15818 D=2.900 D_vs_generic=0.200 K_A/H_A=1.67 K_B/H_A=0.23 K_B/H_B=1.60 K_A/H_B=0.13 K_O=1.70/1.37
+V10 seed 15819 D=2.117 D_vs_generic=-0.233 K_A/H_A=1.67 K_B/H_A=0.97 K_B/H_B=1.55 K_A/H_B=0.13 K_O=1.90/1.55
+V12 seed 17800 D=2.367 D_vs_generic=-0.683 K_A/H_A=1.53 K_B/H_A=0.88 K_B/H_B=1.92 K_A/H_B=0.20 K_O=1.82/2.32
+V12 seed 17801 D=3.283 D_vs_generic=0.050 K_A/H_A=1.53 K_B/H_A=0.13 K_B/H_B=2.08 K_A/H_B=0.20 K_O=1.75/1.82
+V12 seed 17802 D=2.300 D_vs_generic=-0.367 K_A/H_A=1.53 K_B/H_A=1.05 K_B/H_B=2.02 K_A/H_B=0.20 K_O=1.87/2.05
+V12 seed 17803 D=2.283 D_vs_generic=-0.150 K_A/H_A=1.53 K_B/H_A=0.87 K_B/H_B=1.82 K_A/H_B=0.20 K_O=1.95/1.55
+V12 seed 17804 D=3.033 D_vs_generic=-0.083 K_A/H_A=1.53 K_B/H_A=1.02 K_B/H_B=2.72 K_A/H_B=0.20 K_O=1.72/2.62
+V12 seed 17805 D=1.583 D_vs_generic=-0.833 K_A/H_A=1.53 K_B/H_A=1.05 K_B/H_B=1.30 K_A/H_B=0.20 K_O=1.82/1.85
+V12 seed 17806 D=2.917 D_vs_generic=0.683 K_A/H_A=1.53 K_B/H_A=1.02 K_B/H_B=2.60 K_A/H_B=0.20 K_O=1.75/1.70
+V12 seed 17807 D=3.150 D_vs_generic=0.783 K_A/H_A=1.53 K_B/H_A=0.22 K_B/H_B=2.03 K_A/H_B=0.20 K_O=1.72/1.07
+V12 seed 17808 D=2.150 D_vs_generic=0.117 K_A/H_A=1.53 K_B/H_A=1.08 K_B/H_B=1.90 K_A/H_B=0.20 K_O=1.63/1.68
+V12 seed 17809 D=2.083 D_vs_generic=-0.433 K_A/H_A=1.53 K_B/H_A=0.88 K_B/H_B=1.63 K_A/H_B=0.20 K_O=2.00/1.60
+V12 seed 17810 D=2.700 D_vs_generic=-0.367 K_A/H_A=1.53 K_B/H_A=1.13 K_B/H_B=2.50 K_A/H_B=0.20 K_O=1.90/2.50
+V12 seed 17811 D=1.833 D_vs_generic=-1.050 K_A/H_A=1.53 K_B/H_A=0.93 K_B/H_B=1.43 K_A/H_B=0.20 K_O=1.62/2.40
+V12 seed 17812 D=2.333 D_vs_generic=0.167 K_A/H_A=1.53 K_B/H_A=1.02 K_B/H_B=2.02 K_A/H_B=0.20 K_O=1.75/1.63
+V12 seed 17813 D=1.833 D_vs_generic=0.083 K_A/H_A=1.53 K_B/H_A=1.97 K_B/H_B=2.47 K_A/H_B=0.20 K_O=1.85/2.07
+V12 seed 17814 D=3.033 D_vs_generic=0.633 K_A/H_A=1.53 K_B/H_A=1.02 K_B/H_B=2.72 K_A/H_B=0.20 K_O=1.85/1.77
+V12 seed 17815 D=1.133 D_vs_generic=-0.467 K_A/H_A=1.53 K_B/H_A=1.95 K_B/H_B=1.75 K_A/H_B=0.20 K_O=1.85/1.90
+V12 seed 17816 D=2.000 D_vs_generic=-0.717 K_A/H_A=1.53 K_B/H_A=1.38 K_B/H_B=2.05 K_A/H_B=0.20 K_O=1.75/2.55
+V12 seed 17817 D=4.033 D_vs_generic=0.867 K_A/H_A=1.53 K_B/H_A=0.27 K_B/H_B=2.97 K_A/H_B=0.20 K_O=1.60/2.03
+V12 seed 17818 D=2.867 D_vs_generic=0.083 K_A/H_A=1.53 K_B/H_A=0.55 K_B/H_B=2.08 K_A/H_B=0.20 K_O=1.90/1.63
+V12 seed 17819 D=1.917 D_vs_generic=-0.967 K_A/H_A=1.53 K_B/H_A=0.90 K_B/H_B=1.48 K_A/H_B=0.20 K_O=2.02/1.97
+STEP 2026-12-16T03:55:10 python -B analysis3/aggregate.py receipts3/screen-fresh-a002.json receipts3/aggregate-fresh-a002.json receipts3/contrast-fresh-a002.json
+V4/gaprich histories 20 overlap {'exact': 0.002, 'renaming': 0.0168, 'semantic': 0.5154} causal {'laws_exp': 65.95, 'second_generation': 0.0, 'laws_gap_without_learned': 31.2, 'gaps_exp': 65.95, 'gaps_gap_without_learned': 65.85, 'second_gen_rediscovered_without_learned_parents': 0.0, 'all_exp_laws_rediscovered': 31.2}
+    exp@480 vs census [main] mean 0.0625 sd 0.0025 worst 0.0583 t95 [0.0613, 0.0637]
+    exp@480 vs census [resistant] mean 3.1581 sd 0.1132 worst 2.8625 t95 [3.1053, 3.2109]
+    exp@480 vs exp-gap-without-learned [main] mean 0.0193 sd 0.0122 worst 0.0028 t95 [0.0136, 0.025]
+    exp@480 vs exp-gap-without-learned [resistant] mean 1.34 sd 0.3306 worst 0.7625 t95 [1.1858, 1.4942]
+    exp@480 vs exp-nocensus [main] mean 3.5683 sd 0.3658 worst 2.9111 t95 [3.3977, 3.739]
+    exp@480 vs exp-nocensus [resistant] mean 1.8681 sd 0.1174 worst 1.625 t95 [1.8134, 1.9229]
+    exp@480 vs exp-raw [main] mean 0.0072 sd 0.0045 worst 0.0 t95 [0.0051, 0.0093]
+    exp@480 vs exp-raw [resistant] mean 0.33 sd 0.1094 worst 0.1125 t95 [0.279, 0.381]
+    exp@480 vs exp-whole [main] mean 0.0072 sd 0.0045 worst 0.0 t95 [0.0051, 0.0093]
+    exp@480 vs exp-whole [resistant] mean 0.9094 sd 0.2815 worst 0.4 t95 [0.7781, 1.0407]
+    exp@480 vs inference [main] mean -0.0014 sd 0.0025 worst -0.0056 t95 [-0.0025, -0.0002]
+    exp@480 vs inference [resistant] mean -0.3419 sd 0.1132 worst -0.6375 t95 [-0.3947, -0.2891]
+    exp@480 vs offline@480 [main] mean 0.0008 sd 0.0073 worst -0.0056 t95 [-0.0026, 0.0042]
+    exp@480 vs offline@480 [resistant] mean 0.0162 sd 0.1891 worst -0.45 t95 [-0.0719, 0.1044]
+   lifecycle {'experience_acquisition_seconds': 0.6344, 'exec_seconds_per_target': {'experience': 0.000168, 'inference': 0.000144, 'census': 8.9e-05}, 'crossover_targets_experience_vs_inference': None, 'note': 'wall seconds, single process; experience total = acquisition + H x exec; inference total = H x exec (setup shared)'}
+V4/natural histories 20 overlap {'exact': 0.0022, 'renaming': 0.029, 'semantic': 0.6233} causal {'laws_exp': 14.95, 'second_generation': 0.0, 'laws_gap_without_learned': 12.65, 'gaps_exp': 14.95, 'gaps_gap_without_learned': 15.0, 'second_gen_rediscovered_without_learned_parents': 0.0, 'all_exp_laws_rediscovered': 12.65}
+    exp@480 vs census [main] mean 0.0264 sd 0.0152 worst 0.0028 t95 [0.0193, 0.0335]
+    exp@480 vs census [resistant] mean 0.8094 sd 0.2655 worst 0.3875 t95 [0.6855, 0.9332]
+    exp@480 vs exp-gap-without-learned [main] mean 0.0037 sd 0.0048 worst 0.0 t95 [0.0015, 0.006]
+    exp@480 vs exp-gap-without-learned [resistant] mean 0.0975 sd 0.0653 worst 0.0 t95 [0.067, 0.128]
+    exp@480 vs exp-nocensus [main] mean 0.3108 sd 0.1544 worst 0.0083 t95 [0.2388, 0.3829]
+    exp@480 vs exp-nocensus [resistant] mean 0.0075 sd 0.1001 worst -0.2 t95 [-0.0392, 0.0542]
+    exp@480 vs exp-raw [main] mean 0.0054 sd 0.0045 worst 0.0 t95 [0.0033, 0.0075]
+    exp@480 vs exp-raw [resistant] mean 0.0919 sd 0.0882 worst 0.0 t95 [0.0507, 0.133]
+    exp@480 vs exp-whole [main] mean 0.0151 sd 0.0146 worst 0.0 t95 [0.0083, 0.022]
+    exp@480 vs exp-whole [resistant] mean 0.525 sd 0.1907 worst 0.2375 t95 [0.4361, 0.6139]
+    exp@480 vs inference [main] mean -0.0375 sd 0.0152 worst -0.0611 t95 [-0.0446, -0.0304]
+    exp@480 vs inference [resistant] mean -2.6906 sd 0.2655 worst -3.1125 t95 [-2.8145, -2.5668]
+    exp@480 vs offline@480 [main] mean 0.006 sd 0.0198 worst -0.0306 t95 [-0.0032, 0.0152]
+    exp@480 vs offline@480 [resistant] mean 0.1531 sd 0.2933 worst -0.5 t95 [0.0163, 0.2899]
+   lifecycle {'experience_acquisition_seconds': 0.1907, 'exec_seconds_per_target': {'experience': 0.000104, 'inference': 0.000149, 'census': 8.7e-05}, 'crossover_targets_experience_vs_inference': 4199, 'note': 'wall seconds, single process; experience total = acquisition + H x exec; inference total = H x exec (setup shared)'}
+V10/gaprich histories 20 overlap {'exact': 0.0006, 'renaming': 0.0149, 'semantic': 0.0979} causal {'laws_exp': 56.95, 'second_generation': 0.0, 'laws_gap_without_learned': 24.4, 'gaps_exp': 56.95, 'gaps_gap_without_learned': 56.05, 'second_gen_rediscovered_without_learned_parents': 0.0, 'all_exp_laws_rediscovered': 24.4}
+    exp@480 vs census [main] mean 0.099 sd 0.005 worst 0.0944 t95 [0.0967, 0.1014]
+    exp@480 vs census [resistant] mean 3.3513 sd 0.0824 worst 3.15 t95 [3.3128, 3.3897]
+    exp@480 vs exp-gap-without-learned [main] mean 0.0428 sd 0.0166 worst 0.0056 t95 [0.0351, 0.0505]
+    exp@480 vs exp-gap-without-learned [resistant] mean 1.5469 sd 0.3799 worst 0.9375 t95 [1.3697, 1.7241]
+    exp@480 vs exp-nocensus [main] mean 2.894 sd 0.4824 worst 2.375 t95 [2.669, 3.1191]
+    exp@480 vs exp-nocensus [resistant] mean 1.6694 sd 0.1931 worst 1.3125 t95 [1.5793, 1.7594]
+    exp@480 vs exp-raw [main] mean 0.0157 sd 0.0109 worst 0.0 t95 [0.0106, 0.0208]
+    exp@480 vs exp-raw [resistant] mean 0.5425 sd 0.2577 worst 0.175 t95 [0.4223, 0.6627]
+    exp@480 vs exp-whole [main] mean 0.0231 sd 0.0124 worst 0.0 t95 [0.0173, 0.0288]
+    exp@480 vs exp-whole [resistant] mean 1.015 sd 0.3157 worst 0.6 t95 [0.8677, 1.1623]
+    exp@480 vs inference [main] mean -0.0315 sd 0.005 worst -0.0361 t95 [-0.0339, -0.0292]
+    exp@480 vs inference [resistant] mean -0.4612 sd 0.0824 worst -0.6625 t95 [-0.4997, -0.4228]
+    exp@480 vs offline@480 [main] mean -0.0001 sd 0.0095 worst -0.0167 t95 [-0.0046, 0.0043]
+    exp@480 vs offline@480 [resistant] mean 0.1419 sd 0.2437 worst -0.175 t95 [0.0282, 0.2555]
+   lifecycle {'experience_acquisition_seconds': 0.6009, 'exec_seconds_per_target': {'experience': 0.000198, 'inference': 0.000188, 'census': 0.000111}, 'crossover_targets_experience_vs_inference': None, 'note': 'wall seconds, single process; experience total = acquisition + H x exec; inference total = H x exec (setup shared)'}
+V10/natural histories 20 overlap {'exact': 0.0005, 'renaming': 0.0334, 'semantic': 0.1542} causal {'laws_exp': 13.15, 'second_generation': 0.0, 'laws_gap_without_learned': 11.45, 'gaps_exp': 13.15, 'gaps_gap_without_learned': 13.2, 'second_gen_rediscovered_without_learned_parents': 0.0, 'all_exp_laws_rediscovered': 11.45}
+    exp@480 vs census [main] mean 0.0251 sd 0.0132 worst -0.0028 t95 [0.019, 0.0313]
+    exp@480 vs census [resistant] mean 0.9231 sd 0.3643 worst 0.4 t95 [0.7532, 1.0931]
+    exp@480 vs exp-gap-without-learned [main] mean 0.0021 sd 0.0061 worst -0.0028 t95 [-0.0008, 0.0049]
+    exp@480 vs exp-gap-without-learned [resistant] mean 0.1144 sd 0.1199 worst 0.0 t95 [0.0584, 0.1703]
+    exp@480 vs exp-nocensus [main] mean 0.0644 sd 0.0506 worst 0.0056 t95 [0.0409, 0.088]
+    exp@480 vs exp-nocensus [resistant] mean 0.0075 sd 0.1104 worst -0.2875 t95 [-0.044, 0.059]
+    exp@480 vs exp-raw [main] mean 0.0019 sd 0.008 worst -0.0083 t95 [-0.0018, 0.0057]
+    exp@480 vs exp-raw [resistant] mean 0.1544 sd 0.1791 worst 0.0 t95 [0.0708, 0.2379]
+    exp@480 vs exp-whole [main] mean 0.0115 sd 0.0128 worst -0.0083 t95 [0.0056, 0.0175]
+    exp@480 vs exp-whole [resistant] mean 0.4787 sd 0.2854 worst 0.025 t95 [0.3456, 0.6119]
+    exp@480 vs inference [main] mean -0.1054 sd 0.0132 worst -0.1333 t95 [-0.1116, -0.0992]
+    exp@480 vs inference [resistant] mean -2.8894 sd 0.3643 worst -3.4125 t95 [-3.0593, -2.7194]
+    exp@480 vs offline@480 [main] mean -0.0049 sd 0.0203 worst -0.0361 t95 [-0.0143, 0.0046]
+    exp@480 vs offline@480 [resistant] mean -0.0162 sd 0.4228 worst -0.625 t95 [-0.2135, 0.181]
+   lifecycle {'experience_acquisition_seconds': 0.1788, 'exec_seconds_per_target': {'experience': 0.000118, 'inference': 0.000182, 'census': 0.000102}, 'crossover_targets_experience_vs_inference': 2799, 'note': 'wall seconds, single process; experience total = acquisition + H x exec; inference total = H x exec (setup shared)'}
+V12/gaprich histories 20 overlap {'exact': 0.001, 'renaming': 0.0235, 'semantic': 0.0835} causal {'laws_exp': 57.4, 'second_generation': 0.0, 'laws_gap_without_learned': 24.8, 'gaps_exp': 57.4, 'gaps_gap_without_learned': 56.55, 'second_gen_rediscovered_without_learned_parents': 0.0, 'all_exp_laws_rediscovered': 24.8}
+    exp@480 vs census [main] mean 0.1532 sd 0.0047 worst 0.1361 t95 [0.151, 0.1554]
+    exp@480 vs census [resistant] mean 3.5631 sd 0.1883 worst 3.075 t95 [3.4753, 3.651]
+    exp@480 vs exp-gap-without-learned [main] mean 0.0599 sd 0.0239 worst 0.025 t95 [0.0487, 0.071]
+    exp@480 vs exp-gap-without-learned [resistant] mean 1.885 sd 0.4748 worst 1.0625 t95 [1.6635, 2.1065]
+    exp@480 vs exp-nocensus [main] mean 2.8333 sd 0.4063 worst 2.3944 t95 [2.6438, 3.0228]
+    exp@480 vs exp-nocensus [resistant] mean 1.535 sd 0.1731 worst 1.2625 t95 [1.4542, 1.6158]
+    exp@480 vs exp-raw [main] mean 0.0201 sd 0.0131 worst 0.0 t95 [0.014, 0.0263]
+    exp@480 vs exp-raw [resistant] mean 0.4019 sd 0.2218 worst 0.0 t95 [0.2984, 0.5053]
+    exp@480 vs exp-whole [main] mean 0.0379 sd 0.0181 worst 0.0 t95 [0.0295, 0.0464]
+    exp@480 vs exp-whole [resistant] mean 0.8037 sd 0.3455 worst 0.1375 t95 [0.6426, 0.9649]
+    exp@480 vs inference [main] mean 0.0088 sd 0.0047 worst -0.0083 t95 [0.0066, 0.0109]
+    exp@480 vs inference [resistant] mean -0.5744 sd 0.1883 worst -1.0625 t95 [-0.6622, -0.4865]
+    exp@480 vs offline@480 [main] mean 0.0021 sd 0.0069 worst -0.0139 t95 [-0.0011, 0.0053]
+    exp@480 vs offline@480 [resistant] mean 0.1363 sd 0.2745 worst -0.4 t95 [0.0082, 0.2643]
+   lifecycle {'experience_acquisition_seconds': 0.5692, 'exec_seconds_per_target': {'experience': 0.000183, 'inference': 0.000169, 'census': 9.8e-05}, 'crossover_targets_experience_vs_inference': None, 'note': 'wall seconds, single process; experience total = acquisition + H x exec; inference total = H x exec (setup shared)'}
+V12/natural histories 20 overlap {'exact': 0.0004, 'renaming': 0.0417, 'semantic': 0.1393} causal {'laws_exp': 16.4, 'second_generation': 0.0, 'laws_gap_without_learned': 14.3, 'gaps_exp': 16.4, 'gaps_gap_without_learned': 16.5, 'second_gen_rediscovered_without_learned_parents': 0.0, 'all_exp_laws_rediscovered': 14.3}
+    exp@480 vs census [main] mean 0.0575 sd 0.0177 worst 0.0306 t95 [0.0492, 0.0658]
+    exp@480 vs census [resistant] mean 1.1556 sd 0.3238 worst 0.7375 t95 [1.0046, 1.3067]
+    exp@480 vs exp-gap-without-learned [main] mean 0.0058 sd 0.0081 worst 0.0 t95 [0.0021, 0.0096]
+    exp@480 vs exp-gap-without-learned [resistant] mean 0.1656 sd 0.1692 worst 0.0 t95 [0.0867, 0.2445]
+    exp@480 vs exp-nocensus [main] mean 0.0536 sd 0.0589 worst 0.0 t95 [0.0262, 0.0811]
+    exp@480 vs exp-nocensus [resistant] mean -0.0069 sd 0.1367 worst -0.2875 t95 [-0.0706, 0.0569]
+    exp@480 vs exp-raw [main] mean 0.0124 sd 0.0145 worst 0.0 t95 [0.0056, 0.0191]
+    exp@480 vs exp-raw [resistant] mean 0.1638 sd 0.136 worst 0.0 t95 [0.1003, 0.2272]
+    exp@480 vs exp-whole [main] mean 0.0306 sd 0.0192 worst 0.0 t95 [0.0216, 0.0395]
+    exp@480 vs exp-whole [resistant] mean 0.5925 sd 0.3207 worst 0.15 t95 [0.4429, 0.7421]
+    exp@480 vs inference [main] mean -0.0869 sd 0.0177 worst -0.1139 t95 [-0.0952, -0.0787]
+    exp@480 vs inference [resistant] mean -2.9819 sd 0.3238 worst -3.4 t95 [-3.1329, -2.8308]
+    exp@480 vs offline@480 [main] mean 0.0013 sd 0.0269 worst -0.0611 t95 [-0.0113, 0.0138]
+    exp@480 vs offline@480 [resistant] mean 0.1831 sd 0.4055 worst -1.05 t95 [-0.006, 0.3722]
+   lifecycle {'experience_acquisition_seconds': 0.2083, 'exec_seconds_per_target': {'experience': 0.000128, 'inference': 0.000178, 'census': 0.000103}, 'crossover_targets_experience_vs_inference': 4185, 'note': 'wall seconds, single process; experience total = acquisition + H x exec; inference total = H x exec (setup shared)'}
+V4 {'D': (2.2992, 0.6667, 1.2833), 'D_vs_generic_offline': (0.0808, 0.4554, -0.6667), 'own_family_gain': (1.6596, 0.1599, 1.3667), 'generic_offline_gain': (1.6192, 0.1737, 1.175)}
+V10 {'D': (1.9492, 0.5161, 1.0167), 'D_vs_generic_offline': (-0.12, 0.3303, -0.7167), 'own_family_gain': (1.5471, 0.0857, 1.3917), 'generic_offline_gain': (1.6071, 0.1325, 1.4333)}
+V12 {'D': (2.4417, 0.6826, 1.1333), 'D_vs_generic_offline': (-0.1325, 0.5783, -1.05), 'own_family_gain': (1.8038, 0.2301, 1.4167), 'generic_offline_gain': (1.87, 0.1967, 1.3917)}
+STEP 2026-12-16T03:55:12 python -B analysis3/check_predictions3.py --screen receipts3/screen-fresh-a002.json --contrast receipts3/contrast-fresh-a002.json --rename receipts3/rename-control-fresh-a002.json --resume receipts3/resume-fresh-V4-5901-a002.json,receipts3/resume-fresh-V4-5902-a002.json,receipts3/resume-fresh-V4-5903-a002.json,receipts3/resume-fresh-V4-5904-a002.json,receipts3/resume-fresh-V4-5905-a002.json,receipts3/resume-fresh-V10-5911-a002.json,receipts3/resume-fresh-V10-5912-a002.json,receipts3/resume-fresh-V10-5913-a002.json,receipts3/resume-fresh-V10-5914-a002.json,receipts3/resume-fresh-V10-5915-a002.json,receipts3/resume-fresh-V12-5921-a002.json,receipts3/resume-fresh-V12-5922-a002.json,receipts3/resume-fresh-V12-5923-a002.json,receipts3/resume-fresh-V12-5924-a002.json,receipts3/resume-fresh-V12-5925-a002.json --calibration receipts3/local-comparator-validation-fresh-a002.json --out receipts3/prediction-check-fresh-a002.json
+PASS F1 every arm sound {"arms_checked": 1560}
+FAIL F2 local comparator exact and renaming-invariant {"calibration": {"calibration_V5": [2737, 2737], "calibration_V6": [2647, 2647]}, "rename_rows": 10, "size_differences": 2}
+PASS F3 resume equals uninterrupted replay {"resume_tests": 15}
+FAIL F4 main-denominator headroom (natural <= 0.05, gap-rich >= 0.04) {"V4/gaprich": 0.0625, "V4/natural": 0.0264, "V10/gaprich": 0.099, "V10/natural": 0.0251, "V12/gaprich": 0.1532, "V12/natural": 0.0575}
+PASS F5 resistant advantage over census >= 0.25 {"V4/gaprich": 3.158, "V4/natural": 0.809, "V10/gaprich": 3.351, "V10/natural": 0.923, "V12/gaprich": 3.563, "V12/natural": 1.156}
+PASS F6 no advantage over equal-budget offline discovery (|main| <= 0.03, resistant lower bound <= 0.25) {"V4/gaprich": [0.0008, [-0.072, 0.105]], "V4/natural": [0.006, [0.016, 0.29]], "V10/gaprich": [-0.0001, [0.028, 0.256]], "V10/natural": [-0.0049, [-0.214, 0.182]], "V12/gaprich": [0.0021, [0.008, 0.265]], "V12/natural": [0.0013, 
+PASS F7 inference-time local improver is at least as good (main <= 0.02, resistant <= 0) {"V4/gaprich": [-0.0014, -0.342], "V4/natural": [-0.0375, -2.691], "V10/gaprich": [-0.0315, -0.461], "V10/natural": [-0.1054, -2.889], "V12/gaprich": [0.0088, -0.574], "V12/natural": [-0.0869, -2.982]}
+PASS F8 no second-generation acquisition by parent rewrites {"max": 0}
+PASS F9 learned rewrites matter during acquisition under the budget (gap-rich: main >= 0.01, resistant >= 0.5) {"V4/gaprich": [0.0193, 1.34], "V10/gaprich": [0.0428, 1.547], "V12/gaprich": [0.0599, 1.885]}
+PASS F10 diagnostics ordering (no-census worse; whole-pair worse by >= 0.25 resistant; raw-pair not better) {"V4/gaprich": [3.568, 0.909, 0.33], "V4/natural": [0.311, 0.525, 0.092], "V10/gaprich": [2.894, 1.015, 0.542], "V10/natural": [0.064, 0.479, 0.154], "V12/gaprich": [2.833, 0.804, 0.402], "V12/natural": [0.054, 0.593, 0.164]}
+PASS F11 history-specific capability (D >= 1.0, lower > 0.5) without advantage over generic offline (|mean| <= 0.5, interval contains 0) {"V4": {"D": [2.299, 1.987, 2.611], "D_vs_generic": [0.081, -0.132, 0.294]}, "V10": {"D": [1.949, 1.708, 2.191], "D_vs_generic": [-0.12, -0.275, 0.035]}, "V12": {"D": [2.442, 2.122, 2.761], "D_vs_generic": [-0.133, -0.403, 0.138]}
+PASS F12 natural-history acquisition amortises against inference-time search within 50,000 targets (wall clock) {"V4/gaprich": null, "V4/natural": 4199, "V10/gaprich": null, "V10/natural": 2799, "V12/gaprich": null, "V12/natural": 4185}
+PASS F13 experience does not degrade with horizon (resistant size at 480 <= at 120 in >= 90% of histories) {"V4/gaprich": [0.645, 1.0], "V4/natural": [0.599, 1.0], "V10/gaprich": [0.768, 1.0], "V10/natural": [0.755, 1.0], "V12/gaprich": [1.086, 1.0], "V12/natural": [0.884, 1.0]}
+PASS F14 exact overlap <= 0.01 and renaming overlap <= 0.05 (group means) {"exact": 0.0022, "renaming": 0.0417}
+PASS F15 within caps (history <= 300 s, peak RSS <= 2 GB) {"max_history_seconds": 31.94, "peak_rss_mb": 1260}
+PASS F16 the frozen experience-advantage claim is NOT supported in any group {"V4/gaprich": {"t95_lower_bounds": [0.0613, -0.0025, -0.0026], "claim": false}, "V4/natural": {"t95_lower_bounds": [0.0193, -0.0446, -0.0033], "claim": false}, "V10/gaprich": {"t95_lower_bounds": [0.0967, -0.0339, -0.0046], "clai
+14 / 16
+DONE 2026-12-16T03:55:12
+
+[exited with code 0]
