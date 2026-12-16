@@ -107,3 +107,67 @@ def gen_family_C(rng, pool=12):
 def gen_family_C_D3(rng, pool=12):
     n = renamed_pool(rng, 3, pool)
     return AND_(A(n[0]), neg(AND_(A(n[0]), AND_(A(n[1]), A(n[2]))))), n
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# AD-DF-04 amendment (owner GO, 2026-12-16 review): census7-irreducible parent P_9 and the amended Family U target.
+#   P_9: (U & V) & ((U | W) & X) -> U & (V & X)            [size 9 -> 5; sound identity on B4, 256/256 worlds]
+#   T_univ' = P_9 LHS with U = d&(e&g) [5], V = a&(b|c) [5], X = b&(a|c) [5], W = h [1]
+#           stated in the GO as size 23; the formula as written has size 25 (flagged in the return note).
+#   T_test  = P_9 LHS with U = E1 = p&(q&u), V = E2|E3, W = E3 = t, X = E2 = r&s  (size 23 -> 9 by D_univ).
+# Family C stays out of the unconditional M1 gate (owner review item 2).
+# ---------------------------------------------------------------------------------------------------------------------
+P9_VARS = (20, 21, 22, 23)  # pattern variables U, V, W, X (clear of ambient names)
+
+
+def P9_lhs(U, V, W, X):
+    return AND_(AND_(U, V), AND_(OR_(U, W), X))
+
+
+def P9_rhs(U, V, X):
+    return AND_(U, AND_(V, X))
+
+
+def P9_pattern():
+    U, V, W, X = (A(i) for i in P9_VARS)
+    return P9_lhs(U, V, W, X), P9_rhs(U, V, X)
+
+
+def D_univ_pattern():
+    a, b, c = A(20), A(21), A(22)
+    return AND_(AND_(a, OR_(b, c)), AND_(b, OR_(a, c))), AND_(a, b)
+
+
+def T_univ_amended(a, b, c, d, e, g, h):
+    """Arguments are terms (atoms or subterms). U = d&(e&g), V = a&(b|c), X = b&(a|c), W = h."""
+    U = AND_(d, AND_(e, g))
+    V = AND_(a, OR_(b, c))
+    X = AND_(b, OR_(a, c))
+    return P9_lhs(U, V, h, X)
+
+
+def T_test_amended(p, q, u, r, s, t):
+    E1 = AND_(p, AND_(q, u))
+    E2 = AND_(r, s)
+    E3 = t
+    return P9_lhs(E1, OR_(E2, E3), E3, E2)
+
+
+def gen_family_U_amended(rng, pool=12):
+    """Amended Family U: 7 distinct names for (a, b, c, d, e, g, h); returns the term and the names in that order."""
+    n = rng.sample(range(pool), 7)
+    a, b, c, d, e, g, h = n
+    return T_univ_amended(A(a), A(b), A(c), A(d), A(e), A(g), A(h)), n
+
+
+def gen_T_test(rng, pool=12):
+    n = rng.sample(range(pool), 6)
+    p, q, u, r, s, t = n
+    return T_test_amended(A(p), A(q), A(u), A(r), A(s), A(t)), n
+
+
+def gen_P9_tier1(rng, pool=12):
+    """Tier-1 instance: the P_9 LHS on four distinct atoms (U, V, W, X)."""
+    n = rng.sample(range(pool), 4)
+    U, V, W, X = (A(i) for i in n)
+    return P9_lhs(U, V, W, X), n
