@@ -1,0 +1,230 @@
+{
+ "stage": "AD-DF-04 exposed calibration (no fresh seed, no freeze)",
+ "M1": "FAIL (see receipts4/m1-preflight-exposed-a001.json); chasm sweeps blocked (fail-closed)",
+ "blocked_by_M1": [
+  "M3",
+  "M4",
+  "M5",
+  "M6",
+  "M7",
+  "M8",
+  "M13",
+  "M15",
+  "M16",
+  "M10 chasm-tail half"
+ ],
+ "seed_ledger": {
+  "block": [
+   30000,
+   30999
+  ],
+  "seeds": {
+   "M1_chasm_generator": 30261,
+   "M2_M9_M10_natural_history": 30100,
+   "M2_M9_M10_natural_tests_base": 30400,
+   "M14_planted_pairs": 30500
+  },
+  "block_contains_all_seeds": true,
+  "prior_AD_DF_03_seeds": 50,
+  "block_overlaps_prior_AD_DF_03": [],
+  "block_overlaps_AD_DF_04_envelope": false,
+  "fresh_seed_generated": false
+ },
+ "M11": {
+  "D3": {
+   "worlds": 64,
+   "valid": 56,
+   "invalid": 8,
+   "G1_single_atom_probe_detections": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "G3_pairwise_projection_detections": {
+    "(0, 1)": 0,
+    "(0, 2)": 0,
+    "(1, 2)": 0
+   },
+   "G1_largest_valid_only_rectangle": 32,
+   "G2_CEGIS_cover_size_exact": 5,
+   "DIALECTICA_5rect_cover_detections": 8,
+   "DIALECTICA_valid_rejected_by_guard": 0,
+   "maximal_valid_rectangles": 9
+  },
+  "Dcond": {
+   "worlds": 256,
+   "valid": 240,
+   "invalid": 16,
+   "G3_pairwise_projection_detections": {
+    "(0, 1)": 0,
+    "(0, 2)": 0,
+    "(0, 3)": 0,
+    "(1, 2)": 0,
+    "(1, 3)": 0,
+    "(2, 3)": 0
+   },
+   "triple_projection_detections": {
+    "(0, 1, 2)": 0,
+    "(0, 1, 3)": 0,
+    "(0, 2, 3)": 0,
+    "(1, 2, 3)": 0
+   },
+   "DIALECTICA_4literal_probe_detections": 16,
+   "DIALECTICA_valid_rejected_by_guard": 0,
+   "note": "guard = the 16 exact invalid literal assignments (one probe each); no cover search on 4 atoms"
+  }
+ },
+ "M12": {
+  "unguarded_corroboration_before": 1,
+  "unguarded_corroboration_after": 6,
+  "VINCULUM_independent_roots": 1,
+  "children": 5,
+  "children_retracted_on_one_counterexample": 5,
+  "collateral_loss_IS_DERIVED0": 0
+ },
+ "M14": {
+  "struct": {
+   "variant": "X2 = e&(d&g) (same shape and atom multiset as X)",
+   "pairs": 200,
+   "P_unlocks_match_rate": 1.0,
+   "P_unlocks_decoy_rate": 0.0,
+   "R3_tie_rate": 1.0,
+   "R2_false_wake_rate": 0.0,
+   "R2_separation_rate": 1.0,
+   "R4_separation_rate": 1.0,
+   "R4_mean_reread_nodes_on_tie": 50
+  },
+  "alt": {
+   "variant": "X2 = d&(e&h) (brief alternative)",
+   "pairs": 200,
+   "P_unlocks_match_rate": 1.0,
+   "P_unlocks_decoy_rate": 0.0,
+   "R3_tie_rate": 0.0,
+   "R2_false_wake_rate": 0.0,
+   "R2_separation_rate": 1.0,
+   "R4_separation_rate": 1.0,
+   "R4_mean_reread_nodes_on_tie": null
+  },
+  "raw_spine": "terms are immutable tuples; canonical forms are never written back (derived index only)"
+ },
+ "M1_mechanism": {
+  "census7_of_P_LHS": "!(u|(v&w))",
+  "census7_of_P_LHS_sound_all_worlds": true,
+  "census7_of_P_LHS_equals_P_RHS_up_to_renaming": true,
+  "P_RHS": "!(u|(v&w))",
+  "T_univ": {
+   "size_raw": 25,
+   "census7_size": 18,
+   "P_result_size": 18,
+   "census7_equals_P_result_up_to_renaming": true
+  },
+  "T_cond": {
+   "size_raw": 20,
+   "census7_size": 15,
+   "P_result_size": 15,
+   "census7_equals_P_result_up_to_renaming": true
+  },
+  "D_cond_LHS_local8_savings": 0
+ },
+ "natural_history": {
+  "steps": 240,
+  "laws": 48,
+  "families": {
+   "census": 41,
+   "experience-exp": 7
+  }
+ },
+ "M2_natural": {
+  "census7": {
+   "targets": 360,
+   "sound": 360,
+   "unsound": 0,
+   "mean_size": 5.6333,
+   "run_cost": {
+    "constructions": 0,
+    "matches": 6483,
+    "lookups": 0,
+    "sig_evals": 0,
+    "checks": 0,
+    "candidates": 0
+   },
+   "run_cpu": 0.0
+  },
+  "exp": {
+   "targets": 360,
+   "sound": 360,
+   "unsound": 0,
+   "mean_size": 5.625,
+   "run_cost": {
+    "constructions": 0,
+    "matches": 6669,
+    "lookups": 0,
+    "sig_evals": 0,
+    "checks": 0,
+    "candidates": 0
+   },
+   "run_cpu": 0.0
+  },
+  "exp+inference": {
+   "targets": 360,
+   "sound": 360,
+   "unsound": 0,
+   "mean_size": 5.5361,
+   "run_cost": {
+    "constructions": 0,
+    "matches": 6904,
+    "lookups": 1052,
+    "sig_evals": 11111,
+    "checks": 4071,
+    "candidates": 0
+   },
+   "run_cpu": 0.0
+  }
+ },
+ "M9_M10_natural": {
+  "laws": 48,
+  "targets": 360,
+  "subterm_rule_matches": 781,
+  "router_found": 781,
+  "M9_recall": 1.0,
+  "strategies": {
+   "always_on_scan": {
+    "median_s": 0.0827,
+    "repeats_s": [
+     0.0674,
+     0.089,
+     0.0827,
+     0.0862,
+     0.0747
+    ],
+    "matches2_invocations": 18716
+   },
+   "router_two_stage": {
+    "median_s": 0.0378,
+    "repeats_s": [
+     0.0378,
+     0.0393,
+     0.0319,
+     0.0414,
+     0.0363
+    ],
+    "matches2_invocations": 3899
+   },
+   "indexed_normalize2_reference": {
+    "median_s": 0.0426,
+    "repeats_s": [
+     0.0467,
+     0.0426,
+     0.048,
+     0.037,
+     0.0397
+    ],
+    "matches2_invocations": 6669
+   }
+  },
+  "signature_pass_only_s": 0.0127,
+  "routed_equals_always_on_equals_normalize2": true,
+  "M10_kill_rule_router_slower_than_always_on": false
+ },
+ "seconds": 2.58
+}
