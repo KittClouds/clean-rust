@@ -1,0 +1,61 @@
+{
+ "stage": "AD-DF-04 two-step chasm search, AC matcher (exposed, no fresh seed, no freeze)",
+ "seeds": {
+  "background": 30951,
+  "targets": 30950,
+  "eval": 30952
+ },
+ "background_tasks": 1500,
+ "learned_laws": 16,
+ "rejected": {},
+ "candidate_parents": [
+  "(!(a|b)&(b|!(b&c))) -> !(a|b)",
+  "(!a|(a&!(a|b))) -> !a",
+  "(!(a&b)|(c&!b)) -> !(a&b)",
+  "(!(a|b)&(a|!(b&c))) -> !(a|b)",
+  "(!a|(b&!(a|c))) -> !a",
+  "(a|!(b&(c|!a))) -> (a|!b)",
+  "(!(a|b)&(b|!b)) -> !(a|b)",
+  "(!a&(b|!(a&b))) -> !a",
+  "(a&!(b&(a|(c|!a)))) -> (a&!(b&(a|c)))",
+  "(a|(b&(c|(a&d)))) -> (a|(b&c))",
+  "(!(a|b)|(c&!b)) -> !(b|(a&!c))",
+  "(!a&(b|!(a&c))) -> !a",
+  "(!(a&b)&(c|!b)) -> !(b&(a|!c))",
+  "((a&b)|((a|c)&(b|d))) -> ((a|c)&(b|d))",
+  "(!a&(a|!(a|b))) -> !(a|(b&!a))",
+  "(a&(b|(c&(a|d)))) -> (a&(b|c))"
+ ],
+ "funnel": {
+  "generated": 69882,
+  "census_reduces": 68189,
+  "barrier": 1500,
+  "local8_reduces": 193
+ },
+ "targets_checked": 69882,
+ "single_step_shrinks_by_P": 69,
+ "two_step_hits": 1,
+ "targets_with_a_hit": 1,
+ "hits_by_parent": {
+  "(a&(b|(c&(a|d)))) -> (a&(b|c))": 1
+ },
+ "unsound_hits": 0,
+ "candidates_identity_exhaustive": 16,
+ "saving_distribution": {
+  "12": 1
+ },
+ "examples": [
+  {
+   "target": "(a&(!(a&b)&((c&(d|!a))|(!b&(a|!e)))))",
+   "size": 21,
+   "parent": "(a&(b|(c&(a|d)))) -> (a&(b|c))",
+   "output": "(a&!(b&(a|!c)))",
+   "after_P": 16,
+   "after_P_Local8": 9,
+   "saving": 12,
+   "sound_exhaustive": true,
+   "family": "experience-ac"
+  }
+ ],
+ "seconds": 99.8
+}
