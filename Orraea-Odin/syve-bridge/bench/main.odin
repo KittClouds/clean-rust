@@ -305,13 +305,328 @@ run_round_trip :: proc() {
 	ing.release_reader_cohort(view)
 }
 
+parse_n :: proc(s: string) -> int {
+	n := 0
+	for ch in s {
+		if ch < '0' || ch > '9' {
+			fmt.println("docs must be a decimal integer")
+			os.exit(2)
+		}
+		n = n * 10 + int(ch - '0')
+	}
+	return n
+}
+
+PERSIST_DIR :: "C:/orraea-odin-target/syve-bridge-v03"
+
+// v0.3 persistence arm: cold build+save vs warm open (SYVF01), with the warm-open phases timed separately.
+run_persist :: proc(n: int) {
+	vocab := make([]string, 2000)
+	defer { for w in vocab do delete(w); delete(vocab) }
+	for i in 0 ..< len(vocab) do vocab[i] = make_word(i)
+	c := build_corpus(n, vocab, 0x5EED_0002)
+	defer corpus_destroy(&c)
+	coord := ing.ingest_init(.Pharos_Unicode_V3)
+	defer ing.ingest_destroy(coord)
+	_, _ = ing.ingest_apply_mutations(coord, c.muts)
+	_ = ing.publish_cohort_ebr(coord)
+	view, _ := ing.acquire_reader_cohort(coord, .Latest_Coherent)
+	if view == nil do os.exit(1)
+	defer ing.release_reader_cohort(view)
+	opts := br.Bridge_Build_Options{graph = &view.graph, partitions = c.parts, verify = .Strict_Equal, ungraphed = .Deny_Fail_Closed}
+
+	os.make_directory_all(PERSIST_DIR)
+	path := fmt.aprintf("%s/bench-%d.syvf", PERSIST_DIR, n)
+	defer delete(path)
+	if os.exists(path) do os.remove(path)
+
+	cold_ms := make([dynamic]f64, 0, REPS)
+	warm_ms := make([dynamic]f64, 0, REPS)
+	read_ms := make([dynamic]f64, 0, REPS)
+	open_ms := make([dynamic]f64, 0, REPS)
+	digest_ms := make([dynamic]f64, 0, REPS)
+	masks_ms := make([dynamic]f64, 0, REPS)
+	file_bytes: u64
+	defer { delete(cold_ms); delete(warm_ms); delete(read_ms); delete(open_ms); delete(digest_ms); delete(masks_ms) }
+
+	for rep in 0 ..< REPS {
+		// Cold: no file -> build checked + serialize + atomic write.
+		os.remove(path)
+		t := time.now()
+		b, r := br.bridge_open_or_rebuild(path, &coord.sources, c.acls, view, opts)
+		append(&cold_ms, ms(time.since(t)))
+		if r.admission != .Rebuilt_Missing || !r.saved {
+			fmt.printf("cold arm unexpected admission %v saved=%v\n", r.admission, r.saved)
+			os.exit(1)
+		}
+		file_bytes = r.file_bytes
+		// Parity spot check on the first rep: warm-opened index must answer exactly like the built one.
+		if rep == 0 {
+			w, wr := br.bridge_open_or_rebuild(path, &coord.sources, c.acls, view, opts)
+			if wr.admission != .Warm_Open { fmt.println("warm open failed:", wr.admission, wr.load_error); os.exit(1) }
+			mismatches := persist_parity(&b, &w, &coord.sources, vocab)
+			fmt.printf("parity_queries=60 mismatches=%d\n", mismatches)
+			if mismatches != 0 do os.exit(1)
+			br.bridge_index_destroy(&w)
+		}
+		br.bridge_index_destroy(&b)
+
+		// Warm: same cohort, file present -> verified open.
+		t = time.now()
+		w, wr := br.bridge_open_or_rebuild(path, &coord.sources, c.acls, view, opts)
+		append(&warm_ms, ms(time.since(t)))
+		if wr.admission != .Warm_Open { fmt.println("warm arm admission:", wr.admission); os.exit(1) }
+		br.bridge_index_destroy(&w)
+
+		// Phase split of the warm path.
+		t = time.now()
+		buf, lerr := br.syvf_read_aligned(path)
+		append(&read_ms, ms(time.since(t)))
+		if lerr != .None do os.exit(1)
+		t = time.now()
+		o, _, _, oerr := br.bridge_from_syvf_checked(buf)
+		append(&open_ms, ms(time.since(t)))
+		if oerr != .None do os.exit(1)
+		br.bridge_index_destroy(&o)
+		t = time.now()
+		_ = br.bridge_input_digest(&coord.sources, c.acls)
+		append(&digest_ms, ms(time.since(t)))
+		t = time.now()
+		masks: map[u32]br.Graph_Part_Mask
+		br.graph_part_masks(&view.graph, &masks)
+		append(&masks_ms, ms(time.since(t)))
+		delete(masks)
+	}
+	fmt.printf("n=%d syvf_bytes=%d\n", n, file_bytes)
+	fmt.printf("cold_build_save_ms p50=%.2f p95=%.2f\n", pct(cold_ms[:], 0.5), pct(cold_ms[:], 0.95))
+	fmt.printf("warm_open_ms      p50=%.2f p95=%.2f\n", pct(warm_ms[:], 0.5), pct(warm_ms[:], 0.95))
+	fmt.printf("  read_ms         p50=%.2f p95=%.2f\n", pct(read_ms[:], 0.5), pct(read_ms[:], 0.95))
+	fmt.printf("  verify_open_ms  p50=%.2f p95=%.2f (BLAKE3 all sections + structural checks + ns map rebuild)\n", pct(open_ms[:], 0.5), pct(open_ms[:], 0.95))
+	fmt.printf("  input_digest_ms p50=%.2f p95=%.2f\n", pct(digest_ms[:], 0.5), pct(digest_ms[:], 0.95))
+	fmt.printf("  graph_masks_ms  p50=%.2f p95=%.2f\n", pct(masks_ms[:], 0.5), pct(masks_ms[:], 0.95))
+	fmt.printf("speedup_p50=%.1fx peak_ws_MiB=%.1f (file cache warm: opened right after writing)\n", pct(cold_ms[:], 0.5) / pct(warm_ms[:], 0.5), peak_working_set_mib())
+	os.remove(path)
+}
+
+persist_parity :: proc(a, b: ^br.Bridge_Index, st: ^sub.Source_Table, vocab: []string) -> int {
+	wa := br.bridge_workspace_init(len(a.docs), 10)
+	defer br.bridge_workspace_destroy(&wa)
+	wb := br.bridge_workspace_init(len(b.docs), 10)
+	defer br.bridge_workspace_destroy(&wb)
+	bad := 0
+	for qi in 0 ..< 60 {
+		q := strings.concatenate({vocab[(qi * 31) % len(vocab)], " ", vocab[(qi * 17 + 5) % len(vocab)]})
+		defer delete(q)
+		ha := br.bridge_query(a, &wa, st, nil, q, 0xFF, 10, .Require_Current)
+		hb := br.bridge_query(b, &wb, st, nil, q, 0xFF, 10, .Require_Current)
+		if len(ha) != len(hb) { bad += 1; continue }
+		for i in 0 ..< len(ha) {
+			if ha[i].rev_id != hb[i].rev_id || transmute(u32)ha[i].score != transmute(u32)hb[i].score { bad += 1; break }
+		}
+	}
+	return bad
+}
+
+// Body with blank-line paragraph breaks (for the span arm).
+make_body_paragraphs :: proc(rng: ^Lcg, vocab: []string, target: int) -> string {
+	sb := strings.builder_make()
+	words := 0
+	for strings.builder_len(sb) < target {
+		strings.write_string(&sb, vocab[lcg_next(rng) % u64(len(vocab))])
+		words += 1
+		if words % 60 == 0 {
+			strings.write_string(&sb, ".\n\n")
+		} else if words % 12 == 0 {
+			strings.write_string(&sb, ". ")
+		} else {
+			strings.write_byte(&sb, ' ')
+		}
+	}
+	return strings.to_string(sb)
+}
+
+// v0.3 span arm: bridge_query vs bridge_query_spans latency over the same queries.
+run_spans :: proc(n: int) {
+	vocab := make([]string, 2000)
+	defer { for w in vocab do delete(w); delete(vocab) }
+	for i in 0 ..< len(vocab) do vocab[i] = make_word(i)
+	rng := Lcg{s = 0x5EED_0005}
+	st := sub.source_table_init()
+	defer sub.source_table_destroy(&st)
+	acls := make([]br.Bridge_Source, n)
+	defer delete(acls)
+	total: u64
+	for i in 0 ..< n {
+		body := make_body_paragraphs(&rng, vocab, 1024 + int(lcg_next(&rng) % 3073))
+		total += u64(len(body))
+		sub.source_put_revision(&st, sub.Source_Id(i + 1), transmute([]u8)body)
+		delete(body)
+		acls[i] = br.Bridge_Source{source_id = sub.Source_Id(i + 1), acl_mask = 0xFF}
+	}
+	b := br.bridge_build(&st, acls, 1)
+	defer br.bridge_index_destroy(&b)
+	wd := br.bridge_workspace_init(len(b.docs), 10)
+	defer br.bridge_workspace_destroy(&wd)
+	wsp := br.bridge_workspace_init(len(b.docs), 10)
+	defer br.bridge_workspace_destroy(&wsp)
+
+	Q :: 200
+	doc_ms := make([dynamic]f64, 0, Q)
+	span_ms := make([dynamic]f64, 0, Q)
+	defer { delete(doc_ms); delete(span_ms) }
+	hits_total, refined := 0, 0
+	span_bytes, doc_bytes: u64
+	for qi in 0 ..< Q + 10 {
+		q := strings.concatenate({vocab[(qi * 37) % len(vocab)], " ", vocab[(qi * 11 + 7) % len(vocab)]})
+		defer delete(q)
+		t := time.now()
+		hd := br.bridge_query(&b, &wd, &st, nil, q, 0xFF, 10, .Require_Current)
+		d1 := ms(time.since(t))
+		nd := len(hd)
+		t = time.now()
+		hs := br.bridge_query_spans(&b, &wsp, &st, nil, q, 0xFF, 10, .Require_Current)
+		d2 := ms(time.since(t))
+		if len(hs) != nd { fmt.println("span arm changed result count"); os.exit(1) }
+		if qi < 10 do continue // warm-up
+		append(&doc_ms, d1)
+		append(&span_ms, d2)
+		for h in hs {
+			hits_total += 1
+			doc_bytes += u64(h.handle.end_byte - h.handle.start_byte)
+			if h.span_kind == .Paragraph {
+				refined += 1
+				span_bytes += u64(h.span.end_byte - h.span.start_byte)
+			}
+		}
+	}
+	fmt.printf("n=%d bytes=%d queries=%d k=10 hits=%d refined_to_paragraph=%d\n", n, total, Q, hits_total, refined)
+	fmt.printf("doc_query_ms  p50=%.3f p95=%.3f\n", pct(doc_ms[:], 0.5), pct(doc_ms[:], 0.95))
+	fmt.printf("span_query_ms p50=%.3f p95=%.3f\n", pct(span_ms[:], 0.5), pct(span_ms[:], 0.95))
+	if refined > 0 {
+		fmt.printf("mean_doc_bytes=%.0f mean_span_bytes=%.0f (refined hits)\n", f64(doc_bytes) / f64(hits_total), f64(span_bytes) / f64(refined))
+	}
+}
+
+// v0.3 EXPERIMENTAL delta tier arm: edit latency and ranking drift vs a full rebuild, cumulative edit batches.
+run_delta :: proc(n: int) {
+	vocab := make([]string, 2000)
+	defer { for w in vocab do delete(w); delete(vocab) }
+	for i in 0 ..< len(vocab) do vocab[i] = make_word(i)
+	c := build_corpus(n, vocab, 0x5EED_0002)
+	defer corpus_destroy(&c)
+	coord := ing.ingest_init(.Pharos_Unicode_V3)
+	defer ing.ingest_destroy(coord)
+	_, _ = ing.ingest_apply_mutations(coord, c.muts)
+	_ = ing.publish_cohort_ebr(coord)
+	view, _ := ing.acquire_reader_cohort(coord, .Latest_Coherent)
+	opts := br.Bridge_Build_Options{graph = &view.graph, partitions = c.parts, verify = .Strict_Equal, ungraphed = .Deny_Fail_Closed}
+	base, _, _ := br.bridge_build_checked(&coord.sources, c.acls, view.meta.cohort_id, opts)
+	ti := br.tiered_init(base, 10, 0.25, view.meta.permission_epoch)
+	defer br.tiered_destroy(ti)
+
+	rng := Lcg{s = 0xDE17A}
+	edited := make([dynamic]sub.Source_Id)
+	defer delete(edited)
+	bodies := make([dynamic]string)
+	defer { for b in bodies do delete(b); delete(bodies) }
+	next_doc := 0
+	for batch in ([3]int{1, 12, 100}) {
+		edits := make([]ing.Source_Mutation, batch)
+		defer delete(edits)
+		changed := make([]sub.Source_Id, batch)
+		defer delete(changed)
+		for j in 0 ..< batch {
+			idx := (next_doc * 37 + 11) % n
+			next_doc += 1
+			body := make_body(&rng, vocab, 2048)
+			append(&bodies, body)
+			edits[j] = ing.Source_Mutation{part_id = u32(idx + 1), source_id = sub.Source_Id(idx + 1), raw_bytes = transmute([]u8)body, domain = .Narrative, acl_mask = c.acls[idx].acl_mask}
+			changed[j] = sub.Source_Id(idx + 1)
+			append(&edited, sub.Source_Id(idx + 1))
+		}
+		ing.release_reader_cohort(view)
+		_, _ = ing.ingest_apply_mutations(coord, edits)
+		_ = ing.publish_cohort_ebr(coord)
+		view, _ = ing.acquire_reader_cohort(coord, .Latest_Coherent)
+		opts.graph = &view.graph
+
+		t := time.now()
+		res, _ := br.tiered_apply_edits(ti, &coord.sources, c.acls, changed, view, opts)
+		delta_ms := ms(time.since(t))
+		t = time.now()
+		full, _, ferr := br.bridge_build_checked(&coord.sources, c.acls, view.meta.cohort_id, opts)
+		full_ms := ms(time.since(t))
+		if ferr != .None do os.exit(1)
+		fws := br.bridge_workspace_init(len(full.docs), 10)
+
+		// Ranking drift: random queries and queries targeted at edited bodies.
+		exact, overlap_sum, queries := 0, 0.0, 0
+		texact, toverlap_sum, tqueries := 0, 0.0, 0
+		tier_q := make([dynamic]f64, 0, 300)
+		full_q := make([dynamic]f64, 0, 300)
+		for qi in 0 ..< 300 {
+			q: string
+			targeted := qi >= 200
+			if targeted {
+				words := strings.fields(bodies[len(bodies) - 1 - (qi % batch)])
+				q = strings.concatenate({words[(qi * 3) % len(words)], " ", words[(qi * 5 + 1) % len(words)]})
+				delete(words)
+			} else {
+				q = strings.concatenate({vocab[(qi * 41) % len(vocab)], " ", vocab[(qi * 13 + 9) % len(vocab)]})
+			}
+			defer delete(q)
+			t = time.now()
+			th := br.tiered_query(ti, &coord.sources, view, q, 0xFF, 10, .Require_Current)
+			append(&tier_q, ms(time.since(t)))
+			t = time.now()
+			fh := br.bridge_query(&full, &fws, &coord.sources, view, q, 0xFF, 10, .Require_Current)
+			append(&full_q, ms(time.since(t)))
+			same := len(th) == len(fh)
+			inter := 0
+			for a, i in th {
+				if i >= len(fh) || fh[i].source_id != a.source_id do same = false
+				for b in fh do if b.source_id == a.source_id { inter += 1; break }
+			}
+			ov := f64(inter) / f64(max(1, max(len(th), len(fh))))
+			if targeted {
+				tqueries += 1; toverlap_sum += ov
+				if same do texact += 1
+			} else {
+				queries += 1; overlap_sum += ov
+				if same do exact += 1
+			}
+		}
+		fmt.printf("n=%d batch=%d delta_sources=%d result=%v delta_apply_ms=%.2f full_rebuild_ms=%.2f\n", n, batch, len(edited), res, delta_ms, full_ms)
+		fmt.printf("  random   queries=%d exact_top10=%d (%.1f%%) mean_overlap@10=%.3f\n", queries, exact, 100 * f64(exact) / f64(queries), overlap_sum / f64(queries))
+		fmt.printf("  targeted queries=%d exact_top10=%d (%.1f%%) mean_overlap@10=%.3f\n", tqueries, texact, 100 * f64(texact) / f64(tqueries), toverlap_sum / f64(tqueries))
+		fmt.printf("  query_ms tiered p50=%.3f p95=%.3f | full p50=%.3f p95=%.3f\n", pct(tier_q[:], 0.5), pct(tier_q[:], 0.95), pct(full_q[:], 0.5), pct(full_q[:], 0.95))
+		delete(tier_q)
+		delete(full_q)
+		br.bridge_workspace_destroy(&fws)
+		br.bridge_index_destroy(&full)
+	}
+	ing.release_reader_cohort(view)
+}
+
 main :: proc() {
+	if len(os.args) > 2 && os.args[1] == "delta" {
+		run_delta(parse_n(os.args[2]))
+		return
+	}
 	if len(os.args) < 2 {
-		fmt.println("usage: syve-bridge-bench <docs> | round-trip")
+		fmt.println("usage: syve-bridge-bench <docs> | round-trip | persist <docs> | spans <docs>")
 		os.exit(2)
 	}
 	if os.args[1] == "round-trip" {
 		run_round_trip()
+		return
+	}
+	if os.args[1] == "persist" && len(os.args) > 2 {
+		run_persist(parse_n(os.args[2]))
+		return
+	}
+	if os.args[1] == "spans" && len(os.args) > 2 {
+		run_spans(parse_n(os.args[2]))
 		return
 	}
 	n := 0

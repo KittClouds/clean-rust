@@ -1,0 +1,146 @@
+{
+  "schema": "orraea-odin-syve-bridge-v03-receipt",
+  "attempt": {
+    "campaign": "ginger-kitsune-odin-lab-v01",
+    "run": "syve-bridge",
+    "attempt": "a003",
+    "predecessor": "a002",
+    "predecessor_commit": "e96bc8a2",
+    "predecessor_library_run": "research:run:ginger-kitsune-odin-lab-v01:syve-bridge-a002:5fc36d633f04600b0e3c",
+    "status": "completed",
+    "authority": "proposed",
+    "scientific_qualification": "HOLD",
+    "review": "AI-only (single agent, Claude). Not human-adjudicated or independently verified.",
+    "retention": "metadata-only",
+    "scope": "Track 1 milestones 2 (SYVF01 persistence + lifecycle) and 3 (lazy span handles); experimental Bentley-Saxe delta tier (milestone condition met by a002)"
+  },
+  "toolchain": {
+    "odin": "dev-2026-12",
+    "flags": "-o:speed -microarch:native -vet -vet-packages:syve_bridge",
+    "bounds_checks": "on"
+  },
+  "tests": {
+    "finished": 14,
+    "all_successful": true,
+    "leak_lines": 0,
+    "suite": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14"
+    ],
+    "log_sha256": "a4eb5bb8dffc946cebc58513e9534b835f67fb94439cfdb551b5527f3954ec24"
+  },
+  "forbidden_terms_in_src": {
+    "terms": [
+      "bm25",
+      "llm",
+      "neural",
+      "gold"
+    ],
+    "matches": 0
+  },
+  "frozen_packages": {
+    "rust_and_rust_native_status_lines": 0,
+    "syve_and_syve_weave_diff_lines": 0,
+    "untracked_preexisting_not_edited": [
+      "pharos-graph",
+      "pharos-ingest",
+      "pharos-substrate",
+      "syve-resolve",
+      "syve-span"
+    ]
+  },
+  "results": {
+    "persist_warm_open_p50_ms": {
+      "1000": 8.46,
+      "10000": 29.1,
+      "50000": 135.85
+    },
+    "persist_cold_build_save_p50_ms": {
+      "1000": 111.35,
+      "10000": 976.43,
+      "50000": 5213.17
+    },
+    "syvf_bytes": {
+      "1000": 794048,
+      "10000": 7127744,
+      "50000": 35312960
+    },
+    "persist_parity_mismatches": 0,
+    "span_query_p50_ms": {
+      "1000": 0.762,
+      "10000": 0.924
+    },
+    "doc_query_p50_ms": {
+      "1000": 0.044,
+      "10000": 0.347
+    },
+    "delta_tier": "experimental; edit apply 0.4-10.7 ms vs 92-1083 ms full rebuild; exact top-10 vs full rebuild falls to 1-16% at 113 edited sources",
+    "file_cache_note": "warm opens measured with the OS file cache warm (opened right after writing), on C: NVMe"
+  },
+  "bench": {
+    "binary": {
+      "path": "D:/genesis-odin-syve-bridge-v03/syve-bridge-bench.exe",
+      "bytes": 2233344,
+      "sha256": "6a02878e81191ed7ecf5c142503aad551fefc0cecb7408f574eb99595a66b5f5"
+    },
+    "logs": {
+      "delta-1000.log": {
+        "bytes": 888,
+        "sha256": "4d902b18922e1297ddcda05f9ca275a32c601968b35dbd32b816397abc377b56",
+        "path": "D:/genesis-odin-syve-bridge-v03/delta-1000.log"
+      },
+      "delta-10000.log": {
+        "bytes": 902,
+        "sha256": "ee228384882bcf369cddaddad4cfeb2a718e0604e06b2bb5e8addc7cabdb5d4e",
+        "path": "D:/genesis-odin-syve-bridge-v03/delta-10000.log"
+      },
+      "persist-1000.log": {
+        "bytes": 417,
+        "sha256": "67eb8bc1430c0d748024f2ae9af5483274b6d635c504102f07d3e62693bbd4be",
+        "path": "D:/genesis-odin-syve-bridge-v03/persist-1000.log"
+      },
+      "persist-10000.log": {
+        "bytes": 425,
+        "sha256": "f43b5ba2352c38ed07bb5b81d23a8e58fae8917d5104d3b3550f421b2861a30e",
+        "path": "D:/genesis-odin-syve-bridge-v03/persist-10000.log"
+      },
+      "persist-50000.log": {
+        "bytes": 435,
+        "sha256": "6254c03c058a5b1dc317ff637c266189df7abe787b91daa5f20eaa9ac7b7978e",
+        "path": "D:/genesis-odin-syve-bridge-v03/persist-50000.log"
+      },
+      "spans-1000.log": {
+        "bytes": 197,
+        "sha256": "d48e410f2a51ab28275cdef64632b0a2a867ef8a45849306725f6d58992633c8",
+        "path": "D:/genesis-odin-syve-bridge-v03/spans-1000.log"
+      },
+      "spans-10000.log": {
+        "bytes": 199,
+        "sha256": "88d6f9fc2822ad92374c02da10e5058c972d6ab663efa9c6ab50532926064037",
+        "path": "D:/genesis-odin-syve-bridge-v03/spans-10000.log"
+      },
+      "tests-a003.log": {
+        "bytes": 874,
+        "sha256": "a4eb5bb8dffc946cebc58513e9534b835f67fb94439cfdb551b5527f3954ec24",
+        "path": "D:/genesis-odin-syve-bridge-v03/tests-a003.log"
+      }
+    }
+  },
+  "source_manifest": {
+    "path": "results/SYVE-BRIDGE-SOURCE-MANIFEST-V03.json",
+    "sha256": "857ed343a8d943b7159ca65e24a599e962231ca597083e1381d8e4a42e670f57"
+  },
+  "created_utc": "2026-12-17T21:56:33+00:00"
+}

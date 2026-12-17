@@ -12,6 +12,7 @@ package syve_bridge
 //   * Output is snippet-free: each hit is a Text_Handle {rev_id, 0, byte_len}. Text never leaves the bridge.
 //   * Read_Policy is enforced against the live source table at query time (stale and withdrawn revisions).
 
+import "core:mem"
 import sy "../../syve/src"
 import sw "../../syve-weave/src"
 import sub "../../pharos-substrate/src"
@@ -50,6 +51,7 @@ Bridge_Index :: struct {
 	weave:     sw.Weave_Index,
 	docs:      []Bridge_Doc, // indexed by ext_doc_id (dense, 0-based)
 	built:     bool,         // true only when weave/docs own resources (a failed checked build owns none)
+	file_buf:  []u8,         // SYVF01-backed index: arrays are slices of this 64-byte-aligned buffer
 }
 
 // v0.2: graph-node ACL cross-check.
@@ -101,6 +103,10 @@ Bridge_Hit :: struct {
 	handle:    sub.Text_Handle,
 	score:     f32,
 	status:    Bridge_Status,
+	// v0.3 span refinement (bridge_query_spans); bridge_query leaves span = handle, span_kind = .Document.
+	span:        sub.Text_Handle,
+	span_kind:   Span_Kind,
+	span_groups: u16,
 }
 
 Bridge_Workspace :: struct {
@@ -108,6 +114,10 @@ Bridge_Workspace :: struct {
 	scored:  [dynamic]sy.Scored_Hit,
 	hits:    [dynamic]Bridge_Hit,
 	max_k:   int,
+	// v0.3 span refinement scratch (reused across queries)
+	plan:     sw.Query_Plan,
+	span_sub: sub.Structural_Substrate,
+	span_sc:  sub.Substrate_Scratch,
 }
 
 // Graph-derived document mask: per partition, the intersection of acl_mask over its live nodes.
@@ -218,8 +228,16 @@ graph_mask_for_source :: proc(source_id: sub.Source_Id, part_of: map[sub.Source_
 bridge_index_destroy :: proc(b: ^Bridge_Index) {
 	if b == nil do return
 	if b.built {
-		sw.weave_index_destroy(&b.weave)
-		delete(b.docs)
+		if b.file_buf != nil {
+			// Arrays live in file_buf; only the rebuilt map (and the empty build-time maps) are separate allocations.
+			delete(b.weave.ns_term_map)
+			delete(b.weave.core.ext_to_int)
+			delete(b.weave.core.term_hash_map)
+			mem.free_bytes(b.file_buf)
+		} else {
+			sw.weave_index_destroy(&b.weave)
+			delete(b.docs)
+		}
 	}
 	b^ = {}
 }
@@ -230,6 +248,8 @@ bridge_workspace_init :: proc(num_docs: int, max_k: int) -> Bridge_Workspace {
 	bws.ws = sw.weave_workspace_init(u32(max(1, num_docs)), max_k, true)
 	bws.scored = make([dynamic]sy.Scored_Hit, 0, max_k)
 	bws.hits = make([dynamic]Bridge_Hit, 0, max_k)
+	bws.span_sub = sub.structural_substrate_init()
+	bws.span_sc = sub.substrate_scratch_init()
 	return bws
 }
 
@@ -237,6 +257,8 @@ bridge_workspace_destroy :: proc(bws: ^Bridge_Workspace) {
 	sw.weave_workspace_destroy(&bws.ws)
 	delete(bws.scored)
 	delete(bws.hits)
+	sub.structural_substrate_destroy(&bws.span_sub)
+	sub.substrate_scratch_destroy(&bws.span_sc)
 	bws^ = {}
 }
 
@@ -275,6 +297,7 @@ bridge_query :: proc(
 			handle    = sub.Text_Handle{rev_id = doc.rev_id, start_byte = 0, end_byte = doc.byte_len},
 			score     = hit.score,
 			status    = status,
+			span      = sub.Text_Handle{rev_id = doc.rev_id, start_byte = 0, end_byte = doc.byte_len},
 		})
 	}
 	return bws.hits[:]
