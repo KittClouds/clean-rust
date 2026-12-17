@@ -1,0 +1,67 @@
+{
+  "schema": "orraea-odin-syve-bridge-receipt-v1",
+  "attempt": {
+    "campaign": "ginger-kitsune-odin-lab-v01",
+    "run": "syve-bridge",
+    "attempt": "a001",
+    "package": "Orraea-Odin/syve-bridge (package syve_bridge)",
+    "version": "v0.1",
+    "operator": "Frizz",
+    "date": "2026-12-17"
+  },
+  "status": "engineering_qualified",
+  "disposition": "HOLD",
+  "authority": "proposed",
+  "review": {
+    "kind": "AI-only, single agent (Claude Code session); engineering tests, not a scientific result"
+  },
+  "producer_commit": "0bb62315",
+  "toolchain": {
+    "odin": "C:/Tools/Odin/dev-2026-12/odin.exe version dev-2026-12-nightly:709b1cf"
+  },
+  "tests": {
+    "command": "odin test src -o:speed -microarch:native -vet -vet-packages:syve_bridge (collections kitsune, kitsune_origin_slp; keep-executable)",
+    "exit_code": 0,
+    "finished": 5,
+    "all_successful": true,
+    "leak_lines": 0,
+    "evidence_lines": [
+      "[V5] mutation: inverted-ACL leaks detected=1000 over 100 queries (principal 0x01)",
+      "[V3] queries=200 principals_per_query=6 nonempty_oracle=1200 total_bridge_hits=12000 leaks=0 mismatches=0"
+    ],
+    "log": "D:\\genesis-odin-syve-bridge-v01\\logs\\bridge-test.log",
+    "log_sha256": "caab4cea08e7565c9e140134b4a5d4c403c6f4664c3c2884f5f910e0105dfeb5"
+  },
+  "pins_before": {
+    "syve/SYVE-BAKEOFF-RECEIPT.json": "e9dc07147fd4a27e7ceaf81c9077b11394152e909b0004cab7f6d8de72ee2c34",
+    "syve/RING-1-FREEZE-V13.md": "f04c9efeb1b659e8320bb421ba1cc5de43523c87bef9cc0132465b71344f3740",
+    "syve-weave/SYVE-WEAVE-RECEIPT.json": "822768886c239060c01479b4c0162f1e4be4529f54ab50ce063bfbea2214eed1",
+    "syve-weave/RING-2-FREEZE-V01.md": "ab126cc3b79ef496ac95de0877f2aab0265e93c7f005f5ab2b74c2e970955ea2",
+    "syve-span/SYVE-SPAN-RECEIPT.json": "dea1f6f6434de838c4131ea4abfc1a6f7bfd3f987755ba9d69e9999a2a90f833",
+    "syve-resolve/SYVE-RESOLVE-RECEIPT.json": "993b5f59f0503bad0035015d6946db9c169c337b0934117e2fa4235009039abe"
+  },
+  "pins_after": {
+    "syve/SYVE-BAKEOFF-RECEIPT.json": "e9dc07147fd4a27e7ceaf81c9077b11394152e909b0004cab7f6d8de72ee2c34",
+    "syve/RING-1-FREEZE-V13.md": "f04c9efeb1b659e8320bb421ba1cc5de43523c87bef9cc0132465b71344f3740",
+    "syve-weave/SYVE-WEAVE-RECEIPT.json": "822768886c239060c01479b4c0162f1e4be4529f54ab50ce063bfbea2214eed1",
+    "syve-weave/RING-2-FREEZE-V01.md": "ab126cc3b79ef496ac95de0877f2aab0265e93c7f005f5ab2b74c2e970955ea2",
+    "syve-span/SYVE-SPAN-RECEIPT.json": "dea1f6f6434de838c4131ea4abfc1a6f7bfd3f987755ba9d69e9999a2a90f833",
+    "syve-resolve/SYVE-RESOLVE-RECEIPT.json": "993b5f59f0503bad0035015d6946db9c169c337b0934117e2fa4235009039abe"
+  },
+  "pins_unchanged": true,
+  "ring1_source_manifest": {
+    "entries": 17,
+    "mismatches": []
+  },
+  "ring2_source_manifest": {
+    "entries": 10,
+    "mismatches": []
+  },
+  "rust_rust_native_status_empty": true,
+  "forbidden_term_scan_src": "",
+  "source_manifest": {
+    "path": "results/SYVE-BRIDGE-SOURCE-MANIFEST-V01.json",
+    "sha256": "1405d09b18cdd9cae034ca2f30a2c195cef4f532d8e248fdc0015ce12f9da4d5"
+  },
+  "acl_semantics_gate": "PASS: document admission is (acl_mask & principal) != 0 in syve, pharos-graph and pharos-eyes; see README"
+}
