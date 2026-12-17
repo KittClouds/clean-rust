@@ -1,0 +1,106 @@
+{
+  "schema": "orraea-odin-syve-bridge-v02-receipt",
+  "attempt": {
+    "campaign": "ginger-kitsune-odin-lab-v01",
+    "run": "syve-bridge",
+    "attempt": "a002",
+    "predecessor": "a001",
+    "predecessor_notebook_rev": "r-orraenix-70e1384c92775f65675f1c7b6f2e59b8e1381e038ac9bac5aa043ac7260b7f9b",
+    "status": "completed",
+    "authority": "proposed",
+    "scientific_qualification": "HOLD",
+    "review": "AI-only (single agent, Claude). Not human-adjudicated or independently verified.",
+    "operator": "Frizz",
+    "retention": "metadata-only"
+  },
+  "toolchain": {
+    "odin": "dev-2026-12",
+    "flags": "-o:speed -microarch:native -vet -vet-packages:syve_bridge (tests); bench -vet -vet-packages:syve_bridge_bench",
+    "bounds_checks": "on",
+    "collections": [
+      "kitsune=kitsune-fst/src",
+      "kitsune_origin_slp=kitsune-origin-slp/src"
+    ]
+  },
+  "tests": {
+    "command": "odin test src -o:speed -microarch:native -vet -vet-packages:syve_bridge",
+    "finished": 8,
+    "all_successful": true,
+    "leak_lines": 0,
+    "suite": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "log": "D:/genesis-odin-syve-bridge-v02/tests-a002.log",
+    "log_sha256": "53d6d7a018fafb8e90c4acf0424b937476fd278dd89e50636fbd77949076ea64"
+  },
+  "forbidden_terms_in_src": {
+    "terms": [
+      "bm25",
+      "llm",
+      "neural",
+      "gold"
+    ],
+    "matches": 0
+  },
+  "frozen_packages": {
+    "rust_and_rust_native_status_lines": 0,
+    "untracked_preexisting_not_edited": [
+      "pharos-graph",
+      "pharos-ingest",
+      "pharos-substrate",
+      "syve-resolve",
+      "syve-span"
+    ],
+    "ring_1_2_lock_commit": "0bb62315"
+  },
+  "v01_baseline": {
+    "commit": "6dfb2841",
+    "receipt_sha256": "b348f18b832088b45848261784e66aee5fa24c7ef604ce084a4db91d2b1423ec"
+  },
+  "bench": {
+    "binary": {
+      "path": "D:/genesis-odin-syve-bridge-v02/syve-bridge-bench.exe",
+      "bytes": 1947136,
+      "sha256": "aa0342b49068c12c8b23d8688808d4021067d08db45ffe10c7951cdc1c355320"
+    },
+    "logs": {
+      "bench-1000.log": {
+        "bytes": 413,
+        "sha256": "445c29ee2703613543bff32170ddab6a585cf294c563441fec163845d87200e3",
+        "path": "D:/genesis-odin-syve-bridge-v02/bench-1000.log"
+      },
+      "bench-10000.log": {
+        "bytes": 426,
+        "sha256": "cee6de145e5f996abcbb2f26fad3a489403eb7891320ef300b275f565b82ef2d",
+        "path": "D:/genesis-odin-syve-bridge-v02/bench-10000.log"
+      },
+      "bench-50000.log": {
+        "bytes": 431,
+        "sha256": "c3107db5bce7dd3b62ec8c38f23b4ccf3f0efe5f465ddd9e6ef48f85e2ec60cd",
+        "path": "D:/genesis-odin-syve-bridge-v02/bench-50000.log"
+      },
+      "bench-roundtrip.log": {
+        "bytes": 177,
+        "sha256": "6a544853b84531b7dd3ee33892929e898b241dbaf1baf4881a13e3abfc15135d",
+        "path": "D:/genesis-odin-syve-bridge-v02/bench-roundtrip.log"
+      },
+      "tests-a002.log": {
+        "bytes": 714,
+        "sha256": "53d6d7a018fafb8e90c4acf0424b937476fd278dd89e50636fbd77949076ea64",
+        "path": "D:/genesis-odin-syve-bridge-v02/tests-a002.log"
+      }
+    }
+  },
+  "source_manifest": {
+    "path": "results/SYVE-BRIDGE-SOURCE-MANIFEST-V02.json",
+    "sha256": "8526b32f62866c166c7851bb3d348617fd54723062c9f4995e643bd1fe1281d2"
+  },
+  "created_utc": "2026-12-17T21:34:44+00:00"
+}

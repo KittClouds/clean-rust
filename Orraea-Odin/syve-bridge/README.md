@@ -45,9 +45,8 @@ stricter and do not apply to v0.1.
 
 ## Known limits (v0.1)
 
-- **Document ACL source.** The caller supplies `Bridge_Source{source_id, acl_mask}`. The bridge does not infer ACLs from
-  graph nodes; they must come from the same `Source_Mutation` list that produced the revisions. Cross-checking against
-  graph node masks is a follow-up.
+- **Document ACL source.** The caller supplies `Bridge_Source{source_id, acl_mask}`. v0.2 cross-checks each document
+  against its partition's graph node masks at build time (`bridge_build_checked`); see the v0.2 section below.
 - **Full rebuild per cohort.** No incremental updates. Build cost is not measured in v0.1; measure before any hot-path claim.
 - **Whole-document handles.** `Text_Handle` covers the full body. Chunk or sentence handles (`Structural_Substrate`) are a follow-up.
 - **Pre-retrieval oracle.** The brute-force oracle ranks an all-admitting mask and post-filters. It checks the gate against

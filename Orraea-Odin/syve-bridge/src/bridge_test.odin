@@ -342,3 +342,186 @@ test_v5_mutation_detector_fires_on_inverted_gate :: proc(t: ^testing.T) {
 	fmt.printfln("[V5] mutation: inverted-ACL leaks detected=%d over 100 queries (principal 0x01)", leaks)
 	testing.expect(t, leaks > 0, "inverted ACL gate is detected by the leak check")
 }
+
+// ── v0.2: graph-node ACL cross-check ─────────────────────────────────────────
+
+// Publish one cohort from a list of mutations (part_id = source_id, as in V1) and acquire it.
+v2_publish_and_acquire :: proc(coord: ^ing.Ingest_Coordinator, muts: []ing.Source_Mutation) -> ^ing.Reader_Cohort_View {
+	_, _ = ing.ingest_apply_mutations(coord, muts)
+	_ = ing.publish_cohort_ebr(coord)
+	view, _ := ing.acquire_reader_cohort(coord, .Latest_Coherent)
+	return view
+}
+
+// Partition map for documents built by v2_mutations: part_id = source_id.
+v2_partitions :: proc(n: int) -> []Source_Partition {
+	parts := make([]Source_Partition, n)
+	for i in 0 ..< n do parts[i] = Source_Partition{source_id = sub.Source_Id(i + 1), part_id = u32(i + 1)}
+	return parts
+}
+
+// Documents with mixed public and restricted ACLs. Returns mutations, caller ACLs, and owned text.
+v2_mutations :: proc(n: int, seed: u64) -> (muts: []ing.Source_Mutation, acls: []Bridge_Source, texts: []string) {
+	vocab := make_vocab(40)
+	defer { for w in vocab do delete(w); delete(vocab) }
+	muts = make([]ing.Source_Mutation, n)
+	acls = make([]Bridge_Source, n)
+	texts = make([]string, n)
+	rng := Lcg{s = seed}
+	for i in 0 ..< n {
+		sb := strings.builder_make()
+		for w in 0 ..< 12 {
+			if w > 0 do strings.write_byte(&sb, ' ')
+			strings.write_string(&sb, vocab[lcg_next(&rng) % u64(len(vocab))])
+		}
+		texts[i] = strings.to_string(sb)
+		// Mixed: roughly one in four documents is restricted to a single bit.
+		acl: u64 = 0x01 if lcg_next(&rng) % 4 == 0 else 0xFF
+		acls[i] = Bridge_Source{source_id = sub.Source_Id(i + 1), acl_mask = acl}
+		muts[i] = ing.Source_Mutation{part_id = u32(i + 1), source_id = sub.Source_Id(i + 1), raw_bytes = transmute([]u8)texts[i], domain = .Narrative, acl_mask = acl}
+	}
+	return
+}
+
+// V6: graph-derived ACLs agree with caller ACLs on a real pharos-ingest cohort, with restricted documents present.
+@(test)
+test_v6_graph_acl_parity_and_heterogeneity :: proc(t: ^testing.T) {
+	coord := ing.ingest_init(.Pharos_Unicode_V3)
+	defer ing.ingest_destroy(coord)
+	N :: 60
+	muts, acls, texts := v2_mutations(N, 11)
+	defer { delete(muts); delete(acls); for s in texts do delete(s); delete(texts) }
+	view := v2_publish_and_acquire(coord, muts)
+	testing.expect(t, view != nil, "cohort view acquired")
+	if view == nil do return
+	defer ing.release_reader_cohort(view)
+
+	parts := v2_partitions(N)
+	defer delete(parts)
+	b, stats, err := bridge_build_checked(&coord.sources, acls, view.meta.cohort_id, Bridge_Build_Options{
+		graph = &view.graph, partitions = parts, verify = .Strict_Equal, ungraphed = .Deny_Fail_Closed,
+	})
+	defer bridge_index_destroy(&b)
+	testing.expect_value(t, err, Bridge_Build_Error.None)
+	testing.expect(t, stats.verified_graph_docs > 0, "some documents verified against graph nodes")
+	testing.expect_value(t, stats.verified_graph_docs, u32(N))
+	testing.expect_value(t, stats.rejected_acl_mismatches, u32(0))
+	testing.expect_value(t, stats.ungraphed_docs, u32(0))
+	testing.expect_value(t, len(b.docs), N)
+	// Exact parity: every indexed document's caller ACL equals the graph-derived mask.
+	masks: map[u32]Graph_Part_Mask
+	defer delete(masks)
+	graph_part_masks(&view.graph, &masks)
+	for doc in b.docs {
+		pm, has := masks[u32(doc.source_id)]
+		testing.expect(t, has && pm.count > 0, "document has graph nodes")
+		testing.expect_value(t, doc.acl_mask, pm.mask)
+		testing.expect(t, !pm.hetero, "projected document nodes share one ACL")
+	}
+}
+
+// V7: a stale permissive caller ACL against a restricted graph must fail closed and admit no restricted document.
+@(test)
+test_v7_stale_caller_graph_revocation_fails_closed :: proc(t: ^testing.T) {
+	coord := ing.ingest_init(.Pharos_Unicode_V3)
+	defer ing.ingest_destroy(coord)
+	N :: 30
+	muts, acls, texts := v2_mutations(N, 23)
+	defer { delete(muts); delete(acls); for s in texts do delete(s); delete(texts) }
+	first := v2_publish_and_acquire(coord, muts)
+	if first != nil do ing.release_reader_cohort(first)
+
+	// Revoke: restrict document 7 in the source table and in the graph (same source, new ACL).
+	REVOKED :: 7
+	revoke := ing.Source_Mutation{part_id = REVOKED, source_id = sub.Source_Id(REVOKED), raw_bytes = transmute([]u8)texts[REVOKED-1],
+		domain = .Narrative, acl_mask = 0x02}
+	view := v2_publish_and_acquire(coord, []ing.Source_Mutation{revoke})
+	testing.expect(t, view != nil, "revoked cohort acquired")
+	if view == nil do return
+	defer ing.release_reader_cohort(view)
+
+	parts := v2_partitions(N)
+	defer delete(parts)
+
+	// Stale caller: every document keeps its original ACL, but the revoked document still carries the old
+	// permissive grant 0xFF that the revocation removed.
+	stale := make([]Bridge_Source, N)
+	defer delete(stale)
+	copy(stale, acls)
+	stale[REVOKED-1].acl_mask = 0xFF
+	b, stats, err := bridge_build_checked(&coord.sources, stale, view.meta.cohort_id, Bridge_Build_Options{
+		graph = &view.graph, partitions = parts, verify = .Subset, ungraphed = .Deny_Fail_Closed,
+	})
+	defer bridge_index_destroy(&b)
+	testing.expect_value(t, err, Bridge_Build_Error.Acl_Graph_Mismatch)
+	testing.expect(t, stats.rejected_acl_mismatches >= 1, "stale grant counted as mismatch")
+	testing.expect_value(t, stats.first_mismatch_source, sub.Source_Id(REVOKED))
+	testing.expect_value(t, len(b.docs), 0)
+	testing.expect(t, !b.built, "fail-closed build owns no index")
+
+	// Positive control: the corrected caller ACL for the revoked document builds cleanly.
+	fixed := make([]Bridge_Source, N)
+	defer delete(fixed)
+	copy(fixed, stale)
+	fixed[REVOKED-1].acl_mask = 0x02
+	b2, stats2, err2 := bridge_build_checked(&coord.sources, fixed, view.meta.cohort_id, Bridge_Build_Options{
+		graph = &view.graph, partitions = parts, verify = .Subset, ungraphed = .Deny_Fail_Closed,
+	})
+	defer bridge_index_destroy(&b2)
+	testing.expect_value(t, err2, Bridge_Build_Error.None)
+	testing.expect_value(t, stats2.rejected_acl_mismatches, u32(0))
+	testing.expect_value(t, len(b2.docs), N)
+
+	// No document in the fixed index is admitted to a principal outside its graph mask.
+	ws := bridge_workspace_init(len(b2.docs), 10)
+	defer bridge_workspace_destroy(&ws)
+	q := strings.concatenate({"qaa", " ", "qab"})
+	defer delete(q)
+	hits := bridge_query(&b2, &ws, &coord.sources, view, q, 0x04, 10, .Require_Current)
+	for h in hits do testing.expect(t, h.source_id != sub.Source_Id(REVOKED), "revoked document invisible to a principal without its bit")
+}
+
+// V8: documents with no live graph node follow the ungraphed policy explicitly.
+@(test)
+test_v8_ungraphed_policy_accounting :: proc(t: ^testing.T) {
+	coord := ing.ingest_init(.Pharos_Unicode_V3)
+	defer ing.ingest_destroy(coord)
+	N :: 20
+	muts, acls, texts := v2_mutations(N, 31)
+	defer { delete(muts); delete(acls); for s in texts do delete(s); delete(texts) }
+	view := v2_publish_and_acquire(coord, muts)
+	testing.expect(t, view != nil, "cohort view acquired")
+	if view == nil do return
+	defer ing.release_reader_cohort(view)
+
+	// An extra source present in the source table but never projected into the graph.
+	EXTRA :: sub.Source_Id(N + 1)
+	ungraphed_text := "qaa qab qac qad qae"
+	sub.source_put_revision(&coord.sources, EXTRA, transmute([]u8)ungraphed_text)
+	caller := make([]Bridge_Source, N + 1)
+	defer delete(caller)
+	copy(caller, acls)
+	caller[N] = Bridge_Source{source_id = EXTRA, acl_mask = 0xFF}
+
+	parts := v2_partitions(N)
+	defer delete(parts)
+
+	allow, astats, aerr := bridge_build_checked(&coord.sources, caller, view.meta.cohort_id, Bridge_Build_Options{
+		graph = &view.graph, partitions = parts, verify = .Subset, ungraphed = .Allow_Caller_Acl,
+	})
+	defer bridge_index_destroy(&allow)
+	testing.expect_value(t, aerr, Bridge_Build_Error.None)
+	testing.expect_value(t, astats.ungraphed_docs, u32(1))
+	testing.expect_value(t, astats.rejected_ungraphed_docs, u32(0))
+	testing.expect_value(t, len(allow.docs), N + 1)
+
+	deny, dstats, derr := bridge_build_checked(&coord.sources, caller, view.meta.cohort_id, Bridge_Build_Options{
+		graph = &view.graph, partitions = parts, verify = .Subset, ungraphed = .Deny_Fail_Closed,
+	})
+	defer bridge_index_destroy(&deny)
+	testing.expect_value(t, derr, Bridge_Build_Error.None)
+	testing.expect_value(t, dstats.ungraphed_docs, u32(1))
+	testing.expect_value(t, dstats.rejected_ungraphed_docs, u32(1))
+	testing.expect_value(t, len(deny.docs), N)
+	for d in deny.docs do testing.expect(t, d.source_id != EXTRA, "ungraphed document excluded under Deny_Fail_Closed")
+}
