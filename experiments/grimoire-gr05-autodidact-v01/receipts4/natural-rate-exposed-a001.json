@@ -1,0 +1,499 @@
+{
+ "stage": "AD-DF-04 widened natural-rate probe (exposed, no fresh seed, no freeze)",
+ "seeds": {
+  "targets": 30950,
+  "background": 30951,
+  "background_wide": 30953
+ },
+ "funnel_first_1500": {
+  "generated": 69882,
+  "census_reduces": 68189,
+  "barrier": 1500,
+  "local8_reduces": 193
+ },
+ "funnel": {
+  "generated": 274590,
+  "census_reduces": 267840,
+  "barrier": 6000,
+  "local8_reduces": 750
+ },
+ "distinct_targets": 5559,
+ "skipped_background_tasks": 0,
+ "stages": [
+  {
+   "stage": "1500 tasks, size 6-14",
+   "laws": 16,
+   "census_blind_parents": 16,
+   "first_1500": {
+    "targets": 1500,
+    "targets_hit": 1,
+    "rate": 0.0006666666666666666,
+    "ci95": [
+     1.6878396214461044e-05,
+     0.0037087735206345366
+    ],
+    "parents_with_a_hit": 1,
+    "whole_library_shrinks": 68,
+    "whole_library_then_gap": 0
+   },
+   "all": {
+    "targets": 6000,
+    "targets_hit": 7,
+    "rate": 0.0011666666666666668,
+    "ci95": [
+     0.0004691850896697114,
+     0.0024022925725235133
+    ],
+    "parents_with_a_hit": 3,
+    "whole_library_shrinks": 290,
+    "whole_library_then_gap": 1
+   }
+  },
+  {
+   "stage": "+6000 tasks, size 6-14",
+   "laws": 34,
+   "census_blind_parents": 34,
+   "first_1500": {
+    "targets": 1500,
+    "targets_hit": 1,
+    "rate": 0.0006666666666666666,
+    "ci95": [
+     1.6878396214461044e-05,
+     0.0037087735206345366
+    ],
+    "parents_with_a_hit": 1,
+    "whole_library_shrinks": 72,
+    "whole_library_then_gap": 0
+   },
+   "all": {
+    "targets": 6000,
+    "targets_hit": 7,
+    "rate": 0.0011666666666666668,
+    "ci95": [
+     0.0004691850896697114,
+     0.0024022925725235133
+    ],
+    "parents_with_a_hit": 3,
+    "whole_library_shrinks": 341,
+    "whole_library_then_gap": 1
+   }
+  },
+  {
+   "stage": "+6000 tasks, size 12-22",
+   "laws": 66,
+   "census_blind_parents": 66,
+   "first_1500": {
+    "targets": 1500,
+    "targets_hit": 1,
+    "rate": 0.0006666666666666666,
+    "ci95": [
+     1.6878396214461044e-05,
+     0.0037087735206345366
+    ],
+    "parents_with_a_hit": 1,
+    "whole_library_shrinks": 103,
+    "whole_library_then_gap": 0
+   },
+   "all": {
+    "targets": 6000,
+    "targets_hit": 8,
+    "rate": 0.0013333333333333333,
+    "ci95": [
+     0.0005758088979161575,
+     0.0026254987986154494
+    ],
+    "parents_with_a_hit": 4,
+    "whole_library_shrinks": 437,
+    "whole_library_then_gap": 1
+   }
+  }
+ ],
+ "laws_sound_all_worlds": [
+  66,
+  66
+ ],
+ "hits_sound": [
+  8,
+  8
+ ],
+ "single_parent_shrinks": 459,
+ "hits": [
+  {
+   "target_index": 860,
+   "parent_index": 15,
+   "target": "(a&(!(a&b)&((c&(d|!a))|(!b&(a|!e)))))",
+   "parent": "(a&(b|(c&(a|d)))) -> (a&(b|c))",
+   "sizes": [
+    21,
+    16,
+    9
+   ],
+   "first_gap": "(!(a&b)&(!b|(c&(d|!a)))) -> !(b&(a|!c))",
+   "sound": true
+  },
+  {
+   "target_index": 2134,
+   "parent_index": 15,
+   "target": "(a&(b|(c|(!d&((a|!e)&(!a|(c&(e&f))))))))",
+   "parent": "(a&(b|(c&(a|d)))) -> (a&(b|c))",
+   "sizes": [
+    22,
+    17,
+    10
+   ],
+   "first_gap": "(c|(!d&(!a|(c&(e&f))))) -> (c|!(a|d))",
+   "sound": true
+  },
+  {
+   "target_index": 2881,
+   "parent_index": 10,
+   "target": "(!(a|b)&(!(c|(d|(e|(b&f))))|(b&!c)))",
+   "parent": "(!(a|b)|(c&!a)) -> !(a|(b&!c))",
+   "sizes": [
+    20,
+    17,
+    13
+   ],
+   "first_gap": "(b|(!b&(d|(e|(b&f))))) -> (b|(!b&(d|e)))",
+   "sound": true
+  },
+  {
+   "target_index": 3234,
+   "parent_index": 12,
+   "target": "(!(a&(c&(b|!b)))&(!a|(a&b)))",
+   "parent": "(!(a&b)&(c|!a)) -> !(a&(b|!c))",
+   "sizes": [
+    16,
+    14,
+    11
+   ],
+   "first_gap": "(!(a&b)|(c&(b|!b))) -> (!(a&b)|(b&c))",
+   "sound": true
+  },
+  {
+   "target_index": 3898,
+   "parent_index": 15,
+   "target": "(a&(!(b|c)|((c&(!c&(a|e)))|(!d&(b|e)))))",
+   "parent": "(a&(b|(c&(a|d)))) -> (a&(b|c))",
+   "sizes": [
+    22,
+    18,
+    16
+   ],
+   "first_gap": "(!(b|c)|(c&!c)) -> !(c|(b&!c))",
+   "sound": true
+  },
+  {
+   "target_index": 4745,
+   "parent_index": 15,
+   "target": "(a&(!b&((c&(b|(e&!d)))|((a|d)&(e|!e)))))",
+   "parent": "(a&(b|(c&(a|d)))) -> (a&(b|c))",
+   "sizes": [
+    22,
+    18,
+    13
+   ],
+   "first_gap": "(e|(c&(b|(e&!d)))) -> (e|(b&c))",
+   "sound": true
+  },
+  {
+   "target_index": 5083,
+   "parent_index": 36,
+   "target": "(!a|(b&(!(a&c)&(c|(d&!c)))))",
+   "parent": "(!a|(b&!(a&c))) -> !(a&(c|!b))",
+   "sizes": [
+    16,
+    14,
+    11
+   ],
+   "first_gap": "(c|!(b&(c|(d&!c)))) -> (c|!(b&(c|d)))",
+   "sound": true
+  },
+  {
+   "target_index": 5669,
+   "parent_index": 10,
+   "target": "(!(a&(b&(!(c|d)|(e&(f&!c)))))|(!a&(b|c)))",
+   "parent": "(!(a|b)|(c&!a)) -> !(a|(b&!c))",
+   "sizes": [
+    23,
+    18,
+    13
+   ],
+   "first_gap": "(!(a&b)|(b&!a)) -> !(a&b)",
+   "sound": true
+  }
+ ],
+ "hits_by_parent": {
+  "(a&(b|(c&(a|d)))) -> (a&(b|c))": 4,
+  "(!(a|b)|(c&!a)) -> !(a|(b&!c))": 2,
+  "(!(a&b)&(c|!a)) -> !(a&(b|!c))": 1,
+  "(!a|(b&!(a&c))) -> !(a&(c|!b))": 1
+ },
+ "laws": [
+  {
+   "law": "(!(a|b)&(a|!(a&c))) -> !(a|b)",
+   "census_blind": true
+  },
+  {
+   "law": "(!a|(a&!(a|b))) -> !a",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&b)|(c&!a)) -> !(a&b)",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|b)&(a|!(b&c))) -> !(a|b)",
+   "census_blind": true
+  },
+  {
+   "law": "(!a|(b&!(a|c))) -> !a",
+   "census_blind": true
+  },
+  {
+   "law": "(a|!(b&(c|!a))) -> (a|!b)",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|b)&(a|!a)) -> !(a|b)",
+   "census_blind": true
+  },
+  {
+   "law": "(!a&(b|!(a&b))) -> !a",
+   "census_blind": true
+  },
+  {
+   "law": "(a&!(b&(a|(c|!a)))) -> (a&!(b&(a|c)))",
+   "census_blind": true
+  },
+  {
+   "law": "(a|(b&(c|(a&d)))) -> (a|(b&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|b)|(c&!a)) -> !(a|(b&!c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a&(b|!(a&c))) -> !a",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&b)&(c|!a)) -> !(a&(b|!c))",
+   "census_blind": true
+  },
+  {
+   "law": "((a&b)|((a|c)&(b|d))) -> ((a|c)&(b|d))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a&(a|!(a|b))) -> !(a|(b&!a))",
+   "census_blind": true
+  },
+  {
+   "law": "(a&(b|(c&(a|d)))) -> (a&(b|c))",
+   "census_blind": true
+  },
+  {
+   "law": "(a|(b&!(b|(c&!a)))) -> (a|(b&!(b|c)))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|b)&(c|(d|!a))) -> !(a|b)",
+   "census_blind": true
+  },
+  {
+   "law": "(!a&(b|(a&!(a&c)))) -> (!a&(a|b))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a|(a&!(a&b))) -> !(a&(b|!a))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|b)&(c|!a)) -> !(a|b)",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&b)|(c&!(a|d))) -> !(a&b)",
+   "census_blind": true
+  },
+  {
+   "law": "(a&!(a|(b|(c&!a)))) -> (a&!(a|b))",
+   "census_blind": true
+  },
+  {
+   "law": "(a&!(b|(c&!a))) -> (a&!b)",
+   "census_blind": true
+  },
+  {
+   "law": "(!a&(a|!(b|(a&c)))) -> !(a|(b&!a))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a|(b&!(c&(a|d)))) -> !(a&(c|!b))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a|(b&(c|!(a|d)))) -> (!a|(b&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|b)&(c|!(a&d))) -> !(a|b)",
+   "census_blind": true
+  },
+  {
+   "law": "(a&!(b&(a|!a))) -> (a&!(a&b))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a|(b&!(a&b))) -> !(a&(b|!b))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a&(b|(c&!(a&d)))) -> (!a&(b|c))",
+   "census_blind": true
+  },
+  {
+   "law": "(a&!(b&(c|!a))) -> (a&!(b&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a&(b|!(c|(a&d)))) -> !(a|(c&!b))",
+   "census_blind": true
+  },
+  {
+   "law": "(a&(b|!(c&(a|!a)))) -> (a&(b|!(a&c)))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a&(b|!(a|c))) -> !(a|(c&!b))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|(b&!c))&(c|!b)) -> !(a|(b&!c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a|(b&!(a&c))) -> !(a&(c|!b))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&b)|(c&(a|!(a|c)))) -> (!(a&b)|(a&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&b)|(c&(a|!a))) -> (!(a&b)|(a&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(a|!(b|(c&!a))) -> (a|!(b|c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|b)&(a|(b&!b))) -> (!(a|b)&(a|b))",
+   "census_blind": true
+  },
+  {
+   "law": "((a|!(a&b))&(!a|(a&c))) -> (!a|(a&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(a|(b&!(c|(d&!a)))) -> (a|(b&!(c|d)))",
+   "census_blind": true
+  },
+  {
+   "law": "(a|(b&!(c&(d|!a)))) -> (a|(b&!c))",
+   "census_blind": true
+  },
+  {
+   "law": "(a&(b|!(c&(d|!a)))) -> (a&(b|!(c&d)))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|b)&(a|(c&!a))) -> (!(a|b)&(a|c))",
+   "census_blind": true
+  },
+  {
+   "law": "((a&!(b|c))|(!b&(a|!d))) -> !(b|(d&!a))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&b)|(a&(c|(b&!a)))) -> (!(a&b)|(a&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(a|!(b&(c|!(a&d)))) -> (a|!b)",
+   "census_blind": true
+  },
+  {
+   "law": "((a|(b|c))&((a&d)|(b&e))) -> ((a&d)|(b&e))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&b)|(c&(a|!b))) -> (!(a&b)|(a&c))",
+   "census_blind": true
+  },
+  {
+   "law": "((a&!(b|c))|(!b&(a|b))) -> (!b&(a|b))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&b)|(c&(a|(d&!b)))) -> (!(a&b)|(a&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(a&!(b&(c|(a&!a)))) -> (a&!(b&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|(b&c))|(d&!(a|b))) -> !(a|(b&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&b)|(!c&(!d|(e&!a)))) -> !(b&(a&(c|d)))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&b)|(c&(d|!a))) -> (!(a&b)|(c&d))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|b)&(c|(a&!a))) -> (!(a|b)&(a|c))",
+   "census_blind": true
+  },
+  {
+   "law": "(a&!(b&(c|!(a|b)))) -> (a&!(b&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a|b)&(a|(c&!b))) -> (!(a|b)&(a|c))",
+   "census_blind": true
+  },
+  {
+   "law": "(!(a&(b|!c))|(a&(c&!b))) -> !(a&(b|!c))",
+   "census_blind": true
+  },
+  {
+   "law": "(a|(b&!(b|(c&(d|!a))))) -> (a|(b&!(b|c)))",
+   "census_blind": true
+  },
+  {
+   "law": "((a|b)&((a&c)|(b&d))) -> ((a&c)|(b&d))",
+   "census_blind": true
+  },
+  {
+   "law": "(a&!(b&(c|(a&!(a|b))))) -> (a&!(b&c))",
+   "census_blind": true
+  },
+  {
+   "law": "(a&!(a&(b&(c|(d&!a))))) -> (a&!(a&(b&c)))",
+   "census_blind": true
+  },
+  {
+   "law": "(!a|(b&(!c|(a&(c&!(a|d)))))) -> !(a&(c|!b))",
+   "census_blind": true
+  }
+ ],
+ "seconds": 359.6
+}
