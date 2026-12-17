@@ -14,18 +14,38 @@ BURST_GAMMA     :: f64(0.25)
 MLM_GAMMA_DIR   :: f64(1.5)
 FUSION_ETA      :: f32(0.5)
 BSPL_TAYLOR_EPS :: f32(1.0e-4)
-MLM_SAT_ALPHA   :: f32(0.25) // Per-field bounded saturation of MLM normalized TF (cap = 1 + 1/alpha avg-length units)
-WTAAT_MAX_WINDOW :: 4096     // 4096 docs x 4 B = 16 KiB accumulator window (L1 resident)
+MLM_SAT_ALPHA     :: f32(0.25) // Per-field bounded saturation of MLM normalized TF (cap = 1 + 1/alpha avg-length units)
+WTAAT_MAX_WINDOW  :: 4096      // 4096 docs x 4 B = 16 KiB accumulator window (L1 resident)
+ZFSPL_K0          :: f32(1.2)  // v1.2 default hyperbola constant (overridden via Index_Config.zfspl_k0)
+ZFSPL_BURST_ALPHA :: f64(0.15) // Burstiness-only alpha coefficient (0.0 when ctf == df)
+ZFSPL_Y_SPLICE    :: f32(0.5)  // Splice boundary between exp2 and cancellation-free Horner series
+ZFSPL_E_SPLICE    :: f32(1.0e-3)
+LOG2_E            :: f32(1.44269504088896340736)
+
+Index_Config :: struct {
+	ib_delta:      f32, // v1.2: 0.50 | v1.3 primary: 0.10
+	ib_c:          f32, // 1.0
+	zfspl_k0:      f32, // v1.2: 1.2  | v1.3 primary: 1.0
+	mlm_gamma_dir: f32, // 1.5 (preserves MLM Spam_Dominance_Ceiling through lambda <= 0.222)
+}
+
+DEFAULT_INDEX_CONFIG_V12 :: Index_Config{ib_delta = 0.50, ib_c = 1.0, zfspl_k0 = 1.2, mlm_gamma_dir = 1.5}
+DEFAULT_INDEX_CONFIG_V13 :: Index_Config{ib_delta = 0.10, ib_c = 1.0, zfspl_k0 = 1.0, mlm_gamma_dir = 1.5}
 
 Scorer_Kind :: enum u8 {
-	SLGD_F_Plus  = 0, // A3: Bounded Bursty LGD-F+ (additive bits)
-	BSPL_F_Plus  = 1, // A4: Bounded Bursty Smoothed Power-Law (multiplicative bits)
-	LGD_F_DF     = 2, // A1: Unbounded LGD-F+ (lambda = df/N)
-	LGD_F_CTF    = 3, // A2: Unbounded LGD-F+ (lambda = ctf/N)
-	DPH_F        = 4, // B:  Laplace-guarded per-field hypergeometric DFR
-	MLM_QLD_Bits = 5, // C:  Fielded Mixture Dirichlet LM in bits
-	LXQ_Plus     = 6, // D1: Register-fused SLGD-F+ + MLM-QLD (bits)
-	BXQ_Plus     = 7, // D2: Register-fused BSPL-F+ + MLM-QLD (bits)
+	SLGD_F_Plus   = 0,  // A3: Bounded Bursty LGD-F+ (additive bits)
+	BSPL_F_Plus   = 1,  // A4: Bounded Bursty Smoothed Power-Law (multiplicative bits)
+	LGD_F_DF      = 2,  // A1: Unbounded LGD-F+ (lambda = df/N)
+	LGD_F_CTF     = 3,  // A2: Unbounded LGD-F+ (lambda = ctf/N)
+	DPH_F         = 4,  // B:  Laplace-guarded per-field hypergeometric DFR
+	MLM_QLD_Bits  = 5,  // C:  Fielded Mixture Dirichlet LM in bits
+	LXQ_Plus      = 6,  // D1: Register-fused SLGD-F+ + MLM-QLD (bits)
+	BXQ_Plus      = 7,  // D2: Register-fused BSPL-F+ + MLM-QLD (bits)
+	O_SLGD_F_Plus = 8,  // v1.2: Odds-parameterized Bounded Bursty LGD-F+ (zero-info floor closed)
+	ZF_SPL_F_Plus = 9,  // v1.2: Zero-Floor Single-Hyperbola Smoothed Power-Law
+	O_ZFX         = 10, // v1.2: Register-fused O-SLGD-F+ + ZF-SPL-F+ (zero negative prior)
+	O_LXQ_Plus    = 11, // v1.2: Register-fused O-SLGD-F+ + saturated MLM-QLD
+	ZF_BXQ_Plus   = 12, // v1.2: Register-fused ZF-SPL-F+ + saturated MLM-QLD
 }
 
 Traversal_Mode :: enum u8 {
@@ -83,6 +103,11 @@ Term_Meta :: struct {
 	alpha_burst_slgd:     f32, // 0.25 * (1 + 0.25 * ln(ctf / df))
 	alpha_burst_bspl:     f32, // 0.50 * (1 + 0.25 * ln(ctf / df))
 	inv_prob_c:           f32, // |C| / ctf(t) for MLM-QLD
+	rho_odds:             f32, // (N - df + 0.5) / (df + 0.5) > 0
+	ln_1p_rho:            f32, // ln(1 + rho)
+	log2_1p_rho:          f32, // log2(1 + rho)
+	c_spl_excess:         f32, // rho / ln(1 + rho) - 1.0 (cancellation-free f64 precompute)
+	alpha_burst_zfspl:    f32, // 0.15 * ln(max(1, ctf / df))
 }
 
 Query_Term :: struct {
@@ -178,12 +203,18 @@ Syve_Index :: struct {
 	avg_dl:         [MAX_FIELDS]f64,
 	alpha_dir:      [MAX_FIELDS]f64,
 	mu_dir:         [MAX_FIELDS]f64,
-	kappa_lxq:      f32,
-	kappa_bxq:      f32,
+	kappa_lxq:          f32,
+	kappa_bxq:          f32,
+	kappa_oz:           f32,
+	kappa_olxq:         f32,
+	kappa_zfbxq:        f32,
+	universal_acl_mask: u64, // Bitwise AND of all doc acl_masks (detects public-bit masks in 1 op)
 	mlm_ref:        [MAX_FIELDS]f32, // Per-field MLM multiplier of an average-length doc
 	mlm_inv_ref:    [MAX_FIELDS]f32,
-	active_scorer:  Scorer_Kind,
-	adaptive_cfg:   Adaptive_Config,
+	active_scorer:      Scorer_Kind,
+	cfg:                Index_Config,
+	zfspl_k0:           f32,
+	adaptive_cfg:       Adaptive_Config,
 
 	docs_hot:       []Doc_Hot,
 	docs_cold:      []Doc_Cold,

@@ -23,7 +23,10 @@ test_windowed_taat_skips_and_parity :: proc(t: ^testing.T) {
 	out_w := make([dynamic]Scored_Hit, 0, 64)
 	defer { delete(out_t); delete(out_w) }
 
-	for sc in ([]Scorer_Kind{.SLGD_F_Plus, .BSPL_F_Plus, .LXQ_Plus, .BXQ_Plus, .MLM_QLD_Bits}) {
+	for sc in ([]Scorer_Kind{
+		.SLGD_F_Plus, .BSPL_F_Plus, .LXQ_Plus, .BXQ_Plus, .MLM_QLD_Bits,
+		.O_SLGD_F_Plus, .ZF_SPL_F_Plus, .O_ZFX, .O_LXQ_Plus, .ZF_BXQ_Plus,
+	}) {
 		idx := syve_build_index(docs, terms, weights, sc)
 		defer syve_index_destroy(&idx)
 		idx.adaptive_cfg.wtaat_window = 256
@@ -100,5 +103,67 @@ test_adaptive_uses_dense_simd_taat_after_crossover :: proc(t: ^testing.T) {
 		testing.expect_value(t, out_adaptive[i].doc_id, out_exact[i].doc_id)
 		testing.expect_value(t, out_adaptive[i].order_key, out_exact[i].order_key)
 		testing.expect_value(t, transmute(u32)out_adaptive[i].score, transmute(u32)out_exact[i].score)
+	}
+}
+
+// Verify all 4 branches of the v1.3 Adaptive crossover router on N >= 32,768.
+@(test)
+test_adaptive_four_way_router :: proc(t: ^testing.T) {
+	N :: 33_000
+	docs := make([]Raw_Doc, N, context.temp_allocator)
+	posts := make([][dynamic]Raw_Posting, 16, context.temp_allocator)
+	for ti in 0 ..< 16 do posts[ti] = make([dynamic]Raw_Posting, 0, 512, context.temp_allocator)
+	for i in 0 ..< N {
+		acl: u64 = 0x8000_0000_0000_0000
+		if i % 100 == 0 do acl |= 0x01
+		docs[i] = Raw_Doc{ext_doc_id = u32(i), acl_mask = acl, field_len = {1, 2, 1, 64}}
+		if i % 64 == 0 {
+			for ti in 0 ..< 16 do append(&posts[ti], Raw_Posting{u32(i), {0, 0, 0, 1}})
+		}
+	}
+	terms: [16]Raw_Term_Input
+	for ti in 0 ..< 16 do terms[ti] = Raw_Term_Input{u64(0x700 + ti), posts[ti][:]}
+	idx := syve_build_index(docs, terms[:], [MAX_FIELDS]f32{4, 2, 1.5, 1}, .ZF_BXQ_Plus, DEFAULT_INDEX_CONFIG_V13)
+	defer syve_index_destroy(&idx)
+	ws := workspace_init(idx.num_docs, 128)
+	defer workspace_destroy(&ws)
+
+	out_a := make([dynamic]Scored_Hit, 0, 128)
+	out_e := make([dynamic]Scored_Hit, 0, 128)
+	defer { delete(out_a); delete(out_e) }
+
+	q3:  [3]Query_Term
+	q8:  [8]Query_Term
+	q16: [16]Query_Term
+	for i in 0 ..< 3  do q3[i]  = Query_Term{u32(i), 1.0, 0}
+	for i in 0 ..< 8  do q8[i]  = Query_Term{u32(i), 1.0, 0}
+	for i in 0 ..< 16 do q16[i] = Query_Term{u32(i), 1.0, 0}
+
+	// Branch 1: sparse restricted ACL (0x01) -> Exhaustive_TAAT
+	st1 := syve_search(&idx, &ws, q3[:], 0x01, 10, .ZF_BXQ_Plus, .Adaptive, &out_a)
+	testing.expect_value(t, st1.mode_used, Traversal_Mode.Exhaustive_TAAT)
+
+	// Branch 2: public ACL, len(q) <= 4 && k <= 24 -> Block_Max_MaxScore
+	st2 := syve_search(&idx, &ws, q3[:], 0x8000_0000_0000_0000, 10, .ZF_BXQ_Plus, .Adaptive, &out_a)
+	testing.expect_value(t, st2.mode_used, Traversal_Mode.Block_Max_MaxScore)
+	_ = syve_search(&idx, &ws, q3[:], 0x8000_0000_0000_0000, 10, .ZF_BXQ_Plus, .Exhaustive_TAAT, &out_e)
+	testing.expect_value(t, len(out_a), len(out_e))
+	for i in 0 ..< min(len(out_a), len(out_e)) {
+		testing.expect_value(t, out_a[i].doc_id, out_e[i].doc_id)
+		testing.expect_value(t, out_a[i].order_key, out_e[i].order_key)
+	}
+
+	// Branch 3: public ACL, 5 <= len(q) <= 12 -> Exhaustive_TAAT
+	st3 := syve_search(&idx, &ws, q8[:], 0x8000_0000_0000_0000, 10, .ZF_BXQ_Plus, .Adaptive, &out_a)
+	testing.expect_value(t, st3.mode_used, Traversal_Mode.Exhaustive_TAAT)
+
+	// Branch 4: public ACL, len(q) >= 13 -> Windowed_TAAT
+	st4 := syve_search(&idx, &ws, q16[:], 0x8000_0000_0000_0000, 100, .ZF_BXQ_Plus, .Adaptive, &out_a)
+	testing.expect_value(t, st4.mode_used, Traversal_Mode.Windowed_TAAT)
+	_ = syve_search(&idx, &ws, q16[:], 0x8000_0000_0000_0000, 100, .ZF_BXQ_Plus, .Exhaustive_TAAT, &out_e)
+	testing.expect_value(t, len(out_a), len(out_e))
+	for i in 0 ..< min(len(out_a), len(out_e)) {
+		testing.expect_value(t, out_a[i].doc_id, out_e[i].doc_id)
+		testing.expect_value(t, out_a[i].order_key, out_e[i].order_key)
 	}
 }

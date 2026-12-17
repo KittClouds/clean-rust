@@ -9,6 +9,8 @@ scorer_prior_scale :: #force_inline proc "contextless" (idx: ^Syve_Index, scorer
 	case .MLM_QLD_Bits: return 1.0
 	case .LXQ_Plus:     return FUSION_ETA * idx.kappa_lxq
 	case .BXQ_Plus:     return FUSION_ETA * idx.kappa_bxq
+	case .O_LXQ_Plus:   return FUSION_ETA * idx.kappa_olxq
+	case .ZF_BXQ_Plus:  return FUSION_ETA * idx.kappa_zfbxq
 	}
 	return 0.0
 }
@@ -31,9 +33,112 @@ compute_t_ib :: #force_inline proc "contextless" (
 // Per-field bounded MLM TF: x = tf * mlm_mul / ref (avg-length units, tf=1 avg doc -> 1.0), soft cap (1+a)x/(1+ax),
 // rescaled by ref. Keeps MLM-QLD's P(t|C) and beta(d) prior intact while capping per-field tf stuffing at (1+1/a)*ref.
 mlm_field_term :: #force_inline proc "contextless" (idx: ^Syve_Index, dh: ^Doc_Hot, f: int, tf: u16) -> f32 {
+	if tf == 0 do return 0.0
 	x := f32(tf) * dh.mlm_mul[f] * idx.mlm_inv_ref[f]
 	s := ((1.0 + MLM_SAT_ALPHA) * x) / (1.0 + MLM_SAT_ALPHA * x)
 	return s * idx.mlm_ref[f]
+}
+
+// 8-wide SIMD computation of t_ib and saturated t_mlm with strictly ONE docs_hot[d] load per doc.
+gather_8_t_ib_and_mlm :: #force_inline proc "contextless" (
+	idx:            ^Syve_Index,
+	d_arr:          [8]u32,
+	tfs:            ^[MAX_FIELDS][BLOCK_SIZE]u16,
+	slot:           int,
+	am:             u8,
+	query_acl_mask: u64,
+	need_ib:        bool,
+	need_mlm:       bool,
+) -> (v_tib: #simd[8]f32, v_tmlm: #simd[8]f32, any_auth: bool) {
+	if !need_mlm {
+		t_ib_arr: [8]f32
+		for k_i in 0 ..< 8 {
+			dh := &idx.docs_hot[d_arr[k_i]]
+			if (dh.acl_mask & query_acl_mask) != 0 {
+				any_auth = true
+				t_ib_arr[k_i] = compute_t_ib(dh, tfs, slot + k_i, am)
+			}
+		}
+		v_tib = transmute(#simd[8]f32)t_ib_arr
+		return
+	}
+
+	// Single docs_hot touch per doc for MLM / fused arms, followed by vectorized 8-wide saturation division.
+	t_ib_arr:  [8]f32
+	tf_mat:    [MAX_FIELDS][8]f32
+	mlm_mat:   [MAX_FIELDS][8]f32
+	active_nz: u8 = 0
+
+	for k_i in 0 ..< 8 {
+		dh := &idx.docs_hot[d_arr[k_i]]
+		if (dh.acl_mask & query_acl_mask) == 0 do continue
+		any_auth = true
+		s := slot + k_i
+		if (am & 0x01) != 0 {
+			tf0 := tfs[0][s]
+			if tf0 != 0 {
+				f0 := f32(tf0)
+				if need_ib do t_ib_arr[k_i] += f0 * dh.ib_mul[0]
+				tf_mat[0][k_i]  = f0
+				mlm_mat[0][k_i] = dh.mlm_mul[0]
+				active_nz |= 0x01
+			}
+		}
+		if (am & 0x02) != 0 {
+			tf1 := tfs[1][s]
+			if tf1 != 0 {
+				f1 := f32(tf1)
+				if need_ib do t_ib_arr[k_i] += f1 * dh.ib_mul[1]
+				tf_mat[1][k_i]  = f1
+				mlm_mat[1][k_i] = dh.mlm_mul[1]
+				active_nz |= 0x02
+			}
+		}
+		if (am & 0x04) != 0 {
+			tf2 := tfs[2][s]
+			if tf2 != 0 {
+				f2 := f32(tf2)
+				if need_ib do t_ib_arr[k_i] += f2 * dh.ib_mul[2]
+				tf_mat[2][k_i]  = f2
+				mlm_mat[2][k_i] = dh.mlm_mul[2]
+				active_nz |= 0x04
+			}
+		}
+		if (am & 0x08) != 0 {
+			tf3 := tfs[3][s]
+			if tf3 != 0 {
+				f3 := f32(tf3)
+				if need_ib do t_ib_arr[k_i] += f3 * dh.ib_mul[3]
+				tf_mat[3][k_i]  = f3
+				mlm_mat[3][k_i] = dh.mlm_mul[3]
+				active_nz |= 0x08
+			}
+		}
+	}
+	if !any_auth do return
+	v_tib = transmute(#simd[8]f32)t_ib_arr
+
+	ONE := (#simd[8]f32)(1.0)
+	VA  := (#simd[8]f32)(MLM_SAT_ALPHA)
+	V1A := (#simd[8]f32)(1.0 + MLM_SAT_ALPHA)
+
+	if (active_nz & 0x01) != 0 {
+		vx := (transmute(#simd[8]f32)tf_mat[0]) * (transmute(#simd[8]f32)mlm_mat[0]) * (#simd[8]f32)(idx.mlm_inv_ref[0])
+		v_tmlm += ((V1A * vx) / (ONE + VA * vx)) * (#simd[8]f32)(idx.mlm_ref[0])
+	}
+	if (active_nz & 0x02) != 0 {
+		vx := (transmute(#simd[8]f32)tf_mat[1]) * (transmute(#simd[8]f32)mlm_mat[1]) * (#simd[8]f32)(idx.mlm_inv_ref[1])
+		v_tmlm += ((V1A * vx) / (ONE + VA * vx)) * (#simd[8]f32)(idx.mlm_ref[1])
+	}
+	if (active_nz & 0x04) != 0 {
+		vx := (transmute(#simd[8]f32)tf_mat[2]) * (transmute(#simd[8]f32)mlm_mat[2]) * (#simd[8]f32)(idx.mlm_inv_ref[2])
+		v_tmlm += ((V1A * vx) / (ONE + VA * vx)) * (#simd[8]f32)(idx.mlm_ref[2])
+	}
+	if (active_nz & 0x08) != 0 {
+		vx := (transmute(#simd[8]f32)tf_mat[3]) * (transmute(#simd[8]f32)mlm_mat[3]) * (#simd[8]f32)(idx.mlm_inv_ref[3])
+		v_tmlm += ((V1A * vx) / (ONE + VA * vx)) * (#simd[8]f32)(idx.mlm_ref[3])
+	}
+	return
 }
 
 // Saturated MLM normalized TF over active fields in block.
@@ -113,6 +218,59 @@ score_bspl_from_t :: #force_inline proc "contextless" (t_ib: f32, meta: ^Term_Me
 	if r <= 0 do return 0.0
 	if r >= 1.0 do return 0.0
 	g := -fast_log2_f32(r)
+	return g if g > 0 else 0.0
+}
+
+// v1.2: Odds-parameterized Bounded Bursty LGD-F+ (closes IZ0 stopword floor leak).
+score_oslgd_from_t :: #force_inline proc "contextless" (t_ib: f32, meta: ^Term_Meta) -> f32 {
+	if t_ib <= 0 do return 0.0
+	s := sat_burst(t_ib, meta.alpha_burst_slgd)
+	g := fast_log2_f32(1.0 + s * meta.rho_odds)
+	return g if g > 0 else 0.0
+}
+
+// v1.2/v1.3: Cancellation-free & splice-smooth Zero-Floor Smoothed Power-Law (ZF-SPL-F+).
+score_zfspl_small_y_from_t :: #force_inline proc "contextless" (t_ib: f32, meta: ^Term_Meta, k0: f32) -> f32 {
+	if t_ib <= 0 do return 0.0
+	s := sat_burst(t_ib, meta.alpha_burst_zfspl)
+	one_minus_u := k0 / (k0 + s)
+	y := one_minus_u * meta.ln_1p_rho
+	q1 := y * (f32(0.5) + y * (f32(1.0 / 6.0) + y * (f32(1.0 / 24.0) + y * (f32(1.0 / 120.0) + y * (f32(1.0 / 720.0) + y * (f32(1.0 / 5040.0) + y * f32(1.0 / 40320.0)))))))
+	e := (meta.c_spl_excess - q1) / (1.0 + q1)
+	if e <= 0 do return 0.0
+	g: f32
+	if e >= ZFSPL_E_SPLICE {
+		g = fast_log2_f32(1.0 + e)
+	} else {
+		g = e * (1.0 - e * (f32(0.5) - e * f32(1.0 / 3.0))) * LOG2_E
+	}
+	return g if g > 0 else 0.0
+}
+
+score_zfspl_from_t :: #force_inline proc "contextless" (t_ib: f32, meta: ^Term_Meta, k0: f32) -> f32 {
+	if t_ib <= 0 do return 0.0
+	s := sat_burst(t_ib, meta.alpha_burst_zfspl)
+	one_minus_u := k0 / (k0 + s)
+	y := one_minus_u * meta.ln_1p_rho
+	g: f32
+	if y >= ZFSPL_Y_SPLICE {
+		z := one_minus_u * meta.log2_1p_rho
+		denom := fast_exp2_f32(z) - 1.0
+		if denom <= 0 do return 0.0
+		ratio := (one_minus_u * meta.rho_odds) / denom
+		if ratio <= 1.0 do return 0.0
+		g = fast_log2_f32(ratio)
+	} else {
+		// 7-term Horner for (exp(y) - 1)/y - 1: truncation error < 2.2e-8 (< 0.2 ULP) at y = 0.5
+		q1 := y * (f32(0.5) + y * (f32(1.0 / 6.0) + y * (f32(1.0 / 24.0) + y * (f32(1.0 / 120.0) + y * (f32(1.0 / 720.0) + y * (f32(1.0 / 5040.0) + y * f32(1.0 / 40320.0)))))))
+		e := (meta.c_spl_excess - q1) / (1.0 + q1)
+		if e <= 0 do return 0.0
+		if e >= ZFSPL_E_SPLICE {
+			g = fast_log2_f32(1.0 + e)
+		} else {
+			g = e * (1.0 - e * (f32(0.5) - e * f32(1.0 / 3.0))) * LOG2_E
+		}
+	}
 	return g if g > 0 else 0.0
 }
 
@@ -198,6 +356,32 @@ score_posting :: #force_inline proc "contextless" (
 		if g_lm < 0 do g_lm = 0.0
 		g := (1.0 - FUSION_ETA) * g_ib + FUSION_ETA * idx.kappa_bxq * g_lm
 		return g if g > 0 else 0.0
+	case .O_SLGD_F_Plus:
+		t_ib := compute_t_ib(dh, tfs, slot, active_mask)
+		return score_oslgd_from_t(t_ib, meta)
+	case .ZF_SPL_F_Plus:
+		t_ib := compute_t_ib(dh, tfs, slot, active_mask)
+		return score_zfspl_from_t(t_ib, meta, idx.zfspl_k0)
+	case .O_ZFX:
+		t_ib := compute_t_ib(dh, tfs, slot, active_mask)
+		g_o := score_oslgd_from_t(t_ib, meta)
+		g_zf := score_zfspl_from_t(t_ib, meta, idx.zfspl_k0)
+		g := (1.0 - FUSION_ETA) * g_o + FUSION_ETA * idx.kappa_oz * g_zf
+		return g if g > 0 else 0.0
+	case .O_LXQ_Plus:
+		t_ib, t_mlm := compute_t_ib_and_mlm(idx, dh, tfs, slot, active_mask)
+		g_ib := score_oslgd_from_t(t_ib, meta)
+		g_lm := fast_log2_f32(1.0 + t_mlm * meta.inv_prob_c) if t_mlm > 0 else f32(0.0)
+		if g_lm < 0 do g_lm = 0.0
+		g := (1.0 - FUSION_ETA) * g_ib + FUSION_ETA * idx.kappa_olxq * g_lm
+		return g if g > 0 else 0.0
+	case .ZF_BXQ_Plus:
+		t_ib, t_mlm := compute_t_ib_and_mlm(idx, dh, tfs, slot, active_mask)
+		g_ib := score_zfspl_from_t(t_ib, meta, idx.zfspl_k0)
+		g_lm := fast_log2_f32(1.0 + t_mlm * meta.inv_prob_c) if t_mlm > 0 else f32(0.0)
+		if g_lm < 0 do g_lm = 0.0
+		g := (1.0 - FUSION_ETA) * g_ib + FUSION_ETA * idx.kappa_zfbxq * g_lm
+		return g if g > 0 else 0.0
 	}
 	return 0.0
 }
@@ -206,13 +390,116 @@ score_posting :: #force_inline proc "contextless" (
 // Evaluates 8 contiguous postings in parallel using identical arithmetic to scalar score_posting.
 
 @(private)
+score_oslgd_x8 :: #force_inline proc "contextless" (v_tib: #simd[8]f32, meta: ^Term_Meta) -> #simd[8]f32 {
+	ZERO := (#simd[8]f32)(0.0)
+	ONE  := (#simd[8]f32)(1.0)
+	va := (#simd[8]f32)(meta.alpha_burst_slgd)
+	vs := ((ONE + va) * v_tib) / (ONE + va * v_tib)
+	varg := simd.max(ONE + vs * (#simd[8]f32)(meta.rho_odds), ONE)
+	vg := fast_log2_x8(varg)
+	valid := simd.lanes_gt(v_tib, ZERO) & simd.lanes_gt(vg, ZERO)
+	return simd.select(valid, vg, ZERO)
+}
+
+// Bit-exact exp2-free fast path for terms with ln_1p_rho < 0.5 (all postings guaranteed y < 0.5).
+@(private)
+score_zfspl_x8_small_y :: #force_inline proc "contextless" (v_tib: #simd[8]f32, meta: ^Term_Meta, k0: f32) -> #simd[8]f32 {
+	ZERO := (#simd[8]f32)(0.0)
+	ONE  := (#simd[8]f32)(1.0)
+	va := (#simd[8]f32)(meta.alpha_burst_zfspl)
+	vs := ((ONE + va) * v_tib) / (ONE + va * v_tib)
+	vk0 := (#simd[8]f32)(k0)
+	vomu := vk0 / (vk0 + vs)
+	vy := vomu * (#simd[8]f32)(meta.ln_1p_rho)
+
+	vq1 := vy * ((#simd[8]f32)(0.5) + vy * ((#simd[8]f32)(1.0 / 6.0) + vy * ((#simd[8]f32)(1.0 / 24.0) + vy * ((#simd[8]f32)(1.0 / 120.0) + vy * ((#simd[8]f32)(1.0 / 720.0) + vy * ((#simd[8]f32)(1.0 / 5040.0) + vy * (#simd[8]f32)(1.0 / 40320.0)))))))
+	ve := ((#simd[8]f32)(meta.c_spl_excess) - vq1) / (ONE + vq1)
+	ve_pos := simd.max(ve, ZERO)
+
+	vg_small: #simd[8]f32
+	if simd.reduce_min(ve_pos) >= ZFSPL_E_SPLICE {
+		vg_small = fast_log2_x8(ONE + ve_pos)
+	} else if simd.reduce_max(ve_pos) < ZFSPL_E_SPLICE {
+		vg_small = ve_pos * (ONE - ve_pos * ((#simd[8]f32)(0.5) - ve_pos * (#simd[8]f32)(1.0 / 3.0))) * (#simd[8]f32)(LOG2_E)
+	} else {
+		vg_ebig := fast_log2_x8(ONE + ve_pos)
+		vg_esml := ve_pos * (ONE - ve_pos * ((#simd[8]f32)(0.5) - ve_pos * (#simd[8]f32)(1.0 / 3.0))) * (#simd[8]f32)(LOG2_E)
+		vg_small = simd.select(simd.lanes_ge(ve_pos, (#simd[8]f32)(ZFSPL_E_SPLICE)), vg_ebig, vg_esml)
+	}
+	valid := simd.lanes_gt(v_tib, ZERO) & simd.lanes_gt(ve, ZERO) & simd.lanes_gt(vg_small, ZERO)
+	return simd.select(valid, vg_small, ZERO)
+}
+
+@(private)
+score_zfspl_x8 :: #force_inline proc "contextless" (v_tib: #simd[8]f32, meta: ^Term_Meta, k0: f32) -> #simd[8]f32 {
+	ZERO := (#simd[8]f32)(0.0)
+	ONE  := (#simd[8]f32)(1.0)
+	va := (#simd[8]f32)(meta.alpha_burst_zfspl)
+	vs := ((ONE + va) * v_tib) / (ONE + va * v_tib)
+	vk0 := (#simd[8]f32)(k0)
+	vomu := vk0 / (vk0 + vs)
+	vy := vomu * (#simd[8]f32)(meta.ln_1p_rho)
+
+	// Vector-uniform branch skipping: avoids executing BOTH exp2+log2 AND 7-term Horner+log2 on ~99% of chunks!
+	if simd.reduce_min(vy) >= ZFSPL_Y_SPLICE {
+		vz := vomu * (#simd[8]f32)(meta.log2_1p_rho)
+		vdenom := fast_exp2_x8(vz) - ONE
+		vdenom_safe := simd.max(vdenom, (#simd[8]f32)(1.0e-30))
+		vratio := (vomu * (#simd[8]f32)(meta.rho_odds)) / vdenom_safe
+		vratio_safe := simd.max(vratio, ONE)
+		vg_large := fast_log2_x8(vratio_safe)
+		valid := simd.lanes_gt(v_tib, ZERO) & simd.lanes_gt(vdenom, ZERO) & simd.lanes_gt(vratio, ONE) & simd.lanes_gt(vg_large, ZERO)
+		return simd.select(valid, vg_large, ZERO)
+	}
+	if simd.reduce_max(vy) < ZFSPL_Y_SPLICE {
+		vq1 := vy * ((#simd[8]f32)(0.5) + vy * ((#simd[8]f32)(1.0 / 6.0) + vy * ((#simd[8]f32)(1.0 / 24.0) + vy * ((#simd[8]f32)(1.0 / 120.0) + vy * ((#simd[8]f32)(1.0 / 720.0) + vy * ((#simd[8]f32)(1.0 / 5040.0) + vy * (#simd[8]f32)(1.0 / 40320.0)))))))
+		ve := ((#simd[8]f32)(meta.c_spl_excess) - vq1) / (ONE + vq1)
+		ve_pos := simd.max(ve, ZERO)
+		vg_small: #simd[8]f32
+		if simd.reduce_min(ve_pos) >= ZFSPL_E_SPLICE {
+			vg_small = fast_log2_x8(ONE + ve_pos)
+		} else if simd.reduce_max(ve_pos) < ZFSPL_E_SPLICE {
+			vg_small = ve_pos * (ONE - ve_pos * ((#simd[8]f32)(0.5) - ve_pos * (#simd[8]f32)(1.0 / 3.0))) * (#simd[8]f32)(LOG2_E)
+		} else {
+			vg_ebig := fast_log2_x8(ONE + ve_pos)
+			vg_esml := ve_pos * (ONE - ve_pos * ((#simd[8]f32)(0.5) - ve_pos * (#simd[8]f32)(1.0 / 3.0))) * (#simd[8]f32)(LOG2_E)
+			vg_small = simd.select(simd.lanes_ge(ve_pos, (#simd[8]f32)(ZFSPL_E_SPLICE)), vg_ebig, vg_esml)
+		}
+		valid := simd.lanes_gt(v_tib, ZERO) & simd.lanes_gt(ve, ZERO) & simd.lanes_gt(vg_small, ZERO)
+		return simd.select(valid, vg_small, ZERO)
+	}
+
+	// Mixed 8-lane chunk straddling y = 0.5: evaluate both and blend per lane
+	vz := vomu * (#simd[8]f32)(meta.log2_1p_rho)
+	vdenom := fast_exp2_x8(vz) - ONE
+	vdenom_safe := simd.max(vdenom, (#simd[8]f32)(1.0e-30))
+	vratio := (vomu * (#simd[8]f32)(meta.rho_odds)) / vdenom_safe
+	vratio_safe := simd.max(vratio, ONE)
+	vg_large := fast_log2_x8(vratio_safe)
+	vg_large = simd.select(simd.lanes_gt(vdenom, ZERO) & simd.lanes_gt(vratio, ONE), vg_large, ZERO)
+
+	vq1 := vy * ((#simd[8]f32)(0.5) + vy * ((#simd[8]f32)(1.0 / 6.0) + vy * ((#simd[8]f32)(1.0 / 24.0) + vy * ((#simd[8]f32)(1.0 / 120.0) + vy * ((#simd[8]f32)(1.0 / 720.0) + vy * ((#simd[8]f32)(1.0 / 5040.0) + vy * (#simd[8]f32)(1.0 / 40320.0)))))))
+	ve := ((#simd[8]f32)(meta.c_spl_excess) - vq1) / (ONE + vq1)
+	ve_pos := simd.max(ve, ZERO)
+	vg_ebig := fast_log2_x8(ONE + ve_pos)
+	vg_esml := ve_pos * (ONE - ve_pos * ((#simd[8]f32)(0.5) - ve_pos * (#simd[8]f32)(1.0 / 3.0))) * (#simd[8]f32)(LOG2_E)
+	vg_small := simd.select(simd.lanes_ge(ve_pos, (#simd[8]f32)(ZFSPL_E_SPLICE)), vg_ebig, vg_esml)
+	vg_small = simd.select(simd.lanes_gt(ve, ZERO), vg_small, ZERO)
+
+	vg := simd.select(simd.lanes_ge(vy, (#simd[8]f32)(ZFSPL_Y_SPLICE)), vg_large, vg_small)
+	valid := simd.lanes_gt(v_tib, ZERO) & simd.lanes_gt(vg, ZERO)
+	return simd.select(valid, vg, ZERO)
+}
+
+@(private)
 score_8_lanes :: #force_inline proc "contextless" (
-	idx:        ^Syve_Index,
-	d_arr:      [8]u32,
-	v_tib:      #simd[8]f32,
-	v_tmlm:     #simd[8]f32,
-	meta:       ^Term_Meta,
-	scorer:     Scorer_Kind,
+	idx:          ^Syve_Index,
+	d_arr:        [8]u32,
+	v_tib:        #simd[8]f32,
+	v_tmlm:       #simd[8]f32,
+	meta:         ^Term_Meta,
+	scorer:       Scorer_Kind,
+	small_y_only: bool = false,
 ) -> [8]f32 {
 	ZERO := (#simd[8]f32)(0.0)
 	ONE  := (#simd[8]f32)(1.0)
@@ -326,6 +613,33 @@ score_8_lanes :: #force_inline proc "contextless" (
 			res[i] = g if g > 0 else 0.0
 		}
 		return res
+	case .O_SLGD_F_Plus:
+		return transmute([8]f32)score_oslgd_x8(v_tib, meta)
+	case .ZF_SPL_F_Plus:
+		if small_y_only {
+			return transmute([8]f32)score_zfspl_x8_small_y(v_tib, meta, idx.zfspl_k0)
+		}
+		return transmute([8]f32)score_zfspl_x8(v_tib, meta, idx.zfspl_k0)
+	case .O_ZFX:
+		v_go := score_oslgd_x8(v_tib, meta)
+		v_gz := score_zfspl_x8_small_y(v_tib, meta, idx.zfspl_k0) if small_y_only else score_zfspl_x8(v_tib, meta, idx.zfspl_k0)
+		v_g := (#simd[8]f32)(1.0 - FUSION_ETA) * v_go + (#simd[8]f32)(FUSION_ETA * idx.kappa_oz) * v_gz
+		v_g = simd.max(v_g, ZERO)
+		return transmute([8]f32)v_g
+	case .O_LXQ_Plus:
+		v_gib := score_oslgd_x8(v_tib, meta)
+		v_lm_arg := simd.max(ONE + v_tmlm * (#simd[8]f32)(meta.inv_prob_c), ONE)
+		v_glm := simd.select(simd.lanes_gt(v_tmlm, ZERO), simd.max(fast_log2_x8(v_lm_arg), ZERO), ZERO)
+		v_g := (#simd[8]f32)(1.0 - FUSION_ETA) * v_gib + (#simd[8]f32)(FUSION_ETA * idx.kappa_olxq) * v_glm
+		v_g = simd.max(v_g, ZERO)
+		return transmute([8]f32)v_g
+	case .ZF_BXQ_Plus:
+		v_gib := score_zfspl_x8_small_y(v_tib, meta, idx.zfspl_k0) if small_y_only else score_zfspl_x8(v_tib, meta, idx.zfspl_k0)
+		v_lm_arg := simd.max(ONE + v_tmlm * (#simd[8]f32)(meta.inv_prob_c), ONE)
+		v_glm := simd.select(simd.lanes_gt(v_tmlm, ZERO), simd.max(fast_log2_x8(v_lm_arg), ZERO), ZERO)
+		v_g := (#simd[8]f32)(1.0 - FUSION_ETA) * v_gib + (#simd[8]f32)(FUSION_ETA * idx.kappa_zfbxq) * v_glm
+		v_g = simd.max(v_g, ZERO)
+		return transmute([8]f32)v_g
 	}
 	_ = d_arr
 	return res

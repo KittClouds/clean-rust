@@ -1,5 +1,6 @@
 package syve
 
+import "base:intrinsics"
 import "core:slice"
 
 workspace_init :: proc(num_docs: u32, max_k: int = 1024) -> Scorer_Workspace {
@@ -116,12 +117,15 @@ search_exhaustive_taat :: proc(
 	stamp := ws.cur_stamp
 
 	prior_coeff := scorer_prior_scale(idx, scorer) * sum_q_weight
+	need_ib  := scorer != .MLM_QLD_Bits
+	need_mlm := scorer == .MLM_QLD_Bits || scorer == .LXQ_Plus || scorer == .BXQ_Plus || scorer == .O_LXQ_Plus || scorer == .ZF_BXQ_Plus
 
 	for qt in qterms {
 		tm := &idx.terms[qt.term_id]
 		if tm.block_count == 0 do continue
 		end_blk := tm.first_block + tm.block_count
 		stats.blocks_total += u64(tm.block_count)
+		small_y_only := tm.ln_1p_rho < ZFSPL_Y_SPLICE
 
 		for bi in tm.first_block ..< end_blk {
 			hdr := &idx.blocks[bi]
@@ -137,33 +141,17 @@ search_exhaustive_taat :: proc(
 			slot := 0
 			if scorer != .DPH_F {
 				for slot + 8 <= n {
-					// Gather 8 docs & check ACL cleanly
 					d_arr: [8]u32
-					t_ib_arr: [8]f32
-					t_mlm_arr: [8]f32
-					any_auth := false
 					for k_i in 0 ..< 8 {
-						d := ws.decode_docs[slot + k_i]
-						d_arr[k_i] = d
-						dh := &idx.docs_hot[d]
-						if (dh.acl_mask & query_acl_mask) != 0 {
-							any_auth = true
-							#partial switch scorer {
-							case .MLM_QLD_Bits:
-								t_mlm_arr[k_i] = compute_t_mlm(idx, dh, &ws.decode_tfs, slot + k_i, am)
-							case .LXQ_Plus, .BXQ_Plus:
-								t_ib_arr[k_i], t_mlm_arr[k_i] = compute_t_ib_and_mlm(idx, dh, &ws.decode_tfs, slot + k_i, am)
-							case:
-								t_ib_arr[k_i] = compute_t_ib(dh, &ws.decode_tfs, slot + k_i, am)
-							}
-						}
+						d_arr[k_i] = ws.decode_docs[slot + k_i]
 					}
+					v_tib, v_tmlm, any_auth := gather_8_t_ib_and_mlm(idx, d_arr, &ws.decode_tfs, slot, am, query_acl_mask, need_ib, need_mlm)
 					if !any_auth {
 						stats.docs_acl_rejected += 8
 						slot += 8
 						continue
 					}
-					gains := score_8_lanes(idx, d_arr, transmute(#simd[8]f32)t_ib_arr, transmute(#simd[8]f32)t_mlm_arr, tm, scorer)
+					gains := score_8_lanes(idx, d_arr, v_tib, v_tmlm, tm, scorer, small_y_only)
 					for k_i in 0 ..< 8 {
 						d := d_arr[k_i]
 						dh := &idx.docs_hot[d]
@@ -737,9 +725,21 @@ syve_search :: proc(
 
 	eff_mode := mode
 	if eff_mode == .Adaptive {
-		// Current synthetic K4 crossover runs favor dense SIMD TAAT; keep W-TAAT explicit until
-		// repeated, representative query classes establish a stable win for its extra window work.
-		eff_mode = .Exhaustive_TAAT
+		// Empirical 4-way crossover router locked from a017 500K ZF_BXQ_Plus 5-rep medians:
+		// 1. Small corpora (N < 32,768) or sparse restricted ACL -> dense SIMD Exhaustive_TAAT
+		// 2. Short low-k public queries (len(q) <= 4 && k <= 24) -> Block_Max_MaxScore
+		// 3. Mid-length queries (len(q) <= 12) -> Exhaustive_TAAT (26.5/29.7ms vs 34.2/37.6ms W-TAAT)
+		// 4. Long queries (len(q) >= 13) -> decode-once L1-windowed TAAT
+		is_restricted_acl := (query_acl_mask & idx.universal_acl_mask) == 0 && intrinsics.count_ones(query_acl_mask) <= 2
+		if idx.num_docs < 32_768 || is_restricted_acl {
+			eff_mode = .Exhaustive_TAAT
+		} else if n_q <= 4 && k_in <= 24 {
+			eff_mode = .Block_Max_MaxScore
+		} else if n_q <= 12 {
+			eff_mode = .Exhaustive_TAAT
+		} else {
+			eff_mode = .Windowed_TAAT
+		}
 	}
 	// Safety guard: bound-based modes require block_max_gain tuned for `scorer`
 	if scorer != idx.active_scorer && (eff_mode == .Block_Max_WAND || eff_mode == .Block_Max_MaxScore || eff_mode == .Windowed_TAAT) {

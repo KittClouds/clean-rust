@@ -151,10 +151,10 @@ print_k3_report :: proc() {
 	fmt.println("{\"k3_regimes\":[")
 	for r in 0 ..< 4 {
 		res := run_gate_k3_regime(r)
-		fmt.printf("  {{\"regime\":\"%s\",\"arms\":[", regime_names[r])
-		for a in 0 ..< 11 {
+		fmt.printf("  {{\"regime\":\"%s\",\"weights\":[4.0,2.0,1.5,1.0],\"arms\":[", regime_names[r])
+		for a in 0 ..< K3_NUM_ARMS {
 			m := res[a]
-			comma := "," if a < 10 else ""
+			comma := "," if a < K3_NUM_ARMS - 1 else ""
 			fmt.printf("{{\"arm\":\"%s\",\"ndcg10\":%.4f,\"recall10\":%.4f,\"mrr10\":%.4f,\"decoy_rate\":%.4f}}%s",
 				k3_arm_name(a), m.ndcg10, m.recall10, m.mrr10, m.decoy_rate, comma)
 		}
@@ -174,6 +174,8 @@ main :: proc() {
 		a := args[ai]
 		if a == "--k3" {
 			mode_str = "k3"
+		} else if a == "--k3-real" {
+			mode_str = "k3-real"
 		} else if a == "--crossover" {
 			do_crossover = true
 		} else if a == "--docs" && ai + 1 < len(args) {
@@ -187,6 +189,10 @@ main :: proc() {
 		print_k3_report()
 		return
 	}
+	if mode_str == "k3-real" {
+		print_k3_real_report()
+		return
+	}
 
 	docs, raw_terms, post_pool, queries := generate_shared_corpus(n_docs)
 	defer {
@@ -198,7 +204,7 @@ main :: proc() {
 
 	weights := [sy.MAX_FIELDS]f32{4.0, 2.0, 1.5, 1.0}
 	t_bld := time.tick_now()
-	idx := sy.syve_build_index(docs, raw_terms, weights, .SLGD_F_Plus)
+	idx := sy.syve_build_index(docs, raw_terms, weights, .SLGD_F_Plus, sy.DEFAULT_INDEX_CONFIG_V13)
 	build_ms := time.duration_milliseconds(time.tick_since(t_bld))
 	defer sy.syve_index_destroy(&idx)
 
@@ -279,28 +285,34 @@ main :: proc() {
 		return
 	}
 
-	slgd_sw, slgd_p50, slgd_p95, slgd_acl, slgd_bnd := run_syve_sweep(&idx, &ws, queries, &hits, .SLGD_F_Plus, .Adaptive)
-	bspl_sw, bspl_p50, bspl_p95, _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .BSPL_F_Plus, .Adaptive)
-	qld_sw,  qld_p50,  qld_p95,  _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .MLM_QLD_Bits, .Adaptive)
-	lxq_sw,  lxq_p50,  lxq_p95,  _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .LXQ_Plus, .Adaptive)
-	bxq_sw,  bxq_p50,  bxq_p95,  _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .BXQ_Plus, .Adaptive)
+	slgd_sw,  slgd_p50,  slgd_p95,  slgd_acl, slgd_bnd := run_syve_sweep(&idx, &ws, queries, &hits, .SLGD_F_Plus,   .Adaptive)
+	bspl_sw,  bspl_p50,  bspl_p95,  _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .BSPL_F_Plus,   .Adaptive)
+	qld_sw,   qld_p50,   qld_p95,   _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .MLM_QLD_Bits,  .Adaptive)
+	lxq_sw,   lxq_p50,   lxq_p95,   _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .LXQ_Plus,      .Adaptive)
+	bxq_sw,   bxq_p50,   bxq_p95,   _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .BXQ_Plus,      .Adaptive)
+	oslgd_sw, oslgd_p50, oslgd_p95, _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .O_SLGD_F_Plus, .Adaptive)
+	zfspl_sw, zfspl_p50, zfspl_p95, _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .ZF_SPL_F_Plus, .Adaptive)
+	ozfx_sw,  ozfx_p50,  ozfx_p95,  _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .O_ZFX,         .Adaptive)
+	olxq_sw,  olxq_p50,  olxq_p95,  _, _               := run_syve_sweep(&idx, &ws, queries, &hits, .O_LXQ_Plus,    .Adaptive)
+	zfbxq_sw, zfbxq_p50, zfbxq_p95, zfbxq_acl, _       := run_syve_sweep(&idx, &ws, queries, &hits, .ZF_BXQ_Plus,   .Adaptive)
 
-	// Map BMW vs BMM vs TAAT crossover grid if requested (100K scale)
+	// Map TAAT vs W-TAAT vs BMW vs BMM vs 3-Way Adaptive crossover grid if requested (100K / 500K)
 	sb := strings.builder_make()
 	defer strings.builder_destroy(&sb)
 	if do_crossover {
-		sy.syve_retune_scorer(&idx, .BXQ_Plus)
+		sy.syve_retune_scorer(&idx, .ZF_BXQ_Plus)
 		buckets := [5]string{"short_2to4_k10", "mid_5to12_k10", "mid_5to12_k100", "long_16to32_k100", "acl1pct_4to8_k10"}
 		strings.write_string(&sb, "[")
 		for bi in 0 ..< 5 {
 			b_q := queries[bi * 32 : (bi + 1) * 32]
-			taat_ms, _, _, _, _ := run_syve_sweep(&idx, &ws, b_q, &hits, .BXQ_Plus, .Exhaustive_TAAT)
-			wt_ms,   _, _, _, _ := run_syve_sweep(&idx, &ws, b_q, &hits, .BXQ_Plus, .Windowed_TAAT)
-			bmw_ms,  _, _, _, _ := run_syve_sweep(&idx, &ws, b_q, &hits, .BXQ_Plus, .Block_Max_WAND)
-			bmm_ms,  _, _, _, _ := run_syve_sweep(&idx, &ws, b_q, &hits, .BXQ_Plus, .Block_Max_MaxScore)
+			taat_ms, _, _, _, _ := run_syve_sweep(&idx, &ws, b_q, &hits, .ZF_BXQ_Plus, .Exhaustive_TAAT)
+			wt_ms,   _, _, _, _ := run_syve_sweep(&idx, &ws, b_q, &hits, .ZF_BXQ_Plus, .Windowed_TAAT)
+			bmw_ms,  _, _, _, _ := run_syve_sweep(&idx, &ws, b_q, &hits, .ZF_BXQ_Plus, .Block_Max_WAND)
+			bmm_ms,  _, _, _, _ := run_syve_sweep(&idx, &ws, b_q, &hits, .ZF_BXQ_Plus, .Block_Max_MaxScore)
+			adp_ms,  _, _, _, _ := run_syve_sweep(&idx, &ws, b_q, &hits, .ZF_BXQ_Plus, .Adaptive)
 			comma := "," if bi < 4 else ""
-			fmt.sbprintf(&sb, "{{\"slice\":\"%s\",\"taat_ms\":%.3f,\"wtaat_ms\":%.3f,\"bmw_ms\":%.3f,\"bmm_ms\":%.3f}}%s",
-				buckets[bi], taat_ms, wt_ms, bmw_ms, bmm_ms, comma)
+			fmt.sbprintf(&sb, "{{\"slice\":\"%s\",\"taat_ms\":%.3f,\"wtaat_ms\":%.3f,\"bmw_ms\":%.3f,\"bmm_ms\":%.3f,\"adaptive_ms\":%.3f}}%s",
+				buckets[bi], taat_ms, wt_ms, bmw_ms, bmm_ms, adp_ms, comma)
 		}
 		strings.write_string(&sb, "]")
 	} else {
@@ -308,7 +320,7 @@ main :: proc() {
 	}
 
 	fmt.printf(
-		"{{\"docs\":%d,\"queries\":%d,\"build_ms\":%.3f,\"opp0_top0\":%d,\"odin_opp0_ms\":%.3f,\"odin_opp0_p50_us\":%.2f,\"odin_opp0_p95_us\":%.2f,\"slgd_ms\":%.3f,\"slgd_p50_us\":%.2f,\"slgd_p95_us\":%.2f,\"bspl_ms\":%.3f,\"bspl_p50_us\":%.2f,\"bspl_p95_us\":%.2f,\"qld_ms\":%.3f,\"qld_p50_us\":%.2f,\"qld_p95_us\":%.2f,\"lxq_ms\":%.3f,\"lxq_p50_us\":%.2f,\"lxq_p95_us\":%.2f,\"bxq_ms\":%.3f,\"bxq_p50_us\":%.2f,\"bxq_p95_us\":%.2f,\"acl_skip_pct\":%.2f,\"bound_skip_pct\":%.2f,\"crossover\":%s}}\n",
+		"{{\"docs\":%d,\"queries\":%d,\"build_ms\":%.3f,\"opp0_top0\":%d,\"odin_opp0_ms\":%.3f,\"odin_opp0_p50_us\":%.2f,\"odin_opp0_p95_us\":%.2f,\"slgd_ms\":%.3f,\"slgd_p50_us\":%.2f,\"slgd_p95_us\":%.2f,\"bspl_ms\":%.3f,\"bspl_p50_us\":%.2f,\"bspl_p95_us\":%.2f,\"qld_ms\":%.3f,\"qld_p50_us\":%.2f,\"qld_p95_us\":%.2f,\"lxq_ms\":%.3f,\"lxq_p50_us\":%.2f,\"lxq_p95_us\":%.2f,\"bxq_ms\":%.3f,\"bxq_p50_us\":%.2f,\"bxq_p95_us\":%.2f,\"o_slgd_ms\":%.3f,\"o_slgd_p50_us\":%.2f,\"o_slgd_p95_us\":%.2f,\"zf_spl_ms\":%.3f,\"zf_spl_p50_us\":%.2f,\"zf_spl_p95_us\":%.2f,\"o_zfx_ms\":%.3f,\"o_zfx_p50_us\":%.2f,\"o_zfx_p95_us\":%.2f,\"o_lxq_ms\":%.3f,\"o_lxq_p50_us\":%.2f,\"o_lxq_p95_us\":%.2f,\"zf_bxq_ms\":%.3f,\"zf_bxq_p50_us\":%.2f,\"zf_bxq_p95_us\":%.2f,\"acl_skip_pct\":%.2f,\"zf_bxq_acl_skip_pct\":%.2f,\"bound_skip_pct\":%.2f,\"crossover\":%s}}\n",
 		n_docs, len(queries), build_ms, opp0_top0,
 		opp_sweep_ms, opp_p50, opp_p95,
 		slgd_sw, slgd_p50, slgd_p95,
@@ -316,7 +328,12 @@ main :: proc() {
 		qld_sw, qld_p50, qld_p95,
 		lxq_sw, lxq_p50, lxq_p95,
 		bxq_sw, bxq_p50, bxq_p95,
-		slgd_acl, slgd_bnd,
+		oslgd_sw, oslgd_p50, oslgd_p95,
+		zfspl_sw, zfspl_p50, zfspl_p95,
+		ozfx_sw, ozfx_p50, ozfx_p95,
+		olxq_sw, olxq_p50, olxq_p95,
+		zfbxq_sw, zfbxq_p50, zfbxq_p95,
+		slgd_acl, zfbxq_acl, slgd_bnd,
 		strings.to_string(sb),
 	)
 	_ = mem.Allocator{}

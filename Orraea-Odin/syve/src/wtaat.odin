@@ -17,27 +17,21 @@ block_gains :: proc "contextless" (
 ) {
 	slot := lo
 	if scorer != .DPH_F {
+		need_ib  := scorer != .MLM_QLD_Bits
+		need_mlm := scorer == .MLM_QLD_Bits || scorer == .LXQ_Plus || scorer == .BXQ_Plus || scorer == .O_LXQ_Plus || scorer == .ZF_BXQ_Plus
+		small_y_only := tm.ln_1p_rho < ZFSPL_Y_SPLICE
 		for slot + 8 <= hi {
-			d_arr:     [8]u32
-			t_ib_arr:  [8]f32
-			t_mlm_arr: [8]f32
+			d_arr: [8]u32
 			for k_i in 0 ..< 8 {
-				d := docs[slot + k_i]
-				d_arr[k_i] = d
-				dh := &idx.docs_hot[d]
-				if (dh.acl_mask & acl) != 0 {
-					#partial switch scorer {
-					case .MLM_QLD_Bits:
-						t_mlm_arr[k_i] = compute_t_mlm(idx, dh, tfs, slot + k_i, am)
-					case .LXQ_Plus, .BXQ_Plus:
-						t_ib_arr[k_i], t_mlm_arr[k_i] = compute_t_ib_and_mlm(idx, dh, tfs, slot + k_i, am)
-					case:
-						t_ib_arr[k_i] = compute_t_ib(dh, tfs, slot + k_i, am)
-					}
-				}
+				d_arr[k_i] = docs[slot + k_i]
 			}
-			g := score_8_lanes(idx, d_arr, transmute(#simd[8]f32)t_ib_arr, transmute(#simd[8]f32)t_mlm_arr, tm, scorer)
-			for k_i in 0 ..< 8 do gains[slot + k_i] = g[k_i]
+			v_tib, v_tmlm, any_auth := gather_8_t_ib_and_mlm(idx, d_arr, tfs, slot, am, acl, need_ib, need_mlm)
+			if any_auth {
+				g := score_8_lanes(idx, d_arr, v_tib, v_tmlm, tm, scorer, small_y_only)
+				for k_i in 0 ..< 8 do gains[slot + k_i] = g[k_i]
+			} else {
+				for k_i in 0 ..< 8 do gains[slot + k_i] = 0.0
+			}
 			slot += 8
 		}
 	}
@@ -47,11 +41,9 @@ block_gains :: proc "contextless" (
 	}
 }
 
-// L1-windowed SIMD block-TAAT. Docs are processed in fixed windows of `wtaat_window` internal doc ids; each
-// window uses a 16 KiB accumulator plus a touched-bitset (no stamp array). Terms are applied in query order inside
-// each window, so per-doc float summation order is identical to Exhaustive_TAAT (bit-exact). A whole window is
-// skipped when its conservative upper bound (sum of per-term max block_max_gain over ACL-visible overlapping blocks
-// + negative-prior horizon) is strictly < theta.
+// L1-windowed SIMD block-TAAT with decode-once cursor caching across spanning multi-window blocks.
+// Each window uses a 16 KiB accumulator plus a touched-bitset (no stamp array) and skips whole windows
+// when conservative UB < theta.
 search_wtaat :: proc(
 	idx:            ^Syve_Index,
 	ws:             ^Scorer_Workspace,
@@ -71,12 +63,16 @@ search_wtaat :: proc(
 	words := win / 64
 
 	n_q := len(qterms)
-	blk:     [MAX_QUERY_TERMS]u32
-	blk_end: [MAX_QUERY_TERMS]u32
 	for qt, i in qterms {
 		tm := &idx.terms[qt.term_id]
-		blk[i] = tm.first_block
-		blk_end[i] = tm.first_block + tm.block_count
+		ws.bm_cursors[i] = BM_Cursor_State{
+			term_idx    = i,
+			q_weight    = qt.q_weight,
+			meta        = tm^,
+			cur_blk     = tm.first_block,
+			end_blk     = tm.first_block + tm.block_count,
+			blk_decoded = false,
+		}
 		stats.blocks_total += u64(tm.block_count)
 	}
 
@@ -87,11 +83,15 @@ search_wtaat :: proc(
 	win_lo := 0
 
 	for {
-		// Jump straight to the next window that contains any remaining posting block.
+		// Jump directly to the next window containing any unvisited posting/block.
 		next_min := max(int)
 		for i in 0 ..< n_q {
-			if blk[i] < blk_end[i] {
-				mn := int(idx.blocks[blk[i]].min_doc_id)
+			c := &ws.bm_cursors[i]
+			if c.blk_decoded && c.doc_pos < c.doc_cnt {
+				mn := int(c.docs[c.doc_pos])
+				if mn < next_min do next_min = mn
+			} else if c.cur_blk < c.end_blk {
+				mn := int(idx.blocks[c.cur_blk].min_doc_id)
 				if mn < next_min do next_min = mn
 			}
 		}
@@ -106,10 +106,11 @@ search_wtaat :: proc(
 		max_np: f32 = -max(f32)
 		any_contrib := false
 		for i in 0 ..< n_q {
+			c := &ws.bm_cursors[i]
 			term_ub: f32 = 0.0
 			touched := false
-			b := blk[i]
-			for b < blk_end[i] && int(idx.blocks[b].min_doc_id) <= win_hi {
+			b := c.cur_blk
+			for b < c.end_blk && int(idx.blocks[b].min_doc_id) <= win_hi {
 				h := &idx.blocks[b]
 				if (h.block_acl_mask_or & query_acl_mask) != 0 {
 					if h.block_max_gain > term_ub do term_ub = h.block_max_gain
@@ -137,24 +138,34 @@ search_wtaat :: proc(
 			for wi in 0 ..< words do ws.win_bits[wi] = 0
 
 			for i in 0 ..< n_q {
+				c := &ws.bm_cursors[i]
 				tm := &idx.terms[qterms[i].term_id]
 				qw := qterms[i].q_weight
-				b := blk[i]
-				for b < blk_end[i] && int(idx.blocks[b].min_doc_id) <= win_hi {
-					h := &idx.blocks[b]
+				for c.cur_blk < c.end_blk && int(idx.blocks[c.cur_blk].min_doc_id) <= win_hi {
+					h := &idx.blocks[c.cur_blk]
 					if (h.block_acl_mask_or & query_acl_mask) == 0 {
-						b += 1
+						stats.blocks_acl_skipped += 1
+						c.cur_blk += 1
+						c.blk_decoded = false
+						c.doc_pos = 0
 						continue
 					}
-					n := decode_posting_block(idx.arena, h, &ws.decode_docs, &ws.decode_tfs)
-					stats.blocks_decoded += 1
-					lo, _ := find_doc_in_decoded(ws.decode_docs[:n], 0, n, u32(win_lo))
+					if !c.blk_decoded {
+						c.doc_cnt = decode_posting_block(idx.arena, h, &c.docs, &c.tfs)
+						stats.blocks_decoded += 1
+						c.blk_decoded = true
+						c.doc_pos = 0
+					}
+					if c.doc_pos < c.doc_cnt && int(c.docs[c.doc_pos]) < win_lo {
+						c.doc_pos, _ = find_doc_in_decoded(c.docs[:c.doc_cnt], c.doc_pos, c.doc_cnt, u32(win_lo))
+					}
+					lo := c.doc_pos
 					hi_t := u32(min(win_hi + 1, int(max(u32))))
-					hi, _ := find_doc_in_decoded(ws.decode_docs[:n], lo, n, hi_t)
+					hi, _ := find_doc_in_decoded(c.docs[:c.doc_cnt], lo, c.doc_cnt, hi_t)
 					if lo < hi {
-						block_gains(idx, &ws.decode_docs, &ws.decode_tfs, tm, h.active_fields_mask, scorer, lo, hi, query_acl_mask, &gains)
+						block_gains(idx, &c.docs, &c.tfs, tm, h.active_fields_mask, scorer, lo, hi, query_acl_mask, &gains)
 						for s in lo ..< hi {
-							d := ws.decode_docs[s]
+							d := c.docs[s]
 							dh := &idx.docs_hot[d]
 							if (dh.acl_mask & query_acl_mask) == 0 {
 								stats.docs_acl_rejected += 1
@@ -172,8 +183,16 @@ search_wtaat :: proc(
 							}
 							stats.docs_scored += 1
 						}
+						c.doc_pos = hi
 					}
-					b += 1
+					if c.doc_pos >= c.doc_cnt {
+						c.cur_blk += 1
+						c.blk_decoded = false
+						c.doc_pos = 0
+					} else {
+						// Spanning block continues in a later window; keep decoded cache and exit inner loop.
+						break
+					}
 				}
 			}
 
@@ -193,17 +212,21 @@ search_wtaat :: proc(
 					theta, has_theta = heap_push_topk(ws, hit, k)
 				}
 			}
-		}
-
-		// Blocks ending inside this window are fully consumed (processed or skipped); count ACL skips exactly once per block.
-		for i in 0 ..< n_q {
-			for blk[i] < blk_end[i] && int(idx.blocks[blk[i]].max_doc_id) <= win_hi {
-				if (idx.blocks[blk[i]].block_acl_mask_or & query_acl_mask) == 0 {
-					stats.blocks_acl_skipped += 1
+		} else {
+			// Window skipped: advance past blocks ending inside this window and count ACL skips once per block.
+			for i in 0 ..< n_q {
+				c := &ws.bm_cursors[i]
+				for c.cur_blk < c.end_blk && int(idx.blocks[c.cur_blk].max_doc_id) <= win_hi {
+					if (idx.blocks[c.cur_blk].block_acl_mask_or & query_acl_mask) == 0 {
+						stats.blocks_acl_skipped += 1
+					}
+					c.cur_blk += 1
+					c.blk_decoded = false
+					c.doc_pos = 0
 				}
-				blk[i] += 1
 			}
 		}
+
 		win_lo += win
 	}
 

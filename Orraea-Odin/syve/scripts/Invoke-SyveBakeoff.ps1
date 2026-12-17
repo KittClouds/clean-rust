@@ -57,8 +57,9 @@ $RustHash = (Get-FileHash -Path $RustBenchExe -Algorithm SHA256).Hash.ToLowerInv
 Write-Host "  Odin exe sha256: $OdinHash"
 Write-Host "  Rust exe sha256: $RustHash"
 
-Write-Host "[3/4] Running Gate K3 (4-regime quality shootout, unigram-only)..."
+Write-Host "[3/4] Running Gate K3 (4-regime quality shootout) + K3-Real (NEON S01 & Gate4 R2.3)..."
 $k3Json = (& $OdinBenchExe --k3) | Out-String | ConvertFrom-Json
+$k3RealJson = (& $OdinBenchExe --k3-real) | Out-String | ConvertFrom-Json
 
 function Get-Median([double[]]$vals) {
     $sorted = $vals | Sort-Object
@@ -95,36 +96,70 @@ foreach ($sc in $scales) {
         }
         $odinRuns += $oObj
         $rustRuns += $rObj
-        Write-Host ("  Scale {0,6} Rep {1}: Rust={2,6:N2}ms | SLGD={3,5:N2}ms | BSPL={4,5:N2}ms | BXQ+={5,5:N2}ms | LXQ+={6,5:N2}ms | ACLskip={7:N1}%" -f `
-            $sc, $rep, $rObj.rust_bm25f_ms, $oObj.slgd_ms, $oObj.bspl_ms, $oObj.bxq_ms, $oObj.lxq_ms, $oObj.acl_skip_pct)
+        Write-Host ("  Scale {0,6} Rep {1}: Rust={2,6:N2}ms | O-SLGD={3,6:N2}ms | ZF-SPL={4,6:N2}ms | O-ZFX={5,6:N2}ms | O-LXQ+={6,6:N2}ms | ZF-BXQ+={7,6:N2}ms | ACLskip={8:N1}%" -f `
+            $sc, $rep, $rObj.rust_bm25f_ms, $oObj.o_slgd_ms, $oObj.zf_spl_ms, $oObj.o_zfx_ms, $oObj.o_lxq_ms, $oObj.zf_bxq_ms, $oObj.zf_bxq_acl_skip_pct)
     }
 
-    $medRust = [math]::Round((Get-Median ($rustRuns | ForEach-Object { [double]$_.rust_bm25f_ms })), 3)
+    $medRust    = [math]::Round((Get-Median ($rustRuns | ForEach-Object { [double]$_.rust_bm25f_ms })), 3)
     $medOdinOpp = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.odin_opp0_ms })), 3)
-    $medSlgd = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.slgd_ms })), 3)
-    $medBspl = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.bspl_ms })), 3)
-    $medQld  = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.qld_ms })), 3)
-    $medLxq  = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.lxq_ms })), 3)
-    $medBxq  = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.bxq_ms })), 3)
+    $medSlgd    = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.slgd_ms })), 3)
+    $medBspl    = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.bspl_ms })), 3)
+    $medQld     = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.qld_ms })), 3)
+    $medLxq     = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.lxq_ms })), 3)
+    $medBxq     = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.bxq_ms })), 3)
+    $medOSlgd   = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.o_slgd_ms })), 3)
+    $medZfSpl   = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.zf_spl_ms })), 3)
+    $medOZfx    = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.o_zfx_ms })), 3)
+    $medOLxq    = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.o_lxq_ms })), 3)
+    $medZfBxq   = [math]::Round((Get-Median ($odinRuns | ForEach-Object { [double]$_.zf_bxq_ms })), 3)
 
     $k4Results["scale_$sc"] = [ordered]@{
-        docs                     = $sc
-        queries                  = $odinRuns[0].queries
-        rust_bm25f_median_ms     = $medRust
-        odin_opp0_median_ms      = $medOdinOpp
-        slgd_median_ms           = $medSlgd
-        bspl_median_ms           = $medBspl
-        mlm_qld_median_ms        = $medQld
-        lxq_median_ms            = $medLxq
-        bxq_median_ms            = $medBxq
-        speedup_slgd_vs_rust     = [math]::Round($medRust / $medSlgd, 2)
-        speedup_bxq_vs_rust      = [math]::Round($medRust / $medBxq, 2)
-        lxq_overhead_vs_slgd_pct = [math]::Round((($medLxq - $medSlgd) / $medSlgd) * 100.0, 2)
-        bxq_overhead_vs_bspl_pct = [math]::Round((($medBxq - $medBspl) / $medBspl) * 100.0, 2)
-        acl_1pct_skip_pct        = $odinRuns[0].acl_skip_pct
-        odin_runs                = $odinRuns
-        rust_runs                = $rustRuns
-        crossover_runs           = $crossoverRuns
+        docs                         = $sc
+        queries                      = $odinRuns[0].queries
+        index_config                 = "v1.3 (ib_delta=0.10, ib_c=1.0, zfspl_k0=1.0, mlm_gamma_dir=1.5)"
+        rust_bm25f_median_ms         = $medRust
+        odin_opp0_median_ms          = $medOdinOpp
+        slgd_median_ms               = $medSlgd
+        bspl_median_ms               = $medBspl
+        mlm_qld_median_ms            = $medQld
+        lxq_median_ms                = $medLxq
+        bxq_median_ms                = $medBxq
+        o_slgd_median_ms             = $medOSlgd
+        zf_spl_median_ms             = $medZfSpl
+        o_zfx_median_ms              = $medOZfx
+        o_lxq_median_ms              = $medOLxq
+        zf_bxq_median_ms             = $medZfBxq
+        speedup_slgd_vs_rust         = [math]::Round($medRust / $medSlgd, 2)
+        speedup_bxq_vs_rust          = [math]::Round($medRust / $medBxq, 2)
+        speedup_oslgd_vs_rust        = [math]::Round($medRust / $medOSlgd, 2)
+        speedup_zfspl_vs_rust        = [math]::Round($medRust / $medZfSpl, 2)
+        speedup_ozfx_vs_rust         = [math]::Round($medRust / $medOZfx, 2)
+        speedup_olxq_vs_rust         = [math]::Round($medRust / $medOLxq, 2)
+        speedup_zfbxq_vs_rust        = [math]::Round($medRust / $medZfBxq, 2)
+        lxq_overhead_vs_slgd_pct     = [math]::Round((($medLxq - $medSlgd) / $medSlgd) * 100.0, 2)
+        bxq_overhead_vs_bspl_pct     = [math]::Round((($medBxq - $medBspl) / $medBspl) * 100.0, 2)
+        ozfx_overhead_vs_oslgd_pct   = [math]::Round((($medOZfx - $medOSlgd) / $medOSlgd) * 100.0, 2)
+        ozfx_overhead_vs_zfspl_pct   = [math]::Round((($medOZfx - $medZfSpl) / $medZfSpl) * 100.0, 2)
+        olxq_overhead_vs_oslgd_pct   = [math]::Round((($medOLxq - $medOSlgd) / $medOSlgd) * 100.0, 2)
+        zfbxq_overhead_vs_zfspl_pct  = [math]::Round((($medZfBxq - $medZfSpl) / $medZfSpl) * 100.0, 2)
+        acl_1pct_skip_pct            = $odinRuns[0].acl_skip_pct
+        zf_bxq_acl_1pct_skip_pct     = $odinRuns[0].zf_bxq_acl_skip_pct
+        odin_runs                    = $odinRuns
+        rust_runs                    = $rustRuns
+        crossover_runs               = $crossoverRuns
+    }
+    if ($sc -eq 500000) {
+        $k4Results["scale_$sc"]["a017_vs_a018_hoist_speedup"] = [ordered]@{
+            a017_zf_spl_ms    = 323.191
+            a018_zf_spl_ms    = $medZfSpl
+            zf_spl_speedup_x  = [math]::Round(323.191 / $medZfSpl, 3)
+            a017_o_zfx_ms     = 341.207
+            a018_o_zfx_ms     = $medOZfx
+            o_zfx_speedup_x   = [math]::Round(341.207 / $medOZfx, 3)
+            a017_zf_bxq_ms    = 399.135
+            a018_zf_bxq_ms    = $medZfBxq
+            zf_bxq_speedup_x  = [math]::Round(399.135 / $medZfBxq, 3)
+        }
     }
 }
 
@@ -139,6 +174,7 @@ $receipt = [ordered]@{
     source_manifest = "results/SYVE-SOURCE-MANIFEST-V01.json"
     source_manifest_sha256 = $sourceManifestHash
     gate_k3_quality  = $k3Json
+    gate_k3_real     = $k3RealJson
     gate_k4_bakeoff  = $k4Results
 }
 

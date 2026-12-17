@@ -72,12 +72,15 @@ syve_build_index :: proc(
 	raw_terms: []Raw_Term_Input,
 	weights:   [MAX_FIELDS]f32,
 	scorer:    Scorer_Kind = .BXQ_Plus,
+	cfg:       Index_Config = DEFAULT_INDEX_CONFIG_V13,
 ) -> Syve_Index {
 	n_docs := len(raw_docs)
 	idx := Syve_Index{
 		num_docs      = u32(n_docs),
 		weights       = weights,
 		active_scorer = scorer,
+		cfg           = cfg,
+		zfspl_k0      = cfg.zfspl_k0,
 		adaptive_cfg  = DEFAULT_ADAPTIVE_CONFIG,
 		ext_to_int    = make(map[u32]u32, max(16, n_docs * 2)),
 		term_hash_map = make(map[u64]u32, max(16, len(raw_terms) * 2)),
@@ -95,8 +98,10 @@ syve_build_index :: proc(
 	field_sum: [MAX_FIELDS]u64
 	field_cnt: [MAX_FIELDS]u64
 	total_toks: u64 = 0
+	univ_acl: u64 = max(u64)
 
 	for d, i in raw_docs {
+		univ_acl &= d.acl_mask
 		tot: u32 = 0
 		for f in 0 ..< MAX_FIELDS {
 			fl := d.field_len[f]
@@ -115,6 +120,7 @@ syve_build_index :: proc(
 		}
 	}
 	idx.total_tokens = max(u64(1), total_toks)
+	idx.universal_acl_mask = univ_acl
 
 	slice.sort_by(order, proc(a, b: Sort_Doc_Item) -> bool {
 		if a.acl != b.acl do return a.acl < b.acl
@@ -123,11 +129,14 @@ syve_build_index :: proc(
 	})
 
 	// Mean length per active field + normalized MLM Dirichlet weights
+	gamma_dir_f64 := f64(cfg.mlm_gamma_dir)
+	ib_delta_f64  := f64(cfg.ib_delta)
+	ib_c_f64      := f64(cfg.ib_c)
 	w_active_sum: f64 = 0.0
 	for f in 0 ..< MAX_FIELDS {
 		if field_cnt[f] > 0 && weights[f] > 0 {
 			idx.avg_dl[f] = f64(field_sum[f]) / f64(field_cnt[f])
-			idx.mu_dir[f] = MLM_GAMMA_DIR * idx.avg_dl[f]
+			idx.mu_dir[f] = gamma_dir_f64 * idx.avg_dl[f]
 			w_active_sum += f64(weights[f])
 		}
 	}
@@ -189,7 +198,7 @@ syve_build_index :: proc(
 		for f in 0 ..< MAX_FIELDS {
 			fl := rd.field_len[f]
 			if fl > 0 && idx.avg_dl[f] > 0 {
-				dh.ib_mul[f] = f32(f64(weights[f]) * (IB_DELTA_F + math.log2(1.0 + IB_C_F * (idx.avg_dl[f] / f64(fl)))))
+				dh.ib_mul[f] = f32(f64(weights[f]) * (ib_delta_f64 + math.log2(1.0 + ib_c_f64 * (idx.avg_dl[f] / f64(fl)))))
 			}
 			if idx.avg_dl[f] > 0 && idx.alpha_dir[f] > 0 {
 				dh.mlm_mul[f] = f32(idx.alpha_dir[f] / ((f64(fl) + idx.mu_dir[f]) * beta_d))
@@ -212,9 +221,11 @@ syve_build_index :: proc(
 	blk_docs: [BLOCK_SIZE]u32
 	blk_tfs:  [BLOCK_SIZE][MAX_FIELDS]u16
 
-	m_slgd := make([dynamic]f32, 0, max(8, n_terms), context.temp_allocator)
-	m_bspl := make([dynamic]f32, 0, max(8, n_terms), context.temp_allocator)
-	m_qld  := make([dynamic]f32, 0, max(8, n_terms), context.temp_allocator)
+	m_slgd  := make([dynamic]f32, 0, max(8, n_terms), context.temp_allocator)
+	m_bspl  := make([dynamic]f32, 0, max(8, n_terms), context.temp_allocator)
+	m_qld   := make([dynamic]f32, 0, max(8, n_terms), context.temp_allocator)
+	m_oslgd := make([dynamic]f32, 0, max(8, n_terms), context.temp_allocator)
+	m_zfspl := make([dynamic]f32, 0, max(8, n_terms), context.temp_allocator)
 	tmp_docs: [BLOCK_SIZE]u32
 	tmp_tfs:  [MAX_FIELDS][BLOCK_SIZE]u16
 
@@ -267,6 +278,10 @@ syve_build_index :: proc(
 		lam_df := (df_f64 + 0.5) / (n_f64 + 1.0)
 		lam_ctf := min(0.999999, (ctf_f64 + 0.5) / (n_f64 + 1.0))
 		eps_1m := (n_f64 - df_f64 + 0.5) / (n_f64 + 1.0)
+		rho_f64 := (n_f64 - df_f64 + 0.5) / (df_f64 + 0.5)
+		ln1p_rho := math.ln(1.0 + rho_f64)
+		log21p_rho := math.log2(1.0 + rho_f64)
+		c_exc := rho_f64 * (0.5 - rho_f64 / 12.0) if rho_f64 < 1.0e-6 else (rho_f64 / ln1p_rho - 1.0)
 
 		tm := Term_Meta{
 			term_hash            = rt.term_hash,
@@ -280,11 +295,18 @@ syve_build_index :: proc(
 			alpha_burst_slgd     = f32(SLGD_ALPHA_0 * (1.0 + BURST_GAMMA * math.ln(burst))),
 			alpha_burst_bspl     = f32(BSPL_ALPHA_0 * (1.0 + BURST_GAMMA * math.ln(burst))),
 			inv_prob_c           = f32(c_f64 / ctf_f64),
+			rho_odds             = f32(rho_f64),
+			ln_1p_rho            = f32(ln1p_rho),
+			log2_1p_rho          = f32(log21p_rho),
+			c_spl_excess         = f32(c_exc),
+			alpha_burst_zfspl    = f32(ZFSPL_BURST_ALPHA * math.ln(burst)),
 		}
 
-		max_slgd_t: f32 = 0.0
-		max_bspl_t: f32 = 0.0
-		max_qld_t:  f32 = 0.0
+		max_slgd_t:  f32 = 0.0
+		max_bspl_t:  f32 = 0.0
+		max_qld_t:   f32 = 0.0
+		max_oslgd_t: f32 = 0.0
+		max_zfspl_t: f32 = 0.0
 
 		pos := 0
 		for pos < w {
@@ -316,9 +338,13 @@ syve_build_index :: proc(
 				g1 := score_slgd_from_t(t_ib, &tm)
 				g2 := score_bspl_from_t(t_ib, &tm)
 				g3 := fast_log2_f32(1.0 + t_mlm * tm.inv_prob_c) if t_mlm > 0 else f32(0.0)
-				if g1 > max_slgd_t do max_slgd_t = g1
-				if g2 > max_bspl_t do max_bspl_t = g2
-				if g3 > max_qld_t  do max_qld_t = g3
+				g4 := score_oslgd_from_t(t_ib, &tm)
+				g5 := score_zfspl_from_t(t_ib, &tm, idx.zfspl_k0)
+				if g1 > max_slgd_t  do max_slgd_t = g1
+				if g2 > max_bspl_t  do max_bspl_t = g2
+				if g3 > max_qld_t   do max_qld_t = g3
+				if g4 > max_oslgd_t do max_oslgd_t = g4
+				if g5 > max_zfspl_t do max_zfspl_t = g5
 			}
 
 			append(&blocks_dyn, hdr)
@@ -327,16 +353,23 @@ syve_build_index :: proc(
 		tm.block_count = u32(len(blocks_dyn)) - tm.first_block
 		idx.terms[ti] = tm
 
-		append(&m_slgd, max_slgd_t)
-		append(&m_bspl, max_bspl_t)
-		append(&m_qld,  max_qld_t)
+		append(&m_slgd,  max_slgd_t)
+		append(&m_bspl,  max_bspl_t)
+		append(&m_qld,   max_qld_t)
+		append(&m_oslgd, max_oslgd_t)
+		append(&m_zfspl, max_zfspl_t)
 	}
 
-	med_slgd := median_f32_positive(&m_slgd)
-	med_bspl := median_f32_positive(&m_bspl)
-	med_qld  := median_f32_positive(&m_qld)
-	idx.kappa_lxq = med_slgd / med_qld if med_qld > 0 else 1.0
-	idx.kappa_bxq = med_bspl / med_qld if med_qld > 0 else 1.0
+	med_slgd  := median_f32_positive(&m_slgd)
+	med_bspl  := median_f32_positive(&m_bspl)
+	med_qld   := median_f32_positive(&m_qld)
+	med_oslgd := median_f32_positive(&m_oslgd)
+	med_zfspl := median_f32_positive(&m_zfspl)
+	idx.kappa_lxq   = med_slgd  / med_qld   if med_qld   > 0 else 1.0
+	idx.kappa_bxq   = med_bspl  / med_qld   if med_qld   > 0 else 1.0
+	idx.kappa_oz    = med_oslgd / med_zfspl if med_zfspl > 0 else 1.0
+	idx.kappa_olxq  = med_oslgd / med_qld   if med_qld   > 0 else 1.0
+	idx.kappa_zfbxq = med_zfspl / med_qld   if med_qld   > 0 else 1.0
 
 	idx.blocks = make([]Posting_Block_Header, len(blocks_dyn))
 	copy(idx.blocks, blocks_dyn[:])

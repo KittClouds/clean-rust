@@ -202,8 +202,14 @@ test_gate_k1_fast_math_and_axiom_matrix :: proc(t: ^testing.T) {
 	qt_spam := [2]Query_Term{{3, 1.0, 0}, {4, 1.0, 0}}
 	qt5 := [1]Query_Term{{5, 1.0, 0}}
 
-	bounded_scorers := []Scorer_Kind{.SLGD_F_Plus, .BSPL_F_Plus, .MLM_QLD_Bits, .LXQ_Plus, .BXQ_Plus}
-	all_scorers := []Scorer_Kind{.SLGD_F_Plus, .BSPL_F_Plus, .LGD_F_DF, .LGD_F_CTF, .DPH_F, .MLM_QLD_Bits, .LXQ_Plus, .BXQ_Plus}
+	bounded_scorers := []Scorer_Kind{
+		.SLGD_F_Plus, .BSPL_F_Plus, .MLM_QLD_Bits, .LXQ_Plus, .BXQ_Plus,
+		.O_SLGD_F_Plus, .ZF_SPL_F_Plus, .O_ZFX, .O_LXQ_Plus, .ZF_BXQ_Plus,
+	}
+	all_scorers := []Scorer_Kind{
+		.SLGD_F_Plus, .BSPL_F_Plus, .LGD_F_DF, .LGD_F_CTF, .DPH_F, .MLM_QLD_Bits, .LXQ_Plus, .BXQ_Plus,
+		.O_SLGD_F_Plus, .ZF_SPL_F_Plus, .O_ZFX, .O_LXQ_Plus, .ZF_BXQ_Plus,
+	}
 
 	for sc in bounded_scorers {
 		// TFC1: 1 < 2 < 3 < 4 < 5 < 50 < 200
@@ -237,8 +243,8 @@ test_gate_k1_fast_math_and_axiom_matrix :: proc(t: ^testing.T) {
 		testing.expect(t, sr > scv, fmt.tprintf("TDC failed on %v: rare=%v common=%v", sc, sr, scv))
 	}
 
-	// LNC2: exact duplication never decreases score on SLGD-F+ and BSPL-F+
-	for sc in ([]Scorer_Kind{.SLGD_F_Plus, .BSPL_F_Plus}) {
+	// LNC2: exact duplication never decreases score on priorless IB arms
+	for sc in ([]Scorer_Kind{.SLGD_F_Plus, .BSPL_F_Plus, .O_SLGD_F_Plus, .ZF_SPL_F_Plus, .O_ZFX}) {
 		x1 := score_single_doc_by_ext_id(&idx, &ws, qt0[:], 13, sc)
 		x2 := score_single_doc_by_ext_id(&idx, &ws, qt0[:], 14, sc)
 		x3 := score_single_doc_by_ext_id(&idx, &ws, qt0[:], 15, sc)
@@ -247,7 +253,7 @@ test_gate_k1_fast_math_and_axiom_matrix :: proc(t: ^testing.T) {
 	}
 
 	// Field_Isolation: doc 17 (body=20) vs doc 18 (body=4000), tf_ident=1, tf_body=0 -> exact 0.0 delta
-	for sc in ([]Scorer_Kind{.SLGD_F_Plus, .BSPL_F_Plus, .DPH_F}) {
+	for sc in ([]Scorer_Kind{.SLGD_F_Plus, .BSPL_F_Plus, .DPH_F, .O_SLGD_F_Plus, .ZF_SPL_F_Plus, .O_ZFX}) {
 		fi1 := score_single_doc_by_ext_id(&idx, &ws, qt0[:], 17, sc)
 		fi2 := score_single_doc_by_ext_id(&idx, &ws, qt0[:], 18, sc)
 		testing.expect_value(t, fi1, fi2)
@@ -257,18 +263,24 @@ test_gate_k1_fast_math_and_axiom_matrix :: proc(t: ^testing.T) {
 	bm2 := bm25f_collapsed_test({1, 0, 0, 0}, docs[18].field_len, weights, 550.0, len(t0_p), N_AX)
 	testing.expect(t, bm1 > bm2, "GenesisV11 collapsed BM25F leaks unrelated field length")
 
-	// Field_Separation_Rare_vs_Common: doc 42 (rare in ident, common in body) beats doc 43 (rare in body, common in ident) strongly
-	for sc in ([]Scorer_Kind{.BSPL_F_Plus, .BXQ_Plus}) {
+	// Field_Separation_Rare_vs_Common: doc 42 (rare in ident, common in body) beats doc 43 (rare in body, common in ident)
+	// Multiplicative power-law and fused arms achieve >0.35 bits; additive O_SLGD_F_Plus achieves >0.20 bits.
+	for sc in ([]Scorer_Kind{.BSPL_F_Plus, .BXQ_Plus, .ZF_SPL_F_Plus, .O_ZFX, .O_LXQ_Plus, .ZF_BXQ_Plus}) {
 		da := score_single_doc_by_ext_id(&idx, &ws, qt_sep[:], 42, sc)
 		db := score_single_doc_by_ext_id(&idx, &ws, qt_sep[:], 43, sc)
 		testing.expect(t, da - db > 0.35, fmt.tprintf("Field_Separation_Rare_vs_Common margin too small on %v: %v vs %v", sc, da, db))
+	}
+	{
+		da := score_single_doc_by_ext_id(&idx, &ws, qt_sep[:], 42, .O_SLGD_F_Plus)
+		db := score_single_doc_by_ext_id(&idx, &ws, qt_sep[:], 43, .O_SLGD_F_Plus)
+		testing.expect(t, da - db > 0.20, fmt.tprintf("Field_Separation_Rare_vs_Common margin too small on O_SLGD_F_Plus: %v vs %v", da, db))
 	}
 
 	// Spam_Dominance_Ceiling:
 	// - Bounded IB models (SLGD-F+, BSPL-F+) MUST beat tf=200 single-term spam even up through lam=0.18 <= 0.20.
 	// - Unbounded A1 (LGD_F_DF) & A2 (LGD_F_CTF) MUST fail it at lam=0.18.
 	// - Fused LXQ+ / BXQ+ pass at rare/mid rarity (lam <= 0.05 via T1/T6) where IB saturation outweighs MLM's unbounded log-tf slope.
-	for sc in ([]Scorer_Kind{.SLGD_F_Plus, .BSPL_F_Plus}) {
+	for sc in ([]Scorer_Kind{.SLGD_F_Plus, .BSPL_F_Plus, .O_SLGD_F_Plus, .ZF_SPL_F_Plus, .O_ZFX}) {
 		sp_sc := score_single_doc_by_ext_id(&idx, &ws, qt_spam[:], 50, sc)
 		cl_sc := score_single_doc_by_ext_id(&idx, &ws, qt_spam[:], 51, sc)
 		testing.expect(t, cl_sc > sp_sc, fmt.tprintf("Spam_Dominance_Ceiling failed on %v: clean=%v spam=%v", sc, cl_sc, sp_sc))
@@ -277,13 +289,13 @@ test_gate_k1_fast_math_and_axiom_matrix :: proc(t: ^testing.T) {
 	unb_cl := score_single_doc_by_ext_id(&idx, &ws, qt_spam[:], 51, .LGD_F_DF)
 	testing.expect(t, unb_sp > unb_cl, "Unbounded A1 expectedly fails spam dominance ceiling")
 	// Catch 3 seal: per-field saturated MLM must also hold the ceiling inside the fused arms at lambda ~0.18.
-	for sc in ([]Scorer_Kind{.LXQ_Plus, .BXQ_Plus}) {
+	for sc in ([]Scorer_Kind{.LXQ_Plus, .BXQ_Plus, .O_LXQ_Plus, .ZF_BXQ_Plus}) {
 		sp_f := score_single_doc_by_ext_id(&idx, &ws, qt_spam[:], 50, sc)
 		cl_f := score_single_doc_by_ext_id(&idx, &ws, qt_spam[:], 51, sc)
 		testing.expect(t, cl_f > sp_f, fmt.tprintf("Spam_Dominance_Ceiling (fused) failed on %v: clean=%v spam=%v", sc, cl_f, sp_f))
 	}
-	// Check rare 2-term ceiling on LXQ+ / BXQ+ (T1 df=5, lam ~ 0.011; add doc 40 tf_body=2 vs doc 43/42 multi-term)
-	for sc in ([]Scorer_Kind{.LXQ_Plus, .BXQ_Plus}) {
+	// Check rare 2-term ceiling on fused arms
+	for sc in ([]Scorer_Kind{.LXQ_Plus, .BXQ_Plus, .O_LXQ_Plus, .ZF_BXQ_Plus}) {
 		sp_rare := score_single_doc_by_ext_id(&idx, &ws, qt_sep[:], 40, sc) // 1 rare term tf=2
 		cl_rare := score_single_doc_by_ext_id(&idx, &ws, qt_sep[:], 42, sc) // both terms matched
 		testing.expect(t, cl_rare > sp_rare, fmt.tprintf("Rare 2-term coverage beats 1-term on %v: %v vs %v", sc, cl_rare, sp_rare))
@@ -297,6 +309,180 @@ test_gate_k1_fast_math_and_axiom_matrix :: proc(t: ^testing.T) {
 		}
 		ubiq := score_single_doc_by_ext_id(&idx, &ws, qt5[:], 19, sc)
 		testing.expect(t, !math.is_nan(ubiq) && !math.is_inf(ubiq, 0), fmt.tprintf("NaN/Inf on ubiquitous term %v", sc))
+	}
+
+	// 3. New Axiom IZ0 (Zero_Info_Stopword_Floor) at N=150, avg-length tf=1
+	{
+		N_IZ0 :: 150
+		iz_docs := make([]Raw_Doc, N_IZ0, context.temp_allocator)
+		p_df2   := make([]Raw_Posting, 2, context.temp_allocator)
+		p_df130 := make([]Raw_Posting, 130, context.temp_allocator)
+		p_df150 := make([]Raw_Posting, 150, context.temp_allocator)
+		for i in 0 ..< N_IZ0 {
+			iz_docs[i] = Raw_Doc{ext_doc_id = u32(i), acl_mask = 0x1, field_len = {4, 8, 4, 200}}
+			p_df150[i] = Raw_Posting{u32(i), {0, 0, 0, 1}}
+			if i < 130 do p_df130[i] = Raw_Posting{u32(i), {0, 0, 0, 1}}
+			if i < 2   do p_df2[i]   = Raw_Posting{u32(i), {0, 0, 0, 1}}
+		}
+		iz_terms := []Raw_Term_Input{{0x900, p_df2}, {0x901, p_df130}, {0x902, p_df150}}
+		iz_idx, iz_ws := make_eval_corpus_index(iz_docs, iz_terms, weights, .ZF_SPL_F_Plus)
+		defer { syve_index_destroy(&iz_idx); workspace_destroy(&iz_ws) }
+
+		q_rare := [1]Query_Term{{0, 1.0, 0}}
+		q_stop := [1]Query_Term{{1, 1.0, 0}}
+		q_all  := [1]Query_Term{{2, 1.0, 0}}
+
+		for sc in ([]Scorer_Kind{.O_SLGD_F_Plus, .ZF_SPL_F_Plus, .O_ZFX}) {
+			s_all  := score_single_doc_by_ext_id(&iz_idx, &iz_ws, q_all[:], 0, sc)
+			s_rare := score_single_doc_by_ext_id(&iz_idx, &iz_ws, q_rare[:], 0, sc)
+			s_stop := score_single_doc_by_ext_id(&iz_idx, &iz_ws, q_stop[:], 0, sc)
+			ratio  := s_rare / max(f32(1.0e-9), s_stop)
+			testing.expect(t, s_all < 0.01, fmt.tprintf("IZ0 df=150 floor failed on %v: %.6f >= 0.01", sc, s_all))
+			testing.expect(t, ratio >= 20.0, fmt.tprintf("IZ0 df=2/df=130 ratio failed on %v: %.2fx < 20x (rare=%.4f stop=%.4f)", sc, ratio, s_rare, s_stop))
+		}
+	}
+
+	// 4. ZF_SPL_F_Plus Splice Monotonicity, Concavity & Exact Scalar == #simd[8]f32 == small_y_hoisted Parity Proof (v1.3 k0 = 1.0)
+	{
+		K0_V13 :: f32(1.0)
+		rhos := []f64{1.0e-5, 1.0e-2, 0.2, 4.0, 100.0, 1.0e5}
+		for rho in rhos {
+			ln1p := math.ln(1.0 + rho)
+			log21p := math.log2(1.0 + rho)
+			cexc := rho * (0.5 - rho / 12.0) if rho < 1.0e-6 else (rho / ln1p - 1.0)
+			small_y_term := f32(ln1p) < ZFSPL_Y_SPLICE
+			for burst_a in ([]f32{0.0, 0.20}) {
+				tm := Term_Meta{
+					alpha_burst_slgd  = 0.25,
+					alpha_burst_zfspl = burst_a,
+					inv_prob_c        = f32(1.0 + rho),
+					rho_odds          = f32(rho),
+					ln_1p_rho         = f32(ln1p),
+					log2_1p_rho       = f32(log21p),
+					c_spl_excess      = f32(cexc),
+				}
+				// Dense monotonicity sweep covering log-space [1e-4, 1e5] + tight windows around y=0.5
+				ts := make([dynamic]f32, 0, 2048, context.temp_allocator)
+				for i in 0 ..= 1000 {
+					e := -4.0 + 9.0 * (f64(i) / 1000.0)
+					append(&ts, f32(math.pow(10.0, e)))
+				}
+				// Locate exact t where y = (k0/(k0+s))*ln(1+rho) == 0.5 (when ln1p > 0.5)
+				if ln1p > 0.5 {
+					s_sp := f64(K0_V13) * (ln1p / 0.5 - 1.0)
+					denom_t := 1.0 + f64(burst_a) * (1.0 - s_sp)
+					if denom_t > 1.0e-6 {
+						t_sp := s_sp / denom_t
+						for j in -100 ..= 100 {
+							tv := t_sp * (1.0 + f64(j) * 1.0e-4)
+							if tv > 0 do append(&ts, f32(tv))
+						}
+					}
+				}
+				// Sort ascending t values
+				for a in 1 ..< len(ts) {
+					key := ts[a]; j := a - 1
+					for j >= 0 && ts[j] > key { ts[j + 1] = ts[j]; j -= 1 }
+					ts[j + 1] = key
+				}
+
+				prev_v: f32 = -1.0
+				inv_cnt := 0
+				for tv, ti in ts {
+					v := score_zfspl_from_t(tv, &tm, K0_V13)
+					testing.expect(t, !math.is_nan(v) && !math.is_inf(v, 0), "ZF_SPL NaN/Inf in sweep")
+					if small_y_term {
+						v_sy := score_zfspl_small_y_from_t(tv, &tm, K0_V13)
+						testing.expect_value(t, transmute(u32)v_sy, transmute(u32)v)
+					}
+					if ti > 0 && v < prev_v {
+						inv_cnt += 1
+					}
+					prev_v = v
+				}
+				testing.expect_value(t, inv_cnt, 0)
+
+				// Exact scalar == #simd[8]f32 == small_y_hoisted lane parity across all 5 new arms
+				dummy_idx := Syve_Index{zfspl_k0 = K0_V13, kappa_oz = 1.7, kappa_olxq = 1.3, kappa_zfbxq = 0.8}
+				d_zero: [8]u32
+				for base := 0; base + 8 <= len(ts); base += 8 {
+					t_arr: [8]f32
+					m_arr: [8]f32
+					for li in 0 ..< 8 {
+						t_arr[li] = ts[base + li]
+						m_arr[li] = ts[base + li] * 0.05
+					}
+					vt := transmute(#simd[8]f32)t_arr
+					vm := transmute(#simd[8]f32)m_arr
+					for sc in ([]Scorer_Kind{.O_SLGD_F_Plus, .ZF_SPL_F_Plus, .O_ZFX, .O_LXQ_Plus, .ZF_BXQ_Plus}) {
+						vec_out := score_8_lanes(&dummy_idx, d_zero, vt, vm, &tm, sc, false)
+						vec_hoist := score_8_lanes(&dummy_idx, d_zero, vt, vm, &tm, sc, small_y_term)
+						for li in 0 ..< 8 {
+							sc_val: f32
+							#partial switch sc {
+							case .O_SLGD_F_Plus:
+								sc_val = score_oslgd_from_t(t_arr[li], &tm)
+							case .ZF_SPL_F_Plus:
+								sc_val = score_zfspl_from_t(t_arr[li], &tm, K0_V13)
+							case .O_ZFX:
+								sc_val = (1.0 - FUSION_ETA) * score_oslgd_from_t(t_arr[li], &tm) + FUSION_ETA * dummy_idx.kappa_oz * score_zfspl_from_t(t_arr[li], &tm, K0_V13)
+							case .O_LXQ_Plus:
+								glm := fast_log2_f32(1.0 + m_arr[li] * tm.inv_prob_c) if m_arr[li] > 0 else f32(0.0)
+								sc_val = (1.0 - FUSION_ETA) * score_oslgd_from_t(t_arr[li], &tm) + FUSION_ETA * dummy_idx.kappa_olxq * glm
+							case .ZF_BXQ_Plus:
+								glm := fast_log2_f32(1.0 + m_arr[li] * tm.inv_prob_c) if m_arr[li] > 0 else f32(0.0)
+								sc_val = (1.0 - FUSION_ETA) * score_zfspl_from_t(t_arr[li], &tm, K0_V13) + FUSION_ETA * dummy_idx.kappa_zfbxq * glm
+							}
+							if sc_val < 0 do sc_val = 0.0
+							testing.expect_value(t, transmute(u32)vec_out[li], transmute(u32)sc_val)
+							testing.expect_value(t, transmute(u32)vec_hoist[li], transmute(u32)sc_val)
+						}
+					}
+				}
+
+				// TFC2 strict concavity across equal-step triples including splice boundary crossings
+				conc_inv := 0
+				for step in ([]f32{0.25, 0.5, 1.0, 2.0}) {
+					for m in 1 ..< 25 {
+						t0 := f32(m) * step
+						g0 := score_zfspl_from_t(t0, &tm, K0_V13)
+						g1 := score_zfspl_from_t(t0 + step, &tm, K0_V13)
+						g2 := score_zfspl_from_t(t0 + 2.0 * step, &tm, K0_V13)
+						if (g1 - g0) <= (g2 - g1) {
+							conc_inv += 1
+						}
+					}
+				}
+				testing.expect_value(t, conc_inv, 0)
+			}
+		}
+	}
+
+	// 5. Unconditional Spam_Dominance_Ceiling across lambda in {0.001, 0.05, 0.20, 0.50, 0.90} and B_t in {1, 5, 10} for v1.3 ZF_SPL_F_Plus
+	{
+		K0_V13 :: f32(1.0)
+		lambdas := []f64{0.001, 0.05, 0.20, 0.50, 0.90}
+		bursts  := []f64{1.0, 5.0, 10.0}
+		for lam in lambdas {
+			rho := (1.0 - lam) / lam
+			ln1p := math.ln(1.0 + rho)
+			log21p := math.log2(1.0 + rho)
+			cexc := rho * (0.5 - rho / 12.0) if rho < 1.0e-6 else (rho / ln1p - 1.0)
+			for b_t in bursts {
+				tm := Term_Meta{
+					alpha_burst_slgd  = 0.25,
+					alpha_burst_zfspl = f32(ZFSPL_BURST_ALPHA * math.ln(b_t)),
+					rho_odds          = f32(rho),
+					ln_1p_rho         = f32(ln1p),
+					log2_1p_rho       = f32(log21p),
+					c_spl_excess      = f32(cexc),
+				}
+				// v1.3 avg-length doc: ib_mul = 1.0 * (0.10 + log2(1 + 1)) = 1.10 -> tf=1 gives t_ib=1.10, tf=200 gives t_ib=220.0
+				s1   := score_zfspl_from_t(1.10, &tm, K0_V13)
+				s200 := score_zfspl_from_t(220.0, &tm, K0_V13)
+				testing.expect(t, 2.0 * s1 > s200, fmt.tprintf("Unconditional v1.3 ZF_SPL spam ceiling failed at lam=%.3f Bt=%.1f: 2*s1=%.5f <= s200=%.5f", lam, b_t, 2.0 * s1, s200))
+			}
+		}
 	}
 }
 
@@ -395,12 +581,16 @@ test_gate_k2_bit_exact_pruning_faults_and_zero_allocs :: proc(t: ^testing.T) {
 	out_bmw  := make([dynamic]Scored_Hit, 0, 512)
 	out_bmm  := make([dynamic]Scored_Hit, 0, 512)
 	out_wt   := make([dynamic]Scored_Hit, 0, 512)
-	defer { delete(out_taat); delete(out_bmw); delete(out_bmm); delete(out_wt) }
+	out_adp  := make([dynamic]Scored_Hit, 0, 512)
+	defer { delete(out_taat); delete(out_bmw); delete(out_bmm); delete(out_wt); delete(out_adp) }
 	// Narrow window so the 1,200-doc corpus spans ~5 windows and exercises window-level skipping.
 	idx.adaptive_cfg.wtaat_window = 256
 
-	// 1. 5,000-query differential fuzz across all 8 zero-BM25 contenders + negative priors + ACLs
-	all_scorers := []Scorer_Kind{.SLGD_F_Plus, .BSPL_F_Plus, .LGD_F_DF, .LGD_F_CTF, .DPH_F, .MLM_QLD_Bits, .LXQ_Plus, .BXQ_Plus}
+	// 1. 5,200-query differential fuzz across ALL 13 zero-BM25 contenders + negative priors + ACLs
+	all_scorers := []Scorer_Kind{
+		.SLGD_F_Plus, .BSPL_F_Plus, .LGD_F_DF, .LGD_F_CTF, .DPH_F, .MLM_QLD_Bits, .LXQ_Plus, .BXQ_Plus,
+		.O_SLGD_F_Plus, .ZF_SPL_F_Plus, .O_ZFX, .O_LXQ_Plus, .ZF_BXQ_Plus,
+	}
 	k_choices := []int{10, 50, 100, 500}
 	acl_choices := []u64{0x01, 0x02, 0x04, 0x8000_0000_0000_0000}
 
@@ -411,7 +601,7 @@ test_gate_k2_bit_exact_pruning_faults_and_zero_allocs :: proc(t: ^testing.T) {
 
 	for sc_i, s_ord in all_scorers {
 		syve_retune_scorer(&idx, sc_i)
-		n_queries := 625 // 8 * 625 = 5,000 queries total
+		n_queries := 400 // 13 * 400 = 5,200 queries total (>= 5,000)
 		_ = s_ord
 		for qn in 0 ..< n_queries {
 			n_qt := 1 + int(next_u(&rng) % 32)
@@ -427,12 +617,19 @@ test_gate_k2_bit_exact_pruning_faults_and_zero_allocs :: proc(t: ^testing.T) {
 			st_bmw := syve_search(&idx, &ws, q_buf[:n_qt], acl, k, sc_i, .Block_Max_WAND, &out_bmw)
 			_ = syve_search(&idx, &ws, q_buf[:n_qt], acl, k, sc_i, .Block_Max_MaxScore, &out_bmm)
 			st_wt := syve_search(&idx, &ws, q_buf[:n_qt], acl, k, sc_i, .Windowed_TAAT, &out_wt)
+			_ = syve_search(&idx, &ws, q_buf[:n_qt], acl, k, sc_i, .Adaptive, &out_adp)
 			wt_win_skips += st_wt.blocks_bound_skipped
 			testing.expect_value(t, len(out_wt), len(out_taat))
+			testing.expect_value(t, len(out_adp), len(out_taat))
 			for hi in 0 ..< min(len(out_wt), len(out_taat)) {
 				testing.expect_value(t, out_wt[hi].doc_id, out_taat[hi].doc_id)
 				testing.expect_value(t, out_wt[hi].order_key, out_taat[hi].order_key)
 				testing.expect_value(t, transmute(u32)out_wt[hi].score, transmute(u32)out_taat[hi].score)
+				if hi < len(out_adp) {
+					testing.expect_value(t, out_adp[hi].doc_id, out_taat[hi].doc_id)
+					testing.expect_value(t, out_adp[hi].order_key, out_taat[hi].order_key)
+					testing.expect_value(t, transmute(u32)out_adp[hi].score, transmute(u32)out_taat[hi].score)
+				}
 			}
 
 			if acl == 0x01 {
@@ -556,32 +753,35 @@ test_gate_k2_bit_exact_pruning_faults_and_zero_allocs :: proc(t: ^testing.T) {
 	_ = syve_search(&f_idx, &f_ws, fq[:], 0x1, 10, .SLGD_F_Plus, .Block_Max_WAND, &out_bmw)
 	testing.expect(t, len(out_bmw) == 0 && len(out_taat) == 10, "(F3) cleared block_acl_mask_or bit detected as mismatch")
 
-	// 3. Zero-Allocation Proof: 50 unseen queries reusing Scorer_Workspace + out slices
-	syve_retune_scorer(&idx, .BXQ_Plus)
+	// 3. Zero-Allocation Proof: 50 unseen queries per arm across BXQ_Plus + all 5 new v1.2 arms
 	Counter :: struct {
-		backing: mem.Allocator,
-		allocs:  u64,
-		reallocs:u64,
-		bytes:   u64,
+		backing:  mem.Allocator,
+		allocs:   u64,
+		reallocs: u64,
+		bytes:    u64,
 	}
-	// Pre-warm once on k=50
-	_ = syve_search(&idx, &ws, q_buf[:8], 0x04, 50, .BXQ_Plus, .Adaptive, &out_bmw)
+	v12_alloc_arms := []Scorer_Kind{.BXQ_Plus, .O_SLGD_F_Plus, .ZF_SPL_F_Plus, .O_ZFX, .O_LXQ_Plus, .ZF_BXQ_Plus}
+	for arm in v12_alloc_arms {
+		syve_retune_scorer(&idx, arm)
+		// Pre-warm once on k=50
+		_ = syve_search(&idx, &ws, q_buf[:8], 0x04, 50, arm, .Adaptive, &out_bmw)
 
-	cnt := Counter{backing = context.allocator}
-	saved_alloc := context.allocator
-	context.allocator = mem.Allocator{procedure = bench_counting_alloc, data = &cnt}
-	for qn in 0 ..< 50 {
-		n_qt := 2 + (qn % 16)
-		for i in 0 ..< n_qt {
-			q_buf[i] = Query_Term{term_id = u32((qn * 7 + i * 13) % N_TERMS), q_weight = 1.0}
+		cnt := Counter{backing = context.allocator}
+		saved_alloc := context.allocator
+		context.allocator = mem.Allocator{procedure = bench_counting_alloc, data = &cnt}
+		for qn in 0 ..< 50 {
+			n_qt := 2 + (qn % 16)
+			for i in 0 ..< n_qt {
+				q_buf[i] = Query_Term{term_id = u32((qn * 7 + i * 13) % N_TERMS), q_weight = 1.0}
+			}
+			mode := Traversal_Mode.Block_Max_WAND if (qn % 2 == 0) else Traversal_Mode.Block_Max_MaxScore
+			if qn % 5 == 0 do mode = .Windowed_TAAT
+			if qn % 5 == 1 do mode = .Adaptive
+			_ = syve_search(&idx, &ws, q_buf[:n_qt], 0x04, 25, arm, mode, &out_bmw)
 		}
-		mode := Traversal_Mode.Block_Max_WAND if (qn % 2 == 0) else Traversal_Mode.Block_Max_MaxScore
-		if qn % 5 == 0 do mode = .Windowed_TAAT
-		if qn % 5 == 1 do mode = .Adaptive
-		_ = syve_search(&idx, &ws, q_buf[:n_qt], 0x04, 25, .BXQ_Plus, mode, &out_bmw)
+		context.allocator = saved_alloc
+		testing.expect_value(t, cnt.allocs, u64(0))
+		testing.expect_value(t, cnt.reallocs, u64(0))
+		testing.expect_value(t, cnt.bytes, u64(0))
 	}
-	context.allocator = saved_alloc
-	testing.expect_value(t, cnt.allocs, u64(0))
-	testing.expect_value(t, cnt.reallocs, u64(0))
-	testing.expect_value(t, cnt.bytes, u64(0))
 }
